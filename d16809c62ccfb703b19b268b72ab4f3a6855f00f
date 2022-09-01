@@ -646,6 +646,24 @@
       "parentUuid": "17148cd7_7f7c30bd",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133e2b33_92c340b5",
+        "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-01T15:45:24Z",
+      "side": 1,
+      "message": "I think for now the alternative invariant marja@ listed makes the most sense:\n\nbuffer-\u003eis_resizable_ -\u003e (backing_store-\u003eis_resizable_ || backing_store-\u003eis_wasm_memory_)\n\nThe \"is resizable\" code in the BackingStore is very similar to parts of the \"is Wasm memory\" code. Do we want to refactor BackingStore logic to have wasm memories always be considered `is_resizable`, since they\u0027re also designed to be resizable in-place?",
+      "parentUuid": "d483b87e_b0167a3f",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
