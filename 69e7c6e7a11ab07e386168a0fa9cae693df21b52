@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "69e7c6e7a11ab07e386168a0fa9cae693df21b52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147f9673_3e3afea5",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-01T08:58:17Z",
+      "side": 1,
+      "message": "nit: `unobservable_ !\u003d nullptr`",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 22
+      },
+      "revId": "69e7c6e7a11ab07e386168a0fa9cae693df21b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4c4dde_4e1cbddb",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-01T08:58:17Z",
+      "side": 1,
+      "message": "This is not strictly guaranteed here, as the invariant that `unobserable_` and `gc_observable_` are both either null or not null is nowhere enforced. In theory (with future changes) one of `unobservable_` or `gc_observable_` could be null here (it is only guaranteed that not both are null).\nCan you add `DCHECK_NOT_NULL` maybe?",
+      "revId": "69e7c6e7a11ab07e386168a0fa9cae693df21b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ef3caf_81a557b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-01T08:58:17Z",
+      "side": 1,
+      "message": "Nice Change!",
+      "revId": "bc761d899e8d60bae576576baf7a0334882f8b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863622dc_694c3e26",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-01T08:58:17Z",
+      "side": 1,
+      "message": "This is outdated.",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 29
+      },
+      "revId": "bc761d899e8d60bae576576baf7a0334882f8b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d2b372_8c8ecc8a",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-01T08:58:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be\n```\nvalue1 || unobservable_-\u003eGet(offset).Get(node)) \u0026\u0026\nvalue2 || other.unobservable_-\u003eGet(offset).Get(node))\n```\ninstead?\nAlso I think it is easier to read if variables were named e.g. `value` and `other_value` instead of `value1` and `value2`.",
+      "range": {
+        "startLine": 493,
+        "startChar": 6,
+        "endLine": 494,
+        "endChar": 61
+      },
+      "revId": "bc761d899e8d60bae576576baf7a0334882f8b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
