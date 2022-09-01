@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3111d244_125e90b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-09-01T08:36:40Z",
+      "side": 1,
+      "message": "Hi Thibaud/Deepti,YMM register is added in register allocation, which can be use in wasm simd revectorization. The following URL is the design doc of revectorization, https://docs.google.com/document/d/1VWZbkO5c_DdxlJObmSLN_9zQUZELVgXyudbpzv5WQM0/edit?usp\u003dsharing, PTAL,Thanks!",
+      "revId": "08a6159b14b9a8e519752882bffd67c2ad6531c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
