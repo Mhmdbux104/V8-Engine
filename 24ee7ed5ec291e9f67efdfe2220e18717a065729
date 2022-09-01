@@ -16,6 +16,24 @@
       "message": "Hello,\n\nThe newly added test causes this error on platforms without Sparkplug :\n```\nWarning: disabling flag --expose_wasm due to conflicting flags\n```\nIt\u0027s related to the usage of `--jitless` when tests run in exhaustive mode.\n\nShould we just skip the test for now or a different workaround is needed?",
       "revId": "24ee7ed5ec291e9f67efdfe2220e18717a065729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9bfe13_5e0fe467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-09-01T04:39:06Z",
+      "side": 1,
+      "message": "We could skip the test for jitless in the debugger.status file. Please note that the current entry for this test got updated in a later CL (https://crrev.com/c/3865144)",
+      "parentUuid": "a9ecb234_df094852",
+      "revId": "24ee7ed5ec291e9f67efdfe2220e18717a065729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
