@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c097de98_f4f2f31d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 38
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-09-01T13:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72265103_3ae36cf7",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 50
+      },
+      "revId": "fdd5d70c4ebb291f1ece0b46fb9c117137480154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fbc631b9_3f31c286",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 38
@@ -92,6 +116,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0bbd689_9045b9f2",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-09-01T13:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74305a3f_f58354a3",
+      "revId": "fdd5d70c4ebb291f1ece0b46fb9c117137480154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45a216d1_1da54230",
@@ -105,6 +147,24 @@
       "writtenOn": "2022-09-01T12:22:48Z",
       "side": 1,
       "message": "// Linux resets key\u0027s permissions to kDisableAccess before executing signal handlers. If the handler requires access to code page bodies it should take care of changing permissions to the default state (kDisableWrite).",
+      "revId": "fdd5d70c4ebb291f1ece0b46fb9c117137480154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91fd9792_03a3e94a",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-09-01T13:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45a216d1_1da54230",
       "revId": "fdd5d70c4ebb291f1ece0b46fb9c117137480154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +186,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb7b45a_548ed4d2",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-09-01T13:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39c24366_e87bb6d8",
+      "revId": "fdd5d70c4ebb291f1ece0b46fb9c117137480154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8019e270_d2bf3f8f",
@@ -139,6 +217,24 @@
       "writtenOn": "2022-09-01T12:22:48Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "fdd5d70c4ebb291f1ece0b46fb9c117137480154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3821ca78_8ea38cd0",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-09-01T13:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8019e270_d2bf3f8f",
       "revId": "fdd5d70c4ebb291f1ece0b46fb9c117137480154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
