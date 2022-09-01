@@ -243,6 +243,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a584268e_b5ea4063",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T11:26:04Z",
+      "side": 1,
+      "message": "Could this be a DCHECK instead? I suppose the sweeper doesn\u0027t even see NEW_SPACE pages in case we don\u0027t use the paged new space.",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62fb8d2_39c51af9",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T11:26:04Z",
+      "side": 1,
+      "message": "Nit: I suppose capturing this is a bit discouraged, I guess in this case we only need to capture marking_state, don\u0027t we?",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a393653_8ee1130b",
         "filename": "src/heap/sweeper.cc",
         "patchSetId": 8
@@ -254,6 +288,57 @@
       "writtenOn": "2022-09-01T10:06:00Z",
       "side": 1,
       "message": "Nit: I think it makes sense to replace `PagedNewSpace::From(heap_-\u003enew_space())` with e.g. `heap_-\u003epaged_new_space()` (which could return null if no new space exists or its a regular new space).",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e86224_07c26aa7",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T11:26:04Z",
+      "side": 1,
+      "message": "That may be a bit confusing, I guess we could add a comment here that we need to add an additional 1 for NEW_SPACE.\n\nAlternatively I guess we could define FIRST/LAST_SWEEPABLE_PAGED_SPACE in globals.h as well and use that in the sweeper.",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34feca00_66aca0af",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T11:26:04Z",
+      "side": 1,
+      "message": "With FIRST/LAST_SWEEPABLE_PAGED_SPACE I don\u0027t think we would need to special case this.",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa52f791_9a1b842e",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T11:26:04Z",
+      "side": 1,
+      "message": "I think there is this very subtle assumption that NEW_SPACE follows directly after LAST_GROWABLE_PAGED_SPACE, I think adding something like FIRST/LAST_SWEEPABLE_PAGED_SPACE would make this more clear.",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
