@@ -16,6 +16,24 @@
       "message": "Feel free to set auto-commit in the future... When I +1 I\u0027ll be also around to watch the bots afterwards...",
       "revId": "1e3be337c13c6346b377bc2d7332510bb40c70ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca96928_1b29cb49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2022-09-01T07:15:19Z",
+      "side": 1,
+      "message": "Ack \u0026 will do, thanks!",
+      "parentUuid": "9a2c7f9a_ba69f4d0",
+      "revId": "1e3be337c13c6346b377bc2d7332510bb40c70ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
