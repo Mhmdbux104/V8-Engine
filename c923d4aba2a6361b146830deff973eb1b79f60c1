@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "941d2475_5b35491f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4358,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T10:57:47Z",
+      "side": 1,
+      "message": "Could we have this as just `!heap()-\u003eIsGCWithoutStack() \u0026\u0026 !FLAG_compact_with_stack`? I think forcing page promotion when we can\u0027t compact with a stack would make sense for scavenger as well.\n\nCould you please add a comment here as well? Something like \"New space is supposed to be empty after a Full GC. If compaction is not allowed, page promotion needs to be used.\"",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9aec9f63_477a900a",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 8
