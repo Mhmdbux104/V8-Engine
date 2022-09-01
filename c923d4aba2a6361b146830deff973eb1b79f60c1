@@ -3,6 +3,125 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52ae5234_d7765410",
+        "filename": "src/common/globals.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T10:04:03Z",
+      "side": 1,
+      "message": "What\u0027s the reason for moving this?",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6e57c6_f29f62ca",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T10:04:03Z",
+      "side": 1,
+      "message": "Nit: We usually seem to use sweeper() instead of sweeper_ in the existing uses here.",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d00ab8_d8bf28f1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T10:04:03Z",
+      "side": 1,
+      "message": "Nit: sweeper() here as well",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aec9f63_477a900a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4359,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T10:04:03Z",
+      "side": 1,
+      "message": "Nit: Parens aren\u0027t necessary here.",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4286240c_29b3233f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4555,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T10:04:03Z",
+      "side": 1,
+      "message": "Should we check here whether the new space is a PagedNewSpace instead? As someone less familiar with minor mc I was a bit surprised to see checks for minor mc in full GC-only code.",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ff9eca_66246969",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5453,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T10:04:03Z",
+      "side": 1,
+      "message": "Same here, I think I would prefer here if we check for paged_new_space() or so instead of FLAG_minor_mc.",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519b0870_c8603001",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5894,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T10:04:03Z",
+      "side": 1,
+      "message": "Can we DCHECK this somehow?",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4b8d69b_798e11f7",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 8
@@ -32,6 +151,40 @@
       "side": 1,
       "message": "No, this is still reachable. There is no kNone option for evacuation mode. It returns either kPageNewToOld (if the page is full enough) or kObjectNewToOld. MinorMC simply ignores kObjectNewToOld. If we eventually need to reintroduce compaction when there is no stack, this is also where it will go.",
       "parentUuid": "c4b8d69b_798e11f7",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad4376d_0f1c0b13",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T10:04:03Z",
+      "side": 1,
+      "message": "Couldn\u0027t we also compute sweeper from identity() instead of updating all call sites?",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555359bf_960b4f7e",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T10:04:03Z",
+      "side": 1,
+      "message": "Could we move this method",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
