@@ -90,6 +90,30 @@
       },
       "revId": "aed4e505d0005219987498a5a791cf50bca77606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2186f0_017b0ebe",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-01T09:15:42Z",
+      "side": 1,
+      "message": "Good point! Something like \n`i::RwxMemoryWriteScope::SetDefaultPermissionsForSignalHandler();`",
+      "parentUuid": "e2569332_956196a6",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 51
+      },
+      "revId": "aed4e505d0005219987498a5a791cf50bca77606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
