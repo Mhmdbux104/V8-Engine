@@ -16,6 +16,23 @@
       "message": "Several cleanups later, PTAL again",
       "revId": "ba210d5781a34777b032edac44896a92c4e882d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d88f41f_8b5e0241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-01T09:38:22Z",
+      "side": 1,
+      "message": "Igor, ptal src/ic",
+      "revId": "ba210d5781a34777b032edac44896a92c4e882d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
