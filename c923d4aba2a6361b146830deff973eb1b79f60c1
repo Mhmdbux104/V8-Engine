@@ -157,6 +157,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da0040fe_5136580e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6454,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-01T10:40:55Z",
+      "side": 1,
+      "message": "Could we not add those pages to evacuation_items_ in this case?",
+      "parentUuid": "290ac7f1_1f4c17ec",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cad4376d_0f1c0b13",
         "filename": "src/heap/paged-spaces.cc",
         "patchSetId": 8
