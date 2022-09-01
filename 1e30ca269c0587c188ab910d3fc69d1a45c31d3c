@@ -22,6 +22,30 @@
       },
       "revId": "1e30ca269c0587c188ab910d3fc69d1a45c31d3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b2eac6_deebd8b9",
+        "filename": "src/heap/heap-write-barrier.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-01T08:23:14Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "3a71aca9_4109609a",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "1e30ca269c0587c188ab910d3fc69d1a45c31d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
