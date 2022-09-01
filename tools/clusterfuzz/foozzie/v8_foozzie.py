@@ -11,6 +11,7 @@ V8 correctness fuzzer launcher script.
 from __future__ import print_function
 
 import argparse
+import functools
 import hashlib
 import itertools
 import json
@@ -179,10 +180,39 @@ DISALLOWED_FLAGS = [
   '--multi-mapped-mock-allocator',
 ]
 
+# List pairs of flags that lead to contradictory cycles, i.e.:
+# A -> no-C and B -> C makes (A, B) contradictory.
+# No need to list other contradictions, they are omitted by the
+# --fuzzing flag).
+CONTRADICTORY_FLAGS = [
+  ('--always-turbofan', '--jitless'),
+]
 
-def filter_flags(flags):
-  return [flag for flag in flags if flag not in DISALLOWED_FLAGS]
 
+def _filter_flags(flags, disallowed_flags, contradictory_flags):
+  # Drop disallowed flags.
+  flags = [flag for flag in flags if flag not in disallowed_flags]
+
+  # Drop contradictory flags. The precedence is right to left, similar
+  # to the V8 test framework.
+  result = []
+  contradicts = set()
+  for flag in reversed(flags):
+    if flag in contradicts:
+      continue
+    result.append(flag)
+    for contradicting_pair in contradictory_flags:
+      if contradicting_pair[0] == flag:
+        contradicts.add(contradicting_pair[1])
+      if contradicting_pair[1] == flag:
+        contradicts.add(contradicting_pair[0])
+  return list(reversed(result))
+
+filter_flags = functools.partial(
+    _filter_flags,
+    disallowed_flags=DISALLOWED_FLAGS,
+    contradictory_flags=CONTRADICTORY_FLAGS,
+)
 
 def infer_arch(d8):
   """Infer the V8 architecture from the build configuration next to the
@@ -233,7 +263,7 @@ class ExecutionArgumentsConfig(object):
       d8 = os.path.join(BASE_PATH, d8)
     assert os.path.exists(d8)
 
-    flags = CONFIGS[config] + filter_flags(get('config_extra_flags'))
+    flags = filter_flags(CONFIGS[config] + get('config_extra_flags'))
 
     RunOptions = namedtuple('RunOptions', ['arch', 'config', 'd8', 'flags'])
     return RunOptions(infer_arch(d8), config, d8, flags)

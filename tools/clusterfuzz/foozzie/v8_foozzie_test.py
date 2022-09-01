@@ -233,6 +233,24 @@ other weird stuff
     check('12', '345', True, True, '12', '34')
     check('123', '45', True, True, '12', '45')
 
+  def testFilterFlags(self):
+    disallowed_flags = ['A']
+    contradictory_flags = [('B', 'C'), ('B', 'D')]
+    def check(input_flags, expected):
+      self.assertEqual(expected, v8_foozzie._filter_flags(
+          input_flags, disallowed_flags, contradictory_flags))
+
+    check([], [])
+    check(['A'], [])
+    check(['D', 'A'], ['D'])
+    check(['A', 'D'], ['D'])
+    check(['C', 'D'], ['C', 'D'])
+    check(['E', 'C', 'D', 'F'], ['E', 'C', 'D', 'F'])
+    check(['B', 'D'], ['D'])
+    check(['D', 'B'], ['B'])
+    check(['C', 'B', 'D'], ['C', 'D'])
+    check(['E', 'C', 'A', 'F', 'B', 'G', 'D'], ['E', 'C', 'F', 'G', 'D'])
+
 
 def cut_verbose_output(stdout, n_comp):
   # This removes the first lines containing d8 commands of `n_comp` comparison
