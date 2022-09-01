@@ -577,8 +577,9 @@ ExternalReference::address_of_mock_arraybuffer_allocator_flag() {
 
 // TODO(jgruber): Update the other extrefs pointing at FLAG_ addresses to be
 // called address_of_FLAG_foo (easier grep-ability).
-ExternalReference ExternalReference::address_of_FLAG_trace_osr() {
-  return ExternalReference(&FLAG_trace_osr);
+ExternalReference
+ExternalReference::address_of_FLAG_function_entry_needs_extra_processing() {
+  return ExternalReference(&FLAG_function_entry_needs_extra_processing);
 }
 
 ExternalReference ExternalReference::address_of_builtin_subclassing_flag() {

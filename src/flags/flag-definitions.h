@@ -864,7 +864,13 @@ DEFINE_BOOL(turbo_inline_array_builtins, true,
 DEFINE_BOOL(use_osr, true, "use on-stack replacement")
 DEFINE_BOOL(concurrent_osr, true, "enable concurrent OSR")
 DEFINE_WEAK_IMPLICATION(future, concurrent_osr)
+
 DEFINE_BOOL(trace_osr, false, "trace on-stack replacement")
+DEFINE_BOOL(function_entry_needs_extra_processing, false,
+            "internal helper flag")
+DEFINE_IMPLICATION(trace_osr, function_entry_needs_extra_processing)
+DEFINE_IMPLICATION(log_function_events, function_entry_needs_extra_processing)
+
 DEFINE_BOOL(analyze_environment_liveness, true,
             "analyze liveness of environment slots and zap dead values")
 DEFINE_BOOL(trace_environment_liveness, false,
@@ -2082,6 +2088,7 @@ DEFINE_IMPLICATION(log_code_disassemble, log_code)
 DEFINE_BOOL(log_function_events, false,
             "Log function events "
             "(parse, compile, execute) separately.")
+DEFINE_NEG_IMPLICATION(log_function_events, lazy_feedback_allocation)
 
 DEFINE_BOOL(detailed_line_info, false,
             "Always generate detailed line information for CPU profiling.")

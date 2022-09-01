@@ -924,16 +924,16 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
     __ AssertFeedbackVector(feedback_vector, scratch);
   }
   // Check for an tiering state.
-  Label has_optimized_code_or_state;
+  Label tiering_state_needs_processing;
   Register optimization_state = no_reg;
   {
     UseScratchRegisterScope temps(masm);
     optimization_state = temps.Acquire();
-    // optimization_state will be used only in |has_optimized_code_or_state|
+    // optimization_state will be used only in |tiering_state_needs_processing|
     // and outside it can be reused.
     __ LoadTieringStateAndJumpIfNeedsProcessing(
         optimization_state, feedback_vector, CodeKind::BASELINE,
-        &has_optimized_code_or_state);
+        &tiering_state_needs_processing);
   }
   {
     UseScratchRegisterScope temps(masm);
@@ -1015,7 +1015,7 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
   // TODO(v8:11429): Document this frame setup better.
   __ Ret();
 
-  __ bind(&has_optimized_code_or_state);
+  __ bind(&tiering_state_needs_processing);
   {
     ASM_CODE_COMMENT_STRING(masm, "Optimized marker check");
     UseScratchRegisterScope temps(masm);
@@ -1115,11 +1115,11 @@ void Builtins::Generate_InterpreterEntryTrampoline(
   __ Branch(&push_stack_frame, ne, a4, Operand(FEEDBACK_VECTOR_TYPE));
 
   // Check the tiering state.
-  Label has_optimized_code_or_state;
+  Label tiering_state_needs_processing;
   Register optimization_state = a4;
   __ LoadTieringStateAndJumpIfNeedsProcessing(
       optimization_state, feedback_vector, CodeKind::INTERPRETED_FUNCTION,
-      &has_optimized_code_or_state);
+      &tiering_state_needs_processing);
 
   {
     UseScratchRegisterScope temps(masm);
@@ -1276,7 +1276,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(
 
   __ jmp(&after_stack_check_interrupt);
 
-  __ bind(&has_optimized_code_or_state);
+  __ bind(&tiering_state_needs_processing);
   __ MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(optimization_state,
                                                   feedback_vector);
 
@@ -1298,7 +1298,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(
     // Check for an tiering state.
     __ LoadTieringStateAndJumpIfNeedsProcessing(
         optimization_state, feedback_vector, CodeKind::BASELINE,
-        &has_optimized_code_or_state);
+        &tiering_state_needs_processing);
 
     // Load the baseline code into the closure.
     __ Move(a2, kInterpreterBytecodeArrayRegister);
@@ -1705,14 +1705,15 @@ void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
   // OSR entry tracing.
   {
     Label next;
-    __ li(a1, ExternalReference::address_of_FLAG_trace_osr());
+    __ li(a1, ExternalReference::
+                  address_of_FLAG_function_entry_needs_extra_processing());
     __ Ld_bu(a1, MemOperand(a1, 0));
     __ Branch(&next, eq, a1, Operand(zero_reg));
 
     {
       FrameScope scope(masm, StackFrame::INTERNAL);
       __ Push(a0);  // Preserve the code object.
-      __ CallRuntime(Runtime::kTraceOptimizedOSREntry, 0);
+      __ CallRuntime(Runtime::kLogOrTraceOptimizedOSREntry, 0);
       __ Pop(a0);
     }
 
