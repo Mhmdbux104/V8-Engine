@@ -33,6 +33,24 @@
       "message": "Since this is a basic utility, we should try to optimize a bit and only call `begin` / `end` once per method. I.e. store it in a local first.\n(This applies to all functions of course.)",
       "revId": "bd1903d42ed3d50299961f2b11762b95b8a5511f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64066041_4bf42f51",
+        "filename": "src/base/container-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-01T10:39:49Z",
+      "side": 1,
+      "message": "Done. Please take another quick look to verify that I didn\u0027t make a mistake (since we are landing this in isolation without any covering uses).",
+      "parentUuid": "d2589809_878a8b25",
+      "revId": "bd1903d42ed3d50299961f2b11762b95b8a5511f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
