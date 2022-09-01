@@ -34,6 +34,24 @@
       "parentUuid": "5a953a05_e49bdba6",
       "revId": "a71069839b03dba614dfb40c65156d6f03bd30ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc1825d_6514a286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-01T13:03:47Z",
+      "side": 1,
+      "message": "Ack. Thanks a lot! I\u0027ll use this way first.",
+      "parentUuid": "023ce9a8_b896348c",
+      "revId": "a71069839b03dba614dfb40c65156d6f03bd30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
