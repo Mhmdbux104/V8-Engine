@@ -343,7 +343,7 @@ void Compiler::LogFunctionCompilation(Isolate* isolate,
       name = "maglev";
       break;
     case CodeKind::TURBOFAN:
-      name = "optimize";
+      name = "turbofan";
       break;
     default:
       UNREACHABLE();
@@ -431,10 +431,11 @@ CompilationJob::Status UnoptimizedCompilationJob::FinalizeJob(
 }
 
 namespace {
-void RecordUnoptimizedFunctionCompilation(
-    Isolate* isolate, LogEventListener::CodeTag code_type,
-    Handle<SharedFunctionInfo> shared, base::TimeDelta time_taken_to_execute,
-    base::TimeDelta time_taken_to_finalize) {
+void LogUnoptimizedCompilation(Isolate* isolate,
+                               Handle<SharedFunctionInfo> shared,
+                               LogEventListener::CodeTag code_type,
+                               base::TimeDelta time_taken_to_execute,
+                               base::TimeDelta time_taken_to_finalize) {
   Handle<AbstractCode> abstract_code;
   if (shared->HasBytecodeArray()) {
     abstract_code =
@@ -689,16 +690,6 @@ void InstallUnoptimizedCode(UnoptimizedCompilationInfo* compilation_info,
     UNREACHABLE();
 #endif  // V8_ENABLE_WEBASSEMBLY
   }
-}
-
-void LogUnoptimizedCompilation(Isolate* isolate,
-                               Handle<SharedFunctionInfo> shared_info,
-                               LogEventListener::CodeTag log_tag,
-                               base::TimeDelta time_taken_to_execute,
-                               base::TimeDelta time_taken_to_finalize) {
-  RecordUnoptimizedFunctionCompilation(isolate, log_tag, shared_info,
-                                       time_taken_to_execute,
-                                       time_taken_to_finalize);
 }
 
 template <typename IsolateT>
@@ -2589,10 +2580,12 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
 
   // Install code on closure.
   function->set_code(*code, kReleaseStore);
-
   // Install a feedback vector if necessary.
   if (code->kind() == CodeKind::BASELINE) {
     JSFunction::EnsureFeedbackVector(isolate, function, is_compiled_scope);
+  }
+  if V8_UNLIKELY (FLAG_log_function_events && function->has_feedback_vector()) {
+    function->feedback_vector().set_log_next_execution(true);
   }
 
   // Check postconditions on success.
@@ -2665,6 +2658,9 @@ bool Compiler::CompileBaseline(Isolate* isolate, Handle<JSFunction> function,
   CodeT baseline_code = shared->baseline_code(kAcquireLoad);
   DCHECK_EQ(baseline_code.kind(), CodeKind::BASELINE);
   function->set_code(baseline_code);
+  if V8_UNLIKELY (FLAG_log_function_events) {
+    function->feedback_vector().set_log_next_execution(true);
+  }
 
   return true;
 }
@@ -2688,6 +2684,9 @@ bool Compiler::CompileMaglev(Isolate* isolate, Handle<JSFunction> function,
 
   DCHECK_EQ(code->kind(), CodeKind::MAGLEV);
   function->set_code(*code);
+  if V8_UNLIKELY (FLAG_log_function_events) {
+    function->feedback_vector().set_log_next_execution(true);
+  }
 
   return true;
 #else
@@ -2737,6 +2736,9 @@ void Compiler::CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
   if (GetOrCompileOptimized(isolate, function, mode, code_kind)
           .ToHandle(&code)) {
     function->set_code(*code, kReleaseStore);
+    if V8_UNLIKELY (FLAG_log_function_events) {
+      function->feedback_vector().set_log_next_execution(true);
+    }
   }
 
 #ifdef DEBUG
@@ -3972,6 +3974,9 @@ void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
                                                    osr_offset);
         } else {
           function->set_code(*compilation_info->code(), kReleaseStore);
+          if V8_UNLIKELY (FLAG_log_function_events) {
+            function->feedback_vector().set_log_next_execution(true);
+          }
         }
       }
       return;
@@ -3984,6 +3989,9 @@ void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
     ResetTieringState(*function, osr_offset);
     if (!IsOSR(osr_offset)) {
       function->set_code(shared->GetCode(), kReleaseStore);
+      if V8_UNLIKELY (FLAG_log_function_events) {
+        function->feedback_vector().set_log_next_execution(true);
+      }
     }
   }
 }
