@@ -146,6 +146,30 @@
       },
       "revId": "6e77882008a580a88b9d937f6bfd273b859b8dfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29907dfe_08a5d006",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-01T10:42:28Z",
+      "side": 1,
+      "message": "```\n#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_IA32)\nDEFINE_BOOL(turbo_rewrite_far_jumps, true,\n                     \"rewrite far to near jumps (ia32,x64)\")\n#else\nDEFINE_BOOL_READONLY(turbo_rewrite_far_jumps, false,\n                     \"rewrite far to near jumps (ia32,x64)\")\n#endif\n```",
+      "parentUuid": "68a0b10c_1f9a5f3a",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 914,
+        "endChar": 51
+      },
+      "revId": "6e77882008a580a88b9d937f6bfd273b859b8dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
