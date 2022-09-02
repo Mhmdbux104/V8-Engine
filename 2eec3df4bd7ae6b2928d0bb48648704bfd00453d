@@ -51,6 +51,24 @@
       "parentUuid": "a7a9576b_eea811d9",
       "revId": "2eec3df4bd7ae6b2928d0bb48648704bfd00453d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d56d850_72bbb044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-02T09:51:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure it\u0027s a good idea to implicitly have different default for production vs testing. I think it will be confusing and I\u0027m concerned it may lead to bugs and flaky tests. I would prefer that all test GCs pass the CSS argument to override the default rather than have a hidden override.",
+      "parentUuid": "0ac1e262_ec271e69",
+      "revId": "2eec3df4bd7ae6b2928d0bb48648704bfd00453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
