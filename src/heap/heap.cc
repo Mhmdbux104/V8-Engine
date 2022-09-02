@@ -2665,19 +2665,29 @@ void Heap::MinorMarkCompact() {
                                   : nullptr);
   IncrementalMarking::PauseBlackAllocationScope pause_black_allocation(
       incremental_marking());
-  // Young generation garbage collection is orthogonal from full GC marking. It
-  // is possible that objects that are currently being processed for marking are
-  // reclaimed in the young generation GC that interleaves concurrent marking.
-  // Pause concurrent markers to allow processing them using
-  // `UpdateMarkingWorklistAfterYoungGenGC()`.
-  ConcurrentMarking::PauseScope pause_js_marking(concurrent_marking());
-  CppHeap::PauseConcurrentMarkingScope pause_cpp_marking(
-      CppHeap::From(cpp_heap_));
 
-  minor_mark_compact_collector_->Prepare();
-  minor_mark_compact_collector_->CollectGarbage();
+  if (incremental_marking()->IsMajorMarking()) {
+    // Young generation garbage collection is orthogonal from full GC marking.
+    // It is possible that objects that are currently being processed for
+    // marking are reclaimed in the young generation GC that interleaves
+    // concurrent marking. Pause concurrent markers to allow processing them
+    // using `UpdateMarkingWorklistAfterYoungGenGC()`.
+    ConcurrentMarking::PauseScope pause_js_marking(concurrent_marking());
+    CppHeap::PauseConcurrentMarkingScope pause_cpp_marking(
+        CppHeap::From(cpp_heap_));
 
-  SetGCState(NOT_IN_GC);
+    minor_mark_compact_collector_->Prepare();
+    minor_mark_compact_collector_->CollectGarbage();
+
+    SetGCState(NOT_IN_GC);
+  } else {
+    // We do not pause minor concurrent marking, because we will finalize it
+    // with no intention to resume.
+    minor_mark_compact_collector_->Prepare();
+    minor_mark_compact_collector_->CollectGarbage();
+
+    SetGCState(NOT_IN_GC);
+  }
 }
 
 void Heap::MarkCompactEpilogue() {
