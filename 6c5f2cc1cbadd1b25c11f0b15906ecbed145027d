@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1644117_10fcc3c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-02T12:32:30Z",
+      "side": 1,
+      "message": "Needed to adjust PRESUBMIT. Now I need review votes again...",
+      "revId": "6c5f2cc1cbadd1b25c11f0b15906ecbed145027d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
