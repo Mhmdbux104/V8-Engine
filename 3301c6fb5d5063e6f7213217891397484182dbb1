@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3caf8a76_ad630668",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-02T09:20:07Z",
+      "side": 1,
+      "message": "Nit: sweeper()",
+      "revId": "3301c6fb5d5063e6f7213217891397484182dbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d3d6ce_2708f2d8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-02T09:20:07Z",
+      "side": 1,
+      "message": "Nit: sweeper()",
+      "revId": "3301c6fb5d5063e6f7213217891397484182dbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3992f1d7_4c479afa",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4351,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-02T09:20:07Z",
+      "side": 1,
+      "message": "Nit: What do you think of renaming `should_promote_all_young_pages` to e.g. `force_page_promotion` or something. Full GC already \"promotes\" all pages/objects, I think it would clarify this a bit that we need \"page promotion\" in this case.",
+      "revId": "3301c6fb5d5063e6f7213217891397484182dbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab11c4b_0adb546c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5845,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-02T09:20:07Z",
+      "side": 1,
+      "message": "I think this invocations sweeps pages with SweepingMode::kLazyOrConcurrent but it should be SweepingMode::kEagerDuringGC. I think we should change this since this also allows us to add a DCHECK in RawSweep (see the comment over there).",
+      "revId": "3301c6fb5d5063e6f7213217891397484182dbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09df6981_4472efde",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-02T09:20:07Z",
+      "side": 1,
+      "message": "I think adding `DCHECK_IMPLIES(space-\u003eidentity(), sweeping_mode \u003d\u003d SweepingMode::kEagerDuringGC)` should make sure that we never sweep new space pages concurrently.",
+      "revId": "3301c6fb5d5063e6f7213217891397484182dbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

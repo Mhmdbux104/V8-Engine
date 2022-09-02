@@ -211,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72ed229_e9989789",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4555,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-02T09:20:07Z",
+      "side": 1,
+      "message": "Not too strongly. While I would prefer this, I think it\u0027s fair to see this differently.",
+      "parentUuid": "81592624_02e93955",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "757cc339_3e02c4d3",
@@ -242,6 +260,24 @@
       "side": 1,
       "message": "StartSweepNewSpace happens before Evacuate. StartSweepNewSpace doesn\u0027t know which pages we will promote and which will remain to sweep. As a result, StartSweepNewSpace only had pages with no live objects, and evacuation adds the rest.\n\nIt\u0027s actually similar to what we do for other paged spaces, only there we add pages that are not evacuation candidates and here non evacuation candidates are just pages with no empty pages.",
       "parentUuid": "757cc339_3e02c4d3",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df00196_c2961ab6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4558,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-02T09:20:07Z",
+      "side": 1,
+      "message": "Ah right, I missed that we only do this for empty pages. Thanks!",
+      "parentUuid": "fd9393ae_492ace0f",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -422,6 +458,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0233e4f_3017014f",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-02T09:20:07Z",
+      "side": 1,
+      "message": "Ah right, now I get it. Thanks!",
+      "parentUuid": "c5d4af02_5f0af6f3",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "555359bf_960b4f7e",
@@ -453,6 +507,24 @@
       "side": 1,
       "message": "We could but this method is only used internally in PagedSpaceBase.\nI don\u0027t think we should move it but I made it private right now.",
       "parentUuid": "555359bf_960b4f7e",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "071f18df_ace51f61",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-02T09:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7b107cb_357fe7b9",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -558,6 +630,24 @@
       "side": 1,
       "message": "I added `Heap::paged_new_space()` and used it instead of `PagedNewSpace::From(heap_-\u003enew_space())` where it makes sense (not all callsites make sense to me to replace).\nI prefer to keep the condition on FLAG_minor_mc explicit, so the new method will crash if a semi space new space is used.",
       "parentUuid": "8a393653_8ee1130b",
+      "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18c5a52_bf0e3f5d",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-02T09:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70b01cec_5b4f7051",
       "revId": "c923d4aba2a6361b146830deff973eb1b79f60c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
