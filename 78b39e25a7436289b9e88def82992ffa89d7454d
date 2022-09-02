@@ -51,6 +51,29 @@
       "message": "\u003e Patch Set 4:\n\u003e \n\u003e (1 comment)\n\u003e \n\u003e This change is ready for review.\n\n",
       "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c689fa_ab5d1a73",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-02T12:45:35Z",
+      "side": 1,
+      "message": "I don\u0027t understand this algorithm. Could you please explain what we are recording and what we are checking for exactly?",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
