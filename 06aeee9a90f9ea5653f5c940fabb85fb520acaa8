@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "06aeee9a90f9ea5653f5c940fabb85fb520acaa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db23bc5f_21f9950d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-02T07:56:44Z",
+      "side": 1,
+      "message": "LGTM\nTobias, PTAL instead of Maya ",
+      "revId": "06aeee9a90f9ea5653f5c940fabb85fb520acaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
