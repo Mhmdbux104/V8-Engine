@@ -32,11 +32,12 @@ class V8_NODISCARD GraphAssembler::BlockInlineReduction {
 };
 
 GraphAssembler::GraphAssembler(
-    MachineGraph* mcgraph, Zone* zone,
+    MachineGraph* mcgraph, Zone* zone, BranchSemantics default_branch_semantics,
     base::Optional<NodeChangedCallback> node_changed_callback,
     bool mark_loop_exits)
     : temp_zone_(zone),
       mcgraph_(mcgraph),
+      default_branch_semantics_(default_branch_semantics),
       effect_(nullptr),
       control_(nullptr),
       node_changed_callback_(node_changed_callback),
@@ -59,8 +60,9 @@ Node* GraphAssembler::Int32Constant(int32_t value) {
   return AddClonedNode(mcgraph()->Int32Constant(value));
 }
 
-Node* GraphAssembler::Uint32Constant(uint32_t value) {
-  return AddClonedNode(mcgraph()->Uint32Constant(value));
+TNode<Uint32T> GraphAssembler::Uint32Constant(uint32_t value) {
+  return AddClonedNode(
+      TNode<Uint32T>::UncheckedCast(mcgraph()->Uint32Constant(value)));
 }
 
 Node* GraphAssembler::Int64Constant(int64_t value) {
@@ -151,6 +153,27 @@ PURE_ASSEMBLER_MACH_UNOP_LIST(PURE_UNOP_DEF)
   }
 PURE_ASSEMBLER_MACH_BINOP_LIST(PURE_BINOP_DEF)
 #undef PURE_BINOP_DEF
+
+TNode<Word32T> GraphAssembler::Word32And(TNode<Word32T> left,
+                                         TNode<Word32T> right) {
+  return AddNode<Word32T>(
+      graph()->NewNode(machine()->Word32And(), left, right));
+}
+TNode<Word32T> GraphAssembler::Word32Shr(TNode<Word32T> left,
+                                         TNode<Word32T> right) {
+  return AddNode<Word32T>(
+      graph()->NewNode(machine()->Word32Shr(), left, right));
+}
+TNode<BoolT> GraphAssembler::Word32Equal(TNode<Word32T> left,
+                                         TNode<Word32T> right) {
+  return AddNode<BoolT>(
+      graph()->NewNode(machine()->Word32Equal(), left, right));
+}
+TNode<BoolT> GraphAssembler::Uint32LessThanOrEqual(TNode<Uint32T> left,
+                                                   TNode<Uint32T> right) {
+  return AddNode<BoolT>(
+      graph()->NewNode(machine()->Uint32LessThanOrEqual(), left, right));
+}
 
 #define CHECKED_BINOP_DEF(Name)                                       \
   Node* GraphAssembler::Name(Node* left, Node* right) {               \
@@ -311,6 +334,16 @@ TNode<Number> JSGraphAssembler::NumberSubtract(TNode<Number> lhs,
                                                TNode<Number> rhs) {
   return AddNode<Number>(
       graph()->NewNode(simplified()->NumberSubtract(), lhs, rhs));
+}
+
+TNode<Number> JSGraphAssembler::NumberDivide(TNode<Number> lhs,
+                                             TNode<Number> rhs) {
+  return AddNode<Number>(
+      graph()->NewNode(simplified()->NumberDivide(), lhs, rhs));
+}
+
+TNode<Number> JSGraphAssembler::NumberFloor(TNode<Number> value) {
+  return AddNode<Number>(graph()->NewNode(simplified()->NumberFloor(), value));
 }
 
 TNode<Boolean> JSGraphAssembler::NumberLessThan(TNode<Number> lhs,
@@ -559,7 +592,7 @@ void GraphAssembler::BranchWithCriticalSafetyCheck(
     hint = if_false->IsDeferred() ? BranchHint::kTrue : BranchHint::kFalse;
   }
 
-  BranchImpl(condition, if_true, if_false, hint);
+  BranchImpl(default_branch_semantics_, condition, if_true, if_false, hint);
 }
 
 void GraphAssembler::ConnectUnreachableToEnd() {

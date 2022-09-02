@@ -120,6 +120,12 @@ Truncation SimplifiedLoweringVerifier::GeneralizeTruncation(
 void SimplifiedLoweringVerifier::VisitNode(Node* node,
                                            OperationTyper& op_typer) {
   switch (node->opcode()) {
+    case IrOpcode::kEnterMachineGraph:
+      // EnterMachineGraph is part of the machine graph and never verified.
+      UNREACHABLE();
+    case IrOpcode::kExitMachineGraph:
+      // TODO(nicohartmann@): Add basic verification here.
+      break;
     case IrOpcode::kStart:
     case IrOpcode::kIfTrue:
     case IrOpcode::kIfFalse:
@@ -315,7 +321,10 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
       break;
     }
     case IrOpcode::kBranch: {
-      CHECK(InputType(node, 0).Is(Type::Boolean()));
+      if (BranchParametersOf(node->op()).semantics() !=
+          BranchSemantics::kMachine) {
+        CHECK(InputType(node, 0).Is(Type::Boolean()));
+      }
       CHECK_EQ(InputTruncation(node, 0), Truncation::Any());
       break;
     }

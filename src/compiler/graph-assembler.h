@@ -203,6 +203,7 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   // will maintain the schedule as it updates blocks.
   GraphAssembler(
       MachineGraph* jsgraph, Zone* zone,
+      BranchSemantics default_branch_semantics,
       base::Optional<NodeChangedCallback> node_changed_callback = base::nullopt,
       bool mark_loop_exits = false);
   virtual ~GraphAssembler();
@@ -248,7 +249,7 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   Node* IntPtrConstant(intptr_t value);
   Node* UintPtrConstant(uintptr_t value);
   Node* Int32Constant(int32_t value);
-  Node* Uint32Constant(uint32_t value);
+  TNode<Uint32T> Uint32Constant(uint32_t value);
   Node* Int64Constant(int64_t value);
   Node* Uint64Constant(uint64_t value);
   Node* UniqueIntPtrConstant(intptr_t value);
@@ -270,6 +271,10 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   PURE_ASSEMBLER_MACH_BINOP_LIST(BINOP_DECL)
   CHECKED_ASSEMBLER_MACH_BINOP_LIST(BINOP_DECL)
 #undef BINOP_DECL
+  TNode<Word32T> Word32And(TNode<Word32T> left, TNode<Word32T> right);
+  TNode<Word32T> Word32Shr(TNode<Word32T> left, TNode<Word32T> right);
+  TNode<BoolT> Word32Equal(TNode<Word32T> left, TNode<Word32T> right);
+  TNode<BoolT> Uint32LessThanOrEqual(TNode<Uint32T> left, TNode<Uint32T> right);
 
 #ifdef V8_MAP_PACKING
   Node* PackMapWord(TNode<Map> map);
@@ -309,6 +314,10 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   Node* BitcastMaybeObjectToWord(Node* value);
 
   Node* TypeGuard(Type type, Node* value);
+  template <typename T>
+  TNode<T> TypeGuard(Type type, TNode<T> value) {
+    return TNode<T>::UncheckedCast(TypeGuard(type, static_cast<Node*>(value)));
+  }
   Node* Checkpoint(FrameState frame_state);
 
   TNode<RawPtrT> StackSlot(int size, int alignment);
@@ -366,6 +375,11 @@ class V8_EXPORT_PRIVATE GraphAssembler {
                       GraphAssemblerLabel<sizeof...(Vars)>* if_true,
                       GraphAssemblerLabel<sizeof...(Vars)>* if_false,
                       BranchHint hint, Vars...);
+  template <typename... Vars>
+  void BranchWithSemantics(BranchSemantics semantics, Node* condition,
+                           GraphAssemblerLabel<sizeof...(Vars)>* if_true,
+                           GraphAssemblerLabel<sizeof...(Vars)>* if_false,
+                           BranchHint hint, Vars...);
 
   // Control helpers.
 
@@ -440,6 +454,10 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   void MergeState(GraphAssemblerLabel<sizeof...(Vars)>* label, Vars... vars);
 
   V8_INLINE Node* AddClonedNode(Node* node);
+  template <typename T>
+  TNode<T> AddClonedNode(TNode<T> node) {
+    return TNode<T>::UncheckedCast(AddClonedNode(static_cast<Node*>(node)));
+  }
 
   MachineGraph* mcgraph() const { return mcgraph_; }
   Graph* graph() const { return mcgraph_->graph(); }
@@ -524,13 +542,14 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   class BlockInlineReduction;
 
   template <typename... Vars>
-  void BranchImpl(Node* condition,
+  void BranchImpl(BranchSemantics semantics, Node* condition,
                   GraphAssemblerLabel<sizeof...(Vars)>* if_true,
                   GraphAssemblerLabel<sizeof...(Vars)>* if_false,
                   BranchHint hint, Vars...);
 
   Zone* temp_zone_;
   MachineGraph* mcgraph_;
+  BranchSemantics default_branch_semantics_;
   Node* effect_;
   Node* control_;
   // {node_changed_callback_} should be called when a node outside the
@@ -706,7 +725,8 @@ void GraphAssembler::Branch(Node* condition,
     hint = if_false->IsDeferred() ? BranchHint::kTrue : BranchHint::kFalse;
   }
 
-  BranchImpl(condition, if_true, if_false, hint, vars...);
+  BranchImpl(default_branch_semantics_, condition, if_true, if_false, hint,
+             vars...);
 }
 
 template <typename... Vars>
@@ -714,17 +734,28 @@ void GraphAssembler::BranchWithHint(
     Node* condition, GraphAssemblerLabel<sizeof...(Vars)>* if_true,
     GraphAssemblerLabel<sizeof...(Vars)>* if_false, BranchHint hint,
     Vars... vars) {
-  BranchImpl(condition, if_true, if_false, hint, vars...);
+  BranchImpl(default_branch_semantics_, condition, if_true, if_false, hint,
+             vars...);
 }
 
 template <typename... Vars>
-void GraphAssembler::BranchImpl(Node* condition,
+void GraphAssembler::BranchWithSemantics(
+    BranchSemantics semantics, Node* condition,
+    GraphAssemblerLabel<sizeof...(Vars)>* if_true,
+    GraphAssemblerLabel<sizeof...(Vars)>* if_false, BranchHint hint,
+    Vars... vars) {
+  BranchImpl(semantics, condition, if_true, if_false, hint, vars...);
+}
+
+template <typename... Vars>
+void GraphAssembler::BranchImpl(BranchSemantics semantics, Node* condition,
                                 GraphAssemblerLabel<sizeof...(Vars)>* if_true,
                                 GraphAssemblerLabel<sizeof...(Vars)>* if_false,
                                 BranchHint hint, Vars... vars) {
   DCHECK_NOT_NULL(control());
 
-  Node* branch = graph()->NewNode(common()->Branch(hint), condition, control());
+  Node* branch =
+      graph()->NewNode(common()->Branch(hint, semantics), condition, control());
 
   control_ = graph()->NewNode(common()->IfTrue(), branch);
   MergeState(if_true, vars...);
@@ -751,7 +782,8 @@ template <typename... Vars>
 void GraphAssembler::GotoIf(Node* condition,
                             GraphAssemblerLabel<sizeof...(Vars)>* label,
                             BranchHint hint, Vars... vars) {
-  Node* branch = graph()->NewNode(common()->Branch(hint), condition, control());
+  Node* branch = graph()->NewNode(
+      common()->Branch(hint, default_branch_semantics_), condition, control());
 
   control_ = graph()->NewNode(common()->IfTrue(), branch);
   MergeState(label, vars...);
@@ -763,7 +795,8 @@ template <typename... Vars>
 void GraphAssembler::GotoIfNot(Node* condition,
                                GraphAssemblerLabel<sizeof...(Vars)>* label,
                                BranchHint hint, Vars... vars) {
-  Node* branch = graph()->NewNode(common()->Branch(hint), condition, control());
+  Node* branch = graph()->NewNode(
+      common()->Branch(hint, default_branch_semantics_), condition, control());
 
   control_ = graph()->NewNode(common()->IfFalse(), branch);
   MergeState(label, vars...);
@@ -812,7 +845,8 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
       JSGraph* jsgraph, Zone* zone,
       base::Optional<NodeChangedCallback> node_changed_callback = base::nullopt,
       bool mark_loop_exits = false)
-      : GraphAssembler(jsgraph, zone, node_changed_callback, mark_loop_exits),
+      : GraphAssembler(jsgraph, zone, BranchSemantics::kJS,
+                       node_changed_callback, mark_loop_exits),
         jsgraph_(jsgraph) {}
 
   Node* SmiConstant(int32_t value);
@@ -864,6 +898,8 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
   TNode<Boolean> NumberLessThanOrEqual(TNode<Number> lhs, TNode<Number> rhs);
   TNode<Number> NumberAdd(TNode<Number> lhs, TNode<Number> rhs);
   TNode<Number> NumberSubtract(TNode<Number> lhs, TNode<Number> rhs);
+  TNode<Number> NumberDivide(TNode<Number> lhs, TNode<Number> rhs);
+  TNode<Number> NumberFloor(TNode<Number> value);
   TNode<String> StringSubstring(TNode<String> string, TNode<Number> from,
                                 TNode<Number> to);
   TNode<Boolean> ObjectIsCallable(TNode<Object> value);
