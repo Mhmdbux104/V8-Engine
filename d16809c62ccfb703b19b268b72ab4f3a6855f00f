@@ -700,6 +700,24 @@
       "parentUuid": "a3b59950_0523e1f6",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7e2378_1fb02df1",
+        "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-09-02T17:15:47Z",
+      "side": 1,
+      "message": "Backing stores are backed by:\n - Wasm memories that are resizable by default, these are sometimes exposed using the JS API as regular JSArrayBuffers (currently non-resizable)\n - With the introduction of the API functions in this PR, https://github.com/WebAssembly/spec/pull/1300, the JSArayBuffers exposed can either be resizable or fixed-length, but still backed by the same Wasm memory (and backed by the same backing store to avoid copies).\n \nWhile I understand the design concerns, with the introduction of the new API functions, it will be possible for JSArrayBuffers that are resizable/non-resizable to point to the same backing store, or at least it should be. So, it\u0027s not possible for the is_resizable_ bit on the backing store to always be in sync with the is_resizable_ bit on the ArrayBuffer.  I\u0027m not sure that it makes sense to special case it only JSArrayBuffers that are backed by the backing store that is also Wasm memory, because these are all ArrayBuffers, and adding state that can be out of sync increases surface areas for future bugs. We\u0027ve seen this happen time and again with flags on the JSARrayBuffer/backing store - the previous bugs that were because the detachable/detached bits being out of sync are one example of this.",
+      "parentUuid": "ea942f56_d69adddf",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
