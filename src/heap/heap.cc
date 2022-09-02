@@ -5498,14 +5498,17 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
   }
 
   if (new_space()) {
-    scavenge_job_.reset(new ScavengeJob());
-    scavenge_task_observer_.reset(new ScavengeTaskObserver(
-        this, ScavengeJob::YoungGenerationTaskTriggerSize(this)));
-    new_space()->AddAllocationObserver(scavenge_task_observer_.get());
-
-    minor_mc_task_observer_.reset(
-        new MinorMCTaskObserver(this, MinorMCTaskTriggerSize()));
-    new_space()->AddAllocationObserver(minor_mc_task_observer_.get());
+    if (FLAG_concurrent_minor_mc) {
+      minor_mc_task_observer_.reset(
+          new MinorMCTaskObserver(this, MinorMCTaskTriggerSize()));
+      new_space()->AddAllocationObserver(minor_mc_task_observer_.get());
+    } else {
+      // ScavengeJob is used by atomic MinorMC and Scavenger.
+      scavenge_job_.reset(new ScavengeJob());
+      scavenge_task_observer_.reset(new ScavengeTaskObserver(
+          this, ScavengeJob::YoungGenerationTaskTriggerSize(this)));
+      new_space()->AddAllocationObserver(scavenge_task_observer_.get());
+    }
   }
 
   SetGetExternallyAllocatedMemoryInBytesCallback(
@@ -5774,8 +5777,11 @@ void Heap::TearDown() {
   }
 
   if (new_space()) {
-    new_space()->RemoveAllocationObserver(scavenge_task_observer_.get());
-    new_space()->RemoveAllocationObserver(minor_mc_task_observer_.get());
+    if (FLAG_concurrent_minor_mc) {
+      new_space()->RemoveAllocationObserver(minor_mc_task_observer_.get());
+    } else {
+      new_space()->RemoveAllocationObserver(scavenge_task_observer_.get());
+    }
   }
 
   scavenge_task_observer_.reset();
