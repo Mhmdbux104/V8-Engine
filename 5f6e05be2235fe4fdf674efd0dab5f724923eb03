@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6474e52f_d6b8c893",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-02T10:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed3fa5ad_c566c5b3",
+      "range": {
+        "startLine": 1552,
+        "startChar": 6,
+        "endLine": 1552,
+        "endChar": 20
+      },
+      "revId": "5f6e05be2235fe4fdf674efd0dab5f724923eb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65f77dd2_ab9b1edd",
