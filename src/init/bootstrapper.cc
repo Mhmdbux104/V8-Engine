@@ -4551,6 +4551,8 @@ void Genesis::InitializeGlobal_harmony_change_array_by_copy() {
   }
 }
 
+void Genesis::InitializeGlobal_harmony_symbol_as_weakmap_key() { return; }
+
 void Genesis::InitializeGlobal_harmony_shadow_realm() {
   if (!FLAG_harmony_shadow_realm) return;
   Factory* factory = isolate()->factory();

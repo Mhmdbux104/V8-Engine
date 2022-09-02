@@ -44,7 +44,12 @@ RUNTIME_FUNCTION(
 RUNTIME_FUNCTION(Runtime_JSWeakRefAddToKeptObjects) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  Handle<JSReceiver> object = args.at<JSReceiver>(0);
+  Handle<HeapObject> object = args.at<HeapObject>(0);
+  if (FLAG_harmony_symbol_as_weakmap_key) {
+    DCHECK(object->IsJSReceiver() || object->IsSymbol());
+  } else {
+    DCHECK(object->IsJSReceiver());
+  }
 
   isolate->heap()->KeepDuringJob(object);
 
