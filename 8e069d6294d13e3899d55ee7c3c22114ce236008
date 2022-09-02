@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f25cd904_7997015b",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-09-02T07:13:04Z",
+      "side": 1,
+      "message": "Hello~\nI have a question.\nWhy does (odd_regs \u003e\u003e 1) not \u0027\u0026\u0027 kFpMask?\nIn riscv, code 0 is not put in kLiftoffAssemblerFpCacheRegs.",
+      "revId": "8e069d6294d13e3899d55ee7c3c22114ce236008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
