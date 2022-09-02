@@ -682,6 +682,24 @@
       "parentUuid": "133e2b33_92c340b5",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea942f56_d69adddf",
+        "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-02T07:33:19Z",
+      "side": 1,
+      "message": "Re: whether BackingStore needs to maintain the is_resizable_. I think it\u0027s reasonable that BackingStore stores the ground truth of resizability - that\u0027s where the resizing happens, so makes sense to put the \"can we even resize\" right there. It sounds a bit scary design-wise (also, more error prone, potentially security-relevant) if BackingStore doesn\u0027t know its own resizability but has to rely on the user to tell it.\n\nAnd then JSArrayBuffer stores it too so that we don\u0027t need to consult the BackingStore all the time (as BackingStore is a C++ object, it\u0027d be slow to read it from there via a C++ call all the time). That one is just mirroring the value for optimization.\n\nI don\u0027t have a strong opinion whether wasm memories should also be considered to have is_resizable_  \u003d true or whether we should track it separately. I think this is the only case where we would have non-resizable ArrayBuffers pointing to resizable memory, and we need to somehow keep track of it...",
+      "parentUuid": "a3b59950_0523e1f6",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
