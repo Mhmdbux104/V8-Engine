@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "983dc074_97308a55",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-09-02T10:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ba32b2b_6e29c792",
+      "range": {
+        "startLine": 465,
+        "startChar": 30,
+        "endLine": 465,
+        "endChar": 57
+      },
+      "revId": "93f28c956df25b7f2093c0ef9ec5059346ac5c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a46f1e2d_778eca9b",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-09-02T09:13:43Z",
       "side": 1,
       "message": "do you need to check that the value is within the Smi value range?",
+      "range": {
+        "startLine": 498,
+        "startChar": 34,
+        "endLine": 498,
+        "endChar": 44
+      },
+      "revId": "93f28c956df25b7f2093c0ef9ec5059346ac5c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210d27cd_99c757b4",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-09-02T10:27:28Z",
+      "side": 1,
+      "message": "I am hoping this case does not exist, since the constant would either come from Ignition (which does not have Int32) or from a constant that we manually added it.\nIf that happens, we would fail a DCHECK in Smi::FromInt.",
+      "parentUuid": "a46f1e2d_778eca9b",
       "range": {
         "startLine": 498,
         "startChar": 34,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b306fc67_4c90692a",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-09-02T10:27:28Z",
+      "side": 1,
+      "message": "Great idea!",
+      "parentUuid": "7c7e25f6_fc1b2b65",
+      "range": {
+        "startLine": 532,
+        "startChar": 11,
+        "endLine": 532,
+        "endChar": 15
+      },
+      "revId": "93f28c956df25b7f2093c0ef9ec5059346ac5c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "325eb0a7_5513f006",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7285ab22_dc4b4f8f",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-09-02T10:27:28Z",
+      "side": 1,
+      "message": "It can happen. The first move from kReturnValue0 to target when doing untagged values for instance.\nThe value in is kReturnValue0 because it is the return of NewHeapNumber.\nBut anyway, since we\u0027re moving the stack slot ones first, we can inline this function. And remove this.",
+      "parentUuid": "325eb0a7_5513f006",
+      "range": {
+        "startLine": 600,
+        "startChar": 8,
+        "endLine": 600,
+        "endChar": 34
+      },
+      "revId": "93f28c956df25b7f2093c0ef9ec5059346ac5c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6946f43_4eae8ca7",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-09-02T09:13:43Z",
       "side": 1,
       "message": "you don\u0027t need to check since since you guarantee it below",
+      "range": {
+        "startLine": 433,
+        "startChar": 42,
+        "endLine": 433,
+        "endChar": 62
+      },
+      "revId": "93f28c956df25b7f2093c0ef9ec5059346ac5c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "392e452b_c5f7270f",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-09-02T10:27:28Z",
+      "side": 1,
+      "message": "Right, but I think the test is cheap and it tights the logic better. We could in the future set the CanThrowBit (somehow) and have this inconsistently.",
+      "parentUuid": "a6946f43_4eae8ca7",
       "range": {
         "startLine": 433,
         "startChar": 42,
