@@ -33,6 +33,24 @@
       "message": "CL lgtm, but would it really help later?\nAssuming the CSS argument will have a default value, before this CL you would have had to update all callsites that require a non-default value. After this CL I suspect that is still the case. What do we gain?",
       "revId": "2eec3df4bd7ae6b2928d0bb48648704bfd00453d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac1e262_ec271e69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-09-02T08:38:34Z",
+      "side": 1,
+      "message": "There is already an argument with a default value (`gc_callback_flags`) and one more will be added for CSS. The default value for CSS used for testing is going to be different from the default value to be used in general (none vs. complete). No matter the order, some of these arguments will have to be exposed in all call sites used for testing.\n\nIn general, I think the code used for testing should have a simple and uniform API for invoking GC. Each invocation should just modify the special parameters needed there, e.g., if it\u0027s a young or full GC. The reason should be hidden, the GC callback flags, and subsequently the CSS mode. We shouldn\u0027t force people writing tests to think what the values of these arguments should be, nor to blindly copy-paste code they don\u0027t understand from other tests (as it happens now).\n\nBTW, after this CL, for the 22 cases refactored here nothing will need to change when the CSS argument is added.",
+      "parentUuid": "a7a9576b_eea811d9",
+      "revId": "2eec3df4bd7ae6b2928d0bb48648704bfd00453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
