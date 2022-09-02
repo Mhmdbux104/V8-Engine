@@ -50,6 +50,24 @@
       "message": "What is the justification for this? I think the result of bit-casts could still be used to access memory.",
       "revId": "06aeee9a90f9ea5653f5c940fabb85fb520acaa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8741f1f3_1e6a85ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2022-09-02T14:44:23Z",
+      "side": 1,
+      "message": "Yes, the result can be used to access memory, but the question here is whether the node itself may access memory. If something like a `StoreField` or `LoadField` is encountered that uses the bitcast result to access memory, then it will be dealt with appropriately.\n\nAt the moment, store elimination cannot be applied to an effect chain like `StoreField-\u003eBitcastTaggedToWord-\u003eBitcastWordToTagged-\u003eStoreField`, where both `StoreField`s access the same field, just because another value is being bitcast between the two. If a relevant memory access exists between the bitcasts, then it may block the store elimination, but otherwise it should be acceptable to eliminate the first `StoreField`.",
+      "parentUuid": "13c7ab67_49427d70",
+      "revId": "06aeee9a90f9ea5653f5c940fabb85fb520acaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
