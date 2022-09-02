@@ -51,8 +51,6 @@ class JSCallReducerAssembler : public JSGraphAssembler {
   static constexpr bool kMarkLoopExits = true;
 
  public:
-  class CatchScope;
-
   JSCallReducerAssembler(JSCallReducer* reducer, Node* node)
       : JSGraphAssembler(
             reducer->JSGraphForGraphAssembler(),
@@ -60,10 +58,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
             [reducer](Node* n) { reducer->RevisitForGraphAssembler(n); },
             kMarkLoopExits),
         dependencies_(reducer->dependencies()),
-        node_(node),
-        outermost_catch_scope_(
-            CatchScope::Outermost(reducer->ZoneForGraphAssembler())),
-        catch_scope_(&outermost_catch_scope_) {
+        node_(node) {
     InitializeEffectControl(NodeProperties::GetEffectInput(node),
                             NodeProperties::GetControlInput(node));
 
@@ -71,7 +66,6 @@ class JSCallReducerAssembler : public JSGraphAssembler {
     bool has_handler =
         NodeProperties::IsExceptionalCall(node, &outermost_handler_);
     outermost_catch_scope_.set_has_handler(has_handler);
-    outermost_catch_scope_.set_gasm(this);
   }
 
   TNode<Object> ReduceJSCallWithArrayLikeOrSpreadOfEmpty(
@@ -93,184 +87,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
 
   TNode<Object> ReceiverInput() const { return ReceiverInputAs<Object>(); }
 
-  CatchScope* catch_scope() const { return catch_scope_; }
-  Node* outermost_handler() const { return outermost_handler_; }
-
   Node* node_ptr() const { return node_; }
-
-  using NodeGenerator0 = std::function<TNode<Object>()>;
-  using VoidGenerator0 = std::function<void()>;
-
-  // TODO(jgruber): Currently IfBuilder0 and IfBuilder1 are implemented as
-  // separate classes. If, in the future, we encounter additional use cases that
-  // return more than 1 value, we should merge these back into a single variadic
-  // implementation.
-  class IfBuilder0 final {
-   public:
-    IfBuilder0(JSGraphAssembler* gasm, TNode<Boolean> cond, bool negate_cond)
-        : gasm_(gasm),
-          cond_(cond),
-          negate_cond_(negate_cond),
-          initial_effect_(gasm->effect()),
-          initial_control_(gasm->control()) {}
-
-    IfBuilder0& ExpectTrue() {
-      DCHECK_EQ(hint_, BranchHint::kNone);
-      hint_ = BranchHint::kTrue;
-      return *this;
-    }
-    IfBuilder0& ExpectFalse() {
-      DCHECK_EQ(hint_, BranchHint::kNone);
-      hint_ = BranchHint::kFalse;
-      return *this;
-    }
-
-    IfBuilder0& Then(const VoidGenerator0& body) {
-      then_body_ = body;
-      return *this;
-    }
-    IfBuilder0& Else(const VoidGenerator0& body) {
-      else_body_ = body;
-      return *this;
-    }
-
-    ~IfBuilder0() {
-      // Ensure correct usage: effect/control must not have been modified while
-      // the IfBuilder0 instance is alive.
-      DCHECK_EQ(gasm_->effect(), initial_effect_);
-      DCHECK_EQ(gasm_->control(), initial_control_);
-
-      // Unlike IfBuilder1, this supports an empty then or else body. This is
-      // possible since the merge does not take any value inputs.
-      DCHECK(then_body_ || else_body_);
-
-      if (negate_cond_) std::swap(then_body_, else_body_);
-
-      auto if_true = (hint_ == BranchHint::kFalse) ? gasm_->MakeDeferredLabel()
-                                                   : gasm_->MakeLabel();
-      auto if_false = (hint_ == BranchHint::kTrue) ? gasm_->MakeDeferredLabel()
-                                                   : gasm_->MakeLabel();
-      auto merge = gasm_->MakeLabel();
-      gasm_->Branch(cond_, &if_true, &if_false);
-
-      gasm_->Bind(&if_true);
-      if (then_body_) then_body_();
-      if (gasm_->HasActiveBlock()) gasm_->Goto(&merge);
-
-      gasm_->Bind(&if_false);
-      if (else_body_) else_body_();
-      if (gasm_->HasActiveBlock()) gasm_->Goto(&merge);
-
-      gasm_->Bind(&merge);
-    }
-
-    IfBuilder0(const IfBuilder0&) = delete;
-    IfBuilder0& operator=(const IfBuilder0&) = delete;
-
-   private:
-    JSGraphAssembler* const gasm_;
-    const TNode<Boolean> cond_;
-    const bool negate_cond_;
-    const Effect initial_effect_;
-    const Control initial_control_;
-    BranchHint hint_ = BranchHint::kNone;
-    VoidGenerator0 then_body_;
-    VoidGenerator0 else_body_;
-  };
-
-  IfBuilder0 If(TNode<Boolean> cond) { return {this, cond, false}; }
-  IfBuilder0 IfNot(TNode<Boolean> cond) { return {this, cond, true}; }
-
-  template <typename T, typename Cond>
-  class IfBuilder1 {
-    using If1BodyFunction = std::function<TNode<T>()>;
-
-   public:
-    IfBuilder1(JSGraphAssembler* gasm, TNode<Cond> cond, bool negate_cond)
-        : gasm_(gasm), cond_(cond), negate_cond_(negate_cond) {}
-
-    V8_WARN_UNUSED_RESULT IfBuilder1& ExpectTrue() {
-      DCHECK_EQ(hint_, BranchHint::kNone);
-      hint_ = BranchHint::kTrue;
-      return *this;
-    }
-
-    V8_WARN_UNUSED_RESULT IfBuilder1& ExpectFalse() {
-      DCHECK_EQ(hint_, BranchHint::kNone);
-      hint_ = BranchHint::kFalse;
-      return *this;
-    }
-
-    V8_WARN_UNUSED_RESULT IfBuilder1& Then(const If1BodyFunction& body) {
-      then_body_ = body;
-      return *this;
-    }
-    V8_WARN_UNUSED_RESULT IfBuilder1& Else(const If1BodyFunction& body) {
-      else_body_ = body;
-      return *this;
-    }
-
-    V8_WARN_UNUSED_RESULT TNode<T> Value() {
-      DCHECK(then_body_);
-      DCHECK(else_body_);
-
-      if (negate_cond_) std::swap(then_body_, else_body_);
-
-      auto if_true = (hint_ == BranchHint::kFalse) ? gasm_->MakeDeferredLabel()
-                                                   : gasm_->MakeLabel();
-      auto if_false = (hint_ == BranchHint::kTrue) ? gasm_->MakeDeferredLabel()
-                                                   : gasm_->MakeLabel();
-      auto merge = gasm_->MakeLabel(PhiMachineRepresentationOf<T>);
-      if constexpr (std::is_same_v<Cond, BoolT>) {
-        gasm_->BranchWithSemantics(BranchSemantics::kMachine, cond_, &if_true,
-                                   &if_false, hint_);
-      } else {
-        static_assert(std::is_same_v<Cond, Boolean>);
-        if (hint_ != BranchHint::kNone) {
-          gasm_->BranchWithHint(cond_, &if_true, &if_false, hint_);
-        } else {
-          gasm_->Branch(cond_, &if_true, &if_false);
-        }
-      }
-
-      gasm_->Bind(&if_true);
-      TNode<T> then_result = then_body_();
-      if (gasm_->HasActiveBlock()) gasm_->Goto(&merge, then_result);
-
-      gasm_->Bind(&if_false);
-      TNode<T> else_result = else_body_();
-      if (gasm_->HasActiveBlock()) {
-        gasm_->Goto(&merge, else_result);
-      }
-
-      gasm_->Bind(&merge);
-      return merge.template PhiAt<T>(0);
-    }
-
-   private:
-    static constexpr MachineRepresentation kPhiRepresentation =
-        MachineRepresentation::kTagged;
-
-    JSGraphAssembler* const gasm_;
-    const TNode<Cond> cond_;
-    const bool negate_cond_;
-    BranchHint hint_ = BranchHint::kNone;
-    If1BodyFunction then_body_;
-    If1BodyFunction else_body_;
-  };
-
-  template <typename T>
-  IfBuilder1<T, Boolean> SelectIf(TNode<Boolean> cond) {
-    return {this, cond, false};
-  }
-  template <typename T>
-  IfBuilder1<T, Boolean> SelectIfNot(TNode<Boolean> cond) {
-    return {this, cond, true};
-  }
-  template <typename T>
-  IfBuilder1<T, BoolT> MachineSelectIf(TNode<BoolT> cond) {
-    return {this, cond, false};
-  }
 
   // Simplified operators.
   TNode<Number> SpeculativeToNumber(
@@ -296,11 +113,6 @@ class JSCallReducerAssembler : public JSGraphAssembler {
                         TNode<Object> arg0, TNode<Object> arg1,
                         TNode<Object> arg2, TNode<Object> arg3,
                         FrameState frame_state);
-  TNode<Object> JSCallRuntime1(Runtime::FunctionId function_id,
-                               TNode<Object> arg0, FrameState frame_state);
-  TNode<Object> JSCallRuntime2(Runtime::FunctionId function_id,
-                               TNode<Object> arg0, TNode<Object> arg1,
-                               FrameState frame_state);
 
   // Emplace a copy of the call node into the graph at current effect/control.
   TNode<Object> CopyNode();
@@ -320,20 +132,6 @@ class JSCallReducerAssembler : public JSGraphAssembler {
     return NumberAdd(value, OneConstant());
   }
 
-  template <typename T, typename U>
-  TNode<T> EnterMachineGraph(TNode<U> input, UseInfo use_info) {
-    return AddNode<T>(
-        graph()->NewNode(common()->EnterMachineGraph(use_info), input));
-  }
-
-  template <typename T, typename U>
-  TNode<T> ExitMachineGraph(TNode<U> input,
-                            MachineRepresentation output_representation,
-                            Type output_type) {
-    return AddNode<T>(graph()->NewNode(
-        common()->ExitMachineGraph(output_representation, output_type), input));
-  }
-
   void MaybeInsertMapChecks(MapInference* inference,
                             bool has_stability_dependency) {
     // TODO(jgruber): Implement MapInference::InsertMapChecks in graph
@@ -344,124 +142,6 @@ class JSCallReducerAssembler : public JSGraphAssembler {
       InitializeEffectControl(e, control());
     }
   }
-
-  // TODO(jgruber): Currently, it's the responsibility of the developer to note
-  // which operations may throw and appropriately wrap these in a call to
-  // MayThrow (see e.g. JSCall3 and CallRuntime2). A more methodical approach
-  // would be good.
-  TNode<Object> MayThrow(const NodeGenerator0& body) {
-    TNode<Object> result = body();
-
-    if (catch_scope()->has_handler()) {
-      // The IfException node is later merged into the outer graph.
-      // Note: AddNode is intentionally not called since effect and control
-      // should not be updated.
-      Node* if_exception =
-          graph()->NewNode(common()->IfException(), effect(), control());
-      catch_scope()->RegisterIfExceptionNode(if_exception);
-
-      // Control resumes here.
-      AddNode(graph()->NewNode(common()->IfSuccess(), control()));
-    }
-
-    return result;
-  }
-
-  // A catch scope represents a single catch handler. The handler can be
-  // custom catch logic within the reduction itself; or a catch handler in the
-  // outside graph into which the reduction will be integrated (in this case
-  // the scope is called 'outermost').
-  class V8_NODISCARD CatchScope {
-   private:
-    // Only used to partially construct the outermost scope.
-    explicit CatchScope(Zone* zone) : if_exception_nodes_(zone) {}
-
-    // For all inner scopes.
-    CatchScope(Zone* zone, JSCallReducerAssembler* gasm)
-        : gasm_(gasm),
-          parent_(gasm->catch_scope_),
-          has_handler_(true),
-          if_exception_nodes_(zone) {
-      gasm_->catch_scope_ = this;
-    }
-
-   public:
-    ~CatchScope() { gasm_->catch_scope_ = parent_; }
-
-    static CatchScope Outermost(Zone* zone) { return CatchScope{zone}; }
-    static CatchScope Inner(Zone* zone, JSCallReducerAssembler* gasm) {
-      return {zone, gasm};
-    }
-
-    bool has_handler() const { return has_handler_; }
-    bool is_outermost() const { return parent_ == nullptr; }
-    CatchScope* parent() const { return parent_; }
-
-    // Should only be used to initialize the outermost scope (inner scopes
-    // always have a handler and are passed the gasm pointer at construction).
-    void set_has_handler(bool v) {
-      DCHECK(is_outermost());
-      has_handler_ = v;
-    }
-    void set_gasm(JSCallReducerAssembler* v) {
-      DCHECK(is_outermost());
-      gasm_ = v;
-    }
-
-    bool has_exceptional_control_flow() const {
-      return !if_exception_nodes_.empty();
-    }
-
-    void RegisterIfExceptionNode(Node* if_exception) {
-      DCHECK(has_handler());
-      if_exception_nodes_.push_back(if_exception);
-    }
-
-    void MergeExceptionalPaths(TNode<Object>* exception_out, Effect* effect_out,
-                               Control* control_out) {
-      DCHECK(has_handler());
-      DCHECK(has_exceptional_control_flow());
-
-      const int size = static_cast<int>(if_exception_nodes_.size());
-
-      if (size == 1) {
-        // No merge needed.
-        Node* e = if_exception_nodes_.at(0);
-        *exception_out = TNode<Object>::UncheckedCast(e);
-        *effect_out = Effect(e);
-        *control_out = Control(e);
-      } else {
-        DCHECK_GT(size, 1);
-
-        Node* merge = gasm_->graph()->NewNode(gasm_->common()->Merge(size),
-                                              size, if_exception_nodes_.data());
-
-        // These phis additionally take {merge} as an input. Temporarily add
-        // it to the list.
-        if_exception_nodes_.push_back(merge);
-        const int size_with_merge =
-            static_cast<int>(if_exception_nodes_.size());
-
-        Node* ephi = gasm_->graph()->NewNode(gasm_->common()->EffectPhi(size),
-                                             size_with_merge,
-                                             if_exception_nodes_.data());
-        Node* phi = gasm_->graph()->NewNode(
-            gasm_->common()->Phi(MachineRepresentation::kTagged, size),
-            size_with_merge, if_exception_nodes_.data());
-        if_exception_nodes_.pop_back();
-
-        *exception_out = TNode<Object>::UncheckedCast(phi);
-        *effect_out = Effect(ephi);
-        *control_out = Control(merge);
-      }
-    }
-
-   private:
-    JSCallReducerAssembler* gasm_ = nullptr;
-    CatchScope* const parent_ = nullptr;
-    bool has_handler_ = false;
-    NodeVector if_exception_nodes_;
-  };
 
   class TryCatchBuilder0 {
    public:
@@ -653,7 +333,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
           JSCallRuntime2(Runtime::kThrowTypeError,
                          NumberConstant(static_cast<double>(
                              MessageTemplate::kCalledNonCallable)),
-                         maybe_callable, frame_state);
+                         maybe_callable, ContextInput(), frame_state);
           Unreachable();  // The runtime call throws unconditionally.
         })
         .ExpectTrue();
@@ -699,17 +379,11 @@ class JSCallReducerAssembler : public JSGraphAssembler {
     return FrameState(NodeProperties::GetFrameStateInput(node_));
   }
 
-  JSOperatorBuilder* javascript() const { return jsgraph()->javascript(); }
-
   CompilationDependencies* dependencies() const { return dependencies_; }
 
  private:
   CompilationDependencies* const dependencies_;
   Node* const node_;
-  CatchScope outermost_catch_scope_;
-  Node* outermost_handler_;
-  CatchScope* catch_scope_;
-  friend class CatchScope;
 };
 
 enum class ArrayReduceDirection { kLeft, kRight };
@@ -1147,26 +821,6 @@ TNode<Object> JSCallReducerAssembler::JSCall4(
   });
 }
 
-TNode<Object> JSCallReducerAssembler::JSCallRuntime1(
-    Runtime::FunctionId function_id, TNode<Object> arg0,
-    FrameState frame_state) {
-  return MayThrow(_ {
-    return AddNode<Object>(
-        graph()->NewNode(javascript()->CallRuntime(function_id, 1), arg0,
-                         ContextInput(), frame_state, effect(), control()));
-  });
-}
-
-TNode<Object> JSCallReducerAssembler::JSCallRuntime2(
-    Runtime::FunctionId function_id, TNode<Object> arg0, TNode<Object> arg1,
-    FrameState frame_state) {
-  return MayThrow(_ {
-    return AddNode<Object>(
-        graph()->NewNode(javascript()->CallRuntime(function_id, 2), arg0, arg1,
-                         ContextInput(), frame_state, effect(), control()));
-  });
-}
-
 TNode<Object> JSCallReducerAssembler::CopyNode() {
   return MayThrow(_ {
     Node* copy = graph()->CloneNode(node_ptr());
@@ -1182,6 +836,7 @@ TNode<JSArray> JSCallReducerAssembler::CreateArrayNoThrow(
       graph()->NewNode(javascript()->CreateArray(1, base::nullopt), ctor, ctor,
                        size, ContextInput(), frame_state, effect(), control()));
 }
+
 TNode<JSArray> JSCallReducerAssembler::AllocateEmptyJSArray(
     ElementsKind kind, const NativeContextRef& native_context) {
   // TODO(jgruber): Port AllocationBuilder to JSGraphAssembler.
@@ -1202,90 +857,6 @@ TNode<JSArray> JSCallReducerAssembler::AllocateEmptyJSArray(
   Node* result = ab.Finish();
   InitializeEffectControl(result, control());
   return TNode<JSArray>::UncheckedCast(result);
-}
-
-// This function generates the graph to compute the byte size of {elements_kind}
-// for a given list of {candidates}. It tries to minimize branching by grouping
-// and reordering candidates, roughly following this scheme:
-//
-// 1.) if all candidates have the same byte size, generate:
-//    return size(candidates[0])
-// 2.) if there are exactly two candidates, generate:
-//    if (elements_kind == candidates[0]) return size(candidates[0])
-//    else return size(candidates[1])
-// 3.) otherwise, partition the n candidates such that the most common size
-//    with k occurrences is at the front to build a shared "else" clause:
-//    if (elements_kind == candidates[n-1]) return size(candidates[n-1])
-//    else if (elements_kind == candidates[n-2]) return size(candidates[n-2])
-//    ...
-//    else if (elements_kind == candidates[k]) return size(candidates[k])
-//    else return size(candidates[0])
-//
-TNode<Uint32T> JSCallReducerAssembler::SelectByteSizeForElementsKind(
-    TNode<Uint32T> elements_kind, std::vector<ElementsKind> candidates) {
-  DCHECK(!candidates.empty());
-  if (candidates.size() <= 2) {
-    return SelectByteSizeForElementsKindImpl(elements_kind,
-                                             std::move(candidates));
-  }
-
-  // Count which size occurs most often.
-  int most_common_shift_size = 0;
-  int most_common_shift_size_count = 0;
-  for (int i = 0; i < 4; i++) {
-    int c = static_cast<int>(base::count_if(
-        candidates, [i](auto e) { return ElementsKindToShiftSize(e) == i; }));
-    if (c > most_common_shift_size_count) {
-      most_common_shift_size_count = c;
-      most_common_shift_size = i;
-    }
-  }
-
-  // Put the most common sizes to the front so that they will end up in a shared
-  // "else" case.
-  std::partition(candidates.begin(), candidates.end(), [&](auto e) {
-    return ElementsKindToShiftSize(e) == most_common_shift_size;
-  });
-
-  return SelectByteSizeForElementsKindImpl(elements_kind,
-                                           std::move(candidates));
-}
-
-TNode<Uint32T> JSCallReducerAssembler::SelectByteSizeForElementsKindImpl(
-    TNode<Uint32T> elements_kind, std::vector<ElementsKind> candidates) {
-  DCHECK(!candidates.empty());
-
-  std::vector<uint32_t> sizes(candidates.size());
-  std::transform(
-      candidates.begin(), candidates.end(), sizes.begin(),
-      [](auto e) { return static_cast<uint32_t>(ElementsKindToByteSize(e)); });
-
-  if (base::all_equal(sizes)) {
-    return Uint32Constant(sizes[0]);
-  }
-
-  if (candidates.size() == 2) {
-    return MachineSelectIf<Uint32T>(
-               Word32Equal(TNode<Word32T>::UncheckedCast(elements_kind),
-                           Uint32Constant(candidates[0])))
-        .Then([&]() { return Uint32Constant(sizes[0]); })
-        .Else([&]() { return Uint32Constant(sizes[1]); })
-        .Value();
-  }
-
-  const uint32_t c = candidates.back();
-  const uint32_t s = sizes.back();
-  candidates.pop_back();
-
-  return MachineSelectIf<Uint32T>(
-             Word32Equal(TNode<Word32T>::UncheckedCast(elements_kind),
-                         Uint32Constant(c)))
-      .Then([&]() { return Uint32Constant(s); })
-      .Else([&]() {
-        return SelectByteSizeForElementsKindImpl(elements_kind,
-                                                 std::move(candidates));
-      })
-      .Value();
 }
 
 TNode<Object> JSCallReducerAssembler::ReduceMathUnary(const Operator* op) {
@@ -2522,6 +2093,26 @@ TNode<Object> PromiseBuiltinReducerAssembler::ReducePromiseConstructor(
 }
 
 #undef _
+
+std::pair<Node*, Node*> JSCallReducer::ReleaseEffectAndControlFromAssembler(
+    JSCallReducerAssembler* gasm) {
+  auto catch_scope = gasm->catch_scope();
+  DCHECK(catch_scope->is_outermost());
+
+  if (catch_scope->has_handler() &&
+      catch_scope->has_exceptional_control_flow()) {
+    TNode<Object> handler_exception;
+    Effect handler_effect{nullptr};
+    Control handler_control{nullptr};
+    gasm->catch_scope()->MergeExceptionalPaths(
+        &handler_exception, &handler_effect, &handler_control);
+
+    ReplaceWithValue(gasm->outermost_handler(), handler_exception,
+                     handler_effect, handler_control);
+  }
+
+  return {gasm->effect(), gasm->control()};
+}
 
 Reduction JSCallReducer::ReplaceWithSubgraph(JSCallReducerAssembler* gasm,
                                              Node* subgraph) {
@@ -7573,153 +7164,12 @@ Reduction JSCallReducer::ReduceTypedArrayPrototypeLength(Node* node) {
 
   CHECK(inference.RelyOnMapsViaStability(dependencies()));
 
-  const bool contains_non_rab_gsab_elements_kinds =
-      rab_gsab_count < elements_kinds.size();
-
   JSCallReducerAssembler a(this, node);
-  TNode<HeapObject> typed_array = TNode<HeapObject>::UncheckedCast(receiver);
-
-  // Load buffer and offset from the typed array.
-  TNode<HeapObject> array_buffer = a.LoadField<HeapObject>(
-      AccessBuilder::ForJSArrayBufferViewBuffer(), typed_array);
-  TNode<Number> byte_offset = a.LoadField<Number>(
-      AccessBuilder::ForJSArrayBufferViewByteOffset(), typed_array);
-
-  // Load the array buffer bitfield and check the shared bit.
-  TNode<Word32T> bitfield = a.EnterMachineGraph<Word32T>(
-      a.LoadField<Word32T>(AccessBuilder::ForJSArrayBufferBitField(),
-                           array_buffer),
-      UseInfo::TruncatingWord32());
-  TNode<Word32T> shared_bit =
-      a.Word32And(bitfield, a.Uint32Constant(JSArrayBuffer::kIsShared));
-  TNode<BoolT> is_not_gsab = a.Word32Equal(shared_bit, a.Uint32Constant(0));
-
-  const bool all_of_same_size =
-      std::all_of(elements_kinds.begin(), elements_kinds.end(), [&](auto e) {
-        return ElementsKindToByteSize(e) ==
-               ElementsKindToByteSize(elements_kinds[0]);
-      });
-
-  TNode<Number> element_size;
-  TNode<Uint32T> elements_kind;
-
-  // If we have to distinguish elements kinds, we have to load them.
-  if (!all_of_same_size || contains_non_rab_gsab_elements_kinds) {
-    TNode<Map> typed_array_map = a.LoadField<Map>(
-        AccessBuilder::ForMap(WriteBarrierKind::kNoWriteBarrier), typed_array);
-    TNode<Uint8T> bit_field2 = a.EnterMachineGraph<Uint8T>(
-        a.LoadField<Uint8T>(AccessBuilder::ForMapBitField2(), typed_array_map),
-        UseInfo::TruncatingWord32());
-    elements_kind = TNode<Uint32T>::UncheckedCast(
-        a.Word32Shr(TNode<Word32T>::UncheckedCast(bit_field2),
-                    a.Uint32Constant(Map::Bits2::ElementsKindBits::kShift)));
-  }
-
-  // If all elements kinds have the same byte size anyway, we just use it.
-  if (all_of_same_size) {
-    element_size = a.NumberConstant(ElementsKindToByteSize(elements_kinds[0]));
-  } else {
-    // Otherwise we generate runtime code to compute it.
-    DCHECK_NE(static_cast<Node*>(elements_kind), nullptr);
-    element_size = a.ExitMachineGraph<Number>(
-        a.SelectByteSizeForElementsKind(elements_kind, elements_kinds),
-        MachineRepresentation::kWord32, Type::Unsigned32());
-  }
-
-  auto RabGsabLengthAccessBuilder =
-      a.MachineSelectIf<Number>(is_not_gsab)
-          .Then([&]() {  // Case: RAB
-            // Load the byte length from the array buffer.
-            TNode<Number> byte_length = a.LoadField<Number>(
-                AccessBuilder::ForJSArrayBufferByteLength(), array_buffer);
-
-            // Load the typed array bitfield and check the length tracking bit.
-            TNode<Word32T> bitfield = a.EnterMachineGraph<Word32T>(
-                a.LoadField<Word32T>(
-                    AccessBuilder::ForJSArrayBufferViewBitField(), typed_array),
-                UseInfo::TruncatingWord32());
-            TNode<Word32T> length_tracking_bit = a.Word32And(
-                bitfield,
-                a.Uint32Constant(JSArrayBufferView::kIsLengthTracking));
-            TNode<BoolT> is_fixed_length =
-                a.Word32Equal(length_tracking_bit, a.Uint32Constant(0));
-
-            return a.MachineSelectIf<Number>(is_fixed_length)
-                .Then([&]() {  // Case: Fixed-length RAB
-                  TNode<Number> view_byte_length = a.LoadField<Number>(
-                      AccessBuilder::ForJSArrayBufferViewByteLength(),
-                      typed_array);
-                  // If byte_length < (byte_offset + view_byte_length), the OOB.
-                  return a
-                      .SelectIf<Number>(a.NumberLessThan(
-                          byte_length,
-                          a.NumberAdd(byte_offset, view_byte_length)))
-                      .Then([&]() { return a.NumberConstant(0); })
-                      .Else([&]() {
-                        // Load the length (byte_length * element_size).
-                        return a.LoadField<Number>(
-                            AccessBuilder::ForJSTypedArrayLength(),
-                            typed_array);
-                      })
-                      .Value();
-                })
-                .Else([&]() {  // Case: Length-tracking RAB
-                  // Check that {offset} <= {byte_length}, otherwise return 0.
-                  return a
-                      .SelectIf<Number>(
-                          a.NumberLessThanOrEqual(byte_offset, byte_length))
-                      .Then([&]() {
-                        // length = floor((byte_length - byte_offset) /
-                        // element_size).
-                        return a.NumberFloor(a.NumberDivide(
-                            a.NumberSubtract(byte_length, byte_offset),
-                            element_size));
-                      })
-                      .Else([&]() { return a.NumberConstant(0); })
-                      .ExpectTrue()
-                      .Value();
-                })
-                .Value();
-          })
-          .Else([&]() {  // Case: Length-tracking GSAB
-            // Note that we don't get here for fixed-length GSABs because they
-            // do have the normal ElementsKinds.
-            FrameState frame_state{NodeProperties::GetFrameStateInput(node)};
-            TNode<Number> byte_length = TNode<Number>::UncheckedCast(
-                a.TypeGuard(Type::Number(),
-                            a.JSCallRuntime1(
-                                Runtime::kGrowableSharedArrayBufferByteLength,
-                                array_buffer, frame_state)));
-            // We don't need to check for {offset} <= {byte_length} here,
-            // because TA constructor would throw if this happend and
-            // {byte_length} can never shrink for GSABs.
-            return a.NumberFloor(a.NumberDivide(
-                a.NumberSubtract(byte_length, byte_offset), element_size));
-          });
-
-  TNode<Number> length;
-  if (contains_non_rab_gsab_elements_kinds) {
-    DCHECK_NE(static_cast<Node*>(elements_kind), nullptr);
-
-    TNode<BoolT> is_not_resizeable = TNode<BoolT>::UncheckedCast(a.Word32Or(
-        a.Uint32LessThan(
-            elements_kind,
-            a.Uint32Constant(FIRST_RAB_GSAB_FIXED_TYPED_ARRAY_ELEMENTS_KIND)),
-        a.Uint32LessThan(
-            a.Uint32Constant(LAST_RAB_GSAB_FIXED_TYPED_ARRAY_ELEMENTS_KIND),
-            elements_kind)));
-
-    length = a.MachineSelectIf<Number>(is_not_resizeable)
-                 .Then([&]() {  // Case: normal AB
-                   // Load the length from the TA directly.
-                   return a.LoadField<Number>(
-                       AccessBuilder::ForJSTypedArrayLength(), typed_array);
-                 })
-                 .Else([&]() { return RabGsabLengthAccessBuilder.Value(); })
-                 .Value();
-  } else {
-    length = RabGsabLengthAccessBuilder.Value();
-  }
+  FrameState frame_state{NodeProperties::GetFrameStateInput(node)};
+  TNode<JSTypedArray> typed_array =
+      TNode<JSTypedArray>::UncheckedCast(receiver);
+  TNode<Number> length = a.TypedArrayLength(
+      typed_array, std::move(elements_kinds), a.ContextInput(), frame_state);
 
   return ReplaceWithSubgraph(&a, length);
 }
@@ -8353,11 +7803,22 @@ Reduction JSCallReducer::ReduceDataViewAccess(Node* node, DataViewAccess access,
     offset = effect = graph()->NewNode(simplified()->CheckBounds(p.feedback()),
                                        offset, byte_length, effect, control);
   } else {
-    // We only deal with DataViews here that have Smi [[ByteLength]]s.
-    Node* byte_length = effect =
-        graph()->NewNode(simplified()->LoadField(
-                             AccessBuilder::ForJSArrayBufferViewByteLength()),
-                         receiver, effect, control);
+    Node* byte_length;
+    if (!FLAG_harmony_rab_gsab) {
+      // We only deal with DataViews here that have Smi [[ByteLength]]s.
+      byte_length = effect =
+          graph()->NewNode(simplified()->LoadField(
+                               AccessBuilder::ForJSArrayBufferViewByteLength()),
+                           receiver, effect, control);
+    } else {
+      byte_length = jsgraph()->Constant(32);
+      JSCallReducerAssembler a(this, node);
+      byte_length = a.ArrayBufferViewByteLength(
+          TNode<JSArrayBufferView>::UncheckedCast(receiver), JS_DATA_VIEW_TYPE,
+          {}, a.ContextInput(),
+          FrameState{NodeProperties::GetFrameStateInput(node)});
+      std::tie(effect, control) = ReleaseEffectAndControlFromAssembler(&a);
+    }
 
     if (element_size > 1) {
       // For non-byte accesses we also need to check that the {offset}
