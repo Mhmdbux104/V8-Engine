@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bb1ea70_31e81554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-02T13:03:29Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "4085827c6c9ec2391cce6a4d4c3737e77a8455f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2fd97bd_ac1fa04a",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-09-01T22:39:39Z",
       "side": 1,
       "message": "Why do we need to have both observers on new space? I suspect only one is ever needed and which one depends on whether we use MinorMC or Scavenger.\nConcretely, I\u0027m not sure what exactly will bail out of Scavenger if the scavenger task observer fires when we run with MinorMC.",
+      "range": {
+        "startLine": 5883,
+        "startChar": 4,
+        "endLine": 5883,
+        "endChar": 38
+      },
+      "revId": "4085827c6c9ec2391cce6a4d4c3737e77a8455f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8950636d_9ce7d7a4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 5883,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-02T13:03:29Z",
+      "side": 1,
+      "message": "Good catch. Currently MinorMC-atomic and Scavenger both use ScavengeTaskObserver. Only MinorMC-concurrent uses MinorMCTaskObserver. I\u0027ll upload a CL to add only one observer at a time.",
+      "parentUuid": "b2fd97bd_ac1fa04a",
       "range": {
         "startLine": 5883,
         "startChar": 4,
