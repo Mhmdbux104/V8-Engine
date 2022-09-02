@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84bc4659_7c240066",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-02T10:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3caf8a76_ad630668",
+      "revId": "3301c6fb5d5063e6f7213217891397484182dbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60d3d6ce_2708f2d8",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-02T09:20:07Z",
       "side": 1,
       "message": "Nit: sweeper()",
+      "revId": "3301c6fb5d5063e6f7213217891397484182dbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc84ba1_612e6c3b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-02T10:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60d3d6ce_2708f2d8",
       "revId": "3301c6fb5d5063e6f7213217891397484182dbb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "375b9866_1892bf8a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4351,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-02T10:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3992f1d7_4c479afa",
+      "revId": "3301c6fb5d5063e6f7213217891397484182dbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ab11c4b_0adb546c",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9390e76e_2e139d47",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5845,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-02T10:12:06Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "5ab11c4b_0adb546c",
+      "revId": "3301c6fb5d5063e6f7213217891397484182dbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09df6981_4472efde",
@@ -82,6 +154,24 @@
       "writtenOn": "2022-09-02T09:20:07Z",
       "side": 1,
       "message": "I think adding `DCHECK_IMPLIES(space-\u003eidentity(), sweeping_mode \u003d\u003d SweepingMode::kEagerDuringGC)` should make sure that we never sweep new space pages concurrently.",
+      "revId": "3301c6fb5d5063e6f7213217891397484182dbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f3a514_61255ff5",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-02T10:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09df6981_4472efde",
       "revId": "3301c6fb5d5063e6f7213217891397484182dbb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
