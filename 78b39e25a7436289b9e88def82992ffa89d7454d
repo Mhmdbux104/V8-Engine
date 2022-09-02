@@ -74,6 +74,30 @@
       },
       "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c187e38_b64bf17d",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-09-02T13:19:06Z",
+      "side": 1,
+      "message": "We found that Turbofan generates duplicate blocks like:\n\n    B0:\n      movl rdx, rbx\n      jump B3\n  \n    B1:\n      movl rdx, rbx\n      jump B3\n\nThe blocks actually contain only one ArchJump, but they are not forwarded to the target because there are also gaps.\n\nWe recorded every Blocks that contain only one ArchJump with the gaps. In the example above, we recorded the block B0. So when visiting B1, we found that there exists an identical Block (same jump target and same gap), so we can forward B1 to B0.",
+      "parentUuid": "70c689fa_ab5d1a73",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
