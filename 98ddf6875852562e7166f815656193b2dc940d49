@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c876b08_c1dfaf42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-09-02T01:56:24Z",
+      "side": 1,
+      "message": "I rebased this CL, but it looks like rebasing CL will lost LGTM, could you PTAL again, thanks!",
+      "revId": "98ddf6875852562e7166f815656193b2dc940d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
