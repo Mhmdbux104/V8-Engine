@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8105042_41517a83",
+        "filename": "src/api/api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5789,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-02T07:50:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e114f8d_02ac3aaf",
+      "range": {
+        "startLine": 5781,
+        "startChar": 3,
+        "endLine": 5789,
+        "endChar": 23
+      },
+      "revId": "6e33cad5a098d0a0f91770029c0f38fe1ba71b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da91d067_f6dc2978",
@@ -88,6 +112,24 @@
       "writtenOn": "2022-09-02T01:19:10Z",
       "side": 1,
       "message": "Turns out this fix is needed to prevent a startup crash in chrome if we pass --shared-string-table and --harmony-struct.\n\nIf this CL isn\u0027t easy to land immediately, do you mind splitting out just this change and land it separately?",
+      "revId": "6e33cad5a098d0a0f91770029c0f38fe1ba71b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d209e93_ce83a8b6",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-02T07:50:55Z",
+      "side": 1,
+      "message": "I am planning to land today. If the CL doesn\u0027t stick, I will create a separate on for this fix.",
+      "parentUuid": "da91d067_f6dc2978",
       "revId": "6e33cad5a098d0a0f91770029c0f38fe1ba71b09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
