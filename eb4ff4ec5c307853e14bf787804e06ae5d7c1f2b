@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f65fd2d_d37a19f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-02T13:28:19Z",
+      "side": 1,
+      "message": "The shared external string CL will probably fail to land due to infra issues with linux-rel.. As requested here is the standalone CL to fix concurrent internalization of external strings.",
+      "revId": "eb4ff4ec5c307853e14bf787804e06ae5d7c1f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
