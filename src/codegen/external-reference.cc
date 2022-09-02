@@ -575,6 +575,11 @@ ExternalReference::address_of_mock_arraybuffer_allocator_flag() {
   return ExternalReference(&FLAG_mock_arraybuffer_allocator);
 }
 
+ExternalReference
+ExternalReference::address_of_harmony_symbol_as_weakmap_key_flag() {
+  return ExternalReference(&FLAG_harmony_symbol_as_weakmap_key);
+}
+
 // TODO(jgruber): Update the other extrefs pointing at FLAG_ addresses to be
 // called address_of_FLAG_foo (easier grep-ability).
 ExternalReference ExternalReference::address_of_FLAG_trace_osr() {
