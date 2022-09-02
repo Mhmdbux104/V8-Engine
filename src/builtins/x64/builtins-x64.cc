@@ -2828,6 +2828,17 @@ void RestoreAfterBuiltinCall(MacroAssembler* masm, Register function_data,
   __ popq(current_param);
 }
 
+void DebugCheckStackState(MacroAssembler* masm, Register jmpbuf,
+                          wasm::JumpBuffer::StackState state) {
+  if (FLAG_debug_code) {
+    __ cmpl(MemOperand(jmpbuf, wasm::kJmpBufStateOffset), Immediate(state));
+    Label ok;
+    __ j(equal, &ok);
+    __ Trap();
+    __ bind(&ok);
+  }
+}
+
 void FillJumpBuffer(MacroAssembler* masm, Register jmpbuf, Label* pc) {
   __ movq(MemOperand(jmpbuf, wasm::kJmpBufSpOffset), rsp);
   __ movq(MemOperand(jmpbuf, wasm::kJmpBufFpOffset), rbp);
@@ -2836,11 +2847,17 @@ void FillJumpBuffer(MacroAssembler* masm, Register jmpbuf, Label* pc) {
   __ movq(MemOperand(jmpbuf, wasm::kJmpBufStackLimitOffset), kScratchRegister);
   __ leaq(kScratchRegister, MemOperand(pc, 0));
   __ movq(MemOperand(jmpbuf, wasm::kJmpBufPcOffset), kScratchRegister);
+  DebugCheckStackState(masm, jmpbuf, wasm::JumpBuffer::Active);
+  __ movl(MemOperand(jmpbuf, wasm::kJmpBufStateOffset),
+          Immediate(wasm::JumpBuffer::Inactive));
 }
 
 void LoadJumpBuffer(MacroAssembler* masm, Register jmpbuf, bool load_pc) {
   __ movq(rsp, MemOperand(jmpbuf, wasm::kJmpBufSpOffset));
   __ movq(rbp, MemOperand(jmpbuf, wasm::kJmpBufFpOffset));
+  DebugCheckStackState(masm, jmpbuf, wasm::JumpBuffer::Inactive);
+  __ movl(MemOperand(jmpbuf, wasm::kJmpBufStateOffset),
+          Immediate(wasm::JumpBuffer::Active));
   if (load_pc) {
     __ jmp(MemOperand(jmpbuf, wasm::kJmpBufPcOffset));
   }
@@ -2894,14 +2911,16 @@ void ReloadParentContinuation(MacroAssembler* masm, Register wasm_instance,
   Register active_continuation = tmp1;
   __ LoadRoot(active_continuation, RootIndex::kActiveContinuation);
 
-  // Set a null pointer in the jump buffer's SP slot to indicate to the stack
-  // frame iterator that this stack is empty.
+  // We don't need to save the full register state since we are switching out of
+  // this stack for the last time. Mark the stack as retired.
   Register jmpbuf = kScratchRegister;
   __ LoadExternalPointerField(
       jmpbuf,
       FieldOperand(active_continuation, WasmContinuationObject::kJmpbufOffset),
       kWasmContinuationJmpbufTag, tmp2);
-  __ movq(Operand(jmpbuf, wasm::kJmpBufSpOffset), Immediate(kNullAddress));
+  DebugCheckStackState(masm, jmpbuf, wasm::JumpBuffer::Active);
+  __ movl(Operand(jmpbuf, wasm::kJmpBufStateOffset),
+          Immediate(wasm::JumpBuffer::Retired));
 
   Register parent = tmp2;
   __ LoadAnyTaggedField(
