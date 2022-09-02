@@ -685,6 +685,8 @@ TEST_F(EmbedderTracingTest, TracedReferenceHandlesMarking) {
   {
     TestEmbedderHeapTracer tracer;
     heap::TemporaryEmbedderHeapTracerScope tracer_scope(v8_isolate(), &tracer);
+    tracer.SetStackStart(
+        static_cast<void*>(base::Stack::GetCurrentFrameAddress()));
     tracer.AddReferenceForTracing(live.get());
     const size_t initial_count = global_handles->handles_count();
     FullGC();
