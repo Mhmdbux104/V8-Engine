@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "243d9caf_32ca141b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-02T10:55:14Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "288b0ba45d11fbd54d5db6f9445f80d03f6d214d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45fcd490_7730298b",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-09-01T15:12:13Z",
       "side": 1,
       "message": "There\u0027s quite some copy-paste in the following test cases. The different abstract types overlap but the overlap depends on the type. It would require a decent amount of ifs to handle that. How do I feel, should I try to generalize the test case?",
+      "revId": "288b0ba45d11fbd54d5db6f9445f80d03f6d214d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5465342_f0d102da",
+        "filename": "test/mjsunit/wasm/reference-globals-import.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-02T10:55:14Z",
+      "side": 1,
+      "message": "I think it\u0027s fine.",
+      "parentUuid": "45fcd490_7730298b",
       "revId": "288b0ba45d11fbd54d5db6f9445f80d03f6d214d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
