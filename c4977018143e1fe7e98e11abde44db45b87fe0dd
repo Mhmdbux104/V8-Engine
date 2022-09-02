@@ -46,6 +46,30 @@
       },
       "revId": "c4977018143e1fe7e98e11abde44db45b87fe0dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0248128_9e8a4795",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-02T15:46:35Z",
+      "side": 0,
+      "message": "I agree, forcing this inheritance pattern serves no real purpose. It\u0027s not like these methods are actually internal in any way.",
+      "parentUuid": "9e8990e1_a83cafac",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 11
+      },
+      "revId": "c4977018143e1fe7e98e11abde44db45b87fe0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

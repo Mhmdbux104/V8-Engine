@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0812ddb_1e9f5863",
+        "filename": "src/base/container-utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-02T15:46:35Z",
+      "side": 1,
+      "message": "This might need to be evaluated several times if the compiler cannot prove that `operator\u003d\u003d` doesn\u0027t modify the container. Therefore, I think it would be better to move the creation of a const-reference out of the loop. Also, This always checks if the first element equals to itself, which could be skipped.",
+      "range": {
+        "startLine": 81,
+        "startChar": 54,
+        "endLine": 81,
+        "endChar": 71
+      },
+      "revId": "188135fc9246560d55295e431c749efd55fd0df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5261673e_c857f1a8",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-02T15:46:35Z",
+      "side": 1,
+      "message": "I don\u0027t think you need the generic version. How about just adding `MachineBranch` and `JSBranch` helpers. The use-sites will become more readable.",
+      "range": {
+        "startLine": 379,
+        "startChar": 7,
+        "endLine": 379,
+        "endChar": 26
+      },
+      "revId": "188135fc9246560d55295e431c749efd55fd0df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75819398_c395cb7a",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-02T15:46:35Z",
+      "side": 1,
+      "message": "`AddClonedNode` is a leftover from Turboprop. Maybe we should (add a TODO to) get rid of it instead and stop adding it to new code?",
+      "range": {
+        "startLine": 458,
+        "startChar": 11,
+        "endLine": 458,
+        "endChar": 24
+      },
+      "revId": "188135fc9246560d55295e431c749efd55fd0df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
