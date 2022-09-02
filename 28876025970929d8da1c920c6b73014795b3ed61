@@ -16,6 +16,23 @@
       "message": "Victor, PTAL since Jakob is out",
       "revId": "28876025970929d8da1c920c6b73014795b3ed61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eccb68a3_ae58146a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-09-02T10:01:55Z",
+      "side": 1,
+      "message": "Thanks for that! LGTM!",
+      "revId": "28876025970929d8da1c920c6b73014795b3ed61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
