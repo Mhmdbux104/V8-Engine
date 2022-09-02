@@ -16,6 +16,138 @@
       "message": "PTAL again!",
       "revId": "93f28c956df25b7f2093c0ef9ec5059346ac5c16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe886082_874ba79e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-02T09:13:43Z",
+      "side": 1,
+      "message": "Overall +1, some comments but it\u0027s looking pretty great.",
+      "revId": "93f28c956df25b7f2093c0ef9ec5059346ac5c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba32b2b_6e29c792",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-02T09:13:43Z",
+      "side": 1,
+      "message": "mabye rather than `tagged_or_int32const`/`untagged`, something that highlights that the untagged ones need a call (e.g. \"direct moves\" vs \"moves needing materialisation\"?)",
+      "range": {
+        "startLine": 465,
+        "startChar": 30,
+        "endLine": 465,
+        "endChar": 57
+      },
+      "revId": "93f28c956df25b7f2093c0ef9ec5059346ac5c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46f1e2d_778eca9b",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-02T09:13:43Z",
+      "side": 1,
+      "message": "do you need to check that the value is within the Smi value range?",
+      "range": {
+        "startLine": 498,
+        "startChar": 34,
+        "endLine": 498,
+        "endChar": 44
+      },
+      "revId": "93f28c956df25b7f2093c0ef9ec5059346ac5c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c7e25f6_fc1b2b65",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-02T09:13:43Z",
+      "side": 1,
+      "message": "if the move target is a stack slot, you could elide this Push and emit a move directly to the stack slot.",
+      "range": {
+        "startLine": 532,
+        "startChar": 11,
+        "endLine": 532,
+        "endChar": 15
+      },
+      "revId": "93f28c956df25b7f2093c0ef9ec5059346ac5c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325eb0a7_5513f006",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-02T09:13:43Z",
+      "side": 1,
+      "message": "is this ever true in the `Register src` case?",
+      "range": {
+        "startLine": 600,
+        "startChar": 8,
+        "endLine": 600,
+        "endChar": 34
+      },
+      "revId": "93f28c956df25b7f2093c0ef9ec5059346ac5c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6946f43_4eae8ca7",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-02T09:13:43Z",
+      "side": 1,
+      "message": "you don\u0027t need to check since since you guarantee it below",
+      "range": {
+        "startLine": 433,
+        "startChar": 42,
+        "endLine": 433,
+        "endChar": 62
+      },
+      "revId": "93f28c956df25b7f2093c0ef9ec5059346ac5c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
