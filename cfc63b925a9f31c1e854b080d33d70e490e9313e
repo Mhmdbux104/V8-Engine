@@ -16,6 +16,23 @@
       "message": "Nothing really changed. Only 1 line for a proper Smi storage.",
       "revId": "cfc63b925a9f31c1e854b080d33d70e490e9313e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2d504f_a20c25e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-02T10:18:46Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "cfc63b925a9f31c1e854b080d33d70e490e9313e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
