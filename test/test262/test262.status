@@ -498,8 +498,6 @@
   'built-ins/Temporal/PlainDateTime/prototype/until/casts-argument': [FAIL],
   'built-ins/Temporal/PlainDateTime/prototype/until/returns-days': [FAIL],
 
-  'built-ins/Temporal/Instant/prototype/round/rounding-direction': [FAIL],
-  'built-ins/Temporal/Instant/prototype/toString/rounding-direction': [FAIL],
   'built-ins/Temporal/PlainDateTime/prototype/since/argument-object': [FAIL],
   'built-ins/Temporal/PlainDateTime/prototype/since/argument-string': [FAIL],
   'built-ins/Temporal/PlainDateTime/prototype/since/returns-days': [FAIL],
@@ -509,7 +507,6 @@
   'built-ins/Temporal/PlainDateTime/prototype/until/argument-string': [FAIL],
   'built-ins/Temporal/PlainDateTime/prototype/until/roundingmode-ceil-basic': [FAIL],
   'built-ins/Temporal/PlainDateTime/prototype/until/roundingmode-floor-basic': [FAIL],
-  'built-ins/Temporal/ZonedDateTime/prototype/toString/rounding-direction': [FAIL],
   'intl402/Temporal/PlainDateTime/prototype/withPlainDate/argument-string-calendar': [FAIL],
 
   # https://github.com/tc39/test262/issues/3553
@@ -597,6 +594,8 @@
 
   'built-ins/Temporal/Instant/prototype/add/minimum-maximum-instant': [FAIL],
   'built-ins/Temporal/Instant/prototype/subtract/minimum-maximum-instant': [FAIL],
+  'built-ins/Temporal/Instant/prototype/since/largestunit': [FAIL],
+  'built-ins/Temporal/ZonedDateTime/prototype/since/largestunit': [FAIL],
   'intl402/Temporal/TimeZone/from/etc-timezone': [FAIL],
   'intl402/Temporal/TimeZone/from/iana-legacy-names': [FAIL],
   'intl402/Temporal/TimeZone/prototype/getNextTransition/transition-at-instant-boundaries': [FAIL],
@@ -609,6 +608,8 @@
   'staging/Temporal/Duration/old/subtract': [FAIL],
   'staging/Temporal/Duration/old/toString': [FAIL],
   'staging/Temporal/Duration/old/total': [FAIL],
+  'staging/Temporal/Instant/old/since': [FAIL],
+  'staging/Temporal/Instant/old/until': [FAIL],
   'staging/Temporal/Regex/old/plaintime': [FAIL],
   'staging/Temporal/Regex/old/timezone': [FAIL],
   'staging/Temporal/TimeZone/old/getNextTransition': [FAIL],
@@ -619,6 +620,7 @@
   'staging/Temporal/ZonedDateTime/old/dst-properties': [FAIL],
   'staging/Temporal/ZonedDateTime/old/equals': [FAIL],
   'staging/Temporal/ZonedDateTime/old/property-bags': [FAIL],
+  'staging/Temporal/ZonedDateTime/old/reversibility-of-differences': [FAIL],
   'staging/Temporal/ZonedDateTime/old/round': [FAIL],
   'staging/Temporal/ZonedDateTime/old/since': [FAIL],
   'staging/Temporal/ZonedDateTime/old/string-parsing': [FAIL],
@@ -634,8 +636,6 @@
   # Flaky and cause timeout sometimes
   'built-ins/Temporal/Duration/prototype/add/days-is-number-max-value-with-zoneddatetime': [SKIP],
   'built-ins/Temporal/Duration/prototype/subtract/days-is-number-max-value-with-zoneddatetime': [SKIP],
-
-  'harness/temporalHelpers-one-shift-time-zone': [SKIP],
 
   'built-ins/Temporal/Instant/compare/instant-string': [FAIL],
   'built-ins/Temporal/Instant/from/instant-string': [FAIL],
@@ -659,6 +659,8 @@
   'staging/Intl402/Temporal/old/non-iso-calendars': [FAIL],
   'staging/Intl402/Temporal/old/yearmonth-toLocaleString': [FAIL],
   'staging/Intl402/Temporal/old/zoneddatetime-toLocaleString': [FAIL],
+
+  'harness/temporalHelpers-one-shift-time-zone': [SKIP],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11660
   'intl402/DurationFormat/prototype/prototype_attributes': [FAIL],
