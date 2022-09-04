@@ -1138,6 +1138,12 @@ void Assembler::smulh(const Register& rd, const Register& rn,
   DataProcessing3Source(rd, rn, rm, xzr, SMULH_x);
 }
 
+void Assembler::umulh(const Register& rd, const Register& rn,
+                      const Register& rm) {
+  DCHECK(AreSameSizeAndType(rd, rn, rm));
+  DataProcessing3Source(rd, rn, rm, xzr, UMULH_x);
+}
+
 void Assembler::sdiv(const Register& rd, const Register& rn,
                      const Register& rm) {
   DCHECK(rd.SizeInBits() == rn.SizeInBits());

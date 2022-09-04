@@ -2714,6 +2714,11 @@ static int64_t MultiplyHighSigned(int64_t u, int64_t v) {
   return u1 * v1 + w2 + (w1 >> 32);
 }
 
+static uint64_t MultiplyHighUnsigned(uint64_t u, uint64_t v) {
+  using T = unsigned __int128;
+  return static_cast<uint64_t>((T{u} * T{v}) >> 64);
+}
+
 void Simulator::VisitDataProcessing3Source(Instruction* instr) {
   int64_t result = 0;
   // Extract and sign- or zero-extend 32-bit arguments for widening operations.
@@ -2749,6 +2754,10 @@ void Simulator::VisitDataProcessing3Source(Instruction* instr) {
     case SMULH_x:
       DCHECK_EQ(instr->Ra(), kZeroRegCode);
       result = MultiplyHighSigned(xreg(instr->Rn()), xreg(instr->Rm()));
+      break;
+    case UMULH_x:
+      DCHECK_EQ(instr->Ra(), kZeroRegCode);
+      result = MultiplyHighUnsigned(xreg(instr->Rn()), xreg(instr->Rm()));
       break;
     default:
       UNIMPLEMENTED();
