@@ -446,6 +446,7 @@ class MemoryRepresentation {
       case MachineRepresentation::kSimd256:
       case MachineRepresentation::kCompressedPointer:
       case MachineRepresentation::kCompressed:
+        std::cerr << "Unexpected MachineType: " << type << "\n";
         UNREACHABLE();
     }
   }
