@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad8c5ce_89e8c77d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-05T07:43:39Z",
+      "side": 1,
+      "message": "I\u0027ll fix presubmit warning about CL description... though this might make me the uploader of the CL...",
+      "revId": "84cde24c69814ee6a8520cd91598e2b77d783a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
