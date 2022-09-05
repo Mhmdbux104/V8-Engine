@@ -98,6 +98,30 @@
       },
       "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "414294f1_c8cf876c",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-09-05T12:54:02Z",
+      "side": 1,
+      "message": "Thanks for Hao\u0027s explanation! I also created a design doc about this optimization. @Tobias please take a look, thanks!\nThis is the link to the design doc:\nhttps://docs.google.com/document/d/1SpO7Kw4e6CnCesFT118MUnCufUHZDy3QaVSymcci5jE/edit?usp\u003dsharing",
+      "parentUuid": "5c187e38_b64bf17d",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
