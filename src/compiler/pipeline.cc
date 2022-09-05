@@ -82,6 +82,7 @@
 #include "src/compiler/turboshaft/graph-builder.h"
 #include "src/compiler/turboshaft/graph-visualizer.h"
 #include "src/compiler/turboshaft/graph.h"
+#include "src/compiler/turboshaft/machine-optimization-assembler.h"
 #include "src/compiler/turboshaft/optimization-phase.h"
 #include "src/compiler/turboshaft/recreate-schedule.h"
 #include "src/compiler/turboshaft/value-numbering-assembler.h"
@@ -2038,9 +2039,20 @@ struct BuildTurboshaftPhase {
     Schedule* schedule = data->schedule();
     data->reset_schedule();
     data->CreateTurboshaftGraph();
-    return turboshaft::BuildGraph(
-        schedule, data->graph_zone(), temp_zone, &data->turboshaft_graph(),
-        data->source_positions(), data->node_origins());
+    if (auto bailout = turboshaft::BuildGraph(
+            schedule, data->graph_zone(), temp_zone, &data->turboshaft_graph(),
+            data->source_positions(), data->node_origins())) {
+      return bailout;
+    }
+    UnparkedScopeIfNeeded scope(data->broker(),
+                                FLAG_turboshaft_trace_reduction);
+    turboshaft::OptimizationPhase<turboshaft::AnalyzerBase,
+                                  // turboshaft::MachineOptimizationAssembler<
+                                  turboshaft::Assembler  //, false>
+                                  >::Run(&data->turboshaft_graph(), temp_zone,
+                                         data->node_origins(),
+                                         turboshaft::VisitOrder::kDominator);
+    return {};
   }
 };
 
@@ -2048,8 +2060,13 @@ struct OptimizeTurboshaftPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(OptimizeTurboshaft)
 
   void Run(PipelineData* data, Zone* temp_zone) {
-    turboshaft::OptimizationPhase<turboshaft::LivenessAnalyzer,
-                                  turboshaft::ValueNumberingAssembler>::
+    UnparkedScopeIfNeeded scope(data->broker(),
+                                FLAG_turboshaft_trace_reduction);
+    // for (size_t i = 0; i < 300; ++i)
+    turboshaft::OptimizationPhase<
+        turboshaft::AnalyzerBase,
+        turboshaft::MachineOptimizationAssembler<
+            turboshaft::ValueNumberingAssembler, false>>::
         Run(&data->turboshaft_graph(), temp_zone, data->node_origins(),
             turboshaft::VisitOrder::kDominator);
   }
@@ -2944,13 +2961,13 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   Run<MemoryOptimizationPhase>();
   RunPrintAndVerify(MemoryOptimizationPhase::phase_name(), true);
 
-  // Run value numbering and machine operator reducer to optimize load/store
-  // address computation (in particular, reuse the address computation whenever
-  // possible).
-  Run<MachineOperatorOptimizationPhase>();
-  RunPrintAndVerify(MachineOperatorOptimizationPhase::phase_name(), true);
-
   if (!FLAG_turboshaft) {
+    // Run value numbering and machine operator reducer to optimize load/store
+    // address computation (in particular, reuse the address computation
+    // whenever possible).
+    Run<MachineOperatorOptimizationPhase>();
+    RunPrintAndVerify(MachineOperatorOptimizationPhase::phase_name(), true);
+
     Run<DecompressionOptimizationPhase>();
     RunPrintAndVerify(DecompressionOptimizationPhase::phase_name(), true);
   }
