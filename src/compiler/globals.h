@@ -97,4 +97,7 @@ const int kMaxFastLiteralProperties = JSObject::kMaxInObjectProperties;
 #define V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
 #endif
 
+constexpr double kMaxDoubleRepresentableInt64 = 9223372036854774784.0;
+constexpr double kMaxDoubleRepresentableUint64 = 18446744073709549568.0;
+
 #endif  // V8_COMPILER_GLOBALS_H_

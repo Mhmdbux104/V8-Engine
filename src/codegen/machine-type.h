@@ -425,8 +425,8 @@ V8_EXPORT_PRIVATE inline constexpr int ElementSizeInBytes(
   return 1 << ElementSizeLog2Of(rep);
 }
 
-inline constexpr int ElementSizeInBits(MachineRepresentation rep) {
-  return 8 * ElementSizeInBytes(rep);
+inline constexpr uint16_t ElementSizeInBits(MachineRepresentation rep) {
+  return 8 * static_cast<uint16_t>(ElementSizeInBytes(rep));
 }
 
 inline constexpr uint64_t MaxUnsignedValue(MachineRepresentation rep) {
@@ -439,6 +439,21 @@ inline constexpr uint64_t MaxUnsignedValue(MachineRepresentation rep) {
       return std::numeric_limits<uint32_t>::max();
     case MachineRepresentation::kWord64:
       return std::numeric_limits<uint64_t>::max();
+    default:
+      UNREACHABLE();
+  }
+}
+
+inline constexpr int64_t MinSignedValue(MachineRepresentation rep) {
+  switch (rep) {
+    case MachineRepresentation::kWord8:
+      return std::numeric_limits<int8_t>::min();
+    case MachineRepresentation::kWord16:
+      return std::numeric_limits<int16_t>::min();
+    case MachineRepresentation::kWord32:
+      return std::numeric_limits<int32_t>::min();
+    case MachineRepresentation::kWord64:
+      return std::numeric_limits<int64_t>::min();
     default:
       UNREACHABLE();
   }
