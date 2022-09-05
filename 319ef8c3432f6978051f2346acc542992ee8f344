@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9d7c010_36a65ff1",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-05T14:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "182d55c5_c9933db5",
+      "revId": "319ef8c3432f6978051f2346acc542992ee8f344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb320b01_6768c277",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d7412bd_7203a565",
+        "filename": "src/regexp/regexp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-05T14:03:13Z",
+      "side": 1,
+      "message": "In theory, yes. But `RegExpFlags` will never be known at compile-time (modulo unittests maybe).\nTo make the method `constexpr`, we would need to make it inline. To not clobber the current header we would need a `regexp-inl.h`. That in turn would require changes to `parser-base.h`, as we are not allowed to include `-inl.h` in `.h` (Probably renaming `parser-base.h` to `parser-base-inl.h` is the correct choice anyways).\nDue to this long tail I would prefer to not do it (at least not in this CL).",
+      "parentUuid": "cb320b01_6768c277",
+      "revId": "319ef8c3432f6978051f2346acc542992ee8f344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f37d5a87_1ee7bf0a",
         "filename": "test/fuzzer/regexp-builtins.cc",
         "patchSetId": 2
@@ -65,6 +101,24 @@
       "writtenOn": "2022-09-05T06:06:45Z",
       "side": 1,
       "message": "Perhaps DCHECK(RegExp::VerifyFlags) here",
+      "revId": "319ef8c3432f6978051f2346acc542992ee8f344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70b9d37_b57be97e",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-05T14:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f37d5a87_1ee7bf0a",
       "revId": "319ef8c3432f6978051f2346acc542992ee8f344",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
