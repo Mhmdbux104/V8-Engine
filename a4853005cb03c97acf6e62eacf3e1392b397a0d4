@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc989ab_6ad5425b",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-05T12:27:34Z",
+      "side": 1,
+      "message": "I think even this can be refactored into `VerifyMapUpdate()` which checks the condition internally.",
+      "range": {
+        "startLine": 833,
+        "startChar": 6,
+        "endLine": 833,
+        "endChar": 22
+      },
+      "revId": "a4853005cb03c97acf6e62eacf3e1392b397a0d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

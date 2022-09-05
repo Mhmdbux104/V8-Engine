@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2638d4_f44dd106",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2465,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-05T12:27:34Z",
+      "side": 0,
+      "message": "This is duplicated at many callsites. I think it\u0027s better to move into the call where possible.",
+      "range": {
+        "startLine": 2462,
+        "startChar": 6,
+        "endLine": 2465,
+        "endChar": 47
+      },
+      "revId": "7d3d3a780cf84d7af1cef37bedac9530ec9eabad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
