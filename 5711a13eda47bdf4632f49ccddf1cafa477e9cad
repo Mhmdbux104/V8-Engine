@@ -16,6 +16,24 @@
       "message": "Tobias, do you think we should land this revert or make a new CL?",
       "revId": "5711a13eda47bdf4632f49ccddf1cafa477e9cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b33576c_0ec72c49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-05T14:10:53Z",
+      "side": 1,
+      "message": "I don\u0027t see an issue in landing the revert.",
+      "parentUuid": "4c9ad3c6_0ec11ba5",
+      "revId": "5711a13eda47bdf4632f49ccddf1cafa477e9cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
