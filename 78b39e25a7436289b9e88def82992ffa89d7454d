@@ -122,6 +122,30 @@
       },
       "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81a788c_5532efde",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-05T14:07:58Z",
+      "side": 1,
+      "message": "Thank you! The explanation and especially the design doc were really helpful, I understood it now.",
+      "parentUuid": "414294f1_c8cf876c",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
