@@ -16,6 +16,75 @@
       "message": "I looked at everything except for JSCallReducer and the tests so far.",
       "revId": "faf854f2bafa822b36d751468ecbf76b112d43f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "999f8667_c9adfee2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-05T16:08:54Z",
+      "side": 1,
+      "message": "Since this essentially allows any type, I think you could also write `Node*` here. Also below.",
+      "range": {
+        "startLine": 324,
+        "startChar": 29,
+        "endLine": 324,
+        "endChar": 37
+      },
+      "revId": "faf854f2bafa822b36d751468ecbf76b112d43f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9031f28f_0da86fc3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 7574,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-05T16:08:54Z",
+      "side": 1,
+      "message": "How can we be sure that the maps are even stable at this point?",
+      "range": {
+        "startLine": 7574,
+        "startChar": 18,
+        "endLine": 7574,
+        "endChar": 40
+      },
+      "revId": "faf854f2bafa822b36d751468ecbf76b112d43f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd9c2b5_0369616c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 7652,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-05T16:08:54Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 7652,
+        "startChar": 72,
+        "endLine": 7652,
+        "endChar": 75
+      },
+      "revId": "faf854f2bafa822b36d751468ecbf76b112d43f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
