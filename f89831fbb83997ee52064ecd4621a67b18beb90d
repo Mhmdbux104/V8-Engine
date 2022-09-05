@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37cf9e28_33d43262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-09-05T08:26:46Z",
+      "side": 1,
+      "message": "Thanks Leszek. I like `DirectHandle` because of the analogy to Handle too, so if you (and others) are happy lets stick with it.",
+      "parentUuid": "2eb4a0c5_46a261ec",
+      "revId": "f89831fbb83997ee52064ecd4621a67b18beb90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cc26173_796a667e",
         "filename": "src/base/logging.h",
         "patchSetId": 4
@@ -49,6 +67,30 @@
       "writtenOn": "2022-08-26T11:51:41Z",
       "side": 1,
       "message": "would we ever expect to use these outside of src/handles? If not, then I\u0027d rather not define them globally like this, but keep it explicit as `CHECK_NE(ptr_, kTaggedNullAddress)`",
+      "range": {
+        "startLine": 384,
+        "startChar": 8,
+        "endLine": 384,
+        "endChar": 29
+      },
+      "revId": "f89831fbb83997ee52064ecd4621a67b18beb90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0b82b2_d5f0d097",
+        "filename": "src/base/logging.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-09-05T08:26:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3cc26173_796a667e",
       "range": {
         "startLine": 384,
         "startChar": 8,
@@ -72,6 +114,30 @@
       "writtenOn": "2022-08-26T11:51:41Z",
       "side": 1,
       "message": "I don\u0027t think this is needed, you can use Object::ptr() via operator-\u003e. Also, the comment is wrong.",
+      "range": {
+        "startLine": 404,
+        "startChar": 20,
+        "endLine": 404,
+        "endChar": 23
+      },
+      "revId": "f89831fbb83997ee52064ecd4621a67b18beb90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd786667_cb59a3dd",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-09-05T08:26:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d4dfc01c_de46cce4",
       "range": {
         "startLine": 404,
         "startChar": 20,

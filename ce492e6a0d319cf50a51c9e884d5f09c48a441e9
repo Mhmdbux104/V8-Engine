@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d681ea4_cb001d1d",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-09-05T08:26:46Z",
+      "side": 1,
+      "message": "I\u0027ve had a go at changing things to `T obj_`.",
+      "parentUuid": "718ad6bd_5181141d",
+      "range": {
+        "startLine": 379,
+        "startChar": 6,
+        "endLine": 379,
+        "endChar": 22
+      },
+      "revId": "ce492e6a0d319cf50a51c9e884d5f09c48a441e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6abe454d_e3b39631",
