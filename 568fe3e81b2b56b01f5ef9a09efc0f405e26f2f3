@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d655e7c0_29e80a7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-05T08:05:23Z",
+      "side": 1,
+      "message": "PTAL\n@ishell for bits.cc and simulator-arm64.cc\n@nicohartmann for the rest",
+      "revId": "568fe3e81b2b56b01f5ef9a09efc0f405e26f2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
