@@ -79,6 +79,30 @@
       },
       "revId": "41f86176d16dd7b1857690a254608fd4859de536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d8d8cf_4e5e89ff",
+        "filename": "test/mjsunit/wasm/reference-tables.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-05T15:14:23Z",
+      "side": 1,
+      "message": "Good point. Maybe undefined should not be valid at all for defaultable tables. We can change this when the spec is finalized. Adding a TODO for now.",
+      "parentUuid": "1e3758f7_48660b6f",
+      "range": {
+        "startLine": 287,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 49
+      },
+      "revId": "41f86176d16dd7b1857690a254608fd4859de536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
