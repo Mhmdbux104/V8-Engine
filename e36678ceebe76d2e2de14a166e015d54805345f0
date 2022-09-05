@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4bdd1b_66256e7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-05T20:21:53Z",
+      "side": 1,
+      "message": "Looks great, thanks! This doesn\u0027t seem to have any test coverage though. The existing tests only run on x64.\nThis is controlled by mjsunit/mjsunit.status. We should enable wasm/stack-switching and wasm/stack-switching-export on arm64.",
+      "revId": "e36678ceebe76d2e2de14a166e015d54805345f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9444051_6d7141c9",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3120,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-05T20:21:53Z",
+      "side": 1,
+      "message": "x0, or kReturnRegister0",
+      "range": {
+        "startLine": 3120,
+        "startChar": 32,
+        "endLine": 3120,
+        "endChar": 35
+      },
+      "revId": "e36678ceebe76d2e2de14a166e015d54805345f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19bf7ec7_8702e3e6",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3212,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-05T20:21:53Z",
+      "side": 1,
+      "message": "nit: This should probably be an `if (v8_flags.debug_code) {` block. This is a specific runtime flag for generating assertions in generated code. I should update the x64 version too, I didn\u0027t know about this flag either at the time.",
+      "revId": "e36678ceebe76d2e2de14a166e015d54805345f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba6bdd3_cdb4c324",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3288,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-05T20:21:53Z",
+      "side": 1,
+      "message": "DCHECK_NE(*reg, no_reg)",
+      "revId": "e36678ceebe76d2e2de14a166e015d54805345f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88eab4e_c1a87f70",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3462,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-05T20:21:53Z",
+      "side": 1,
+      "message": "I don\u0027t understand what could go wrong if we don\u0027t reserve x0. AFAICT we don\u0027t re-assign the function data and wasm instance, they are already assigned to their fixed registers.",
+      "range": {
+        "startLine": 3460,
+        "startChar": 0,
+        "endLine": 3462,
+        "endChar": 78
+      },
+      "revId": "e36678ceebe76d2e2de14a166e015d54805345f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c42923_4d49a9c9",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3533,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-05T20:21:53Z",
+      "side": 1,
+      "message": "Why can we not let the register allocator pick a register for us here?\nSame question for param_count below.",
+      "range": {
+        "startLine": 3533,
+        "startChar": 0,
+        "endLine": 3533,
+        "endChar": 55
+      },
+      "revId": "e36678ceebe76d2e2de14a166e015d54805345f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95341e7_eb7377b6",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3691,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-05T20:21:53Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 3691,
+        "startChar": 45,
+        "endLine": 3691,
+        "endChar": 52
+      },
+      "revId": "e36678ceebe76d2e2de14a166e015d54805345f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0083aee3_ada8c357",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4205,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-05T20:21:53Z",
+      "side": 1,
+      "message": "No newline.",
+      "range": {
+        "startLine": 4203,
+        "startChar": 0,
+        "endLine": 4205,
+        "endChar": 0
+      },
+      "revId": "e36678ceebe76d2e2de14a166e015d54805345f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a5442a_57d59337",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4410,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-05T20:21:53Z",
+      "side": 1,
+      "message": "Same comment here about the runtime flag",
+      "range": {
+        "startLine": 4410,
+        "startChar": 0,
+        "endLine": 4410,
+        "endChar": 12
+      },
+      "revId": "e36678ceebe76d2e2de14a166e015d54805345f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1124b9ae_458d99c7",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4506,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-05T20:21:53Z",
+      "side": 1,
+      "message": "Please move this comment to l.4514, where we assign the suspender register.",
+      "range": {
+        "startLine": 4505,
+        "startChar": 0,
+        "endLine": 4506,
+        "endChar": 34
+      },
+      "revId": "e36678ceebe76d2e2de14a166e015d54805345f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0d3264_7ee97a05",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4531,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-05T20:21:53Z",
+      "side": 1,
+      "message": "Thinking about it again, I don\u0027t think throwing a wasm trap makes sense. It\u0027s not possible to attempt to resume an active suspender with the current API AFAICT. Let\u0027s drop the TODO.",
+      "range": {
+        "startLine": 4531,
+        "startChar": 0,
+        "endLine": 4531,
+        "endChar": 51
+      },
+      "revId": "e36678ceebe76d2e2de14a166e015d54805345f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416d215a_f882d8ee",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4561,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-05T20:21:53Z",
+      "side": 1,
+      "message": "`LR` is pushed in `EnterFrame()` and popped in `LeaveFrame()`, so IIUC this should be `kLRHasBeenSaved`.",
+      "range": {
+        "startLine": 4561,
+        "startChar": 40,
+        "endLine": 4561,
+        "endChar": 58
+      },
+      "revId": "e36678ceebe76d2e2de14a166e015d54805345f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba824963_5af62199",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4579,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-05T20:21:53Z",
+      "side": 1,
+      "message": "suspender?",
+      "range": {
+        "startLine": 4579,
+        "startChar": 22,
+        "endLine": 4579,
+        "endChar": 41
+      },
+      "revId": "e36678ceebe76d2e2de14a166e015d54805345f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
