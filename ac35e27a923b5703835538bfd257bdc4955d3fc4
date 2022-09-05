@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2444150d_d9223f43",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 2667,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-05T08:10:14Z",
+      "side": 1,
+      "message": "We should not need it (I was also planning to remove it).\nLet\u0027s remove it in this CL, it\u0027s a very small change.",
+      "parentUuid": "942da402_aeef2669",
+      "revId": "ac35e27a923b5703835538bfd257bdc4955d3fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e36fdc50_55466eab",
         "filename": "src/heap/heap.cc",
         "patchSetId": 23
@@ -65,6 +83,24 @@
       "writtenOn": "2022-09-05T07:57:52Z",
       "side": 1,
       "message": "Nit: Not sure this comment is super helpful, personally I would remove it instead. I think it\u0027s hard to add a comment in this specific case.",
+      "revId": "ac35e27a923b5703835538bfd257bdc4955d3fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f79e43_e306c4d1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 2670,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-05T08:10:14Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "e36fdc50_55466eab",
       "revId": "ac35e27a923b5703835538bfd257bdc4955d3fc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
