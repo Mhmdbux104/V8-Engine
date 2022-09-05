@@ -4412,12 +4412,12 @@ TEST(UintPtrMulHigh) {
   m.Return(m.SmiTag(res));
 
   FunctionTester ft(asm_tester.GenerateCode());
-  CHECK_EQ(147693,
+  CHECK_EQ(-147694,
            ft.CallChecked<Smi>(handle(Smi::FromInt(295387), isolate))->value());
-  CHECK_EQ(147693, base::bits::UnsignedMulHigh32(
-                       std::numeric_limits<int32_t>::min(), 295387));
-  CHECK_EQ(147693, base::bits::UnsignedMulHigh64(
-                       std::numeric_limits<int64_t>::min(), 295387));
+  CHECK_EQ(-147694, base::bits::SignedMulHigh32(
+                        std::numeric_limits<int32_t>::min(), 295387));
+  CHECK_EQ(-147694, base::bits::SignedMulHigh64(
+                        std::numeric_limits<int64_t>::min(), 295387));
 }
 
 TEST(UintPtrMulHighConstantFoldable) {
