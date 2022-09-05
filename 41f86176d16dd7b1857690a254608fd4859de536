@@ -16,6 +16,69 @@
       "message": "Matthias, PTAL.",
       "revId": "41f86176d16dd7b1857690a254608fd4859de536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "257a0a14_bb68aaba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-05T08:25:30Z",
+      "side": 1,
+      "message": "LGTM, see clarification comment on behavior for undefined.",
+      "revId": "41f86176d16dd7b1857690a254608fd4859de536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c21ab2_7251ca3d",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-05T08:25:30Z",
+      "side": 1,
+      "message": "Yeah, I guess, this should probably become something like `TryInternalizeJSObject` or something like that to avoid the double work of checking and unpacking?",
+      "range": {
+        "startLine": 2349,
+        "startChar": 0,
+        "endLine": 2350,
+        "endChar": 60
+      },
+      "revId": "41f86176d16dd7b1857690a254608fd4859de536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e3758f7_48660b6f",
+        "filename": "test/mjsunit/wasm/reference-tables.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-05T08:25:30Z",
+      "side": 1,
+      "message": "I guess, this needs to be spec\u0027ed and isn\u0027t yet?\nIn my opinion this behavior might be surprising for e.g. `Table::grow` whose documentation says \"optional for backwards compatibility, defaults to default value of respective type\":\n- `anyref` receiving `undefined` -\u003e remapped to `null`\n- `ref any` receiving `undefined` -\u003e opaque `undefined`\n\nSo, if undefined is just any other external value that wasm doesn\u0027t understand and doesn\u0027t care about, should we really map it to `null` for nullable ref types?\nJust something to figure out, not blocking this CL.",
+      "range": {
+        "startLine": 287,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 49
+      },
+      "revId": "41f86176d16dd7b1857690a254608fd4859de536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
