@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bb63b73_d8671065",
+        "filename": "src/common/globals.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-09-05T08:04:31Z",
+      "side": 1,
+      "message": "Done, I will submit this CL to CQ. I suppose the next step is submit another CL which you mentioned in previous comments to do stress test, is it correct?",
+      "parentUuid": "30b7c07a_074630e2",
+      "range": {
+        "startLine": 291,
+        "startChar": 42,
+        "endLine": 291,
+        "endChar": 46
+      },
+      "revId": "18ea0dbcf804d02e51f0afb05e2e95176128a28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe87dab0_ee91a846",
         "filename": "src/heap/memory-allocator.cc",
         "patchSetId": 35
