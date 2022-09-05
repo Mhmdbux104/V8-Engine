@@ -754,6 +754,24 @@
       "parentUuid": "f7fb8792_a7148f94",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32188bbc_2170e036",
+        "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-05T06:59:09Z",
+      "side": 1,
+      "message": "Good idea, I scheduled a VC.\n\nIf we don\u0027t track the \"resizability\" in the BackingStore, and each BackingStore might have resizable and non-resizable JSArrayBuffers pointing to it, I guess the invariant then comes:\n\n\"It\u0027s ok to create a resizable JSArrayBuffer whenever there\u0027s already a resizable JSArrayBuffer pointing to the same BackingStore, or if the BackingStore is Wasm memory.\"\n\nIt becomes slightly harder to assert that we don\u0027t accidentally create a resizable JSArrayBuffer to a non-resizable BackingStore. We could still assert things at JSArrayBuffer creation time, maybe that\u0027s good enough?\n\n-\u003e I\u0027m not super against it removing is_resizable_, if there are other benefits of this approach. I\u0027m probably missing some nuance here, potentially from the Wasm side. I\u0027m not proposing the bits have to be in sync, but that a one-directional relationship holds:\n\nJSArrayBuffer resizable -\u003e BackingStore must be resizable (or Wasm memory)",
+      "parentUuid": "4e640fa3_ad08d917",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
