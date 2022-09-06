@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "0aebcf7545372e99f4cd127cebfc3240191c8bcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018254c2_74b346a9",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-06T15:06:28Z",
+      "side": 1,
+      "message": "maybe `value !\u003d result_reg` is more obvious?",
+      "range": {
+        "startLine": 990,
+        "startChar": 6,
+        "endLine": 990,
+        "endChar": 11
+      },
+      "revId": "0aebcf7545372e99f4cd127cebfc3240191c8bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
