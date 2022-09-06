@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "767dd469_5cae57bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-06T15:49:56Z",
+      "side": 1,
+      "message": "PTAL, I reached into my bag of dark interpreter magic tricks and think I got the constructor+instance register we discussed working.",
+      "revId": "632a9584d994153839b8820114b91cec490be16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
