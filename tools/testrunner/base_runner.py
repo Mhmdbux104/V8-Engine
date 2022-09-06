@@ -7,6 +7,7 @@ from functools import reduce
 from os.path import dirname as up
 
 import json
+import logging
 import multiprocessing
 import optparse
 import os
@@ -114,6 +115,14 @@ TRY_RELEASE_MODE = ModeConfig(
     flags=RELEASE_FLAGS,
     timeout_scalefactor=4,
     status_mode="debug",
+)
+
+# Set up logging. No need to log a date in timestamps as we can get that from
+# test run start times.
+logging.basicConfig(
+    format='%(asctime)s %(message)s',
+    datefmt='%H:%M:%S',
+    level=logging.INFO,
 )
 
 class TestRunnerError(Exception):
