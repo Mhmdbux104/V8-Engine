@@ -143,10 +143,10 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
   def _print_processes(self):
     procs = self.context.list_processes()
     if procs:
-      self._print('List of processes:')
+      logging.info('List of processes:')
       for pid, cmd in self.context.list_processes():
         # Show command with pid, but other process info cut off.
-        self._print('pid: %d cmd: %s' % (pid, cmd))
+        logging.info('pid: %d cmd: %s', pid, cmd)
 
   def _ensure_delay(self, delay):
     return time.time() - self._last_printed_time > delay
@@ -159,7 +159,7 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
       self._print_processes()
 
   def on_event(self, event):
-    self._print(event)
+    logging.info(event)
     self._print_processes()
 
 
