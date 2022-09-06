@@ -635,6 +635,18 @@ class V8_EXPORT_PRIVATE TurboAssembler
   // Encode and store a SandboxedPointer to the heap.
   void StoreSandboxedPointerField(Operand dst_field_operand, Register value);
 
+  // Transform a BoundedSize from/to its encoded form, which is used when the
+  // value is stored on the heap and which ensures that the value will always
+  // be smaller than kMaxSafeBufferSizeForSandbox after decoding.
+  void EncodeBoundedSize(Register value);
+  void DecodeBoundedSize(Register value);
+
+  // Load and decode a BoundedSize from the heap.
+  void LoadBoundedSizeField(Register destination, Operand field_operand);
+  // Encode and store a BoundedSize to the heap.
+  void StoreBoundedSizeField(Operand dst_field_operand, Register value);
+
+  // Load and decode a SandboxedPointer from the heap.
   enum class IsolateRootLocation { kInScratchRegister, kInRootRegister };
   // Loads a field containing off-heap pointer and does necessary decoding
   // if sandboxed external pointers are enabled.

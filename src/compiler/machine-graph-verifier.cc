@@ -1023,6 +1023,7 @@ class MachineRepresentationChecker {
         return IsAnyTagged(actual);
       case MachineRepresentation::kCompressedPointer:
       case MachineRepresentation::kSandboxedPointer:
+      case MachineRepresentation::kBoundedSize:
       case MachineRepresentation::kFloat32:
       case MachineRepresentation::kFloat64:
       case MachineRepresentation::kSimd128:
