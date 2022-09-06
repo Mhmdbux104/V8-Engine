@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "c3a7bd234d810228778f5192279d4609ce46239c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e965cf74_cc0bd7b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-06T12:38:07Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c3a7bd234d810228778f5192279d4609ce46239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990f6055_24dc2b96",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5719,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-06T12:38:07Z",
+      "side": 1,
+      "message": "`VerifyHeapIfEnabled(this)` ?",
+      "range": {
+        "startLine": 5719,
+        "startChar": 18,
+        "endLine": 5719,
+        "endChar": 28
+      },
+      "revId": "c3a7bd234d810228778f5192279d4609ce46239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c80850_a91c5ee6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5724,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-06T12:38:07Z",
+      "side": 1,
+      "message": "`VerifySharedHeapIfEnabled(...)`?",
+      "range": {
+        "startLine": 5724,
+        "startChar": 6,
+        "endLine": 5724,
+        "endChar": 7
+      },
+      "revId": "c3a7bd234d810228778f5192279d4609ce46239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
