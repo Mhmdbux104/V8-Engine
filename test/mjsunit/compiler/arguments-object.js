@@ -4,6 +4,13 @@
 
 // Flags: --allow-natives-syntax --noturbo-inlining
 
+// FIXME(mliedtke): Here all assertEquals() in strict mode fail when accessing
+// 'arguments' object as the assertEquals tries to access properties of the
+// arguments object which is not allowed in strict mode.
+// Moving the call to assertEquals outside of the strict mode however doesn't
+// seem to help either, it seems the `arguments` object within the strict mode
+// already contains the restriction in some way...
+
 // Ensure that arguments in sloppy mode function works
 // properly when called directly from optimized code.
 (function() {

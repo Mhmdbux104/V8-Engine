@@ -88,6 +88,8 @@ d8.file.execute('test/mjsunit/web-snapshot/web-snapshot-helpers.js');
   }
   const { F } = takeAndUseWebSnapshot(createObjects, ['F']);
   const o = new F();
+  // FIXME(mliedtke): This fails as the object isn't the same, see FIXME in
+  // web-snaphost-prototype.js.
   assertEquals(Object.prototype,
                Object.getPrototypeOf(Object.getPrototypeOf(o)));
 })();
