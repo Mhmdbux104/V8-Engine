@@ -820,6 +820,14 @@ class RepresentationSelector {
       node->ReplaceUses(input);
       node->Kill();
     }
+    // Eliminate all machine graph transitions that have been preserved
+    // for verification.
+    for (Node* node : verifier_->machine_graph_transitions()) {
+      DCHECK_EQ(OperatorProperties::GetTotalInputCount(node->op()), 1);
+      Node* input = node->InputAt(0);
+      node->ReplaceUses(input);
+      node->Kill();
+    }
   }
 
   void Run(SimplifiedLowering* lowering) {
@@ -995,6 +1003,13 @@ class RepresentationSelector {
     NodeInfo* info = GetInfo(node);
     DCHECK_NOT_NULL(input);
     NodeInfo* input_info = GetInfo(input);
+    DCHECK_IMPLIES(
+        info->part_of_machine_graph() != input_info->part_of_machine_graph(),
+        node->opcode() == IrOpcode::kEnterMachineGraph ||
+            input->opcode() == IrOpcode::kExitMachineGraph ||
+            (node->opcode() == IrOpcode::kBranch &&
+             BranchParametersOf(node->op()).semantics() ==
+                 BranchSemantics::kMachine));
     if (info->part_of_machine_graph() && input_info->part_of_machine_graph())
       return;  // we don't insert conversions inside machine subgraphs.
     MachineRepresentation input_rep = input_info->representation();
@@ -2167,7 +2182,13 @@ class RepresentationSelector {
         ProcessInput<T>(node, 0, use_info);
         SetOutput<T>(node, use_info.representation());
         if (lower<T>()) {
-          DeferReplacement(node, node->InputAt(0));
+          // If verification is enabled, we need to preserve EnterMachineGraph
+          // nodes in order to correctly skip machine graph nodes.
+          if (verification_enabled()) {
+            verifier_->RecordMachineGraphTransition(node);
+          } else {
+            DeferReplacement(node, node->InputAt(0));
+          }
         }
         return;
       }
@@ -2178,7 +2199,13 @@ class RepresentationSelector {
         const auto& p = ExitMachineGraphParametersOf(node->op());
         SetOutput<T>(node, p.output_representation(), p.output_type());
         if (lower<T>()) {
-          DeferReplacement(node, node->InputAt(0));
+          // If verification is enabled, we need to preserve ExitMachineGraph
+          // nodes in order to correctly skip machine graph nodes.
+          if (verification_enabled()) {
+            verifier_->RecordMachineGraphTransition(node);
+          } else {
+            DeferReplacement(node, node->InputAt(0));
+          }
         }
         return;
       }
