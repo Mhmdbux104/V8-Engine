@@ -322,11 +322,12 @@ class DefaultExecutionPool(ContextPool):
     try:
       while True: self.work_queue.get(False)
     except:
-      pass
+      logging.exception('Error draining work queue.')
     try:
       while True: self.done_queue.get(False)
     except:
-      pass
+      logging.exception('Error draining done queue.')
+    self.notify("Pool terminated")
 
   def _get_result_from_queue(self):
     """Attempts to get the next result from the queue.
