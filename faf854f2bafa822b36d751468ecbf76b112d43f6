@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0e742b_b0fbade0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-06T13:55:27Z",
+      "side": 1,
+      "message": "I still prefer this. I\u0027m hoping to make `TNode::operator Node*` explicit at some point and then I don\u0027t have to update all uses.",
+      "parentUuid": "999f8667_c9adfee2",
+      "range": {
+        "startLine": 324,
+        "startChar": 29,
+        "endLine": 324,
+        "endChar": 37
+      },
+      "revId": "faf854f2bafa822b36d751468ecbf76b112d43f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9031f28f_0da86fc3",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c29b4f1_15b2c6ab",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 7574,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-06T13:55:27Z",
+      "side": 1,
+      "message": "I rechecked that. Changed it to `RelyOnMapsPreferStability` which seems to be the right thing here, as it inserts necessary map checks if we don\u0027t know that maps are stable or cannot track dependencies.",
+      "parentUuid": "9031f28f_0da86fc3",
+      "range": {
+        "startLine": 7574,
+        "startChar": 18,
+        "endLine": 7574,
+        "endChar": 40
+      },
+      "revId": "faf854f2bafa822b36d751468ecbf76b112d43f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abd9c2b5_0369616c",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 13
@@ -77,6 +125,30 @@
       "writtenOn": "2022-09-05T16:08:54Z",
       "side": 1,
       "message": "typo?",
+      "range": {
+        "startLine": 7652,
+        "startChar": 72,
+        "endLine": 7652,
+        "endChar": 75
+      },
+      "revId": "faf854f2bafa822b36d751468ecbf76b112d43f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76908001_171487b7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 7652,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-06T13:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abd9c2b5_0369616c",
       "range": {
         "startLine": 7652,
         "startChar": 72,

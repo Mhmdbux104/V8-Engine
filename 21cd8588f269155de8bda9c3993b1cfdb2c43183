@@ -300,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73db918f_73b71081",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-06T13:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e3a45f1_95165731",
+      "range": {
+        "startLine": 1281,
+        "startChar": 39,
+        "endLine": 1281,
+        "endChar": 72
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58ab0fa6_5d733448",
@@ -384,6 +408,30 @@
       "side": 1,
       "message": "That would mean generating the corresponding runtime checks here, right?",
       "parentUuid": "4c073e4d_17738c72",
+      "range": {
+        "startLine": 7711,
+        "startChar": 25,
+        "endLine": 7711,
+        "endChar": 54
+      },
+      "revId": "21cd8588f269155de8bda9c3993b1cfdb2c43183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d636390c_f39e2781",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 7711,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-06T13:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfc92325_f0724d21",
       "range": {
         "startLine": 7711,
         "startChar": 25,

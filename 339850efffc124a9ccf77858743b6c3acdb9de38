@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a8cd51_cc8ac303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-06T13:55:27Z",
+      "side": 1,
+      "message": "I think I addressed most comments by now.\n\nI have a follow up CL in the making where I try to generalize all the generated code to also reuse it for indexing and for DataViews. That CL might also change the way we detect the different cases (e.g. checking ArrayBufferView bitfield instead of ElementsKinds).\n\nI think I would land this CL first, though, otherwise the merged CLs will be huge. But if you prefer that, I can also try to combine them and avoid an intermediate state of doing things.",
+      "revId": "339850efffc124a9ccf77858743b6c3acdb9de38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e73525d_411bdb30",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-06T13:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5261673e_c857f1a8",
+      "range": {
+        "startLine": 379,
+        "startChar": 7,
+        "endLine": 379,
+        "endChar": 26
+      },
+      "revId": "188135fc9246560d55295e431c749efd55fd0df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75819398_c395cb7a",
@@ -60,6 +84,30 @@
       "writtenOn": "2022-09-02T15:46:35Z",
       "side": 1,
       "message": "`AddClonedNode` is a leftover from Turboprop. Maybe we should (add a TODO to) get rid of it instead and stop adding it to new code?",
+      "range": {
+        "startLine": 458,
+        "startChar": 11,
+        "endLine": 458,
+        "endChar": 24
+      },
+      "revId": "188135fc9246560d55295e431c749efd55fd0df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a01aa9ff_726784d7",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-06T13:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75819398_c395cb7a",
       "range": {
         "startLine": 458,
         "startChar": 11,
