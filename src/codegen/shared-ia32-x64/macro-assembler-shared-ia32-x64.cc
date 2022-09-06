@@ -1154,6 +1154,19 @@ void SharedTurboAssembler::S128Select(XMMRegister dst, XMMRegister mask,
   }
 }
 
+void SharedTurboAssembler::S256Select(YMMRegister dst, YMMRegister mask,
+                                      YMMRegister src1, YMMRegister src2,
+                                      YMMRegister scratch) {
+  ASM_CODE_COMMENT(this);
+  DCHECK(CpuFeatures::IsSupported(AVX));
+  // v256.select = v256.or(v256.and(v1, c), v256.andnot(v2, c)).
+  // pandn(x, y) = !x & y, so we have to flip the mask and input.
+  CpuFeatureScope avx_scope(this, AVX);
+  vpandn(scratch, mask, src2);
+  vpand(dst, src1, mask);
+  vpor(dst, dst, scratch);
+}
+
 void SharedTurboAssembler::S128Load8Splat(XMMRegister dst, Operand src,
                                           XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
