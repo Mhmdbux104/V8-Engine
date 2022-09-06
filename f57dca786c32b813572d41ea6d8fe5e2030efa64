@@ -116,6 +116,30 @@
       },
       "revId": "f57dca786c32b813572d41ea6d8fe5e2030efa64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31c5a414_2af9cd76",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2485,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-06T08:33:19Z",
+      "side": 1,
+      "message": "You can have a similar DCHECK in the accessor that it\u0027s indeed populated when used. Am I missing something?",
+      "parentUuid": "b6ccf158_6d14fb72",
+      "range": {
+        "startLine": 2485,
+        "startChar": 11,
+        "endLine": 2485,
+        "endChar": 32
+      },
+      "revId": "f57dca786c32b813572d41ea6d8fe5e2030efa64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
