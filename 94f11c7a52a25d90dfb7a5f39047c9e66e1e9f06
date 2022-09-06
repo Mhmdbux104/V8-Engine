@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d04ee576_040cfcea",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-06T14:54:36Z",
+      "side": 1,
+      "message": "I am sorry, I don\u0027t understand the comment. I am checking whether the returned `MaybeHandle` is empty via `MaybeHandle::is_null`. As you said, we do not have an implicit conversion.",
+      "parentUuid": "5eec26f0_a1dd9734",
+      "revId": "94f11c7a52a25d90dfb7a5f39047c9e66e1e9f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9a9894f2_35a6bb31",
@@ -71,6 +89,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8cd69bba_fe9b04ed",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-06T14:54:36Z",
+      "side": 1,
+      "message": "Right, thanks.",
+      "parentUuid": "9a9894f2_35a6bb31",
+      "revId": "94f11c7a52a25d90dfb7a5f39047c9e66e1e9f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8f59d058_0b04963b",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 3
@@ -82,6 +118,30 @@
       "writtenOn": "2022-09-06T11:28:41Z",
       "side": 1,
       "message": "These scopes shouldn\u0027t be required. (But also doesn\u0027t really matter.)",
+      "range": {
+        "startLine": 2395,
+        "startChar": 32,
+        "endLine": 2395,
+        "endChar": 33
+      },
+      "revId": "94f11c7a52a25d90dfb7a5f39047c9e66e1e9f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9f1cf4_3e773867",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2395,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-06T14:54:36Z",
+      "side": 1,
+      "message": "I added it for symmetry with other cases.",
+      "parentUuid": "8f59d058_0b04963b",
       "range": {
         "startLine": 2395,
         "startChar": 32,
