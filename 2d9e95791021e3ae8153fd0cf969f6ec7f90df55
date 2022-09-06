@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e936b3_8e9eb4fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-06T08:45:53Z",
+      "side": 1,
+      "message": "Please limit the line width to 72 chars.",
+      "revId": "2d9e95791021e3ae8153fd0cf969f6ec7f90df55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e031ee2d_b145ef40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-06T08:45:53Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2d9e95791021e3ae8153fd0cf969f6ec7f90df55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
