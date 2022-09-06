@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f912bed_d030f8b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1554813
+      },
+      "writtenOn": "2022-09-06T23:12:12Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t have try job access yet",
+      "revId": "d3fb167c892e4b4f7ed2643669836f0a5c9f51eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
