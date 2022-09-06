@@ -90,6 +90,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "41bb151b_f4bf7f27",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-06T16:19:56Z",
+      "side": 1,
+      "message": "Yeah, that was just a clarification question about the style.\nYou\u0027d typically check a `unique_ptr\u003cT\u003e` by implicit bool conversion. But yeah, it seems this is not the case for objects like `MaybeHandle\u003cT\u003e`.",
+      "parentUuid": "606fd02d_997ebc44",
+      "revId": "94f11c7a52a25d90dfb7a5f39047c9e66e1e9f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9a9894f2_35a6bb31",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 3
