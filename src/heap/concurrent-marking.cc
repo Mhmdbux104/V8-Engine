@@ -795,6 +795,7 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
         "Major task %d concurrently marked %dKB in %.2fms\n", task_id,
         static_cast<int>(marked_bytes / KB), time_ms);
   }
+  RwxMemoryWriteScope::ResetPermissionsForThread();
 }
 
 void ConcurrentMarking::RunMinor(JobDelegate* delegate) {
@@ -875,6 +876,7 @@ void ConcurrentMarking::RunMinor(JobDelegate* delegate) {
         "Minor task %d concurrently marked %dKB in %.2fms\n", task_id,
         static_cast<int>(marked_bytes / KB), time_ms);
   }
+  RwxMemoryWriteScope::ResetPermissionsForThread();
 }
 
 size_t ConcurrentMarking::GetMaxConcurrency(size_t worker_count) {
