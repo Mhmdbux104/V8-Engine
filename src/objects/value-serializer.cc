@@ -1287,7 +1287,11 @@ Maybe<T> ValueDeserializer::ReadVarint() {
   // DCHECK code to make sure the manually unrolled loop yields the exact
   // same end state and result.
   auto previous_position = position_;
-  T expected_value = ReadVarintLoop<T>().ToChecked();
+  Maybe<T> mabye_expected_value = ReadVarintLoop<T>();
+  if (FLAG_fuzzing && mabye_expected_value.IsNothing()) {
+    return mabye_expected_value;
+  }
+  T expected_value = mabye_expected_value.ToChecked();
   auto expected_position = position_;
   position_ = previous_position;
 #endif  // DEBUG
