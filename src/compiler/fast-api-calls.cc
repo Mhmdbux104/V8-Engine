@@ -296,8 +296,12 @@ Node* FastApiCallBuilder::Build(const FastApiCallFunctionVector& c_functions,
 
   Node* stack_slot = nullptr;
   if (c_signature->HasOptions()) {
-    const int kAlign = alignof(v8::FastApiCallbackOptions);
     const int kSize = sizeof(v8::FastApiCallbackOptions);
+#if defined(V8_TARGET_ARCH_ARM64) && defined(__APPLE__)
+    const int kAlign = alignof(uint8_t);
+#else
+    const int kAlign = alignof(v8::FastApiCallbackOptions);
+#endif
     // If this check fails, you've probably added new fields to
     // v8::FastApiCallbackOptions, which means you'll need to write code
     // that initializes and reads from them too.
@@ -310,7 +314,7 @@ Node* FastApiCallBuilder::Build(const FastApiCallFunctionVector& c_functions,
         static_cast<int>(offsetof(v8::FastApiCallbackOptions, fallback)),
         __ Int32Constant(0));
 
-    Node* data_stack_slot = __ StackSlot(sizeof(uintptr_t), alignof(uintptr_t));
+    Node* data_stack_slot = __ StackSlot(MachineType::PointerRepresentation());
     __ Store(
         StoreRepresentation(MachineType::PointerRepresentation(),
                             kNoWriteBarrier),

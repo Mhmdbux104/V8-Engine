@@ -413,6 +413,10 @@ TNode<RawPtrT> GraphAssembler::StackSlot(int size, int alignment) {
       graph()->NewNode(machine()->StackSlot(size, alignment)));
 }
 
+TNode<RawPtrT> GraphAssembler::StackSlot(MachineRepresentation rep) {
+  return AddNode<RawPtrT>(graph()->NewNode(machine()->StackSlot(rep)));
+}
+
 Node* GraphAssembler::Store(StoreRepresentation rep, Node* object, Node* offset,
                             Node* value) {
   return AddNode(graph()->NewNode(machine()->Store(rep), object, offset, value,

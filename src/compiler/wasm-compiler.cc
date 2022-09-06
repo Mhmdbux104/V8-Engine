@@ -7264,9 +7264,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
           CHECK(!overloads.is_valid());
 
           auto store_stack = [this](Node* node) -> Node* {
-            constexpr int kAlign = alignof(uintptr_t);
-            constexpr int kSize = sizeof(uintptr_t);
-            Node* stack_slot = gasm_->StackSlot(kSize, kAlign);
+            Node* stack_slot =
+                gasm_->StackSlot(MachineType::PointerRepresentation());
             gasm_->Store(
                 StoreRepresentation(MachineType::PointerRepresentation(),
                                     kNoWriteBarrier),
@@ -7302,7 +7301,12 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
               MemorySize, MachineType::UintPtr());
 
           constexpr int kSize = sizeof(FastApiTypedArray<uint8_t>);
+#if defined(V8_HOST_ARCH_ARM64) && defined(__APPLE__)
+          // apple silicon does not align stack
+          constexpr int kAlign = alignof(uint8_t);
+#else
           constexpr int kAlign = alignof(FastApiTypedArray<uint8_t>);
+#endif
 
           Node* stack_slot = gasm_->StackSlot(kSize, kAlign);
 

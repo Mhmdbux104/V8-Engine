@@ -4983,18 +4983,25 @@ Node* EffectControlLinearizer::AdaptFastCallTypedArrayArgument(
 
   // We hard-code int32_t here, because all specializations of
   // FastApiTypedArray have the same size.
-  constexpr int kAlign = alignof(FastApiTypedArray<int32_t>);
   constexpr int kSize = sizeof(FastApiTypedArray<int32_t>);
-  static_assert(kAlign == alignof(FastApiTypedArray<double>),
-                "Alignment mismatch between different specializations of "
-                "FastApiTypedArray");
   static_assert(kSize == sizeof(FastApiTypedArray<double>),
                 "Size mismatch between different specializations of "
                 "FastApiTypedArray");
+
+#if defined(V8_HOST_ARCH_ARM64) && defined(__APPLE__)
+  constexpr int kAlign = alignof(uint8_t);
+#else
+  constexpr int kAlign = alignof(FastApiTypedArray<int32_t>);
+  static_assert(kAlign == alignof(FastApiTypedArray<double>),
+                "Alignment mismatch between different specializations of "
+                "FastApiTypedArray");
+#endif
+
   static_assert(
       kSize == sizeof(uintptr_t) + sizeof(size_t),
       "The size of "
       "FastApiTypedArray isn't equal to the sum of its expected members.");
+
   Node* stack_slot = __ StackSlot(kSize, kAlign);
 
   __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
@@ -5012,8 +5019,6 @@ Node* EffectControlLinearizer::AdaptFastCallTypedArrayArgument(
 
 Node* EffectControlLinearizer::AdaptFastCallArgument(
     Node* node, CTypeInfo arg_type, GraphAssemblerLabel<0>* if_error) {
-  int kAlign = alignof(uintptr_t);
-  int kSize = sizeof(uintptr_t);
   switch (arg_type.GetSequenceType()) {
     case CTypeInfo::SequenceType::kScalar: {
       if (uint8_t(arg_type.GetFlags()) &
@@ -5043,7 +5048,8 @@ Node* EffectControlLinearizer::AdaptFastCallArgument(
       } else {
         switch (arg_type.GetType()) {
           case CTypeInfo::Type::kV8Value: {
-            Node* stack_slot = __ StackSlot(kSize, kAlign);
+            Node* stack_slot =
+                __ StackSlot(MachineType::PointerRepresentation());
             __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                          kNoWriteBarrier),
                      stack_slot, 0, node);
@@ -5066,7 +5072,7 @@ Node* EffectControlLinearizer::AdaptFastCallArgument(
       Node* value_is_smi = ObjectIsSmi(node);
       __ GotoIf(value_is_smi, if_error);
 
-      Node* stack_slot = __ StackSlot(kSize, kAlign);
+      Node* stack_slot = __ StackSlot(MachineType::PointerRepresentation());
       __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                    kNoWriteBarrier),
                stack_slot, 0, node);
@@ -5129,9 +5135,7 @@ EffectControlLinearizer::AdaptOverloadedFastCallArgument(
             value_instance_type, __ Int32Constant(JS_ARRAY_TYPE));
         __ GotoIfNot(value_is_js_array, &next);
 
-        int kAlign = alignof(uintptr_t);
-        int kSize = sizeof(uintptr_t);
-        Node* stack_slot = __ StackSlot(kSize, kAlign);
+        Node* stack_slot = __ StackSlot(MachineType::PointerRepresentation());
 
         __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                      kNoWriteBarrier),
