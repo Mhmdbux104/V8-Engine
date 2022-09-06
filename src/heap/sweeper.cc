@@ -77,6 +77,7 @@ class Sweeper::SweeperJob final : public JobTask {
                      ThreadKind::kBackground);
       RunImpl(delegate);
     }
+    RwxMemoryWriteScope::ResetPermissionsForThread();
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {

@@ -77,6 +77,7 @@ class ConcurrentAllocationThread final : public v8::base::Thread {
     UnparkedScope unparked_scope(&local_heap);
     AllocateSomeObjects(&local_heap);
     if (pending_) pending_->fetch_sub(1);
+    RwxMemoryWriteScope::ResetPermissionsForThread();
   }
 
   Heap* heap_;
@@ -461,6 +462,7 @@ class ConcurrentRecordRelocSlotThread final : public v8::base::Thread {
       DCHECK(RelocInfo::IsEmbeddedObjectMode(it.rinfo()->rmode()));
       it.rinfo()->set_target_object(heap_, value_);
     }
+    RwxMemoryWriteScope::ResetPermissionsForThread();
   }
 
   Heap* heap_;

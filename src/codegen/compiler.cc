@@ -1777,6 +1777,7 @@ void BackgroundCompileTask::Run() {
   ReusableUnoptimizedCompileState reusable_state(&isolate);
 
   Run(&isolate, &reusable_state);
+  RwxMemoryWriteScope::ResetPermissionsForThread();
 }
 
 void BackgroundCompileTask::RunOnMainThread(Isolate* isolate) {
@@ -2281,6 +2282,7 @@ void BackgroundDeserializeTask::Run() {
     checker.IterateObjects(*off_thread_data_.GetOnlyScript(isolate.heap()));
 #endif
   }
+  RwxMemoryWriteScope::ResetPermissionsForThread();
 }
 
 void BackgroundDeserializeTask::SourceTextAvailable(

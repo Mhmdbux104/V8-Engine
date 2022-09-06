@@ -64,6 +64,7 @@ class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
       RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
       dispatcher_->CompileNext(dispatcher_->NextInput(&local_isolate),
                                &local_isolate);
+      RwxMemoryWriteScope::ResetPermissionsForThread();
     }
     {
       base::MutexGuard lock_guard(&dispatcher_->ref_count_mutex_);

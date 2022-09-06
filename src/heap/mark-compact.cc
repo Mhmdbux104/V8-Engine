@@ -4292,6 +4292,7 @@ class PageEvacuationJob : public v8::JobTask {
                      ThreadKind::kBackground);
       ProcessItems(delegate, evacuator);
     }
+    RwxMemoryWriteScope::ResetPermissionsForThread();
   }
 
   void ProcessItems(JobDelegate* delegate, Evacuator* evacuator) {
@@ -4667,6 +4668,7 @@ class PointersUpdatingJob : public v8::JobTask {
       TRACE_GC_EPOCH(tracer_, background_scope_, ThreadKind::kBackground);
       UpdatePointers(delegate);
     }
+    RwxMemoryWriteScope::ResetPermissionsForThread();
   }
 
   void UpdatePointers(JobDelegate* delegate) {
