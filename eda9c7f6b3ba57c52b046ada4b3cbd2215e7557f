@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f2e9f03_979cc534",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-06T11:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "308bda40_9787a47f",
+      "revId": "eda9c7f6b3ba57c52b046ada4b3cbd2215e7557f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20cff5d8_1d8a327a",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-09-01T18:32:52Z",
       "side": 1,
       "message": "It\u0027s only used here, right? If so, please call it FLAG_log_or_trace_osr or so (since it\u0027s for OSR only).",
+      "revId": "eda9c7f6b3ba57c52b046ada4b3cbd2215e7557f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "710ddb49_7ad2e91c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2642,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-06T11:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20cff5d8_1d8a327a",
       "revId": "eda9c7f6b3ba57c52b046ada4b3cbd2215e7557f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "13a1396c_220ac0d1",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2582,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-06T11:02:19Z",
+      "side": 1,
+      "message": "👍 it\u0027s definitely much easier to filter this in the tool than making sure we always set this up correctly.",
+      "parentUuid": "0a864175_e0418bfe",
+      "revId": "eda9c7f6b3ba57c52b046ada4b3cbd2215e7557f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "acce4ab0_4f901d54",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 18
@@ -82,6 +136,24 @@
       "writtenOn": "2022-09-01T18:32:52Z",
       "side": 1,
       "message": "Not your CL, but these names are outdated.. it should be LoadFeedbackVectorFlagsAndJumpIfNeedsProcessing or so.",
+      "revId": "eda9c7f6b3ba57c52b046ada4b3cbd2215e7557f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34f2e10_5b6f6795",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-06T11:02:19Z",
+      "side": 1,
+      "message": "renamed as well for consistency.",
+      "parentUuid": "acce4ab0_4f901d54",
       "revId": "eda9c7f6b3ba57c52b046ada4b3cbd2215e7557f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac746c5_c99e171c",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-06T11:02:19Z",
+      "side": 1,
+      "message": "cargo-culting on top of an older CL... reverted everywhere.",
+      "parentUuid": "8106792d_e2d1e5f4",
+      "revId": "eda9c7f6b3ba57c52b046ada4b3cbd2215e7557f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a52bdec_3a948667",
@@ -116,6 +206,24 @@
       "writtenOn": "2022-09-01T18:32:52Z",
       "side": 1,
       "message": "DCHECK(FLAG_log_function_events)",
+      "revId": "eda9c7f6b3ba57c52b046ada4b3cbd2215e7557f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd26c87_10d97d2d",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-06T11:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a52bdec_3a948667",
       "revId": "eda9c7f6b3ba57c52b046ada4b3cbd2215e7557f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
