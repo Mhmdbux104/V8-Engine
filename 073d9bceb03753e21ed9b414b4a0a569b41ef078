@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59170947_ee55e7de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-06T11:17:45Z",
+      "side": 1,
+      "message": "Thanks, lgtm!",
+      "revId": "073d9bceb03753e21ed9b414b4a0a569b41ef078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24a6728_3f0ab7ed",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-06T11:17:45Z",
+      "side": 1,
+      "message": "leftover",
+      "revId": "073d9bceb03753e21ed9b414b4a0a569b41ef078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
