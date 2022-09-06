@@ -321,7 +321,7 @@ void Compiler::LogFunctionCompilation(Isolate* isolate,
   // script name and line number. Check explicitly whether logging is
   // enabled as finding the line number is not free.
   if (!isolate->v8_file_logger()->is_listening_to_code_events() &&
-      !isolate->is_profiling() && !FLAG_log_function_events &&
+      !isolate->is_profiling() && !v8_flags.log_function_events &&
       !isolate->logger()->is_listening_to_code_events()) {
     return;
   }
@@ -339,7 +339,7 @@ void Compiler::LogFunctionCompilation(Isolate* isolate,
   if (!vector.is_null()) {
     LOG(isolate, FeedbackVectorEvent(*vector, *abstract_code));
   }
-  if (!FLAG_log_function_events) return;
+  if (!v8_flags.log_function_events) return;
 
   std::string name;
   switch (kind) {
@@ -353,7 +353,7 @@ void Compiler::LogFunctionCompilation(Isolate* isolate,
       name = "maglev";
       break;
     case CodeKind::TURBOFAN:
-      name = "optimize";
+      name = "turbofan";
       break;
     default:
       UNREACHABLE();
@@ -441,10 +441,11 @@ CompilationJob::Status UnoptimizedCompilationJob::FinalizeJob(
 }
 
 namespace {
-void RecordUnoptimizedFunctionCompilation(
-    Isolate* isolate, LogEventListener::CodeTag code_type,
-    Handle<SharedFunctionInfo> shared, base::TimeDelta time_taken_to_execute,
-    base::TimeDelta time_taken_to_finalize) {
+void LogUnoptimizedCompilation(Isolate* isolate,
+                               Handle<SharedFunctionInfo> shared,
+                               LogEventListener::CodeTag code_type,
+                               base::TimeDelta time_taken_to_execute,
+                               base::TimeDelta time_taken_to_finalize) {
   Handle<AbstractCode> abstract_code;
   if (shared->HasBytecodeArray()) {
     abstract_code =
@@ -699,16 +700,6 @@ void InstallUnoptimizedCode(UnoptimizedCompilationInfo* compilation_info,
     UNREACHABLE();
 #endif  // V8_ENABLE_WEBASSEMBLY
   }
-}
-
-void LogUnoptimizedCompilation(Isolate* isolate,
-                               Handle<SharedFunctionInfo> shared_info,
-                               LogEventListener::CodeTag log_tag,
-                               base::TimeDelta time_taken_to_execute,
-                               base::TimeDelta time_taken_to_finalize) {
-  RecordUnoptimizedFunctionCompilation(isolate, log_tag, shared_info,
-                                       time_taken_to_execute,
-                                       time_taken_to_finalize);
 }
 
 template <typename IsolateT>
@@ -2603,7 +2594,6 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
 
   // Install code on closure.
   function->set_code(*code, kReleaseStore);
-
   // Install a feedback vector if necessary.
   if (code->kind() == CodeKind::BASELINE) {
     JSFunction::EnsureFeedbackVector(isolate, function, is_compiled_scope);
@@ -2679,7 +2669,6 @@ bool Compiler::CompileBaseline(Isolate* isolate, Handle<JSFunction> function,
   CodeT baseline_code = shared->baseline_code(kAcquireLoad);
   DCHECK_EQ(baseline_code.kind(), CodeKind::BASELINE);
   function->set_code(baseline_code);
-
   return true;
 }
 
@@ -2702,7 +2691,6 @@ bool Compiler::CompileMaglev(Isolate* isolate, Handle<JSFunction> function,
 
   DCHECK_EQ(code->kind(), CodeKind::MAGLEV);
   function->set_code(*code);
-
   return true;
 #else
   return false;
