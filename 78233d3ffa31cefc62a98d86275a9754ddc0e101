@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb03efcf_127db997",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4137,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-06T22:23:35Z",
+      "side": 1,
+      "message": "I missed the earlier review comment thread where this was discussed.\n\nSo I think it\u0027s fair to enforce the embedder to do manual ordering of Isolate creation. A heads up that IIRC some V8 tests don\u0027t have this assumption and end up racing on creating multiple Isolates at once.",
+      "parentUuid": "995fb793_7f5d5922",
+      "revId": "78233d3ffa31cefc62a98d86275a9754ddc0e101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc61cf05_1bf771e2",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-09-06T22:17:28Z",
       "side": 1,
       "message": "I guess you chose `Optional` because you think it\u0027s cleaner than representing the \"not present\" state by using a `nullptr`. Is this style something we should be doing going forward?",
+      "revId": "78233d3ffa31cefc62a98d86275a9754ddc0e101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6478e00a_02f6f99e",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2484,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-06T22:23:35Z",
+      "side": 1,
+      "message": "Oops, no, it\u0027s because `nullptr` can also mean \"doesn\u0027t have flag that requires shared heap and Isolate has been properly initialized\".",
+      "parentUuid": "e7eab595_357378b4",
       "revId": "78233d3ffa31cefc62a98d86275a9754ddc0e101",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
