@@ -374,15 +374,23 @@ var prettyPrinted;
 
 
   function deepObjectEquals(a, b) {
-    var aProps = Object.keys(a);
-    aProps.sort();
-    var bProps = Object.keys(b);
-    bProps.sort();
-    if (!deepEquals(aProps, bProps)) {
+    // Treat two objects as different if they don't have the same prototype
+    // object.
+    // FIXME(mliedtke): Is this desired? Failures: 14
+    // if (a.__proto__ != b.__proto__) {
+    //   return false;
+    // }
+    // For now, treat two objects the same even if some property is configured
+    // differently (configurable, enumerable, writable).
+    var aKeys = Object.keys(Object.getOwnPropertyDescriptors(a));
+    aKeys.sort();
+    var bKeys = Object.keys(Object.getOwnPropertyDescriptors(b));
+    bKeys.sort();
+    if (!deepEquals(aKeys, bKeys)) {
       return false;
     }
-    for (var i = 0; i < aProps.length; i++) {
-      if (!deepEquals(a[aProps[i]], b[aProps[i]])) {
+    for (var i = 0; i < aKeys.length; i++) {
+      if (!deepEquals(a[aKeys[i]], b[aKeys[i]])) {
         return false;
       }
     }

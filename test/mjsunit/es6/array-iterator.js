@@ -150,7 +150,7 @@ function TestArrayIteratorPrototype() {
   assertEquals(ArrayIteratorPrototype, array.keys().__proto__);
   assertEquals(ArrayIteratorPrototype, array.entries().__proto__);
 
-  assertEquals(Object.prototype, ArrayIteratorPrototype.__proto__);
+  assertEquals(Object.prototype, ArrayIteratorPrototype.__proto__.__proto__);
 
   assertFalse(ArrayIteratorPrototype.hasOwnProperty('constructor'));
   assertArrayEquals(['next'],
