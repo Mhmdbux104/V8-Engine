@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8cdb2b1_ced5a81b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-06T22:17:28Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "78233d3ffa31cefc62a98d86275a9754ddc0e101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995fb793_7f5d5922",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4137,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-06T22:17:28Z",
+      "side": 1,
+      "message": "Not an issue currently, but eventually this block will need to take the lock since Isolate creation can happen in parallel.",
+      "revId": "78233d3ffa31cefc62a98d86275a9754ddc0e101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc61cf05_1bf771e2",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5963,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-06T22:17:28Z",
+      "side": 1,
+      "message": "Nit: `{}` around multi-line conditional",
+      "revId": "78233d3ffa31cefc62a98d86275a9754ddc0e101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7eab595_357378b4",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2484,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-06T22:17:28Z",
+      "side": 1,
+      "message": "I guess you chose `Optional` because you think it\u0027s cleaner than representing the \"not present\" state by using a `nullptr`. Is this style something we should be doing going forward?",
+      "revId": "78233d3ffa31cefc62a98d86275a9754ddc0e101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
