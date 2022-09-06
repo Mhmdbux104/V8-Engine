@@ -2806,7 +2806,7 @@ IGNITION_HANDLER(FindNonDefaultConstructor, InterpreterAssembler) {
     TNode<Object> new_target = LoadRegisterAtOperandIndex(1);
     TNode<Object> instance = CallBuiltin(Builtin::kFastNewObject, context,
                                          constructor.value(), new_target);
-    StoreRegisterAtOperandIndex(instance, 3);
+    StoreRegisterAtOperandIndex(instance, 2);
     SetAccumulator(TrueConstant());
     Dispatch();
   }
