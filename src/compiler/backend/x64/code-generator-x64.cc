@@ -358,6 +358,9 @@ int EmitStore(TurboAssembler* tasm, Operand operand, Register value,
       case MachineRepresentation::kSandboxedPointer:
         tasm->StoreSandboxedPointerField(operand, value);
         break;
+      case MachineRepresentation::kBoundedSize:
+        tasm->StoreBoundedSizeField(operand, value);
+        break;
       default:
         UNREACHABLE();
     }
@@ -621,6 +624,13 @@ Register GetTSANValueRegister(TurboAssembler* tasm, Register value,
     tasm->EncodeSandboxedPointer(value_reg);
     return value_reg;
   }
+  if (rep == MachineRepresentation::kBoundedSize) {
+    // BoundedSizes need to be encoded.
+    Register value_reg = i.TempRegister(1);
+    tasm->movq(value_reg, value);
+    tasm->EncodeBoundedSize(value_reg);
+    return value_reg;
+  }
   return value;
 }
 
@@ -638,6 +648,10 @@ Register GetTSANValueRegister<std::memory_order_relaxed>(
   if (rep == MachineRepresentation::kSandboxedPointer) {
     // SandboxedPointers need to be encoded.
     tasm->EncodeSandboxedPointer(value_reg);
+  }
+  if (rep == MachineRepresentation::kBoundedSize) {
+    // BoundedSizes need to be encoded.
+    tasm->EncodeBoundedSize(value_reg);
   }
   return value_reg;
 }
@@ -2582,6 +2596,42 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
           zone(), this, tasm(), operand, value, i, DetermineStubCallMode(),
           MachineRepresentation::kSandboxedPointer, instr);
       break;
+    }
+    case kX64MovqDecodeBoundedSize: {
+#ifdef V8_ENABLE_SANDBOX
+      CHECK(instr->HasOutput());
+      Operand address(i.MemoryOperand());
+      Register dst = i.OutputRegister();
+      __ movq(dst, address);
+      __ DecodeBoundedSize(dst);
+      EmitTSANRelaxedLoadOOLIfNeeded(zone(), this, tasm(), address, i,
+                                     DetermineStubCallMode(),
+                                     kSystemPointerSize);
+      break;
+#else
+      UNREACHABLE();
+#endif  // V8_ENABLE_SANDBOX
+    }
+    case kX64MovqEncodeBoundedSize: {
+#ifdef V8_ENABLE_SANDBOX
+      CHECK(!instr->HasOutput());
+      size_t index = 0;
+      Operand operand = i.MemoryOperand(&index);
+      if (HasImmediateInput(instr, index)) {
+        Immediate value(i.InputImmediate(index).value() << kBoundedSizeShift);
+        EmitTSANAwareStore<std::memory_order_relaxed>(
+            zone(), this, tasm(), operand, value, i, DetermineStubCallMode(),
+            MachineRepresentation::kWord64, instr);
+      } else {
+        Register value(i.InputRegister(index));
+        EmitTSANAwareStore<std::memory_order_relaxed>(
+            zone(), this, tasm(), operand, value, i, DetermineStubCallMode(),
+            MachineRepresentation::kBoundedSize, instr);
+      }
+      break;
+#else
+      UNREACHABLE();
+#endif  // V8_ENABLE_SANDBOX
     }
     case kX64Movq:
       if (instr->HasOutput()) {

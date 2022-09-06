@@ -245,6 +245,7 @@ Node* RepresentationChanger::GetRepresentationFor(
     case MachineRepresentation::kCompressed:
     case MachineRepresentation::kCompressedPointer:
     case MachineRepresentation::kSandboxedPointer:
+    case MachineRepresentation::kBoundedSize:
     case MachineRepresentation::kMapWord:
       UNREACHABLE();
   }
@@ -449,7 +450,8 @@ Node* RepresentationChanger::GetTaggedPointerRepresentationFor(
                        MachineRepresentation::kTaggedPointer);
     }
     op = simplified()->ChangeFloat64ToTaggedPointer();
-  } else if (output_rep == MachineRepresentation::kWord64) {
+  } else if (output_rep == MachineRepresentation::kWord64 ||
+             output_rep == MachineRepresentation::kBoundedSize) {
     if (output_type.Is(cache_->kSafeInteger)) {
       // int64 -> float64 -> tagged pointer
       op = machine()->ChangeInt64ToFloat64();
@@ -556,7 +558,8 @@ Node* RepresentationChanger::GetTaggedRepresentationFor(
       return TypeError(node, output_rep, output_type,
                        MachineRepresentation::kTagged);
     }
-  } else if (output_rep == MachineRepresentation::kWord64) {
+  } else if (output_rep == MachineRepresentation::kWord64 ||
+             output_rep == MachineRepresentation::kBoundedSize) {
     if (output_type.Is(Type::Signed31())) {
       // int64 -> int32 -> tagged signed
       node = InsertTruncateInt64ToInt32(node);
@@ -793,7 +796,8 @@ Node* RepresentationChanger::GetFloat64RepresentationFor(
     }
   } else if (output_rep == MachineRepresentation::kFloat32) {
     op = machine()->ChangeFloat32ToFloat64();
-  } else if (output_rep == MachineRepresentation::kWord64) {
+  } else if (output_rep == MachineRepresentation::kWord64 ||
+             output_rep == MachineRepresentation::kBoundedSize) {
     if (output_type.Is(cache_->kSafeInteger)) {
       op = machine()->ChangeInt64ToFloat64();
     }
@@ -973,7 +977,8 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
     DCHECK(use_info.type_check() == TypeCheckKind::kSignedSmall ||
            use_info.type_check() == TypeCheckKind::kSigned32);
     return node;
-  } else if (output_rep == MachineRepresentation::kWord64) {
+  } else if (output_rep == MachineRepresentation::kWord64 ||
+             output_rep == MachineRepresentation::kBoundedSize) {
     if (output_type.Is(Type::Signed32()) ||
         (output_type.Is(Type::Unsigned32()) &&
          use_info.type_check() == TypeCheckKind::kNone) ||
@@ -1257,6 +1262,8 @@ Node* RepresentationChanger::GetWord64RepresentationFor(
       return TypeError(node, output_rep, output_type,
                        MachineRepresentation::kWord64);
     }
+  } else if (output_rep == MachineRepresentation::kBoundedSize) {
+    return node;
   } else {
     return TypeError(node, output_rep, output_type,
                      MachineRepresentation::kWord64);
