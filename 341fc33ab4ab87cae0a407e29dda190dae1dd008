@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "341fc33ab4ab87cae0a407e29dda190dae1dd008",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694bfd54_5455ca16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-09-06T12:42:15Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "341fc33ab4ab87cae0a407e29dda190dae1dd008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4218e8de_7e5940be",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-09-06T12:42:15Z",
+      "side": 1,
+      "message": "nit (optional): This can be written as `namespace v8::internal::wasm {` since C++17.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "341fc33ab4ab87cae0a407e29dda190dae1dd008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
