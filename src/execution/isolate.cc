@@ -504,6 +504,8 @@ base::LazyMutex Isolate::process_wide_shared_isolate_mutex_ =
     LAZY_MUTEX_INITIALIZER;
 Isolate* Isolate::process_wide_shared_isolate_{nullptr};
 
+Isolate* Isolate::process_wide_shared_space_isolate_{nullptr};
+
 base::Thread::LocalStorageKey Isolate::isolate_key_;
 base::Thread::LocalStorageKey Isolate::per_isolate_thread_data_key_;
 std::atomic<bool> Isolate::isolate_key_created_{false};
@@ -3312,11 +3314,23 @@ void Isolate::DeleteProcessWideSharedIsolate() {
 Isolate* Isolate::New() {
   Isolate* isolate = Allocate(false);
   if (HasFlagThatRequiresSharedHeap()) {
-    // The Isolate that creates the shared Isolate, which is usually the main
-    // thread Isolate, owns the lifetime of shared heap.
-    bool created;
-    isolate->set_shared_isolate(GetProcessWideSharedIsolate(&created));
-    isolate->owns_shared_isolate_ = created;
+    if (v8_flags.shared_space) {
+      if (process_wide_shared_space_isolate_) {
+        isolate->is_shared_space_isolate_ = false;
+        isolate->shared_space_isolate_ = process_wide_shared_space_isolate_;
+      } else {
+        process_wide_shared_space_isolate_ = isolate;
+        isolate->is_shared_space_isolate_ = true;
+        isolate->shared_space_isolate_ = nullptr;
+      }
+    } else {
+      // The Isolate that creates the shared Isolate, which is usually the main
+      // thread Isolate, owns the lifetime of shared heap.
+      bool created;
+
+      isolate->set_shared_isolate(GetProcessWideSharedIsolate(&created));
+      isolate->owns_shared_isolate_ = created;
+    }
   }
   return isolate;
 }
@@ -3412,6 +3426,7 @@ Isolate::Isolate(std::unique_ptr<i::IsolateAllocator> isolate_allocator,
                  bool is_shared)
     : isolate_data_(this, isolate_allocator->GetPtrComprCageBase()),
       is_shared_(is_shared),
+      is_shared_space_isolate_(false),
       isolate_allocator_(std::move(isolate_allocator)),
       id_(isolate_counter.fetch_add(1, std::memory_order_relaxed)),
       allocator_(new TracingAccountingAllocator(this)),
@@ -3442,6 +3457,7 @@ Isolate::Isolate(std::unique_ptr<i::IsolateAllocator> isolate_allocator,
   handle_scope_data_.Initialize();
 
   CHECK_IMPLIES(is_shared_, V8_CAN_CREATE_SHARED_HEAP_BOOL);
+  CHECK_IMPLIES(is_shared_space_isolate_, V8_CAN_CREATE_SHARED_HEAP_BOOL);
 
 #define ISOLATE_INIT_EXECUTE(type, name, initial_value) \
   name##_ = (initial_value);
@@ -3459,10 +3475,6 @@ Isolate::Isolate(std::unique_ptr<i::IsolateAllocator> isolate_allocator,
   InitializeDefaultEmbeddedBlob();
 
   MicrotaskQueue::SetUpDefaultMicrotaskQueue(this);
-
-  if (is_shared_) {
-    global_safepoint_ = std::make_unique<GlobalSafepoint>(this);
-  }
 }
 
 void Isolate::CheckIsolateLayout() {
@@ -3575,7 +3587,9 @@ void Isolate::Deinit() {
   }
 
   // All client isolates should already be detached.
-  if (is_shared()) global_safepoint()->AssertNoClientsOnTearDown();
+  if (is_shared() || is_shared_space_isolate()) {
+    global_safepoint()->AssertNoClientsOnTearDown();
+  }
 
   if (FLAG_print_deopt_stress) {
     PrintF(stdout, "=== Stress deopt counter: %u\n", stress_deopt_count_);
@@ -3622,6 +3636,7 @@ void Isolate::Deinit() {
     // client isolate before it can actually detach from the shared isolate.
     AllowGarbageCollection allow_shared_gc;
     DetachFromSharedIsolate();
+    DetachFromSharedSpaceIsolate();
   }
 
   // Since there are no other threads left, we can lock this mutex without any
@@ -4158,6 +4173,10 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   interpreter_ = new interpreter::Interpreter(this);
   bigint_processor_ = bigint::Processor::New(new BigIntPlatform(this));
 
+  if (is_shared_ || is_shared_space_isolate_) {
+    global_safepoint_ = std::make_unique<GlobalSafepoint>(this);
+  }
+
   if (FLAG_lazy_compile_dispatcher) {
     lazy_compile_dispatcher_ = std::make_unique<LazyCompileDispatcher>(
         this, V8::GetCurrentPlatform(), FLAG_stack_size);
@@ -4207,6 +4226,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   // isolate. Otherwise a global safepoint would find an isolate without
   // LocalHeaps and not wait until this thread is ready for a GC.
   AttachToSharedIsolate();
+  AttachToSharedSpaceIsolate();
 
   // SetUp the object heap.
   DCHECK(!heap_.HasBeenSetUp());
@@ -5926,6 +5946,32 @@ void Isolate::DetachFromSharedIsolate() {
 
 #if DEBUG
   attached_to_shared_isolate_ = false;
+#endif  // DEBUG
+}
+
+void Isolate::AttachToSharedSpaceIsolate() {
+  DCHECK(!attached_to_shared_space_isolate_);
+
+  if (shared_space_isolate_) {
+    DCHECK(shared_space_isolate_->is_shared_space_isolate());
+    shared_space_isolate_->global_safepoint()->AppendClient(this);
+  }
+
+#if DEBUG
+  attached_to_shared_space_isolate_ = true;
+#endif  // DEBUG
+}
+
+void Isolate::DetachFromSharedSpaceIsolate() {
+  DCHECK(attached_to_shared_space_isolate_);
+
+  if (shared_space_isolate_) {
+    shared_space_isolate_->global_safepoint()->RemoveClient(this);
+    shared_space_isolate_ = nullptr;
+  }
+
+#if DEBUG
+  attached_to_shared_space_isolate_ = false;
 #endif  // DEBUG
 }
 
