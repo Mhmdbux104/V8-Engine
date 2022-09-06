@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e746c487_b88d9770",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-06T07:20:51Z",
+      "side": 1,
+      "message": "Should we spend this a new tracking bug?",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "f57dca786c32b813572d41ea6d8fe5e2030efa64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "202d0e51_5a17cab1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3429,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-06T07:20:51Z",
+      "side": 1,
+      "message": "Move to decl site.",
+      "range": {
+        "startLine": 3429,
+        "startChar": 6,
+        "endLine": 3429,
+        "endChar": 30
+      },
+      "revId": "f57dca786c32b813572d41ea6d8fe5e2030efa64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd1d672_f1524302",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2485,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-06T07:20:51Z",
+      "side": 1,
+      "message": "I realize we only use the bool below in `DEBUG`. How about making this a `base::Optional` (spending the bool space) and using regular DCHECKs?",
+      "range": {
+        "startLine": 2485,
+        "startChar": 11,
+        "endLine": 2485,
+        "endChar": 32
+      },
+      "revId": "f57dca786c32b813572d41ea6d8fe5e2030efa64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

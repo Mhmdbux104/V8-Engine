@@ -33,6 +33,24 @@
       "message": "I didn\u0027t synchronize this on purpose. Since we now assume the existence of a \"main isolate\", I think it\u0027s fair to enforce/assume that initialization isn\u0027t racy - at least for the current users of this feature.",
       "revId": "a395efbfa6acf9562364bf22e7b16861e2a535db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a590a7_67e460a1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3318,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-06T07:20:51Z",
+      "side": 1,
+      "message": "Yes, I think we should keep code that we think should be non-race without synchronization.\n\n(Wouldn\u0027t be surprised if this actually catches some broken initialization assumptions somwhere when running with TSAN.)",
+      "parentUuid": "70d2be50_ab258c11",
+      "revId": "a395efbfa6acf9562364bf22e7b16861e2a535db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
