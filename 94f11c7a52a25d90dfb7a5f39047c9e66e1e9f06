@@ -16,6 +16,80 @@
       "message": "Matthias: PTAL.\nClemens: Please approve src/objects and src/runtime.",
       "revId": "94f11c7a52a25d90dfb7a5f39047c9e66e1e9f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5223599c_f57b5b66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-06T11:28:41Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "94f11c7a52a25d90dfb7a5f39047c9e66e1e9f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eec26f0_a1dd9734",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-06T11:28:41Z",
+      "side": 1,
+      "message": "I think we don\u0027t have a conversion to bool on `Handle`, so `if (!wasm::JSToWasmObject(...))` doesn\u0027t work?",
+      "revId": "94f11c7a52a25d90dfb7a5f39047c9e66e1e9f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9894f2_35a6bb31",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-06T11:28:41Z",
+      "side": 1,
+      "message": "Should be reachable, e.g. via exporting a global stringview to JS and then trying to set the global\u0027s value from JavaScript?",
+      "revId": "94f11c7a52a25d90dfb7a5f39047c9e66e1e9f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f59d058_0b04963b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2395,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-06T11:28:41Z",
+      "side": 1,
+      "message": "These scopes shouldn\u0027t be required. (But also doesn\u0027t really matter.)",
+      "range": {
+        "startLine": 2395,
+        "startChar": 32,
+        "endLine": 2395,
+        "endChar": 33
+      },
+      "revId": "94f11c7a52a25d90dfb7a5f39047c9e66e1e9f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
