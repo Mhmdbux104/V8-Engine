@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "9643517aa251b27c3e6e097c54a973cf3192b476",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba40e03c_df2c4e9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-09-06T14:26:52Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "9643517aa251b27c3e6e097c54a973cf3192b476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a47fc480_d07d0a89",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2831,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-09-06T14:26:52Z",
+      "side": 1,
+      "message": "Maybe make this a `SwitchStackState` method, which checks the old state and also switches to a new state?",
+      "revId": "9643517aa251b27c3e6e097c54a973cf3192b476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b4547d_06be2fa6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2836,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-09-06T14:26:52Z",
+      "side": 1,
+      "message": "nit: add a `Label::kNear` parameter to make the code shorter.",
+      "revId": "9643517aa251b27c3e6e097c54a973cf3192b476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
