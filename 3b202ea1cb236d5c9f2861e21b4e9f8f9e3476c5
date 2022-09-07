@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5976f652_9360ca01",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3606,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-07T00:38:39Z",
+      "side": 1,
+      "message": "I only see 2 steps now in https://tc39.es/proposal-temporal/#sec-temporal-parsetemporalrelativetostring\n\nWhat happened to the other steps implemented here?",
+      "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4707e64f_15e967e2",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3896,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-07T00:38:39Z",
+      "side": 1,
+      "message": "The spec for this looks significantly different as well now: https://tc39.es/proposal-temporal/#sec-temporal-parsetemporaltimezonestring\n\nI... guess it\u0027s okay for name to be undefined, but it\u0027s hard for me to match up against the spec now.",
+      "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ebba0ad_dc5db16b",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-07T00:38:39Z",
+      "side": 1,
+      "message": "All these manual comparisons are very error prone. Please use `CompareCharsEqual`.",
+      "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e78a11_2799cee4",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-07T00:38:39Z",
+      "side": 1,
+      "message": "Use `CompareCharsEqual`.",
+      "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9345a73_10f57b1e",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-07T00:38:39Z",
+      "side": 1,
+      "message": "This should be `\u003e\u003d (cur + 2)` since there needs to be at least 2 digits, right?",
+      "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85554ff6_fa7476ef",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-07T00:38:39Z",
+      "side": 1,
+      "message": "Also `\u003e\u003d (cur + 2)`",
+      "range": {
+        "startLine": 815,
+        "startChar": 21,
+        "endLine": 815,
+        "endChar": 33
+      },
+      "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a4c057d_1f947d5e",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-07T00:38:39Z",
+      "side": 1,
+      "message": "Please return early if `len \u003d\u003d 0`. Currently this method would try to `ScanValidMonthDay` and `ScanDateSpecYearMonth` even if TimeSpec [TimeZone] wasn\u0027t parsed.",
+      "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656fc2ef_b41e5cc0",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-07T00:38:39Z",
+      "side": 1,
+      "message": "Can it be the case that TimeSpec is partially one of ValidMonthDay or DateSpecYearMonth? Like, if there are optional parts of TimeSpec that, if removed, would match a ValidMonthDay or DateSpecYearMonth?",
+      "range": {
+        "startLine": 847,
+        "startChar": 31,
+        "endLine": 847,
+        "endChar": 38
+      },
+      "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656b25d8_fe2c6baf",
+        "filename": "test/unittests/temporal/temporal-parser-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-07T00:38:39Z",
+      "side": 1,
+      "message": "Is this testing the same case as the \"leading zero\" bunch of tests above at L396-L398?",
+      "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
