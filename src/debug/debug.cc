@@ -2788,6 +2788,10 @@ bool Debug::PerformSideEffectCheck(Handle<JSFunction> function,
                function->shared().DebugNameCStr().get());
       }
       side_effect_check_failed_ = true;
+      // Before throw uncatchable termination exception, we should clear the
+      // global array join stack to avoid remaining the receivers on the stack.
+      isolate_->native_context()->set_array_join_stack(
+          ReadOnlyRoots(isolate_).undefined_value());
       // Throw an uncatchable termination exception.
       isolate_->TerminateExecution();
       return false;
