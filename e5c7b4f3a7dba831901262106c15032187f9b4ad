@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa864dc9_ec8026e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-07T07:30:42Z",
+      "side": 1,
+      "message": "Also you could add a new interrupt-budget flag fuzzer here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/testrunner/testproc/fuzzer.py;l\u003d319?q\u003dfuzzer.py\n\nI.e. just create a similar (maybe simpler) MaglevInterruptBudgetFuzzer.",
+      "revId": "e5c7b4f3a7dba831901262106c15032187f9b4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539bdb2a_d9c4edba",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-07T07:30:42Z",
+      "side": 1,
+      "message": "\", \"",
+      "range": {
+        "startLine": 19,
+        "startChar": 32,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "e5c7b4f3a7dba831901262106c15032187f9b4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
