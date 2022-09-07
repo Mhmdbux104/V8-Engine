@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "186a62a7_8777f953",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-07T12:00:14Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bbb40b84_e4fe3a82",
+      "revId": "d51e91f34268ebe97bebb6cfc4e8918af22fedcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3e1c2d1_65d5cf5d",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e491f852_447ca7cb",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-07T12:00:14Z",
+      "side": 1,
+      "message": "Good point - but I think it\u0027s okay for this to be rare for now and only reliably influence fuzzing once maglev is on by default. Until then, we have the fuzzer added below, together with the plain old stress mode added in this CL.",
+      "parentUuid": "f3e1c2d1_65d5cf5d",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "d51e91f34268ebe97bebb6cfc4e8918af22fedcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e3e4fab_db4e5e38",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-09-07T11:51:46Z",
       "side": 1,
       "message": "Adding this into the existing class LGTM. Note though that we have this bug:\nhttps://crbug.com/v8/13269 - we need to investigate why this fuzzer is so silent.",
+      "range": {
+        "startLine": 320,
+        "startChar": 6,
+        "endLine": 320,
+        "endChar": 27
+      },
+      "revId": "d51e91f34268ebe97bebb6cfc4e8918af22fedcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3771f596_265e67fa",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-07T12:00:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0e3e4fab_db4e5e38",
       "range": {
         "startLine": 320,
         "startChar": 6,
