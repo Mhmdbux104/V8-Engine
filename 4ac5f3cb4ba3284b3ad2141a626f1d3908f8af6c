@@ -33,6 +33,24 @@
       "message": "Nit: IMHO those two \"External\" are quite close together in that name. Could we rename this to e.g. something like `MarkExternalPointerFromExternalStringTable` (or something else)?",
       "revId": "4ac5f3cb4ba3284b3ad2141a626f1d3908f8af6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdca3505_da3277f0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-07T07:11:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "635a1af9_8ca1ebaf",
+      "revId": "4ac5f3cb4ba3284b3ad2141a626f1d3908f8af6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
