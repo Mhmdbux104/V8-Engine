@@ -750,12 +750,13 @@ constexpr intptr_t kObjectAlignment = 1 << kObjectAlignmentBits;
 constexpr intptr_t kObjectAlignmentMask = kObjectAlignment - 1;
 
 // Object alignment for 8GB pointer compressed heap.
-constexpr intptr_t kObjectAlignment8GbHeap = 8;
+// FIXME(teodutu): Change kObjectAlignment8GbHeap to 8 once all tests work.
+constexpr intptr_t kObjectAlignment8GbHeap = 32;
 constexpr intptr_t kObjectAlignment8GbHeapMask = kObjectAlignment8GbHeap - 1;
 
 #ifdef V8_COMPRESS_POINTERS_8GB
 static_assert(
-    kObjectAlignment8GbHeap == 2 * kTaggedSize,
+    kObjectAlignment8GbHeap == 8 * kTaggedSize,
     "When the 8GB heap is enabled, all allocations should be aligned to twice "
     "the size of a tagged value. This enables aligning allocations by just "
     "adding kTaggedSize to an unaligned address.");
@@ -1243,6 +1244,15 @@ constexpr int kIeeeDoubleExponentWordOffset = 0;
 // OBJECT_POINTER_ALIGN returns the value aligned as a HeapObject pointer
 #define OBJECT_POINTER_ALIGN(value) \
   (((value) + ::i::kObjectAlignmentMask) & ~::i::kObjectAlignmentMask)
+
+// FIXME(teodutu): Find a better name
+#ifdef V8_COMPRESS_POINTERS_8GB
+#define ALIGN_TO_ALLOCATION_ALIGNMENT(value)      \
+  (((value) + ::i::kObjectAlignment8GbHeapMask) & \
+   ~::i::kObjectAlignment8GbHeapMask)
+#else
+#define ALIGN_TO_ALLOCATION_ALIGNMENT(value) (value)
+#endif
 
 // OBJECT_POINTER_PADDING returns the padding size required to align value
 // as a HeapObject pointer

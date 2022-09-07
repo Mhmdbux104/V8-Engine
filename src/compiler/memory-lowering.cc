@@ -5,7 +5,6 @@
 #include "src/compiler/memory-lowering.h"
 
 #include "src/codegen/interface-descriptors-inl.h"
-#include "src/codegen/machine-type.h"
 #include "src/common/globals.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/linkage.h"
@@ -13,11 +12,8 @@
 #include "src/compiler/node-properties.h"
 #include "src/compiler/node.h"
 #include "src/compiler/simplified-operator.h"
-#include "src/compiler/write-barrier-kind.h"
-#include "src/heap/factory-inl.h"
 #include "src/roots/roots-inl.h"
 #include "src/sandbox/external-pointer-inl.h"
-#include "src/utils/utils.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-linkage.h"
@@ -136,24 +132,20 @@ Node* MemoryLowering::GetWasmInstanceNode() {
 
 #define __ gasm()->
 
-Node* MemoryLowering::AlignIf8GbCompression(Node* address) {
-  if (!V8_COMPRESS_POINTERS_8GB_BOOL) return address;
+Node* MemoryLowering::AlignIf8GbCompression(Node* value) {
+  if (!V8_COMPRESS_POINTERS_8GB_BOOL) return value;
 
   auto already_aligned = __ MakeLabel(MachineRepresentation::kWord64);
   Node* alignment_check = __ WordEqual(
-      __ WordAnd(address, __ UintPtrConstant(kObjectAlignment8GbHeapMask)),
+      __ WordAnd(value, __ UintPtrConstant(kObjectAlignment8GbHeapMask)),
       __ UintPtrConstant(0));
 
-  __ GotoIf(alignment_check, &already_aligned, address);
+  __ GotoIf(alignment_check, &already_aligned, value);
   {
-    Node* one_pointer_filler_map =
-        __ HeapConstant(__ isolate()->factory()->one_pointer_filler_map());
-    __ Store(StoreRepresentation(MachineRepresentation::kCompressedPointer,
-                                 kNoWriteBarrier),
-             address, __ IntPtrConstant(0), one_pointer_filler_map);
-    Node* aligned_address =
-        __ IntPtrAdd(address, __ UintPtrConstant(kTaggedSize));
-    __ Goto(&already_aligned, aligned_address);
+    Node* aligned_value = __ WordAnd(
+        __ IntPtrAdd(value, __ IntPtrConstant(kObjectAlignment8GbHeapMask)),
+        __ UintPtrConstant(~kObjectAlignment8GbHeapMask));
+    __ Goto(&already_aligned, aligned_value);
   }
 
   __ Bind(&already_aligned);
@@ -290,7 +282,7 @@ Reduction MemoryLowering::ReduceAllocateRaw(
 
       // Update the allocation top with the new object allocation.
       // TODO(bmeurer): Defer writing back top as much as possible.
-      Node* top = __ IntAdd(state->top(), size);
+      Node* top = __ IntAdd(state->top(), AlignIf8GbCompression(size));
       __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                    kNoWriteBarrier),
                top_address, __ IntPtrConstant(0), top);
@@ -338,7 +330,8 @@ Reduction MemoryLowering::ReduceAllocateRaw(
       __ Bind(&done);
 
       // Compute the new top and write it back.
-      top = __ IntAdd(done.PhiAt(0), __ IntPtrConstant(object_size));
+      top = __ IntAdd(done.PhiAt(0),
+                      AlignIf8GbCompression(__ IntPtrConstant(object_size)));
       __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                    kNoWriteBarrier),
                top_address, __ IntPtrConstant(0), top);
@@ -360,13 +353,13 @@ Reduction MemoryLowering::ReduceAllocateRaw(
     auto done = __ MakeLabel(MachineRepresentation::kTaggedPointer);
 
     // Load allocation top and limit.
-    Node* top = AlignIf8GbCompression(
-        __ Load(MachineType::Pointer(), top_address, __ IntPtrConstant(0)));
+    Node* top =
+        __ Load(MachineType::Pointer(), top_address, __ IntPtrConstant(0));
     Node* limit =
         __ Load(MachineType::Pointer(), limit_address, __ IntPtrConstant(0));
 
     // Compute the new top.
-    Node* new_top = __ IntAdd(top, size);
+    Node* new_top = __ IntAdd(top, AlignIf8GbCompression(size));
 
     // Check if we can do bump pointer allocation here.
     Node* check = __ UintLessThan(new_top, limit);
