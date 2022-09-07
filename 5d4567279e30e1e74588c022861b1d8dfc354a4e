@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf4b77f_9f253ec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2022-09-07T09:37:29Z",
+      "side": 1,
+      "message": "Do we want to update `descriptionForRegExp` in `src/inspector/value-mirror.cc` to include the new flag?",
+      "revId": "5d4567279e30e1e74588c022861b1d8dfc354a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93445c64_62023dcc",
