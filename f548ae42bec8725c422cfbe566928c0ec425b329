@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32fcf952_89373464",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5785,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-09-07T22:07:55Z",
+      "side": 1,
+      "message": "DCHECK. Also, consider moving this to before the assignment to match the spec ordering.",
+      "revId": "f548ae42bec8725c422cfbe566928c0ec425b329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
