@@ -507,6 +507,8 @@ bool Heap::IsGCWithoutStack() const {
          cppgc::EmbedderStackState::kNoHeapPointers;
 }
 
+bool Heap::IsGCWithStack() const { return !IsGCWithoutStack(); }
+
 void Heap::PrintShortHeapStatistics() {
   if (!v8_flags.trace_gc_verbose) return;
   PrintIsolate(isolate_,
