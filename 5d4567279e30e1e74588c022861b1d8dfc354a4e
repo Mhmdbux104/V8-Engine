@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7e7a57a_2f14b483",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-07T09:48:45Z",
+      "side": 1,
+      "message": "There is also `_descriptionForRegExpFlags` in `src/inspector/v8-webdriver-serializer.cc` where I didn\u0027t add the flag (for now) on purpose.\nMy idea was to not add them while everything is WIP.\nWDYT?",
+      "parentUuid": "9cf4b77f_9f253ec9",
+      "revId": "5d4567279e30e1e74588c022861b1d8dfc354a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93445c64_62023dcc",
         "filename": "src/codegen/external-reference.h",
         "patchSetId": 8
@@ -31,6 +49,30 @@
       "writtenOn": "2022-09-07T09:31:35Z",
       "side": 1,
       "message": "typo?",
+      "range": {
+        "startLine": 100,
+        "startChar": 14,
+        "endLine": 100,
+        "endChar": 41
+      },
+      "revId": "5d4567279e30e1e74588c022861b1d8dfc354a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abafdfab_82c9d0a5",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-09-07T09:48:45Z",
+      "side": 1,
+      "message": "Oops thanks! Will fix with the next CL as drive-by.",
+      "parentUuid": "93445c64_62023dcc",
       "range": {
         "startLine": 100,
         "startChar": 14,
