@@ -22,6 +22,30 @@
       },
       "revId": "719117d7010f25fd470c6bef5755ca7e0501ca25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "730467b6_1613cc20",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-07T11:30:31Z",
+      "side": 1,
+      "message": "No, checking if either bit is set was the intent since that\u0027d result in an overflow on smi conversion (bit 30 would be interpreted as the sign bit, bit 31 would simply overflow). Did I miss something?",
+      "parentUuid": "65690f9b_9f9da05f",
+      "range": {
+        "startLine": 2337,
+        "startChar": 27,
+        "endLine": 2337,
+        "endChar": 49
+      },
+      "revId": "719117d7010f25fd470c6bef5755ca7e0501ca25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
