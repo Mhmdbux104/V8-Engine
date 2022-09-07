@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "151f02eac5559082b1a5455dc12e5bfc455d17d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88288410_7c5ca4d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-07T13:48:05Z",
+      "side": 1,
+      "message": "LGTM with a nit",
+      "revId": "151f02eac5559082b1a5455dc12e5bfc455d17d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67299628_b0c6cfae",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-07T13:48:05Z",
+      "side": 1,
+      "message": "Nit: typo: mabye -\u003e maybe",
+      "revId": "151f02eac5559082b1a5455dc12e5bfc455d17d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
