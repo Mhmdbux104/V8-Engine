@@ -214,7 +214,12 @@ class MaglevGraphBuilder {
       DCHECK_EQ(NumPredecessors(resume_offset), 1);
       ProcessMergePoint(resume_offset);
       StartNewBlock(resume_offset);
-      BuildAbort(AbortReason::kInvalidParametersAndRegistersInGenerator);
+      // TODO(v8:7700): This approach is not ideal. We can create a deopt-reopt
+      // loop: the interpreted code runs, creates a generator while feedback is
+      // still not yet allocated, then suspends the generator, tiers up to
+      // maglev, and reaches this deopt. We then deopt, but since the generator
+      // is never created again, we re-opt without the suspend part and we loop!
+      EmitUnconditionalDeopt(DeoptimizeReason::kSuspendGeneratorIsDead);
       return;
     }
 
