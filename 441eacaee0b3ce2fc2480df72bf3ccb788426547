@@ -16,6 +16,23 @@
       "message": "ptal leszek, just as a maglev stamp.",
       "revId": "441eacaee0b3ce2fc2480df72bf3ccb788426547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8359ab5_2ee94f35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-07T13:18:17Z",
+      "side": 1,
+      "message": "maglev stamped.",
+      "revId": "441eacaee0b3ce2fc2480df72bf3ccb788426547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
