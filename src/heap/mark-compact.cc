@@ -1788,6 +1788,7 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
           page->ClearFlag(Page::COMPACTION_WAS_ABORTED_FOR_TESTING);
         } else {
           page->SetFlag(Page::COMPACTION_WAS_ABORTED_FOR_TESTING);
+          page->SetFlag(Page::COMPACTION_WAS_ABORTED);
           return true;
         }
       }
@@ -5288,7 +5289,8 @@ namespace {
 void ReRecordPage(Heap* heap,
                   v8::internal::NonAtomicMarkingState* marking_state,
                   Address failed_start, Page* page) {
-  page->SetFlag(Page::COMPACTION_WAS_ABORTED);
+  DCHECK(page->IsFlagSet(Page::COMPACTION_WAS_ABORTED));
+
   // Aborted compaction page. We have to record slots here, since we
   // might not have recorded them in first place.
 
