@@ -39,6 +39,30 @@
       },
       "revId": "e5c7b4f3a7dba831901262106c15032187f9b4ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2954f644_fc39a53f",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-07T11:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "539bdb2a_d9c4edba",
+      "range": {
+        "startLine": 19,
+        "startChar": 32,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "e5c7b4f3a7dba831901262106c15032187f9b4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
