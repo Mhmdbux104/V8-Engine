@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0956855c_ac5a3c30",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-09-07T14:59:31Z",
+      "side": 0,
+      "message": "I removed your comment, since this approach is not correct anyways, since we should not kill the resume.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 61
+      },
+      "revId": "30821ad65b721f958796f23421bb922b64f03c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
