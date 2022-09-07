@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ae929b_42f591d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-09-07T22:22:12Z",
+      "side": 1,
+      "message": "Please mention in the CL description what\u0027s changed in the reland.",
+      "revId": "6575c9f4282d391d01be6caee62d987713e0252a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "100751c6_0f41d428",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3766,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-09-07T22:22:12Z",
+      "side": 1,
+      "message": "This comment is now out of date.",
+      "revId": "6575c9f4282d391d01be6caee62d987713e0252a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d943b107_de7b1356",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3851,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-09-07T22:22:12Z",
+      "side": 1,
+      "message": "The formatting of this comment is messed up (likely due to autoformatting). If autoformatting is the culprit, can you add empty comment lines to fix that? It\u0027s too hard to read as-is.",
+      "revId": "6575c9f4282d391d01be6caee62d987713e0252a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a4c237_42841c0c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3859,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-09-07T22:22:12Z",
+      "side": 1,
+      "message": "Here and above, why do you start with nanoseconds instead of explicitly following the spec? As the code is now it\u0027s hard to follow.",
+      "revId": "6575c9f4282d391d01be6caee62d987713e0252a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
