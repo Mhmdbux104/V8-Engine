@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41b727c1_9dbe15f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552659
+      },
+      "writtenOn": "2022-09-07T06:27:39Z",
+      "side": 1,
+      "message": "The command I used to test with qemu:\n\nqemu-riscv64 -cpu rv64,v\u003dtrue,vlen\u003d128 -L path/to/sysroot cctest test-assembler-riscv64/RISCV_UTEST_FLOAT_WIDENING_vfwmacc_vf --random-seed\u003d-2097060020 --nohard-abort --testing-d8-test-runner",
+      "revId": "1ba49262de10fd803fa260e352b0c4b356c0a0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
