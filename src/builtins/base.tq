@@ -439,8 +439,11 @@ extern enum MessageTemplate {
   kWasmTrapStringOffsetOutOfBounds,
   kWeakRefsRegisterTargetAndHoldingsMustNotBeSame,
   kWeakRefsRegisterTargetMustBeObject,
+  kWeakRefsRegisterTargetMustBeObjectOrNonRegisteredSymbol,
   kWeakRefsUnregisterTokenMustBeObject,
+  kWeakRefsUnregisterTokenMustBeObjectOrNonRegisteredSymbol,
   kWeakRefsWeakRefConstructorTargetMustBeObject,
+  kWeakRefsWeakRefConstructorTargetMustBeObjectOrNonRegisteredSymbol,
   ...
 }
 
@@ -917,10 +920,10 @@ macro Float64IsNaN(n: float64): bool {
 // The type of all tagged values that can safely be compared with TaggedEqual.
 @if(V8_ENABLE_WEBASSEMBLY)
 type TaggedWithIdentity = JSReceiver | FixedArrayBase | Oddball | Map |
-    WeakCell | Context | EmptyString | WasmInternalFunction;
+    WeakCell | Context | EmptyString | Symbol | WasmInternalFunction;
 @ifnot(V8_ENABLE_WEBASSEMBLY)
 type TaggedWithIdentity = JSReceiver | FixedArrayBase | Oddball | Map |
-    WeakCell | Context | EmptyString;
+    WeakCell | Context | EmptyString | Symbol;
 
 extern operator '==' macro TaggedEqual(TaggedWithIdentity, Object): bool;
 extern operator '==' macro TaggedEqual(Object, TaggedWithIdentity): bool;
@@ -1297,6 +1300,7 @@ extern macro IsTypedArraySpeciesProtectorCellInvalid(): bool;
 extern macro IsPromiseSpeciesProtectorCellInvalid(): bool;
 extern macro IsMockArrayBufferAllocatorFlag(): bool;
 extern macro HasBuiltinSubclassingFlag(): bool;
+extern macro HasHarmonySymbolAsWeakmapKeyFlag(): bool;
 extern macro IsPrototypeTypedArrayPrototype(implicit context: Context)(Map):
     bool;
 
