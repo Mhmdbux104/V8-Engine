@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca94cb9_11368702",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-09-07T22:13:32Z",
+      "side": 1,
+      "message": "Is this change related to the test failures (that is, why they pass now)? It\u0027s not clear to me why these would give different results, or why this change is necessary.",
+      "revId": "03424a48b14142033c81594a5ef2a03c74b11ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c71d2db1_17051939",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5901,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-09-07T22:13:32Z",
+      "side": 1,
+      "message": "This nesting is super hard to read due to indentation and the distance between open and close parens. I\u0027d prefer if you continued to use a temp local.",
+      "revId": "03424a48b14142033c81594a5ef2a03c74b11ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
