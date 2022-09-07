@@ -94,10 +94,12 @@ class StatsCounter;
 #define EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_SANDBOX(V)
 #endif  // V8_ENABLE_SANDBOX
 
-#define EXTERNAL_REFERENCE_LIST(V)                                             \
-  V(abort_with_reason, "abort_with_reason")                                    \
-  V(address_of_FLAG_harmony_regexp_unicode_sets,                               \
-    "v8_flags.harmony_regexp_unicdoe_sets")                                    \
+#define EXTERNAL_REFERENCE_LIST(V)               \
+  V(abort_with_reason, "abort_with_reason")      \
+  V(address_of_FLAG_harmony_regexp_unicode_sets, \
+    "v8_flags.harmony_regexp_unicdoe_sets")      \
+  V(address_of_FLAG_harmony_symbol_as_weakmap_key_flag,                             \
+    "v8_flags.harmony_symbol_as_weakmap_key")                                      \
   V(address_of_FLAG_trace_osr, "v8_flags.trace_osr")                           \
   V(address_of_builtin_subclassing_flag, "v8_flags.builtin_subclassing")       \
   V(address_of_double_abs_constant, "double_absolute_constant")                \
