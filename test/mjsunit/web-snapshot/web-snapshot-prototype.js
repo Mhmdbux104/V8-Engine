@@ -4,6 +4,12 @@
 
 // Flags: --experimental-d8-web-snapshot-api --allow-natives-syntax --verify-heap
 
+// FIXME(mliedtke): The prototype comparisons in this file fail as they seem to
+// contain different instances of the Object prototype. This means that the
+// functions `toString()` etc. are different ones (not the same pointer).
+// assertEquals() for functions requires object equality which is not given
+// here.
+
 'use strict';
 
 d8.file.execute('test/mjsunit/web-snapshot/web-snapshot-helpers.js');
