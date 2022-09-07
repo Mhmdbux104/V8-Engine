@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76857830_4a9db085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-07T11:35:12Z",
+      "side": 1,
+      "message": "Hey Igor, this CL should be ready for a first round of review. It introduces a bounded integer type for use as size/offset for variable-sized buffers inside the sandbox, see the linked bug for more information.\nAlso let me know if you have other suggestions for the name (\"BoundedSize\"), I\u0027m not 100% happy with it :)",
+      "revId": "545b765c5990e24e4b59dc23b7dd0d33f2b07028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
