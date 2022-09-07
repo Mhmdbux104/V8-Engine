@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ecc70e_9cec28d6",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-07T10:20:22Z",
+      "side": 0,
+      "message": "This is a change in behavior (although I was already surprised by the previous behavior for stringref being different from other ref types). \nIs this desired / spec compliant?",
+      "range": {
+        "startLine": 1593,
+        "startChar": 10,
+        "endLine": 1597,
+        "endChar": 11
+      },
+      "revId": "7649960cf23b508c555a86d5e6f9e4ed8506dc48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

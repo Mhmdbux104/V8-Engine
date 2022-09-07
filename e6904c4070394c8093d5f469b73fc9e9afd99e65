@@ -16,6 +16,69 @@
       "message": "Matthias, PTAL.",
       "revId": "e6904c4070394c8093d5f469b73fc9e9afd99e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f01bc2f7_b4f490a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-07T10:20:22Z",
+      "side": 1,
+      "message": "Nice refactoring!",
+      "revId": "e6904c4070394c8093d5f469b73fc9e9afd99e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16efaa4d_d704d7c0",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1999,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-07T10:20:22Z",
+      "side": 1,
+      "message": "What about non-function ref types?",
+      "range": {
+        "startLine": 1996,
+        "startChar": 2,
+        "endLine": 1999,
+        "endChar": 3
+      },
+      "revId": "e6904c4070394c8093d5f469b73fc9e9afd99e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38462048_7173d2c1",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-07T10:20:22Z",
+      "side": 1,
+      "message": "Should we replace the breaks with returns for readability?",
+      "range": {
+        "startLine": 2246,
+        "startChar": 6,
+        "endLine": 2246,
+        "endChar": 12
+      },
+      "revId": "e6904c4070394c8093d5f469b73fc9e9afd99e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
