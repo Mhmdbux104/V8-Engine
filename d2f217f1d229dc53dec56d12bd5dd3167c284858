@@ -33,6 +33,24 @@
       "message": "LGTM, thanks!",
       "revId": "d2f217f1d229dc53dec56d12bd5dd3167c284858",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69595beb_ac1054d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-09-07T09:15:15Z",
+      "side": 1,
+      "message": "Thanks Thibaud. I may need your +1 to submit the CL. 😊",
+      "parentUuid": "4316e575_a7c47a44",
+      "revId": "d2f217f1d229dc53dec56d12bd5dd3167c284858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
