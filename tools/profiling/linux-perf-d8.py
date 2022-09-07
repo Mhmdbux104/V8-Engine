@@ -3,16 +3,18 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from datetime import datetime, timedelta
-from pathlib import Path
+from datetime import datetime
+from datetime import timedelta
 import optparse
 import os
-import psutil
+from pathlib import Path
 import shlex
 import signal
 import subprocess
 import sys
 import time
+
+import psutil
 
 # ==============================================================================
 
@@ -212,7 +214,6 @@ else:
 # ==============================================================================
 log("POST PROCESSING: Injecting JS symbols")
 
-
 def inject_v8_symbols(perf_dat_file):
   output_file = perf_dat_file.with_suffix(".data.jitted")
   cmd = [
@@ -226,7 +227,6 @@ def inject_v8_symbols(perf_dat_file):
     print(shlex.join(cmd))
     return None
   return output_file
-
 
 result = inject_v8_symbols(perf_data_file)
 if result is None:
@@ -243,13 +243,13 @@ has_gcert = False
 try:
   subprocess.check_call("gcertstatus >&/dev/null || gcert", shell=True)
   has_gcert = True
+
   cmd = ["pprof", "-flame", f"-add_comment={shlex.join(sys.argv)}", str(result)]
   print("# Uploading/Processing pprof result")
   url = subprocess.check_output(cmd).decode('utf-8').strip()
   print(url)
 except subprocess.CalledProcessError as e:
-  if not has_gcert:
-    print("# Please run `gcert` for generating pprof results")
-  else:
-    print(e)
+  if has_gcert:
+    raise Exception("Could not generate pprof results") from e
+  print("# Please run `gcert` for generating pprof results")
   print(f"pprof -flame {result}")
