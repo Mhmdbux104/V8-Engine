@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a72389_79b9eff8",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1999,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-07T11:11:07Z",
+      "side": 1,
+      "message": "These are not handled by the C API anyway. See `Table::type()`. I will leave a comment though.",
+      "parentUuid": "16efaa4d_d704d7c0",
+      "range": {
+        "startLine": 1996,
+        "startChar": 2,
+        "endLine": 1999,
+        "endChar": 3
+      },
+      "revId": "e6904c4070394c8093d5f469b73fc9e9afd99e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38462048_7173d2c1",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-09-07T10:20:22Z",
       "side": 1,
       "message": "Should we replace the breaks with returns for readability?",
+      "range": {
+        "startLine": 2246,
+        "startChar": 6,
+        "endLine": 2246,
+        "endChar": 12
+      },
+      "revId": "e6904c4070394c8093d5f469b73fc9e9afd99e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cea802d5_e32e63ed",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-07T11:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38462048_7173d2c1",
       "range": {
         "startLine": 2246,
         "startChar": 6,
