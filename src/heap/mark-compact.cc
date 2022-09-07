@@ -4592,7 +4592,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
         this, std::move(evacuation_items), nullptr);
   }
 
-  const size_t aborted_pages = PostProcessEvacuationCandidates();
+  const size_t aborted_pages = PostProcessAbortedEvacuationCandidates();
 
   if (v8_flags.trace_evacuation) {
     TraceEvacuation(isolate(), pages_count, wanted_num_tasks, live_bytes,
@@ -5188,6 +5188,7 @@ int CollectRememberedSetUpdatingItems(
     IterateableSpace* space, RememberedSetUpdatingMode mode) {
   int pages = 0;
   for (MemoryChunk* chunk : *space) {
+    if (chunk->IsEvacuationCandidate()) continue;
     const bool contains_old_to_old_slots =
         chunk->slot_set<OLD_TO_OLD>() != nullptr ||
         chunk->typed_slot_set<OLD_TO_OLD>() != nullptr;
@@ -5455,35 +5456,38 @@ void ReRecordPage(Heap* heap,
 
 }  // namespace
 
-size_t MarkCompactCollector::PostProcessEvacuationCandidates() {
+size_t MarkCompactCollector::PostProcessAbortedEvacuationCandidates() {
   CHECK_IMPLIES(v8_flags.crash_on_aborted_evacuation,
                 aborted_evacuation_candidates_due_to_oom_.empty());
   for (auto start_and_page : aborted_evacuation_candidates_due_to_oom_) {
     ReRecordPage(heap(), non_atomic_marking_state(), start_and_page.first,
                  start_and_page.second);
+    // After clearing the evacuation candidate flag the page is again in a
+    // regular state.
+    start_and_page.second->ClearEvacuationCandidate();
   }
   for (auto start_and_page : aborted_evacuation_candidates_due_to_flags_) {
     ReRecordPage(heap(), non_atomic_marking_state(), start_and_page.first,
                  start_and_page.second);
+    // After clearing the evacuation candidate flag the page is again in a
+    // regular state.
+    start_and_page.second->ClearEvacuationCandidate();
   }
   const size_t aborted_pages =
       aborted_evacuation_candidates_due_to_oom_.size() +
       aborted_evacuation_candidates_due_to_flags_.size();
+#if DEBUG
   size_t aborted_pages_verified = 0;
   for (Page* p : old_space_evacuation_pages_) {
     if (p->IsFlagSet(Page::COMPACTION_WAS_ABORTED)) {
-      // After clearing the evacuation candidate flag the page is again in a
-      // regular state.
-      p->ClearEvacuationCandidate();
+      DCHECK(!p->IsEvacuationCandidate());
       aborted_pages_verified++;
     } else {
       DCHECK(p->IsEvacuationCandidate());
-      DCHECK(p->SweepingDone());
-      p->owner()->memory_chunk_list().Remove(p);
     }
   }
   DCHECK_EQ(aborted_pages_verified, aborted_pages);
-  USE(aborted_pages_verified);
+#endif  // DEBUG
   return aborted_pages;
 }
 
@@ -5493,6 +5497,7 @@ void MarkCompactCollector::ReleaseEvacuationCandidates() {
     PagedSpace* space = static_cast<PagedSpace*>(p->owner());
     non_atomic_marking_state()->SetLiveBytes(p, 0);
     CHECK(p->SweepingDone());
+    space->memory_chunk_list().Remove(p);
     space->ReleasePage(p);
   }
   old_space_evacuation_pages_.clear();
