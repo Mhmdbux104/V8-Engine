@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93445c64_62023dcc",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2022-09-07T09:31:35Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 100,
+        "startChar": 14,
+        "endLine": 100,
+        "endChar": 41
+      },
+      "revId": "5d4567279e30e1e74588c022861b1d8dfc354a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
