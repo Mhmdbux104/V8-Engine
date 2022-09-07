@@ -206,6 +206,8 @@ namespace compiler {
   V(Arm64StlrCompressTagged)                         \
   V(Arm64LdrDecodeSandboxedPointer)                  \
   V(Arm64StrEncodeSandboxedPointer)                  \
+  V(Arm64LdrDecodeBoundedSize)                       \
+  V(Arm64StrEncodeBoundedSize)                       \
   V(Arm64DmbIsh)                                     \
   V(Arm64DsbIsb)                                     \
   V(Arm64Sxtl)                                       \

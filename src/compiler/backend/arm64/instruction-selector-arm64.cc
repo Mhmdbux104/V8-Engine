@@ -845,6 +845,10 @@ void InstructionSelector::VisitLoad(Node* node) {
       opcode = kArm64LdrDecodeSandboxedPointer;
       immediate_mode = kLoadStoreImm64;
       break;
+    case MachineRepresentation::kBoundedSize:
+      opcode = kArm64LdrDecodeBoundedSize;
+      immediate_mode = kLoadStoreImm64;
+      break;
     case MachineRepresentation::kSimd128:
       opcode = kArm64LdrQ;
       immediate_mode = kNoImmediate;
@@ -948,6 +952,10 @@ void InstructionSelector::VisitStore(Node* node) {
         break;
       case MachineRepresentation::kSandboxedPointer:
         opcode = kArm64StrEncodeSandboxedPointer;
+        immediate_mode = kLoadStoreImm64;
+        break;
+      case MachineRepresentation::kBoundedSize:
+        opcode = kArm64StrEncodeBoundedSize;
         immediate_mode = kLoadStoreImm64;
         break;
       case MachineRepresentation::kWord64:

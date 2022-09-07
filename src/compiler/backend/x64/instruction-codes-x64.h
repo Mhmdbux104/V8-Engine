@@ -173,6 +173,8 @@ namespace compiler {
   V(X64MovqCompressTagged)                           \
   V(X64MovqEncodeSandboxedPointer)                   \
   V(X64MovqDecodeSandboxedPointer)                   \
+  V(X64MovqEncodeBoundedSize)                        \
+  V(X64MovqDecodeBoundedSize)                        \
   V(X64BitcastFI)                                    \
   V(X64BitcastDL)                                    \
   V(X64BitcastIF)                                    \
