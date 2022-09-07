@@ -32,6 +32,20 @@ class IncrementalMarkingJob final {
   double scheduled_time_ = 0.0;
   bool is_task_pending_ = false;
 };
+
+// This class is used to reschedule minor concurrent marking.
+class MinorConcurrentMarkingReschedulingJob final {
+ public:
+  explicit MinorConcurrentMarkingReschedulingJob(Heap* heap) V8_NOEXCEPT
+      : heap_(heap) {}
+
+  void ScheduleTask();
+
+ private:
+  class Task;
+  Heap* heap_;
+  static constexpr double kDelayInSeconds = 1.0 / 1000.0;
+};
 }  // namespace internal
 }  // namespace v8
 

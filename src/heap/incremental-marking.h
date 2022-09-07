@@ -141,6 +141,11 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
     return &incremental_marking_job_;
   }
 
+  MinorConcurrentMarkingReschedulingJob*
+  minor_concurrent_marking_rescheduling_job() {
+    return &minor_concurrent_marking_rescheduling_job_;
+  }
+
   bool black_allocation() { return black_allocation_; }
 
   MarkingWorklists::Local* local_marking_worklists() const {
@@ -264,6 +269,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   double completion_task_timeout_ = 0.0;
   bool collection_requested_via_stack_guard_ = false;
   IncrementalMarkingJob incremental_marking_job_;
+  MinorConcurrentMarkingReschedulingJob
+      minor_concurrent_marking_rescheduling_job_;
 
   Observer new_generation_observer_;
   Observer old_generation_observer_;

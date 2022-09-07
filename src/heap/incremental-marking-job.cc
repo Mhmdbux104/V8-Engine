@@ -116,5 +116,41 @@ double IncrementalMarkingJob::CurrentTimeToTask() const {
   return heap_->MonotonicallyIncreasingTimeInMs() - scheduled_time_;
 }
 
+class MinorConcurrentMarkingReschedulingJob::Task : public CancelableTask {
+ public:
+  Task(Isolate* isolate, MinorConcurrentMarkingReschedulingJob* job)
+      : CancelableTask(isolate), isolate_(isolate), job_(job) {}
+
+  // CancelableTask overrides.
+  void RunInternal() override;
+
+  Isolate* isolate() const { return isolate_; }
+
+ private:
+  Isolate* const isolate_;
+  MinorConcurrentMarkingReschedulingJob* const job_;
+};
+
+void MinorConcurrentMarkingReschedulingJob::ScheduleTask() {
+  if (heap_->IsTearingDown() || !v8_flags.concurrent_minor_mc) return;
+
+  v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(heap_->isolate());
+  auto taskrunner = V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate);
+  auto task = std::make_unique<Task>(heap_->isolate(), this);
+
+  taskrunner->PostDelayedTask(std::move(task), kDelayInSeconds);
+}
+
+void MinorConcurrentMarkingReschedulingJob::Task::RunInternal() {
+  VMState<GC> state(isolate());
+  TRACE_EVENT_CALL_STATS_SCOPED(isolate(), "v8", "V8.Task");
+
+  Heap* heap = isolate()->heap();
+  if (heap->incremental_marking()->IsMinorMarking()) {
+    heap->concurrent_marking()->RescheduleJobIfNeeded(
+        GarbageCollector::MINOR_MARK_COMPACTOR);
+    job_->ScheduleTask();
+  }
+}
 }  // namespace internal
 }  // namespace v8

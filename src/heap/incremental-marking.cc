@@ -56,6 +56,7 @@ IncrementalMarking::IncrementalMarking(Heap* heap, WeakObjects* weak_objects)
       minor_collector_(heap->minor_mark_compact_collector()),
       weak_objects_(weak_objects),
       incremental_marking_job_(heap),
+      minor_concurrent_marking_rescheduling_job_(heap),
       new_generation_observer_(this, kYoungGenerationAllocatedThreshold),
       old_generation_observer_(this, kOldGenerationAllocatedThreshold),
       marking_state_(heap->isolate()),
@@ -327,6 +328,7 @@ void IncrementalMarking::StartMarkingMajor() {
 
   if (v8_flags.concurrent_marking && !heap_->IsTearingDown()) {
     heap_->concurrent_marking()->ScheduleJob(GarbageCollector::MARK_COMPACTOR);
+    minor_concurrent_marking_rescheduling_job()->ScheduleTask();
   }
 
   // Ready to start incremental marking.
