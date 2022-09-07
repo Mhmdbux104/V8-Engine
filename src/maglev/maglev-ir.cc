@@ -398,6 +398,7 @@ void AllocateRaw(MaglevCodeGenState* code_gen_state,
   // TODO(victorgomes): Call the runtime for large object allocation.
   // TODO(victorgomes): Support double alignment.
   DCHECK_EQ(alignment, kTaggedAligned);
+  size_in_bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(size_in_bytes);
   if (FLAG_single_generation) {
     alloc_type = AllocationType::kOld;
   }

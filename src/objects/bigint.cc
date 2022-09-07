@@ -320,7 +320,8 @@ void MutableBigInt::Canonicalize(MutableBigInt result) {
   int to_trim = old_length - new_length;
   if (to_trim != 0) {
     int size_delta = to_trim * MutableBigInt::kDigitSize;
-    Address new_end = result.address() + BigInt::SizeFor(new_length);
+    Address new_end = result.address() + ALIGN_TO_ALLOCATION_ALIGNMENT(
+                                             BigInt::SizeFor(new_length));
     Heap* heap = result.GetHeap();
     if (!heap->IsLargeObject(result)) {
       // We do not create a filler for objects in large object space.
@@ -994,8 +995,10 @@ MaybeHandle<String> BigInt::ToString(Isolate* isolate, Handle<BigInt> bigint,
   // estimates).
   if (chars_written < chars_allocated) {
     result->set_length(chars_written, kReleaseStore);
-    int string_size = SeqOneByteString::SizeFor(chars_allocated);
-    int needed_size = SeqOneByteString::SizeFor(chars_written);
+    int string_size = ALIGN_TO_ALLOCATION_ALIGNMENT(
+        SeqOneByteString::SizeFor(chars_allocated));
+    int needed_size =
+        ALIGN_TO_ALLOCATION_ALIGNMENT(SeqOneByteString::SizeFor(chars_written));
     if (needed_size < string_size && !isolate->heap()->IsLargeObject(*result)) {
       Address new_end = result->address() + needed_size;
       isolate->heap()->CreateFillerObjectAt(new_end,
