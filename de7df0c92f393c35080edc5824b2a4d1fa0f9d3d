@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3980b260_54869bc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-07T11:24:45Z",
+      "side": 1,
+      "message": "maglev lgtm, didn\u0027t look at the rest",
+      "revId": "de7df0c92f393c35080edc5824b2a4d1fa0f9d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21402872_810179bb",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-07T11:24:45Z",
+      "side": 1,
+      "message": "move this todo to be just above the DCHECK guarding the condition (` DCHECK_EQ(alignment, kTaggedAligned)`)",
+      "range": {
+        "startLine": 399,
+        "startChar": 5,
+        "endLine": 399,
+        "endChar": 9
+      },
+      "revId": "de7df0c92f393c35080edc5824b2a4d1fa0f9d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
