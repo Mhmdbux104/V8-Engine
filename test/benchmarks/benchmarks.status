@@ -48,23 +48,25 @@
 # Slow variants.
 ['variant in [jitless, nooptimization, stress]', {
   # Slow tests.
-  'kraken/ai-astar': [PASS, SLOW],
-  'kraken/audio-beat-detection': [SLOW],
-  'kraken/audio-dft': [PASS, SLOW],
-  'kraken/imaging-darkroom': [PASS, SLOW],
-  'kraken/imaging-desaturate': [PASS, SLOW],
+  'kraken/ai-astar': [PASS, ['mode == debug', SKIP]],
+  'kraken/audio-beat-detection': [PASS, ['mode == debug', SKIP]],
+  'kraken/audio-dft': [PASS, ['mode == debug', SKIP]],
+  'kraken/audio-fft': [PASS, ['mode == debug', SKIP]],
+  'kraken/audio-oscillator': [PASS, SLOW],
+  'kraken/imaging-darkroom': [PASS, ['mode == debug', SKIP]],
+  'kraken/imaging-desaturate': [PASS, ['mode == debug', SKIP]],
+  'kraken/imaging-gaussian-blur' : [PASS, ['mode == debug', SKIP]],
+  'kraken/stanford-crypto-aes': [PASS, SLOW],
   'octane/code-load': [PASS, SLOW],
   'octane/crypto': [PASS, SLOW],
-  'octane/earley-boyer': [PASS, SLOW],
-  'octane/gbemu-part1': [PASS, SLOW],
+  'octane/earley-boyer': [PASS, ['mode == debug', SKIP]],
+  'octane/gbemu-part1': [PASS, ['mode == debug', SKIP]],
   'octane/navier-stokes': [PASS, SLOW],
   'octane/pdfjs': [PASS, SLOW],
 }],
 
 ['variant == stress', {
   # Too slow for stress mode.
-  'kraken/imaging-desaturate' : [PASS, ['mode == debug', SKIP]],
-  'kraken/imaging-gaussian-blur' : [PASS, ['mode == debug', SKIP]],
   'octane/mandreel': [SKIP],
   'octane/typescript': [SKIP],
   'octane/raytrace': [PASS, SLOW, ['tsan', SKIP]],
@@ -75,9 +77,6 @@
 
 ['variant == jitless', {
   # Too slow for jitless mode.
-  'kraken/audio-fft': [PASS, ['mode == debug', SKIP]],
-  'kraken/imaging-desaturate' : [PASS, ['mode == debug', SKIP]],
-  'kraken/imaging-gaussian-blur' : [PASS, ['mode == debug', SKIP]],
   'octane/zlib': [SKIP],
 }],
 
@@ -86,11 +85,6 @@
   'kraken/imaging-gaussian-blur': [SKIP],
   'octane/mandreel': [SKIP],
 }],  # 'variant in [jitless, stress] and tsan'
-
-['variant == nooptimization and mode == debug', {
-  # Too slow for nooptimization mode and debug.
-  'kraken/imaging-gaussian-blur': [SKIP],
-}],
 
 ['variant == stress_incremental_marking', {
   # Too slow for stress_incremental_marking.
