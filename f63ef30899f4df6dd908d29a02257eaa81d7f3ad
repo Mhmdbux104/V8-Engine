@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "f63ef30899f4df6dd908d29a02257eaa81d7f3ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c65989_214170ab",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-07T07:55:31Z",
+      "side": 1,
+      "message": "Can we remove this one? We generally don\u0027t keep versions for both sides of a boolean around.\n\n(I agree that the usual form of phrasing it positively is easier to think about though when working with negations.)",
+      "range": {
+        "startLine": 696,
+        "startChar": 7,
+        "endLine": 696,
+        "endChar": 23
+      },
+      "revId": "f63ef30899f4df6dd908d29a02257eaa81d7f3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
