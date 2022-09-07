@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "395b66f5_c0634980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2022-09-07T09:57:00Z",
+      "side": 1,
+      "message": "I mainly brought it up because this is something we forgot to do for the last flag that was added (hasIndices/d) which meant DevTools support (console printing) was lacking even after the feature had been enabled by default and shipped. If you’d rather not deal with this now, then maybe we could add TODO comments to these files so we don’t forget later?",
+      "parentUuid": "b7e7a57a_2f14b483",
+      "revId": "5d4567279e30e1e74588c022861b1d8dfc354a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93445c64_62023dcc",
         "filename": "src/codegen/external-reference.h",
         "patchSetId": 8
