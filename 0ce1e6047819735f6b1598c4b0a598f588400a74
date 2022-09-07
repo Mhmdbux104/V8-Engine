@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21820afc_6a4ceed3",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-07T16:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da84ead9_2c191f0c",
+      "range": {
+        "startLine": 441,
+        "startChar": 2,
+        "endLine": 441,
+        "endChar": 37
+      },
+      "revId": "0ce1e6047819735f6b1598c4b0a598f588400a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "671f9d47_8796d8c3",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-07T10:53:35Z",
       "side": 1,
       "message": "At this point we don\u0027t know if it\u0027s a symbol, so this label name is not correct. check_symbol_key maybe?",
+      "range": {
+        "startLine": 409,
+        "startChar": 54,
+        "endLine": 409,
+        "endChar": 67
+      },
+      "revId": "0ce1e6047819735f6b1598c4b0a598f588400a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f08f4b2d_23e47233",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-07T16:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "671f9d47_8796d8c3",
       "range": {
         "startLine": 409,
         "startChar": 54,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4345ed5f_13a74d4e",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-07T16:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bee18bb_65c031e3",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "0ce1e6047819735f6b1598c4b0a598f588400a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f32b9918_a0d9ca34",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-09-07T10:53:35Z",
       "side": 1,
       "message": "This name could be more descriptive",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "0ce1e6047819735f6b1598c4b0a598f588400a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "472c8d76_b63704d9",
+        "filename": "src/builtins/finalization-registry.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-07T16:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f32b9918_a0d9ca34",
       "range": {
         "startLine": 20,
         "startChar": 16,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c67ff3_e4e62ee9",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-07T16:07:02Z",
+      "side": 1,
+      "message": "Sorry, it\u0027s a rebase error.",
+      "parentUuid": "967845e2_8664f024",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 55
+      },
+      "revId": "0ce1e6047819735f6b1598c4b0a598f588400a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b05aef35_e9237c80",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-09-07T10:53:35Z",
       "side": 1,
       "message": "Could you add tests where you force the symbol to be GCd and check... something, what can you even check at that point any more... the weak map size? (Ditto for sets and weak refs.)",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "0ce1e6047819735f6b1598c4b0a598f588400a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ddeb6d_73ac5105",
+        "filename": "test/mjsunit/harmony/harmony-symbol-as-weakmap-key.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-07T16:07:02Z",
+      "side": 1,
+      "message": "Hi, Marja, it seems that we can\u0027t get the weakmap or weakset\u0027s size? I thought maybe we could add a runtime function to check the weak collection\u0027s size. WDYT? Thanks!",
+      "parentUuid": "b05aef35_e9237c80",
       "range": {
         "startLine": 7,
         "startChar": 1,
@@ -220,6 +364,78 @@
         "startChar": 2,
         "endLine": 9,
         "endChar": 7
+      },
+      "revId": "0ce1e6047819735f6b1598c4b0a598f588400a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0ca2841_143bf219",
+        "filename": "test/mjsunit/harmony/weakrefs/harmony-symbol-as-weakref-target.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-07T16:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdf1b054_c8b3a9d4",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "0ce1e6047819735f6b1598c4b0a598f588400a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c5e507_4605edc4",
+        "filename": "test/mjsunit/harmony/weakrefs/harmony-symbol-as-weakref-target.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-07T16:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0dde223_4c0c2b22",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "0ce1e6047819735f6b1598c4b0a598f588400a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85add260_94324374",
+        "filename": "test/mjsunit/harmony/weakrefs/harmony-symbol-as-weakref-target.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-07T16:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fd9a1b8_44e4cc1f",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 19
       },
       "revId": "0ce1e6047819735f6b1598c4b0a598f588400a74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
