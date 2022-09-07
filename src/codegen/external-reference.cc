@@ -471,7 +471,6 @@ static void f64_asin_wrapper(Address data) {
 
 FUNCTION_REFERENCE(f64_asin_wrapper_function, f64_asin_wrapper)
 
-
 static void f64_mod_wrapper(Address data) {
   double dividend = ReadUnalignedValue<double>(data);
   double divisor = ReadUnalignedValue<double>(data + sizeof(dividend));
@@ -583,6 +582,11 @@ ExternalReference::address_of_FLAG_harmony_regexp_unicode_sets() {
 // called address_of_FLAG_foo (easier grep-ability).
 ExternalReference ExternalReference::address_of_log_or_trace_osr() {
   return ExternalReference(&v8_flags.log_or_trace_osr);
+}
+
+ExternalReference
+ExternalReference::address_of_FLAG_harmony_symbol_as_weakmap_key_flag() {
+  return ExternalReference(&FLAG_harmony_symbol_as_weakmap_key);
 }
 
 ExternalReference ExternalReference::address_of_builtin_subclassing_flag() {
@@ -1327,8 +1331,8 @@ void tsan_relaxed_store_16_bits(Address addr, int64_t value) {
 
 void tsan_relaxed_store_32_bits(Address addr, int64_t value) {
 #if V8_TARGET_ARCH_X64
-    base::Relaxed_Store(reinterpret_cast<base::Atomic32*>(addr),
-                        static_cast<base::Atomic32>(value));
+  base::Relaxed_Store(reinterpret_cast<base::Atomic32*>(addr),
+                      static_cast<base::Atomic32>(value));
 #else
   UNREACHABLE();
 #endif  // V8_TARGET_ARCH_X64
