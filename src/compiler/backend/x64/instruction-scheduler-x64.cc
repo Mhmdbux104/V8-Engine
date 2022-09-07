@@ -401,6 +401,8 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64MovqCompressTagged:
     case kX64MovqDecodeSandboxedPointer:
     case kX64MovqEncodeSandboxedPointer:
+    case kX64MovqDecodeBoundedSize:
+    case kX64MovqEncodeBoundedSize:
     case kX64Movq:
     case kX64Movsd:
     case kX64Movss:

@@ -3288,19 +3288,11 @@ void MacroAssembler::RecordWriteField(Register object, int offset,
   Bind(&done);
 }
 
-void TurboAssembler::EncodeSandboxedPointer(const Register& value) {
-  ASM_CODE_COMMENT(this);
+void TurboAssembler::LoadSandboxedPointerField(
+    const Register& destination, const MemOperand& field_operand) {
 #ifdef V8_ENABLE_SANDBOX
-  Sub(value, value, kPtrComprCageBaseRegister);
-  Mov(value, Operand(value, LSL, kSandboxedPointerShift));
-#else
-  UNREACHABLE();
-#endif
-}
-
-void TurboAssembler::DecodeSandboxedPointer(const Register& value) {
   ASM_CODE_COMMENT(this);
-#ifdef V8_ENABLE_SANDBOX
+  Ldr(destination, field_operand);
   Add(value, kPtrComprCageBaseRegister,
       Operand(value, LSR, kSandboxedPointerShift));
 #else
@@ -3308,21 +3300,43 @@ void TurboAssembler::DecodeSandboxedPointer(const Register& value) {
 #endif
 }
 
-void TurboAssembler::LoadSandboxedPointerField(
-    const Register& destination, const MemOperand& field_operand) {
-  ASM_CODE_COMMENT(this);
-  Ldr(destination, field_operand);
-  DecodeSandboxedPointer(destination);
-}
-
 void TurboAssembler::StoreSandboxedPointerField(
     const Register& value, const MemOperand& dst_field_operand) {
+#ifdef V8_ENABLE_SANDBOX
   ASM_CODE_COMMENT(this);
   UseScratchRegisterScope temps(this);
   Register scratch = temps.AcquireX();
-  Mov(scratch, value);
-  EncodeSandboxedPointer(scratch);
+  Sub(scratch, value, kPtrComprCageBaseRegister);
+  Mov(scratch, Operand(scratch, LSL, kSandboxedPointerShift));
   Str(scratch, dst_field_operand);
+#else
+  UNREACHABLE();
+#endif
+}
+
+void TurboAssembler::LoadBoundedSizeField(const Register& destination,
+                                          const MemOperand& field_operand) {
+#ifdef V8_ENABLE_SANDBOX
+  Mov(value, Operand(value, LSL, kBoundedSizeShift));
+  ASM_CODE_COMMENT(this);
+  Ldr(destination, field_operand);
+  Mov(destination, Operand(destination, LSL, kBoundedSizeShift));
+#else
+  UNREACHABLE();
+#endif
+}
+
+void TurboAssembler::StoreBoundedSizeField(
+    const Register& value, const MemOperand& dst_field_operand) {
+#ifdef V8_ENABLE_SANDBOX
+  ASM_CODE_COMMENT(this);
+  UseScratchRegisterScope temps(this);
+  Register scratch = temps.AcquireX();
+  Mov(scratch, Operand(value, LSR, kBoundedSizeShift));
+  Str(scratch, dst_field_operand);
+#else
+  UNREACHABLE();
+#endif
 }
 
 void TurboAssembler::LoadExternalPointerField(Register destination,

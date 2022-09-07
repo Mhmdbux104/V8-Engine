@@ -335,6 +335,9 @@ ArchOpcode GetLoadOpcode(LoadRepresentation load_rep) {
     case MachineRepresentation::kSandboxedPointer:
       opcode = kX64MovqDecodeSandboxedPointer;
       break;
+    case MachineRepresentation::kBoundedSize:
+      opcode = kX64MovqDecodeBoundedSize;
+      break;
     case MachineRepresentation::kSimd128:
       opcode = kX64Movdqu;
       break;
@@ -374,6 +377,8 @@ ArchOpcode GetStoreOpcode(StoreRepresentation store_rep) {
       return kX64Movq;
     case MachineRepresentation::kSandboxedPointer:
       return kX64MovqEncodeSandboxedPointer;
+    case MachineRepresentation::kBoundedSize:
+      return kX64MovqEncodeBoundedSize;
     case MachineRepresentation::kSimd128:
       return kX64Movdqu;
     case MachineRepresentation::kSimd256:  // Fall through.

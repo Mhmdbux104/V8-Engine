@@ -1452,15 +1452,18 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // Transform a SandboxedPointer from/to its encoded form, which is used when
   // the pointer is stored on the heap and ensures that the pointer will always
   // point into the sandbox.
-  void EncodeSandboxedPointer(const Register& value);
-  void DecodeSandboxedPointer(const Register& value);
-
-  // Load and decode a SandboxedPointer from the heap.
   void LoadSandboxedPointerField(const Register& destination,
                                  const MemOperand& field_operand);
-  // Encode and store a SandboxedPointer to the heap.
   void StoreSandboxedPointerField(const Register& value,
                                   const MemOperand& dst_field_operand);
+
+  // Transform a BoundedSize from/to its encoded form, which is used when the
+  // value is stored on the heap and which ensures that the value will always
+  // be smaller than kMaxSafeBufferSizeForSandbox after decoding.
+  void LoadBoundedSizeField(const Register& destination,
+                            const MemOperand& field_operand);
+  void StoreBoundedSizeField(const Register& value,
+                             const MemOperand& dst_field_operand);
 
   // Loads a field containing off-heap pointer and does necessary decoding
   // if sandboxed external pointers are enabled.

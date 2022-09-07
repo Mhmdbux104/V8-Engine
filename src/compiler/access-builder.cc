@@ -380,7 +380,11 @@ FieldAccess AccessBuilder::ForJSArrayBufferViewByteLength() {
                         MaybeHandle<Name>(),
                         MaybeHandle<Map>(),
                         TypeCache::Get()->kJSArrayBufferViewByteLengthType,
+#ifdef V8_ENABLE_SANDBOX
+                        MachineType::BoundedSize(),
+#else
                         MachineType::UintPtr(),
+#endif
                         kNoWriteBarrier,
                         "JSArrayBufferViewByteLength"};
   return access;
@@ -393,7 +397,11 @@ FieldAccess AccessBuilder::ForJSArrayBufferViewByteOffset() {
                         MaybeHandle<Name>(),
                         MaybeHandle<Map>(),
                         TypeCache::Get()->kJSArrayBufferViewByteOffsetType,
+#ifdef V8_ENABLE_SANDBOX
+                        MachineType::BoundedSize(),
+#else
                         MachineType::UintPtr(),
+#endif
                         kNoWriteBarrier,
                         "JSArrayBufferViewByteOffset"};
   return access;
@@ -406,7 +414,11 @@ FieldAccess AccessBuilder::ForJSTypedArrayLength() {
                         MaybeHandle<Name>(),
                         MaybeHandle<Map>(),
                         TypeCache::Get()->kJSTypedArrayLengthType,
+#ifdef V8_ENABLE_SANDBOX
+                        MachineType::BoundedSize(),
+#else
                         MachineType::UintPtr(),
+#endif
                         kNoWriteBarrier,
                         "JSTypedArrayLength"};
   return access;
