@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140366f0_025c4881",
+        "filename": "src/objects/js-array-buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-07T12:59:55Z",
+      "side": 1,
+      "message": "This is a bit hacky, maybe there\u0027s a better way? I had to add it because I renamed the fields in torque to `raw_...` so that torque code continued to work correctly when accessing `.byte_length` etc. (which now call into the respective CSA functions).",
+      "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c060cf55_d3ffcbc0",
+        "filename": "src/objects/js-array-buffer.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-07T12:59:55Z",
+      "side": 1,
+      "message": "Does this field need to be a size_t or could it also be a uint32_t? That would cause different TypedArrays to have different maximum byte_lengths though. A Uint8Array could only cover a 4GB ArrayBuffer, while a Uint32Array would support up to 16GB, so that\u0027s probably not great?",
+      "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
