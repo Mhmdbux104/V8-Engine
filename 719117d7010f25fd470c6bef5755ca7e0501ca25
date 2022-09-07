@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65690f9b_9f9da05f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-07T11:22:31Z",
+      "side": 1,
+      "message": "this checks if either of the bits is set, `test` does the equivalent of `and`. You want to check if these two bits are different, right?",
+      "range": {
+        "startLine": 2337,
+        "startChar": 27,
+        "endLine": 2337,
+        "endChar": 49
+      },
+      "revId": "719117d7010f25fd470c6bef5755ca7e0501ca25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
