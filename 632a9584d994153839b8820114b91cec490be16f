@@ -103,6 +103,30 @@
       },
       "revId": "632a9584d994153839b8820114b91cec490be16f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e1b6aa8_7cf0f162",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5730,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-07T09:05:00Z",
+      "side": 1,
+      "message": "Ah, no no, I meant purely for making this clearer to the reader that it\u0027s the same register, and not e.g., a new register whose initial value is copied from another register.\n\nTo understand  Register instance \u003d constructor_then_instance; the reader has to go to the Register and figure out the copy ctor, whereas with the reference version it\u0027s clear it\u0027s not.\n\nBut anyhow, this is just a nit / personal preference, it\u0027s fine either way.",
+      "parentUuid": "4762b546_9b477e0c",
+      "range": {
+        "startLine": 5730,
+        "startChar": 2,
+        "endLine": 5730,
+        "endChar": 48
+      },
+      "revId": "632a9584d994153839b8820114b91cec490be16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
