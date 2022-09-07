@@ -4565,6 +4565,8 @@ void Genesis::InitializeGlobal_harmony_regexp_unicode_sets() {
   native_context()->set_regexp_prototype_map(regexp_prototype->map());
 }
 
+void Genesis::InitializeGlobal_harmony_symbol_as_weakmap_key() { return; }
+
 void Genesis::InitializeGlobal_harmony_shadow_realm() {
   if (!FLAG_harmony_shadow_realm) return;
   Factory* factory = isolate()->factory();
