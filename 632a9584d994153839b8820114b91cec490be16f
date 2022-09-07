@@ -16,6 +16,69 @@
       "message": "PTAL, I reached into my bag of dark interpreter magic tricks and think I got the constructor+instance register we discussed working.",
       "revId": "632a9584d994153839b8820114b91cec490be16f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f49d7c_011fc3b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-07T06:53:54Z",
+      "side": 1,
+      "message": "lgtm, thanks for solving my registerlist problems",
+      "revId": "632a9584d994153839b8820114b91cec490be16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "def7864a_31076615",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-07T06:53:54Z",
+      "side": 1,
+      "message": "This comment should now say constructor_then_instance or constructor_or_instance",
+      "range": {
+        "startLine": 1816,
+        "startChar": 46,
+        "endLine": 1816,
+        "endChar": 57
+      },
+      "revId": "632a9584d994153839b8820114b91cec490be16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7110c36_f7cc0967",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5730,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-07T06:53:54Z",
+      "side": 1,
+      "message": "Copying registers is sus, I had to go to the code to know what this means. \"Register\u0026 instance \u003d constructor_then_instance;\" to make it more obvious what this does?",
+      "range": {
+        "startLine": 5730,
+        "startChar": 2,
+        "endLine": 5730,
+        "endChar": 48
+      },
+      "revId": "632a9584d994153839b8820114b91cec490be16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
