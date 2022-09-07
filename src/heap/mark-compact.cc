@@ -4345,6 +4345,7 @@ void FullEvacuator::RawEvacuatePage(MemoryChunk* chunk, intptr_t* live_bytes) {
           // thread for simplicity reasons.
           collector_->ReportAbortedEvacuationCandidateDueToOOM(
               failed_object.address(), static_cast<Page*>(chunk));
+          chunk->SetFlag(Page::COMPACTION_WAS_ABORTED);
         }
       }
       break;
@@ -5378,6 +5379,7 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
 
 void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToOOM(
     Address failed_start, Page* page) {
+  DCHECK(!page->IsFlagSet(Page::COMPACTION_WAS_ABORTED));
   base::MutexGuard guard(&mutex_);
   aborted_evacuation_candidates_due_to_oom_.push_back(
       std::make_pair(failed_start, page));
@@ -5385,6 +5387,7 @@ void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToOOM(
 
 void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToFlags(
     Address failed_start, Page* page) {
+  DCHECK(!page->IsFlagSet(Page::COMPACTION_WAS_ABORTED));
   base::MutexGuard guard(&mutex_);
   aborted_evacuation_candidates_due_to_flags_.push_back(
       std::make_pair(failed_start, page));
@@ -5395,7 +5398,8 @@ namespace {
 void ReRecordPage(Heap* heap,
                   v8::internal::NonAtomicMarkingState* marking_state,
                   Address failed_start, Page* page) {
-  page->SetFlag(Page::COMPACTION_WAS_ABORTED);
+  DCHECK(page->IsFlagSet(Page::COMPACTION_WAS_ABORTED));
+
   // Aborted compaction page. We have to record slots here, since we
   // might not have recorded them in first place.
 
