@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45b44cdd_93d64cb0",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4137,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-07T13:46:07Z",
+      "side": 1,
+      "message": "Ah, thanks for pointing out those tests! I wasn\u0027t aware of those.\n\nSynchronizing this seems tricky, maybe we get away by creating one isolate at the start of those tests.",
+      "parentUuid": "fb03efcf_127db997",
+      "revId": "78233d3ffa31cefc62a98d86275a9754ddc0e101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc61cf05_1bf771e2",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 12
