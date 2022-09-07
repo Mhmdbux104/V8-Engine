@@ -79,6 +79,30 @@
       },
       "revId": "632a9584d994153839b8820114b91cec490be16f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4762b546_9b477e0c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5730,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-07T08:55:04Z",
+      "side": 1,
+      "message": "We generally consider `Register`s to be value types (cf. how they\u0027re passed by value into functions), representing the register that holds a value rather than the value itself. So, copy construction of a register reads to me like register aliasing, do you think it looks too much like a potential value move? I could change to `const Register\u0026 instance \u003d constructor_then_instance`, but we\u0027d still end up copying when passing into e.g. `BuildSuperCallOptimization`",
+      "parentUuid": "d7110c36_f7cc0967",
+      "range": {
+        "startLine": 5730,
+        "startChar": 2,
+        "endLine": 5730,
+        "endChar": 48
+      },
+      "revId": "632a9584d994153839b8820114b91cec490be16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
