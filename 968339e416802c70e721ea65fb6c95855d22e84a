@@ -1,0 +1,438 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee325cc_b1ed248b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "first round of comments",
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98200656_913eb989",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "Please rename it to AlignToAllocationAlignment to be uniform with the macro name.",
+      "range": {
+        "startLine": 599,
+        "startChar": 41,
+        "endLine": 599,
+        "endChar": 62
+      },
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9425431_210efdce",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "I think you can use AlignIf8GbCompression() here too to be uniform.",
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b8f344_2c8b1dbb",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4003,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "This is not correct - this function will generate the check but it will return the aligned value regardless of the result of the check.\nYou should either use a variable (`TVARIABLE(IntPtrT, result);`) and set it to respective value depending on the control flow or do not generate the check at all and unconditionally align the value.\nLet\u0027s start with branchy version and then check which variant is better on the benchmarks.",
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02162155_95291d08",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "Please add a comment about what does it do and when.",
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e9ee06_28675322",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "Here and below, please use TODO(v8:13070) instead.",
+      "range": {
+        "startLine": 753,
+        "startChar": 3,
+        "endLine": 753,
+        "endChar": 17
+      },
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc31d696_912e13af",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "Note, currently you are not using this approach but it might work better with the branchy AlignIf8GbCompression implementation and 8-byte alignment.",
+      "range": {
+        "startLine": 761,
+        "startChar": 33,
+        "endLine": 762,
+        "endChar": 48
+      },
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a184301b_083a6c4f",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "I think name is fine but please add a comment about why/how it\u0027s different from OBJECT_POINTER_ALIGN and a TODO to consider merging this with OBJECT_POINTER_ALIGN instead.",
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700fd632_76a5aacc",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "Please rename it to AlignToAllocationAlignment to be uniform.",
+      "range": {
+        "startLine": 134,
+        "startChar": 22,
+        "endLine": 134,
+        "endChar": 43
+      },
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad9a56e_237146a6",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is correct/enough.\nIIUC both the `size` and `state-\u003esize()` must already be properly aligned. Otherwise, I\u0027m afraid if we fold multiple objects requiring padding together they they will overlap in memory.\n\nLet\u0027s write a \"regression\" unit test for this case.",
+      "range": {
+        "startLine": 284,
+        "startChar": 42,
+        "endLine": 284,
+        "endChar": 69
+      },
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db5b120_c3403516",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "This is an integer value, you could have just ALIGN_TO_ALLOCATION_ALIGNMENT\u0027ed it at compile time.",
+      "range": {
+        "startLine": 333,
+        "startChar": 62,
+        "endLine": 333,
+        "endChar": 73
+      },
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed693dea_2078836d",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "Please introduce a local variable for this to improve code readability.",
+      "range": {
+        "startLine": 364,
+        "startChar": 23,
+        "endLine": 364,
+        "endChar": 74
+      },
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d07a1d_6697094e",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "We should neither copy ...",
+      "range": {
+        "startLine": 2134,
+        "startChar": 58,
+        "endLine": 2134,
+        "endChar": 69
+      },
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f935bf_2a1ed824",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2141,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "... nor visit the alignment padding.",
+      "range": {
+        "startLine": 2141,
+        "startChar": 47,
+        "endLine": 2141,
+        "endChar": 58
+      },
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2576f721_d82c1cd6",
+        "filename": "src/heap/free-list.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "Q for GC team: do we need this alignment here or should the `SelectFreeListCategoryType()` take care of properly bucketing the sizes by taking into account the required allocation alignment?",
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e3c3865_0591683e",
+        "filename": "src/heap/free-list.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0116e93a_fef587cf",
+        "filename": "src/heap/free-list.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "Ditto but about SelectFastAllocationFreeListCategoryType.",
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ec917c_0335e0ca",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3109,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "I think for V8_COMPRESS_POINTERS_8GB_BOOL mode - no.",
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c828f802_16bcea45",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3122,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "I think you can just `if (V8_COMPRESS_POINTERS_8GB_BOOL) return 0;` instead of the changes below. `kDoubleAligned` work for free and instead of using `kDoubleUnaligned` we should update the HeapNumber layout.",
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "730cd42b_90e7b53d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3126,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "Please move this to HeapNumber class definition as a TODO.",
+      "range": {
+        "startLine": 3126,
+        "startChar": 19,
+        "endLine": 3126,
+        "endChar": 70
+      },
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7bb14d_bdde0f17",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "Please add blocks {} for then and else.",
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d84612_24107e87",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-08T18:30:32Z",
+      "side": 1,
+      "message": "We might need a similar change in MapSpace::RoundSizeDownToObjectAlignment.",
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
