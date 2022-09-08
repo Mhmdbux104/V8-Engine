@@ -49,7 +49,7 @@ vars = {
   'gn_version': 'git_revision:00b741b1568d56cf4e117dcb9f70cd42653b4c78',
 
   # luci-go CIPD package version.
-  'luci_go': 'git_revision:3226112a79a7c2de84c3186191e24dd61680a77d',
+  'luci_go': 'git_revision:c93fd3c5ebdc3999eea86a7623dbd1ed4b40bc78',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling Fuchsia sdk
@@ -92,11 +92,11 @@ vars = {
 
 deps = {
   'base/trace_event/common':
-    Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + '640fc6dc86d5e75e6c7e8006cb45fb46c91014e0',
+    Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + '5471721eea665189e359063f4a58da502637e499',
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '24bb6108a40a44bda3a7fa88d906c0774034df08',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '31e2a0ea9def95725fac5211c436dd87fde77b7e',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '46ab4c32d461f34456161fac6cd58d203c5083e9',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'fdbadb81ab5bc431f03f63075feba6322ebe08bd',
   'buildtools/clang_format/script':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/clang/tools/clang-format.git' + '@' + '8b525d2747f2584fc35d8c7e612e66f377858df7',
   'buildtools/linux64': {
@@ -120,7 +120,7 @@ deps = {
     'condition': 'host_os == "mac"',
   },
   'buildtools/third_party/libc++/trunk':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + '85a3363f04e1e0e7b85d62d5d9a419e039755262',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + '0bcb3f7dbb17aec41ef73530bfea8e54be5c2e79',
   'buildtools/third_party/libc++abi/trunk':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + '6285577a9df73170c1496b78542a2c18fa2352fd',
   'buildtools/third_party/libunwind/trunk':
@@ -198,7 +198,7 @@ deps = {
       'dep_type': 'cipd',
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + '7ee071132a536a6616589cc2411674d1b459b4da',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + '9c962f2acd2c22f46feedab55381cc1937bddb39',
     'condition': 'checkout_android',
   },
   'third_party/colorama/src': {
@@ -206,7 +206,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + 'a089281a82f9481e246dcc1292145d0e8635f51c',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '360ece5d102b89b748bf53ab7224c9e93735c465',
   'third_party/fuchsia-sdk/sdk': {
     'packages': [
         {
@@ -249,9 +249,9 @@ deps = {
       'condition': 'checkout_android',
   },
   'third_party/zlib':
-    Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '9f4113d3bae3285a4511fd7c827baf64b4f9eb4b',
+    Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + 'aaa0defe835ba2cc942f4ea134769e1d40aab9a6',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '0a2285903bf27182c56d8a1cc8b0e0d8a1ce8c31',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '06b66e0116fd0f48b85f522eb39f543fb641db5c',
   'tools/luci-go': {
       'packages': [
         {
