@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d55721_d777c8c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-08T14:15:21Z",
+      "side": 1,
+      "message": "PTAL... quite the story. I hope that both the CL description and the bug have enough details.",
+      "revId": "00b57a2f5be18755b00de5764c5e1881d78afb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
