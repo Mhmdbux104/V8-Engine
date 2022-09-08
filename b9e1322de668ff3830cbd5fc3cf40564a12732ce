@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af84191c_a46673ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-08T09:40:35Z",
+      "side": 1,
+      "message": "PTAL. This loop looks fishy and I want to ensure that we\u0027re not stuck in an endless loop there if we keep hitting an exception.",
+      "revId": "b9e1322de668ff3830cbd5fc3cf40564a12732ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
