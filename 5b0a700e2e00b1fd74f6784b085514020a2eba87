@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49841830_cbe6d8ac",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2889,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-08T12:34:13Z",
+      "side": 1,
+      "message": "I think that\u0027s not possible due to the different root map.\nI\u0027ve already added explicitly a test for this in the context-unittest.cc",
+      "parentUuid": "db1ba15a_4d6841a8",
+      "range": {
+        "startLine": 2888,
+        "startChar": 3,
+        "endLine": 2889,
+        "endChar": 69
+      },
+      "revId": "5b0a700e2e00b1fd74f6784b085514020a2eba87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d895419_3f105b26",
         "filename": "src/heap/factory.h",
         "patchSetId": 13
