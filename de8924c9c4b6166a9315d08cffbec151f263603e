@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a525a756_bfeeced9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-08T09:32:36Z",
+      "side": 1,
+      "message": "ptal.\n\nI\u0027m intentionally only changing this for MinorMC to keep Scavenger performance as-is.",
+      "revId": "de8924c9c4b6166a9315d08cffbec151f263603e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
