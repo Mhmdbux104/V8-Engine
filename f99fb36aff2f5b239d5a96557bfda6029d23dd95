@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88fde76a_b481213a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545138
+      },
+      "writtenOn": "2022-09-08T02:53:51Z",
+      "side": 1,
+      "message": "Update: I don\u0027t see any other methods to update these fields that weren\u0027t already covered in this CL",
+      "parentUuid": "26f43696_9ad1db65",
+      "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "140366f0_025c4881",
