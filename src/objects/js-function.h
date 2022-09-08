@@ -245,6 +245,9 @@ class JSFunction : public TorqueGeneratedJSFunction<
 
   // Unconditionally clear the type feedback vector.
   void ClearTypeFeedbackInfo();
+  // As above, but clears *all* slots - even those that we usually keep (e.g.:
+  // BinaryOp feedback).
+  void ClearAllTypeFeedbackInfoForTesting();
 
   // Resets function to clear compiled data after bytecode has been flushed.
   inline bool NeedsResetDueToFlushedBytecode();

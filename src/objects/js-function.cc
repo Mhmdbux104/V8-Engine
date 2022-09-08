@@ -1376,6 +1376,18 @@ void JSFunction::ClearTypeFeedbackInfo() {
   }
 }
 
+void JSFunction::ClearAllTypeFeedbackInfoForTesting() {
+  ResetIfCodeFlushed();
+  if (has_feedback_vector()) {
+    FeedbackVector vector = feedback_vector();
+    Isolate* isolate = GetIsolate();
+    if (vector.ClearAllSlotsForTesting(isolate)) {
+      IC::OnFeedbackChanged(isolate, vector, FeedbackSlot::Invalid(),
+                            "ClearAllTypeFeedbackInfoForTesting");
+    }
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
 
