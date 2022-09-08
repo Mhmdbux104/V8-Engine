@@ -134,7 +134,6 @@ class ReadOnlyArtifacts;
 class RegExpStack;
 class RootVisitor;
 class SetupIsolateDelegate;
-class SharedObjectConveyors;
 class Simulator;
 class SnapshotData;
 class StringForwardingTable;
@@ -1988,6 +1987,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return shared_isolate_;
   }
 
+  bool is_shared_space_isolate() const { return is_shared_space_isolate_; }
+  Isolate* shared_space_isolate() const {
+    return shared_space_isolate_.value();
+  }
+
   void set_shared_isolate(Isolate* shared_isolate) {
     DCHECK(shared_isolate->is_shared());
     DCHECK_NULL(shared_isolate_);
@@ -1999,14 +2003,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   GlobalSafepoint* global_safepoint() const { return global_safepoint_.get(); }
 
   bool owns_shareable_data() { return owns_shareable_data_; }
-
-  SharedObjectConveyors* GetSharedObjectConveyors() const {
-    if (is_shared()) return shared_object_conveyors_.get();
-    if (shared_isolate()) {
-      return shared_isolate()->shared_object_conveyors_.get();
-    }
-    return nullptr;
-  }
 
   bool log_object_relocation() const { return log_object_relocation_; }
 
@@ -2098,6 +2094,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   static Isolate* GetProcessWideSharedIsolate(bool* created_shared_isolate);
   static void DeleteProcessWideSharedIsolate();
 
+  static Isolate* process_wide_shared_space_isolate_;
+
   static base::Thread::LocalStorageKey per_isolate_thread_data_key_;
   static base::Thread::LocalStorageKey isolate_key_;
   static std::atomic<bool> isolate_key_created_;
@@ -2150,6 +2148,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void AttachToSharedIsolate();
   void DetachFromSharedIsolate();
 
+  void AttachToSharedSpaceIsolate(Isolate* shared_space_isolate);
+  void DetachFromSharedSpaceIsolate();
+
   // This class contains a collection of data accessible from both C++ runtime
   // and compiled code (including assembly stubs, builtins, interpreter bytecode
   // handlers and optimized code).
@@ -2158,6 +2159,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Set to true if this isolate is used as shared heap. This field must be set
   // before Heap is constructed, as Heap's constructor consults it.
   const bool is_shared_;
+
+  // Set to true if this isolate is used as main isolate with a shared space.
+  bool is_shared_space_isolate_{false};
 
   std::unique_ptr<IsolateAllocator> isolate_allocator_;
   Heap heap_;
@@ -2400,12 +2404,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Otherwise this is populated for all Isolates.
   std::vector<Object> shared_heap_object_cache_;
 
-  // When sharing data among isolates, an isolate can send and receive shared
-  // objects with the ValueSerializer and ValueDeserializer. Shared objects that
-  // are in transit use PersistentHandles owned by this data structure to keep
-  // them alive.
-  std::unique_ptr<SharedObjectConveyors> shared_object_conveyors_;
-
   // Used during builtins compilation to build the builtins constants table,
   // which is stored on the root list prior to serialization.
   BuiltinsConstantsTableBuilder* builtins_constants_table_builder_ = nullptr;
@@ -2471,6 +2469,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   //
   // When non-null, it is identical to process_wide_shared_isolate_.
   Isolate* shared_isolate_ = nullptr;
+
+  // Stores the isolate containing the shared space.
+  base::Optional<Isolate*> shared_space_isolate_;
 
 #ifdef V8_COMPRESS_POINTERS
   // The external pointer handle to the Isolate's main thread's WaiterQueueNode.

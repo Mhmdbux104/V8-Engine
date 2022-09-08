@@ -13,7 +13,6 @@
 #include "src/base/threaded-list.h"
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/codegen/machine-type.h"
-#include "src/codegen/macro-assembler.h"
 #include "src/codegen/register.h"
 #include "src/codegen/reglist.h"
 #include "src/common/globals.h"
@@ -548,7 +547,7 @@ void MaglevCompiler::Compile(LocalIsolate* local_isolate,
         compilation_info->toplevel_compilation_unit();
     std::cout << "Compiling " << Brief(*top_level_unit->function().object())
               << " with Maglev\n";
-    top_level_unit->bytecode().object()->Disassemble(std::cout);
+    BytecodeArray::Disassemble(top_level_unit->bytecode().object(), std::cout);
     top_level_unit->feedback().object()->Print(std::cout);
   }
 

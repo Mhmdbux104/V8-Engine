@@ -232,6 +232,7 @@ class DefaultExecutionPool(ContextPool):
           except:
             # TODO(machenbach): Handle a few known types of internal errors
             # gracefully, e.g. missing test files.
+            logging.exception('Internal error in a worker process.')
             internal_error = True
             continue
           finally:
@@ -251,7 +252,7 @@ class DefaultExecutionPool(ContextPool):
       self._terminate()
 
     if internal_error:
-      raise Exception("Internal error in a worker process.")
+      raise Exception('Internal error in a worker process.')
 
   def _advance_more(self, gen):
     while self.processing_count < self.num_workers * self.BUFFER_FACTOR:
@@ -318,14 +319,25 @@ class DefaultExecutionPool(ContextPool):
     # Drain the queues to prevent stderr chatter when queues are garbage
     # collected.
     self.notify("Draining queues")
+    # TODO(https://crbug.com/v8/13113): Remove extra logging after
+    # investigation.
+    elem_count = 0
     try:
-      while True: self.work_queue.get(False)
+      while True:
+        self.work_queue.get(False)
+        elem_count += 1
+        if elem_count < 200:
+          logging.info('Drained an element from work queue.')
     except Empty:
       pass
     except:
       logging.exception('Error draining work queue.')
     try:
-      while True: self.done_queue.get(False)
+      while True:
+        self.done_queue.get(False)
+        elem_count += 1
+        if elem_count < 200:
+          logging.info('Drained an element from done queue.')
     except Empty:
       pass
     except:

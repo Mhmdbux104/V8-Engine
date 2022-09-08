@@ -16,6 +16,7 @@
 #include "src/base/bits.h"
 #include "src/base/flags.h"
 #include "src/base/logging.h"
+#include "src/base/macros.h"
 #include "src/base/once.h"
 #include "src/base/platform/memory.h"
 #include "src/base/platform/mutex.h"
@@ -470,7 +471,7 @@ GarbageCollector Heap::SelectGarbageCollector(AllocationSpace space,
   }
 
   if (incremental_marking()->IsMajorMarking() &&
-      incremental_marking()->IsMarkingComplete() &&
+      incremental_marking()->IsMajorMarkingComplete() &&
       AllocationLimitOvershotByLargeMargin()) {
     *reason = "Incremental marking needs finalization";
     return GarbageCollector::MARK_COMPACTOR;
@@ -501,9 +502,9 @@ void Heap::SetGCState(HeapState state) {
   gc_state_.store(state, std::memory_order_relaxed);
 }
 
-bool Heap::IsGCWithoutStack() const {
+bool Heap::IsGCWithStack() const {
   return local_embedder_heap_tracer()->embedder_stack_state() ==
-         cppgc::EmbedderStackState::kNoHeapPointers;
+         cppgc::EmbedderStackState::kMayContainHeapPointers;
 }
 
 void Heap::PrintShortHeapStatistics() {
@@ -3094,6 +3095,7 @@ static_assert(!USE_ALLOCATION_ALIGNMENT_BOOL ||
               (HeapNumber::kValueOffset & kDoubleAlignmentMask) == kTaggedSize);
 
 int Heap::GetMaximumFillToAlign(AllocationAlignment alignment) {
+  // FIXME(teodutu): do fillers make sense anymore with an 8GB+ heap?
   switch (alignment) {
     case kTaggedAligned:
       return 0;
@@ -3109,8 +3111,13 @@ int Heap::GetMaximumFillToAlign(AllocationAlignment alignment) {
 int Heap::GetFillToAlign(Address address, AllocationAlignment alignment) {
   if (alignment == kDoubleAligned && (address & kDoubleAlignmentMask) != 0)
     return kTaggedSize;
-  if (alignment == kDoubleUnaligned && (address & kDoubleAlignmentMask) == 0)
+  // FIXME(teodutu): With 8GB+ pointer compression, the number in a HeapNumber
+  // is unaligned. Modify the HeapNumber layout so it remains aligned.
+  if (!V8_COMPRESS_POINTERS_8GB_BOOL &&
+      (alignment == kDoubleUnaligned &&
+       (address & kDoubleAlignmentMask) == 0)) {
     return kDoubleSize - kTaggedSize;  // No fill if double is always aligned.
+  }
   return 0;
 }
 
@@ -3209,6 +3216,8 @@ namespace {
 void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
                               ClearFreedMemoryMode clear_memory_mode) {
   if (size == 0) return;
+  DCHECK_IMPLIES(V8_COMPRESS_POINTERS_8GB_BOOL,
+                 IsAligned(addr, kObjectAlignment8GbHeap));
   HeapObject filler = HeapObject::FromAddress(addr);
   ReadOnlyRoots roots(heap);
   if (size == kTaggedSize) {
@@ -3792,7 +3801,7 @@ size_t Heap::NewSpaceCapacity() {
 
 void Heap::FinalizeIncrementalMarkingIfComplete(
     GarbageCollectionReason gc_reason) {
-  if (incremental_marking()->IsMarkingComplete()) {
+  if (incremental_marking()->IsMajorMarkingComplete()) {
     CollectAllGarbage(current_gc_flags_, gc_reason, current_gc_callback_flags_);
   }
 }
@@ -3856,6 +3865,8 @@ void Heap::NotifyObjectLayoutChange(
 
 void Heap::NotifyObjectSizeChange(HeapObject object, int old_size, int new_size,
                                   ClearRecordedSlots clear_recorded_slots) {
+  old_size = ALIGN_TO_ALLOCATION_ALIGNMENT(old_size);
+  new_size = ALIGN_TO_ALLOCATION_ALIGNMENT(new_size);
   DCHECK_LE(new_size, old_size);
   if (new_size == old_size) return;
 
@@ -4895,7 +4906,7 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints) {
   DCHECK(kMaxRegularHeapObjectSize >=
          (JSArray::kHeaderSize +
           FixedArray::SizeFor(JSArray::kInitialMaxFastElementArray) +
-          AllocationMemento::kSize));
+          ALIGN_TO_ALLOCATION_ALIGNMENT(AllocationMemento::kSize)));
 
   code_range_size_ = constraints.code_range_size_in_bytes();
 
@@ -5058,7 +5069,7 @@ bool Heap::ShouldExpandOldGenerationOnSlowAllocation(LocalHeap* local_heap) {
 
   if (ShouldOptimizeForLoadTime()) return true;
 
-  if (IsMarkingComplete(local_heap)) {
+  if (IsMajorMarkingComplete(local_heap)) {
     return !AllocationLimitOvershotByLargeMargin();
   }
 
@@ -5080,9 +5091,9 @@ bool Heap::IsMainThreadParked(LocalHeap* local_heap) {
   return local_heap->main_thread_parked_;
 }
 
-bool Heap::IsMarkingComplete(LocalHeap* local_heap) {
+bool Heap::IsMajorMarkingComplete(LocalHeap* local_heap) {
   if (!local_heap || !local_heap->is_main_thread()) return false;
-  return incremental_marking()->IsMarkingComplete();
+  return incremental_marking()->IsMajorMarkingComplete();
 }
 
 Heap::HeapGrowingMode Heap::CurrentHeapGrowingMode() {
