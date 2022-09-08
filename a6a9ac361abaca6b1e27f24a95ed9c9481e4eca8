@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8acc82b5_038bb1e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-09-08T23:39:58Z",
+      "side": 1,
+      "message": "In this case though, given that there are other dependencies that need to be added I\u0027m fine with this for now.\n\nPressed enter before I meant to, so adding another comment. :)",
+      "parentUuid": "da101b39_7623a4da",
+      "revId": "a6a9ac361abaca6b1e27f24a95ed9c9481e4eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b125d77a_a9b46be8",
