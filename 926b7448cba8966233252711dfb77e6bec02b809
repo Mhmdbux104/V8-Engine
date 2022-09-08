@@ -16,6 +16,23 @@
       "message": "@Nico This is a small optimization for x64 move instruction. PTAL, thanks!",
       "revId": "926b7448cba8966233252711dfb77e6bec02b809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ffb5e71_aa3d329b",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5212,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-09-08T05:21:55Z",
+      "side": 1,
+      "message": "In theory, we just need to check the destination operand. But I found there are some gap moves that have the \"source(word64)-\u003edest(word32)\" move pattern. So I checked both source and destination operands to ensure the correctness of the program. @Nico, do you think this meets our expectations?",
+      "revId": "926b7448cba8966233252711dfb77e6bec02b809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
