@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d69dbac_24b3b8c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-08T05:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7ae929b_42f591d6",
+      "revId": "6575c9f4282d391d01be6caee62d987713e0252a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "100751c6_0f41d428",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-07T22:22:12Z",
       "side": 1,
       "message": "This comment is now out of date.",
+      "revId": "6575c9f4282d391d01be6caee62d987713e0252a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc830e2_24f3e15f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3766,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-08T05:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "100751c6_0f41d428",
       "revId": "6575c9f4282d391d01be6caee62d987713e0252a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c754bbe_e0c54226",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3851,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-08T05:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d943b107_de7b1356",
+      "revId": "6575c9f4282d391d01be6caee62d987713e0252a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32a4c237_42841c0c",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-09-07T22:22:12Z",
       "side": 1,
       "message": "Here and above, why do you start with nanoseconds instead of explicitly following the spec? As the code is now it\u0027s hard to follow.",
+      "revId": "6575c9f4282d391d01be6caee62d987713e0252a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca97536c_43f0f87c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3859,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-08T05:41:13Z",
+      "side": 1,
+      "message": "If I do so, I got 53 test breakages due to numerical error in double. I have to go from nanoseconds to milliseconds instead of from milliseconds to nanoseconds to avoid that.",
+      "parentUuid": "32a4c237_42841c0c",
       "revId": "6575c9f4282d391d01be6caee62d987713e0252a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
