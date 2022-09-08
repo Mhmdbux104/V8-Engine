@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f67b5ab_0911caf9",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-08T08:27:16Z",
+      "side": 1,
+      "message": "Note this drive-by change.",
+      "revId": "34a6360e16d7e27bca39eef49b89054d2a39a006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
