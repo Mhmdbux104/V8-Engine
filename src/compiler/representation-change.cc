@@ -7,6 +7,7 @@
 #include <sstream>
 
 #include "src/base/safe_conversions.h"
+#include "src/codegen/machine-type.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/machine-operator.h"
 #include "src/compiler/node-matchers.h"
@@ -497,6 +498,9 @@ Node* RepresentationChanger::GetTaggedPointerRepresentationFor(
       return node;
     }
     op = simplified()->CheckBigInt(use_info.feedback());
+  } else if (output_rep == MachineRepresentation::kTagged &&
+             !output_type.Maybe(Type::SignedSmall())) {
+    return node;
   } else {
     return TypeError(node, output_rep, output_type,
                      MachineRepresentation::kTaggedPointer);

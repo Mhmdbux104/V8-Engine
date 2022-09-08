@@ -311,6 +311,8 @@ class RepresentationSelector {
     bool weakened() const { return weakened_; }
     void set_restriction_type(Type type) { restriction_type_ = type; }
     Type restriction_type() const { return restriction_type_; }
+    bool part_of_machine_graph() const { return part_of_machine_graph_; }
+    void set_part_of_machine_graph() { part_of_machine_graph_ = true; }
 
    private:
     // Fields are ordered to avoid mixing byte and word size fields to minimize
@@ -324,6 +326,7 @@ class RepresentationSelector {
 
     Type restriction_type_ = Type::Any();
     Type feedback_type_;
+    bool part_of_machine_graph_ = false;
   };
 
   RepresentationSelector(JSGraph* jsgraph, JSHeapBroker* broker, Zone* zone,
@@ -575,6 +578,26 @@ class RepresentationSelector {
                        graph_zone());
   }
 
+  bool ChangeInMachineGraphForInput(Node* node, int input_index,
+                                    bool current_in_machine_graph) {
+    switch (node->opcode()) {
+      case IrOpcode::kEnterMachineGraph:
+        DCHECK_EQ(input_index, 0);
+        return false;
+      case IrOpcode::kExitMachineGraph:
+        DCHECK_EQ(input_index, 0);
+        return true;
+      case IrOpcode::kBranch:
+        if (input_index == NodeProperties::FirstValueIndex(node)) {
+          return BranchParametersOf(node->op()).semantics() ==
+                 BranchSemantics::kMachine;
+        }
+        return current_in_machine_graph;
+      default:
+        return current_in_machine_graph;
+    }
+  }
+
   // Generates a pre-order traversal of the nodes, starting with End.
   void GenerateTraversal() {
     // Reset previous state.
@@ -590,19 +613,25 @@ class RepresentationSelector {
     while (!stack.empty()) {
       NodeState& current = stack.top();
       Node* node = current.node;
+      bool current_in_machine_graph = GetInfo(node)->part_of_machine_graph();
 
       // If there is an unvisited input, push it and continue with that node.
       bool pushed_unvisited = false;
       while (current.input_index < node->InputCount()) {
         Node* input = node->InputAt(current.input_index);
         NodeInfo* input_info = GetInfo(input);
+        bool input_in_machine_graph = ChangeInMachineGraphForInput(
+            node, current.input_index, current_in_machine_graph);
         current.input_index++;
         if (input_info->unvisited()) {
+          if (input_in_machine_graph) input_info->set_part_of_machine_graph();
           input_info->set_pushed();
           stack.push({input, 0});
           pushed_unvisited = true;
           break;
         } else if (input_info->pushed()) {
+          DCHECK_EQ(input_info->part_of_machine_graph(),
+                    input_in_machine_graph);
           // Optimization for the Retype phase.
           // If we had already pushed (and not visited) an input, it means that
           // the current node will be visited in the Retype phase before one of
@@ -769,7 +798,10 @@ class RepresentationSelector {
     }
 
     // Verify all nodes.
-    for (Node* node : traversal_nodes_) verifier_->VisitNode(node, op_typer_);
+    for (Node* node : traversal_nodes_) {
+      NodeInfo* info = GetInfo(node);
+      if (!info->part_of_machine_graph()) verifier_->VisitNode(node, op_typer_);
+    }
 
     // Print graph.
     if (info != nullptr && info->trace_turbo_json()) {
@@ -960,8 +992,11 @@ class RepresentationSelector {
     if (use.representation() == MachineRepresentation::kNone)
       return;  // No input requirement on the use.
     Node* input = node->InputAt(index);
+    NodeInfo* info = GetInfo(node);
     DCHECK_NOT_NULL(input);
     NodeInfo* input_info = GetInfo(input);
+    if (info->part_of_machine_graph() && input_info->part_of_machine_graph())
+      return;  // we don't insert conversions inside machine subgraphs.
     MachineRepresentation input_rep = input_info->representation();
     if (input_rep != use.representation() ||
         use.type_check() != TypeCheckKind::kNone) {
@@ -1053,7 +1088,7 @@ class RepresentationSelector {
   void VisitNoop(Node* node, Truncation truncation) {
     if (truncation.IsUnused()) return VisitUnused<T>(node);
     MachineRepresentation representation =
-        GetOutputInfoForPhi(node, TypeOf(node), truncation);
+        GetOutputInfoForPhi(TypeOf(node), truncation);
     VisitUnop<T>(node, UseInfo(representation, truncation), representation);
     if (lower<T>()) DeferReplacement(node, node->InputAt(0));
   }
@@ -1129,11 +1164,7 @@ class RepresentationSelector {
   }
 
   // Infer representation for phi-like nodes.
-  // The {node} parameter is only used to decide on the int64 representation.
-  // Once the type system supports an external pointer type, the {node}
-  // parameter can be removed.
-  MachineRepresentation GetOutputInfoForPhi(Node* node, Type type,
-                                            Truncation use) {
+  MachineRepresentation GetOutputInfoForPhi(Type type, Truncation use) {
     // Compute the representation.
     if (type.Is(Type::None())) {
       return MachineRepresentation::kNone;
@@ -1171,7 +1202,7 @@ class RepresentationSelector {
     ProcessInput<T>(node, 0, UseInfo::Bool());
 
     MachineRepresentation output =
-        GetOutputInfoForPhi(node, TypeOf(node), truncation);
+        GetOutputInfoForPhi(TypeOf(node), truncation);
     SetOutput<T>(node, output);
 
     if (lower<T>()) {
@@ -1192,8 +1223,13 @@ class RepresentationSelector {
   template <Phase T>
   void VisitPhi(Node* node, Truncation truncation,
                 SimplifiedLowering* lowering) {
-    MachineRepresentation output =
-        GetOutputInfoForPhi(node, TypeOf(node), truncation);
+    // If we already have a non-tagged representation set in the Phi node, it
+    // does come from subgraphs using machine operators we introduced early in
+    // the pipeline. In this case, we just keep the representation.
+    MachineRepresentation output = PhiRepresentationOf(node->op());
+    if (output == MachineRepresentation::kTagged) {
+      output = GetOutputInfoForPhi(TypeOf(node), truncation);
+    }
     // Only set the output representation if not running with type
     // feedback. (Feedback typing will set the representation.)
     SetOutput<T>(node, output);
@@ -2117,10 +2153,35 @@ class RepresentationSelector {
       return VisitUnused<T>(node);
     }
 
+    const bool node_in_machine_graph = GetInfo(node)->part_of_machine_graph();
+    USE(node_in_machine_graph);
+
     switch (node->opcode()) {
       //------------------------------------------------------------------
       // Common operators.
       //------------------------------------------------------------------
+      case IrOpcode::kEnterMachineGraph: {
+        DCHECK(node_in_machine_graph);
+        DCHECK_EQ(1, node->op()->ValueInputCount());
+        UseInfo use_info = OpParameter<UseInfo>(node->op());
+        ProcessInput<T>(node, 0, use_info);
+        SetOutput<T>(node, use_info.representation());
+        if (lower<T>()) {
+          DeferReplacement(node, node->InputAt(0));
+        }
+        return;
+      }
+      case IrOpcode::kExitMachineGraph: {
+        DCHECK(!node_in_machine_graph);
+        DCHECK_EQ(1, node->op()->ValueInputCount());
+        ProcessInput<T>(node, 0, UseInfo::Any());
+        const auto& p = ExitMachineGraphParametersOf(node->op());
+        SetOutput<T>(node, p.output_representation(), p.output_type());
+        if (lower<T>()) {
+          DeferReplacement(node, node->InputAt(0));
+        }
+        return;
+      }
       case IrOpcode::kStart:
         // We use Start as a terminator for the frame state chain, so even
         // tho Start doesn't really produce a value, we have to say Tagged
@@ -2166,8 +2227,15 @@ class RepresentationSelector {
       }
 
       case IrOpcode::kBranch: {
-        DCHECK(TypeOf(node->InputAt(0)).Is(Type::Boolean()));
-        ProcessInput<T>(node, 0, UseInfo::Bool());
+        if (BranchParametersOf(node->op()).semantics() ==
+            BranchSemantics::kMachine) {
+          // If this is a machine branch, the condition is a machine operator,
+          // so we enter machine branch here.
+          ProcessInput<T>(node, 0, UseInfo::Any());
+        } else {
+          DCHECK(TypeOf(node->InputAt(0)).Is(Type::Boolean()));
+          ProcessInput<T>(node, 0, UseInfo::Bool());
+        }
         EnqueueInput<T>(node, NodeProperties::FirstControlIndex(node));
         return;
       }
@@ -4020,7 +4088,7 @@ class RepresentationSelector {
         // for the sigma's type.
         Type type = TypeOf(node);
         MachineRepresentation representation =
-            GetOutputInfoForPhi(node, type, truncation);
+            GetOutputInfoForPhi(type, truncation);
 
         // Here we pretend that the input has the sigma's type for the
         // conversion.
@@ -4153,7 +4221,22 @@ class RepresentationSelector {
         }
         return;
       }
-
+      case IrOpcode::kDebugBreak:
+        return;
+      case IrOpcode::kWord32And:
+      case IrOpcode::kWord32Equal:
+      case IrOpcode::kWord32Or:
+      case IrOpcode::kWord32Shr:
+      case IrOpcode::kInt32Sub:
+      case IrOpcode::kUint32LessThan:
+      case IrOpcode::kUint32LessThanOrEqual:
+        DCHECK(node_in_machine_graph);
+        if (!lower<T>()) {
+          for (int i = 0; i < node->InputCount(); ++i) {
+            EnqueueInput<T>(node, i, UseInfo::Any());
+          }
+        }
+        return;
       default:
         FATAL(
             "Representation inference: unsupported opcode %i (%s), node #%i\n.",
