@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32549df_e864578d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-09-08T23:22:20Z",
+      "side": 1,
+      "message": "The SIMD portion of this looks good, I\u0027ll be walking through more of this for the revectorizer.cc, Tobias, can you take a look at the both the revectorizer pass, as well as the compiler changes? Thanks! ",
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6330cd_3ea13167",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-09-08T23:22:20Z",
+      "side": 1,
+      "message": "2022 for this file, and other new ones.",
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b02c7d8_287f3a90",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-09-08T23:22:20Z",
+      "side": 1,
+      "message": "Would it be possible to simplify this by only recording 128-bit stores? We can check whether the representation is kSimd128, and reduce this to a DCHECK. Perhaps there\u0027s another reason to record all stores that I\u0027m missing? It looks like reducing the store chains also return false on non-continuous stores.",
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "814fe5ed_271d3918",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 8362,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-09-08T23:22:20Z",
+      "side": 1,
+      "message": "Stray debug printf, please remove.",
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

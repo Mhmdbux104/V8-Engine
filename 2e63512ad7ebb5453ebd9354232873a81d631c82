@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "788f042f_08c327eb",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2055,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-09-08T23:22:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c91c9ee4_8b58b2ea",
+      "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4dfeb51_e315b6ad",
@@ -294,6 +312,24 @@
       "side": 1,
       "message": "This patch selects the simd128 candidate nodes to revectorize, SIMD256 nodes are not handled in compiler backend yet, we can\u0027t test the correctness, we will add correctness test in the following patches.",
       "parentUuid": "8374ae6e_5f7ed430",
+      "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc236b80_88105840",
+        "filename": "test/unittests/compiler/revec-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-09-08T23:22:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e160737_879f9519",
       "revId": "2e63512ad7ebb5453ebd9354232873a81d631c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
