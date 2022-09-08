@@ -131,6 +131,27 @@ Node* MemoryLowering::GetWasmInstanceNode() {
 
 #define __ gasm()->
 
+Node* MemoryLowering::AlignIf8GbCompression(Node* value) {
+  if (!V8_COMPRESS_POINTERS_8GB_BOOL) return value;
+
+  auto already_aligned = __ MakeLabel(MachineRepresentation::kWord64);
+  Node* alignment_check = __ WordEqual(
+      __ WordAnd(value, __ UintPtrConstant(kObjectAlignment8GbHeapMask)),
+      __ UintPtrConstant(0));
+
+  __ GotoIf(alignment_check, &already_aligned, value);
+  {
+    Node* aligned_value = __ WordAnd(
+        __ IntPtrAdd(value, __ IntPtrConstant(kObjectAlignment8GbHeapMask)),
+        __ UintPtrConstant(~kObjectAlignment8GbHeapMask));
+    __ Goto(&already_aligned, aligned_value);
+  }
+
+  __ Bind(&already_aligned);
+
+  return already_aligned.PhiAt(0);
+}
+
 Reduction MemoryLowering::ReduceAllocateRaw(
     Node* node, AllocationType allocation_type,
     AllowLargeObjects allow_large_objects, AllocationState const** state_ptr) {
@@ -260,7 +281,7 @@ Reduction MemoryLowering::ReduceAllocateRaw(
 
       // Update the allocation top with the new object allocation.
       // TODO(bmeurer): Defer writing back top as much as possible.
-      Node* top = __ IntAdd(state->top(), size);
+      Node* top = __ IntAdd(state->top(), AlignIf8GbCompression(size));
       __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                    kNoWriteBarrier),
                top_address, __ IntPtrConstant(0), top);
@@ -308,7 +329,8 @@ Reduction MemoryLowering::ReduceAllocateRaw(
       __ Bind(&done);
 
       // Compute the new top and write it back.
-      top = __ IntAdd(done.PhiAt(0), __ IntPtrConstant(object_size));
+      top = __ IntAdd(done.PhiAt(0),
+                      AlignIf8GbCompression(__ IntPtrConstant(object_size)));
       __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                    kNoWriteBarrier),
                top_address, __ IntPtrConstant(0), top);
@@ -336,7 +358,7 @@ Reduction MemoryLowering::ReduceAllocateRaw(
         __ Load(MachineType::Pointer(), limit_address, __ IntPtrConstant(0));
 
     // Compute the new top.
-    Node* new_top = __ IntAdd(top, size);
+    Node* new_top = __ IntAdd(top, AlignIf8GbCompression(size));
 
     // Check if we can do bump pointer allocation here.
     Node* check = __ UintLessThan(new_top, limit);

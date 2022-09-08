@@ -114,6 +114,8 @@ class MemoryLowering final : public Reducer {
   void EnsureAllocateOperator();
   Node* GetWasmInstanceNode();
 
+  Node* AlignIf8GbCompression(Node* address);
+
   Graph* graph() const { return graph_; }
   Isolate* isolate() const { return isolate_; }
   Zone* zone() const { return zone_; }

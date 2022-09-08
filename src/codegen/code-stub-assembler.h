@@ -777,6 +777,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Number> BitwiseSmiOp(TNode<Smi> left32, TNode<Smi> right32,
                              Operation bitwise_op);
 
+  TNode<IntPtrT> AlignIf8GbCompression(TNode<IntPtrT> value);
+
   // Allocate an object of the given size.
   TNode<HeapObject> AllocateInNewSpace(
       TNode<IntPtrT> size, AllocationFlags flags = AllocationFlag::kNone);
