@@ -16,6 +16,40 @@
       "message": "syg@ PTAL src/init/",
       "revId": "e0839bf4ef32994c936dc810b7a0d7f16fd23f69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef2e7407_65dbb3f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2022-09-08T14:47:35Z",
+      "side": 1,
+      "message": "Just wanted to add that the Chrome-side patch (https://crrev.com/c/3602337) works just fine when rebased on top of this one. Thanks.",
+      "revId": "e0839bf4ef32994c936dc810b7a0d7f16fd23f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8f49bc_3455b1e0",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2022-09-08T14:47:35Z",
+      "side": 1,
+      "message": "[drive-by comment] Not sure, but I\u0027m not seeing an obvious use of this include. I guess it\u0027s a leftover from an earlier patch set.",
+      "revId": "e0839bf4ef32994c936dc810b7a0d7f16fd23f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
