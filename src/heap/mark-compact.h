@@ -850,6 +850,61 @@ class MinorMarkCompactCollector final : public CollectorBase {
   friend class YoungGenerationMainMarkingVisitor;
 };
 
+enum class YoungTaskType { kAtomic, kConcurrent };
+class YoungGenerationMarkingTask {
+ public:
+  YoungGenerationMarkingTask(Isolate* isolate,
+                             MinorMarkCompactCollector* collector,
+                             MarkingWorklists* global_worklists,
+                             MemoryChunkDataMap* memory_chunk_data,
+                             YoungTaskType young_task_type)
+      : marking_worklists_local_(
+            std::make_unique<MarkingWorklists::Local>(global_worklists)),
+        marking_state_(collector->marking_state()),
+        visitor_(isolate, marking_state_, marking_worklists_local()),
+        concurrent_visitor_(isolate->heap(), marking_worklists_local(),
+                            memory_chunk_data),
+        young_task_type_(young_task_type) {}
+
+  void MarkObject(Object object);
+  void EmptyMarkingWorklist();
+  void PublishMarkingWorklist() { marking_worklists_local_->Publish(); }
+
+  MarkingWorklists::Local* marking_worklists_local() {
+    return marking_worklists_local_.get();
+  }
+
+  bool concurrent() { return young_task_type_ == YoungTaskType::kConcurrent; }
+
+ private:
+  std::unique_ptr<MarkingWorklists::Local> marking_worklists_local_;
+  MarkingState* marking_state_;
+  YoungGenerationMainMarkingVisitor visitor_;
+  YoungGenerationConcurrentMarkingVisitor concurrent_visitor_;
+  YoungTaskType young_task_type_;
+};
+
+class PageMarkingItem : public ParallelWorkItem {
+ public:
+  explicit PageMarkingItem(MemoryChunk* chunk) : chunk_(chunk) {}
+  ~PageMarkingItem() = default;
+
+  void Process(YoungGenerationMarkingTask* task);
+
+ private:
+  inline Heap* heap() { return chunk_->heap(); }
+
+  void MarkUntypedPointers(YoungGenerationMarkingTask* task);
+
+  void MarkTypedPointers(YoungGenerationMarkingTask* task);
+
+  template <typename TSlot>
+  V8_INLINE SlotCallbackResult
+  CheckAndMarkObject(YoungGenerationMarkingTask* task, TSlot slot);
+
+  MemoryChunk* chunk_;
+};
+
 }  // namespace internal
 }  // namespace v8
 
