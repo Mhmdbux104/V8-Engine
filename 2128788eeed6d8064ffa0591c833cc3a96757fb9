@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1764a71c_437b0dd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-08T08:34:44Z",
+      "side": 1,
+      "message": "Fixed the tests, PTAL again (after the offline discussion that the CallGetterIfAccessor path we were worried about is already unsupported)",
+      "revId": "2128788eeed6d8064ffa0591c833cc3a96757fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
