@@ -224,6 +224,8 @@
   'language/expressions/generators/generator-created-after-decl-inst': [FAIL],
   'language/expressions/async-generator/generator-created-after-decl-inst': [FAIL],
   'language/statements/async-generator/generator-created-after-decl-inst': [FAIL],
+  'language/statements/async-generator/yield-star-promise-not-unwrapped': [FAIL],
+  'language/statements/async-generator/yield-star-return-then-getter-ticks': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=9875
   'language/expressions/coalesce/tco-pos-undefined': [FAIL],
@@ -635,6 +637,7 @@
 
   'harness/temporalHelpers-one-shift-time-zone': [SKIP],
 
+  # https://github.com/tc39/proposal-temporal/pull/2345
   'built-ins/Temporal/Instant/compare/instant-string': [FAIL],
   'built-ins/Temporal/Instant/from/instant-string': [FAIL],
   'built-ins/Temporal/Instant/prototype/equals/instant-string': [FAIL],
@@ -645,6 +648,7 @@
   'built-ins/Temporal/TimeZone/prototype/getOffsetStringFor/instant-string': [FAIL],
   'built-ins/Temporal/TimeZone/prototype/getPlainDateTimeFor/instant-string': [FAIL],
   'built-ins/Temporal/TimeZone/prototype/getPreviousTransition/instant-string': [FAIL],
+
   'staging/Intl402/Temporal/old/addition-across-lunisolar-leap-months': [FAIL],
   'staging/Intl402/Temporal/old/date-time-format': [FAIL],
   'staging/Intl402/Temporal/old/datetime-toLocaleString': [FAIL],
@@ -657,6 +661,20 @@
   'staging/Intl402/Temporal/old/non-iso-calendars': [FAIL],
   'staging/Intl402/Temporal/old/yearmonth-toLocaleString': [FAIL],
   'staging/Intl402/Temporal/old/zoneddatetime-toLocaleString': [FAIL],
+
+  # https://github.com/tc39/proposal-temporal/pull/2284
+  'built-ins/Temporal/PlainDate/prototype/toPlainDateTime/argument-string-time-designator-required-for-disambiguation': [FAIL],
+  'built-ins/Temporal/PlainDate/prototype/toZonedDateTime/argument-string-time-designator-required-for-disambiguation': [FAIL],
+  'built-ins/Temporal/PlainDateTime/prototype/withPlainTime/argument-string-time-designator-required-for-disambiguation': [FAIL],
+  'built-ins/Temporal/PlainTime/compare/argument-string-time-designator-required-for-disambiguation': [FAIL],
+  'built-ins/Temporal/PlainTime/from/argument-string-time-designator-required-for-disambiguation': [FAIL],
+  'built-ins/Temporal/PlainTime/prototype/equals/argument-string-time-designator-required-for-disambiguation': [FAIL],
+  'built-ins/Temporal/PlainTime/prototype/since/argument-string-time-designator-required-for-disambiguation': [FAIL],
+  'built-ins/Temporal/PlainTime/prototype/until/argument-string-time-designator-required-for-disambiguation': [FAIL],
+  'built-ins/Temporal/ZonedDateTime/prototype/withPlainTime/argument-string-time-designator-required-for-disambiguation': [FAIL],
+
+  # https://github.com/tc39/proposal-intl-numberformat-v3/pull/107
+  'intl402/NumberFormat/test-option-useGrouping': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11660
   'intl402/DurationFormat/prototype/prototype_attributes': [FAIL],
