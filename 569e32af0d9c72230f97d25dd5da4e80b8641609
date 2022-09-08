@@ -16,6 +16,24 @@
       "message": "Thanks! For future reverts, please include a link to the failure, that\u0027s super helpful 😊",
       "revId": "569e32af0d9c72230f97d25dd5da4e80b8641609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "288c8c2c_353fba85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-08T07:47:19Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll do that next time! 😊",
+      "parentUuid": "74645334_d846329c",
+      "revId": "569e32af0d9c72230f97d25dd5da4e80b8641609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
