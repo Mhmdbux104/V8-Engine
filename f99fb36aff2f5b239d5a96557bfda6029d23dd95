@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f43696_9ad1db65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545138
+      },
+      "writtenOn": "2022-09-08T00:24:11Z",
+      "side": 1,
+      "message": "LGTM! We might all want to do separate audits making sure there aren\u0027t any other ways to set these fields in ways not covered here (e.g. something other than set_byte_length, set_byte_offset, areas of jit covered, etc). I think if we miss something it will introduce a \"caged\" memory corruption with on-heap typedarrays.",
+      "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "140366f0_025c4881",
