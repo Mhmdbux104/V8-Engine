@@ -16,6 +16,23 @@
       "message": "Could you ptal?",
       "revId": "14ce3b0dc4353cef5810ec7f265d1b0f99fcf99c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9060cc7_3d006c81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-08T11:08:50Z",
+      "side": 1,
+      "message": "We may need to change this eventually to account for concurrent MinorMC as well, but for I think this is fine. lgtm.",
+      "revId": "14ce3b0dc4353cef5810ec7f265d1b0f99fcf99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
