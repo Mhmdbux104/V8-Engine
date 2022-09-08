@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74645334_d846329c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-08T06:38:50Z",
+      "side": 1,
+      "message": "Thanks! For future reverts, please include a link to the failure, that\u0027s super helpful 😊",
+      "revId": "569e32af0d9c72230f97d25dd5da4e80b8641609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
