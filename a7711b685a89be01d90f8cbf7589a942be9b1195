@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "659cc34f_d609bd99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-09-08T07:23:57Z",
+      "side": 1,
+      "message": "LGTM % it seems you forgot some EmitEagerDeoptIf somewhere...",
+      "revId": "a7711b685a89be01d90f8cbf7589a942be9b1195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
