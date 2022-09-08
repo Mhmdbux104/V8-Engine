@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da101b39_7623a4da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-09-08T23:37:20Z",
+      "side": 1,
+      "message": "The instruction selection itself lgtm, but I have a preference for adding full implementations of fewer opcodes so we avoid having untested code. ",
+      "revId": "a6a9ac361abaca6b1e27f24a95ed9c9481e4eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b125d77a_a9b46be8",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-09-08T23:37:20Z",
+      "side": 1,
+      "message": "With the addition of new opcodes, I\u0027m concerned that we\u0027re running into this limit again, I\u0027m wondering if we should have a custom machine operator that stores the vector width and compress the opcode space, especially as these are all internal opcodes.",
+      "revId": "a6a9ac361abaca6b1e27f24a95ed9c9481e4eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527a2d97_eaf4aa76",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4525,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-09-08T23:37:20Z",
+      "side": 1,
+      "message": "I\u0027m concerned about this split that we\u0027re adding quite a bit of untested code, usually the way we encourage folks to split code is to add selection+code gen implementations of opcodes with compiler tests.",
+      "revId": "a6a9ac361abaca6b1e27f24a95ed9c9481e4eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
