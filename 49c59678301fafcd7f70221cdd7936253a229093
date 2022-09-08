@@ -16,6 +16,24 @@
       "message": "Note breakage on https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20no%20sandbox/525/overview",
       "revId": "49c59678301fafcd7f70221cdd7936253a229093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf1c07f_966d9e81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-08T16:20:09Z",
+      "side": 1,
+      "message": "Ah hmm, these happen because we now have different object sizes when the sandbox is enabled/disabled (when it is enabled, some objects are now smaller). I\u0027m not sure what the correct way of fixing this is, maybe we\u0027ll have to disable this test for the no-sandbox bots? I\u0027ll get some more opinions...",
+      "parentUuid": "004e2322_2b1569f1",
+      "revId": "49c59678301fafcd7f70221cdd7936253a229093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
