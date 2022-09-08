@@ -66,6 +66,15 @@ def Worker(fn, work_queue, done_queue,
   """Worker to be run in a child process.
   The worker stops when the poison pill "STOP" is reached.
   """
+  # Install a default signal handler for SIGTERM that stops the processing
+  # loop below on the next occasion. The job function "fn" is supposed to
+  # register their own handler to avoid blocking, but still chain to this
+  # handler on SIGTERM to terminate the loop quickly.
+  stop = [False]
+  def handler(signum, frame):
+    stop[0] = True
+  signal.signal(signal.SIGTERM, handler)
+
   try:
     kwargs = {}
     if process_context_fn and process_context_args is not None:
@@ -74,11 +83,16 @@ def Worker(fn, work_queue, done_queue,
       try:
         done_queue.put(NormalResult(fn(*args, **kwargs)))
       except AbortException:
-        # SIGINT, SIGTERM or internal hard timeout.
+        # SIGINT, SIGTERM or internal hard timeout caught during execution of
+        # "fn".
         break
       except Exception as e:
         logging.exception('Unhandled error during worker execution.')
         done_queue.put(ExceptionResult(e))
+      if stop[0]:
+        # SIGINT, SIGTERM or internal hard timeout caught outside the execution
+        # of "fn".
+        break
     # When we reach here on normal tear down, all items have been pulled from
     # the done_queue before and this should have no effect. On fast abort, it's
     # possible that a fast worker left items on the done_queue in memory, which
@@ -309,6 +323,9 @@ class DefaultExecutionPool(ContextPool):
       # per worker to make them stop.
       self.work_queue.put("STOP")
 
+    # Send a SIGTERM to all workers. They will gracefully terminate their
+    # processing loop and if the signal is caught during job execution they
+    # will try to terminate the ongoing test processes quickly.
     if self.abort_now:
       self._terminate_processes()
 
