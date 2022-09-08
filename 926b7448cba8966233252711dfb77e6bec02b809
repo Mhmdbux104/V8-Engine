@@ -33,6 +33,24 @@
       "message": "In theory, we just need to check the destination operand. But I found there are some gap moves that have the \"source(word64)-\u003edest(word32)\" move pattern. So I checked both source and destination operands to ensure the correctness of the program. @Nico, do you think this meets our expectations?",
       "revId": "926b7448cba8966233252711dfb77e6bec02b809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f12188_5b4e9ce8",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5212,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-08T07:26:41Z",
+      "side": 1,
+      "message": "Checking both should be fine here. I was also wondering whether destination could be a FPRegister? May just add a `DCHECK(destination-\u003eIsRegister())` to be safe.",
+      "parentUuid": "1ffb5e71_aa3d329b",
+      "revId": "926b7448cba8966233252711dfb77e6bec02b809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
