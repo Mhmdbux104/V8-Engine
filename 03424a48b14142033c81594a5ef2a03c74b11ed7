@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f18059b5_4fe07186",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-08T04:34:34Z",
+      "side": 1,
+      "message": "yes, this is related. For example, if you look at https://github.com/tc39/test262/blob/main/test/built-ins/Temporal/Instant/prototype/subtract/minimum-maximum-instant.js the value for nanoseconds is -86_40000_00000_00000_00000 * 2 which is -17280000000000000000000. log(17280000000000000000000) / log (2) \u003d 73.871521305\n which is larger than int64_t can encode.\n so I have to replace all \n \n BigInt::FromInt64(isolate, addend.minutes)\n to\n BigInt::FromNumber(isolate, factory-\u003eNewNumber(addend.minutes)).ToHandleChecked()\n and all other fields of addend.",
+      "parentUuid": "9ca94cb9_11368702",
+      "revId": "03424a48b14142033c81594a5ef2a03c74b11ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c71d2db1_17051939",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 7
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-07T22:13:32Z",
       "side": 1,
       "message": "This nesting is super hard to read due to indentation and the distance between open and close parens. I\u0027d prefer if you continued to use a temp local.",
+      "revId": "03424a48b14142033c81594a5ef2a03c74b11ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e00f8ffe_60b3bb49",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5901,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-08T04:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c71d2db1_17051939",
       "revId": "03424a48b14142033c81594a5ef2a03c74b11ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
