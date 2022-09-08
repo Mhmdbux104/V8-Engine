@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8dcc88c_009fd58c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2022-09-08T09:34:47Z",
+      "side": 1,
+      "message": "Scoped guard for scoped defined registers added",
+      "revId": "0c056985ec18ce5b02afd15eb39014a7e931bb75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
