@@ -22,6 +22,7 @@
 #include "src/maglev/maglev-compilation-unit.h"
 #include "src/maglev/maglev-interpreter-frame-state.h"
 #include "src/maglev/maglev-ir.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/name-inl.h"
@@ -1000,39 +1001,46 @@ bool MaglevGraphBuilder::TryBuildMonomorphicLoadFromSmiHandler(
     ValueNode* object, const compiler::MapRef& map, int32_t handler) {
   // Smi handler, emit a map check and LoadField.
   LoadHandler::Kind kind = LoadHandler::KindBits::decode(handler);
-  if (kind != LoadHandler::Kind::kField) return false;
-  if (LoadHandler::IsWasmStructBits::decode(handler)) return false;
 
-  BuildMapCheck(object, map);
+  switch (kind) {
+    case LoadHandler::Kind::kField: {
+      if (LoadHandler::IsWasmStructBits::decode(handler)) return false;
 
-  ValueNode* load_source;
-  if (LoadHandler::IsInobjectBits::decode(handler)) {
-    load_source = object;
-  } else {
-    // The field is in the property array, first load it from there.
-    load_source = AddNewNode<LoadTaggedField>(
-        {object}, JSReceiver::kPropertiesOrHashOffset);
+      BuildMapCheck(object, map);
+
+      ValueNode* load_source;
+      if (LoadHandler::IsInobjectBits::decode(handler)) {
+        load_source = object;
+      } else {
+        // The field is in the property array, first load it from there.
+        load_source = AddNewNode<LoadTaggedField>(
+            {object}, JSReceiver::kPropertiesOrHashOffset);
+      }
+      int field_index = LoadHandler::FieldIndexBits::decode(handler);
+      if (LoadHandler::IsDoubleBits::decode(handler)) {
+        FieldIndex field =
+            FieldIndex::ForSmiLoadHandler(*map.object(), handler);
+        DescriptorArray descriptors = *map.instance_descriptors().object();
+        InternalIndex index =
+            descriptors.Search(field.property_index(), *map.object());
+        DCHECK(index.is_found());
+        DCHECK(descriptors.GetDetails(index).representation().IsDouble());
+        const compiler::CompilationDependency* dep =
+            broker()->dependencies()->FieldRepresentationDependencyOffTheRecord(
+                map, index, Representation::Double());
+        broker()->dependencies()->RecordDependency(dep);
+
+        SetAccumulator(AddNewNode<LoadDoubleField>({load_source},
+                                                   field_index * kTaggedSize));
+      } else {
+        SetAccumulator(AddNewNode<LoadTaggedField>({load_source},
+                                                   field_index * kTaggedSize));
+      }
+      return true;
+    }
+    default:
+      return false;
   }
-  int field_index = LoadHandler::FieldIndexBits::decode(handler);
-  if (LoadHandler::IsDoubleBits::decode(handler)) {
-    FieldIndex field = FieldIndex::ForSmiLoadHandler(*map.object(), handler);
-    DescriptorArray descriptors = *map.instance_descriptors().object();
-    InternalIndex index =
-        descriptors.Search(field.property_index(), *map.object());
-    DCHECK(index.is_found());
-    DCHECK(descriptors.GetDetails(index).representation().IsDouble());
-    const compiler::CompilationDependency* dep =
-        broker()->dependencies()->FieldRepresentationDependencyOffTheRecord(
-            map, index, Representation::Double());
-    broker()->dependencies()->RecordDependency(dep);
-
-    SetAccumulator(
-        AddNewNode<LoadDoubleField>({load_source}, field_index * kTaggedSize));
-  } else {
-    SetAccumulator(
-        AddNewNode<LoadTaggedField>({load_source}, field_index * kTaggedSize));
-  }
-  return true;
 }
 
 bool MaglevGraphBuilder::TryBuildMonomorphicLoadFromLoadHandler(
@@ -1089,6 +1097,54 @@ bool MaglevGraphBuilder::TryBuildMonomorphicLoadFromLoadHandler(
         broker(), broker()->CanonicalPersistentHandle(value.GetHeapObject()))));
   }
   return true;
+}
+
+bool MaglevGraphBuilder::TryBuildMonomorphicElementLoad(
+    ValueNode* object, const compiler::MapRef& map, MaybeObjectHandle handler,
+    ValueNode* index) {
+  if (handler.is_null()) return false;
+
+  if (handler->IsSmi()) {
+    int32_t smi_handler = handler->ToSmi().value();
+    LoadHandler::Kind kind = LoadHandler::KindBits::decode(smi_handler);
+
+    switch (kind) {
+      case LoadHandler::Kind::kElement: {
+        if (LoadHandler::AllowOutOfBoundsBits::decode(smi_handler)) {
+          return false;
+        }
+        ElementsKind elements_kind =
+            LoadHandler::ElementsKindBits::decode(smi_handler);
+        if (!IsFastElementsKind(elements_kind)) return false;
+
+        // TODO(leszeks): Handle holey elements.
+        if (IsHoleyElementsKind(elements_kind)) return false;
+        DCHECK(!LoadHandler::ConvertHoleBits::decode(smi_handler));
+
+        BuildMapCheck(object, map);
+        BuildCheckSmi(index);
+
+        if (LoadHandler::IsJsArrayBits::decode(smi_handler)) {
+          DCHECK(map.IsJSArrayMap());
+          AddNewNode<CheckJSArrayBounds>({object, index});
+        } else {
+          DCHECK(!map.IsJSArrayMap());
+          DCHECK(map.IsJSObjectMap());
+          AddNewNode<CheckJSObjectElementsBounds>({object, index});
+        }
+        if (elements_kind == ElementsKind::PACKED_DOUBLE_ELEMENTS) {
+          SetAccumulator(AddNewNode<LoadDoubleElement>({object, index}));
+        } else {
+          DCHECK(!IsDoubleElementsKind(elements_kind));
+          SetAccumulator(AddNewNode<LoadTaggedElement>({object, index}));
+        }
+        return true;
+      }
+      default:
+        return false;
+    }
+  }
+  return false;
 }
 
 void MaglevGraphBuilder::VisitGetNamedProperty() {
@@ -1183,6 +1239,8 @@ void MaglevGraphBuilder::VisitGetNamedPropertyFromSuper() {
 void MaglevGraphBuilder::VisitGetKeyedProperty() {
   // GetKeyedProperty <object> <slot>
   ValueNode* object = LoadRegisterTagged(0);
+  // TODO(leszeks): We don't need to tag the key if it's an Int32 and a simple
+  // monomorphic element load.
   ValueNode* key = GetAccumulatorTagged();
   FeedbackSlot slot = GetSlotOperand(1);
   compiler::FeedbackSource feedback_source{feedback(), slot};
@@ -1196,6 +1254,22 @@ void MaglevGraphBuilder::VisitGetKeyedProperty() {
       EmitUnconditionalDeopt(
           DeoptimizeReason::kInsufficientTypeFeedbackForGenericKeyedAccess);
       return;
+
+    case compiler::ProcessedFeedback::kElementAccess: {
+      const compiler::ElementAccessFeedback& element_feedback =
+          processed_feedback.AsElementAccess();
+      if (element_feedback.transition_groups().size() != 1) break;
+      compiler::MapRef map = MakeRefAssumeMemoryFence(
+          broker(), element_feedback.transition_groups()[0].front());
+
+      // Monomorphic load, check the handler.
+      // TODO(leszeks): Make GetFeedbackForPropertyAccess read the handler.
+      MaybeObjectHandle handler =
+          FeedbackNexusForSlot(slot).FindHandlerForMap(map.object());
+
+      if (TryBuildMonomorphicElementLoad(object, map, handler, key)) return;
+      break;
+    }
 
     default:
       break;

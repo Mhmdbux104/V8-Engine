@@ -963,6 +963,11 @@ class MaglevGraphBuilder {
                                               const compiler::MapRef& map,
                                               LoadHandler handler);
 
+  bool TryBuildMonomorphicElementLoad(ValueNode* object,
+                                      const compiler::MapRef& map,
+                                      MaybeObjectHandle handler,
+                                      ValueNode* index);
+
   bool TryBuildMonomorphicStore(ValueNode* object, const compiler::MapRef& map,
                                 MaybeObjectHandle handler);
   bool TryBuildMonomorphicStoreFromSmiHandler(ValueNode* object,
