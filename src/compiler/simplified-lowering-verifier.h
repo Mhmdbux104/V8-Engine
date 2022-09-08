@@ -5,6 +5,7 @@
 #ifndef V8_COMPILER_SIMPLIFIED_LOWERING_VERIFIER_H_
 #define V8_COMPILER_SIMPLIFIED_LOWERING_VERIFIER_H_
 
+#include "src/compiler/opcodes.h"
 #include "src/compiler/representation-change.h"
 
 namespace v8 {
@@ -21,7 +22,10 @@ class SimplifiedLoweringVerifier final {
   };
 
   SimplifiedLoweringVerifier(Zone* zone, Graph* graph)
-      : hints_(zone), data_(zone), graph_(graph) {}
+      : hints_(zone),
+        machine_graph_transitions_(zone),
+        data_(zone),
+        graph_(graph) {}
 
   void VisitNode(Node* node, OperationTyper& op_typer);
 
@@ -30,6 +34,14 @@ class SimplifiedLoweringVerifier final {
     hints_.push_back(node);
   }
   const ZoneVector<Node*>& inserted_hints() const { return hints_; }
+  void RecordMachineGraphTransition(Node* node) {
+    DCHECK(node->opcode() == IrOpcode::kEnterMachineGraph ||
+           node->opcode() == IrOpcode::kExitMachineGraph);
+    machine_graph_transitions_.push_back(node);
+  }
+  const ZoneVector<Node*>& machine_graph_transitions() const {
+    return machine_graph_transitions_;
+  }
 
   base::Optional<Type> GetType(Node* node) const {
     if (NodeProperties::IsTyped(node)) {
@@ -104,6 +116,7 @@ class SimplifiedLoweringVerifier final {
   Zone* graph_zone() const { return graph_->zone(); }
 
   ZoneVector<Node*> hints_;
+  ZoneVector<Node*> machine_graph_transitions_;
   ZoneVector<PerNodeData> data_;
   Graph* graph_;
 };
