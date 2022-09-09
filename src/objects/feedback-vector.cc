@@ -1159,7 +1159,12 @@ MaybeObjectHandle FeedbackNexus::FindHandlerForMap(Handle<Map> map) const {
   DCHECK(!IsStoreInArrayLiteralICKind(kind()));
 
   for (FeedbackIterator it(this); !it.done(); it.Advance()) {
-    if (it.map() == *map && !it.handler()->IsCleared()) {
+    if ((it.map() == *map ||
+         (IsLoadICKind(this->kind()) &&
+          it.map() == ReadOnlyRoots(config_.isolate())
+                          .one_byte_internalized_string_map() &&
+          map->IsStringMap())) &&
+        !it.handler()->IsCleared()) {
       return config()->NewHandle(it.handler());
     }
   }

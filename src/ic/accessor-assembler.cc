@@ -90,8 +90,20 @@ TNode<MaybeObject> AccessorAssembler::TryMonomorphicCase(
 
   // Try to quickly handle the monomorphic case without knowing for sure
   // if we have a weak reference in feedback.
-  GotoIfNot(IsWeakReferenceTo(feedback, lookup_start_object_map), if_miss);
+  Label is_match(this), try_string(this, Label::kDeferred);
+  Branch(IsWeakReferenceTo(feedback, lookup_start_object_map), &is_match,
+         &try_string);
 
+  {
+    BIND(&try_string);
+    GotoIfNot(
+        IsWeakReferenceTo(feedback, OneByteInternalizedStringMapConstant()),
+        if_miss);
+    Branch(IsStringInstanceType(LoadMapInstanceType(lookup_start_object_map)),
+           &is_match, if_miss);
+  }
+
+  BIND(&is_match);
   TNode<MaybeObject> handler = UncheckedCast<MaybeObject>(
       Load(MachineType::AnyTagged(), vector,
            IntPtrAdd(offset, IntPtrConstant(header_size + kTaggedSize))));
@@ -122,12 +134,24 @@ void AccessorAssembler::HandlePolymorphicCase(
   Goto(&loop);
   BIND(&loop);
   {
+    Label is_match(this), try_string(this);
+
     TNode<MaybeObject> maybe_cached_map =
         LoadWeakFixedArrayElement(feedback, var_index.value());
     CSA_DCHECK(this, IsWeakOrCleared(maybe_cached_map));
-    GotoIfNot(IsWeakReferenceTo(maybe_cached_map, lookup_start_object_map),
-              &loop_next);
+    Branch(IsWeakReferenceTo(maybe_cached_map, lookup_start_object_map),
+           &is_match, &try_string);
 
+    {
+      BIND(&try_string);
+      GotoIfNot(IsWeakReferenceTo(maybe_cached_map,
+                                  OneByteInternalizedStringMapConstant()),
+                &loop_next);
+      Branch(IsStringInstanceType(LoadMapInstanceType(lookup_start_object_map)),
+             &is_match, &loop_next);
+    }
+
+    BIND(&is_match);
     // Found, now call handler.
     TNode<MaybeObject> handler =
         LoadWeakFixedArrayElement(feedback, var_index.value(), kTaggedSize);
@@ -227,9 +251,13 @@ void AccessorAssembler::HandleLoadICHandlerCase(
 
   BIND(&call_getter);
   {
-    TNode<HeapObject> strong_handler = GetHeapObjectAssumeWeak(handler, miss);
-    TNode<Object> getter = LoadAccessorPairGetter(CAST(strong_handler));
-    exit_point->Return(Call(p->context(), getter, p->receiver()));
+    if (access_mode == LoadAccessMode::kHas) {
+      exit_point->Return(TrueConstant());
+    } else {
+      TNode<HeapObject> strong_handler = GetHeapObjectAssumeWeak(handler, miss);
+      TNode<Object> getter = LoadAccessorPairGetter(CAST(strong_handler));
+      exit_point->Return(Call(p->context(), getter, p->receiver()));
+    }
   }
 
   BIND(&call_code_handler);
