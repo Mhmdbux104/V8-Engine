@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ca822c_08963ecd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178124
+      },
+      "writtenOn": "2022-09-09T08:16:10Z",
+      "side": 1,
+      "message": "let\u0027s try this again; without breaking the roller. i\u0027ve moved removal of the .cmx out into https://chromium-review.googlesource.com/c/v8/v8/+/3885882 so i can move chromium to the .cml after this lands and then follow that with the .cmx removal. thanks for taking a look.",
+      "revId": "f000669fd84e93e7fcf8d4366002f8b227866fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
