@@ -59,6 +59,11 @@ enum BreakLocationType {
   kCommonBreakLocation
 };
 
+enum class BreakLocationResolutionStrategy {
+  kClosestsInSourceOrder,
+  kFirstInBytecodeOrder,
+};
+
 enum class CoverageMode {
   // Make use of existing information in feedback vectors on the heap.
   // Only return a yes/no result. Optimization and GC are not affected.

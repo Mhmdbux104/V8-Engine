@@ -5,6 +5,7 @@
 #include "src/inspector/v8-debugger-script.h"
 
 #include "src/base/memory.h"
+#include "src/debug/interface-types.h"
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/protocol/Debugger.h"
 #include "src/inspector/string-util.h"
@@ -204,11 +205,17 @@ class ActualScript : public V8DebuggerScript {
     return m_script.Get(m_isolate)->GetSourceLocation(offset);
   }
 
-  bool setBreakpoint(const String16& condition, v8::debug::Location* location,
-                     int* id) const override {
+  v8::Maybe<v8::debug::BreakpointId> setBreakpoint(
+      const String16& condition, v8::debug::Location* location,
+      v8::debug::BreakLocationResolutionStrategy resolutionStrategy)
+      const override {
+    int id;
     v8::HandleScope scope(m_isolate);
-    return script()->SetBreakpoint(toV8String(m_isolate, condition), location,
-                                   id);
+    if (script()->SetBreakpoint(toV8String(m_isolate, condition), location, &id,
+                                resolutionStrategy)) {
+      return v8::Just(id);
+    }
+    return v8::Nothing<v8::debug::BreakpointId>();
   }
 
   bool setInstrumentationBreakpoint(int* id) const override {

@@ -54,12 +54,13 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
       int lineNumber, Maybe<String16> optionalURL,
       Maybe<String16> optionalURLRegex, Maybe<String16> optionalScriptHash,
       Maybe<int> optionalColumnNumber, Maybe<String16> optionalCondition,
-      String16*,
+      Maybe<String16> optionalResolutionMode, String16*,
       std::unique_ptr<protocol::Array<protocol::Debugger::Location>>* locations)
       override;
   Response setBreakpoint(
       std::unique_ptr<protocol::Debugger::Location>,
-      Maybe<String16> optionalCondition, String16*,
+      Maybe<String16> optionalCondition, Maybe<String16> optionalResolutionMode,
+      String16*,
       std::unique_ptr<protocol::Debugger::Location>* actualLocation) override;
   Response setBreakpointOnFunctionCall(const String16& functionObjectId,
                                        Maybe<String16> optionalCondition,
@@ -195,7 +196,8 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
 
   std::unique_ptr<protocol::Debugger::Location> setBreakpointImpl(
       const String16& breakpointId, const String16& scriptId,
-      const String16& condition, int lineNumber, int columnNumber);
+      const String16& condition, int lineNumber, int columnNumber,
+      v8::debug::BreakLocationResolutionStrategy resolutionStrategy);
   void setBreakpointImpl(const String16& breakpointId,
                          v8::Local<v8::Function> function,
                          v8::Local<v8::String> condition);

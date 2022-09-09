@@ -9,6 +9,7 @@
 #include "include/v8-function.h"
 #include "include/v8-microtask-queue.h"
 #include "include/v8-util.h"
+#include "src/debug/interface-types.h"
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/protocol/Protocol.h"
 #include "src/inspector/string-util.h"
@@ -323,8 +324,10 @@ Response V8Debugger::continueToLocation(
   m_targetContextGroupId = targetContextGroupId;
   v8::debug::Location v8Location(location->getLineNumber(),
                                  location->getColumnNumber(0));
-  if (script->setBreakpoint(String16(), &v8Location,
-                            &m_continueToLocationBreakpointId)) {
+  v8::debug::BreakLocationResolutionStrategy resolutionStrategy =
+      v8::debug::BreakLocationResolutionStrategy::kFirstInBytecodeOrder;
+  if (script->setBreakpoint(String16(), &v8Location, resolutionStrategy)
+          .To(&m_continueToLocationBreakpointId)) {
     m_continueToLocationTargetCallFrames = targetCallFrames;
     if (m_continueToLocationTargetCallFrames !=
         protocol::Debugger::ContinueToLocation::TargetCallFramesEnum::Any) {

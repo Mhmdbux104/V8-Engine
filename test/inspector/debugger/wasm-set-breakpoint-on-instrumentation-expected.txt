@@ -14,7 +14,7 @@ Script wasm://wasm/20da547a byte offset 26: Wasm opcode 0x01 (kExprNop)
 Hit breakpoints: []
 Paused at wasm://wasm/20da547a with reason "other".
 Script wasm://wasm/20da547a byte offset 26: Wasm opcode 0x01 (kExprNop)
-Hit breakpoints: ["4:0:26:4"]
+Hit breakpoints: ["4:0:26:inlineBreakpoint:4"]
 Done.
 
 Running test: testSetConditionalBreakpointTrueConditionOnInstrumentationPause
@@ -31,7 +31,7 @@ Script wasm://wasm/20da547a byte offset 26: Wasm opcode 0x01 (kExprNop)
 Hit breakpoints: []
 Paused at wasm://wasm/20da547a with reason "other".
 Script wasm://wasm/20da547a byte offset 26: Wasm opcode 0x01 (kExprNop)
-Hit breakpoints: ["4:0:26:4"]
+Hit breakpoints: ["4:0:26:inlineBreakpoint:4"]
 Done.
 
 Running test: testSetConditionalBreakpointFalseConditionOnInstrumentationPause

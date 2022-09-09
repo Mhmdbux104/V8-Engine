@@ -12,22 +12,27 @@ function testFunction() {
 
 
 Running test: testSetBreakpoint
-Setting breakpoint at test.js:6:0
+Setting lineBreakpoint at test.js:6:0
 
   var [a, b] = #func();
 }
 
-Setting breakpoint at test.js:6:7
+Setting inlineBreakpoint at test.js:6:0
 
   var [#a, b] = func();
 }
 
-Setting breakpoint at test.js:6:10
+Setting inlineBreakpoint at test.js:6:7
+
+  var [#a, b] = func();
+}
+
+Setting inlineBreakpoint at test.js:6:10
 
   var [a, #b] = func();
 }
 
-Setting breakpoint at test.js:6:15
+Setting inlineBreakpoint at test.js:6:15
 
   var [a, b] = #func();
 }

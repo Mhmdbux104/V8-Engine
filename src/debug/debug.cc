@@ -8,6 +8,7 @@
 #include <unordered_set>
 
 #include "src/api/api-inl.h"
+#include "src/base/logging.h"
 #include "src/base/platform/mutex.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/compilation-cache.h"
@@ -16,6 +17,7 @@
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
 #include "src/debug/debug-evaluate.h"
+#include "src/debug/interface-types.h"
 #include "src/debug/liveedit.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/execution.h"
@@ -214,7 +216,9 @@ bool BreakLocation::HasBreakPoint(Isolate* isolate,
     // step to, but not actually a location where we can put a break point.
     DCHECK(abstract_code_->IsBytecodeArray(isolate));
     BreakIterator it(debug_info);
-    it.SkipToPosition(position_);
+    it.SkipToPosition(
+        position_,
+        debug::BreakLocationResolutionStrategy::kClosestsInSourceOrder);
     return it.code_offset() == code_offset_;
   }
 }
@@ -247,17 +251,37 @@ BreakIterator::BreakIterator(Handle<DebugInfo> debug_info)
   Next();
 }
 
-int BreakIterator::BreakIndexFromPosition(int source_position) {
-  for (; !Done(); Next()) {
-    if (source_position <= position()) {
-      int first_break = break_index();
-      for (; !Done(); Next()) {
-        if (source_position == position()) return break_index();
+int BreakIterator::BreakIndexFromPosition(
+    int source_position,
+    debug::BreakLocationResolutionStrategy resolution_strategy) {
+  switch (resolution_strategy) {
+    case debug::BreakLocationResolutionStrategy::kClosestsInSourceOrder: {
+      int distance = kMaxInt;
+      int closest_break = break_index();
+      while (!Done()) {
+        int next_position = position();
+        if (source_position <= next_position &&
+            next_position - source_position < distance) {
+          closest_break = break_index();
+          distance = next_position - source_position;
+          // Check whether we can't get any closer.
+          if (distance == 0) break;
+        }
+        Next();
       }
-      return first_break;
+      return closest_break;
+    }
+    case debug::BreakLocationResolutionStrategy::kFirstInBytecodeOrder: {
+      while (!Done()) {
+        if (position() >= source_position) {
+          break;
+        }
+        Next();
+      }
+      return break_index();
     }
   }
-  return break_index();
+  UNREACHABLE();
 }
 
 void BreakIterator::Next() {
@@ -307,9 +331,11 @@ DebugBreakType BreakIterator::GetDebugBreakType() {
   }
 }
 
-void BreakIterator::SkipToPosition(int position) {
+void BreakIterator::SkipToPosition(
+    int position,
+    v8::debug::BreakLocationResolutionStrategy resolution_strategy) {
   BreakIterator it(debug_info_);
-  SkipTo(it.BreakIndexFromPosition(position));
+  SkipTo(it.BreakIndexFromPosition(position, resolution_strategy));
 }
 
 void BreakIterator::SetDebugBreak() {
@@ -726,9 +752,10 @@ bool Debug::CheckBreakPoint(Handle<BreakPoint> break_point,
   return result->BooleanValue(isolate_);
 }
 
-bool Debug::SetBreakpoint(Handle<SharedFunctionInfo> shared,
-                          Handle<BreakPoint> break_point,
-                          int* source_position) {
+bool Debug::SetBreakpoint(
+    Handle<SharedFunctionInfo> shared, Handle<BreakPoint> break_point,
+    int* source_position,
+    v8::debug::BreakLocationResolutionStrategy resolutionStrategy) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   HandleScope scope(isolate_);
 
@@ -741,7 +768,8 @@ bool Debug::SetBreakpoint(Handle<SharedFunctionInfo> shared,
   DCHECK_LE(0, *source_position);
 
   // Find the break point and change it.
-  *source_position = FindBreakablePosition(debug_info, *source_position);
+  *source_position =
+      FindBreakablePosition(debug_info, *source_position, resolutionStrategy);
   DebugInfo::SetBreakPoint(isolate_, debug_info, *source_position, break_point);
   // At least one active break point now.
   DCHECK_LT(0, debug_info->GetBreakPointCount(isolate_));
@@ -753,9 +781,9 @@ bool Debug::SetBreakpoint(Handle<SharedFunctionInfo> shared,
   return true;
 }
 
-bool Debug::SetBreakPointForScript(Handle<Script> script,
-                                   Handle<String> condition,
-                                   int* source_position, int* id) {
+bool Debug::SetBreakPointForScript(
+    Handle<Script> script, Handle<String> condition, int* source_position,
+    int* id, v8::debug::BreakLocationResolutionStrategy resolution_strategy) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   *id = ++thread_local_.last_breakpoint_id_;
   Handle<BreakPoint> break_point =
@@ -785,18 +813,20 @@ bool Debug::SetBreakPointForScript(Handle<Script> script,
                                                      shared);
 
   // Set the breakpoint in the function.
-  return SetBreakpoint(shared, break_point, source_position);
+  return SetBreakpoint(shared, break_point, source_position,
+                       resolution_strategy);
 }
 
-int Debug::FindBreakablePosition(Handle<DebugInfo> debug_info,
-                                 int source_position) {
+int Debug::FindBreakablePosition(
+    Handle<DebugInfo> debug_info, int source_position,
+    v8::debug::BreakLocationResolutionStrategy resolution_strategy) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   if (debug_info->CanBreakAtEntry()) {
     return kBreakAtEntryPosition;
   } else {
     DCHECK(debug_info->HasInstrumentedBytecodeArray());
     BreakIterator it(debug_info);
-    it.SkipToPosition(source_position);
+    it.SkipToPosition(source_position, resolution_strategy);
     return it.position();
   }
 }
@@ -815,7 +845,9 @@ void Debug::ApplyBreakPoints(Handle<DebugInfo> debug_info) {
       if (info.GetBreakPointCount(isolate_) == 0) continue;
       DCHECK(debug_info->HasInstrumentedBytecodeArray());
       BreakIterator it(debug_info);
-      it.SkipToPosition(info.source_position());
+      it.SkipToPosition(
+          info.source_position(),
+          debug::BreakLocationResolutionStrategy::kClosestsInSourceOrder);
       it.SetDebugBreak();
     }
   }
@@ -900,7 +932,9 @@ bool Debug::SetBreakpointForFunction(Handle<SharedFunctionInfo> shared,
         script, func_index, breakpoint);
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
-  return SetBreakpoint(shared, breakpoint, &source_position);
+  return SetBreakpoint(
+      shared, breakpoint, &source_position,
+      v8::debug::BreakLocationResolutionStrategy::kFirstInBytecodeOrder);
 }
 
 void Debug::RemoveBreakpoint(int id) {
@@ -1789,7 +1823,8 @@ Handle<SharedFunctionInfo> Debug::FindClosestSharedFunctionInfoFromPosition(
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   CHECK(outer_shared->HasBreakInfo());
   int closest_position = FindBreakablePosition(
-      Handle<DebugInfo>(outer_shared->GetDebugInfo(), isolate_), position);
+      Handle<DebugInfo>(outer_shared->GetDebugInfo(), isolate_), position,
+      v8::debug::BreakLocationResolutionStrategy::kClosestsInSourceOrder);
   Handle<SharedFunctionInfo> closest_candidate = outer_shared;
   if (closest_position == position) return outer_shared;
 
@@ -1809,7 +1844,9 @@ Handle<SharedFunctionInfo> Debug::FindClosestSharedFunctionInfoFromPosition(
   for (auto candidate : candidates) {
     CHECK(candidate->HasBreakInfo());
     Handle<DebugInfo> debug_info(candidate->GetDebugInfo(), isolate_);
-    const int candidate_position = FindBreakablePosition(debug_info, position);
+    const int candidate_position = FindBreakablePosition(
+        debug_info, position,
+        v8::debug::BreakLocationResolutionStrategy::kClosestsInSourceOrder);
     if (candidate_position >= position &&
         candidate_position < closest_position) {
       closest_position = candidate_position;
