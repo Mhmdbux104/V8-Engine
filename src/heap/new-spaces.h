@@ -301,6 +301,8 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
                   Address current_address) const;
 #endif
 
+  virtual void MakeUnusedPagesIterable() = 0;
+
 #ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
   virtual void ClearUnusedObjectStartBitmaps() = 0;
 #endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
@@ -481,6 +483,8 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
   // Print the active semispace.
   void Print() override { to_space_.Print(); }
 #endif
+
+  void MakeUnusedPagesIterable() override;
 
 #ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
   void ClearUnusedObjectStartBitmaps() override;
@@ -781,6 +785,9 @@ class V8_EXPORT_PRIVATE PagedNewSpace final : public NewSpace {
   }
 
   PagedSpaceBase* paged_space() { return &paged_space_; }
+
+  // In paged new spaces there are no unused pages.
+  void MakeUnusedPagesIterable() override {}
 
 #ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
   void ClearUnusedObjectStartBitmaps() override {

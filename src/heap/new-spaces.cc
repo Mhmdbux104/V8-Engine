@@ -787,6 +787,14 @@ void SemiSpaceNewSpace::Verify(Isolate* isolate) const {
 }
 #endif  // VERIFY_HEAP
 
+void SemiSpaceNewSpace::MakeUnusedPagesIterable() {
+  if (!IsFromSpaceCommitted()) return;
+  for (Page* page : from_space()) {
+    heap()->CreateFillerObjectAtBackground(page->area_start(),
+                                           static_cast<int>(page->area_size()));
+  }
+}
+
 #ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
 void SemiSpaceNewSpace::ClearUnusedObjectStartBitmaps() {
   if (!IsFromSpaceCommitted()) return;
