@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba4afcf_de6aa2cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-09T23:47:17Z",
+      "side": 1,
+      "message": "lgtm % the `cur + 2` question below and nits.",
+      "revId": "ac00df521348c71e5ce353cf345d70c5888dabfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3afe627c_597f31bd",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-09T23:47:17Z",
+      "side": 1,
+      "message": "Nit: since len is never mutated for each block of timezones that are matched, would prefer each section to have its own block scope and a `constexpr int32_t`.",
+      "revId": "ac00df521348c71e5ce353cf345d70c5888dabfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

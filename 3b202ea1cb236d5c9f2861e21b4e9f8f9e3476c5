@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df7dca5_71099bf2",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3606,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-09T23:47:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "40429635_64b6e40c",
+      "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4707e64f_15e967e2",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "The problem is Temporal champion is keeping changing the spec, and I am chasing the change, and if you review and we land the cl fast enough, the cl will match the latest spec, but if got delay for a while, either to wait for another change in the spec or for whatever reason, the spec text will be changed by them to looks different. I can change the CL to match the latest spec if that is the preferable for the review, but then we should not wait for yet another parser changes, even if we know it will come later. Otherwise, this will be an infinity loop.",
       "parentUuid": "4707e64f_15e967e2",
+      "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6303c026_88e59ac9",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3896,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-09T23:47:17Z",
+      "side": 1,
+      "message": "Ack. Fine to match these in a later CL.",
+      "parentUuid": "f036583a_d142beb7",
       "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +208,24 @@
       "side": 1,
       "message": "this is just checking the length to seek for the \u0027-\u0027. The checking for 2 digits is later inside ScanTwoDigitsExpectRange",
       "parentUuid": "f9345a73_10f57b1e",
+      "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e4265f_4be3e821",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-09T23:47:17Z",
+      "side": 1,
+      "message": "But the `-` is optional, while the matching the 2 digits should be done regardless, which is why I thought this whole block, which includes scanning of the 2 digits, should be `cur + 2`.",
+      "parentUuid": "4c8d4ade_16b64009",
       "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -295,6 +349,30 @@
       "side": 1,
       "message": "My understanding is when the spec state \"TimeSpec TimeZoneopt but not one of ValidMonthDay or DateSpecYearMonth\" It mean if the \"TimeSpec TimeZoneopt\" as a whole would match ValidMonthDay or match DateSpecYearMonth, then it is not a  TimeSpecWithOptionalTimeZoneNotAmbiguous. So the case you mention about is still a valid TimeSpecWithOptionalTimeZoneNotAmbiguous if that optional part is not removed.",
       "parentUuid": "656fc2ef_b41e5cc0",
+      "range": {
+        "startLine": 847,
+        "startChar": 31,
+        "endLine": 847,
+        "endChar": 38
+      },
+      "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d61664_e2c2f61a",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-09T23:47:17Z",
+      "side": 1,
+      "message": "Okay, so if the optional parts were matched, then it\u0027s the whole matched string that has to not be a ValidMonthDay or DateSpecYearMonth.",
+      "parentUuid": "e866f055_d878d2ae",
       "range": {
         "startLine": 847,
         "startChar": 31,
