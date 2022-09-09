@@ -26,6 +26,7 @@
 #include "src/logging/log.h"
 #include "src/objects/objects-inl.h"
 #include "src/snapshot/embedded/embedded-data-inl.h"
+#include "src/utils/cfi-benchmark.h"
 #include "src/utils/ostreams.h"
 #include "src/wasm/code-space-access.h"
 #include "src/wasm/compilation-environment.h"
@@ -1224,6 +1225,8 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
   const int constant_pool_offset = desc.constant_pool_offset;
   const int code_comments_offset = desc.code_comments_offset;
   const int instr_size = desc.instr_size;
+
+  DummyVerify(desc.buffer, static_cast<size_t>(desc.instr_size));
 
   memcpy(dst_code_bytes.begin(), desc.buffer,
          static_cast<size_t>(desc.instr_size));

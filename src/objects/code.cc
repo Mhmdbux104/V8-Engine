@@ -21,6 +21,7 @@
 #include "src/objects/fixed-array.h"
 #include "src/roots/roots-inl.h"
 #include "src/snapshot/embedded/embedded-data-inl.h"
+#include "src/utils/cfi-benchmark.h"
 #include "src/utils/ostreams.h"
 
 #ifdef ENABLE_DISASSEMBLER
@@ -173,6 +174,9 @@ void Code::FlushICache() const {
 
 void Code::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
                            const CodeDesc& desc) {
+  DummyVerify(reinterpret_cast<byte*>(desc.buffer),
+              static_cast<size_t>(desc.instr_size));
+
   // Copy code.
   static_assert(kOnHeapBodyIsContiguous);
   CopyBytes(reinterpret_cast<byte*>(raw_instruction_start()), desc.buffer,
