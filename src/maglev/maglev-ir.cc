@@ -2935,6 +2935,13 @@ void Phi::AllocateVreg(MaglevVregAllocationState* vreg_state) {
 // TODO(verwaest): Remove after switching the register allocator.
 void Phi::AllocateVregInPostProcess(MaglevVregAllocationState* vreg_state) {
   for (Input& input : *this) {
+    if (input.node() == nullptr) {
+      input.SetUnallocated(
+          compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT,
+          compiler::UnallocatedOperand::USED_AT_START,
+          vreg_state->AllocateVirtualRegister());
+      continue;
+    }
     UseAny(input);
   }
 }

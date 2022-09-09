@@ -87,7 +87,11 @@ inline bool LoadMergeState(RegisterState state, RegisterMerge** merge) {
 
 inline bool LoadMergeState(RegisterState state, ValueNode** node,
                            RegisterMerge** merge) {
-  DCHECK(state.GetPayload().is_initialized);
+  // DCHECK(state.GetPayload().is_initialized);
+  if (!state.GetPayload().is_initialized) {
+    *node = static_cast<ValueNode*>(state.GetPointer());
+    return false;
+  }
   if (LoadMergeState(state, merge)) {
     *node = (*merge)->node;
     return true;

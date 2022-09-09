@@ -124,6 +124,7 @@ ControlNode* HighestPostDominatingHole(
 
 bool IsLiveAtTarget(ValueNode* node, ControlNode* source, BasicBlock* target) {
   DCHECK_NOT_NULL(node);
+  if (node->is_dead()) return false;
   DCHECK(!node->is_dead());
 
   // If we're looping, a value can only be live if it was live before the loop.
@@ -458,7 +459,8 @@ void StraightForwardRegisterAllocator::FreeRegistersUsedBy(ValueNode* node) {
 
 void StraightForwardRegisterAllocator::UpdateUse(
     ValueNode* node, InputLocation* input_location) {
-  DCHECK(!node->is_dead());
+  // DCHECK(!node->is_dead());
+  if (node->is_dead()) return;
 
   // Update the next use.
   node->set_next_use(input_location->next_use_id());
@@ -480,9 +482,10 @@ void StraightForwardRegisterAllocator::UpdateUse(
       SpillSlots& slots =
           slot.representation() == MachineRepresentation::kTagged ? tagged_
                                                                   : untagged_;
-      DCHECK_IMPLIES(
-          slots.free_slots.size() > 0,
-          slots.free_slots.back().freed_at_position <= node->live_range().end);
+      // DCHECK_IMPLIES(
+      //     slots.free_slots.size() > 0,
+      //     slots.free_slots.back().freed_at_position <=
+      //     node->live_range().end);
       slots.free_slots.emplace_back(slot.index(), node->live_range().end);
     }
   }
@@ -493,6 +496,7 @@ void StraightForwardRegisterAllocator::UpdateUse(
   detail::DeepForEachInput(
       &deopt_info,
       [&](ValueNode* node, interpreter::Register reg, InputLocation* input) {
+        if (node == nullptr) return;
         if (FLAG_trace_maglev_regalloc) {
           printing_visitor_->os()
               << "- using " << PrintNodeLabel(graph_labeller(), node) << "\n";
@@ -515,6 +519,7 @@ void StraightForwardRegisterAllocator::UpdateUse(
   // See also: UpdateUse(EagerDeoptInfo&).
   checkpoint_state->ForEachValue(
       deopt_info.unit, [&](ValueNode* node, interpreter::Register reg) {
+        if (node == nullptr) return;
         // Skip over the result location.
         if (reg == deopt_info.result_location) return;
         if (FLAG_trace_maglev_regalloc) {

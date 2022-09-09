@@ -60,6 +60,7 @@ class MaglevGraphVerifier {
 
   void CheckValueInputIs(NodeBase* node, int i, ValueRepresentation expected) {
     ValueNode* input = node->input(i).node();
+    if (input == nullptr) return;
     ValueRepresentation got = input->properties().value_representation();
     if (got != expected) {
       std::ostringstream str;

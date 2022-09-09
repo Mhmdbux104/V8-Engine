@@ -53,7 +53,7 @@ class UseMarkingProcessor {
     next_node_id_ = kFirstValidNodeId;
   }
   void PostProcessGraph(MaglevCompilationInfo*, Graph* graph) {
-    DCHECK(loop_used_nodes_.empty());
+    // DCHECK(loop_used_nodes_.empty());
   }
   void PreProcessBasicBlock(MaglevCompilationInfo*, BasicBlock* block) {
     if (!block->has_state()) return;
@@ -160,6 +160,7 @@ class UseMarkingProcessor {
 
   void MarkUse(ValueNode* node, uint32_t use_id, InputLocation* input,
                LoopUsedNodes* loop_used_nodes) {
+    if (node == nullptr) return;
     node->mark_use(use_id, input);
 
     // If we are in a loop, loop_used_nodes is non-null. In this case, check if
@@ -383,9 +384,11 @@ class TranslationArrayProcessor {
 
   void EmitDeoptFrameSingleValue(ValueNode* value,
                                  const InputLocation& input_location) {
+    if (value == nullptr) return;
     if (input_location.operand().IsConstant()) {
       translation_array_builder().StoreLiteral(
           GetDeoptLiteral(*value->Reify(local_isolate_)));
+    }
     } else {
       const compiler::AllocatedOperand& operand =
           compiler::AllocatedOperand::cast(input_location.operand());
@@ -548,8 +551,8 @@ void MaglevCompiler::Compile(LocalIsolate* local_isolate,
         compilation_info->toplevel_compilation_unit();
     std::cout << "Compiling " << Brief(*top_level_unit->function().object())
               << " with Maglev\n";
-    top_level_unit->bytecode().object()->Disassemble(std::cout);
-    top_level_unit->feedback().object()->Print(std::cout);
+    // top_level_unit->bytecode().object()->Disassemble(std::cout);
+    // top_level_unit->feedback().object()->Print(std::cout);
   }
 
   Graph* graph = Graph::New(compilation_info->zone());

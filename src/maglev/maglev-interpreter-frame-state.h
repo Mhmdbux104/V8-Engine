@@ -476,6 +476,11 @@ class MergePointInterpreterFrameState {
             entry = state->NewLoopPhi(info.zone(), reg, merge_offset);
           }
         });
+    state->is_resumable_loop_ = loop_info->resumable();
+    if (state->is_resumable_loop_) {
+      state->known_node_aspects_ =
+          info.zone()->New<KnownNodeAspects>(info.zone());
+    }
     DCHECK(!frame_state.liveness()->AccumulatorIsLive());
     return state;
   }
@@ -548,10 +553,15 @@ class MergePointInterpreterFrameState {
       value = MergeValue(compilation_unit, reg, value, unmerged.get(reg),
                          merge_offset);
       if (FLAG_trace_maglev_graph_building) {
-        std::cout << " => "
-                  << PrintNodeLabel(compilation_unit.graph_labeller(), value)
-                  << ": " << PrintNode(compilation_unit.graph_labeller(), value)
-                  << std::endl;
+        if (value == nullptr) {
+          std::cout << " => dead (nullptr)" << std::endl;
+        } else {
+          std::cout << " => "
+                    << PrintNodeLabel(compilation_unit.graph_labeller(), value)
+                    << ": "
+                    << PrintNode(compilation_unit.graph_labeller(), value)
+                    << std::endl;
+        }
       }
     });
     predecessors_so_far_++;
@@ -573,6 +583,7 @@ class MergePointInterpreterFrameState {
     }
     frame_state_.ForEachValue(compilation_unit, [&](ValueNode* value,
                                                     interpreter::Register reg) {
+      // if (value == nullptr) return;
       CheckIsLoopPhiIfNeeded(compilation_unit, merge_offset, reg, value);
 
       if (FLAG_trace_maglev_graph_building) {
@@ -585,10 +596,15 @@ class MergePointInterpreterFrameState {
       MergeLoopValue(compilation_unit, reg, value, loop_end_state.get(reg),
                      merge_offset);
       if (FLAG_trace_maglev_graph_building) {
-        std::cout << " => "
-                  << PrintNodeLabel(compilation_unit.graph_labeller(), value)
-                  << ": " << PrintNode(compilation_unit.graph_labeller(), value)
-                  << std::endl;
+        if (value == nullptr) {
+          std::cout << " => dead (nullptr)" << std::endl;
+        } else {
+          std::cout << " => "
+                    << PrintNodeLabel(compilation_unit.graph_labeller(), value)
+                    << ": "
+                    << PrintNode(compilation_unit.graph_labeller(), value)
+                    << std::endl;
+        }
       }
     });
     predecessors_so_far_++;
@@ -663,8 +679,11 @@ class MergePointInterpreterFrameState {
   bool is_unreachable_loop() const {
     // If there is only one predecessor, and it's not set, then this is a loop
     // merge with no forward control flow entering it.
-    return is_loop() && predecessor_count_ == 1 && predecessors_so_far_ == 0;
+    return is_loop() && !is_resumable_loop_ && predecessor_count_ == 1 &&
+           predecessors_so_far_ == 0;
   }
+
+  bool is_resumable_loop() const { return is_loop() && is_resumable_loop_; }
 
  private:
   friend void InterpreterFrameState::CopyFrom(
@@ -755,11 +774,16 @@ class MergePointInterpreterFrameState {
   ValueNode* MergeValue(MaglevCompilationUnit& compilation_unit,
                         interpreter::Register owner, ValueNode* merged,
                         ValueNode* unmerged, int merge_offset) {
+    // It can happen if we have dead nodes due to a deopt and we are reviving a
+    // LoopHeader.
+    if (unmerged == nullptr) {
+      return merged;
+    }
     // If the merged node is null, this is a pre-created loop header merge
     // frame will null values for anything that isn't a loop Phi.
     if (merged == nullptr) {
-      DCHECK(is_unmerged_loop());
-      DCHECK_EQ(predecessors_so_far_, 0);
+      // DCHECK(is_unmerged_loop());
+      // DCHECK_EQ(predecessors_so_far_, 0);
       return unmerged;
     }
 
@@ -829,6 +853,10 @@ class MergePointInterpreterFrameState {
   void MergeLoopValue(MaglevCompilationUnit& compilation_unit,
                       interpreter::Register owner, ValueNode* merged,
                       ValueNode* unmerged, int merge_offset) {
+    if (merged == nullptr) {
+      merged = unmerged;
+      return;
+    }
     Phi* result = merged->TryCast<Phi>();
     if (result == nullptr || result->merge_offset() != merge_offset) {
       if (merged != unmerged) {
@@ -875,6 +903,9 @@ class MergePointInterpreterFrameState {
 
   BasicBlockType basic_block_type_;
   Phi::List phis_;
+
+  // Only used for LoopHeader merge states.
+  bool is_resumable_loop_ = false;
 
   CompactInterpreterFrameState frame_state_;
   MergePointRegisterState register_state_;
