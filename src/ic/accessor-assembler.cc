@@ -72,7 +72,7 @@ TNode<MaybeObject> AccessorAssembler::LoadHandlerDataField(
 TNode<MaybeObject> AccessorAssembler::TryMonomorphicCase(
     TNode<TaggedIndex> slot, TNode<FeedbackVector> vector,
     TNode<Map> lookup_start_object_map, Label* if_handler,
-    TVariable<MaybeObject>* var_handler, Label* if_miss) {
+    TVariable<MaybeObject>* var_handler, Label* if_miss, bool is_load) {
   Comment("TryMonomorphicCase");
   DCHECK_EQ(MachineRepresentation::kTagged, var_handler->rep());
 
@@ -90,8 +90,20 @@ TNode<MaybeObject> AccessorAssembler::TryMonomorphicCase(
 
   // Try to quickly handle the monomorphic case without knowing for sure
   // if we have a weak reference in feedback.
-  GotoIfNot(IsWeakReferenceTo(feedback, lookup_start_object_map), if_miss);
+  Label is_match(this), try_string(this);
+  Branch(IsWeakReferenceTo(feedback, lookup_start_object_map), &is_match,
+         is_load ? &try_string : if_miss);
 
+  if (is_load) {
+    BIND(&try_string);
+    GotoIfNot(
+        IsWeakReferenceTo(feedback, OneByteInternalizedStringMapConstant()),
+        if_miss);
+    Branch(IsStringInstanceType(LoadMapInstanceType(lookup_start_object_map)),
+           &is_match, if_miss);
+  }
+
+  BIND(&is_match);
   TNode<MaybeObject> handler = UncheckedCast<MaybeObject>(
       Load(MachineType::AnyTagged(), vector,
            IntPtrAdd(offset, IntPtrConstant(header_size + kTaggedSize))));
@@ -103,7 +115,8 @@ TNode<MaybeObject> AccessorAssembler::TryMonomorphicCase(
 
 void AccessorAssembler::HandlePolymorphicCase(
     TNode<Map> lookup_start_object_map, TNode<WeakFixedArray> feedback,
-    Label* if_handler, TVariable<MaybeObject>* var_handler, Label* if_miss) {
+    Label* if_handler, TVariable<MaybeObject>* var_handler, Label* if_miss,
+    bool is_load) {
   Comment("HandlePolymorphicCase");
   DCHECK_EQ(MachineRepresentation::kTagged, var_handler->rep());
 
@@ -122,12 +135,24 @@ void AccessorAssembler::HandlePolymorphicCase(
   Goto(&loop);
   BIND(&loop);
   {
+    Label is_match(this), try_string(this);
+
     TNode<MaybeObject> maybe_cached_map =
         LoadWeakFixedArrayElement(feedback, var_index.value());
     CSA_DCHECK(this, IsWeakOrCleared(maybe_cached_map));
-    GotoIfNot(IsWeakReferenceTo(maybe_cached_map, lookup_start_object_map),
-              &loop_next);
+    Branch(IsWeakReferenceTo(maybe_cached_map, lookup_start_object_map),
+           &is_match, is_load ? &try_string : &loop_next);
 
+    if (is_load) {
+      BIND(&try_string);
+      GotoIfNot(IsWeakReferenceTo(maybe_cached_map,
+                                  OneByteInternalizedStringMapConstant()),
+                &loop_next);
+      Branch(IsStringInstanceType(LoadMapInstanceType(lookup_start_object_map)),
+             &is_match, &loop_next);
+    }
+
+    BIND(&is_match);
     // Found, now call handler.
     TNode<MaybeObject> handler =
         LoadWeakFixedArrayElement(feedback, var_index.value(), kTaggedSize);
@@ -3049,7 +3074,7 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
 
     TNode<MaybeObject> feedback = TryMonomorphicCase(
         p->slot(), CAST(p->vector()), lookup_start_object_map, &if_handler,
-        &var_handler, &try_polymorphic);
+        &var_handler, &try_polymorphic, true);
 
     BIND(&if_handler);
     HandleLoadICHandlerCase(p, var_handler.value(), &miss, exit_point);
@@ -3060,7 +3085,7 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
           GetHeapObjectIfStrong(feedback, &miss);
       GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &stub_call);
       HandlePolymorphicCase(lookup_start_object_map, CAST(strong_feedback),
-                            &if_handler, &var_handler, &miss);
+                            &if_handler, &var_handler, &miss, true);
     }
   }
 
@@ -3115,7 +3140,7 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
   // Check monomorphic case.
   TNode<MaybeObject> feedback =
       TryMonomorphicCase(p->slot(), CAST(p->vector()), lookup_start_object_map,
-                         &if_handler, &var_handler, &try_polymorphic);
+                         &if_handler, &var_handler, &try_polymorphic, true);
   BIND(&if_handler);
   {
     LazyLoadICParameters lazy_p(p);
@@ -3129,7 +3154,7 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
     Comment("LoadIC_try_polymorphic");
     GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &non_inlined);
     HandlePolymorphicCase(lookup_start_object_map, CAST(strong_feedback),
-                          &if_handler, &var_handler, &miss);
+                          &if_handler, &var_handler, &miss, true);
   }
 
   BIND(&non_inlined);
@@ -3171,7 +3196,7 @@ void AccessorAssembler::LoadSuperIC(const LoadICParameters* p) {
 
   TNode<MaybeObject> feedback =
       TryMonomorphicCase(p->slot(), CAST(p->vector()), lookup_start_object_map,
-                         &if_handler, &var_handler, &try_polymorphic);
+                         &if_handler, &var_handler, &try_polymorphic, true);
 
   BIND(&if_handler);
   {
@@ -3188,7 +3213,7 @@ void AccessorAssembler::LoadSuperIC(const LoadICParameters* p) {
     Comment("LoadSuperIC_try_polymorphic");
     GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &non_inlined);
     HandlePolymorphicCase(lookup_start_object_map, CAST(strong_feedback),
-                          &if_handler, &var_handler, &miss);
+                          &if_handler, &var_handler, &miss, true);
   }
 
   BIND(&non_inlined);
@@ -3482,7 +3507,7 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
   // Check monomorphic case.
   TNode<MaybeObject> feedback =
       TryMonomorphicCase(p->slot(), CAST(p->vector()), lookup_start_object_map,
-                         &if_handler, &var_handler, &try_polymorphic);
+                         &if_handler, &var_handler, &try_polymorphic, true);
   BIND(&if_handler);
   {
     LazyLoadICParameters lazy_p(p);
@@ -3498,7 +3523,7 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
     Comment("KeyedLoadIC_try_polymorphic");
     GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &try_megamorphic);
     HandlePolymorphicCase(lookup_start_object_map, CAST(strong_feedback),
-                          &if_handler, &var_handler, &miss);
+                          &if_handler, &var_handler, &miss, true);
   }
 
   BIND(&try_megamorphic);
@@ -3694,7 +3719,7 @@ void AccessorAssembler::KeyedLoadICPolymorphicName(const LoadICParameters* p,
       LoadFeedbackVectorSlot(vector, slot, kTaggedSize);
   TNode<WeakFixedArray> array = CAST(feedback_element);
   HandlePolymorphicCase(lookup_start_object_map, array, &if_handler,
-                        &var_handler, &miss);
+                        &var_handler, &miss, false);
 
   BIND(&if_handler);
   {
@@ -3733,7 +3758,7 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
   // Check monomorphic case.
   TNode<MaybeObject> feedback =
       TryMonomorphicCase(p->slot(), CAST(p->vector()), receiver_map,
-                         &if_handler, &var_handler, &try_polymorphic);
+                         &if_handler, &var_handler, &try_polymorphic, false);
   BIND(&if_handler);
   {
     Comment("StoreIC_if_handler");
@@ -3748,7 +3773,7 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
     Comment("StoreIC_try_polymorphic");
     GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &try_megamorphic);
     HandlePolymorphicCase(receiver_map, CAST(strong_feedback), &if_handler,
-                          &var_handler, &miss);
+                          &var_handler, &miss, false);
   }
 
   BIND(&try_megamorphic);
@@ -3931,7 +3956,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
     // Check monomorphic case.
     TNode<MaybeObject> feedback =
         TryMonomorphicCase(p->slot(), CAST(p->vector()), receiver_map,
-                           &if_handler, &var_handler, &try_polymorphic);
+                           &if_handler, &var_handler, &try_polymorphic, false);
     BIND(&if_handler);
     {
       Comment("KeyedStoreIC_if_handler");
@@ -3947,7 +3972,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
       GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)),
                 &try_megamorphic);
       HandlePolymorphicCase(receiver_map, CAST(strong_feedback), &if_handler,
-                            &var_handler, &miss);
+                            &var_handler, &miss, false);
     }
 
     BIND(&try_megamorphic);
@@ -3975,7 +4000,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
           LoadFeedbackVectorSlot(CAST(p->vector()), p->slot(), kTaggedSize);
       TNode<WeakFixedArray> array = CAST(feedback_element);
       HandlePolymorphicCase(receiver_map, array, &if_handler, &var_handler,
-                            &miss);
+                            &miss, false);
     }
   }
   BIND(&miss);
@@ -4005,7 +4030,7 @@ void AccessorAssembler::DefineKeyedOwnIC(const StoreICParameters* p) {
     // Check monomorphic case.
     TNode<MaybeObject> feedback =
         TryMonomorphicCase(p->slot(), CAST(p->vector()), receiver_map,
-                           &if_handler, &var_handler, &try_polymorphic);
+                           &if_handler, &var_handler, &try_polymorphic, false);
     BIND(&if_handler);
     {
       Comment("DefineKeyedOwnIC_if_handler");
@@ -4021,7 +4046,7 @@ void AccessorAssembler::DefineKeyedOwnIC(const StoreICParameters* p) {
       GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)),
                 &try_megamorphic);
       HandlePolymorphicCase(receiver_map, CAST(strong_feedback), &if_handler,
-                            &var_handler, &miss);
+                            &var_handler, &miss, false);
     }
 
     BIND(&try_megamorphic);
@@ -4049,7 +4074,7 @@ void AccessorAssembler::DefineKeyedOwnIC(const StoreICParameters* p) {
           LoadFeedbackVectorSlot(CAST(p->vector()), p->slot(), kTaggedSize);
       TNode<WeakFixedArray> array = CAST(feedback_element);
       HandlePolymorphicCase(receiver_map, array, &if_handler, &var_handler,
-                            &miss);
+                            &miss, false);
     }
   }
   BIND(&miss);
@@ -4076,7 +4101,7 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
 
     TNode<MaybeObject> feedback =
         TryMonomorphicCase(p->slot(), CAST(p->vector()), array_map, &if_handler,
-                           &var_handler, &try_polymorphic);
+                           &var_handler, &try_polymorphic, false);
 
     BIND(&if_handler);
     {
@@ -4136,7 +4161,7 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
       GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)),
                 &try_megamorphic);
       HandlePolymorphicCase(array_map, CAST(strong_feedback), &if_handler,
-                            &var_handler, &miss);
+                            &var_handler, &miss, false);
     }
 
     BIND(&try_megamorphic);
@@ -4881,7 +4906,7 @@ void AccessorAssembler::GenerateCloneObjectIC() {
 
   TNode<MaybeObject> feedback =
       TryMonomorphicCase(slot, CAST(maybe_vector), source_map, &if_handler,
-                         &var_handler, &try_polymorphic);
+                         &var_handler, &try_polymorphic, false);
 
   BIND(&if_handler);
   {
@@ -4975,7 +5000,7 @@ void AccessorAssembler::GenerateCloneObjectIC() {
     Comment("CloneObjectIC_try_polymorphic");
     GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &try_megamorphic);
     HandlePolymorphicCase(source_map, CAST(strong_feedback), &if_handler,
-                          &var_handler, &miss);
+                          &var_handler, &miss, false);
   }
 
   BIND(&try_megamorphic);
