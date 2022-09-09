@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54b2aee_c2afd97f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-09T13:57:06Z",
+      "side": 1,
+      "message": "overall looks good modulo allocation folding changes",
+      "revId": "020ca88881bd1910aa6454f346d6de278002374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "230d85cd_80c91ed6",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3998,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-09T13:57:06Z",
+      "side": 1,
+      "message": "You can actually already short-cut it here for the future:\nif (kObjectAlignment8GbHeap \u003d\u003d 2 * kTaggedSize) {\n  add kTaggedSize;\n} else {\n  ...\n}",
+      "revId": "020ca88881bd1910aa6454f346d6de278002374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e257593_32a0d2b5",
+        "filename": "src/common/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-09T13:57:06Z",
+      "side": 1,
+      "message": "kObjectAlignment (which is kTaggedSize).",
+      "range": {
+        "startLine": 1248,
+        "startChar": 3,
+        "endLine": 1248,
+        "endChar": 19
+      },
+      "revId": "020ca88881bd1910aa6454f346d6de278002374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24f5be1_01e42901",
+        "filename": "src/common/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-09T13:57:06Z",
+      "side": 1,
+      "message": "Did you mean \"at least 8 bytes\"?",
+      "range": {
+        "startLine": 1249,
+        "startChar": 47,
+        "endLine": 1249,
+        "endChar": 61
+      },
+      "revId": "020ca88881bd1910aa6454f346d6de278002374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5377fa0_ba83ead7",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-09T13:57:06Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "020ca88881bd1910aa6454f346d6de278002374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd091ed1_ad0fae25",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-09T13:57:06Z",
+      "side": 1,
+      "message": "You already aligned this value. You can add a DCHECK_IMPLIES(8gb, ...) just to be sure.",
+      "range": {
+        "startLine": 288,
+        "startChar": 28,
+        "endLine": 288,
+        "endChar": 57
+      },
+      "revId": "020ca88881bd1910aa6454f346d6de278002374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee75410_5596fc8e",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-09T13:57:06Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 338,
+        "startChar": 28,
+        "endLine": 338,
+        "endChar": 57
+      },
+      "revId": "020ca88881bd1910aa6454f346d6de278002374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921cca29_82531bab",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3228,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-09T13:57:06Z",
+      "side": 1,
+      "message": "Please add a DCHECK that the size is also kObjectAlignment8GbHeap-aligned (unaligned sizes don\u0027t make sense because we are allowed to use the alignment gaps after the freed area for further allocations).\nAnd also a TODO to avoid the irrelevant filler size cases below.",
+      "revId": "020ca88881bd1910aa6454f346d6de278002374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7a76d7_38a8b4d2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3467,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-09T13:57:06Z",
+      "side": 1,
+      "message": "Please zap only when `Heap::ShouldZapGarbage()`. Nobody should look into the alignment gaps anyway.",
+      "revId": "020ca88881bd1910aa6454f346d6de278002374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
