@@ -1163,7 +1163,7 @@ void BaselineCompiler::VisitGetSuperConstructor() {
 void BaselineCompiler::VisitFindNonDefaultConstructor() {
   CallBuiltin<Builtin::kFindNonDefaultConstructor>(RegisterOperand(0),
                                                    RegisterOperand(1));
-  StoreRegister(2, kReturnRegister1);
+  StoreRegisterPair(2, kReturnRegister0, kReturnRegister1);
 }
 
 namespace {
