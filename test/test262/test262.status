@@ -502,13 +502,10 @@
   'built-ins/Temporal/PlainTime/prototype/until/argument-string-no-implicit-midnight': [FAIL],
   'built-ins/Temporal/ZonedDateTime/prototype/withPlainTime/argument-string-no-implicit-midnight': [FAIL],
 
-  'built-ins/Temporal/Instant/prototype/round/rounding-direction': [FAIL],
-  'built-ins/Temporal/Instant/prototype/toString/rounding-direction': [FAIL],
   'built-ins/Temporal/PlainDateTime/prototype/since/roundingmode-ceil-basic': [FAIL],
   'built-ins/Temporal/PlainDateTime/prototype/since/roundingmode-floor-basic': [FAIL],
   'built-ins/Temporal/PlainDateTime/prototype/until/roundingmode-ceil-basic': [FAIL],
   'built-ins/Temporal/PlainDateTime/prototype/until/roundingmode-floor-basic': [FAIL],
-  'built-ins/Temporal/ZonedDateTime/prototype/toString/rounding-direction': [FAIL],
   'intl402/Temporal/PlainDateTime/prototype/withPlainDate/argument-string-calendar': [FAIL],
 
   # https://github.com/tc39/test262/issues/3553
@@ -600,6 +597,8 @@
   'staging/Temporal/Duration/old/subtract': [FAIL],
   'staging/Temporal/Duration/old/toString': [FAIL],
   'staging/Temporal/Duration/old/total': [FAIL],
+  'staging/Temporal/Instant/old/since': [FAIL],
+  'staging/Temporal/Instant/old/until': [FAIL],
   'staging/Temporal/Regex/old/plaintime': [FAIL],
   'staging/Temporal/Regex/old/timezone': [FAIL],
   'staging/Temporal/TimeZone/old/getNextTransition': [FAIL],
@@ -610,6 +609,7 @@
   'staging/Temporal/ZonedDateTime/old/dst-properties': [FAIL],
   'staging/Temporal/ZonedDateTime/old/equals': [FAIL],
   'staging/Temporal/ZonedDateTime/old/property-bags': [FAIL],
+  'staging/Temporal/ZonedDateTime/old/reversibility-of-differences': [FAIL],
   'staging/Temporal/ZonedDateTime/old/round': [FAIL],
   'staging/Temporal/ZonedDateTime/old/since': [FAIL],
   'staging/Temporal/ZonedDateTime/old/string-parsing': [FAIL],
@@ -621,6 +621,9 @@
 
   # UBSan complain about static_cast<int32_t> from double in AddISODate()
   'built-ins/Temporal/Calendar/prototype/dateAdd/argument-duration-years-and-months-number-max-value': [SKIP],
+
+  'built-ins/Temporal/Instant/prototype/since/largestunit': [FAIL],
+  'built-ins/Temporal/ZonedDateTime/prototype/since/largestunit': [FAIL],
 
   'harness/temporalHelpers-one-shift-time-zone': [SKIP],
 
