@@ -16,6 +16,46 @@
       "message": "PTAL... quite the story. I hope that both the CL description and the bug have enough details.",
       "revId": "00b57a2f5be18755b00de5764c5e1881d78afb91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab01d56e_50aa96ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-09-09T09:49:25Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "00b57a2f5be18755b00de5764c5e1881d78afb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe835359_56e7bc8b",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-09-09T09:49:25Z",
+      "side": 1,
+      "message": "Instead of a single-item list, we could use\n\n```\n  global stop\n  stop \u003d True\n```\n\nhere",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 18
+      },
+      "revId": "00b57a2f5be18755b00de5764c5e1881d78afb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
