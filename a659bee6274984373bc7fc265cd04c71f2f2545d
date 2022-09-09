@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "776a6de4_f679d277",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-09-09T23:15:54Z",
+      "side": 1,
+      "message": "Is it important that this CL does both the spec syncing and the switch to doubles in the same change? If not, it\u0027d be much easier to review this if those were separated.",
+      "revId": "a659bee6274984373bc7fc265cd04c71f2f2545d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
