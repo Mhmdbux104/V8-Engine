@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "85692d88_737e1bf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-09T01:46:32Z",
+      "side": 1,
+      "message": "src/init/ lgtm % typos",
+      "revId": "e0839bf4ef32994c936dc810b7a0d7f16fd23f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7b8f49bc_3455b1e0",
         "filename": "src/heap/factory.cc",
         "patchSetId": 18
@@ -48,6 +65,69 @@
       "writtenOn": "2022-09-08T14:47:35Z",
       "side": 1,
       "message": "[drive-by comment] Not sure, but I\u0027m not seeing an obvious use of this include. I guess it\u0027s a leftover from an earlier patch set.",
+      "revId": "e0839bf4ef32994c936dc810b7a0d7f16fd23f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f20ebf89_7635bdc8",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 5788,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-09T01:46:32Z",
+      "side": 1,
+      "message": "Typo: instantiate",
+      "range": {
+        "startLine": 5788,
+        "startChar": 19,
+        "endLine": 5788,
+        "endChar": 31
+      },
+      "revId": "e0839bf4ef32994c936dc810b7a0d7f16fd23f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d7ea6b9_1154a2d4",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 5799,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-09T01:46:32Z",
+      "side": 1,
+      "message": "Please add a comment pointing to ES#sec-gettemplateobject in case people get curious about why configurable, enumerable, and writable are all false.",
+      "revId": "e0839bf4ef32994c936dc810b7a0d7f16fd23f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f82dcda_42b62e80",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 5801,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-09T01:46:32Z",
+      "side": 1,
+      "message": "Typo: arbitrary",
+      "range": {
+        "startLine": 5801,
+        "startChar": 11,
+        "endLine": 5801,
+        "endChar": 20
+      },
       "revId": "e0839bf4ef32994c936dc810b7a0d7f16fd23f69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
