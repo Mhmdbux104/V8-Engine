@@ -10,7 +10,226 @@
 
 d8.file.execute('test/mjsunit/typedarray-helpers.js');
 
-(function Test_TA_RAB_LengthTracking_Mixed() {
+function FillBuffer(buffer) {
+    const view = new Uint8Array(buffer);
+    for(let i = 0; i < view.length; ++i) {
+        view[i] = i;
+    }
+}
+%NeverOptimizeFunction(FillBuffer);
+
+// TODO(nicohartmann@): Remove this.
+function PrintBuffer(buffer) {
+    const view = new Uint8Array(buffer);
+    for(let i = 0; i < 32; ++i) {
+        console.log(`[${i}]: ${view[i]}`)
+    }
+}
+%NeverOptimizeFunction(PrintBuffer);
+
+function asU32(index) {
+    const start = index * 4;
+    // little endian:
+    //return ((((start * 256) + start + 1) * 256) + start + 2) * 256 + start + 3;
+    // big endian:
+    return (((start + 3) * 256 + start + 2) * 256 + start + 1) * 256 + start;
+}
+%NeverOptimizeFunction(asU32);
+
+function asF64(index) {
+    const start = index * 8;
+
+    const ab = new ArrayBuffer(8);
+    const ta = new Uint8Array(ab);
+    for(let i = 0; i < 8; ++i) {
+        ta[i] = start + i;
+    }
+
+    const view = new Float64Array(ab);
+    return view[0];
+}
+%NeverOptimizeFunction(asF64);
+
+function asB64(index) {
+    const start = index * 8;
+    let result = 0n;
+    // little endian:
+//    for(let i = 0; i < 8; ++i) {
+//        result = result << 8n;
+//        result += BigInt(start + i);
+//    }
+    // big endian:
+    for(let i = 0; i < 8; ++i) {
+        result = result << 8n;
+        result += BigInt(start + 7 - i);
+    }
+    return result;
+}
+%NeverOptimizeFunction(asB64);
+
+
+(function Read_RAB_LengthTracking_Int8Array() {
+    function Get(ta, index) { return ta[index]; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    FillBuffer(rab);
+    const ta = new Int8Array(rab);
+
+    %PrepareFunctionForOptimization(Get);
+    assertEquals(0, Get(ta, 0));
+    assertEquals(15, Get(ta, 15));
+    assertEquals(undefined, Get(ta, 16));
+    assertEquals(undefined, Get(ta, 32));
+    %OptimizeFunctionOnNextCall(Get);
+    assertEquals(0, Get(ta, 0));
+    assertEquals(15, Get(ta, 15));
+    assertEquals(undefined, Get(ta, 16));
+    assertEquals(undefined, Get(ta, 32));
+    assertOptimized(Get);
+    rab.resize(32);
+    FillBuffer(rab);
+    assertEquals(0, Get(ta, 0));
+    assertEquals(15, Get(ta, 15));
+    assertEquals(16, Get(ta, 16));
+    assertEquals(31, Get(ta, 31));
+    assertEquals(undefined, Get(ta, 32));
+    assertOptimized(Get);
+    rab.resize(9);
+    assertEquals(0, Get(ta, 0));
+    assertEquals(8, Get(ta, 8));
+    assertEquals(undefined, Get(ta, 9));
+    assertEquals(undefined, Get(ta, 15));
+    assertOptimized(Get);
+}());
+
+
+(function Read_RAB_LengthTracking_Uint32Array() {
+    function Get(ta, index) { return ta[index]; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    FillBuffer(rab);
+    const ta = new Uint32Array(rab);
+
+    %PrepareFunctionForOptimization(Get);
+    assertEquals(asU32(0), Get(ta, 0));
+    assertEquals(asU32(3), Get(ta, 3));
+    assertEquals(undefined, Get(ta, 4));
+    assertEquals(undefined, Get(ta, 12));
+    %OptimizeFunctionOnNextCall(Get);
+    assertEquals(asU32(0), Get(ta, 0));
+    assertEquals(asU32(3), Get(ta, 3));
+    assertEquals(undefined, Get(ta, 4));
+    assertEquals(undefined, Get(ta, 12));
+    assertOptimized(Get);
+    rab.resize(32);
+    FillBuffer(rab);
+    assertEquals(asU32(0), Get(ta, 0));
+    assertEquals(asU32(3), Get(ta, 3));
+    assertEquals(asU32(7), Get(ta, 7));
+    assertEquals(undefined, Get(ta, 8));
+    assertEquals(undefined, Get(ta, 12));
+    assertOptimized(Get);
+    rab.resize(9);
+    assertEquals(asU32(0), Get(ta, 0));
+    assertEquals(asU32(1), Get(ta, 1));
+    assertEquals(undefined, Get(ta, 2));
+    assertEquals(undefined, Get(ta, 12));
+    assertOptimized(Get); 
+}());
+
+
+(function Read_RAB_LengthTracking_Float64Array() {
+    function Get(ta, index) { return ta[index]; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    FillBuffer(rab);
+    const ta = new Float64Array(rab);
+
+    %PrepareFunctionForOptimization(Get);
+    assertEquals(asF64(0), Get(ta, 0));
+    assertEquals(asF64(1), Get(ta, 1));
+    assertEquals(undefined, Get(ta, 2));
+    assertEquals(undefined, Get(ta, 12));
+    %OptimizeFunctionOnNextCall(Get);
+    assertEquals(asF64(0), Get(ta, 0));
+    assertEquals(asF64(1), Get(ta, 1));
+    assertEquals(undefined, Get(ta, 2));
+    assertEquals(undefined, Get(ta, 12));
+    assertOptimized(Get);
+    rab.resize(32);
+    FillBuffer(rab);
+    assertEquals(asF64(0), Get(ta, 0));
+    assertEquals(asF64(1), Get(ta, 1));
+    assertEquals(asF64(3), Get(ta, 3));
+    assertEquals(undefined, Get(ta, 4));
+    assertEquals(undefined, Get(ta, 12));
+    assertOptimized(Get);
+    rab.resize(9);
+    assertEquals(asF64(0), Get(ta, 0));
+    assertEquals(undefined, Get(ta, 1));
+    assertEquals(undefined, Get(ta, 2));
+    assertEquals(undefined, Get(ta, 12));
+    assertOptimized(Get); 
+}());
+
+
+(function Read_RAB_LengthTracking_BigInt64Array() {
+    function Get(ta, index) { return ta[index]; }
+
+    const rab = CreateResizableArrayBuffer(16, 40);
+    FillBuffer(rab);
+    const ta = new BigInt64Array(rab);
+
+    %PrepareFunctionForOptimization(Get);
+    assertEquals(asB64(0), Get(ta, 0));
+    assertEquals(asB64(1), Get(ta, 1));
+    assertEquals(undefined, Get(ta, 2));
+    assertEquals(undefined, Get(ta, 12));
+    %OptimizeFunctionOnNextCall(Get);
+    assertEquals(asB64(0), Get(ta, 0));
+    assertEquals(asB64(1), Get(ta, 1));
+    assertEquals(undefined, Get(ta, 2));
+    assertEquals(undefined, Get(ta, 12));
+    assertOptimized(Get);
+    rab.resize(32);
+    FillBuffer(rab);
+    assertEquals(asB64(0), Get(ta, 0));
+    assertEquals(asB64(1), Get(ta, 1));
+    assertEquals(asB64(3), Get(ta, 3));
+    assertEquals(undefined, Get(ta, 4));
+    assertEquals(undefined, Get(ta, 12));
+    assertOptimized(Get);
+    rab.resize(9);
+    assertEquals(asB64(0), Get(ta, 0));
+    assertEquals(undefined, Get(ta, 1));
+    assertEquals(undefined, Get(ta, 2));
+    assertEquals(undefined, Get(ta, 12));
+    assertOptimized(Get);
+}());
+
+/*
+(function Read_TA() {
+    function Get(ta, index) { return ta[index]; }
+
+    const ab = new ArrayBuffer(16);
+    FillBuffer(ab, 16);
+    const ta = new Int8Array(ab);
+
+    %PrepareFunctionForOptimization(Get);
+    assertEquals(0, Get(ta, 0));
+    assertEquals(15, Get(ta, 15));
+    assertEquals(undefined, Get(ta, 16));
+    assertEquals(undefined, Get(ta, 32));
+    %OptimizeFunctionOnNextCall(Get);
+    assertEquals(0, Get(ta, 0));
+    assertEquals(15, Get(ta, 15));
+    assertEquals(undefined, Get(ta, 16));
+    assertEquals(undefined, Get(ta, 32));
+}());
+*/
+
+/*
+(function Length_TA_RAB_LengthTracking_Mixed() {
     function GetLength(ta) { return ta.length; }
 
     const ab = new ArrayBuffer(32);
@@ -34,7 +253,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_GSAB_LengthTrackingWithOffset_Mixed() {
+(function Length_RAB_GSAB_LengthTrackingWithOffset_Mixed() {
   function GetLength(ta) { return ta.length; }
 
   const rab = CreateResizableArrayBuffer(16, 40);
@@ -106,7 +325,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
   assertOptimized(GetLength);
 })();
 
-(function Test_AB_RAB_GSAB_LengthTrackingWithOffset_Mixed() {
+(function Length_AB_RAB_GSAB_LengthTrackingWithOffset_Mixed() {
   function GetLength(ta) { return ta.length; }
 
   let ab = new ArrayBuffer(32);
@@ -152,7 +371,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
   assertOptimized(GetLength);
 })();
 
-(function Test_RAB_LengthTracking_Int8Array() {
+(function Length_RAB_LengthTracking_Int8Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(16, 40);
@@ -170,7 +389,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_LengthTracking_Uint32Array() {
+(function Length_RAB_LengthTracking_Uint32Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(16, 40);
@@ -188,7 +407,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_LengthTracking_Float64Array() {
+(function Length_RAB_LengthTracking_Float64Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(16, 40);
@@ -206,7 +425,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_LengthTracking_BigInt64Array() {
+(function Length_RAB_LengthTracking_BigInt64Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(16, 40);
@@ -226,7 +445,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
 
 
 
-(function Test_RAB_LengthTrackingWithOffset_Int8Array() {
+(function Length_RAB_LengthTrackingWithOffset_Int8Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(16, 40);
@@ -259,7 +478,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_LengthTrackingWithOffset_Uint32Array() {
+(function Length_RAB_LengthTrackingWithOffset_Uint32Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(16, 40);
@@ -292,7 +511,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_LengthTrackingWithOffset_Float64Array() {
+(function Length_RAB_LengthTrackingWithOffset_Float64Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(16, 40);
@@ -325,7 +544,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_LengthTrackingWithOffset_BigInt64Array() {
+(function Length_RAB_LengthTrackingWithOffset_BigInt64Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(16, 40);
@@ -359,7 +578,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
 }());
 
 
-(function Test_RAB_FixedLength_Int8Array() {
+(function Length_RAB_FixedLength_Int8Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(32, 40);
@@ -392,7 +611,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_FixedLength_Uint32Array() {
+(function Length_RAB_FixedLength_Uint32Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(32, 40);
@@ -425,7 +644,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_FixedLength_Float64Array() {
+(function Length_RAB_FixedLength_Float64Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(32, 40);
@@ -458,7 +677,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_FixedLength_BigInt64Array() {
+(function Length_RAB_FixedLength_BigInt64Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(32, 40);
@@ -492,7 +711,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
 }());
 
 
-(function Test_RAB_FixedLengthWithOffset_Int8Array() {
+(function Length_RAB_FixedLengthWithOffset_Int8Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(32, 40);
@@ -525,7 +744,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_FixedLengthWithOffset_Uint32Array() {
+(function Length_RAB_FixedLengthWithOffset_Uint32Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(32, 40);
@@ -558,7 +777,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_FixedLengthWithOffset_Float64Array() {
+(function Length_RAB_FixedLengthWithOffset_Float64Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(36, 40);
@@ -591,7 +810,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_FixedLengthWithOffset_BigInt64Array() {
+(function Length_RAB_FixedLengthWithOffset_BigInt64Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(36, 40);
@@ -624,7 +843,8 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_GSAB_LengthTracking_Int8Array() {
+
+(function Length_GSAB_LengthTracking_Int8Array() {
     function GetLength(ta) { return ta.length; }
 
     const gsab = CreateGrowableSharedArrayBuffer(16, 40);
@@ -642,7 +862,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_GSAB_LengthTracking_Uint32Array() {
+(function Length_GSAB_LengthTracking_Uint32Array() {
     function GetLength(ta) { return ta.length; }
 
     const gsab = CreateGrowableSharedArrayBuffer(16, 40);
@@ -660,7 +880,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_GSAB_LengthTracking_Float64Array() {
+(function Length_GSAB_LengthTracking_Float64Array() {
     function GetLength(ta) { return ta.length; }
 
     const gsab = CreateGrowableSharedArrayBuffer(16, 40);
@@ -678,7 +898,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_GSAB_LengthTracking_BigInt64Array() {
+(function Length_GSAB_LengthTracking_BigInt64Array() {
     function GetLength(ta) { return ta.length; }
 
     const gsab = CreateGrowableSharedArrayBuffer(16, 40);
@@ -697,7 +917,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
 }());
 
 
-(function Test_RAB_LengthTrackingWithOffset_Int8Array() {
+(function Length_RAB_LengthTrackingWithOffset_Int8Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(16, 40);
@@ -730,7 +950,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_LengthTrackingWithOffset_Uint32Array() {
+(function Length_RAB_LengthTrackingWithOffset_Uint32Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(16, 40);
@@ -763,7 +983,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_LengthTrackingWithOffset_Float64Array() {
+(function Length_RAB_LengthTrackingWithOffset_Float64Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(16, 40);
@@ -796,7 +1016,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_RAB_LengthTrackingWithOffset_BigInt64Array() {
+(function Length_RAB_LengthTrackingWithOffset_BigInt64Array() {
     function GetLength(ta) { return ta.length; }
 
     const rab = CreateResizableArrayBuffer(16, 40);
@@ -830,7 +1050,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
 }());
 
 
-(function Test_GSAB_FixedLength_Int8Array() {
+(function Length_GSAB_FixedLength_Int8Array() {
     function GetLength(ta) { return ta.length; }
 
     const gsab = CreateGrowableSharedArrayBuffer(32, 40);
@@ -846,7 +1066,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_GSAB_FixedLength_Uint32Array() {
+(function Length_GSAB_FixedLength_Uint32Array() {
     function GetLength(ta) { return ta.length; }
 
     const gsab = CreateGrowableSharedArrayBuffer(32, 40);
@@ -862,7 +1082,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_GSAB_FixedLength_Float64Array() {
+(function Length_GSAB_FixedLength_Float64Array() {
     function GetLength(ta) { return ta.length; }
 
     const gsab = CreateGrowableSharedArrayBuffer(32, 40);
@@ -878,7 +1098,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_GSAB_FixedLength_BigInt64Array() {
+(function Length_GSAB_FixedLength_BigInt64Array() {
     function GetLength(ta) { return ta.length; }
 
     const gsab = CreateGrowableSharedArrayBuffer(32, 40);
@@ -894,7 +1114,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_GSAB_FixedLengthWithOffset_Int8Array() {
+(function Length_GSAB_FixedLengthWithOffset_Int8Array() {
     function GetLength(ta) { return ta.length; }
 
     const gsab = CreateGrowableSharedArrayBuffer(32, 40);
@@ -910,7 +1130,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_GSAB_FixedLengthWithOffset_Uint32Array() {
+(function Length_GSAB_FixedLengthWithOffset_Uint32Array() {
     function GetLength(ta) { return ta.length; }
 
     const gsab = CreateGrowableSharedArrayBuffer(32, 40);
@@ -926,7 +1146,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_GSAB_FixedLengthWithOffset_Float64Array() {
+(function Length_GSAB_FixedLengthWithOffset_Float64Array() {
     function GetLength(ta) { return ta.length; }
 
     const gsab = CreateGrowableSharedArrayBuffer(36, 40);
@@ -942,7 +1162,7 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertOptimized(GetLength);
 }());
 
-(function Test_GSAB_FixedLengthWithOffset_BigInt64Array() {
+(function Length_GSAB_FixedLengthWithOffset_BigInt64Array() {
     function GetLength(ta) { return ta.length; }
 
     const gsab = CreateGrowableSharedArrayBuffer(36, 40);
@@ -957,3 +1177,4 @@ d8.file.execute('test/mjsunit/typedarray-helpers.js');
     assertEquals(3, GetLength(ta));
     assertOptimized(GetLength);
 }());
+*/

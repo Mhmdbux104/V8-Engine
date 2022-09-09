@@ -394,6 +394,11 @@ class RepresentationSelector {
 
   bool UpdateFeedbackType(Node* node) {
     if (node->op()->ValueOutputCount() == 0) return false;
+    if (IrOpcode::IsMachineOpcode(node->opcode()) &&
+        node->opcode() != IrOpcode::kLoadFramePointer) {
+      DCHECK(!NodeProperties::IsTyped(node));
+      return false;
+    }
 
     // For any non-phi node just wait until we get all inputs typed. We only
     // allow untyped inputs for phi nodes because phis are the only places
@@ -820,6 +825,14 @@ class RepresentationSelector {
       node->ReplaceUses(input);
       node->Kill();
     }
+    // Eliminate all machine graph transitions that have been preserved
+    // for verification.
+    for (Node* node : verifier_->machine_graph_transitions()) {
+      DCHECK_EQ(OperatorProperties::GetTotalInputCount(node->op()), 1);
+      Node* input = node->InputAt(0);
+      node->ReplaceUses(input);
+      node->Kill();
+    }
   }
 
   void Run(SimplifiedLowering* lowering) {
@@ -995,6 +1008,13 @@ class RepresentationSelector {
     NodeInfo* info = GetInfo(node);
     DCHECK_NOT_NULL(input);
     NodeInfo* input_info = GetInfo(input);
+    DCHECK_IMPLIES(
+        info->part_of_machine_graph() != input_info->part_of_machine_graph(),
+        node->opcode() == IrOpcode::kEnterMachineGraph ||
+            input->opcode() == IrOpcode::kExitMachineGraph ||
+            (node->opcode() == IrOpcode::kBranch &&
+             BranchParametersOf(node->op()).semantics() ==
+                 BranchSemantics::kMachine));
     if (info->part_of_machine_graph() && input_info->part_of_machine_graph())
       return;  // we don't insert conversions inside machine subgraphs.
     MachineRepresentation input_rep = input_info->representation();
@@ -1256,12 +1276,16 @@ class RepresentationSelector {
     if (input_type.Is(type)) {
       VisitUnop<T>(node, UseInfo::None(), MachineRepresentation::kBit);
       if (lower<T>()) {
-        DeferReplacement(node, lowering->jsgraph()->Int32Constant(1));
+        DeferReplacement(node, /*InsertTypeOverrideForVerifier(
+                                   Type::Boolean(), */
+                         lowering->jsgraph()->Int32Constant(1)) /*)*/;
       }
     } else {
       VisitUnop<T>(node, UseInfo::AnyTagged(), MachineRepresentation::kBit);
       if (lower<T>() && !input_type.Maybe(type)) {
-        DeferReplacement(node, lowering->jsgraph()->Int32Constant(0));
+        DeferReplacement(node, /*InsertTypeOverrideForVerifier(
+                                   Type::Boolean(), */
+                         lowering->jsgraph()->Int32Constant(0)) /*)*/;
       }
     }
   }
@@ -2127,6 +2151,7 @@ class RepresentationSelector {
           node->opcode() != IrOpcode::kPhi) {
         for (int i = 0; i < node->op()->ValueInputCount(); i++) {
           Node* input = node->InputAt(i);
+          if (IrOpcode::IsMachineOpcode(input->opcode())) continue;
           if (TypeOf(input).IsNone()) {
             node->ReplaceInput(0, input);
             node->TrimInputCount(1);
@@ -2167,7 +2192,13 @@ class RepresentationSelector {
         ProcessInput<T>(node, 0, use_info);
         SetOutput<T>(node, use_info.representation());
         if (lower<T>()) {
-          DeferReplacement(node, node->InputAt(0));
+          // If verification is enabled, we need to preserve EnterMachineGraph
+          // nodes in order to correctly skip machine graph nodes.
+          if (verification_enabled()) {
+            verifier_->RecordMachineGraphTransition(node);
+          } else {
+            DeferReplacement(node, node->InputAt(0));
+          }
         }
         return;
       }
@@ -2178,7 +2209,13 @@ class RepresentationSelector {
         const auto& p = ExitMachineGraphParametersOf(node->op());
         SetOutput<T>(node, p.output_representation(), p.output_type());
         if (lower<T>()) {
-          DeferReplacement(node, node->InputAt(0));
+          // If verification is enabled, we need to preserve ExitMachineGraph
+          // nodes in order to correctly skip machine graph nodes.
+          if (verification_enabled()) {
+            verifier_->RecordMachineGraphTransition(node);
+          } else {
+            DeferReplacement(node, node->InputAt(0));
+          }
         }
         return;
       }
