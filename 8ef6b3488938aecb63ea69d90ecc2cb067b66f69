@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "437c3168_6567f089",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178124
+      },
+      "writtenOn": "2022-09-09T11:34:30Z",
+      "side": 1,
+      "message": "i did send it manually to the bot, though. it passed.",
+      "parentUuid": "ea66d574_3dc4d957",
+      "revId": "8ef6b3488938aecb63ea69d90ecc2cb067b66f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2d1306de_b52bf8d2",
