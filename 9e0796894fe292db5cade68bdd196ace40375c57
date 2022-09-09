@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79210b0_91408a37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-09-09T07:18:54Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "9e0796894fe292db5cade68bdd196ace40375c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09550451_12e77e00",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-09-09T07:17:47Z",
       "side": 1,
       "message": "Reordered so that for the next 3 builders we have direct pairs of builder and tester side by side.",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "9e0796894fe292db5cade68bdd196ace40375c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4457cb26_e1293c3b",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-09-09T07:18:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "09550451_12e77e00",
       "range": {
         "startLine": 64,
         "startChar": 4,
