@@ -16,6 +16,24 @@
       "message": "Hmm, somehow one of --assert-types and --stress-concurrent-inlining is bypassing the contradictory flag features that we have in fuzzer.py... maybe only on that interrupt fuzzer?",
       "revId": "5927534f6d2578c9a85b01075d29681b75154f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc29e68_9f22beaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-09T08:10:08Z",
+      "side": 1,
+      "message": "Maybe you can just drop blocking on the numfuzz bots again. Most builds are just purple and hanging. The two errors are both spurious flag contradictions. I\u0027ll follow up on that.",
+      "parentUuid": "33ab309c_273f7fec",
+      "revId": "5927534f6d2578c9a85b01075d29681b75154f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
