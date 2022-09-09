@@ -18,7 +18,13 @@ InspectorTest.runAsyncTestSuite([
     await Protocol.Debugger.enable();
     contextGroup.addScript(source, 0, 0, url);
     await Protocol.Debugger.onceScriptParsed();
-    let {result: {locations: [location]}} = await Protocol.Debugger.setBreakpointByUrl({url, lineNumber: 2, columnNumber: 0});
+    let {result: {locations: [location]}} =
+        await Protocol.Debugger.setBreakpointByUrl({
+          url,
+          lineNumber: 2,
+          columnNumber: 0,
+          resolutionMode: 'lineBreakpoint',
+        });
     InspectorTest.log('After Debugger.setBreakpointByUrl');
     await session.logSourceLocation(location);
     contextGroup.addScript(source, 0, 0, url);

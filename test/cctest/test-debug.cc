@@ -36,6 +36,7 @@
 #include "src/codegen/compilation-cache.h"
 #include "src/debug/debug-interface.h"
 #include "src/debug/debug.h"
+#include "src/debug/interface-types.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/microtask-queue.h"
 #include "src/objects/objects-inl.h"
@@ -95,8 +96,9 @@ static i::Handle<i::BreakPoint> SetBreakPoint(v8::Local<v8::Function> fun,
   i::Handle<i::BreakPoint> break_point =
       isolate->factory()->NewBreakPoint(++break_point_index, condition_string);
 
-  debug->SetBreakpoint(handle(function->shared(), isolate), break_point,
-                       &position);
+  debug->SetBreakpoint(
+      handle(function->shared(), isolate), break_point, &position,
+      v8::debug::BreakLocationResolutionStrategy::kClosestsInSourceOrder);
   return break_point;
 }
 
@@ -2906,7 +2908,9 @@ TEST(PauseInScript) {
   i::Handle<i::String> condition = isolate->factory()->empty_string();
   int position = 0;
   int id;
-  isolate->debug()->SetBreakPointForScript(i_script, condition, &position, &id);
+  isolate->debug()->SetBreakPointForScript(
+      i_script, condition, &position, &id,
+      v8::debug::BreakLocationResolutionStrategy::kClosestsInSourceOrder);
   break_point_hit_count = 0;
 
   v8::Local<v8::Value> r = script->Run(context).ToLocalChecked();
@@ -4832,7 +4836,9 @@ class SetBreakpointOnScriptCompiled : public v8::debug::DebugDelegate {
     if (!name->Equals(context, v8_str("test")).FromJust()) return;
     CHECK(!has_compile_error);
     v8::debug::Location loc(1, 2);
-    CHECK(script->SetBreakpoint(v8_str(""), &loc, &id_));
+    CHECK(script->SetBreakpoint(
+        v8_str(""), &loc, &id_,
+        v8::debug::BreakLocationResolutionStrategy::kClosestsInSourceOrder));
     CHECK_EQ(loc.GetLineNumber(), 1);
     CHECK_EQ(loc.GetColumnNumber(), 10);
   }

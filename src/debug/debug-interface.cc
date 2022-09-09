@@ -16,6 +16,7 @@
 #include "src/debug/debug-stack-trace-iterator.h"
 #include "src/debug/debug-type-profile.h"
 #include "src/debug/debug.h"
+#include "src/debug/interface-types.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/heap/heap.h"
 #include "src/objects/js-generator-inl.h"
@@ -704,8 +705,9 @@ bool Script::SetScriptSource(Local<String> newSource, bool preview,
       allow_top_frame_live_editing, result);
 }
 
-bool Script::SetBreakpoint(Local<String> condition, Location* location,
-                           BreakpointId* id) const {
+bool Script::SetBreakpoint(
+    Local<String> condition, Location* location, BreakpointId* id,
+    BreakLocationResolutionStrategy resolutionStrategy) const {
   i::Handle<i::Script> script = Utils::OpenHandle(this);
   i::Isolate* isolate = script->GetIsolate();
   int offset;
@@ -713,7 +715,8 @@ bool Script::SetBreakpoint(Local<String> condition, Location* location,
     return false;
   }
   if (!isolate->debug()->SetBreakPointForScript(
-          script, Utils::OpenHandle(*condition), &offset, id)) {
+          script, Utils::OpenHandle(*condition), &offset, id,
+          resolutionStrategy)) {
     return false;
   }
   *location = GetSourceLocation(offset);

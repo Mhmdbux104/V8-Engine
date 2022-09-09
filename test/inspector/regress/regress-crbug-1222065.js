@@ -31,10 +31,14 @@ InspectorTest.runAsyncTestSuite([
     await Protocol.Debugger.removeBreakpoint({breakpointId});
 
     InspectorTest.log('- Debugger.setBreakpoint(foo.js:3)');
-    ({result: {actualLocation, breakpointId}} = await Protocol.Debugger.setBreakpoint({location: {
-      scriptId,
-      lineNumber: 3,
-    }}));
+    ({result: {actualLocation, breakpointId}} =
+         await Protocol.Debugger.setBreakpoint({
+           location: {
+             scriptId,
+             lineNumber: 3,
+           },
+           resolutionMode: 'lineBreakpoint',
+         }));
     await session.logSourceLocation(actualLocation);
     await Protocol.Debugger.removeBreakpoint({breakpointId});
 

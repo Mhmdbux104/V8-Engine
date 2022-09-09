@@ -230,7 +230,8 @@ class V8_EXPORT_PRIVATE Script {
                        bool allow_top_frame_live_editing,
                        LiveEditResult* result) const;
   bool SetBreakpoint(v8::Local<v8::String> condition, debug::Location* location,
-                     BreakpointId* id) const;
+                     BreakpointId* id,
+                     BreakLocationResolutionStrategy resolutionStrategy) const;
 #if V8_ENABLE_WEBASSEMBLY
   bool IsWasm() const;
   void RemoveWasmBreakpoint(BreakpointId id);

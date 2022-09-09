@@ -36,6 +36,7 @@
 #include "include/v8-maybe.h"
 #include "src/base/macros.h"
 #include "src/debug/debug-interface.h"
+#include "src/debug/interface-types.h"
 #include "src/inspector/string-16.h"
 #include "src/inspector/string-util.h"
 
@@ -94,8 +95,9 @@ class V8DebuggerScript {
   virtual v8::Maybe<int> offset(int lineNumber, int columnNumber) const = 0;
   virtual v8::debug::Location location(int offset) const = 0;
 
-  virtual bool setBreakpoint(const String16& condition,
-                             v8::debug::Location* location, int* id) const = 0;
+  virtual v8::Maybe<v8::debug::BreakpointId> setBreakpoint(
+      const String16& condition, v8::debug::Location* location,
+      v8::debug::BreakLocationResolutionStrategy resolutionStrategy) const = 0;
   virtual void MakeWeak() = 0;
   virtual bool setInstrumentationBreakpoint(int* id) const = 0;
 

@@ -14,6 +14,7 @@
 #include "include/v8-microtask-queue.h"
 #include "src/base/safe_conversions.h"
 #include "src/debug/debug-interface.h"
+#include "src/debug/interface-types.h"
 #include "src/inspector/injected-script.h"
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/protocol/Debugger.h"
@@ -99,13 +100,16 @@ enum class BreakpointType {
 
 String16 generateBreakpointId(BreakpointType type,
                               const String16& scriptSelector, int lineNumber,
-                              int columnNumber) {
+                              int columnNumber,
+                              const String16& resolutionMode) {
   String16Builder builder;
   builder.appendNumber(static_cast<int>(type));
   builder.append(':');
   builder.appendNumber(lineNumber);
   builder.append(':');
   builder.appendNumber(columnNumber);
+  builder.append(':');
+  builder.append(resolutionMode);
   builder.append(':');
   builder.append(scriptSelector);
   return builder.toString();
@@ -131,7 +135,8 @@ String16 generateInstrumentationBreakpointId(const String16& instrumentation) {
 
 bool parseBreakpointId(const String16& breakpointId, BreakpointType* type,
                        String16* scriptSelector = nullptr,
-                       int* lineNumber = nullptr, int* columnNumber = nullptr) {
+                       int* lineNumber = nullptr, int* columnNumber = nullptr,
+                       String16* resolutionMode = nullptr) {
   size_t typeLineSeparator = breakpointId.find(':');
   if (typeLineSeparator == String16::kNotFound) return false;
 
@@ -151,12 +156,12 @@ bool parseBreakpointId(const String16& breakpointId, BreakpointType* type,
 
   size_t lineColumnSeparator = breakpointId.find(':', typeLineSeparator + 1);
   if (lineColumnSeparator == String16::kNotFound) return false;
-  size_t columnSelectorSeparator =
+  size_t columnNumberSeparator =
       breakpointId.find(':', lineColumnSeparator + 1);
-  if (columnSelectorSeparator == String16::kNotFound) return false;
-  if (scriptSelector) {
-    *scriptSelector = breakpointId.substring(columnSelectorSeparator + 1);
-  }
+  if (columnNumberSeparator == String16::kNotFound) return false;
+  size_t resolutionModeSeparator =
+      breakpointId.find(':', columnNumberSeparator + 1);
+  if (resolutionModeSeparator == String16::kNotFound) return false;
   if (lineNumber) {
     *lineNumber = breakpointId
                       .substring(typeLineSeparator + 1,
@@ -167,8 +172,16 @@ bool parseBreakpointId(const String16& breakpointId, BreakpointType* type,
     *columnNumber =
         breakpointId
             .substring(lineColumnSeparator + 1,
-                       columnSelectorSeparator - lineColumnSeparator - 1)
+                       columnNumberSeparator - lineColumnSeparator - 1)
             .toInteger();
+  }
+  if (resolutionMode) {
+    *resolutionMode = breakpointId.substring(
+        columnNumberSeparator + 1,
+        resolutionModeSeparator - columnNumberSeparator - 1);
+  }
+  if (scriptSelector) {
+    *scriptSelector = breakpointId.substring(resolutionModeSeparator + 1);
   }
   return true;
 }
@@ -524,7 +537,7 @@ Response V8DebuggerAgentImpl::setBreakpointByUrl(
     int lineNumber, Maybe<String16> optionalURL,
     Maybe<String16> optionalURLRegex, Maybe<String16> optionalScriptHash,
     Maybe<int> optionalColumnNumber, Maybe<String16> optionalCondition,
-    String16* outBreakpointId,
+    Maybe<String16> optionalResolutionMode, String16* outBreakpointId,
     std::unique_ptr<protocol::Array<protocol::Debugger::Location>>* locations) {
   if (!enabled()) return Response::ServerError(kDebuggerNotEnabled);
 
@@ -557,9 +570,18 @@ Response V8DebuggerAgentImpl::setBreakpointByUrl(
     type = BreakpointType::kByScriptHash;
   }
 
+  String16 resolutionMode = optionalResolutionMode.fromMaybe(
+      protocol::Debugger::SetBreakpointByUrl::ResolutionModeEnum::
+          InlineBreakpoint);
+  v8::debug::BreakLocationResolutionStrategy resolutionStrategy =
+      resolutionMode == protocol::Debugger::SetBreakpointByUrl::
+                            ResolutionModeEnum::InlineBreakpoint
+          ? v8::debug::BreakLocationResolutionStrategy::kClosestsInSourceOrder
+          : v8::debug::BreakLocationResolutionStrategy::kFirstInBytecodeOrder;
+
   String16 condition = optionalCondition.fromMaybe(String16());
-  String16 breakpointId =
-      generateBreakpointId(type, selector, lineNumber, columnNumber);
+  String16 breakpointId = generateBreakpointId(type, selector, lineNumber,
+                                               columnNumber, resolutionMode);
   protocol::DictionaryValue* breakpoints;
   switch (type) {
     case BreakpointType::kByUrlRegex:
@@ -592,8 +614,9 @@ Response V8DebuggerAgentImpl::setBreakpointByUrl(
       adjustBreakpointLocation(*script.second, hint, &lineNumber,
                                &columnNumber);
     }
-    std::unique_ptr<protocol::Debugger::Location> location = setBreakpointImpl(
-        breakpointId, script.first, condition, lineNumber, columnNumber);
+    std::unique_ptr<protocol::Debugger::Location> location =
+        setBreakpointImpl(breakpointId, script.first, condition, lineNumber,
+                          columnNumber, resolutionStrategy);
     if (location && type != BreakpointType::kByUrlRegex) {
       hint = breakpointHint(*script.second, location->getLineNumber(),
                             location->getColumnNumber(columnNumber));
@@ -612,22 +635,31 @@ Response V8DebuggerAgentImpl::setBreakpointByUrl(
 
 Response V8DebuggerAgentImpl::setBreakpoint(
     std::unique_ptr<protocol::Debugger::Location> location,
-    Maybe<String16> optionalCondition, String16* outBreakpointId,
+    Maybe<String16> optionalCondition, Maybe<String16> optionalResolutionMode,
+    String16* outBreakpointId,
     std::unique_ptr<protocol::Debugger::Location>* actualLocation) {
+  String16 resolutionMode = optionalResolutionMode.fromMaybe(
+      protocol::Debugger::SetBreakpoint::ResolutionModeEnum::InlineBreakpoint);
   String16 breakpointId = generateBreakpointId(
       BreakpointType::kByScriptId, location->getScriptId(),
-      location->getLineNumber(), location->getColumnNumber(0));
+      location->getLineNumber(), location->getColumnNumber(0), resolutionMode);
   if (!enabled()) return Response::ServerError(kDebuggerNotEnabled);
+
+  v8::debug::BreakLocationResolutionStrategy resolutionStrategy =
+      resolutionMode == protocol::Debugger::SetBreakpoint::ResolutionModeEnum::
+                            InlineBreakpoint
+          ? v8::debug::BreakLocationResolutionStrategy::kClosestsInSourceOrder
+          : v8::debug::BreakLocationResolutionStrategy::kFirstInBytecodeOrder;
 
   if (m_breakpointIdToDebuggerBreakpointIds.find(breakpointId) !=
       m_breakpointIdToDebuggerBreakpointIds.end()) {
     return Response::ServerError(
         "Breakpoint at specified location already exists.");
   }
-  *actualLocation = setBreakpointImpl(breakpointId, location->getScriptId(),
-                                      optionalCondition.fromMaybe(String16()),
-                                      location->getLineNumber(),
-                                      location->getColumnNumber(0));
+  *actualLocation = setBreakpointImpl(
+      breakpointId, location->getScriptId(),
+      optionalCondition.fromMaybe(String16()), location->getLineNumber(),
+      location->getColumnNumber(0), resolutionStrategy);
   if (!*actualLocation)
     return Response::ServerError("Could not resolve breakpoint");
   *outBreakpointId = breakpointId;
@@ -940,10 +972,10 @@ bool V8DebuggerAgentImpl::acceptsPause(bool isOOMBreak) const {
 }
 
 std::unique_ptr<protocol::Debugger::Location>
-V8DebuggerAgentImpl::setBreakpointImpl(const String16& breakpointId,
-                                       const String16& scriptId,
-                                       const String16& condition,
-                                       int lineNumber, int columnNumber) {
+V8DebuggerAgentImpl::setBreakpointImpl(
+    const String16& breakpointId, const String16& scriptId,
+    const String16& condition, int lineNumber, int columnNumber,
+    v8::debug::BreakLocationResolutionStrategy resolutionStrategy) {
   v8::HandleScope handles(m_isolate);
   DCHECK(enabled());
 
@@ -959,7 +991,8 @@ V8DebuggerAgentImpl::setBreakpointImpl(const String16& breakpointId,
 
   {
     v8::Context::Scope contextScope(inspected->context());
-    if (!script->setBreakpoint(condition, &location, &debuggerBreakpointId)) {
+    if (!script->setBreakpoint(condition, &location, resolutionStrategy)
+             .To(&debuggerBreakpointId)) {
       return nullptr;
     }
   }
@@ -1872,8 +1905,10 @@ void V8DebuggerAgentImpl::didParseSource(
       String16 selector;
       int lineNumber = 0;
       int columnNumber = 0;
+      String16 resolutionMode = protocol::Debugger::SetBreakpointByUrl::
+          ResolutionModeEnum::InlineBreakpoint;
       parseBreakpointId(breakpointId, &type, &selector, &lineNumber,
-                        &columnNumber);
+                        &columnNumber, &resolutionMode);
 
       if (!matches(m_inspector, *scriptRef, type, selector)) continue;
       String16 condition;
@@ -1884,9 +1919,16 @@ void V8DebuggerAgentImpl::didParseSource(
       if (hasHint) {
         adjustBreakpointLocation(*scriptRef, hint, &lineNumber, &columnNumber);
       }
+      v8::debug::BreakLocationResolutionStrategy resolutionStrategy =
+          resolutionMode == protocol::Debugger::SetBreakpointByUrl::
+                                ResolutionModeEnum::InlineBreakpoint
+              ? v8::debug::BreakLocationResolutionStrategy::
+                    kClosestsInSourceOrder
+              : v8::debug::BreakLocationResolutionStrategy::
+                    kFirstInBytecodeOrder;
       std::unique_ptr<protocol::Debugger::Location> location =
           setBreakpointImpl(breakpointId, scriptId, condition, lineNumber,
-                            columnNumber);
+                            columnNumber, resolutionStrategy);
       if (location)
         m_frontend.breakpointResolved(breakpointId, std::move(location));
     }

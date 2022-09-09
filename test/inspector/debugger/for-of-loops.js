@@ -85,17 +85,23 @@ InspectorTest.runAsyncTestSuite([
 
   async function testSetBreakpoint() {
     const SOURCE_LOCATIONS = [
-      {lineNumber: 25, columnNumber: 0},
-      {lineNumber: 25, columnNumber: 11},
-      {lineNumber: 25, columnNumber: 16},
-      {lineNumber: 25, columnNumber: 28},
+      {lineNumber: 25, columnNumber: 0, resolutionMode: 'lineBreakpoint'},
+      {lineNumber: 25, columnNumber: 0, resolutionMode: 'inlineBreakpoint'},
+      {lineNumber: 25, columnNumber: 11, resolutionMode: 'inlineBreakpoint'},
+      {lineNumber: 25, columnNumber: 16, resolutionMode: 'inlineBreakpoint'},
+      {lineNumber: 25, columnNumber: 28, resolutionMode: 'inlineBreakpoint'},
     ];
-    for (const {lineNumber, columnNumber} of SOURCE_LOCATIONS) {
+    for (const {lineNumber, columnNumber, resolutionMode} of SOURCE_LOCATIONS) {
       const url = 'test.js';
-      InspectorTest.log(`Setting breakpoint at ${url}:${lineNumber}:${columnNumber}`);
-      const {result: {breakpointId, locations}} = await Protocol.Debugger.setBreakpointByUrl({
-        lineNumber, columnNumber, url
-      });
+      InspectorTest.log(
+          `Setting ${resolutionMode} at ${url}:${lineNumber}:${columnNumber}`);
+      const {result: {breakpointId, locations}} =
+          await Protocol.Debugger.setBreakpointByUrl({
+            url,
+            lineNumber,
+            columnNumber,
+            resolutionMode,
+          });
       locations.forEach(location => session.logSourceLocation(location));
       await Protocol.Debugger.removeBreakpoint({breakpointId});
     }

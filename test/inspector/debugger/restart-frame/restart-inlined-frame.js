@@ -49,7 +49,8 @@ h();
   let { result: { result: { value } } } = await Protocol.Runtime.evaluate({ expression: 'isOptimized(h)' });
   InspectorTest.log(`Optimization status for function "h"? ${value}`);
 
-  await Protocol.Debugger.setBreakpointByUrl({ url: 'test.js', lineNumber: 4 });
+  await Protocol.Debugger.setBreakpointByUrl(
+      {url: 'test.js', lineNumber: 4, resolutionMode: 'lineBreakpoint'});
 
   const { callFrames, evaluatePromise } = await InspectorTest.evaluateAndWaitForPause('h()');
 

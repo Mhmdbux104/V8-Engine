@@ -135,7 +135,8 @@ class V8_EXPORT_PRIVATE BreakIterator {
   bool Done() const { return source_position_iterator_.done(); }
   void Next();
 
-  void SkipToPosition(int position);
+  void SkipToPosition(
+      int position, debug::BreakLocationResolutionStrategy resolutionStrategy);
   void SkipTo(int count) {
     while (count-- > 0) Next();
   }
@@ -149,7 +150,8 @@ class V8_EXPORT_PRIVATE BreakIterator {
   void SetDebugBreak();
 
  private:
-  int BreakIndexFromPosition(int position);
+  int BreakIndexFromPosition(
+      int position, debug::BreakLocationResolutionStrategy resolutionStrategy);
 
   Isolate* isolate();
 
@@ -238,16 +240,19 @@ class V8_EXPORT_PRIVATE Debug {
 
   // Break point handling.
   enum BreakPointKind { kRegular, kInstrumentation };
-  bool SetBreakpoint(Handle<SharedFunctionInfo> shared,
-                     Handle<BreakPoint> break_point, int* source_position);
+  bool SetBreakpoint(
+      Handle<SharedFunctionInfo> shared, Handle<BreakPoint> break_point,
+      int* source_position,
+      v8::debug::BreakLocationResolutionStrategy resolutionStrategy);
   void ClearBreakPoint(Handle<BreakPoint> break_point);
   void ChangeBreakOnException(ExceptionBreakType type, bool enable);
   bool IsBreakOnException(ExceptionBreakType type);
 
   void SetTerminateOnResume();
 
-  bool SetBreakPointForScript(Handle<Script> script, Handle<String> condition,
-                              int* source_position, int* id);
+  bool SetBreakPointForScript(
+      Handle<Script> script, Handle<String> condition, int* source_position,
+      int* id, v8::debug::BreakLocationResolutionStrategy resolutionStrategy);
   bool SetBreakpointForFunction(Handle<SharedFunctionInfo> shared,
                                 Handle<String> condition, int* id,
                                 BreakPointKind kind = kRegular);
@@ -460,8 +465,11 @@ class V8_EXPORT_PRIVATE Debug {
 
   void ProcessCompileEvent(bool has_compile_error, Handle<Script> script);
 
-  // Find the closest source position for a break point for a given position.
-  int FindBreakablePosition(Handle<DebugInfo> debug_info, int source_position);
+  // Finds either the closest source position or the first source position
+  // in bytecode order for a break point for a given position.
+  int FindBreakablePosition(
+      Handle<DebugInfo> debug_info, int source_position,
+      v8::debug::BreakLocationResolutionStrategy resolutionStrategy);
   // Instrument code to break at break points.
   void ApplyBreakPoints(Handle<DebugInfo> debug_info);
   // Clear code from instrumentation.
