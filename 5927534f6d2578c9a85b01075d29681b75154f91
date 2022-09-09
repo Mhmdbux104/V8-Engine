@@ -34,6 +34,24 @@
       "parentUuid": "33ab309c_273f7fec",
       "revId": "5927534f6d2578c9a85b01075d29681b75154f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53b82770_2d68036e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-09-09T08:29:47Z",
+      "side": 1,
+      "message": "Alright, I will drop them and merge",
+      "parentUuid": "4cc29e68_9f22beaa",
+      "revId": "5927534f6d2578c9a85b01075d29681b75154f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
