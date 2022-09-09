@@ -33,6 +33,24 @@
       "message": "Due to comment, I became the uploader. Looping in machenbach@ for Owner+1",
       "revId": "5658bee0987ae0b7dc8e72b284967e4e79b41e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db8d703_0247d69c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178124
+      },
+      "writtenOn": "2022-09-09T10:06:37Z",
+      "side": 1,
+      "message": "thanks!",
+      "parentUuid": "c177873d_8720494a",
+      "revId": "5658bee0987ae0b7dc8e72b284967e4e79b41e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
