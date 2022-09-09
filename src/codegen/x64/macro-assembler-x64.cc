@@ -436,6 +436,41 @@ void TurboAssembler::StoreSandboxedPointerField(Operand dst_field_operand,
   movq(dst_field_operand, kScratchRegister);
 }
 
+void TurboAssembler::EncodeBoundedSize(Register value) {
+  ASM_CODE_COMMENT(this);
+#ifdef V8_ENABLE_SANDBOX
+  shlq(value, Immediate(kBoundedSizeShift));
+#else
+  UNREACHABLE();
+#endif
+}
+
+void TurboAssembler::DecodeBoundedSize(Register value) {
+  ASM_CODE_COMMENT(this);
+#ifdef V8_ENABLE_SANDBOX
+  shrq(value, Immediate(kBoundedSizeShift));
+#else
+  UNREACHABLE();
+#endif
+}
+
+void TurboAssembler::LoadBoundedSizeField(Register destination,
+                                          Operand field_operand) {
+  ASM_CODE_COMMENT(this);
+  movq(destination, field_operand);
+  DecodeBoundedSize(destination);
+}
+
+void TurboAssembler::StoreBoundedSizeField(Operand dst_field_operand,
+                                           Register value) {
+  ASM_CODE_COMMENT(this);
+  DCHECK(!AreAliased(value, kScratchRegister));
+  DCHECK(!dst_field_operand.AddressUsesRegister(kScratchRegister));
+  movq(kScratchRegister, value);
+  EncodeBoundedSize(kScratchRegister);
+  movq(dst_field_operand, kScratchRegister);
+}
+
 void TurboAssembler::LoadExternalPointerField(
     Register destination, Operand field_operand, ExternalPointerTag tag,
     Register scratch, IsolateRootLocation isolateRootLocation) {

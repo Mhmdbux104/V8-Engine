@@ -319,6 +319,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64LdarDecompressTaggedPointer:
     case kArm64LdarDecompressAnyTagged:
     case kArm64LdrDecodeSandboxedPointer:
+    case kArm64LdrDecodeBoundedSize:
     case kArm64Peek:
     case kArm64LoadSplat:
     case kArm64LoadLane:
@@ -343,6 +344,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64StrCompressTagged:
     case kArm64StlrCompressTagged:
     case kArm64StrEncodeSandboxedPointer:
+    case kArm64StrEncodeBoundedSize:
     case kArm64DmbIsh:
     case kArm64DsbIsb:
     case kArm64StoreLane:
