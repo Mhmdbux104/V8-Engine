@@ -270,6 +270,9 @@ std::ostream& operator<<(std::ostream& os, const InstructionOperand& op) {
         case MachineRepresentation::kSandboxedPointer:
           os << "|sb";
           break;
+        case MachineRepresentation::kBoundedSize:
+          os << "|bs";
+          break;
         case MachineRepresentation::kMapWord:
           UNREACHABLE();
       }
@@ -933,6 +936,7 @@ static MachineRepresentation FilterRepresentation(MachineRepresentation rep) {
     case MachineRepresentation::kCompressedPointer:
     case MachineRepresentation::kCompressed:
     case MachineRepresentation::kSandboxedPointer:
+    case MachineRepresentation::kBoundedSize:
       return rep;
     case MachineRepresentation::kNone:
     case MachineRepresentation::kMapWord:
