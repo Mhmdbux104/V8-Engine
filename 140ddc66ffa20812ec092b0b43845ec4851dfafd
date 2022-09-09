@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "618bd800_37b2eefc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-09T20:26:25Z",
+      "side": 1,
+      "message": "What about pages in to semispace after top? I think that at least until the first GC they are not guaranteed to be iterable either.",
+      "range": {
+        "startLine": 16,
+        "startChar": 31,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "140ddc66ffa20812ec092b0b43845ec4851dfafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d33532b_06fff47a",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-09T20:26:25Z",
+      "side": 1,
+      "message": "Why AtBackground? Does verification fail?",
+      "range": {
+        "startLine": 793,
+        "startChar": 12,
+        "endLine": 793,
+        "endChar": 42
+      },
+      "revId": "140ddc66ffa20812ec092b0b43845ec4851dfafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6987d5e1_a30c6a53",
+        "filename": "test/unittests/heap/marking-inner-pointer-resolution-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-09T20:26:25Z",
+      "side": 1,
+      "message": "nit: You can disable page promotion (`v8_flags.page_promotion \u003d false` at the start of the test) to ensure that pages remain in new space.",
+      "range": {
+        "startLine": 697,
+        "startChar": 14,
+        "endLine": 697,
+        "endChar": 31
+      },
+      "revId": "140ddc66ffa20812ec092b0b43845ec4851dfafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

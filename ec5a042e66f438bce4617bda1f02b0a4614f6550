@@ -16,6 +16,24 @@
       "message": "This `DCHECK` would fail for pages that have been shrunk.\nI am removing it.",
       "revId": "ec5a042e66f438bce4617bda1f02b0a4614f6550",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4241f4f2_f271b881",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-09T20:26:25Z",
+      "side": 0,
+      "message": "Did you see it fail?\nI\u0027m not familiar with pages shrinking. I\u0027ve only seen shrinking for spaces.",
+      "parentUuid": "27f670ec_90ff2c51",
+      "revId": "ec5a042e66f438bce4617bda1f02b0a4614f6550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
