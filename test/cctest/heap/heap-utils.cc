@@ -130,9 +130,72 @@ std::vector<Handle<FixedArray>> CreatePadding(Heap* heap, int padding_size,
   return handles;
 }
 
-bool FillCurrentPage(v8::internal::NewSpace* space,
+namespace {
+void FillPageInPagedSpace(Page* page,
+                          std::vector<Handle<FixedArray>>* out_handles) {
+  CHECK(page->SweepingDone());
+  PagedSpaceBase* paged_space = static_cast<PagedSpaceBase*>(page->owner());
+  DCHECK(!page->Contains(paged_space->top()));
+
+  paged_space->UnlinkFreeListCategories(page);
+
+  Heap* heap = paged_space->heap();
+  Map unchecked_fixed_array_map =
+      ReadOnlyRoots(heap).unchecked_fixed_array_map();
+
+  page->ForAllFreeListCategories([heap, paged_space, unchecked_fixed_array_map,
+                                  out_handles](FreeListCategory* category) {
+    // Create FixedArray objects in all free list entries.
+    while (!category->is_empty()) {
+      size_t node_size;
+      FreeSpace node = category->PickNodeFromList(0, &node_size);
+      DCHECK_LT(0, node_size);
+      DCHECK_LE(node_size, std::numeric_limits<int>::max());
+      // Zero the memory to "initialize" it for the FixedArray.
+      memset(reinterpret_cast<void*>(node.address()), 0, node_size);
+      Address address = node.address();
+      Page* page = Page::FromAddress(address);
+      // Fixedarray requires at least 2*kTaggedSize memory.
+      while (node_size >= 2 * kTaggedSize) {
+        // Don't create FixedArrays bigger than max normal object size.
+        int array_size =
+            std::min(static_cast<int>(node_size), kMaxRegularHeapObjectSize);
+        // Convert the free space to a FixedArray
+        HeapObject heap_object(HeapObject::FromAddress(address));
+        heap_object.set_map_after_allocation(unchecked_fixed_array_map,
+                                             SKIP_WRITE_BARRIER);
+        FixedArray arr(FixedArray::cast(heap_object));
+        arr.set_length((array_size - FixedArray::SizeFor(0)) / kTaggedSize);
+        DCHECK_EQ(array_size, arr.AllocatedSize());
+        if (out_handles) out_handles->push_back(handle(arr, heap->isolate()));
+        // Update allocated bytes statistics for the page and the space.
+        page->IncreaseAllocatedBytes(array_size);
+        paged_space->IncreaseAllocatedBytes(array_size, page);
+        node_size -= array_size;
+        address += array_size;
+      }
+      if (node_size > 0) {
+        // Create a filler in any remaining memory.
+        DCHECK_GT(2 * kTaggedSize, node_size);
+        heap->CreateFillerObjectAt(address, static_cast<int>(node_size));
+      }
+    }
+  });
+  DCHECK_EQ(0, page->AvailableInFreeList());
+}
+}  // namespace
+
+void FillCurrentPage(v8::internal::NewSpace* space,
                      std::vector<Handle<FixedArray>>* out_handles) {
-  return heap::FillCurrentPageButNBytes(space, 0, out_handles);
+  if (v8_flags.minor_mc) {
+    PauseAllocationObserversScope pause_observers(space->heap());
+    if (space->top() == kNullAddress) return;
+    Page* page = Page::FromAllocationAreaAddress(space->top());
+    space->FreeLinearAllocationArea();
+    FillPageInPagedSpace(page, out_handles);
+  } else {
+    FillCurrentPageButNBytes(space, 0, out_handles);
+  }
 }
 
 namespace {
@@ -147,7 +210,7 @@ int GetSpaceRemainingOnCurrentPage(v8::internal::NewSpace* space) {
 }
 }  // namespace
 
-bool FillCurrentPageButNBytes(v8::internal::NewSpace* space, int extra_bytes,
+void FillCurrentPageButNBytes(v8::internal::NewSpace* space, int extra_bytes,
                               std::vector<Handle<FixedArray>>* out_handles) {
   PauseAllocationObserversScope pause_observers(space->heap());
   // We cannot rely on `space->limit()` to point to the end of the current page
@@ -158,13 +221,12 @@ bool FillCurrentPageButNBytes(v8::internal::NewSpace* space, int extra_bytes,
   int space_remaining = GetSpaceRemainingOnCurrentPage(space);
   CHECK(space_remaining >= extra_bytes);
   int new_linear_size = space_remaining - extra_bytes;
-  if (new_linear_size == 0) return false;
+  if (new_linear_size == 0) return;
   std::vector<Handle<FixedArray>> handles = heap::CreatePadding(
       space->heap(), space_remaining, i::AllocationType::kYoung);
   if (out_handles != nullptr) {
     out_handles->insert(out_handles->end(), handles.begin(), handles.end());
   }
-  return true;
 }
 
 void SimulateIncrementalMarking(i::Heap* heap, bool force_completion) {
