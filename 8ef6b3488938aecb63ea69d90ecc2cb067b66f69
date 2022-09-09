@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d1306de_b52bf8d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-09-09T11:03:31Z",
+      "side": 1,
+      "message": "Sorry for the overhead. At least I can CR+1 again :)",
+      "revId": "8ef6b3488938aecb63ea69d90ecc2cb067b66f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
