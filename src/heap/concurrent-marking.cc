@@ -14,6 +14,7 @@
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap.h"
+#include "src/heap/index-generator.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/marking-visitor-inl.h"
@@ -38,49 +39,6 @@
 
 namespace v8 {
 namespace internal {
-
-class ConcurrentMarkingState final
-    : public MarkingStateBase<ConcurrentMarkingState, AccessMode::ATOMIC> {
- public:
-  ConcurrentMarkingState(PtrComprCageBase cage_base,
-                         MemoryChunkDataMap* memory_chunk_data)
-      : MarkingStateBase(cage_base), memory_chunk_data_(memory_chunk_data) {}
-
-  ConcurrentBitmap<AccessMode::ATOMIC>* bitmap(
-      const BasicMemoryChunk* chunk) const {
-    return chunk->marking_bitmap<AccessMode::ATOMIC>();
-  }
-
-  void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) {
-    (*memory_chunk_data_)[chunk].live_bytes += by;
-  }
-
-  // The live_bytes and SetLiveBytes methods of the marking state are
-  // not used by the concurrent marker.
-
- private:
-  MemoryChunkDataMap* memory_chunk_data_;
-};
-
-// Helper class for storing in-object slot addresses and values.
-class SlotSnapshot {
- public:
-  SlotSnapshot() : number_of_slots_(0) {}
-  SlotSnapshot(const SlotSnapshot&) = delete;
-  SlotSnapshot& operator=(const SlotSnapshot&) = delete;
-  int number_of_slots() const { return number_of_slots_; }
-  ObjectSlot slot(int i) const { return snapshot_[i].first; }
-  Object value(int i) const { return snapshot_[i].second; }
-  void clear() { number_of_slots_ = 0; }
-  void add(ObjectSlot slot, Object value) {
-    snapshot_[number_of_slots_++] = {slot, value};
-  }
-
- private:
-  static const int kMaxSnapshotSize = JSObject::kMaxInstanceSize / kTaggedSize;
-  int number_of_slots_;
-  std::pair<ObjectSlot, Object> snapshot_[kMaxSnapshotSize];
-};
 
 class ConcurrentMarkingVisitorUtility {
  public:
@@ -206,157 +164,143 @@ class ConcurrentMarkingVisitorUtility {
   };
 };
 
-class YoungGenerationConcurrentMarkingVisitor final
-    : public YoungGenerationMarkingVisitorBase<
-          YoungGenerationConcurrentMarkingVisitor, ConcurrentMarkingState> {
- public:
-  YoungGenerationConcurrentMarkingVisitor(
-      Heap* heap, MarkingWorklists::Local* worklists_local,
-      MemoryChunkDataMap* memory_chunk_data)
-      : YoungGenerationMarkingVisitorBase<
-            YoungGenerationConcurrentMarkingVisitor, ConcurrentMarkingState>(
-            heap->isolate(), worklists_local),
-        marking_state_(heap->isolate(), memory_chunk_data) {}
+YoungGenerationConcurrentMarkingVisitor::
+    YoungGenerationConcurrentMarkingVisitor(
+        Heap* heap, MarkingWorklists::Local* worklists_local,
+        MemoryChunkDataMap* memory_chunk_data)
+    : YoungGenerationMarkingVisitorBase<YoungGenerationConcurrentMarkingVisitor,
+                                        ConcurrentMarkingState>(
+          heap->isolate(), worklists_local),
+      marking_state_(heap->isolate(), memory_chunk_data) {}
 
-  bool is_shared_heap() { return false; }
-
-  void SynchronizePageAccess(HeapObject heap_object) {
+void YoungGenerationConcurrentMarkingVisitor::SynchronizePageAccess(
+    HeapObject heap_object) {
 #ifdef THREAD_SANITIZER
     // This is needed because TSAN does not process the memory fence
     // emitted after page initialization.
     BasicMemoryChunk::FromHeapObject(heap_object)->SynchronizedHeapLoad();
 #endif
+}
+
+void YoungGenerationConcurrentMarkingVisitor::MarkObject(HeapObject host,
+                                                         HeapObject object) {
+  if (Heap::InYoungGeneration(object)) {
+    SynchronizePageAccess(object);
+    MarkObjectViaMarkingWorklist(object);
   }
+}
 
-  template <typename T>
-  static V8_INLINE T Cast(HeapObject object) {
-    return T::cast(object);
-  }
+int YoungGenerationConcurrentMarkingVisitor::VisitJSObject(Map map,
+                                                           JSObject object) {
+  return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                object);
+}
 
-  // Used by utility functions
-  void MarkObject(HeapObject host, HeapObject object) {
-    if (Heap::InYoungGeneration(object)) {
-      SynchronizePageAccess(object);
-      MarkObjectViaMarkingWorklist(object);
-    }
-  }
+int YoungGenerationConcurrentMarkingVisitor::VisitJSObjectFast(
+    Map map, JSObject object) {
+  return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclassFast(this, map,
+                                                                    object);
+}
 
-  // HeapVisitor overrides to implement the snapshotting protocol.
-
-  bool AllowDefaultJSObjectVisit() { return false; }
-
-  int VisitJSObject(Map map, JSObject object) {
-    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
-                                                                  object);
-  }
-
-  int VisitJSObjectFast(Map map, JSObject object) {
-    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclassFast(this, map,
-                                                                      object);
-  }
-
-  int VisitJSExternalObject(Map map, JSExternalObject object) {
-    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
-                                                                  object);
-  }
+int YoungGenerationConcurrentMarkingVisitor::VisitJSExternalObject(
+    Map map, JSExternalObject object) {
+  return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                object);
+}
 
 #if V8_ENABLE_WEBASSEMBLY
-  int VisitWasmInstanceObject(Map map, WasmInstanceObject object) {
-    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
-                                                                  object);
-  }
-  int VisitWasmSuspenderObject(Map map, WasmSuspenderObject object) {
-    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
-                                                                  object);
-  }
+int YoungGenerationConcurrentMarkingVisitor::VisitWasmInstanceObject(
+    Map map, WasmInstanceObject object) {
+  return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                object);
+}
+int YoungGenerationConcurrentMarkingVisitor::VisitWasmSuspenderObject(
+    Map map, WasmSuspenderObject object) {
+  return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                object);
+}
 #endif  // V8_ENABLE_WEBASSEMBLY
 
-  int VisitJSWeakCollection(Map map, JSWeakCollection object) {
-    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
-                                                                  object);
-  }
+int YoungGenerationConcurrentMarkingVisitor::VisitJSWeakCollection(
+    Map map, JSWeakCollection object) {
+  return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                object);
+}
 
-  int VisitJSFinalizationRegistry(Map map, JSFinalizationRegistry object) {
-    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
-                                                                  object);
-  }
+int YoungGenerationConcurrentMarkingVisitor::VisitJSFinalizationRegistry(
+    Map map, JSFinalizationRegistry object) {
+  return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                object);
+}
 
-  int VisitJSDataView(Map map, JSDataView object) {
-    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
-                                                                  object);
-  }
+int YoungGenerationConcurrentMarkingVisitor::VisitJSDataView(
+    Map map, JSDataView object) {
+  return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                object);
+}
 
-  int VisitJSFunction(Map map, JSFunction object) {
-    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
-                                                                  object);
-  }
+int YoungGenerationConcurrentMarkingVisitor::VisitJSFunction(
+    Map map, JSFunction object) {
+  return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                object);
+}
 
-  int VisitJSTypedArray(Map map, JSTypedArray object) {
-    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
-                                                                  object);
-  }
+int YoungGenerationConcurrentMarkingVisitor::VisitJSTypedArray(
+    Map map, JSTypedArray object) {
+  return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                object);
+}
 
-  int VisitConsString(Map map, ConsString object) {
-    return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
-                                                                   object);
-  }
+int YoungGenerationConcurrentMarkingVisitor::VisitConsString(
+    Map map, ConsString object) {
+  return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
+                                                                 object);
+}
 
-  int VisitSlicedString(Map map, SlicedString object) {
-    return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
-                                                                   object);
-  }
+int YoungGenerationConcurrentMarkingVisitor::VisitSlicedString(
+    Map map, SlicedString object) {
+  return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
+                                                                 object);
+}
 
-  int VisitSeqOneByteString(Map map, SeqOneByteString object) {
-    if (!ShouldVisit(object)) return 0;
-    return SeqOneByteString::SizeFor(object.length(kAcquireLoad));
-  }
+int YoungGenerationConcurrentMarkingVisitor::VisitSeqOneByteString(
+    Map map, SeqOneByteString object) {
+  if (!ShouldVisit(object)) return 0;
+  return SeqOneByteString::SizeFor(object.length(kAcquireLoad));
+}
 
-  int VisitSeqTwoByteString(Map map, SeqTwoByteString object) {
-    if (!ShouldVisit(object)) return 0;
-    return SeqTwoByteString::SizeFor(object.length(kAcquireLoad));
-  }
+int YoungGenerationConcurrentMarkingVisitor::VisitSeqTwoByteString(
+    Map map, SeqTwoByteString object) {
+  if (!ShouldVisit(object)) return 0;
+  return SeqTwoByteString::SizeFor(object.length(kAcquireLoad));
+}
 
-  void VisitMapPointer(HeapObject host) { UNREACHABLE(); }
+bool YoungGenerationConcurrentMarkingVisitor::ShouldVisit(HeapObject object) {
+  return marking_state_.GreyToBlack(object);
+}
 
-  // HeapVisitor override.
+bool YoungGenerationConcurrentMarkingVisitor::ShouldVisitUnaccounted(
+    HeapObject object) {
+  return marking_state_.GreyToBlackUnaccounted(object);
+}
 
-  bool ShouldVisit(HeapObject object) {
-    return marking_state_.GreyToBlack(object);
-  }
-
-  bool ShouldVisitUnaccounted(HeapObject object) {
-    return marking_state_.GreyToBlackUnaccounted(object);
-  }
-
-  template <typename TSlot>
-  void RecordSlot(HeapObject object, TSlot slot, HeapObject target) {}
-
-  SlotSnapshot* slot_snapshot() { return &slot_snapshot_; }
-
-  ConcurrentMarkingState* marking_state() { return &marking_state_; }
-
- private:
-  template <typename T>
-  int VisitLeftTrimmableArray(Map map, T object) {
-    // The length() function checks that the length is a Smi.
-    // This is not necessarily the case if the array is being left-trimmed.
-    Object length = object.unchecked_length(kAcquireLoad);
-    // No accounting here to avoid re-reading the length which could already
-    // contain a non-SMI value when left-trimming happens concurrently.
-    if (!ShouldVisitUnaccounted(object)) return 0;
-    // The cached length must be the actual length as the array is not black.
-    // Left trimming marks the array black before over-writing the length.
-    DCHECK(length.IsSmi());
-    int size = T::SizeFor(Smi::ToInt(length));
-    marking_state_.IncrementLiveBytes(MemoryChunk::FromHeapObject(object),
-                                      size);
-    T::BodyDescriptor::IterateBody(map, object, size, this);
-    return size;
-  }
-
-  ConcurrentMarkingState marking_state_;
-  SlotSnapshot slot_snapshot_;
-};
+template <typename T>
+int YoungGenerationConcurrentMarkingVisitor::VisitLeftTrimmableArray(Map map,
+                                                                     T object) {
+  // The length() function checks that the length is a Smi.
+  // This is not necessarily the case if the array is being left-trimmed.
+  Object length = object.unchecked_length(kAcquireLoad);
+  // No accounting here to avoid re-reading the length which could already
+  // contain a non-SMI value when left-trimming happens concurrently.
+  if (!ShouldVisitUnaccounted(object)) return 0;
+  // The cached length must be the actual length as the array is not black.
+  // Left trimming marks the array black before over-writing the length.
+  DCHECK(length.IsSmi());
+  int size = T::SizeFor(Smi::ToInt(length));
+  marking_state_.IncrementLiveBytes(MemoryChunk::FromHeapObject(object), size);
+  T::BodyDescriptor::IterateBody(map, object, size, this);
+  return size;
+}
 
 class ConcurrentMarkingVisitor final
     : public MarkingVisitorBase<ConcurrentMarkingVisitor,
@@ -620,8 +564,12 @@ class ConcurrentMarking::JobTaskMajor : public v8::JobTask {
 
 class ConcurrentMarking::JobTaskMinor : public v8::JobTask {
  public:
-  explicit JobTaskMinor(ConcurrentMarking* concurrent_marking)
-      : concurrent_marking_(concurrent_marking) {}
+  explicit JobTaskMinor(ConcurrentMarking* concurrent_marking,
+                        std::vector<PageMarkingItem> marking_items)
+      : concurrent_marking_(concurrent_marking),
+        marking_items_(std::move(marking_items)),
+        remaining_marking_items_(marking_items_.size()),
+        generator_(marking_items_.size()) {}
 
   ~JobTaskMinor() override = default;
   JobTaskMinor(const JobTaskMinor&) = delete;
@@ -631,12 +579,16 @@ class ConcurrentMarking::JobTaskMinor : public v8::JobTask {
   void Run(JobDelegate* delegate) override {
     if (delegate->IsJoiningThread()) {
       // TRACE_GC is not needed here because the caller opens the right scope.
-      concurrent_marking_->RunMinor(delegate);
+      concurrent_marking_->RunMinor(delegate, this);
     } else {
       TRACE_GC_EPOCH(concurrent_marking_->heap_->tracer(),
                      GCTracer::Scope::MINOR_MC_BACKGROUND_MARKING,
                      ThreadKind::kBackground);
-      concurrent_marking_->RunMinor(delegate);
+      concurrent_marking_->RunMinor(delegate, this);
+    }
+
+    if (remaining_marking_items_.load(std::memory_order_relaxed) == 0) {
+      concurrent_marking_->processed_rememberedset_ = true;
     }
   }
 
@@ -644,8 +596,10 @@ class ConcurrentMarking::JobTaskMinor : public v8::JobTask {
     return concurrent_marking_->GetMaxConcurrency(worker_count);
   }
 
- private:
   ConcurrentMarking* concurrent_marking_;
+  std::vector<PageMarkingItem> marking_items_;
+  std::atomic_size_t remaining_marking_items_{0};
+  IndexGenerator generator_;
 };
 
 ConcurrentMarking::ConcurrentMarking(Heap* heap, WeakObjects* weak_objects)
@@ -797,7 +751,36 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
   }
 }
 
-void ConcurrentMarking::RunMinor(JobDelegate* delegate) {
+void ConcurrentMarking::RunMinor(JobDelegate* delegate,
+                                 JobTaskMinor* job_task_minor) {
+  uint8_t task_id = delegate->GetTaskId() + 1;
+  TaskState* task_state = task_state_[task_id].get();
+  YoungGenerationMarkingTask task(
+      heap_->isolate(), heap_->minor_mark_compact_collector(),
+      marking_worklists_, &task_state->memory_chunk_data,
+      YoungTaskType::kConcurrent);
+
+  while (job_task_minor->remaining_marking_items_.load(
+             std::memory_order_relaxed) > 0) {
+    base::Optional<size_t> index = job_task_minor->generator_.GetNext();
+    if (!index) break;
+    for (size_t i = *index; i < job_task_minor->marking_items_.size(); ++i) {
+      auto& work_item = job_task_minor->marking_items_[i];
+      if (!work_item.TryAcquire()) break;
+      work_item.Process(&task);
+      task.PublishMarkingWorklist();
+      if (EmptyMarkingWorklist(delegate)) return;
+      if (job_task_minor->remaining_marking_items_.fetch_sub(
+              1, std::memory_order_relaxed) <= 1) {
+        return;
+      }
+    }
+  }
+  task.PublishMarkingWorklist();
+  EmptyMarkingWorklist(delegate);
+}
+
+bool ConcurrentMarking::EmptyMarkingWorklist(JobDelegate* delegate) {
   RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
   size_t kBytesUntilInterruptCheck = 64 * KB;
   int kObjectsUntilInterruptCheck = 1000;
@@ -810,6 +793,7 @@ void ConcurrentMarking::RunMinor(JobDelegate* delegate) {
   double time_ms;
   size_t marked_bytes = 0;
   Isolate* isolate = heap_->isolate();
+  bool should_yield = false;
   if (v8_flags.trace_concurrent_marking) {
     isolate->PrintWithTimestamp("Starting minor concurrent marking task %d\n",
                                 task_id);
@@ -860,6 +844,7 @@ void ConcurrentMarking::RunMinor(JobDelegate* delegate) {
       base::AsAtomicWord::Relaxed_Store<size_t>(&task_state->marked_bytes,
                                                 marked_bytes);
       if (delegate->ShouldYield()) {
+        should_yield = true;
         TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                      "ConcurrentMarking::RunMinor Preempted");
         break;
@@ -875,6 +860,7 @@ void ConcurrentMarking::RunMinor(JobDelegate* delegate) {
         "Minor task %d concurrently marked %dKB in %.2fms\n", task_id,
         static_cast<int>(marked_bytes / KB), time_ms);
   }
+  return should_yield;
 }
 
 size_t ConcurrentMarking::GetMaxConcurrency(size_t worker_count) {
@@ -896,6 +882,8 @@ void ConcurrentMarking::ScheduleJob(GarbageCollector garbage_collector,
   DCHECK(!heap_->IsTearingDown());
   DCHECK(IsStopped());
 
+  processed_rememberedset_ = false;
+
   garbage_collector_ = garbage_collector;
   if (garbage_collector == GarbageCollector::MARK_COMPACTOR) {
     marking_worklists_ = heap_->mark_compact_collector()->marking_worklists();
@@ -908,8 +896,16 @@ void ConcurrentMarking::ScheduleJob(GarbageCollector garbage_collector,
     DCHECK(garbage_collector == GarbageCollector::MINOR_MARK_COMPACTOR);
     marking_worklists_ =
         heap_->minor_mark_compact_collector()->marking_worklists();
+
+    std::vector<PageMarkingItem> marking_items;
+    RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
+        heap_, [&marking_items](MemoryChunk* chunk) {
+          marking_items.emplace_back(chunk);
+        });
+
     job_handle_ = V8::GetCurrentPlatform()->PostJob(
-        priority, std::make_unique<JobTaskMinor>(this));
+        priority,
+        std::make_unique<JobTaskMinor>(this, std::move(marking_items)));
   }
   DCHECK(job_handle_->IsValid());
 }
