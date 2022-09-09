@@ -23,6 +23,7 @@
 #include "src/objects/object-macros.h"
 
 namespace U_ICU_NAMESPACE {
+class FormattedValue;
 class ListFormatter;
 }  // namespace U_ICU_NAMESPACE
 
@@ -98,6 +99,10 @@ class JSListFormat
   TQ_OBJECT_CONSTRUCTORS(JSListFormat)
 };
 
+template <typename T, MaybeHandle<T> (*R)(Isolate*, const icu::FormattedValue&)>
+MaybeHandle<T> FormatListCommon(Isolate* isolate,
+                                const icu::ListFormatter& formatter,
+                                Handle<FixedArray> list);
 }  // namespace internal
 }  // namespace v8
 
