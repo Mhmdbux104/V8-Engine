@@ -51,6 +51,23 @@
       "message": "LGTM!",
       "revId": "f000669fd84e93e7fcf8d4366002f8b227866fd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "704ea125_419aa06e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178124
+      },
+      "writtenOn": "2022-09-09T09:17:04Z",
+      "side": 1,
+      "message": "alexschulze@: this now passes on fuchsia_x64, so i believe it\u0027s safe to land. PTAL and CQ+2 if it lgty. thanks.",
+      "revId": "f000669fd84e93e7fcf8d4366002f8b227866fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
