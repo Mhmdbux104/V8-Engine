@@ -136,7 +136,12 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
     case IrOpcode::kFrameState:
     case IrOpcode::kJSStackCheck:
       break;
-    case IrOpcode::kInt32Constant:
+    case IrOpcode::kInt32Constant:  //{
+      //      int32_t value = OpParameter<int32_t>(node->op());
+      //      CheckAndSet(node, Type::Constant(value, graph_zone()),
+      //                  Truncation::Word32());
+      //      break;
+      //    }
     case IrOpcode::kInt64Constant:
     case IrOpcode::kFloat64Constant: {
       // Constants might be untyped, because they are cached in the graph and
