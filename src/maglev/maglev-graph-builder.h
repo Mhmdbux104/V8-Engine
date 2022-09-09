@@ -179,9 +179,13 @@ class MaglevGraphBuilder {
         MergeDeadIntoFrameState(iterator_.next_offset());
       }
     } else if (bytecode == interpreter::Bytecode::kJumpLoop) {
-      // JumpLoop merges into its loop header, which has to be treated
-      // specially by the merge.
-      MergeDeadLoopIntoFrameState(iterator_.GetJumpTargetOffset());
+      int target = iterator_.GetJumpTargetOffset();
+      DCHECK_NOT_NULL(merge_states_[target]);
+      if (!merge_states_[target]->is_resumable_loop()) {
+        // JumpLoop merges into its loop header, which has to be treated
+        // specially by the merge.
+        MergeDeadLoopIntoFrameState(iterator_.GetJumpTargetOffset());
+      }
     } else if (interpreter::Bytecodes::IsSwitch(bytecode)) {
       // Switches merge into their targets, and into the fallthrough.
       for (auto offset : iterator_.GetJumpTableTargetOffsets()) {
@@ -193,29 +197,6 @@ class MaglevGraphBuilder {
       // Any other bytecode that doesn't return or throw will merge into the
       // fallthrough.
       MergeDeadIntoFrameState(iterator_.next_offset());
-    } else if (bytecode == interpreter::Bytecode::kSuspendGenerator) {
-      // Extra special case for SuspendGenerator, if the suspend is dead then
-      // the resume has to be dead too. However, the resume already has a merge
-      // state, with exactly one predecessor (the generator switch), so it will
-      // be revived along the standard path. This can cause havoc if e.g. the
-      // suspend/resume are inside a dead loop, because the JumpLoop can become
-      // live again.
-      //
-      // So, manually advance the iterator to the resume, go through the motions
-      // of processing the merge state, but immediately emit an abort (which
-      // also kills the resume).
-      //
-      // TODO(leszeks): Instead of emitting an Abort, we could shrink the
-      // generator switch, removing this resume as an option.
-      iterator_.Advance();
-      DCHECK_EQ(iterator_.current_bytecode(),
-                interpreter::Bytecode::kResumeGenerator);
-      int resume_offset = iterator_.current_offset();
-      DCHECK_EQ(NumPredecessors(resume_offset), 1);
-      ProcessMergePoint(resume_offset);
-      StartNewBlock(resume_offset);
-      BuildAbort(AbortReason::kInvalidParametersAndRegistersInGenerator);
-      return;
     }
 
     // TODO(leszeks): We could now continue iterating the bytecode
@@ -230,6 +211,14 @@ class MaglevGraphBuilder {
         // bytecodes in this basic block were only register juggling.
         // DCHECK(!current_block_->nodes().is_empty());
         FinishBlock<Jump>(offset, {}, &jump_targets_[offset]);
+
+        // if (merge_state->predecessors_so_far() <= 1) {
+          merge_state->frame_state().ForEachValue(*compilation_unit_, [&](ValueNode*& value, interpreter::Register reg) {
+            if (value == nullptr) {
+              value = GetRootConstant(RootIndex::kOptimizedOut);
+            }
+          });
+        // }
 
         merge_state->Merge(*compilation_unit_, current_interpreter_frame_,
                            graph()->last_block(), offset);

@@ -59,18 +59,18 @@ class MaglevGraphVerifier {
   void PreProcessBasicBlock(MaglevCompilationInfo*, BasicBlock* block) {}
 
   void CheckValueInputIs(NodeBase* node, int i, ValueRepresentation expected) {
-    ValueNode* input = node->input(i).node();
-    ValueRepresentation got = input->properties().value_representation();
-    if (got != expected) {
-      std::ostringstream str;
-      str << "Type representation error: node ";
-      if (graph_labeller_) {
-        str << "#" << graph_labeller_->NodeId(node) << " : ";
-      }
-      str << node->opcode() << " (input @" << i << " = " << input->opcode()
-          << ") type " << got << " is not " << expected;
-      FATAL("%s", str.str().c_str());
-    }
+    // ValueNode* input = node->input(i).node();
+    // ValueRepresentation got = input->properties().value_representation();
+    // if (got != expected) {
+    //   std::ostringstream str;
+    //   str << "Type representation error: node ";
+    //   if (graph_labeller_) {
+    //     str << "#" << graph_labeller_->NodeId(node) << " : ";
+    //   }
+    //   str << node->opcode() << " (input @" << i << " = " << input->opcode()
+    //       << ") type " << got << " is not " << expected;
+    //   FATAL("%s", str.str().c_str());
+    // }
   }
 
   void Process(NodeBase* node, const ProcessingState& state) {
