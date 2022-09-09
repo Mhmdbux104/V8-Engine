@@ -16,6 +16,125 @@
       "message": "Could you ptal?",
       "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7042bc74_e99383b3",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-09T19:28:39Z",
+      "side": 1,
+      "message": "I think it\u0027s a bit surprising that fields are in JobTaskMinor but e.g. RunMinor is in ConcurrentMarking. That\u0027s probably why we both classes have an instance pointer of the other. Should we just use JobTaskMinor for invoking RunMinor like we do in JobTaskMajor? IMHO it makes sense to store fields for minor mc separately but for that I would split ConcurrentMarking instead.",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c8ab63_ad434700",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-09T19:28:39Z",
+      "side": 1,
+      "message": "Nit: Don\u0027t we usually use std::atomic\u003csize_t\u003e?",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc7319e_5ee7b17a",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-09T19:28:39Z",
+      "side": 1,
+      "message": "Do we scan OLD_TO_NEW concurrently here? I don\u0027t think we could do that right now since that would mutate with the main thread\u0027s write barrier.",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e11d68b6_e4adf947",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-09T19:28:39Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t think I understand why we need both generator_ and remaining_marking_items_. Could we just store MemoryChunk* in marking_items_ and just decrement remaining_marking_items?",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "270ca4f6_0c852dc9",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-09T19:28:39Z",
+      "side": 1,
+      "message": "Nit: Can we name this e.g. `ProcessMarkingWorklist`?",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09d6d43e_8ef3bfe8",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-09T19:28:39Z",
+      "side": 1,
+      "message": "Nit: I would call this (and the other uses) `processed_remembered_set`.",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8178ab_3a1865c3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6250,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-09T19:28:39Z",
+      "side": 1,
+      "message": "Why do we use lock that mutex?",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
