@@ -16,6 +16,97 @@
       "message": "PTAL, I had some bugs in this yesterday that made me think it was regressing, but really I just had false misses. I\u0027ll run some pinpoint jobs to see how this affects performance.",
       "revId": "a3c2f4ce0845581eacd3eac316b5c0bb3e143039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2662612c_f26ef294",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-09T11:05:36Z",
+      "side": 1,
+      "message": "looks good, just nits",
+      "revId": "a3c2f4ce0845581eacd3eac316b5c0bb3e143039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6520af_1bd7cb8e",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-09T11:05:36Z",
+      "side": 1,
+      "message": "This change doesn\u0027t seem to belong here.",
+      "revId": "a3c2f4ce0845581eacd3eac316b5c0bb3e143039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b78e9fa_1fc863db",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-09T11:05:36Z",
+      "side": 1,
+      "message": "It would be nice to introduce a bottleneck called StringMapSentinel or something. Also in CSA.",
+      "range": {
+        "startLine": 667,
+        "startChar": 32,
+        "endLine": 667,
+        "endChar": 64
+      },
+      "revId": "a3c2f4ce0845581eacd3eac316b5c0bb3e143039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7c4481_bc1864bb",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-09T11:05:36Z",
+      "side": 1,
+      "message": "Also `IsLoadIC() \u0026\u0026`.",
+      "revId": "a3c2f4ce0845581eacd3eac316b5c0bb3e143039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c463339_78c6d5a8",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-09T11:05:36Z",
+      "side": 1,
+      "message": "Nice hack! Given that later stores might override previous entries, how about sorting this sequence based on how often are these maps used?",
+      "revId": "a3c2f4ce0845581eacd3eac316b5c0bb3e143039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
