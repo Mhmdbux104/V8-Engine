@@ -407,7 +407,7 @@ FreeSpace FreeListManyCachedFastPath::Allocate(size_t size_in_bytes,
 }
 
 // ------------------------------------------------
-// FreeListManyCachedFastPath implementation
+// FreeListManyCachedFastPathForNewSpace implementation
 
 FreeSpace FreeListManyCachedFastPathForNewSpace::Allocate(
     size_t size_in_bytes, size_t* node_size, AllocationOrigin origin) {
@@ -447,7 +447,7 @@ FreeSpace FreeListManyCachedOrigin::Allocate(size_t size_in_bytes,
 }
 
 // ------------------------------------------------
-// FreeListManyCachedOrigin implementation
+// FreeListManyCachedOriginForNewSpace implementation
 
 FreeSpace FreeListManyCachedOriginForNewSpace::Allocate(
     size_t size_in_bytes, size_t* node_size, AllocationOrigin origin) {
