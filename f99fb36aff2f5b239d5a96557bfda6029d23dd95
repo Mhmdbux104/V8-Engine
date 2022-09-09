@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37f77a9_61fc77b1",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-09T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6066c08c_bf210780",
+      "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "140366f0_025c4881",
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "Given that you renamed the field how about renaming the use cases of the kByteLengthOffset constant too to make it uniform?",
       "parentUuid": "140366f0_025c4881",
+      "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f281597d_4c3b7115",
+        "filename": "src/objects/js-array-buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-09T13:45:03Z",
+      "side": 1,
+      "message": "Sure, that works as well, done!",
+      "parentUuid": "b49ba741_ffccef3e",
       "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -180,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9285c343_8d53459a",
+        "filename": "src/sandbox/bounded-size-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-09T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e07a044_fb85b5bd",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d53c6e6f_6aeca0a0",
@@ -193,6 +253,24 @@
       "writtenOn": "2022-09-09T13:07:45Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1ad74d_a00e808d",
+        "filename": "src/sandbox/bounded-size-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-09T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d53c6e6f_6aeca0a0",
       "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -214,6 +292,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f517ad13_20fd6983",
+        "filename": "src/sandbox/bounded-size.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-09T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2102619f_aece81e1",
+      "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bafd0c1a_ecae2125",
@@ -227,6 +323,24 @@
       "writtenOn": "2022-09-09T13:07:45Z",
       "side": 1,
       "message": "}  // namespace v8::internal",
+      "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1b6236_f4b8936b",
+        "filename": "src/sandbox/bounded-size.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-09T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bafd0c1a_ecae2125",
       "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
