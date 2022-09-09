@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc666fb_ba93175d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-09T02:20:33Z",
+      "side": 1,
+      "message": "pthier@, PTAL for main review\n\nleszeks@ for src/ic/ and src/codegen/ OWNER\n\n\nI ran into these while doing the blink integration. If it helps you can check out the WIP CL and see the crashes: https://chromium-review.googlesource.com/c/chromium/src/+/3867568\n\n(Though please note that there are other issues even with these V8 ones fixed with blink AtomicString. I\u0027m asking the MSFT folks who implemented making those threadsafe to take a look.)",
+      "revId": "9c3e123271e960bda3201958c75d761c34c53676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
