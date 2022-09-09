@@ -183,6 +183,18 @@ Map ComputeThinStringMap(IsolateT* isolate, StringShape from_string_shape,
   return one_byte ? roots.thin_one_byte_string_map() : roots.thin_string_map();
 }
 
+void InitExternalPointerFieldsDuringExternalization(String string,
+                                                    Isolate* isolate) {
+#ifdef V8_ENABLE_SANDBOX
+  string.InitExternalPointerField<kExternalStringResourceTag>(
+      ExternalString::kResourceOffset, isolate, kNullAddress);
+  // When the sandbox is enabled, ExternalStrings are smaller as their external
+  // pointer slots are only 32-bits large. They can therefore always be cached.
+  string.InitExternalPointerField<kExternalStringResourceDataTag>(
+      ExternalString::kResourceDataOffset, isolate, kNullAddress);
+#endif  // V8_ENABLE_SANDBOX
+}
+
 }  // namespace
 
 template <typename IsolateT>
@@ -347,6 +359,12 @@ void String::MakeExternalDuringGC(Isolate* isolate, T* resource) {
   isolate->heap()->NotifyObjectSizeChange(*this, size, new_size,
                                           ClearRecordedSlots::kNo);
 
+  // The external pointer slots must be initialized before the new map is
+  // installed. Otherwise, a GC marking thread may see the new map before the
+  // slots are initialized and attempt to mark the (invalid) external pointers
+  // table entries as alive.
+  InitExternalPointerFieldsDuringExternalization(*this, isolate);
+
   // We are storing the new map using release store after creating a filler in
   // the NotifyObjectSizeChange call for the left-over space to avoid races with
   // the sweeper thread.
@@ -354,14 +372,16 @@ void String::MakeExternalDuringGC(Isolate* isolate, T* resource) {
 
   if constexpr (is_one_byte) {
     ExternalOneByteString self = ExternalOneByteString::cast(*this);
-    self.InitExternalPointerFields(isolate);
     self.SetResource(isolate, resource);
   } else {
     ExternalTwoByteString self = ExternalTwoByteString::cast(*this);
-    self.InitExternalPointerFields(isolate);
     self.SetResource(isolate, resource);
   }
   isolate->heap()->RegisterExternalString(*this);
+
+  // When the sandbox is enabled, ExternalStrings can always be cached as they
+  // are smaller. InitExternalPointerFieldsDuringExternalization requires that.
+  DCHECK(!V8_ENABLE_SANDBOX_BOOL || !ExternalString::cast(*this).is_uncached());
 }
 
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::
@@ -430,15 +450,23 @@ bool String::MakeExternal(v8::String::ExternalStringResource* resource) {
     DCHECK(!has_pointers);
   }
 
+  // The external pointer slots must be initialized before the new map is
+  // installed. Otherwise, a GC marking thread may see the new map before the
+  // slots are initialized and attempt to mark the (invalid) external pointers
+  // table entries as alive.
+  InitExternalPointerFieldsDuringExternalization(*this, isolate);
+
   // We are storing the new map using release store after creating a filler in
   // the NotifyObjectSizeChange call for the left-over space to avoid races with
   // the sweeper thread.
   this->set_map(new_map, kReleaseStore);
 
   ExternalTwoByteString self = ExternalTwoByteString::cast(*this);
-  self.InitExternalPointerFields(isolate);
   self.SetResource(isolate, resource);
   isolate->heap()->RegisterExternalString(*this);
+  // When the sandbox is enabled, ExternalStrings can always be cached as they
+  // are smaller. InitExternalPointerFieldsDuringExternalization requires that.
+  DCHECK(!V8_ENABLE_SANDBOX_BOOL || !self.is_uncached());
   // Force regeneration of the hash value.
   if (is_internalized) self.EnsureHash();
   return true;
@@ -509,15 +537,23 @@ bool String::MakeExternal(v8::String::ExternalOneByteStringResource* resource) {
     DCHECK(!has_pointers);
   }
 
+  // The external pointer slots must be initialized before the new map is
+  // installed. Otherwise, a GC marking thread may see the new map before the
+  // slots are initialized and attempt to mark the (invalid) external pointers
+  // table entries as alive.
+  InitExternalPointerFieldsDuringExternalization(*this, isolate);
+
   // We are storing the new map using release store after creating a filler in
   // the NotifyObjectSizeChange call for the left-over space to avoid races with
   // the sweeper thread.
   this->set_map(new_map, kReleaseStore);
 
   ExternalOneByteString self = ExternalOneByteString::cast(*this);
-  self.InitExternalPointerFields(isolate);
   self.SetResource(isolate, resource);
   isolate->heap()->RegisterExternalString(*this);
+  // When the sandbox is enabled, ExternalStrings can always be cached as they
+  // are smaller. InitExternalPointerFieldsDuringExternalization requires that.
+  DCHECK(!V8_ENABLE_SANDBOX_BOOL || !self.is_uncached());
   // Force regeneration of the hash value.
   if (is_internalized) self.EnsureHash();
   return true;
