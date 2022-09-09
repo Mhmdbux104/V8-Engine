@@ -2628,7 +2628,35 @@ void VisitCompareZero(InstructionSelector* selector, Node* user, Node* node,
     VisitCompareWithMemoryOperand(selector, opcode, node, g.TempImmediate(0),
                                   cont);
   } else {
-    VisitCompare(selector, opcode, g.Use(node), g.TempImmediate(0), cont);
+    InstructionOperand left(g.Use(node));
+    InstructionOperand right(g.TempImmediate(0));
+    if (cont->condition() == kEqual || cont->condition() == kNotEqual) {
+      switch (opcode) {
+        case kX64Cmp:
+          opcode = kX64Test;
+          left = g.UseRegister(node);
+          right = g.UseRegister(node);
+          break;
+        case kX64Cmp32:
+          opcode = kX64Test32;
+          left = g.UseRegister(node);
+          right = g.UseRegister(node);
+          break;
+        case kX64Cmp16:
+          opcode = kX64Test16;
+          left = g.UseRegister(node);
+          right = g.UseRegister(node);
+          break;
+        case kX64Cmp8:
+          opcode = kX64Test8;
+          left = g.UseRegister(node);
+          right = g.UseRegister(node);
+          break;
+        default:
+          break;
+      }
+    }
+    VisitCompare(selector, opcode, left, right, cont);
   }
 }
 

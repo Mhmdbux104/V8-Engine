@@ -84,7 +84,7 @@ TEST_F(InstructionSelectorTest, SelectWord32) {
   Node* cond = m.Int32Constant(1);
   m.Return(m.Word32Select(cond, m.Parameter(0), m.Parameter(1)));
   Stream s = m.Build();
-  EXPECT_EQ(kX64Cmp32, s[0]->arch_opcode());
+  EXPECT_EQ(kX64Test32, s[0]->arch_opcode());
   EXPECT_EQ(4U, s[0]->InputCount());
   EXPECT_EQ(1U, s[0]->OutputCount());
   EXPECT_EQ(kFlags_select, s[0]->flags_mode());
@@ -98,7 +98,7 @@ TEST_F(InstructionSelectorTest, SelectWord64) {
   Node* cond = m.Int32Constant(1);
   m.Return(m.Word64Select(cond, m.Parameter(0), m.Parameter(1)));
   Stream s = m.Build();
-  EXPECT_EQ(kX64Cmp32, s[0]->arch_opcode());
+  EXPECT_EQ(kX64Test32, s[0]->arch_opcode());
   EXPECT_EQ(4U, s[0]->InputCount());
   EXPECT_EQ(1U, s[0]->OutputCount());
   EXPECT_EQ(kFlags_select, s[0]->flags_mode());
