@@ -1,3 +1,5 @@
+// TODO(grt@chromium.org): This file can be removed after all out-of-tree
+// consumers have been updated (crbug.com/v8/12589).
 {
   "facets": {
     "fuchsia.test": {
