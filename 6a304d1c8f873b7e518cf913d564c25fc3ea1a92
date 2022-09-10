@@ -16,6 +16,23 @@
       "message": "alexschulze@: PTAL, but don\u0027t yet CQ+2. i\u0027ll do that after https://chromium-review.googlesource.com/c/chromium/src/+/3883943 lands in chromium. thanks.",
       "revId": "6a304d1c8f873b7e518cf913d564c25fc3ea1a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "904626a8_a2417f2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-09-10T16:05:16Z",
+      "side": 1,
+      "message": "I triggered the fuchsia_x64 builder just to be sure it\u0027s populated in downstream projects.",
+      "revId": "6a304d1c8f873b7e518cf913d564c25fc3ea1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
