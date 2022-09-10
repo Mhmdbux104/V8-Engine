@@ -453,7 +453,6 @@
   'built-ins/Temporal/Duration/prototype/total/relativeto-string-datetime': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11544
-  'built-ins/Temporal/Calendar/prototype/weekOfYear/calendar-datefromfields-called-with-options-undefined': [FAIL],
   'built-ins/Temporal/Duration/compare/relativeto-sub-minute-offset': [FAIL],
   'built-ins/Temporal/Duration/prototype/add/relativeto-sub-minute-offset': [FAIL],
   'built-ins/Temporal/Duration/prototype/round/relativeto-string-datetime': [FAIL],
