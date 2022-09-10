@@ -33,6 +33,24 @@
       "message": "Nit: since len is never mutated for each block of timezones that are matched, would prefer each section to have its own block scope and a `constexpr int32_t`.",
       "revId": "ac00df521348c71e5ce353cf345d70c5888dabfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41fb7f5b_d811880b",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-10T03:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3afe627c_597f31bd",
+      "revId": "ac00df521348c71e5ce353cf345d70c5888dabfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

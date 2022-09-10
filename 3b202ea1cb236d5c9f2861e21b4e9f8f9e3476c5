@@ -232,6 +232,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67927b90_f8d76353",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-10T03:22:37Z",
+      "side": 1,
+      "message": "it need to be either cur + 2 or cur + 3 depending on str[cur], but we cannot check str[cur] unless we ensure at least cur + 1, and then we have to perform the second check after checking str[cur] and decide to advance 1 or not (inside ScanTwoDigitsExpectRange) the checking for cur+1 is just to ensure we can read that \u0027-\u0027",
+      "parentUuid": "95e4265f_4be3e821",
+      "revId": "3b202ea1cb236d5c9f2861e21b4e9f8f9e3476c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85554ff6_fa7476ef",
         "filename": "src/temporal/temporal-parser.cc",
         "patchSetId": 19
