@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e23e7390_220520b6",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-11T22:18:02Z",
+      "side": 1,
+      "message": "If you mean passing RunMinor the marking items, generator, etc. -\u003e +1.\nIf not, can you elaborate what you mean?",
+      "parentUuid": "7042bc74_e99383b3",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00c8ab63_ad434700",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 4
@@ -106,6 +124,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c06b137_ca396744",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-11T22:18:02Z",
+      "side": 1,
+      "message": "I agree. This can be parallel, as it currently is in the atomic pause, but not yet concurrent unfortunately.\n\nFor now, I suggest we just scan it atomically on the main thread when we start concurrent marking to seed the worklists. We can later check whether it\u0027s worth parallelize that part.",
+      "parentUuid": "2fc7319e_5ee7b17a",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c69892_6059dbc5",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-11T22:18:02Z",
+      "side": 1,
+      "message": "Afaict this loop is a copy of the implementation in mark-compact.\nCan we extract it to a method and use that method both here and in mark-compact? That way both implementations are always in sync.\n\nGenerally speaking, I think we should avoid making big changes to the existing code, so let\u0027s keep the logic there as-is and use the same logic here. We can explore simplifying/optimizing it later.",
+      "range": {
+        "startLine": 767,
+        "startChar": 4,
+        "endLine": 767,
+        "endChar": 7
+      },
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e11d68b6_e4adf947",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 4
@@ -135,6 +194,24 @@
       "side": 1,
       "message": "I guess that could work. This part of the code originates from https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d6394;drc\u003d82ac4d1914b14cca99ba51e72342284fdfacb30f , so if we decide to change it here I think we should also change it there.",
       "parentUuid": "e11d68b6_e4adf947",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1066ff46_1d9eb89c",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-11T22:18:02Z",
+      "side": 1,
+      "message": "IIRC, the generator is supposed to assign different threads a different starting index, to reduce the chances of 2 threads trying to acquire the same work item.",
+      "parentUuid": "6c95b267_1d8c0586",
       "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -193,6 +270,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "786d1248_3314df47",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-11T22:18:02Z",
+      "side": 1,
+      "message": "I don\u0027t think this field is needed.",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 31
+      },
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b8178ab_3a1865c3",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 4
@@ -222,6 +322,70 @@
       "side": 1,
       "message": "I am not sure, but looking at the blame history it has been around for many years.",
       "parentUuid": "8b8178ab_3a1865c3",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b1d85ba_17433285",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6250,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-11T22:18:02Z",
+      "side": 1,
+      "message": "The mutex was added when MinorMC was first created and predates TryAcquire for getting the PageMarkingItem. It may no longer actually be needed since TryAcquire should already resolve potential races.",
+      "parentUuid": "d34ed1c6_218bedf6",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709bfc79_d4d8080a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6405,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-11T22:18:02Z",
+      "side": 1,
+      "message": "This should not be needed in my opinion. If we were marking incrementally, we should assume that we scanned the remembered set (doing it atomically would help here for now).",
+      "range": {
+        "startLine": 6405,
+        "startChar": 9,
+        "endLine": 6405,
+        "endChar": 65
+      },
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38bc98cd_23e47800",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-11T22:18:02Z",
+      "side": 1,
+      "message": "Instead of passing a task type, initializing 2 visitors, moving the concurrent visitor declarations to the *.h file, etc... Can we templatize the task on a Visitor?",
+      "range": {
+        "startLine": 869,
+        "startChar": 8,
+        "endLine": 869,
+        "endChar": 24
+      },
       "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
