@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "440bd9f7_7cabee3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-11T21:07:49Z",
+      "side": 1,
+      "message": "Thanks for your review. I replied to some comments.",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7042bc74_e99383b3",
@@ -48,6 +65,24 @@
       "writtenOn": "2022-09-09T19:28:39Z",
       "side": 1,
       "message": "Nit: Don\u0027t we usually use std::atomic\u003csize_t\u003e?",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "178f743c_41dc4b3d",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-11T21:07:49Z",
+      "side": 1,
+      "message": "This line originates from https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d6406;drc\u003d82ac4d1914b14cca99ba51e72342284fdfacb30f . Should I change it at both places?",
+      "parentUuid": "00c8ab63_ad434700",
       "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +123,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c95b267_1d8c0586",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-11T21:07:49Z",
+      "side": 1,
+      "message": "I guess that could work. This part of the code originates from https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d6394;drc\u003d82ac4d1914b14cca99ba51e72342284fdfacb30f , so if we decide to change it here I think we should also change it there.",
+      "parentUuid": "e11d68b6_e4adf947",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "270ca4f6_0c852dc9",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 4
@@ -99,6 +152,24 @@
       "writtenOn": "2022-09-09T19:28:39Z",
       "side": 1,
       "message": "Nit: Can we name this e.g. `ProcessMarkingWorklist`?",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c126040_239433ab",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-11T21:07:49Z",
+      "side": 1,
+      "message": "The reason I\u0027ve chosen EmptyMarkingWorklist is to be consistent with https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;drc\u003d82ac4d1914b14cca99ba51e72342284fdfacb30f;l\u003d6245 . Should we still go for ProcessMarkingWorklist?",
+      "parentUuid": "270ca4f6_0c852dc9",
       "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +204,24 @@
       "writtenOn": "2022-09-09T19:28:39Z",
       "side": 1,
       "message": "Why do we use lock that mutex?",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34ed1c6_218bedf6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6250,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-11T21:07:49Z",
+      "side": 1,
+      "message": "I am not sure, but looking at the blame history it has been around for many years.",
+      "parentUuid": "8b8178ab_3a1865c3",
       "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
