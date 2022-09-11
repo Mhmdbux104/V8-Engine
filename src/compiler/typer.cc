@@ -916,7 +916,7 @@ bool Typer::Visitor::InductionVariablePhiTypeIsPrefixedPoint(
     // Apply ordinary typing to the "increment" operation.
     // clang-format off
     switch (arith->opcode()) {
-#define CASE(x)                             \
+#define CASE(x)                               \
       case IrOpcode::k##x:                    \
         type = Type##x(type, increment_type); \
         break;
