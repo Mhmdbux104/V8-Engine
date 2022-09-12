@@ -920,22 +920,24 @@ bool ConcurrentMarking::IsWorkLeft() {
          !weak_objects_->discovered_ephemerons.IsEmpty();
 }
 
-void ConcurrentMarking::RescheduleJobIfNeeded(
+bool ConcurrentMarking::RescheduleJobIfNeeded(
     GarbageCollector garbage_collector, TaskPriority priority) {
   DCHECK(v8_flags.parallel_marking || v8_flags.concurrent_marking);
-  if (heap_->IsTearingDown()) return;
+  if (heap_->IsTearingDown()) return false;
 
   if (IsStopped()) {
     // This DCHECK is for the case that concurrent marking was paused.
     DCHECK_IMPLIES(garbage_collector_.has_value(),
                    garbage_collector == garbage_collector_);
     ScheduleJob(garbage_collector, priority);
+    return true;
   } else {
     DCHECK_EQ(garbage_collector, garbage_collector_);
-    if (!IsWorkLeft()) return;
+    if (!IsWorkLeft()) return false;
     if (priority != TaskPriority::kUserVisible)
       job_handle_->UpdatePriority(priority);
     job_handle_->NotifyConcurrencyIncrease();
+    return true;
   }
 }
 

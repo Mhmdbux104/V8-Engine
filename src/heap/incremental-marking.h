@@ -99,6 +99,12 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   bool IsMajorMarkingComplete() const {
     return IsMajorMarking() && ShouldFinalize();
   }
+  bool IsMinorMarkingComplete() const {
+    return IsMinorMarking() && heap()
+                                   ->minor_mark_compact_collector()
+                                   ->local_marking_worklists()
+                                   ->IsEmpty();
+  }
 
   bool CollectionRequested() const {
     return collection_requested_via_stack_guard_;
