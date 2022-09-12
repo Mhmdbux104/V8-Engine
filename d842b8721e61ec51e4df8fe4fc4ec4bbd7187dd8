@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab65002b_4a5871ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-12T15:07:10Z",
+      "side": 1,
+      "message": "@Jakob: PTAL.\nI didn\u0027t touch wasm-dynamic-tiering.js which somewhat sounds like testing the \"if you call it often enough, it will tier-up automatically\", so I guess there we\u0027d like to keep the dynamic tier-up?",
+      "revId": "d842b8721e61ec51e4df8fe4fc4ec4bbd7187dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b69c7145_31d615d9",
+        "filename": "test/mjsunit/regress/wasm/regress-1179065.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-12T15:07:10Z",
+      "side": 1,
+      "message": "As WebAssembly has static types, what is the usage of the repeated calls before the tier up?",
+      "revId": "d842b8721e61ec51e4df8fe4fc4ec4bbd7187dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
