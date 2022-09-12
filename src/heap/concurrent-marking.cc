@@ -644,7 +644,6 @@ class ConcurrentMarking::JobTaskMinor : public v8::JobTask {
     return concurrent_marking_->GetMaxConcurrency(worker_count);
   }
 
- private:
   ConcurrentMarking* concurrent_marking_;
 };
 
