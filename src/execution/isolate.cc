@@ -4295,6 +4295,13 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     V8::FatalProcessOutOfMemory(this, "heap object creation");
   }
 
+  // Ensure that all young generation pages are iterable by adding a filler
+  // object to each of them. It must be after heap setup, so that the maps have
+  // been created.
+  if (heap()->new_space()) {
+    heap()->new_space()->MakeUnusedPagesIterable(true);
+  }
+
   if (create_heap_objects) {
     // Terminate the startup and shared heap object caches so we can iterate.
     startup_object_cache_.push_back(ReadOnlyRoots(this).undefined_value());
