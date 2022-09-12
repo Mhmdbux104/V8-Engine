@@ -5,7 +5,6 @@
 #ifndef V8_WASM_BASELINE_IA32_LIFTOFF_ASSEMBLER_IA32_H_
 #define V8_WASM_BASELINE_IA32_LIFTOFF_ASSEMBLER_IA32_H_
 
-#include "src/base/platform/wrappers.h"
 #include "src/base/v8-fallthrough.h"
 #include "src/codegen/assembler.h"
 #include "src/heap/memory-chunk.h"
@@ -1285,6 +1284,10 @@ void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
     pop(ecx);
     pop(eax);
   }
+}
+
+void LiftoffAssembler::LoadSpillAddress(Register dst, int offset) {
+  lea(dst, liftoff::GetStackSlot(offset));
 }
 
 void LiftoffAssembler::emit_i32_add(Register dst, Register lhs, Register rhs) {

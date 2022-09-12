@@ -54,7 +54,7 @@ class MaglevGraphBuilder {
 
   void StartPrologue();
   void SetArgument(int i, ValueNode* value);
-  ValueNode* GetArgument(int i) const;
+  ValueNode* GetTaggedArgument(int i);
   void BuildRegisterFrameInitialization();
   BasicBlock* EndPrologue();
 
@@ -112,10 +112,11 @@ class MaglevGraphBuilder {
 
     // Set up edge-split.
     int predecessor_index = merge_state.predecessor_count() - 1;
-    if (merge_state.is_unmerged_loop()) {
+    if (merge_state.is_loop()) {
       // For loops, the JumpLoop block hasn't been generated yet, and so isn't
       // in the list of jump targets. IT's the last predecessor, so drop the
       // index by one.
+      DCHECK(merge_state.is_unmerged_loop());
       predecessor_index--;
     }
     BasicBlockRef* old_jump_targets = jump_targets_[offset].Reset();
@@ -167,6 +168,13 @@ class MaglevGraphBuilder {
 
   void MarkBytecodeDead() {
     DCHECK_NULL(current_block_);
+    if (FLAG_trace_maglev_graph_building) {
+      std::cout << "== Dead ==\n"
+                << std::setw(4) << iterator_.current_offset() << " : ";
+      interpreter::BytecodeDecoder::Decode(std::cout,
+                                           iterator_.current_address());
+      std::cout << std::endl;
+    }
 
     // If the current bytecode is a jump to elsewhere, then this jump is
     // also dead and we should make sure to merge it as a dead predecessor.
@@ -202,11 +210,8 @@ class MaglevGraphBuilder {
       // live again.
       //
       // So, manually advance the iterator to the resume, go through the motions
-      // of processing the merge state, but immediately emit an abort (which
-      // also kills the resume).
-      //
-      // TODO(leszeks): Instead of emitting an Abort, we could shrink the
-      // generator switch, removing this resume as an option.
+      // of processing the merge state, but immediately emit an unconditional
+      // deopt (which also kills the resume).
       iterator_.Advance();
       DCHECK_EQ(iterator_.current_bytecode(),
                 interpreter::Bytecode::kResumeGenerator);
@@ -214,7 +219,12 @@ class MaglevGraphBuilder {
       DCHECK_EQ(NumPredecessors(resume_offset), 1);
       ProcessMergePoint(resume_offset);
       StartNewBlock(resume_offset);
-      BuildAbort(AbortReason::kInvalidParametersAndRegistersInGenerator);
+      // TODO(v8:7700): This approach is not ideal. We can create a deopt-reopt
+      // loop: the interpreted code runs, creates a generator while feedback is
+      // still not yet allocated, then suspends the generator, tiers up to
+      // maglev, and reaches this deopt. We then deopt, but since the generator
+      // is never created again, we re-opt without the suspend part and we loop!
+      EmitUnconditionalDeopt(DeoptimizeReason::kSuspendGeneratorIsDead);
       return;
     }
 
@@ -235,8 +245,9 @@ class MaglevGraphBuilder {
                            graph()->last_block(), offset);
       }
       if (FLAG_trace_maglev_graph_building) {
-        auto detail =
-            merge_state->is_exception_handler() ? "exception handler" : "merge";
+        auto detail = merge_state->is_exception_handler() ? "exception handler"
+                      : merge_state->is_loop()            ? "loop header"
+                                                          : "merge";
         std::cout << "== New block (" << detail << ") ==" << std::endl;
       }
 
@@ -452,6 +463,24 @@ class MaglevGraphBuilder {
     BasicBlock* block = CreateBlock<Abort>({}, reason);
     ResolveJumpsToBlockAtOffset(block, block_offset_);
     MarkBytecodeDead();
+  }
+
+  void Print(const char* str) {
+    Handle<String> string_handle =
+        local_isolate()->factory()->NewStringFromAsciiChecked(
+            str, AllocationType::kOld);
+    ValueNode* string_node = GetConstant(MakeRefAssumeMemoryFence(
+        broker(), broker()->CanonicalPersistentHandle(string_handle)));
+    BuildCallRuntime(Runtime::kGlobalPrint, {string_node});
+  }
+
+  void Print(ValueNode* value) {
+    BuildCallRuntime(Runtime::kDebugPrint, {value});
+  }
+
+  void Print(const char* str, ValueNode* value) {
+    Print(str);
+    Print(value);
   }
 
   ValueNode* GetClosure() const {
@@ -927,12 +956,16 @@ class MaglevGraphBuilder {
   void BuildCheckSymbol(ValueNode* object);
   void BuildMapCheck(ValueNode* object, const compiler::MapRef& map);
 
-  bool TryBuildMonomorphicLoad(ValueNode* object, const compiler::MapRef& map,
+  bool TryBuildMonomorphicLoad(ValueNode* receiver,
+                               ValueNode* lookup_start_object,
+                               const compiler::MapRef& map,
                                MaybeObjectHandle handler);
-  bool TryBuildMonomorphicLoadFromSmiHandler(ValueNode* object,
+  bool TryBuildMonomorphicLoadFromSmiHandler(ValueNode* receiver,
+                                             ValueNode* lookup_start_object,
                                              const compiler::MapRef& map,
                                              int32_t handler);
-  bool TryBuildMonomorphicLoadFromLoadHandler(ValueNode* object,
+  bool TryBuildMonomorphicLoadFromLoadHandler(ValueNode* receiver,
+                                              ValueNode* lookup_start_object,
                                               const compiler::MapRef& map,
                                               LoadHandler handler);
 

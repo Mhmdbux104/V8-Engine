@@ -109,6 +109,12 @@
 }],  # 'arch == mips'
 
 ##############################################################################
+['arch == mips64el', {
+  # TODO(mips-team): mips64 do not allocate odd register in liftoff.
+  'WasmRegisterTest.SpreadSetBitsToAdjacentFpRegs': [SKIP],
+}],  # 'arch == mips64'
+
+##############################################################################
 ['system == windows and asan', {
   # BUG(893437).
   'Torque*': [SKIP],
@@ -270,7 +276,7 @@
 ['lite_mode or variant == jitless', {
 
   # Tests that generate code at runtime.
-  'CodeGenTest.*': [SKIP],
+  'CodePagesTest.*': [SKIP],
   'MacroAssemblerX64Test.EmbeddedObj': [SKIP],
   'RegExpTest.MacroAssemblernativeAtStart': [SKIP],
   'RegExpTest.MacroAssemblerNativeBackReferenceLATIN1': [SKIP],
@@ -291,12 +297,10 @@
   'RunJSExceptionsTest.*': [SKIP],
   'RunJSObjectsTest.*': [SKIP],
   'RunJSOpsTest.*': [SKIP],
+  'RunTailCallsTest.*': [SKIP],
 
   # Tests generated irregexp code.
   'RegExpTestWithContext.RegExpInterruptReentrantExecution': [SKIP],
-
-  # Tests that generate code at runtime.
-  'CodePagesTest.*': [SKIP],
 }], # lite_mode or variant == jitless
 
 ##############################################################################
@@ -324,11 +328,5 @@
 ['no_i18n == True', {
   'RegExpTestWithContext.UnicodePropertyEscapeCodeSize': [SKIP],
 }],  # no_i18n == True
-
-##############################################################################
-['variant == nooptimization', {
-  # %ObserveNode tests rely on TurboFan.
-  'SloppyEqualityTest.*' : [SKIP],
-}],  # variant == nooptimization
 
 ]

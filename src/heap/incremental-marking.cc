@@ -358,18 +358,19 @@ void IncrementalMarking::StartMarkingMinor() {
 
   is_marking_ = true;
   heap_->SetIsMarkingFlag(true);
+  heap_->SetIsMinorMarkingFlag(true);
 
   MarkingBarrier::ActivateAll(heap(), false, MarkingBarrierType::kMinor);
-  GlobalHandles::EnableMarkingBarrier(heap()->isolate());
 
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_ROOTS);
     MarkRoots();
   }
 
-  local_marking_worklists()->Publish();
-
-  // TODO(v8:13012): Schedule concurrent marking.
+  if (v8_flags.concurrent_marking && !heap_->IsTearingDown()) {
+    heap_->concurrent_marking()->ScheduleJob(
+        GarbageCollector::MINOR_MARK_COMPACTOR);
+  }
 
   if (v8_flags.trace_incremental_marking) {
     heap()->isolate()->PrintWithTimestamp(
@@ -589,6 +590,7 @@ bool IncrementalMarking::Stop() {
 
   is_marking_ = false;
   heap_->SetIsMarkingFlag(false);
+  heap_->SetIsMinorMarkingFlag(false);
   is_compacting_ = false;
   FinishBlackAllocation();
 
@@ -755,7 +757,7 @@ void IncrementalMarking::AdvanceOnAllocation() {
   ScheduleBytesToMarkBasedOnAllocation();
   Step(kMaxStepSizeInMs, StepOrigin::kV8);
 
-  if (IsMarkingComplete()) {
+  if (IsMajorMarkingComplete()) {
     // Marking cannot be finalized here. Schedule a completion task instead.
     if (!ShouldWaitForTask()) {
       // When task isn't run soon enough, fall back to stack guard to force

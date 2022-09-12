@@ -157,7 +157,7 @@ snippet: "
   };
   new F;
 "
-frame size: 9
+frame size: 8
 parameter count: 1
 bytecode array length: 63
 bytecodes: [
@@ -176,17 +176,17 @@ bytecodes: [
                 B(Ldar), R(1),
                 B(StaCurrentContextSlot), U8(2),
                 B(LdaImmutableContextSlot), R(context), U8(3), U8(1),
-                B(Star4),
+                B(Star3),
                 B(LdaSmi), I8(1),
-                B(Star6),
-                B(Mov), R(1), R(3),
-                B(Mov), R(context), R(5),
-                B(CallRuntime), U16(Runtime::kAddPrivateBrand), R(3), U8(4),
+                B(Star5),
+                B(Mov), R(1), R(2),
+                B(Mov), R(context), R(4),
+                B(CallRuntime), U16(Runtime::kAddPrivateBrand), R(2), U8(4),
                 B(GetNamedProperty), R(0), U8(0), U8(2),
                 B(JumpIfUndefined), U8(10),
-                B(Star8),
-                B(CallProperty0), R(8), R(1), U8(4),
-                B(Mov), R(1), R(7),
+                B(Star7),
+                B(CallProperty0), R(7), R(1), U8(4),
+                B(Mov), R(1), R(6),
                 B(Ldar), R(1),
   /*   96 S> */ B(Return),
 ]
@@ -209,7 +209,7 @@ snippet: "
   };
   new G();
 "
-frame size: 9
+frame size: 8
 parameter count: 1
 bytecode array length: 63
 bytecodes: [
@@ -228,17 +228,17 @@ bytecodes: [
                 B(Ldar), R(1),
                 B(StaCurrentContextSlot), U8(2),
                 B(LdaImmutableContextSlot), R(context), U8(3), U8(1),
-                B(Star4),
+                B(Star3),
                 B(LdaSmi), I8(1),
-                B(Star6),
-                B(Mov), R(1), R(3),
-                B(Mov), R(context), R(5),
-                B(CallRuntime), U16(Runtime::kAddPrivateBrand), R(3), U8(4),
+                B(Star5),
+                B(Mov), R(1), R(2),
+                B(Mov), R(context), R(4),
+                B(CallRuntime), U16(Runtime::kAddPrivateBrand), R(2), U8(4),
                 B(GetNamedProperty), R(0), U8(0), U8(2),
                 B(JumpIfUndefined), U8(10),
-                B(Star8),
-                B(CallProperty0), R(8), R(1), U8(4),
-                B(Mov), R(1), R(7),
+                B(Star7),
+                B(CallProperty0), R(7), R(1), U8(4),
+                B(Mov), R(1), R(6),
                 B(Ldar), R(1),
   /*   95 S> */ B(Return),
 ]
@@ -260,7 +260,7 @@ snippet: "
   };
   new test('test = () => super(); test()');
 "
-frame size: 9
+frame size: 8
 parameter count: 1
 bytecode array length: 63
 bytecodes: [
@@ -279,17 +279,17 @@ bytecodes: [
                 B(Ldar), R(1),
                 B(StaCurrentContextSlot), U8(2),
                 B(LdaImmutableContextSlot), R(context), U8(3), U8(1),
-                B(Star4),
+                B(Star3),
                 B(LdaSmi), I8(1),
-                B(Star6),
-                B(Mov), R(1), R(3),
-                B(Mov), R(context), R(5),
-                B(CallRuntime), U16(Runtime::kAddPrivateBrand), R(3), U8(4),
+                B(Star5),
+                B(Mov), R(1), R(2),
+                B(Mov), R(context), R(4),
+                B(CallRuntime), U16(Runtime::kAddPrivateBrand), R(2), U8(4),
                 B(GetNamedProperty), R(0), U8(0), U8(2),
                 B(JumpIfUndefined), U8(10),
-                B(Star8),
-                B(CallProperty0), R(8), R(1), U8(4),
-                B(Mov), R(1), R(7),
+                B(Star7),
+                B(CallProperty0), R(7), R(1), U8(4),
+                B(Mov), R(1), R(6),
                 B(Ldar), R(1),
   /*   95 S> */ B(Return),
 ]

@@ -16,10 +16,9 @@
 #include "src/base/bits.h"
 #include "src/base/flags.h"
 #include "src/base/logging.h"
-#include "src/base/macros.h"
 #include "src/base/once.h"
+#include "src/base/platform/memory.h"
 #include "src/base/platform/mutex.h"
-#include "src/base/platform/wrappers.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/builtins/accessors.h"
 #include "src/codegen/assembler-inl.h"
@@ -194,10 +193,19 @@ class ScavengeTaskObserver final : public AllocationObserver {
 
 class MinorMCTaskObserver final : public AllocationObserver {
  public:
+  static constexpr size_t kStepSize = 64 * KB;
+
   MinorMCTaskObserver(Heap* heap, intptr_t step_size)
       : AllocationObserver(step_size), heap_(heap) {}
 
   void Step(int bytes_allocated, Address, size_t) override {
+    if (v8_flags.concurrent_minor_mc) {
+      if (heap_->incremental_marking()->IsMinorMarking()) {
+        heap_->concurrent_marking()->RescheduleJobIfNeeded(
+            GarbageCollector::MINOR_MARK_COMPACTOR);
+      }
+    }
+
     heap_->StartMinorMCIncrementalMarkingIfNeeded();
   }
 
@@ -457,7 +465,14 @@ bool Heap::HasBeenSetUp() const {
 }
 
 GarbageCollector Heap::SelectGarbageCollector(AllocationSpace space,
+                                              GarbageCollectionReason gc_reason,
                                               const char** reason) {
+  if (gc_reason == GarbageCollectionReason::kFinalizeMinorMC) {
+    DCHECK(new_space());
+    *reason = "finalize MinorMC";
+    return GarbageCollector::MINOR_MARK_COMPACTOR;
+  }
+
   // Is global GC requested?
   if (space != NEW_SPACE && space != NEW_LO_SPACE) {
     isolate_->counters()->gc_compactor_caused_by_request()->Increment();
@@ -471,7 +486,7 @@ GarbageCollector Heap::SelectGarbageCollector(AllocationSpace space,
   }
 
   if (incremental_marking()->IsMajorMarking() &&
-      incremental_marking()->IsMarkingComplete() &&
+      incremental_marking()->IsMajorMarkingComplete() &&
       AllocationLimitOvershotByLargeMargin()) {
     *reason = "Incremental marking needs finalization";
     return GarbageCollector::MARK_COMPACTOR;
@@ -502,9 +517,9 @@ void Heap::SetGCState(HeapState state) {
   gc_state_.store(state, std::memory_order_relaxed);
 }
 
-bool Heap::IsGCWithoutStack() const {
+bool Heap::IsGCWithStack() const {
   return local_embedder_heap_tracer()->embedder_stack_state() ==
-         cppgc::EmbedderStackState::kNoHeapPointers;
+         cppgc::EmbedderStackState::kMayContainHeapPointers;
 }
 
 void Heap::PrintShortHeapStatistics() {
@@ -1470,6 +1485,8 @@ void Heap::GarbageCollectionEpilogueInSafepoint(GarbageCollector collector) {
     TRACE_GC(tracer(), GCTracer::Scope::HEAP_EPILOGUE_REDUCE_NEW_SPACE);
     ReduceNewSpaceSize();
 
+    new_space()->MakeUnusedPagesIterable();
+
 #ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
     new_space()->ClearUnusedObjectStartBitmaps();
 #endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
@@ -1802,12 +1819,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
   GarbageCollector collector;
   const char* collector_reason = nullptr;
 
-  if (gc_reason == GarbageCollectionReason::kFinalizeMinorMC) {
-    collector = GarbageCollector::MINOR_MARK_COMPACTOR;
-    collector_reason = "finalize MinorMC";
-  } else {
-    collector = SelectGarbageCollector(space, &collector_reason);
-  }
+  collector = SelectGarbageCollector(space, gc_reason, &collector_reason);
 
   if (collector == GarbageCollector::MARK_COMPACTOR &&
       incremental_marking()->IsMinorMarking()) {
@@ -2062,6 +2074,13 @@ void Heap::CompleteSweepingFull() {
 
 void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(
     int gc_flags, const GCCallbackFlags gc_callback_flags) {
+  if (v8_flags.separate_gc_phases && gc_callbacks_depth_ > 0) {
+    // Do not start incremental marking while invoking GC callbacks.
+    // Heap::CollectGarbage already decided which GC is going to be invoked. In
+    // case it chose a young-gen GC, starting an incremental full GC during
+    // callbacks would break the seperate GC phases guarantee.
+    return;
+  }
   if (incremental_marking()->IsStopped()) {
     switch (IncrementalMarkingLimitReached()) {
       case IncrementalMarkingLimit::kHardLimit:
@@ -2263,7 +2282,6 @@ size_t Heap::PerformGarbageCollection(
 
   if (IsYoungGenerationCollector(collector)) {
     CompleteSweepingYoung(collector);
-#ifdef VERIFY_HEAP
     if (v8_flags.verify_heap) {
       // If heap verification is enabled, we want to ensure that sweeping is
       // completed here, as it will be triggered from Heap::Verify anyway.
@@ -2271,7 +2289,6 @@ size_t Heap::PerformGarbageCollection(
       // full GC cycle.
       CompleteSweepingFull();
     }
-#endif  // VERIFY_HEAP
     if (!v8_flags.minor_mc || incremental_marking_->IsStopped()) {
       // If v8_flags.minor_mc is false, then the young GC is Scavenger, which
       // may interrupt an incremental full GC. If MinorMC incremental marking
@@ -2312,14 +2329,7 @@ size_t Heap::PerformGarbageCollection(
 
   collection_barrier_->StopTimeToCollectionTimer();
 
-#ifdef VERIFY_HEAP
-  if (v8_flags.verify_heap) {
-    // We don't really perform a GC here but need this scope for the nested
-    // SafepointScope inside Verify().
-    AllowGarbageCollection allow_gc;
-    HeapVerifier::VerifyHeap(this);
-  }
-#endif  // VERIFY_HEAP
+  HeapVerifier::VerifyHeapIfEnabled(this);
 
   tracer()->StartInSafepoint();
 
@@ -2396,14 +2406,7 @@ size_t Heap::PerformGarbageCollection(
 
   tracer()->StopInSafepoint();
 
-#ifdef VERIFY_HEAP
-  if (v8_flags.verify_heap) {
-    // We don't really perform a GC here but need this scope for the nested
-    // SafepointScope inside Verify().
-    AllowGarbageCollection allow_gc;
-    HeapVerifier::VerifyHeap(this);
-  }
-#endif  // VERIFY_HEAP
+  HeapVerifier::VerifyHeapIfEnabled(this);
 
   return freed_global_handles;
 }
@@ -2443,28 +2446,14 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
       client->heap()->concurrent_marking()->Pause();
     }
 
-#ifdef VERIFY_HEAP
-    if (v8_flags.verify_heap) {
-      // We don't really perform a GC here but need this scope for the nested
-      // SafepointScope inside Verify().
-      AllowGarbageCollection allow_gc;
-      HeapVerifier::VerifyHeap(client->heap());
-    }
-#endif  // VERIFY_HEAP
+    HeapVerifier::VerifyHeapIfEnabled(client->heap());
   });
 
   const GarbageCollector collector = GarbageCollector::MARK_COMPACTOR;
   PerformGarbageCollection(collector, gc_reason, nullptr);
 
   isolate()->global_safepoint()->IterateClientIsolates([](Isolate* client) {
-#ifdef VERIFY_HEAP
-    if (v8_flags.verify_heap) {
-      // We don't really perform a GC here but need this scope for the nested
-      // SafepointScope inside Verify().
-      AllowGarbageCollection allow_gc;
-      HeapVerifier::VerifyHeap(client->heap());
-    }
-#endif  // VERIFY_HEAP
+    HeapVerifier::VerifyHeapIfEnabled(client->heap());
 
     if (v8_flags.concurrent_marking &&
         client->heap()->incremental_marking()->IsMarking()) {
@@ -2654,6 +2643,7 @@ void Heap::MinorMarkCompact() {
   DCHECK(v8_flags.minor_mc);
   CHECK_EQ(NOT_IN_GC, gc_state());
   DCHECK(new_space());
+  DCHECK(!incremental_marking()->IsMajorMarking());
 
   PauseAllocationObserversScope pause_observers(this);
   SetGCState(MINOR_MARK_COMPACT);
@@ -2665,16 +2655,6 @@ void Heap::MinorMarkCompact() {
   OptionalAlwaysAllocateScope always_allocate_shared_heap(
       isolate()->shared_isolate() ? isolate()->shared_isolate()->heap()
                                   : nullptr);
-  IncrementalMarking::PauseBlackAllocationScope pause_black_allocation(
-      incremental_marking());
-  // Young generation garbage collection is orthogonal from full GC marking. It
-  // is possible that objects that are currently being processed for marking are
-  // reclaimed in the young generation GC that interleaves concurrent marking.
-  // Pause concurrent markers to allow processing them using
-  // `UpdateMarkingWorklistAfterYoungGenGC()`.
-  ConcurrentMarking::PauseScope pause_js_marking(concurrent_marking());
-  CppHeap::PauseConcurrentMarkingScope pause_cpp_marking(
-      CppHeap::From(cpp_heap_));
 
   minor_mark_compact_collector_->Prepare();
   minor_mark_compact_collector_->CollectGarbage();
@@ -2945,11 +2925,9 @@ void Heap::ExternalStringTable::UpdateYoungReferences(
 
   DCHECK(last <= end);
   young_strings_.resize(last - start);
-#ifdef VERIFY_HEAP
   if (v8_flags.verify_heap) {
     VerifyYoung();
   }
-#endif
 }
 
 void Heap::ExternalStringTable::PromoteYoung() {
@@ -3136,9 +3114,6 @@ static_assert(!USE_ALLOCATION_ALIGNMENT_BOOL ||
               (HeapNumber::kValueOffset & kDoubleAlignmentMask) == kTaggedSize);
 
 int Heap::GetMaximumFillToAlign(AllocationAlignment alignment) {
-  if (V8_COMPRESS_POINTERS_8GB_BOOL)
-    return kObjectAlignment8GbHeap - kTaggedSize;
-
   switch (alignment) {
     case kTaggedAligned:
       return 0;
@@ -3152,11 +3127,6 @@ int Heap::GetMaximumFillToAlign(AllocationAlignment alignment) {
 
 // static
 int Heap::GetFillToAlign(Address address, AllocationAlignment alignment) {
-  if (V8_COMPRESS_POINTERS_8GB_BOOL) {
-    return IsAligned(address, kObjectAlignment8GbHeap)
-               ? 0
-               : kObjectAlignment8GbHeap - kTaggedSize;
-  }
   if (alignment == kDoubleAligned && (address & kDoubleAlignmentMask) != 0)
     return kTaggedSize;
   if (alignment == kDoubleUnaligned && (address & kDoubleAlignmentMask) == 0)
@@ -3842,7 +3812,7 @@ size_t Heap::NewSpaceCapacity() {
 
 void Heap::FinalizeIncrementalMarkingIfComplete(
     GarbageCollectionReason gc_reason) {
-  if (incremental_marking()->IsMarkingComplete()) {
+  if (incremental_marking()->IsMajorMarkingComplete()) {
     CollectAllGarbage(current_gc_flags_, gc_reason, current_gc_callback_flags_);
   }
 }
@@ -5108,7 +5078,7 @@ bool Heap::ShouldExpandOldGenerationOnSlowAllocation(LocalHeap* local_heap) {
 
   if (ShouldOptimizeForLoadTime()) return true;
 
-  if (IsMarkingComplete(local_heap)) {
+  if (IsMajorMarkingComplete(local_heap)) {
     return !AllocationLimitOvershotByLargeMargin();
   }
 
@@ -5130,9 +5100,9 @@ bool Heap::IsMainThreadParked(LocalHeap* local_heap) {
   return local_heap->main_thread_parked_;
 }
 
-bool Heap::IsMarkingComplete(LocalHeap* local_heap) {
+bool Heap::IsMajorMarkingComplete(LocalHeap* local_heap) {
   if (!local_heap || !local_heap->is_main_thread()) return false;
-  return incremental_marking()->IsMarkingComplete();
+  return incremental_marking()->IsMajorMarkingComplete();
 }
 
 Heap::HeapGrowingMode Heap::CurrentHeapGrowingMode() {
@@ -5512,13 +5482,13 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
       // v8_flags.concurrent_minor_mc can then be changed to v8_flags.minor_mc
       // (here and at the RemoveAllocationObserver call site).
       minor_mc_task_observer_.reset(
-          new MinorMCTaskObserver(this, MinorMCTaskTriggerSize()));
+          new MinorMCTaskObserver(this, MinorMCTaskObserver::kStepSize));
       new_space()->AddAllocationObserver(minor_mc_task_observer_.get());
     } else {
       // ScavengeJob is used by atomic MinorMC and Scavenger.
       scavenge_job_.reset(new ScavengeJob());
-      scavenge_task_observer_.reset(new ScavengeTaskObserver(
-          this, ScavengeJob::YoungGenerationTaskTriggerSize(this)));
+      scavenge_task_observer_.reset(
+          new ScavengeTaskObserver(this, ScavengeJob::kStepSize));
       new_space()->AddAllocationObserver(scavenge_task_observer_.get());
     }
   }
@@ -5753,12 +5723,10 @@ void Heap::StartTearDown() {
 
   FreeMainThreadSharedLinearAllocationAreas();
 
-#ifdef VERIFY_HEAP
   // {StartTearDown} is called fairly early during Isolate teardown, so it's
   // a good time to run heap verification (if requested), before starting to
   // tear down parts of the Isolate.
   if (v8_flags.verify_heap) {
-    AllowGarbageCollection allow_gc;
     HeapVerifier::VerifyHeap(this);
 
     // If this is a client Isolate of a shared Isolate, verify that there are no
@@ -5768,7 +5736,6 @@ void Heap::StartTearDown() {
       HeapVerifier::VerifySharedHeap(shared_isolate->heap(), isolate());
     }
   }
-#endif
 }
 
 void Heap::TearDown() {
@@ -6420,11 +6387,9 @@ void Heap::ExternalStringTable::CleanUpAll() {
     old_strings_[last++] = o;
   }
   old_strings_.resize(last);
-#ifdef VERIFY_HEAP
   if (v8_flags.verify_heap && !v8_flags.enable_third_party_heap) {
     Verify();
   }
-#endif
 }
 
 void Heap::ExternalStringTable::TearDown() {

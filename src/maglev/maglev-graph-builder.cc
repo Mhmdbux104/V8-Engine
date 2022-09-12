@@ -76,6 +76,10 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
     int offset = offset_and_info.first;
     const compiler::LoopInfo& loop_info = offset_and_info.second;
     const compiler::BytecodeLivenessState* liveness = GetInLivenessFor(offset);
+    DCHECK_NULL(merge_states_[offset]);
+    if (FLAG_trace_maglev_graph_building) {
+      std::cout << "- Creating loop merge state at @" << offset << std::endl;
+    }
     merge_states_[offset] = MergePointInterpreterFrameState::NewForLoop(
         *compilation_unit_, offset, NumPredecessors(offset), liveness,
         &loop_info);
@@ -88,6 +92,11 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
       const compiler::BytecodeLivenessState* liveness =
           GetInLivenessFor(offset);
       DCHECK_EQ(NumPredecessors(offset), 0);
+      DCHECK_NULL(merge_states_[offset]);
+      if (FLAG_trace_maglev_graph_building) {
+        std::cout << "- Creating exception merge state at @" << offset
+                  << std::endl;
+      }
       merge_states_[offset] = MergePointInterpreterFrameState::NewForCatchBlock(
           *compilation_unit_, liveness, offset);
     }
@@ -110,9 +119,9 @@ void MaglevGraphBuilder::SetArgument(int i, ValueNode* value) {
   current_interpreter_frame_.set(reg, value);
 }
 
-ValueNode* MaglevGraphBuilder::GetArgument(int i) const {
+ValueNode* MaglevGraphBuilder::GetTaggedArgument(int i) {
   interpreter::Register reg = interpreter::Register::FromParameterIndex(i);
-  return current_interpreter_frame_.get(reg);
+  return GetTaggedValue(reg);
 }
 
 void MaglevGraphBuilder::BuildRegisterFrameInitialization() {
@@ -176,8 +185,7 @@ bool BinaryOperationHasInt32FastPath() {
     case Operation::kBitwiseXor:
     case Operation::kShiftLeft:
     case Operation::kShiftRight:
-      // TODO(v8:13251): Implement with overflow protection.
-      //    case Operation::kShiftRightLogical:
+    case Operation::kShiftRightLogical:
     case Operation::kEqual:
     case Operation::kStrictEqual:
     case Operation::kLessThan:
@@ -205,21 +213,21 @@ bool BinaryOperationHasFloat64FastPath() {
 }  // namespace
 
 // MAP_OPERATION_TO_NODES are tuples with the following format:
-// (Operation name,
-//  Int32 operation node,
-//  Unit of int32 operation (e.g, 0 for add/sub and 1 for mul/div))
-#define MAP_OPERATION_TO_INT32_NODE(V)                      \
-  V(Add, Int32AddWithOverflow, 0)                           \
-  V(Subtract, Int32SubtractWithOverflow, 0)                 \
-  V(Multiply, Int32MultiplyWithOverflow, 1)                 \
-  V(Divide, Int32DivideWithOverflow, 1)                     \
-  V(BitwiseAnd, Int32BitwiseAnd, ~0)                        \
-  V(BitwiseOr, Int32BitwiseOr, 0)                           \
-  V(BitwiseXor, Int32BitwiseXor, 0)                         \
-  V(ShiftLeft, Int32ShiftLeft, 0)                           \
-  V(ShiftRight, Int32ShiftRight, 0)                         \
-  /* TODO(v8:13251): Implement with overflow protection. */ \
-  V(ShiftRightLogical, Int32ShiftRightLogical, 0)
+// - Operation name,
+// - Int32 operation node,
+// - Identity of int32 operation (e.g, 0 for add/sub and 1 for mul/div), if it
+//   exists, or otherwise {}.
+#define MAP_OPERATION_TO_INT32_NODE(V)      \
+  V(Add, Int32AddWithOverflow, 0)           \
+  V(Subtract, Int32SubtractWithOverflow, 0) \
+  V(Multiply, Int32MultiplyWithOverflow, 1) \
+  V(Divide, Int32DivideWithOverflow, 1)     \
+  V(BitwiseAnd, Int32BitwiseAnd, ~0)        \
+  V(BitwiseOr, Int32BitwiseOr, 0)           \
+  V(BitwiseXor, Int32BitwiseXor, 0)         \
+  V(ShiftLeft, Int32ShiftLeft, 0)           \
+  V(ShiftRight, Int32ShiftRight, 0)         \
+  V(ShiftRightLogical, Int32ShiftRightLogical, {})
 
 #define MAP_COMPARE_OPERATION_TO_INT32_NODE(V) \
   V(Equal, Int32Equal)                         \
@@ -238,11 +246,11 @@ bool BinaryOperationHasFloat64FastPath() {
   V(Divide, Float64Divide)
 
 template <Operation kOperation>
-static int Int32Unit() {
+static constexpr base::Optional<int> Int32Identity() {
   switch (kOperation) {
-#define CASE(op, OpNode, unit) \
-  case Operation::k##op:       \
-    return unit;
+#define CASE(op, _, identity) \
+  case Operation::k##op:      \
+    return identity;
     MAP_OPERATION_TO_INT32_NODE(CASE)
 #undef CASE
     default:
@@ -254,8 +262,8 @@ template <Operation kOperation>
 ValueNode* MaglevGraphBuilder::AddNewInt32BinaryOperationNode(
     std::initializer_list<ValueNode*> inputs) {
   switch (kOperation) {
-#define CASE(op, OpNode, unit) \
-  case Operation::k##op:       \
+#define CASE(op, OpNode, _) \
+  case Operation::k##op:    \
     return AddNewNode<OpNode>(inputs);
     MAP_OPERATION_TO_INT32_NODE(CASE)
 #undef CASE
@@ -328,7 +336,7 @@ void MaglevGraphBuilder::BuildInt32BinarySmiOperationNode() {
   // TODO(v8:7700): Do constant folding.
   ValueNode* left = GetAccumulatorInt32();
   int32_t constant = iterator_.GetImmediateOperand(0);
-  if (constant == Int32Unit<kOperation>()) {
+  if (base::Optional<int>(constant) == Int32Identity<kOperation>()) {
     // If the constant is the unit of the operation, it already has the right
     // value, so we can just return.
     return;
@@ -838,18 +846,20 @@ void MaglevGraphBuilder::VisitLdaLookupSlot() {
 
 void MaglevGraphBuilder::VisitLdaLookupContextSlot() {
   // LdaLookupContextSlot <name_index> <feedback_slot> <depth>
-  // TODO(v8:7700): Add a simple load context fast path when there are no
-  // contexts with extension between the current one and the context at <depth>.
   ValueNode* name = GetConstant(GetRefOperand<Name>(0));
-  SetAccumulator(BuildCallRuntime(Runtime::kLoadLookupSlot, {name}));
+  ValueNode* slot = GetSmiConstant(iterator_.GetIndexOperand(1));
+  ValueNode* depth = GetSmiConstant(iterator_.GetUnsignedImmediateOperand(2));
+  SetAccumulator(
+      BuildCallBuiltin<Builtin::kLookupContextTrampoline>({name, depth, slot}));
 }
 
 void MaglevGraphBuilder::VisitLdaLookupGlobalSlot() {
   // LdaLookupGlobalSlot <name_index> <feedback_slot> <depth>
-  // TODO(v8:7700): Add a simple load context fast path when there are no
-  // contexts with extension between the current one and the context at <depth>.
   ValueNode* name = GetConstant(GetRefOperand<Name>(0));
-  SetAccumulator(BuildCallRuntime(Runtime::kLoadLookupSlot, {name}));
+  ValueNode* slot = GetSmiConstant(iterator_.GetIndexOperand(1));
+  ValueNode* depth = GetSmiConstant(iterator_.GetUnsignedImmediateOperand(2));
+  SetAccumulator(BuildCallBuiltin<Builtin::kLookupGlobalICTrampoline>(
+      {name, depth, slot}));
 }
 
 void MaglevGraphBuilder::VisitLdaLookupSlotInsideTypeof() {
@@ -860,21 +870,23 @@ void MaglevGraphBuilder::VisitLdaLookupSlotInsideTypeof() {
 }
 
 void MaglevGraphBuilder::VisitLdaLookupContextSlotInsideTypeof() {
-  // LdaLookupContextSlotInsideTypeof <name_index>
-  // TODO(v8:7700): Add a simple load context fast path when there are no
-  // contexts with extension between the current one and the context at <depth>.
+  // LdaLookupContextSlotInsideTypeof <name_index> <context_slot> <depth>
   ValueNode* name = GetConstant(GetRefOperand<Name>(0));
+  ValueNode* slot = GetSmiConstant(iterator_.GetIndexOperand(1));
+  ValueNode* depth = GetSmiConstant(iterator_.GetUnsignedImmediateOperand(2));
   SetAccumulator(
-      BuildCallRuntime(Runtime::kLoadLookupSlotInsideTypeof, {name}));
+      BuildCallBuiltin<Builtin::kLookupContextInsideTypeofTrampoline>(
+          {name, depth, slot}));
 }
 
 void MaglevGraphBuilder::VisitLdaLookupGlobalSlotInsideTypeof() {
-  // LdaLookupGlobalSlotInsideTypeof <name_index> <feedback_slot> <depth>
-  // TODO(v8:7700): Add a simple load context fast path when there are no
-  // contexts with extension between the current one and the context at <depth>.
+  // LdaLookupGlobalSlotInsideTypeof <name_index> <context_slot> <depth>
   ValueNode* name = GetConstant(GetRefOperand<Name>(0));
+  ValueNode* slot = GetSmiConstant(iterator_.GetIndexOperand(1));
+  ValueNode* depth = GetSmiConstant(iterator_.GetUnsignedImmediateOperand(2));
   SetAccumulator(
-      BuildCallRuntime(Runtime::kLoadLookupSlotInsideTypeof, {name}));
+      BuildCallBuiltin<Builtin::kLookupGlobalICInsideTypeofTrampoline>(
+          {name, depth, slot}));
 }
 
 namespace {
@@ -975,39 +987,48 @@ void MaglevGraphBuilder::BuildMapCheck(ValueNode* object,
       object, known_info, NodeType::kHeapObjectWithKnownMap);
 }
 
-bool MaglevGraphBuilder::TryBuildMonomorphicLoad(ValueNode* object,
+bool MaglevGraphBuilder::TryBuildMonomorphicLoad(ValueNode* receiver,
+                                                 ValueNode* lookup_start_object,
                                                  const compiler::MapRef& map,
                                                  MaybeObjectHandle handler) {
   if (handler.is_null()) return false;
 
   if (handler->IsSmi()) {
-    return TryBuildMonomorphicLoadFromSmiHandler(object, map,
-                                                 handler->ToSmi().value());
-  } else if (handler->GetHeapObject().IsCodeT()) {
+    return TryBuildMonomorphicLoadFromSmiHandler(receiver, lookup_start_object,
+                                                 map, handler->ToSmi().value());
+  }
+  HeapObject ho_handler;
+  if (!handler->GetHeapObject(&ho_handler)) return false;
+
+  if (ho_handler.IsCodeT()) {
     // TODO(leszeks): Call the code object directly.
+    return false;
+  } else if (ho_handler.IsAccessorPair()) {
+    // TODO(leszeks): Call the getter directly.
     return false;
   } else {
     return TryBuildMonomorphicLoadFromLoadHandler(
-        object, map, LoadHandler::cast(handler->GetHeapObject()));
+        receiver, lookup_start_object, map, LoadHandler::cast(ho_handler));
   }
 }
 
 bool MaglevGraphBuilder::TryBuildMonomorphicLoadFromSmiHandler(
-    ValueNode* object, const compiler::MapRef& map, int32_t handler) {
+    ValueNode* receiver, ValueNode* lookup_start_object,
+    const compiler::MapRef& map, int32_t handler) {
   // Smi handler, emit a map check and LoadField.
   LoadHandler::Kind kind = LoadHandler::KindBits::decode(handler);
   if (kind != LoadHandler::Kind::kField) return false;
   if (LoadHandler::IsWasmStructBits::decode(handler)) return false;
 
-  BuildMapCheck(object, map);
+  BuildMapCheck(lookup_start_object, map);
 
   ValueNode* load_source;
   if (LoadHandler::IsInobjectBits::decode(handler)) {
-    load_source = object;
+    load_source = lookup_start_object;
   } else {
     // The field is in the property array, first load it from there.
     load_source = AddNewNode<LoadTaggedField>(
-        {object}, JSReceiver::kPropertiesOrHashOffset);
+        {lookup_start_object}, JSReceiver::kPropertiesOrHashOffset);
   }
   int field_index = LoadHandler::FieldIndexBits::decode(handler);
   if (LoadHandler::IsDoubleBits::decode(handler)) {
@@ -1032,7 +1053,8 @@ bool MaglevGraphBuilder::TryBuildMonomorphicLoadFromSmiHandler(
 }
 
 bool MaglevGraphBuilder::TryBuildMonomorphicLoadFromLoadHandler(
-    ValueNode* object, const compiler::MapRef& map, LoadHandler handler) {
+    ValueNode* receiver, ValueNode* lookup_start_object,
+    const compiler::MapRef& map, LoadHandler handler) {
   Object maybe_smi_handler = handler.smi_handler(local_isolate_);
   if (!maybe_smi_handler.IsSmi()) return false;
   int smi_handler = Smi::cast(maybe_smi_handler).value();
@@ -1042,17 +1064,19 @@ bool MaglevGraphBuilder::TryBuildMonomorphicLoadFromLoadHandler(
   bool lookup_on_lookup_start_object =
       LoadHandler::LookupOnLookupStartObjectBits::decode(smi_handler);
   if (lookup_on_lookup_start_object) return false;
-  if (kind != LoadHandler::Kind::kConstantFromPrototype) return false;
+  if (kind != LoadHandler::Kind::kConstantFromPrototype &&
+      kind != LoadHandler::Kind::kAccessorFromPrototype)
+    return false;
 
   if (map.IsStringMap()) {
     // Check for string maps before checking if we need to do an access check.
     // Primitive strings always get the prototype from the native context
     // they're operated on, so they don't need the access check.
-    BuildCheckString(object);
+    BuildCheckString(lookup_start_object);
   } else if (do_access_check_on_lookup_start_object) {
     return false;
   } else {
-    BuildMapCheck(object, map);
+    BuildMapCheck(lookup_start_object, map);
   }
 
   Object validity_cell = handler.validity_cell(local_isolate_);
@@ -1069,20 +1093,42 @@ bool MaglevGraphBuilder::TryBuildMonomorphicLoadFromLoadHandler(
     }
 
     compiler::MapRef proto_map = receiver_map.prototype().map();
-    while (proto_map.object()->prototype_validity_cell(local_isolate_) ==
-           validity_cell) {
+    while (proto_map.object()->prototype_validity_cell(
+               local_isolate_, kRelaxedLoad) == validity_cell) {
       broker()->dependencies()->DependOnStableMap(proto_map);
       proto_map = proto_map.prototype().map();
     }
   } else {
     DCHECK_EQ(Smi::ToInt(validity_cell), Map::kPrototypeChainValid);
   }
-  MaybeObject value = handler.data1(local_isolate_);
-  if (value.IsSmi()) {
-    SetAccumulator(GetSmiConstant(value.ToSmi().value()));
-  } else {
-    SetAccumulator(GetConstant(MakeRefAssumeMemoryFence(
-        broker(), broker()->CanonicalPersistentHandle(value.GetHeapObject()))));
+
+  switch (kind) {
+    case LoadHandler::Kind::kConstantFromPrototype: {
+      MaybeObject value = handler.data1(local_isolate_);
+      if (value.IsSmi()) {
+        SetAccumulator(GetSmiConstant(value.ToSmi().value()));
+      } else {
+        SetAccumulator(GetConstant(MakeRefAssumeMemoryFence(
+            broker(),
+            broker()->CanonicalPersistentHandle(value.GetHeapObject()))));
+      }
+      break;
+    }
+    case LoadHandler::Kind::kAccessorFromPrototype: {
+      MaybeObject getter = handler.data1(local_isolate_);
+      compiler::ObjectRef getter_ref = MakeRefAssumeMemoryFence(
+          broker(),
+          broker()->CanonicalPersistentHandle(getter.GetHeapObject()));
+
+      Call* call = CreateNewNode<Call>(Call::kFixedInputCount + 1,
+                                       ConvertReceiverMode::kNotNullOrUndefined,
+                                       GetConstant(getter_ref), GetContext());
+      call->set_arg(0, receiver);
+      SetAccumulator(AddNode(call));
+      break;
+    }
+    default:
+      UNREACHABLE();
   }
   return true;
 }
@@ -1115,7 +1161,7 @@ void MaglevGraphBuilder::VisitGetNamedProperty() {
       MaybeObjectHandle handler =
           FeedbackNexusForSlot(slot).FindHandlerForMap(map.object());
 
-      if (TryBuildMonomorphicLoad(object, map, handler)) return;
+      if (TryBuildMonomorphicLoad(object, object, map, handler)) return;
     } break;
 
     default:
@@ -1163,7 +1209,8 @@ void MaglevGraphBuilder::VisitGetNamedPropertyFromSuper() {
       MaybeObjectHandle handler =
           FeedbackNexusForSlot(slot).FindHandlerForMap(map.object());
 
-      if (TryBuildMonomorphicLoad(lookup_start_object, map, handler)) return;
+      if (TryBuildMonomorphicLoad(receiver, lookup_start_object, map, handler))
+        return;
     } break;
 
     default:
@@ -2469,7 +2516,7 @@ void MaglevGraphBuilder::VisitJumpLoop() {
                                BytecodeOffset(iterator_.current_offset()),
                                compilation_unit_);
   BasicBlock* block =
-      target == iterator_.current_offset()
+      target == block_offset_
           ? FinishBlock<JumpLoop>(next_offset(), {}, &jump_targets_[target])
           : FinishBlock<JumpLoop>(next_offset(), {},
                                   jump_targets_[target].block_ptr());
@@ -2539,6 +2586,9 @@ void MaglevGraphBuilder::MergeDeadIntoFrameState(int target) {
     // If this merge is the last one which kills a loop merge, remove that
     // merge state.
     if (merge_states_[target]->is_unreachable_loop()) {
+      if (FLAG_trace_maglev_graph_building) {
+        std::cout << "! Killing loop merge state at @" << target << std::endl;
+      }
       merge_states_[target] = nullptr;
     }
   }
@@ -2893,7 +2943,7 @@ void MaglevGraphBuilder::VisitSuspendGenerator() {
       input_count, context, generator, suspend_id, iterator_.current_offset());
   int arg_index = 0;
   for (int i = 1 /* skip receiver */; i < parameter_count(); ++i) {
-    node->set_parameters_and_registers(arg_index++, GetArgument(i));
+    node->set_parameters_and_registers(arg_index++, GetTaggedArgument(i));
   }
   const compiler::BytecodeLivenessState* liveness = GetOutLiveness();
   for (int i = 0; i < args.register_count(); ++i) {
@@ -2917,6 +2967,20 @@ void MaglevGraphBuilder::VisitResumeGenerator() {
   ValueNode* array = AddNewNode<LoadTaggedField>(
       {generator}, JSGeneratorObject::kParametersAndRegistersOffset);
   interpreter::RegisterList registers = iterator_.GetRegisterListOperand(1);
+
+  if (FLAG_maglev_assert) {
+    // Check if register count is invalid, that is, larger than the
+    // register file length.
+    ValueNode* array_length_smi =
+        AddNewNode<LoadTaggedField>({array}, FixedArrayBase::kLengthOffset);
+    ValueNode* array_length = AddNewNode<CheckedSmiUntag>({array_length_smi});
+    ValueNode* register_size = GetInt32Constant(
+        parameter_count_without_receiver() + registers.register_count());
+    AddNewNode<AssertInt32>(
+        {register_size, array_length}, AssertCondition::kLessOrEqual,
+        AbortReason::kInvalidParametersAndRegistersInGenerator);
+  }
+
   const compiler::BytecodeLivenessState* liveness =
       GetOutLivenessFor(next_offset());
   for (int i = 0; i < registers.register_count(); ++i) {

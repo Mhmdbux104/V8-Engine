@@ -307,10 +307,6 @@ declare_args() {
   # Sets -DV8_ENABLE_SANDBOX.
   v8_enable_sandbox = ""
 
-  # Enable sandboxing for all external pointers. Requires v8_enable_sandbox.
-  # Sets -DV8_SANDBOXED_EXTERNAL_POINTERS.
-  v8_enable_sandboxed_external_pointers = false
-
   # Enable all available sandbox features. Implies v8_enable_sandbox.
   v8_enable_sandbox_future = false
 
@@ -534,7 +530,6 @@ if (v8_enable_sandbox == "") {
 
 # Enable all available sandbox features if sandbox future is enabled.
 if (v8_enable_sandbox_future) {
-  v8_enable_sandboxed_external_pointers = true
   v8_enable_sandbox = true
 }
 
@@ -568,9 +563,6 @@ assert(!v8_enable_sandbox || v8_enable_pointer_compression_shared_cage,
 
 assert(!v8_enable_sandbox || v8_enable_external_code_space,
        "The sandbox requires the external code space")
-
-assert(!v8_enable_sandboxed_external_pointers || v8_enable_sandbox,
-       "Sandboxed external pointers require the sandbox")
 
 assert(!v8_expose_memory_corruption_api || v8_enable_sandbox,
        "The Memory Corruption API requires the sandbox")
@@ -749,7 +741,6 @@ external_v8_defines = [
   "V8_31BIT_SMIS_ON_64BIT_ARCH",
   "V8_COMPRESS_ZONES",
   "V8_ENABLE_SANDBOX",
-  "V8_SANDBOXED_EXTERNAL_POINTERS",
   "V8_DEPRECATION_WARNINGS",
   "V8_IMMINENT_DEPRECATION_WARNINGS",
   "V8_NO_ARGUMENTS_ADAPTOR",
@@ -779,9 +770,6 @@ if (v8_enable_zone_compression) {
 }
 if (v8_enable_sandbox) {
   enabled_external_v8_defines += [ "V8_ENABLE_SANDBOX" ]
-}
-if (v8_enable_sandboxed_external_pointers) {
-  enabled_external_v8_defines += [ "V8_SANDBOXED_EXTERNAL_POINTERS" ]
 }
 if (v8_deprecation_warnings) {
   enabled_external_v8_defines += [ "V8_DEPRECATION_WARNINGS" ]
@@ -3089,7 +3077,7 @@ v8_header_set("v8_internal_headers") {
     "src/handles/maybe-handles-inl.h",
     "src/handles/maybe-handles.h",
     "src/handles/persistent-handles.h",
-    "src/handles/shared-object-conveyors.h",
+    "src/handles/shared-object-conveyor-handles.h",
     "src/heap/allocation-observer.h",
     "src/heap/allocation-result.h",
     "src/heap/allocation-stats.h",
@@ -3615,6 +3603,8 @@ v8_header_set("v8_internal_headers") {
 
   if (v8_enable_maglev) {
     sources += [
+      "src/maglev/maglev-assembler-inl.h",
+      "src/maglev/maglev-assembler.h",
       "src/maglev/maglev-basic-block.h",
       "src/maglev/maglev-code-gen-state.h",
       "src/maglev/maglev-code-generator.h",
@@ -4495,7 +4485,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/handles/handles.cc",
     "src/handles/local-handles.cc",
     "src/handles/persistent-handles.cc",
-    "src/handles/shared-object-conveyors.cc",
+    "src/handles/shared-object-conveyor-handles.cc",
     "src/heap/allocation-observer.cc",
     "src/heap/array-buffer-sweeper.cc",
     "src/heap/base-space.cc",
@@ -4845,6 +4835,7 @@ v8_source_set("v8_base_without_compiler") {
       "src/wasm/names-provider.cc",
       "src/wasm/signature-map.cc",
       "src/wasm/simd-shuffle.cc",
+      "src/wasm/stacks.cc",
       "src/wasm/streaming-decoder.cc",
       "src/wasm/sync-streaming-decoder.cc",
       "src/wasm/value-type.cc",
@@ -6394,18 +6385,25 @@ group("v8_archive") {
 # TODO(dglazkov): Remove the "!build_with_chromium" condition once this clause
 # is removed from Chromium.
 if (is_fuchsia && !build_with_chromium) {
-  import("//build/config/fuchsia/rules.gni")
+  import("//build/config/fuchsia/generate_runner_scripts.gni")
+  import("//third_party/fuchsia-sdk/sdk/build/component.gni")
+  import("//third_party/fuchsia-sdk/sdk/build/package.gni")
 
-  cr_fuchsia_package("d8_fuchsia_pkg") {
+  fuchsia_component("d8_component") {
     testonly = true
-    binary = ":d8"
-    manifest = "gni/v8.cmx"
-    package_name_override = "d8"
+    manifest = "gni/v8.cml"
+    data_deps = [ ":d8" ]
+  }
+
+  fuchsia_package("d8_pkg") {
+    testonly = true
+    package_name = "d8"
+    deps = [ ":d8_component" ]
   }
 
   fuchsia_package_installer("d8_fuchsia") {
     testonly = true
-    package = ":d8_fuchsia_pkg"
+    package = ":d8_pkg"
     package_name = "d8"
   }
 }
