@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca1d15a0_4cb62394",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-12T11:56:20Z",
+      "side": 0,
+      "message": "If this is succesful, then we should deprecate `zone_backing_malloc_` on the API again, as it esentially ignore its presence.\n\n(We could also provide another AlloateAtLeast() that takes a malloc function which defaults to base::Malloc but I don\u0027t think it\u0027s worth it right now.)",
+      "range": {
+        "startLine": 94,
+        "startChar": 35,
+        "endLine": 94,
+        "endChar": 55
+      },
+      "revId": "bc0e7c8722b81d92fe3c2e35da5457c25574e07e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

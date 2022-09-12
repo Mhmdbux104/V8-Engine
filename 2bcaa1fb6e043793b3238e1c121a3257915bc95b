@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c813419_c7555b18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-12T11:56:20Z",
+      "side": 1,
+      "message": "The bot failure should be unrelated. Do you have any numbers from local runs on benchmarks?",
+      "revId": "2bcaa1fb6e043793b3238e1c121a3257915bc95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a974761b_3caf6c1c",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-09-12T00:58:02Z",
       "side": 1,
       "message": "Not sure what the best return type here is. |void*| seems best, but |AllocateAtLeast| doesn\u0027t like it, since it computes |sizeof(T)|. Or maybe just use |char*| internally here, and still have AllocAtLeast return a void star?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 29
+      },
+      "revId": "2bcaa1fb6e043793b3238e1c121a3257915bc95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2101cd84_ef323b11",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-12T11:56:20Z",
+      "side": 1,
+      "message": "I would go with `void*` here and use `char*` internally. I am aware that `AllocateAtLeast()` has a different API but I wanted to keep it close to `std`.",
+      "parentUuid": "a974761b_3caf6c1c",
       "range": {
         "startLine": 99,
         "startChar": 0,
