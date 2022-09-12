@@ -16,6 +16,24 @@
       "message": "I\u0027m not convinced this is worth a CL :) Perhaps wait until you have a slightly more significant change and then add yourself to AUTHORS?",
       "revId": "5fa57da8f86c3986d5cc6500803c8589463bcefa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6bbe0a_ba423cc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-09-12T06:09:07Z",
+      "side": 1,
+      "message": "Hey! yes, thanks for reviewing. I was considering this a bit trivial. I was trying to abandon the nerves of contributing.\n\nThere is a feature that I need and would like to work on—adding OutputStream to CPUProfile. Do you believe that is more worthy?\n\nI will proceed to close this.",
+      "parentUuid": "7bb91b38_ab5e5f27",
+      "revId": "5fa57da8f86c3986d5cc6500803c8589463bcefa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
