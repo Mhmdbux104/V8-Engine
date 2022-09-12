@@ -68,6 +68,24 @@
       "parentUuid": "e804aef3_f8140b19",
       "revId": "6a304d1c8f873b7e518cf913d564c25fc3ea1a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f46ca6_e299dc1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178124
+      },
+      "writtenOn": "2022-09-12T17:04:48Z",
+      "side": 1,
+      "message": "...and it\u0027s green. letting this fly now.",
+      "parentUuid": "220d6f30_7417ef82",
+      "revId": "6a304d1c8f873b7e518cf913d564c25fc3ea1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
