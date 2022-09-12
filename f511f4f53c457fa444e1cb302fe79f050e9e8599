@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67d7857d_c5677c32",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-12T15:56:10Z",
+      "side": 1,
+      "message": "Since the allocation size will always be aligned, the extra bytes trimmed will be part of the unused padding, which I think will be a good thing because that will inform the GC of a larger potentially free area. Am I not right?",
+      "parentUuid": "765a65e1_6925dc62",
+      "revId": "f511f4f53c457fa444e1cb302fe79f050e9e8599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3eb368a_500c855c",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 8
@@ -31,6 +49,30 @@
       "writtenOn": "2022-09-12T15:35:47Z",
       "side": 1,
       "message": "This is a decent test to have. Let\u0027s call it AllocationFoldingCSA and let it always run. BTW, didn\u0027t you need to enable allocation folding for CodeKind::BUILTIN/FOR_TESTING too?",
+      "range": {
+        "startLine": 1915,
+        "startChar": 5,
+        "endLine": 1915,
+        "endChar": 29
+      },
+      "revId": "f511f4f53c457fa444e1cb302fe79f050e9e8599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5529041b_85b04b71",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-12T15:56:10Z",
+      "side": 1,
+      "message": "The thing we test here is if the folded byte arrays are properly aligned. Without an 8GB+ heap, they would be 4-byte aligned. In addition, their lengths are also tagged-aligned. So is this test really useful?",
+      "parentUuid": "e3eb368a_500c855c",
       "range": {
         "startLine": 1915,
         "startChar": 5,
