@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7435a2_a92ebb21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-12T14:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1ded0a1_73b317bf",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7609d63c_4a11e916",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-09T08:49:19Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea08ff2_223b6253",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-12T14:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7609d63c_4a11e916",
       "range": {
         "startLine": 18,
         "startChar": 10,
@@ -405,6 +453,30 @@
       "writtenOn": "2022-09-08T18:30:32Z",
       "side": 1,
       "message": "I\u0027m not sure this is correct/enough.\nIIUC both the `size` and `state-\u003esize()` must already be properly aligned. Otherwise, I\u0027m afraid if we fold multiple objects requiring padding together they they will overlap in memory.\n\nLet\u0027s write a \"regression\" unit test for this case.",
+      "range": {
+        "startLine": 284,
+        "startChar": 42,
+        "endLine": 284,
+        "endChar": 69
+      },
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77397c6_b8fc1799",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-12T14:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad9a56e_237146a6",
       "range": {
         "startLine": 284,
         "startChar": 42,
