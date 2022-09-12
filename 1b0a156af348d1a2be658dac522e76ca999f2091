@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94846cbc_57656836",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-12T14:57:46Z",
+      "side": 1,
+      "message": "Do we have something like unused parameter warnings?\nShould I change this to `/*call_slot*/` or remove the parameter completely?\nHm, looks like there isn\u0027t a warning, `receiver` is unused as well.\nSo if these parameters don\u0027t follow a consistent style with other functions, I can remove the unused ones.",
+      "revId": "1b0a156af348d1a2be658dac522e76ca999f2091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
