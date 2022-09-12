@@ -33,6 +33,142 @@
       "message": "There\u0027s no reviewer set :) I can take this.",
       "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "415eb6c2_b62409a0",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-12T06:34:34Z",
+      "side": 1,
+      "message": "nit: imo `if (kind !\u003d Field) return false` is clearer.\n\nActually I don\u0027t see what changed here besides the if/switch style change.",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243a726b_be74960e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-12T06:34:34Z",
+      "side": 1,
+      "message": "nit: also here I\u0027d slightly prefer unnesting with `if (!IsSmi) return`",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f563f604_9a800598",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-12T06:34:34Z",
+      "side": 1,
+      "message": "Same here, why the switch instead of an if?",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890ecc46_c7050a5c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-12T06:34:34Z",
+      "side": 1,
+      "message": "For MakeRefAssumeMemoryFence please add a comment where the assumed fence comes from - this will help our future selves.",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f24b7a16_bf52c1e3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-12T06:34:34Z",
+      "side": 1,
+      "message": "Hmm.. is this threadsafe? https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/feedback-vector.cc;l\u003d535;drc\u003d82ac4d1914b14cca99ba51e72342284fdfacb30f takes a lock but I\u0027m not sure all FBV writes use that lock. I just ran into a related issue recently https://chromium-review.googlesource.com/c/v8/v8/+/3867728.",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8df765_591866c3",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-12T06:34:34Z",
+      "side": 1,
+      "message": "note these will need rebasing (assuming my CL finally lands)",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c2890a0_b9d59751",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-12T06:34:34Z",
+      "side": 1,
+      "message": "Add what the top bits contents were (also below).",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcff14ba_b409b4df",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-12T06:34:34Z",
+      "side": 1,
+      "message": "Perhaps `\u003c times_tagged_size` is clearer (since we don\u0027t care about \u00271\u0027).",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
