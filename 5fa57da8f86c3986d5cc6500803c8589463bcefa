@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb91b38_ab5e5f27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-12T05:43:29Z",
+      "side": 1,
+      "message": "I\u0027m not convinced this is worth a CL :) Perhaps wait until you have a slightly more significant change and then add yourself to AUTHORS?",
+      "revId": "5fa57da8f86c3986d5cc6500803c8589463bcefa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
