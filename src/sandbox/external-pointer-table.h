@@ -381,14 +381,14 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
     // is only valid if this is a freelist entry. This behaviour is required
     // for efficient entry allocation, see TryAllocateEntryFromFreelist.
     uint32_t ExtractNextFreelistEntry() const {
-      return static_cast<uint32_t>(value_) & 0x00ffffff;
+      return static_cast<uint32_t>(value_) & 0x01ffffff;
     }
 
     // Extract the size of the freelist following this entry. Must only be
     // called if this is a freelist entry. See also MakeFreelistEntry.
     uint32_t ExtractFreelistSize() const {
       DCHECK(IsFreelistEntry());
-      return static_cast<uint32_t>(value_ >> 24) & 0x00ffffff;
+      return static_cast<uint32_t>(value_ >> 23) & 0x01ffffff;
     }
 
     // An evacuation entry contains the address of the Handle to a (regular)
@@ -412,24 +412,27 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
     // Constructs a freelist entry given the current freelist head and size.
     static Entry MakeFreelistEntry(uint32_t current_freelist_head,
                                    uint32_t current_freelist_size) {
-      // The next freelist entry is stored in the lower 24 bits of the entry.
-      // The freelist size is stored in the next 24 bits. If we ever need larger
-      // tables, and therefore larger indices to encode the next free entry, we
-      // can make the freelist size an approximation and drop some of the bottom
-      // bits of the value when encoding it.
+      // The next freelist entry is stored in the lower 25 bits of the entry.
+      // The freelist size is stored in the next 23 bits. The freelist size is
+      // rounded down to the next multiple of 4 so it fits into 23 bits.
       // We could also keep the freelist size as an additional uint32_t member,
       // but encoding it in this way saves one atomic compare-exchange on every
       // entry allocation.
-      static_assert(kMaxExternalPointers <= (1ULL << 24));
+      static_assert(kMaxExternalPointers == (1ULL << 25));
       static_assert(kExternalPointerFreeEntryTag >= (1ULL << 48));
       DCHECK_LT(current_freelist_head, kMaxExternalPointers);
       DCHECK_LT(current_freelist_size, kMaxExternalPointers);
 
-      Address value = current_freelist_size;
-      value <<= 24;
+      Address value = current_freelist_size >> 2;
+      value <<= 25;
       value |= current_freelist_head;
       value |= kExternalPointerFreeEntryTag;
-      return Entry(value);
+      Entry entry(value);
+
+      DCHECK_EQ(entry.ExtractNextFreelistEntry(), current_freelist_head);
+      DCHECK_EQ(entry.ExtractFreelistSize(),
+                RoundDown(current_freelist_size, 4));
+      return entry;
     }
 
     // Constructs an evacuation entry containing the given handle location.
