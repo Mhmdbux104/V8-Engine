@@ -16,6 +16,23 @@
       "message": "Hi Camillo,\n\nThe newly added js test is causing an EXIT_DCHECK failure on big endian platforms:\n```\nDebug check failed: position_ \u003d\u003d expected_position (0x2aa5f1a85af vs. 0x2aa5f1a85b1).\n```\nI was wondering if you have a suggestion on what could be causing this?",
       "revId": "9459c27b6805525d1e0e99ffbeee2de26f0d1119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ec5d6a_c029dfbf",
+        "filename": "test/mjsunit/regress/regress-1359230.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-09-12T21:39:51Z",
+      "side": 1,
+      "message": "Seems like issue is related to \"length\" being written in big endian format with \"ValueSerializer::WriteDouble()\".\nIt causes an incorrect tag getting picked up by \"ValueDeserializer::ReadTag()\":\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/value-serializer.cc;l\u003d1258\nwhich is different from what is read on x64.\n\nReversing the bytes before a double write and after a read passes the test. \n\nMy question is should we patch ValueSerializer and reverse such bytes when needed on BE, or this is an expected behaviour and we can patch the js file or skip it?",
+      "revId": "9459c27b6805525d1e0e99ffbeee2de26f0d1119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
