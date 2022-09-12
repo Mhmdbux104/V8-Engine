@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fbffd3_8eeac8ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-12T11:49:26Z",
+      "side": 1,
+      "message": "This CL implements a simple heuristic to schedule GC when the table \"gets full\". Let me know what you think of this!",
+      "revId": "cee4b69ca2c6da70191eb69a9d133404fb908dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88fabf7_94941c8f",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-12T11:49:26Z",
+      "side": 1,
+      "message": "Is this the best way to schedule GC? I *think* I pretty much just need something that\u0027ll do `StartIncrementalMarking()` if it\u0027s not already running, but maybe it also can\u0027t hurt to finish marking if it\u0027s already running (which `ReportExternalMemoryPressure` does IIUC).",
+      "revId": "cee4b69ca2c6da70191eb69a9d133404fb908dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
