@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca68896_442e8551",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-12T15:40:04Z",
+      "side": 1,
+      "message": "We are enabling it independent of 8Gb mode, let\u0027s just say\n[csa] Enable allocation folding for builtins",
+      "revId": "fe3d497ffe6a39f216006f64cbd45d3cbaf8f366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b70e71de_f81e0fc8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-12T15:40:04Z",
+      "side": 1,
+      "message": "Please update the comment respectively and add the cctest from your other CL.",
+      "revId": "fe3d497ffe6a39f216006f64cbd45d3cbaf8f366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
