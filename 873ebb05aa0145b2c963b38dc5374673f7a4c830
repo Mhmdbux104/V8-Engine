@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83eb4cc_aa4980dc",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-12T14:20:44Z",
+      "side": 1,
+      "message": "Left over from when I tried to put kElements in here (before noticing that I also needed the index)",
+      "parentUuid": "415eb6c2_b62409a0",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "243a726b_be74960e",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-09-12T06:34:34Z",
       "side": 1,
       "message": "nit: also here I\u0027d slightly prefer unnesting with `if (!IsSmi) return`",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ee5ab7_f309bfeb",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-12T14:20:44Z",
+      "side": 1,
+      "message": "moved to a separate helper (similar to TryBuildMonomorphicLoad)",
+      "parentUuid": "243a726b_be74960e",
       "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96cdb1d5_650459e5",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-12T14:20:44Z",
+      "side": 1,
+      "message": "In this case I want to keep it, because we\u0027re likely to want to add kIndexedString support and I don\u0027t want to re-indent when we do.",
+      "parentUuid": "f563f604_9a800598",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "890ecc46_c7050a5c",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 1
@@ -99,6 +153,24 @@
       "writtenOn": "2022-09-12T06:34:34Z",
       "side": 1,
       "message": "For MakeRefAssumeMemoryFence please add a comment where the assumed fence comes from - this will help our future selves.",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da2d0bb_192722e6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-12T14:20:44Z",
+      "side": 1,
+      "message": "I assumed here that it\u0027s safe because TF does the same thing in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/access-info.cc;l\u003d391;drc\u003d1f16e67b51285d56c0979e16dba827ade2d34134. There\u0027s no comment there that I can copy though.",
+      "parentUuid": "890ecc46_c7050a5c",
       "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80a3cd70_fc94472c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-12T14:20:44Z",
+      "side": 1,
+      "message": "I assume it has to be, because `broker()-\u003eGetFeedbackForPropertyAccess` uses the `FeedbackIterator` too. I\u0027m not sure though, hoping that TSAN would tell me if it\u0027s wrong.",
+      "parentUuid": "f24b7a16_bf52c1e3",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f8df765_591866c3",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 1
@@ -133,6 +223,24 @@
       "writtenOn": "2022-09-12T06:34:34Z",
       "side": 1,
       "message": "note these will need rebasing (assuming my CL finally lands)",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "962139e9_e9d23a97",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-12T14:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f8df765_591866c3",
       "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc59005b_a89f4d74",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-12T14:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c2890a0_b9d59751",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcff14ba_b409b4df",
@@ -167,6 +293,24 @@
       "writtenOn": "2022-09-12T06:34:34Z",
       "side": 1,
       "message": "Perhaps `\u003c times_tagged_size` is clearer (since we don\u0027t care about \u00271\u0027).",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f950dc9_bdc585a3",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-12T14:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcff14ba_b409b4df",
       "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
