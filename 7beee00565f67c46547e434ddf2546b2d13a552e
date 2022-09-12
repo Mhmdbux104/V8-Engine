@@ -16,6 +16,24 @@
       "message": "The FYI bots turned red after this change, but I\u0027m assuming that\u0027s working as intended. I\u0027m curious (as a sheriff who keeps an occasional eye on the \"experiments\" section of the console) if there\u0027s a near-term plan to get those bots green again by burning down failures?",
       "revId": "7beee00565f67c46547e434ddf2546b2d13a552e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "997cf88f_ea6ed961",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-12T05:53:14Z",
+      "side": 1,
+      "message": "Yes we\u0027ve been working on bugs most of last week and the plan is definitely to get the fyi bots green again asap.",
+      "parentUuid": "6396f392_05fcff86",
+      "revId": "7beee00565f67c46547e434ddf2546b2d13a552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
