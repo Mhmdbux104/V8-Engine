@@ -201,8 +201,11 @@ class MinorMCTaskObserver final : public AllocationObserver {
   void Step(int bytes_allocated, Address, size_t) override {
     if (v8_flags.concurrent_minor_mc) {
       if (heap_->incremental_marking()->IsMinorMarking()) {
-        heap_->concurrent_marking()->RescheduleJobIfNeeded(
-            GarbageCollector::MINOR_MARK_COMPACTOR);
+        if (!heap_->concurrent_marking()->RescheduleJobIfNeeded(
+                GarbageCollector::MINOR_MARK_COMPACTOR)) {
+          heap_->FinalizeMinorIncrementalMarkingIfComplete(
+              GarbageCollectionReason::kFinalizeMinorMC);
+        }
       }
     }
 
@@ -3806,6 +3809,13 @@ size_t Heap::NewSpaceSize() { return new_space() ? new_space()->Size() : 0; }
 
 size_t Heap::NewSpaceCapacity() {
   return new_space() ? new_space()->Capacity() : 0;
+}
+
+void Heap::FinalizeMinorIncrementalMarkingIfComplete(
+    GarbageCollectionReason gc_reason) {
+  if (incremental_marking()->IsMinorMarkingComplete()) {
+    CollectGarbage(NEW_SPACE, gc_reason);
+  }
 }
 
 void Heap::FinalizeIncrementalMarkingIfComplete(
