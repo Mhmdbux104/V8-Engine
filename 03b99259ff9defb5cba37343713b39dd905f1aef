@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d6749d_75209ce3",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 12940,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-09-12T13:18:48Z",
+      "side": 1,
+      "message": "Hi Shu-yu,\n\nOn ppc/s390 we have Pointer compression available but shared cage is still not implemented and as a result this test is failing with this error:\n```\nBuild configuration does not support creating shared heap. The RO heap must be shared, and pointer compression must either be off or use a shared cage.\n```\nShould we just skip this test?",
+      "revId": "03b99259ff9defb5cba37343713b39dd905f1aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
