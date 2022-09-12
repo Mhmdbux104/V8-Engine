@@ -16,6 +16,23 @@
       "message": "Since all +1s are in and auto-submit was set, I\u0027m triggering CQ now.",
       "revId": "a58c0b8119d2fdb799ea37ff40be4612b1c311c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7f59a3_cb783588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-12T16:10:28Z",
+      "side": 1,
+      "message": "Some status file still contains \"mips\" and parsing fails:\nhttps://chromium-swarm.appspot.com/task?id\u003d5d4b3ba7bba4c810",
+      "revId": "a58c0b8119d2fdb799ea37ff40be4612b1c311c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
