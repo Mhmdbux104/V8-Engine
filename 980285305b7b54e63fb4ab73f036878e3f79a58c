@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e47d6bf1_c7b8eb10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-12T10:48:18Z",
+      "side": 1,
+      "message": "Done. Let\u0027s see if it gets updated, otherwise I\u0027ll just update the ticket manually.",
+      "parentUuid": "919d3a11_bfecc105",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "980285305b7b54e63fb4ab73f036878e3f79a58c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8710c09b_f244644e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
