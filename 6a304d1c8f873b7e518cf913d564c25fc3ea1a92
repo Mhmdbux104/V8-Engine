@@ -50,6 +50,24 @@
       "message": "I misread your comment and understood the change landed already in chromium/src – the fuchsia builder failed and confirmed the obvious... sorry for the noise.",
       "revId": "6a304d1c8f873b7e518cf913d564c25fc3ea1a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "220d6f30_7417ef82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178124
+      },
+      "writtenOn": "2022-09-12T13:51:35Z",
+      "side": 1,
+      "message": "no worries. the chromium CL landed at r1045794, so i\u0027ve triggered a new tryrun on fuchsia_x64. fingers crossed...",
+      "parentUuid": "e804aef3_f8140b19",
+      "revId": "6a304d1c8f873b7e518cf913d564c25fc3ea1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
