@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4024f859_943b26eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-09-12T08:21:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9f47ffd5_58ef3b0c",
+      "revId": "37607e743739a80952513002d656e64f246217db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e90a13f_b6e6f23b",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9a2b14_f9eeaa1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-09-12T08:21:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5e90a13f_b6e6f23b",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "37607e743739a80952513002d656e64f246217db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96235e57_bfe1e34b",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-09-08T07:56:04Z",
       "side": 1,
       "message": "This block shuld also be removed here.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "37607e743739a80952513002d656e64f246217db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "429d7a9c_ca794521",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-09-12T08:21:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "96235e57_bfe1e34b",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -111,6 +177,24 @@
       "writtenOn": "2022-09-08T07:56:04Z",
       "side": 1,
       "message": "Shouldn\u0027t we have an alias to Handle somewhere in the case conservative stack scanning is not enabled?",
+      "revId": "37607e743739a80952513002d656e64f246217db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe311847_f043b5d0",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-09-12T08:21:36Z",
+      "side": 1,
+      "message": "I do have this in an upcoming CL where this class is actually used in various parts of V8. If you\u0027d prefer, I can move it into this one?",
+      "parentUuid": "e70e2420_23018f4a",
       "revId": "37607e743739a80952513002d656e64f246217db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
