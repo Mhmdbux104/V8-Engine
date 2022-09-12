@@ -10,7 +10,7 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-V8_EXPORT_PRIVATE TypeCanonicalizer* GetTypeCanonicalizer() {
+TypeCanonicalizer* GetTypeCanonicalizer() {
   return GetWasmEngine()->type_canonicalizer();
 }
 
@@ -53,6 +53,16 @@ void TypeCanonicalizer::AddRecursiveGroup(WasmModule* module, uint32_t size) {
     }
     canonical_groups_.emplace(group, first_canonical_index);
   }
+}
+
+uint32_t TypeCanonicalizer::AddRecursiveGroup(const FunctionSig* sig) {
+  // Types in the signature must be module-independent.
+  for (ValueType type : sig->all()) DCHECK(!type.has_index());
+  CanonicalGroup group;
+  group.types.resize(1);
+  group.types[0].type_def = TypeDefinition(sig, kNoSuperType);
+  group.types[0].is_relative_supertype = false;
+  return FindCanonicalGroup(group);
 }
 
 // An index in a type gets mapped to a relative index if it is inside the new
