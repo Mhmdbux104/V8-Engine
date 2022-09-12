@@ -211,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70930c87_6b34e43f",
+        "filename": "src/objects/js-array-buffer.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-12T08:55:46Z",
+      "side": 1,
+      "message": "Makes sense, thanks for the pointer!",
+      "parentUuid": "f6e0e601_bd90dccf",
+      "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e07a044_fb85b5bd",

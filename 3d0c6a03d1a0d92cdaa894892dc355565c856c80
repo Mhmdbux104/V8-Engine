@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cb86657_8289a561",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-12T08:55:46Z",
+      "side": 1,
+      "message": "I guess it can be. It seems it\u0027s currently not needed though. Because of that I\u0027m not sure if it\u0027s not better to just `CRASH` (which will happen if the type is wrong) if we ever see this type in unexpected places (e.g. that code-generator.cc function) instead of trying to handle it even though that code will currently never be used, so won\u0027t be tested?",
+      "parentUuid": "549c336b_60b36dd9",
+      "range": {
+        "startLine": 239,
+        "startChar": 23,
+        "endLine": 239,
+        "endChar": 45
+      },
+      "revId": "3d0c6a03d1a0d92cdaa894892dc355565c856c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7527f137_1dfb3ccb",
         "filename": "src/codegen/machine-type.h",
         "patchSetId": 13
