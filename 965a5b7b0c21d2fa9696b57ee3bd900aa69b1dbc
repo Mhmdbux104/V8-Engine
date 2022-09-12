@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea824b7_2783597d",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-12T13:37:56Z",
+      "side": 1,
+      "message": "Thanks. I refactored the CL and this part is no longer used.",
+      "parentUuid": "e23e7390_220520b6",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00c8ab63_ad434700",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "This line originates from https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d6406;drc\u003d82ac4d1914b14cca99ba51e72342284fdfacb30f . Should I change it at both places?",
       "parentUuid": "00c8ab63_ad434700",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "156d5532_c82a5eb9",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-12T13:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "178f743c_41dc4b3d",
       "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1da23d_52b9a843",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-12T13:37:56Z",
+      "side": 1,
+      "message": "Thanks! The CL now does RememberedSet processing atomically.",
+      "parentUuid": "7c06b137_ca396744",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37c69892_6059dbc5",
@@ -153,6 +207,30 @@
       "writtenOn": "2022-09-11T22:18:02Z",
       "side": 1,
       "message": "Afaict this loop is a copy of the implementation in mark-compact.\nCan we extract it to a method and use that method both here and in mark-compact? That way both implementations are always in sync.\n\nGenerally speaking, I think we should avoid making big changes to the existing code, so let\u0027s keep the logic there as-is and use the same logic here. We can explore simplifying/optimizing it later.",
+      "range": {
+        "startLine": 767,
+        "startChar": 4,
+        "endLine": 767,
+        "endChar": 7
+      },
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e8759c_eddae1ac",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-12T13:37:56Z",
+      "side": 1,
+      "message": "Good point. The RememberedSet is now processed atomically using the existing method.",
+      "parentUuid": "37c69892_6059dbc5",
       "range": {
         "startLine": 767,
         "startChar": 4,
@@ -216,6 +294,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e6186d_e577e739",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-12T13:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1066ff46_1d9eb89c",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "270ca4f6_0c852dc9",
@@ -251,6 +347,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69961169_af988924",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-12T13:37:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c126040_239433ab",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09d6d43e_8ef3bfe8",
@@ -268,6 +382,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ebf802_a934ae04",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-12T13:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09d6d43e_8ef3bfe8",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "786d1248_3314df47",
@@ -281,6 +413,30 @@
       "writtenOn": "2022-09-11T22:18:02Z",
       "side": 1,
       "message": "I don\u0027t think this field is needed.",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 31
+      },
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e59219c_1d8ad6d3",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-12T13:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "786d1248_3314df47",
       "range": {
         "startLine": 130,
         "startChar": 7,
@@ -344,6 +500,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d42a3c_38872d84",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6250,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-12T13:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b1d85ba_17433285",
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "709bfc79_d4d8080a",
@@ -367,6 +541,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a666bf3_2236e0a4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6405,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-12T13:37:56Z",
+      "side": 1,
+      "message": "Makes sense. We now scan the RememberedSet atomically, so this condition is removed.",
+      "parentUuid": "709bfc79_d4d8080a",
+      "range": {
+        "startLine": 6405,
+        "startChar": 9,
+        "endLine": 6405,
+        "endChar": 65
+      },
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38bc98cd_23e47800",
@@ -380,6 +578,30 @@
       "writtenOn": "2022-09-11T22:18:02Z",
       "side": 1,
       "message": "Instead of passing a task type, initializing 2 visitors, moving the concurrent visitor declarations to the *.h file, etc... Can we templatize the task on a Visitor?",
+      "range": {
+        "startLine": 869,
+        "startChar": 8,
+        "endLine": 869,
+        "endChar": 24
+      },
+      "revId": "965a5b7b0c21d2fa9696b57ee3bd900aa69b1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd91a778_f512038a",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-12T13:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38bc98cd_23e47800",
       "range": {
         "startLine": 869,
         "startChar": 8,
