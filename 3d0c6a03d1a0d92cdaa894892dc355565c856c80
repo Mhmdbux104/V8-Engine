@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7d5fa8_de2ea370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-12T08:50:58Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "3d0c6a03d1a0d92cdaa894892dc355565c856c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "549c336b_60b36dd9",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-12T08:50:58Z",
+      "side": 1,
+      "message": "Same as the Q below: should this also be `kInt64`?",
+      "range": {
+        "startLine": 239,
+        "startChar": 23,
+        "endLine": 239,
+        "endChar": 45
+      },
+      "revId": "3d0c6a03d1a0d92cdaa894892dc355565c856c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7527f137_1dfb3ccb",

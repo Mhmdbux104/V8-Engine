@@ -195,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6e0e601_bd90dccf",
+        "filename": "src/objects/js-array-buffer.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-12T08:50:58Z",
+      "side": 1,
+      "message": "It used to be a Smi but we switched it to uintptr in order to support huge typed arrays. See http://crbug/v8/4153.",
+      "parentUuid": "c060cf55_d3ffcbc0",
+      "revId": "f99fb36aff2f5b239d5a96557bfda6029d23dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e07a044_fb85b5bd",
         "filename": "src/sandbox/bounded-size-inl.h",
         "patchSetId": 10
