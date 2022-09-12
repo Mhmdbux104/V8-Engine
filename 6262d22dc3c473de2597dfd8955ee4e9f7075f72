@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a263a603_a4de8645",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-12T13:23:15Z",
+      "side": 1,
+      "message": "these should be working with recently landed fixes.",
+      "range": {
+        "startLine": 1818,
+        "startChar": 0,
+        "endLine": 1821,
+        "endChar": 40
+      },
+      "revId": "6262d22dc3c473de2597dfd8955ee4e9f7075f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
