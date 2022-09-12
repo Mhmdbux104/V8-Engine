@@ -39,6 +39,30 @@
       },
       "revId": "69ee0be50dc2d019aed46620c6d0f5633021feb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aee4a34_cc5bf1bb",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4996,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-12T23:17:02Z",
+      "side": 1,
+      "message": "we may have an overflow issue here. I am adding these DCHECK for now. In fact that \"  // 2. Assert: epochDays is finite.\n  DCHECK(std::isfinite(epoch_days));\" above won\u0027t hold true after we switch to the double type, but that is an issue in the Temporal and 262 spec that have to be first solved in the spec level. After that, we may have more issue but hard to see how real those are until they address those first. \nSee\nhttps://github.com/tc39/proposal-temporal/issues/2315\nhttps://github.com/tc39/proposal-temporal/issues/2396\nhttps://github.com/tc39/ecma262/issues/1087\nhttps://github.com/tc39/ecma262/pull/1564",
+      "parentUuid": "72ed8eaa_da596d54",
+      "range": {
+        "startLine": 4996,
+        "startChar": 39,
+        "endLine": 4996,
+        "endChar": 41
+      },
+      "revId": "69ee0be50dc2d019aed46620c6d0f5633021feb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
