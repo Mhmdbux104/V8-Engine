@@ -644,7 +644,6 @@ class ConcurrentMarking::JobTaskMinor : public v8::JobTask {
     return concurrent_marking_->GetMaxConcurrency(worker_count);
   }
 
- private:
   ConcurrentMarking* concurrent_marking_;
 };
 
@@ -908,6 +907,7 @@ void ConcurrentMarking::ScheduleJob(GarbageCollector garbage_collector,
     DCHECK(garbage_collector == GarbageCollector::MINOR_MARK_COMPACTOR);
     marking_worklists_ =
         heap_->minor_mark_compact_collector()->marking_worklists();
+
     job_handle_ = V8::GetCurrentPlatform()->PostJob(
         priority, std::make_unique<JobTaskMinor>(this));
   }
