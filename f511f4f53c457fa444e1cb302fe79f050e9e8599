@@ -147,6 +147,30 @@
       },
       "revId": "f511f4f53c457fa444e1cb302fe79f050e9e8599",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f77a7e79_6deff530",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-12T16:40:34Z",
+      "side": 1,
+      "message": "Ah, this might still be true even if the allocation folding didn\u0027t kick in. But anyway, let\u0027s check it.\n\nAnd please move this test to the other CL where you enable allocation folding for builtins.",
+      "parentUuid": "3270ec02_397f4fdc",
+      "range": {
+        "startLine": 1915,
+        "startChar": 5,
+        "endLine": 1915,
+        "endChar": 29
+      },
+      "revId": "f511f4f53c457fa444e1cb302fe79f050e9e8599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
