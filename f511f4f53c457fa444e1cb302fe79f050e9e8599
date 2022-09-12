@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "765a65e1_6925dc62",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-12T15:35:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is correct. This way we might trim more than expected.",
+      "revId": "f511f4f53c457fa444e1cb302fe79f050e9e8599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3eb368a_500c855c",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-12T15:35:47Z",
+      "side": 1,
+      "message": "This is a decent test to have. Let\u0027s call it AllocationFoldingCSA and let it always run. BTW, didn\u0027t you need to enable allocation folding for CodeKind::BUILTIN/FOR_TESTING too?",
+      "range": {
+        "startLine": 1915,
+        "startChar": 5,
+        "endLine": 1915,
+        "endChar": 29
+      },
+      "revId": "f511f4f53c457fa444e1cb302fe79f050e9e8599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
