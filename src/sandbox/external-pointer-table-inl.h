@@ -99,6 +99,8 @@ ExternalPointerHandle ExternalPointerTable::AllocateAndInitializeEntry(
   Entry entry = Entry::MakeRegularEntry(initial_value, tag);
   RelaxedStore(freelist_head, entry);
 
+  base::Relaxed_AtomicIncrement(&freelist_size_, -1);
+
   return IndexToHandle(freelist_head);
 }
 
@@ -117,17 +119,13 @@ ExternalPointerHandle ExternalPointerTable::AllocateEvacuationEntry(
     success = TryAllocateEntryFromFreelist(freelist_head);
   }
 
+  base::Relaxed_AtomicIncrement(&freelist_size_, -1);
+
   return IndexToHandle(freelist_head);
 }
 
 uint32_t ExternalPointerTable::FreelistSize() {
-  Entry entry;
-  do {
-    uint32_t freelist_head = base::Relaxed_Load(&freelist_head_);
-    if (!freelist_head) return 0;
-    entry = RelaxedLoad(freelist_head);
-  } while (!entry.IsFreelistEntry());
-  uint32_t freelist_size = entry.ExtractFreelistSize();
+  uint32_t freelist_size = base::Relaxed_Load(&freelist_size_);
   DCHECK_LE(freelist_size, capacity());
   return freelist_size;
 }

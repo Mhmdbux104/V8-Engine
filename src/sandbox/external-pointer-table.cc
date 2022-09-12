@@ -206,8 +206,7 @@ uint32_t ExternalPointerTable::SweepAndCompact(Isolate* isolate) {
       // compaction was already aborted during marking.
     } else if (!entry.IsMarked()) {
       current_freelist_size++;
-      Entry entry = Entry::MakeFreelistEntry(current_freelist_head,
-                                             current_freelist_size);
+      Entry entry = Entry::MakeFreelistEntry(current_freelist_head);
       Store(i, entry);
       current_freelist_head = i;
     } else {
@@ -247,6 +246,7 @@ uint32_t ExternalPointerTable::SweepAndCompact(Isolate* isolate) {
     StopCompacting();
   }
 
+  base::Relaxed_Store(&freelist_size_, current_freelist_size);
   base::Release_Store(&freelist_head_, current_freelist_head);
 
   uint32_t num_active_entries = capacity() - current_freelist_size;
@@ -288,6 +288,7 @@ void ExternalPointerTable::StopCompacting() {
 uint32_t ExternalPointerTable::Grow(Isolate* isolate) {
   // Freelist should be empty.
   DCHECK_EQ(0, freelist_head_);
+  DCHECK_EQ(0, freelist_size_);
   // Mutex must be held when calling this method.
   mutex_->AssertHeld();
 
@@ -312,17 +313,18 @@ uint32_t ExternalPointerTable::Grow(Isolate* isolate) {
   // Build freelist bottom to top, which might be more cache friendly.
   uint32_t start = std::max<uint32_t>(old_capacity, 1);  // Skip entry zero
   uint32_t last = new_capacity - 1;
-  uint32_t current_freelist_size = 1;
   for (uint32_t i = start; i < last; i++) {
-    uint32_t next_entry = i + 1;
-    Store(i, Entry::MakeFreelistEntry(next_entry, current_freelist_size++));
+    uint32_t next_free_entry = i + 1;
+    Store(i, Entry::MakeFreelistEntry(next_free_entry));
   }
-  Store(last, Entry::MakeFreelistEntry(0, current_freelist_size));
+  Store(last, Entry::MakeFreelistEntry(0));
 
-  // This must be a release store to prevent reordering of the preceeding
-  // stores to the freelist from being reordered past this store. See
-  // Allocate() for more details.
+  // The freelist head must be set using a release store to prevent reordering
+  // of the preceeding stores to the freelist from being reordered past this
+  // store. See AllocateAndInitializeEntry() for more details.
+  base::Relaxed_Store(&freelist_size_, last - start + 1);
   base::Release_Store(&freelist_head_, start);
+
   return start;
 }
 
