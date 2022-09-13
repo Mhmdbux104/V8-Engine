@@ -663,6 +663,9 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
     if (nexus()->GetName() != *name) return false;
   }
   Handle<Map> map = lookup_start_object_map();
+  if ((IsLoadIC() || IsKeyedLoadIC()) && map->IsStringMap()) {
+    map = isolate()->factory()->one_byte_internalized_string_map();
+  }
 
   std::vector<MapAndHandler> maps_and_handlers;
   maps_and_handlers.reserve(FLAG_max_valid_polymorphic_map_count);
@@ -676,6 +679,11 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
       if (it.handler()->IsCleared()) continue;
       MaybeObjectHandle existing_handler = handle(it.handler(), isolate());
       Handle<Map> existing_map = handle(it.map(), isolate());
+      DCHECK_IMPLIES(
+          IsLoadIC() &&
+              *existing_map !=
+                  *isolate()->factory()->one_byte_internalized_string_map(),
+          !existing_map->IsStringMap());
 
       maps_and_handlers.push_back(
           MapAndHandler(existing_map, existing_handler));
@@ -720,7 +728,7 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
 
   number_of_valid_maps++;
   if (number_of_valid_maps == 1) {
-    ConfigureVectorState(name, lookup_start_object_map(), handler);
+    ConfigureVectorState(name, map, handler);
   } else {
     if (is_keyed() && nexus()->GetName() != *name) return false;
     if (handler_to_overwrite >= 0) {
@@ -742,14 +750,85 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
 void IC::UpdateMonomorphicIC(const MaybeObjectHandle& handler,
                              Handle<Name> name) {
   DCHECK(IsHandler(*handler));
-  ConfigureVectorState(name, lookup_start_object_map(), handler);
+  Handle<Map> map = lookup_start_object_map();
+  if ((IsLoadIC() || IsKeyedLoadIC()) && map->IsStringMap()) {
+    map = isolate()->factory()->one_byte_internalized_string_map();
+  }
+  ConfigureVectorState(name, map, handler);
 }
 
 void IC::CopyICToMegamorphicCache(Handle<Name> name) {
   std::vector<MapAndHandler> maps_and_handlers;
   nexus()->ExtractMapsAndHandlers(&maps_and_handlers);
+  MaybeObjectHandle generic_string_handler;
+  ReadOnlyRoots ro_roots(isolate());
   for (const MapAndHandler& map_and_handler : maps_and_handlers) {
     UpdateMegamorphicCache(map_and_handler.first, name, map_and_handler.second);
+    if (generic_string_handler.is_null() &&
+        *map_and_handler.first == ro_roots.one_byte_internalized_string_map()) {
+      generic_string_handler = map_and_handler.second;
+    }
+  }
+  // In the case where we're moving an existing string IC to be megamorphic,
+  // the string handler represents all strings. So, if the string handler is
+  // observed, populate the megamorphic stub cache with handlers for all string
+  // types.
+  // TODO(leszeks): This cannon may be too large for this mosquito, consider
+  // reevaluating whether this is helpful.
+  if (!generic_string_handler.is_null()) {
+    stub_cache()->Set(*name, ro_roots.one_byte_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.thin_one_byte_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.string_map(), *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.cons_one_byte_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.cons_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.thin_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.sliced_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.sliced_one_byte_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.external_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.external_one_byte_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.uncached_external_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.internalized_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.external_internalized_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name,
+                      ro_roots.external_one_byte_internalized_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name,
+                      ro_roots.uncached_external_internalized_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(
+        *name, ro_roots.uncached_external_one_byte_internalized_string_map(),
+        *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.uncached_external_one_byte_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.shared_one_byte_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.shared_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.shared_external_one_byte_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.shared_external_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name,
+                      ro_roots.shared_uncached_external_one_byte_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.shared_uncached_external_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.shared_thin_one_byte_string_map(),
+                      *generic_string_handler);
+    stub_cache()->Set(*name, ro_roots.shared_thin_string_map(),
+                      *generic_string_handler);
   }
 }
 
@@ -965,6 +1044,9 @@ MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
   }
 
   Handle<Map> map = lookup_start_object_map();
+  if (map->IsStringMap()) {
+    map = isolate()->factory()->one_byte_internalized_string_map();
+  }
   bool holder_is_lookup_start_object =
       lookup_start_object.is_identical_to(lookup->GetHolder<JSReceiver>());
 
@@ -1246,6 +1328,10 @@ void KeyedLoadIC::UpdateLoadElement(Handle<HeapObject> receiver,
   Handle<Map> receiver_map(receiver->map(), isolate());
   DCHECK(receiver_map->instance_type() !=
          JS_PRIMITIVE_WRAPPER_TYPE);  // Checked by caller.
+  if (receiver_map->IsStringMap()) {
+    receiver_map = isolate()->factory()->one_byte_internalized_string_map();
+  }
+
   MapHandles target_receiver_maps;
   TargetMaps(&target_receiver_maps);
 

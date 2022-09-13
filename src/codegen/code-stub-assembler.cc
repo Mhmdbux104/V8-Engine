@@ -2138,20 +2138,20 @@ TNode<BoolT> CodeStubAssembler::IsWeakReferenceToObject(
 }
 
 // This version generates
-//   maybe_object == (heap_object | mask)
+//   (maybe_object ^ mask) == heap_object
 // It works for any |maybe_object| values and generates a better code because it
 // uses a small constant for mask.
 TNode<BoolT> CodeStubAssembler::IsWeakReferenceTo(
     TNode<MaybeObject> maybe_object, TNode<HeapObject> heap_object) {
   if (COMPRESS_POINTERS_BOOL) {
     return Word32Equal(
-        TruncateWordToInt32(BitcastMaybeObjectToWord(maybe_object)),
-        Word32Or(TruncateWordToInt32(BitcastTaggedToWord(heap_object)),
-                 Int32Constant(kWeakHeapObjectMask)));
+        Word32Xor(TruncateWordToInt32(BitcastMaybeObjectToWord(maybe_object)),
+                  Int32Constant(kWeakHeapObjectMask)),
+        TruncateWordToInt32(BitcastTaggedToWord(heap_object)));
   } else {
-    return WordEqual(BitcastMaybeObjectToWord(maybe_object),
-                     WordOr(BitcastTaggedToWord(heap_object),
-                            IntPtrConstant(kWeakHeapObjectMask)));
+    return WordEqual(WordXor(BitcastMaybeObjectToWord(maybe_object),
+                             IntPtrConstant(kWeakHeapObjectMask)),
+                     BitcastTaggedToWord(heap_object));
   }
 }
 

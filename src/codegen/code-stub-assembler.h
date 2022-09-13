@@ -189,6 +189,8 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(Object_string, Object_string, ObjectString)                              \
   V(object_to_string, object_to_string, ObjectToString)                      \
   V(OneByteStringMap, one_byte_string_map, OneByteStringMap)                 \
+  V(OneByteInternalizedStringMap, one_byte_internalized_string_map,          \
+    OneByteInternalizedStringMap)                                            \
   V(OneClosureCellMap, one_closure_cell_map, OneClosureCellMap)              \
   V(OnePointerFillerMap, one_pointer_filler_map, OnePointerFillerMap)        \
   V(PromiseCapabilityMap, promise_capability_map, PromiseCapabilityMap)      \
