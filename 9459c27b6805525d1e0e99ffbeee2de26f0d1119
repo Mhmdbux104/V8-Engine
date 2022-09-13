@@ -51,6 +51,24 @@
       "parentUuid": "31ec5d6a_c029dfbf",
       "revId": "9459c27b6805525d1e0e99ffbeee2de26f0d1119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097a9263_88a3dd31",
+        "filename": "test/mjsunit/regress/regress-1359230.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-09-13T13:17:18Z",
+      "side": 1,
+      "message": "Using a release build it does throw and catch v12 correctly, the dcheck error seems to happen as `9007199254740991` is being treated differently on big endian machines when reading the buffer one byte at a time.\n\nCode has comments saying `Warning: this uses host endianness.` in places like this:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/value-serializer.cc;l\u003d330\n\nSo does this mean when need to byte reverse them or the behaviour is correct as is?\nWhat do you suggest needs to be changed in this case?",
+      "parentUuid": "2d1328f5_0ddb9c75",
+      "revId": "9459c27b6805525d1e0e99ffbeee2de26f0d1119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
