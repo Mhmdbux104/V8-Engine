@@ -3230,8 +3230,25 @@ void BytecodeGraphBuilder::VisitGetSuperConstructor() {
 }
 
 void BytecodeGraphBuilder::VisitFindNonDefaultConstructor() {
-  // TODO(v8:13091): Implement.
-  CHECK(false);
+  Node* this_function =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+  Node* new_target =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
+
+  Node* node = NewNode(javascript()->FindNonDefaultConstructor(), this_function,
+                       new_target);
+
+  // Try 1: how I think it should work :P
+  /*interpreter::Register result, constructor_then_instance;
+  std::tie(result, constructor_then_instance) = bytecode_iterator().GetRegisterPairOperand(2);
+  environment()->BindRegistersToProjections(result, node,
+                                Environment::kAttachFrameState);
+  environment()->BindRegistersToProjections(constructor_then_instance, node,
+                                Environment::kAttachFrameState);*/
+
+  // Try 2, like VisitCallRuntimeForPair
+  environment()->BindRegistersToProjections(bytecode_iterator().GetRegisterOperand(2), node,
+                              Environment::kAttachFrameState);
 }
 
 void BytecodeGraphBuilder::BuildCompareOp(const Operator* op) {
