@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8ef4dd_cc5b1b39",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-13T14:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b734ae4f_a689d99c",
+      "revId": "f511f4f53c457fa444e1cb302fe79f050e9e8599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3eb368a_500c855c",
@@ -180,6 +198,30 @@
       "side": 1,
       "message": "Ah, this might still be true even if the allocation folding didn\u0027t kick in. But anyway, let\u0027s check it.\n\nAnd please move this test to the other CL where you enable allocation folding for builtins.",
       "parentUuid": "3270ec02_397f4fdc",
+      "range": {
+        "startLine": 1915,
+        "startChar": 5,
+        "endLine": 1915,
+        "endChar": 29
+      },
+      "revId": "f511f4f53c457fa444e1cb302fe79f050e9e8599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a019ee_11143822",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-13T14:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f77a7e79_6deff530",
       "range": {
         "startLine": 1915,
         "startChar": 5,
