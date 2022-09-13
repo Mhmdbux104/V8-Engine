@@ -135,6 +135,7 @@ void HeapInternalsBase::SimulateFullSpace(
   // Background thread allocating concurrently interferes with this function.
   CHECK(!v8_flags.stress_concurrent_allocation);
   if (v8_flags.minor_mc) {
+    space->FreeLinearAllocationArea();
     for (Page* page : *space) {
       FillPageInPagedSpace(page, out_handles);
     }
