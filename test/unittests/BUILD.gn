@@ -10,7 +10,7 @@ if (is_fuchsia) {
   fuchsia_component("v8_unittests_component") {
     testonly = true
     data_deps = [ ":unittests" ]
-    manifest = "v8_unittests.cml"
+    manifest = "v8_unittests.cmx"
   }
 
   fuchsia_package("v8_unittests_pkg") {
@@ -21,6 +21,7 @@ if (is_fuchsia) {
 
   fuchsia_test_runner("v8_unittests_fuchsia") {
     testonly = true
+    use_cfv2 = false
     package = ":v8_unittests_pkg"
     package_name = "v8_unittests"
   }
@@ -757,3 +758,14 @@ v8_executable("generate-bytecode-expectations") {
 
   data = [ "interpreter/bytecode_expectations/" ]
 }
+
+group("unittests_combo") {
+  testonly = true
+  deps = [
+    ":unittests",
+  ]
+  if (is_fuchsia) {
+    deps += [":v8_unittests_fuchsia"]
+  }
+}
+
