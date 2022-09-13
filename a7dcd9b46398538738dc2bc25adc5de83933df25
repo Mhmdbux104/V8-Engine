@@ -16,6 +16,24 @@
       "message": "Any other flags that aren\u0027t needed any more?",
       "revId": "a7dcd9b46398538738dc2bc25adc5de83933df25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9bbdd0_ec3ef865",
+        "filename": "test/mjsunit/wasm/speculative-inlining.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-13T08:51:31Z",
+      "side": 1,
+      "message": "`--wasm-dynamic-tiering` is the default by now; drop it if you like but it also doesn\u0027t hurt to keep it here explicitly. Related to that, `--wasm-tier-up` could probably be deleted entirely, but that\u0027s a separate project. I think we still need the others.",
+      "parentUuid": "6d5d3968_df069567",
+      "revId": "a7dcd9b46398538738dc2bc25adc5de83933df25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b83173_973747ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-13T08:51:31Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "d842b8721e61ec51e4df8fe4fc4ec4bbd7187dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b69c7145_31d615d9",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-09-12T15:07:10Z",
       "side": 1,
       "message": "As WebAssembly has static types, what is the usage of the repeated calls before the tier up?",
+      "revId": "d842b8721e61ec51e4df8fe4fc4ec4bbd7187dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28aeba18_9a98acce",
+        "filename": "test/mjsunit/regress/wasm/regress-1179065.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-13T08:51:31Z",
+      "side": 1,
+      "message": "Two purposes:\n(1) Collect type feedback for calls. Not relevant in this particular case.\n(2) Make sure Liftoff gets test coverage too.\nSo you could reduce the iteration count here if you wanted. OTOH 20 runs of a tiny function is fast enough not to matter.",
+      "parentUuid": "b69c7145_31d615d9",
       "revId": "d842b8721e61ec51e4df8fe4fc4ec4bbd7187dd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
