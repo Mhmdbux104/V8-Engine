@@ -2228,12 +2228,24 @@ void Heap::CheckCollectionRequested() {
 
 #if V8_ENABLE_WEBASSEMBLY
 void Heap::EnsureWasmCanonicalRttsSize(int length) {
-  Handle<WeakArrayList> current_rtts = handle(wasm_canonical_rtts(), isolate_);
-  if (length <= current_rtts->length()) return;
-  Handle<WeakArrayList> result = WeakArrayList::EnsureSpace(
-      isolate(), current_rtts, length, AllocationType::kOld);
-  result->set_length(length);
-  set_wasm_canonical_rtts(*result);
+  {
+    Handle<WeakArrayList> current_rtts =
+        handle(wasm_canonical_rtts(), isolate_);
+    if (length <= current_rtts->length()) return;
+    Handle<WeakArrayList> new_rtts = WeakArrayList::EnsureSpace(
+        isolate(), current_rtts, length, AllocationType::kOld);
+    new_rtts->set_length(length);
+    set_wasm_canonical_rtts(*new_rtts);
+  }
+  {
+    Handle<WeakArrayList> current_wrappers =
+        handle(js_to_wasm_wrappers(), isolate_);
+    if (2 * length <= current_wrappers->length()) return;
+    Handle<WeakArrayList> new_wrappers = WeakArrayList::EnsureSpace(
+        isolate(), current_wrappers, 2 * length, AllocationType::kOld);
+    new_wrappers->set_length(2 * length);
+    set_js_to_wasm_wrappers(*new_wrappers);
+  }
 }
 #endif
 

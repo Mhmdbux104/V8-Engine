@@ -818,8 +818,8 @@ class Heap {
   }
 
 #if V8_ENABLE_WEBASSEMBLY
-  // TODO(manoskouk): Inline this if STRONG_MUTABLE_MOVABLE_ROOT_LIST setters
-  // become public.
+  // TODO(manoskouk): Consider inlining these if
+  // STRONG_MUTABLE_MOVABLE_ROOT_LIST setters become public.
   void EnsureWasmCanonicalRttsSize(int length);
 #endif
 
