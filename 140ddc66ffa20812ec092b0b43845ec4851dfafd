@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd0fe532_8840551b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-09-13T13:36:22Z",
+      "side": 1,
+      "message": "Yes, you are right. Fixing that too.",
+      "parentUuid": "618bd800_37b2eefc",
+      "range": {
+        "startLine": 16,
+        "startChar": 31,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "140ddc66ffa20812ec092b0b43845ec4851dfafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d33532b_06fff47a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54f811e_cb603ab8",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-09-13T13:36:22Z",
+      "side": 1,
+      "message": "Locally no. I changed it, let\u0027s see.",
+      "parentUuid": "2d33532b_06fff47a",
+      "range": {
+        "startLine": 793,
+        "startChar": 12,
+        "endLine": 793,
+        "endChar": 42
+      },
+      "revId": "140ddc66ffa20812ec092b0b43845ec4851dfafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6987d5e1_a30c6a53",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-09T20:26:25Z",
       "side": 1,
       "message": "nit: You can disable page promotion (`v8_flags.page_promotion \u003d false` at the start of the test) to ensure that pages remain in new space.",
+      "range": {
+        "startLine": 697,
+        "startChar": 14,
+        "endLine": 697,
+        "endChar": 31
+      },
+      "revId": "140ddc66ffa20812ec092b0b43845ec4851dfafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e59511_8b847cb1",
+        "filename": "test/unittests/heap/marking-inner-pointer-resolution-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-09-13T13:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6987d5e1_a30c6a53",
       "range": {
         "startLine": 697,
         "startChar": 14,
