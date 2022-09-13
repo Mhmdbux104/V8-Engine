@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed7ffa8_cb3a203b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-13T11:11:37Z",
+      "side": 1,
+      "message": "lgtm from my side (w/ comment)",
+      "revId": "6a2ab2023bb014be799c9d61b60cc34a3381d531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516d6c82_55ffef78",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-13T11:11:37Z",
+      "side": 1,
+      "message": "Can this be a constant coming from somewhere, so that we don\u0027t need to update this if we up the number of shapes + handlers?",
+      "range": {
+        "startLine": 1247,
+        "startChar": 22,
+        "endLine": 1247,
+        "endChar": 23
+      },
+      "revId": "6a2ab2023bb014be799c9d61b60cc34a3381d531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
