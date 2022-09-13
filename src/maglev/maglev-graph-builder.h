@@ -44,10 +44,12 @@ class MaglevGraphBuilder {
 
     StartPrologue();
     for (int i = 0; i < parameter_count(); i++) {
+      // TODO(v8:7700): Consider creating InitialValue nodes lazily.
       SetArgument(i, AddNewNode<InitialValue>(
                          {}, interpreter::Register::FromParameterIndex(i)));
     }
     BuildRegisterFrameInitialization();
+    BuildMergeStates();
     EndPrologue();
     BuildBody();
   }
@@ -56,6 +58,7 @@ class MaglevGraphBuilder {
   void SetArgument(int i, ValueNode* value);
   ValueNode* GetTaggedArgument(int i);
   void BuildRegisterFrameInitialization();
+  void BuildMergeStates();
   BasicBlock* EndPrologue();
 
   void BuildBody() {
