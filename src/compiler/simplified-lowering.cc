@@ -2964,6 +2964,15 @@ class RepresentationSelector {
         }
         return;
       }
+      case IrOpcode::kCheckBigInt64: {
+        if (InputIs(node, Type::BigInt())) {
+          VisitNoop<T>(node, truncation);
+        } else {
+          VisitUnop<T>(node, UseInfo::AnyTagged(),
+                       MachineRepresentation::kTaggedPointer);
+        }
+        return;
+      }
       case IrOpcode::kSpeculativeBigIntAsIntN:
       case IrOpcode::kSpeculativeBigIntAsUintN: {
         const bool is_asuintn =
@@ -3183,21 +3192,41 @@ class RepresentationSelector {
         // but preserves type checking which may throw exceptions. Until this
         // is fully supported, we lower to int64 operations but keep pushing
         // type constraints.
-        if (truncation.IsUsedAsWord64()) {
-          VisitBinop<T>(
-              node, UseInfo::CheckedBigIntTruncatingWord64(FeedbackSource{}),
-              MachineRepresentation::kWord64);
-          if (lower<T>()) {
-            ChangeToPureOp(node, lowering->machine()->Int64Add());
+        BigIntOperationHint hint = BigIntOperationHintOf(node->op());
+        switch (hint) {
+          case BigIntOperationHint::kBigInt64: {
+            // Truncation provides a stronger UseInfo
+            UseInfo use_info =
+                truncation.IsUsedAsWord64()
+                    ? UseInfo::CheckedBigIntTruncatingWord64(FeedbackSource{})
+                    : UseInfo::CheckedBigInt64AsWord64(FeedbackSource{});
+            VisitBinop<T>(node, use_info, MachineRepresentation::kWord64);
+            if (lower<T>()) {
+              ChangeToPureOp(node, lowering->machine()->Int64Add());
+            }
+            return;
           }
-        } else {
-          VisitBinop<T>(node,
-                        UseInfo::CheckedBigIntAsTaggedPointer(FeedbackSource{}),
-                        MachineRepresentation::kTaggedPointer);
-          if (lower<T>()) {
-            ChangeOp(node, lowering->simplified()->BigIntAdd());
+          case BigIntOperationHint::kBigInt: {
+            if (truncation.IsUsedAsWord64()) {
+              VisitBinop<T>(
+                  node,
+                  UseInfo::CheckedBigIntTruncatingWord64(FeedbackSource{}),
+                  MachineRepresentation::kWord64);
+              if (lower<T>()) {
+                ChangeToPureOp(node, lowering->machine()->Int64Add());
+              }
+            } else {
+              VisitBinop<T>(
+                  node, UseInfo::CheckedBigIntAsTaggedPointer(FeedbackSource{}),
+                  MachineRepresentation::kTaggedPointer);
+              if (lower<T>()) {
+                ChangeOp(node, lowering->simplified()->BigIntAdd());
+              }
+            }
+            return;
           }
         }
+        UNREACHABLE();
         return;
       }
       case IrOpcode::kSpeculativeBigIntSubtract: {
