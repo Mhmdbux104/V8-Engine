@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0c4f36_bdd607a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-13T12:24:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eca68896_442e8551",
+      "revId": "fe3d497ffe6a39f216006f64cbd45d3cbaf8f366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b70e71de_f81e0fc8",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-12T15:40:04Z",
       "side": 1,
       "message": "Please update the comment respectively and add the cctest from your other CL.",
+      "revId": "fe3d497ffe6a39f216006f64cbd45d3cbaf8f366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8c280c_54d70eba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-13T12:24:19Z",
+      "side": 1,
+      "message": "Which bug should I add then?",
+      "parentUuid": "b70e71de_f81e0fc8",
       "revId": "fe3d497ffe6a39f216006f64cbd45d3cbaf8f366",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
