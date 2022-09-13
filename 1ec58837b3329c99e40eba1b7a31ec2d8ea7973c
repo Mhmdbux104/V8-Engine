@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554c1419_f3022ffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-13T22:18:40Z",
+      "side": 1,
+      "message": "The two parser fixes included in this cl is independently sent to syg@ for review in https://chromium-review.googlesource.com/c/v8/v8/+/3893554",
+      "revId": "1ec58837b3329c99e40eba1b7a31ec2d8ea7973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
