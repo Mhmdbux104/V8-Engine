@@ -123,6 +123,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b51ea87a_96806b3e",
+        "filename": "src/heap/evacuation-allocator-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-13T17:06:40Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we align here as well? Maybe we don\u0027t need to because PagedSpace::AllocateRaw aligns as well. I guess it\u0027s still nice to align as soon as possible such that in the future we might be able to DCHECK the alignment in PagedSpace::AllocateRaw. Wdyt?",
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfac47c_8ce7e018",
+        "filename": "src/heap/memory-chunk-layout.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-13T17:06:40Z",
+      "side": 1,
+      "message": "Nit: Does it make sense to add a general kObjectAlignment constant? It would contain the minimum object alignment in that specific config.",
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e237f3a1_e7538a8b",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 9

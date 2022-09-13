@@ -694,6 +694,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0e6474f_a06ca54a",
+        "filename": "src/heap/free-list.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-13T17:06:40Z",
+      "side": 1,
+      "message": "Wdyt about aligning in the caller already? Then the free list code could assume \"proper\" object size already.",
+      "parentUuid": "2576f721_d82c1cd6",
+      "revId": "968339e416802c70e721ea65fb6c95855d22e84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e3c3865_0591683e",
         "filename": "src/heap/free-list.cc",
         "patchSetId": 4
