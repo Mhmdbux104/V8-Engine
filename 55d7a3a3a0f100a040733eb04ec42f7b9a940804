@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4ee986_fbe3cbca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-13T13:01:06Z",
+      "side": 1,
+      "message": "Jakob, PTAL. For reference, I uploaded the two dependent CLs as well.",
+      "revId": "55d7a3a3a0f100a040733eb04ec42f7b9a940804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
