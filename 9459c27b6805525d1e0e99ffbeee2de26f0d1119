@@ -33,6 +33,24 @@
       "message": "Seems like issue is related to \"length\" being written in big endian format with \"ValueSerializer::WriteDouble()\".\nIt causes an incorrect tag getting picked up by \"ValueDeserializer::ReadTag()\":\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/value-serializer.cc;l\u003d1258\nwhich is different from what is read on x64.\n\nReversing the bytes before a double write and after a read passes the test. \n\nMy question is should we patch ValueSerializer and reverse such bytes when needed on BE, or this is an expected behaviour and we can patch the js file or skip it?",
       "revId": "9459c27b6805525d1e0e99ffbeee2de26f0d1119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d1328f5_0ddb9c75",
+        "filename": "test/mjsunit/regress/regress-1359230.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-13T08:12:49Z",
+      "side": 1,
+      "message": "The test should not be modified actually. \n\nWe expect corrupt input to the value de-/serializer (especially with websnapshot). We should fix the serializer to handle this properly (aka throw an exception).",
+      "parentUuid": "31ec5d6a_c029dfbf",
+      "revId": "9459c27b6805525d1e0e99ffbeee2de26f0d1119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
