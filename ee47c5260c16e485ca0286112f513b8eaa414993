@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "769c9cb5_78c95219",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-13T11:14:41Z",
+      "side": 1,
+      "message": "pass `graph_` explicitly since it\u0027s not reachable through the compilation unit yet (it\u0027s still nullptr there and we only set it once the graph is fully built).",
+      "revId": "ee47c5260c16e485ca0286112f513b8eaa414993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f7b57b_d2682297",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-13T11:14:41Z",
+      "side": 1,
+      "message": "parameters() must be filled before this is called.",
+      "revId": "ee47c5260c16e485ca0286112f513b8eaa414993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
