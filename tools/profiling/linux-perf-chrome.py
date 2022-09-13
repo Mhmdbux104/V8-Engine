@@ -100,7 +100,7 @@ if options.perf_data_dir is None:
   options.perf_data_dir = Path.cwd()
 else:
   options.perf_data_dir = Path(options.perf_data_dir).absolute()
-
+options.perf_data_dir.mkdir(parents=True, exist_ok=True)
 if not options.perf_data_dir.is_dir():
   parser.error(f"--perf-data-dir={options.perf_data_dir} "
                "is not an directory or does not exist.")
@@ -203,12 +203,12 @@ log("PARALLEL POST PROCESSING: Injecting JS symbols")
 def inject_v8_symbols(perf_dat_file):
   output_file = perf_dat_file.with_suffix(".data.jitted")
   cmd = [
-      "perf", "inject", "--jit", f"--input={perf_dat_file}",
-      f"--output={output_file}"
+      "perf", "inject", "--jit", f"--input={perf_dat_file.absolute()}",
+      f"--output={output_file.absolute()}"
   ]
   try:
     subprocess.check_call(cmd)
-    print(f"Processed: {output_file}")
+    print(f"Processed: {output_file.name}")
   except:
     print(shlex.join(cmd))
     return None
@@ -237,8 +237,8 @@ for output_file in reversed(results):
 
 # ==============================================================================
 path_strings = [str(path.relative_to(old_cwd)) for path in results]
-largest_result = path_strings[-1]
-results_str = ' '.join(path_strings)
+abs_path_strings = [str(path.absolute()) for path in results]
+largest_result = abs_path_strings[-1]
 
 if not shutil.which('gcertstatus'):
   log("ANALYSIS")
