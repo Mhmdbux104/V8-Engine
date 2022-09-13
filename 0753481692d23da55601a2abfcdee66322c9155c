@@ -46,6 +46,30 @@
       },
       "revId": "0753481692d23da55601a2abfcdee66322c9155c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d39137b8_521dd99b",
+        "filename": "test/mjsunit/compiler/typedarray-resizablearraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-13T12:20:18Z",
+      "side": 1,
+      "message": "You could also use the `Function` constructor and string manipulation to achieve a similar effect with less code duplication.",
+      "parentUuid": "62501ff1_1379884b",
+      "range": {
+        "startLine": 12,
+        "startChar": 34,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "0753481692d23da55601a2abfcdee66322c9155c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
