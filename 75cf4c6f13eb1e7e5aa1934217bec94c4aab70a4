@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "855113ab_7d979222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-13T14:39:56Z",
+      "side": 1,
+      "message": "Very cool!",
+      "revId": "75cf4c6f13eb1e7e5aa1934217bec94c4aab70a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4b1cf39_ae681717",
@@ -48,6 +65,41 @@
       "writtenOn": "2022-09-13T14:28:04Z",
       "side": 1,
       "message": "Any reason this is here in isolate? I would prefer this method invocation in the heap setup itself as an heap-internal implementation detail.",
+      "revId": "75cf4c6f13eb1e7e5aa1934217bec94c4aab70a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e09c861_374a4d9a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4325,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-13T14:39:56Z",
+      "side": 1,
+      "message": "I am also wondering whether we need to include to-space here. You already add fillers when allocating new space pages, so could we not",
+      "parentUuid": "c4b1cf39_ae681717",
+      "revId": "75cf4c6f13eb1e7e5aa1934217bec94c4aab70a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c43ee45_fe15aa86",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-13T14:39:56Z",
+      "side": 1,
+      "message": "Nit: I would only add this method to SemiSpaceNewSpace and just check check the minor mc flag in the invocation.",
       "revId": "75cf4c6f13eb1e7e5aa1934217bec94c4aab70a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
