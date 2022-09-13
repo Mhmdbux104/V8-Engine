@@ -5,6 +5,7 @@
 #include "src/wasm/canonical-types.h"
 
 #include "src/wasm/wasm-engine.h"
+#include "src/wasm/wasm-opcodes.h"
 
 namespace v8 {
 namespace internal {
@@ -68,8 +69,15 @@ uint32_t TypeCanonicalizer::AddRecursiveGroup(const FunctionSig* sig) {
     canonical_index = static_cast<int>(canonical_supertypes_.size());
     // We need to copy the signature in the local zone, or else we risk
     // storing a dangling pointer in the future.
-    FunctionSig* allocated_sig = zone_.New<FunctionSig>(*sig);
+    auto builder = FunctionSig::Builder(&zone_, sig->return_count(),
+                                        sig->parameter_count());
+    for (auto type : sig->returns()) builder.AddReturn(type);
+    for (auto type : sig->parameters()) builder.AddParam(type);
+    const FunctionSig* allocated_sig = builder.Build();
+    CanonicalGroup group;
+    group.types.resize(1);
     group.types[0].type_def = TypeDefinition(allocated_sig, kNoSuperType);
+    group.types[0].is_relative_supertype = false;
     canonical_groups_.emplace(group, canonical_index);
     canonical_supertypes_.emplace_back(kNoSuperType);
   }
