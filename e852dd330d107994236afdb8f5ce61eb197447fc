@@ -16,6 +16,24 @@
       "message": "PTAL",
       "revId": "e852dd330d107994236afdb8f5ce61eb197447fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad0a7bf_e4caf348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-13T15:02:33Z",
+      "side": 1,
+      "message": "BTW, I mentioned some issue with the trap expecting a Wasm frame this morning. I found that this is related to this old commit: https://codereview.chromium.org/2685583003, which adds the __ LeaveFrame(StackFrame::WASM_COMPILED) in the trap to emulate the unwinder when there is no exception support (typically for cctests).\nThis is a mjsunit test though, not a cctest, but the wasm_runtime_exception_support flag is not set on wrappers, so the generated code \"believes\" that there is no exception support and unwinds the frame.\nAnyway, this is just for out-of-line traps. Throwing the exception directly seems to work.",
+      "parentUuid": "0e844fcb_a756cdaa",
+      "revId": "e852dd330d107994236afdb8f5ce61eb197447fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
