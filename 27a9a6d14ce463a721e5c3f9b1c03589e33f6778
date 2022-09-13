@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "27a9a6d14ce463a721e5c3f9b1c03589e33f6778",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c11e07_03def593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-09-13T05:35:24Z",
+      "side": 1,
+      "message": "ltgm \u0026 thanks",
+      "revId": "27a9a6d14ce463a721e5c3f9b1c03589e33f6778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2af9796_c24b8514",
+        "filename": "tools/clusterfuzz/js_fuzzer/tools/minimize.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-09-13T05:35:24Z",
+      "side": 1,
+      "message": "nit: These outer brackets aren\u0027t required.",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "27a9a6d14ce463a721e5c3f9b1c03589e33f6778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
