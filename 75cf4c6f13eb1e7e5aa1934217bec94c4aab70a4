@@ -33,6 +33,23 @@
       "message": "isolate.cc lgtm",
       "revId": "75cf4c6f13eb1e7e5aa1934217bec94c4aab70a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b1cf39_ae681717",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4325,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-13T14:28:04Z",
+      "side": 1,
+      "message": "Any reason this is here in isolate? I would prefer this method invocation in the heap setup itself as an heap-internal implementation detail.",
+      "revId": "75cf4c6f13eb1e7e5aa1934217bec94c4aab70a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
