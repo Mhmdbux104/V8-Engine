@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853480c6_7bda4fa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-09-13T20:40:42Z",
+      "side": 1,
+      "message": "After this CL, folks who need to update v8heapconst.py need to add v8_enable_sandbox \u003d true to their gn args. I\u0027ve filed https://crbug.com/v8/13281 to track updating documentation to match this.",
+      "revId": "0e2dbaac6b3d355b04460634742752dfeb2071d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
