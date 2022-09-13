@@ -10,7 +10,7 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-V8_EXPORT_PRIVATE TypeCanonicalizer* GetTypeCanonicalizer() {
+TypeCanonicalizer* GetTypeCanonicalizer() {
   return GetWasmEngine()->type_canonicalizer();
 }
 
@@ -53,6 +53,27 @@ void TypeCanonicalizer::AddRecursiveGroup(WasmModule* module, uint32_t size) {
     }
     canonical_groups_.emplace(group, first_canonical_index);
   }
+}
+
+uint32_t TypeCanonicalizer::AddRecursiveGroup(const FunctionSig* sig) {
+  base::MutexGuard mutex_guard(&mutex_);
+  // Types in the signature must be module-independent.
+  for (ValueType type : sig->all()) DCHECK(!type.has_index());
+  CanonicalGroup group;
+  group.types.resize(1);
+  group.types[0].type_def = TypeDefinition(sig, kNoSuperType);
+  group.types[0].is_relative_supertype = false;
+  int canonical_index = FindCanonicalGroup(group);
+  if (canonical_index < 0) {
+    canonical_index = static_cast<int>(canonical_supertypes_.size());
+    // We need to copy the signature in the local zone, or else we risk
+    // storing a dangling pointer in the future.
+    FunctionSig* allocated_sig = zone_.New<FunctionSig>(*sig);
+    group.types[0].type_def = TypeDefinition(allocated_sig, kNoSuperType);
+    canonical_groups_.emplace(group, canonical_index);
+    canonical_supertypes_.emplace_back(kNoSuperType);
+  }
+  return canonical_index;
 }
 
 // An index in a type gets mapped to a relative index if it is inside the new
