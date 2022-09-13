@@ -60,19 +60,49 @@ enum class Unit {
 
 // Struct
 
-// only for BalanceTime
-struct UnbalancedTimeRecordCommon {
-  double hour;
-  double minute;
-  double second;
-  double millisecond;
-  double microsecond;
-  double nanosecond;
-};
-
 using temporal::DateRecordCommon;
 using temporal::DateTimeRecordCommon;
 using temporal::TimeRecordCommon;
+
+#define ASSERT_IS_INTEGER(x) DCHECK_EQ(x, std::round(x))
+
+#define ASSERT_DATE_RECORD_FIELDS_ARE_INTEGERS(d) \
+  ASSERT_IS_INTEGER((d).year);                    \
+  ASSERT_IS_INTEGER((d).month);                   \
+  ASSERT_IS_INTEGER((d).day);
+
+#define ASSERT_TIME_RECORD_FIELDS_ARE_INTEGERS(d) \
+  ASSERT_IS_INTEGER((d).hour);                    \
+  ASSERT_IS_INTEGER((d).minute);                  \
+  ASSERT_IS_INTEGER((d).second);                  \
+  ASSERT_IS_INTEGER((d).millisecond);             \
+  ASSERT_IS_INTEGER((d).microsecond);             \
+  ASSERT_IS_INTEGER((d).nanosecond);
+
+#define ASSERT_DATE_TIME_RECORD_FIELDS_ARE_INTEGERS(d) \
+  ASSERT_DATE_RECORD_FIELDS_ARE_INTEGERS((d).date);    \
+  ASSERT_TIME_RECORD_FIELDS_ARE_INTEGERS((d).time);
+
+#define ASSERT_DATE_DURATION_FIELDS_ARE_INTEGERS(d) \
+  ASSERT_IS_INTEGER((d).years);                     \
+  ASSERT_IS_INTEGER((d).months);                    \
+  ASSERT_IS_INTEGER((d).weeks);                     \
+  ASSERT_IS_INTEGER((d).days);
+
+#define ASSERT_TIME_DURATION_FIELDS_ARE_INTEGERS(d) \
+  ASSERT_IS_INTEGER((d).days);                      \
+  ASSERT_IS_INTEGER((d).hour);                      \
+  ASSERT_IS_INTEGER((d).minute);                    \
+  ASSERT_IS_INTEGER((d).second);                    \
+  ASSERT_IS_INTEGER((d).millisecond);               \
+  ASSERT_IS_INTEGER((d).microsecond);               \
+  ASSERT_IS_INTEGER((d).nanosecond);
+
+#define ASSERT_DATE_TIME_DURATION_FIELDS_ARE_INTEGERS(d) \
+  ASSERT_IS_INTEGER((d).years);                          \
+  ASSERT_IS_INTEGER((d).months);                         \
+  ASSERT_IS_INTEGER((d).weeks);                          \
+  ASSERT_TIME_DURATION_FIELDS_ARE_INTEGERS((d).time_duration);
 
 struct DateRecord {
   DateRecordCommon date;
@@ -410,7 +440,7 @@ Handle<BigInt> GetEpochFromISOParts(Isolate* isolate,
 int32_t DurationSign(Isolate* isolaet, const DurationRecord& dur);
 
 // #sec-temporal-isodaysinmonth
-int32_t ISODaysInMonth(Isolate* isolate, int32_t year, int32_t month);
+double ISODaysInMonth(Isolate* isolate, double year, double month);
 
 // #sec-temporal-isodaysinyear
 int32_t ISODaysInYear(Isolate* isolate, int32_t year);
@@ -425,11 +455,11 @@ int32_t CompareISODate(const DateRecordCommon& date1,
                        const DateRecordCommon& date2);
 
 // #sec-temporal-balanceisoyearmonth
-void BalanceISOYearMonth(Isolate* isolate, int32_t* year, int32_t* month);
+void BalanceISOYearMonth(Isolate* isolate, double* year, double* month);
 
 // #sec-temporal-balancetime
 V8_WARN_UNUSED_RESULT DateTimeRecordCommon
-BalanceTime(const UnbalancedTimeRecordCommon& time);
+BalanceTime(const TimeRecordCommon& time);
 
 // #sec-temporal-differencetime
 V8_WARN_UNUSED_RESULT Maybe<TimeDurationRecord> DifferenceTime(
@@ -857,8 +887,8 @@ MaybeHandle<JSTemporalPlainTime> CreateTemporalTime(
 // #sec-temporal-createtemporalmonthday
 MaybeHandle<JSTemporalPlainMonthDay> CreateTemporalMonthDay(
     Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    int32_t iso_month, int32_t iso_day, Handle<JSReceiver> calendar,
-    int32_t reference_iso_year) {
+    double iso_month, double iso_day, Handle<JSReceiver> calendar,
+    double reference_iso_year) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: isoMonth, isoDay, and referenceISOYear are integers.
   // 2. Assert: Type(calendar) is Object.
@@ -905,8 +935,8 @@ MaybeHandle<JSTemporalPlainMonthDay> CreateTemporalMonthDay(
 // #sec-temporal-createtemporalyearmonth
 MaybeHandle<JSTemporalPlainYearMonth> CreateTemporalYearMonth(
     Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    int32_t iso_year, int32_t iso_month, Handle<JSReceiver> calendar,
-    int32_t reference_iso_day) {
+    double iso_year, double iso_month, Handle<JSReceiver> calendar,
+    double reference_iso_day) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: isoYear, isoMonth, and referenceISODay are integers.
   // 2. Assert: Type(calendar) is Object.
@@ -1646,9 +1676,12 @@ Handle<String> TemporalTimeToString(Isolate* isolate,
                                     Precision precision) {
   return TemporalTimeToString(
       isolate,
-      {temporal_time->iso_hour(), temporal_time->iso_minute(),
-       temporal_time->iso_second(), temporal_time->iso_millisecond(),
-       temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()},
+      {static_cast<double>(temporal_time->iso_hour()),
+       static_cast<double>(temporal_time->iso_minute()),
+       static_cast<double>(temporal_time->iso_second()),
+       static_cast<double>(temporal_time->iso_millisecond()),
+       static_cast<double>(temporal_time->iso_microsecond()),
+       static_cast<double>(temporal_time->iso_nanosecond())},
       precision);
 }
 
@@ -1803,11 +1836,15 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
   // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
   // dateTime.[[ISONanosecond]]).
   Handle<BigInt> epoch_nanoseconds = GetEpochFromISOParts(
-      isolate,
-      {{date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
-       {date_time->iso_hour(), date_time->iso_minute(), date_time->iso_second(),
-        date_time->iso_millisecond(), date_time->iso_microsecond(),
-        date_time->iso_nanosecond()}});
+      isolate, {{static_cast<double>(date_time->iso_year()),
+                 static_cast<double>(date_time->iso_month()),
+                 static_cast<double>(date_time->iso_day())},
+                {static_cast<double>(date_time->iso_hour()),
+                 static_cast<double>(date_time->iso_minute()),
+                 static_cast<double>(date_time->iso_second()),
+                 static_cast<double>(date_time->iso_millisecond()),
+                 static_cast<double>(date_time->iso_microsecond()),
+                 static_cast<double>(date_time->iso_nanosecond())}});
 
   // 8. Let dayBeforeNs be epochNanoseconds - ℤ(nsPerDay).
   Handle<BigInt> one_day_in_ns = BigInt::FromUint64(isolate, 86400000000000ULL);
@@ -1863,16 +1900,19 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
     DateTimeRecordCommon earlier;
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, earlier,
-        AddDateTime(
-            isolate,
-            {{date_time->iso_year(), date_time->iso_month(),
-              date_time->iso_day()},
-             {date_time->iso_hour(), date_time->iso_minute(),
-              date_time->iso_second(), date_time->iso_millisecond(),
-              date_time->iso_microsecond(), date_time->iso_nanosecond()}},
-            handle(date_time->calendar(), isolate),
-            {0, 0, 0, {0, 0, 0, 0, 0, 0, -nanoseconds}},
-            isolate->factory()->undefined_value()),
+        AddDateTime(isolate,
+                    {{static_cast<double>(date_time->iso_year()),
+                      static_cast<double>(date_time->iso_month()),
+                      static_cast<double>(date_time->iso_day())},
+                     {static_cast<double>(date_time->iso_hour()),
+                      static_cast<double>(date_time->iso_minute()),
+                      static_cast<double>(date_time->iso_second()),
+                      static_cast<double>(date_time->iso_millisecond()),
+                      static_cast<double>(date_time->iso_microsecond()),
+                      static_cast<double>(date_time->iso_nanosecond())}},
+                    handle(date_time->calendar(), isolate),
+                    {0, 0, 0, {0, 0, 0, 0, 0, 0, -nanoseconds}},
+                    isolate->factory()->undefined_value()),
         Handle<JSTemporalInstant>());
     // See https://github.com/tc39/proposal-temporal/issues/1816
     // b. Let earlierDateTime be ? CreateTemporalDateTime(earlier.[[Year]],
@@ -1915,11 +1955,15 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, later,
       AddDateTime(isolate,
-                  {{date_time->iso_year(), date_time->iso_month(),
-                    date_time->iso_day()},
-                   {date_time->iso_hour(), date_time->iso_minute(),
-                    date_time->iso_second(), date_time->iso_millisecond(),
-                    date_time->iso_microsecond(), date_time->iso_nanosecond()}},
+                  {{static_cast<double>(date_time->iso_year()),
+                    static_cast<double>(date_time->iso_month()),
+                    static_cast<double>(date_time->iso_day())},
+                   {static_cast<double>(date_time->iso_hour()),
+                    static_cast<double>(date_time->iso_minute()),
+                    static_cast<double>(date_time->iso_second()),
+                    static_cast<double>(date_time->iso_millisecond()),
+                    static_cast<double>(date_time->iso_microsecond()),
+                    static_cast<double>(date_time->iso_nanosecond())}},
                   handle(date_time->calendar(), isolate),
                   {0, 0, 0, {0, 0, 0, 0, 0, 0, nanoseconds}},
                   isolate->factory()->undefined_value()),
@@ -2501,8 +2545,9 @@ MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
       // plainDateTime.[[Calendar]]).
       return CreateTemporalDate(
                  isolate,
-                 {plain_date_time->iso_year(), plain_date_time->iso_month(),
-                  plain_date_time->iso_day()},
+                 {static_cast<double>(plain_date_time->iso_year()),
+                  static_cast<double>(plain_date_time->iso_month()),
+                  static_cast<double>(plain_date_time->iso_day())},
                  handle(plain_date_time->calendar(), isolate))
           .ToHandleChecked();
     }
@@ -2518,8 +2563,9 @@ MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
       Handle<JSTemporalPlainDateTime> date_time =
           Handle<JSTemporalPlainDateTime>::cast(item);
       return CreateTemporalDate(isolate,
-                                {date_time->iso_year(), date_time->iso_month(),
-                                 date_time->iso_day()},
+                                {static_cast<double>(date_time->iso_year()),
+                                 static_cast<double>(date_time->iso_month()),
+                                 static_cast<double>(date_time->iso_day())},
                                 handle(date_time->calendar(), isolate))
           .ToHandleChecked();
     }
@@ -2636,12 +2682,12 @@ Maybe<TimeRecordCommon> RegulateTime(Isolate* isolate,
       // 3. If overflow is "constrain", then
       // a. Return ! ConstrainTime(hour, minute, second, millisecond,
       // microsecond, nanosecond).
-      result.hour = std::max(std::min(result.hour, 23), 0);
-      result.minute = std::max(std::min(result.minute, 59), 0);
-      result.second = std::max(std::min(result.second, 59), 0);
-      result.millisecond = std::max(std::min(result.millisecond, 999), 0);
-      result.microsecond = std::max(std::min(result.microsecond, 999), 0);
-      result.nanosecond = std::max(std::min(result.nanosecond, 999), 0);
+      result.hour = std::max(std::min(result.hour, 23.0), 0.0);
+      result.minute = std::max(std::min(result.minute, 59.0), 0.0);
+      result.second = std::max(std::min(result.second, 59.0), 0.0);
+      result.millisecond = std::max(std::min(result.millisecond, 999.0), 0.0);
+      result.microsecond = std::max(std::min(result.microsecond, 999.0), 0.0);
+      result.nanosecond = std::max(std::min(result.nanosecond, 999.0), 0.0);
       return Just(result);
     }
     case ShowOverflow::kReject:
@@ -2702,12 +2748,14 @@ MaybeHandle<JSTemporalPlainTime> ToTemporalTime(
       // plainDateTime.[[ISOMinute]], plainDateTime.[[ISOSecond]],
       // plainDateTime.[[ISOMillisecond]], plainDateTime.[[ISOMicrosecond]],
       // plainDateTime.[[ISONanosecond]]).
-      return CreateTemporalTime(isolate, {plain_date_time->iso_hour(),
-                                          plain_date_time->iso_minute(),
-                                          plain_date_time->iso_second(),
-                                          plain_date_time->iso_millisecond(),
-                                          plain_date_time->iso_microsecond(),
-                                          plain_date_time->iso_nanosecond()})
+      return CreateTemporalTime(
+                 isolate,
+                 {static_cast<double>(plain_date_time->iso_hour()),
+                  static_cast<double>(plain_date_time->iso_minute()),
+                  static_cast<double>(plain_date_time->iso_second()),
+                  static_cast<double>(plain_date_time->iso_millisecond()),
+                  static_cast<double>(plain_date_time->iso_microsecond()),
+                  static_cast<double>(plain_date_time->iso_nanosecond())})
           .ToHandleChecked();
     }
     // c. If item has an [[InitializedTemporalDateTime]] internal slot, then
@@ -2718,10 +2766,12 @@ MaybeHandle<JSTemporalPlainTime> ToTemporalTime(
       Handle<JSTemporalPlainDateTime> date_time =
           Handle<JSTemporalPlainDateTime>::cast(item);
       return CreateTemporalTime(
-                 isolate,
-                 {date_time->iso_hour(), date_time->iso_minute(),
-                  date_time->iso_second(), date_time->iso_millisecond(),
-                  date_time->iso_microsecond(), date_time->iso_nanosecond()})
+                 isolate, {static_cast<double>(date_time->iso_hour()),
+                           static_cast<double>(date_time->iso_minute()),
+                           static_cast<double>(date_time->iso_second()),
+                           static_cast<double>(date_time->iso_millisecond()),
+                           static_cast<double>(date_time->iso_microsecond()),
+                           static_cast<double>(date_time->iso_nanosecond())})
           .ToHandleChecked();
     }
     // d. Let calendar be ? GetTemporalCalendarWithISODefault(item).
@@ -4656,7 +4706,7 @@ Maybe<TimeRecordCommon> ToTemporalTimeRecordOrPartialTime(
   // 3. Let _any_ be *false*.
   bool any = false;
   // 4. For each row of Table 4, except the header row, in table order, do
-  std::array<std::pair<Handle<String>, int32_t*>, 6> table4 = {
+  std::array<std::pair<Handle<String>, double*>, 6> table4 = {
       {{factory->hour_string(), &result.hour},
        {factory->microsecond_string(), &result.microsecond},
        {factory->millisecond_string(), &result.millisecond},
@@ -5000,7 +5050,9 @@ DateRecordCommon BalanceISODate(Isolate* isolate,
   isolate->date_cache()->BreakDownTime(ms, &year, &month, &day, &wday, &hour,
                                        &minute, &second, &millisecond);
 
-  return CreateISODateRecord(isolate, {year, month + 1, day});
+  return CreateISODateRecord(
+      isolate, {static_cast<double>(year), static_cast<double>(month + 1),
+                static_cast<double>(day)});
 }
 
 // #sec-temporal-adddatetime
@@ -5053,8 +5105,9 @@ Maybe<DateTimeRecordCommon> AddDateTime(Isolate* isolate,
   // timeResult.[[Second]], [[Millisecond]]: timeResult.[[Millisecond]],
   // [[Microsecond]]: timeResult.[[Microsecond]], [[Nanosecond]]:
   // timeResult.[[Nanosecond]], }.
-  time_result.date = {added_date->iso_year(), added_date->iso_month(),
-                      added_date->iso_day()};
+  time_result.date = {static_cast<double>(added_date->iso_year()),
+                      static_cast<double>(added_date->iso_month()),
+                      static_cast<double>(added_date->iso_day())};
   return Just(time_result);
 }
 
@@ -5426,11 +5479,11 @@ MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
   Handle<JSTemporalPlainDate> date_part;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, date_part,
-      CreateTemporalDate(
-          isolate,
-          {temporal_date_time->iso_year(), temporal_date_time->iso_month(),
-           temporal_date_time->iso_day()},
-          calendar),
+      CreateTemporalDate(isolate,
+                         {static_cast<double>(temporal_date_time->iso_year()),
+                          static_cast<double>(temporal_date_time->iso_month()),
+                          static_cast<double>(temporal_date_time->iso_day())},
+                         calendar),
       BigInt);
   // 6. Let dateDuration be ? CreateTemporalDuration(years, months, weeks, days,
   // 0, 0, 0, 0, 0, 0).
@@ -5460,13 +5513,15 @@ MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
       isolate, intermediate_date_time,
       temporal::CreateTemporalDateTime(
           isolate,
-          {{added_date->iso_year(), added_date->iso_month(),
-            added_date->iso_day()},
-           {temporal_date_time->iso_hour(), temporal_date_time->iso_minute(),
-            temporal_date_time->iso_second(),
-            temporal_date_time->iso_millisecond(),
-            temporal_date_time->iso_microsecond(),
-            temporal_date_time->iso_nanosecond()}},
+          {{static_cast<double>(added_date->iso_year()),
+            static_cast<double>(added_date->iso_month()),
+            static_cast<double>(added_date->iso_day())},
+           {static_cast<double>(temporal_date_time->iso_hour()),
+            static_cast<double>(temporal_date_time->iso_minute()),
+            static_cast<double>(temporal_date_time->iso_second()),
+            static_cast<double>(temporal_date_time->iso_millisecond()),
+            static_cast<double>(temporal_date_time->iso_microsecond()),
+            static_cast<double>(temporal_date_time->iso_nanosecond())}},
           calendar),
       BigInt);
   // 9. Let intermediateInstant be ? BuiltinTimeZoneGetInstantFor(timeZone,
@@ -5604,17 +5659,24 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
       isolate, date_difference,
       DifferenceISODateTime(
           isolate,
-          {{start_date_time->iso_year(), start_date_time->iso_month(),
-            start_date_time->iso_day()},
-           {start_date_time->iso_hour(), start_date_time->iso_minute(),
-            start_date_time->iso_second(), start_date_time->iso_millisecond(),
-            start_date_time->iso_microsecond(),
-            start_date_time->iso_nanosecond()}},
-          {{end_date_time->iso_year(), end_date_time->iso_month(),
-            end_date_time->iso_day()},
-           {end_date_time->iso_hour(), end_date_time->iso_minute(),
-            end_date_time->iso_second(), end_date_time->iso_millisecond(),
-            end_date_time->iso_microsecond(), end_date_time->iso_nanosecond()}},
+          {{static_cast<double>(start_date_time->iso_year()),
+            static_cast<double>(start_date_time->iso_month()),
+            static_cast<double>(start_date_time->iso_day())},
+           {static_cast<double>(start_date_time->iso_hour()),
+            static_cast<double>(start_date_time->iso_minute()),
+            static_cast<double>(start_date_time->iso_second()),
+            static_cast<double>(start_date_time->iso_millisecond()),
+            static_cast<double>(start_date_time->iso_microsecond()),
+            static_cast<double>(start_date_time->iso_nanosecond())}},
+          {{static_cast<double>(end_date_time->iso_year()),
+            static_cast<double>(end_date_time->iso_month()),
+            static_cast<double>(end_date_time->iso_day())},
+           {static_cast<double>(end_date_time->iso_hour()),
+            static_cast<double>(end_date_time->iso_minute()),
+            static_cast<double>(end_date_time->iso_second()),
+            static_cast<double>(end_date_time->iso_millisecond()),
+            static_cast<double>(end_date_time->iso_microsecond()),
+            static_cast<double>(end_date_time->iso_nanosecond())}},
           calendar, Unit::kDay, isolate->factory()->NewJSObjectWithNullProto(),
           method_name),
       Nothing<NanosecondsToDaysResult>());
@@ -6019,7 +6081,7 @@ bool IsISOLeapYear(Isolate* isolate, int32_t year) {
 }
 
 // #sec-temporal-isodaysinmonth
-int32_t ISODaysInMonth(Isolate* isolate, int32_t year, int32_t month) {
+double ISODaysInMonth(Isolate* isolate, double year, double month) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Assert: year is an integer.
@@ -6027,7 +6089,9 @@ int32_t ISODaysInMonth(Isolate* isolate, int32_t year, int32_t month) {
   DCHECK_GE(month, 1);
   DCHECK_LE(month, 12);
   // 3. If month is 1, 3, 5, 7, 8, 10, or 12, return 31.
-  if (month % 2 == ((month < 8) ? 1 : 0)) return 31;
+  if (month == 1 || month == 3 || month == 5 || month == 7 || month == 8 ||
+      month == 10 || month == 12)
+    return 31;
   // 4. If month is 4, 6, 9, or 11, return 30.
   DCHECK(month == 2 || month == 4 || month == 6 || month == 9 || month == 11);
   if (month != 2) return 30;
@@ -6135,21 +6199,23 @@ inline int32_t floor_divid(int32_t a, int32_t b) {
   return (((a) / (b)) + ((((a) < 0) && (((a) % (b)) != 0)) ? -1 : 0));
 }
 // #sec-temporal-balanceisoyearmonth
-void BalanceISOYearMonth(Isolate* isolate, int32_t* year, int32_t* month) {
+void BalanceISOYearMonth(Isolate* isolate, double* year, double* month) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Assert: year and month are integers.
+  ASSERT_IS_INTEGER(*year);
+  ASSERT_IS_INTEGER(*month);
   // 2. Set year to year + floor((month - 1) / 12).
   *year += floor_divid((*month - 1), 12);
   // 3. Set month to (month − 1) modulo 12 + 1.
-  *month = static_cast<int32_t>(modulo(*month - 1, 12)) + 1;
+  *month = (modulo(*month - 1, 12)) + 1;
 
   // 4. Return the new Record { [[Year]]: year, [[Month]]: month }.
 }
 // #sec-temporal-balancetime
-DateTimeRecordCommon BalanceTime(const UnbalancedTimeRecordCommon& input) {
+DateTimeRecordCommon BalanceTime(const TimeRecordCommon& input) {
   TEMPORAL_ENTER_FUNC();
-  UnbalancedTimeRecordCommon time(input);
+  TimeRecordCommon time(input);
   TimeRecordCommon result;
 
   // 1. Assert: hour, minute, second, millisecond, microsecond, and nanosecond
@@ -6175,7 +6241,7 @@ DateTimeRecordCommon BalanceTime(const UnbalancedTimeRecordCommon& input) {
   // 11. Set minute to minute modulo 60.
   result.minute = modulo(time.minute, 60);
   // 12. Let days be floor(hour / 24).
-  int32_t days = std::floor(time.hour / 24.0);
+  double days = std::floor(time.hour / 24.0);
   // 13. Set hour to hour modulo 24.
   result.hour = modulo(time.hour, 24);
   // 14. Return the new Record { [[Days]]: days, [[Hour]]: hour, [[Minute]]:
@@ -6332,7 +6398,7 @@ Handle<BigInt> TotalDurationNanoseconds(Isolate* isolate,
 
 Maybe<DateRecordCommon> RegulateISODate(Isolate* isolate, ShowOverflow overflow,
                                         const DateRecordCommon& date);
-Maybe<int32_t> ResolveISOMonth(Isolate* isolate, Handle<JSReceiver> fields);
+Maybe<double> ResolveISOMonth(Isolate* isolate, Handle<JSReceiver> fields);
 
 // #sec-temporal-isomonthdayfromfields
 Maybe<DateRecordCommon> ISOMonthDayFromFields(Isolate* isolate,
@@ -8061,8 +8127,9 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
       // value.[[Calendar]]).
       return CreateTemporalDate(
           isolate,
-          {date_time_value->iso_year(), date_time_value->iso_month(),
-           date_time_value->iso_day()},
+          {static_cast<double>(date_time_value->iso_year()),
+           static_cast<double>(date_time_value->iso_month()),
+           static_cast<double>(date_time_value->iso_day())},
           handle(date_time_value->calendar(), isolate));
     }
     // c. Let calendar be ? GetTemporalCalendarWithISODefault(value).
@@ -8313,17 +8380,24 @@ Maybe<DurationRecord> DifferenceZonedDateTime(
       isolate, date_difference,
       DifferenceISODateTime(
           isolate,
-          {{start_date_time->iso_year(), start_date_time->iso_month(),
-            start_date_time->iso_day()},
-           {start_date_time->iso_hour(), start_date_time->iso_minute(),
-            start_date_time->iso_second(), start_date_time->iso_millisecond(),
-            start_date_time->iso_microsecond(),
-            start_date_time->iso_nanosecond()}},
-          {{end_date_time->iso_year(), end_date_time->iso_month(),
-            end_date_time->iso_day()},
-           {end_date_time->iso_hour(), end_date_time->iso_minute(),
-            end_date_time->iso_second(), end_date_time->iso_millisecond(),
-            end_date_time->iso_microsecond(), end_date_time->iso_nanosecond()}},
+          {{static_cast<double>(start_date_time->iso_year()),
+            static_cast<double>(start_date_time->iso_month()),
+            static_cast<double>(start_date_time->iso_day())},
+           {static_cast<double>(start_date_time->iso_hour()),
+            static_cast<double>(start_date_time->iso_minute()),
+            static_cast<double>(start_date_time->iso_second()),
+            static_cast<double>(start_date_time->iso_millisecond()),
+            static_cast<double>(start_date_time->iso_microsecond()),
+            static_cast<double>(start_date_time->iso_nanosecond())}},
+          {{static_cast<double>(end_date_time->iso_year()),
+            static_cast<double>(end_date_time->iso_month()),
+            static_cast<double>(end_date_time->iso_day())},
+           {static_cast<double>(end_date_time->iso_hour()),
+            static_cast<double>(end_date_time->iso_minute()),
+            static_cast<double>(end_date_time->iso_second()),
+            static_cast<double>(end_date_time->iso_millisecond()),
+            static_cast<double>(end_date_time->iso_microsecond()),
+            static_cast<double>(end_date_time->iso_nanosecond())}},
           calendar, largest_unit, options, method_name),
       Nothing<DurationRecord>());
 
@@ -9552,13 +9626,13 @@ Maybe<DateRecordCommon> RegulateISODate(Isolate* isolate, ShowOverflow overflow,
     case ShowOverflow::kConstrain:
       DateRecordCommon result(date);
       // a. Set month to ! ConstrainToRange(month, 1, 12).
-      result.month = std::max(std::min(result.month, 12), 1);
+      result.month = std::max(std::min(result.month, 12.0), 1.0);
       // b. Set day to ! ConstrainToRange(day, 1, ! ISODaysInMonth(year,
       // month)).
       result.day =
           std::max(std::min(result.day,
                             ISODaysInMonth(isolate, result.year, result.month)),
-                   1);
+                   1.0);
       // c. Return the Record { [[Year]]: year, [[Month]]: month, [[Day]]: day
       // }.
       return Just(result);
@@ -9566,22 +9640,21 @@ Maybe<DateRecordCommon> RegulateISODate(Isolate* isolate, ShowOverflow overflow,
 }
 
 // #sec-temporal-regulateisoyearmonth
-Maybe<int32_t> RegulateISOYearMonth(Isolate* isolate, ShowOverflow overflow,
-                                    int32_t month) {
+Maybe<double> RegulateISOYearMonth(Isolate* isolate, ShowOverflow overflow,
+                                   double month) {
   // 1. Assert: year and month are integers.
   // 2. Assert: overflow is either "constrain" or "reject".
   switch (overflow) {
     // 3. If overflow is "constrain", then
     case ShowOverflow::kConstrain:
       // a. Return ! ConstrainISOYearMonth(year, month).
-      return Just(std::max(std::min(month, 12), 1));
+      return Just(std::max(std::min(month, 12.0), 1.0));
     // 4. If overflow is "reject", then
     case ShowOverflow::kReject:
       // a. If ! IsValidISOMonth(month) is false, throw a RangeError exception.
       if (month < 1 || 12 < month) {
-        THROW_NEW_ERROR_RETURN_VALUE(isolate,
-                                     NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
-                                     Nothing<int32_t>());
+        THROW_NEW_ERROR_RETURN_VALUE(
+            isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(), Nothing<double>());
       }
       // b. Return the new Record { [[Year]]: year, [[Month]]: month }.
       return Just(month);
@@ -9591,7 +9664,7 @@ Maybe<int32_t> RegulateISOYearMonth(Isolate* isolate, ShowOverflow overflow,
 }
 
 // #sec-temporal-resolveisomonth
-Maybe<int32_t> ResolveISOMonth(Isolate* isolate, Handle<JSReceiver> fields) {
+Maybe<double> ResolveISOMonth(Isolate* isolate, Handle<JSReceiver> fields) {
   Factory* factory = isolate->factory();
   // 1. Let month be ! Get(fields, "month").
   Handle<Object> month_obj =
@@ -9606,21 +9679,21 @@ Maybe<int32_t> ResolveISOMonth(Isolate* isolate, Handle<JSReceiver> fields) {
     // a. If month is undefined, throw a TypeError exception.
     if (month_obj->IsUndefined(isolate)) {
       THROW_NEW_ERROR_RETURN_VALUE(
-          isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(), Nothing<int32_t>());
+          isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(), Nothing<double>());
     }
     // b. Return month.
     // Note: In Temporal spec, "month" in fields is always converted by
     // ToPositiveInteger inside PrepareTemporalFields before calling
     // ResolveISOMonth. Therefore the month_obj is always a positive integer.
     DCHECK(month_obj->IsSmi() || month_obj->IsHeapNumber());
-    return Just(FastD2I(month_obj->Number()));
+    return Just(month_obj->Number());
   }
   // 4. Assert: Type(monthCode) is String.
   DCHECK(month_code_obj->IsString());
   Handle<String> month_code;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, month_code,
                                    Object::ToString(isolate, month_code_obj),
-                                   Nothing<int32_t>());
+                                   Nothing<double>());
   // 5. Let monthLength be the length of monthCode.
   // 6. If monthLength is not 3, throw a RangeError exception.
   if (month_code->length() != 3) {
@@ -9628,7 +9701,7 @@ Maybe<int32_t> ResolveISOMonth(Isolate* isolate, Handle<JSReceiver> fields) {
         isolate,
         NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
                       factory->monthCode_string()),
-        Nothing<int32_t>());
+        Nothing<double>());
   }
   // 7. Let numberPart be the substring of monthCode from 1.
   // 8. Set numberPart to ! ToIntegerOrInfinity(numberPart).
@@ -9642,10 +9715,10 @@ Maybe<int32_t> ResolveISOMonth(Isolate* isolate, Handle<JSReceiver> fields) {
         isolate,
         NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
                       factory->monthCode_string()),
-        Nothing<int32_t>());
+        Nothing<double>());
   }
-  int32_t number_part =
-      10 * static_cast<int32_t>(m1 - '0') + static_cast<int32_t>(m2 - '0');
+  double number_part =
+      10 * static_cast<double>(m1 - '0') + static_cast<double>(m2 - '0');
   // 10. If month is not undefined, and month ≠ numberPart, then
   // 11. If ! SameValueNonNumeric(monthCode, ! BuildISOMonthCode(numberPart)) is
   // false, then a. Throw a RangeError exception.
@@ -9659,7 +9732,7 @@ Maybe<int32_t> ResolveISOMonth(Isolate* isolate, Handle<JSReceiver> fields) {
         isolate,
         NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
                       factory->month_string()),
-        Nothing<int32_t>());
+        Nothing<double>());
   }
 
   // 12. Return numberPart.
@@ -9699,7 +9772,7 @@ Maybe<DateRecordCommon> ISODateFromFields(Isolate* isolate,
   DCHECK(year_obj->IsSmi() || year_obj->IsHeapNumber());
 
   // 6. Let month be ? ResolveISOMonth(fields).
-  int32_t month;
+  double month;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, month,
                                          ResolveISOMonth(isolate, fields),
                                          Nothing<DateRecordCommon>());
@@ -9716,7 +9789,7 @@ Maybe<DateRecordCommon> ISODateFromFields(Isolate* isolate,
   // 9. Return ? RegulateISODate(year, month, day, overflow).
   return RegulateISODate(
       isolate, overflow,
-      {FastD2I(year_obj->Number()), month, FastD2I(day_obj->Number())});
+      {year_obj->Number(), static_cast<double>(month), day_obj->Number()});
 }
 
 // #sec-temporal-addisodate
@@ -9727,29 +9800,27 @@ Maybe<DateRecordCommon> AddISODate(Isolate* isolate,
   TEMPORAL_ENTER_FUNC();
 
   // 1. Assert: year, month, day, years, months, weeks, and days are integers.
+  ASSERT_DATE_RECORD_FIELDS_ARE_INTEGERS(date);
+  ASSERT_DATE_DURATION_FIELDS_ARE_INTEGERS(duration);
   // 2. Assert: overflow is either "constrain" or "reject".
   DCHECK(overflow == ShowOverflow::kConstrain ||
          overflow == ShowOverflow::kReject);
   // 3. Let intermediate be ! BalanceISOYearMonth(year + years, month + months).
   DateRecordCommon intermediate = date;
-  intermediate.year += static_cast<int32_t>(duration.years);
-  intermediate.month += static_cast<int32_t>(duration.months);
+  intermediate.year += duration.years;
+  intermediate.month += duration.months;
   BalanceISOYearMonth(isolate, &intermediate.year, &intermediate.month);
   // 4. Let intermediate be ? RegulateISODate(intermediate.[[Year]],
   // intermediate.[[Month]], day, overflow).
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, intermediate, RegulateISODate(isolate, overflow, intermediate),
       Nothing<DateRecordCommon>());
-
   // 5. Set days to days + 7 × weeks.
+  double days = duration.days + 7 * duration.weeks;
   // 6. Let d be intermediate.[[Day]] + days.
-  intermediate.day += duration.days + 7 * duration.weeks;
-  // 7. Let intermediate be ! BalanceISODate(intermediate.[[Year]],
-  // intermediate.[[Month]], d).
-  intermediate = BalanceISODate(isolate, intermediate);
-  // 8. Return ? RegulateISODate(intermediate.[[Year]], intermediate.[[Month]],
-  // intermediate.[[Day]], overflow).
-  return RegulateISODate(isolate, overflow, intermediate);
+  intermediate.day += days;
+  // 7. Return BalanceISODate(intermediate.[[Year]], intermediate.[[Month]], d).
+  return Just(BalanceISODate(isolate, intermediate));
 }
 
 // #sec-temporal-differenceisodate
@@ -9980,7 +10051,7 @@ Maybe<DateRecordCommon> ISOYearMonthFromFields(Isolate* isolate,
   DateRecordCommon result;
   result.year = FastD2I(floor(year_obj->Number()));
   // 6. Let month be ? ResolveISOMonth(fields).
-  int32_t month;
+  double month;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, month,
                                          ResolveISOMonth(isolate, fields),
                                          Nothing<DateRecordCommon>());
@@ -10118,7 +10189,9 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateAdd(
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, result,
         AddISODate(isolate,
-                   {date->iso_year(), date->iso_month(), date->iso_day()},
+                   {static_cast<double>(date->iso_year()),
+                    static_cast<double>(date->iso_month()),
+                    static_cast<double>(date->iso_day())},
                    {duration->years().Number(), duration->months().Number(),
                     duration->weeks().Number(), balance_result.days},
                    overflow),
@@ -10270,9 +10343,10 @@ MaybeHandle<Smi> JSTemporalCalendar::DayOfYear(
       Smi);
   // a. Let value be ! ToISODayOfYear(temporalDate.[[ISOYear]],
   // temporalDate.[[ISOMonth]], temporalDate.[[ISODay]]).
-  int32_t value = ToISODayOfYear(
-      isolate, {temporal_date->iso_year(), temporal_date->iso_month(),
-                temporal_date->iso_day()});
+  int32_t value =
+      ToISODayOfYear(isolate, {static_cast<double>(temporal_date->iso_year()),
+                               static_cast<double>(temporal_date->iso_month()),
+                               static_cast<double>(temporal_date->iso_day())});
   return handle(Smi::FromInt(value), isolate);
 }
 
@@ -10293,9 +10367,10 @@ MaybeHandle<Smi> JSTemporalCalendar::DayOfWeek(
       Smi);
   // a. Let value be ! ToISODayOfWeek(temporalDate.[[ISOYear]],
   // temporalDate.[[ISOMonth]], temporalDate.[[ISODay]]).
-  int32_t value = ToISODayOfWeek(
-      isolate, {temporal_date->iso_year(), temporal_date->iso_month(),
-                temporal_date->iso_day()});
+  int32_t value =
+      ToISODayOfWeek(isolate, {static_cast<double>(temporal_date->iso_year()),
+                               static_cast<double>(temporal_date->iso_month()),
+                               static_cast<double>(temporal_date->iso_day())});
   return handle(Smi::FromInt(value), isolate);
 }
 
@@ -10491,8 +10566,12 @@ MaybeHandle<JSTemporalDuration> JSTemporalCalendar::DateUntil(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result,
       DifferenceISODate(isolate,
-                        {one->iso_year(), one->iso_month(), one->iso_day()},
-                        {two->iso_year(), two->iso_month(), two->iso_day()},
+                        {static_cast<double>(one->iso_year()),
+                         static_cast<double>(one->iso_month()),
+                         static_cast<double>(one->iso_day())},
+                        {static_cast<double>(two->iso_year()),
+                         static_cast<double>(two->iso_month()),
+                         static_cast<double>(two->iso_day())},
                         largest_unit, method_name),
       Handle<JSTemporalDuration>());
 
@@ -10789,9 +10868,10 @@ MaybeHandle<Smi> JSTemporalCalendar::WeekOfYear(
       Smi);
   // a. Let value be ! ToISOWeekOfYear(temporalDate.[[ISOYear]],
   // temporalDate.[[ISOMonth]], temporalDate.[[ISODay]]).
-  int32_t value = ToISOWeekOfYear(
-      isolate, {temporal_date->iso_year(), temporal_date->iso_month(),
-                temporal_date->iso_day()});
+  int32_t value =
+      ToISOWeekOfYear(isolate, {static_cast<double>(temporal_date->iso_year()),
+                                static_cast<double>(temporal_date->iso_month()),
+                                static_cast<double>(temporal_date->iso_day())});
   return handle(Smi::FromInt(value), isolate);
 }
 
@@ -11166,10 +11246,15 @@ MaybeHandle<JSArray> JSTemporalTimeZone::GetPossibleInstantsFor(
                          "Temporal.TimeZone.prototype.getPossibleInstantsFor"),
       JSArray);
   DateTimeRecordCommon date_time_record = {
-      {date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
-      {date_time->iso_hour(), date_time->iso_minute(), date_time->iso_second(),
-       date_time->iso_millisecond(), date_time->iso_microsecond(),
-       date_time->iso_nanosecond()}};
+      {static_cast<double>(date_time->iso_year()),
+       static_cast<double>(date_time->iso_month()),
+       static_cast<double>(date_time->iso_day())},
+      {static_cast<double>(date_time->iso_hour()),
+       static_cast<double>(date_time->iso_minute()),
+       static_cast<double>(date_time->iso_second()),
+       static_cast<double>(date_time->iso_millisecond()),
+       static_cast<double>(date_time->iso_microsecond()),
+       static_cast<double>(date_time->iso_nanosecond())}};
   // 4. If timeZone.[[OffsetNanoseconds]] is not undefined, then
   if (time_zone->is_offset()) {
     // a. Let epochNanoseconds be ! GetEpochFromISOParts(dateTime.[[ISOYear]],
@@ -11319,7 +11404,7 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Constructor(
                     JSTemporalPlainDate);
   }
 #define TO_INT_THROW_ON_INFTY(name, T)                                        \
-  int32_t name;                                                               \
+  double name;                                                                \
   {                                                                           \
     Handle<Object> number_##name;                                             \
     /* x. Let name be ? ToIntegerThrowOnInfinity(name). */                    \
@@ -11360,10 +11445,14 @@ MaybeHandle<Smi> JSTemporalPlainDate::Compare(Isolate* isolate,
       isolate, two, ToTemporalDate(isolate, two_obj, method_name), Smi);
   // 3. Return 𝔽(! CompareISODate(one.[[ISOYear]], one.[[ISOMonth]],
   // one.[[ISODay]], two.[[ISOYear]], two.[[ISOMonth]], two.[[ISODay]])).
-  return Handle<Smi>(Smi::FromInt(CompareISODate(
-                         {one->iso_year(), one->iso_month(), one->iso_day()},
-                         {two->iso_year(), two->iso_month(), two->iso_day()})),
-                     isolate);
+  return Handle<Smi>(
+      Smi::FromInt(CompareISODate({static_cast<double>(one->iso_year()),
+                                   static_cast<double>(one->iso_month()),
+                                   static_cast<double>(one->iso_day())},
+                                  {static_cast<double>(two->iso_year()),
+                                   static_cast<double>(two->iso_month()),
+                                   static_cast<double>(two->iso_day())})),
+      isolate);
 }
 
 // #sec-temporal.plaindate.prototype.equals
@@ -11413,11 +11502,11 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::WithCalendar(
       JSTemporalPlainDate);
   // 4. Return ? CreateTemporalDate(temporalDate.[[ISOYear]],
   // temporalDate.[[ISOMonth]], temporalDate.[[ISODay]], calendar).
-  return CreateTemporalDate(
-      isolate,
-      {temporal_date->iso_year(), temporal_date->iso_month(),
-       temporal_date->iso_day()},
-      calendar);
+  return CreateTemporalDate(isolate,
+                            {static_cast<double>(temporal_date->iso_year()),
+                             static_cast<double>(temporal_date->iso_month()),
+                             static_cast<double>(temporal_date->iso_day())},
+                            calendar);
 }
 
 // Template for common code shared by
@@ -11484,8 +11573,9 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDate::ToPlainDateTime(
     // temporalDate.[[Calendar]]).
     return temporal::CreateTemporalDateTime(
         isolate,
-        {{temporal_date->iso_year(), temporal_date->iso_month(),
-          temporal_date->iso_day()},
+        {{static_cast<double>(temporal_date->iso_year()),
+          static_cast<double>(temporal_date->iso_month()),
+          static_cast<double>(temporal_date->iso_day())},
          {0, 0, 0, 0, 0, 0}},
         Handle<JSReceiver>(temporal_date->calendar(), isolate));
   }
@@ -11504,11 +11594,15 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDate::ToPlainDateTime(
   // temporalDate.[[Calendar]]).
   return temporal::CreateTemporalDateTime(
       isolate,
-      {{temporal_date->iso_year(), temporal_date->iso_month(),
-        temporal_date->iso_day()},
-       {temporal_time->iso_hour(), temporal_time->iso_minute(),
-        temporal_time->iso_second(), temporal_time->iso_millisecond(),
-        temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()}},
+      {{static_cast<double>(temporal_date->iso_year()),
+        static_cast<double>(temporal_date->iso_month()),
+        static_cast<double>(temporal_date->iso_day())},
+       {static_cast<double>(temporal_time->iso_hour()),
+        static_cast<double>(temporal_time->iso_minute()),
+        static_cast<double>(temporal_time->iso_second()),
+        static_cast<double>(temporal_time->iso_millisecond()),
+        static_cast<double>(temporal_time->iso_microsecond()),
+        static_cast<double>(temporal_time->iso_nanosecond())}},
       Handle<JSReceiver>(temporal_date->calendar(), isolate));
 }
 
@@ -11726,8 +11820,9 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainDate::ToZonedDateTime(
         isolate, temporal_date_time,
         temporal::CreateTemporalDateTime(
             isolate,
-            {{temporal_date->iso_year(), temporal_date->iso_month(),
-              temporal_date->iso_day()},
+            {{static_cast<double>(temporal_date->iso_year()),
+              static_cast<double>(temporal_date->iso_month()),
+              static_cast<double>(temporal_date->iso_day())},
              {0, 0, 0, 0, 0, 0}},
             calendar),
         JSTemporalZonedDateTime);
@@ -11750,12 +11845,15 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainDate::ToZonedDateTime(
         isolate, temporal_date_time,
         temporal::CreateTemporalDateTime(
             isolate,
-            {{temporal_date->iso_year(), temporal_date->iso_month(),
-              temporal_date->iso_day()},
-             {temporal_time->iso_hour(), temporal_time->iso_minute(),
-              temporal_time->iso_second(), temporal_time->iso_millisecond(),
-              temporal_time->iso_microsecond(),
-              temporal_time->iso_nanosecond()}},
+            {{static_cast<double>(temporal_date->iso_year()),
+              static_cast<double>(temporal_date->iso_month()),
+              static_cast<double>(temporal_date->iso_day())},
+             {static_cast<double>(temporal_time->iso_hour()),
+              static_cast<double>(temporal_time->iso_minute()),
+              static_cast<double>(temporal_time->iso_second()),
+              static_cast<double>(temporal_time->iso_millisecond()),
+              static_cast<double>(temporal_time->iso_microsecond()),
+              static_cast<double>(temporal_time->iso_nanosecond())}},
             calendar),
         JSTemporalZonedDateTime);
   }
@@ -11963,8 +12061,9 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Now(
   // 2. Return ! CreateTemporalDate(dateTime.[[ISOYear]], dateTime.[[ISOMonth]],
   // dateTime.[[ISODay]], dateTime.[[Calendar]]).
   return CreateTemporalDate(isolate,
-                            {date_time->iso_year(), date_time->iso_month(),
-                             date_time->iso_day()},
+                            {static_cast<double>(date_time->iso_year()),
+                             static_cast<double>(date_time->iso_month()),
+                             static_cast<double>(date_time->iso_day())},
                             Handle<JSReceiver>(date_time->calendar(), isolate))
       .ToHandleChecked();
 }
@@ -11984,8 +12083,9 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::NowISO(
   // 3. Return ! CreateTemporalDate(dateTime.[[ISOYear]], dateTime.[[ISOMonth]],
   // dateTime.[[ISODay]], dateTime.[[Calendar]]).
   return CreateTemporalDate(isolate,
-                            {date_time->iso_year(), date_time->iso_month(),
-                             date_time->iso_day()},
+                            {static_cast<double>(date_time->iso_year()),
+                             static_cast<double>(date_time->iso_month()),
+                             static_cast<double>(date_time->iso_day())},
                             Handle<JSReceiver>(date_time->calendar(), isolate))
       .ToHandleChecked();
 }
@@ -12009,9 +12109,11 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::From(
     // b. Return ? CreateTemporalDate(item.[[ISOYear]], item.[[ISOMonth]],
     // item.[[ISODay]], item.[[Calendar]]).
     Handle<JSTemporalPlainDate> date = Handle<JSTemporalPlainDate>::cast(item);
-    return CreateTemporalDate(
-        isolate, {date->iso_year(), date->iso_month(), date->iso_day()},
-        Handle<JSReceiver>(date->calendar(), isolate));
+    return CreateTemporalDate(isolate,
+                              {static_cast<double>(date->iso_year()),
+                               static_cast<double>(date->iso_month()),
+                               static_cast<double>(date->iso_day())},
+                              Handle<JSReceiver>(date->calendar(), isolate));
   }
   // 3. Return ? ToTemporalDate(item, options).
   return ToTemporalDate(isolate, item, options, method_name);
@@ -12208,11 +12310,11 @@ Maybe<DateTimeRecord> InterpretTemporalDateTimeFields(
   // [[Microsecond]]: timeResult.[[Microsecond]], [[Nanosecond]]:
   // timeResult.[[Nanosecond]] }.
 
-  DateTimeRecord result = {
-      {temporal_date->iso_year(), temporal_date->iso_month(),
-       temporal_date->iso_day()},
-      time_result,
-      Handle<String>()};
+  DateTimeRecord result = {{static_cast<double>(temporal_date->iso_year()),
+                            static_cast<double>(temporal_date->iso_month()),
+                            static_cast<double>(temporal_date->iso_day())},
+                           time_result,
+                           Handle<String>()};
   return Just(result);
 }
 
@@ -12297,7 +12399,9 @@ MaybeHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
           Handle<JSTemporalPlainDate>::cast(item);
       return temporal::CreateTemporalDateTime(
           isolate,
-          {{date->iso_year(), date->iso_month(), date->iso_day()},
+          {{static_cast<double>(date->iso_year()),
+            static_cast<double>(date->iso_month()),
+            static_cast<double>(date->iso_day())},
            {0, 0, 0, 0, 0, 0}},
           handle(date->calendar(), isolate));
     }
@@ -12391,10 +12495,15 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::From(
         Handle<JSTemporalPlainDateTime>::cast(item);
     return temporal::CreateTemporalDateTime(
         isolate,
-        {{date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
-         {date_time->iso_hour(), date_time->iso_minute(),
-          date_time->iso_second(), date_time->iso_millisecond(),
-          date_time->iso_microsecond(), date_time->iso_nanosecond()}},
+        {{static_cast<double>(date_time->iso_year()),
+          static_cast<double>(date_time->iso_month()),
+          static_cast<double>(date_time->iso_day())},
+         {static_cast<double>(date_time->iso_hour()),
+          static_cast<double>(date_time->iso_minute()),
+          static_cast<double>(date_time->iso_second()),
+          static_cast<double>(date_time->iso_millisecond()),
+          static_cast<double>(date_time->iso_microsecond()),
+          static_cast<double>(date_time->iso_nanosecond())}},
         handle(date_time->calendar(), isolate));
   }
   // 3. Return ? ToTemporalDateTime(item, options).
@@ -12420,21 +12529,30 @@ MaybeHandle<Smi> JSTemporalPlainDateTime::Compare(Isolate* isolate,
   // two.[[ISOYear]], two.[[ISOMonth]], two.[[ISODay]], two.[[ISOHour]],
   // two.[[ISOMinute]], two.[[ISOSecond]], two.[[ISOMillisecond]],
   // two.[[ISOMicrosecond]], two.[[ISONanosecond]])).
-  return Handle<Smi>(
-      Smi::FromInt(CompareISODateTime(
-          {
-              {one->iso_year(), one->iso_month(), one->iso_day()},
-              {one->iso_hour(), one->iso_minute(), one->iso_second(),
-               one->iso_millisecond(), one->iso_microsecond(),
-               one->iso_nanosecond()},
-          },
-          {
-              {two->iso_year(), two->iso_month(), two->iso_day()},
-              {two->iso_hour(), two->iso_minute(), two->iso_second(),
-               two->iso_millisecond(), two->iso_microsecond(),
-               two->iso_nanosecond()},
-          })),
-      isolate);
+  return Handle<Smi>(Smi::FromInt(CompareISODateTime(
+                         {
+                             {static_cast<double>(one->iso_year()),
+                              static_cast<double>(one->iso_month()),
+                              static_cast<double>(one->iso_day())},
+                             {static_cast<double>(one->iso_hour()),
+                              static_cast<double>(one->iso_minute()),
+                              static_cast<double>(one->iso_second()),
+                              static_cast<double>(one->iso_millisecond()),
+                              static_cast<double>(one->iso_microsecond()),
+                              static_cast<double>(one->iso_nanosecond())},
+                         },
+                         {
+                             {static_cast<double>(two->iso_year()),
+                              static_cast<double>(two->iso_month()),
+                              static_cast<double>(two->iso_day())},
+                             {static_cast<double>(two->iso_hour()),
+                              static_cast<double>(two->iso_minute()),
+                              static_cast<double>(two->iso_second()),
+                              static_cast<double>(two->iso_millisecond()),
+                              static_cast<double>(two->iso_microsecond()),
+                              static_cast<double>(two->iso_nanosecond())},
+                         })),
+                     isolate);
 }
 
 // #sec-temporal.plaindatetime.prototype.equals
@@ -12461,16 +12579,26 @@ MaybeHandle<Oddball> JSTemporalPlainDateTime::Equals(
   // other.[[ISONanosecond]]).
   int32_t result = CompareISODateTime(
       {
-          {date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
-          {date_time->iso_hour(), date_time->iso_minute(),
-           date_time->iso_second(), date_time->iso_millisecond(),
-           date_time->iso_microsecond(), date_time->iso_nanosecond()},
+          {static_cast<double>(date_time->iso_year()),
+           static_cast<double>(date_time->iso_month()),
+           static_cast<double>(date_time->iso_day())},
+          {static_cast<double>(date_time->iso_hour()),
+           static_cast<double>(date_time->iso_minute()),
+           static_cast<double>(date_time->iso_second()),
+           static_cast<double>(date_time->iso_millisecond()),
+           static_cast<double>(date_time->iso_microsecond()),
+           static_cast<double>(date_time->iso_nanosecond())},
       },
       {
-          {other->iso_year(), other->iso_month(), other->iso_day()},
-          {other->iso_hour(), other->iso_minute(), other->iso_second(),
-           other->iso_millisecond(), other->iso_microsecond(),
-           other->iso_nanosecond()},
+          {static_cast<double>(other->iso_year()),
+           static_cast<double>(other->iso_month()),
+           static_cast<double>(other->iso_day())},
+          {static_cast<double>(other->iso_hour()),
+           static_cast<double>(other->iso_minute()),
+           static_cast<double>(other->iso_second()),
+           static_cast<double>(other->iso_millisecond()),
+           static_cast<double>(other->iso_microsecond()),
+           static_cast<double>(other->iso_nanosecond())},
       });
   // 5. If result is not 0, return false.
   if (result != 0) return isolate->factory()->false_value();
@@ -12578,7 +12706,9 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainTime(
     // 0, 0, temporalDateTime.[[Calendar]]).
     return temporal::CreateTemporalDateTime(
         isolate,
-        {{date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
+        {{static_cast<double>(date_time->iso_year()),
+          static_cast<double>(date_time->iso_month()),
+          static_cast<double>(date_time->iso_day())},
          {0, 0, 0, 0, 0, 0}},
         handle(date_time->calendar(), isolate));
   }
@@ -12597,10 +12727,15 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainTime(
   // plainTime.[[ISONanosecond]], temporalDateTime.[[Calendar]]).
   return temporal::CreateTemporalDateTime(
       isolate,
-      {{date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
-       {plain_time->iso_hour(), plain_time->iso_minute(),
-        plain_time->iso_second(), plain_time->iso_millisecond(),
-        plain_time->iso_microsecond(), plain_time->iso_nanosecond()}},
+      {{static_cast<double>(date_time->iso_year()),
+        static_cast<double>(date_time->iso_month()),
+        static_cast<double>(date_time->iso_day())},
+       {static_cast<double>(plain_time->iso_hour()),
+        static_cast<double>(plain_time->iso_minute()),
+        static_cast<double>(plain_time->iso_second()),
+        static_cast<double>(plain_time->iso_millisecond()),
+        static_cast<double>(plain_time->iso_microsecond()),
+        static_cast<double>(plain_time->iso_nanosecond())}},
       handle(date_time->calendar(), isolate));
 }
 
@@ -12627,10 +12762,15 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithCalendar(
   // calendar).
   return temporal::CreateTemporalDateTime(
       isolate,
-      {{date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
-       {date_time->iso_hour(), date_time->iso_minute(), date_time->iso_second(),
-        date_time->iso_millisecond(), date_time->iso_microsecond(),
-        date_time->iso_nanosecond()}},
+      {{static_cast<double>(date_time->iso_year()),
+        static_cast<double>(date_time->iso_month()),
+        static_cast<double>(date_time->iso_day())},
+       {static_cast<double>(date_time->iso_hour()),
+        static_cast<double>(date_time->iso_minute()),
+        static_cast<double>(date_time->iso_second()),
+        static_cast<double>(date_time->iso_millisecond()),
+        static_cast<double>(date_time->iso_microsecond()),
+        static_cast<double>(date_time->iso_nanosecond())}},
       calendar);
 }
 
@@ -12759,10 +12899,15 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainDate(
   // temporalDateTime.[[ISONanosecond]], calendar).
   return temporal::CreateTemporalDateTime(
       isolate,
-      {{plain_date->iso_year(), plain_date->iso_month(), plain_date->iso_day()},
-       {date_time->iso_hour(), date_time->iso_minute(), date_time->iso_second(),
-        date_time->iso_millisecond(), date_time->iso_microsecond(),
-        date_time->iso_nanosecond()}},
+      {{static_cast<double>(plain_date->iso_year()),
+        static_cast<double>(plain_date->iso_month()),
+        static_cast<double>(plain_date->iso_day())},
+       {static_cast<double>(date_time->iso_hour()),
+        static_cast<double>(date_time->iso_minute()),
+        static_cast<double>(date_time->iso_second()),
+        static_cast<double>(date_time->iso_millisecond()),
+        static_cast<double>(date_time->iso_microsecond()),
+        static_cast<double>(date_time->iso_nanosecond())}},
       calendar);
 }
 
@@ -12817,10 +12962,15 @@ MaybeHandle<String> JSTemporalPlainDateTime::ToJSON(
     Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time) {
   return TemporalDateTimeToString(
       isolate,
-      {{date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
-       {date_time->iso_hour(), date_time->iso_minute(), date_time->iso_second(),
-        date_time->iso_millisecond(), date_time->iso_microsecond(),
-        date_time->iso_nanosecond()}},
+      {{static_cast<double>(date_time->iso_year()),
+        static_cast<double>(date_time->iso_month()),
+        static_cast<double>(date_time->iso_day())},
+       {static_cast<double>(date_time->iso_hour()),
+        static_cast<double>(date_time->iso_minute()),
+        static_cast<double>(date_time->iso_second()),
+        static_cast<double>(date_time->iso_millisecond()),
+        static_cast<double>(date_time->iso_microsecond()),
+        static_cast<double>(date_time->iso_nanosecond())}},
       Handle<JSReceiver>(date_time->calendar(), isolate), Precision::kAuto,
       ShowCalendar::kAuto);
 }
@@ -12836,10 +12986,15 @@ MaybeHandle<String> JSTemporalPlainDateTime::ToLocaleString(
 #else   //  V8_INTL_SUPPORT
   return TemporalDateTimeToString(
       isolate,
-      {{date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
-       {date_time->iso_hour(), date_time->iso_minute(), date_time->iso_second(),
-        date_time->iso_millisecond(), date_time->iso_microsecond(),
-        date_time->iso_nanosecond()}},
+      {{static_cast<double>(date_time->iso_year()),
+        static_cast<double>(date_time->iso_month()),
+        static_cast<double>(date_time->iso_day())},
+       {static_cast<double>(date_time->iso_hour()),
+        static_cast<double>(date_time->iso_minute()),
+        static_cast<double>(date_time->iso_second()),
+        static_cast<double>(date_time->iso_millisecond()),
+        static_cast<double>(date_time->iso_microsecond()),
+        static_cast<double>(date_time->iso_nanosecond())}},
       Handle<JSReceiver>(date_time->calendar(), isolate), Precision::kAuto,
       ShowCalendar::kAuto);
 #endif  // V8_INTL_SUPPORT
@@ -12931,13 +13086,18 @@ MaybeHandle<String> JSTemporalPlainDateTime::ToString(
   // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
   // dateTime.[[ISONanosecond]], precision.[[Increment]], precision.[[Unit]],
   // roundingMode).
-  DateTimeRecordCommon result = RoundISODateTime(
-      isolate,
-      {{date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
-       {date_time->iso_hour(), date_time->iso_minute(), date_time->iso_second(),
-        date_time->iso_millisecond(), date_time->iso_microsecond(),
-        date_time->iso_nanosecond()}},
-      precision.increment, precision.unit, rounding_mode);
+  DateTimeRecordCommon result =
+      RoundISODateTime(isolate,
+                       {{static_cast<double>(date_time->iso_year()),
+                         static_cast<double>(date_time->iso_month()),
+                         static_cast<double>(date_time->iso_day())},
+                        {static_cast<double>(date_time->iso_hour()),
+                         static_cast<double>(date_time->iso_minute()),
+                         static_cast<double>(date_time->iso_second()),
+                         static_cast<double>(date_time->iso_millisecond()),
+                         static_cast<double>(date_time->iso_microsecond()),
+                         static_cast<double>(date_time->iso_nanosecond())}},
+                       precision.increment, precision.unit, rounding_mode);
   // 8. Return ? TemporalDateTimeToString(result.[[Year]], result.[[Month]],
   // result.[[Day]], result.[[Hour]], result.[[Minute]], result.[[Second]],
   // result.[[Millisecond]], result.[[Microsecond]], result.[[Nanosecond]],
@@ -13062,13 +13222,18 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Round(
   // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
   // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
   // dateTime.[[ISONanosecond]], roundingIncrement, smallestUnit, roundingMode).
-  DateTimeRecordCommon result = RoundISODateTime(
-      isolate,
-      {{date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
-       {date_time->iso_hour(), date_time->iso_minute(), date_time->iso_second(),
-        date_time->iso_millisecond(), date_time->iso_microsecond(),
-        date_time->iso_nanosecond()}},
-      rounding_increment, smallest_unit, rounding_mode);
+  DateTimeRecordCommon result =
+      RoundISODateTime(isolate,
+                       {{static_cast<double>(date_time->iso_year()),
+                         static_cast<double>(date_time->iso_month()),
+                         static_cast<double>(date_time->iso_day())},
+                        {static_cast<double>(date_time->iso_hour()),
+                         static_cast<double>(date_time->iso_minute()),
+                         static_cast<double>(date_time->iso_second()),
+                         static_cast<double>(date_time->iso_millisecond()),
+                         static_cast<double>(date_time->iso_microsecond()),
+                         static_cast<double>(date_time->iso_nanosecond())}},
+                       rounding_increment, smallest_unit, rounding_mode);
 
   // 10. Return ? CreateTemporalDateTime(result.[[Year]], result.[[Month]],
   // result.[[Day]], result.[[Hour]], result.[[Minute]], result.[[Second]],
@@ -13115,11 +13280,15 @@ AddDurationToOrSubtractDurationFromPlainDateTime(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result,
       AddDateTime(isolate,
-                  {{date_time->iso_year(), date_time->iso_month(),
-                    date_time->iso_day()},
-                   {date_time->iso_hour(), date_time->iso_minute(),
-                    date_time->iso_second(), date_time->iso_millisecond(),
-                    date_time->iso_microsecond(), date_time->iso_nanosecond()}},
+                  {{static_cast<double>(date_time->iso_year()),
+                    static_cast<double>(date_time->iso_month()),
+                    static_cast<double>(date_time->iso_day())},
+                   {static_cast<double>(date_time->iso_hour()),
+                    static_cast<double>(date_time->iso_minute()),
+                    static_cast<double>(date_time->iso_second()),
+                    static_cast<double>(date_time->iso_millisecond()),
+                    static_cast<double>(date_time->iso_microsecond()),
+                    static_cast<double>(date_time->iso_nanosecond())}},
                   handle(date_time->calendar(), isolate),
                   {sign * duration.years,
                    sign * duration.months,
@@ -13217,15 +13386,24 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDateTime(
       isolate, diff,
       DifferenceISODateTime(
           isolate,
-          {{date_time->iso_year(), date_time->iso_month(),
-            date_time->iso_day()},
-           {date_time->iso_hour(), date_time->iso_minute(),
-            date_time->iso_second(), date_time->iso_millisecond(),
-            date_time->iso_microsecond(), date_time->iso_nanosecond()}},
-          {{other->iso_year(), other->iso_month(), other->iso_day()},
-           {other->iso_hour(), other->iso_minute(), other->iso_second(),
-            other->iso_millisecond(), other->iso_microsecond(),
-            other->iso_nanosecond()}},
+          {{static_cast<double>(date_time->iso_year()),
+            static_cast<double>(date_time->iso_month()),
+            static_cast<double>(date_time->iso_day())},
+           {static_cast<double>(date_time->iso_hour()),
+            static_cast<double>(date_time->iso_minute()),
+            static_cast<double>(date_time->iso_second()),
+            static_cast<double>(date_time->iso_millisecond()),
+            static_cast<double>(date_time->iso_microsecond()),
+            static_cast<double>(date_time->iso_nanosecond())}},
+          {{static_cast<double>(other->iso_year()),
+            static_cast<double>(other->iso_month()),
+            static_cast<double>(other->iso_day())},
+           {static_cast<double>(other->iso_hour()),
+            static_cast<double>(other->iso_minute()),
+            static_cast<double>(other->iso_second()),
+            static_cast<double>(other->iso_millisecond()),
+            static_cast<double>(other->iso_microsecond()),
+            static_cast<double>(other->iso_nanosecond())}},
           handle(date_time->calendar(), isolate), settings.largest_unit,
           settings.options, method_name),
       Handle<JSTemporalDuration>());
@@ -13234,10 +13412,11 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDateTime(
   Handle<JSTemporalPlainDate> relative_to;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, relative_to,
-      CreateTemporalDate(
-          isolate,
-          {date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
-          handle(date_time->calendar(), isolate)),
+      CreateTemporalDate(isolate,
+                         {static_cast<double>(date_time->iso_year()),
+                          static_cast<double>(date_time->iso_month()),
+                          static_cast<double>(date_time->iso_day())},
+                         handle(date_time->calendar(), isolate)),
       Handle<JSTemporalDuration>());
   // 7. Let roundResult be (? RoundDuration(diff.[[Years]], diff.[[Months]],
   // diff.[[Weeks]], diff.[[Days]], diff.[[Hours]], diff.[[Minutes]],
@@ -13358,10 +13537,11 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDateTime::ToPlainDate(
   // [[InitializedTemporalDateTime]]).
   // 3. Return ? CreateTemporalDate(dateTime.[[ISOYear]], dateTime.[[ISOMonth]],
   // dateTime.[[ISODay]], dateTime.[[Calendar]]).
-  return CreateTemporalDate(
-      isolate,
-      {date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
-      Handle<JSReceiver>(date_time->calendar(), isolate));
+  return CreateTemporalDate(isolate,
+                            {static_cast<double>(date_time->iso_year()),
+                             static_cast<double>(date_time->iso_month()),
+                             static_cast<double>(date_time->iso_day())},
+                            Handle<JSReceiver>(date_time->calendar(), isolate));
 }
 
 // #sec-temporal.plaindatetime.prototype.toplaintime
@@ -13374,10 +13554,13 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainDateTime::ToPlainTime(
   // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
   // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
   // dateTime.[[ISONanosecond]]).
-  return CreateTemporalTime(
-      isolate, {date_time->iso_hour(), date_time->iso_minute(),
-                date_time->iso_second(), date_time->iso_millisecond(),
-                date_time->iso_microsecond(), date_time->iso_nanosecond()});
+  return CreateTemporalTime(isolate,
+                            {static_cast<double>(date_time->iso_hour()),
+                             static_cast<double>(date_time->iso_minute()),
+                             static_cast<double>(date_time->iso_second()),
+                             static_cast<double>(date_time->iso_millisecond()),
+                             static_cast<double>(date_time->iso_microsecond()),
+                             static_cast<double>(date_time->iso_nanosecond())});
 }
 
 // #sec-temporal.plainmonthday
@@ -14075,10 +14258,14 @@ MaybeHandle<Smi> JSTemporalPlainYearMonth::Compare(Isolate* isolate,
       isolate, two, ToTemporalYearMonth(isolate, two_obj, method_name), Smi);
   // 3. Return 𝔽(! CompareISODate(one.[[ISOYear]], one.[[ISOMonth]],
   // one.[[ISODay]], two.[[ISOYear]], two.[[ISOMonth]], two.[[ISODay]])).
-  return handle(Smi::FromInt(CompareISODate(
-                    {one->iso_year(), one->iso_month(), one->iso_day()},
-                    {two->iso_year(), two->iso_month(), two->iso_day()})),
-                isolate);
+  return handle(
+      Smi::FromInt(CompareISODate({static_cast<double>(one->iso_year()),
+                                   static_cast<double>(one->iso_month()),
+                                   static_cast<double>(one->iso_day())},
+                                  {static_cast<double>(two->iso_year()),
+                                   static_cast<double>(two->iso_month()),
+                                   static_cast<double>(two->iso_day())})),
+      isolate);
 }
 
 // #sec-temporal.plainyearmonth.prototype.equals
@@ -14610,11 +14797,15 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainTime::ToZonedDateTime(
       isolate, temporal_date_time,
       temporal::CreateTemporalDateTime(
           isolate,
-          {{temporal_date->iso_year(), temporal_date->iso_month(),
-            temporal_date->iso_day()},
-           {temporal_time->iso_hour(), temporal_time->iso_minute(),
-            temporal_time->iso_second(), temporal_time->iso_millisecond(),
-            temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()}},
+          {{static_cast<double>(temporal_date->iso_year()),
+            static_cast<double>(temporal_date->iso_month()),
+            static_cast<double>(temporal_date->iso_day())},
+           {static_cast<double>(temporal_time->iso_hour()),
+            static_cast<double>(temporal_time->iso_minute()),
+            static_cast<double>(temporal_time->iso_second()),
+            static_cast<double>(temporal_time->iso_millisecond()),
+            static_cast<double>(temporal_time->iso_microsecond()),
+            static_cast<double>(temporal_time->iso_nanosecond())}},
           calendar),
       JSTemporalZonedDateTime);
   // 11. Let instant be ? BuiltinTimeZoneGetInstantFor(timeZone,
@@ -14689,12 +14880,18 @@ MaybeHandle<Smi> JSTemporalPlainTime::Compare(Isolate* isolate,
   // two.[[ISOSecond]], two.[[ISOMillisecond]], two.[[ISOMicrosecond]],
   // two.[[ISONanosecond]])).
   return handle(Smi::FromInt(CompareTemporalTime(
-                    {one->iso_hour(), one->iso_minute(), one->iso_second(),
-                     one->iso_millisecond(), one->iso_microsecond(),
-                     one->iso_nanosecond()},
-                    {two->iso_hour(), two->iso_minute(), two->iso_second(),
-                     two->iso_millisecond(), two->iso_microsecond(),
-                     two->iso_nanosecond()})),
+                    {static_cast<double>(one->iso_hour()),
+                     static_cast<double>(one->iso_minute()),
+                     static_cast<double>(one->iso_second()),
+                     static_cast<double>(one->iso_millisecond()),
+                     static_cast<double>(one->iso_microsecond()),
+                     static_cast<double>(one->iso_nanosecond())},
+                    {static_cast<double>(two->iso_hour()),
+                     static_cast<double>(two->iso_minute()),
+                     static_cast<double>(two->iso_second()),
+                     static_cast<double>(two->iso_millisecond()),
+                     static_cast<double>(two->iso_microsecond()),
+                     static_cast<double>(two->iso_nanosecond())})),
                 isolate);
 }
 
@@ -14841,12 +15038,15 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Round(
   // temporalTime.[[ISOMillisecond]], temporalTime.[[ISOMicrosecond]],
   // temporalTime.[[ISONanosecond]], roundingIncrement, smallestUnit,
   // roundingMode).
-  DateTimeRecordCommon result = RoundTime(
-      isolate,
-      {temporal_time->iso_hour(), temporal_time->iso_minute(),
-       temporal_time->iso_second(), temporal_time->iso_millisecond(),
-       temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()},
-      rounding_increment, smallest_unit, rounding_mode);
+  DateTimeRecordCommon result =
+      RoundTime(isolate,
+                {static_cast<double>(temporal_time->iso_hour()),
+                 static_cast<double>(temporal_time->iso_minute()),
+                 static_cast<double>(temporal_time->iso_second()),
+                 static_cast<double>(temporal_time->iso_millisecond()),
+                 static_cast<double>(temporal_time->iso_microsecond()),
+                 static_cast<double>(temporal_time->iso_nanosecond())},
+                rounding_increment, smallest_unit, rounding_mode);
   // 13. Return ? CreateTemporalTime(result.[[Hour]], result.[[Minute]],
   // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
   // result.[[Nanosecond]]).
@@ -14876,12 +15076,14 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::With(
   TimeRecordCommon result;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result,
-      ToPartialTime(
-          isolate, temporal_time_like,
-          {temporal_time->iso_hour(), temporal_time->iso_minute(),
-           temporal_time->iso_second(), temporal_time->iso_millisecond(),
-           temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()},
-          method_name),
+      ToPartialTime(isolate, temporal_time_like,
+                    {static_cast<double>(temporal_time->iso_hour()),
+                     static_cast<double>(temporal_time->iso_minute()),
+                     static_cast<double>(temporal_time->iso_second()),
+                     static_cast<double>(temporal_time->iso_millisecond()),
+                     static_cast<double>(temporal_time->iso_microsecond()),
+                     static_cast<double>(temporal_time->iso_nanosecond())},
+                    method_name),
       Handle<JSTemporalPlainTime>());
 
   // 6. Set options to ? GetOptionsObject(options).
@@ -14922,11 +15124,13 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::NowISO(
   // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
   // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
   // dateTime.[[ISONanosecond]]).
-  return CreateTemporalTime(
-             isolate,
-             {date_time->iso_hour(), date_time->iso_minute(),
-              date_time->iso_second(), date_time->iso_millisecond(),
-              date_time->iso_microsecond(), date_time->iso_nanosecond()})
+  return CreateTemporalTime(isolate,
+                            {static_cast<double>(date_time->iso_hour()),
+                             static_cast<double>(date_time->iso_minute()),
+                             static_cast<double>(date_time->iso_second()),
+                             static_cast<double>(date_time->iso_millisecond()),
+                             static_cast<double>(date_time->iso_microsecond()),
+                             static_cast<double>(date_time->iso_nanosecond())})
       .ToHandleChecked();
 }
 
@@ -14952,10 +15156,13 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::From(
     // item.[[ISONanosecond]]).
     Handle<JSTemporalPlainTime> item =
         Handle<JSTemporalPlainTime>::cast(item_obj);
-    return CreateTemporalTime(
-        isolate, {item->iso_hour(), item->iso_minute(), item->iso_second(),
-                  item->iso_millisecond(), item->iso_microsecond(),
-                  item->iso_nanosecond()});
+    return CreateTemporalTime(isolate,
+                              {static_cast<double>(item->iso_hour()),
+                               static_cast<double>(item->iso_minute()),
+                               static_cast<double>(item->iso_second()),
+                               static_cast<double>(item->iso_millisecond()),
+                               static_cast<double>(item->iso_microsecond()),
+                               static_cast<double>(item->iso_nanosecond())});
   }
   // 4. Return ? ToTemporalTime(item, overflow).
   return temporal::ToTemporalTime(isolate, item_obj, method_name, overflow);
@@ -14983,11 +15190,15 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainTime::ToPlainDateTime(
   // temporalDate.[[Calendar]]).
   return temporal::CreateTemporalDateTime(
       isolate,
-      {{temporal_date->iso_year(), temporal_date->iso_month(),
-        temporal_date->iso_day()},
-       {temporal_time->iso_hour(), temporal_time->iso_minute(),
-        temporal_time->iso_second(), temporal_time->iso_millisecond(),
-        temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()}},
+      {{static_cast<double>(temporal_date->iso_year()),
+        static_cast<double>(temporal_date->iso_month()),
+        static_cast<double>(temporal_date->iso_day())},
+       {static_cast<double>(temporal_time->iso_hour()),
+        static_cast<double>(temporal_time->iso_minute()),
+        static_cast<double>(temporal_time->iso_second()),
+        static_cast<double>(temporal_time->iso_millisecond()),
+        static_cast<double>(temporal_time->iso_microsecond()),
+        static_cast<double>(temporal_time->iso_nanosecond())}},
       handle(temporal_date->calendar(), isolate));
 }
 
@@ -15018,9 +15229,12 @@ MaybeHandle<JSTemporalPlainTime> AddDurationToOrSubtractDurationFromPlainTime(
   // duration.[[Nanoseconds]]).
   DateTimeRecordCommon result = AddTime(
       isolate,
-      {temporal_time->iso_hour(), temporal_time->iso_minute(),
-       temporal_time->iso_second(), temporal_time->iso_millisecond(),
-       temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()},
+      {static_cast<double>(temporal_time->iso_hour()),
+       static_cast<double>(temporal_time->iso_minute()),
+       static_cast<double>(temporal_time->iso_second()),
+       static_cast<double>(temporal_time->iso_millisecond()),
+       static_cast<double>(temporal_time->iso_microsecond()),
+       static_cast<double>(temporal_time->iso_nanosecond())},
       {0, sign * time_duration.hours, sign * time_duration.minutes,
        sign * time_duration.seconds, sign * time_duration.milliseconds,
        sign * time_duration.microseconds, sign * time_duration.nanoseconds});
@@ -15086,14 +15300,19 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainTime(
   // other.[[ISONanosecond]]).
   DurationRecordWithRemainder result;
   result.record.time_duration =
-      DifferenceTime(
-          isolate,
-          {temporal_time->iso_hour(), temporal_time->iso_minute(),
-           temporal_time->iso_second(), temporal_time->iso_millisecond(),
-           temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()},
-          {other->iso_hour(), other->iso_minute(), other->iso_second(),
-           other->iso_millisecond(), other->iso_microsecond(),
-           other->iso_nanosecond()})
+      DifferenceTime(isolate,
+                     {static_cast<double>(temporal_time->iso_hour()),
+                      static_cast<double>(temporal_time->iso_minute()),
+                      static_cast<double>(temporal_time->iso_second()),
+                      static_cast<double>(temporal_time->iso_millisecond()),
+                      static_cast<double>(temporal_time->iso_microsecond()),
+                      static_cast<double>(temporal_time->iso_nanosecond())},
+                     {static_cast<double>(other->iso_hour()),
+                      static_cast<double>(other->iso_minute()),
+                      static_cast<double>(other->iso_second()),
+                      static_cast<double>(other->iso_millisecond()),
+                      static_cast<double>(other->iso_microsecond()),
+                      static_cast<double>(other->iso_nanosecond())})
           .ToChecked();
   // 5. Set result to (! RoundDuration(0, 0, 0, 0, result.[[Hours]],
   // result.[[Minutes]], result.[[Seconds]], result.[[Milliseconds]],
@@ -15503,7 +15722,7 @@ DateTimeRecordCommon RoundTime(Isolate* isolate, const TimeRecordCommon& time,
   }
   // 10. Let result be ! RoundNumberToIncrement(quantity, increment,
   // roundingMode).
-  int32_t result =
+  double result =
       RoundNumberToIncrement(isolate, quantity, increment, rounding_mode);
 
   switch (unit) {
@@ -15749,12 +15968,15 @@ MaybeHandle<String> JSTemporalPlainTime::ToString(
   // temporalTime.[[ISONanosecond]], precision.[[Increment]],
   // precision.[[Unit]], roundingMode).
 
-  DateTimeRecordCommon round_result = RoundTime(
-      isolate,
-      {temporal_time->iso_hour(), temporal_time->iso_minute(),
-       temporal_time->iso_second(), temporal_time->iso_millisecond(),
-       temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()},
-      precision.increment, precision.unit, rounding_mode);
+  DateTimeRecordCommon round_result =
+      RoundTime(isolate,
+                {static_cast<double>(temporal_time->iso_hour()),
+                 static_cast<double>(temporal_time->iso_minute()),
+                 static_cast<double>(temporal_time->iso_second()),
+                 static_cast<double>(temporal_time->iso_millisecond()),
+                 static_cast<double>(temporal_time->iso_microsecond()),
+                 static_cast<double>(temporal_time->iso_nanosecond())},
+                precision.increment, precision.unit, rounding_mode);
   // 7. Return ! TemporalTimeToString(roundResult.[[Hour]],
   // roundResult.[[Minute]], roundResult.[[Second]],
   // roundResult.[[Millisecond]], roundResult.[[Microsecond]],
@@ -15847,8 +16069,9 @@ MaybeHandle<Smi> JSTemporalZonedDateTime::HoursInDay(
       isolate, today,
       temporal::CreateTemporalDateTime(
           isolate,
-          {{temporal_date_time->iso_year(), temporal_date_time->iso_month(),
-            temporal_date_time->iso_day()},
+          {{static_cast<double>(temporal_date_time->iso_year()),
+            static_cast<double>(temporal_date_time->iso_month()),
+            static_cast<double>(temporal_date_time->iso_day())},
            {0, 0, 0, 0, 0, 0}},
           iso_calendar),
       Smi);
@@ -15857,11 +16080,11 @@ MaybeHandle<Smi> JSTemporalZonedDateTime::HoursInDay(
   DateRecordCommon tomorrow_fields;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, tomorrow_fields,
-      AddISODate(
-          isolate,
-          {temporal_date_time->iso_year(), temporal_date_time->iso_month(),
-           temporal_date_time->iso_day()},
-          {0, 0, 0, 1}, ShowOverflow::kReject),
+      AddISODate(isolate,
+                 {static_cast<double>(temporal_date_time->iso_year()),
+                  static_cast<double>(temporal_date_time->iso_month()),
+                  static_cast<double>(temporal_date_time->iso_day())},
+                 {0, 0, 0, 1}, ShowOverflow::kReject),
       Handle<Smi>());
 
   // 12. Let tomorrow be ? CreateTemporalDateTime(tomorrowFields.[[Year]],
@@ -16599,12 +16822,15 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithPlainDate(
       isolate, result_plain_date_time,
       temporal::CreateTemporalDateTime(
           isolate,
-          {{plain_date->iso_year(), plain_date->iso_month(),
-            plain_date->iso_day()},
-           {plain_date_time->iso_hour(), plain_date_time->iso_minute(),
-            plain_date_time->iso_second(), plain_date_time->iso_millisecond(),
-            plain_date_time->iso_microsecond(),
-            plain_date_time->iso_nanosecond()}},
+          {{static_cast<double>(plain_date->iso_year()),
+            static_cast<double>(plain_date->iso_month()),
+            static_cast<double>(plain_date->iso_day())},
+           {static_cast<double>(plain_date_time->iso_hour()),
+            static_cast<double>(plain_date_time->iso_minute()),
+            static_cast<double>(plain_date_time->iso_second()),
+            static_cast<double>(plain_date_time->iso_millisecond()),
+            static_cast<double>(plain_date_time->iso_microsecond()),
+            static_cast<double>(plain_date_time->iso_nanosecond())}},
           calendar),
       JSTemporalZonedDateTime);
   // 9. Set instant to ? BuiltinTimeZoneGetInstantFor(timeZone,
@@ -16672,11 +16898,15 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithPlainTime(
       isolate, result_plain_date_time,
       temporal::CreateTemporalDateTime(
           isolate,
-          {{plain_date_time->iso_year(), plain_date_time->iso_month(),
-            plain_date_time->iso_day()},
-           {plain_time->iso_hour(), plain_time->iso_minute(),
-            plain_time->iso_second(), plain_time->iso_millisecond(),
-            plain_time->iso_microsecond(), plain_time->iso_nanosecond()}},
+          {{static_cast<double>(plain_date_time->iso_year()),
+            static_cast<double>(plain_date_time->iso_month()),
+            static_cast<double>(plain_date_time->iso_day())},
+           {static_cast<double>(plain_time->iso_hour()),
+            static_cast<double>(plain_time->iso_minute()),
+            static_cast<double>(plain_time->iso_second()),
+            static_cast<double>(plain_time->iso_millisecond()),
+            static_cast<double>(plain_time->iso_microsecond()),
+            static_cast<double>(plain_time->iso_nanosecond())}},
           calendar),
       JSTemporalZonedDateTime);
   // 10. Let instant be ? BuiltinTimeZoneGetInstantFor(timeZone,
@@ -16830,13 +17060,15 @@ MaybeHandle<String> TemporalZonedDateTimeToString(
       isolate, date_time_string,
       TemporalDateTimeToString(
           isolate,
-          {{temporal_date_time->iso_year(), temporal_date_time->iso_month(),
-            temporal_date_time->iso_day()},
-           {temporal_date_time->iso_hour(), temporal_date_time->iso_minute(),
-            temporal_date_time->iso_second(),
-            temporal_date_time->iso_millisecond(),
-            temporal_date_time->iso_microsecond(),
-            temporal_date_time->iso_nanosecond()}},
+          {{static_cast<double>(temporal_date_time->iso_year()),
+            static_cast<double>(temporal_date_time->iso_month()),
+            static_cast<double>(temporal_date_time->iso_day())},
+           {static_cast<double>(temporal_date_time->iso_hour()),
+            static_cast<double>(temporal_date_time->iso_minute()),
+            static_cast<double>(temporal_date_time->iso_second()),
+            static_cast<double>(temporal_date_time->iso_millisecond()),
+            static_cast<double>(temporal_date_time->iso_microsecond()),
+            static_cast<double>(temporal_date_time->iso_nanosecond())}},
           iso_calendar, precision, ShowCalendar::kNever),
       String);
 
@@ -17105,8 +17337,9 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Round(
       isolate, dt_start,
       temporal::CreateTemporalDateTime(
           isolate,
-          {{temporal_date_time->iso_year(), temporal_date_time->iso_month(),
-            temporal_date_time->iso_day()},
+          {{static_cast<double>(temporal_date_time->iso_year()),
+            static_cast<double>(temporal_date_time->iso_month()),
+            static_cast<double>(temporal_date_time->iso_day())},
            {0, 0, 0, 0, 0, 0}},
           iso_calendar),
       JSTemporalZonedDateTime);
@@ -17145,12 +17378,15 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Round(
   // roundingIncrement, smallestUnit, roundingMode, dayLengthNs).
   DateTimeRecordCommon round_result = RoundISODateTime(
       isolate,
-      {{temporal_date_time->iso_year(), temporal_date_time->iso_month(),
-        temporal_date_time->iso_day()},
-       {temporal_date_time->iso_hour(), temporal_date_time->iso_minute(),
-        temporal_date_time->iso_second(), temporal_date_time->iso_millisecond(),
-        temporal_date_time->iso_microsecond(),
-        temporal_date_time->iso_nanosecond()}},
+      {{static_cast<double>(temporal_date_time->iso_year()),
+        static_cast<double>(temporal_date_time->iso_month()),
+        static_cast<double>(temporal_date_time->iso_day())},
+       {static_cast<double>(temporal_date_time->iso_hour()),
+        static_cast<double>(temporal_date_time->iso_minute()),
+        static_cast<double>(temporal_date_time->iso_second()),
+        static_cast<double>(temporal_date_time->iso_millisecond()),
+        static_cast<double>(temporal_date_time->iso_microsecond()),
+        static_cast<double>(temporal_date_time->iso_nanosecond())}},
       rounding_increment, smallest_unit, rounding_mode,
       BigInt::ToNumber(isolate, day_length_ns)->Number());
   // 21. Let offsetNanoseconds be ? GetOffsetNanosecondsFor(timeZone, instant).
@@ -17617,8 +17853,9 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::StartOfDay(
       isolate, start_date_time,
       temporal::CreateTemporalDateTime(
           isolate,
-          {{temporal_date_time->iso_year(), temporal_date_time->iso_month(),
-            temporal_date_time->iso_day()},
+          {{static_cast<double>(temporal_date_time->iso_year()),
+            static_cast<double>(temporal_date_time->iso_month()),
+            static_cast<double>(temporal_date_time->iso_day())},
            {0, 0, 0, 0, 0, 0}},
           calendar),
       JSTemporalZonedDateTime);
@@ -17691,8 +17928,9 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalZonedDateTime::ToPlainDate(
   // temporalDateTime.[[ISOMonth]], temporalDateTime.[[ISODay]], calendar).
   return CreateTemporalDate(
       isolate,
-      {temporal_date_time->iso_year(), temporal_date_time->iso_month(),
-       temporal_date_time->iso_day()},
+      {static_cast<double>(temporal_date_time->iso_year()),
+       static_cast<double>(temporal_date_time->iso_month()),
+       static_cast<double>(temporal_date_time->iso_day())},
       handle(zoned_date_time->calendar(), isolate));
 }
 
@@ -17712,11 +17950,12 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalZonedDateTime::ToPlainTime(
   // temporalDateTime.[[ISOMillisecond]], temporalDateTime.[[ISOMicrosecond]],
   // temporalDateTime.[[ISONanosecond]]).
   return CreateTemporalTime(
-      isolate,
-      {temporal_date_time->iso_hour(), temporal_date_time->iso_minute(),
-       temporal_date_time->iso_second(), temporal_date_time->iso_millisecond(),
-       temporal_date_time->iso_microsecond(),
-       temporal_date_time->iso_nanosecond()});
+      isolate, {static_cast<double>(temporal_date_time->iso_hour()),
+                static_cast<double>(temporal_date_time->iso_minute()),
+                static_cast<double>(temporal_date_time->iso_second()),
+                static_cast<double>(temporal_date_time->iso_millisecond()),
+                static_cast<double>(temporal_date_time->iso_microsecond()),
+                static_cast<double>(temporal_date_time->iso_nanosecond())});
 }
 
 // #sec-temporal.zoneddatetime.prototype.toplaindatetime
@@ -18211,11 +18450,15 @@ MaybeHandle<String> TemporalInstantToString(Isolate* isolate,
       isolate, date_time_string,
       TemporalDateTimeToString(
           isolate,
-          {{date_time->iso_year(), date_time->iso_month(),
-            date_time->iso_day()},
-           {date_time->iso_hour(), date_time->iso_minute(),
-            date_time->iso_second(), date_time->iso_millisecond(),
-            date_time->iso_microsecond(), date_time->iso_nanosecond()}},
+          {{static_cast<double>(date_time->iso_year()),
+            static_cast<double>(date_time->iso_month()),
+            static_cast<double>(date_time->iso_day())},
+           {static_cast<double>(date_time->iso_hour()),
+            static_cast<double>(date_time->iso_minute()),
+            static_cast<double>(date_time->iso_second()),
+            static_cast<double>(date_time->iso_millisecond()),
+            static_cast<double>(date_time->iso_microsecond()),
+            static_cast<double>(date_time->iso_nanosecond())}},
           iso_calendar,  // Unimportant due to ShowCalendar::kNever
           precision, ShowCalendar::kNever),
       String);
