@@ -69,6 +69,24 @@
       "parentUuid": "2d1328f5_0ddb9c75",
       "revId": "9459c27b6805525d1e0e99ffbeee2de26f0d1119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d214934f_e0698966",
+        "filename": "test/mjsunit/regress/regress-1359230.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-09-13T19:58:33Z",
+      "side": 1,
+      "message": "To confirm, you can change length to `0xFFFFFFFFFFFF3F43` on x64 and see the same DCHECK failure.\n\nI\u0027ve created this cl which solves the issue, please let me know what you think: \nhttps://chromium-review.googlesource.com/c/v8/v8/+/3893422",
+      "parentUuid": "097a9263_88a3dd31",
+      "revId": "9459c27b6805525d1e0e99ffbeee2de26f0d1119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
