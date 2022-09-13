@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab932df_b86f6492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-13T16:55:15Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "75cf4c6f13eb1e7e5aa1934217bec94c4aab70a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4b1cf39_ae681717",
@@ -83,6 +100,52 @@
       "side": 1,
       "message": "I am also wondering whether we need to include to-space here. You already add fillers when allocating new space pages, so could we not",
       "parentUuid": "c4b1cf39_ae681717",
+      "revId": "75cf4c6f13eb1e7e5aa1934217bec94c4aab70a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03b0428c_a8298f53",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-13T16:55:15Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this overwrite existing objects if we ever call this method with include_to_space \u003d\u003d true after space initialization?\nCan we instead start from top and make anything after iterable? I think that should suffice.",
+      "range": {
+        "startLine": 785,
+        "startChar": 0,
+        "endLine": 787,
+        "endChar": 0
+      },
+      "revId": "75cf4c6f13eb1e7e5aa1934217bec94c4aab70a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a441466f_bb14fc95",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-13T16:55:15Z",
+      "side": 1,
+      "message": "nit: why inline?",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 8
+      },
       "revId": "75cf4c6f13eb1e7e5aa1934217bec94c4aab70a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
