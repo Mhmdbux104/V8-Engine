@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf941402_1c5e2037",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-13T14:41:51Z",
+      "side": 1,
+      "message": "Here and below, let\u0027s land the CL with 8 byte alignment which is what we need for 8Gb. You can keep using 32 locally for stress-testing the machinery.",
+      "range": {
+        "startLine": 7,
+        "startChar": 42,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59468b3d_fe2740b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-13T14:41:51Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5beb2867_3f30ed6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-13T14:41:51Z",
+      "side": 1,
+      "message": "lgtm with final nits",
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19521521_2cbec770",
+        "filename": "src/common/globals.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-13T14:41:51Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 754,
+        "startChar": 45,
+        "endLine": 754,
+        "endChar": 47
+      },
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e237f3a1_e7538a8b",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-13T14:41:51Z",
+      "side": 1,
+      "message": "Please add `!V8_COMPRESS_POINTERS_8GB_BOOL ||` to the condition and add a respective comment (non-zero to_trim already guarantees that the sizes are different but not necessarily in your case).",
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6af162f_43ebd869",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-13T14:41:51Z",
+      "side": 1,
+      "message": "Please move this comment right after IsLargeObject line.",
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
