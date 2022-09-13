@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46589142_03995089",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-13T05:30:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "96cdb1d5_650459e5",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "890ecc46_c7050a5c",
@@ -175,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3848e4_49a3d6b1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-13T05:30:41Z",
+      "side": 1,
+      "message": "Ack, +1 since TF does these things too. I\u0027m not 100% certain though that it\u0027s actually safe, given recent similar TSAN bugs.",
+      "parentUuid": "4da2d0bb_192722e6",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f24b7a16_bf52c1e3",
@@ -206,6 +242,24 @@
       "side": 1,
       "message": "I assume it has to be, because `broker()-\u003eGetFeedbackForPropertyAccess` uses the `FeedbackIterator` too. I\u0027m not sure though, hoping that TSAN would tell me if it\u0027s wrong.",
       "parentUuid": "f24b7a16_bf52c1e3",
+      "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79be177_29b989ca",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-13T05:30:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "80a3cd70_fc94472c",
       "revId": "873ebb05aa0145b2c963b38dc5374673f7a4c830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
