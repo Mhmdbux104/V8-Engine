@@ -16,6 +16,69 @@
       "message": "Jakob, PTAL. For reference, I uploaded the two dependent CLs as well.",
       "revId": "55d7a3a3a0f100a040733eb04ec42f7b9a940804",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f8b4ab_a763c403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-13T17:14:38Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "55d7a3a3a0f100a040733eb04ec42f7b9a940804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470f7315_53966649",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-13T17:14:38Z",
+      "side": 1,
+      "message": "nit: please avoid shadowing variable names.",
+      "range": {
+        "startLine": 78,
+        "startChar": 19,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "55d7a3a3a0f100a040733eb04ec42f7b9a940804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b7d69b_7a20c532",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-13T17:14:38Z",
+      "side": 1,
+      "message": "nit: `but`\n(Feel free to ignore to avoid rebasing effort; I see that the next CL drops the entire comment anyway.)",
+      "range": {
+        "startLine": 71,
+        "startChar": 11,
+        "endLine": 71,
+        "endChar": 14
+      },
+      "revId": "55d7a3a3a0f100a040733eb04ec42f7b9a940804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
