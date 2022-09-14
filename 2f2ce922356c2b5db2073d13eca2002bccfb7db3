@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e595d23_18d9b331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-14T13:21:25Z",
+      "side": 1,
+      "message": "Camillo, PTAL. I verified that the test fails before this CL.",
+      "revId": "2f2ce922356c2b5db2073d13eca2002bccfb7db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
