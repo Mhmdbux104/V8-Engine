@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e10344f9_275a3a9c",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2022-09-14T16:14:38Z",
+      "side": 1,
+      "message": "There is a failing test on Windows: https://ci.chromium.org/ui/p/v8/builders/try.triggered/v8_win64_rel_ng_triggered/b8803173249082015169/overview\n\nI think this is because AllocateAtLeast() calls MallocUsableSize(), which is _msize() on Windows (see v8/src/base/platform/memory.h).\n\nAnd from MSDN: https://docs.microsoft.com/en-us/cpp/c-runtime-library/reference/msize?view\u003dmsvc-170\n\n\"This function validates its parameter. If memblock is a NULL pointer, _msize invokes an invalid parameter handler, as described in Parameter Validation. If the error is handled, the function sets errno to EINVAL and returns -1.\n\"\n\n\nSo when malloc() returns nullptr, we should not call _msize() with its return value.\n\nI don\u0027t have a windows machine so it\u0027s not very easy to check, but from MSDN, it sounds like MallocUsableSize() should not call _msize() with nullptr anyway.",
+      "revId": "57ec13298d4d9102429af8c16fe6b2f86146a5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
