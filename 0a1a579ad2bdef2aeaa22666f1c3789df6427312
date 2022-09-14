@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba363137_46b975c4",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-14T07:44:25Z",
+      "side": 0,
+      "message": "Looks like a leftover change here too... this time it\u0027s not too bad since it won\u0027t clobber \"git blame\"",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 6
+      },
+      "revId": "0a1a579ad2bdef2aeaa22666f1c3789df6427312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -320,6 +320,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "714ee596_b6ba8028",
+        "filename": "test/mjsunit/harmony/harmony-symbol-as-weakmap-key.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-14T07:44:25Z",
+      "side": 1,
+      "message": "Ah, right, looks like that doesn\u0027t exist at the moment. Let\u0027s not block this CL because of that. You could add that (and add the tests) as a follow up CL.",
+      "parentUuid": "06ddeb6d_73ac5105",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "0ce1e6047819735f6b1598c4b0a598f588400a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fd9a1b8_44e4cc1f",
         "filename": "test/mjsunit/harmony/weakrefs/harmony-symbol-as-weakref-target.js",
         "patchSetId": 20
