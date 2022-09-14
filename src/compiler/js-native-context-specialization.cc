@@ -468,6 +468,12 @@ Reduction JSNativeContextSpecialization::ReduceJSGetSuperConstructor(
   return NoChange();
 }
 
+Reduction JSNativeContextSpecialization::ReduceJSFindNonDefaultConstructor(
+    Node* node) {
+  // FIXME: implement
+  return NoChange();
+}
+
 Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
   JSInstanceOfNode n(node);
   FeedbackParameter const& p = n.Parameters();

@@ -1503,6 +1503,7 @@ TF_BUILTIN(InstantiateAsmJs, CodeStubAssembler) {
 }
 
 TF_BUILTIN(FindNonDefaultConstructor, CodeStubAssembler) {
+  // FIXME: use this builtin
   auto this_function = Parameter<JSFunction>(Descriptor::kThisFunction);
   auto new_target = Parameter<Object>(Descriptor::kNewTarget);
   auto context = Parameter<Context>(Descriptor::kContext);
