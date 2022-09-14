@@ -16,6 +16,24 @@
       "message": "Should it also include \u003cmutex\u003e ?\nWe get \"error: ‘unique_lock’ is not a member of ‘std’\" in Node.js\nRefs: https://en.cppreference.com/w/cpp/thread/unique_lock",
       "revId": "f2faee8519ed2e50dd350691f1c4939f098d5093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9114239a_91ced583",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-09-14T13:12:18Z",
+      "side": 1,
+      "message": "Ack, I uploaded a follow-up to fix this: https://crrev.com/c/3892785",
+      "parentUuid": "12872d4b_305ef6de",
+      "revId": "f2faee8519ed2e50dd350691f1c4939f098d5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
