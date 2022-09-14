@@ -254,6 +254,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b6bb59_fc3629cc",
+        "filename": "test/mjsunit/harmony/weakrefs/harmony-symbol-as-weakref-target-gc.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-14T07:59:16Z",
+      "side": 1,
+      "message": "Wait, no, this was a user error; the test does wait properly. Please ignore.",
+      "parentUuid": "82638d4e_7937e46e",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "60a27201663195cc826e15b3558a49a2b1e98f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3344aad1_f712d4f7",
