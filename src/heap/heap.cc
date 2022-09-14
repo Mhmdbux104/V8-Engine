@@ -5547,7 +5547,19 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
   }
 #endif  // V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
 
-  if (isolate()->shared_isolate()) {
+  if (isolate()->shared_space_isolate()) {
+    SharedSpace* shared_space =
+        isolate()->shared_space_isolate()->heap()->shared_space_;
+
+    DCHECK_NULL(shared_isolate_old_space_);
+    DCHECK_NULL(shared_isolate_lo_space_);
+
+    shared_old_allocator_.reset(
+        new ConcurrentAllocator(main_thread_local_heap(), shared_space));
+
+    DCHECK_NULL(shared_map_allocator_.get());
+
+  } else if (isolate()->shared_isolate()) {
     Heap* shared_heap = isolate()->shared_isolate()->heap();
 
     shared_isolate_old_space_ = shared_heap->old_space();
