@@ -342,6 +342,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "209c2d07_ff1651c6",
+        "filename": "test/mjsunit/harmony/harmony-symbol-as-weakmap-key.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-14T09:17:28Z",
+      "side": 1,
+      "message": "Ack. Thanks!",
+      "parentUuid": "714ee596_b6ba8028",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "0ce1e6047819735f6b1598c4b0a598f588400a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fd9a1b8_44e4cc1f",

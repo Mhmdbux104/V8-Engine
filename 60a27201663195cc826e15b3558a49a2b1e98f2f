@@ -93,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b6ca933_4bac8506",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-14T09:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e6f5946_a498341a",
+      "range": {
+        "startLine": 458,
+        "startChar": 0,
+        "endLine": 460,
+        "endChar": 31
+      },
+      "revId": "60a27201663195cc826e15b3558a49a2b1e98f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65e75651_78dc7fd4",
@@ -106,6 +130,30 @@
       "writtenOn": "2022-09-14T07:44:25Z",
       "side": 1,
       "message": "Hmm, here too... why? Is git cl format doing something weird here, even if you don\u0027t touch the line?",
+      "range": {
+        "startLine": 1334,
+        "startChar": 2,
+        "endLine": 1334,
+        "endChar": 6
+      },
+      "revId": "60a27201663195cc826e15b3558a49a2b1e98f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a18ed94_46be1db5",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-14T09:17:28Z",
+      "side": 1,
+      "message": "Done. Thanks! Sorry, I run `git cl format --full` to format the changed files, which made the unnecessary formatting changes. I\u0027ll take care not to use the `--full` option after.",
+      "parentUuid": "65e75651_78dc7fd4",
       "range": {
         "startLine": 1334,
         "startChar": 2,
@@ -139,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c7da7f_ab5c4d5e",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-14T09:17:28Z",
+      "side": 1,
+      "message": "Ack. Thanks!",
+      "parentUuid": "6dc47642_07f0992f",
+      "range": {
+        "startLine": 687,
+        "startChar": 4,
+        "endLine": 687,
+        "endChar": 34
+      },
+      "revId": "60a27201663195cc826e15b3558a49a2b1e98f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca6ab12c_1e8a64f9",
@@ -152,6 +224,30 @@
       "writtenOn": "2022-09-14T07:44:25Z",
       "side": 1,
       "message": "More unnecessary changes",
+      "range": {
+        "startLine": 1105,
+        "startChar": 13,
+        "endLine": 1105,
+        "endChar": 19
+      },
+      "revId": "60a27201663195cc826e15b3558a49a2b1e98f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e7a625_085d951b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-14T09:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca6ab12c_1e8a64f9",
       "range": {
         "startLine": 1105,
         "startChar": 13,
@@ -185,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38b5a0c_e2db7cbb",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3439,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-14T09:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f45eb71a_ef9851f6",
+      "range": {
+        "startLine": 3439,
+        "startChar": 3,
+        "endLine": 3439,
+        "endChar": 15
+      },
+      "revId": "60a27201663195cc826e15b3558a49a2b1e98f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2af2cce1_9489f02c",
@@ -208,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6228a1_525cdaf2",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4567,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-14T09:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2af2cce1_9489f02c",
+      "range": {
+        "startLine": 4567,
+        "startChar": 14,
+        "endLine": 4567,
+        "endChar": 60
+      },
+      "revId": "60a27201663195cc826e15b3558a49a2b1e98f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac8303d6_07be1750",
@@ -221,6 +365,30 @@
       "writtenOn": "2022-09-14T07:44:25Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "60a27201663195cc826e15b3558a49a2b1e98f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f2e16e4_895d77a7",
+        "filename": "test/mjsunit/harmony/weakrefs/harmony-symbol-as-weakref-target-gc.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-14T09:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac8303d6_07be1750",
       "range": {
         "startLine": 1,
         "startChar": 1,
@@ -301,6 +469,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f52652c6_dc38eeac",
+        "filename": "test/mjsunit/harmony/weakrefs/harmony-symbol-as-weakref-target.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-14T09:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3344aad1_f712d4f7",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "60a27201663195cc826e15b3558a49a2b1e98f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fa3222f_fb16da1a",
@@ -314,6 +506,30 @@
       "writtenOn": "2022-09-14T07:44:25Z",
       "side": 1,
       "message": "Ok so this test is duplicate, I assume here you\u0027re testing that these behaviors hold even with the flag on. I\u0027d say... let\u0027s remove the duplicate tests, and if something is wrong, we will notice when we try to flip the flag on. Otherwise we end up with duplicate tests.\n\n(Your call whether to remove the test that Symbol *cannot* be a weakmap key from the corresponding old test now or later.)",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "60a27201663195cc826e15b3558a49a2b1e98f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d9a9da_7aeb4419",
+        "filename": "test/mjsunit/harmony/weakrefs/harmony-symbol-as-weakref-target.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-14T09:17:28Z",
+      "side": 1,
+      "message": "Done. Thanks! I\u0027ll remove the test that Symbol *cannot* be a weakmap key in the old test later.",
+      "parentUuid": "3fa3222f_fb16da1a",
       "range": {
         "startLine": 7,
         "startChar": 10,
