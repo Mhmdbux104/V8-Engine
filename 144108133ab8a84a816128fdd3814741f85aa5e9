@@ -50,6 +50,24 @@
       "message": "I wonder if you can use constexprs with something like `Freelist(0xffffffff, kMaxExternalPointers - 1).Encode()` here.",
       "revId": "144108133ab8a84a816128fdd3814741f85aa5e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d298a9c7_9648cbd1",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-14T11:48:43Z",
+      "side": 1,
+      "message": "I don\u0027t think this is easily possible, the compiler isn\u0027t able to turn the constructor call into a `constexpr`. I guess we could refactor things around and split out the encoding into a static constexpr helper function, but maybe we can just change this value to `-1` which is also invalid and still recognizable if it ever occurs in practice.",
+      "parentUuid": "38dd100e_7e2c9545",
+      "revId": "144108133ab8a84a816128fdd3814741f85aa5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
