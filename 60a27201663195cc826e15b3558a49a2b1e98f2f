@@ -233,6 +233,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82638d4e_7937e46e",
+        "filename": "test/mjsunit/harmony/weakrefs/harmony-symbol-as-weakref-target-gc.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-14T07:57:00Z",
+      "side": 1,
+      "message": "I don\u0027t think this test works. I put\nassertEquals(1, 2); inside the timeout function and the test still passes.\n\nI think the problem is that the test doesn\u0027t wait for the timeout function to finish before exiting.\n\nLooks like the test you copied this from has the same problem (and oops, probably it was written by me).\n\nThe test should wait until all timeout funcs have run without exiting. I thought we have some way for doing that... I\u0027ll try to find it.",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "60a27201663195cc826e15b3558a49a2b1e98f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3344aad1_f712d4f7",
         "filename": "test/mjsunit/harmony/weakrefs/harmony-symbol-as-weakref-target.js",
         "patchSetId": 26
