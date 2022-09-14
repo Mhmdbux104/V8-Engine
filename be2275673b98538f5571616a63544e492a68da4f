@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb43df3_da5f9ab0",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-14T11:05:53Z",
+      "side": 0,
+      "message": "This test has been moved to mjsunit.\nThis test fails because the test infrastructure does not set up function signatures correctly. I tried a fix, but it broke other tests. I believe it is not worth to invest more time to keep this as a cctest.",
+      "range": {
+        "startLine": 119,
+        "startChar": 24,
+        "endLine": 119,
+        "endChar": 50
+      },
+      "revId": "be2275673b98538f5571616a63544e492a68da4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

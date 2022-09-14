@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d56e975d_7130d0c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-14T11:05:53Z",
+      "side": 1,
+      "message": "Jakob, PTAL.",
+      "revId": "0cfc10baa950794f08630cf71671d7a1fbf15d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "247fb435_53209605",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-14T11:05:53Z",
+      "side": 1,
+      "message": "This section is the only functional change in src/.",
+      "revId": "0cfc10baa950794f08630cf71671d7a1fbf15d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
