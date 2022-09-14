@@ -33,6 +33,24 @@
       "message": "Sorry, I had forgotten to review this, I\u0027ll do it today! Thanks! (Also feel free to ping me via a separate e-mail, or chat, if I don\u0027t reply in 2 working days or so.)",
       "revId": "60a27201663195cc826e15b3558a49a2b1e98f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2e6bf9_6a76a04a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-14T07:39:08Z",
+      "side": 1,
+      "message": "No problem. Thanks! I get it. 😊",
+      "parentUuid": "6368f5a4_794e954d",
+      "revId": "60a27201663195cc826e15b3558a49a2b1e98f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
