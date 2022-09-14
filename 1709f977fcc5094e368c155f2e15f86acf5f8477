@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada73028_43db340b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-09-14T12:42:33Z",
+      "side": 1,
+      "message": "Please add the [d8] prefix, fix spelling, and put details in the message instead of the title, i.e. something like this:\n\n[d8] Fix typo\n\nAdd missing \"W\" (orker -\u003e Worker).",
+      "revId": "1709f977fcc5094e368c155f2e15f86acf5f8477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47cf208_8faa8e4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-09-14T12:42:33Z",
+      "side": 1,
+      "message": "Thanks for your contribution! As this seems to be your first CL, please add yourself to the AUTHORS file.",
+      "revId": "1709f977fcc5094e368c155f2e15f86acf5f8477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d44c63_b8da71bc",
+        "filename": "src/d8/d8-platforms.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-09-14T12:42:33Z",
+      "side": 1,
+      "message": "This should be capitalized: \"Worker\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "1709f977fcc5094e368c155f2e15f86acf5f8477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
