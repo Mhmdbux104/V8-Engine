@@ -87,6 +87,24 @@
       "parentUuid": "097a9263_88a3dd31",
       "revId": "9459c27b6805525d1e0e99ffbeee2de26f0d1119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd816e46_fa3effee",
+        "filename": "test/mjsunit/regress/regress-1359230.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-14T14:01:54Z",
+      "side": 1,
+      "message": "Thanks for the investigation!\nLet me add this case as well and fix the C++ code.",
+      "parentUuid": "d214934f_e0698966",
+      "revId": "9459c27b6805525d1e0e99ffbeee2de26f0d1119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
