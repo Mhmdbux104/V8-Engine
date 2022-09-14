@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b5e029_82509d6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-14T16:39:23Z",
+      "side": 1,
+      "message": "Your previous +1 got lost during rebase... :(",
+      "revId": "b0e14f7953a33cd6c826b92df4e3cb43721db55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
