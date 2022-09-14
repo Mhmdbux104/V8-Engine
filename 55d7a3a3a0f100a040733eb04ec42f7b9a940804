@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9af3473e_b399ecf9",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-14T09:34:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "470f7315_53966649",
+      "range": {
+        "startLine": 78,
+        "startChar": 19,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "55d7a3a3a0f100a040733eb04ec42f7b9a940804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "27b7d69b_7a20c532",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 6
