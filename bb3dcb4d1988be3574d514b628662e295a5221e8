@@ -70,6 +70,24 @@
       "parentUuid": "c775ee33_0f966c5f",
       "revId": "bb3dcb4d1988be3574d514b628662e295a5221e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7471b310_1166346c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-09-14T19:20:56Z",
+      "side": 1,
+      "message": "If there\u0027s a spec change, I\u0027d prefer to start with a new CL. But you could also ping me to discuss when/if there\u0027s an update before you make a decision about how to package it for review.",
+      "parentUuid": "90ace145_d2c5a6da",
+      "revId": "bb3dcb4d1988be3574d514b628662e295a5221e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
