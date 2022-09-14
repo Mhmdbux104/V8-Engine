@@ -136,7 +136,17 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
     case IrOpcode::kFrameState:
     case IrOpcode::kJSStackCheck:
       break;
-    case IrOpcode::kInt32Constant:
+    case IrOpcode::kInt32Constant: {
+      // NOTE: Constants require special handling as they are shared between
+      // machine graphs and non-machine graphs lowered during SL. The former
+      // might have assigned Type::Machine() to the constant, but since we
+      // do not run the verifier for machine graphs, we can assign Number
+      // type to Int32Constant to verify uses with JS semantics.
+      int32_t value = OpParameter<int32_t>(node->op());
+      SetType(node, Type::Constant(value, graph_zone()));
+      SetTruncation(node, Truncation::Word32());
+      break;
+    }
     case IrOpcode::kInt64Constant:
     case IrOpcode::kFloat64Constant: {
       // Constants might be untyped, because they are cached in the graph and
