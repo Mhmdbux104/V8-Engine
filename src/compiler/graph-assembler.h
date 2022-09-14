@@ -69,6 +69,7 @@ class Reducer;
   V(Float64Mod)                           \
   V(Float64Sub)                           \
   V(Int32Add)                             \
+  V(Int64Add)                             \
   V(Int32LessThan)                        \
   V(Int32LessThanOrEqual)                 \
   V(Int32Mul)                             \
