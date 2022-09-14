@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d7e5b89_083db43d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-09-14T11:55:16Z",
+      "side": 1,
+      "message": "Kim, PTAL\nCamillo for include/ OWNERS",
+      "revId": "1909f36f3e0d3c95e663e4c4ce4a61255acfb505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
