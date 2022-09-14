@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "616fdcfa_e20af968",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-14T10:40:28Z",
+      "side": 1,
+      "message": "PTAL. Still wrapping my head around how to reliably test this, but it\u0027s not trivial. Might submit a regression test separately if I\u0027m able to construct one in a fair amount of time.\n\nI\u0027m still a bit surprised that we ran into this case so rarely. It seems that most is_stopped conditions were reached in a different stack and we mostly ran into the first is_stopped.",
+      "revId": "468c54757ec08e459cdfc5127ca690f143e1bf0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa361eb_8eaa871b",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-14T10:40:28Z",
+      "side": 1,
+      "message": "Principally this could be also fixed shorter as\nreturn self._send_test(subtest)\n\nBut the return value of _send_test has two notions. False means that this test was not executed which can have two reasons. 1: The executor was stopped. 2: Some filter processor filtered this test out.\n\nIn the current design of numfuzz there is no filter processor chained between the fuzzer and the executor (see https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/testrunner/num_fuzzer.py;l\u003d172;drc\u003d779da1d06683b9aa591173c5658450717838481a), but in theory the design allows this, therefore I chose the implementation above that would cover that case too.",
+      "range": {
+        "startLine": 249,
+        "startChar": 6,
+        "endLine": 252,
+        "endChar": 20
+      },
+      "revId": "468c54757ec08e459cdfc5127ca690f143e1bf0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
