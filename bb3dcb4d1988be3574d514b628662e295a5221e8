@@ -52,6 +52,24 @@
       "parentUuid": "7d1f262f_c3c201c6",
       "revId": "bb3dcb4d1988be3574d514b628662e295a5221e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ace145_d2c5a6da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-14T19:06:50Z",
+      "side": 1,
+      "message": "so when the issue is solve in the spec, it will have spec change, should I place those code change to reflect that spec change into this cl or into another cl depending on this one?",
+      "parentUuid": "c775ee33_0f966c5f",
+      "revId": "bb3dcb4d1988be3574d514b628662e295a5221e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
