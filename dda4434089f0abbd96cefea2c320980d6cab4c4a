@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f0a4d8_10959641",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2577,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-14T17:23:46Z",
+      "side": 1,
+      "message": "I can\u0027t change `store_handle` to `MaybeHandle` as it is used in the macro `ASSIGN_RETURN_ON_EXCEPTION`, so I need a new variable.",
+      "revId": "dda4434089f0abbd96cefea2c320980d6cab4c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731072a7_bd7da47c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2586,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-14T17:23:46Z",
+      "side": 1,
+      "message": "The alternative would be to just make it an `else if` in line 2588.\nI wouldn\u0027t mind but I guess this fits better to the semantics?",
+      "revId": "dda4434089f0abbd96cefea2c320980d6cab4c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96530aba_3d924ab1",
+        "filename": "test/mjsunit/compiler/misc-ensure-no-deopt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-14T17:23:46Z",
+      "side": 1,
+      "message": "The `BigInt` stuff is not really related to this change. I can remove it if undesired here.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 66
+      },
+      "revId": "dda4434089f0abbd96cefea2c320980d6cab4c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

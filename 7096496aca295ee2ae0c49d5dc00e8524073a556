@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b3a86c_d2e94524",
+        "filename": "test/mjsunit/compiler/get-iterator-deopt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-14T17:23:46Z",
+      "side": 0,
+      "message": "Renamed and slightly adapted `throwsRepeated` to have an optional parameter `required_compilation_count`.",
+      "revId": "7096496aca295ee2ae0c49d5dc00e8524073a556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
