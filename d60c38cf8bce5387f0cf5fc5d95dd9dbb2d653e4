@@ -84,6 +84,40 @@
       "message": "dinfuehr, ptal heap\njgruber, ptal codegen",
       "revId": "d60c38cf8bce5387f0cf5fc5d95dd9dbb2d653e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed07e0b_b635ebc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-14T14:42:50Z",
+      "side": 1,
+      "message": "codegen lgtm with nits",
+      "revId": "d60c38cf8bce5387f0cf5fc5d95dd9dbb2d653e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b144dd_8dfbd66b",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-14T14:42:50Z",
+      "side": 1,
+      "message": "should be called: address_of_FLAG_harmony_symbol_as_weakmap_key (without _flag)",
+      "revId": "d60c38cf8bce5387f0cf5fc5d95dd9dbb2d653e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
