@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25bd125a_066560bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-14T16:31:21Z",
+      "side": 1,
+      "message": "Setting `kObjectAlignment8GbHeap` to 8 revealed a hidden bug relatd to one pointer fillers and heap numbers in `json-parser.cc`.",
+      "revId": "031b4a2124e26821397a371e2279a0332c99aa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

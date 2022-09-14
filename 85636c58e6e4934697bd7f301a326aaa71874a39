@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa7090d_ac850543",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-14T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf941402_1c5e2037",
+      "range": {
+        "startLine": 7,
+        "startChar": 42,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59468b3d_fe2740b3",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-13T14:41:51Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3ee641_7e8a68a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-14T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59468b3d_fe2740b3",
       "range": {
         "startLine": 10,
         "startChar": 23,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b885b2_71d1299e",
+        "filename": "src/common/globals.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-14T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19521521_2cbec770",
+      "range": {
+        "startLine": 754,
+        "startChar": 45,
+        "endLine": 754,
+        "endChar": 47
+      },
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b51ea87a_96806b3e",
@@ -134,6 +206,24 @@
       "writtenOn": "2022-09-13T17:06:40Z",
       "side": 1,
       "message": "Shouldn\u0027t we align here as well? Maybe we don\u0027t need to because PagedSpace::AllocateRaw aligns as well. I guess it\u0027s still nice to align as soon as possible such that in the future we might be able to DCHECK the alignment in PagedSpace::AllocateRaw. Wdyt?",
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c8f3c7_2b7e4418",
+        "filename": "src/heap/evacuation-allocator-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-14T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b51ea87a_96806b3e",
       "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09035a15_5b4bfca3",
+        "filename": "src/heap/memory-chunk-layout.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-14T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcc3252c_b5c67885",
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e237f3a1_e7538a8b",
@@ -190,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "940e813b_cd20e6b4",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-14T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e237f3a1_e7538a8b",
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6af162f_43ebd869",
@@ -203,6 +329,24 @@
       "writtenOn": "2022-09-13T14:41:51Z",
       "side": 1,
       "message": "Please move this comment right after IsLargeObject line.",
+      "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea5775f_c26589fe",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-14T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6af162f_43ebd869",
       "revId": "85636c58e6e4934697bd7f301a326aaa71874a39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
