@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee47071f_071bcff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-09-14T08:52:46Z",
+      "side": 1,
+      "message": "Hi Deepti, Thanks for you comments! Extend ArchOpcodeField to 10-bit, or add custom machine operator that stores the vector width and compress the opcode space are both feasible, which do you prefer? Thanks!  ",
+      "revId": "a6a9ac361abaca6b1e27f24a95ed9c9481e4eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b125d77a_a9b46be8",
@@ -55,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d665d8e4_607af8cf",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-09-14T08:52:46Z",
+      "side": 1,
+      "message": "Yes,currently all the opcodes are fit in the 9-bit ArchOpcodeField, but it\u0027s almost running out. Extending this field to 10-bit can cover 1024 opcodes, but totally more than 32-bit are needed. \nMost of the 256-bit opcode are similar with 128-bit, except the register width. Share some opcodes and add an extra vector length parameter maybe one solution",
+      "parentUuid": "b125d77a_a9b46be8",
+      "revId": "a6a9ac361abaca6b1e27f24a95ed9c9481e4eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "527a2d97_eaf4aa76",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 2
@@ -66,6 +101,24 @@
       "writtenOn": "2022-09-08T23:37:20Z",
       "side": 1,
       "message": "I\u0027m concerned about this split that we\u0027re adding quite a bit of untested code, usually the way we encourage folks to split code is to add selection+code gen implementations of opcodes with compiler tests.",
+      "revId": "a6a9ac361abaca6b1e27f24a95ed9c9481e4eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e9573ce_edcfb075",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4525,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-09-14T08:52:46Z",
+      "side": 1,
+      "message": "Yes, code generator patch is not submitted yet, we submit CLs int the order of compilation pipeline: instruction selection-\u003eregister allocation-\u003ecode generator. Those lines are added just to avoid build warning, maybe it\u0027s better to submit patches in the reverse order.",
+      "parentUuid": "527a2d97_eaf4aa76",
       "revId": "a6a9ac361abaca6b1e27f24a95ed9c9481e4eca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
