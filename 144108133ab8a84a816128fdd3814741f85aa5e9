@@ -16,6 +16,40 @@
       "message": "Hey Igor! This CL prepares the ExternalPointerTable to (trivially) support larger maximum sizes (and potentially in the future support multiple tables per Isolate with different maximum sizes): After this change, we only need to modify the `kExternalPointerTableReservationSize` and `kExternalPointerIndexShift` constants in v8-internal.h. This still only requires a single atomic operation during entry allocation. Let me know what you think of this!",
       "revId": "144108133ab8a84a816128fdd3814741f85aa5e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3a1baf_24e97429",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-14T11:10:37Z",
+      "side": 1,
+      "message": "lgtm with a suggestion",
+      "revId": "144108133ab8a84a816128fdd3814741f85aa5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38dd100e_7e2c9545",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-14T11:10:37Z",
+      "side": 1,
+      "message": "I wonder if you can use constexprs with something like `Freelist(0xffffffff, kMaxExternalPointers - 1).Encode()` here.",
+      "revId": "144108133ab8a84a816128fdd3814741f85aa5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
