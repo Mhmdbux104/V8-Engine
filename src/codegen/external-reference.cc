@@ -585,6 +585,11 @@ ExternalReference ExternalReference::address_of_log_or_trace_osr() {
   return ExternalReference(&v8_flags.log_or_trace_osr);
 }
 
+ExternalReference
+ExternalReference::address_of_FLAG_harmony_symbol_as_weakmap_key_flag() {
+  return ExternalReference(&FLAG_harmony_symbol_as_weakmap_key);
+}
+
 ExternalReference ExternalReference::address_of_builtin_subclassing_flag() {
   return ExternalReference(&v8_flags.builtin_subclassing);
 }
@@ -1328,7 +1333,7 @@ void tsan_relaxed_store_16_bits(Address addr, int64_t value) {
 void tsan_relaxed_store_32_bits(Address addr, int64_t value) {
 #if V8_TARGET_ARCH_X64
     base::Relaxed_Store(reinterpret_cast<base::Atomic32*>(addr),
-                        static_cast<base::Atomic32>(value));
+                    static_cast<base::Atomic32>(value));
 #else
   UNREACHABLE();
 #endif  // V8_TARGET_ARCH_X64
