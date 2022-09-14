@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f544b39a_f274cf40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-14T12:28:43Z",
+      "side": 1,
+      "message": "Thanks, LGTM. I\u0027ll land this for you.\n\n(Pro tip: if you send out a message after uploading a new patch set, reviewers will notice that there\u0027s something new to look at.)",
+      "revId": "cf23408f228fc97764a958b3e992adce20caf354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
