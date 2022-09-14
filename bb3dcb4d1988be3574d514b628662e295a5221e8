@@ -16,6 +16,24 @@
       "message": "A few questions before I dig into the code:\n\n- Would switching to int64 help, or does this code need to pass around integer values outside that range?\n- I see only a single test affected by this (and even that one is still PASS/FAIL). It\u0027s a huge amount of churn given the lack of tests. Do you know if there are incoming test262 tests that will hit these corner cases? Or is it possible to write some mjsunit tests that do?",
       "revId": "bb3dcb4d1988be3574d514b628662e295a5221e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d1f262f_c3c201c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-14T04:18:33Z",
+      "side": 1,
+      "message": "I remember my original motivation to make this change is to fix the following tests:\ntest/test262/data/test/built-ins/Temporal/Duration/prototype/total/balance-negative-result.js\ntest/test262/data/test/built-ins/Temporal/Duration/prototype/total/relativeto-zoneddatetime-with-fractional-days-different-sign.js\ntest/test262/data/test/built-ins/Temporal/Duration/prototype/total/relativeto-zoneddatetime-with-fractional-days.js\n\n\nbut these three tests are not fixed by only this change because I temporally place a std::round() in  line 8868 due to https://github.com/tc39/proposal-temporal/issues/2246\n\nso the type change is required by not sufficient change to fix it and require Temporal champion to change the spec to produce the fix. Maybe we can keep this cl on hold until they decide how to deal with that issue.",
+      "parentUuid": "b1ed397c_33ab4aa8",
+      "revId": "bb3dcb4d1988be3574d514b628662e295a5221e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
