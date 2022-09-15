@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f9d406_ba01230b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-15T15:46:31Z",
+      "side": 1,
+      "message": "If the above is correct, can we (in a followup) rename kHashNotComputedMask to something like kHashNotDirectlyAvailable (or, you know, a much better name than that)?",
+      "parentUuid": "fe35467f_c6fb83f2",
+      "range": {
+        "startLine": 14,
+        "startChar": 50,
+        "endLine": 14,
+        "endChar": 77
+      },
+      "revId": "11132b9e87418228397ba8897008d2213d586290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "738efe12_4a8ac4e6",
