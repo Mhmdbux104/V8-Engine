@@ -16,6 +16,23 @@
       "message": "Leszek PTAL, I hijacked Shu\u0027s reland.",
       "revId": "11132b9e87418228397ba8897008d2213d586290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f946c8_f86e5413",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-15T15:22:44Z",
+      "side": 1,
+      "message": "Thanks for taking this over, Patrick, while I\u0027ve been busy with TC39, much appreciated!",
+      "revId": "11132b9e87418228397ba8897008d2213d586290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
