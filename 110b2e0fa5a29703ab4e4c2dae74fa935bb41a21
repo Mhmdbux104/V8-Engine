@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69032b9_f2c3cc6d",
+        "filename": "src/base/platform/memory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-15T15:19:00Z",
+      "side": 1,
+      "message": "Wouldn\u0027t we fail here in the nullptr case? If `Malloc()` returns nullptr, then we would have `usable_size \u003d 0` which means we would `Realloc()` and compare against nullptr.\n\nSince we don\u0027t throw on allocation failure, maybe we can just return {nullptr, 0} for when we fail and check that on the caller side.",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 12
+      },
+      "revId": "110b2e0fa5a29703ab4e4c2dae74fa935bb41a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
