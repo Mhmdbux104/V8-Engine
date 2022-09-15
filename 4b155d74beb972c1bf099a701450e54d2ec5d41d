@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "454127f3_0969cd21",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-09-15T10:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3287c7f_649f7f0a",
+      "range": {
+        "startLine": 649,
+        "startChar": 0,
+        "endLine": 651,
+        "endChar": 0
+      },
+      "revId": "4b155d74beb972c1bf099a701450e54d2ec5d41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15277c3b_fbeced6a",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "597ed280_aad21932",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-09-15T10:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15277c3b_fbeced6a",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 797,
+        "endChar": 0
+      },
+      "revId": "4b155d74beb972c1bf099a701450e54d2ec5d41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a1f9092_04ce1b22",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-09-14T17:48:17Z",
       "side": 1,
       "message": "I think this one can be specific to the semi spaces implementation as Dominik suggested before (i.e. the only caller in heap.cc would check the minor_mc flag).",
+      "range": {
+        "startLine": 300,
+        "startChar": 15,
+        "endLine": 300,
+        "endChar": 38
+      },
+      "revId": "4b155d74beb972c1bf099a701450e54d2ec5d41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae287887_67e0395c",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-09-15T10:16:45Z",
+      "side": 1,
+      "message": "Done. I also split this in two, `MakeAllPagesInFromSpaceIterable` and `MakeUnusedPagesInToSpaceIterable`, and got rid of the enum.",
+      "parentUuid": "4a1f9092_04ce1b22",
       "range": {
         "startLine": 300,
         "startChar": 15,
