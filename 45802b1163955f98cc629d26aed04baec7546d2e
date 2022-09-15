@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d48f1e0_d0bd9013",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-09-15T13:06:26Z",
+      "side": 1,
+      "message": "Hi Darius,\nCan you help to review and merge this CL?\nThanks!",
+      "revId": "45802b1163955f98cc629d26aed04baec7546d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
