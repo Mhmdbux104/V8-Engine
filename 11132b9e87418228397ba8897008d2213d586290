@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "86fff17d_3b6fefcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-15T15:49:35Z",
+      "side": 1,
+      "message": "Right, yeah. I guess at this point that bit has changed to mean \"hash is computed in this field, locally\", while the general property of where one can assume a string has a computed hash hasn\u0027t changed. So the places that assume a computed hash now need to do a check with an unlikely branch, which isn\u0027t great. But with microoptimization work from Patrick it seems to be localized to a small regression on date-format-xparb which seems acceptable.",
+      "parentUuid": "fe35467f_c6fb83f2",
+      "range": {
+        "startLine": 14,
+        "startChar": 50,
+        "endLine": 14,
+        "endChar": 77
+      },
+      "revId": "11132b9e87418228397ba8897008d2213d586290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "738efe12_4a8ac4e6",
