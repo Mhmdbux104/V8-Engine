@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "0e420e6af4e7ceedbf5e29b59a2d0f5f1ad5fa33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea23067_34e4217f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-15T12:29:45Z",
+      "side": 1,
+      "message": "LGTM, the old macros will be removed as a follow-up?",
+      "revId": "0e420e6af4e7ceedbf5e29b59a2d0f5f1ad5fa33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
