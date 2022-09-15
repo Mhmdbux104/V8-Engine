@@ -52,6 +52,24 @@
       "parentUuid": "2c6bbe0a_ba423cc3",
       "revId": "5fa57da8f86c3986d5cc6500803c8589463bcefa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d4966c_207b6b71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-09-15T03:25:54Z",
+      "side": 1,
+      "message": "Special thanks for the review and for taking the time. Really appreciated.\n\nI just opened a conversation here https://groups.google.com/u/1/g/v8-dev/c/U4UsNZ7b5RM; I would like to see you there (if you find it useful); just before contacting someone in particular.",
+      "parentUuid": "2a7de467_ee6ed44d",
+      "revId": "5fa57da8f86c3986d5cc6500803c8589463bcefa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
