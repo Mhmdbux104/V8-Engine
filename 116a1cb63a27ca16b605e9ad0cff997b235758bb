@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c1b4bb7_be9dc514",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-15T09:36:33Z",
+      "side": 1,
+      "message": "We could, but why decode it before it\u0027s used? I\u0027ll move it back if you prefer, but my intent was to move it next to the (only) use.",
+      "parentUuid": "02743d70_1b881553",
+      "range": {
+        "startLine": 1081,
+        "startChar": 6,
+        "endLine": 1081,
+        "endChar": 77
+      },
+      "revId": "116a1cb63a27ca16b605e9ad0cff997b235758bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09eadd48_7bff3a04",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 1
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5de72bff_ed3df72d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-15T09:36:33Z",
+      "side": 1,
+      "message": "Okay, will do in the upcoming PS.",
+      "parentUuid": "09eadd48_7bff3a04",
+      "range": {
+        "startLine": 1086,
+        "startChar": 0,
+        "endLine": 1086,
+        "endChar": 44
+      },
+      "revId": "116a1cb63a27ca16b605e9ad0cff997b235758bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dcc85ed9_8424ba4b",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-15T09:14:52Z",
       "side": 1,
       "message": "Can the value never be Smi? Or why did you get rid of the Smi path here?",
+      "range": {
+        "startLine": 1125,
+        "startChar": 21,
+        "endLine": 1125,
+        "endChar": 32
+      },
+      "revId": "116a1cb63a27ca16b605e9ad0cff997b235758bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac58a30_e39e8a51",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-15T09:36:33Z",
+      "side": 1,
+      "message": "GetConstant already returns a smi constant when passed a smi.",
+      "parentUuid": "dcc85ed9_8424ba4b",
       "range": {
         "startLine": 1125,
         "startChar": 21,
