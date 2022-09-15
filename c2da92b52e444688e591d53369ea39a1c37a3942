@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ef9e111_d071f8a6",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-15T15:29:19Z",
+      "side": 1,
+      "message": "If you align all allocations later anyway in `MemoryLowering`, then why also align this size here?",
+      "range": {
+        "startLine": 235,
+        "startChar": 19,
+        "endLine": 235,
+        "endChar": 48
+      },
+      "revId": "c2da92b52e444688e591d53369ea39a1c37a3942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
