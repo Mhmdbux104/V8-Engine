@@ -33,6 +33,23 @@
       "message": "Hey Adam, would you mind looking at the Zone section of this CL?",
       "revId": "31670b9588ba5dd29738dee7cc43b55b50941a3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75ae929_e4da821b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-09-15T17:17:46Z",
+      "side": 1,
+      "message": "Hi Thiabaud, the code looks fine to me but can you add a bit more to the CL description to explain the motivation (is there perhaps some Monorail issue this should be linked to)?",
+      "revId": "31670b9588ba5dd29738dee7cc43b55b50941a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
