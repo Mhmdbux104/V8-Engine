@@ -35,6 +35,7 @@ class HeapObject;
 namespace v8::internal::compiler {
 class CallDescriptor;
 class DeoptimizeParameters;
+class SelectParameters;
 class FrameStateInfo;
 class Node;
 }  // namespace v8::internal::compiler
@@ -99,7 +100,8 @@ class Graph;
   V(CatchException)                  \
   V(Switch)                          \
   V(Tuple)                           \
-  V(Projection)
+  V(Projection)                      \
+  V(Select)
 
 enum class Opcode : uint8_t {
 #define ENUM_CONSTANT(Name) k##Name,
@@ -1623,6 +1625,21 @@ struct ProjectionOp : FixedArityOperationT<1, ProjectionOp> {
 
   ProjectionOp(OpIndex input, uint16_t index) : Base(input), index(index) {}
   auto options() const { return std::tuple{index}; }
+};
+
+struct SelectOp : FixedArityOperationT<3, SelectOp> {
+  static constexpr OpProperties properties = OpProperties::Pure();
+  const SelectParameters* parameters;
+
+  SelectOp(OpIndex cond, OpIndex vtrue, OpIndex vfalse,
+           const SelectParameters* parameters)
+      : Base(cond, vtrue, vfalse), parameters(parameters) {}
+
+  OpIndex cond() const { return input(0); }
+  OpIndex vtrue() const { return input(1); }
+  OpIndex vfalse() const { return input(2); }
+
+  auto options() const { return std::tuple{parameters}; }
 };
 
 #define OPERATION_PROPERTIES_CASE(Name) Name##Op::properties,

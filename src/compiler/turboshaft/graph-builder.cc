@@ -686,6 +686,13 @@ OpIndex GraphBuilder::Process(
       return assembler.Projection(Map(input), index);
     }
 
+    case IrOpcode::kSelect: {
+      OpIndex cond = Map(node->InputAt(0));
+      OpIndex vtrue = Map(node->InputAt(1));
+      OpIndex vfalse = Map(node->InputAt(2));
+      return assembler.Select(cond, vtrue, vfalse, &SelectParametersOf(op));
+    }
+
     default:
       std::cout << "unsupported node type: " << *node->op() << "\n";
       node->Print();
