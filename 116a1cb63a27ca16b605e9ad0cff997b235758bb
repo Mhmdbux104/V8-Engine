@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03c7acb_493e2fb3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-15T10:03:32Z",
+      "side": 1,
+      "message": "Sure, this was about coding style and not about generated code.",
+      "parentUuid": "bd2bfc0b_ea0e47eb",
+      "range": {
+        "startLine": 1081,
+        "startChar": 6,
+        "endLine": 1081,
+        "endChar": 77
+      },
+      "revId": "116a1cb63a27ca16b605e9ad0cff997b235758bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09eadd48_7bff3a04",
@@ -204,6 +228,30 @@
       "side": 1,
       "message": "Still, we have to pay all the broker costs here, they don\u0027t seem worth it.",
       "parentUuid": "1ac58a30_e39e8a51",
+      "range": {
+        "startLine": 1125,
+        "startChar": 21,
+        "endLine": 1125,
+        "endChar": 32
+      },
+      "revId": "116a1cb63a27ca16b605e9ad0cff997b235758bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "468a6a23_697b80d9",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-15T10:03:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37105197_7a8a51c2",
       "range": {
         "startLine": 1125,
         "startChar": 21,
