@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c425009_df2f25f0",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2833,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-15T05:37:39Z",
+      "side": 1,
+      "message": "Given we\u0027re not specifically requesting a double reg, how does this work? Are allocated regs always general-or-double?",
+      "revId": "fb0f6089b48c8fa7b059cfaacabec6955ffef39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "219f2f9f_5177c114",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2837,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-15T05:37:39Z",
+      "side": 1,
+      "message": "I don\u0027t know about others, but I don\u0027t use these double instrs often enough to read this easily - please add a short comment what this block does.",
+      "revId": "fb0f6089b48c8fa7b059cfaacabec6955ffef39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
