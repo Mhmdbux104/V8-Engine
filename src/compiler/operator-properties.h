@@ -34,6 +34,8 @@ class V8_EXPORT_PRIVATE OperatorProperties final {
   static int GetTotalInputCount(const Operator* op);
 
   static bool IsBasicBlockBegin(const Operator* op);
+
+  static void Print(std::ostream& stream, const Operator* op);
 };
 
 }  // namespace compiler
