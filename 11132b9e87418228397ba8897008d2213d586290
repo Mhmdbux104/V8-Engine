@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5461969b_51a4c271",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-15T15:37:58Z",
+      "side": 1,
+      "message": "I believe it\u0027s correct as currently written.\n\nWhen assuming the hash is computed, it is possible that a shared internalized string has a forwarding index to an external resource in the string forwarding table, in which case its hash field contains the forwarding index and the real hash is in the forwarding table. For that case there needs to be an extra check and a deferred block that loads the real hash (see the LoadNameHashAssumeComputed in CSA).\n\nWhen not assuming the hash is computed, the forwarding case can be handled in the branch where the hash is not computed.",
+      "parentUuid": "c1537a55_b378a841",
+      "range": {
+        "startLine": 14,
+        "startChar": 50,
+        "endLine": 14,
+        "endChar": 77
+      },
+      "revId": "11132b9e87418228397ba8897008d2213d586290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "738efe12_4a8ac4e6",
