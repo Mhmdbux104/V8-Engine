@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb8680c_ddfa55a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-15T15:41:54Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "ec4de625ee24a9c413b1d134a26b3daefd91a768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6117864_679c2ac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-15T15:41:54Z",
+      "side": 1,
+      "message": "LGTM with a few nits",
+      "revId": "ec4de625ee24a9c413b1d134a26b3daefd91a768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4900379_a02f6da7",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-15T15:41:54Z",
+      "side": 1,
+      "message": "Adding a helper function for this would make it more readable.",
+      "range": {
+        "startLine": 450,
+        "startChar": 9,
+        "endLine": 451,
+        "endChar": 63
+      },
+      "revId": "ec4de625ee24a9c413b1d134a26b3daefd91a768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d924b4_2e2c8666",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-15T15:41:54Z",
+      "side": 1,
+      "message": "It\u0027s unclear if this comment refers to the condition above or below. Perhaps add an empty line?",
+      "range": {
+        "startLine": 454,
+        "startChar": 6,
+        "endLine": 454,
+        "endChar": 72
+      },
+      "revId": "ec4de625ee24a9c413b1d134a26b3daefd91a768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c3c7a0a_29dd4cd7",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-15T15:41:54Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 475,
+        "startChar": 32,
+        "endLine": 475,
+        "endChar": 43
+      },
+      "revId": "ec4de625ee24a9c413b1d134a26b3daefd91a768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
