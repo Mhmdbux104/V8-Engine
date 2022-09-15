@@ -176,6 +176,52 @@
       "message": "Thanks for taking this over, Patrick, while I\u0027ve been busy with TC39, much appreciated!",
       "revId": "11132b9e87418228397ba8897008d2213d586290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66903c30_dd545b12",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6786,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-15T15:58:42Z",
+      "side": 1,
+      "message": "are the semantics here still correct? AFAIU this could be a unique name with an index that is reachable via forwarding, no?",
+      "range": {
+        "startLine": 6786,
+        "startChar": 12,
+        "endLine": 6786,
+        "endChar": 32
+      },
+      "revId": "11132b9e87418228397ba8897008d2213d586290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96f6c31_d9be95bd",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6798,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-15T15:58:42Z",
+      "side": 1,
+      "message": "this seems to only be used in DCHECKs, maybe it should keep the slow LoadNameRawHash?",
+      "range": {
+        "startLine": 6798,
+        "startChar": 32,
+        "endLine": 6798,
+        "endChar": 57
+      },
+      "revId": "11132b9e87418228397ba8897008d2213d586290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
