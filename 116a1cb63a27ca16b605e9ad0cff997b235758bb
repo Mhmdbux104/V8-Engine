@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2bfc0b_ea0e47eb",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-15T09:47:38Z",
+      "side": 1,
+      "message": "I would have hoped that the C++ compiler is smart enough to move it to wherever it\u0027s needed, but no strong pref.",
+      "parentUuid": "6c1b4bb7_be9dc514",
+      "range": {
+        "startLine": 1081,
+        "startChar": 6,
+        "endLine": 1081,
+        "endChar": 77
+      },
+      "revId": "116a1cb63a27ca16b605e9ad0cff997b235758bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09eadd48_7bff3a04",
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "GetConstant already returns a smi constant when passed a smi.",
       "parentUuid": "dcc85ed9_8424ba4b",
+      "range": {
+        "startLine": 1125,
+        "startChar": 21,
+        "endLine": 1125,
+        "endChar": 32
+      },
+      "revId": "116a1cb63a27ca16b605e9ad0cff997b235758bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37105197_7a8a51c2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-15T09:47:38Z",
+      "side": 1,
+      "message": "Still, we have to pay all the broker costs here, they don\u0027t seem worth it.",
+      "parentUuid": "1ac58a30_e39e8a51",
       "range": {
         "startLine": 1125,
         "startChar": 21,
