@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02743d70_1b881553",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-15T09:14:52Z",
+      "side": 1,
+      "message": "why not decode this bit earlier nevertheless?",
+      "range": {
+        "startLine": 1081,
+        "startChar": 6,
+        "endLine": 1081,
+        "endChar": 77
+      },
+      "revId": "116a1cb63a27ca16b605e9ad0cff997b235758bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09eadd48_7bff3a04",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-15T09:14:52Z",
+      "side": 1,
+      "message": "returning false here will emit a generic load, but perhaps what we actually want here is an unconditional deopt? Since this is closer to the \"insufficient feedback\" case than to \"generic feedback\".",
+      "range": {
+        "startLine": 1086,
+        "startChar": 0,
+        "endLine": 1086,
+        "endChar": 44
+      },
+      "revId": "116a1cb63a27ca16b605e9ad0cff997b235758bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcc85ed9_8424ba4b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-15T09:14:52Z",
+      "side": 1,
+      "message": "Can the value never be Smi? Or why did you get rid of the Smi path here?",
+      "range": {
+        "startLine": 1125,
+        "startChar": 21,
+        "endLine": 1125,
+        "endChar": 32
+      },
+      "revId": "116a1cb63a27ca16b605e9ad0cff997b235758bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
