@@ -5,6 +5,7 @@
 #ifndef V8_COMPILER_SIMPLIFIED_LOWERING_VERIFIER_H_
 #define V8_COMPILER_SIMPLIFIED_LOWERING_VERIFIER_H_
 
+#include "src/compiler/opcodes.h"
 #include "src/compiler/representation-change.h"
 
 namespace v8 {
@@ -21,7 +22,10 @@ class SimplifiedLoweringVerifier final {
   };
 
   SimplifiedLoweringVerifier(Zone* zone, Graph* graph)
-      : hints_(zone), data_(zone), graph_(graph) {}
+      : hints_(zone),
+        machine_graph_transitions_(zone),
+        data_(zone),
+        graph_(graph) {}
 
   void VisitNode(Node* node, OperationTyper& op_typer);
 
@@ -30,10 +34,27 @@ class SimplifiedLoweringVerifier final {
     hints_.push_back(node);
   }
   const ZoneVector<Node*>& inserted_hints() const { return hints_; }
+  void RecordMachineGraphTransition(Node* node) {
+    DCHECK(node->opcode() == IrOpcode::kEnterMachineGraph ||
+           node->opcode() == IrOpcode::kExitMachineGraph);
+    machine_graph_transitions_.push_back(node);
+  }
+  const ZoneVector<Node*>& machine_graph_transitions() const {
+    return machine_graph_transitions_;
+  }
 
   base::Optional<Type> GetType(Node* node) const {
     if (NodeProperties::IsTyped(node)) {
-      return NodeProperties::GetType(node);
+      Type type = NodeProperties::GetType(node);
+      // We do not use the static type for constants, even if we have one,
+      // because those are cached in the graph and shared between machine
+      // and non-machine subgraphs. The former might have assigned
+      // Type::Machine() to them. We do not visit machine graph nodes in
+      // the verifier, so we can assume JS semantics for constants.
+      if (!(IrOpcode::IsConstantOpcode(node->opcode()) &&
+            type.Is(Type::Machine()))) {
+        return type;
+      }
     }
     // For nodes that have not been typed before SL, we use the type that has
     // been inferred by the verifier.
@@ -60,16 +81,7 @@ class SimplifiedLoweringVerifier final {
   Type InputType(Node* node, int input_index) const {
     // TODO(nicohartmann): Check that inputs are typed, once all operators are
     // supported.
-    Node* input = node->InputAt(input_index);
-    if (NodeProperties::IsTyped(input)) {
-      return NodeProperties::GetType(input);
-    }
-    // For nodes that have not been typed before SL, we use the type that has
-    // been inferred by the verifier.
-    base::Optional<Type> type_opt;
-    if (input->id() < data_.size()) {
-      type_opt = data_[input->id()].type;
-    }
+    auto type_opt = GetType(node->InputAt(input_index));
     return type_opt.has_value() ? *type_opt : Type::None();
   }
 
@@ -104,6 +116,7 @@ class SimplifiedLoweringVerifier final {
   Zone* graph_zone() const { return graph_->zone(); }
 
   ZoneVector<Node*> hints_;
+  ZoneVector<Node*> machine_graph_transitions_;
   ZoneVector<PerNodeData> data_;
   Graph* graph_;
 };
