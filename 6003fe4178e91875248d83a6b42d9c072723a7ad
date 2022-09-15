@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf0c8b5_bb7647f4",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-15T15:52:53Z",
+      "side": 1,
+      "message": "Putting the content of `SelectParameters` inline is 2 bytes instead of 8. The only case so far where I used offline storage is for deopt data, because that one is really big and variable-sized.",
+      "range": {
+        "startLine": 1632,
+        "startChar": 2,
+        "endLine": 1632,
+        "endChar": 37
+      },
+      "revId": "6003fe4178e91875248d83a6b42d9c072723a7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e3dcb7f_b7db7a0b",
+        "filename": "src/compiler/turboshaft/select-lowering-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-15T15:52:53Z",
+      "side": 1,
+      "message": "That sounds like a bug. I think we should fix it instead.",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "6003fe4178e91875248d83a6b42d9c072723a7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
