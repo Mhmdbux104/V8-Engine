@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c9bf8c_946329f9",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2586,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-15T10:05:56Z",
+      "side": 1,
+      "message": "Resolve.",
+      "parentUuid": "09bf1d0e_20d7bcaa",
+      "revId": "dda4434089f0abbd96cefea2c320980d6cab4c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b98ad5e_90f16109",
@@ -93,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cdd7f9b_dc6c57b3",
+        "filename": "test/mjsunit/compiler/misc-ensure-no-deopt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-15T10:05:56Z",
+      "side": 1,
+      "message": "I tried now but it hits a `DCHECK` for unreachable code and reports an error:\n\u003e Function [...] should be prepared for optimization with %PrepareFunctionForOptimization before %OptimizeFunctionOnNextCall",
+      "parentUuid": "7b98ad5e_90f16109",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "dda4434089f0abbd96cefea2c320980d6cab4c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b23302f2_cd049f4f",
@@ -106,6 +148,30 @@
       "writtenOn": "2022-09-15T09:53:53Z",
       "side": 1,
       "message": "nit: 80col (why is this function named, whereas all the others are anonymous arrow functions?)",
+      "range": {
+        "startLine": 43,
+        "startChar": 80,
+        "endLine": 43,
+        "endChar": 81
+      },
+      "revId": "dda4434089f0abbd96cefea2c320980d6cab4c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "612cb9a4_c18becff",
+        "filename": "test/mjsunit/compiler/misc-ensure-no-deopt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-15T10:05:56Z",
+      "side": 1,
+      "message": "Leftover from tracing. Removed.",
+      "parentUuid": "b23302f2_cd049f4f",
       "range": {
         "startLine": 43,
         "startChar": 80,
