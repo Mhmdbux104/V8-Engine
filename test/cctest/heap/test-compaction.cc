@@ -116,7 +116,7 @@ HEAP_TEST(CompactionPartiallyAbortedPage) {
   ManualGCScope manual_gc_scope;
   v8_flags.manual_evacuation_candidates_selection = true;
 
-  const int objects_per_page = 10;
+  const int objects_per_page = V8_COMPRESS_POINTERS_8GB_BOOL ? 8 : 10;
   const int object_size = GetObjectSize(objects_per_page);
 
   CcTest::InitializeVM();
@@ -197,7 +197,7 @@ HEAP_TEST(CompactionPartiallyAbortedPageWithInvalidatedSlots) {
   ManualGCScope manual_gc_scope;
   v8_flags.manual_evacuation_candidates_selection = true;
 
-  const int objects_per_page = 10;
+  const int objects_per_page = V8_COMPRESS_POINTERS_8GB_BOOL ? 8 : 10;
   const int object_size = GetObjectSize(objects_per_page);
 
   CcTest::InitializeVM();
@@ -285,7 +285,7 @@ HEAP_TEST(CompactionPartiallyAbortedPageIntraAbortedPointers) {
   ManualGCScope manual_gc_scope;
   v8_flags.manual_evacuation_candidates_selection = true;
 
-  const int objects_per_page = 10;
+  const int objects_per_page = V8_COMPRESS_POINTERS_8GB_BOOL ? 8 : 10;
   const int object_size = GetObjectSize(objects_per_page);
 
   CcTest::InitializeVM();
@@ -382,7 +382,7 @@ HEAP_TEST(CompactionPartiallyAbortedPageWithRememberedSetEntries) {
   ManualGCScope manual_gc_scope;
   v8_flags.manual_evacuation_candidates_selection = true;
 
-  const int objects_per_page = 10;
+  const int objects_per_page = V8_COMPRESS_POINTERS_8GB_BOOL ? 8 : 10;
   const int object_size = GetObjectSize(objects_per_page);
 
   CcTest::InitializeVM();

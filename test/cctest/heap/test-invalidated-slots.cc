@@ -4,6 +4,7 @@
 
 #include <stdlib.h>
 
+#include "src/common/globals.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap.h"
 #include "src/heap/invalidated-slots-inl.h"
@@ -314,7 +315,8 @@ HEAP_TEST(InvalidatedSlotsLeftTrimFixedArray) {
     for (int i = 1; i < trimmed->length(); i++) {
       trimmed->set(i, *dead);
     }
-    heap->LeftTrimFixedArray(*trimmed, trimmed->length() - 1);
+    if (!V8_COMPRESS_POINTERS_8GB_BOOL)
+      heap->LeftTrimFixedArray(*trimmed, trimmed->length() - 1);
   }
   CcTest::CollectGarbage(i::NEW_SPACE);
   CcTest::CollectGarbage(i::OLD_SPACE);

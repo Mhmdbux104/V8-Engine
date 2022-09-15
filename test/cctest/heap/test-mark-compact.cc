@@ -27,6 +27,8 @@
 
 #include <stdlib.h>
 
+#include "src/common/globals.h"
+
 #ifdef __linux__
 #include <errno.h>
 #include <fcntl.h>
@@ -465,10 +467,18 @@ TEST(Regress5829) {
   CHECK(marking->black_allocation());
   Handle<FixedArray> array =
       isolate->factory()->NewFixedArray(10, AllocationType::kOld);
-  Address old_end = array->address() + array->Size();
+  Address old_end =
+      array->address() + ALIGN_TO_ALLOCATION_ALIGNMENT(array->Size());
   // Right trim the array without clearing the mark bits.
   array->set_length(9);
-  heap->CreateFillerObjectAt(old_end - kTaggedSize, kTaggedSize);
+  // FIXME(teodutu): old_end - kTaggedSize is never going to be aligned.
+  if (V8_COMPRESS_POINTERS_8GB_BOOL) {
+    const int filler_size = ALIGN_TO_ALLOCATION_ALIGNMENT(kTaggedSize);
+    const Address filler_address = old_end - filler_size;
+    heap->CreateFillerObjectAt(filler_address, filler_size);
+  } else {
+    heap->CreateFillerObjectAt(old_end - kTaggedSize, kTaggedSize);
+  }
   heap->old_space()->FreeLinearAllocationArea();
   Page* page = Page::FromAddress(array->address());
   MarkingState* marking_state = marking->marking_state();
