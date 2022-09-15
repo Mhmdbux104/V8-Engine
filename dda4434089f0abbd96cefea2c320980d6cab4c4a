@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7c633a90_7a30e52a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-15T09:53:53Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "dda4434089f0abbd96cefea2c320980d6cab4c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "12f0a4d8_10959641",
         "filename": "src/ic/ic.cc",
         "patchSetId": 3
@@ -35,6 +52,70 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "09bf1d0e_20d7bcaa",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2586,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-15T09:53:53Z",
+      "side": 1,
+      "message": "Fine either way.",
+      "parentUuid": "731072a7_bd7da47c",
+      "revId": "dda4434089f0abbd96cefea2c320980d6cab4c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b98ad5e_90f16109",
+        "filename": "test/mjsunit/compiler/misc-ensure-no-deopt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-15T09:53:53Z",
+      "side": 1,
+      "message": "nit: I think you can hoist this out of the loop.",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "dda4434089f0abbd96cefea2c320980d6cab4c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23302f2_cd049f4f",
+        "filename": "test/mjsunit/compiler/misc-ensure-no-deopt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-15T09:53:53Z",
+      "side": 1,
+      "message": "nit: 80col (why is this function named, whereas all the others are anonymous arrow functions?)",
+      "range": {
+        "startLine": 43,
+        "startChar": 80,
+        "endLine": 43,
+        "endChar": 81
+      },
+      "revId": "dda4434089f0abbd96cefea2c320980d6cab4c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "96530aba_3d924ab1",
@@ -48,6 +129,30 @@
       "writtenOn": "2022-09-14T17:23:46Z",
       "side": 1,
       "message": "The `BigInt` stuff is not really related to this change. I can remove it if undesired here.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 66
+      },
+      "revId": "dda4434089f0abbd96cefea2c320980d6cab4c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb83145a_7b1ffc62",
+        "filename": "test/mjsunit/compiler/misc-ensure-no-deopt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-15T09:53:53Z",
+      "side": 1,
+      "message": "I probably would\u0027ve put it into its own test (which, in particular, would allow you to keep more descriptive test names than \"misc-*\"), but now that it\u0027s here I don\u0027t think moving it back out is worth the time.",
+      "parentUuid": "96530aba_3d924ab1",
       "range": {
         "startLine": 54,
         "startChar": 0,
