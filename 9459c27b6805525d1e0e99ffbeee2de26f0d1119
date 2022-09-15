@@ -141,6 +141,24 @@
       "parentUuid": "bd816e46_fa3effee",
       "revId": "9459c27b6805525d1e0e99ffbeee2de26f0d1119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28edbcbd_e1ab3e9b",
+        "filename": "test/mjsunit/regress/regress-1359230.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-09-15T12:43:46Z",
+      "side": 1,
+      "message": "Thank you.",
+      "parentUuid": "4bcbfdae_f6c9e098",
+      "revId": "9459c27b6805525d1e0e99ffbeee2de26f0d1119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
