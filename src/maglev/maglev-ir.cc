@@ -913,9 +913,9 @@ void CreateEmptyArrayLiteral::AllocateVreg(
 void CreateEmptyArrayLiteral::GenerateCode(MaglevAssembler* masm,
                                            const ProcessingState& state) {
   using D = CreateEmptyArrayLiteralDescriptor;
-  __ Move(kContextRegister, masm->native_context().object());
   __ Move(D::GetRegisterParameter(D::kSlot), Smi::FromInt(feedback().index()));
   __ Move(D::GetRegisterParameter(D::kFeedbackVector), feedback().vector);
+  __ Move(kContextRegister, masm->native_context().object());
   __ CallBuiltin(Builtin::kCreateEmptyArrayLiteral);
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
@@ -925,11 +925,11 @@ void CreateArrayLiteral::AllocateVreg(MaglevVregAllocationState* vreg_state) {
 }
 void CreateArrayLiteral::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
-  __ Move(kContextRegister, masm->native_context().object());
   __ Push(feedback().vector);
   __ Push(TaggedIndex::FromIntptr(feedback().index()));
   __ Push(constant_elements().object());
   __ Push(Smi::FromInt(flags()));
+  __ Move(kContextRegister, masm->native_context().object());
   __ CallRuntime(Runtime::kCreateArrayLiteral);
 }
 
@@ -956,11 +956,11 @@ void CreateObjectLiteral::AllocateVreg(MaglevVregAllocationState* vreg_state) {
 }
 void CreateObjectLiteral::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
-  __ Move(kContextRegister, masm->native_context().object());
   __ Push(feedback().vector);
   __ Push(TaggedIndex::FromIntptr(feedback().index()));
   __ Push(boilerplate_descriptor().object());
   __ Push(Smi::FromInt(flags()));
+  __ Move(kContextRegister, masm->native_context().object());
   __ CallRuntime(Runtime::kCreateObjectLiteral);
 }
 
@@ -3260,9 +3260,9 @@ void ThrowIfNotSuperConstructor::GenerateCode(MaglevAssembler* masm,
       equal,
       [](MaglevAssembler* masm, Label* return_label,
          ThrowIfNotSuperConstructor* node) {
-        __ Move(kContextRegister, masm->native_context().object());
         __ Push(ToRegister(node->constructor()));
         __ Push(ToRegister(node->function()));
+        __ Move(kContextRegister, masm->native_context().object());
         __ CallRuntime(Runtime::kThrowNotSuperConstructor, 2);
         masm->DefineLazyDeoptPoint(node->lazy_deopt_info());
         __ Abort(AbortReason::kUnexpectedReturnFromThrow);
