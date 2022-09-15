@@ -4,6 +4,7 @@
 
 #include "src/compiler/simplified-lowering-verifier.h"
 
+#include "src/compiler/common-operator.h"
 #include "src/compiler/operation-typer.h"
 #include "src/compiler/type-cache.h"
 
@@ -22,7 +23,8 @@ Truncation LeastGeneralTruncation(const Truncation& t1, const Truncation& t2,
   return LeastGeneralTruncation(LeastGeneralTruncation(t1, t2), t3);
 }
 
-bool IsNonTruncatingMachineTypeFor(const MachineType& mt, const Type& type) {
+bool IsNonTruncatingMachineTypeFor(const MachineType& mt, const Type& type,
+                                   Zone* graph_zone) {
   if (type.IsNone()) return true;
   // TODO(nicohartmann@): Add more cases here.
   if (type.Is(Type::BigInt())) {
@@ -33,7 +35,7 @@ bool IsNonTruncatingMachineTypeFor(const MachineType& mt, const Type& type) {
     case MachineRepresentation::kBit:
       CHECK(mt.semantic() == MachineSemantic::kBool ||
             mt.semantic() == MachineSemantic::kAny);
-      return type.Is(Type::Boolean());
+      return type.Is(Type::Boolean()) || type.Is(Type::Range(0, 1, graph_zone));
     default:
       return true;
   }
@@ -121,11 +123,15 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
                                            OperationTyper& op_typer) {
   switch (node->opcode()) {
     case IrOpcode::kEnterMachineGraph:
-      // EnterMachineGraph is part of the machine graph and never verified.
-      UNREACHABLE();
-    case IrOpcode::kExitMachineGraph:
-      // TODO(nicohartmann@): Add basic verification here.
+      CheckAndSet(node, Type::Machine(), Truncation::Any());
       break;
+    case IrOpcode::kExitMachineGraph: {
+      Type input_type = InputType(node, 0);
+      CHECK(input_type.Is(Type::Machine()));
+      const auto& p = ExitMachineGraphParametersOf(node->op());
+      CheckAndSet(node, p.output_type(), Truncation::Any());
+      break;
+    }
     case IrOpcode::kStart:
     case IrOpcode::kIfTrue:
     case IrOpcode::kIfFalse:
@@ -136,7 +142,18 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
     case IrOpcode::kFrameState:
     case IrOpcode::kJSStackCheck:
       break;
-    case IrOpcode::kInt32Constant:
+    case IrOpcode::kInt32Constant: {
+      // NOTE: Constants require special handling as they are shared between
+      // machine graphs and non-machine graphs lowered during SL. The former
+      // might have assigned Type::Machine() to the constant, but since we
+      // do not run the verifier for machine graphs, we can assign Number
+      // type to Int32Constant to verify uses with JS semantics.
+      int32_t value = OpParameter<int32_t>(node->op());
+      Type type = Type::Constant(value, graph_zone());
+      SetType(node, type);
+      SetTruncation(node, GeneralizeTruncation(Truncation::Word32(), type));
+      break;
+    }
     case IrOpcode::kInt64Constant:
     case IrOpcode::kFloat64Constant: {
       // Constants might be untyped, because they are cached in the graph and
@@ -325,7 +342,7 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
           BranchSemantics::kMachine) {
         CHECK(InputType(node, 0).Is(Type::Boolean()));
       }
-      CHECK_EQ(InputTruncation(node, 0), Truncation::Any());
+      //      CHECK_EQ(InputTruncation(node, 0), Truncation::Any());
       break;
     }
     case IrOpcode::kTypedStateValues: {
@@ -334,7 +351,7 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
         // Inputs must not be truncated.
         CHECK_EQ(InputTruncation(node, i), Truncation::Any());
         CHECK(IsNonTruncatingMachineTypeFor(machine_types->at(i),
-                                            InputType(node, i)));
+                                            InputType(node, i), graph_zone()));
       }
       break;
     }

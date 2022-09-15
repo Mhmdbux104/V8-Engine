@@ -394,6 +394,12 @@ class RepresentationSelector {
 
   bool UpdateFeedbackType(Node* node) {
     if (node->op()->ValueOutputCount() == 0) return false;
+    if (IrOpcode::IsMachineOpcode(node->opcode()) &&
+        node->opcode() != IrOpcode::kLoadFramePointer) {
+      // DCHECK(!NodeProperties::IsTyped(node));
+      DCHECK(NodeProperties::GetType(node).Is(Type::Machine()));
+      //      return false;
+    }
 
     // For any non-phi node just wait until we get all inputs typed. We only
     // allow untyped inputs for phi nodes because phis are the only places
@@ -613,25 +619,29 @@ class RepresentationSelector {
     while (!stack.empty()) {
       NodeState& current = stack.top();
       Node* node = current.node;
-      bool current_in_machine_graph = GetInfo(node)->part_of_machine_graph();
+      //      bool current_in_machine_graph =
+      //      GetInfo(node)->part_of_machine_graph(); std::cout << "Visiting "
+      //      << node->id() <<
+      //            (current_in_machine_graph ? "[y]\n" : "[n]\n");
 
       // If there is an unvisited input, push it and continue with that node.
       bool pushed_unvisited = false;
       while (current.input_index < node->InputCount()) {
         Node* input = node->InputAt(current.input_index);
         NodeInfo* input_info = GetInfo(input);
-        bool input_in_machine_graph = ChangeInMachineGraphForInput(
-            node, current.input_index, current_in_machine_graph);
+        //        bool input_in_machine_graph = ChangeInMachineGraphForInput(
+        //            node, current.input_index, current_in_machine_graph);
+        //               std::cout << "  => " << input->id() <<
+        //               (input_in_machine_graph ? "[y]\n" : "[n]\n");
         current.input_index++;
         if (input_info->unvisited()) {
-          if (input_in_machine_graph) input_info->set_part_of_machine_graph();
+          //          if (input_in_machine_graph)
+          //          input_info->set_part_of_machine_graph();
           input_info->set_pushed();
           stack.push({input, 0});
           pushed_unvisited = true;
           break;
         } else if (input_info->pushed()) {
-          DCHECK_EQ(input_info->part_of_machine_graph(),
-                    input_in_machine_graph);
           // Optimization for the Retype phase.
           // If we had already pushed (and not visited) an input, it means that
           // the current node will be visited in the Retype phase before one of
@@ -639,6 +649,12 @@ class RepresentationSelector {
           // revisited.
           MarkAsPossibleRevisit(node, input);
         }
+        //        DCHECK_IMPLIES(
+        //            current.input_index - 1 <
+        //            NodeProperties::PastValueIndex(node),
+        //            input_info->part_of_machine_graph() ==
+        //            input_in_machine_graph ||
+        //                IrOpcode::IsConstantOpcode(input->opcode()));
       }
 
       if (pushed_unvisited) continue;
@@ -799,8 +815,9 @@ class RepresentationSelector {
 
     // Verify all nodes.
     for (Node* node : traversal_nodes_) {
-      NodeInfo* info = GetInfo(node);
-      if (!info->part_of_machine_graph()) verifier_->VisitNode(node, op_typer_);
+      // NodeInfo* info = GetInfo(node);
+      /*if (!info->part_of_machine_graph()) */
+      verifier_->VisitNode(node, op_typer_);
     }
 
     // Print graph.
@@ -816,6 +833,14 @@ class RepresentationSelector {
 
     // Eliminate all introduced hints.
     for (Node* node : verifier_->inserted_hints()) {
+      Node* input = node->InputAt(0);
+      node->ReplaceUses(input);
+      node->Kill();
+    }
+    // Eliminate all machine graph transitions that have been preserved
+    // for verification.
+    for (Node* node : verifier_->machine_graph_transitions()) {
+      DCHECK_EQ(OperatorProperties::GetTotalInputCount(node->op()), 1);
       Node* input = node->InputAt(0);
       node->ReplaceUses(input);
       node->Kill();
@@ -992,11 +1017,23 @@ class RepresentationSelector {
     if (use.representation() == MachineRepresentation::kNone)
       return;  // No input requirement on the use.
     Node* input = node->InputAt(index);
-    NodeInfo* info = GetInfo(node);
+    //   NodeInfo* info = GetInfo(node);
     DCHECK_NOT_NULL(input);
     NodeInfo* input_info = GetInfo(input);
-    if (info->part_of_machine_graph() && input_info->part_of_machine_graph())
-      return;  // we don't insert conversions inside machine subgraphs.
+    //    std::cout << input->id() << (input_info->part_of_machine_graph() ?
+    //      "[y] -> " : "[n] -> ") << node->id() <<
+    //      (info->part_of_machine_graph() ? "[y]\n" : "[n]\n");
+    //    DCHECK_IMPLIES(
+    //        info->part_of_machine_graph() !=
+    //        input_info->part_of_machine_graph(), node->opcode() ==
+    //        IrOpcode::kEnterMachineGraph ||
+    //            input->opcode() == IrOpcode::kExitMachineGraph ||
+    //            (node->opcode() == IrOpcode::kBranch &&
+    //             BranchParametersOf(node->op()).semantics() ==
+    //                 BranchSemantics::kMachine));
+    //    if (info->part_of_machine_graph() &&
+    //    input_info->part_of_machine_graph())
+    //      return;  // we don't insert conversions inside machine subgraphs.
     MachineRepresentation input_rep = input_info->representation();
     if (input_rep != use.representation() ||
         use.type_check() != TypeCheckKind::kNone) {
@@ -1256,12 +1293,16 @@ class RepresentationSelector {
     if (input_type.Is(type)) {
       VisitUnop<T>(node, UseInfo::None(), MachineRepresentation::kBit);
       if (lower<T>()) {
-        DeferReplacement(node, lowering->jsgraph()->Int32Constant(1));
+        DeferReplacement(
+            node, InsertTypeOverrideForVerifier(
+                      Type::Boolean(), lowering->jsgraph()->Int32Constant(1)));
       }
     } else {
       VisitUnop<T>(node, UseInfo::AnyTagged(), MachineRepresentation::kBit);
       if (lower<T>() && !input_type.Maybe(type)) {
-        DeferReplacement(node, lowering->jsgraph()->Int32Constant(0));
+        DeferReplacement(
+            node, InsertTypeOverrideForVerifier(
+                      Type::Boolean(), lowering->jsgraph()->Int32Constant(0)));
       }
     }
   }
@@ -2127,6 +2168,7 @@ class RepresentationSelector {
           node->opcode() != IrOpcode::kPhi) {
         for (int i = 0; i < node->op()->ValueInputCount(); i++) {
           Node* input = node->InputAt(i);
+          if (IrOpcode::IsMachineOpcode(input->opcode())) continue;
           if (TypeOf(input).IsNone()) {
             node->ReplaceInput(0, input);
             node->TrimInputCount(1);
@@ -2153,32 +2195,46 @@ class RepresentationSelector {
       return VisitUnused<T>(node);
     }
 
-    const bool node_in_machine_graph = GetInfo(node)->part_of_machine_graph();
-    USE(node_in_machine_graph);
+    //    const bool node_in_machine_graph =
+    //    GetInfo(node)->part_of_machine_graph(); USE(node_in_machine_graph);
 
     switch (node->opcode()) {
       //------------------------------------------------------------------
       // Common operators.
       //------------------------------------------------------------------
       case IrOpcode::kEnterMachineGraph: {
-        DCHECK(node_in_machine_graph);
+        //        DCHECK(node_in_machine_graph);
         DCHECK_EQ(1, node->op()->ValueInputCount());
         UseInfo use_info = OpParameter<UseInfo>(node->op());
         ProcessInput<T>(node, 0, use_info);
         SetOutput<T>(node, use_info.representation());
         if (lower<T>()) {
-          DeferReplacement(node, node->InputAt(0));
+          // If verification is enabled, we need to preserve EnterMachineGraph
+          // nodes in order to correctly skip machine graph nodes.
+          //          if (verification_enabled()) {
+          //            verifier_->RecordMachineGraphTransition(node);
+          //          } else {
+          DeferReplacement(node, InsertTypeOverrideForVerifier(
+                                     Type::Machine(), node->InputAt(0)));
+          //          }
         }
         return;
       }
       case IrOpcode::kExitMachineGraph: {
-        DCHECK(!node_in_machine_graph);
+        //        DCHECK(!node_in_machine_graph);
         DCHECK_EQ(1, node->op()->ValueInputCount());
         ProcessInput<T>(node, 0, UseInfo::Any());
         const auto& p = ExitMachineGraphParametersOf(node->op());
         SetOutput<T>(node, p.output_representation(), p.output_type());
         if (lower<T>()) {
-          DeferReplacement(node, node->InputAt(0));
+          // If verification is enabled, we need to preserve ExitMachineGraph
+          // nodes in order to correctly skip machine graph nodes.
+          //          if (verification_enabled()) {
+          //            verifier_->RecordMachineGraphTransition(node);
+          //          } else {
+          DeferReplacement(node, InsertTypeOverrideForVerifier(
+                                     p.output_type(), node->InputAt(0)));
+          //          }
         }
         return;
       }
@@ -2227,14 +2283,18 @@ class RepresentationSelector {
       }
 
       case IrOpcode::kBranch: {
-        if (BranchParametersOf(node->op()).semantics() ==
-            BranchSemantics::kMachine) {
+        const auto& p = BranchParametersOf(node->op());
+        if (p.semantics() == BranchSemantics::kMachine) {
           // If this is a machine branch, the condition is a machine operator,
           // so we enter machine branch here.
           ProcessInput<T>(node, 0, UseInfo::Any());
         } else {
           DCHECK(TypeOf(node->InputAt(0)).Is(Type::Boolean()));
           ProcessInput<T>(node, 0, UseInfo::Bool());
+          if (lower<T>()) {
+            ChangeOp(node,
+                     common()->Branch(p.hint(), BranchSemantics::kMachine));
+          }
         }
         EnqueueInput<T>(node, NodeProperties::FirstControlIndex(node));
         return;
@@ -4231,12 +4291,13 @@ class RepresentationSelector {
       case IrOpcode::kLoad:
       case IrOpcode::kUint32LessThan:
       case IrOpcode::kUint32LessThanOrEqual:
-        DCHECK(node_in_machine_graph);
-        if (!lower<T>()) {
-          for (int i = 0; i < node->InputCount(); ++i) {
-            EnqueueInput<T>(node, i, UseInfo::Any());
-          }
+        //        DCHECK(node_in_machine_graph);
+        //        if (!lower<T>()) {
+        for (int i = 0; i < node->InputCount(); ++i) {
+          ProcessInput<T>(node, i, UseInfo::Any());
         }
+        //       }
+        SetOutput<T>(node, MachineRepresentation::kWord32);
         return;
       default:
         FATAL(

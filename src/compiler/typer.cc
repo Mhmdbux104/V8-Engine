@@ -66,6 +66,7 @@ class Typer::Visitor : public Reducer {
 
   Reduction Reduce(Node* node) override {
     if (node->op()->ValueOutputCount() == 0) return NoChange();
+    //    if (IrOpcode::IsMachineOpcode(node->opcode())) return NoChange();
     return UpdateType(node, TypeNode(node));
   }
 
@@ -468,7 +469,8 @@ void Typer::Run(const NodeVector& roots,
 }
 
 void Typer::Decorator::Decorate(Node* node) {
-  if (node->op()->ValueOutputCount() > 0) {
+  if (node->op()->ValueOutputCount() > 0 &&
+      !IrOpcode::IsMachineOpcode(node->opcode())) {
     // Only eagerly type-decorate nodes with known input types.
     // Other cases will generally require a proper fixpoint iteration with Run.
     bool is_typed = NodeProperties::IsTyped(node);
@@ -840,7 +842,7 @@ Type Typer::Visitor::TypeOsrValue(Node* node) {
 
 Type Typer::Visitor::TypeRetain(Node* node) { UNREACHABLE(); }
 
-Type Typer::Visitor::TypeInt32Constant(Node* node) { return Type::Any(); }
+Type Typer::Visitor::TypeInt32Constant(Node* node) { return Type::Machine(); }
 
 Type Typer::Visitor::TypeInt64Constant(Node* node) { UNREACHABLE(); }
 
@@ -886,7 +888,9 @@ Type Typer::Visitor::TypePhi(Node* node) {
   return type;
 }
 
-Type Typer::Visitor::TypeEnterMachineGraph(Node* node) { return Type::Any(); }
+Type Typer::Visitor::TypeEnterMachineGraph(Node* node) {
+  return Type::Machine();
+}
 
 Type Typer::Visitor::TypeExitMachineGraph(Node* node) {
   return ExitMachineGraphParametersOf(node->op()).output_type();

@@ -33,20 +33,26 @@
   V(Throw)                 \
   V(End)
 
-// Opcodes for constant operators.
-#define CONSTANT_OP_LIST(V)   \
-  V(Int32Constant)            \
-  V(Int64Constant)            \
-  V(TaggedIndexConstant)      \
-  V(Float32Constant)          \
-  V(Float64Constant)          \
-  V(ExternalConstant)         \
-  V(NumberConstant)           \
-  V(PointerConstant)          \
-  V(HeapConstant)             \
-  V(CompressedHeapConstant)   \
-  V(RelocatableInt32Constant) \
+#define MACHINE_LEVEL_CONSTANT_OP_LIST(V) \
+  V(Int32Constant)                        \
+  V(Int64Constant)                        \
+  V(TaggedIndexConstant)                  \
+  V(Float32Constant)                      \
+  V(Float64Constant)                      \
+  V(CompressedHeapConstant)               \
+  V(RelocatableInt32Constant)             \
   V(RelocatableInt64Constant)
+
+#define JS_LEVEL_CONSTANT_OP_LIST(V) \
+  V(ExternalConstant)                \
+  V(NumberConstant)                  \
+  V(PointerConstant)                 \
+  V(HeapConstant)
+
+// Opcodes for constant operators.
+#define CONSTANT_OP_LIST(V)    \
+  JS_LEVEL_CONSTANT_OP_LIST(V) \
+  MACHINE_LEVEL_CONSTANT_OP_LIST(V)
 
 #define INNER_OP_LIST(V)    \
   V(Select)                 \
@@ -1074,6 +1080,12 @@ class V8_EXPORT_PRIVATE IrOpcode {
   // Returns true if opcode for JavaScript operator.
   static bool IsJsOpcode(Value value) {
     return kJSEqual <= value && value <= kJSDebugger;
+  }
+
+  // Returns true if opcode for machine operator.
+  static bool IsMachineOpcode(Value value) {
+    return (kWord32Clz <= value && value <= kTraceInstruction) ||
+           (kInt32Constant <= value && value <= kRelocatableInt64Constant);
   }
 
   // Returns true if opcode for constant operator.

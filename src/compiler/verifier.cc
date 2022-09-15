@@ -252,10 +252,6 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
   }
 
   switch (node->opcode()) {
-    case IrOpcode::kEnterMachineGraph:
-    case IrOpcode::kExitMachineGraph:
-      // TODO(nicohartmann@): Might check something here.
-      break;
     case IrOpcode::kStart: {
       // Start has no inputs.
       CHECK_EQ(0, input_count);
@@ -323,8 +319,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
           CheckValueInputIs(node, 0, Type::Boolean());
           break;
         case BranchSemantics::kMachine:
-          // We don't type machine operators.
-          CheckNotTyped(node);
+          CheckValueInputIs(node, 0, Type::Machine());
           break;
       }
       CheckNotTyped(node);
@@ -618,6 +613,12 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       break;
     case IrOpcode::kTailCall:
       // TODO(bmeurer): what are the constraints on these?
+      break;
+    case IrOpcode::kEnterMachineGraph:
+      CheckTypeIs(node, Type::Machine());
+      break;
+    case IrOpcode::kExitMachineGraph:
+      CheckValueInputIs(node, 0, Type::Machine());
       break;
 
     // JavaScript operators

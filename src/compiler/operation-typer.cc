@@ -1129,7 +1129,7 @@ SPECULATIVE_NUMBER_BINOP(NumberShiftRightLogical)
 #undef SPECULATIVE_NUMBER_BINOP
 
 #define MACHINE_BINOP(Name) \
-  Type OperationTyper::Name(Type, Type) { return Type::Any(); }
+  Type OperationTyper::Name(Type, Type) { return Type::Machine(); }
 TYPER_SUPPORTED_MACHINE_BINOP_LIST(MACHINE_BINOP)
 #undef MACHINE_BINOP
 
