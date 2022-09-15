@@ -78,6 +78,7 @@
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/store-store-elimination.h"
 #include "src/compiler/turboshaft/assembler.h"
+#include "src/compiler/turboshaft/branch-elimination-assembler.h"
 #include "src/compiler/turboshaft/decompression-optimization.h"
 #include "src/compiler/turboshaft/graph-builder.h"
 #include "src/compiler/turboshaft/graph-visualizer.h"
@@ -1953,9 +1954,11 @@ struct LateOptimizationPhase {
     if (data->HasTurboshaftGraph()) {
       // TODO(dmercadier,tebbi): add missing assemblers (LateEscapeAnalysis,
       // BranchElimination, MachineOperatorReducer, CommonOperatorReducer).
-      turboshaft::OptimizationPhase<turboshaft::LivenessAnalyzer,
-                                    turboshaft::SelectLoweringAssembler<
-                                        turboshaft::ValueNumberingAssembler>>::
+      turboshaft::OptimizationPhase<
+          turboshaft::LivenessAnalyzer,
+          turboshaft::BranchEliminationAssembler<
+              turboshaft::SelectLoweringAssembler<
+                  turboshaft::ValueNumberingAssembler>>>::
           Run(&data->turboshaft_graph(), temp_zone, data->node_origins(),
               turboshaft::VisitOrder::kDominator);
     } else {

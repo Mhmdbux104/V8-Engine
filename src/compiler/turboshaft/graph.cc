@@ -9,6 +9,7 @@
 namespace v8::internal::compiler::turboshaft {
 
 void Graph::GenerateDominatorTree() {
+  uint32_t max_depth = 0;
   for (Block* block : bound_blocks_) {
     if (block->index() == StartBlock().index()) {
       // Start block has no dominators. We create a jmp_ edge to itself, so that
@@ -41,7 +42,9 @@ void Graph::GenerateDominatorTree() {
       }
       block->SetDominator(dominator);
     }
+    max_depth = std::max<uint32_t>(max_depth, block->Depth());
   }
+  dominator_tree_depth_ = max_depth;
 }
 
 template <class Derived>
