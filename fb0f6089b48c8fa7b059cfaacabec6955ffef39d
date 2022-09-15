@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acd2d44_94a30091",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2833,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-15T09:56:34Z",
+      "side": 1,
+      "message": "It\u0027s based on whatever the representation of the input node is.",
+      "parentUuid": "6c425009_df2f25f0",
+      "revId": "fb0f6089b48c8fa7b059cfaacabec6955ffef39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "219f2f9f_5177c114",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-15T05:37:39Z",
       "side": 1,
       "message": "I don\u0027t know about others, but I don\u0027t use these double instrs often enough to read this easily - please add a short comment what this block does.",
+      "revId": "fb0f6089b48c8fa7b059cfaacabec6955ffef39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1bd80d_4b95493a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2837,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-15T09:56:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "219f2f9f_5177c114",
       "revId": "fb0f6089b48c8fa7b059cfaacabec6955ffef39d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
