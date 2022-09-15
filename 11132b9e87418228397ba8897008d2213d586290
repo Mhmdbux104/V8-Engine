@@ -203,6 +203,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d23cbbc3_a3a26e39",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6786,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-15T20:42:53Z",
+      "side": 1,
+      "message": "I\u0027ll defer to pthier@.\n\nMy 2c: to keep the semantics as is in PS4, the method name and comments probably needs updating (e.g. to `IsUniqueNameNoIndexNotForwarded` or something). It\u0027s only used by Proxies, and if this returns false, the Proxy use cases go to runtime. I have no intuition if it matters at all if we slow down that Proxy \"fast\" path.\n\nMy original CL had the `LoadNameRawHash` mainly because I didn\u0027t look closely at all at the callsites, and just did the more correct thing without any thought put into performance costs.",
+      "parentUuid": "66903c30_dd545b12",
+      "range": {
+        "startLine": 6786,
+        "startChar": 12,
+        "endLine": 6786,
+        "endChar": 32
+      },
+      "revId": "11132b9e87418228397ba8897008d2213d586290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a96f6c31_d9be95bd",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 4
@@ -214,6 +238,30 @@
       "writtenOn": "2022-09-15T15:58:42Z",
       "side": 1,
       "message": "this seems to only be used in DCHECKs, maybe it should keep the slow LoadNameRawHash?",
+      "range": {
+        "startLine": 6798,
+        "startChar": 32,
+        "endLine": 6798,
+        "endChar": 57
+      },
+      "revId": "11132b9e87418228397ba8897008d2213d586290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513cbe43_dc2447f2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6798,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-15T20:42:53Z",
+      "side": 1,
+      "message": "Also defer to pthier@ but also don\u0027t feel strongly either way for same reasoning as above.",
+      "parentUuid": "a96f6c31_d9be95bd",
       "range": {
         "startLine": 6798,
         "startChar": 32,
