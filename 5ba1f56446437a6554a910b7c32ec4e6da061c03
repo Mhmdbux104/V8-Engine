@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ac7e03_fa6957db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-15T10:15:53Z",
+      "side": 1,
+      "message": "PTAL, maaaybe we\u0027re seeing issues from leaking JSArrays that previously would have been collected.",
+      "revId": "5ba1f56446437a6554a910b7c32ec4e6da061c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
