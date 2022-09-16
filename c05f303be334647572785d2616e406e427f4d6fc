@@ -16,6 +16,24 @@
       "message": "Thanks for the review. Could you have a quick look at patchsets 3-6? :)",
       "revId": "c05f303be334647572785d2616e406e427f4d6fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c9d63b_1108709d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-16T10:11:20Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "ddb00955_66a95749",
+      "revId": "c05f303be334647572785d2616e406e427f4d6fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
