@@ -16,6 +16,24 @@
       "message": "Thanks for the review.\n\nBy the way, I wasn\u0027t sure where to call the new assembler, so I\u0027ve opted to call it in the LateOptimizationPass. Which means that we can\u0027t really test performance until we have the other passes implemented as well (and we are a bit limited on testing correctness (I did test and it works, but in practice in the CL, Select are already lowered when we build the turboshaft graph)). Not sure if we should land all of LateOptimizationPass at once, or bits by bits and enable it only once it\u0027s fully implemented... ",
       "revId": "5f9763bfeda8199513bb66d59fe0c0572feaffa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8176564b_672eef3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-16T10:26:07Z",
+      "side": 1,
+      "message": "It doesn\u0027t matter too much I think, we can always easily measure performance by restructuring things a bit in pipeline.cc.\nI\u0027d suggest to disable `SelectLowering` in the sea-of-nodes version though if `FLAG_turboshaft` is enabled. This way we will actually test the new code, same for other reducers that will be ported later.",
+      "parentUuid": "daea29f0_f1fabb3b",
+      "revId": "5f9763bfeda8199513bb66d59fe0c0572feaffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
