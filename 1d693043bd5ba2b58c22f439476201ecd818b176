@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e456df_2615b810",
+        "filename": "tools/testrunner/utils/test_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-16T09:03:29Z",
+      "side": 0,
+      "message": "This had a wrong indentation. Python never detected this as a method, since it was in the scope of the method above. But due to dynamic typing... it also didn\u0027t care...",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 188,
+        "endChar": 17
+      },
+      "revId": "1d693043bd5ba2b58c22f439476201ecd818b176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
