@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0b2c31_840808a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-16T14:03:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "edfb68a8855ffe4639efedebe776c8fd2a51312c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1166a4_2d181d39",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4330,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-16T14:03:24Z",
+      "side": 1,
+      "message": "Are we missing `shared_lo_allocation_space_`?",
+      "range": {
+        "startLine": 4330,
+        "startChar": 6,
+        "endLine": 4330,
+        "endChar": 30
+      },
+      "revId": "edfb68a8855ffe4639efedebe776c8fd2a51312c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364b9f22_c487c59e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5566,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-16T14:03:24Z",
+      "side": 1,
+      "message": "`std::make_unique`",
+      "range": {
+        "startLine": 5566,
+        "startChar": 28,
+        "endLine": 5566,
+        "endChar": 33
+      },
+      "revId": "edfb68a8855ffe4639efedebe776c8fd2a51312c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8313ed_7a9d2589",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5579,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-16T14:03:24Z",
+      "side": 1,
+      "message": "`std::make_unique`",
+      "range": {
+        "startLine": 5579,
+        "startChar": 28,
+        "endLine": 5579,
+        "endChar": 33
+      },
+      "revId": "edfb68a8855ffe4639efedebe776c8fd2a51312c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4148b656_aeae7866",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-16T14:03:24Z",
+      "side": 1,
+      "message": "Thanks for the comment. I can already see how I need that in future.",
+      "range": {
+        "startLine": 2212,
+        "startChar": 5,
+        "endLine": 2212,
+        "endChar": 11
+      },
+      "revId": "edfb68a8855ffe4639efedebe776c8fd2a51312c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
