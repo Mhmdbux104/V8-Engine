@@ -27,7 +27,8 @@ Handle<LoadHandler> CreateLoadHandlerForTest(
   return result;
 }
 
-TEST(WeakReferencesBasic) {
+TEST(WeakReferencesOldToCode) {
+  if (v8_flags.jitless) return;
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();

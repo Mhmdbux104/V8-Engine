@@ -199,12 +199,11 @@ void CheckEmbeddedObjectsAreEqual(Isolate* isolate, Handle<Code> lhs,
 }
 
 static void CheckFindCodeObject(Isolate* isolate) {
+  if (v8_flags.jitless) return;
   // Test FindCodeObject
-#define __ assm.
 
   Assembler assm(AssemblerOptions{});
-
-  __ nop();  // supported on all architectures
+  assm.nop();  // supported on all architectures
 
   PtrComprCageBase cage_base(isolate);
 
@@ -7009,6 +7008,7 @@ TEST(AllocateExternalBackingStore) {
 }
 
 TEST(CodeObjectRegistry) {
+  if (v8_flags.jitless) return;
   // We turn off compaction to ensure that code is not moving.
   v8_flags.compact = false;
 
@@ -7287,6 +7287,7 @@ TEST(IsPendingAllocationLOSpace) {
 }
 
 TEST(Regress10900) {
+  if (v8_flags.jitless) return;
   v8_flags.compact_on_every_full_gc = true;
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();

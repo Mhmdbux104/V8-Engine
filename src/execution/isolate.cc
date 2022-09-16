@@ -4276,9 +4276,14 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   }
 #ifdef V8_EXTERNAL_CODE_SPACE
   if (heap_.code_range()) {
-    code_cage_base_ = GetPtrComprCageBaseAddress(heap_.code_range()->base());
+    code_cage_base_ = ExternalCodeCompressionScheme::GetPtrComprCageBaseAddress(
+        heap_.code_range()->base());
   } else {
-    code_cage_base_ = cage_base();
+    // In jitless mode there will be no Code objects created and thus there's
+    // no need to decompress Code pointers.
+    CHECK(V8_REMOVE_BUILTINS_CODE_OBJECTS);
+    CHECK(jitless_);
+    code_cage_base_ = kNullAddress;
   }
 #endif  // V8_EXTERNAL_CODE_SPACE
 

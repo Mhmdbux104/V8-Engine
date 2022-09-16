@@ -39,6 +39,7 @@
 #include "src/base/strings.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/debug/debug.h"
+#include "src/flags/flags.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/heap-inl.h"
 #include "src/objects/objects-inl.h"
@@ -4115,6 +4116,7 @@ TEST(SamplingHeapProfilerSampleDuringDeopt) {
 }
 
 TEST(WeakReference) {
+  if (i::v8_flags.jitless) return;
   v8::Isolate* isolate = CcTest::isolate();
   i::Isolate* i_isolate = CcTest::i_isolate();
   i::Factory* factory = i_isolate->factory();
