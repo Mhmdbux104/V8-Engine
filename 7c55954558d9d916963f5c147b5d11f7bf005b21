@@ -16,6 +16,57 @@
       "message": "Jakob: PTAL.\nDominik: Please approve src/heap.",
       "revId": "7c55954558d9d916963f5c147b5d11f7bf005b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e17efc0e_8ab5d987",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2237,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-16T12:19:45Z",
+      "side": 1,
+      "message": "I suspect the braces don\u0027t help to reduce lifetimes of handles here. For that we would need a HandleScope.",
+      "revId": "7c55954558d9d916963f5c147b5d11f7bf005b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5af767_cc04d48b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2241,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-16T12:19:45Z",
+      "side": 1,
+      "message": "Can we ever shrink these arrays? I don\u0027t know the use case for this good enough. I am asking because we had cases in the past where we only ever grew such arrays and leaked memory that way.",
+      "revId": "7c55954558d9d916963f5c147b5d11f7bf005b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ce3a15_83931019",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-16T12:19:45Z",
+      "side": 1,
+      "message": "Can we introduce a constant for `2 * length` here and use in the following lines?",
+      "revId": "7c55954558d9d916963f5c147b5d11f7bf005b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
