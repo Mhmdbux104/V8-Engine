@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7dd6ca_71411c46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-16T10:06:19Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "1b3b93a567a35f3723f2469461493ce99dc99f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15ab9d2d_2d4d1731",
@@ -48,6 +65,30 @@
       "writtenOn": "2022-09-16T09:48:53Z",
       "side": 1,
       "message": "Wouldn\u0027t public inheritance allow to use `WordRepresentation::Float32()`?",
+      "range": {
+        "startLine": 160,
+        "startChar": 27,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "1b3b93a567a35f3723f2469461493ce99dc99f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8912c9a_52682287",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-16T10:06:19Z",
+      "side": 1,
+      "message": "I guess, but there is no good alternative, and it\u0027s not really a problem as it would still produce a `RegisterRepresentation`. Public inheritance is needed to produce the correct subtyping.",
+      "parentUuid": "15ab9d2d_2d4d1731",
       "range": {
         "startLine": 160,
         "startChar": 27,
@@ -83,6 +124,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35d66de4_75a9d110",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-16T10:06:19Z",
+      "side": 1,
+      "message": "It doesn\u0027t because it\u0027s a different target type, which becomes part of the operator name.",
+      "parentUuid": "881cc9f3_8704871e",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 77
+      },
+      "revId": "1b3b93a567a35f3723f2469461493ce99dc99f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e30ab20b_6a1806c1",
         "filename": "src/compiler/turboshaft/representations.h",
         "patchSetId": 4
@@ -94,6 +159,30 @@
       "writtenOn": "2022-09-16T09:48:53Z",
       "side": 1,
       "message": "nit: I would probably rename this to `to_machine_type` or `ToMachineType` to be more consistent with `FromMachineType` and to make it slightly clearer that this doesn\u0027t return the machine type that is part of the `MemoryRepresentation` but rather give the corresponding `MachineType`. Same for `register_representation`. Wdyt?",
+      "range": {
+        "startLine": 400,
+        "startChar": 14,
+        "endLine": 400,
+        "endChar": 26
+      },
+      "revId": "1b3b93a567a35f3723f2469461493ce99dc99f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f27d8a8b_d82072c9",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-16T10:06:19Z",
+      "side": 1,
+      "message": "Good point, thanks!",
+      "parentUuid": "e30ab20b_6a1806c1",
       "range": {
         "startLine": 400,
         "startChar": 14,
