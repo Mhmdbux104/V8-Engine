@@ -151,10 +151,12 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
     // Ensure that the code range does not cross the 4Gb boundary and thus
     // default compression scheme of truncating the Code pointers to 32-bits
     // still works.
+    // TODO(v8:11880): Remove this requirement once external Code pointers use
+    // a better compression scheme.
     Address base = page_allocator_->begin();
     Address last = base + page_allocator_->size() - 1;
-    CHECK_EQ(GetPtrComprCageBaseAddress(base),
-             GetPtrComprCageBaseAddress(last));
+    CHECK_EQ(ExternalCodeCompressionScheme::GetPtrComprCageBaseAddress(base),
+             ExternalCodeCompressionScheme::GetPtrComprCageBaseAddress(last));
   }
 
   // On some platforms, specifically Win64, we need to reserve some pages at
