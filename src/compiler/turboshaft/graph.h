@@ -255,6 +255,7 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   bool IsLoopOrMerge() const { return IsLoop() || IsMerge(); }
   bool IsLoop() const { return kind_ == Kind::kLoopHeader; }
   bool IsMerge() const { return kind_ == Kind::kMerge; }
+  bool IsBranchTarget() const { return kind_ == Kind::kBranchTarget; }
   bool IsHandler() const { return false; }
   bool IsSwitchCase() const { return false; }
   Kind kind() const { return kind_; }
@@ -289,7 +290,7 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   }
 
 #ifdef DEBUG
-  int PredecessorCount() {
+  int PredecessorCount() const {
     int count = 0;
     for (Block* pred = last_predecessor_; pred != nullptr;
          pred = pred->neighboring_predecessor_) {
@@ -401,6 +402,11 @@ class Graph {
   }
 
   OpIndex Index(const Operation& op) const { return operations_.Index(op); }
+
+  OpIndex NextIndex(const OpIndex idx) const { return operations_.Next(idx); }
+  OpIndex PreviousIndex(const OpIndex idx) const {
+    return operations_.Previous(idx);
+  }
 
   OperationStorageSlot* Allocate(size_t slot_count) {
     return operations_.Allocate(slot_count);
@@ -632,6 +638,8 @@ class Graph {
   }
   GrowingSidetable<OpIndex>& operation_origins() { return operation_origins_; }
 
+  uint32_t DominatorTreeDepth() { return dominator_tree_depth_; }
+
   Graph& GetOrCreateCompanion() {
     if (!companion_) {
       companion_ = std::make_unique<Graph>(graph_zone_, operations_.size());
@@ -701,6 +709,7 @@ class Graph {
   Zone* graph_zone_;
   GrowingSidetable<SourcePosition> source_positions_;
   GrowingSidetable<OpIndex> operation_origins_;
+  uint32_t dominator_tree_depth_;
 
   std::unique_ptr<Graph> companion_ = {};
 #ifdef DEBUG

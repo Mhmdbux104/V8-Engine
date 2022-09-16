@@ -78,6 +78,7 @@
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/store-store-elimination.h"
 #include "src/compiler/turboshaft/assembler.h"
+#include "src/compiler/turboshaft/branch-elimination-assembler.h"
 #include "src/compiler/turboshaft/decompression-optimization.h"
 #include "src/compiler/turboshaft/graph-builder.h"
 #include "src/compiler/turboshaft/graph-visualizer.h"
@@ -1957,9 +1958,11 @@ struct LateOptimizationPhase {
     if (data->HasTurboshaftGraph()) {
       // TODO(dmercadier,tebbi): add missing assemblers (LateEscapeAnalysis,
       // BranchElimination, MachineOperatorReducer, CommonOperatorReducer).
-      turboshaft::OptimizationPhase<turboshaft::LivenessAnalyzer,
-                                    turboshaft::SelectLoweringAssembler<
-                                        turboshaft::ValueNumberingAssembler>>::
+      turboshaft::OptimizationPhase<
+          turboshaft::LivenessAnalyzer,
+          turboshaft::BranchEliminationAssembler<
+              turboshaft::SelectLoweringAssembler<
+                  turboshaft::ValueNumberingAssembler>>>::
           Run(&data->turboshaft_graph(), temp_zone, data->node_origins(),
               turboshaft::VisitOrder::kDominator);
     } else {
@@ -1969,8 +1972,6 @@ struct LateOptimizationPhase {
                                  data->observe_node_manager());
       LateEscapeAnalysis escape_analysis(&graph_reducer, data->graph(),
                                          data->common(), temp_zone);
-      BranchElimination branch_condition_elimination(
-          &graph_reducer, data->jsgraph(), temp_zone);
       DeadCodeElimination dead_code_elimination(&graph_reducer, data->graph(),
                                                 data->common(), temp_zone);
       ValueNumberingReducer value_numbering(temp_zone, data->graph()->zone());
@@ -1979,7 +1980,11 @@ struct LateOptimizationPhase {
           &graph_reducer, data->graph(), data->broker(), data->common(),
           data->machine(), temp_zone, BranchSemantics::kMachine);
       AddReducer(data, &graph_reducer, &escape_analysis);
-      AddReducer(data, &graph_reducer, &branch_condition_elimination);
+      if (!FLAG_turbofan) {
+        BranchElimination branch_condition_elimination(
+            &graph_reducer, data->jsgraph(), temp_zone);
+        AddReducer(data, &graph_reducer, &branch_condition_elimination);
+      }
       AddReducer(data, &graph_reducer, &dead_code_elimination);
       AddReducer(data, &graph_reducer, &machine_reducer);
       AddReducer(data, &graph_reducer, &common_reducer);
