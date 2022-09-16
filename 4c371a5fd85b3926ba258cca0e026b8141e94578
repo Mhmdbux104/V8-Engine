@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d63c66dd_c4eff524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-16T16:23:53Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4c371a5fd85b3926ba258cca0e026b8141e94578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ba30a06_41deb1eb",
+        "filename": "test/unittests/temporal/temporal-parser-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-16T16:23:53Z",
+      "side": 1,
+      "message": "Since the uses of `VerifyParseCalendarNameSuccess` always have the same values for `str` and `calendar_name`, let\u0027s make this take a single parameter `str` and then making the `std::string` as needed for use in `CheckCalendar` below?",
+      "revId": "4c371a5fd85b3926ba258cca0e026b8141e94578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
