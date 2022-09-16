@@ -510,6 +510,10 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
   OpIndex ReduceUnreachable(const UnreachableOp& op) {
     return assembler.Unreachable();
   }
+  OpIndex ReduceSelect(const SelectOp& op) {
+    return assembler.Select(MapToNewGraph(op.cond()), MapToNewGraph(op.vtrue()),
+                            MapToNewGraph(op.vfalse()), op.parameters);
+  }
 
   OpIndex MapToNewGraph(OpIndex old_index) {
     OpIndex result = op_mapping[old_index.id()];
