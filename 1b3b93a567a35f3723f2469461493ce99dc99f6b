@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "1b3b93a567a35f3723f2469461493ce99dc99f6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a11c4b5d_15c65534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-16T09:48:53Z",
+      "side": 1,
+      "message": "LGTM % 3 minor comments",
+      "revId": "1b3b93a567a35f3723f2469461493ce99dc99f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ab9d2d_2d4d1731",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-16T09:48:53Z",
+      "side": 1,
+      "message": "Wouldn\u0027t public inheritance allow to use `WordRepresentation::Float32()`?",
+      "range": {
+        "startLine": 160,
+        "startChar": 27,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "1b3b93a567a35f3723f2469461493ce99dc99f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "881cc9f3_8704871e",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-16T09:48:53Z",
+      "side": 1,
+      "message": "Is this necessary? Shouldn\u0027t the operator defined above already shadow the base class name?",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 77
+      },
+      "revId": "1b3b93a567a35f3723f2469461493ce99dc99f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30ab20b_6a1806c1",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-16T09:48:53Z",
+      "side": 1,
+      "message": "nit: I would probably rename this to `to_machine_type` or `ToMachineType` to be more consistent with `FromMachineType` and to make it slightly clearer that this doesn\u0027t return the machine type that is part of the `MemoryRepresentation` but rather give the corresponding `MachineType`. Same for `register_representation`. Wdyt?",
+      "range": {
+        "startLine": 400,
+        "startChar": 14,
+        "endLine": 400,
+        "endChar": 26
+      },
+      "revId": "1b3b93a567a35f3723f2469461493ce99dc99f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
