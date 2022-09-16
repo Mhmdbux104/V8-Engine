@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "592f5cab_e73fdf86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-16T14:45:13Z",
+      "side": 1,
+      "message": "The parser change now is just to add a method to access pre-existing parser rule. I also put that into https://chromium-review.googlesource.com/c/v8/v8/+/3901195 w/ unit test of the newly added method for syg to review. ",
+      "revId": "54bb05e10f728ef33a0e57d4203cf39135595567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
