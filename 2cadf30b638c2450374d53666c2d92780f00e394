@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "2cadf30b638c2450374d53666c2d92780f00e394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0157f04_b950d564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-09-16T09:44:42Z",
+      "side": 1,
+      "message": "Thanks for making this a bit nicer – I added a few fly-by suggestions.",
+      "revId": "2cadf30b638c2450374d53666c2d92780f00e394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28ff6bfb_9ab44e19",
+        "filename": "tools/testrunner/standard_runner_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-09-16T09:44:42Z",
+      "side": 1,
+      "message": "Does it make sense to be more strict with `--stress-`?",
+      "range": {
+        "startLine": 544,
+        "startChar": 25,
+        "endLine": 544,
+        "endChar": 35
+      },
+      "revId": "2cadf30b638c2450374d53666c2d92780f00e394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5c60bc_0c9b1c11",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-09-16T09:44:42Z",
+      "side": 1,
+      "message": "Hard to read that many zeros, maybe `10**9` instead?",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "2cadf30b638c2450374d53666c2d92780f00e394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65fbbe6_52c3d807",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-09-16T09:44:42Z",
+      "side": 1,
+      "message": "Should we directly test for `counter \u003c\u003d 0` here? Or is there a use-case where we might want to modify `MIN_DEOPT`?",
+      "range": {
+        "startLine": 369,
+        "startChar": 8,
+        "endLine": 369,
+        "endChar": 31
+      },
+      "revId": "2cadf30b638c2450374d53666c2d92780f00e394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
