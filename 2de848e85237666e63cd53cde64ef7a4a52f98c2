@@ -16,6 +16,23 @@
       "message": "Dominik, PTAL @ heap\nJakob, PTAL @ all",
       "revId": "2de848e85237666e63cd53cde64ef7a4a52f98c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83289304_1f1733ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-16T12:29:49Z",
+      "side": 1,
+      "message": "src/heap LGTM",
+      "revId": "2de848e85237666e63cd53cde64ef7a4a52f98c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
