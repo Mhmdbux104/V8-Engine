@@ -469,6 +469,7 @@ class ConcurrentRecordRelocSlotThread final : public v8::base::Thread {
 };
 
 UNINITIALIZED_TEST(ConcurrentRecordRelocSlot) {
+  if (v8_flags.jitless) return;
   if (!v8_flags.incremental_marking) return;
   if (!v8_flags.concurrent_marking) {
     // The test requires concurrent marking barrier.
