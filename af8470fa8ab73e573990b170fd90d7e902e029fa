@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb353793_21e83b7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-16T21:45:31Z",
+      "side": 1,
+      "message": "PTAL after https://chromium-review.googlesource.com/c/v8/v8/+/3893552\nI removed all parser changes from this CL. all required parser addition is already \nreviewed by syg and landed. Parser clean up code (removal of dead code which obsoleted by this CL) will come later in different cl.",
+      "revId": "af8470fa8ab73e573990b170fd90d7e902e029fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
