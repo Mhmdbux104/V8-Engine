@@ -16,6 +16,29 @@
       "message": "Thanks for the reviews! Landing soon.",
       "revId": "8608d45964e43e619b688758a6652af06a7a50c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e25962f0_b440b27f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2237,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-16T14:32:31Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 2237,
+        "startChar": 2,
+        "endLine": 2237,
+        "endChar": 31
+      },
+      "revId": "8608d45964e43e619b688758a6652af06a7a50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
