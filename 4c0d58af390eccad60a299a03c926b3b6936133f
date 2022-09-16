@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5409a3e1_b7aad6b9",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-16T12:38:23Z",
+      "side": 1,
+      "message": "\"CanAbort\"?",
+      "range": {
+        "startLine": 467,
+        "startChar": 11,
+        "endLine": 467,
+        "endChar": 19
+      },
+      "revId": "4c0d58af390eccad60a299a03c926b3b6936133f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
