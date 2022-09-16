@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c1245d3_88381475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-16T09:31:12Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "af19db8b99d993e5e474e447ecd4f0a4068bdafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "455cc58c_dbdcc1d5",
@@ -93,6 +110,29 @@
         "startChar": 4,
         "endLine": 813,
         "endChar": 13
+      },
+      "revId": "af19db8b99d993e5e474e447ecd4f0a4068bdafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74be992e_ff509414",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-16T09:31:12Z",
+      "side": 1,
+      "message": "I understand that the idea is to timebox how long we spend here, but if this fails (due to the time limit) and we can\u0027t allocate a new page (extreme scenario) we fall back to sweeping the whole heap.\nIn case allocating a new page failed, should first fallback to sweeping here without a time limit, before we try to sweep the whole heap?",
+      "range": {
+        "startLine": 818,
+        "startChar": 15,
+        "endLine": 818,
+        "endChar": 26
       },
       "revId": "af19db8b99d993e5e474e447ecd4f0a4068bdafa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
