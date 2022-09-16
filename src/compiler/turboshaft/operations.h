@@ -13,21 +13,19 @@
 #include <type_traits>
 #include <utility>
 
-#include "src/base/functional.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
-#include "src/base/small-vector.h"
 #include "src/base/template-utils.h"
 #include "src/base/vector.h"
 #include "src/codegen/external-reference.h"
 #include "src/codegen/machine-type.h"
+#include "src/codegen/reloc-info.h"
 #include "src/common/globals.h"
 #include "src/compiler/globals.h"
 #include "src/compiler/turboshaft/fast-hash.h"
 #include "src/compiler/turboshaft/utils.h"
 #include "src/compiler/write-barrier-kind.h"
-#include "src/zone/zone.h"
 
 namespace v8::internal {
 class HeapObject;
@@ -37,6 +35,7 @@ class CallDescriptor;
 class DeoptimizeParameters;
 class FrameStateInfo;
 class Node;
+enum class TrapId : uint32_t;
 }  // namespace v8::internal::compiler
 namespace v8::internal::compiler::turboshaft {
 class Block;
@@ -76,6 +75,7 @@ class Graph;
   V(TaggedBitcast)                   \
   V(PendingLoopPhi)                  \
   V(Constant)                        \
+  V(RelocatableConstant)             \
   V(Load)                            \
   V(IndexedLoad)                     \
   V(Store)                           \
@@ -90,6 +90,7 @@ class Graph;
   V(CheckLazyDeopt)                  \
   V(Deoptimize)                      \
   V(DeoptimizeIf)                    \
+  V(TrapIf)                          \
   V(Phi)                             \
   V(FrameState)                      \
   V(Call)                            \
@@ -251,7 +252,7 @@ struct OpProperties {
   static constexpr OpProperties Writing() {
     return {false, true, false, false};
   }
-  static constexpr OpProperties CanDeopt() {
+  static constexpr OpProperties CanAbort() {
     return {false, false, true, false};
   }
   static constexpr OpProperties AnySideEffects() {
@@ -1217,6 +1218,21 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
 // For Kind::tagged_base: subtract kHeapObjectTag,
 //                        `base` has to be the object start.
 // For (u)int8/16, the value will be sign- or zero-extended to Word32.
+struct RelocatableConstantOp : FixedArityOperationT<0, RelocatableConstantOp> {
+  int64_t value;
+  RelocInfo::Mode mode;
+
+  static constexpr OpProperties properties = OpProperties::Pure();
+
+  RelocatableConstantOp(int64_t value, RelocInfo::Mode mode)
+      : Base(), value(value), mode(mode) {}
+  auto options() const { return std::tuple{value, mode}; }
+};
+
+// Load loaded_rep from: base + offset.
+// For Kind::tagged_base: subtract kHeapObjectTag,
+//                        `base` has to be the object start.
+// For (u)int8/16, the value will be sign- or zero-extended to Word32.
 struct LoadOp : FixedArityOperationT<1, LoadOp> {
   enum class Kind { kTaggedBase, kRawAligned, kRawUnaligned };
   Kind kind;
@@ -1415,7 +1431,7 @@ struct FrameStateOp : OperationT<FrameStateOp> {
 // Semantically, it deopts if the current code object has been
 // deoptimized. But this might also be implemented differently.
 struct CheckLazyDeoptOp : FixedArityOperationT<2, CheckLazyDeoptOp> {
-  static constexpr OpProperties properties = OpProperties::CanDeopt();
+  static constexpr OpProperties properties = OpProperties::CanAbort();
 
   OpIndex call() const { return input(0); }
   OpIndex frame_state() const { return input(1); }
@@ -1441,7 +1457,7 @@ struct DeoptimizeIfOp : FixedArityOperationT<2, DeoptimizeIfOp> {
   bool negated;
   const DeoptimizeParameters* parameters;
 
-  static constexpr OpProperties properties = OpProperties::CanDeopt();
+  static constexpr OpProperties properties = OpProperties::CanAbort();
 
   OpIndex condition() const { return input(0); }
   OpIndex frame_state() const { return input(1); }
@@ -1452,6 +1468,19 @@ struct DeoptimizeIfOp : FixedArityOperationT<2, DeoptimizeIfOp> {
         negated(negated),
         parameters(parameters) {}
   auto options() const { return std::tuple{negated, parameters}; }
+};
+
+struct TrapIfOp : FixedArityOperationT<1, TrapIfOp> {
+  bool negated;
+  const TrapId trap_id;
+
+  static constexpr OpProperties properties = OpProperties::CanAbort();
+
+  OpIndex condition() const { return input(0); }
+
+  TrapIfOp(OpIndex condition, bool negated, const TrapId trap_id)
+      : Base(condition), negated(negated), trap_id(trap_id) {}
+  auto options() const { return std::tuple{negated, trap_id}; }
 };
 
 struct ParameterOp : FixedArityOperationT<0, ParameterOp> {

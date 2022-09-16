@@ -443,6 +443,9 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
   OpIndex ReduceConstant(const ConstantOp& op) {
     return assembler.Constant(op.kind, op.storage);
   }
+  OpIndex ReduceRelocatableConstant(const RelocatableConstantOp& op) {
+    return assembler.RelocatableConstant(op.value, op.mode);
+  }
   OpIndex ReduceLoad(const LoadOp& op) {
     return assembler.Load(MapToNewGraph(op.base()), op.kind, op.loaded_rep,
                           op.offset);
@@ -492,6 +495,10 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
     return assembler.DeoptimizeIf(MapToNewGraph(op.condition()),
                                   MapToNewGraph(op.frame_state()), op.negated,
                                   op.parameters);
+  }
+  OpIndex ReduceTrapIf(const TrapIfOp& op) {
+    return assembler.TrapIf(MapToNewGraph(op.condition()), op.negated,
+                            op.trap_id);
   }
   OpIndex ReduceTuple(const TupleOp& op) {
     return assembler.Tuple(base::VectorOf(MapToNewGraph<4>(op.inputs())));

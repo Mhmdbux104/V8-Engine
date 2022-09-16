@@ -757,6 +757,9 @@ Node* ScheduleBuilder::ProcessOperation(const ConstantOp& op) {
       return AddNode(common.Float32Constant(op.float32()), {});
   }
 }
+Node* ScheduleBuilder::ProcessOperation(const RelocatableConstantOp& op) {
+  return AddNode(common.RelocatableInt64Constant(op.value, op.mode), {});
+}
 Node* ScheduleBuilder::ProcessOperation(const LoadOp& op) {
   intptr_t offset = op.offset;
   if (op.kind == LoadOp::Kind::kTaggedBase) {
@@ -893,6 +896,12 @@ Node* ScheduleBuilder::ProcessOperation(const DeoptimizeIfOp& op) {
                           : common.DeoptimizeIf(op.parameters->reason(),
                                                 op.parameters->feedback());
   return AddNode(o, {condition, frame_state});
+}
+Node* ScheduleBuilder::ProcessOperation(const TrapIfOp& op) {
+  Node* condition = GetNode(op.condition());
+  const Operator* o =
+      op.negated ? common.TrapUnless(op.trap_id) : common.TrapIf(op.trap_id);
+  return AddNode(o, {condition});
 }
 Node* ScheduleBuilder::ProcessOperation(const DeoptimizeOp& op) {
   Node* frame_state = GetNode(op.frame_state());
