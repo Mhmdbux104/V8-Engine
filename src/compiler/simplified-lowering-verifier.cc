@@ -4,6 +4,7 @@
 
 #include "src/compiler/simplified-lowering-verifier.h"
 
+#include "src/compiler/common-operator.h"
 #include "src/compiler/operation-typer.h"
 #include "src/compiler/type-cache.h"
 
@@ -22,7 +23,8 @@ Truncation LeastGeneralTruncation(const Truncation& t1, const Truncation& t2,
   return LeastGeneralTruncation(LeastGeneralTruncation(t1, t2), t3);
 }
 
-bool IsNonTruncatingMachineTypeFor(const MachineType& mt, const Type& type) {
+bool IsNonTruncatingMachineTypeFor(const MachineType& mt, const Type& type,
+                                   Zone* graph_zone) {
   if (type.IsNone()) return true;
   // TODO(nicohartmann@): Add more cases here.
   if (type.Is(Type::BigInt())) {
@@ -33,7 +35,7 @@ bool IsNonTruncatingMachineTypeFor(const MachineType& mt, const Type& type) {
     case MachineRepresentation::kBit:
       CHECK(mt.semantic() == MachineSemantic::kBool ||
             mt.semantic() == MachineSemantic::kAny);
-      return type.Is(Type::Boolean());
+      return type.Is(Type::Boolean()) || type.Is(Type::Range(0, 1, graph_zone));
     default:
       return true;
   }
@@ -69,6 +71,19 @@ void SimplifiedLoweringVerifier::CheckAndSet(Node* node, const Type& type,
     SetType(node, type);
   }
   SetTruncation(node, GeneralizeTruncation(trunc, type));
+}
+
+void SimplifiedLoweringVerifier::ReportInvalidTypeCombination(
+    Node* node, const std::vector<Type>& types) {
+  std::ostringstream types_str;
+  for (size_t i = 0; i < types.size(); ++i) {
+    if (i != 0) types_str << ", ";
+    types[i].PrintTo(types_str);
+  }
+  FATAL(
+      "SimplifiedLoweringVerifierError: invalid combination of input types %s "
+      "detected for node #%d:%s",
+      types_str.str().c_str(), node->id(), node->op()->mnemonic());
 }
 
 bool IsModuloTruncation(const Truncation& truncation) {
@@ -120,6 +135,16 @@ Truncation SimplifiedLoweringVerifier::GeneralizeTruncation(
 void SimplifiedLoweringVerifier::VisitNode(Node* node,
                                            OperationTyper& op_typer) {
   switch (node->opcode()) {
+    case IrOpcode::kEnterMachineGraph:
+      CheckAndSet(node, Type::Machine(), Truncation::Any());
+      break;
+    case IrOpcode::kExitMachineGraph: {
+      Type input_type = InputType(node, 0);
+      CHECK(input_type.Is(Type::Machine()));
+      const auto& p = ExitMachineGraphParametersOf(node->op());
+      CheckAndSet(node, p.output_type(), Truncation::Any());
+      break;
+    }
     case IrOpcode::kStart:
     case IrOpcode::kIfTrue:
     case IrOpcode::kIfFalse:
@@ -130,7 +155,21 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
     case IrOpcode::kFrameState:
     case IrOpcode::kJSStackCheck:
       break;
-    case IrOpcode::kInt32Constant:
+    case IrOpcode::kInt32Constant: {
+      // NOTE: Constants require special handling as they are shared between
+      // machine graphs and non-machine graphs lowered during SL. The former
+      // might have assigned Type::Machine() to the constant, but to be able
+      // to provide a different type for uses of constants that don't come
+      // from machine graphs, the machine-uses of Int32Constants have been
+      // put behind additional SLVerifierHints to provide the required
+      // Type::Machine() to them, such that we can treat constants here as
+      // having JS types to satisfy their non-machine uses.
+      int32_t value = OpParameter<int32_t>(node->op());
+      Type type = Type::Constant(value, graph_zone());
+      SetType(node, type);
+      SetTruncation(node, GeneralizeTruncation(Truncation::Word32(), type));
+      break;
+    }
     case IrOpcode::kInt64Constant:
     case IrOpcode::kFloat64Constant: {
       // Constants might be untyped, because they are cached in the graph and
@@ -179,8 +218,20 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
       break;
     }
     case IrOpcode::kInt32Add: {
-      Type output_type =
-          op_typer.NumberAdd(InputType(node, 0), InputType(node, 1));
+      Type left_type = InputType(node, 0);
+      Type right_type = InputType(node, 1);
+      Type output_type;
+      if (left_type.IsNone() && right_type.IsNone()) {
+        output_type = Type::None();
+      } else if (left_type.Is(Type::Machine()) &&
+                 right_type.Is(Type::Machine())) {
+        output_type = Type::Machine();
+      } else if (left_type.Is(Type::Number()) &&
+                 right_type.Is(Type::Number())) {
+        output_type = op_typer.NumberAdd(left_type, right_type);
+      } else {
+        ReportInvalidTypeCombination(node, {left_type, right_type});
+      }
       Truncation output_trunc = LeastGeneralTruncation(InputTruncation(node, 0),
                                                        InputTruncation(node, 1),
                                                        Truncation::Word32());
@@ -189,8 +240,20 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
       break;
     }
     case IrOpcode::kInt32Sub: {
-      Type output_type =
-          op_typer.NumberSubtract(InputType(node, 0), InputType(node, 1));
+      Type left_type = InputType(node, 0);
+      Type right_type = InputType(node, 1);
+      Type output_type;
+      if (left_type.IsNone() && right_type.IsNone()) {
+        output_type = Type::None();
+      } else if (left_type.Is(Type::Machine()) &&
+                 right_type.Is(Type::Machine())) {
+        output_type = Type::Machine();
+      } else if (left_type.Is(Type::Number()) &&
+                 right_type.Is(Type::Number())) {
+        output_type = op_typer.NumberSubtract(left_type, right_type);
+      } else {
+        ReportInvalidTypeCombination(node, {left_type, right_type});
+      }
       Truncation output_trunc = LeastGeneralTruncation(InputTruncation(node, 0),
                                                        InputTruncation(node, 1),
                                                        Truncation::Word32());
@@ -315,8 +378,11 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
       break;
     }
     case IrOpcode::kBranch: {
-      CHECK(InputType(node, 0).Is(Type::Boolean()));
-      CHECK_EQ(InputTruncation(node, 0), Truncation::Any());
+      if (BranchParametersOf(node->op()).semantics() !=
+          BranchSemantics::kMachine) {
+        CHECK(InputType(node, 0).Is(Type::Boolean()));
+      }
+      //      CHECK_EQ(InputTruncation(node, 0), Truncation::Any());
       break;
     }
     case IrOpcode::kTypedStateValues: {
@@ -325,7 +391,7 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
         // Inputs must not be truncated.
         CHECK_EQ(InputTruncation(node, i), Truncation::Any());
         CHECK(IsNonTruncatingMachineTypeFor(machine_types->at(i),
-                                            InputType(node, i)));
+                                            InputType(node, i), graph_zone()));
       }
       break;
     }

@@ -12,6 +12,29 @@
 namespace v8 {
 namespace internal {
 
+constexpr uint8_t kTypedArrayAndRabGsabTypedArrayElementsKindSizes[] = {
+#define SIZE(Type, type, TYPE, ctype) sizeof(ctype),
+    TYPED_ARRAYS(SIZE) RAB_GSAB_TYPED_ARRAYS(SIZE)
+#undef SIZE
+};
+
+#define VERIFY_SIZE(Type, type, TYPE, ctype)                           \
+  static_assert(                                                       \
+      kTypedArrayAndRabGsabTypedArrayElementsKindSizes                 \
+              [ElementsKind::TYPE##_ELEMENTS -                         \
+               ElementsKind::FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND] == \
+          ElementsKindToByteSize(ElementsKind::TYPE##_ELEMENTS),       \
+      "Size of ElementsKind::" #TYPE                                   \
+      "_ELEMENTS does not match in static table");
+TYPED_ARRAYS(VERIFY_SIZE)
+RAB_GSAB_TYPED_ARRAYS(VERIFY_SIZE)
+#undef VERIFY_SIZE
+
+const uint8_t* TypedArrayAndRabGsabTypedArrayElementsKindSizes() {
+  return &kTypedArrayAndRabGsabTypedArrayElementsKindSizes[0];
+}
+
+#if 0
 int ElementsKindToShiftSize(ElementsKind elements_kind) {
   switch (elements_kind) {
     case UINT8_ELEMENTS:
@@ -69,6 +92,7 @@ int ElementsKindToShiftSize(ElementsKind elements_kind) {
 int ElementsKindToByteSize(ElementsKind elements_kind) {
   return 1 << ElementsKindToShiftSize(elements_kind);
 }
+#endif
 
 int GetDefaultHeaderSizeForElementsKind(ElementsKind elements_kind) {
   static_assert(FixedArray::kHeaderSize == FixedDoubleArray::kHeaderSize);
