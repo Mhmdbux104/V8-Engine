@@ -7,4 +7,5 @@ function f() {
   Object.defineProperty(x, 'length', {value : 4, enumerable : true});
 }
 
+
 assertThrows(f, TypeError);
