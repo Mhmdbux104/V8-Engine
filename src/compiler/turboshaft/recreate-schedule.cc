@@ -1115,6 +1115,11 @@ Node* ScheduleBuilder::ProcessOperation(const SwitchOp& op) {
   current_block = nullptr;
   return nullptr;
 }
+Node* ScheduleBuilder::ProcessOperation(const SelectOp& op) {
+  // Select nodes should be removed by turboshaft, and are not supported by the
+  // end of the pipeline.
+  UNREACHABLE();
+}
 
 }  // namespace
 
