@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bd04aa79_0558d0f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-16T14:35:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c7edf7e_f48b0dd5",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "d99a022d5683a95d612872e7b3e6a98bd2419b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "06cc835e_3f9c2d18",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71db99d1_25679bf8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6369,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-16T14:35:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54b7a99f_1c46850f",
+      "range": {
+        "startLine": 6369,
+        "startChar": 5,
+        "endLine": 6369,
+        "endChar": 30
+      },
+      "revId": "d99a022d5683a95d612872e7b3e6a98bd2419b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e94b18a_3434964e",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-09-13T14:56:41Z",
       "side": 1,
       "message": "Here and above: Publishing requires a lock. It would be better if we could publish once at the end instead of publishing after every item. Since this is used for seeding concurrent marking and no concurrent markers are active yet, I don\u0027t think we gain anything from publishing frequently.",
+      "range": {
+        "startLine": 6381,
+        "startChar": 14,
+        "endLine": 6381,
+        "endChar": 36
+      },
+      "revId": "d99a022d5683a95d612872e7b3e6a98bd2419b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65527fb_dab86005",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6381,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-16T14:35:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e94b18a_3434964e",
       "range": {
         "startLine": 6381,
         "startChar": 14,
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efab5d35_d714c941",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-16T14:35:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d77979c_c7299823",
+      "range": {
+        "startLine": 856,
+        "startChar": 6,
+        "endLine": 856,
+        "endChar": 32
+      },
+      "revId": "d99a022d5683a95d612872e7b3e6a98bd2419b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a812acf1_a95a4106",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-09-13T14:56:41Z",
       "side": 1,
       "message": "nit: rename to kIncremental",
+      "range": {
+        "startLine": 879,
+        "startChar": 42,
+        "endLine": 879,
+        "endChar": 53
+      },
+      "revId": "d99a022d5683a95d612872e7b3e6a98bd2419b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "486a509b_e2425e2b",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1547433
+      },
+      "writtenOn": "2022-09-16T14:35:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a812acf1_a95a4106",
       "range": {
         "startLine": 879,
         "startChar": 42,
