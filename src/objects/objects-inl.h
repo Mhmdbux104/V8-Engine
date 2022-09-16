@@ -736,8 +736,9 @@ HeapObject MapWord::ToForwardingAddress(PtrComprCageBase host_cage_base) {
   if (V8_EXTERNAL_CODE_SPACE_BOOL) {
     // Recompress value_ using proper host_cage_base since the map word
     // has the upper 32 bits that correspond to the main cage base value.
-    Address value =
-        DecompressTaggedPointer(host_cage_base, CompressTagged(value_));
+    Tagged_t compressed = V8HeapCompressionScheme::CompressTagged(value_);
+    Address value = ExternalCodeCompressionScheme::DecompressTaggedPointer(
+        host_cage_base, compressed);
     return HeapObject::FromAddress(value);
   }
   return HeapObject::FromAddress(value_);
