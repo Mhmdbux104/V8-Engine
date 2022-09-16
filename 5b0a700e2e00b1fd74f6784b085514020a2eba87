@@ -160,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14587448_32d25176",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2889,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-16T11:48:29Z",
+      "side": 1,
+      "message": "Ah, what I was missing was that the `array_function-\u003einitial_map()` is first copied, with OMIT_TRANSITION, as the `template_map` in the bootstrapper. Without this copy it would have been reachable, but because of it it isn\u0027t.",
+      "parentUuid": "49841830_cbe6d8ac",
+      "range": {
+        "startLine": 2888,
+        "startChar": 3,
+        "endLine": 2889,
+        "endChar": 69
+      },
+      "revId": "5b0a700e2e00b1fd74f6784b085514020a2eba87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d895419_3f105b26",
