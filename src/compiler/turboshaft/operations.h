@@ -23,6 +23,7 @@
 #include "src/codegen/external-reference.h"
 #include "src/codegen/machine-type.h"
 #include "src/common/globals.h"
+#include "src/compiler/common-operator.h"
 #include "src/compiler/globals.h"
 #include "src/compiler/turboshaft/fast-hash.h"
 #include "src/compiler/turboshaft/representations.h"
@@ -100,7 +101,8 @@ class Graph;
   V(CatchException)                  \
   V(Switch)                          \
   V(Tuple)                           \
-  V(Projection)
+  V(Projection)                      \
+  V(Select)
 
 enum class Opcode : uint8_t {
 #define ENUM_CONSTANT(Name) k##Name,
@@ -1632,6 +1634,22 @@ struct ProjectionOp : FixedArityOperationT<1, ProjectionOp> {
 
   ProjectionOp(OpIndex input, uint16_t index) : Base(input), index(index) {}
   auto options() const { return std::tuple{index}; }
+};
+
+struct SelectOp : FixedArityOperationT<3, SelectOp> {
+  static constexpr OpProperties properties = OpProperties::Pure();
+  RegisterRepresentation rep;
+  BranchHint hint;
+
+  SelectOp(OpIndex cond, OpIndex vtrue, OpIndex vfalse,
+           RegisterRepresentation rep, BranchHint hint)
+      : Base(cond, vtrue, vfalse), rep(rep), hint(hint) {}
+
+  OpIndex cond() const { return input(0); }
+  OpIndex vtrue() const { return input(1); }
+  OpIndex vfalse() const { return input(2); }
+
+  auto options() const { return std::tuple{rep, hint}; }
 };
 
 #define OPERATION_PROPERTIES_CASE(Name) Name##Op::properties,
