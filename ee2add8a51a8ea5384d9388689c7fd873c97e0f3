@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72927b19_fe19c776",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-16T05:24:29Z",
+      "side": 1,
+      "message": "ok, I remove the \"unused parser code deletion\" from this cl and will ask syg to look at that part later. I also put the two line required parser change (currently still in this cl) into https://chromium-review.googlesource.com/c/v8/v8/+/3901195 w/ additional unit test code and ask syg@ to look. Could you first look this cl (ignoring that two line parser change). Once syg@ and I landed 3901195 I will sync this cl to trunk and this cl should have only changes in js-temporal-objects.cc",
+      "revId": "ee2add8a51a8ea5384d9388689c7fd873c97e0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
