@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f6e6df_55bb5d13",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-16T10:12:12Z",
+      "side": 1,
+      "message": "I thought about protected inheritance and then providing a conversion operator into the supertype. But that might have its drawbacks as well. I\u0027m okay with keeping it public.",
+      "parentUuid": "d8912c9a_52682287",
+      "range": {
+        "startLine": 160,
+        "startChar": 27,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "1b3b93a567a35f3723f2469461493ce99dc99f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "881cc9f3_8704871e",
@@ -136,6 +160,30 @@
       "side": 1,
       "message": "It doesn\u0027t because it\u0027s a different target type, which becomes part of the operator name.",
       "parentUuid": "881cc9f3_8704871e",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 77
+      },
+      "revId": "1b3b93a567a35f3723f2469461493ce99dc99f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af0dae5_e5afba85",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-16T10:12:12Z",
+      "side": 1,
+      "message": "Oh right it\u0027s not the same `Enum`. I missed that.",
+      "parentUuid": "35d66de4_75a9d110",
       "range": {
         "startLine": 181,
         "startChar": 2,
