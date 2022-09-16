@@ -28,6 +28,10 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
       EphemeronHashTable::ShapeT::Hash(ReadOnlyRoots(isolate), script);
   MaybeHandle<CachedTemplateObject> existing_cached_template;
 
+  PrintF("Cache query: ");
+  script->ShortPrint();
+  PrintF(" SFI %d slot %d\n", function_literal_id, slot_id);
+
   if (native_context->template_weakmap().IsUndefined(isolate)) {
     template_weakmap = EphemeronHashTable::New(isolate, 1);
   } else {
@@ -40,6 +44,9 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
     while (!maybe_cached_template.IsTheHole(roots)) {
       CachedTemplateObject cached_template =
           CachedTemplateObject::cast(maybe_cached_template);
+
+      PrintF("Cache test SFI %d slot %d\n",
+             cached_template.function_literal_id(), cached_template.slot_id());
       if (cached_template.function_literal_id() == function_literal_id &&
           cached_template.slot_id() == slot_id) {
         HeapObject template_object;
@@ -47,15 +54,18 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
                 &template_object)) {
           // If the existing cached template is a cleared ref, update it
           // in-place.
+          PrintF("Cache hit dead\n");
           existing_cached_template = handle(cached_template, isolate);
           break;
         }
+        PrintF("Cache hit\n");
         return handle(JSArray::cast(template_object), isolate);
       }
       // TODO(leszeks): Clean up entries with cleared object refs.
       maybe_cached_template = cached_template.next();
     }
   }
+  PrintF("Cache miss\n");
 
   // Create the raw object from the {raw_strings}.
   Handle<FixedArray> raw_strings(description->raw_strings(), isolate);
@@ -94,14 +104,18 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
   if (existing_cached_template.ToHandle(&cached_template)) {
     cached_template->set_template_object(
         HeapObjectReference::Weak(*template_object));
+    // The existing cached template is already in the weakmap, so don't add it
+    // again.
   } else {
     cached_template = isolate->factory()->NewCachedTemplateObject(
         function_literal_id, slot_id, previous_cached_templates,
         template_object);
+
+    // Add the new cached template to the weakmap as the new linked list head.
+    template_weakmap = EphemeronHashTable::Put(isolate, template_weakmap,
+                                               script, cached_template, hash);
+    native_context->set_template_weakmap(*template_weakmap);
   }
-  template_weakmap = EphemeronHashTable::Put(isolate, template_weakmap, script,
-                                             cached_template, hash);
-  native_context->set_template_weakmap(*template_weakmap);
 
   return template_object;
 }
