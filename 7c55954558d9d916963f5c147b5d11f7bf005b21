@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9e6ef8_951f04ba",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2237,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-16T13:21:19Z",
+      "side": 1,
+      "message": "I added braces to split the two parts of the code for readability. They do not add much so I am removing them. I am also introducing a scope.",
+      "parentUuid": "e17efc0e_8ab5d987",
+      "revId": "7c55954558d9d916963f5c147b5d11f7bf005b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a5af767_cc04d48b",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-09-16T12:19:45Z",
       "side": 1,
       "message": "Can we ever shrink these arrays? I don\u0027t know the use case for this good enough. I am asking because we had cases in the past where we only ever grew such arrays and leaked memory that way.",
+      "revId": "7c55954558d9d916963f5c147b5d11f7bf005b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54a5622_34633bb9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2241,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-16T13:21:19Z",
+      "side": 1,
+      "message": "Thanks for the feedback. No, we do not shrink these arrays. The idea is that, since they are indexed by canonical type indices, their size is at most linear to the number of types in compiled wasm modules. For MVP wasm, they should usually be way smaller than that due to type canonicalization.\nThat said, we do technically leak memory if all wasm functions referencing a wrapper go out of scope. I can see a few possible solutions:\n- Go back to the former state where wrapper arrays were linked to a module object. This would force us to recompile identical wrappers for each module that uses them.\n- Add a level of indirection in the isolate, by mapping canonical indices to indices in these arrays. Then, occasionally (e.g. whenever their size reaches a power of 2) scan these arrays and shrink them (and the map in the isolate) if they contain sparse strong references.\nWDYT?",
+      "parentUuid": "1a5af767_cc04d48b",
       "revId": "7c55954558d9d916963f5c147b5d11f7bf005b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +136,24 @@
       "side": 1,
       "message": "Should we also add a comment to explain where that 2 is coming from?",
       "parentUuid": "b7ce3a15_83931019",
+      "revId": "7c55954558d9d916963f5c147b5d11f7bf005b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25675cb7_6efcdb01",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-16T13:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd9adcf2_5df0e696",
       "revId": "7c55954558d9d916963f5c147b5d11f7bf005b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
