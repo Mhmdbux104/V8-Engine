@@ -280,6 +280,16 @@ bool OperatorProperties::IsBasicBlockBegin(const Operator* op) {
          opcode == IrOpcode::kIfDefault;
 }
 
+void OperatorProperties::Print(std::ostream& stream, const Operator* op) {
+  stream << "Operator: ";
+  op->PrintTo(stream);
+  stream << "\nInputs:\n  ValueInputs: " << op->ValueInputCount()
+         << "\n  ContextInputs: " << GetContextInputCount(op)
+         << "\n  FrameStateInputs: " << GetFrameStateInputCount(op)
+         << "\n  EffectInputs: " << op->EffectInputCount()
+         << "\n  ControlInputs: " << op->ControlInputCount() << std::endl;
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
