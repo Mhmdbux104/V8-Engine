@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c563e619_229f584a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-09-16T08:07:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb8680c_ddfa55a6",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "ec4de625ee24a9c413b1d134a26b3daefd91a768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a6117864_679c2ac7",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad5183d4_6f0d6f8d",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-09-16T08:07:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4900379_a02f6da7",
+      "range": {
+        "startLine": 450,
+        "startChar": 9,
+        "endLine": 451,
+        "endChar": 63
+      },
+      "revId": "ec4de625ee24a9c413b1d134a26b3daefd91a768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9d924b4_2e2c8666",
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06beb7b0_432574df",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-09-16T08:07:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9d924b4_2e2c8666",
+      "range": {
+        "startLine": 454,
+        "startChar": 6,
+        "endLine": 454,
+        "endChar": 72
+      },
+      "revId": "ec4de625ee24a9c413b1d134a26b3daefd91a768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c3c7a0a_29dd4cd7",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-09-15T15:41:54Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 475,
+        "startChar": 32,
+        "endLine": 475,
+        "endChar": 43
+      },
+      "revId": "ec4de625ee24a9c413b1d134a26b3daefd91a768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fcf0484_b57dd2f1",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-09-16T08:07:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c3c7a0a_29dd4cd7",
       "range": {
         "startLine": 475,
         "startChar": 32,

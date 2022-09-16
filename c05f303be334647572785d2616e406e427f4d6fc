@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb00955_66a95749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-09-16T08:07:13Z",
+      "side": 1,
+      "message": "Thanks for the review. Could you have a quick look at patchsets 3-6? :)",
+      "revId": "c05f303be334647572785d2616e406e427f4d6fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
