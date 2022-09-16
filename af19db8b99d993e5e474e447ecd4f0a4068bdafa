@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6443285_db3c9196",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-16T10:38:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "455cc58c_dbdcc1d5",
+      "revId": "af19db8b99d993e5e474e447ecd4f0a4068bdafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2622d29b_0055eef9",
@@ -82,6 +100,30 @@
       "writtenOn": "2022-09-16T09:26:43Z",
       "side": 1,
       "message": "nit: possibly",
+      "range": {
+        "startLine": 230,
+        "startChar": 45,
+        "endLine": 230,
+        "endChar": 53
+      },
+      "revId": "af19db8b99d993e5e474e447ecd4f0a4068bdafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "998fa7c6_16acd445",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-16T10:38:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2622d29b_0055eef9",
       "range": {
         "startLine": 230,
         "startChar": 45,
@@ -128,6 +170,30 @@
       "writtenOn": "2022-09-16T09:31:12Z",
       "side": 1,
       "message": "I understand that the idea is to timebox how long we spend here, but if this fails (due to the time limit) and we can\u0027t allocate a new page (extreme scenario) we fall back to sweeping the whole heap.\nIn case allocating a new page failed, should first fallback to sweeping here without a time limit, before we try to sweep the whole heap?",
+      "range": {
+        "startLine": 818,
+        "startChar": 15,
+        "endLine": 818,
+        "endChar": 26
+      },
+      "revId": "af19db8b99d993e5e474e447ecd4f0a4068bdafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4145904c_a54af3c8",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-16T10:38:00Z",
+      "side": 1,
+      "message": "Done, as I think the code structure easily allows this. Performance wise, I am not sure it matters too much as everything after expansion is expensive.",
+      "parentUuid": "74be992e_ff509414",
       "range": {
         "startLine": 818,
         "startChar": 15,
