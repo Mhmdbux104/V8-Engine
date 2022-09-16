@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daea29f0_f1fabb3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-09-16T08:45:07Z",
+      "side": 1,
+      "message": "Thanks for the review.\n\nBy the way, I wasn\u0027t sure where to call the new assembler, so I\u0027ve opted to call it in the LateOptimizationPass. Which means that we can\u0027t really test performance until we have the other passes implemented as well (and we are a bit limited on testing correctness (I did test and it works, but in practice in the CL, Select are already lowered when we build the turboshaft graph)). Not sure if we should land all of LateOptimizationPass at once, or bits by bits and enable it only once it\u0027s fully implemented... ",
+      "revId": "5f9763bfeda8199513bb66d59fe0c0572feaffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

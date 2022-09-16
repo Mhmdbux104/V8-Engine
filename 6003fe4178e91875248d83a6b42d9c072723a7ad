@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a568ddce_5d89ea49",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-09-16T08:45:07Z",
+      "side": 1,
+      "message": "Good point :)",
+      "parentUuid": "dbf0c8b5_bb7647f4",
+      "range": {
+        "startLine": 1632,
+        "startChar": 2,
+        "endLine": 1632,
+        "endChar": 37
+      },
+      "revId": "6003fe4178e91875248d83a6b42d9c072723a7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e3dcb7f_b7db7a0b",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-15T15:52:53Z",
       "side": 1,
       "message": "That sounds like a bug. I think we should fix it instead.",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "6003fe4178e91875248d83a6b42d9c072723a7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b37eabb_94fe41f9",
+        "filename": "src/compiler/turboshaft/select-lowering-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-09-16T08:45:07Z",
+      "side": 1,
+      "message": "Yeah good point. I\u0027ve changed Block::is_deferred to be Optional\u003cbool\u003e instead of \u003cbool\u003e. Memory-wise, it\u0027s 2 bytes instead of 1, but this doesn\u0027t change the overall size of Block (on 64-bit, 88 bytes in DEBUG, 80 in release).",
+      "parentUuid": "2e3dcb7f_b7db7a0b",
       "range": {
         "startLine": 54,
         "startChar": 4,
