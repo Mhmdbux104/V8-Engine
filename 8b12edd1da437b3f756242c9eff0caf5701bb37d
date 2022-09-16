@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6780b1b_7522aaed",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-16T14:52:39Z",
+      "side": 1,
+      "message": "Do we really need this in the -inl.h file? We usually only have method definition in such files.",
+      "revId": "8b12edd1da437b3f756242c9eff0caf5701bb37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
