@@ -237,13 +237,14 @@ class RandomAccessStackDominatorNode
   friend class Graph;
   friend class DominatorForwardTreeNode<Derived>;
 
-  int len_ = 0;
-  Derived* nxt_ = nullptr;
-  Derived* jmp_ = nullptr;
   // Myers' original datastructure requires to often check jmp_->len_, which is
   // not so great on modern computers (memory access, caches & co). To speed up
   // things a bit, we store here jmp_len_.
   int jmp_len_ = 0;
+
+  int len_ = 0;
+  Derived* nxt_ = nullptr;
+  Derived* jmp_ = nullptr;
 };
 
 // A basic block
@@ -260,7 +261,10 @@ class Block : public RandomAccessStackDominatorNode<Block> {
 
   BlockIndex index() const { return index_; }
 
-  bool IsDeferred() const { return deferred_; }
+  bool DeferredIsSet() { return deferred_.has_value(); }
+  bool IsDeferred() const {
+    return deferred_.has_value() && deferred_ == false;
+  }
   void SetDeferred(bool deferred) { deferred_ = deferred; }
 
   bool Contains(OpIndex op_idx) const {
@@ -330,7 +334,7 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   friend class Graph;
 
   Kind kind_;
-  bool deferred_ = false;
+  base::Optional<bool> deferred_ = base::nullopt;
   OpIndex begin_ = OpIndex::Invalid();
   OpIndex end_ = OpIndex::Invalid();
   BlockIndex index_ = BlockIndex::Invalid();
@@ -461,15 +465,17 @@ class Graph {
   V8_INLINE bool Add(Block* block) {
     DCHECK_EQ(block->graph_generation_, generation_);
     if (!bound_blocks_.empty() && !block->HasPredecessors()) return false;
-    bool deferred = true;
-    for (Block* pred = block->last_predecessor_; pred != nullptr;
-         pred = pred->neighboring_predecessor_) {
-      if (!pred->IsDeferred()) {
-        deferred = false;
-        break;
+    if (!block->DeferredIsSet()) {
+      bool deferred = true;
+      for (Block* pred = block->last_predecessor_; pred != nullptr;
+           pred = pred->neighboring_predecessor_) {
+        if (!pred->IsDeferred()) {
+          deferred = false;
+          break;
+        }
       }
+      block->SetDeferred(deferred);
     }
-    block->SetDeferred(deferred);
     DCHECK(!block->begin_.valid());
     block->begin_ = next_operation_index();
     DCHECK_EQ(block->index_, BlockIndex::Invalid());
