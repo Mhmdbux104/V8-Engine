@@ -28,6 +28,7 @@
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/heap-number.h"
+#include "src/objects/js-function-inl.h"
 #include "src/objects/string.h"
 
 namespace v8 {
@@ -79,6 +80,8 @@ Reduction JSNativeContextSpecialization::Reduce(Node* node) {
       return ReduceJSAsyncFunctionResolve(node);
     case IrOpcode::kJSGetSuperConstructor:
       return ReduceJSGetSuperConstructor(node);
+    case IrOpcode::kJSFindNonDefaultConstructor:
+      return ReduceJSFindNonDefaultConstructor(node);
     case IrOpcode::kJSInstanceOf:
       return ReduceJSInstanceOf(node);
     case IrOpcode::kJSHasInPrototypeChain:
@@ -465,6 +468,120 @@ Reduction JSNativeContextSpecialization::ReduceJSGetSuperConstructor(
     return Replace(value);
   }
 
+  return NoChange();
+}
+
+Reduction JSNativeContextSpecialization::ReduceJSFindNonDefaultConstructor(
+    Node* node) {
+  Node* this_function = NodeProperties::GetValueInput(node, 0);
+  Node* new_target = NodeProperties::GetValueInput(node, 1);
+
+  Effect effect(node);
+  Control control = Control{NodeProperties::GetControlInput(node)};
+
+  // Check if the input is a known JSFunction.
+  HeapObjectMatcher m(this_function);
+  if (!m.HasResolvedValue() || !m.Ref(broker()).IsJSFunction()) {
+    return NoChange();
+  }
+
+  // FIXME: if debug is active, don't. Or what do we do with debug? Generate a
+  // runtime check here to deopt? What does dev tools do with tf anyway?
+
+  JSFunctionRef this_function_ref = m.Ref(broker()).AsJSFunction();
+  MapRef function_map = this_function_ref.map();
+  HeapObjectRef function_prototype = function_map.prototype();
+
+  // FIXME: array protector
+
+  // We can constant-fold the super constructor access if the
+  // {function}s map is stable, i.e. we can use a code dependency
+  // to guard against [[Prototype]] changes of {function}.
+  if (function_map.is_stable()) {
+    dependencies()->DependOnStableMap(function_map);
+    Node* return_value;
+    Node* ctor_or_instance;
+    Handle<HeapObject> current = function_prototype.object();
+
+    while (true) {
+      current->Print();
+      if (!current->IsJSFunction()) {
+        return NoChange();
+      }
+
+      Handle<JSFunction> current_function = Handle<JSFunction>::cast(current);
+
+      // FIXME: If class fields, bail out
+      // FIXME: If private methods, bail out
+
+      FunctionKind kind = current_function->shared().kind();
+
+      if (kind == FunctionKind::kDefaultBaseConstructor) {
+        return_value = jsgraph()->BooleanConstant(true);
+
+        base::Optional<JSFunctionRef> current_function_ref =
+            TryMakeRef(broker(), *current_function);
+        if (!current_function_ref.has_value()) {
+          return NoChange();
+        }
+        Node* constructor = jsgraph()->Constant(current_function_ref.value());
+
+        // Generate a builtin call for creating the instance.
+        Callable callable =
+            Builtins::CallableFor(isolate(), Builtin::kFastNewObject);
+        const CallInterfaceDescriptor& descriptor = callable.descriptor();
+        // FIXME: or CallDescriptor::kFrameState
+        auto call_descriptor = Linkage::GetStubCallDescriptor(
+            zone(), descriptor, descriptor.GetStackParameterCount(),
+            CallDescriptor::kNoFlags, node->op()->properties());
+        Node* stub_code = jsgraph()->HeapConstant(callable.code());
+        Node* context = NodeProperties::GetContextInput(node);
+
+        // FIXME: does this need the frame state?
+        effect = ctor_or_instance =
+            graph()->NewNode(common()->Call(call_descriptor), stub_code,
+                             constructor, new_target, context, effect, control);
+        break;
+      }
+      if (kind != FunctionKind::kDefaultDerivedConstructor) {
+        return_value = jsgraph()->BooleanConstant(false);
+        base::Optional<JSFunctionRef> current_function_ref =
+            TryMakeRef(broker(), *current_function);
+        if (!current_function_ref.has_value()) {
+          return NoChange();
+        }
+        ctor_or_instance = jsgraph()->Constant(current_function_ref.value());
+        break;
+      }
+
+      // Keep walking up the class tree.
+      current = handle(current_function->map().prototype(), isolate());
+    }
+
+    // Update the uses of {node}.
+    for (Edge edge : node->use_edges()) {
+      Node* const user = edge.from();
+      if (NodeProperties::IsEffectEdge(edge)) {
+        edge.UpdateTo(effect);
+      } else if (NodeProperties::IsControlEdge(edge)) {
+        edge.UpdateTo(control);
+      } else {
+        DCHECK(NodeProperties::IsValueEdge(edge));
+        switch (ProjectionIndexOf(user->op())) {
+          case 0:
+            Replace(user, return_value);
+            break;
+          case 1:
+            Replace(user, ctor_or_instance);
+            break;
+          default:
+            UNREACHABLE();
+        }
+      }
+    }
+    RelaxEffectsAndControls(node);
+    return Replace(return_value);
+  }
   return NoChange();
 }
 
