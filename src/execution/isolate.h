@@ -1713,6 +1713,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // this object cache is per-Isolate like the startup object cache.
   std::vector<Object>* shared_heap_object_cache() {
     if (shared_isolate()) return shared_isolate()->shared_heap_object_cache();
+    if (is_shared_space_isolate()) {
+      return &shared_space_isolate()->shared_heap_object_cache_;
+    }
     return &shared_heap_object_cache_;
   }
 
