@@ -87,6 +87,23 @@
       "message": "lgtm",
       "revId": "f23482af016861b6aed566408c2ad0ab803e758e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "322cd32e_b82e7e8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-19T11:15:04Z",
+      "side": 1,
+      "message": "I triggered also linux_optional_gpu_tests_rel on this change... I also want to check how reliable this bot is in general. Maybe we can include it by default on more cppgc changes.",
+      "revId": "f23482af016861b6aed566408c2ad0ab803e758e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
