@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "466e83b7_5790fe35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-09-19T13:09:48Z",
+      "side": 1,
+      "message": "Hi Samuel,\nWould you please help review this CL, thank you.",
+      "revId": "7ae0acc2d01d1e5f05af1f7194e2a1bfb9650dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
