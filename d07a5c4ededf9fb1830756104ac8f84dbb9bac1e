@@ -110,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c746c049_e07864b9",
+        "filename": "src/objects/js-array.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-19T14:57:08Z",
+      "side": 1,
+      "message": "Or TemplateObjectArray...",
+      "parentUuid": "cf01fec8_467b678a",
+      "range": {
+        "startLine": 163,
+        "startChar": 6,
+        "endLine": 163,
+        "endChar": 27
+      },
+      "revId": "d07a5c4ededf9fb1830756104ac8f84dbb9bac1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "554cd960_db2fa183",
