@@ -6,6 +6,7 @@
 
 #include "src/compiler/graph.h"
 #include "src/compiler/node-properties.h"
+#include "src/compiler/node.h"
 #include "src/compiler/opcodes.h"
 
 namespace v8 {
@@ -70,7 +71,7 @@ void BranchConditionDuplicator::DuplicateConditionIfNeeded(Node* node) {
   if (!IsBranch(node)) return;
 
   Node* condNode = node->InputAt(0);
-  if (condNode->UseCount() > 1 && CanDuplicate(condNode)) {
+  if (condNode->BranchUseCount() > 1 && CanDuplicate(condNode)) {
     node->ReplaceInput(0, DuplicateNode(condNode));
   }
 }
