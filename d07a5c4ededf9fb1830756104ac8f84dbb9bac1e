@@ -18,6 +18,75 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c75ce1b_bc033842",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2843,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-19T13:18:15Z",
+      "side": 1,
+      "message": "nit: raw_template_object",
+      "range": {
+        "startLine": 2843,
+        "startChar": 2,
+        "endLine": 2843,
+        "endChar": 17
+      },
+      "revId": "d07a5c4ededf9fb1830756104ac8f84dbb9bac1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf6727fc_f704cbd1",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5844,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-19T13:18:15Z",
+      "side": 1,
+      "message": "nit: let\u0027s pull this one level up",
+      "range": {
+        "startLine": 5844,
+        "startChar": 0,
+        "endLine": 5844,
+        "endChar": 77
+      },
+      "revId": "d07a5c4ededf9fb1830756104ac8f84dbb9bac1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db391522_8411e822",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-19T13:18:15Z",
+      "side": 1,
+      "message": "nit: please add `_symbol` suffix",
+      "range": {
+        "startLine": 474,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 33
+      },
+      "revId": "d07a5c4ededf9fb1830756104ac8f84dbb9bac1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cf01fec8_467b678a",
