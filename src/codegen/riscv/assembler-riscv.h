@@ -564,7 +564,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
       }
     }
     void set(Register rd, Register rs1, VSew sew, Vlmul lmul) {
-      if (sew != sew_ || lmul != lmul_) {
+      if (sew != sew_ || lmul != lmul_ || rs1 != zero_reg) {
         sew_ = sew;
         lmul_ = lmul;
         vl = 0;
