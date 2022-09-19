@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "119ca465_7457bf8b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-19T15:06:45Z",
+      "side": 1,
+      "message": "ah you\u0027re right.",
+      "parentUuid": "7b8f49bc_3455b1e0",
+      "revId": "e0839bf4ef32994c936dc810b7a0d7f16fd23f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c87cd9be_e31ea9a6",
@@ -82,6 +100,30 @@
       "writtenOn": "2022-09-16T11:48:29Z",
       "side": 1,
       "message": "Template",
+      "range": {
+        "startLine": 609,
+        "startChar": 31,
+        "endLine": 609,
+        "endChar": 38
+      },
+      "revId": "e0839bf4ef32994c936dc810b7a0d7f16fd23f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ff2050_bc62d2ab",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-19T15:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c87cd9be_e31ea9a6",
       "range": {
         "startLine": 609,
         "startChar": 31,
@@ -115,6 +157,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b422339_8d01eadf",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 5788,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-19T15:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f20ebf89_7635bdc8",
+      "range": {
+        "startLine": 5788,
+        "startChar": 19,
+        "endLine": 5788,
+        "endChar": 31
+      },
+      "revId": "e0839bf4ef32994c936dc810b7a0d7f16fd23f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d7ea6b9_1154a2d4",
@@ -132,6 +198,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "053f7c79_48477c93",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 5799,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-19T15:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d7ea6b9_1154a2d4",
+      "revId": "e0839bf4ef32994c936dc810b7a0d7f16fd23f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f82dcda_42b62e80",
@@ -145,6 +229,30 @@
       "writtenOn": "2022-09-09T01:46:32Z",
       "side": 1,
       "message": "Typo: arbitrary",
+      "range": {
+        "startLine": 5801,
+        "startChar": 11,
+        "endLine": 5801,
+        "endChar": 20
+      },
+      "revId": "e0839bf4ef32994c936dc810b7a0d7f16fd23f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e820990c_6e7beab5",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 5801,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-19T15:06:45Z",
+      "side": 1,
+      "message": "I just noticed my good spell checker is no longer active :D.",
+      "parentUuid": "8f82dcda_42b62e80",
       "range": {
         "startLine": 5801,
         "startChar": 11,
