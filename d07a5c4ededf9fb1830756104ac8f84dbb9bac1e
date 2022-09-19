@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "d07a5c4ededf9fb1830756104ac8f84dbb9bac1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf01fec8_467b678a",
+        "filename": "src/objects/js-array.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-19T13:09:58Z",
+      "side": 1,
+      "message": "I have a strong urge to rename this to `StringTemplateLiteralObject`",
+      "range": {
+        "startLine": 163,
+        "startChar": 6,
+        "endLine": 163,
+        "endChar": 27
+      },
+      "revId": "d07a5c4ededf9fb1830756104ac8f84dbb9bac1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "554cd960_db2fa183",
+        "filename": "src/objects/template-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-19T13:09:58Z",
+      "side": 1,
+      "message": "This should only be needed with `insertion_index \u003d\u003d -1`",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 64
+      },
+      "revId": "d07a5c4ededf9fb1830756104ac8f84dbb9bac1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
