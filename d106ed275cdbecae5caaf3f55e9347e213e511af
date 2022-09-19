@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400986ff_e9c8a0fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-19T08:15:46Z",
+      "side": 1,
+      "message": "meh, not sure why auto-submit was not automatically set :(",
+      "revId": "d106ed275cdbecae5caaf3f55e9347e213e511af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
