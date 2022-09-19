@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa9337a_2b56d373",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-19T17:33:54Z",
+      "side": 1,
+      "message": "FYI, the roll looks better after the revert. For relanding you can check also some of the other trybots that ran on patch 1 of:\nhttps://chromium-review.googlesource.com/c/chromium/src/+/3900752/1\n\nE.g. look at the Check tab. Some trybots had many attempts (finally got green, but something made it difficult). Maybe it\u0027s a coincidence, but better include them also on the reland. The linux_chromium_asan_rel_ng bot was conclusive...",
+      "revId": "d7fcbba80e35e845a85e900cf4e3c479e3b69790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
