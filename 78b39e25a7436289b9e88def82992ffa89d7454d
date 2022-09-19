@@ -213,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda8db62_e16c4346",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-09-19T03:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71ae78a4_8b722b5e",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db1882fe_2d77730e",
@@ -226,6 +250,30 @@
       "writtenOn": "2022-09-16T13:11:39Z",
       "side": 1,
       "message": "How about calling this one `forward_to`?",
+      "range": {
+        "startLine": 67,
+        "startChar": 60,
+        "endLine": 67,
+        "endChar": 68
+      },
+      "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31edd500_3d2d428f",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-09-19T03:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db1882fe_2d77730e",
       "range": {
         "startLine": 67,
         "startChar": 60,
@@ -259,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e421465e_bb6d4471",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-09-19T03:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6a8a3db_fe6e56ae",
+      "range": {
+        "startLine": 83,
+        "startChar": 40,
+        "endLine": 83,
+        "endChar": 41
+      },
+      "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66af6c5a_ba24c3f4",
@@ -282,6 +354,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c825f60e_61459010",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-09-19T03:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66af6c5a_ba24c3f4",
+      "range": {
+        "startLine": 114,
+        "startChar": 19,
+        "endLine": 114,
+        "endChar": 22
+      },
+      "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c0a7737_c239cd42",
@@ -295,6 +391,30 @@
       "writtenOn": "2022-09-16T13:11:39Z",
       "side": 1,
       "message": "How about: `except when we can forward to a block with identical gap-moves.`",
+      "range": {
+        "startLine": 149,
+        "startChar": 61,
+        "endLine": 150,
+        "endChar": 47
+      },
+      "revId": "78b39e25a7436289b9e88def82992ffa89d7454d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6cdc9ab_5bf83f1e",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-09-19T03:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c0a7737_c239cd42",
       "range": {
         "startLine": 149,
         "startChar": 61,
