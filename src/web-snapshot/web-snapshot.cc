@@ -1635,6 +1635,15 @@ void WebSnapshotSerializer::SerializeElements(Handle<JSObject> object,
       Handle<FixedArray> elements =
           handle(FixedArray::cast(object->elements()), isolate_);
       uint32_t length = static_cast<uint32_t>(elements->length());
+      // For JSArray, we only serialize the actual elements excluding the slack
+      // part.
+      if (object->IsJSArray()) {
+        Handle<JSArray> array = Handle<JSArray>::cast(object);
+        if (!array->length().ToUint32(&length)) {
+          Throw("Invalid array length");
+          return;
+        }
+      }
       serializer.WriteUint32(length);
       for (uint32_t i = 0; i < length; ++i) {
         WriteValue(handle(elements->get(i), isolate_), serializer);
@@ -1647,6 +1656,13 @@ void WebSnapshotSerializer::SerializeElements(Handle<JSObject> object,
       Handle<FixedDoubleArray> elements =
           handle(FixedDoubleArray::cast(object->elements()), isolate_);
       uint32_t length = static_cast<uint32_t>(elements->length());
+      if (object->IsJSArray()) {
+        Handle<JSArray> array = Handle<JSArray>::cast(object);
+        if (!array->length().ToUint32(&length)) {
+          Throw("Invalid array length");
+          return;
+        }
+      }
       serializer.WriteUint32(length);
       for (uint32_t i = 0; i < length; ++i) {
         if (!elements->is_the_hole(i)) {
