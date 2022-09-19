@@ -16,6 +16,24 @@
       "message": "ptal, fix in https://chromium-review.googlesource.com/c/v8/v8/+/3902583/1..2",
       "revId": "f23482af016861b6aed566408c2ad0ab803e758e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1eebcf4_f314a7e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-19T11:05:53Z",
+      "side": 1,
+      "message": "Can you clarify how it is fixing the issue?\nThe stack trace machenbach left on the original issue indicated that we get a scope while there is no active GC cycle. How does calling NotifyDoneIfNeeded unconditionally help there?",
+      "parentUuid": "d63daf50_bced7b29",
+      "revId": "f23482af016861b6aed566408c2ad0ab803e758e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
