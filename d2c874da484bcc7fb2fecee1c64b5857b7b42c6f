@@ -16,6 +16,23 @@
       "message": "Need to merge this CL into the v8 release branch to address a release blocking regression on Motionmark composite in the upcoming M106 stable release. Rationale here: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1353704#c48\n\nThis is my first time following the v8 merge CL process, so please let me know if I need to correct anything: https://v8.dev/docs/merge-patch#how-to-create-the-merge-cl",
       "revId": "d2c874da484bcc7fb2fecee1c64b5857b7b42c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d53d92d_32f87ee5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396747
+      },
+      "writtenOn": "2022-09-20T13:01:19Z",
+      "side": 1,
+      "message": "Can we submit this one?",
+      "revId": "d2c874da484bcc7fb2fecee1c64b5857b7b42c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
