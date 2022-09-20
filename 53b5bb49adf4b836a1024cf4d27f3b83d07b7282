@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac488abe_76497d99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-20T07:41:45Z",
+      "side": 1,
+      "message": "thanks! some comments below",
+      "revId": "53b5bb49adf4b836a1024cf4d27f3b83d07b7282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2317168b_3fd3f761",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-20T07:41:45Z",
+      "side": 1,
+      "message": "I think there are two problems with this approach:\n\n1) We\u0027ve already had the information that object is JSArray and we got rid of the information by calling this generic function. Now we\u0027re again checking what kind of object it is. A more elegant design would be to get the length information at the point where we still know what kind of an object it is, and pass it to this function.\n\n2) Objects with elements seem to still have the same problem:\n\nlet o \u003d {a: 1, b: 2};\n\nfor (let i \u003d 0; i \u003c 100; ++i) {\n  o[i] \u003d i;\n}\n\n-\u003e We\u0027ll need to do something in this case too (not sure what exactly, I didn\u0027t look into it)",
+      "range": {
+        "startLine": 1640,
+        "startChar": 0,
+        "endLine": 1640,
+        "endChar": 32
+      },
+      "revId": "53b5bb49adf4b836a1024cf4d27f3b83d07b7282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
