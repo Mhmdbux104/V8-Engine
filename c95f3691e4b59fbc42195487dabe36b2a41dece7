@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8314d4e0_c9238331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2022-09-20T09:53:01Z",
+      "side": 1,
+      "message": "Hey Igor, I was just reading the reloc code to better understand how it works and saw your TODO to remove the unused RUNTIME_ENTRY, so I went ahead and did that :).",
+      "revId": "c95f3691e4b59fbc42195487dabe36b2a41dece7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
