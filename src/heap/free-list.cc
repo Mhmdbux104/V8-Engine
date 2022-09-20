@@ -308,6 +308,7 @@ size_t FreeListManyCached::Free(Address start, size_t size_in_bytes,
 
 FreeSpace FreeListManyCached::Allocate(size_t size_in_bytes, size_t* node_size,
                                        AllocationOrigin origin) {
+  size_in_bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(size_in_bytes);
   USE(origin);
   DCHECK_GE(kMaxBlockSize, size_in_bytes);
 
@@ -348,6 +349,7 @@ FreeSpace FreeListManyCached::Allocate(size_t size_in_bytes, size_t* node_size,
 FreeSpace FreeListManyCachedFastPath::Allocate(size_t size_in_bytes,
                                                size_t* node_size,
                                                AllocationOrigin origin) {
+  size_in_bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(size_in_bytes);
   USE(origin);
   DCHECK_GE(kMaxBlockSize, size_in_bytes);
   FreeSpace node;

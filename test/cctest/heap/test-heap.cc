@@ -1951,7 +1951,8 @@ HEAP_TEST(TestSizeOfObjects) {
     // concurrent sweeper threads will be busy sweeping the old space on
     // subsequent GC runs.
     AlwaysAllocateScopeForTesting always_allocate(heap);
-    int filler_size = static_cast<int>(FixedArray::SizeFor(8192));
+    int filler_size = ALIGN_TO_ALLOCATION_ALIGNMENT(
+        static_cast<int>(FixedArray::SizeFor(8192)));
     for (int i = 1; i <= 100; i++) {
       isolate->factory()->NewFixedArray(8192, AllocationType::kOld);
       CHECK_EQ(initial_size + i * filler_size,
@@ -1975,7 +1976,8 @@ HEAP_TEST(TestSizeOfObjects) {
 
 TEST(TestAlignmentCalculations) {
   // Maximum fill amounts are consistent.
-  int maximum_double_misalignment = kDoubleSize - kTaggedSize;
+  int maximum_double_misalignment =
+      V8_COMPRESS_POINTERS_8GB_BOOL ? 0 : kDoubleSize - kTaggedSize;
   int max_word_fill = Heap::GetMaximumFillToAlign(kTaggedAligned);
   CHECK_EQ(0, max_word_fill);
   int max_double_fill = Heap::GetMaximumFillToAlign(kDoubleAligned);
@@ -2000,7 +2002,10 @@ TEST(TestAlignmentCalculations) {
   CHECK_EQ(maximum_double_misalignment, fill);
   // kDoubleUnaligned has the opposite fill amounts.
   fill = Heap::GetFillToAlign(base, kDoubleUnaligned);
-  CHECK_EQ(maximum_double_misalignment, fill);
+  if (V8_COMPRESS_POINTERS_8GB_BOOL)
+    CHECK_EQ(0, fill);
+  else
+    CHECK_EQ(maximum_double_misalignment, fill);
   fill = Heap::GetFillToAlign(base + kTaggedSize, kDoubleUnaligned);
   CHECK_EQ(0, fill);
 }
@@ -2030,6 +2035,8 @@ static Address AlignNewSpace(AllocationAlignment alignment, int offset) {
 
 TEST(TestAlignedAllocation) {
   if (v8_flags.single_generation) return;
+  // With 8GB+ heaps, all allocations will be aligned to at least 8 bytes.
+  if (V8_COMPRESS_POINTERS_8GB_BOOL) return;
   // Double misalignment is 4 on 32-bit platforms or when pointer compression
   // is enabled, 0 on 64-bit ones when pointer compression is disabled.
   const intptr_t double_misalignment = kDoubleSize - kTaggedSize;
@@ -2108,6 +2115,8 @@ static Address AlignOldSpace(AllocationAlignment alignment, int offset) {
 // may precede or follow the object.
 TEST(TestAlignedOverAllocation) {
   if (v8_flags.stress_concurrent_allocation) return;
+  // With 8GB+ heaps, all allocations will be aligned to at least 8 bytes.
+  if (V8_COMPRESS_POINTERS_8GB_BOOL) return;
   ManualGCScope manual_gc_scope;
   Heap* heap = CcTest::heap();
   // Test checks for fillers before and behind objects and requires a fresh
@@ -3806,13 +3815,14 @@ TEST(Regress169928) {
 
   // We need filler the size of AllocationMemento object, plus an extra
   // fill pointer value.
+  int allocation_size =
+      ALIGN_TO_ALLOCATION_ALIGNMENT(AllocationMemento::kSize + kTaggedSize);
   HeapObject obj;
-  AllocationResult allocation = CcTest::heap()->new_space()->AllocateRaw(
-      AllocationMemento::kSize + kTaggedSize, kTaggedAligned);
+  AllocationResult allocation =
+      CcTest::heap()->new_space()->AllocateRaw(allocation_size, kTaggedAligned);
   CHECK(allocation.To(&obj));
   Address addr_obj = obj.address();
-  CcTest::heap()->CreateFillerObjectAt(addr_obj,
-                                       AllocationMemento::kSize + kTaggedSize);
+  CcTest::heap()->CreateFillerObjectAt(addr_obj, allocation_size);
 
   // Give the array a name, making sure not to allocate strings.
   v8::Local<v8::Object> array_obj = v8::Utils::ToLocal(array);
@@ -3947,12 +3957,20 @@ static void TestFillersFromPersistentHandles(bool promote) {
 }
 
 TEST(DoNotEvacuateFillersFromPersistentHandles) {
-  if (v8_flags.single_generation || v8_flags.move_object_start) return;
+  // TODO(v8:13070): LeftTrimFixedArray() will misalign the array, which is
+  // not allowed for 8GB+ heaps.
+  if (V8_COMPRESS_POINTERS_8GB_BOOL || v8_flags.single_generation ||
+      v8_flags.move_object_start)
+    return;
   TestFillersFromPersistentHandles(false /*promote*/);
 }
 
 TEST(DoNotPromoteFillersFromPersistentHandles) {
-  if (v8_flags.single_generation || v8_flags.move_object_start) return;
+  // TODO(v8:13070): LeftTrimFixedArray() will misalign the array, which is
+  // not allowed for 8GB+ heaps.
+  if (V8_COMPRESS_POINTERS_8GB_BOOL || v8_flags.single_generation ||
+      v8_flags.move_object_start)
+    return;
   TestFillersFromPersistentHandles(true /*promote*/);
 }
 
@@ -5829,8 +5847,13 @@ Handle<FixedArray> ShrinkArrayAndCheckSize(Heap* heap, int length) {
   Handle<FixedArray> array =
       heap->isolate()->factory()->NewFixedArray(length, AllocationType::kOld);
   size_t size_after_allocation = heap->SizeOfObjects();
-  CHECK_EQ(size_after_allocation, size_before_allocation + array->Size());
-  array->Shrink(heap->isolate(), 1);
+  CHECK_EQ(
+      size_after_allocation,
+      size_before_allocation + ALIGN_TO_ALLOCATION_ALIGNMENT(array->Size()));
+  if (V8_COMPRESS_POINTERS_8GB_BOOL)
+    array->Shrink(heap->isolate(), kObjectAlignment8GbHeap / kTaggedSize);
+  else
+    array->Shrink(heap->isolate(), 1);
   size_t size_after_shrinking = heap->SizeOfObjects();
   // Shrinking does not change the space size immediately.
   CHECK_EQ(size_after_allocation, size_after_shrinking);
@@ -5995,11 +6018,15 @@ TEST(LeftTrimFixedArrayInBlackArea) {
   MarkingState* marking_state = marking->marking_state();
   CHECK(marking_state->IsBlack(*array));
 
-  // Now left trim the allocated black area. A filler has to be installed
-  // for the trimmed area and all mark bits of the trimmed area have to be
-  // cleared.
-  FixedArrayBase trimmed = heap->LeftTrimFixedArray(*array, 10);
-  CHECK(marking_state->IsBlack(trimmed));
+  // TODO(v8:13070): LeftTrimFixedArray() will misalign the array, which is
+  // not allowed for 8GB+ heaps.
+  if (!V8_COMPRESS_POINTERS_8GB_BOOL) {
+    // Now left trim the allocated black area. A filler has to be installed
+    // for the trimmed area and all mark bits of the trimmed area have to be
+    // cleared.
+    FixedArrayBase trimmed = heap->LeftTrimFixedArray(*array, 10);
+    CHECK(marking_state->IsBlack(trimmed));
+  }
 
   heap::GcAndSweep(heap, OLD_SPACE);
 }
@@ -6048,25 +6075,29 @@ TEST(ContinuousLeftTrimFixedArrayInBlackArea) {
   FixedArrayBase previous = *array;
   FixedArrayBase trimmed;
 
-  // First trim in one word steps.
-  for (int i = 0; i < 10; i++) {
-    trimmed = heap->LeftTrimFixedArray(previous, 1);
-    HeapObject filler = HeapObject::FromAddress(previous.address());
-    CHECK(filler.IsFreeSpaceOrFiller());
-    CHECK(marking_state->IsBlack(trimmed));
-    CHECK(marking_state->IsBlack(previous));
-    previous = trimmed;
-  }
-
-  // Then trim in two and three word steps.
-  for (int i = 2; i <= 3; i++) {
-    for (int j = 0; j < 10; j++) {
-      trimmed = heap->LeftTrimFixedArray(previous, i);
+  // TODO(v8:13070): LeftTrimFixedArray() will misalign the array, which is not
+  // allowed for 8GB+ heaps.
+  if (!V8_COMPRESS_POINTERS_8GB_BOOL) {
+    // First trim in one word steps.
+    for (int i = 0; i < 10; i++) {
+      trimmed = heap->LeftTrimFixedArray(previous, 1);
       HeapObject filler = HeapObject::FromAddress(previous.address());
       CHECK(filler.IsFreeSpaceOrFiller());
       CHECK(marking_state->IsBlack(trimmed));
       CHECK(marking_state->IsBlack(previous));
       previous = trimmed;
+    }
+
+    // Then trim in two and three word steps.
+    for (int i = 2; i <= 3; i++) {
+      for (int j = 0; j < 10; j++) {
+        trimmed = heap->LeftTrimFixedArray(previous, i);
+        HeapObject filler = HeapObject::FromAddress(previous.address());
+        CHECK(filler.IsFreeSpaceOrFiller());
+        CHECK(marking_state->IsBlack(trimmed));
+        CHECK(marking_state->IsBlack(previous));
+        previous = trimmed;
+      }
     }
   }
 
@@ -6075,6 +6106,7 @@ TEST(ContinuousLeftTrimFixedArrayInBlackArea) {
 
 TEST(ContinuousRightTrimFixedArrayInBlackArea) {
   if (!v8_flags.incremental_marking) return;
+  if (V8_COMPRESS_POINTERS_8GB_BOOL) return;
   v8_flags.stress_concurrent_allocation = false;  // For SimulateFullSpace.
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
@@ -6360,16 +6392,20 @@ TEST(RememberedSet_RemoveStaleOnScavenge) {
   // next pass.
   CcTest::CollectGarbage(i::NEW_SPACE);
   arr->set(1, ReadOnlyRoots(CcTest::heap()).undefined_value());
-  Handle<FixedArrayBase> tail =
-      Handle<FixedArrayBase>(heap->LeftTrimFixedArray(*arr, 1), isolate);
+  // TODO(v8:13070): LeftTrimFixedArray() will misalign the array, which is
+  // not allowed for 8GB+ heaps.
+  if (!V8_COMPRESS_POINTERS_8GB_BOOL) {
+    Handle<FixedArrayBase> tail =
+        Handle<FixedArrayBase>(heap->LeftTrimFixedArray(*arr, 1), isolate);
 
-  // None of the actions above should have updated the remembered set.
-  CHECK_EQ(3, GetRememberedSetSize<OLD_TO_NEW>(*tail));
+    // None of the actions above should have updated the remembered set.
+    CHECK_EQ(3, GetRememberedSetSize<OLD_TO_NEW>(*tail));
 
-  // Run GC to promote the remaining young object and fixup the stale entries in
-  // the remembered set.
-  CcTest::CollectGarbage(i::OLD_SPACE);
-  CHECK_EQ(0, GetRememberedSetSize<OLD_TO_NEW>(*tail));
+    // Run GC to promote the remaining young object and fixup the stale entries
+    // in the remembered set.
+    CcTest::CollectGarbage(i::OLD_SPACE);
+    CHECK_EQ(0, GetRememberedSetSize<OLD_TO_NEW>(*tail));
+  }
 }
 
 // The OLD_TO_OLD remembered set is created temporary by GC and is cleared at
@@ -7153,8 +7189,8 @@ class TestAllocationTracker : public HeapObjectAllocationTracker {
 
 HEAP_TEST(CodeLargeObjectSpace) {
   Heap* heap = CcTest::heap();
-  int size_in_bytes =
-      heap->MaxRegularHeapObjectSize(AllocationType::kCode) + kTaggedSize;
+  int size_in_bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(
+      heap->MaxRegularHeapObjectSize(AllocationType::kCode) + kTaggedSize);
   TestAllocationTracker allocation_tracker{size_in_bytes};
   heap->AddHeapObjectAllocationTracker(&allocation_tracker);
 
@@ -7187,8 +7223,8 @@ UNINITIALIZED_HEAP_TEST(CodeLargeObjectSpace64k) {
 
   // Allocate a regular code object.
   {
-    int size_in_bytes =
-        heap->MaxRegularHeapObjectSize(AllocationType::kCode) - kTaggedSize;
+    int size_in_bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(
+        heap->MaxRegularHeapObjectSize(AllocationType::kCode) - kTaggedSize);
     TestAllocationTracker allocation_tracker{size_in_bytes};
     heap->AddHeapObjectAllocationTracker(&allocation_tracker);
 
@@ -7209,8 +7245,8 @@ UNINITIALIZED_HEAP_TEST(CodeLargeObjectSpace64k) {
 
   // Allocate a large code object.
   {
-    int size_in_bytes =
-        heap->MaxRegularHeapObjectSize(AllocationType::kCode) + kTaggedSize;
+    int size_in_bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(
+        heap->MaxRegularHeapObjectSize(AllocationType::kCode) + kTaggedSize);
     TestAllocationTracker allocation_tracker{size_in_bytes};
     heap->AddHeapObjectAllocationTracker(&allocation_tracker);
 
