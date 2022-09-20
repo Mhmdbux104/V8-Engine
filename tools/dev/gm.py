@@ -133,32 +133,6 @@ TESTSUITES_TARGETS = {"benchmarks": "d8",
 
 OUTDIR = "out"
 
-def _Which(cmd):
-  for path in os.environ["PATH"].split(os.pathsep):
-    if os.path.exists(os.path.join(path, cmd)):
-      return os.path.join(path, cmd)
-  return None
-
-def DetectGoma():
-  if os.environ.get("GOMA_DIR"):
-    return os.environ.get("GOMA_DIR")
-  if os.environ.get("GOMADIR"):
-    return os.environ.get("GOMADIR")
-  # There is a copy of goma in depot_tools, but it might not be in use on
-  # this machine.
-  goma = _Which("goma_ctl")
-  if goma is None: return None
-  cipd_bin = os.path.join(os.path.dirname(goma), ".cipd_bin")
-  if not os.path.exists(cipd_bin): return None
-  goma_auth = os.path.expanduser("~/.goma_client_oauth2_config")
-  if not os.path.exists(goma_auth): return None
-  return cipd_bin
-
-GOMADIR = DetectGoma()
-IS_GOMA_MACHINE = GOMADIR is not None
-
-USE_GOMA = "true" if IS_GOMA_MACHINE else "false"
-
 RELEASE_ARGS_TEMPLATE = """\
 is_component_build = false
 is_debug = false
@@ -169,8 +143,8 @@ v8_enable_disassembler = true
 v8_enable_object_print = true
 v8_enable_verify_heap = true
 dcheck_always_on = false
-v8_enable_sandbox = true
-""".replace("{GOMA}", USE_GOMA)
+v8_enable_sandbox = {SANDBOX}
+"""
 
 DEBUG_ARGS_TEMPLATE = """\
 is_component_build = true
@@ -182,8 +156,8 @@ v8_enable_backtrace = true
 v8_enable_fast_mksnapshot = true
 v8_enable_slow_dchecks = true
 v8_optimized_debug = false
-v8_enable_sandbox = true
-""".replace("{GOMA}", USE_GOMA)
+v8_enable_sandbox = {SANDBOX}
+"""
 
 OPTDEBUG_ARGS_TEMPLATE = """\
 is_component_build = true
@@ -195,14 +169,55 @@ v8_enable_backtrace = true
 v8_enable_fast_mksnapshot = true
 v8_enable_verify_heap = true
 v8_optimized_debug = true
-v8_enable_sandbox = true
-""".replace("{GOMA}", USE_GOMA)
+v8_enable_sandbox = {SANDBOX}
+"""
 
 ARGS_TEMPLATES = {
   "release": RELEASE_ARGS_TEMPLATE,
   "debug": DEBUG_ARGS_TEMPLATE,
   "optdebug": OPTDEBUG_ARGS_TEMPLATE
 }
+
+
+def _Which(cmd):
+  for path in os.environ["PATH"].split(os.pathsep):
+    if os.path.exists(os.path.join(path, cmd)):
+      return os.path.join(path, cmd)
+  return None
+
+
+def DetectGoma():
+  if os.environ.get("GOMA_DIR"):
+    return os.environ.get("GOMA_DIR")
+  if os.environ.get("GOMADIR"):
+    return os.environ.get("GOMADIR")
+  # There is a copy of goma in depot_tools, but it might not be in use on
+  # this machine.
+  goma = _Which("goma_ctl")
+  if goma is None:
+    return None
+  cipd_bin = os.path.join(os.path.dirname(goma), ".cipd_bin")
+  if not os.path.exists(cipd_bin):
+    return None
+  goma_auth = os.path.expanduser("~/.goma_client_oauth2_config")
+  if not os.path.exists(goma_auth):
+    return None
+  return cipd_bin
+
+
+GOMADIR = DetectGoma()
+IS_GOMA_MACHINE = GOMADIR is not None
+
+
+def SetTemplateArgs(template, arch):
+  # set goma.
+  USE_GOMA = "true" if IS_GOMA_MACHINE else "false"
+  template = template.replace("{GOMA}", USE_GOMA)
+  # set sandbox.
+  ENABLE_SANDBOX = "true" if arch not in ("ppc64", "s390x") else "false"
+  template = template.replace("{SANDBOX}", ENABLE_SANDBOX)
+  return template
+
 
 def PrintHelpAndExit():
   print(__doc__)
@@ -352,6 +367,7 @@ class Config(object):
     # Use only substring before first '-' as the actual mode
     mode = re.match("([^-]+)", self.mode).group(1)
     template = ARGS_TEMPLATES[mode]
+    template = SetTemplateArgs(template, self.arch)
     arch_specific = (self.GetTargetCpu() + self.GetV8TargetCpu() +
                      self.GetTargetOS() + self.GetSpecialCompiler())
     return template % "\n".join(arch_specific)
