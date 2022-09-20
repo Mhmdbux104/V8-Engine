@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac1a997_7c47ba13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2022-09-20T14:46:07Z",
+      "side": 1,
+      "message": "looks good to me (I don\u0027t have permission to vote though)",
+      "revId": "0c79ff2dc495b84a9bd3219726976f20b5303144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
