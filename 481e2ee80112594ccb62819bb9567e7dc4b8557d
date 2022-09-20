@@ -33,6 +33,24 @@
       "message": "optional nit: Both here and for MergeLoopValue, just pass in `unmerged` and let the impl fetch aspects and the ValueNode? That way it\u0027s clearer in the method impl how all these params relate.",
       "revId": "481e2ee80112594ccb62819bb9567e7dc4b8557d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "596229c3_4b81bd6c",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-20T11:59:09Z",
+      "side": 1,
+      "message": "Since you listed this as optional, I\u0027ll leave it for now -- I personally find it clearer to pass in the minimal subset of `unmerged` that\u0027s needed for this MergeValue, and I like the symmetry of passing in the two ValueNodes of `value` and `unmerged.get(reg)`. If I could cleanly pass in a lazy NodeInfo rather than the full known_node_aspects, I\u0027d do that too.",
+      "parentUuid": "07afe9de_d378a403",
+      "revId": "481e2ee80112594ccb62819bb9567e7dc4b8557d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
