@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32057fb_3d17947e",
+        "filename": "test/cctest/test-assembler-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2022-09-20T11:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11125854_db60d324",
+      "revId": "c95f3691e4b59fbc42195487dabe36b2a41dece7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9be43c9e_10339148",
@@ -82,6 +100,24 @@
       "writtenOn": "2022-09-20T11:05:37Z",
       "side": 1,
       "message": "Same here, and one nop too.",
+      "revId": "c95f3691e4b59fbc42195487dabe36b2a41dece7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d35cbf_9bc18604",
+        "filename": "test/unittests/assembler/disasm-ia32-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2022-09-20T11:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9be43c9e_10339148",
       "revId": "c95f3691e4b59fbc42195487dabe36b2a41dece7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
