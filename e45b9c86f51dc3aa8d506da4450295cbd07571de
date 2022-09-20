@@ -39,6 +39,30 @@
       },
       "revId": "e45b9c86f51dc3aa8d506da4450295cbd07571de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a8f5c7_adfc55b1",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-20T11:29:30Z",
+      "side": 1,
+      "message": "sorry, looking at the wrong list.",
+      "parentUuid": "afd18268_2de56660",
+      "range": {
+        "startLine": 83,
+        "startChar": 28,
+        "endLine": 83,
+        "endChar": 41
+      },
+      "revId": "e45b9c86f51dc3aa8d506da4450295cbd07571de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
