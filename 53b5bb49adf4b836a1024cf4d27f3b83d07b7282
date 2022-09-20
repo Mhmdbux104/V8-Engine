@@ -63,6 +63,30 @@
       },
       "revId": "53b5bb49adf4b836a1024cf4d27f3b83d07b7282",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb59d10c_c5dd1a1e",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-20T11:02:18Z",
+      "side": 1,
+      "message": "Hmm, you now have the following code in SerializeObject:\n\n  SerializeElements(object, object_serializer_,\n                    static_cast\u003cuint32_t\u003e(object-\u003eelements().length()));\n                    \n-\u003e what do you mean the elements length is not used?\n\nIt might be that nothing is going wrong visibly, but don\u0027t we still write the elements length + unnecessary elements values into the web snapshot binary and potentially waste space there?\n\nIn any case, could you add the object case as a test?",
+      "parentUuid": "ed93540b_0cbc9b78",
+      "range": {
+        "startLine": 1640,
+        "startChar": 0,
+        "endLine": 1640,
+        "endChar": 32
+      },
+      "revId": "53b5bb49adf4b836a1024cf4d27f3b83d07b7282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
