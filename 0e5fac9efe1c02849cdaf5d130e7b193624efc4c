@@ -45,6 +45,30 @@
       },
       "revId": "0e5fac9efe1c02849cdaf5d130e7b193624efc4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405264f6_0d4e9502",
+        "filename": "test/unittests/api/context-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-20T12:55:58Z",
+      "side": 1,
+      "message": "Actually this shouldn\u0027t have \u0027writable\u0027 at all, since writable is just for data descriptors.",
+      "parentUuid": "6fece7bc_fb536e43",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "0e5fac9efe1c02849cdaf5d130e7b193624efc4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
