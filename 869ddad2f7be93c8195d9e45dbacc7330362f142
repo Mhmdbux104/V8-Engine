@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbdc19bb_cddf009f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T13:39:56Z",
+      "side": 1,
+      "message": "```\nRemove ...\n\nBug: v8:12552, v8:13312\n```\n\nThe second one is a cleanup Friday\u0027s tracking bug.",
+      "revId": "869ddad2f7be93c8195d9e45dbacc7330362f142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "020886e1_b95e15c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T13:39:56Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "869ddad2f7be93c8195d9e45dbacc7330362f142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
