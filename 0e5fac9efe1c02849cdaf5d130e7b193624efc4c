@@ -69,6 +69,30 @@
       },
       "revId": "0e5fac9efe1c02849cdaf5d130e7b193624efc4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f87343f5_e27bd399",
+        "filename": "test/unittests/api/context-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-20T12:56:53Z",
+      "side": 1,
+      "message": "Fixing these two issues makes the test pass for me locally.",
+      "parentUuid": "405264f6_0d4e9502",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "0e5fac9efe1c02849cdaf5d130e7b193624efc4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
