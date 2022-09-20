@@ -33,6 +33,24 @@
       "message": "Can we submit this one?",
       "revId": "d2c874da484bcc7fb2fecee1c64b5857b7b42c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2706d241_3ec77275",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T13:22:37Z",
+      "side": 1,
+      "message": "It seems that the branch might be wrong. Shouldn\u0027t it be `refs/branch-heads/10.6` instead of `10.6-lkgr`?",
+      "parentUuid": "6d53d92d_32f87ee5",
+      "revId": "d2c874da484bcc7fb2fecee1c64b5857b7b42c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
