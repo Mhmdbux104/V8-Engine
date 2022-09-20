@@ -293,7 +293,7 @@ TEST_F(DisasmIa320Test, DisasmIa320) {
   Handle<Code> ic = BUILTIN_CODE(isolate(), ArrayFrom);
   __ call(ic, RelocInfo::CODE_TARGET);
   __ nop();
-  __ call(FUNCTION_ADDR(DummyStaticFunction), RelocInfo::RUNTIME_ENTRY);
+  __ call(FUNCTION_ADDR(DummyStaticFunction), RelocInfo::NO_INFO);
   __ nop();
 
   __ jmp(&L1);

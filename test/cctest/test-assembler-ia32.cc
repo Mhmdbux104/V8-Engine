@@ -138,7 +138,7 @@ TEST(AssemblerIa322) {
 
   // some relocated stuff here, not executed
   __ mov(eax, isolate->factory()->true_value());
-  __ jmp(kNullAddress, RelocInfo::RUNTIME_ENTRY);
+  __ jmp(kNullAddress, RelocInfo::NO_INFO);
 
   CodeDesc desc;
   assm.GetCode(isolate, &desc);
