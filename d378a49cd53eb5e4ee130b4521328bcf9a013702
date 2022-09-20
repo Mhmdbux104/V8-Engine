@@ -16,6 +16,46 @@
       "message": "Jakob, PTAL.",
       "revId": "d378a49cd53eb5e4ee130b4521328bcf9a013702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c34a37b_344a7891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-20T13:39:34Z",
+      "side": 1,
+      "message": "LGTM with a question.",
+      "revId": "d378a49cd53eb5e4ee130b4521328bcf9a013702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "876b203a_7a6640e5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3964,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-20T13:39:34Z",
+      "side": 1,
+      "message": "Do I understand correctly that with this logic, we\u0027d happily create multiple compilation tasks for the same canonical signature ID? Is that intentional?",
+      "range": {
+        "startLine": 3963,
+        "startChar": 4,
+        "endLine": 3964,
+        "endChar": 68
+      },
+      "revId": "d378a49cd53eb5e4ee130b4521328bcf9a013702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
