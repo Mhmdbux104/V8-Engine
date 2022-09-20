@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "638ee888cc619c1681fdadc855b7d2738c9c8364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62392c15_2bc58efa",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-20T05:58:27Z",
+      "side": 1,
+      "message": "Perhaps a brief comment that \u0027alternative\u0027 means a node containing an equivalent value in another representation.",
+      "revId": "638ee888cc619c1681fdadc855b7d2738c9c8364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
