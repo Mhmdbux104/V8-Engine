@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32c9b1d_d26e91d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-09-20T23:32:11Z",
+      "side": 1,
+      "message": "TL;DR: This is a very small PoC; I\u0027m open to changing/modifying this as required to follow best practices and don\u0027t duplicate code.\n\nThis change is my proposal to add support serialization for CPU profile objects.\n\nThis thing stills WIP, some code; in particular, most things in the OutputStreamWriter class for the Cpu profile generator are copies of the heap snapshot one.\n\nFrankly, I do not know where to put that duplicated code.\n\nI have not implemented \"SerializeNodes\" yet, cuz\u0027 I don\u0027t know if my serialization is the expected one.",
+      "revId": "501153db12311526a7aa4e182a99b83adda85203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
