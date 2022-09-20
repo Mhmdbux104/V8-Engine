@@ -175,68 +175,6 @@ class V8_EXPORT CpuProfileNode {
   static const int kNoColumnNumberInfo = Message::kNoColumnInfo;
 };
 
-
-/**
- * CpuProfile contains a CPU profile in a form of top-down call tree
- * (from main() down to functions that do all the work).
- */
-class V8_EXPORT CpuProfile {
- public:
-  /** Returns CPU profile title. */
-  Local<String> GetTitle() const;
-
-  /** Returns the root node of the top down call tree. */
-  const CpuProfileNode* GetTopDownRoot() const;
-
-  /**
-   * Returns number of samples recorded. The samples are not recorded unless
-   * |record_samples| parameter of CpuProfiler::StartCpuProfiling is true.
-   */
-  int GetSamplesCount() const;
-
-  /**
-   * Returns profile node corresponding to the top frame the sample at
-   * the given index.
-   */
-  const CpuProfileNode* GetSample(int index) const;
-
-  /**
-   * Returns the timestamp of the sample. The timestamp is the number of
-   * microseconds since some unspecified starting point.
-   * The point is equal to the starting point used by GetStartTime.
-   */
-  int64_t GetSampleTimestamp(int index) const;
-
-  /**
-   * Returns time when the profile recording was started (in microseconds)
-   * since some unspecified starting point.
-   */
-  int64_t GetStartTime() const;
-
-  /**
-   * Returns state of the vm when sample was captured.
-   */
-  StateTag GetSampleState(int index) const;
-
-  /**
-   * Returns state of the embedder when sample was captured.
-   */
-  EmbedderStateTag GetSampleEmbedderState(int index) const;
-
-  /**
-   * Returns time when the profile recording was stopped (in microseconds)
-   * since some unspecified starting point.
-   * The point is equal to the starting point used by GetStartTime.
-   */
-  int64_t GetEndTime() const;
-
-  /**
-   * Deletes the profile and removes it from CpuProfiler's list.
-   * All pointers to nodes previously returned become invalid.
-   */
-  void Delete();
-};
-
 enum CpuProfilingMode {
   // In the resulting CpuProfile tree, intermediate nodes in a stack trace
   // (from the root to a leaf) will have line numbers that point to the start
@@ -348,144 +286,6 @@ class V8_EXPORT CpuProfilingOptions {
   unsigned max_samples_;
   int sampling_interval_us_;
   Global<Context> filter_context_;
-};
-
-/**
- * Interface for controlling CPU profiling. Instance of the
- * profiler can be created using v8::CpuProfiler::New method.
- */
-class V8_EXPORT CpuProfiler {
- public:
-  /**
-   * Creates a new CPU profiler for the |isolate|. The isolate must be
-   * initialized. The profiler object must be disposed after use by calling
-   * |Dispose| method.
-   */
-  static CpuProfiler* New(Isolate* isolate,
-                          CpuProfilingNamingMode = kDebugNaming,
-                          CpuProfilingLoggingMode = kLazyLogging);
-
-  /**
-   * Synchronously collect current stack sample in all profilers attached to
-   * the |isolate|. The call does not affect number of ticks recorded for
-   * the current top node.
-   */
-  static void CollectSample(Isolate* isolate);
-
-  /**
-   * Disposes the CPU profiler object.
-   */
-  void Dispose();
-
-  /**
-   * Changes default CPU profiler sampling interval to the specified number
-   * of microseconds. Default interval is 1000us. This method must be called
-   * when there are no profiles being recorded.
-   */
-  void SetSamplingInterval(int us);
-
-  /**
-   * Sets whether or not the profiler should prioritize consistency of sample
-   * periodicity on Windows. Disabling this can greatly reduce CPU usage, but
-   * may result in greater variance in sample timings from the platform's
-   * scheduler. Defaults to enabled. This method must be called when there are
-   * no profiles being recorded.
-   */
-  void SetUsePreciseSampling(bool);
-
-  /**
-   * Starts collecting a CPU profile. Several profiles may be collected at once.
-   * Generates an anonymous profiler, without a String identifier.
-   */
-  CpuProfilingResult Start(
-      CpuProfilingOptions options,
-      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
-
-  /**
-   * Starts collecting a CPU profile. Title may be an empty string. Several
-   * profiles may be collected at once. Attempts to start collecting several
-   * profiles with the same title are silently ignored.
-   */
-  CpuProfilingResult Start(
-      Local<String> title, CpuProfilingOptions options,
-      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
-
-  /**
-   * Starts profiling with the same semantics as above, except with expanded
-   * parameters.
-   *
-   * |record_samples| parameter controls whether individual samples should
-   * be recorded in addition to the aggregated tree.
-   *
-   * |max_samples| controls the maximum number of samples that should be
-   * recorded by the profiler. Samples obtained after this limit will be
-   * discarded.
-   */
-  CpuProfilingResult Start(
-      Local<String> title, CpuProfilingMode mode, bool record_samples = false,
-      unsigned max_samples = CpuProfilingOptions::kNoSampleLimit);
-
-  /**
-   * The same as StartProfiling above, but the CpuProfilingMode defaults to
-   * kLeafNodeLineNumbers mode, which was the previous default behavior of the
-   * profiler.
-   */
-  CpuProfilingResult Start(Local<String> title, bool record_samples = false);
-
-  /**
-   * Starts collecting a CPU profile. Title may be an empty string. Several
-   * profiles may be collected at once. Attempts to start collecting several
-   * profiles with the same title are silently ignored.
-   */
-  CpuProfilingStatus StartProfiling(
-      Local<String> title, CpuProfilingOptions options,
-      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
-
-  /**
-   * Starts profiling with the same semantics as above, except with expanded
-   * parameters.
-   *
-   * |record_samples| parameter controls whether individual samples should
-   * be recorded in addition to the aggregated tree.
-   *
-   * |max_samples| controls the maximum number of samples that should be
-   * recorded by the profiler. Samples obtained after this limit will be
-   * discarded.
-   */
-  CpuProfilingStatus StartProfiling(
-      Local<String> title, CpuProfilingMode mode, bool record_samples = false,
-      unsigned max_samples = CpuProfilingOptions::kNoSampleLimit);
-
-  /**
-   * The same as StartProfiling above, but the CpuProfilingMode defaults to
-   * kLeafNodeLineNumbers mode, which was the previous default behavior of the
-   * profiler.
-   */
-  CpuProfilingStatus StartProfiling(Local<String> title,
-                                    bool record_samples = false);
-
-  /**
-   * Stops collecting CPU profile with a given id and returns it.
-   */
-  CpuProfile* Stop(ProfilerId id);
-
-  /**
-   * Stops collecting CPU profile with a given title and returns it.
-   * If the title given is empty, finishes the last profile started.
-   */
-  CpuProfile* StopProfiling(Local<String> title);
-
-  /**
-   * Generate more detailed source positions to code objects. This results in
-   * better results when mapping profiling samples to script source.
-   */
-  static void UseDetailedSourcePositionsForProfiling(Isolate* isolate);
-
- private:
-  CpuProfiler();
-  ~CpuProfiler();
-  CpuProfiler(const CpuProfiler&);
-  CpuProfiler& operator=(const CpuProfiler&);
 };
 
 /**
@@ -668,6 +468,231 @@ class V8_EXPORT HeapSnapshot {
                  SerializationFormat format = kJSON) const;
 };
 
+/**
+ * CpuProfile contains a CPU profile in a form of top-down call tree
+ * (from main() down to functions that do all the work).
+ */
+class V8_EXPORT CpuProfile {
+ public:
+  enum SerializationFormat {
+    kJSON = 0  // See format description near 'Serialize' method.
+  };
+
+  /** Returns CPU profile title. */
+  Local<String> GetTitle() const;
+
+  /** Returns the root node of the top down call tree. */
+  const CpuProfileNode* GetTopDownRoot() const;
+
+  /**
+   * Returns number of samples recorded. The samples are not recorded unless
+   * |record_samples| parameter of CpuProfiler::StartCpuProfiling is true.
+   */
+  int GetSamplesCount() const;
+
+  /**
+   * Returns profile node corresponding to the top frame the sample at
+   * the given index.
+   */
+  const CpuProfileNode* GetSample(int index) const;
+
+  /**
+   * Returns the timestamp of the sample. The timestamp is the number of
+   * microseconds since some unspecified starting point.
+   * The point is equal to the starting point used by GetStartTime.
+   */
+  int64_t GetSampleTimestamp(int index) const;
+
+  /**
+   * Returns time when the profile recording was started (in microseconds)
+   * since some unspecified starting point.
+   */
+  int64_t GetStartTime() const;
+
+  /**
+   * Returns state of the vm when sample was captured.
+   */
+  StateTag GetSampleState(int index) const;
+
+  /**
+   * Returns state of the embedder when sample was captured.
+   */
+  EmbedderStateTag GetSampleEmbedderState(int index) const;
+
+  /**
+   * Returns time when the profile recording was stopped (in microseconds)
+   * since some unspecified starting point.
+   * The point is equal to the starting point used by GetStartTime.
+   */
+  int64_t GetEndTime() const;
+
+  /**
+   * Deletes the profile and removes it from CpuProfiler's list.
+   * All pointers to nodes previously returned become invalid.
+   */
+  void Delete();
+
+  /**
+   * TODO(juan): this needs some changes
+   * Prepare a serialized representation of the profile. The result
+   * is written into the stream provided in chunks of specified size.
+   * The total length of the serialized snapshot is unknown in
+   * advance, it can be roughly equal to JS heap size (that means,
+   * it can be really big - tens of megabytes).
+   *
+   * For the JSON format, heap contents are represented as an object
+   * with the following structure:
+   *
+   *  {
+   *    nodes: [nodes array],
+   *    startTime: number,
+   *    endTime: number
+   *    samples: [strings array]
+   *    timeDeltas: [numbers array]
+   *  }
+   *
+   */
+  void Serialize(OutputStream* stream,
+                 SerializationFormat format = kJSON) const;
+};
+
+/**
+ * Interface for controlling CPU profiling. Instance of the
+ * profiler can be created using v8::CpuProfiler::New method.
+ */
+class V8_EXPORT CpuProfiler {
+ public:
+  /**
+   * Creates a new CPU profiler for the |isolate|. The isolate must be
+   * initialized. The profiler object must be disposed after use by calling
+   * |Dispose| method.
+   */
+  static CpuProfiler* New(Isolate* isolate,
+                          CpuProfilingNamingMode = kDebugNaming,
+                          CpuProfilingLoggingMode = kLazyLogging);
+
+  /**
+   * Synchronously collect current stack sample in all profilers attached to
+   * the |isolate|. The call does not affect number of ticks recorded for
+   * the current top node.
+   */
+  static void CollectSample(Isolate* isolate);
+
+  /**
+   * Disposes the CPU profiler object.
+   */
+  void Dispose();
+
+  /**
+   * Changes default CPU profiler sampling interval to the specified number
+   * of microseconds. Default interval is 1000us. This method must be called
+   * when there are no profiles being recorded.
+   */
+  void SetSamplingInterval(int us);
+
+  /**
+   * Sets whether or not the profiler should prioritize consistency of sample
+   * periodicity on Windows. Disabling this can greatly reduce CPU usage, but
+   * may result in greater variance in sample timings from the platform's
+   * scheduler. Defaults to enabled. This method must be called when there are
+   * no profiles being recorded.
+   */
+  void SetUsePreciseSampling(bool);
+
+  /**
+   * Starts collecting a CPU profile. Several profiles may be collected at once.
+   * Generates an anonymous profiler, without a String identifier.
+   */
+  CpuProfilingResult Start(
+      CpuProfilingOptions options,
+      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
+
+  /**
+   * Starts collecting a CPU profile. Title may be an empty string. Several
+   * profiles may be collected at once. Attempts to start collecting several
+   * profiles with the same title are silently ignored.
+   */
+  CpuProfilingResult Start(
+      Local<String> title, CpuProfilingOptions options,
+      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
+
+  /**
+   * Starts profiling with the same semantics as above, except with expanded
+   * parameters.
+   *
+   * |record_samples| parameter controls whether individual samples should
+   * be recorded in addition to the aggregated tree.
+   *
+   * |max_samples| controls the maximum number of samples that should be
+   * recorded by the profiler. Samples obtained after this limit will be
+   * discarded.
+   */
+  CpuProfilingResult Start(
+      Local<String> title, CpuProfilingMode mode, bool record_samples = false,
+      unsigned max_samples = CpuProfilingOptions::kNoSampleLimit);
+
+  /**
+   * The same as StartProfiling above, but the CpuProfilingMode defaults to
+   * kLeafNodeLineNumbers mode, which was the previous default behavior of the
+   * profiler.
+   */
+  CpuProfilingResult Start(Local<String> title, bool record_samples = false);
+
+  /**
+   * Starts collecting a CPU profile. Title may be an empty string. Several
+   * profiles may be collected at once. Attempts to start collecting several
+   * profiles with the same title are silently ignored.
+   */
+  CpuProfilingStatus StartProfiling(
+      Local<String> title, CpuProfilingOptions options,
+      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
+
+  /**
+   * Starts profiling with the same semantics as above, except with expanded
+   * parameters.
+   *
+   * |record_samples| parameter controls whether individual samples should
+   * be recorded in addition to the aggregated tree.
+   *
+   * |max_samples| controls the maximum number of samples that should be
+   * recorded by the profiler. Samples obtained after this limit will be
+   * discarded.
+   */
+  CpuProfilingStatus StartProfiling(
+      Local<String> title, CpuProfilingMode mode, bool record_samples = false,
+      unsigned max_samples = CpuProfilingOptions::kNoSampleLimit);
+
+  /**
+   * The same as StartProfiling above, but the CpuProfilingMode defaults to
+   * kLeafNodeLineNumbers mode, which was the previous default behavior of the
+   * profiler.
+   */
+  CpuProfilingStatus StartProfiling(Local<String> title,
+                                    bool record_samples = false);
+
+  /**
+   * Stops collecting CPU profile with a given id and returns it.
+   */
+  CpuProfile* Stop(ProfilerId id);
+
+  /**
+   * Stops collecting CPU profile with a given title and returns it.
+   * If the title given is empty, finishes the last profile started.
+   */
+  CpuProfile* StopProfiling(Local<String> title);
+
+  /**
+   * Generate more detailed source positions to code objects. This results in
+   * better results when mapping profiling samples to script source.
+   */
+  static void UseDetailedSourcePositionsForProfiling(Isolate* isolate);
+
+ private:
+  CpuProfiler();
+  ~CpuProfiler();
+  CpuProfiler(const CpuProfiler&);
+  CpuProfiler& operator=(const CpuProfiler&);
+};
 
 /**
  * An interface for reporting progress and controlling long-running

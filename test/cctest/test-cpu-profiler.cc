@@ -52,6 +52,7 @@
 #include "src/profiler/symbolizer.h"
 #include "src/utils/utils.h"
 #include "test/cctest/cctest.h"
+#include "test/cctest/collector.h"
 #include "test/cctest/heap/heap-utils.h"
 #include "test/cctest/profiler-extension.h"
 #include "test/common/flag-utils.h"
@@ -4703,6 +4704,96 @@ TEST(SkipEstimatedSizeWhenActiveProfiling) {
 
   CHECK_GT(profiler.GetAllProfilersMemorySize(isolate), 0);
   CHECK_GT(profiler.GetEstimatedMemoryUsage(), 0);
+}
+
+namespace {
+
+class TestJSONStream : public v8::OutputStream {
+ public:
+  TestJSONStream() : eos_signaled_(0), abort_countdown_(-1) {}
+  explicit TestJSONStream(int abort_countdown)
+      : eos_signaled_(0), abort_countdown_(abort_countdown) {}
+  ~TestJSONStream() override = default;
+  void EndOfStream() override { ++eos_signaled_; }
+  WriteResult WriteAsciiChunk(char* buffer, int chars_written) override {
+    if (abort_countdown_ > 0) --abort_countdown_;
+    if (abort_countdown_ == 0) return kAbort;
+    CHECK_GT(chars_written, 0);
+    v8::base::Vector<char> chunk = buffer_.AddBlock(chars_written, '\0');
+    i::MemCopy(chunk.begin(), buffer, chars_written);
+    return kContinue;
+  }
+  virtual WriteResult WriteUint32Chunk(uint32_t* buffer, int chars_written) {
+    UNREACHABLE();
+  }
+  void WriteTo(v8::base::Vector<char> dest) { buffer_.WriteTo(dest); }
+  int eos_signaled() { return eos_signaled_; }
+  int size() { return buffer_.size(); }
+
+ private:
+  i::Collector<char> buffer_;
+  int eos_signaled_;
+  int abort_countdown_;
+};
+
+class OneByteResource : public v8::String::ExternalOneByteStringResource {
+ public:
+  explicit OneByteResource(v8::base::Vector<char> string)
+      : data_(string.begin()) {
+    length_ = string.length();
+  }
+  const char* data() const override { return data_; }
+  size_t length() const override { return length_; }
+
+ private:
+  const char* data_;
+  size_t length_;
+};
+
+}  // namespace
+
+TEST(CpuProfileJSONSerialization) {
+  LocalContext env;
+  v8::HandleScope scope(env->GetIsolate());
+  v8::CpuProfiler* cpu_profiler = v8::CpuProfiler::New(env->GetIsolate());
+
+  v8::Local<v8::String> name = v8_str("1");
+  cpu_profiler->StartProfiling(name);
+  v8::CpuProfile* profile = cpu_profiler->StopProfiling(name);
+  CHECK(profile);
+
+  TestJSONStream stream;
+  profile->Serialize(&stream, v8::CpuProfile::kJSON);
+  CHECK_GT(stream.size(), 0);
+  CHECK_EQ(1, stream.eos_signaled());
+  v8::base::ScopedVector<char> json(stream.size());
+  stream.WriteTo(json);
+
+  // Verify that snapshot string is valid JSON.
+  OneByteResource* json_res = new OneByteResource(json);
+  v8::Local<v8::String> json_string =
+      v8::String::NewExternalOneByte(env->GetIsolate(), json_res)
+          .ToLocalChecked();
+  env->Global()
+      ->Set(env.local(), v8_str("json_profile"), json_string)
+      .FromJust();
+
+  v8::Local<v8::Value> profile_parse_result =
+      CompileRun("var parsed = JSON.parse(json_profile);");
+  CHECK(!profile_parse_result.IsEmpty());
+
+  // Verify that snapshot object has required fields.
+  v8::Local<v8::Object> parsed_profile =
+      env->Global()
+          ->Get(env.local(), v8_str("parsed"))
+          .ToLocalChecked()
+          ->ToObject(env.local())
+          .ToLocalChecked();
+  CHECK(parsed_profile->Has(env.local(), v8_str("nodes")).FromJust());
+  CHECK(parsed_profile->Has(env.local(), v8_str("startTime")).FromJust());
+  CHECK(parsed_profile->Has(env.local(), v8_str("endTime")).FromJust());
+  CHECK(parsed_profile->Has(env.local(), v8_str("samples")).FromJust());
+  CHECK(parsed_profile->Has(env.local(), v8_str("timeDeltas")).FromJust());
 }
 
 }  // namespace test_cpu_profiler
