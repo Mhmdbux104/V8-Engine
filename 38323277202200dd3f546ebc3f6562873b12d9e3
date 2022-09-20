@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e938a580_301ffa3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-20T06:51:37Z",
+      "side": 1,
+      "message": ", because a shared GC can run at any time (in a safepoint), not necessarily waiting for sweeping to be finished, right?",
+      "range": {
+        "startLine": 10,
+        "startChar": 41,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "38323277202200dd3f546ebc3f6562873b12d9e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3f2955c7_0a58f438",
