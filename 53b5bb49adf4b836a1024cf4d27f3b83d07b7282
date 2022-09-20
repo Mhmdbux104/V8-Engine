@@ -87,6 +87,30 @@
       },
       "revId": "53b5bb49adf4b836a1024cf4d27f3b83d07b7282",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac9562d_4ca45618",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-20T17:34:35Z",
+      "side": 1,
+      "message": "Thanks for the review!\n\n\u003e what do you mean the elements length is not used?\n\nOh, I mean that we don\u0027t use the elements length to set the object\u0027s length property like the array, so the object\u0027s length property is correct.\n\n\u003e It might be that nothing is going wrong visibly, but don\u0027t we still write the elements length + unnecessary elements values into the web snapshot binary and potentially waste space there?\n\nI updated the CL to only serialize the actual elements without unnecessary elements for the object case. WDYT? Thanks! 😊",
+      "parentUuid": "bb59d10c_c5dd1a1e",
+      "range": {
+        "startLine": 1640,
+        "startChar": 0,
+        "endLine": 1640,
+        "endChar": 32
+      },
+      "revId": "53b5bb49adf4b836a1024cf4d27f3b83d07b7282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
