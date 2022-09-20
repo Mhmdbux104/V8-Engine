@@ -600,6 +600,7 @@
   F(MC_SWEEP_MAP)                                    \
   F(MC_SWEEP_NEW)                                    \
   F(MC_SWEEP_OLD)                                    \
+  F(MC_SWEEP_SHARED)                                 \
   F(MINOR_MARK_COMPACTOR)                            \
   F(MINOR_MC)                                        \
   F(MINOR_MC_CLEAR)                                  \
