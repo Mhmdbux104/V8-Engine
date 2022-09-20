@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71465bfc_3f0042a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-20T20:15:00Z",
+      "side": 1,
+      "message": "Looks like I\u0027ve been working on a dupe of this bug; I\u0027ve come up with https://chromium-review.googlesource.com/c/v8/v8/+/3904414.\n\nI like this patch\u0027s object verification, and I think my patch\u0027s test case is better :-)\n\nI\u0027m unsure whether I prefer quietly fixing `-0n` to `0n` (like we do when it arises as the intermediate result of a computation), or rejecting the serialized data as invalid. WDYT?",
+      "revId": "a3b8cdabe6528be3a79ce0606e18e6084068421f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
