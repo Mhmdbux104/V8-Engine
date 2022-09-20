@@ -28,6 +28,12 @@ function CreateBenchmark(name, optimize) {
     case "EvaluateMultiPrivateMethodClass":
       factory = EvaluateMultiPrivateMethodClass;
       break;
+    case "EvaluateSinglePrivateAccessorClass":
+      factory = EvaluateSinglePrivateAccessorClass;
+      break;
+    case "EvaluateMultiPrivateAccessorClass":
+      factory = EvaluateMultiPrivateAccessorClass;
+      break;
     case "EvaluateSingleComputedFieldClass":
       factory = EvaluateSingleComputedFieldClass;
       break;
@@ -97,11 +103,13 @@ switch (arguments[1]) {
     throw new Error("Unknown optimization configuration " + arguments.join(' '));
 }
 
-CreateBenchmark("EvaluateSinglePublicFieldClass", optimize);
-CreateBenchmark("EvaluateMultiPublicFieldClass", optimize);
+// CreateBenchmark("EvaluateSinglePublicFieldClass", optimize);
+// CreateBenchmark("EvaluateMultiPublicFieldClass", optimize);
 CreateBenchmark("EvaluateSinglePrivateFieldClass", optimize);
 CreateBenchmark("EvaluateMultiPrivateFieldClass", optimize);
-CreateBenchmark("EvaluateSinglePrivateMethodClass", optimize);
-CreateBenchmark("EvaluateMultiPrivateMethodClass", optimize);
-CreateBenchmark("EvaluateSingleComputedFieldClass", optimize);
-CreateBenchmark("EvaluateMultiComputedFieldClass", optimize);
+// CreateBenchmark("EvaluateSinglePrivateMethodClass", optimize);
+// CreateBenchmark("EvaluateMultiPrivateMethodClass", optimize);
+CreateBenchmark("EvaluateSinglePrivateAccessorClass", optimize);
+CreateBenchmark("EvaluateMultiPrivateAccessorClass", optimize);
+// CreateBenchmark("EvaluateSingleComputedFieldClass", optimize);
+// CreateBenchmark("EvaluateMultiComputedFieldClass", optimize);
