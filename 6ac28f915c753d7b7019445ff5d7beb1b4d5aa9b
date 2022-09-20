@@ -1,0 +1,345 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c220e9a7_60c51193",
+        "filename": "src/heap/free-list.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "Is this still necessary? Wasn\u0027t the size already aligned on the caller side?",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373a949e_d4424148",
+        "filename": "src/heap/free-list.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ad2aa9_b2f30c58",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "This is already done two lines above. Also, wasn\u0027t this size already aligned by the caller?",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fef3776_80bbf534",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad8b8fc_bb2e0d85",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "Here and below: Is this still necessary?",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a3ee56_dcac22a2",
+        "filename": "test/cctest/heap/test-compaction.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "Here and below: could you please try to update the GetObjectSize() instead of changing the object count.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0c21f2_2f537bb2",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "Let\u0027s skip this test too with respective comment as you did in TestAlignedAllocation below.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d691f3_1e1e0a8b",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "Please add {} for then/else blocks (see https://google.github.io/styleguide/cppguide.html#Conditionals).",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f160e6_27da3632",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3808,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "I think this should be \n  `ALIGN_TO_ALLOCATION_ALIGNMENT(JSArray::kHeaderSize) + \n  ALIGN_TO_ALLOCATION_ALIGNMENT(AllocationMemento::kSize + kTaggedSize)`\nbecause IIUC the idea of the test is that we leave memory just for one JSArray object plus memento + one tagged word, so that we should be able to allocate the JSArray and then the \"memento + tagged\" without GCs.\n\nThis change will be necessary for bigger alignments.",
+      "range": {
+        "startLine": 3808,
+        "startChar": 6,
+        "endLine": 3808,
+        "endChar": 67
+      },
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5ed3e6_92b236ce",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3960,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "BTW, the `CanUseFastArrayShift()` seems to be wrong bottleneck for disabling left trimming, the `Heap::CanMoveObjectStart()` seems to be the right one.",
+      "range": {
+        "startLine": 3960,
+        "startChar": 21,
+        "endLine": 3960,
+        "endChar": 41
+      },
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b4db11_13611615",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3962,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "Please write it as `if (V8_COMPRESS_POINTERS_8GB_BOOL) return;` so that it\u0027s clear that the comment belong to this line.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e0879eb_dc116708",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3973,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa954f8_6164af95",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5856,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "Please add {} for then/else blocks.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50de35ec_d1aa1791",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6023,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "This whole test is about left trimming, please exit at the beginning.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1038341a_eee2fad3",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6080,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae389bb_25ebb08e",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6109,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "But right trimming we do allow, we just can\u0027t always put a free space filler when 8gb+ more is enabled.\nPlease update the test expectations below.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf1f9a2_4978969f",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6397,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "Ditto, please early exit.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1b0e6c_8a8c65a7",
+        "filename": "test/cctest/heap/test-invalidated-slots.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "Ditto, early exit with respective comment.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7baee8b_c4fe168a",
+        "filename": "test/unittests/heap/lab-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T12:30:47Z",
+      "side": 1,
+      "message": "`arraysize(expected_sizes_raw)` because now it might be 3.\n\nAlternatively you can use the initializer list syntax:\nstd::vector\u003csize_t\u003e v {1, 2, 3};",
+      "range": {
+        "startLine": 269,
+        "startChar": 58,
+        "endLine": 269,
+        "endChar": 59
+      },
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
