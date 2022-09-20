@@ -39,6 +39,30 @@
       },
       "revId": "53b5bb49adf4b836a1024cf4d27f3b83d07b7282",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed93540b_0cbc9b78",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-20T10:25:08Z",
+      "side": 1,
+      "message": "Thanks! I updated the CL to pass the length to the function. Objects\u0027s length will be serialized and deserialized by its Map and will not use the elements\u0027s length, which will not have this problem?",
+      "parentUuid": "2317168b_3fd3f761",
+      "range": {
+        "startLine": 1640,
+        "startChar": 0,
+        "endLine": 1640,
+        "endChar": 32
+      },
+      "revId": "53b5bb49adf4b836a1024cf4d27f3b83d07b7282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
