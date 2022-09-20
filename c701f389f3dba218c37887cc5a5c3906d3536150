@@ -16,6 +16,29 @@
       "message": "Hello Victor and Leszek, please take a look at this.",
       "revId": "c701f389f3dba218c37887cc5a5c3906d3536150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df170660_94485522",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-20T07:47:37Z",
+      "side": 1,
+      "message": "nice, looks like we can get rid of this define finally!",
+      "range": {
+        "startLine": 144,
+        "startChar": 8,
+        "endLine": 144,
+        "endChar": 24
+      },
+      "revId": "c701f389f3dba218c37887cc5a5c3906d3536150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
