@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c9e021_419b95ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-20T11:07:51Z",
+      "side": 1,
+      "message": "@Nico: PTAL at the x64 backend.\n@Jakob: Please also review the repro case and the additional tests. 😊\nThe bug was introduced Aug 26 by https://chromium-review.googlesource.com/c/v8/v8/+/3857740.\nDoes this require some kind of downport?",
+      "revId": "8046808e1eed7362c6660b5453340226c3c2dcc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7939aa_743a9cc2",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-20T11:07:51Z",
+      "side": 1,
+      "message": "I think, this condition could be\n```\nm.right().ResolvedValue() \u003c std::numeric_limits\u003cint32_t\u003e::max() \u0026\u0026\nuint64_t(m.right().ResolvedValue()) % 64 \u003c 32```\n\nBasically we can always use a 32 bit operation if the immediate can fit into 32 bits (We could even shrink it to a value that fits to circumvent the restriction) and if modulo 64 is the same as modulo 32.\nIn C++ modulo for negative numbers returns negative numbers as well which is why we need to get the positive remainder. As our right hand side of the modulo is a power of 2, we should be fine with the cast to unsigned before applying the modulo to get the desired behavior.\nBut that\u0027s a guess then and I\u0027d hope we don\u0027t care about optimizations for negative shifts or for shifts by values larger than 63 and prefer to just stick to the most trivial fix.",
+      "revId": "8046808e1eed7362c6660b5453340226c3c2dcc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1bcad1_43436f5f",
+        "filename": "test/mjsunit/wasm/bit-shift-right.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-20T11:07:51Z",
+      "side": 1,
+      "message": "Just testing some bit shift rights. None of these tests would actually fail without the fix below (missing zero-extend from 32 to 64 bits prior to the shift), just making sure that the \"wrap-around\" / modulo stuff also works correctly on other platforms.",
+      "revId": "8046808e1eed7362c6660b5453340226c3c2dcc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
