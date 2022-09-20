@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "312486bb_b569e6f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-20T13:43:04Z",
+      "side": 1,
+      "message": "I didn\u0027t remove the explicit flags on the tests. I guess, we should wait with removing them until we remove the flag.",
+      "revId": "f58dd145f54223f75f9d26e5cd086b55e40fd7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
