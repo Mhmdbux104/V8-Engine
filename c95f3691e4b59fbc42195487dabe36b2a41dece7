@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ccebcf_6cde5c5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T11:05:37Z",
+      "side": 1,
+      "message": "[assembler] ...\n\nBug: v8:11527",
+      "revId": "c95f3691e4b59fbc42195487dabe36b2a41dece7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8314d4e0_c9238331",
@@ -14,6 +31,57 @@
       "writtenOn": "2022-09-20T09:53:01Z",
       "side": 1,
       "message": "Hey Igor, I was just reading the reloc code to better understand how it works and saw your TODO to remove the unused RUNTIME_ENTRY, so I went ahead and did that :).",
+      "revId": "c95f3691e4b59fbc42195487dabe36b2a41dece7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72a2197_3e18ac02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T11:05:37Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "c95f3691e4b59fbc42195487dabe36b2a41dece7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11125854_db60d324",
+        "filename": "test/cctest/test-assembler-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T11:05:37Z",
+      "side": 1,
+      "message": "I think we can just drop this line.",
+      "revId": "c95f3691e4b59fbc42195487dabe36b2a41dece7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be43c9e_10339148",
+        "filename": "test/unittests/assembler/disasm-ia32-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-20T11:05:37Z",
+      "side": 1,
+      "message": "Same here, and one nop too.",
       "revId": "c95f3691e4b59fbc42195487dabe36b2a41dece7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
