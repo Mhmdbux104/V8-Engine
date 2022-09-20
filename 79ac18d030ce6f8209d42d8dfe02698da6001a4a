@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0130f8f4_52acb954",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-20T12:57:04Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "79ac18d030ce6f8209d42d8dfe02698da6001a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fd55f63_21ec65e1",
@@ -14,6 +31,24 @@
       "writtenOn": "2022-09-20T12:26:01Z",
       "side": 1,
       "message": "With the flag we get more coverage for the \"real\" interop, we lose however coverage for the wrapper logic.\nShould we temporarily have both cases tests (by duplicating such tests) or would we want to wait before switching over or do we stop caring about the wrappers as soon as possible?",
+      "revId": "79ac18d030ce6f8209d42d8dfe02698da6001a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ccbe551_16d6d95f",
+        "filename": "test/mjsunit/wasm/reference-table-js-interop.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-20T12:57:04Z",
+      "side": 1,
+      "message": "I think it\u0027s totally fine to remove tests for parts of the code we are confident will soon be dead.",
+      "parentUuid": "3fd55f63_21ec65e1",
       "revId": "79ac18d030ce6f8209d42d8dfe02698da6001a4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
