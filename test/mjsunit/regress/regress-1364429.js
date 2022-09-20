@@ -1,20 +1,15 @@
 // Copyright 2022 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
-//
-// Flags: --expose-gc
+// found in the LICENSE file
 
-function get_template_object(x) {
-  return x;
+const v4 = d8.serializer.serialize(-2147483648n);
+const v5 = new Uint8Array(v4);
+const v7 = v4[3];
+const v8 = v7 ^ 1;
+v5[3] = v8;
+try {
+  const v9 = d8.serializer.deserialize(v4);
+  const v10 = ~v9;
+} catch(e) {
+
 }
-function foo() {
-  return get_template_object``;
-}
-function bar() {
-  return get_template_object``;
-}
-foo();
-gc();
-var cached_bar = bar();
-assertNotSame(foo() === cached_bar);
-assertSame(bar(), cached_bar);
