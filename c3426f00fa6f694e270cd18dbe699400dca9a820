@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "03498927_f5fe08af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T16:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dae19796_32e95900",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "c3426f00fa6f694e270cd18dbe699400dca9a820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0f6bf9ed_6b9428a1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22eba2c_e32d4df6",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6155,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T16:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4a326b9_b7299381",
+      "range": {
+        "startLine": 6155,
+        "startChar": 6,
+        "endLine": 6155,
+        "endChar": 58
+      },
+      "revId": "c3426f00fa6f694e270cd18dbe699400dca9a820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9b54ea2_8bff77e6",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-09-21T15:45:03Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 6167,
+        "startChar": 10,
+        "endLine": 6167,
+        "endChar": 62
+      },
+      "revId": "c3426f00fa6f694e270cd18dbe699400dca9a820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a084504b_0e7d29d4",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6167,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T16:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9b54ea2_8bff77e6",
       "range": {
         "startLine": 6167,
         "startChar": 10,
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cabb5fa4_822024a9",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6411,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T16:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "146a4141_161fc917",
+      "revId": "c3426f00fa6f694e270cd18dbe699400dca9a820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8ef8a5f_44dfbbf2",
@@ -117,6 +207,24 @@
       "writtenOn": "2022-09-21T15:45:03Z",
       "side": 1,
       "message": "This regression test seems to be irrelevant to 8gb mode (http://crbug/v8/5829), let\u0027s just skip it.",
+      "revId": "c3426f00fa6f694e270cd18dbe699400dca9a820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34583ab3_17e62003",
+        "filename": "test/cctest/heap/test-mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T16:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8ef8a5f_44dfbbf2",
       "revId": "c3426f00fa6f694e270cd18dbe699400dca9a820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
