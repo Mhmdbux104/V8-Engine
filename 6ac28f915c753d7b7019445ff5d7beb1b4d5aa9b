@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0dee62_df93649a",
+        "filename": "src/heap/free-list.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c220e9a7_60c51193",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "373a949e_d4424148",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-20T12:30:47Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6ea0e5_8790d6a7",
+        "filename": "src/heap/free-list.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "373a949e_d4424148",
       "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9b261c_18b9dfc4",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2ad2aa9_b2f30c58",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fef3776_80bbf534",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-09-20T12:30:47Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25ae290_b3ecc59b",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fef3776_80bbf534",
       "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5d38b0_2671b982",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad8b8fc_bb2e0d85",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44a3ee56_dcac22a2",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-09-20T12:30:47Z",
       "side": 1,
       "message": "Here and below: could you please try to update the GetObjectSize() instead of changing the object count.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b30244a_517a1530",
+        "filename": "test/cctest/heap/test-compaction.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44a3ee56_dcac22a2",
       "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a5a4e7_de508699",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c0c21f2_2f537bb2",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3d691f3_1e1e0a8b",
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0991b40c_24c6e258",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3d691f3_1e1e0a8b",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39f160e6_27da3632",
@@ -150,6 +294,30 @@
       "writtenOn": "2022-09-20T12:30:47Z",
       "side": 1,
       "message": "I think this should be \n  `ALIGN_TO_ALLOCATION_ALIGNMENT(JSArray::kHeaderSize) + \n  ALIGN_TO_ALLOCATION_ALIGNMENT(AllocationMemento::kSize + kTaggedSize)`\nbecause IIUC the idea of the test is that we leave memory just for one JSArray object plus memento + one tagged word, so that we should be able to allocate the JSArray and then the \"memento + tagged\" without GCs.\n\nThis change will be necessary for bigger alignments.",
+      "range": {
+        "startLine": 3808,
+        "startChar": 6,
+        "endLine": 3808,
+        "endChar": 67
+      },
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "760ef96e_737e24a2",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3808,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f160e6_27da3632",
       "range": {
         "startLine": 3808,
         "startChar": 6,
@@ -183,6 +351,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8236f203_64828b92",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3960,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b5ed3e6_92b236ce",
+      "range": {
+        "startLine": 3960,
+        "startChar": 21,
+        "endLine": 3960,
+        "endChar": 41
+      },
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1b4db11_13611615",
@@ -196,6 +388,24 @@
       "writtenOn": "2022-09-20T12:30:47Z",
       "side": 1,
       "message": "Please write it as `if (V8_COMPRESS_POINTERS_8GB_BOOL) return;` so that it\u0027s clear that the comment belong to this line.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6118b853_50c617eb",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3962,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1b4db11_13611615",
       "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -217,6 +427,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae0e803_1a988ba6",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3973,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e0879eb_dc116708",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7aa954f8_6164af95",
@@ -230,6 +458,24 @@
       "writtenOn": "2022-09-20T12:30:47Z",
       "side": 1,
       "message": "Please add {} for then/else blocks.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd09074b_7fe27d1d",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5856,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa954f8_6164af95",
       "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -251,6 +497,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76127fba_27fc6148",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6023,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50de35ec_d1aa1791",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1038341a_eee2fad3",
@@ -264,6 +528,24 @@
       "writtenOn": "2022-09-20T12:30:47Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b07bd7_3062af9e",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6080,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1038341a_eee2fad3",
       "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -285,6 +567,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50bcdba6_5ca4ff8c",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6109,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fae389bb_25ebb08e",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cf1f9a2_4978969f",
@@ -298,6 +598,24 @@
       "writtenOn": "2022-09-20T12:30:47Z",
       "side": 1,
       "message": "Ditto, please early exit.",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8290a3_8ae82b08",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6397,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf1f9a2_4978969f",
       "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -319,6 +637,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b168c3_e2449adb",
+        "filename": "test/cctest/heap/test-invalidated-slots.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e1b0e6c_8a8c65a7",
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7baee8b_c4fe168a",
@@ -332,6 +668,30 @@
       "writtenOn": "2022-09-20T12:30:47Z",
       "side": 1,
       "message": "`arraysize(expected_sizes_raw)` because now it might be 3.\n\nAlternatively you can use the initializer list syntax:\nstd::vector\u003csize_t\u003e v {1, 2, 3};",
+      "range": {
+        "startLine": 269,
+        "startChar": 58,
+        "endLine": 269,
+        "endChar": 59
+      },
+      "revId": "6ac28f915c753d7b7019445ff5d7beb1b4d5aa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63b5263_b9467c86",
+        "filename": "test/unittests/heap/lab-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1549352
+      },
+      "writtenOn": "2022-09-21T13:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7baee8b_c4fe168a",
       "range": {
         "startLine": 269,
         "startChar": 58,
