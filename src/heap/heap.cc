@@ -3349,6 +3349,7 @@ void Heap::CreateFillerObjectAtRaw(
 }
 
 bool Heap::CanMoveObjectStart(HeapObject object) {
+  if (V8_COMPRESS_POINTERS_8GB_BOOL) return false;
   if (!v8_flags.move_object_start) return false;
 
   // Sampling heap profiler may have a reference to the object.
