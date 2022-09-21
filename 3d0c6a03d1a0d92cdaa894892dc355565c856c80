@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b150ce8_c102daad",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-21T16:32:04Z",
+      "side": 1,
+      "message": "Made it an `kInt64` now but didn\u0027t add any new handling of `MachineType::SandboxedPointer()` since any such use would be unexpected and should just crash immediately.",
+      "parentUuid": "9cb86657_8289a561",
+      "range": {
+        "startLine": 239,
+        "startChar": 23,
+        "endLine": 239,
+        "endChar": 45
+      },
+      "revId": "3d0c6a03d1a0d92cdaa894892dc355565c856c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7527f137_1dfb3ccb",

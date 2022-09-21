@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ab0e39_3a2c8056",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-21T16:32:04Z",
+      "side": 1,
+      "message": "So I now moved the encoding/decoding logic into memory-lowering.cc as you suggested (offline), Tobias. Let me know if this is roughly what you had in mind!\n\nI\u0027m not sure we can get rid of the new `MachineType::BoundedSize()` or the new `MachineRepresentation::kBoundedSize` since we need them for CSA to specify the type that we load. And since we need to be able to distinguish between a `BoundedSize` and a regular `Int64` in memory-lowering.cc we probably need the custom MachineRepresentation for the former. But let me know if there\u0027s a different/better way that I\u0027m missing!",
+      "revId": "2d02bb53cb748473e38d5794d5f881b03424580a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
