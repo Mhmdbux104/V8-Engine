@@ -413,6 +413,10 @@ Reduction MemoryLowering::ReduceLoadFromObject(Node* node) {
     return ReduceLoadMap(node);
   }
 
+  if (machine_type == MachineType::BoundedSize()) {
+    return ReduceLoadBoundedSize(node);
+  }
+
   MachineRepresentation rep = machine_type.representation();
   const Operator* load_op =
       ElementSizeInBytes(rep) > kTaggedSize &&
@@ -492,6 +496,27 @@ Reduction MemoryLowering::ReduceLoadExternalPointerField(Node* node) {
   return Changed(node);
 }
 
+Reduction MemoryLowering::ReduceLoadBoundedSize(Node* node) {
+#ifdef V8_ENABLE_SANDBOX
+  const Operator* load_op =
+      !machine()->UnalignedLoadSupported(MachineRepresentation::kWord64)
+          ? machine()->UnalignedLoad(MachineType::Uint64())
+          : machine()->Load(MachineType::Uint64());
+  NodeProperties::ChangeOp(node, load_op);
+
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+  __ InitializeEffectControl(effect, control);
+
+  Node* raw_value = __ AddNode(graph()->CloneNode(node));
+  Node* shift_amount = __ IntPtrConstant(kBoundedSizeShift);
+  Node* decoded_size = __ Word64Shr(raw_value, shift_amount);
+  return Replace(decoded_size);
+#else
+  UNREACHABLE();
+#endif
+}
+
 Reduction MemoryLowering::ReduceLoadMap(Node* node) {
 #ifdef V8_MAP_PACKING
   NodeProperties::ChangeOp(node, machine()->Load(MachineType::AnyTagged()));
@@ -524,6 +549,10 @@ Reduction MemoryLowering::ReduceLoadField(Node* node) {
     return ReduceLoadExternalPointerField(node);
   }
 
+  if (type == MachineType::BoundedSize()) {
+    return ReduceLoadBoundedSize(node);
+  }
+
   NodeProperties::ChangeOp(node, machine()->Load(type));
 
   return Changed(node);
@@ -541,6 +570,7 @@ Reduction MemoryLowering::ReduceStoreToObject(Node* node,
       node, object, value, state, access.write_barrier_kind);
   DCHECK(!access.machine_type.IsMapWord());
   MachineRepresentation rep = access.machine_type.representation();
+  CHECK_NE(access.machine_type, MachineType::BoundedSize());
   StoreRepresentation store_rep(rep, write_barrier_kind);
   const Operator* store_op = ElementSizeInBytes(rep) > kTaggedSize &&
                                      !machine()->UnalignedStoreSupported(rep)
@@ -593,6 +623,15 @@ Reduction MemoryLowering::ReduceStoreField(Node* node,
     Node* mapword = __ PackMapWord(TNode<Map>::UncheckedCast(value));
     node->ReplaceInput(2, mapword);
 #endif
+  } else if (machine_type == MachineType::BoundedSize()) {
+#ifdef V8_ENABLE_SANDBOX
+    machine_type = MachineType::Uint64();
+    Node* shift_amount = __ Int64Constant(kBoundedSizeShift);
+    Node* encoded_size = __ Word64Shl(value, shift_amount);
+    node->ReplaceInput(2, encoded_size);
+#else
+    UNREACHABLE();
+#endif
   }
   NodeProperties::ChangeOp(
       node, machine()->Store(StoreRepresentation(machine_type.representation(),
@@ -604,6 +643,8 @@ Reduction MemoryLowering::ReduceStore(Node* node,
                                       AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kStore, node->opcode());
   StoreRepresentation representation = StoreRepresentationOf(node->op());
+  CHECK_NE(representation.representation(),
+           MachineRepresentation::kBoundedSize);
   Node* object = node->InputAt(0);
   Node* value = node->InputAt(2);
   WriteBarrierKind write_barrier_kind = ComputeWriteBarrierKind(

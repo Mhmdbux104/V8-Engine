@@ -694,6 +694,7 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(AnyTagged)               \
   V(CompressedPointer)       \
   V(SandboxedPointer)        \
+  V(BoundedSize)             \
   V(AnyCompressed)           \
   V(Simd256)
 
@@ -711,6 +712,7 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(kTagged)                           \
   V(kCompressedPointer)                \
   V(kSandboxedPointer)                 \
+  V(kBoundedSize)                      \
   V(kCompressed)                       \
   V(kSimd256)
 

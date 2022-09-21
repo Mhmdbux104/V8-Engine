@@ -45,6 +45,8 @@ enum class MachineRepresentation : uint8_t {
   // A 64-bit pointer encoded in a way (e.g. as offset) that guarantees it will
   // point into the sandbox.
   kSandboxedPointer,
+  // A size_t that's guaranteed to be at most kMaxSafeBufferSizeForSandbox.
+  kBoundedSize,
   // FP and SIMD representations must be last, and in order of increasing size.
   kFloat32,
   kFloat64,
@@ -230,7 +232,11 @@ class MachineType {
   }
   constexpr static MachineType SandboxedPointer() {
     return MachineType(MachineRepresentation::kSandboxedPointer,
-                       MachineSemantic::kNone);
+                       MachineSemantic::kInt64);
+  }
+  constexpr static MachineType BoundedSize() {
+    return MachineType(MachineRepresentation::kBoundedSize,
+                       MachineSemantic::kInt64);
   }
   constexpr static MachineType Bool() {
     return MachineType(MachineRepresentation::kBit, MachineSemantic::kBool);
@@ -274,6 +280,8 @@ class MachineType {
         return MachineType::CompressedPointer();
       case MachineRepresentation::kSandboxedPointer:
         return MachineType::SandboxedPointer();
+      case MachineRepresentation::kBoundedSize:
+        return MachineType::BoundedSize();
       default:
         UNREACHABLE();
     }
@@ -405,6 +413,7 @@ V8_EXPORT_PRIVATE inline constexpr int ElementSizeLog2Of(
     case MachineRepresentation::kCompressed:
       return kTaggedSizeLog2;
     case MachineRepresentation::kSandboxedPointer:
+    case MachineRepresentation::kBoundedSize:
       return kSystemPointerSizeLog2;
     default:
       UNREACHABLE();

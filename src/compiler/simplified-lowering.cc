@@ -162,6 +162,7 @@ UseInfo TruncatingUseInfoFromRepresentation(MachineRepresentation rep) {
     case MachineRepresentation::kCompressedPointer:
     case MachineRepresentation::kCompressed:
     case MachineRepresentation::kSandboxedPointer:
+    case MachineRepresentation::kBoundedSize:
     case MachineRepresentation::kSimd128:
     case MachineRepresentation::kSimd256:
     case MachineRepresentation::kNone:
@@ -1306,7 +1307,8 @@ class RepresentationSelector {
     if (IsAnyTagged(rep)) {
       return MachineType::AnyTagged();
     }
-    if (rep == MachineRepresentation::kWord64) {
+    if (rep == MachineRepresentation::kWord64 ||
+        rep == MachineRepresentation::kBoundedSize) {
       if (type.Is(Type::BigInt())) {
         return MachineType::AnyTagged();
       }

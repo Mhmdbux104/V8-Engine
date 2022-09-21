@@ -376,11 +376,15 @@ FieldAccess AccessBuilder::ForJSArrayBufferViewBuffer() {
 // static
 FieldAccess AccessBuilder::ForJSArrayBufferViewByteLength() {
   FieldAccess access = {kTaggedBase,
-                        JSArrayBufferView::kByteLengthOffset,
+                        JSArrayBufferView::kRawByteLengthOffset,
                         MaybeHandle<Name>(),
                         MaybeHandle<Map>(),
                         TypeCache::Get()->kJSArrayBufferViewByteLengthType,
+#ifdef V8_ENABLE_SANDBOX
+                        MachineType::BoundedSize(),
+#else
                         MachineType::UintPtr(),
+#endif
                         kNoWriteBarrier,
                         "JSArrayBufferViewByteLength"};
   return access;
@@ -389,11 +393,15 @@ FieldAccess AccessBuilder::ForJSArrayBufferViewByteLength() {
 // static
 FieldAccess AccessBuilder::ForJSArrayBufferViewByteOffset() {
   FieldAccess access = {kTaggedBase,
-                        JSArrayBufferView::kByteOffsetOffset,
+                        JSArrayBufferView::kRawByteOffsetOffset,
                         MaybeHandle<Name>(),
                         MaybeHandle<Map>(),
                         TypeCache::Get()->kJSArrayBufferViewByteOffsetType,
+#ifdef V8_ENABLE_SANDBOX
+                        MachineType::BoundedSize(),
+#else
                         MachineType::UintPtr(),
+#endif
                         kNoWriteBarrier,
                         "JSArrayBufferViewByteOffset"};
   return access;
@@ -402,11 +410,15 @@ FieldAccess AccessBuilder::ForJSArrayBufferViewByteOffset() {
 // static
 FieldAccess AccessBuilder::ForJSTypedArrayLength() {
   FieldAccess access = {kTaggedBase,
-                        JSTypedArray::kLengthOffset,
+                        JSTypedArray::kRawLengthOffset,
                         MaybeHandle<Name>(),
                         MaybeHandle<Map>(),
                         TypeCache::Get()->kJSTypedArrayLengthType,
+#ifdef V8_ENABLE_SANDBOX
+                        MachineType::BoundedSize(),
+#else
                         MachineType::UintPtr(),
+#endif
                         kNoWriteBarrier,
                         "JSTypedArrayLength"};
   return access;

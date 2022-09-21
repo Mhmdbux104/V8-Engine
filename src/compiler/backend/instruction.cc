@@ -271,6 +271,7 @@ std::ostream& operator<<(std::ostream& os, const InstructionOperand& op) {
           os << "|sb";
           break;
         case MachineRepresentation::kMapWord:
+        case MachineRepresentation::kBoundedSize:
           UNREACHABLE();
       }
       return os << "]";
@@ -950,6 +951,7 @@ static MachineRepresentation FilterRepresentation(MachineRepresentation rep) {
       return rep;
     case MachineRepresentation::kNone:
     case MachineRepresentation::kMapWord:
+    case MachineRepresentation::kBoundedSize:
       break;
   }
 
