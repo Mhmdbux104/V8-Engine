@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f7827f_416e76cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-21T07:25:20Z",
+      "side": 1,
+      "message": "Sounds safe; looks like the fixed array max is the relevant limit to check here. Nothing should go wrong if we use a lower limit.\n\nI looked into the callers of this, I was surprised that this check happens relatively late, but I couldn\u0027t find a place where it would be checked earlier than this.\n\nThanks for fixing!",
+      "revId": "936ffff106c293ae9aae6ef2839e09547208ba83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
