@@ -16,6 +16,23 @@
       "message": "I renamed the file and lost the lgtm, please have another look :)",
       "revId": "044662b421628dc8ee83a0747a675c18faf315c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb63611_d2432b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-09-21T12:54:29Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "044662b421628dc8ee83a0747a675c18faf315c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
