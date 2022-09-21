@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7acdc022_643124bf",
+        "filename": "src/heap/cppgc/sweeping-config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-21T07:38:44Z",
+      "side": 1,
+      "message": "I wonder if we should create `heap-config.h` and move more configs in there. The configs are likely the onyl reason we have include cycles.",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 40
+      },
+      "revId": "07992c458016a18bcc6454ead6e961a8669946ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
