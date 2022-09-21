@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e65b36f_d4a25f2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-21T12:59:06Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "1da708def066026c7810f1b4d97fd4e387d5e73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b22c2d9_a6648a10",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-21T12:59:06Z",
+      "side": 1,
+      "message": "This one is called by allocation and may be triggered by parallel evacuation.\nThus, we don\u0027t statically know if it\u0027s on the main thread or not.\nWe could bail out of a scope for non-main thread cases, but I think this solution is nicer.",
+      "range": {
+        "startLine": 1053,
+        "startChar": 21,
+        "endLine": 1053,
+        "endChar": 45
+      },
+      "revId": "1da708def066026c7810f1b4d97fd4e387d5e73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
