@@ -85,6 +85,30 @@
       },
       "revId": "24e318f1fab439b55f361e15aa670a4b0cb99ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5a2ffa_b713a502",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-object.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-21T14:14:12Z",
+      "side": 1,
+      "message": "To clarify, I\u0027m suggesting:\n1) remove the .length testing from this test, keep the rest\n2) as a follow up CL, add a cctest for asserting the elements length\n\nwhere doing item 2 is very voluntary (if you don\u0027t have time I\u0027ll pick it up)",
+      "parentUuid": "cefe38c4_4b442a33",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 32
+      },
+      "revId": "24e318f1fab439b55f361e15aa670a4b0cb99ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
