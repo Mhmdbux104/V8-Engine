@@ -50,6 +50,24 @@
       "message": "Hi Darius,\nDo you know why these two try_jobs always fail?\nI only modified some files related to loong64 and mips64 platforms.",
       "revId": "45802b1163955f98cc629d26aed04baec7546d2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b54384e_53228410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-09-21T11:51:03Z",
+      "side": 1,
+      "message": "Hi Liu. It doesn\u0027t look like the issues come from your CL. I asked around, and someone told me that CQ is unreliable for branches. I\u0027ve gone ahead and submitted your change anyways.",
+      "parentUuid": "cbee47f7_ff5d632c",
+      "revId": "45802b1163955f98cc629d26aed04baec7546d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
