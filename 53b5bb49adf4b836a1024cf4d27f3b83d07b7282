@@ -111,6 +111,30 @@
       },
       "revId": "53b5bb49adf4b836a1024cf4d27f3b83d07b7282",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3206b930_8ffaa151",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-21T14:11:50Z",
+      "side": 1,
+      "message": "This approach sounds good",
+      "parentUuid": "2ac9562d_4ca45618",
+      "range": {
+        "startLine": 1640,
+        "startChar": 0,
+        "endLine": 1640,
+        "endChar": 32
+      },
+      "revId": "53b5bb49adf4b836a1024cf4d27f3b83d07b7282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
