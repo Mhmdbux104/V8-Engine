@@ -16,6 +16,24 @@
       "message": "Looks like I\u0027ve been working on a dupe of this bug; I\u0027ve come up with https://chromium-review.googlesource.com/c/v8/v8/+/3904414.\n\nI like this patch\u0027s object verification, and I think my patch\u0027s test case is better :-)\n\nI\u0027m unsure whether I prefer quietly fixing `-0n` to `0n` (like we do when it arises as the intermediate result of a computation), or rejecting the serialized data as invalid. WDYT?",
       "revId": "a3b8cdabe6528be3a79ce0606e18e6084068421f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b89c95c1_416383a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-21T08:40:36Z",
+      "side": 1,
+      "message": "I\u0027m all in for rejecting, since we should have never serialised this in the first place. I don\u0027t think there is much value in having a somewhat permissive deserializer.\n\n+1 on your CL, let me strip this down to the verify heap part then.",
+      "parentUuid": "71465bfc_3f0042a3",
+      "revId": "a3b8cdabe6528be3a79ce0606e18e6084068421f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
