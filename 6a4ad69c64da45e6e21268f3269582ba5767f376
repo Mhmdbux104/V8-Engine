@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42227fdf_7a377553",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-21T06:50:42Z",
+      "side": 0,
+      "message": "dead code",
+      "revId": "6a4ad69c64da45e6e21268f3269582ba5767f376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
