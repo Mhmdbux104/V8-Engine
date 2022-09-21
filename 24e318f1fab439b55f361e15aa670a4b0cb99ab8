@@ -109,6 +109,30 @@
       },
       "revId": "24e318f1fab439b55f361e15aa670a4b0cb99ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf89992a_0ffd20eb",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-object.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-21T14:35:51Z",
+      "side": 1,
+      "message": "Done. Thanks! I added the length test before to make sure the object\u0027s length property is also correct like the array when serializing elements with slack. And I added the elements length test before in `web-snapshot-unittest.cc`. I have removed the length testing in `web-snapshot-object.js`.",
+      "parentUuid": "cb5a2ffa_b713a502",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 32
+      },
+      "revId": "24e318f1fab439b55f361e15aa670a4b0cb99ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7bf29d_4e157434",
+        "filename": "test/unittests/web-snapshot/web-snapshot-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-21T14:35:51Z",
+      "side": 1,
+      "message": "The cctest for asserting the elements length I added before is here. WDYT? Thanks!",
+      "range": {
+        "startLine": 1082,
+        "startChar": 0,
+        "endLine": 1082,
+        "endChar": 47
+      },
+      "revId": "41de38315862ecf62c134c4b5d855cc1774113fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
