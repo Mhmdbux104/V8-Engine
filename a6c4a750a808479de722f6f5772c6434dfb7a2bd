@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a3f8f1_a89aa4d1",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-21T10:55:06Z",
+      "side": 1,
+      "message": "Maybe print as `void*` instead so that it\u0027s unsigned and hex?",
+      "range": {
+        "startLine": 297,
+        "startChar": 12,
+        "endLine": 297,
+        "endChar": 52
+      },
+      "revId": "a6c4a750a808479de722f6f5772c6434dfb7a2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61d0dec_fb59f253",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-21T10:55:06Z",
+      "side": 1,
+      "message": "I find it confusing to have the condition last, how about putting it first like in the ?: operator?",
+      "range": {
+        "startLine": 972,
+        "startChar": 2,
+        "endLine": 972,
+        "endChar": 54
+      },
+      "revId": "a6c4a750a808479de722f6f5772c6434dfb7a2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12423410_c2e50f3e",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-21T10:55:06Z",
+      "side": 1,
+      "message": "Please use or introduce one of the static constructor methods on `OpProperties` for this.",
+      "range": {
+        "startLine": 1585,
+        "startChar": 45,
+        "endLine": 1585,
+        "endChar": 69
+      },
+      "revId": "a6c4a750a808479de722f6f5772c6434dfb7a2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c18a5490_e015283d",
+        "filename": "src/compiler/turboshaft/simplify-tf-loops.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-21T10:55:06Z",
+      "side": 1,
+      "message": "nit: Maybe use a `SmallVector` for better performance?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "a6c4a750a808479de722f6f5772c6434dfb7a2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
