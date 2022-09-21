@@ -558,6 +558,7 @@ class LocationOperand : public InstructionOperand {
       case MachineRepresentation::kCompressedPointer:
       case MachineRepresentation::kCompressed:
       case MachineRepresentation::kSandboxedPointer:
+      case MachineRepresentation::kBoundedSize:
         return true;
       case MachineRepresentation::kBit:
       case MachineRepresentation::kWord8:

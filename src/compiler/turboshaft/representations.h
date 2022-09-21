@@ -133,6 +133,7 @@ class RegisterRepresentation {
         return Float64();
       case MachineRepresentation::kMapWord:
       case MachineRepresentation::kSandboxedPointer:
+      case MachineRepresentation::kBoundedSize:
       case MachineRepresentation::kNone:
       case MachineRepresentation::kSimd128:
       case MachineRepresentation::kSimd256:
@@ -459,6 +460,7 @@ class MemoryRepresentation {
       case MachineRepresentation::kSimd256:
       case MachineRepresentation::kCompressedPointer:
       case MachineRepresentation::kCompressed:
+      case MachineRepresentation::kBoundedSize:
         UNREACHABLE();
     }
   }
@@ -493,6 +495,7 @@ class MemoryRepresentation {
       case MachineRepresentation::kSimd256:
       case MachineRepresentation::kCompressedPointer:
       case MachineRepresentation::kCompressed:
+      case MachineRepresentation::kBoundedSize:
         UNREACHABLE();
     }
   }
