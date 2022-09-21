@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b894e98b_f01195b6",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1601,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-21T14:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ce10238_1abc86cc",
+      "range": {
+        "startLine": 1601,
+        "startChar": 15,
+        "endLine": 1601,
+        "endChar": 33
+      },
+      "revId": "24e318f1fab439b55f361e15aa670a4b0cb99ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dc87f6b_598dfe6b",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-21T14:11:50Z",
       "side": 1,
       "message": "How about iterating from the end and stopping when we find a non-hole value?",
+      "range": {
+        "startLine": 1603,
+        "startChar": 6,
+        "endLine": 1603,
+        "endChar": 54
+      },
+      "revId": "24e318f1fab439b55f361e15aa670a4b0cb99ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fcdffe8_aa594bd2",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-21T14:48:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1dc87f6b_598dfe6b",
       "range": {
         "startLine": 1603,
         "startChar": 6,
