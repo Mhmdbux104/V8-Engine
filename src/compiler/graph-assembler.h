@@ -150,10 +150,37 @@ class GraphAssembler;
 
 enum class GraphAssemblerLabelType { kDeferred, kNonDeferred, kLoop };
 
+namespace detail {
+constexpr size_t kGraphAssemblerLabelDynamicCount = ~0u;
+constexpr size_t kGraphAssemblerLabelInvalidCount = ~1u;
+
+template <size_t VarCount>
+struct GraphAssemblerHelper {
+  template <typename T>
+  using Array = std::array<T, VarCount>;
+  static constexpr bool kIsDynamic = false;
+};
+template <>
+struct GraphAssemblerHelper<kGraphAssemblerLabelDynamicCount> {
+  template <typename T>
+  using Array = std::vector<T>;
+  static constexpr bool kIsDynamic = true;
+};
+template <>
+struct GraphAssemblerHelper<kGraphAssemblerLabelInvalidCount> {};
+}  // namespace detail
+
 // Label with statically known count of incoming branches and phis.
 template <size_t VarCount>
 class GraphAssemblerLabel {
+  using Helper = detail::GraphAssemblerHelper<VarCount>;
+  template <typename T>
+  using Array = typename Helper::template Array<T>;
+  static constexpr bool kIsDynamic = Helper::kIsDynamic;
+
  public:
+  size_t Count() { return representations_.size(); }
+
   Node* PhiAt(size_t index);
 
   template <typename T>
@@ -169,6 +196,13 @@ class GraphAssemblerLabel {
                       const std::array<MachineRepresentation, VarCount>& reps)
       : type_(type),
         loop_nesting_level_(loop_nesting_level),
+        representations_(reps) {}
+
+  GraphAssemblerLabel(GraphAssemblerLabelType type, int loop_nesting_level,
+                      const std::vector<MachineRepresentation>& reps)
+      : type_(type),
+        loop_nesting_level_(loop_nesting_level),
+        bindings_(reps.size()),
         representations_(reps) {}
 
   ~GraphAssemblerLabel() { DCHECK(IsBound() || merged_count_ == 0); }
@@ -192,12 +226,23 @@ class GraphAssemblerLabel {
   size_t merged_count_ = 0;
   Node* effect_;
   Node* control_;
-  std::array<Node*, VarCount> bindings_;
-  const std::array<MachineRepresentation, VarCount> representations_;
+  Array<Node*> bindings_;
+  const Array<MachineRepresentation> representations_;
 };
+
+using GraphAssemblerDynamicLabel =
+    GraphAssemblerLabel<detail::kGraphAssemblerLabelDynamicCount>;
+
+template <>
+class GraphAssemblerLabel<detail::kGraphAssemblerLabelInvalidCount> {};
 
 using NodeChangedCallback = std::function<void(Node*)>;
 class V8_EXPORT_PRIVATE GraphAssembler {
+  template <typename... Vars>
+  static constexpr size_t LabelSizeForVars();
+  template <typename... Reps>
+  static constexpr size_t LabelSizeForReps();
+
  public:
   // Constructs a GraphAssembler. If {schedule} is not null, the graph assembler
   // will maintain the schedule as it updates blocks.
@@ -212,35 +257,33 @@ class V8_EXPORT_PRIVATE GraphAssembler {
 
   // Create label.
   template <typename... Reps>
-  GraphAssemblerLabel<sizeof...(Reps)> MakeLabelFor(
+  GraphAssemblerLabel<LabelSizeForReps<Reps...>()> MakeLabelFor(
       GraphAssemblerLabelType type, Reps... reps) {
     std::array<MachineRepresentation, sizeof...(Reps)> reps_array = {reps...};
-    return MakeLabel<sizeof...(Reps)>(reps_array, type);
+    return GraphAssemblerLabel<sizeof...(Reps)>(type, loop_nesting_level_,
+                                                reps_array);
   }
-
-  // As above, but with an std::array of machine representations.
-  template <int VarCount>
-  GraphAssemblerLabel<VarCount> MakeLabel(
-      std::array<MachineRepresentation, VarCount> reps_array,
-      GraphAssemblerLabelType type) {
-    return GraphAssemblerLabel<VarCount>(type, loop_nesting_level_, reps_array);
+  GraphAssemblerDynamicLabel MakeLabelFor(
+      GraphAssemblerLabelType type, std::vector<MachineRepresentation> reps) {
+    return GraphAssemblerDynamicLabel(type, loop_nesting_level_, reps);
   }
 
   // Convenience wrapper for creating non-deferred labels.
   template <typename... Reps>
-  GraphAssemblerLabel<sizeof...(Reps)> MakeLabel(Reps... reps) {
+  GraphAssemblerLabel<LabelSizeForReps<Reps...>()> MakeLabel(Reps... reps) {
     return MakeLabelFor(GraphAssemblerLabelType::kNonDeferred, reps...);
   }
 
   // Convenience wrapper for creating loop labels.
   template <typename... Reps>
-  GraphAssemblerLabel<sizeof...(Reps)> MakeLoopLabel(Reps... reps) {
+  GraphAssemblerLabel<LabelSizeForReps<Reps...>()> MakeLoopLabel(Reps... reps) {
     return MakeLabelFor(GraphAssemblerLabelType::kLoop, reps...);
   }
 
   // Convenience wrapper for creating deferred labels.
   template <typename... Reps>
-  GraphAssemblerLabel<sizeof...(Reps)> MakeDeferredLabel(Reps... reps) {
+  GraphAssemblerLabel<LabelSizeForReps<Reps...>()> MakeDeferredLabel(
+      Reps... reps) {
     return MakeLabelFor(GraphAssemblerLabelType::kDeferred, reps...);
   }
 
@@ -349,7 +392,7 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   void Bind(GraphAssemblerLabel<VarCount>* label);
 
   template <typename... Vars>
-  void Goto(GraphAssemblerLabel<sizeof...(Vars)>* label, Vars...);
+  void Goto(GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* label, Vars...);
 
   // Branch hints are inferred from if_true/if_false deferred states.
   void BranchWithCriticalSafetyCheck(Node* condition,
@@ -358,21 +401,25 @@ class V8_EXPORT_PRIVATE GraphAssembler {
 
   // Branch hints are inferred from if_true/if_false deferred states.
   template <typename... Vars>
-  void Branch(Node* condition, GraphAssemblerLabel<sizeof...(Vars)>* if_true,
-              GraphAssemblerLabel<sizeof...(Vars)>* if_false, Vars...);
+  void Branch(Node* condition,
+              GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* if_true,
+              GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* if_false,
+              Vars...);
 
   template <typename... Vars>
-  void BranchWithHint(Node* condition,
-                      GraphAssemblerLabel<sizeof...(Vars)>* if_true,
-                      GraphAssemblerLabel<sizeof...(Vars)>* if_false,
-                      BranchHint hint, Vars...);
+  void BranchWithHint(
+      Node* condition,
+      GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* if_true,
+      GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* if_false,
+      BranchHint hint, Vars...);
 
   // Control helpers.
 
   // {GotoIf(c, l, h)} is equivalent to {BranchWithHint(c, l, templ, h);
   // Bind(templ)}.
   template <typename... Vars>
-  void GotoIf(Node* condition, GraphAssemblerLabel<sizeof...(Vars)>* label,
+  void GotoIf(Node* condition,
+              GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* label,
               BranchHint hint, Vars...);
 
   // {GotoIfNot(c, l, h)} is equivalent to {BranchWithHint(c, templ, l, h);
@@ -381,17 +428,19 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   // so {GotoIfNot(..., BranchHint::kTrue)} means "optimize for the case where
   // the branch is *not* taken".
   template <typename... Vars>
-  void GotoIfNot(Node* condition, GraphAssemblerLabel<sizeof...(Vars)>* label,
+  void GotoIfNot(Node* condition,
+                 GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* label,
                  BranchHint hint, Vars...);
 
   // {GotoIf(c, l)} is equivalent to {Branch(c, l, templ);Bind(templ)}.
   template <typename... Vars>
-  void GotoIf(Node* condition, GraphAssemblerLabel<sizeof...(Vars)>* label,
-              Vars...);
+  void GotoIf(Node* condition,
+              GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* label, Vars...);
 
   // {GotoIfNot(c, l)} is equivalent to {Branch(c, templ, l);Bind(templ)}.
   template <typename... Vars>
-  void GotoIfNot(Node* condition, GraphAssemblerLabel<sizeof...(Vars)>* label,
+  void GotoIfNot(Node* condition,
+                 GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* label,
                  Vars...);
 
   bool HasActiveBlock() const {
@@ -437,7 +486,8 @@ class V8_EXPORT_PRIVATE GraphAssembler {
 
  protected:
   template <typename... Vars>
-  void MergeState(GraphAssemblerLabel<sizeof...(Vars)>* label, Vars... vars);
+  void MergeState(GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* label,
+                  Vars... vars);
 
   V8_INLINE Node* AddClonedNode(Node* node);
 
@@ -525,8 +575,8 @@ class V8_EXPORT_PRIVATE GraphAssembler {
 
   template <typename... Vars>
   void BranchImpl(Node* condition,
-                  GraphAssemblerLabel<sizeof...(Vars)>* if_true,
-                  GraphAssemblerLabel<sizeof...(Vars)>* if_false,
+                  GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* if_true,
+                  GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* if_false,
                   BranchHint hint, Vars...);
 
   Zone* temp_zone_;
@@ -553,21 +603,49 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   const bool mark_loop_exits_;
 };
 
+template <typename... Vars>
+constexpr size_t GraphAssembler::LabelSizeForVars() {
+  if constexpr (std::conjunction_v<std::is_convertible<Vars, Node*>...>) {
+    return sizeof...(Vars);
+  } else if (std::is_same_v<std::tuple<Vars...>,
+                            std::tuple<std::vector<Node*>>>) {
+    return detail::kGraphAssemblerLabelDynamicCount;
+  } else {
+    return detail::kGraphAssemblerLabelInvalidCount;
+  }
+}
+
+template <typename... Reps>
+constexpr size_t GraphAssembler::LabelSizeForReps() {
+  if constexpr (std::conjunction_v<
+                    std::is_convertible<Reps, MachineRepresentation>...>) {
+    return sizeof...(Reps);
+  } else if (std::is_same_v<std::tuple<Reps...>,
+                            std::tuple<std::vector<MachineRepresentation>>>) {
+    return detail::kGraphAssemblerLabelDynamicCount;
+  } else {
+    return detail::kGraphAssemblerLabelInvalidCount;
+  }
+}
+
 template <size_t VarCount>
 Node* GraphAssemblerLabel<VarCount>::PhiAt(size_t index) {
   DCHECK(IsBound());
-  DCHECK_LT(index, VarCount);
+  DCHECK_LT(index, Count());
   return bindings_[index];
 }
 
 template <typename... Vars>
-void GraphAssembler::MergeState(GraphAssemblerLabel<sizeof...(Vars)>* label,
-                                Vars... vars) {
+void GraphAssembler::MergeState(
+    GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* label, Vars... vars) {
+  using NodeArray = typename GraphAssemblerLabel<
+      LabelSizeForVars<Vars...>()>::template Array<Node*>;
   RestoreEffectControlScope restore_effect_control_scope(this);
 
   const int merged_count = static_cast<int>(label->merged_count_);
-  static constexpr int kVarCount = sizeof...(vars);
-  std::array<Node*, kVarCount> var_array = {vars...};
+
+  const size_t var_count = label->Count();
+  NodeArray var_array{vars...};
 
   const bool is_loop_exit = label->loop_nesting_level_ != loop_nesting_level_;
   if (is_loop_exit) {
@@ -585,7 +663,7 @@ void GraphAssembler::MergeState(GraphAssemblerLabel<sizeof...(Vars)>* label,
     AddNode(graph()->NewNode(common()->LoopExit(), control(),
                              *loop_headers_.back()));
     AddNode(graph()->NewNode(common()->LoopExitEffect(), effect(), control()));
-    for (size_t i = 0; i < kVarCount; i++) {
+    for (size_t i = 0; i < var_count; i++) {
       var_array[i] = AddNode(graph()->NewNode(
           common()->LoopExitValue(MachineRepresentation::kTagged), var_array[i],
           control()));
@@ -602,7 +680,7 @@ void GraphAssembler::MergeState(GraphAssemblerLabel<sizeof...(Vars)>* label,
       Node* terminate = graph()->NewNode(common()->Terminate(), label->effect_,
                                          label->control_);
       NodeProperties::MergeControlToEnd(graph(), common(), terminate);
-      for (size_t i = 0; i < kVarCount; i++) {
+      for (size_t i = 0; i < var_count; i++) {
         label->bindings_[i] =
             graph()->NewNode(common()->Phi(label->representations_[i], 2),
                              var_array[i], var_array[i], label->control_);
@@ -612,7 +690,7 @@ void GraphAssembler::MergeState(GraphAssemblerLabel<sizeof...(Vars)>* label,
       DCHECK_EQ(1, merged_count);
       label->control_->ReplaceInput(1, control());
       label->effect_->ReplaceInput(1, effect());
-      for (size_t i = 0; i < kVarCount; i++) {
+      for (size_t i = 0; i < var_count; i++) {
         label->bindings_[i]->ReplaceInput(1, var_array[i]);
         CHECK(!NodeProperties::IsTyped(var_array[i]));  // Unsupported.
       }
@@ -624,7 +702,7 @@ void GraphAssembler::MergeState(GraphAssemblerLabel<sizeof...(Vars)>* label,
       // Just set the control, effect and variables directly.
       label->control_ = control();
       label->effect_ = effect();
-      for (size_t i = 0; i < kVarCount; i++) {
+      for (size_t i = 0; i < var_count; i++) {
         label->bindings_[i] = var_array[i];
       }
     } else if (merged_count == 1) {
@@ -633,7 +711,7 @@ void GraphAssembler::MergeState(GraphAssemblerLabel<sizeof...(Vars)>* label,
           graph()->NewNode(common()->Merge(2), label->control_, control());
       label->effect_ = graph()->NewNode(common()->EffectPhi(2), label->effect_,
                                         effect(), label->control_);
-      for (size_t i = 0; i < kVarCount; i++) {
+      for (size_t i = 0; i < var_count; i++) {
         label->bindings_[i] = graph()->NewNode(
             common()->Phi(label->representations_[i], 2), label->bindings_[i],
             var_array[i], label->control_);
@@ -651,7 +729,7 @@ void GraphAssembler::MergeState(GraphAssemblerLabel<sizeof...(Vars)>* label,
       NodeProperties::ChangeOp(label->effect_,
                                common()->EffectPhi(merged_count + 1));
 
-      for (size_t i = 0; i < kVarCount; i++) {
+      for (size_t i = 0; i < var_count; i++) {
         DCHECK_EQ(IrOpcode::kPhi, label->bindings_[i]->opcode());
         label->bindings_[i]->ReplaceInput(merged_count, var_array[i]);
         label->bindings_[i]->AppendInput(graph()->zone(), label->control_);
@@ -686,7 +764,7 @@ void GraphAssembler::Bind(GraphAssemblerLabel<VarCount>* label) {
   if (label->merged_count_ > 1 || label->IsLoop()) {
     AddNode(label->control_);
     AddNode(label->effect_);
-    for (size_t i = 0; i < VarCount; i++) {
+    for (size_t i = 0; i < label->Count(); i++) {
       AddNode(label->bindings_[i]);
     }
   } else {
@@ -697,10 +775,9 @@ void GraphAssembler::Bind(GraphAssemblerLabel<VarCount>* label) {
 }
 
 template <typename... Vars>
-void GraphAssembler::Branch(Node* condition,
-                            GraphAssemblerLabel<sizeof...(Vars)>* if_true,
-                            GraphAssemblerLabel<sizeof...(Vars)>* if_false,
-                            Vars... vars) {
+void GraphAssembler::Branch(
+    Node* condition, GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* if_true,
+    GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* if_false, Vars... vars) {
   BranchHint hint = BranchHint::kNone;
   if (if_true->IsDeferred() != if_false->IsDeferred()) {
     hint = if_false->IsDeferred() ? BranchHint::kTrue : BranchHint::kFalse;
@@ -711,17 +788,17 @@ void GraphAssembler::Branch(Node* condition,
 
 template <typename... Vars>
 void GraphAssembler::BranchWithHint(
-    Node* condition, GraphAssemblerLabel<sizeof...(Vars)>* if_true,
-    GraphAssemblerLabel<sizeof...(Vars)>* if_false, BranchHint hint,
+    Node* condition, GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* if_true,
+    GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* if_false, BranchHint hint,
     Vars... vars) {
   BranchImpl(condition, if_true, if_false, hint, vars...);
 }
 
 template <typename... Vars>
-void GraphAssembler::BranchImpl(Node* condition,
-                                GraphAssemblerLabel<sizeof...(Vars)>* if_true,
-                                GraphAssemblerLabel<sizeof...(Vars)>* if_false,
-                                BranchHint hint, Vars... vars) {
+void GraphAssembler::BranchImpl(
+    Node* condition, GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* if_true,
+    GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* if_false, BranchHint hint,
+    Vars... vars) {
   DCHECK_NOT_NULL(control());
 
   Node* branch = graph()->NewNode(common()->Branch(hint), condition, control());
@@ -737,8 +814,8 @@ void GraphAssembler::BranchImpl(Node* condition,
 }
 
 template <typename... Vars>
-void GraphAssembler::Goto(GraphAssemblerLabel<sizeof...(Vars)>* label,
-                          Vars... vars) {
+void GraphAssembler::Goto(
+    GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* label, Vars... vars) {
   DCHECK_NOT_NULL(control());
   DCHECK_NOT_NULL(effect());
   MergeState(label, vars...);
@@ -748,9 +825,9 @@ void GraphAssembler::Goto(GraphAssemblerLabel<sizeof...(Vars)>* label,
 }
 
 template <typename... Vars>
-void GraphAssembler::GotoIf(Node* condition,
-                            GraphAssemblerLabel<sizeof...(Vars)>* label,
-                            BranchHint hint, Vars... vars) {
+void GraphAssembler::GotoIf(
+    Node* condition, GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* label,
+    BranchHint hint, Vars... vars) {
   Node* branch = graph()->NewNode(common()->Branch(hint), condition, control());
 
   control_ = graph()->NewNode(common()->IfTrue(), branch);
@@ -760,9 +837,9 @@ void GraphAssembler::GotoIf(Node* condition,
 }
 
 template <typename... Vars>
-void GraphAssembler::GotoIfNot(Node* condition,
-                               GraphAssemblerLabel<sizeof...(Vars)>* label,
-                               BranchHint hint, Vars... vars) {
+void GraphAssembler::GotoIfNot(
+    Node* condition, GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* label,
+    BranchHint hint, Vars... vars) {
   Node* branch = graph()->NewNode(common()->Branch(hint), condition, control());
 
   control_ = graph()->NewNode(common()->IfFalse(), branch);
@@ -772,18 +849,18 @@ void GraphAssembler::GotoIfNot(Node* condition,
 }
 
 template <typename... Vars>
-void GraphAssembler::GotoIf(Node* condition,
-                            GraphAssemblerLabel<sizeof...(Vars)>* label,
-                            Vars... vars) {
+void GraphAssembler::GotoIf(
+    Node* condition, GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* label,
+    Vars... vars) {
   BranchHint hint =
       label->IsDeferred() ? BranchHint::kFalse : BranchHint::kNone;
   return GotoIf(condition, label, hint, vars...);
 }
 
 template <typename... Vars>
-void GraphAssembler::GotoIfNot(Node* condition,
-                               GraphAssemblerLabel<sizeof...(Vars)>* label,
-                               Vars... vars) {
+void GraphAssembler::GotoIfNot(
+    Node* condition, GraphAssemblerLabel<LabelSizeForVars<Vars...>()>* label,
+    Vars... vars) {
   BranchHint hint = label->IsDeferred() ? BranchHint::kTrue : BranchHint::kNone;
   return GotoIfNot(condition, label, hint, vars...);
 }
