@@ -14,6 +14,8 @@
 #include "src/execution/vm-state-inl.h"
 #include "src/heap/allocation-observer.h"
 #include "src/heap/array-buffer-sweeper.h"
+#include "src/heap/gc-tracer-inl.h"
+#include "src/heap/gc-tracer.h"
 #include "src/heap/heap.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/memory-allocator.h"
@@ -671,7 +673,11 @@ PagedSpaceBase::RawAllocateBackground(LocalHeap* local_heap,
   if (collector->sweeping_in_progress()) {
     // First try to refill the free-list, concurrent sweeper threads
     // may have freed some objects in the meantime.
-    RefillFreeList(collector->sweeper());
+    {
+      TRACE_GC_EPOCH(heap()->tracer(), GCTracer::Scope::MC_BACKGROUND_SWEEPING,
+                     ThreadKind::kBackground);
+      RefillFreeList(collector->sweeper());
+    }
 
     // Retry the free list allocation.
     result = TryAllocationFromFreeListBackground(min_size_in_bytes,
@@ -681,13 +687,17 @@ PagedSpaceBase::RawAllocateBackground(LocalHeap* local_heap,
     if (IsSweepingAllowedOnThread(local_heap)) {
       // Now contribute to sweeping from background thread and then try to
       // reallocate.
-      const int kMaxPagesToSweep = 1;
-      int max_freed = collector->sweeper()->ParallelSweepSpace(
-          identity(), Sweeper::SweepingMode::kLazyOrConcurrent,
-          static_cast<int>(min_size_in_bytes), kMaxPagesToSweep);
-
-      // Keep new space sweeping atomic.
-      RefillFreeList(collector->sweeper());
+      int max_freed;
+      {
+        TRACE_GC_EPOCH(heap()->tracer(),
+                       GCTracer::Scope::MC_BACKGROUND_SWEEPING,
+                       ThreadKind::kBackground);
+        const int kMaxPagesToSweep = 1;
+        max_freed = collector->sweeper()->ParallelSweepSpace(
+            identity(), Sweeper::SweepingMode::kLazyOrConcurrent,
+            static_cast<int>(min_size_in_bytes), kMaxPagesToSweep);
+        RefillFreeList(collector->sweeper());
+      }
 
       if (static_cast<size_t>(max_freed) >= min_size_in_bytes) {
         result = TryAllocationFromFreeListBackground(min_size_in_bytes,
@@ -706,10 +716,12 @@ PagedSpaceBase::RawAllocateBackground(LocalHeap* local_heap,
   if (collector->sweeping_in_progress()) {
     // Complete sweeping for this space.
     if (IsSweepingAllowedOnThread(local_heap)) {
+      TRACE_GC_EPOCH(heap()->tracer(), GCTracer::Scope::MC_BACKGROUND_SWEEPING,
+                     ThreadKind::kBackground);
       collector->DrainSweepingWorklistForSpace(identity());
-    }
 
-    RefillFreeList(collector->sweeper());
+      RefillFreeList(collector->sweeper());
+    }
 
     // Last try to acquire memory from free list.
     return TryAllocationFromFreeListBackground(min_size_in_bytes,
@@ -995,7 +1007,16 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
   if (collector->sweeping_in_progress()) {
     // First try to refill the free-list, concurrent sweeper threads
     // may have freed some objects in the meantime.
-    RefillFreeList(collector->sweeper());
+    {
+      const bool is_main_thread =
+          heap()->IsMainThread() || heap()->IsSharedMainThread();
+      TRACE_GC_EPOCH(
+          heap()->tracer(),
+          is_main_thread ? GCTracer::Scope::MC_SWEEP
+                         : GCTracer::Scope::MC_BACKGROUND_SWEEPING,
+          is_main_thread ? ThreadKind::kMain : ThreadKind::kBackground);
+      RefillFreeList(collector->sweeper());
+    }
 
     // Retry the free list allocation.
     if (TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
@@ -1045,6 +1066,12 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
 bool PagedSpaceBase::ContributeToSweepingMain(int required_freed_bytes,
                                               int max_pages, int size_in_bytes,
                                               AllocationOrigin origin) {
+  const bool is_main_thread =
+      heap()->IsMainThread() || heap()->IsSharedMainThread();
+  TRACE_GC_EPOCH(heap()->tracer(),
+                 is_main_thread ? GCTracer::Scope::MC_SWEEP
+                                : GCTracer::Scope::MC_BACKGROUND_SWEEPING,
+                 is_main_thread ? ThreadKind::kMain : ThreadKind::kBackground);
   // TODO(v8:12612): New space is not currently swept so new space allocation
   // shoudl not contribute to sweeping, Revisit this once sweeping for young gen
   // is implemented.
