@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0cc24d9_7ab32d3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-22T09:36:29Z",
+      "side": 1,
+      "message": "This is the merged CL implementing the rab/gsab indexing. PTAL, thanks",
+      "revId": "f1e034d210e7ba4ac069cb4a8a95ad8bb8111fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
