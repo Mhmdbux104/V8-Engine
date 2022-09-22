@@ -39,6 +39,30 @@
       },
       "revId": "df4cd5a3a94d40356ad33de0948556d9110f930a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2940dcb8_6b0a3432",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-09-22T12:32:50Z",
+      "side": 1,
+      "message": "Actually, I was wrong: The position can never be elevated to a statement position, since there\u0027s always some bytecode emitted (either the `%_CreateIterResultObject` in case of `yield` or the `%_AsyncFunctionAwait` in case of `await`).\n\nWe cannot remove `DEBUG_BREAK_SLOT_AT_SUSPEND` entirely unfortunately, since we need to know whether a BreakLocation is on a suspend for the generator stepping, but also for flooding all \"return or suspend\" locations for step out.",
+      "parentUuid": "62036880_de321518",
+      "range": {
+        "startLine": 252,
+        "startChar": 31,
+        "endLine": 252,
+        "endChar": 58
+      },
+      "revId": "df4cd5a3a94d40356ad33de0948556d9110f930a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
