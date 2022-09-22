@@ -359,17 +359,57 @@ namespace {
 #ifdef V8_ENABLE_SANDBOX
 // ArrayBufferAllocator to use when sandboxed pointers are used in which case
 // all ArrayBuffer backing stores need to be allocated inside the sandbox.
-// Note, the current implementation is extremely inefficient as it uses the
-// BoundedPageAllocator. In the future, we'll need a proper allocator
-// implementation.
+// TODO(chromium:1340224): replace this with a more efficient allocator.
 class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
  public:
-  ArrayBufferAllocator() { CHECK(page_allocator_); }
+  ArrayBufferAllocator() {
+    CHECK(i::GetProcessWideSandbox()->is_initialized());
+    VirtualAddressSpace* vas = i::GetProcessWideSandbox()->address_space();
+    constexpr size_t backing_memory_size = 8ULL * i::GB;
+    i::Address backing_memory_base = vas->AllocatePages(
+        VirtualAddressSpace::kNoHint, backing_memory_size,
+        vas->allocation_granularity(), PagePermissions::kNoAccess);
+    if (!backing_memory_base) {
+      i::V8::FatalProcessOutOfMemory(
+          nullptr, "Could not reserve backing memory for ArrayBufferAllocator");
+    }
+    region_alloc_ = std::make_unique<base::RegionAllocator>(
+        backing_memory_base, backing_memory_size, kAllocationGranularity);
+    end_of_accessible_region_ = region_alloc_->begin();
+
+    // Install a on-split callback to determine how much of the backing memory
+    // is used and must therefore be accessible.
+    region_alloc_->set_on_split_callback([this](i::Address start, size_t size) {
+      i::Address end = start + size;
+      if (end > end_of_accessible_region_) {
+        VirtualAddressSpace* vas = i::GetProcessWideSandbox()->address_space();
+        i::Address new_end_of_accessible_region =
+            RoundUp(end, vas->allocation_granularity());
+        size_t newly_accessible_size =
+            new_end_of_accessible_region - end_of_accessible_region_;
+        CHECK(vas->SetPagePermissions(end_of_accessible_region_,
+                                      newly_accessible_size,
+                                      PagePermissions::kReadWrite));
+        end_of_accessible_region_ = new_end_of_accessible_region;
+      }
+    });
+  }
+
+  ~ArrayBufferAllocator() {
+    // The sandbox may already have been torn down, in which case there's no
+    // need to free any memory.
+    if (i::GetProcessWideSandbox()->is_initialized()) {
+      VirtualAddressSpace* vas = i::GetProcessWideSandbox()->address_space();
+      vas->FreePages(region_alloc_->begin(), region_alloc_->size());
+    }
+  }
 
   void* Allocate(size_t length) override {
-    return page_allocator_->AllocatePages(nullptr, RoundUp(length, page_size_),
-                                          page_size_,
-                                          PageAllocator::kReadWrite);
+    length = RoundUp(length, kAllocationGranularity);
+    base::MutexGuard guard(&mutex_);
+    void* mem = reinterpret_cast<void*>(region_alloc_->AllocateRegion(length));
+    memset(mem, 0, length);
+    return mem;
   }
 
   void* AllocateUninitialized(size_t length) override {
@@ -377,12 +417,18 @@ class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
   }
 
   void Free(void* data, size_t length) override {
-    page_allocator_->FreePages(data, RoundUp(length, page_size_));
+    base::MutexGuard guard(&mutex_);
+    region_alloc_->FreeRegion(reinterpret_cast<i::Address>(data));
   }
 
  private:
-  PageAllocator* page_allocator_ = internal::GetArrayBufferPageAllocator();
-  const size_t page_size_ = page_allocator_->AllocatePageSize();
+  // Use a region allocator with a "page size" of 128 bytes as a reasonable
+  // compromise between the number of regions it has to manage and the amount
+  // of memory wasted due to rounding allocation sizes up to the page size.
+  static constexpr size_t kAllocationGranularity = 128;
+  std::unique_ptr<base::RegionAllocator> region_alloc_;
+  size_t end_of_accessible_region_;
+  base::Mutex mutex_;
 };
 
 #else
