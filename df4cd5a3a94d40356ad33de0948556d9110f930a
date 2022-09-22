@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1822d1d2_9113486e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-09-22T11:02:54Z",
+      "side": 1,
+      "message": "Hey Kim \u0026 Leszek,\n\nCould you take a look please?\n\nthanks,\nBenedikt",
+      "revId": "df4cd5a3a94d40356ad33de0948556d9110f930a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
