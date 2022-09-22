@@ -7,6 +7,7 @@
 #include "src/json/json-parser.h"
 #include "src/json/json-stringifier.h"
 #include "src/logging/counters.h"
+#include "src/objects/js-raw-json.h"
 #include "src/objects/objects-inl.h"
 
 namespace v8 {
@@ -35,6 +36,12 @@ BUILTIN(JsonStringify) {
   Handle<Object> indent = args.atOrUndefined(isolate, 3);
   RETURN_RESULT_OR_FAILURE(isolate,
                            JsonStringify(isolate, object, replacer, indent));
+}
+
+BUILTIN(JsonRawJson) {
+  HandleScope scope(isolate);
+  Handle<Object> text = args.atOrUndefined(isolate, 1);
+  RETURN_RESULT_OR_FAILURE(isolate, JSRawJson::Create(isolate, text));
 }
 
 }  // namespace internal

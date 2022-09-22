@@ -122,20 +122,32 @@ static const constexpr uint8_t character_json_scan_flags[256] = {
 }  // namespace
 
 MaybeHandle<Object> JsonParseInternalizer::Internalize(Isolate* isolate,
-                                                       Handle<Object> object,
-                                                       Handle<Object> reviver) {
+                                                       Handle<Object> result,
+                                                       Handle<Object> reviver,
+                                                       Handle<String> source) {
   DCHECK(reviver->IsCallable());
-  JsonParseInternalizer internalizer(isolate,
-                                     Handle<JSReceiver>::cast(reviver));
+  JsonParseInternalizer internalizer(isolate, Handle<JSReceiver>::cast(reviver),
+                                     source);
   Handle<JSObject> holder =
       isolate->factory()->NewJSObject(isolate->object_function());
   Handle<String> name = isolate->factory()->empty_string();
-  JSObject::AddProperty(isolate, holder, name, object, NONE);
-  return internalizer.InternalizeJsonProperty(holder, name);
+  if (!v8_flags.harmony_json_parse_with_source) {
+    JSObject::AddProperty(isolate, holder, name, result, NONE);
+    return internalizer.InternalizeJsonProperty(holder, name,
+                                                MaybeHandle<Object>());
+  } else {
+    DCHECK(result->IsFixedArray());
+    Handle<FixedArray> array = Handle<FixedArray>::cast(result);
+    Handle<Object> object(array->get(0), isolate);
+    Handle<Object> val_node(array->get(1), isolate);
+    JSObject::AddProperty(isolate, holder, name, object, NONE);
+    return internalizer.InternalizeJsonProperty(holder, name, val_node);
+  }
 }
 
 MaybeHandle<Object> JsonParseInternalizer::InternalizeJsonProperty(
-    Handle<JSReceiver> holder, Handle<String> name) {
+    Handle<JSReceiver> holder, Handle<String> name,
+    MaybeHandle<Object> val_node) {
   HandleScope outer_scope(isolate_);
   Handle<Object> value;
   ASSIGN_RETURN_ON_EXCEPTION(
@@ -151,11 +163,30 @@ MaybeHandle<Object> JsonParseInternalizer::InternalizeJsonProperty(
           isolate_, length_object,
           Object::GetLengthFromArrayLike(isolate_, object), Object);
       double length = length_object->Number();
-      for (double i = 0; i < length; i++) {
-        HandleScope inner_scope(isolate_);
-        Handle<Object> index = isolate_->factory()->NewNumber(i);
-        Handle<String> index_name = isolate_->factory()->NumberToString(index);
-        if (!RecurseAndApply(object, index_name)) return MaybeHandle<Object>();
+
+      if (!v8_flags.harmony_json_parse_with_source) {
+        DCHECK(val_node.is_null());
+        for (double i = 0; i < length; i++) {
+          HandleScope inner_scope(isolate_);
+          Handle<Object> index = isolate_->factory()->NewNumber(i);
+          Handle<String> index_name =
+              isolate_->factory()->NumberToString(index);
+          if (!RecurseAndApply(object, index_name, MaybeHandle<Object>()))
+            return MaybeHandle<Object>();
+        }
+      } else {
+        DCHECK(val_node.ToHandleChecked()->IsFixedArray());
+        Handle<FixedArray> val_nodes =
+            Handle<FixedArray>::cast(val_node.ToHandleChecked());
+        for (double i = 0; i < length; i++) {
+          HandleScope inner_scope(isolate_);
+          Handle<Object> index = isolate_->factory()->NewNumber(i);
+          Handle<String> index_name =
+              isolate_->factory()->NumberToString(index);
+          if (!RecurseAndApply(object, index_name,
+                               handle(val_nodes->get(i), isolate_)))
+            return MaybeHandle<Object>();
+        }
       }
     } else {
       Handle<FixedArray> contents;
@@ -165,28 +196,71 @@ MaybeHandle<Object> JsonParseInternalizer::InternalizeJsonProperty(
                                   ENUMERABLE_STRINGS,
                                   GetKeysConversion::kConvertToString),
           Object);
-      for (int i = 0; i < contents->length(); i++) {
-        HandleScope inner_scope(isolate_);
-        Handle<String> key_name(String::cast(contents->get(i)), isolate_);
-        if (!RecurseAndApply(object, key_name)) return MaybeHandle<Object>();
+      if (!v8_flags.harmony_json_parse_with_source) {
+        DCHECK(val_node.is_null());
+        for (int i = 0; i < contents->length(); i++) {
+          HandleScope inner_scope(isolate_);
+          Handle<String> key_name(String::cast(contents->get(i)), isolate_);
+          if (!RecurseAndApply(object, key_name, MaybeHandle<Object>()))
+            return MaybeHandle<Object>();
+        }
+      } else {
+        DCHECK(val_node.ToHandleChecked()->IsObjectHashTable());
+        Handle<ObjectHashTable> val_nodes =
+            Handle<ObjectHashTable>::cast(val_node.ToHandleChecked());
+        for (int i = 0; i < contents->length(); i++) {
+          HandleScope inner_scope(isolate_);
+          Handle<String> key_name(String::cast(contents->get(i)), isolate_);
+          Handle<Object> node = handle(val_nodes->Lookup(key_name), isolate_);
+          DCHECK(!node->IsTheHole());
+          if (!RecurseAndApply(object, key_name, node))
+            return MaybeHandle<Object>();
+        }
       }
     }
   }
-  Handle<Object> argv[] = {name, value};
   Handle<Object> result;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate_, result, Execution::Call(isolate_, reviver_, holder, 2, argv),
-      Object);
+  if (!v8_flags.harmony_json_parse_with_source) {
+    Handle<Object> argv[] = {name, value};
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate_, result, Execution::Call(isolate_, reviver_, holder, 2, argv),
+        Object);
+  } else {
+    DCHECK(!val_node.is_null());
+    Handle<JSObject> context =
+        isolate_->factory()->NewJSObject(isolate_->object_function());
+    if (!value->IsJSReceiver()) {
+      DCHECK(val_node.ToHandleChecked()->IsFixedArray());
+      Handle<FixedArray> pos =
+          Handle<FixedArray>::cast(val_node.ToHandleChecked());
+      int start_position;
+      int end_position;
+      CHECK(pos->get(0).ToInt32(&start_position));
+      CHECK(pos->get(1).ToInt32(&end_position));
+      Handle<String> val_node_text = isolate_->factory()->NewSubString(
+          source_, start_position, end_position);
+      JSReceiver::CreateDataProperty(
+          isolate_, context,
+          isolate_->factory()->NewStringFromAsciiChecked("source"),
+          val_node_text, Just(kThrowOnError))
+          .Check();
+    }
+    Handle<Object> argv[] = {name, value, context};
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate_, result, Execution::Call(isolate_, reviver_, holder, 3, argv),
+        Object);
+  }
   return outer_scope.CloseAndEscape(result);
 }
 
 bool JsonParseInternalizer::RecurseAndApply(Handle<JSReceiver> holder,
-                                            Handle<String> name) {
+                                            Handle<String> name,
+                                            MaybeHandle<Object> val_node) {
   STACK_CHECK(isolate_, false);
 
   Handle<Object> result;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate_, result, InternalizeJsonProperty(holder, name), false);
+      isolate_, result, InternalizeJsonProperty(holder, name, val_node), false);
   Maybe<bool> change_result = Nothing<bool>();
   if (result->IsUndefined(isolate_)) {
     change_result = JSReceiver::DeletePropertyOrElement(holder, name,
@@ -403,13 +477,26 @@ JsonParser<Char>::~JsonParser() {
 }
 
 template <typename Char>
-MaybeHandle<Object> JsonParser<Char>::ParseJson() {
-  MaybeHandle<Object> result = ParseJsonValue();
-  if (!Check(JsonToken::EOS))
+MaybeHandle<Object> JsonParser<Char>::ParseJson(Handle<Object> reviver) {
+  Handle<Object> result;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate(), result, ParseJsonValue(), Object);
+  if (!Check(JsonToken::EOS)) {
     ReportUnexpectedToken(
         peek(), MessageTemplate::kJsonParseUnexpectedNonWhiteSpaceCharacter);
-  if (isolate_->has_pending_exception()) return MaybeHandle<Object>();
-  return result;
+    return MaybeHandle<Object>();
+  }
+  if (reviver->IsCallable()) {
+    return JsonParseInternalizer::Internalize(isolate(), result, reviver,
+                                              source_);
+  }
+  if (!v8_flags.harmony_json_parse_with_source) {
+    return result;
+  } else {
+    DCHECK(result->IsFixedArray());
+    Handle<FixedArray> array = Handle<FixedArray>::cast(result);
+    DCHECK_EQ(2, array->length());
+    return handle(array->get(0), isolate());
+  }
 }
 
 MaybeHandle<Object> InternalizeJsonProperty(Handle<JSObject> holder,
@@ -788,6 +875,60 @@ Handle<Object> JsonParser<Char>::BuildJsonArray(
   return array;
 }
 
+// Parse rawJSON value.
+template <typename Char>
+bool JsonParser<Char>::ParseRawJson() {
+  if (end_ == cursor_) {
+    isolate_->Throw(*isolate_->factory()->NewSyntaxError(
+        MessageTemplate::kInvalidRawJsonValue));
+    return false;
+  }
+  next_ = V8_LIKELY(*cursor_ <= unibrow::Latin1::kMaxChar)
+              ? one_char_json_tokens[*cursor_]
+              : JsonToken::ILLEGAL;
+  switch (peek()) {
+    case JsonToken::STRING:
+      Consume(JsonToken::STRING);
+      ScanJsonString(false);
+      break;
+
+    case JsonToken::NUMBER:
+      ParseJsonNumber();
+      break;
+
+    case JsonToken::TRUE_LITERAL:
+      ScanLiteral("true");
+      break;
+
+    case JsonToken::FALSE_LITERAL:
+      ScanLiteral("false");
+      break;
+
+    case JsonToken::NULL_LITERAL:
+      ScanLiteral("null");
+      break;
+
+    case JsonToken::LBRACE:
+    case JsonToken::LBRACK:
+    case JsonToken::COLON:
+    case JsonToken::COMMA:
+    case JsonToken::ILLEGAL:
+    case JsonToken::RBRACE:
+    case JsonToken::RBRACK:
+    case JsonToken::EOS:
+    case JsonToken::WHITESPACE:
+      ReportUnexpectedCharacter(CurrentCharacter());
+      return false;
+  }
+  if (isolate_->has_pending_exception()) return false;
+  if (cursor_ != end_) {
+    isolate_->Throw(*isolate_->factory()->NewSyntaxError(
+        MessageTemplate::kInvalidRawJsonValue));
+    return false;
+  }
+  return true;
+}
+
 // Parse any JSON value.
 template <typename Char>
 MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
@@ -800,6 +941,13 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
   JsonContinuation cont(isolate_, JsonContinuation::kReturn, 0);
 
   Handle<Object> value;
+  Handle<Object> val_node;
+  int start_position;
+  int end_position;
+  Handle<FixedArray> pos;
+  SmallVector<Handle<Object>> element_val_node_stack;
+  SmallVector<Handle<Object>> property_val_node_stack;
+  Handle<FixedArray> result;
   while (true) {
     // Produce a json value.
     //
@@ -810,6 +958,11 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
       SkipWhitespace();
       // The switch is immediately followed by 'break' so we can use 'break' to
       // break out of the loop, and 'continue' to continue the loop.
+
+      if (v8_flags.harmony_json_parse_with_source) {
+        start_position = position();
+        pos = factory()->NewFixedArray(2);
+      }
       switch (peek()) {
         case JsonToken::STRING:
           Consume(JsonToken::STRING);
@@ -837,6 +990,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
           ExpectNext(JsonToken::STRING,
                      MessageTemplate::kJsonParseExpectedPropNameOrRBrace);
           property_stack.emplace_back(ScanJsonPropertyKey(&cont));
+          property_val_node_stack.emplace_back(Handle<Object>());
 
           ExpectNext(JsonToken::COLON,
                      MessageTemplate::kJsonParseExpectedColonAfterPropertyName);
@@ -892,7 +1046,12 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
         case JsonToken::WHITESPACE:
           UNREACHABLE();
       }
-
+      if (v8_flags.harmony_json_parse_with_source) {
+        end_position = position();
+        pos->set(0, Smi::FromInt(start_position));
+        pos->set(1, Smi::FromInt(end_position));
+        val_node = pos;
+      }
       // Done producing a value, consume it.
       break;
     }
@@ -906,11 +1065,22 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
       // break out of the loop, and 'continue' to continue the loop.
       switch (cont.type()) {
         case JsonContinuation::kReturn:
-          return cont.scope.CloseAndEscape(value);
+          if (!v8_flags.harmony_json_parse_with_source) {
+            return cont.scope.CloseAndEscape(value);
+          } else {
+            DCHECK(!val_node.is_null());
+            result = factory()->NewFixedArray(2);
+            result->set(0, *value);
+            result->set(1, *val_node);
+            return cont.scope.CloseAndEscape(result);
+          }
 
         case JsonContinuation::kObjectProperty: {
           // Store the previous property value into its property info.
           property_stack.back().value = value;
+          if (v8_flags.harmony_json_parse_with_source) {
+            property_val_node_stack.back() = val_node;
+          }
 
           if (V8_LIKELY(Check(JsonToken::COMMA))) {
             // Parse the property key.
@@ -919,6 +1089,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
                 MessageTemplate::kJsonParseExpectedDoubleQuotedPropertyName);
 
             property_stack.emplace_back(ScanJsonPropertyKey(&cont));
+            property_val_node_stack.emplace_back(Handle<Object>());
             ExpectNext(JsonToken::COLON);
 
             // Break to start producing the subsequent property value.
@@ -941,12 +1112,35 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
             }
           }
           value = BuildJsonObject(cont, property_stack, feedback);
-          property_stack.resize_no_init(cont.index);
           Expect(JsonToken::RBRACE,
                  MessageTemplate::kJsonParseExpectedCommaOrRBrace);
-
           // Return the object.
-          value = cont.scope.CloseAndEscape(value);
+          if (!v8_flags.harmony_json_parse_with_source) {
+            value = cont.scope.CloseAndEscape(value);
+          } else {
+            size_t start = cont.index;
+            int length = static_cast<int>(property_stack.size() - start);
+            Handle<ObjectHashTable> table =
+                ObjectHashTable::New(isolate(), length);
+            for (int i = 0; i < length; i++) {
+              const JsonProperty& property = property_stack[start + i];
+              if (property.string.is_index()) {
+                table = ObjectHashTable::Put(
+                    table, factory()->Uint32ToString(property.string.index()),
+                    property_val_node_stack[start + i]);
+              } else {
+                table =
+                    ObjectHashTable::Put(table, MakeString(property.string),
+                                         property_val_node_stack[start + i]);
+              }
+            }
+            property_val_node_stack.resize_no_init(cont.index);
+            Object value_obj = *value;
+            val_node = cont.scope.CloseAndEscape(table);
+            value = cont.scope.CloseAndEscape(handle(value_obj, isolate_));
+          }
+          property_stack.resize_no_init(cont.index);
+
           // Pop the continuation.
           cont = std::move(cont_stack.back());
           cont_stack.pop_back();
@@ -957,16 +1151,31 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
         case JsonContinuation::kArrayElement: {
           // Store the previous element on the stack.
           element_stack.emplace_back(value);
+          if (v8_flags.harmony_json_parse_with_source) {
+            element_val_node_stack.emplace_back(val_node);
+          }
           // Break to start producing the subsequent element value.
           if (V8_LIKELY(Check(JsonToken::COMMA))) break;
 
           value = BuildJsonArray(cont, element_stack);
-          element_stack.resize_no_init(cont.index);
           Expect(JsonToken::RBRACK,
                  MessageTemplate::kJsonParseExpectedCommaOrRBrack);
-
           // Return the array.
-          value = cont.scope.CloseAndEscape(value);
+          if (!v8_flags.harmony_json_parse_with_source) {
+            value = cont.scope.CloseAndEscape(value);
+          } else {
+            size_t start = cont.index;
+            int length = static_cast<int>(element_stack.size() - start);
+            Handle<FixedArray> array = factory()->NewFixedArray(length);
+            for (int i = 0; i < length; i++) {
+              array->set(i, *element_val_node_stack[start + i]);
+            }
+            element_val_node_stack.resize_no_init(cont.index);
+            Object value_obj = *value;
+            val_node = cont.scope.CloseAndEscape(array);
+            value = cont.scope.CloseAndEscape(handle(value_obj, isolate_));
+          }
+          element_stack.resize_no_init(cont.index);
           // Pop the continuation.
           cont = std::move(cont_stack.back());
           cont_stack.pop_back();
