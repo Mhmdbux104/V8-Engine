@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4261edba_a42a5b30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-22T14:01:00Z",
+      "side": 1,
+      "message": "PTAL, I\u0027m working on a followup that moves this to graph assembler but I\u0027m not sure I want to pack a refactor in together with a behaviour change.",
+      "revId": "9ae38340b09ceb02348e71f8fd1636805a65b72c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
