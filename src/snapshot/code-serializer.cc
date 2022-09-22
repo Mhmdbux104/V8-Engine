@@ -505,7 +505,7 @@ CodeSerializer::StartDeserializeOffThread(LocalIsolate* local_isolate,
                                           AlignedCachedData* cached_data) {
   OffThreadDeserializeData result;
 
-  DCHECK(!local_isolate->heap()->HasPersistentHandles());
+  DCHECK_DEBUG(!local_isolate->heap()->HasPersistentHandles());
 
   const SerializedCodeData scd =
       SerializedCodeData::FromCachedDataWithoutSource(
@@ -578,7 +578,7 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::FinishOffThreadDeserialize(
   }
 
   // Change the result persistent handle into a regular handle.
-  DCHECK(data.persistent_handles->Contains(result.location()));
+  DCHECK_DEBUG(data.persistent_handles->Contains(result.location()));
   result = handle(*result, isolate);
 
   if (background_merge_task &&
@@ -602,7 +602,7 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::FinishOffThreadDeserialize(
     Handle<WeakArrayList> list = isolate->factory()->script_list();
     for (Handle<Script> script : data.scripts) {
       BaselineBatchCompileIfSparkplugCompiled(isolate, *script);
-      DCHECK(data.persistent_handles->Contains(script.location()));
+      DCHECK_DEBUG(data.persistent_handles->Contains(script.location()));
       list = WeakArrayList::AddToEnd(isolate, list,
                                      MaybeObjectHandle::Weak(script));
     }

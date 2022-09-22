@@ -4516,7 +4516,7 @@ void DescriptorArray::Sort() {
       parent_index = child_index;
     }
   }
-  DCHECK(IsSortedNoDuplicates());
+  DCHECK_DEBUG(IsSortedNoDuplicates());
 }
 
 void DescriptorArray::CheckNameCollisionDuringInsertion(Descriptor* desc,
@@ -4737,7 +4737,7 @@ void WriteFixedArrayToFlat(FixedArray fixed_array, int length, String separator,
       String string = String::cast(element);
       const int string_length = string.length();
 
-      DCHECK(string_length == 0 || sink < sink_end);
+      DCHECK_DEBUG(string_length == 0 || sink < sink_end);
       String::WriteToFlat(string, sink, 0, string_length);
       sink += string_length;
 

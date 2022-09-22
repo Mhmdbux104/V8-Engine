@@ -341,7 +341,7 @@ class Serializer : public SerializerDeserializer {
     static const int kNotFound = -1;
 
     int Find(HeapObject object) {
-      DCHECK(!AllowGarbageCollection::IsAllowed());
+      DCHECK_DEBUG(!AllowGarbageCollection::IsAllowed());
       for (int i = 0; i < kSize; i++) {
         if (circular_queue_[i] == object.ptr()) {
           return i;

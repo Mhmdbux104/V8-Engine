@@ -153,7 +153,7 @@ PersistentHandlesScope::PersistentHandlesScope(Isolate* isolate)
 }
 
 PersistentHandlesScope::~PersistentHandlesScope() {
-  DCHECK(handles_detached_);
+  DCHECK_DEBUG(handles_detached_);
   impl_->isolate()->handle_scope_data()->level--;
   DCHECK_EQ(impl_->isolate()->handle_scope_data()->level, prev_level_);
 }

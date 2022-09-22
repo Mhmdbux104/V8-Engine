@@ -469,7 +469,7 @@ class PrimitiveValueMirror final : public ValueMirror {
           .build();
     }
 
-    DCHECK(false);
+    DCHECK_DEBUG(false);
     // Fallback.
     return protocol::Runtime::WebDriverValue::create()
         .setType(protocol::Runtime::WebDriverValue::TypeEnum::Object)

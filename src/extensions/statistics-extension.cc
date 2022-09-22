@@ -141,7 +141,7 @@ void StatisticsExtension::GetCounters(
   {
     HeapObjectIterator iterator(
         reinterpret_cast<Isolate*>(args.GetIsolate())->heap());
-    DCHECK(!AllowGarbageCollection::IsAllowed());
+    DCHECK_DEBUG(!AllowGarbageCollection::IsAllowed());
     for (HeapObject obj = iterator.Next(); !obj.is_null();
          obj = iterator.Next()) {
       Object maybe_source_positions;

@@ -503,7 +503,7 @@ class ExpressionParsingScope : public ExpressionScope<Types> {
     }
   }
 
-  ~ExpressionParsingScope() { DCHECK(this->has_error() || verified_); }
+  ~ExpressionParsingScope() { DCHECK_DEBUG(this->has_error() || verified_); }
 
   ExpressionT ValidateAndRewriteReference(ExpressionT expression, int beg_pos,
                                           int end_pos) {
@@ -546,7 +546,7 @@ class ExpressionParsingScope : public ExpressionScope<Types> {
   }
 
   void ClearExpressionError() {
-    DCHECK(verified_);
+    DCHECK_DEBUG(verified_);
 #ifdef DEBUG
     verified_ = false;
 #endif
@@ -554,7 +554,7 @@ class ExpressionParsingScope : public ExpressionScope<Types> {
   }
 
   void ClearPatternError() {
-    DCHECK(verified_);
+    DCHECK_DEBUG(verified_);
 #ifdef DEBUG
     verified_ = false;
 #endif

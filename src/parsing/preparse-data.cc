@@ -123,7 +123,7 @@ void PreparseDataBuilder::DataGatheringScope::Close() {
 }
 
 void PreparseDataBuilder::ByteData::Start(std::vector<uint8_t>* buffer) {
-  DCHECK(!is_finalized_);
+  DCHECK_DEBUG(!is_finalized_);
   byte_data_ = buffer;
   DCHECK_EQ(byte_data_->size(), 0);
   DCHECK_EQ(index_, 0);
@@ -161,7 +161,7 @@ void PreparseDataBuilder::ByteData::Add(uint8_t byte) {
 
 #ifdef DEBUG
 void PreparseDataBuilder::ByteData::WriteUint32(uint32_t data) {
-  DCHECK(!is_finalized_);
+  DCHECK_DEBUG(!is_finalized_);
   Add(kUint32Size);
   Add(data & 0xFF);
   Add((data >> 8) & 0xFF);
@@ -199,7 +199,7 @@ void PreparseDataBuilder::ByteData::WriteVarint32(uint32_t data) {
 }
 
 void PreparseDataBuilder::ByteData::WriteUint8(uint8_t data) {
-  DCHECK(!is_finalized_);
+  DCHECK_DEBUG(!is_finalized_);
 #ifdef DEBUG
   // Save expected item size in debug mode.
   Add(kUint8Size);
@@ -209,7 +209,7 @@ void PreparseDataBuilder::ByteData::WriteUint8(uint8_t data) {
 }
 
 void PreparseDataBuilder::ByteData::WriteQuarter(uint8_t data) {
-  DCHECK(!is_finalized_);
+  DCHECK_DEBUG(!is_finalized_);
   DCHECK_LE(data, 3);
   if (free_quarters_in_last_byte_ == 0) {
 #ifdef DEBUG
@@ -249,12 +249,12 @@ bool PreparseDataBuilder::HasDataForParent() const {
 }
 
 void PreparseDataBuilder::AddChild(PreparseDataBuilder* child) {
-  DCHECK(!finalized_children_);
+  DCHECK_DEBUG(!finalized_children_);
   children_buffer_.Add(child);
 }
 
 void PreparseDataBuilder::FinalizeChildren(Zone* zone) {
-  DCHECK(!finalized_children_);
+  DCHECK_DEBUG(!finalized_children_);
   base::Vector<PreparseDataBuilder*> children =
       CloneVector(zone, children_buffer_.ToConstVector());
   children_buffer_.Rewind();
@@ -324,7 +324,7 @@ void PreparseDataBuilder::SaveScopeAllocationData(DeclarationScope* scope,
   byte_data_.WriteUint32(0);
 #endif
   byte_data_.Reserve(children_.size() * kSkippableFunctionMaxDataSize);
-  DCHECK(finalized_children_);
+  DCHECK_DEBUG(finalized_children_);
   for (const auto& builder : children_) {
     // Keep track of functions with inner data. {children_} contains also the
     // builders that have no inner functions at all.
@@ -429,7 +429,7 @@ void PreparseDataBuilder::SaveDataForInnerScopes(Scope* scope) {
 
 Handle<PreparseData> PreparseDataBuilder::ByteData::CopyToHeap(
     Isolate* isolate, int children_length) {
-  DCHECK(is_finalized_);
+  DCHECK_DEBUG(is_finalized_);
   int data_length = zone_byte_data_.length();
   Handle<PreparseData> data =
       isolate->factory()->NewPreparseData(data_length, children_length);
@@ -439,7 +439,7 @@ Handle<PreparseData> PreparseDataBuilder::ByteData::CopyToHeap(
 
 Handle<PreparseData> PreparseDataBuilder::ByteData::CopyToLocalHeap(
     LocalIsolate* isolate, int children_length) {
-  DCHECK(is_finalized_);
+  DCHECK_DEBUG(is_finalized_);
   int data_length = zone_byte_data_.length();
   Handle<PreparseData> data =
       isolate->factory()->NewPreparseData(data_length, children_length);
@@ -449,11 +449,11 @@ Handle<PreparseData> PreparseDataBuilder::ByteData::CopyToLocalHeap(
 
 Handle<PreparseData> PreparseDataBuilder::Serialize(Isolate* isolate) {
   DCHECK(HasData());
-  DCHECK(!ThisOrParentBailedOut());
+  DCHECK_DEBUG(!ThisOrParentBailedOut());
   Handle<PreparseData> data =
       byte_data_.CopyToHeap(isolate, num_inner_with_data_);
   int i = 0;
-  DCHECK(finalized_children_);
+  DCHECK_DEBUG(finalized_children_);
   for (const auto& builder : children_) {
     if (!builder->HasData()) continue;
     Handle<PreparseData> child_data = builder->Serialize(isolate);
@@ -465,11 +465,11 @@ Handle<PreparseData> PreparseDataBuilder::Serialize(Isolate* isolate) {
 
 Handle<PreparseData> PreparseDataBuilder::Serialize(LocalIsolate* isolate) {
   DCHECK(HasData());
-  DCHECK(!ThisOrParentBailedOut());
+  DCHECK_DEBUG(!ThisOrParentBailedOut());
   Handle<PreparseData> data =
       byte_data_.CopyToLocalHeap(isolate, num_inner_with_data_);
   int i = 0;
-  DCHECK(finalized_children_);
+  DCHECK_DEBUG(finalized_children_);
   for (const auto& builder : children_) {
     if (!builder->HasData()) continue;
     Handle<PreparseData> child_data = builder->Serialize(isolate);
@@ -481,10 +481,10 @@ Handle<PreparseData> PreparseDataBuilder::Serialize(LocalIsolate* isolate) {
 
 ZonePreparseData* PreparseDataBuilder::Serialize(Zone* zone) {
   DCHECK(HasData());
-  DCHECK(!ThisOrParentBailedOut());
+  DCHECK_DEBUG(!ThisOrParentBailedOut());
   ZonePreparseData* data = byte_data_.CopyToZone(zone, num_inner_with_data_);
   int i = 0;
-  DCHECK(finalized_children_);
+  DCHECK_DEBUG(finalized_children_);
   for (const auto& builder : children_) {
     if (!builder->HasData()) continue;
     ZonePreparseData* child = builder->Serialize(zone);
@@ -775,7 +775,7 @@ OnHeapConsumedPreparseData::OnHeapConsumedPreparseData(
     : BaseConsumedPreparseData<PreparseData>(), isolate_(isolate), data_(data) {
   DCHECK_NOT_NULL(isolate);
   DCHECK(data->IsPreparseData());
-  DCHECK(VerifyDataStart());
+  DCHECK_DEBUG(VerifyDataStart());
 }
 
 ZonePreparseData::ZonePreparseData(Zone* zone, base::Vector<uint8_t>* byte_data,
@@ -818,7 +818,7 @@ Handle<PreparseData> ZonePreparseData::Serialize(LocalIsolate* isolate) {
 ZoneConsumedPreparseData::ZoneConsumedPreparseData(Zone* zone,
                                                    ZonePreparseData* data)
     : data_(data), scope_data_wrapper_(data_->byte_data()) {
-  DCHECK(VerifyDataStart());
+  DCHECK_DEBUG(VerifyDataStart());
 }
 
 ZoneVectorWrapper ZoneConsumedPreparseData::GetScopeData() {

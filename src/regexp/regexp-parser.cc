@@ -1725,7 +1725,7 @@ base::uc32 RegExpParserImpl<CharT>::ParseCharacterEscape(
     InClassEscapeState in_class_escape_state,
     bool* is_escaped_unicode_character) {
   DCHECK_EQ('\\', current());
-  DCHECK(has_next() && !IsSpecialClassEscape(Next()));
+  DCHECK_DEBUG(has_next() && !IsSpecialClassEscape(Next()));
 
   Advance();
 
@@ -2281,7 +2281,7 @@ bool RegExpBuilder::AddQuantifierToAtom(
   }
   RegExpTree* atom;
   if (characters_ != nullptr) {
-    DCHECK(last_added_ == ADD_CHAR);
+    DCHECK_DEBUG(last_added_ == ADD_CHAR);
     // Last atom was character.
     base::Vector<const base::uc16> char_vector = characters_->ToConstVector();
     int num_chars = char_vector.length();
@@ -2295,12 +2295,12 @@ bool RegExpBuilder::AddQuantifierToAtom(
     atom = zone()->New<RegExpAtom>(char_vector);
     FlushText();
   } else if (text_.size() > 0) {
-    DCHECK(last_added_ == ADD_ATOM);
+    DCHECK_DEBUG(last_added_ == ADD_ATOM);
     atom = text_.back();
     text_.pop_back();
     FlushText();
   } else if (terms_.size() > 0) {
-    DCHECK(last_added_ == ADD_ATOM);
+    DCHECK_DEBUG(last_added_ == ADD_ATOM);
     atom = terms_.back();
     terms_.pop_back();
     if (atom->IsLookaround()) {

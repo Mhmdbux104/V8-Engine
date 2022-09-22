@@ -2560,7 +2560,7 @@ void BytecodeGenerator::AddToEagerLiteralsIfEager(FunctionLiteral* literal) {
                                     info()->character_stream()->Clone());
     }
   } else if (eager_inner_literals_ && literal->ShouldEagerCompile()) {
-    DCHECK(!IsInEagerLiterals(literal, *eager_inner_literals_));
+    DCHECK_DEBUG(!IsInEagerLiterals(literal, *eager_inner_literals_));
     DCHECK(!literal->should_parallel_compile());
     eager_inner_literals_->push_back(literal);
   }
