@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b02c1bd_88f3e1b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-22T07:15:29Z",
+      "side": 1,
+      "message": "lgtm modulo red tryjobs - the test failure looks weird, I wonder what\u0027s going on there!\n\nCongrats for staging the feature!",
+      "revId": "27d95a08cb021923c37b1202dd53908e731fdbf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
