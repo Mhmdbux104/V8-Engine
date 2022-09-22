@@ -359,17 +359,30 @@ namespace {
 #ifdef V8_ENABLE_SANDBOX
 // ArrayBufferAllocator to use when sandboxed pointers are used in which case
 // all ArrayBuffer backing stores need to be allocated inside the sandbox.
-// Note, the current implementation is extremely inefficient as it uses the
-// BoundedPageAllocator. In the future, we'll need a proper allocator
-// implementation.
+// TODO(chromium:1340224): replace this with a more efficient allocator.
 class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
  public:
-  ArrayBufferAllocator() { CHECK(page_allocator_); }
+  ArrayBufferAllocator() {
+    VirtualAddressSpace* vas =
+        internal::GetProcessWideSandbox()->address_space();
+    constexpr size_t backing_memory_size = 8ULL * i::GB;
+    i::Address backing_memory_base = vas->AllocatePages(
+        VirtualAddressSpace::kNoHint, backing_memory_size,
+        vas->allocation_granularity(), PagePermissions::kReadWrite);
+    if (!backing_memory_base) {
+      i::V8::FatalProcessOutOfMemory(
+          nullptr, "Could not reserve backing memory for ArrayBufferAllocator");
+    }
+    region_alloc_ = std::make_unique<base::RegionAllocator>(
+        backing_memory_base, backing_memory_size, kAllocationGranularity);
+  }
 
   void* Allocate(size_t length) override {
-    return page_allocator_->AllocatePages(nullptr, RoundUp(length, page_size_),
-                                          page_size_,
-                                          PageAllocator::kReadWrite);
+    length = RoundUp(length, kAllocationGranularity);
+    base::MutexGuard guard(&mutex_);
+    void* mem = reinterpret_cast<void*>(region_alloc_->AllocateRegion(length));
+    memset(mem, 0, length);
+    return mem;
   }
 
   void* AllocateUninitialized(size_t length) override {
@@ -377,12 +390,17 @@ class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
   }
 
   void Free(void* data, size_t length) override {
-    page_allocator_->FreePages(data, RoundUp(length, page_size_));
+    base::MutexGuard guard(&mutex_);
+    region_alloc_->FreeRegion(reinterpret_cast<i::Address>(data));
   }
 
  private:
-  PageAllocator* page_allocator_ = internal::GetArrayBufferPageAllocator();
-  const size_t page_size_ = page_allocator_->AllocatePageSize();
+  // Use a region allocator with a "page size" of 128 bytes as a reasonable
+  // compromise between the number of regions it has to manage and the amount
+  // of memory wasted due to rounding allocation sizes up to the page size.
+  static constexpr size_t kAllocationGranularity = 128;
+  std::unique_ptr<base::RegionAllocator> region_alloc_;
+  base::Mutex mutex_;
 };
 
 #else
