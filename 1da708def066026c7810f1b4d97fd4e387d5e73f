@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80fbb8ff_52a12da7",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-22T12:11:22Z",
+      "side": 1,
+      "message": "Done. I was initially leaning towards ignoring RefillFreeList because I think it should be negligible and I wanted to avoid having multiple short sweeping scopes. I then realized that we already account it in some case, so it only makes sense that we always account it.",
+      "parentUuid": "dab49188_4f19f099",
+      "range": {
+        "startLine": 696,
+        "startChar": 6,
+        "endLine": 696,
+        "endChar": 20
+      },
+      "revId": "1da708def066026c7810f1b4d97fd4e387d5e73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b22c2d9_a6648a10",
