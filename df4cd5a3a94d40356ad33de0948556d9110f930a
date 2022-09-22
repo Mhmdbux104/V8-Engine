@@ -16,6 +16,29 @@
       "message": "Hey Kim \u0026 Leszek,\n\nCould you take a look please?\n\nthanks,\nBenedikt",
       "revId": "df4cd5a3a94d40356ad33de0948556d9110f930a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62036880_de321518",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-22T11:10:32Z",
+      "side": 1,
+      "message": "DEBUG_BREAK_SLOT_AT_SUSPEND is decided before checking source_position_iterator_.is_statement() in GetDebugBreakType, so does this fulfill the statment \"unless they have been elevated to statement\npositions\"?\n\nMoreover, could we simplify this by removing DEBUG_BREAK_SLOT_AT_SUSPEND entirely?",
+      "range": {
+        "startLine": 252,
+        "startChar": 31,
+        "endLine": 252,
+        "endChar": 58
+      },
+      "revId": "df4cd5a3a94d40356ad33de0948556d9110f930a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
