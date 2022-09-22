@@ -1169,7 +1169,8 @@ void CodeGenerator::AddTranslationForOperand(Instruction* instr,
     } else if (type == MachineType::Uint8() || type == MachineType::Uint16() ||
                type == MachineType::Uint32()) {
       translations_.StoreUint32StackSlot(LocationOperand::cast(op)->index());
-    } else if (type == MachineType::Int64()) {
+    } else if (type == MachineType::Int64() ||
+               type == MachineType::BoundedSize()) {
       translations_.StoreInt64StackSlot(LocationOperand::cast(op)->index());
     } else if (type == MachineType::SignedBigInt64()) {
       translations_.StoreSignedBigInt64StackSlot(
@@ -1203,7 +1204,8 @@ void CodeGenerator::AddTranslationForOperand(Instruction* instr,
     } else if (type == MachineType::Uint8() || type == MachineType::Uint16() ||
                type == MachineType::Uint32()) {
       translations_.StoreUint32Register(converter.ToRegister(op));
-    } else if (type == MachineType::Int64()) {
+    } else if (type == MachineType::Int64() ||
+               type == MachineType::BoundedSize()) {
       translations_.StoreInt64Register(converter.ToRegister(op));
     } else if (type == MachineType::SignedBigInt64()) {
       translations_.StoreSignedBigInt64Register(converter.ToRegister(op));

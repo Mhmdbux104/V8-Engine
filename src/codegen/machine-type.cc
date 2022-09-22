@@ -61,6 +61,8 @@ const char* MachineReprToString(MachineRepresentation rep) {
       return "kRepMapWord";
     case MachineRepresentation::kSandboxedPointer:
       return "kRepSandboxedPointer";
+    case MachineRepresentation::kBoundedSize:
+      return "kRepBoundedSize";
   }
   UNREACHABLE();
 }

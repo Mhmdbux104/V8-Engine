@@ -40,6 +40,11 @@ struct SandboxedPtrT : WordT {
   static constexpr MachineType kMachineType = MachineType::SandboxedPointer();
 };
 
+// A UintPtrT that is guaranteed to be at most kMaxSafeBufferSizeForSandbox.
+struct BoundedSizeT : WordT {
+  static constexpr MachineType kMachineType = MachineType::BoundedSize();
+};
+
 template <class To>
 struct RawPtr : RawPtrT {};
 
