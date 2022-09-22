@@ -18,12 +18,12 @@ class BaseTimedHistogramScope {
       : histogram_(histogram) {}
 
   void StartInternal() {
-    DCHECK(histogram_->ToggleRunningState(true));
+    DCHECK_DEBUG(histogram_->ToggleRunningState(true));
     timer_.Start();
   }
 
   void StopInternal() {
-    DCHECK(histogram_->ToggleRunningState(false));
+    DCHECK_DEBUG(histogram_->ToggleRunningState(false));
     histogram_->AddTimedSample(timer_.Elapsed());
     timer_.Stop();
   }

@@ -49,7 +49,7 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
     }
   }
 
-  DCHECK(AllowGarbageCollection::IsAllowed());
+  DCHECK_DEBUG(AllowGarbageCollection::IsAllowed());
   int length = cons->length();
   if (allocation != AllocationType::kSharedOld) {
     allocation =

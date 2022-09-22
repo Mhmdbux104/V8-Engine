@@ -56,7 +56,7 @@ void PropertyCell::UpdatePropertyDetailsExceptCellType(
 
 void PropertyCell::Transition(PropertyDetails new_details,
                               Handle<Object> new_value) {
-  DCHECK(CanTransitionTo(new_details, *new_value));
+  DCHECK_DEBUG(CanTransitionTo(new_details, *new_value));
   // This code must be in sync with its counterpart in
   // PropertyCellData::Serialize.
   PropertyDetails transition_marker = new_details;

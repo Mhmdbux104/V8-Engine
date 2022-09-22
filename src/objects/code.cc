@@ -1011,7 +1011,7 @@ void DependentCode::DeoptimizeDependencyGroups(
   DisallowGarbageCollection no_gc_scope;
   bool marked_something = MarkCodeForDeoptimization(groups);
   if (marked_something) {
-    DCHECK(AllowCodeDependencyChange::IsAllowed());
+    DCHECK_DEBUG(AllowCodeDependencyChange::IsAllowed());
     Deoptimizer::DeoptimizeMarkedCode(isolate);
   }
 }

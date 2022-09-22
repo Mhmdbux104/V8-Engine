@@ -360,11 +360,11 @@ class PersistentMap<Key, Value, Hasher>::double_iterator {
 #endif
     if (first_current_) {
       ++first_;
-      DCHECK(old_first < first_);
+      DCHECK_DEBUG(old_first < first_);
     }
     if (second_current_) {
       ++second_;
-      DCHECK(old_second < second_);
+      DCHECK_DEBUG(old_second < second_);
     }
     return *this = double_iterator(first_, second_);
   }

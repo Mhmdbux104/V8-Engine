@@ -1480,7 +1480,7 @@ static void PrintFrames(Isolate* isolate, StringStream* accumulator,
 
 void Isolate::PrintStack(StringStream* accumulator, PrintStackMode mode) {
   HandleScope scope(this);
-  DCHECK(accumulator->IsMentionedObjectCacheClear(this));
+  DCHECK_DEBUG(accumulator->IsMentionedObjectCacheClear(this));
 
   // Avoid printing anything if there are no frames.
   if (c_entry_fp(thread_local_top()) == 0) return;
@@ -5948,7 +5948,7 @@ Address Isolate::store_to_stack_count_address(const char* function_name) {
 }
 
 void Isolate::AttachToSharedIsolate() {
-  DCHECK(!attached_to_shared_isolate_);
+  DCHECK_DEBUG(!attached_to_shared_isolate_);
 
   if (shared_isolate_) {
     DCHECK(shared_isolate_->is_shared());
@@ -5961,7 +5961,7 @@ void Isolate::AttachToSharedIsolate() {
 }
 
 void Isolate::DetachFromSharedIsolate() {
-  DCHECK(attached_to_shared_isolate_);
+  DCHECK_DEBUG(attached_to_shared_isolate_);
 
   if (shared_isolate_) {
     shared_isolate_->global_safepoint()->RemoveClient(this);

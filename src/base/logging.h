@@ -391,6 +391,7 @@ DEFINE_CHECK_OP_IMPL(GT, > )
 // The DCHECK macro is equivalent to CHECK except that it only
 // generates code in debug builds.
 #ifdef DEBUG
+#define DCHECK_DEBUG(c) DCHECK(c)
 #define DCHECK_EQ(lhs, rhs) DCHECK_OP(EQ, ==, lhs, rhs)
 #define DCHECK_NE(lhs, rhs) DCHECK_OP(NE, !=, lhs, rhs)
 #define DCHECK_GT(lhs, rhs) DCHECK_OP(GT, >, lhs, rhs)
@@ -402,7 +403,11 @@ DEFINE_CHECK_OP_IMPL(GT, > )
 #define DCHECK_IMPLIES(lhs, rhs) \
   DCHECK_WITH_MSG(!(lhs) || (rhs), #lhs " implies " #rhs)
 #else
-#define DCHECK(condition)      ((void) 0)
+#define DCHECK_DEBUG(c) ((void)0)
+#define DCHECK(c)                      \
+  do {                                 \
+    if (!(c)) __builtin_unreachable(); \
+  } while (0);
 #define DCHECK_EQ(v1, v2)      ((void) 0)
 #define DCHECK_NE(v1, v2)      ((void) 0)
 #define DCHECK_GT(v1, v2)      ((void) 0)

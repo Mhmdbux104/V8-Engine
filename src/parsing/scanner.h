@@ -349,7 +349,7 @@ class V8_EXPORT_PRIVATE Scanner {
 
   template <size_t N>
   bool NextLiteralExactlyEquals(const char (&s)[N]) {
-    DCHECK(next().CanAccessLiteral());
+    DCHECK_DEBUG(next().CanAccessLiteral());
     // The length of the token is used to make sure the literal equals without
     // taking escape sequences (e.g., "use \x73trict") or line continuations
     // (e.g., "use \(newline) strict") into account.
@@ -363,7 +363,7 @@ class V8_EXPORT_PRIVATE Scanner {
 
   template <size_t N>
   bool CurrentLiteralEquals(const char (&s)[N]) {
-    DCHECK(current().CanAccessLiteral());
+    DCHECK_DEBUG(current().CanAccessLiteral());
     if (!is_literal_one_byte()) return false;
 
     base::Vector<const uint8_t> current = literal_one_byte_string();
@@ -589,44 +589,47 @@ class V8_EXPORT_PRIVATE Scanner {
   // token as a one-byte literal. E.g. Token::FUNCTION pretends to have a
   // literal "function".
   base::Vector<const uint8_t> literal_one_byte_string() const {
-    DCHECK(current().CanAccessLiteral() || Token::IsKeyword(current().token) ||
-           current().token == Token::ESCAPED_KEYWORD);
+    DCHECK_DEBUG(current().CanAccessLiteral() ||
+                 Token::IsKeyword(current().token) ||
+                 current().token == Token::ESCAPED_KEYWORD);
     return current().literal_chars.one_byte_literal();
   }
   base::Vector<const uint16_t> literal_two_byte_string() const {
-    DCHECK(current().CanAccessLiteral() || Token::IsKeyword(current().token) ||
-           current().token == Token::ESCAPED_KEYWORD);
+    DCHECK_DEBUG(current().CanAccessLiteral() ||
+                 Token::IsKeyword(current().token) ||
+                 current().token == Token::ESCAPED_KEYWORD);
     return current().literal_chars.two_byte_literal();
   }
   bool is_literal_one_byte() const {
-    DCHECK(current().CanAccessLiteral() || Token::IsKeyword(current().token) ||
-           current().token == Token::ESCAPED_KEYWORD);
+    DCHECK_DEBUG(current().CanAccessLiteral() ||
+                 Token::IsKeyword(current().token) ||
+                 current().token == Token::ESCAPED_KEYWORD);
     return current().literal_chars.is_one_byte();
   }
   // Returns the literal string for the next token (the token that
   // would be returned if Next() were called).
   base::Vector<const uint8_t> next_literal_one_byte_string() const {
-    DCHECK(next().CanAccessLiteral());
+    DCHECK_DEBUG(next().CanAccessLiteral());
     return next().literal_chars.one_byte_literal();
   }
   base::Vector<const uint16_t> next_literal_two_byte_string() const {
-    DCHECK(next().CanAccessLiteral());
+    DCHECK_DEBUG(next().CanAccessLiteral());
     return next().literal_chars.two_byte_literal();
   }
   bool is_next_literal_one_byte() const {
-    DCHECK(next().CanAccessLiteral());
+    DCHECK_DEBUG(next().CanAccessLiteral());
     return next().literal_chars.is_one_byte();
   }
   base::Vector<const uint8_t> raw_literal_one_byte_string() const {
-    DCHECK(current().CanAccessRawLiteral());
+    DCHECK_DEBUG(current().CanAccessRawLiteral());
     return current().raw_literal_chars.one_byte_literal();
   }
   base::Vector<const uint16_t> raw_literal_two_byte_string() const {
-    DCHECK(current().CanAccessRawLiteral());
+    DCHECK_DEBUG(current().CanAccessRawLiteral());
     return current().raw_literal_chars.two_byte_literal();
   }
   bool is_raw_literal_one_byte() const {
-    DCHECK(current().CanAccessRawLiteral());
+    DCHECK_DEBUG(current().CanAccessRawLiteral());
     return current().raw_literal_chars.is_one_byte();
   }
 

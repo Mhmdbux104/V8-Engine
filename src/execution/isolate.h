@@ -1097,14 +1097,14 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   static const int kBMMaxShift = 250;        // See StringSearchBase.
 
   // Accessors.
-#define GLOBAL_ACCESSOR(type, name, initialvalue)                \
-  inline type name() const {                                     \
-    DCHECK(OFFSET_OF(Isolate, name##_) == name##_debug_offset_); \
-    return name##_;                                              \
-  }                                                              \
-  inline void set_##name(type value) {                           \
-    DCHECK(OFFSET_OF(Isolate, name##_) == name##_debug_offset_); \
-    name##_ = value;                                             \
+#define GLOBAL_ACCESSOR(type, name, initialvalue)                      \
+  inline type name() const {                                           \
+    DCHECK_DEBUG(OFFSET_OF(Isolate, name##_) == name##_debug_offset_); \
+    return name##_;                                                    \
+  }                                                                    \
+  inline void set_##name(type value) {                                 \
+    DCHECK_DEBUG(OFFSET_OF(Isolate, name##_) == name##_debug_offset_); \
+    name##_ = value;                                                   \
   }
   ISOLATE_INIT_LIST(GLOBAL_ACCESSOR)
 #undef GLOBAL_ACCESSOR
@@ -1120,10 +1120,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return detailed_source_positions_for_profiling_;
   }
 
-#define GLOBAL_ARRAY_ACCESSOR(type, name, length)                \
-  inline type* name() {                                          \
-    DCHECK(OFFSET_OF(Isolate, name##_) == name##_debug_offset_); \
-    return &(name##_)[0];                                        \
+#define GLOBAL_ARRAY_ACCESSOR(type, name, length)                      \
+  inline type* name() {                                                \
+    DCHECK_DEBUG(OFFSET_OF(Isolate, name##_) == name##_debug_offset_); \
+    return &(name##_)[0];                                              \
   }
   ISOLATE_INIT_ARRAY_LIST(GLOBAL_ARRAY_ACCESSOR)
 #undef GLOBAL_ARRAY_ACCESSOR
@@ -1985,7 +1985,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   bool is_shared() const { return is_shared_; }
   Isolate* shared_isolate() const {
-    DCHECK(attached_to_shared_isolate_);
+    DCHECK_DEBUG(attached_to_shared_isolate_);
     return shared_isolate_;
   }
 
@@ -1997,7 +1997,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void set_shared_isolate(Isolate* shared_isolate) {
     DCHECK(shared_isolate->is_shared());
     DCHECK_NULL(shared_isolate_);
-    DCHECK(!attached_to_shared_isolate_);
+    DCHECK_DEBUG(!attached_to_shared_isolate_);
     DCHECK(!v8_flags.shared_space);
     shared_isolate_ = shared_isolate;
     owns_shareable_data_ = false;

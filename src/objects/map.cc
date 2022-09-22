@@ -1449,7 +1449,7 @@ Handle<Map> Map::CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
                                         MaybeHandle<Name> maybe_name,
                                         const char* reason,
                                         SimpleTransitionFlag simple_flag) {
-  DCHECK(descriptors->IsSortedNoDuplicates());
+  DCHECK_DEBUG(descriptors->IsSortedNoDuplicates());
 
   Handle<Map> result = CopyDropDescriptors(isolate, map);
   bool is_connected = false;
@@ -1488,7 +1488,7 @@ Handle<Map> Map::CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
 // marking logic.
 Handle<Map> Map::AddMissingTransitions(Isolate* isolate, Handle<Map> split_map,
                                        Handle<DescriptorArray> descriptors) {
-  DCHECK(descriptors->IsSortedNoDuplicates());
+  DCHECK_DEBUG(descriptors->IsSortedNoDuplicates());
   int split_nof = split_map->NumberOfOwnDescriptors();
   int nof_descriptors = descriptors->number_of_descriptors();
   DCHECK_LT(split_nof, nof_descriptors);
@@ -1531,7 +1531,7 @@ Handle<Map> Map::AddMissingTransitions(Isolate* isolate, Handle<Map> split_map,
 void Map::InstallDescriptors(Isolate* isolate, Handle<Map> parent,
                              Handle<Map> child, InternalIndex new_descriptor,
                              Handle<DescriptorArray> descriptors) {
-  DCHECK(descriptors->IsSortedNoDuplicates());
+  DCHECK_DEBUG(descriptors->IsSortedNoDuplicates());
 
   child->SetInstanceDescriptors(isolate, *descriptors,
                                 new_descriptor.as_int() + 1);
