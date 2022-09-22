@@ -608,10 +608,11 @@ void CppHeap::InitializeTracing(CollectionType collection_type,
   // Check that previous cycle metrics for the same collection type have been
   // reported.
   if (GetMetricRecorder()) {
-    if (collection_type == CollectionType::kMajor)
+    if (collection_type == CollectionType::kMajor) {
       DCHECK(!GetMetricRecorder()->FullGCMetricsReportPending());
-    else
+    } else {
       DCHECK(!GetMetricRecorder()->YoungGCMetricsReportPending());
+    }
   }
 
   DCHECK(!collection_type_);

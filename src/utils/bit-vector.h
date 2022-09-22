@@ -44,7 +44,7 @@ class V8_EXPORT_PRIVATE BitVector : public ZoneObject {
 
     int operator*() const {
       DCHECK_NE(end_, ptr_);
-      DCHECK(target_->Contains(current_index_));
+      DCHECK_DEBUG(target_->Contains(current_index_));
       return current_index_;
     }
 

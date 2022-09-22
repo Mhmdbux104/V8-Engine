@@ -100,7 +100,7 @@ bool CommonStubCacheChecks(StubCache* stub_cache, Name name, Map map,
 #endif
 
 void StubCache::Set(Name name, Map map, MaybeObject handler) {
-  DCHECK(CommonStubCacheChecks(this, name, map, handler));
+  DCHECK_DEBUG(CommonStubCacheChecks(this, name, map, handler));
 
   // Compute the primary entry.
   int primary_offset = PrimaryOffset(name, map);
@@ -129,7 +129,7 @@ void StubCache::Set(Name name, Map map, MaybeObject handler) {
 }
 
 MaybeObject StubCache::Get(Name name, Map map) {
-  DCHECK(CommonStubCacheChecks(this, name, map, MaybeObject()));
+  DCHECK_DEBUG(CommonStubCacheChecks(this, name, map, MaybeObject()));
   int primary_offset = PrimaryOffset(name, map);
   Entry* primary = entry(primary_, primary_offset);
   if (primary->key == name && primary->map == map) {

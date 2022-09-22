@@ -597,7 +597,7 @@ void BytecodeAnalysis::Analyze() {
   DCHECK_EQ(loop_stack_.size(), 1u);
   DCHECK_EQ(loop_stack_.top().header_offset, -1);
 
-  DCHECK(ResumeJumpTargetsAreValid());
+  DCHECK_DEBUG(ResumeJumpTargetsAreValid());
 
   if (!analyze_liveness_) return;
 
@@ -709,7 +709,7 @@ void BytecodeAnalysis::Analyze() {
     PrintLivenessTo(of);
   }
 
-  DCHECK(LivenessIsValid());
+  DCHECK_DEBUG(LivenessIsValid());
 }
 
 void BytecodeAnalysis::PushLoop(int loop_header, int loop_end) {

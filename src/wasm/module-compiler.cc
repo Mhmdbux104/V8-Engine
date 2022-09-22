@@ -2387,7 +2387,7 @@ class AsyncCompileJob::CompilationStateCallback
       case CompilationEvent::kFinishedExportWrappers:
         // Even if baseline compilation units finish first, we trigger the
         // "kFinishedExportWrappers" event first.
-        DCHECK(!last_event_.has_value());
+        DCHECK_DEBUG(!last_event_.has_value());
         break;
       case CompilationEvent::kFinishedBaselineCompilation:
         DCHECK_EQ(CompilationEvent::kFinishedExportWrappers, last_event_);
@@ -2404,12 +2404,13 @@ class AsyncCompileJob::CompilationStateCallback
         }
         break;
       case CompilationEvent::kFinishedCompilationChunk:
-        DCHECK(CompilationEvent::kFinishedBaselineCompilation == last_event_ ||
-               CompilationEvent::kFinishedCompilationChunk == last_event_);
+        DCHECK_DEBUG(
+            CompilationEvent::kFinishedBaselineCompilation == last_event_ ||
+            CompilationEvent::kFinishedCompilationChunk == last_event_);
         break;
       case CompilationEvent::kFailedCompilation:
-        DCHECK(!last_event_.has_value() ||
-               last_event_ == CompilationEvent::kFinishedExportWrappers);
+        DCHECK_DEBUG(!last_event_.has_value() ||
+                     last_event_ == CompilationEvent::kFinishedExportWrappers);
         if (job_->DecrementAndCheckFinisherCount(kCompilation)) {
           // Don't update {job_->native_module_} to avoid data races with other
           // compilation threads. Use a copy of the shared pointer instead.

@@ -15,7 +15,7 @@ namespace v8 {
 namespace internal {
 
 RwxMemoryWriteScope::RwxMemoryWriteScope(const char* comment) {
-  DCHECK(is_key_permissions_initialized_for_current_thread());
+  DCHECK_DEBUG(is_key_permissions_initialized_for_current_thread());
   if (!FLAG_jitless) {
     SetWritable();
   }
@@ -58,13 +58,13 @@ void RwxMemoryWriteScope::SetExecutable() {
 // static
 bool RwxMemoryWriteScope::IsSupported() {
   static_assert(base::MemoryProtectionKey::kNoMemoryProtectionKey == -1);
-  DCHECK(pkey_initialized);
+  DCHECK_DEBUG(pkey_initialized);
   return memory_protection_key_ >= 0;
 }
 
 // static
 void RwxMemoryWriteScope::SetWritable() {
-  DCHECK(pkey_initialized);
+  DCHECK_DEBUG(pkey_initialized);
   if (!IsSupported()) return;
   if (code_space_write_nesting_level_ == 0) {
     DCHECK_NE(
@@ -78,7 +78,7 @@ void RwxMemoryWriteScope::SetWritable() {
 
 // static
 void RwxMemoryWriteScope::SetExecutable() {
-  DCHECK(pkey_initialized);
+  DCHECK_DEBUG(pkey_initialized);
   if (!IsSupported()) return;
   code_space_write_nesting_level_--;
   if (code_space_write_nesting_level_ == 0) {

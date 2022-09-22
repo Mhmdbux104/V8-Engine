@@ -160,7 +160,7 @@ Handle<T> HandleScope::CloseAndEscape(Handle<T> handle_value) {
 }
 
 Address* HandleScope::CreateHandle(Isolate* isolate, Address value) {
-  DCHECK(AllowHandleAllocation::IsAllowed());
+  DCHECK_DEBUG(AllowHandleAllocation::IsAllowed());
   HandleScopeData* data = isolate->handle_scope_data();
   Address* result = data->next;
   if (result == data->limit) {
@@ -177,7 +177,7 @@ Address* HandleScope::CreateHandle(Isolate* isolate, Address value) {
 }
 
 Address* HandleScope::GetHandle(Isolate* isolate, Address value) {
-  DCHECK(AllowHandleAllocation::IsAllowed());
+  DCHECK_DEBUG(AllowHandleAllocation::IsAllowed());
   DCHECK(isolate->main_thread_local_heap()->IsRunning());
   DCHECK_WITH_MSG(isolate->thread_id() == ThreadId::Current(),
                   "main-thread handle can only be created on the main thread.");
@@ -189,7 +189,7 @@ Address* HandleScope::GetHandle(Isolate* isolate, Address value) {
 #ifdef DEBUG
 inline SealHandleScope::SealHandleScope(Isolate* isolate) : isolate_(isolate) {
   // Make sure the current thread is allowed to create handles to begin with.
-  DCHECK(AllowHandleAllocation::IsAllowed());
+  DCHECK_DEBUG(AllowHandleAllocation::IsAllowed());
   HandleScopeData* current = isolate_->handle_scope_data();
   // Shrink the current handle scope to make it impossible to do
   // handle allocations without an explicit handle scope.

@@ -1209,7 +1209,7 @@ MaglevSafepointEntry GetMaglevSafepointEntryFromCodeCache(
 void WasmFrame::Iterate(RootVisitor* v) const {
   // Make sure that we're not doing "safe" stack frame iteration. We cannot
   // possibly find pointers in optimized frames in that state.
-  DCHECK(can_access_heap_objects());
+  DCHECK_DEBUG(can_access_heap_objects());
 
   //  ===  WasmFrame ===
   //  +-----------------+-----------------------------------------
@@ -1316,7 +1316,7 @@ void WasmFrame::Iterate(RootVisitor* v) const {
 void TypedFrame::Iterate(RootVisitor* v) const {
   // Make sure that we're not doing "safe" stack frame iteration. We cannot
   // possibly find pointers in optimized frames in that state.
-  DCHECK(can_access_heap_objects());
+  DCHECK_DEBUG(can_access_heap_objects());
 
   //  ===  TypedFrame ===
   //  +-----------------+-----------------------------------------
@@ -1390,7 +1390,7 @@ void TypedFrame::Iterate(RootVisitor* v) const {
 void MaglevFrame::Iterate(RootVisitor* v) const {
   // Make sure that we're not doing "safe" stack frame iteration. We cannot
   // possibly find pointers in optimized frames in that state.
-  DCHECK(can_access_heap_objects());
+  DCHECK_DEBUG(can_access_heap_objects());
 
   //  ===  MaglevFrame ===
   //  +-----------------+-----------------------------------------
@@ -1561,7 +1561,7 @@ HeapObject TurbofanStubWithContextFrame::unchecked_code() const {
 void CommonFrame::IterateTurbofanOptimizedFrame(RootVisitor* v) const {
   // Make sure that we're not doing "safe" stack frame iteration. We cannot
   // possibly find pointers in optimized frames in that state.
-  DCHECK(can_access_heap_objects());
+  DCHECK_DEBUG(can_access_heap_objects());
 
   //  ===  TurbofanFrame ===
   //  +-----------------+-----------------------------------------
@@ -1871,8 +1871,8 @@ Object CommonFrameWithJSLinkage::GetParameter(int index) const {
 }
 
 int CommonFrameWithJSLinkage::ComputeParametersCount() const {
-  DCHECK(can_access_heap_objects() &&
-         isolate()->heap()->gc_state() == Heap::NOT_IN_GC);
+  DCHECK_DEBUG(can_access_heap_objects() &&
+               isolate()->heap()->gc_state() == Heap::NOT_IN_GC);
   return function().shared().internal_formal_parameter_count_without_receiver();
 }
 

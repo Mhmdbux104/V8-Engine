@@ -1817,7 +1817,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
   // collection is triggered. Note that these callbacks may trigger another
   // garbage collection since they may allocate.
 
-  DCHECK(AllowGarbageCollection::IsAllowed());
+  DCHECK_DEBUG(AllowGarbageCollection::IsAllowed());
 
   GarbageCollector collector;
   const char* collector_reason = nullptr;
@@ -2074,7 +2074,7 @@ void Heap::CompleteSweepingFull() {
   DCHECK(!mark_compact_collector()->sweeping_in_progress());
   DCHECK_IMPLIES(cpp_heap(),
                  !CppHeap::From(cpp_heap())->sweeper().IsSweepingInProgress());
-  DCHECK(!tracer()->IsSweepingInProgress());
+  DCHECK_DEBUG(!tracer()->IsSweepingInProgress());
 }
 
 void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(
@@ -2335,7 +2335,7 @@ size_t Heap::PerformGarbageCollection(
     tracer()->UpdateCurrentEvent(gc_reason, collector_reason);
   }
 
-  DCHECK(tracer()->IsConsistentWithCollector(collector));
+  DCHECK_DEBUG(tracer()->IsConsistentWithCollector(collector));
   TRACE_GC_EPOCH(tracer(), CollectorScopeId(collector), ThreadKind::kMain);
 
   base::Optional<SafepointScope> safepoint_scope;
@@ -2798,7 +2798,7 @@ void Heap::UnprotectAndRegisterMemoryChunk(HeapObject object,
 void Heap::ProtectUnprotectedMemoryChunks() {
   LocalHeap* local_heap = isolate()->CurrentLocalHeap();
   for (MemoryChunk* chunk : local_heap->unprotected_memory_chunks_) {
-    DCHECK(memory_allocator()->IsMemoryChunkExecutable(chunk));
+    DCHECK_DEBUG(memory_allocator()->IsMemoryChunkExecutable(chunk));
     chunk->SetDefaultCodePermissions();
   }
   local_heap->unprotected_memory_chunks_.clear();
@@ -5795,8 +5795,8 @@ void Heap::RegisterExternallyReferencedObject(Address* location) {
   }
   HeapObject heap_object = HeapObject::cast(object);
   DCHECK(IsValidHeapObject(this, heap_object));
-  DCHECK(incremental_marking()->IsMarking() ||
-         mark_compact_collector()->in_use());
+  DCHECK_DEBUG(incremental_marking()->IsMarking() ||
+               mark_compact_collector()->in_use());
   mark_compact_collector()->MarkExternallyReferencedObject(heap_object);
 }
 

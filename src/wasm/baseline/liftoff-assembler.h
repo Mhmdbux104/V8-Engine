@@ -315,7 +315,7 @@ class LiftoffAssembler : public TurboAssembler {
     }
 
     LiftoffRegister take_volatile_register(LiftoffRegList candidates) {
-      DCHECK(!frozen);
+      DCHECK_DEBUG(!frozen);
       DCHECK(has_volatile_register(candidates));
       Register reg = no_reg;
       if (cached_instance != no_reg && candidates.has(cached_instance)) {
@@ -335,7 +335,7 @@ class LiftoffAssembler : public TurboAssembler {
     }
 
     void SetCacheRegister(Register* cache, Register reg) {
-      DCHECK(!frozen);
+      DCHECK_DEBUG(!frozen);
       DCHECK_EQ(no_reg, *cache);
       *cache = reg;
       int liftoff_code = LiftoffRegister{reg}.liftoff_code();
@@ -368,7 +368,7 @@ class LiftoffAssembler : public TurboAssembler {
     }
 
     void ClearCacheRegister(Register* cache) {
-      DCHECK(!frozen);
+      DCHECK_DEBUG(!frozen);
       DCHECK(cache == &cached_instance || cache == &cached_mem_start);
       if (*cache == no_reg) return;
       int liftoff_code = LiftoffRegister{*cache}.liftoff_code();
@@ -390,7 +390,7 @@ class LiftoffAssembler : public TurboAssembler {
     }
 
     void inc_used(LiftoffRegister reg) {
-      DCHECK(!frozen);
+      DCHECK_DEBUG(!frozen);
       if (reg.is_pair()) {
         inc_used(reg.low());
         inc_used(reg.high());
@@ -403,7 +403,7 @@ class LiftoffAssembler : public TurboAssembler {
 
     // Returns whether this was the last use.
     void dec_used(LiftoffRegister reg) {
-      DCHECK(!frozen);
+      DCHECK_DEBUG(!frozen);
       DCHECK(is_used(reg));
       if (reg.is_pair()) {
         dec_used(reg.low());
@@ -433,7 +433,7 @@ class LiftoffAssembler : public TurboAssembler {
     }
 
     void clear_used(LiftoffRegister reg) {
-      DCHECK(!frozen);
+      DCHECK_DEBUG(!frozen);
       if (reg.is_pair()) {
         clear_used(reg.low());
         clear_used(reg.high());
@@ -446,13 +446,13 @@ class LiftoffAssembler : public TurboAssembler {
     bool is_free(LiftoffRegister reg) const { return !is_used(reg); }
 
     void reset_used_registers() {
-      DCHECK(!frozen);
+      DCHECK_DEBUG(!frozen);
       used_registers = {};
       memset(register_use_count, 0, sizeof(register_use_count));
     }
 
     LiftoffRegister GetNextSpillReg(LiftoffRegList candidates) {
-      DCHECK(!frozen);
+      DCHECK_DEBUG(!frozen);
       DCHECK(!candidates.is_empty());
       // This method should only be called if none of the candidates is free.
       DCHECK(candidates.MaskOut(used_registers).is_empty());
@@ -603,7 +603,7 @@ class LiftoffAssembler : public TurboAssembler {
   LiftoffRegister GetUnusedRegister(
       RegClass rc, std::initializer_list<LiftoffRegister> try_first,
       LiftoffRegList pinned) {
-    DCHECK(!cache_state_.frozen);
+    DCHECK_DEBUG(!cache_state_.frozen);
     for (LiftoffRegister reg : try_first) {
       DCHECK_EQ(reg.reg_class(), rc);
       if (cache_state_.is_free(reg)) return reg;
@@ -613,7 +613,7 @@ class LiftoffAssembler : public TurboAssembler {
 
   // Get an unused register for class {rc}, potentially spilling to free one.
   LiftoffRegister GetUnusedRegister(RegClass rc, LiftoffRegList pinned) {
-    DCHECK(!cache_state_.frozen);
+    DCHECK_DEBUG(!cache_state_.frozen);
     if (kNeedI64RegPair && rc == kGpRegPair) {
       LiftoffRegList candidates = kGpCacheRegList.MaskOut(pinned);
       Register low = candidates.clear(GetUnusedRegister(candidates)).gp();
@@ -635,7 +635,7 @@ class LiftoffAssembler : public TurboAssembler {
 
   // Get an unused register of {candidates}, potentially spilling to free one.
   LiftoffRegister GetUnusedRegister(LiftoffRegList candidates) {
-    DCHECK(!cache_state_.frozen);
+    DCHECK_DEBUG(!cache_state_.frozen);
     DCHECK(!candidates.is_empty());
     if (cache_state_.has_unused_register(candidates)) {
       return cache_state_.unused_register(candidates);
