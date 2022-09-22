@@ -16,6 +16,108 @@
       "message": "Jakob, since you\u0027re a compiler owner, could you take a look?",
       "revId": "14065c59199c331e258d89a0748d2278efb189e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e024f273_b25cf7c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-22T07:16:20Z",
+      "side": 1,
+      "message": "A few comments (quickly skimmed the CL since I\u0027m OOO today).",
+      "revId": "14065c59199c331e258d89a0748d2278efb189e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b634f3bd_6d12e058",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-22T07:16:20Z",
+      "side": 1,
+      "message": "Please define a node wrapper s.t. you get named accessors for all these inputs. An arbitrary example: JSForInNextNode.",
+      "revId": "14065c59199c331e258d89a0748d2278efb189e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395053fe_5d089501",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-22T07:16:20Z",
+      "side": 1,
+      "message": "Why? I thought enabling debugging deopts everything anyways?",
+      "revId": "14065c59199c331e258d89a0748d2278efb189e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef657fa_6b64e067",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-22T07:16:20Z",
+      "side": 1,
+      "message": "All these accesses through handles (instead of refs) below don\u0027t seem threadsafe, or did I miss something.  As a guideline, one should never access through handles in the compiler except if one has very good reasons.\n\nCould you simply stay in the Ref world instead?",
+      "revId": "14065c59199c331e258d89a0748d2278efb189e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08929e92_2b7732a9",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-22T07:16:20Z",
+      "side": 1,
+      "message": "I think this might be a bit late to return NoChange since we\u0027ve already modified the graph.",
+      "revId": "14065c59199c331e258d89a0748d2278efb189e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7102b109_c88996dd",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-22T07:16:20Z",
+      "side": 1,
+      "message": "I don\u0027t know much about the typer, but does a tuple {boolean,object,any} make sense, or in other words, doesn\u0027t \u0027Any\u0027 include both Boolean and Object?",
+      "revId": "14065c59199c331e258d89a0748d2278efb189e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
