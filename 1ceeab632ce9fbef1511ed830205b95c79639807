@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf1738c_bfec414e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-09-23T15:51:23Z",
+      "side": 1,
+      "message": "Hi Nico, in the spirit of this cleanup friday I added some comments in the register allocator. I added them to classes and methods that I think are not self-explanatory, feel free to suggest other places as well.",
+      "revId": "1ceeab632ce9fbef1511ed830205b95c79639807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
