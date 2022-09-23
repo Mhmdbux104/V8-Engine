@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "1bb78c0d6b9a84441a4636ec8987095f22f19106",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2752f62e_d4c6fd80",
+        "filename": "main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-23T07:42:41Z",
+      "side": 1,
+      "message": "I don\u0027t own this one. Will investigate it separately.",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "1bb78c0d6b9a84441a4636ec8987095f22f19106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
