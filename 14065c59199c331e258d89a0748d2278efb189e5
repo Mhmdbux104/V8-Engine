@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ffacb9_84e1f7d1",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-23T09:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b634f3bd_6d12e058",
+      "revId": "14065c59199c331e258d89a0748d2278efb189e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "395053fe_5d089501",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-09-22T07:16:20Z",
       "side": 1,
       "message": "Why? I thought enabling debugging deopts everything anyways?",
+      "revId": "14065c59199c331e258d89a0748d2278efb189e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e99c09_bc869bf4",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-23T09:02:35Z",
+      "side": 1,
+      "message": "Setting breakpoints deopts. Ideally we\u0027d like to deopt when you just open Dev Tools (even if you don\u0027t set any breakpoints), so that if you inspect stack traces in Dev Tools, you\u0027ll still get the full version.\n\nHowever, this is a very specialized use case (more common would be to set a breakpoint, and observe the stack trace when it\u0027s hit), which is why this is a TODO - I didn\u0027t want to block this CL on supporting that corner case.",
+      "parentUuid": "395053fe_5d089501",
       "revId": "14065c59199c331e258d89a0748d2278efb189e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b0c9c5_54f9f786",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-23T09:02:35Z",
+      "side": 1,
+      "message": "Oops, I was confused. Reimplemented this in the ref world",
+      "parentUuid": "7ef657fa_6b64e067",
+      "revId": "14065c59199c331e258d89a0748d2278efb189e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08929e92_2b7732a9",
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "082d14f3_00129ce1",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-23T09:02:35Z",
+      "side": 1,
+      "message": "Ah, my compiler foo is too weak. My reasoning for not putting it further up was that we might be returning NoChange later, so at that point we\u0027d have an unnecessary dependency.\n\nBut I can change this by moving this up to the point where we know we\u0027re going to create new nodes.",
+      "parentUuid": "08929e92_2b7732a9",
+      "revId": "14065c59199c331e258d89a0748d2278efb189e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7102b109_c88996dd",
@@ -116,6 +188,24 @@
       "writtenOn": "2022-09-22T07:16:20Z",
       "side": 1,
       "message": "I don\u0027t know much about the typer, but does a tuple {boolean,object,any} make sense, or in other words, doesn\u0027t \u0027Any\u0027 include both Boolean and Object?",
+      "revId": "14065c59199c331e258d89a0748d2278efb189e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69f08ac_41e2c56c",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-23T09:02:35Z",
+      "side": 1,
+      "message": "Aren\u0027t these the types of the elements of the tuple (first element - boolean, second element - object, third element - any)?\n\nAnyhow, it was a hack to use this 3-element tuple ctor, since the 2-element version didn\u0027t exist -\u003e added the 2-element version.",
+      "parentUuid": "7102b109_c88996dd",
       "revId": "14065c59199c331e258d89a0748d2278efb189e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
