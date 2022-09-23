@@ -16,6 +16,23 @@
       "message": "PTAL. We only use recipes from chromium/tools/build here and that whole repo is py3 only based one:\nhttps://source.chromium.org/chromium/chromium/tools/build/+/main:infra/config/recipes.cfg;l\u003d51?q\u003drecipes.cfg\n\nI added some fstrings to be totally sure:\nhttps://crrev.com/c/3913288",
       "revId": "6064cd55706de4ad168edab1bce39de7326223ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da3684e3_ddcfe6c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-09-23T08:30:35Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "6064cd55706de4ad168edab1bce39de7326223ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
