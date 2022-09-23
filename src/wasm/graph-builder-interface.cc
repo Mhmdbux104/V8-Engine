@@ -1238,11 +1238,12 @@ class WasmGraphBuildingInterface {
     return result;
   }
 
-  void RefTest(FullDecoder* decoder, const Value& object, const Value& rtt,
-               Value* result) {
+  void RefTestDeprecated(FullDecoder* decoder, const Value& object,
+                         const Value& rtt, Value* result) {
     WasmTypeCheckConfig config =
         ComputeWasmTypeCheckConfig(object.type, rtt.type, decoder->module_);
-    SetAndTypeNode(result, builder_->RefTest(object.node, rtt.node, config));
+    SetAndTypeNode(result,
+                   builder_->RefTestDeprecated(object.node, rtt.node, config));
   }
 
   void RefCast(FullDecoder* decoder, const Value& object, const Value& rtt,
@@ -1292,6 +1293,11 @@ class WasmGraphBuildingInterface {
                     Value* value_on_fallthrough, uint32_t br_depth) {
     BrOnCastAbs<&compiler::WasmGraphBuilder::BrOnCast>(
         decoder, object, rtt, value_on_fallthrough, br_depth, false);
+  }
+
+  void RefIsEq(FullDecoder* decoder, const Value& object, Value* result) {
+    SetAndTypeNode(result,
+                   builder_->RefIsEq(object.node, object.type.is_nullable()));
   }
 
   void RefIsData(FullDecoder* decoder, const Value& object, Value* result) {

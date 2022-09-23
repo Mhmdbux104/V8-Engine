@@ -5439,6 +5439,17 @@ void WasmGraphBuilder::DataCheck(Node* object, bool object_can_be_null,
   callbacks.fail_if_not(gasm_->IsDataRefMap(map), BranchHint::kTrue);
 }
 
+// TODO(mliedtke): Get rid of copy paste between DataCheck and EqCheck
+void WasmGraphBuilder::EqCheck(Node* object, bool object_can_be_null,
+                               Callbacks callbacks) {
+  if (object_can_be_null) {
+    callbacks.fail_if(IsNull(object), BranchHint::kFalse);
+  }
+  callbacks.succeed_if(gasm_->IsI31(object), BranchHint::kFalse);
+  Node* map = gasm_->LoadMap(object);
+  callbacks.fail_if_not(gasm_->IsDataRefMap(map), BranchHint::kTrue);
+}
+
 void WasmGraphBuilder::ManagedObjectInstanceCheck(Node* object,
                                                   bool object_can_be_null,
                                                   InstanceType instance_type,
@@ -5490,8 +5501,8 @@ void WasmGraphBuilder::BrOnCastAbs(
   }
 }
 
-Node* WasmGraphBuilder::RefTest(Node* object, Node* rtt,
-                                WasmTypeCheckConfig config) {
+Node* WasmGraphBuilder::RefTestDeprecated(Node* object, Node* rtt,
+                                          WasmTypeCheckConfig config) {
   return gasm_->WasmTypeCheck(object, rtt, config);
 }
 
@@ -5514,6 +5525,14 @@ void WasmGraphBuilder::BrOnCast(Node* object, Node* rtt,
   *match_effect = *no_match_effect = effect();
   *match_control = true_node;
   *no_match_control = false_node;
+}
+
+Node* WasmGraphBuilder::RefIsEq(Node* object, bool object_can_be_null) {
+  auto done = gasm_->MakeLabel(MachineRepresentation::kWord32);
+  EqCheck(object, object_can_be_null, TestCallbacks(&done));
+  gasm_->Goto(&done, Int32Constant(1));
+  gasm_->Bind(&done);
+  return done.PhiAt(0);
 }
 
 Node* WasmGraphBuilder::RefIsData(Node* object, bool object_can_be_null) {
