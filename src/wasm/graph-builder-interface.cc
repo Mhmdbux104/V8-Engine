@@ -1294,6 +1294,11 @@ class WasmGraphBuildingInterface {
         decoder, object, rtt, value_on_fallthrough, br_depth, false);
   }
 
+  void RefIsEq(FullDecoder* decoder, const Value& object, Value* result) {
+    SetAndTypeNode(result,
+                   builder_->RefIsEq(object.node, object.type.is_nullable()));
+  }
+
   void RefIsData(FullDecoder* decoder, const Value& object, Value* result) {
     SetAndTypeNode(result,
                    builder_->RefIsData(object.node, object.type.is_nullable()));

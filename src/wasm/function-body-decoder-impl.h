@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/base/logging.h"
 #if !V8_ENABLE_WEBASSEMBLY
 #error This header should only be included if WebAssembly is enabled.
 #endif  // !V8_ENABLE_WEBASSEMBLY
@@ -1072,6 +1073,7 @@ struct ControlBase : public PcForErrors<validate> {
   F(BrOnCastFail, const Value& obj, const Value& rtt,                          \
     Value* result_on_fallthrough, uint32_t depth)                              \
   F(RefIsData, const Value& object, Value* result)                             \
+  F(RefIsEq, const Value& object, Value* result)                               \
   F(RefIsI31, const Value& object, Value* result)                              \
   F(RefIsArray, const Value& object, Value* result)                            \
   F(RefAsData, const Value& object, Value* result)                             \
@@ -2026,7 +2028,7 @@ class WasmDecoder : public Decoder {
             if (io) io->BranchDepth(imm);
             return length + imm.length;
           }
-          case kExprRefTest:
+          case kExprRefTestDeprecated:
           case kExprRefCast:
           case kExprRefCastNop: {
             IndexImmediate<validate> imm(decoder, pc + length, "type index");
@@ -2255,6 +2257,7 @@ class WasmDecoder : public Decoder {
           case kExprArrayLenDeprecated:
           case kExprArrayLen:
           case kExprRefTest:
+          case kExprRefTestDeprecated:
           case kExprRefCast:
           case kExprRefCastNop:
           case kExprBrOnCast:
@@ -4243,18 +4246,23 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
 
   // Checks if types are unrelated, thus type checking will always fail. Does
   // not account for nullability.
-  bool TypeCheckAlwaysFails(Value obj, Value rtt) {
-    return !IsSubtypeOf(ValueType::Ref(rtt.type.ref_index()), obj.type,
+  bool TypeCheckAlwaysFails(Value obj, HeapType expected_type) {
+    return !IsSubtypeOf(ValueType::Ref(expected_type), obj.type,
                         this->module_) &&
-           !IsSubtypeOf(obj.type, ValueType::RefNull(rtt.type.ref_index()),
+           !IsSubtypeOf(obj.type, ValueType::RefNull(expected_type),
                         this->module_);
   }
+  bool TypeCheckAlwaysFails(Value obj, Value rtt) {
+    return TypeCheckAlwaysFails(obj, HeapType(rtt.type.ref_index()));
+  }
 
-  // Checks it {obj} is a subtype of {rtt}'s type, thus checking will always
+  // Checks it {obj} is a subtype of type, thus checking will always
   // succeed. Does not account for nullability.
+  bool TypeCheckAlwaysSucceeds(Value obj, HeapType type) {
+    return IsSubtypeOf(obj.type, ValueType::RefNull(type), this->module_);
+  }
   bool TypeCheckAlwaysSucceeds(Value obj, Value rtt) {
-    return IsSubtypeOf(obj.type, ValueType::RefNull(rtt.type.ref_index()),
-                       this->module_);
+    return TypeCheckAlwaysSucceeds(obj, HeapType(rtt.type.ref_index()));
   }
 
 #define NON_CONST_ONLY                                                    \
@@ -4682,6 +4690,96 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
         return opcode_length;
       }
       case kExprRefTest: {
+        NON_CONST_ONLY
+        HeapTypeImmediate<validate> imm(
+            this->enabled_, this, this->pc_ + opcode_length, this->module_);
+        if (!VALIDATE(this->ok())) return 0;
+        opcode_length += imm.length;
+
+        if (imm.type.representation() == HeapType::kI31) {
+          // FIXME(mliedtke): Proper control flow here instead of early return
+          // with copy-paste?
+          Value obj = Peek(0);
+          Value value = CreateValue(kWasmI32);
+          CALL_INTERFACE_IF_OK_AND_REACHABLE(RefIsI31, obj, &value);
+          Drop(obj);
+          Push(value);
+          return opcode_length;
+        }
+        std::optional<Value> rtt;
+        HeapType target_type = imm.type;
+        if (imm.type.is_index()) {
+          rtt = CreateValue(ValueType::Rtt(imm.type.ref_index()));
+          CALL_INTERFACE_IF_OK_AND_REACHABLE(RttCanon, imm.type.ref_index(),
+                                             &rtt.value());
+          Push(rtt.value());
+        }
+
+        Value obj = Peek(rtt.has_value() ? 1 : 0);
+        Value value = CreateValue(kWasmI32);
+
+        if (!VALIDATE(IsSubtypeOf(obj.type, kWasmFuncRef, this->module_) ||
+                      IsSubtypeOf(obj.type, kWasmAnyRef, this->module_) ||
+                      obj.type.is_bottom())) {
+          PopTypeError(0, obj, "subtype of (ref null func) or (ref null any)");
+          return 0;
+        }
+        if (V8_LIKELY(current_code_reachable_and_ok_)) {
+          // This logic ensures that code generation can assume that functions
+          // can only be cast to function types, and data objects to data types.
+          if (V8_UNLIKELY(TypeCheckAlwaysSucceeds(obj, target_type))) {
+            if (rtt.has_value()) {
+              // Drop rtt.
+              CALL_INTERFACE(Drop);
+            }
+            // Type checking can still fail for null.
+            if (obj.type.is_nullable()) {
+              // We abuse ref.as_non_null, which isn't otherwise used as a unary
+              // operator, as a sentinel for the negation of ref.is_null.
+              CALL_INTERFACE(UnOp, kExprRefAsNonNull, obj, &value);
+            } else {
+              CALL_INTERFACE(Drop);
+              CALL_INTERFACE(I32Const, &value, 1);
+            }
+          } else if (V8_UNLIKELY(TypeCheckAlwaysFails(obj, target_type))) {
+            if (rtt.has_value()) {
+              // Drop rtt.
+              CALL_INTERFACE(Drop);
+            }
+            CALL_INTERFACE(Drop);
+            CALL_INTERFACE(I32Const, &value, 0);
+          } else {
+            if (rtt.has_value()) {
+              CALL_INTERFACE(RefTest, obj, rtt.value(), &value);
+            } else {
+              // Cast to abstract (non-index) types.
+              switch (target_type.representation()) {
+                case HeapType::kEq:
+                  CALL_INTERFACE(RefIsEq, obj, &value);
+                  break;
+                case HeapType::kI31:
+                  CALL_INTERFACE(RefIsI31, obj, &value);
+                  break;
+                case HeapType::kData:
+                  CALL_INTERFACE(RefIsData, obj, &value);
+                  break;
+                case HeapType::kArray:
+                  CALL_INTERFACE(RefIsArray, obj, &value);
+                  break;
+                case HeapType::kAny:
+                  // Any is covered by the TypeCheckAlwaysSucceeds branch above.
+                  UNREACHABLE();
+                default:
+                  UNIMPLEMENTED();
+              }
+            }
+          }
+        }
+        Drop(1 + rtt.has_value());
+        Push(value);
+        return opcode_length;
+      }
+      case kExprRefTestDeprecated: {
         NON_CONST_ONLY
         IndexImmediate<validate> imm(this, this->pc_ + opcode_length,
                                      "type index");
