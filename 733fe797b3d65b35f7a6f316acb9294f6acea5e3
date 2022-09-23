@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53efc3fc_b434a715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-09-23T15:01:05Z",
+      "side": 1,
+      "message": "Added myself in AUTHORS (if not mandatory, please precise it).\nShould satisfy other patches I have that are being reviewed.",
+      "revId": "733fe797b3d65b35f7a6f316acb9294f6acea5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
