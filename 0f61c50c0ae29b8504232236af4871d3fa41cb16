@@ -16,6 +16,24 @@
       "message": "\"shift \u003d shift \u0026 0b111111\" ensures that we only keep the lowest 6 bit shift amount, ie, the shift bit is kept within 0~63. \nDoes this conflict to the assumption that shift would be negative?",
       "revId": "0f61c50c0ae29b8504232236af4871d3fa41cb16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c825fe77_d6e20a97",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2423,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-09-23T02:23:48Z",
+      "side": 1,
+      "message": "Even if the shift amount is negative, it only pays attention to the lowest 6-bit.",
+      "parentUuid": "8ffd6692_0d3d7ae9",
+      "revId": "0f61c50c0ae29b8504232236af4871d3fa41cb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
