@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "b2fb93d03e4b3fe54eb6ab7947fc7eae9e69ced7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25c4958_3a729e8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-23T13:31:31Z",
+      "side": 1,
+      "message": "Sorry for taking so long to review..",
+      "revId": "b2fb93d03e4b3fe54eb6ab7947fc7eae9e69ced7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03fa63e4_65d0f208",
+        "filename": "test/inspector/heap-profiler/sampling-heap-profiler-flags.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-23T13:31:31Z",
+      "side": 1,
+      "message": "Typo: Flags:\n\nBut should we skip that test inspector.status instead?",
+      "revId": "b2fb93d03e4b3fe54eb6ab7947fc7eae9e69ced7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
