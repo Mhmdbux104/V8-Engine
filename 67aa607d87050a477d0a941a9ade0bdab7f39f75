@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4e4bd4_78e0af2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-09-23T16:00:08Z",
+      "side": 1,
+      "message": "There might still be a couple tests failing (due to new SLV rules), but the overall logic should be okay now.\n\nYou can start the review, while I\u0027m gone.\n\nThanks for the patience!",
+      "revId": "67aa607d87050a477d0a941a9ade0bdab7f39f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
