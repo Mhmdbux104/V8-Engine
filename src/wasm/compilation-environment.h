@@ -45,6 +45,14 @@ enum BoundsCheckStrategy : int8_t {
   kNoBoundsChecks
 };
 
+enum TrapHandlerConfig : int8_t {
+  // No restriction on the use of trap handlers for OOB detection.
+  kAnyTraps,
+  // If trap handlers are enabled for OOB detection, emit protected
+  // load instructions only.
+  kLoadOnlyTraps
+};
+
 enum DynamicTiering : bool {
   kDynamicTiering = true,
   kNoDynamicTiering = false
@@ -58,6 +66,8 @@ struct CompilationEnv {
 
   // The bounds checking strategy to use.
   const BoundsCheckStrategy bounds_checks;
+
+  const TrapHandlerConfig trap_handler_config;
 
   // If the runtime doesn't support exception propagation,
   // we won't generate stack checks, and trap handling will also
@@ -79,11 +89,13 @@ struct CompilationEnv {
 
   constexpr CompilationEnv(const WasmModule* module,
                            BoundsCheckStrategy bounds_checks,
+                           TrapHandlerConfig trap_handler_config,
                            RuntimeExceptionSupport runtime_exception_support,
                            const WasmFeatures& enabled_features,
                            DynamicTiering dynamic_tiering)
       : module(module),
         bounds_checks(bounds_checks),
+        trap_handler_config(trap_handler_config),
         runtime_exception_support(runtime_exception_support),
         min_memory_size(MinPages(module) * kWasmPageSize),
         max_memory_size(MaxPages(module) * kWasmPageSize),

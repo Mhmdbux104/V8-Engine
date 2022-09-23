@@ -762,6 +762,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
     return module_->num_imported_functions;
   }
   BoundsCheckStrategy bounds_checks() const { return bounds_checks_; }
+  TrapHandlerConfig trap_handler_config() const { return trap_handler_config_; }
   void set_lazy_compile_frozen(bool frozen) { lazy_compile_frozen_ = frozen; }
   bool lazy_compile_frozen() const { return lazy_compile_frozen_; }
   base::Vector<const uint8_t> wire_bytes() const {
@@ -1045,6 +1046,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
   //////////////////////////////////////////////////////////////////////////////
 
   const BoundsCheckStrategy bounds_checks_;
+  const TrapHandlerConfig trap_handler_config_;
   bool lazy_compile_frozen_ = false;
   std::atomic<size_t> liftoff_bailout_count_{0};
   std::atomic<size_t> liftoff_code_size_{0};

@@ -362,8 +362,12 @@ uint32_t TestingModuleBuilder::AddPassiveElementSegment(
 }
 
 CompilationEnv TestingModuleBuilder::CreateCompilationEnv() {
-  return {test_module_.get(), native_module_->bounds_checks(),
-          runtime_exception_support_, enabled_features_, kNoDynamicTiering};
+  return {test_module_.get(),
+          native_module_->bounds_checks(),
+          native_module_->trap_handler_config(),
+          runtime_exception_support_,
+          enabled_features_,
+          kNoDynamicTiering};
 }
 
 const WasmGlobal* TestingModuleBuilder::AddGlobal(ValueType type) {
