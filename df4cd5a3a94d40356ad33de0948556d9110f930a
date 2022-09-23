@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "974d479d_949cbb6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-09-23T05:37:58Z",
+      "side": 1,
+      "message": "IIUC we can remove the comment about SuspendGenerator as being elevated to statement positions",
+      "revId": "df4cd5a3a94d40356ad33de0948556d9110f930a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1822d1d2_9113486e",
