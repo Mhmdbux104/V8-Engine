@@ -50,6 +50,24 @@
       "message": "Typo: Flags:\n\nBut should we skip that test inspector.status instead?",
       "revId": "b2fb93d03e4b3fe54eb6ab7947fc7eae9e69ced7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e631314_46343f9e",
+        "filename": "test/inspector/heap-profiler/sampling-heap-profiler-flags.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-23T13:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03fa63e4_65d0f208",
+      "revId": "b2fb93d03e4b3fe54eb6ab7947fc7eae9e69ced7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

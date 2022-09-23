@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab7bd85_963fa581",
+        "filename": "test/inspector/heap-profiler/sampling-heap-profiler-flags.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-23T13:48:38Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "9888d51b_4daca079",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 63
+      },
+      "revId": "28e8470d073660262366a34e4f52bcfc7d71ac50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "591e842e_70dde341",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-22T22:43:09Z",
       "side": 1,
       "message": "This method DCHECKs `!v8_flags.single_generation`.\nIf single generation is enabled, there\u0027s no point in checking InYoungGeneration since it has to be false.",
+      "range": {
+        "startLine": 501,
+        "startChar": 19,
+        "endLine": 501,
+        "endChar": 36
+      },
+      "revId": "28e8470d073660262366a34e4f52bcfc7d71ac50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a10fcd9_a265bdbf",
+        "filename": "test/unittests/heap/global-handles-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-23T13:48:38Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "591e842e_70dde341",
       "range": {
         "startLine": 501,
         "startChar": 19,
