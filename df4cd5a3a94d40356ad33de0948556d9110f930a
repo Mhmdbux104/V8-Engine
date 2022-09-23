@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b73e7767_087d66aa",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-09-23T05:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4674b265_76074abf",
+      "range": {
+        "startLine": 252,
+        "startChar": 31,
+        "endLine": 252,
+        "endChar": 58
+      },
+      "revId": "df4cd5a3a94d40356ad33de0948556d9110f930a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa5536e4_264083f2",
@@ -102,6 +126,30 @@
       "writtenOn": "2022-09-22T12:56:38Z",
       "side": 1,
       "message": "maybe instead of needing to inject these `GetDebugBreakType` in `BreakIterator` uses, we could add a flag to `BreakIterator` for \"skip suspends\", have that true by default, and check it on ` BreakIterator::Next`? The step-out flooding could set the flag to false explicitly, and we centralise a bit the decision of who cares about suspends.",
+      "range": {
+        "startLine": 256,
+        "startChar": 8,
+        "endLine": 256,
+        "endChar": 73
+      },
+      "revId": "df4cd5a3a94d40356ad33de0948556d9110f930a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "569f7856_f0154f22",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-09-23T05:17:17Z",
+      "side": 1,
+      "message": "I had similar thoughts, but I\u0027m not 100% sure about whether this might break the \"break_index\" uses (which would be different based on the flag).\n\nIn either case, I\u0027d like to limit mixing this semantic/functional change with too many refactorings. I\u0027ll look into this later and cook a separate CL to clean up the BreakIterator a bit (if possible).",
+      "parentUuid": "aa5536e4_264083f2",
       "range": {
         "startLine": 256,
         "startChar": 8,
@@ -135,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c68081c_96c319fc",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-09-23T05:17:17Z",
+      "side": 1,
+      "message": "That would break step out behavior. We need to treat every SuspendGenerator like a Return for the purpose of stepping, so that stepping can continue in the caller.",
+      "parentUuid": "b1554934_cead184a",
+      "range": {
+        "startLine": 586,
+        "startChar": 12,
+        "endLine": 586,
+        "endChar": 47
+      },
+      "revId": "df4cd5a3a94d40356ad33de0948556d9110f930a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d03161c1_4d56e783",
@@ -148,6 +220,30 @@
       "writtenOn": "2022-09-22T12:56:38Z",
       "side": 1,
       "message": "drive-by -- I don\u0027t think this needs to be templated anymore.",
+      "range": {
+        "startLine": 1641,
+        "startChar": 0,
+        "endLine": 1641,
+        "endChar": 28
+      },
+      "revId": "df4cd5a3a94d40356ad33de0948556d9110f930a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0317bcc6_9c7274c2",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-09-23T05:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03161c1_4d56e783",
       "range": {
         "startLine": 1641,
         "startChar": 0,
