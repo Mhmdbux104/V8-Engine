@@ -85,6 +85,44 @@ function EvaluateMultiPrivateMethodClass() {
   };
 }
 
+function EvaluateSinglePrivateAccessorClass() {
+  let x = 0;
+  return class PrivateSingleAccessorClass {
+    get #x() { return x; }
+    set #x(val) { x = val; }
+
+    check() {
+      this.#x = 1;
+      return this.#x === 1;
+    }
+  };
+}
+
+function EvaluateMultiPrivateAccessorClass() {
+  let i = 0;
+  return class PrivateMultiAccessorClass {
+    get #x() { return i; }
+    set #x(val) { i = val; }
+    get #y() { return i; }
+    set #y(val) { i = val; }
+    get #z() { return i; }
+    set #z(val) { i = val; }
+    get #q() { return i; }
+    set #q(val) { i = val; }
+    get #r() { return i; }
+    set #r(val) { i = val; }
+    get #a() { return i; }
+    set #a(val) { i = val; }
+
+    check() {
+      this.#x = this.#y = this.#z = this.#q = this.#r = this.#a = 1;
+      return this.#x === this.#y && this.#y === this.#z &&
+            this.#z === this.#q && this.#q === this.#r &&
+            this.#r === this.#a && this.#a == 1;
+    }
+  };
+}
+
 function key(i) {
   return 'abcdefghijklmnopqrstuvwxyz'[i];
 }
