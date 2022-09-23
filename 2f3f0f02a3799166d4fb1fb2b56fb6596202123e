@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17fd20c5_c05ec9e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-23T14:33:19Z",
+      "side": 1,
+      "message": "Generally LGTM, but I think we should provide a transition path. Maybe it\u0027d make sense to just fix the bug properly...",
+      "revId": "2f3f0f02a3799166d4fb1fb2b56fb6596202123e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe25dba6_85ce7413",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-23T14:33:19Z",
+      "side": 1,
+      "message": "nit: `wasm`",
+      "range": {
+        "startLine": 1106,
+        "startChar": 46,
+        "endLine": 1106,
+        "endChar": 49
+      },
+      "revId": "2f3f0f02a3799166d4fb1fb2b56fb6596202123e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213847ef_a710155f",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-23T14:33:19Z",
+      "side": 1,
+      "message": "AFAIK J2Wasm tests depend on the string conversions currently (before their stringref support lands), so we should check for either flag here (`v8_flags.wasm_string_array_conversions || v8_flags.wasm_gc_js_interop`) for a while, give them a chance to update their runner scripts, and then move to the version you have right now.",
+      "range": {
+        "startLine": 2995,
+        "startChar": 6,
+        "endLine": 2995,
+        "endChar": 44
+      },
+      "revId": "2f3f0f02a3799166d4fb1fb2b56fb6596202123e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
