@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71394f04_daf791bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-23T12:33:52Z",
+      "side": 1,
+      "message": "PTAL. Patch 2 updates the coverage version to the one available on arm, see:\nhttps://chrome-infra-packages.appspot.com/p/infra/python/wheels/coverage/linux-armv6l_cp38_cp38/+/IQ_79qIoWQ0to_Jav73FHhF7g7TCaMq4k-9-XJllIN4C\n\nThe arm (odroid) trybot is added to block this CL now.",
+      "revId": "d49ee21cc964e46fce7dc707257e4de9af7eee7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
