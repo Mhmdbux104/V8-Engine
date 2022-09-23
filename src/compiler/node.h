@@ -299,6 +299,9 @@ class V8_EXPORT_PRIVATE Node final {
   Mark mark_;
   uint32_t bit_field_;
   ZoneUsePtr first_use_;
+#ifdef DEBUG
+  NodeId debug_id_;
+#endif
 
   friend class Edge;
   friend class NodeMarkerBase;
@@ -694,6 +697,13 @@ Node::Uses::const_iterator Node::Uses::begin() const {
 
 
 Node::Uses::const_iterator Node::Uses::end() const { return const_iterator(); }
+
+inline Node::Uses::const_iterator begin(const Node::Uses& uses) {
+  return uses.begin();
+}
+inline Node::Uses::const_iterator end(const Node::Uses& uses) {
+  return uses.end();
+}
 
 }  // namespace compiler
 }  // namespace internal
