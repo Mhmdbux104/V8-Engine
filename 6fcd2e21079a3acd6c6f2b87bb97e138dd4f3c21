@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "186546b7_3e4e2822",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-23T16:04:03Z",
+      "side": 1,
+      "message": "Android bot is unhappy due to https://crbug.com/v8/13326 - removed block on it.",
+      "revId": "6fcd2e21079a3acd6c6f2b87bb97e138dd4f3c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
