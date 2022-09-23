@@ -266,8 +266,8 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
           // Due to duplicate parameters, context locals aren't guaranteed to
           // come in order.
           int local_index = var->index() - scope->ContextHeaderLength();
-          DCHECK_LE(0, local_index);
-          DCHECK_LT(local_index, context_local_count);
+          HINT_LE(0, local_index);
+          HINT_LT(local_index, context_local_count);
           uint32_t info =
               VariableModeBits::encode(var->mode()) |
               InitFlagBit::encode(var->initialization_flag()) |
@@ -280,7 +280,7 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
           } else {
             Handle<NameToIndexHashTable> new_table = NameToIndexHashTable::Add(
                 isolate, local_names_hashtable, var->name(), local_index);
-            DCHECK_EQ(*new_table, *local_names_hashtable);
+            HINT_EQ(*new_table, *local_names_hashtable);
             USE(new_table);
           }
           scope_info.set(context_local_info_base + local_index,
@@ -843,7 +843,7 @@ int ScopeInfo::EndPosition() const {
 
 void ScopeInfo::SetPositionInfo(int start, int end) {
   DCHECK(HasPositionInfo());
-  DCHECK_LE(start, end);
+  HINT_LE(start, end);
   set_position_info_start(start);
   set_position_info_end(end);
 }
@@ -921,9 +921,9 @@ int ScopeInfo::ModuleIndex(String name, VariableMode* mode,
   DisallowGarbageCollection no_gc;
   DCHECK(name.IsInternalizedString());
   DCHECK_EQ(scope_type(), MODULE_SCOPE);
-  DCHECK_NOT_NULL(mode);
-  DCHECK_NOT_NULL(init_flag);
-  DCHECK_NOT_NULL(maybe_assigned_flag);
+  HINT_NOT_NULL(mode);
+  HINT_NOT_NULL(init_flag);
+  HINT_NOT_NULL(maybe_assigned_flag);
 
   int module_vars_count = module_variable_count();
   for (int i = 0; i < module_vars_count; ++i) {
@@ -954,7 +954,7 @@ int ScopeInfo::ContextSlotIndex(Handle<String> name,
                                 VariableLookupResult* lookup_result) {
   DisallowGarbageCollection no_gc;
   DCHECK(name->IsInternalizedString());
-  DCHECK_NOT_NULL(lookup_result);
+  HINT_NOT_NULL(lookup_result);
 
   if (IsEmpty()) return -1;
 
@@ -986,7 +986,7 @@ std::pair<String, int> ScopeInfo::SavedClassVariable() const {
   if (HasInlinedLocalNames()) {
     // The saved class variable info corresponds to the context slot index.
     int index = saved_class_variable_info() - Context::MIN_CONTEXT_SLOTS;
-    DCHECK_GE(index, 0);
+    HINT_GE(index, 0);
     DCHECK_LT(index, ContextLocalCount());
     String name = ContextInlinedLocalName(index);
     return std::make_pair(name, index);

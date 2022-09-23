@@ -578,7 +578,7 @@ bool ISODateTimeWithinLimits(Isolate* isolate,
     if (date_time.time.microsecond > 0) return true;
     return date_time.time.nanosecond > 0;
   } else {
-    DCHECK_EQ(date_time.date.year, 275760);
+    HINT_EQ(date_time.date.year, 275760);
     if (date_time.date.month > 9) return false;
     if (date_time.date.month < 9) return true;
     return date_time.date.day < 14;
@@ -1208,7 +1208,7 @@ MaybeHandle<JSTemporalTimeZone> CreateTemporalTimeZone(
     }
 #ifdef V8_INTL_SUPPORT
     int32_t time_zone_index = Intl::GetTimeZoneIndex(isolate, identifier);
-    DCHECK_GE(time_zone_index, 0);
+    HINT_GE(time_zone_index, 0);
     return CreateTemporalTimeZoneFromIndex(isolate, target, new_target,
                                            time_zone_index);
 #else
@@ -1305,38 +1305,38 @@ DateTimeRecord GetISOPartsFromEpoch(Isolate* isolate,
   result.date.year = year;
   // 5. Let month be ! MonthFromTime(epochMilliseconds) + 1.
   result.date.month = month + 1;
-  DCHECK_GE(result.date.month, 1);
-  DCHECK_LE(result.date.month, 12);
+  HINT_GE(result.date.month, 1);
+  HINT_LE(result.date.month, 12);
   // 6. Let day be ! DateFromTime(epochMilliseconds).
   result.date.day = day;
-  DCHECK_GE(result.date.day, 1);
-  DCHECK_LE(result.date.day, 31);
+  HINT_GE(result.date.day, 1);
+  HINT_LE(result.date.day, 31);
   // 7. Let hour be ! HourFromTime(epochMilliseconds).
   result.time.hour = hour;
-  DCHECK_GE(result.time.hour, 0);
-  DCHECK_LE(result.time.hour, 23);
+  HINT_GE(result.time.hour, 0);
+  HINT_LE(result.time.hour, 23);
   // 8. Let minute be ! MinFromTime(epochMilliseconds).
   result.time.minute = min;
-  DCHECK_GE(result.time.minute, 0);
-  DCHECK_LE(result.time.minute, 59);
+  HINT_GE(result.time.minute, 0);
+  HINT_LE(result.time.minute, 59);
   // 9. Let second be ! SecFromTime(epochMilliseconds).
   result.time.second = sec;
-  DCHECK_GE(result.time.second, 0);
-  DCHECK_LE(result.time.second, 59);
+  HINT_GE(result.time.second, 0);
+  HINT_LE(result.time.second, 59);
   // 10. Let millisecond be ! msFromTime(epochMilliseconds).
   result.time.millisecond = ms;
-  DCHECK_GE(result.time.millisecond, 0);
-  DCHECK_LE(result.time.millisecond, 999);
+  HINT_GE(result.time.millisecond, 0);
+  HINT_LE(result.time.millisecond, 999);
   // 11. Let microsecond be floor(remainderNs / 1000) modulo 1000.
   int64_t remainder = remainder_ns->AsInt64();
   result.time.microsecond = (remainder / 1000) % 1000;
-  DCHECK_GE(result.time.microsecond, 0);
+  HINT_GE(result.time.microsecond, 0);
   // 12. 12. Assert: microsecond < 1000.
-  DCHECK_LE(result.time.microsecond, 999);
+  HINT_LE(result.time.microsecond, 999);
   // 13. Let nanosecond be remainderNs modulo 1000.
   result.time.nanosecond = remainder % 1000;
-  DCHECK_GE(result.time.nanosecond, 0);
-  DCHECK_LE(result.time.nanosecond, 999);
+  HINT_GE(result.time.nanosecond, 0);
+  HINT_LE(result.time.nanosecond, 999);
   // 14. Return the Record { [[Year]]: year, [[Month]]: month, [[Day]]: day,
   // [[Hour]]: hour, [[Minute]]: minute, [[Second]]: second, [[Millisecond]]:
   // millisecond, [[Microsecond]]: microsecond, [[Nanosecond]]: nanosecond }.
@@ -1388,7 +1388,7 @@ Handle<String> TemporalDurationToString(Isolate* isolate,
                                         const DurationRecord& duration,
                                         Precision precision) {
   IncrementalStringBuilder builder(isolate);
-  DCHECK(precision != Precision::kMinute);
+  HINT(precision != Precision::kMinute);
   // 1. Let sign be ! DurationSign(years, months, weeks, days, hours, minutes,
   // seconds, milliseconds, microseconds, nanoseconds).
   DurationRecord dur = duration;
@@ -1519,8 +1519,8 @@ Handle<String> TemporalDurationToString(Isolate* isolate,
     } else {
       // i. Set decimalPart to the substring of decimalPart from 0 to precision.
       int32_t precision_len = static_cast<int32_t>(precision);
-      DCHECK_LE(0, precision_len);
-      DCHECK_GE(9, precision_len);
+      HINT_LE(0, precision_len);
+      HINT_GE(9, precision_len);
       for (int32_t len = 0; len < precision_len; len++) {
         decimal_part.AppendInt(static_cast<int32_t>(fraction / divisor));
         fraction %= divisor;
@@ -1632,8 +1632,8 @@ void FormatSecondsStringPart(IncrementalStringBuilder* builder, int32_t second,
     // b. Set fraction to ToZeroPaddedDecimalString(fraction, 9).
     // c. Set fraction to the substring of fraction from 0 to precision.
     int32_t precision_len = static_cast<int32_t>(precision);
-    DCHECK_LE(0, precision_len);
-    DCHECK_GE(9, precision_len);
+    HINT_LE(0, precision_len);
+    HINT_GE(9, precision_len);
     for (int32_t len = 0; len < precision_len; len++) {
       builder->AppendInt(static_cast<int32_t>(fraction / divisor));
       fraction %= divisor;
@@ -1807,13 +1807,13 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
       return Handle<JSTemporalInstant>::cast(ret_obj);
     }
     // c. Assert: disambiguation is "reject".
-    DCHECK_EQ(disambiguation, Disambiguation::kReject);
+    HINT_EQ(disambiguation, Disambiguation::kReject);
     // d. Throw a RangeError exception.
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
                     JSTemporalInstant);
   }
   // 5. Assert: n = 0.
-  DCHECK_EQ(n, 0);
+  HINT_EQ(n, 0);
   // 6. If disambiguation is "reject", then
   if (disambiguation == Disambiguation::kReject) {
     // a. Throw a RangeError exception.
@@ -4649,7 +4649,7 @@ Handle<String> CanonicalizeTimeZoneName(Isolate* isolate,
 
 #else   // V8_INTL_SUPPORT
 Handle<String> CalendarIdentifier(Isolate* isolate, int32_t index) {
-  DCHECK_EQ(index, 0);
+  HINT_EQ(index, 0);
   return isolate->factory()->iso8601_string();
 }
 
@@ -6056,12 +6056,12 @@ int32_t ISODaysInMonth(Isolate* isolate, int32_t year, int32_t month) {
 
   // 1. Assert: year is an integer.
   // 2. Assert: month is an integer, month ≥ 1, and month ≤ 12.
-  DCHECK_GE(month, 1);
-  DCHECK_LE(month, 12);
+  HINT_GE(month, 1);
+  HINT_LE(month, 12);
   // 3. If month is 1, 3, 5, 7, 8, 10, or 12, return 31.
   if (month % 2 == ((month < 8) ? 1 : 0)) return 31;
   // 4. If month is 4, 6, 9, or 11, return 30.
-  DCHECK(month == 2 || month == 4 || month == 6 || month == 9 || month == 11);
+  HINT(month == 2 || month == 4 || month == 6 || month == 9 || month == 11);
   if (month != 2) return 30;
   // 5. If ! IsISOLeapYear(year) is true, return 29.
   return IsISOLeapYear(isolate, year) ? 29 : 28;
@@ -6265,7 +6265,7 @@ DateTimeRecord AddTime(Isolate* isolate, const TimeRecord& time,
                        const TimeDurationRecord& addend) {
   TEMPORAL_ENTER_FUNC();
 
-  DCHECK_EQ(addend.days, 0);
+  HINT_EQ(addend.days, 0);
   // 1. Assert: hour, minute, second, millisecond, microsecond, nanosecond,
   // hours, minutes, seconds, milliseconds, microseconds, and nanoseconds are
   // integers.
@@ -6773,7 +6773,7 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
       isolate,
       {dur.years, dur.months, dur.weeks, {dur.days, 0, 0, 0, 0, 0, 0}});
   // 3. Assert: sign ≠ 0.
-  DCHECK_NE(sign, 0);
+  HINT_NE(sign, 0);
   // 4. Let oneYear be ! CreateTemporalDuration(sign, 0, 0, 0, 0, 0, 0, 0, 0,
   // 0).
   Handle<JSTemporalDuration> one_year =
@@ -7004,7 +7004,7 @@ Maybe<DateDurationRecord> BalanceDurationRelative(
       isolate,
       {dur.years, dur.months, dur.weeks, {dur.days, 0, 0, 0, 0, 0, 0}});
   // 4. Assert: sign ≠ 0.
-  DCHECK_NE(sign, 0);
+  HINT_NE(sign, 0);
   // 5. Let oneYear be ! CreateTemporalDuration(sign, 0, 0, 0, 0, 0, 0, 0, 0,
   // 0).
   Handle<JSTemporalDuration> one_year =
@@ -7199,7 +7199,7 @@ Maybe<DateDurationRecord> BalanceDurationRelative(
     // 12. Else
   } else {
     // a. Assert: largestUnit is "week".
-    DCHECK_EQ(largest_unit, Unit::kWeek);
+    HINT_EQ(largest_unit, Unit::kWeek);
     // b. Let moveResult be ? MoveRelativeDate(calendar, relativeTo, oneWeek).
     MoveRelativeDateResult move_result;
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
@@ -7738,7 +7738,7 @@ MaybeHandle<Object> JSTemporalDuration::Total(
     return factory->minus_infinity_value();
   }
   // 14. Assert: balanceResult is a Time Duration Record.
-  DCHECK_EQ(balance_result.overflow, BalanceOverflow::kNone);
+  HINT_EQ(balance_result.overflow, BalanceOverflow::kNone);
   // 15. Let roundRecord be ? RoundDuration(unbalanceResult.[[Years]],
   // unbalanceResult.[[Months]], unbalanceResult.[[Weeks]],
   // balanceResult.[[Days]], balanceResult.[[Hours]], balanceResult.[[Minutes]],
@@ -9365,7 +9365,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
     // 18. Else,
     default: {
       // a. Assert: unit is "nanosecond".
-      DCHECK_EQ(unit, Unit::kNanosecond);
+      HINT_EQ(unit, Unit::kNanosecond);
       // b. Set remainder to nanoseconds.
       result.remainder = result.record.time_duration.nanoseconds;
 
@@ -9747,8 +9747,8 @@ Maybe<DateRecord> AddISODate(Isolate* isolate, const DateRecord& date,
 
   // 1. Assert: year, month, day, years, months, weeks, and days are integers.
   // 2. Assert: overflow is either "constrain" or "reject".
-  DCHECK(overflow == ShowOverflow::kConstrain ||
-         overflow == ShowOverflow::kReject);
+  HINT(overflow == ShowOverflow::kConstrain ||
+       overflow == ShowOverflow::kReject);
   // 3. Let intermediate be ! BalanceISOYearMonth(year + years, month + months).
   DateRecord intermediate = date;
   intermediate.year += static_cast<int32_t>(duration.years);
@@ -9776,8 +9776,8 @@ Maybe<DateDurationRecord> DifferenceISODate(Isolate* isolate,
   TEMPORAL_ENTER_FUNC();
 
   // 1. Assert: largestUnit is one of "year", "month", "week", or "day".
-  DCHECK(largest_unit == Unit::kYear || largest_unit == Unit::kMonth ||
-         largest_unit == Unit::kWeek || largest_unit == Unit::kDay);
+  HINT(largest_unit == Unit::kYear || largest_unit == Unit::kMonth ||
+       largest_unit == Unit::kWeek || largest_unit == Unit::kDay);
   // 2. If largestUnit is "year" or "month", then
   switch (largest_unit) {
     case Unit::kYear:
@@ -9877,7 +9877,7 @@ Maybe<DateDurationRecord> DifferenceISODate(Isolate* isolate,
       // p. If mid.[[Month]] = end.[[Month]], then
       if (mid.month == end.month) {
         // i. Assert: mid.[[Year]] = end.[[Year]].
-        DCHECK_EQ(mid.year, end.year);
+        HINT_EQ(mid.year, end.year);
         // ii. Set days to end.[[Day]] - mid.[[Day]].
         days = end.day - mid.day;
       } else if (sign < 0) {
@@ -15260,8 +15260,8 @@ double ApplyUnsignedRoundingMode(double x, double r1, double r2,
   // 1. If x is equal to r1, return r1.
   if (x == r1) return r1;
   // 2. Assert: r1 < x < r2.
-  DCHECK_LT(r1, x);
-  DCHECK_LT(x, r2);
+  HINT_LT(r1, x);
+  HINT_LT(x, r2);
   // 3. Assert: unsignedRoundingMode is not undefined.
   // 4. If unsignedRoundingMode is zero, return r1.
   if (unsigned_rounding_mode == UnsignedRoundingMode::kZero) return r1;
@@ -15276,13 +15276,13 @@ double ApplyUnsignedRoundingMode(double x, double r1, double r2,
   // 9. If d2 < d1, return r2.
   if (d2 < d1) return r2;
   // 10. Assert: d1 is equal to d2.
-  DCHECK_EQ(d1, d2);
+  HINT_EQ(d1, d2);
   // 11. If unsignedRoundingMode is half-zero, return r1.
   if (unsigned_rounding_mode == UnsignedRoundingMode::kHalfZero) return r1;
   // 12. If unsignedRoundingMode is half-infinity, return r2.
   if (unsigned_rounding_mode == UnsignedRoundingMode::kHalfInfinity) return r2;
   // 13. Assert: unsignedRoundingMode is half-even.
-  DCHECK_EQ(unsigned_rounding_mode, UnsignedRoundingMode::kHalfEven);
+  HINT_EQ(unsigned_rounding_mode, UnsignedRoundingMode::kHalfEven);
   // 14. Let cardinality be (r1 / (r2 – r1)) modulo 2.
   int64_t cardinality = static_cast<int64_t>(r1) % 2;
   // 15. If cardinality is 0, return r1.
@@ -15329,7 +15329,7 @@ Handle<BigInt> ApplyUnsignedRoundingMode(
   // 12. If unsignedRoundingMode is half-infinity, return r2.
   if (unsigned_rounding_mode == UnsignedRoundingMode::kHalfInfinity) return r2;
   // 13. Assert: unsignedRoundingMode is half-even.
-  DCHECK_EQ(unsigned_rounding_mode, UnsignedRoundingMode::kHalfEven);
+  HINT_EQ(unsigned_rounding_mode, UnsignedRoundingMode::kHalfEven);
   // 14. Let cardinality be (r1 / (r2 – r1)) modulo 2.
   Handle<BigInt> cardinality =
       BigInt::Remainder(isolate, r1, BigInt::FromInt64(isolate, 2))
@@ -15480,7 +15480,7 @@ DateTimeRecord RoundTime(Isolate* isolate, const TimeRecord& time,
     // 9. Else,
     default:
       // a. Assert: unit is "nanosecond".
-      DCHECK_EQ(unit, Unit::kNanosecond);
+      HINT_EQ(unit, Unit::kNanosecond);
       // b. Let quantity be nanosecond.
       quantity = time.nanosecond;
       break;
@@ -15529,7 +15529,7 @@ DateTimeRecord RoundTime(Isolate* isolate, const TimeRecord& time,
                           static_cast<double>(result), 0});
     default:
       // 17. Assert: unit is "nanosecond".
-      DCHECK_EQ(unit, Unit::kNanosecond);
+      HINT_EQ(unit, Unit::kNanosecond);
       // 18. Return ! BalanceTime(hour, minute, second, millisecond,
       // microsecond, result).
       return BalanceTime(
@@ -15591,7 +15591,7 @@ Maybe<StringPrecision> ToSecondsStringPrecision(
   }
   Factory* factory = isolate->factory();
   // 8. Assert: smallestUnit is undefined.
-  DCHECK(smallest_unit == Unit::kNotPresent);
+  HINT(smallest_unit == Unit::kNotPresent);
   // 9. Let fractionalDigitsVal be ? Get(normalizedOptions,
   // "fractionalSecondDigits").
   Handle<Object> fractional_digits_val;
@@ -17743,8 +17743,7 @@ namespace {
 MaybeHandle<JSTemporalInstant> ScaleNumberToNanosecondsVerifyAndMake(
     Isolate* isolate, Handle<BigInt> bigint, uint32_t scale) {
   TEMPORAL_ENTER_FUNC();
-  DCHECK(scale == 1 || scale == 1000 || scale == 1000000 ||
-         scale == 1000000000);
+  HINT(scale == 1 || scale == 1000 || scale == 1000000 || scale == 1000000000);
   // 2. Let epochNanoseconds be epochXseconds × scaleℤ.
   Handle<BigInt> epoch_nanoseconds;
   if (scale == 1) {
@@ -18557,7 +18556,7 @@ TimeDurationRecord DifferenceInstant(Isolate* isolate, Handle<BigInt> ns1,
           rounding_increment, smallest_unit, rounding_mode, method_name)
           .ToChecked();
   // 5. Assert: roundResult.[[Days]] is 0.
-  DCHECK_EQ(0, round_record.record.time_duration.days);
+  HINT_EQ(0, round_record.record.time_duration.days);
   // 6. Return ! BalanceDuration(0, roundResult.[[Hours]],
   // roundResult.[[Minutes]], roundResult.[[Seconds]],
   // roundResult.[[Milliseconds]], roundResult.[[Microseconds]],

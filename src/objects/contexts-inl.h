@@ -249,7 +249,7 @@ int Context::FunctionMapIndex(LanguageMode language_mode, FunctionKind kind,
                                     : SLOPPY_FUNCTION_MAP_INDEX;
   }
   int offset = static_cast<int>(!has_shared_name);
-  DCHECK_EQ(0, offset & ~1);
+  HINT_EQ(0, offset & ~1);
 
   return base + offset;
 }

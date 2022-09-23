@@ -38,7 +38,7 @@ LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
                                size_t index, Configuration configuration)
     : LookupIterator(isolate, receiver, Handle<Name>(), index, receiver,
                      configuration) {
-  DCHECK_NE(index, kInvalidIndex);
+  HINT_NE(index, kInvalidIndex);
 }
 
 LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
@@ -46,7 +46,7 @@ LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
                                Configuration configuration)
     : LookupIterator(isolate, receiver, Handle<Name>(), index,
                      lookup_start_object, configuration) {
-  DCHECK_NE(index, kInvalidIndex);
+  HINT_NE(index, kInvalidIndex);
 }
 
 LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,

@@ -802,7 +802,7 @@ ComparisonResult BigInt::CompareToNumber(Handle<BigInt> x, Handle<Object> y) {
     if (x_sign != y_sign) return UnequalSign(x_sign);
 
     if (x->is_zero()) {
-      DCHECK(!y_sign);
+      HINT(!y_sign);
       return y_value == 0 ? ComparisonResult::kEqual
                           : ComparisonResult::kLessThan;
     }
@@ -831,12 +831,12 @@ ComparisonResult BigInt::CompareToDouble(Handle<BigInt> x, double y) {
   bool y_sign = (y < 0);
   if (x_sign != y_sign) return UnequalSign(x_sign);
   if (y == 0) {
-    DCHECK(!x_sign);
+    HINT(!x_sign);
     return x->is_zero() ? ComparisonResult::kEqual
                         : ComparisonResult::kGreaterThan;
   }
   if (x->is_zero()) {
-    DCHECK(!y_sign);
+    HINT(!y_sign);
     return ComparisonResult::kLessThan;
   }
   uint64_t double_bits = base::bit_cast<uint64_t>(y);
@@ -845,7 +845,7 @@ ComparisonResult BigInt::CompareToDouble(Handle<BigInt> x, double y) {
       0x7FF;
   uint64_t mantissa = double_bits & base::Double::kSignificandMask;
   // Non-finite doubles are handled above.
-  DCHECK_NE(raw_exponent, 0x7FF);
+  HINT_NE(raw_exponent, 0x7FF);
   int exponent = raw_exponent - 0x3FF;
   if (exponent < 0) {
     // The absolute value of the double is less than 1. Only 0n has an
@@ -878,7 +878,7 @@ ComparisonResult BigInt::CompareToDouble(Handle<BigInt> x, double y) {
   const int kMantissaTopBit = 52;  // 0-indexed.
   // 0-indexed position of {x}'s most significant bit within the {msd}.
   int msd_topbit = kDigitBits - 1 - msd_leading_zeros;
-  DCHECK_EQ(msd_topbit, (x_bitlength - 1) % kDigitBits);
+  HINT_EQ(msd_topbit, (x_bitlength - 1) % kDigitBits);
   // Shifted chunk of {mantissa} for comparing with {digit}.
   digit_t compare_mantissa;
   // Number of unprocessed bits in {mantissa}. We'll keep them shifted to
@@ -892,7 +892,7 @@ ComparisonResult BigInt::CompareToDouble(Handle<BigInt> x, double y) {
     compare_mantissa = mantissa >> remaining_mantissa_bits;
     mantissa = mantissa << (64 - remaining_mantissa_bits);
   } else {
-    DCHECK_GE(msd_topbit, kMantissaTopBit);
+    HINT_GE(msd_topbit, kMantissaTopBit);
     compare_mantissa = mantissa << (msd_topbit - kMantissaTopBit);
     mantissa = 0;
   }
@@ -921,7 +921,7 @@ ComparisonResult BigInt::CompareToDouble(Handle<BigInt> x, double y) {
 
   // Integer parts are equal; check whether {y} has a fractional part.
   if (mantissa != 0) {
-    DCHECK_GT(remaining_mantissa_bits, 0);
+    HINT_GT(remaining_mantissa_bits, 0);
     return AbsoluteLess(x_sign);
   }
   return ComparisonResult::kEqual;
@@ -962,7 +962,7 @@ MaybeHandle<String> BigInt::ToString(Isolate* isolate, Handle<BigInt> bigint,
     if (out == start) {
       chars_written = chars_allocated;
     } else {
-      DCHECK_LT(start, out);
+      HINT_LT(start, out);
       // The result is one character shorter than predicted. This is
       // unavoidable, e.g. a 4-bit BigInt can be as big as "10" or as small as
       // "9", so we must allocate 2 characters for it, and will only later find
@@ -972,7 +972,7 @@ MaybeHandle<String> BigInt::ToString(Isolate* isolate, Handle<BigInt> bigint,
     }
   } else {
     // Generic path, handles anything.
-    DCHECK(radix >= 2 && radix <= 36);
+    HINT(radix >= 2 && radix <= 36);
     chars_allocated =
         bigint::ToStringResultLength(GetDigits(bigint), radix, sign);
     if (chars_allocated > String::kMaxLength) {
@@ -1013,11 +1013,11 @@ MaybeHandle<String> BigInt::ToString(Isolate* isolate, Handle<BigInt> bigint,
   }
 #if DEBUG
   // Verify that all characters have been written.
-  DCHECK(result->length() == chars_written);
+  HINT(result->length() == chars_written);
   DisallowGarbageCollection no_gc;
   uint8_t* chars = result->GetChars(no_gc);
   for (int i = 0; i < chars_written; i++) {
-    DCHECK_NE(chars[i], bigint::kStringZapValue);
+    HINT_NE(chars[i], bigint::kStringZapValue);
   }
 #endif
   return result;
@@ -1106,8 +1106,8 @@ double MutableBigInt::ToDouble(Handle<BigIntBase> x) {
   uint64_t current_digit = x_msd;
   int digit_index = x_length - 1;
   int shift = msd_leading_zeros + 1 + (64 - kDigitBits);
-  DCHECK_LE(1, shift);
-  DCHECK_LE(shift, 64);
+  HINT_LE(1, shift);
+  HINT_LE(shift, 64);
   uint64_t mantissa = (shift == 64) ? 0 : current_digit << shift;
   mantissa >>= 12;
   int mantissa_bits_unset = shift - 12;
@@ -1119,7 +1119,7 @@ double MutableBigInt::ToDouble(Handle<BigIntBase> x) {
     mantissa_bits_unset -= kDigitBits;
   }
   if (mantissa_bits_unset > 0 && digit_index > 0) {
-    DCHECK_LT(mantissa_bits_unset, kDigitBits);
+    HINT_LT(mantissa_bits_unset, kDigitBits);
     digit_index--;
     current_digit = static_cast<uint64_t>(x->digit(digit_index));
     mantissa |= (current_digit >> (kDigitBits - mantissa_bits_unset));
@@ -1160,7 +1160,7 @@ MutableBigInt::Rounding MutableBigInt::DecideRounding(Handle<BigIntBase> x,
     // There are unconsumed bits in {current_digit}.
     top_unconsumed_bit = -mantissa_bits_unset - 1;
   } else {
-    DCHECK_EQ(mantissa_bits_unset, 0);
+    HINT_EQ(mantissa_bits_unset, 0);
     // {current_digit} fit the mantissa exactly; look at the next digit.
     if (digit_index == 0) return kRoundDown;
     digit_index--;
@@ -1319,7 +1319,7 @@ MaybeHandle<BigInt> BigInt::Allocate(IsolateT* isolate,
                                      bigint::FromStringAccumulator* accumulator,
                                      bool negative, AllocationType allocation) {
   int digits = accumulator->ResultLength();
-  DCHECK_LE(digits, kMaxLength);
+  HINT_LE(digits, kMaxLength);
   Handle<MutableBigInt> result =
       MutableBigInt::New(isolate, digits, allocation).ToHandleChecked();
   bigint::Status status =
@@ -1498,7 +1498,7 @@ MaybeHandle<BigInt> BigInt::FromWords64(Isolate* isolate, int sign_bit,
   if (words64_count == 0) return MutableBigInt::Zero(isolate);
   static_assert(kDigitBits == 64 || kDigitBits == 32);
   int length = (64 / kDigitBits) * words64_count;
-  DCHECK_GT(length, 0);
+  HINT_GT(length, 0);
   if (kDigitBits == 32 && words[words64_count - 1] <= (1ULL << 32)) length--;
 
   Handle<MutableBigInt> result;
@@ -1531,13 +1531,13 @@ int BigInt::Words64Count() {
 
 void BigInt::ToWordsArray64(int* sign_bit, int* words64_count,
                             uint64_t* words) {
-  DCHECK_NE(sign_bit, nullptr);
-  DCHECK_NE(words64_count, nullptr);
+  HINT_NE(sign_bit, nullptr);
+  HINT_NE(words64_count, nullptr);
   *sign_bit = sign();
   int available_words = *words64_count;
   *words64_count = Words64Count();
   if (available_words == 0) return;
-  DCHECK_NE(words, nullptr);
+  HINT_NE(words, nullptr);
 
   int len = length();
   if (kDigitBits == 64) {

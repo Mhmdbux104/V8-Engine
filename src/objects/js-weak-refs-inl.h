@@ -139,7 +139,7 @@ bool JSFinalizationRegistry::RemoveUnregisterToken(
     }
   }
   if (new_key_list_head.IsUndefined(isolate)) {
-    DCHECK(was_present);
+    HINT(was_present);
     key_map.ClearEntry(entry);
     key_map.ElementRemoved();
   } else {

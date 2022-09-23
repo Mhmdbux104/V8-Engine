@@ -151,9 +151,9 @@ Maybe<bool> JSArrayBuffer::GetResizableBackingStorePageConfiguration(
     Isolate* isolate, size_t byte_length, size_t max_byte_length,
     ShouldThrow should_throw, size_t* page_size, size_t* initial_pages,
     size_t* max_pages) {
-  DCHECK_NOT_NULL(page_size);
-  DCHECK_NOT_NULL(initial_pages);
-  DCHECK_NOT_NULL(max_pages);
+  HINT_NOT_NULL(page_size);
+  HINT_NOT_NULL(initial_pages);
+  HINT_NOT_NULL(max_pages);
 
   *page_size = AllocatePageSize();
 
@@ -187,7 +187,7 @@ ArrayBufferExtension* JSArrayBuffer::EnsureExtension() {
 
 std::shared_ptr<BackingStore> JSArrayBuffer::RemoveExtension() {
   ArrayBufferExtension* extension = this->extension();
-  DCHECK_NOT_NULL(extension);
+  HINT_NOT_NULL(extension);
   auto result = extension->RemoveBackingStore();
   // Remove pointer to extension such that the next GC will free it
   // automatically.

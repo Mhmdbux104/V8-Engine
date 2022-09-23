@@ -204,7 +204,7 @@ inline bool SmallOrderedHashMap::Is(Handle<HeapObject> table) {
 template <class Derived>
 void SmallOrderedHashTable<Derived>::SetDataEntry(int entry, int relative_index,
                                                   Object value) {
-  DCHECK_NE(kNotFound, entry);
+  HINT_NE(kNotFound, entry);
   int entry_offset = GetDataEntryOffset(entry, relative_index);
   RELAXED_WRITE_FIELD(*this, entry_offset, value);
   WRITE_BARRIER(*this, entry_offset, value);
@@ -214,7 +214,7 @@ template <class Derived, class TableType>
 Object OrderedHashTableIterator<Derived, TableType>::CurrentKey() {
   TableType table = TableType::cast(this->table());
   int index = Smi::ToInt(this->index());
-  DCHECK_LE(0, index);
+  HINT_LE(0, index);
   InternalIndex entry(index);
   Object key = table.KeyAt(entry);
   DCHECK(!key.IsTheHole());

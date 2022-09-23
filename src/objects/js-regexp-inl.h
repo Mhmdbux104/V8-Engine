@@ -105,7 +105,7 @@ Object JSRegExp::DataAt(int index) const {
 void JSRegExp::SetDataAt(int index, Object value) {
   DCHECK(type_tag() != NOT_COMPILED);
   // Only implementation data can be set this way.
-  DCHECK_GE(index, kFirstTypeSpecificIndex);
+  HINT_GE(index, kFirstTypeSpecificIndex);
   FixedArray::cast(data()).set(index, value);
 }
 

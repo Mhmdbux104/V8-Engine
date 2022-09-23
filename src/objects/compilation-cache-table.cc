@@ -71,7 +71,7 @@ void AddToFeedbackCellsMap(Handle<CompilationCacheTable> cache,
     }
 
     // Can we reuse an entry?
-    DCHECK_LT(entry, 0);
+    HINT_LT(entry, 0);
     int length = old_literals_map->length();
     for (int i = 0; i < length; i += kLiteralEntryLength) {
       if (old_literals_map->Get(i + kLiteralContextOffset)->IsCleared()) {

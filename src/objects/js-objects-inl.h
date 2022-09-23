@@ -532,14 +532,14 @@ void JSObject::InitializeBody(Map map, int start_offset,
     int embedder_field_count = GetEmbedderFieldCount(map);
 
     // fill start with references to the undefined value object
-    DCHECK_LE(offset, embedder_field_start);
+    HINT_LE(offset, embedder_field_start);
     while (offset < embedder_field_start) {
       WRITE_FIELD(*this, offset, undefined_filler);
       offset += kTaggedSize;
     }
 
     // initialize embedder data slots
-    DCHECK_EQ(offset, embedder_field_start);
+    HINT_EQ(offset, embedder_field_start);
     for (int i = 0; i < embedder_field_count; i++) {
       // TODO(v8): consider initializing embedded data slots with Smi::zero().
       EmbedderDataSlot(*this, i).Initialize(undefined_filler);
@@ -549,12 +549,12 @@ void JSObject::InitializeBody(Map map, int start_offset,
     DCHECK_EQ(0, GetEmbedderFieldCount(map));
   }
 
-  DCHECK_LE(offset, size);
+  HINT_LE(offset, size);
   if (is_slack_tracking_in_progress) {
     int end_of_pre_allocated_offset =
         size - (map.UnusedPropertyFields() * kTaggedSize);
-    DCHECK_LE(kHeaderSize, end_of_pre_allocated_offset);
-    DCHECK_LE(offset, end_of_pre_allocated_offset);
+    HINT_LE(kHeaderSize, end_of_pre_allocated_offset);
+    HINT_LE(offset, end_of_pre_allocated_offset);
     // fill pre allocated slots with references to the undefined value object
     while (offset < end_of_pre_allocated_offset) {
       WRITE_FIELD(*this, offset, undefined_filler);
@@ -892,7 +892,7 @@ bool JSGlobalProxy::IsDetachedFrom(JSGlobalObject global) const {
 }
 
 inline int JSGlobalProxy::SizeWithEmbedderFields(int embedder_field_count) {
-  DCHECK_GE(embedder_field_count, 0);
+  HINT_GE(embedder_field_count, 0);
   return kHeaderSize + embedder_field_count * kEmbedderDataSlotSize;
 }
 
@@ -922,7 +922,7 @@ static inline bool ShouldConvertToSlowElements(JSObject object,
   }
   if (index - capacity >= JSObject::kMaxGap) return true;
   *new_capacity = JSObject::NewElementsCapacity(index + 1);
-  DCHECK_LT(index, *new_capacity);
+  HINT_LT(index, *new_capacity);
   if (*new_capacity <= JSObject::kMaxUncheckedOldFastElementsLength ||
       (*new_capacity <= JSObject::kMaxUncheckedFastElementsLength &&
        ObjectInYoungGeneration(object))) {

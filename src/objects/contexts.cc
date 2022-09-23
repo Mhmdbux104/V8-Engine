@@ -78,7 +78,7 @@ bool ScriptContextTable::Lookup(Handle<String> name,
   DisallowGarbageCollection no_gc;
   int index = names_to_context_index().Lookup(name);
   if (index == -1) return false;
-  DCHECK_LE(0, index);
+  HINT_LE(0, index);
   DCHECK_LT(index, used(kAcquireLoad));
   Context context = get_context(index);
   DCHECK(context.IsScriptContext());

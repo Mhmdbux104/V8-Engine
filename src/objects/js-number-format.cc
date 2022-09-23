@@ -170,7 +170,7 @@ UNumberSignDisplay ToUNumberSignDisplay(SignDisplay sign_display,
       if (currency_sign == CurrencySign::ACCOUNTING) {
         return UNumberSignDisplay::UNUM_SIGN_ACCOUNTING;
       }
-      DCHECK(currency_sign == CurrencySign::STANDARD);
+      HINT(currency_sign == CurrencySign::STANDARD);
       return UNumberSignDisplay::UNUM_SIGN_AUTO;
     case SignDisplay::NEVER:
       return UNumberSignDisplay::UNUM_SIGN_NEVER;
@@ -178,19 +178,19 @@ UNumberSignDisplay ToUNumberSignDisplay(SignDisplay sign_display,
       if (currency_sign == CurrencySign::ACCOUNTING) {
         return UNumberSignDisplay::UNUM_SIGN_ACCOUNTING_ALWAYS;
       }
-      DCHECK(currency_sign == CurrencySign::STANDARD);
+      HINT(currency_sign == CurrencySign::STANDARD);
       return UNumberSignDisplay::UNUM_SIGN_ALWAYS;
     case SignDisplay::EXCEPT_ZERO:
       if (currency_sign == CurrencySign::ACCOUNTING) {
         return UNumberSignDisplay::UNUM_SIGN_ACCOUNTING_EXCEPT_ZERO;
       }
-      DCHECK(currency_sign == CurrencySign::STANDARD);
+      HINT(currency_sign == CurrencySign::STANDARD);
       return UNumberSignDisplay::UNUM_SIGN_EXCEPT_ZERO;
     case SignDisplay::NEGATIVE:
       if (currency_sign == CurrencySign::ACCOUNTING) {
         return UNumberSignDisplay::UNUM_SIGN_ACCOUNTING_NEGATIVE;
       }
-      DCHECK(currency_sign == CurrencySign::STANDARD);
+      HINT(currency_sign == CurrencySign::STANDARD);
       return UNumberSignDisplay::UNUM_SIGN_NEGATIVE;
   }
 }
@@ -210,7 +210,7 @@ icu::number::Notation ToICUNotation(Notation notation,
       if (compact_display == CompactDisplay::SHORT) {
         return icu::number::Notation::compactShort();
       }
-      DCHECK(compact_display == CompactDisplay::LONG);
+      HINT(compact_display == CompactDisplay::LONG);
       return icu::number::Notation::compactLong();
   }
 }

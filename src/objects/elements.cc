@@ -203,7 +203,7 @@ void CopyObjectToObjectElements(Isolate* isolate, FixedArrayBase from_base,
   DisallowGarbageCollection no_gc;
   int copy_size = raw_copy_size;
   if (raw_copy_size < 0) {
-    DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
+    HINT_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
     copy_size =
         std::min(from_base.length() - from_start, to_base.length() - to_start);
     int start = to_start + copy_size;
@@ -237,7 +237,7 @@ void CopyDictionaryToObjectElements(Isolate* isolate, FixedArrayBase from_base,
   NumberDictionary from = NumberDictionary::cast(from_base);
   int copy_size = raw_copy_size;
   if (raw_copy_size < 0) {
-    DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
+    HINT_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
     copy_size = from.max_number_key() + 1 - from_start;
     int start = to_start + copy_size;
     int length = to_base.length() - start;
@@ -276,7 +276,7 @@ void CopyDoubleToObjectElements(Isolate* isolate, FixedArrayBase from_base,
   int copy_size = raw_copy_size;
   if (raw_copy_size < 0) {
     DisallowGarbageCollection no_gc;
-    DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
+    HINT_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
     copy_size =
         std::min(from_base.length() - from_start, to_base.length() - to_start);
     // Also initialize the area that will be copied over since HeapNumber
@@ -320,7 +320,7 @@ void CopyDoubleToDoubleElements(FixedArrayBase from_base, uint32_t from_start,
   DisallowGarbageCollection no_gc;
   int copy_size = raw_copy_size;
   if (raw_copy_size < 0) {
-    DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
+    HINT_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
     copy_size =
         std::min(from_base.length() - from_start, to_base.length() - to_start);
     for (int i = to_start + copy_size; i < to_base.length(); ++i) {
@@ -356,7 +356,7 @@ void CopySmiToDoubleElements(FixedArrayBase from_base, uint32_t from_start,
   DisallowGarbageCollection no_gc;
   int copy_size = raw_copy_size;
   if (raw_copy_size < 0) {
-    DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
+    HINT_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
     copy_size = from_base.length() - from_start;
     for (int i = to_start + copy_size; i < to_base.length(); ++i) {
       FixedDoubleArray::cast(to_base).set_the_hole(i);
@@ -387,7 +387,7 @@ void CopyPackedSmiToDoubleElements(FixedArrayBase from_base,
   int copy_size = raw_copy_size;
   uint32_t to_end;
   if (raw_copy_size < 0) {
-    DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
+    HINT_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
     copy_size = packed_size - from_start;
     to_end = to_base.length();
     for (uint32_t i = to_start + copy_size; i < to_end; ++i) {
@@ -397,7 +397,7 @@ void CopyPackedSmiToDoubleElements(FixedArrayBase from_base,
     to_end = to_start + static_cast<uint32_t>(copy_size);
   }
   DCHECK(static_cast<int>(to_end) <= to_base.length());
-  DCHECK(packed_size >= 0 && packed_size <= copy_size);
+  HINT(packed_size >= 0 && packed_size <= copy_size);
   DCHECK((copy_size + static_cast<int>(to_start)) <= to_base.length() &&
          (copy_size + static_cast<int>(from_start)) <= from_base.length());
   if (copy_size == 0) return;
@@ -417,7 +417,7 @@ void CopyObjectToDoubleElements(FixedArrayBase from_base, uint32_t from_start,
   DisallowGarbageCollection no_gc;
   int copy_size = raw_copy_size;
   if (raw_copy_size < 0) {
-    DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
+    HINT_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
     copy_size = from_base.length() - from_start;
     for (int i = to_start + copy_size; i < to_base.length(); ++i) {
       FixedDoubleArray::cast(to_base).set_the_hole(i);
@@ -896,7 +896,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
       // This method should never be called for any other case.
       DCHECK(IsFastElementsKind(from_kind));
       DCHECK(IsFastElementsKind(to_kind));
-      DCHECK_NE(TERMINAL_FAST_ELEMENTS_KIND, from_kind);
+      HINT_NE(TERMINAL_FAST_ELEMENTS_KIND, from_kind);
 
       Handle<FixedArrayBase> from_elements(object->elements(), isolate);
       if (object->elements() == ReadOnlyRoots(isolate).empty_fixed_array() ||
@@ -1099,7 +1099,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
       Isolate* isolate, Handle<JSObject> object,
       Handle<FixedArray> values_or_entries, bool get_entries, int* nof_items,
       PropertyFilter filter) {
-    DCHECK_EQ(*nof_items, 0);
+    HINT_EQ(*nof_items, 0);
     KeyAccumulator accumulator(isolate, KeyCollectionMode::kOwnOnly,
                                ALL_PROPERTIES);
     RETURN_NOTHING_IF_NOT_SUCCESSFUL(Subclass::CollectElementIndicesImpl(
@@ -1603,7 +1603,7 @@ class DictionaryElementsAccessor
                                             PropertyFilter filter) {
     DisallowGarbageCollection no_gc;
     NumberDictionary dictionary = NumberDictionary::cast(store);
-    DCHECK_LE(index, std::numeric_limits<uint32_t>::max());
+    HINT_LE(index, std::numeric_limits<uint32_t>::max());
     InternalIndex entry =
         dictionary.FindEntry(isolate, static_cast<uint32_t>(index));
     if (entry.is_not_found()) return entry;
@@ -2080,7 +2080,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
                              Handle<Object> value,
                              PropertyAttributes attributes,
                              uint32_t new_capacity) {
-    DCHECK_EQ(NONE, attributes);
+    HINT_EQ(NONE, attributes);
     ElementsKind from_kind = object->GetElementsKind();
     ElementsKind to_kind = Subclass::kind();
     if (IsDictionaryElementsKind(from_kind) ||
@@ -2250,8 +2250,8 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
                                       Handle<Object> obj_value, size_t start,
                                       size_t end) {
     // Ensure indexes are within array bounds
-    DCHECK_LE(0, start);
-    DCHECK_LE(start, end);
+    HINT_LE(0, start);
+    HINT_LE(start, end);
 
     // Make sure COW arrays are copied.
     if (IsSmiOrObjectElementsKind(Subclass::kind())) {
@@ -2259,7 +2259,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     }
 
     // Make sure we have enough space.
-    DCHECK_LE(end, std::numeric_limits<uint32_t>::max());
+    HINT_LE(end, std::numeric_limits<uint32_t>::max());
     if (end > Subclass::GetCapacityImpl(*receiver, receiver->elements())) {
       MAYBE_RETURN_NULL(Subclass::GrowCapacityAndConvertImpl(
           receiver, static_cast<uint32_t>(end)));
@@ -2442,7 +2442,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     }
     Handle<FixedArrayBase> backing_store(receiver->elements(), isolate);
     uint32_t length = static_cast<uint32_t>(Smi::ToInt(receiver->length()));
-    DCHECK_GT(length, 0);
+    HINT_GT(length, 0);
     int new_length = length - 1;
     int remove_index = remove_position == AT_START ? 0 : new_length;
     Handle<Object> result =
@@ -2465,10 +2465,10 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
                                       BuiltinArguments* args, uint32_t add_size,
                                       Where add_position) {
     uint32_t length = Smi::ToInt(receiver->length());
-    DCHECK_LT(0, add_size);
+    HINT_LT(0, add_size);
     uint32_t elms_len = backing_store->length();
     // Check we do not overflow the new_length.
-    DCHECK(add_size <= static_cast<uint32_t>(Smi::kMaxValue - length));
+    HINT(add_size <= static_cast<uint32_t>(Smi::kMaxValue - length));
     uint32_t new_length = length + add_size;
     Isolate* isolate = receiver->GetIsolate();
 
@@ -3374,7 +3374,7 @@ class TypedElementsAccessor
                                       size_t end) {
     Handle<JSTypedArray> typed_array = Handle<JSTypedArray>::cast(receiver);
     DCHECK(!typed_array->IsDetachedOrOutOfBounds());
-    DCHECK_LE(start, end);
+    HINT_LE(start, end);
     DCHECK_LE(end, typed_array->GetLength());
     DisallowGarbageCollection no_gc;
     ElementType scalar = FromHandle(value);
@@ -3654,7 +3654,7 @@ class TypedElementsAccessor
     DCHECK_EQ(destination.GetElementsKind(), AccessorClass::kind());
     CHECK(!source.IsDetachedOrOutOfBounds());
     CHECK(!destination.IsDetachedOrOutOfBounds());
-    DCHECK_LE(start, end);
+    HINT_LE(start, end);
     DCHECK_LE(end, source.GetLength());
     size_t count = end - start;
     DCHECK_LE(count, destination.GetLength());
@@ -3836,7 +3836,7 @@ class TypedElementsAccessor
     USE(current_length);
 
     size_t dest_length = destination.GetLength();
-    DCHECK(length + offset <= dest_length);
+    HINT(length + offset <= dest_length);
     USE(dest_length);
 
     ElementsKind kind = source.GetElementsKind();
@@ -4933,7 +4933,7 @@ class FastSloppyArgumentsElementsAccessor
                              Handle<Object> value,
                              PropertyAttributes attributes,
                              uint32_t new_capacity) {
-    DCHECK_EQ(NONE, attributes);
+    HINT_EQ(NONE, attributes);
     Isolate* isolate = object->GetIsolate();
     Handle<SloppyArgumentsElements> elements(
         SloppyArgumentsElements::cast(object->elements()), isolate);

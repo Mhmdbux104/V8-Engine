@@ -178,9 +178,9 @@ BackingStore::~BackingStore() {
 #if V8_ENABLE_WEBASSEMBLY
   if (is_wasm_memory_) {
     // TODO(v8:11111): RAB / GSAB - Wasm integration.
-    DCHECK(!is_resizable_);
-    DCHECK(free_on_destruct_);
-    DCHECK(!custom_deleter_);
+    HINT(!is_resizable_);
+    HINT(free_on_destruct_);
+    HINT(!custom_deleter_);
     size_t reservation_size =
         GetReservationSize(has_guard_regions_, byte_capacity_);
     TRACE_BS(
@@ -207,8 +207,8 @@ BackingStore::~BackingStore() {
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   if (is_resizable_) {
-    DCHECK(free_on_destruct_);
-    DCHECK(!custom_deleter_);
+    HINT(free_on_destruct_);
+    HINT(!custom_deleter_);
     auto region =
         GetReservedRegion(has_guard_regions_, buffer_start_, byte_capacity_);
 
@@ -220,7 +220,7 @@ BackingStore::~BackingStore() {
     return;
   }
   if (custom_deleter_) {
-    DCHECK(free_on_destruct_);
+    HINT(free_on_destruct_);
     TRACE_BS("BS:custom deleter bs=%p mem=%p (length=%zu, capacity=%zu)\n",
              this, buffer_start_, byte_length(), byte_capacity_);
     type_specific_data_.deleter.callback(buffer_start_, byte_length_,

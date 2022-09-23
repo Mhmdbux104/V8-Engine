@@ -32,8 +32,8 @@ Object PropertyArray::get(int index) const {
 }
 
 Object PropertyArray::get(PtrComprCageBase cage_base, int index) const {
-  DCHECK_LT(static_cast<unsigned>(index),
-            static_cast<unsigned>(this->length(kAcquireLoad)));
+  HINT_LT(static_cast<unsigned>(index),
+          static_cast<unsigned>(this->length(kAcquireLoad)));
   return TaggedField<Object>::Relaxed_Load(cage_base, *this,
                                            OffsetOfElementAt(index));
 }
@@ -45,24 +45,24 @@ Object PropertyArray::get(int index, SeqCstAccessTag tag) const {
 
 Object PropertyArray::get(PtrComprCageBase cage_base, int index,
                           SeqCstAccessTag tag) const {
-  DCHECK_LT(static_cast<unsigned>(index),
-            static_cast<unsigned>(this->length(kAcquireLoad)));
+  HINT_LT(static_cast<unsigned>(index),
+          static_cast<unsigned>(this->length(kAcquireLoad)));
   return TaggedField<Object>::SeqCst_Load(cage_base, *this,
                                           OffsetOfElementAt(index));
 }
 
 void PropertyArray::set(int index, Object value) {
   DCHECK(IsPropertyArray());
-  DCHECK_LT(static_cast<unsigned>(index),
-            static_cast<unsigned>(this->length(kAcquireLoad)));
+  HINT_LT(static_cast<unsigned>(index),
+          static_cast<unsigned>(this->length(kAcquireLoad)));
   int offset = OffsetOfElementAt(index);
   RELAXED_WRITE_FIELD(*this, offset, value);
   WRITE_BARRIER(*this, offset, value);
 }
 
 void PropertyArray::set(int index, Object value, WriteBarrierMode mode) {
-  DCHECK_LT(static_cast<unsigned>(index),
-            static_cast<unsigned>(this->length(kAcquireLoad)));
+  HINT_LT(static_cast<unsigned>(index),
+          static_cast<unsigned>(this->length(kAcquireLoad)));
   int offset = OffsetOfElementAt(index);
   RELAXED_WRITE_FIELD(*this, offset, value);
   CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);
@@ -70,8 +70,8 @@ void PropertyArray::set(int index, Object value, WriteBarrierMode mode) {
 
 void PropertyArray::set(int index, Object value, SeqCstAccessTag tag) {
   DCHECK(IsPropertyArray());
-  DCHECK_LT(static_cast<unsigned>(index),
-            static_cast<unsigned>(this->length(kAcquireLoad)));
+  HINT_LT(static_cast<unsigned>(index),
+          static_cast<unsigned>(this->length(kAcquireLoad)));
   DCHECK(value.IsShared());
   int offset = OffsetOfElementAt(index);
   SEQ_CST_WRITE_FIELD(*this, offset, value);
@@ -89,8 +89,8 @@ Object PropertyArray::Swap(int index, Object value, SeqCstAccessTag tag) {
 Object PropertyArray::Swap(PtrComprCageBase cage_base, int index, Object value,
                            SeqCstAccessTag tag) {
   DCHECK(IsPropertyArray());
-  DCHECK_LT(static_cast<unsigned>(index),
-            static_cast<unsigned>(this->length(kAcquireLoad)));
+  HINT_LT(static_cast<unsigned>(index),
+          static_cast<unsigned>(this->length(kAcquireLoad)));
   DCHECK(value.IsShared());
   return TaggedField<Object>::SeqCst_Swap(cage_base, *this,
                                           OffsetOfElementAt(index), value);

@@ -42,7 +42,7 @@ void TransitionsAccessor::Insert(Isolate* isolate, Handle<Map> map,
                                  Handle<Name> name, Handle<Map> target,
                                  SimpleTransitionFlag flag) {
   Encoding encoding = GetEncoding(isolate, map);
-  DCHECK_NE(kPrototypeInfo, encoding);
+  HINT_NE(kPrototypeInfo, encoding);
   target->SetBackPointer(*map);
 
   // If the map doesn't have any transitions at all yet, install the new one.
@@ -105,7 +105,7 @@ void TransitionsAccessor::Insert(Isolate* isolate, Handle<Map> map,
       index = result->Search(details.kind(), *name, details.attributes(),
                              &insertion_index);
     }
-    DCHECK_EQ(index, kNotFound);
+    HINT_EQ(index, kNotFound);
     USE(index);
 
     result->SetNumberOfTransitions(2);
@@ -157,8 +157,8 @@ void TransitionsAccessor::Insert(Isolate* isolate, Handle<Map> map,
 
     new_nof = number_of_transitions + 1;
     CHECK_LE(new_nof, kMaxNumberOfTransitions);
-    DCHECK_GE(insertion_index, 0);
-    DCHECK_LE(insertion_index, number_of_transitions);
+    HINT_GE(insertion_index, 0);
+    HINT_LE(insertion_index, number_of_transitions);
 
     // If there is enough capacity, insert new entry into the existing array.
     if (new_nof <= array.Capacity()) {
@@ -196,8 +196,8 @@ void TransitionsAccessor::Insert(Isolate* isolate, Handle<Map> map,
                            &insertion_index);
     CHECK_EQ(index, kNotFound);
     USE(index);
-    DCHECK_GE(insertion_index, 0);
-    DCHECK_LE(insertion_index, number_of_transitions);
+    HINT_GE(insertion_index, 0);
+    HINT_LE(insertion_index, number_of_transitions);
 
     number_of_transitions = array.number_of_transitions();
     new_nof = number_of_transitions + 1;
@@ -208,7 +208,7 @@ void TransitionsAccessor::Insert(Isolate* isolate, Handle<Map> map,
     result->SetPrototypeTransitions(array.GetPrototypeTransitions());
   }
 
-  DCHECK_NE(kNotFound, insertion_index);
+  HINT_NE(kNotFound, insertion_index);
   for (int i = 0; i < insertion_index; ++i) {
     result->Set(i, array.GetKey(i), array.GetRawTarget(i));
   }
@@ -369,7 +369,7 @@ Handle<WeakFixedArray> TransitionArray::GrowPrototypeTransitionArray(
   // Grow array by factor 2 up to MaxCachedPrototypeTransitions.
   int capacity = array->length() - kProtoTransitionHeaderSize;
   new_capacity = std::min({kMaxCachedPrototypeTransitions, new_capacity});
-  DCHECK_GT(new_capacity, capacity);
+  HINT_GT(new_capacity, capacity);
   int grow_by = new_capacity - capacity;
   array = isolate->factory()->CopyWeakFixedArrayAndGrow(array, grow_by);
   if (capacity < 0) {
@@ -641,7 +641,7 @@ int TransitionArray::SearchDetails(int transition, PropertyKind kind,
                                    PropertyAttributes attributes,
                                    int* out_insertion_index) {
   int nof_transitions = number_of_transitions();
-  DCHECK(transition < nof_transitions);
+  HINT(transition < nof_transitions);
   Name key = GetKey(transition);
   for (; transition < nof_transitions && GetKey(transition) == key;
        transition++) {
@@ -665,7 +665,7 @@ Map TransitionArray::SearchDetailsAndGetTarget(int transition,
                                                PropertyKind kind,
                                                PropertyAttributes attributes) {
   int nof_transitions = number_of_transitions();
-  DCHECK(transition < nof_transitions);
+  HINT(transition < nof_transitions);
   Name key = GetKey(transition);
   for (; transition < nof_transitions && GetKey(transition) == key;
        transition++) {
@@ -707,7 +707,7 @@ void TransitionArray::ForEachTransitionTo(
   if (transition == kNotFound) return;
 
   int nof_transitions = number_of_transitions();
-  DCHECK(transition < nof_transitions);
+  HINT(transition < nof_transitions);
   Name key = GetKey(transition);
   for (; transition < nof_transitions && GetKey(transition) == key;
        transition++) {

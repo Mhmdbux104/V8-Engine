@@ -222,8 +222,8 @@ base::Optional<CodeT> FeedbackVector::GetOptimizedOsrCode(Isolate* isolate,
 // Conversion from an integer index to either a slot or an ic slot.
 // static
 FeedbackSlot FeedbackVector::ToSlot(intptr_t index) {
-  DCHECK_LE(static_cast<uintptr_t>(index),
-            static_cast<uintptr_t>(std::numeric_limits<int>::max()));
+  HINT_LE(static_cast<uintptr_t>(index),
+          static_cast<uintptr_t>(std::numeric_limits<int>::max()));
   return FeedbackSlot(static_cast<int>(index));
 }
 
@@ -254,12 +254,12 @@ MaybeObject FeedbackVector::Get(PtrComprCageBase cage_base,
 }
 
 Handle<FeedbackCell> FeedbackVector::GetClosureFeedbackCell(int index) const {
-  DCHECK_GE(index, 0);
+  HINT_GE(index, 0);
   return closure_feedback_cell_array().GetFeedbackCell(index);
 }
 
 FeedbackCell FeedbackVector::closure_feedback_cell(int index) const {
-  DCHECK_GE(index, 0);
+  HINT_GE(index, 0);
   return closure_feedback_cell_array().cell(index);
 }
 

@@ -258,7 +258,7 @@ Maybe<bool> KeyAccumulator::CollectKeys(Handle<JSReceiver> receiver,
         RETURN_FAILURE(isolate_, kThrowOnError,
                        NewTypeError(MessageTemplate::kWasmObjectsAreOpaque));
       } else {
-        DCHECK_EQ(KeyCollectionMode::kOwnOnly, mode_);
+        HINT_EQ(KeyCollectionMode::kOwnOnly, mode_);
         DCHECK_EQ(result, Just(false));  // Stop iterating.
       }
     } else {
@@ -707,7 +707,7 @@ Maybe<bool> KeyAccumulator::CollectInterceptorKeysInternal(
     if (type == kIndexed) {
       result = enum_args.CallIndexedEnumerator(interceptor);
     } else {
-      DCHECK_EQ(type, kNamed);
+      HINT_EQ(type, kNamed);
       result = enum_args.CallNamedEnumerator(interceptor);
     }
   }
@@ -1064,7 +1064,7 @@ Maybe<bool> KeyAccumulator::CollectOwnPropertyNames(Handle<JSReceiver> receiver,
 
 ExceptionStatus KeyAccumulator::CollectPrivateNames(Handle<JSReceiver> receiver,
                                                     Handle<JSObject> object) {
-  DCHECK_EQ(mode_, KeyCollectionMode::kOwnOnly);
+  HINT_EQ(mode_, KeyCollectionMode::kOwnOnly);
   if (object->HasFastProperties()) {
     int limit = object->map().NumberOfOwnDescriptors();
     Handle<DescriptorArray> descs(object->map().instance_descriptors(isolate_),
@@ -1120,7 +1120,7 @@ Maybe<bool> KeyAccumulator::CollectOwnKeys(Handle<JSReceiver> receiver,
       return Just(false);
     }
     // ...whereas [[OwnPropertyKeys]] shall return allowlisted properties.
-    DCHECK_EQ(KeyCollectionMode::kOwnOnly, mode_);
+    HINT_EQ(KeyCollectionMode::kOwnOnly, mode_);
     Handle<AccessCheckInfo> access_check_info;
     {
       DisallowGarbageCollection no_gc;
@@ -1353,7 +1353,7 @@ Maybe<bool> KeyAccumulator::CollectOwnJSProxyKeys(Handle<JSReceiver> receiver,
   }
   // 22. If uncheckedResultKeys is not empty, throw a TypeError exception.
   if (unchecked_result_keys_size != 0) {
-    DCHECK_GT(unchecked_result_keys_size, 0);
+    HINT_GT(unchecked_result_keys_size, 0);
     isolate_->Throw(*isolate_->factory()->NewTypeError(
         MessageTemplate::kProxyOwnKeysNonExtensible));
     return Nothing<bool>();

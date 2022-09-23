@@ -839,7 +839,7 @@ int GetIdentityHashHelper(JSReceiver object) {
 
 void JSReceiver::SetIdentityHash(int hash) {
   DisallowGarbageCollection no_gc;
-  DCHECK_NE(PropertyArray::kNoHashSentinel, hash);
+  HINT_NE(PropertyArray::kNoHashSentinel, hash);
   DCHECK(PropertyArray::HashField::is_valid(hash));
 
   HeapObject existing_properties = HeapObject::cast(raw_properties_or_hash());
@@ -1931,7 +1931,7 @@ Maybe<bool> JSReceiver::GetOwnPropertyDescriptor(LookupIterator* it,
 Maybe<bool> JSReceiver::SetIntegrityLevel(Handle<JSReceiver> receiver,
                                           IntegrityLevel level,
                                           ShouldThrow should_throw) {
-  DCHECK(level == SEALED || level == FROZEN);
+  HINT(level == SEALED || level == FROZEN);
 
   if (receiver->IsJSObject()) {
     Handle<JSObject> object = Handle<JSObject>::cast(receiver);
@@ -2002,7 +2002,7 @@ Maybe<bool> JSReceiver::SetIntegrityLevel(Handle<JSReceiver> receiver,
 namespace {
 Maybe<bool> GenericTestIntegrityLevel(Handle<JSReceiver> receiver,
                                       PropertyAttributes level) {
-  DCHECK(level == SEALED || level == FROZEN);
+  HINT(level == SEALED || level == FROZEN);
 
   Maybe<bool> extensible = JSReceiver::IsExtensible(receiver);
   MAYBE_RETURN(extensible, Nothing<bool>());
@@ -2779,7 +2779,7 @@ void JSObject::SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
       } else {
         PropertyDetails original_details = dictionary->DetailsAt(entry);
         int enumeration_index = original_details.dictionary_index();
-        DCHECK_GT(enumeration_index, 0);
+        HINT_GT(enumeration_index, 0);
         details = details.set_index(enumeration_index);
         dictionary->SetEntry(entry, *name, *value, details);
       }
@@ -3164,7 +3164,7 @@ void MigrateFastToFast(Isolate* isolate, Handle<JSObject> object,
 
   // This method only supports generalizing instances to at least the same
   // number of properties.
-  DCHECK(old_nof <= new_nof);
+  HINT(old_nof <= new_nof);
 
   for (InternalIndex i : InternalIndex::Range(old_nof)) {
     PropertyDetails details = new_descriptors->GetDetails(i);
@@ -3926,8 +3926,8 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
     }
     descriptors->Set(InternalIndex(descriptor_index++), &d);
   }
-  DCHECK_EQ(current_offset, number_of_fields);
-  DCHECK_EQ(descriptor_index, number_of_elements);
+  HINT_EQ(current_offset, number_of_fields);
+  HINT_EQ(descriptor_index, number_of_elements);
 
   descriptors->Sort();
 
@@ -4084,7 +4084,7 @@ template <typename Dictionary>
 bool TestDictionaryPropertiesIntegrityLevel(Dictionary dict,
                                             ReadOnlyRoots roots,
                                             PropertyAttributes level) {
-  DCHECK(level == SEALED || level == FROZEN);
+  HINT(level == SEALED || level == FROZEN);
 
   for (InternalIndex i : dict.IterateEntries()) {
     Object key;
@@ -4101,7 +4101,7 @@ bool TestDictionaryPropertiesIntegrityLevel(Dictionary dict,
 }
 
 bool TestFastPropertiesIntegrityLevel(Map map, PropertyAttributes level) {
-  DCHECK(level == SEALED || level == FROZEN);
+  HINT(level == SEALED || level == FROZEN);
   DCHECK(!map.IsCustomElementsReceiverMap());
   DCHECK(!map.is_dictionary_map());
 
@@ -4365,7 +4365,7 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
   } else if (attrs == SEALED) {
     transition_marker = isolate->factory()->sealed_symbol();
   } else {
-    DCHECK(attrs == FROZEN);
+    HINT(attrs == FROZEN);
     transition_marker = isolate->factory()->frozen_symbol();
   }
 
@@ -5545,7 +5545,7 @@ Address JSDate::GetField(Isolate* isolate, Address raw_object,
 }
 
 Object JSDate::DoGetField(Isolate* isolate, FieldIndex index) {
-  DCHECK_NE(index, kDateValue);
+  HINT_NE(index, kDateValue);
 
   DateCache* date_cache = isolate->date_cache();
 
@@ -5591,13 +5591,13 @@ Object JSDate::DoGetField(Isolate* isolate, FieldIndex index) {
 
   int time_in_day_ms = DateCache::TimeInDay(local_time_ms, days);
   if (index == kMillisecond) return Smi::FromInt(time_in_day_ms % 1000);
-  DCHECK_EQ(index, kTimeInDay);
+  HINT_EQ(index, kTimeInDay);
   return Smi::FromInt(time_in_day_ms);
 }
 
 Object JSDate::GetUTCField(FieldIndex index, double value,
                            DateCache* date_cache) {
-  DCHECK_GE(index, kFirstUTCField);
+  HINT_GE(index, kFirstUTCField);
 
   if (std::isnan(value)) return GetReadOnlyRoots().nan_value();
 
@@ -5616,7 +5616,7 @@ Object JSDate::GetUTCField(FieldIndex index, double value,
     date_cache->YearMonthDayFromDays(days, &year, &month, &day);
     if (index == kYearUTC) return Smi::FromInt(year);
     if (index == kMonthUTC) return Smi::FromInt(month);
-    DCHECK_EQ(index, kDayUTC);
+    HINT_EQ(index, kDayUTC);
     return Smi::FromInt(day);
   }
 
@@ -5701,7 +5701,7 @@ void JSMessageObject::EnsureSourcePositionsAvailable(
     DCHECK(shared_info->HasBytecodeArray());
     int position = shared_info->abstract_code(isolate).SourcePosition(
         isolate, message->bytecode_offset().value());
-    DCHECK_GE(position, 0);
+    HINT_GE(position, 0);
     message->set_start_position(position);
     message->set_end_position(position + 1);
     message->set_shared_info(ReadOnlyRoots(isolate).undefined_value());

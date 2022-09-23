@@ -138,7 +138,7 @@ class String : public TorqueGeneratedString<String, Name> {
     }
 
     base::uc16 Get(int i) const {
-      DCHECK(i < length_);
+      HINT(i < length_);
       DCHECK(state_ != NON_FLAT);
       if (state_ == ONE_BYTE) return onebyte_start[i];
       return twobyte_start[i];

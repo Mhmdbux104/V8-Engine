@@ -23,7 +23,7 @@ class StringTableKey {
   inline StringTableKey(uint32_t raw_hash_field, int length);
 
   uint32_t raw_hash_field() const {
-    DCHECK_NE(0, raw_hash_field_);
+    HINT_NE(0, raw_hash_field_);
     return raw_hash_field_;
   }
 

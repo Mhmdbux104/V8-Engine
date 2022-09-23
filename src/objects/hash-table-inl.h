@@ -64,8 +64,8 @@ CAST_ACCESSOR(NameToIndexHashTable)
 void EphemeronHashTable::set_key(int index, Object value) {
   DCHECK_NE(GetReadOnlyRoots().fixed_cow_array_map(), map());
   DCHECK(IsEphemeronHashTable());
-  DCHECK_GE(index, 0);
-  DCHECK_LT(index, this->length());
+  HINT_GE(index, 0);
+  HINT_LT(index, this->length());
   int offset = kHeaderSize + index * kTaggedSize;
   RELAXED_WRITE_FIELD(*this, offset, value);
   EPHEMERON_KEY_WRITE_BARRIER(*this, offset, value);
@@ -75,8 +75,8 @@ void EphemeronHashTable::set_key(int index, Object value,
                                  WriteBarrierMode mode) {
   DCHECK_NE(GetReadOnlyRoots().fixed_cow_array_map(), map());
   DCHECK(IsEphemeronHashTable());
-  DCHECK_GE(index, 0);
-  DCHECK_LT(index, this->length());
+  HINT_GE(index, 0);
+  HINT_LT(index, this->length());
   int offset = kHeaderSize + index * kTaggedSize;
   RELAXED_WRITE_FIELD(*this, offset, value);
   CONDITIONAL_EPHEMERON_KEY_WRITE_BARRIER(*this, offset, value, mode);
@@ -263,8 +263,8 @@ void HashTable<Derived, Shape>::SetCapacity(int capacity) {
   // To scale a computed hash code to fit within the hash table, we
   // use bit-wise AND with a mask, so the capacity must be positive
   // and non-zero.
-  DCHECK_GT(capacity, 0);
-  DCHECK_LE(capacity, kMaxCapacity);
+  HINT_GT(capacity, 0);
+  HINT_LE(capacity, kMaxCapacity);
   set(kCapacityIndex, Smi::FromInt(capacity));
 }
 
@@ -323,7 +323,7 @@ template <typename IsolateT>
 Handle<NameToIndexHashTable> NameToIndexHashTable::Add(
     IsolateT* isolate, Handle<NameToIndexHashTable> table, Handle<Name> key,
     int32_t index) {
-  DCHECK_GE(index, 0);
+  HINT_GE(index, 0);
   // Validate that the key is absent.
   SLOW_DCHECK(table->FindEntry(isolate, key).is_not_found());
   // Check whether the dictionary should be extended.

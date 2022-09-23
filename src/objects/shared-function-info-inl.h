@@ -44,20 +44,20 @@ ObjectSlot PreparseData::inner_data_start() const {
 void PreparseData::clear_padding() {
   int data_end_offset = kDataStartOffset + data_length();
   int padding_size = inner_start_offset() - data_end_offset;
-  DCHECK_LE(0, padding_size);
+  HINT_LE(0, padding_size);
   if (padding_size == 0) return;
   memset(reinterpret_cast<void*>(address() + data_end_offset), 0, padding_size);
 }
 
 byte PreparseData::get(int index) const {
-  DCHECK_LE(0, index);
+  HINT_LE(0, index);
   DCHECK_LT(index, data_length());
   int offset = kDataStartOffset + index * kByteSize;
   return ReadField<byte>(offset);
 }
 
 void PreparseData::set(int index, byte value) {
-  DCHECK_LE(0, index);
+  HINT_LE(0, index);
   DCHECK_LT(index, data_length());
   int offset = kDataStartOffset + index * kByteSize;
   WriteField<byte>(offset, value);

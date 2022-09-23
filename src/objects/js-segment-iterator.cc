@@ -37,7 +37,7 @@ MaybeHandle<JSSegmentIterator> JSSegmentIterator::Create(
   // position internally and cannot be shared across multiple calls to
   // JSSegmentIterator::Create and JSSegments::Containing.
   break_iterator = break_iterator->clone();
-  DCHECK_NOT_NULL(break_iterator);
+  HINT_NOT_NULL(break_iterator);
   Handle<Map> map = Handle<Map>(
       isolate->native_context()->intl_segment_iterator_map(), isolate);
 

@@ -228,7 +228,7 @@ class OrderedHashTable : public FixedArray {
     DCHECK_LT(entry, this->UsedCapacity());
     Object next_entry = get(EntryToIndexRaw(entry) + kChainOffset);
     int next_entry_int = Smi::ToInt(next_entry);
-    DCHECK(next_entry_int == kNotFound || next_entry_int >= 0);
+    HINT(next_entry_int == kNotFound || next_entry_int >= 0);
     return next_entry_int;
   }
 
@@ -434,8 +434,8 @@ class SmallOrderedHashTable : public HeapObject {
   // Returns total size in bytes required for a table of given
   // capacity.
   static int SizeFor(int capacity) {
-    DCHECK_GE(capacity, kMinCapacity);
-    DCHECK_LE(capacity, kMaxCapacity);
+    HINT_GE(capacity, kMinCapacity);
+    HINT_LE(capacity, kMaxCapacity);
 
     int data_table_size = DataTableSizeFor(capacity);
     int hash_table_size = capacity / kLoadFactor;
@@ -449,8 +449,8 @@ class SmallOrderedHashTable : public HeapObject {
   // Returns the number elements that can fit into the allocated table.
   int Capacity() const {
     int capacity = NumberOfBuckets() * kLoadFactor;
-    DCHECK_GE(capacity, kMinCapacity);
-    DCHECK_LE(capacity, kMaxCapacity);
+    HINT_GE(capacity, kMinCapacity);
+    HINT_LE(capacity, kMaxCapacity);
 
     return capacity;
   }
@@ -545,7 +545,7 @@ class SmallOrderedHashTable : public HeapObject {
 
   void SetNextEntry(int entry, int next_entry) {
     DCHECK_LT(static_cast<unsigned>(entry), Capacity());
-    DCHECK_GE(static_cast<unsigned>(next_entry), 0);
+    HINT_GE(static_cast<unsigned>(next_entry), 0);
     DCHECK(next_entry <= Capacity() || next_entry == kNotFound);
     setByte(GetChainTableOffset(), entry, next_entry);
   }

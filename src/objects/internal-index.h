@@ -23,11 +23,11 @@ class InternalIndex {
   static InternalIndex NotFound() { return InternalIndex(kNotFound); }
 
   V8_WARN_UNUSED_RESULT InternalIndex adjust_down(size_t subtract) const {
-    DCHECK_GE(entry_, subtract);
+    HINT_GE(entry_, subtract);
     return InternalIndex(entry_ - subtract);
   }
   V8_WARN_UNUSED_RESULT InternalIndex adjust_up(size_t add) const {
-    DCHECK_LT(entry_, std::numeric_limits<size_t>::max() - add);
+    HINT_LT(entry_, std::numeric_limits<size_t>::max() - add);
     return InternalIndex(entry_ + add);
   }
 
@@ -36,11 +36,11 @@ class InternalIndex {
 
   size_t raw_value() const { return entry_; }
   uint32_t as_uint32() const {
-    DCHECK_LE(entry_, std::numeric_limits<uint32_t>::max());
+    HINT_LE(entry_, std::numeric_limits<uint32_t>::max());
     return static_cast<uint32_t>(entry_);
   }
   constexpr int as_int() const {
-    DCHECK_GE(std::numeric_limits<int>::max(), entry_);
+    HINT_GE(std::numeric_limits<int>::max(), entry_);
     return static_cast<int>(entry_);
   }
 

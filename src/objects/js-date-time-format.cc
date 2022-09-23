@@ -2730,7 +2730,7 @@ MaybeHandle<JSArray> FormatToPartsWithTemporalSupport(
     Handle<Object> x, bool output_source, const char* method_name) {
   icu::SimpleDateFormat* format =
       date_time_format->icu_simple_date_format().raw();
-  DCHECK_NOT_NULL(format);
+  HINT_NOT_NULL(format);
 
   // 1. Let x be ? HandleDateTimeValue(dateTimeFormat, x).
   DateTimeValueRecord x_record;
@@ -2942,11 +2942,11 @@ base::Optional<MaybeHandle<JSArray>> FormattedDateIntervalToJSArray(
     int32_t limit = cfpos.getLimit();
 
     if (category == UFIELD_CATEGORY_DATE_INTERVAL_SPAN) {
-      DCHECK_LE(field, 2);
+      HINT_LE(field, 2);
       output_range = true;
       tracker.Add(field, start, limit);
     } else {
-      DCHECK(category == UFIELD_CATEGORY_DATE);
+      HINT(category == UFIELD_CATEGORY_DATE);
       if (start > previous_end_pos) {
         // Add "literal" from the previous end position to the start if
         // necessary.

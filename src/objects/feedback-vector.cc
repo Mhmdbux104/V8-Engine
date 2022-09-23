@@ -108,7 +108,7 @@ Handle<FeedbackMetadata> FeedbackMetadata::New(IsolateT* isolate,
   // Initialize the slots. The raw data section has already been pre-zeroed in
   // NewFeedbackMetadata.
   for (int i = 0; i < slot_count; i++) {
-    DCHECK(spec);
+    HINT(spec);
     FeedbackSlot slot(i);
     FeedbackSlotKind kind = spec->GetKind(slot);
     metadata->SetKind(slot, kind);
@@ -887,8 +887,8 @@ bool FeedbackNexus::ConfigureLexicalVarMode(int script_context_index,
                                             int context_slot_index,
                                             bool immutable) {
   DCHECK(IsGlobalICKind(kind()));
-  DCHECK_LE(0, script_context_index);
-  DCHECK_LE(0, context_slot_index);
+  HINT_LE(0, script_context_index);
+  HINT_LE(0, context_slot_index);
   if (!ContextIndexBits::is_valid(script_context_index) ||
       !SlotIndexBits::is_valid(context_slot_index) ||
       !ImmutabilityBit::is_valid(immutable)) {
@@ -1370,7 +1370,7 @@ bool InList(Handle<ArrayList> types, Handle<String> type) {
 
 void FeedbackNexus::Collect(Handle<String> type, int position) {
   DCHECK(IsTypeProfileKind(kind()));
-  DCHECK_GE(position, 0);
+  HINT_GE(position, 0);
   DCHECK(config()->can_write());
   Isolate* isolate = GetIsolate();
 

@@ -98,7 +98,7 @@ MaybeHandle<JSSegmenter> JSSegmenter::New(Isolate* isolate, Handle<Map> map,
       break;
   }
 
-  DCHECK(U_SUCCESS(status));
+  HINT(U_SUCCESS(status));
   DCHECK_NOT_NULL(icu_break_iterator.get());
 
   Handle<Managed<icu::BreakIterator>> managed_break_iterator =

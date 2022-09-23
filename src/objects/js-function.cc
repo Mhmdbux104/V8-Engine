@@ -56,7 +56,7 @@ CodeKinds JSFunction::GetAvailableCodeKinds() const {
     result |= CodeKindToCodeKindFlag(code.kind());
   }
 
-  DCHECK_EQ((result & ~kJSFunctionCodeKindsMask), 0);
+  HINT_EQ((result & ~kJSFunctionCodeKindsMask), 0);
   return result;
 }
 
@@ -102,7 +102,7 @@ namespace {
 // otherwise returns true and sets highest_tier.
 V8_WARN_UNUSED_RESULT bool HighestTierOf(CodeKinds kinds,
                                          CodeKind* highest_tier) {
-  DCHECK_EQ((kinds & ~kJSFunctionCodeKindsMask), 0);
+  HINT_EQ((kinds & ~kJSFunctionCodeKindsMask), 0);
   // Higher tiers > lower tiers.
   static_assert(CodeKind::TURBOFAN > CodeKind::INTERPRETED_FUNCTION);
   if (kinds == 0) return false;
@@ -182,7 +182,7 @@ namespace {
 
 constexpr TieringState TieringStateFor(CodeKind target_kind,
                                        ConcurrencyMode mode) {
-  DCHECK(target_kind == CodeKind::MAGLEV || target_kind == CodeKind::TURBOFAN);
+  HINT(target_kind == CodeKind::MAGLEV || target_kind == CodeKind::TURBOFAN);
   return target_kind == CodeKind::MAGLEV
              ? (IsConcurrent(mode) ? TieringState::kRequestMaglev_Concurrent
                                    : TieringState::kRequestMaglev_Synchronous)

@@ -439,7 +439,7 @@ void SwissNameDictionary::SetMetaTableField(ByteArray meta_table,
   static_assert((std::is_same<T, uint8_t>::value) ||
                 (std::is_same<T, uint16_t>::value) ||
                 (std::is_same<T, uint32_t>::value));
-  DCHECK_LE(value, std::numeric_limits<T>::max());
+  HINT_LE(static_cast<unsigned int>(value), std::numeric_limits<T>::max());
   DCHECK_LT(meta_table.GetDataStartAddress() + field_index * sizeof(T),
             meta_table.GetDataEndAddress());
   T* raw_data = reinterpret_cast<T*>(meta_table.GetDataStartAddress());
@@ -590,15 +590,15 @@ SwissNameDictionary::IndexIterator::IndexIterator(
 
 SwissNameDictionary::IndexIterator&
 SwissNameDictionary::IndexIterator::operator++() {
-  DCHECK_LT(enum_index_, used_capacity_);
+  HINT_LT(enum_index_, used_capacity_);
   ++enum_index_;
   return *this;
 }
 
 bool SwissNameDictionary::IndexIterator::operator==(
     const SwissNameDictionary::IndexIterator& b) const {
-  DCHECK_LE(enum_index_, used_capacity_);
-  DCHECK_LE(b.enum_index_, used_capacity_);
+  HINT_LE(enum_index_, used_capacity_);
+  HINT_LE(b.enum_index_, used_capacity_);
   DCHECK(dict_.equals(b.dict_));
 
   return this->enum_index_ == b.enum_index_;
@@ -610,7 +610,7 @@ bool SwissNameDictionary::IndexIterator::operator!=(
 }
 
 InternalIndex SwissNameDictionary::IndexIterator::operator*() {
-  DCHECK_LE(enum_index_, used_capacity_);
+  HINT_LE(enum_index_, used_capacity_);
 
   if (enum_index_ == used_capacity_) return InternalIndex::NotFound();
 
@@ -647,7 +647,7 @@ SwissNameDictionary::IterateEntriesOrdered() {
 
   Isolate* isolate;
   GetIsolateFromHeapObject(*this, &isolate);
-  DCHECK_NE(isolate, nullptr);
+  HINT_NE(isolate, nullptr);
   return IndexIterable(handle(*this, isolate));
 }
 
@@ -678,7 +678,7 @@ constexpr int SwissNameDictionary::MaxCapacity() {
       sizeof(uint32_t);
 
   int result = (FixedArray::kMaxSize - const_size) / per_entry_size;
-  DCHECK_GE(Smi::kMaxValue, result);
+  HINT_GE(Smi::kMaxValue, result);
 
   return result;
 }

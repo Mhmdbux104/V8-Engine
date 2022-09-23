@@ -99,7 +99,7 @@ void FunctionTemplateInfo::SetInstanceType(int instance_type) {
   if (instance_type == 0) {
     set_instance_type(kNoJSApiObjectType);
   } else {
-    DCHECK_GT(instance_type, 0);
+    HINT_GT(instance_type, 0);
     DCHECK_LT(Internals::kFirstJSApiObjectType + instance_type,
               Internals::kLastJSApiObjectType);
     set_instance_type(Internals::kFirstJSApiObjectType + instance_type);
