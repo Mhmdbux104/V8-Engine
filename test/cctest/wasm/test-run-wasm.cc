@@ -2089,6 +2089,7 @@ static void TestBuildGraphForSimpleExpression(WasmOpcode opcode) {
   WasmModule module;
   WasmFeatures enabled;
   CompilationEnv env(&module, BoundsCheckStrategy::kExplicitBoundsChecks,
+                     TrapHandlerConfig::kAnyTraps,
                      RuntimeExceptionSupport::kRuntimeExceptionSupport, enabled,
                      DynamicTiering::kDynamicTiering);
 

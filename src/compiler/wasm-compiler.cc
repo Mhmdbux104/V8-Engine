@@ -3738,9 +3738,10 @@ void WasmGraphBuilder::StoreLane(MachineRepresentation mem_rep, Node* index,
                                  wasm::ValueType type) {
   has_simd_ = true;
   BoundsCheckResult bounds_check_result;
-  std::tie(index, bounds_check_result) =
-      BoundsCheckMem(i::ElementSizeInBytes(mem_rep), index, offset, position,
-                     kCanOmitBoundsCheck);
+  std::tie(index, bounds_check_result) = BoundsCheckMem(
+      i::ElementSizeInBytes(mem_rep), index, offset, position,
+      env_->trap_handler_config == wasm::kLoadOnlyTraps ? kNeedsBoundsCheck
+                                                        : kCanOmitBoundsCheck);
 
   // {offset} is validated to be within uintptr_t range in {BoundsCheckMem}.
   uintptr_t capped_offset = static_cast<uintptr_t>(offset);
@@ -3768,9 +3769,10 @@ void WasmGraphBuilder::StoreMem(MachineRepresentation mem_rep, Node* index,
   }
 
   BoundsCheckResult bounds_check_result;
-  std::tie(index, bounds_check_result) =
-      BoundsCheckMem(i::ElementSizeInBytes(mem_rep), index, offset, position,
-                     kCanOmitBoundsCheck);
+  std::tie(index, bounds_check_result) = BoundsCheckMem(
+      i::ElementSizeInBytes(mem_rep), index, offset, position,
+      env_->trap_handler_config == wasm::kLoadOnlyTraps ? kNeedsBoundsCheck
+                                                        : kCanOmitBoundsCheck);
 
 #if defined(V8_TARGET_BIG_ENDIAN)
   val = BuildChangeEndiannessStore(val, mem_rep, type);
@@ -4893,9 +4895,11 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
 
   AtomicOpInfo info = AtomicOpInfo::Get(opcode);
 
-  const auto enforce_bounds_check = info.type != AtomicOpInfo::kSpecial
-    ? EnforceBoundsCheck::kCanOmitBoundsCheck
-    : EnforceBoundsCheck::kNeedsBoundsCheck;
+  const auto enforce_bounds_check =
+      (info.type != AtomicOpInfo::kSpecial &&
+       env_->trap_handler_config != wasm::kLoadOnlyTraps)
+          ? EnforceBoundsCheck::kCanOmitBoundsCheck
+          : EnforceBoundsCheck::kNeedsBoundsCheck;
   Node* index;
   BoundsCheckResult bounds_check_result;
   std::tie(index, bounds_check_result) =
@@ -7925,7 +7929,7 @@ wasm::WasmCompilationResult CompileWasmMathIntrinsic(
           InstructionSelector::AlignmentRequirements()));
 
   wasm::CompilationEnv env(
-      nullptr, wasm::kNoBoundsChecks,
+      nullptr, wasm::kNoBoundsChecks, wasm::kAnyTraps,
       wasm::RuntimeExceptionSupport::kNoRuntimeExceptionSupport,
       wasm::WasmFeatures::All(), wasm::kNoDynamicTiering);
 

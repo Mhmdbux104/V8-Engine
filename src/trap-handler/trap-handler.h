@@ -25,6 +25,13 @@ namespace trap_handler {
 // Arm64 (non-simulator) on Mac.
 #elif V8_TARGET_ARCH_ARM64 && V8_HOST_ARCH_ARM64 && V8_OS_DARWIN
 #define V8_TRAP_HANDLER_SUPPORTED true
+#elif V8_TARGET_ARCH_ARM64 && V8_HOST_ARCH_ARM64 && \
+    (V8_OS_LINUX || V8_OS_ANDROID)
+// The Arm architecture does not specify the results in memory of
+// partially-in-bound writes, which does not align with the wasm
+// spec. Therefore, only ProtectedLoads are supported.
+#define V8_TRAP_HANDLER_LOAD_ONLY
+#define V8_TRAP_HANDLER_SUPPORTED true
 // Arm64 simulator on x64 on Linux, Mac, or Windows.
 #elif V8_TARGET_ARCH_ARM64 && V8_HOST_ARCH_X64 && \
     (V8_OS_LINUX || V8_OS_DARWIN || V8_OS_WIN)

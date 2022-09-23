@@ -27,6 +27,7 @@
 #include "src/logging/log.h"
 #include "src/objects/objects-inl.h"
 #include "src/snapshot/embedded/embedded-data-inl.h"
+#include "src/trap-handler/trap-handler.h"
 #include "src/utils/ostreams.h"
 #include "src/wasm/code-space-access.h"
 #include "src/wasm/compilation-environment.h"
@@ -970,6 +971,14 @@ BoundsCheckStrategy GetBoundsChecks(const WasmModule* module) {
   if (trap_handler::IsTrapHandlerEnabled()) return kTrapHandler;
   return kExplicitBoundsChecks;
 }
+
+TrapHandlerConfig GetTrapHandlerConfig() {
+#ifdef V8_TRAP_HANDLER_LOAD_ONLY
+  return kLoadOnlyTraps;
+#else
+  return kAnyTraps;
+#endif
+}
 }  // namespace
 
 NativeModule::NativeModule(const WasmFeatures& enabled,
@@ -985,7 +994,8 @@ NativeModule::NativeModule(const WasmFeatures& enabled,
       module_(std::move(module)),
       import_wrapper_cache_(std::unique_ptr<WasmImportWrapperCache>(
           new WasmImportWrapperCache())),
-      bounds_checks_(GetBoundsChecks(module_.get())) {
+      bounds_checks_(GetBoundsChecks(module_.get())),
+      trap_handler_config_(GetTrapHandlerConfig()) {
   DCHECK(engine_scope_);
   // We receive a pointer to an empty {std::shared_ptr}, and install ourselve
   // there.
@@ -1057,7 +1067,11 @@ void NativeModule::LogWasmCodes(Isolate* isolate, Script script) {
 }
 
 CompilationEnv NativeModule::CreateCompilationEnv() const {
-  return {module(), bounds_checks_, kRuntimeExceptionSupport, enabled_features_,
+  return {module(),
+          bounds_checks_,
+          trap_handler_config_,
+          kRuntimeExceptionSupport,
+          enabled_features_,
           compilation_state()->dynamic_tiering()};
 }
 
