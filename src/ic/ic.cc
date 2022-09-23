@@ -324,6 +324,9 @@ void IC::OnFeedbackChanged(Isolate* isolate, FeedbackVector vector,
     }
   }
   vector.set_profiler_ticks(0);
+  if (IsRequestTurbofan_Concurrent(vector.tiering_state())) {
+    vector.set_feedback_changed_after_marking_optimization(true);
+  }
 
 #ifdef V8_TRACE_FEEDBACK_UPDATES
   if (FLAG_trace_feedback_updates) {
