@@ -340,7 +340,7 @@ base::uc32 FlatStringReader::Get(int index) const {
 template <typename Char>
 Char FlatStringReader::Get(int index) const {
   DCHECK_EQ(is_one_byte_, sizeof(Char) == 1);
-  DCHECK(0 <= index && index < length_);
+  HINT(0 <= index && index < length_);
   if (sizeof(Char) == 1) {
     return static_cast<Char>(static_cast<const uint8_t*>(start_)[index]);
   } else {
@@ -681,8 +681,8 @@ base::Optional<String::FlatContent> String::TryGetFlatContentFromDirectString(
     PtrComprCageBase cage_base, const DisallowGarbageCollection& no_gc,
     String string, int offset, int length,
     const SharedStringAccessGuardIfNeeded& access_guard) {
-  DCHECK_GE(offset, 0);
-  DCHECK_GE(length, 0);
+  HINT_GE(offset, 0);
+  HINT_GE(length, 0);
   DCHECK_LE(offset + length, string.length());
   switch (StringShape{string, cage_base}.representation_and_encoding_tag()) {
     case kSeqOneByteStringTag:
@@ -823,7 +823,7 @@ uint16_t String::Get(
 uint16_t String::GetImpl(
     int index, PtrComprCageBase cage_base,
     const SharedStringAccessGuardIfNeeded& access_guard) const {
-  DCHECK(index >= 0 && index < length());
+  HINT(index >= 0 && index < length());
 
   class StringGetDispatcher : public AllStatic {
    public:
@@ -848,7 +848,7 @@ uint16_t String::GetImpl(
 }
 
 void String::Set(int index, uint16_t value) {
-  DCHECK(index >= 0 && index < length());
+  HINT(index >= 0 && index < length());
   DCHECK(StringShape(*this).IsSequential());
 
   return IsOneByteRepresentation()
@@ -899,7 +899,7 @@ ConsString String::VisitFlat(
   DisallowGarbageCollection no_gc;
   int slice_offset = offset;
   const int length = string.length();
-  DCHECK(offset <= length);
+  HINT(offset <= length);
   PtrComprCageBase cage_base = GetPtrComprCageBase(string);
   while (true) {
     int32_t tag =
@@ -982,22 +982,22 @@ uint8_t SeqOneByteString::Get(
     int index, PtrComprCageBase cage_base,
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
-  DCHECK(index >= 0 && index < length());
+  HINT(index >= 0 && index < length());
   return ReadField<byte>(kHeaderSize + index * kCharSize);
 }
 
 void SeqOneByteString::SeqOneByteStringSet(int index, uint16_t value) {
-  DCHECK_GE(index, 0);
-  DCHECK_LT(index, length());
-  DCHECK_LE(value, kMaxOneByteCharCode);
+  HINT_GE(index, 0);
+  HINT_LT(index, length());
+  HINT_LE(value, kMaxOneByteCharCode);
   WriteField<byte>(kHeaderSize + index * kCharSize, static_cast<byte>(value));
 }
 
 void SeqOneByteString::SeqOneByteStringSetChars(int index,
                                                 const uint8_t* string,
                                                 int string_length) {
-  DCHECK_LE(0, index);
-  DCHECK_LT(index + string_length, length());
+  HINT_LE(0, index);
+  HINT_LT(index + string_length, length());
   void* address =
       reinterpret_cast<void*>(field_address(kHeaderSize + index * kCharSize));
   memcpy(address, string, string_length);
@@ -1045,12 +1045,12 @@ uint16_t SeqTwoByteString::Get(
     int index, PtrComprCageBase cage_base,
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
-  DCHECK(index >= 0 && index < length());
+  HINT(index >= 0 && index < length());
   return ReadField<uint16_t>(kHeaderSize + index * kShortSize);
 }
 
 void SeqTwoByteString::SeqTwoByteStringSet(int index, uint16_t value) {
-  DCHECK(index >= 0 && index < length());
+  HINT(index >= 0 && index < length());
   WriteField<uint16_t>(kHeaderSize + index * kShortSize, value);
 }
 
@@ -1226,7 +1226,7 @@ uint8_t ExternalOneByteString::Get(
     int index, PtrComprCageBase cage_base,
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
-  DCHECK(index >= 0 && index < length());
+  HINT(index >= 0 && index < length());
   return GetChars(cage_base)[index];
 }
 
@@ -1296,7 +1296,7 @@ uint16_t ExternalTwoByteString::Get(
     int index, PtrComprCageBase cage_base,
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
-  DCHECK(index >= 0 && index < length());
+  HINT(index >= 0 && index < length());
   return GetChars(cage_base)[index];
 }
 
@@ -1321,8 +1321,8 @@ void ConsStringIterator::AdjustMaximumDepth() {
 }
 
 void ConsStringIterator::Pop() {
-  DCHECK_GT(depth_, 0);
-  DCHECK(depth_ <= maximum_depth_);
+  HINT_GT(depth_, 0);
+  HINT(depth_ <= maximum_depth_);
   depth_--;
 }
 
@@ -1349,10 +1349,10 @@ class StringCharacterStream {
 };
 
 uint16_t StringCharacterStream::GetNext() {
-  DCHECK(buffer8_ != nullptr && end_ != nullptr);
+  HINT(buffer8_ != nullptr && end_ != nullptr);
   // Advance cursor if needed.
   if (buffer8_ == end_) HasMore();
-  DCHECK(buffer8_ < end_);
+  HINT(buffer8_ < end_);
   return is_one_byte_ ? *buffer8_++ : *buffer16_++;
 }
 
@@ -1382,10 +1382,10 @@ bool StringCharacterStream::HasMore() {
   if (buffer8_ != end_) return true;
   int offset;
   String string = iter_.Next(&offset);
-  DCHECK_EQ(offset, 0);
+  HINT_EQ(offset, 0);
   if (string.is_null()) return false;
   String::VisitFlat(this, string, 0, access_guard_);
-  DCHECK(buffer8_ != end_);
+  HINT(buffer8_ != end_);
   return true;
 }
 

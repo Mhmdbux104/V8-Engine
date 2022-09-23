@@ -96,7 +96,7 @@ inline constexpr uint16_t ToLatin1Lower(uint16_t ch) {
 
 // Does not work for U+00DF (sharp-s), U+00B5 (micron), U+00FF.
 inline constexpr uint16_t ToLatin1Upper(uint16_t ch) {
-  DCHECK(ch != 0xDF && ch != 0xB5 && ch != 0xFF);
+  HINT(ch != 0xDF && ch != 0xB5 && ch != 0xFF);
   return ch &
          ~((IsAsciiLower(ch) || (((ch & 0xE0) == 0xE0) && ch != 0xF7)) << 5);
 }
@@ -209,7 +209,7 @@ icu::UnicodeString Intl::ToICUUnicodeString(Isolate* isolate,
   const UChar* uchar_buffer = nullptr;
   const String::FlatContent& flat = string->GetFlatContent(no_gc);
   int32_t length = string->length();
-  DCHECK_LE(offset, length);
+  HINT_LE(offset, length);
   if (flat.IsOneByte() && length <= kShortStringSize) {
     CopyChars(short_string_buffer, flat.ToOneByteVector().begin(), length);
     uchar_buffer = short_string_buffer;
@@ -275,10 +275,10 @@ MaybeHandle<String> LocaleConvertCase(Isolate* isolate, Handle<String> s,
   // |result| has to be truncated.
   DCHECK(U_SUCCESS(status));
   if (V8_LIKELY(status == U_STRING_NOT_TERMINATED_WARNING)) {
-    DCHECK(dest_length == result->length());
+    HINT(dest_length == result->length());
     return result;
   }
-  DCHECK(dest_length < result->length());
+  HINT(dest_length < result->length());
   return SeqString::Truncate(result, dest_length);
 }
 
@@ -289,7 +289,7 @@ MaybeHandle<String> LocaleConvertCase(Isolate* isolate, Handle<String> s,
 // one-byte sliced string with a two-byte parent string.
 // Called from TF builtins.
 String Intl::ConvertOneByteToLower(String src, String dst) {
-  DCHECK_EQ(src.length(), dst.length());
+  HINT_EQ(src.length(), dst.length());
   DCHECK(src.IsOneByteRepresentation());
   DCHECK(src.IsFlat());
   DCHECK(dst.IsSeqOneByteString());
@@ -2904,7 +2904,7 @@ Intl::FormatRangeSourceTracker::FormatRangeSourceTracker() {
 
 void Intl::FormatRangeSourceTracker::Add(int32_t field, int32_t start,
                                          int32_t limit) {
-  DCHECK_LT(field, 2);
+  HINT_LT(field, 2);
   start_[field] = start;
   limit_[field] = limit;
 }
@@ -2922,7 +2922,7 @@ Intl::FormatRangeSource Intl::FormatRangeSourceTracker::GetSource(
 
 bool Intl::FormatRangeSourceTracker::FieldContains(int32_t field, int32_t start,
                                                    int32_t limit) const {
-  DCHECK_LT(field, 2);
+  HINT_LT(field, 2);
   return (start_[field] <= start) && (start <= limit_[field]) &&
          (start_[field] <= limit) && (limit <= limit_[field]);
 }

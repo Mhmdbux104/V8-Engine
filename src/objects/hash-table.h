@@ -306,7 +306,7 @@ class HashTableKey {
 
  protected:
   void set_hash(uint32_t hash) {
-    DCHECK_EQ(0, hash_);
+    HINT_EQ(0, hash_);
     hash_ = hash;
   }
 

@@ -61,7 +61,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 T TaggedField<T, kFieldOffset, CompressionScheme>::load(HeapObject host,
                                                         int offset) {
   Tagged_t value = *location(host, offset);
-  DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   return T(tagged_to_full(host.ptr(), value));
 }
 
@@ -70,7 +70,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 T TaggedField<T, kFieldOffset, CompressionScheme>::load(
     PtrComprCageBase cage_base, HeapObject host, int offset) {
   Tagged_t value = *location(host, offset);
-  DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   return T(tagged_to_full(cage_base, value));
 }
 
@@ -82,7 +82,7 @@ void TaggedField<T, kFieldOffset, CompressionScheme>::store(HeapObject host,
   Relaxed_Store(host, value);
 #else
   Address ptr = value.ptr();
-  DCHECK_NE(kFieldOffset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset, HeapObject::kMapOffset);
   *location(host) = full_to_tagged(ptr);
 #endif
 }
@@ -96,7 +96,7 @@ void TaggedField<T, kFieldOffset, CompressionScheme>::store(HeapObject host,
   Relaxed_Store(host, offset, value);
 #else
   Address ptr = value.ptr();
-  DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   *location(host, offset) = full_to_tagged(ptr);
 #endif
 }
@@ -106,7 +106,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 T TaggedField<T, kFieldOffset, CompressionScheme>::Relaxed_Load(HeapObject host,
                                                                 int offset) {
   AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location(host, offset));
-  DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   return T(tagged_to_full(host.ptr(), value));
 }
 
@@ -115,7 +115,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 T TaggedField<T, kFieldOffset, CompressionScheme>::Relaxed_Load(
     PtrComprCageBase cage_base, HeapObject host, int offset) {
   AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location(host, offset));
-  DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   return T(tagged_to_full(cage_base, value));
 }
 
@@ -139,7 +139,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 void TaggedField<T, kFieldOffset, CompressionScheme>::Relaxed_Store(
     HeapObject host, T value) {
   Address ptr = value.ptr();
-  DCHECK_NE(kFieldOffset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset, HeapObject::kMapOffset);
   AsAtomicTagged::Relaxed_Store(location(host), full_to_tagged(ptr));
 }
 
@@ -148,7 +148,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 void TaggedField<T, kFieldOffset, CompressionScheme>::Relaxed_Store(
     HeapObject host, int offset, T value) {
   Address ptr = value.ptr();
-  DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   AsAtomicTagged::Relaxed_Store(location(host, offset), full_to_tagged(ptr));
 }
 
@@ -157,7 +157,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 T TaggedField<T, kFieldOffset, CompressionScheme>::Acquire_Load(HeapObject host,
                                                                 int offset) {
   AtomicTagged_t value = AsAtomicTagged::Acquire_Load(location(host, offset));
-  DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   return T(tagged_to_full(host.ptr(), value));
 }
 
@@ -173,7 +173,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 T TaggedField<T, kFieldOffset, CompressionScheme>::Acquire_Load(
     PtrComprCageBase cage_base, HeapObject host, int offset) {
   AtomicTagged_t value = AsAtomicTagged::Acquire_Load(location(host, offset));
-  DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   return T(tagged_to_full(cage_base, value));
 }
 
@@ -182,7 +182,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 void TaggedField<T, kFieldOffset, CompressionScheme>::Release_Store(
     HeapObject host, T value) {
   Address ptr = value.ptr();
-  DCHECK_NE(kFieldOffset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset, HeapObject::kMapOffset);
   AsAtomicTagged::Release_Store(location(host), full_to_tagged(ptr));
 }
 
@@ -199,7 +199,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 void TaggedField<T, kFieldOffset, CompressionScheme>::Release_Store(
     HeapObject host, int offset, T value) {
   Address ptr = value.ptr();
-  DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   AsAtomicTagged::Release_Store(location(host, offset), full_to_tagged(ptr));
 }
 
@@ -221,7 +221,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 T TaggedField<T, kFieldOffset, CompressionScheme>::SeqCst_Load(HeapObject host,
                                                                int offset) {
   AtomicTagged_t value = AsAtomicTagged::SeqCst_Load(location(host, offset));
-  DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   return T(tagged_to_full(host.ptr(), value));
 }
 
@@ -230,7 +230,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 T TaggedField<T, kFieldOffset, CompressionScheme>::SeqCst_Load(
     PtrComprCageBase cage_base, HeapObject host, int offset) {
   AtomicTagged_t value = AsAtomicTagged::SeqCst_Load(location(host, offset));
-  DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   return T(tagged_to_full(cage_base, value));
 }
 
@@ -239,7 +239,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 void TaggedField<T, kFieldOffset, CompressionScheme>::SeqCst_Store(
     HeapObject host, T value) {
   Address ptr = value.ptr();
-  DCHECK_NE(kFieldOffset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset, HeapObject::kMapOffset);
   AsAtomicTagged::SeqCst_Store(location(host), full_to_tagged(ptr));
 }
 
@@ -248,7 +248,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 void TaggedField<T, kFieldOffset, CompressionScheme>::SeqCst_Store(
     HeapObject host, int offset, T value) {
   Address ptr = value.ptr();
-  DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   AsAtomicTagged::SeqCst_Store(location(host, offset), full_to_tagged(ptr));
 }
 
@@ -258,7 +258,7 @@ T TaggedField<T, kFieldOffset, CompressionScheme>::SeqCst_Swap(HeapObject host,
                                                                int offset,
                                                                T value) {
   Address ptr = value.ptr();
-  DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   AtomicTagged_t old_value =
       AsAtomicTagged::SeqCst_Swap(location(host, offset), full_to_tagged(ptr));
   return T(tagged_to_full(host.ptr(), old_value));
@@ -269,7 +269,7 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 T TaggedField<T, kFieldOffset, CompressionScheme>::SeqCst_Swap(
     PtrComprCageBase cage_base, HeapObject host, int offset, T value) {
   Address ptr = value.ptr();
-  DCHECK_NE(kFieldOffset + offset, HeapObject::kMapOffset);
+  HINT_NE(kFieldOffset + offset, HeapObject::kMapOffset);
   AtomicTagged_t old_value =
       AsAtomicTagged::SeqCst_Swap(location(host, offset), full_to_tagged(ptr));
   return T(tagged_to_full(cage_base, old_value));

@@ -19,18 +19,18 @@ namespace internal {
 TQ_OBJECT_CONSTRUCTORS_IMPL(RegExpMatchInfo)
 
 int RegExpMatchInfo::NumberOfCaptureRegisters() {
-  DCHECK_GE(length(), kLastMatchOverhead);
+  HINT_GE(length(), kLastMatchOverhead);
   Object obj = get(kNumberOfCapturesIndex);
   return Smi::ToInt(obj);
 }
 
 void RegExpMatchInfo::SetNumberOfCaptureRegisters(int value) {
-  DCHECK_GE(length(), kLastMatchOverhead);
+  HINT_GE(length(), kLastMatchOverhead);
   set(kNumberOfCapturesIndex, Smi::FromInt(value));
 }
 
 String RegExpMatchInfo::LastSubject() {
-  DCHECK_GE(length(), kLastMatchOverhead);
+  HINT_GE(length(), kLastMatchOverhead);
   return String::cast(get(kLastSubjectIndex));
 }
 

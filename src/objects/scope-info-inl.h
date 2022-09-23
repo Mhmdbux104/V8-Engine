@@ -44,7 +44,7 @@ class ScopeInfo::LocalNamesRange {
    public:
     Iterator(const LocalNamesRange* range, InternalIndex index)
         : range_(range), index_(index) {
-      DCHECK_NOT_NULL(range);
+      HINT_NOT_NULL(range);
       if (!range_->inlined()) advance_hashtable_index();
     }
 

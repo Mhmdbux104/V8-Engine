@@ -992,8 +992,8 @@ bool DependentCode::MarkCodeForDeoptimization(
 }
 
 int DependentCode::FillEntryFromBack(int index, int length) {
-  DCHECK_EQ(index % 2, 0);
-  DCHECK_EQ(length % 2, 0);
+  HINT_EQ(index % 2, 0);
+  HINT_EQ(length % 2, 0);
   for (int i = length - kSlotsPerEntry; i > index; i -= kSlotsPerEntry) {
     MaybeObject obj = Get(i + kCodeSlotOffset);
     if (obj->IsCleared()) continue;

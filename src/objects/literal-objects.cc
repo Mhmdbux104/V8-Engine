@@ -58,8 +58,8 @@ void AddToDescriptorArrayTemplate(
     if (value_kind == ClassBoilerplate::kData) {
       d = Descriptor::DataConstant(name, value, DONT_ENUM);
     } else {
-      DCHECK(value_kind == ClassBoilerplate::kGetter ||
-             value_kind == ClassBoilerplate::kSetter);
+      HINT(value_kind == ClassBoilerplate::kGetter ||
+           value_kind == ClassBoilerplate::kSetter);
       Handle<AccessorPair> pair = isolate->factory()->NewAccessorPair();
       pair->set(ToAccessorComponent(value_kind), *value);
       d = Descriptor::AccessorConstant(name, pair, DONT_ENUM);
@@ -74,8 +74,8 @@ void AddToDescriptorArrayTemplate(
       d.SetSortedKeyIndex(sorted_index);
       descriptor_array_template->Set(entry, &d);
     } else {
-      DCHECK(value_kind == ClassBoilerplate::kGetter ||
-             value_kind == ClassBoilerplate::kSetter);
+      HINT(value_kind == ClassBoilerplate::kGetter ||
+           value_kind == ClassBoilerplate::kSetter);
       Object raw_accessor = descriptor_array_template->GetStrongValue(entry);
       AccessorPair pair;
       if (raw_accessor.IsAccessorPair()) {
@@ -216,7 +216,7 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
             GetExistingValueIndex(current_pair.setter());
         // At least one of the accessors must already be defined.
         static_assert(kAccessorNotDefined < 0);
-        DCHECK(existing_getter_index >= 0 || existing_setter_index >= 0);
+        HINT(existing_getter_index >= 0 || existing_setter_index >= 0);
         if (existing_getter_index < key_index &&
             existing_setter_index < key_index) {
           // Either both getter and setter were defined before the computed
@@ -231,7 +231,7 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
 
         } else if (existing_getter_index != kAccessorNotDefined &&
                    existing_getter_index < key_index) {
-          DCHECK_LT(key_index, existing_setter_index);
+          HINT_LT(key_index, existing_setter_index);
           // Getter was defined and it was done before the computed method
           // and then it was overwritten by the current computed method which
           // in turn was later overwritten by the setter method. So we clear
@@ -240,7 +240,7 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
 
         } else if (existing_setter_index != kAccessorNotDefined &&
                    existing_setter_index < key_index) {
-          DCHECK_LT(key_index, existing_getter_index);
+          HINT_LT(key_index, existing_getter_index);
           // Setter was defined and it was done before the computed method
           // and then it was overwritten by the current computed method which
           // in turn was later overwritten by the getter method. So we clear
@@ -255,12 +255,12 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
           // 3.) the setter, and the getter isn't defined.
           // Therefore, the computed value is overwritten, receiving the
           // computed property's enum index.
-          DCHECK(key_index < existing_getter_index ||
-                 existing_getter_index == kAccessorNotDefined);
-          DCHECK(key_index < existing_setter_index ||
-                 existing_setter_index == kAccessorNotDefined);
-          DCHECK(existing_getter_index != kAccessorNotDefined ||
-                 existing_setter_index != kAccessorNotDefined);
+          HINT(key_index < existing_getter_index ||
+               existing_getter_index == kAccessorNotDefined);
+          HINT(key_index < existing_setter_index ||
+               existing_setter_index == kAccessorNotDefined);
+          HINT(existing_getter_index != kAccessorNotDefined ||
+               existing_setter_index != kAccessorNotDefined);
           if (!is_elements_dictionary) {
             // The enum index is unused by elements dictionaries,
             // which is why we don't need to update the property details if
@@ -271,7 +271,7 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
           }
         }
       } else {  // if (existing_value.IsAccessorPair()) ends here
-        DCHECK(value_kind == ClassBoilerplate::kData);
+        HINT(value_kind == ClassBoilerplate::kData);
 
         DCHECK_IMPLIES(!existing_value.IsSmi(),
                        existing_value.IsAccessorInfo());
@@ -515,13 +515,13 @@ class ObjectDescriptor {
 
   void UpdateNextEnumerationIndex(int value_index) {
     int current_index = ComputeEnumerationIndex(value_index);
-    DCHECK_LE(next_enumeration_index_, current_index);
+    HINT_LE(next_enumeration_index_, current_index);
     next_enumeration_index_ = current_index + 1;
   }
 
   void Finalize(IsolateT* isolate) {
     if (HasDictionaryProperties()) {
-      DCHECK_EQ(current_computed_index_, computed_properties_->length());
+      HINT_EQ(current_computed_index_, computed_properties_->length());
       if (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
         properties_dictionary_template()->set_next_enumeration_index(
             next_enumeration_index_);

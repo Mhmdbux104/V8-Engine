@@ -167,7 +167,7 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   void TransitionToAccessorPair(Handle<Object> pair,
                                 PropertyAttributes attributes);
   PropertyDetails property_details() const {
-    DCHECK(has_property_);
+    HINT(has_property_);
     return property_details_;
   }
   PropertyAttributes property_attributes() const {

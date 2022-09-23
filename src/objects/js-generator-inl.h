@@ -24,8 +24,8 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(JSAsyncGeneratorObject)
 TQ_OBJECT_CONSTRUCTORS_IMPL(AsyncGeneratorRequest)
 
 bool JSGeneratorObject::is_suspended() const {
-  DCHECK_LT(kGeneratorExecuting, 0);
-  DCHECK_LT(kGeneratorClosed, 0);
+  HINT_LT(kGeneratorExecuting, 0);
+  HINT_LT(kGeneratorClosed, 0);
   return continuation() >= 0;
 }
 

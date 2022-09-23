@@ -4114,7 +4114,7 @@ Handle<FixedArray> EnsureSpaceInFixedArray(Isolate* isolate,
 Handle<ArrayList> ArrayList::EnsureSpace(Isolate* isolate,
                                          Handle<ArrayList> array, int length,
                                          AllocationType allocation) {
-  DCHECK_LT(0, length);
+  HINT_LT(0, length);
   auto new_array = Handle<ArrayList>::cast(EnsureSpaceInFixedArray(
       isolate, array, kFirstIndex + length, allocation));
   DCHECK_EQ(array->Length(), new_array->Length());
@@ -4322,7 +4322,7 @@ Handle<WeakArrayList> PrototypeUsers::Add(Isolate* isolate,
   }
 
   if (empty_slot != kNoEmptySlotsMarker) {
-    DCHECK_GE(empty_slot, kFirstIndex);
+    HINT_GE(empty_slot, kFirstIndex);
     CHECK_LT(empty_slot, array->length());
     int next_empty_slot = array->Get(empty_slot).ToSmi().value();
 
@@ -4332,7 +4332,7 @@ Handle<WeakArrayList> PrototypeUsers::Add(Isolate* isolate,
     set_empty_slot_index(*array, next_empty_slot);
     return array;
   } else {
-    DCHECK_EQ(empty_slot, kNoEmptySlotsMarker);
+    HINT_EQ(empty_slot, kNoEmptySlotsMarker);
   }
 
   // Array full and no empty slots. Grow the array.
@@ -4425,8 +4425,8 @@ template Handle<DescriptorArray> DescriptorArray::Allocate(
 void DescriptorArray::Initialize(EnumCache empty_enum_cache,
                                  HeapObject undefined_value,
                                  int nof_descriptors, int slack) {
-  DCHECK_GE(nof_descriptors, 0);
-  DCHECK_GE(slack, 0);
+  HINT_GE(nof_descriptors, 0);
+  HINT_GE(slack, 0);
   DCHECK_LE(nof_descriptors + slack, kMaxNumberOfDescriptors);
   set_number_of_all_descriptors(nof_descriptors + slack);
   set_number_of_descriptors(nof_descriptors);
@@ -4522,7 +4522,7 @@ void DescriptorArray::Sort() {
 void DescriptorArray::CheckNameCollisionDuringInsertion(Descriptor* desc,
                                                         uint32_t desc_hash,
                                                         int insertion_index) {
-  DCHECK_GE(insertion_index, 0);
+  HINT_GE(insertion_index, 0);
   DCHECK_LE(insertion_index, number_of_all_descriptors());
 
   if (insertion_index <= 0) return;
@@ -4708,7 +4708,7 @@ void WriteFixedArrayToFlat(FixedArray fixed_array, int length, String separator,
       //   3) when the number of separators > 1
       //     - It is assumed that consecutive Strings will have one separator,
       //       so there is no need for a Smi.
-      DCHECK(i == 0 || i == length - 1 || num_separators > 1);
+      HINT(i == 0 || i == length - 1 || num_separators > 1);
     }
 
     // Write separator(s) if necessary.
@@ -4783,8 +4783,8 @@ Address JSArray::ArrayJoinConcatToSequentialString(Isolate* isolate,
 uint32_t StringHasher::MakeArrayIndexHash(uint32_t value, int length) {
   // For array indexes mix the length into the hash as an array index could
   // be zero.
-  DCHECK_GT(length, 0);
-  DCHECK_LE(length, String::kMaxArrayIndexSize);
+  HINT_GT(length, 0);
+  HINT_LE(length, String::kMaxArrayIndexSize);
   DCHECK(TenToThe(String::kMaxCachedArrayIndexLength) <
          (1 << String::kArrayIndexValueBits));
 
@@ -4792,8 +4792,8 @@ uint32_t StringHasher::MakeArrayIndexHash(uint32_t value, int length) {
   value |= length << String::ArrayIndexLengthBits::kShift;
 
   DCHECK(String::IsIntegerIndex(value));
-  DCHECK_EQ(length <= String::kMaxCachedArrayIndexLength,
-            Name::ContainsCachedArrayIndex(value));
+  HINT_EQ(length <= String::kMaxCachedArrayIndexLength,
+          Name::ContainsCachedArrayIndex(value));
   return value;
 }
 
@@ -4836,7 +4836,7 @@ int Script::GetEvalPosition(Isolate* isolate, Handle<Script> script) {
       position =
           shared->abstract_code(isolate).SourcePosition(isolate, -position);
     }
-    DCHECK_GE(position, 0);
+    HINT_GE(position, 0);
     script->set_eval_from_position(position);
   }
   return position;
@@ -4954,7 +4954,7 @@ bool Script::GetPositionInfo(int position, PositionInfo* info,
 #if V8_ENABLE_WEBASSEMBLY
   // For wasm, we use the byte offset as the column.
   if (type() == Script::TYPE_WASM) {
-    DCHECK_LE(0, position);
+    HINT_LE(0, position);
     wasm::NativeModule* native_module = wasm_native_module();
     const wasm::WasmModule* module = native_module->module();
     if (module->functions.size() == 0) return false;
@@ -4996,7 +4996,7 @@ bool Script::GetPositionInfo(int position, PositionInfo* info,
       int right = ends_len - 1;
 
       while (right > 0) {
-        DCHECK_LE(left, right);
+        HINT_LE(left, right);
         const int mid = (left + right) / 2;
         if (position > Smi::ToInt(ends.get(mid))) {
           left = mid + 1;
@@ -5225,7 +5225,7 @@ Script Script::Iterator::Next() {
 
 // static
 void JSArray::Initialize(Handle<JSArray> array, int capacity, int length) {
-  DCHECK_GE(capacity, 0);
+  HINT_GE(capacity, 0);
   array->GetIsolate()->factory()->NewJSArrayStorage(
       array, length, capacity, INITIALIZE_ARRAY_ELEMENTS_WITH_HOLE);
 }
@@ -5432,7 +5432,7 @@ void Symbol::SymbolShortPrint(std::ostream& os) {
 
 v8::Promise::PromiseState JSPromise::status() const {
   int value = flags() & StatusBits::kMask;
-  DCHECK(value == 0 || value == 1 || value == 2);
+  HINT(value == 0 || value == 1 || value == 2);
   return static_cast<v8::Promise::PromiseState>(value);
 }
 
@@ -5770,7 +5770,7 @@ template <typename IsolateT>
 Handle<Derived> HashTable<Derived, Shape>::New(
     IsolateT* isolate, int at_least_space_for, AllocationType allocation,
     MinimumCapacity capacity_option) {
-  DCHECK_LE(0, at_least_space_for);
+  HINT_LE(0, at_least_space_for);
   DCHECK_IMPLIES(capacity_option == USE_CUSTOM_MINIMUM_CAPACITY,
                  base::bits::IsPowerOfTwo(at_least_space_for));
 
@@ -5971,7 +5971,7 @@ int HashTable<Derived, Shape>::ComputeCapacityWithShrink(
   if (at_least_room_for > (current_capacity / 4)) return current_capacity;
   // Recalculate the smaller capacity actually needed.
   int new_capacity = ComputeCapacity(at_least_room_for);
-  DCHECK_GE(new_capacity, at_least_room_for);
+  HINT_GE(new_capacity, at_least_room_for);
   // Don't go lower than room for {kMinShrinkCapacity} elements.
   if (new_capacity < Derived::kMinShrinkCapacity) return current_capacity;
   return new_capacity;
@@ -5985,7 +5985,7 @@ Handle<Derived> HashTable<Derived, Shape>::Shrink(Isolate* isolate,
   int new_capacity = ComputeCapacityWithShrink(
       table->Capacity(), table->NumberOfElements() + additional_capacity);
   if (new_capacity == table->Capacity()) return table;
-  DCHECK_GE(new_capacity, Derived::kMinShrinkCapacity);
+  HINT_GE(new_capacity, Derived::kMinShrinkCapacity);
 
   bool pretenure = (new_capacity > kMinCapacityForPretenure) &&
                    !Heap::InYoungGeneration(*table);
@@ -6093,7 +6093,7 @@ template <typename IsolateT>
 Handle<Derived> BaseNameDictionary<Derived, Shape>::New(
     IsolateT* isolate, int at_least_space_for, AllocationType allocation,
     MinimumCapacity capacity_option) {
-  DCHECK_LE(0, at_least_space_for);
+  HINT_LE(0, at_least_space_for);
   Handle<Derived> dict = Dictionary<Derived, Shape>::New(
       isolate, at_least_space_for, allocation, capacity_option);
   dict->SetHash(PropertyArray::kNoHashSentinel);
@@ -6416,7 +6416,7 @@ int NameToIndexHashTable::IndexAt(InternalIndex entry) {
   Object value = ValueAt(entry);
   if (value.IsSmi()) {
     int index = Smi::ToInt(value);
-    DCHECK_LE(0, index);
+    HINT_LE(0, index);
     return index;
   }
   return -1;
@@ -6725,7 +6725,7 @@ Handle<PropertyCell> PropertyCell::PrepareForAndSetValue(
   bool invalidate = original_details.kind() == PropertyKind::kData &&
                     details.kind() == PropertyKind::kAccessor;
   int index = original_details.dictionary_index();
-  DCHECK_LT(0, index);
+  HINT_LT(0, index);
   details = details.set_index(index);
 
   PropertyCellType new_type =

@@ -19,23 +19,23 @@ namespace internal {
 
 #define TEMPORAL_INLINE_GETTER_SETTER(T, data, field, lower, upper, B) \
   inline void T::set_##field(int32_t field) {                          \
-    DCHECK_GE(upper, field);                                           \
-    DCHECK_LE(lower, field);                                           \
+    HINT_GE(upper, field);                                             \
+    HINT_LE(lower, field);                                             \
     int hints = data();                                                \
     hints = B##Bits::update(hints, field);                             \
     set_##data(hints);                                                 \
   }                                                                    \
   inline int32_t T::field() const {                                    \
     int32_t v = B##Bits::decode(data());                               \
-    DCHECK_GE(upper, v);                                               \
-    DCHECK_LE(lower, v);                                               \
+    HINT_GE(upper, v);                                                 \
+    HINT_LE(lower, v);                                                 \
     return v;                                                          \
   }
 
 #define TEMPORAL_INLINE_SIGNED_GETTER_SETTER(T, data, field, lower, upper, B) \
   inline void T::set_##field(int32_t field) {                                 \
-    DCHECK_GE(upper, field);                                                  \
-    DCHECK_LE(lower, field);                                                  \
+    HINT_GE(upper, field);                                                    \
+    HINT_LE(lower, field);                                                    \
     int hints = data();                                                       \
     /* Mask out unrelated bits */                                             \
     field &= (static_cast<uint32_t>(int32_t{-1})) ^                           \
@@ -49,8 +49,8 @@ namespace internal {
     v |= ((int32_t{1} << (B##Bits::kSize - 1) & v)                            \
               ? (static_cast<uint32_t>(int32_t{-1}) << B##Bits::kSize)        \
               : 0);                                                           \
-    DCHECK_GE(upper, v);                                                      \
-    DCHECK_LE(lower, v);                                                      \
+    HINT_GE(upper, v);                                                        \
+    HINT_LE(lower, v);                                                        \
     return v;                                                                 \
   }
 

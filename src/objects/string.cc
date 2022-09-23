@@ -692,8 +692,8 @@ bool AreDigits(const uint8_t* s, int from, int to) {
 }
 
 int ParseDecimalInteger(const uint8_t* s, int from, int to) {
-  DCHECK_LT(to - from, 10);  // Overflow is not possible.
-  DCHECK(from < to);
+  HINT_LT(to - from, 10);  // Overflow is not possible.
+  HINT(from < to);
   int d = s[from] - '0';
 
   for (int i = from + 1; i < to; i++) {
@@ -869,8 +869,8 @@ void String::WriteToFlat(String source, sinkchar* sink, int start, int length,
   DisallowGarbageCollection no_gc;
   if (length == 0) return;
   while (true) {
-    DCHECK_LT(0, length);
-    DCHECK_LE(0, start);
+    HINT_LT(0, length);
+    HINT_LE(0, start);
     DCHECK_LE(length, source.length());
     switch (StringShape(source, cage_base).representation_and_encoding_tag()) {
       case kOneByteStringTag | kExternalStringTag:
@@ -1127,7 +1127,7 @@ bool String::SlowEquals(Isolate* isolate, Handle<String> one,
             break;
           }
         }
-        DCHECK(found_difference);
+        HINT(found_difference);
       }
     }
 #endif
@@ -1276,8 +1276,8 @@ int SearchString(Isolate* isolate, String::FlatContent receiver_content,
 
 int String::IndexOf(Isolate* isolate, Handle<String> receiver,
                     Handle<String> search, int start_index) {
-  DCHECK_LE(0, start_index);
-  DCHECK(start_index <= receiver->length());
+  HINT_LE(0, start_index);
+  HINT(start_index <= receiver->length());
 
   uint32_t search_length = search->length();
   if (search_length == 0) return start_index;
@@ -1307,7 +1307,7 @@ int String::IndexOf(Isolate* isolate, Handle<String> receiver,
 MaybeHandle<String> String::GetSubstitution(Isolate* isolate, Match* match,
                                             Handle<String> replacement,
                                             int start_index) {
-  DCHECK_GE(start_index, 0);
+  HINT_GE(start_index, 0);
 
   Factory* factory = isolate->factory();
 
@@ -1440,7 +1440,7 @@ MaybeHandle<String> String::GetSubstitution(Isolate* isolate, Match* match,
 
     // Go the the next $ in the replacement.
     // TODO(jgruber): Single-char lookups could be much more efficient.
-    DCHECK_NE(continue_from_ix, -1);
+    HINT_NE(continue_from_ix, -1);
     next_dollar_ix =
         String::IndexOf(isolate, replacement, dollar_string, continue_from_ix);
 
@@ -1470,7 +1470,7 @@ template <typename schar, typename pchar>
 int StringMatchBackwards(base::Vector<const schar> subject,
                          base::Vector<const pchar> pattern, int idx) {
   int pattern_length = pattern.length();
-  DCHECK_GE(pattern_length, 1);
+  HINT_GE(pattern_length, 1);
   DCHECK(idx + pattern_length <= subject.length());
 
   if (sizeof(schar) == 1 && sizeof(pchar) > 1) {
@@ -1624,7 +1624,7 @@ uint32_t HashString(String string, size_t start, int length, uint64_t seed,
   const Char* chars;
 
   if (string.IsConsString(cage_base)) {
-    DCHECK_EQ(0, start);
+    HINT_EQ(0, start);
     DCHECK(!string.IsFlat());
     buffer.reset(new Char[length]);
     String::WriteToFlat(string, buffer.get(), 0, length, cage_base,
@@ -1878,8 +1878,8 @@ void ConsStringIterator::Initialize(ConsString cons_string, int offset) {
 }
 
 String ConsStringIterator::Continue(int* offset_out) {
-  DCHECK_NE(depth_, 0);
-  DCHECK_EQ(0, *offset_out);
+  HINT_NE(depth_, 0);
+  HINT_EQ(0, *offset_out);
   bool blew_stack = StackBlown();
   String string;
   // Get the next leaf if there is one.
@@ -1944,7 +1944,7 @@ String ConsStringIterator::Search(int* offset_out) {
       // Pop stack so next iteration is in correct place.
       Pop();
     }
-    DCHECK_NE(length, 0);
+    HINT_NE(length, 0);
     // Adjust return values and exit.
     consumed_ = offset + length;
     *offset_out = consumed - offset;

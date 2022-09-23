@@ -57,13 +57,13 @@ int ComputeStringTableCapacity(int at_least_space_for) {
 int ComputeStringTableCapacityWithShrink(int current_capacity,
                                          int at_least_room_for) {
   // Only shrink if the table is very empty to avoid performance penalty.
-  DCHECK_GE(current_capacity, kStringTableMinCapacity);
+  HINT_GE(current_capacity, kStringTableMinCapacity);
   if (at_least_room_for > (current_capacity / kStringTableMaxEmptyFactor))
     return current_capacity;
 
   // Recalculate the smaller capacity actually needed.
   int new_capacity = ComputeStringTableCapacity(at_least_room_for);
-  DCHECK_GE(new_capacity, at_least_room_for);
+  HINT_GE(new_capacity, at_least_room_for);
   // Don't go lower than room for {kStringTableMinCapacity} elements.
   if (new_capacity < kStringTableMinCapacity) return current_capacity;
   return new_capacity;
@@ -122,7 +122,7 @@ class StringTable::Data {
     number_of_deleted_elements_--;
   }
   void ElementsRemoved(int count) {
-    DCHECK_LE(count, number_of_elements_);
+    HINT_LE(count, number_of_elements_);
     number_of_elements_ -= count;
     number_of_deleted_elements_ += count;
   }

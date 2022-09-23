@@ -254,8 +254,8 @@ ObjectSlot FixedArray::RawFieldOfElementAt(int index) {
 void FixedArray::MoveElements(Isolate* isolate, int dst_index, int src_index,
                               int len, WriteBarrierMode mode) {
   if (len == 0) return;
-  DCHECK_LE(dst_index + len, length());
-  DCHECK_LE(src_index + len, length());
+  HINT_LE(dst_index + len, length());
+  HINT_LE(src_index + len, length());
   DisallowGarbageCollection no_gc;
   ObjectSlot dst_slot(RawFieldOfElementAt(dst_index));
   ObjectSlot src_slot(RawFieldOfElementAt(src_index));
@@ -265,8 +265,8 @@ void FixedArray::MoveElements(Isolate* isolate, int dst_index, int src_index,
 void FixedArray::CopyElements(Isolate* isolate, int dst_index, FixedArray src,
                               int src_index, int len, WriteBarrierMode mode) {
   if (len == 0) return;
-  DCHECK_LE(dst_index + len, length());
-  DCHECK_LE(src_index + len, src.length());
+  HINT_LE(dst_index + len, length());
+  HINT_LE(src_index + len, src.length());
   DisallowGarbageCollection no_gc;
 
   ObjectSlot dst_slot(RawFieldOfElementAt(dst_index));
@@ -298,7 +298,7 @@ int BinarySearch(T* array, Name name, int valid_entries,
   uint32_t hash = name.hash();
   int limit = high;
 
-  DCHECK(low <= high);
+  HINT(low <= high);
 
   while (low != high) {
     int mid = low + (high - low) / 2;
@@ -457,7 +457,7 @@ bool FixedDoubleArray::is_the_hole(int index) {
 void FixedDoubleArray::MoveElements(Isolate* isolate, int dst_index,
                                     int src_index, int len,
                                     WriteBarrierMode mode) {
-  DCHECK_EQ(SKIP_WRITE_BARRIER, mode);
+  HINT_EQ(SKIP_WRITE_BARRIER, mode);
   double* data_start = reinterpret_cast<double*>(field_address(kHeaderSize));
   MemMove(data_start + dst_index, data_start + src_index, len * kDoubleSize);
 }
@@ -504,8 +504,8 @@ void WeakFixedArray::CopyElements(Isolate* isolate, int dst_index,
                                   WeakFixedArray src, int src_index, int len,
                                   WriteBarrierMode mode) {
   if (len == 0) return;
-  DCHECK_LE(dst_index + len, length());
-  DCHECK_LE(src_index + len, src.length());
+  HINT_LE(dst_index + len, length());
+  HINT_LE(src_index + len, src.length());
   DisallowGarbageCollection no_gc;
 
   MaybeObjectSlot dst_slot(data_start() + dst_index);
@@ -539,8 +539,8 @@ void WeakArrayList::CopyElements(Isolate* isolate, int dst_index,
                                  WeakArrayList src, int src_index, int len,
                                  WriteBarrierMode mode) {
   if (len == 0) return;
-  DCHECK_LE(dst_index + len, capacity());
-  DCHECK_LE(src_index + len, src.capacity());
+  HINT_LE(dst_index + len, capacity());
+  HINT_LE(src_index + len, src.capacity());
   DisallowGarbageCollection no_gc;
 
   MaybeObjectSlot dst_slot(data_start() + dst_index);
@@ -598,57 +598,57 @@ void ArrayList::Clear(int index, Object undefined) {
 int ByteArray::Size() { return RoundUp(length() + kHeaderSize, kTaggedSize); }
 
 byte ByteArray::get(int offset) const {
-  DCHECK_GE(offset, 0);
-  DCHECK_LT(offset, length());
+  HINT_GE(offset, 0);
+  HINT_LT(offset, length());
   return ReadField<byte>(kHeaderSize + offset);
 }
 
 void ByteArray::set(int offset, byte value) {
-  DCHECK_GE(offset, 0);
-  DCHECK_LT(offset, length());
+  HINT_GE(offset, 0);
+  HINT_LT(offset, length());
   WriteField<byte>(kHeaderSize + offset, value);
 }
 
 int ByteArray::get_int(int offset) const {
-  DCHECK_GE(offset, 0);
-  DCHECK_LE(offset + sizeof(int), length());
+  HINT_GE(offset, 0);
+  HINT_LE(offset + sizeof(int), static_cast<size_t>(length()));
   return ReadField<int>(kHeaderSize + offset);
 }
 
 void ByteArray::set_int(int offset, int value) {
-  DCHECK_GE(offset, 0);
-  DCHECK_LE(offset + sizeof(int), length());
+  HINT_GE(offset, 0);
+  HINT_LE(offset + sizeof(int), static_cast<size_t>(length()));
   WriteField<int>(kHeaderSize + offset, value);
 }
 
 Address ByteArray::get_sandboxed_pointer(int offset) const {
-  DCHECK_GE(offset, 0);
-  DCHECK_LE(offset + sizeof(Address), length());
+  HINT_GE(offset, 0);
+  HINT_LE(offset + sizeof(Address), static_cast<size_t>(length()));
   PtrComprCageBase sandbox_base = GetPtrComprCageBase(*this);
   return ReadSandboxedPointerField(kHeaderSize + offset, sandbox_base);
 }
 
 void ByteArray::set_sandboxed_pointer(int offset, Address value) {
-  DCHECK_GE(offset, 0);
-  DCHECK_LE(offset + sizeof(Address), length());
+  HINT_GE(offset, 0);
+  HINT_LE(offset + sizeof(Address), static_cast<size_t>(length()));
   PtrComprCageBase sandbox_base = GetPtrComprCageBase(*this);
   WriteSandboxedPointerField(kHeaderSize + offset, sandbox_base, value);
 }
 
 void ByteArray::copy_in(int offset, const byte* buffer, int slice_length) {
-  DCHECK_GE(offset, 0);
-  DCHECK_GE(slice_length, 0);
-  DCHECK_LE(slice_length, kMaxInt - offset);
-  DCHECK_LE(offset + slice_length, length());
+  HINT_GE(offset, 0);
+  HINT_GE(slice_length, 0);
+  HINT_LE(slice_length, kMaxInt - offset);
+  HINT_LE(offset + slice_length, length());
   Address dst_addr = field_address(kHeaderSize + offset);
   memcpy(reinterpret_cast<void*>(dst_addr), buffer, slice_length);
 }
 
 void ByteArray::copy_out(int offset, byte* buffer, int slice_length) {
-  DCHECK_GE(offset, 0);
-  DCHECK_GE(slice_length, 0);
-  DCHECK_LE(slice_length, kMaxInt - offset);
-  DCHECK_LE(offset + slice_length, length());
+  HINT_GE(offset, 0);
+  HINT_GE(slice_length, 0);
+  HINT_LE(slice_length, kMaxInt - offset);
+  HINT_LE(offset + slice_length, length());
   Address src_addr = field_address(kHeaderSize + offset);
   memcpy(buffer, reinterpret_cast<void*>(src_addr), slice_length);
 }
@@ -675,7 +675,7 @@ byte* ByteArray::GetDataEndAddress() {
 
 template <typename T>
 FixedIntegerArray<T>::FixedIntegerArray(Address ptr) : ByteArray(ptr) {
-  DCHECK_EQ(ByteArray::length() % sizeof(T), 0);
+  HINT_EQ(ByteArray::length() % sizeof(T), 0);
 }
 
 template <typename T>
@@ -696,22 +696,22 @@ Handle<FixedIntegerArray<T>> FixedIntegerArray<T>::New(
 template <typename T>
 T FixedIntegerArray<T>::get(int index) const {
   static_assert(std::is_integral<T>::value);
-  DCHECK_GE(index, 0);
-  DCHECK_LT(index, length());
+  HINT_GE(index, 0);
+  HINT_LT(index, length());
   return ReadField<T>(kHeaderSize + index * sizeof(T));
 }
 
 template <typename T>
 void FixedIntegerArray<T>::set(int index, T value) {
   static_assert(std::is_integral<T>::value);
-  DCHECK_GE(index, 0);
-  DCHECK_LT(index, length());
+  HINT_GE(index, 0);
+  HINT_LT(index, length());
   WriteField<T>(kHeaderSize + index * sizeof(T), value);
 }
 
 template <typename T>
 int FixedIntegerArray<T>::length() const {
-  DCHECK_EQ(ByteArray::length() % sizeof(T), 0);
+  HINT_EQ(ByteArray::length() % sizeof(T), 0);
   return ByteArray::length() / sizeof(T);
 }
 

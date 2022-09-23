@@ -511,7 +511,7 @@ bool Map::InstancesNeedRewriting(Map target, int target_number_of_fields,
                                  ConcurrencyMode cmode) const {
   // If fields were added (or removed), rewrite the instance.
   *old_number_of_fields = NumberOfFields(cmode);
-  DCHECK(target_number_of_fields >= *old_number_of_fields);
+  HINT(target_number_of_fields >= *old_number_of_fields);
   if (target_number_of_fields != *old_number_of_fields) return true;
 
   // If smi descriptors were replaced by double descriptors, rewrite.
@@ -536,7 +536,7 @@ bool Map::InstancesNeedRewriting(Map target, int target_number_of_fields,
   // fit within the new inobject size.
   DCHECK(target_inobject < GetInObjectProperties());
   if (target_number_of_fields <= target_inobject) {
-    DCHECK(target_number_of_fields + target_unused == target_inobject);
+    HINT(target_number_of_fields + target_unused == target_inobject);
     return false;
   }
   // Otherwise, properties will need to be moved to the backing store.

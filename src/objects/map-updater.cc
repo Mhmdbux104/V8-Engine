@@ -227,12 +227,12 @@ Handle<Map> MapUpdater::ReconfigureToDataField(InternalIndex descriptor,
   if (ConstructNewMap() == kAtIntegrityLevelSource) {
     ConstructNewMapWithIntegrityLevelTransition();
   }
-  DCHECK_EQ(kEnd, state_);
+  HINT_EQ(kEnd, state_);
   return result_map_;
 }
 
 Handle<Map> MapUpdater::ReconfigureElementsKind(ElementsKind elements_kind) {
-  DCHECK_EQ(kInitialized, state_);
+  HINT_EQ(kInitialized, state_);
 
   base::SharedMutexGuard<base::kExclusive> mutex_guard(
       isolate_->map_updater_access());
@@ -246,7 +246,7 @@ Handle<Map> MapUpdater::ReconfigureElementsKind(ElementsKind elements_kind) {
   if (ConstructNewMap() == kAtIntegrityLevelSource) {
     ConstructNewMapWithIntegrityLevelTransition();
   }
-  DCHECK_EQ(kEnd, state_);
+  HINT_EQ(kEnd, state_);
   return result_map_;
 }
 
@@ -267,7 +267,7 @@ Handle<Map> MapUpdater::Update() {
 }
 
 Handle<Map> MapUpdater::UpdateImpl() {
-  DCHECK_EQ(kInitialized, state_);
+  HINT_EQ(kInitialized, state_);
   DCHECK(old_map_->is_deprecated());
 
   if (FindRootMap() == kEnd) return result_map_;
@@ -275,7 +275,7 @@ Handle<Map> MapUpdater::UpdateImpl() {
   if (ConstructNewMap() == kAtIntegrityLevelSource) {
     ConstructNewMapWithIntegrityLevelTransition();
   }
-  DCHECK_EQ(kEnd, state_);
+  HINT_EQ(kEnd, state_);
   if (v8_flags.fast_map_update) {
     TransitionsAccessor::SetMigrationTarget(isolate_, old_map_, *result_map_);
   }
@@ -301,7 +301,7 @@ IntegrityLevelTransitionInfo DetectIntegrityLevelTransitions(
 
   // Figure out the most restrictive integrity level transition (it should
   // be the last one in the transition tree).
-  DCHECK(!map.is_extensible());
+  HINT(!map.is_extensible());
   Map previous = Map::cast(map.GetBackPointer(isolate));
   TransitionsAccessor last_transitions(isolate, previous, IsConcurrent(cmode));
   if (!last_transitions.HasIntegrityLevelTransitionTo(
@@ -425,7 +425,7 @@ void MapUpdater::CompleteInobjectSlackTracking(Isolate* isolate,
   DCHECK(initial_map.GetBackPointer().IsUndefined(isolate));
 
   const int slack = initial_map.ComputeMinObjectSlack(isolate);
-  DCHECK_GE(slack, 0);
+  HINT_GE(slack, 0);
 
   TransitionsAccessor transitions(isolate, initial_map);
   TransitionsAccessor::TraverseCallback callback;
@@ -553,7 +553,7 @@ bool MapUpdater::TrySaveIntegrityLevelTransitions() {
 }
 
 MapUpdater::State MapUpdater::FindRootMap() {
-  DCHECK_EQ(kInitialized, state_);
+  HINT_EQ(kInitialized, state_);
   // Check the state of the root map.
   root_map_ = handle(old_map_->FindRootMap(isolate_), isolate_);
   ElementsKind from_kind = root_map_->elements_kind();
@@ -615,8 +615,8 @@ MapUpdater::State MapUpdater::FindRootMap() {
     }
 
     DCHECK_EQ(PropertyKind::kData, old_details.kind());
-    DCHECK_EQ(PropertyKind::kData, new_kind_);
-    DCHECK_EQ(PropertyLocation::kField, new_location_);
+    HINT_EQ(PropertyKind::kData, new_kind_);
+    HINT_EQ(PropertyLocation::kField, new_location_);
 
     // Modify root map in-place. The GeneralizeField method is a no-op
     // if the {old_map_} is already general enough to hold the requested
@@ -632,7 +632,7 @@ MapUpdater::State MapUpdater::FindRootMap() {
 }
 
 MapUpdater::State MapUpdater::FindTargetMap() {
-  DCHECK_EQ(kAtRootMap, state_);
+  HINT_EQ(kAtRootMap, state_);
   target_map_ = root_map_;
 
   int root_nof = root_map_->NumberOfOwnDescriptors();
@@ -861,11 +861,11 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
       current_offset += d.GetDetails().field_width_in_words();
       new_descriptors->Set(i, &d);
     } else {
-      DCHECK_EQ(PropertyLocation::kDescriptor, next_location);
-      DCHECK_EQ(PropertyConstness::kConst, next_constness);
+      HINT_EQ(PropertyLocation::kDescriptor, next_location);
+      HINT_EQ(PropertyConstness::kConst, next_constness);
 
       Handle<Object> value(GetValue(i), isolate_);
-      DCHECK_EQ(PropertyKind::kAccessor, next_kind);
+      HINT_EQ(PropertyKind::kAccessor, next_kind);
       Descriptor d = Descriptor::AccessorConstant(key, value, next_attributes);
       new_descriptors->Set(i, &d);
     }
@@ -908,8 +908,8 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
       current_offset += d.GetDetails().field_width_in_words();
       new_descriptors->Set(i, &d);
     } else {
-      DCHECK_EQ(PropertyLocation::kDescriptor, next_location);
-      DCHECK_EQ(PropertyConstness::kConst, next_constness);
+      HINT_EQ(PropertyLocation::kDescriptor, next_location);
+      HINT_EQ(PropertyConstness::kConst, next_constness);
 
       Handle<Object> value(GetValue(i), isolate_);
       Descriptor d;
@@ -1046,7 +1046,7 @@ MapUpdater::State MapUpdater::ConstructNewMap() {
 }
 
 MapUpdater::State MapUpdater::ConstructNewMapWithIntegrityLevelTransition() {
-  DCHECK_EQ(kAtIntegrityLevelSource, state_);
+  HINT_EQ(kAtIntegrityLevelSource, state_);
 
   if (!TransitionsAccessor::CanHaveMoreTransitions(isolate_, target_map_)) {
     return Normalize("Normalize_CantHaveMoreTransitions");

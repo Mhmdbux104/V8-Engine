@@ -48,7 +48,7 @@ base::Optional<Object> Dictionary<Derived, Shape>::TryValueAt(
 #if DEBUG
   Isolate* isolate;
   GetIsolateFromHeapObject(*this, &isolate);
-  DCHECK_NE(isolate, nullptr);
+  HINT_NE(isolate, nullptr);
   SLOW_DCHECK(!isolate->heap()->IsPendingAllocation(*this));
 #endif  // DEBUG
   // We can read length() in a non-atomic way since we are reading an
@@ -83,7 +83,7 @@ BaseNameDictionary<Derived, Shape>::BaseNameDictionary(Address ptr)
 
 template <typename Derived, typename Shape>
 void BaseNameDictionary<Derived, Shape>::set_next_enumeration_index(int index) {
-  DCHECK_LT(0, index);
+  HINT_LT(0, index);
   this->set(kNextEnumerationIndexIndex, Smi::FromInt(index));
 }
 

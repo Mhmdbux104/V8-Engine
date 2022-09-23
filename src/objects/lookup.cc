@@ -84,8 +84,8 @@ template void LookupIterator::Start<true>();
 template void LookupIterator::Start<false>();
 
 void LookupIterator::Next() {
-  DCHECK_NE(JSPROXY, state_);
-  DCHECK_NE(TRANSITION, state_);
+  HINT_NE(JSPROXY, state_);
+  HINT_NE(TRANSITION, state_);
   DisallowGarbageCollection no_gc;
   has_property_ = false;
 
@@ -166,7 +166,7 @@ Handle<Map> LookupIterator::GetReceiverMap() const {
 
 bool LookupIterator::HasAccess() const {
   // TRANSITION is true when being called from DefineNamedOwnIC.
-  DCHECK(state_ == ACCESS_CHECK || state_ == TRANSITION);
+  HINT(state_ == ACCESS_CHECK || state_ == TRANSITION);
   return isolate_->MayAccess(handle(isolate_->context(), isolate_),
                              GetHolder<JSObject>());
 }
@@ -328,7 +328,7 @@ void LookupIterator::InternalUpdateProtector(Isolate* isolate,
 }
 
 void LookupIterator::PrepareForDataProperty(Handle<Object> value) {
-  DCHECK(state_ == DATA || state_ == ACCESSOR);
+  HINT(state_ == DATA || state_ == ACCESSOR);
   DCHECK(HolderIsReceiverOrHiddenPrototype());
   DCHECK(!receiver_->IsWasmObject(isolate_));
 
@@ -534,7 +534,7 @@ void LookupIterator::ReconfigureDataProperty(Handle<Object> value,
         PropertyDetails original_details =
             dictionary->DetailsAt(dictionary_entry());
         int enumeration_index = original_details.dictionary_index();
-        DCHECK_GT(enumeration_index, 0);
+        HINT_GT(enumeration_index, 0);
         details = details.set_index(enumeration_index);
         dictionary->SetEntry(dictionary_entry(), *name(), *value, details);
         property_details_ = details;
@@ -570,7 +570,7 @@ void LookupIterator::PrepareTransitionToDataProperty(
   DCHECK(state_ != LookupIterator::ACCESSOR ||
          (GetAccessors()->IsAccessorInfo(isolate_) &&
           AccessorInfo::cast(*GetAccessors()).is_special_data_property()));
-  DCHECK_NE(INTEGER_INDEXED_EXOTIC, state_);
+  HINT_NE(INTEGER_INDEXED_EXOTIC, state_);
   DCHECK(state_ == NOT_FOUND || !HolderIsReceiverOrHiddenPrototype());
 
   Handle<Map> map(receiver->map(isolate_), isolate_);
@@ -617,7 +617,7 @@ void LookupIterator::PrepareTransitionToDataProperty(
 
 void LookupIterator::ApplyTransitionToDataProperty(
     Handle<JSReceiver> receiver) {
-  DCHECK_EQ(TRANSITION, state_);
+  HINT_EQ(TRANSITION, state_);
 
   DCHECK_IMPLIES(!receiver.is_identical_to(GetStoreTarget<JSReceiver>()),
                  name()->IsPrivateName());
@@ -976,7 +976,7 @@ bool LookupIterator::IsConstDictValueEqualTo(Object value) const {
 }
 
 int LookupIterator::GetFieldDescriptorIndex() const {
-  DCHECK(has_property_);
+  HINT(has_property_);
   DCHECK(holder_->HasFastProperties());
   DCHECK_EQ(PropertyLocation::kField, property_details_.location());
   DCHECK_EQ(PropertyKind::kData, property_details_.kind());
@@ -985,7 +985,7 @@ int LookupIterator::GetFieldDescriptorIndex() const {
 }
 
 int LookupIterator::GetAccessorIndex() const {
-  DCHECK(has_property_);
+  HINT(has_property_);
   DCHECK(holder_->HasFastProperties(isolate_));
   DCHECK_EQ(PropertyLocation::kDescriptor, property_details_.location());
   DCHECK_EQ(PropertyKind::kAccessor, property_details_.kind());
@@ -993,7 +993,7 @@ int LookupIterator::GetAccessorIndex() const {
 }
 
 FieldIndex LookupIterator::GetFieldIndex() const {
-  DCHECK(has_property_);
+  HINT(has_property_);
   DCHECK(holder_->HasFastProperties(isolate_));
   DCHECK_EQ(PropertyLocation::kField, property_details_.location());
   DCHECK(!IsElement(*holder_));
@@ -1009,19 +1009,19 @@ Handle<PropertyCell> LookupIterator::GetPropertyCell() const {
 }
 
 Handle<Object> LookupIterator::GetAccessors() const {
-  DCHECK_EQ(ACCESSOR, state_);
+  HINT_EQ(ACCESSOR, state_);
   return FetchValue();
 }
 
 Handle<Object> LookupIterator::GetDataValue(
     AllocationPolicy allocation_policy) const {
-  DCHECK_EQ(DATA, state_);
+  HINT_EQ(DATA, state_);
   Handle<Object> value = FetchValue(allocation_policy);
   return value;
 }
 
 Handle<Object> LookupIterator::GetDataValue(SeqCstAccessTag tag) const {
-  DCHECK_EQ(DATA, state_);
+  HINT_EQ(DATA, state_);
   // Currently only shared structs and arrays support sequentially consistent
   // access.
   if (holder_->IsJSSharedStruct(isolate_)) {
@@ -1041,7 +1041,7 @@ Handle<Object> LookupIterator::GetDataValue(SeqCstAccessTag tag) const {
 
 void LookupIterator::WriteDataValue(Handle<Object> value,
                                     bool initializing_store) {
-  DCHECK_EQ(DATA, state_);
+  HINT_EQ(DATA, state_);
   // WriteDataValueToWasmObject() must be used instead for writing to
   // WasmObjects.
   DCHECK(!holder_->IsWasmObject(isolate_));
@@ -1097,7 +1097,7 @@ void LookupIterator::WriteDataValue(Handle<Object> value,
 }
 
 void LookupIterator::WriteDataValue(Handle<Object> value, SeqCstAccessTag tag) {
-  DCHECK_EQ(DATA, state_);
+  HINT_EQ(DATA, state_);
   // Currently only shared structs and arrays support sequentially consistent
   // access.
   if (holder_->IsJSSharedStruct(isolate_)) {
@@ -1118,7 +1118,7 @@ void LookupIterator::WriteDataValue(Handle<Object> value, SeqCstAccessTag tag) {
 
 Handle<Object> LookupIterator::SwapDataValue(Handle<Object> value,
                                              SeqCstAccessTag tag) {
-  DCHECK_EQ(DATA, state_);
+  HINT_EQ(DATA, state_);
   // Currently only shared structs and arrays support sequentially consistent
   // access.
   if (holder_->IsJSSharedStruct(isolate_)) {
@@ -1387,7 +1387,7 @@ base::Optional<Object> ConcurrentLookupIterator::TryGetOwnCowElement(
   DCHECK(IsFastElementsKind(elements_kind) &&
          IsSmiOrObjectElementsKind(elements_kind));
   USE(elements_kind);
-  DCHECK_GE(array_length, 0);
+  HINT_GE(array_length, 0);
 
   //  ________________________________________
   // ( Check against both JSArray::length and )

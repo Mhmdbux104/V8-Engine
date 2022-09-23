@@ -276,11 +276,11 @@ INT32_ACCESSORS(Code, unwinding_info_offset, kUnwindingInfoOffsetOffset)
   }                                                                 \
   type Code::name(PtrComprCageBase cage_base) const {               \
     type value = TaggedField<type, offset>::load(cage_base, *this); \
-    DCHECK(get_condition);                                          \
+    HINT(get_condition);                                            \
     return value;                                                   \
   }                                                                 \
   void Code::set_##name(type value, WriteBarrierMode mode) {        \
-    DCHECK(set_condition);                                          \
+    HINT(set_condition);                                            \
     TaggedField<type, offset>::store(*this, value);                 \
     CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);          \
   }
@@ -788,10 +788,10 @@ bool CodeDataContainer::has_handler_table() const {
 int Code::constant_pool_size() const {
   const int size = code_comments_offset() - constant_pool_offset();
   if (!v8_flags.enable_embedded_constant_pool) {
-    DCHECK_EQ(size, 0);
+    HINT_EQ(size, 0);
     return 0;
   }
-  DCHECK_GE(size, 0);
+  HINT_GE(size, 0);
   return size;
 }
 
@@ -1692,7 +1692,7 @@ void BytecodeArray::set(int index, byte value) {
 }
 
 void BytecodeArray::set_frame_size(int32_t frame_size) {
-  DCHECK_GE(frame_size, 0);
+  HINT_GE(frame_size, 0);
   DCHECK(IsAligned(frame_size, kSystemPointerSize));
   WriteField<int32_t>(kFrameSizeOffset, frame_size);
 }
@@ -1706,7 +1706,7 @@ int BytecodeArray::register_count() const {
 }
 
 void BytecodeArray::set_parameter_count(int32_t number_of_parameters) {
-  DCHECK_GE(number_of_parameters, 0);
+  HINT_GE(number_of_parameters, 0);
   // Parameter count is stored as the size on stack of the parameters to allow
   // it to be used directly by generated code.
   WriteField<int32_t>(kParameterSizeOffset,

@@ -30,7 +30,7 @@ ACCESSORS(JSPluralRules, icu_number_formatter,
           kIcuNumberFormatterOffset)
 
 inline void JSPluralRules::set_type(Type type) {
-  DCHECK_LE(type, TypeBit::kMax);
+  HINT_LE(type, TypeBit::kMax);
   int hints = flags();
   hints = TypeBit::update(hints, type);
   set_flags(hints);

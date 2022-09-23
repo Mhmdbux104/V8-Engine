@@ -50,8 +50,8 @@ BOOL_ACCESSORS(PrototypeInfo, bit_field, should_be_fast_map,
                ShouldBeFastBit::kShift)
 
 void PrototypeUsers::MarkSlotEmpty(WeakArrayList array, int index) {
-  DCHECK_GT(index, 0);
-  DCHECK_LT(index, array.length());
+  HINT_GT(index, 0);
+  HINT_LT(index, array.length());
   // Chain the empty slots into a linked list (each empty slot contains the
   // index of the next empty slot).
   array.Set(index, MaybeObject::FromObject(empty_slot_index(array)));

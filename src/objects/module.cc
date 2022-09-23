@@ -70,7 +70,7 @@ void SetStatusInternal(Module module, Module::Status new_status) {
 void Module::SetStatus(Status new_status) {
   DisallowGarbageCollection no_gc;
   DCHECK_LE(status(), new_status);
-  DCHECK_NE(new_status, Module::kErrored);
+  HINT_NE(new_status, Module::kErrored);
   SetStatusInternal(*this, new_status);
 }
 

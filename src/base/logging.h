@@ -414,4 +414,27 @@ DEFINE_CHECK_OP_IMPL(GT, > )
 #define DCHECK_IMPLIES(v1, v2) ((void) 0)
 #endif
 
+#ifdef DEBUG
+#define HINT(c) DCHECK(c)
+#define HINT_EQ(v1, v2) DCHECK_EQ(v1, v2)
+#define HINT_NE(v1, v2) DCHECK_NE(v1, v2)
+#define HINT_GT(v1, v2) DCHECK_GT(v1, v2)
+#define HINT_GE(v1, v2) DCHECK_GE(v1, v2)
+#define HINT_LT(v1, v2) DCHECK_LT(v1, v2)
+#define HINT_LE(v1, v2) DCHECK_LE(v1, v2)
+#define HINT_NULL(v1, v2) DCHECK_NULL(v1, v2)
+#define HINT_NOT_NULL(v1, v2) DCHECK_NOT_NULL(v1, v2)
+#else
+#pragma clang diagnostic ignored "-Wassume"
+#define HINT(c) V8_ASSUME(c)
+#define HINT_EQ(v1, v2) HINT((v1) == (v2))
+#define HINT_NE(v1, v2) HINT((v1) != (v2))
+#define HINT_GT(v1, v2) HINT((v1) > (v2))
+#define HINT_GE(v1, v2) HINT((v1) >= (v2))
+#define HINT_LT(v1, v2) HINT((v1) < (v2))
+#define HINT_LE(v1, v2) HINT((v1) <= (v2))
+#define HINT_NULL(v1) HINT((v1) == nullptr)
+#define HINT_NOT_NULL(v1) HINT((v1) != nullptr)
+#endif
+
 #endif  // V8_BASE_LOGGING_H_

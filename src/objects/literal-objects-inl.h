@@ -37,7 +37,7 @@ Object ObjectBoilerplateDescription::name(PtrComprCageBase cage_base,
                                           int index) const {
   // get() already checks for out of bounds access, but we do not want to allow
   // access to the last element, if it is the number of properties.
-  DCHECK_NE(size(), index);
+  HINT_NE(size(), index);
   return get(cage_base, 2 * index + kDescriptionStartIndex);
 }
 
@@ -53,8 +53,8 @@ Object ObjectBoilerplateDescription::value(PtrComprCageBase cage_base,
 
 void ObjectBoilerplateDescription::set_key_value(int index, Object key,
                                                  Object value) {
-  DCHECK_LT(index, size());
-  DCHECK_GE(index, 0);
+  HINT_LT(index, size());
+  HINT_GE(index, 0);
   set(2 * index + kDescriptionStartIndex, key);
   set(2 * index + 1 + kDescriptionStartIndex, value);
 }
@@ -84,7 +84,7 @@ int ObjectBoilerplateDescription::backing_store_size() const {
 void ObjectBoilerplateDescription::set_backing_store_size(
     int backing_store_size) {
   DCHECK(has_number_of_properties());
-  DCHECK_NE(size(), backing_store_size);
+  HINT_NE(size(), backing_store_size);
   CHECK(Smi::IsValid(backing_store_size));
   // TODO(ishell): move this value to the header
   set(length() - 1, Smi::FromInt(backing_store_size));

@@ -373,7 +373,7 @@ Maybe<uint8_t*> ValueSerializer::ReserveRawBytes(size_t bytes) {
 }
 
 Maybe<bool> ValueSerializer::ExpandBuffer(size_t required_capacity) {
-  DCHECK_GT(required_capacity, buffer_capacity_);
+  HINT_GT(required_capacity, buffer_capacity_);
   size_t requested_capacity =
       std::max(required_capacity, buffer_capacity_ * 2) + 64;
   size_t provided_capacity = 0;
@@ -386,7 +386,7 @@ Maybe<bool> ValueSerializer::ExpandBuffer(size_t required_capacity) {
     provided_capacity = requested_capacity;
   }
   if (new_buffer) {
-    DCHECK(provided_capacity >= requested_capacity);
+    HINT(provided_capacity >= requested_capacity);
     buffer_ = reinterpret_cast<uint8_t*>(new_buffer);
     buffer_capacity_ = provided_capacity;
     return Just(true);
@@ -698,7 +698,7 @@ Maybe<bool> ValueSerializer::WriteJSArray(Handle<JSArray> array) {
   PtrComprCageBase cage_base(isolate_);
   uint32_t length = 0;
   bool valid_length = array->length().ToArrayLength(&length);
-  DCHECK(valid_length);
+  HINT(valid_length);
   USE(valid_length);
 
   // To keep things simple, for now we decide between dense and sparse
@@ -864,7 +864,7 @@ Maybe<bool> ValueSerializer::WriteJSMap(Handle<JSMap> js_map) {
       raw_entries.set(result_index++, key);
       raw_entries.set(result_index++, raw_table.ValueAt(entry));
     }
-    DCHECK_EQ(result_index, length);
+    HINT_EQ(result_index, length);
   }
 
   // Then write it out.
@@ -895,7 +895,7 @@ Maybe<bool> ValueSerializer::WriteJSSet(Handle<JSSet> js_set) {
       if (key == the_hole) continue;
       raw_entries.set(result_index++, key);
     }
-    DCHECK_EQ(result_index, length);
+    HINT_EQ(result_index, length);
   }
 
   // Then write it out.
@@ -1215,7 +1215,7 @@ ValueDeserializer::ValueDeserializer(Isolate* isolate, const uint8_t* data,
           ReadOnlyRoots(isolate_).empty_fixed_array())) {}
 
 ValueDeserializer::~ValueDeserializer() {
-  DCHECK_LE(position_, end_);
+  HINT_LE(position_, end_);
   GlobalHandles::Destroy(id_map_.location());
 
   Handle<Object> transfer_map_handle;
@@ -1251,7 +1251,7 @@ Maybe<SerializationTag> ValueDeserializer::PeekTag() const {
 
 void ValueDeserializer::ConsumeTag(SerializationTag peeked_tag) {
   SerializationTag actual_tag = ReadTag().ToChecked();
-  DCHECK(actual_tag == peeked_tag);
+  HINT(actual_tag == peeked_tag);
   USE(actual_tag);
 }
 
@@ -2273,7 +2273,7 @@ void ThrowDeserializationExceptionIfNonePending(Isolate* isolate) {
 
 MaybeHandle<HeapObject> ValueDeserializer::ReadSharedObject() {
   STACK_CHECK(isolate_, MaybeHandle<HeapObject>());
-  DCHECK_GE(version_, 15);
+  HINT_GE(version_, 15);
 
   uint32_t shared_object_id;
   if (!ReadVarint<uint32_t>().To(&shared_object_id)) {

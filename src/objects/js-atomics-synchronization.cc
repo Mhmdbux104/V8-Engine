@@ -110,7 +110,7 @@ class V8_NODISCARD WaiterQueueNode final {
 
   // Enqueues {new_tail}, mutating {head} to be the new head.
   static void Enqueue(WaiterQueueNode** head, WaiterQueueNode* new_tail) {
-    DCHECK_NOT_NULL(head);
+    HINT_NOT_NULL(head);
     new_tail->VerifyNotInList();
     WaiterQueueNode* current_head = *head;
     if (current_head == nullptr) {
@@ -134,8 +134,8 @@ class V8_NODISCARD WaiterQueueNode final {
   template <typename Matcher>
   static WaiterQueueNode* DequeueMatching(WaiterQueueNode** head,
                                           const Matcher& matcher) {
-    DCHECK_NOT_NULL(head);
-    DCHECK_NOT_NULL(*head);
+    HINT_NOT_NULL(head);
+    HINT_NOT_NULL(*head);
     WaiterQueueNode* original_head = *head;
     WaiterQueueNode* cur = *head;
     do {
@@ -174,9 +174,9 @@ class V8_NODISCARD WaiterQueueNode final {
   // Splits at most {count} nodes of the waiter list of into its own list and
   // returns it, mutating {head} to be the head of the back list.
   static WaiterQueueNode* Split(WaiterQueueNode** head, uint32_t count) {
-    DCHECK_GT(count, 0);
-    DCHECK_NOT_NULL(head);
-    DCHECK_NOT_NULL(*head);
+    HINT_GT(count, 0);
+    HINT_NOT_NULL(head);
+    HINT_NOT_NULL(*head);
     WaiterQueueNode* front_head = *head;
     WaiterQueueNode* back_head = front_head;
     uint32_t actual_count = 0;
@@ -265,8 +265,8 @@ class V8_NODISCARD WaiterQueueNode final {
 
  private:
   void VerifyNotInList() {
-    DCHECK_NULL(next_);
-    DCHECK_NULL(prev_);
+    HINT_NULL(next_);
+    HINT_NULL(prev_);
   }
 
   void SetNotInListForVerification() {
@@ -308,7 +308,7 @@ bool JSAtomicsMutex::TryLockExplicit(std::atomic<StateT>* state,
 bool JSAtomicsMutex::TryLockWaiterQueueExplicit(std::atomic<StateT>* state,
                                                 StateT& expected) {
   // The queue lock can only be acquired on a locked mutex.
-  DCHECK(expected & kIsLockedBit);
+  HINT(expected & kIsLockedBit);
   // Try to acquire the queue lock.
   expected &= ~kIsWaiterQueueLockedBit;
   return state->compare_exchange_weak(
@@ -377,7 +377,7 @@ void JSAtomicsMutex::LockSlowPath(Isolate* requester,
           WaiterQueueNode::EncodeHead<JSAtomicsMutex>(requester, waiter_head);
       // The lock is held, just not by us, so don't set the current thread id as
       // the owner.
-      DCHECK(current_state & kIsLockedBit);
+      HINT(current_state & kIsLockedBit);
       DCHECK(!mutex->IsCurrentThreadOwner());
       new_state |= kIsLockedBit;
       state->store(new_state, std::memory_order_release);

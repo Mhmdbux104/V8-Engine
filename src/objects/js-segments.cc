@@ -31,7 +31,7 @@ MaybeHandle<JSSegments> JSSegments::Create(Isolate* isolate,
                                            Handle<String> string) {
   icu::BreakIterator* break_iterator =
       segmenter->icu_break_iterator().raw()->clone();
-  DCHECK_NOT_NULL(break_iterator);
+  HINT_NOT_NULL(break_iterator);
 
   Handle<Managed<icu::UnicodeString>> unicode_string =
       Intl::SetTextToBreakIterator(isolate, string, break_iterator);
@@ -112,11 +112,11 @@ MaybeHandle<Object> JSSegments::CreateSegmentDataObject(
 
   // 1. Let len be the length of string.
   // 2. Assert: startIndex ≥ 0.
-  DCHECK_GE(start_index, 0);
+  HINT_GE(start_index, 0);
   // 3. Assert: endIndex ≤ len.
   DCHECK_LE(end_index, string.length());
   // 4. Assert: startIndex < endIndex.
-  DCHECK_LT(start_index, end_index);
+  HINT_LT(start_index, end_index);
 
   // 5. Let result be ! ObjectCreate(%ObjectPrototype%).
   Handle<JSObject> result = factory->NewJSObject(isolate->object_function());

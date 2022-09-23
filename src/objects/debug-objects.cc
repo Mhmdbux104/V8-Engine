@@ -259,7 +259,7 @@ void BreakPointInfo::ClearBreakPoint(Isolate* isolate,
   int found_count = 0;
   for (int i = 0; i < old_array->length(); i++) {
     if (IsEqual(BreakPoint::cast(old_array->get(i)), *break_point)) {
-      DCHECK_EQ(found_count, 0);
+      HINT_EQ(found_count, 0);
       found_count++;
     } else {
       new_array->set(i - found_count, old_array->get(i));

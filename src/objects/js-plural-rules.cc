@@ -179,20 +179,20 @@ MaybeHandle<JSPluralRules> JSPluralRules::New(Isolate* isolate, Handle<Map> map,
 MaybeHandle<String> JSPluralRules::ResolvePlural(
     Isolate* isolate, Handle<JSPluralRules> plural_rules, double number) {
   icu::PluralRules* icu_plural_rules = plural_rules->icu_plural_rules().raw();
-  DCHECK_NOT_NULL(icu_plural_rules);
+  HINT_NOT_NULL(icu_plural_rules);
 
   icu::number::LocalizedNumberFormatter* fmt =
       plural_rules->icu_number_formatter().raw();
-  DCHECK_NOT_NULL(fmt);
+  HINT_NOT_NULL(fmt);
 
   UErrorCode status = U_ZERO_ERROR;
   icu::number::FormattedNumber formatted_number =
       fmt->formatDouble(number, status);
-  DCHECK(U_SUCCESS(status));
+  HINT(U_SUCCESS(status));
 
   icu::UnicodeString result =
       icu_plural_rules->select(formatted_number, status);
-  DCHECK(U_SUCCESS(status));
+  HINT(U_SUCCESS(status));
 
   return Intl::ToString(isolate, result);
 }
@@ -200,7 +200,7 @@ MaybeHandle<String> JSPluralRules::ResolvePlural(
 MaybeHandle<String> JSPluralRules::ResolvePluralRange(
     Isolate* isolate, Handle<JSPluralRules> plural_rules, double x, double y) {
   icu::PluralRules* icu_plural_rules = plural_rules->icu_plural_rules().raw();
-  DCHECK_NOT_NULL(icu_plural_rules);
+  HINT_NOT_NULL(icu_plural_rules);
 
   Maybe<icu::number::LocalizedNumberRangeFormatter> maybe_range_formatter =
       JSNumberFormat::GetRangeFormatter(
@@ -215,9 +215,9 @@ MaybeHandle<String> JSPluralRules::ResolvePluralRange(
   icu::number::FormattedNumberRange formatted = nrfmt.formatFormattableRange(
       icu::Formattable(x), icu::Formattable(y), status);
 
-  DCHECK(U_SUCCESS(status));
+  HINT(U_SUCCESS(status));
   icu::UnicodeString result = icu_plural_rules->select(formatted, status);
-  DCHECK(U_SUCCESS(status));
+  HINT(U_SUCCESS(status));
 
   return Intl::ToString(isolate, result);
 }
@@ -259,7 +259,7 @@ Handle<JSObject> JSPluralRules::ResolvedOptions(
   icu::number::LocalizedNumberFormatter* icu_number_formatter =
       plural_rules->icu_number_formatter().raw();
   icu::UnicodeString skeleton = icu_number_formatter->toSkeleton(status);
-  DCHECK(U_SUCCESS(status));
+  HINT(U_SUCCESS(status));
 
   CreateDataPropertyForOptions(
       isolate, options,
@@ -283,19 +283,19 @@ Handle<JSObject> JSPluralRules::ResolvedOptions(
   // 6. Let pluralCategories be a List of Strings representing the
   // possible results of PluralRuleSelect for the selected locale pr.
   icu::PluralRules* icu_plural_rules = plural_rules->icu_plural_rules().raw();
-  DCHECK_NOT_NULL(icu_plural_rules);
+  HINT_NOT_NULL(icu_plural_rules);
 
   std::unique_ptr<icu::StringEnumeration> categories(
       icu_plural_rules->getKeywords(status));
-  DCHECK(U_SUCCESS(status));
+  HINT(U_SUCCESS(status));
   int32_t count = categories->count(status);
-  DCHECK(U_SUCCESS(status));
+  HINT(U_SUCCESS(status));
 
   Handle<FixedArray> plural_categories =
       isolate->factory()->NewFixedArray(count);
   for (int32_t i = 0; i < count; i++) {
     const icu::UnicodeString* category = categories->snext(status);
-    DCHECK(U_SUCCESS(status));
+    HINT(U_SUCCESS(status));
     if (category == nullptr) break;
 
     std::string keyword;
@@ -322,7 +322,7 @@ class PluralRulesAvailableLocales {
     UErrorCode status = U_ZERO_ERROR;
     std::unique_ptr<icu::StringEnumeration> locales(
         icu::PluralRules::getAvailableLocales(status));
-    DCHECK(U_SUCCESS(status));
+    HINT(U_SUCCESS(status));
     int32_t len = 0;
     const char* locale = nullptr;
     while ((locale = locales->next(&len, status)) != nullptr &&

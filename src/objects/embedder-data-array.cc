@@ -14,7 +14,7 @@ namespace internal {
 Handle<EmbedderDataArray> EmbedderDataArray::EnsureCapacity(
     Isolate* isolate, Handle<EmbedderDataArray> array, int index) {
   if (index < array->length()) return array;
-  DCHECK_LT(index, kMaxLength);
+  HINT_LT(index, kMaxLength);
   Handle<EmbedderDataArray> new_array =
       isolate->factory()->NewEmbedderDataArray(index + 1);
   DisallowGarbageCollection no_gc;
