@@ -16,6 +16,24 @@
       "message": "Please clarify what\u0027s going on, it\u0027s unclear in the description how the elements {side effect check, array join stack, uncatchable exception} are related.\n\nThe root problem is that array-join.tq ensures symmetric pushes/pops through catch blocks - but the termination exception isn\u0027t catchable and leaves the stack in an invalid state.\n\nI also wonder what function causes the side-effect check failure, and whether that\u0027s intended.\n\nI don\u0027t think this local fix is enough, since any other TerminationException will cause the same problem. Also, it\u0027s unclear to me whether the TerminationException can be caught when the stack is partially unwound (i.e. by some external C++ code) - if so, we\u0027d have to handle that case as well.",
       "revId": "b27dcf71ce45431c9bb16958faea48523a7e65fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38019d0_febcfbf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-25T01:02:06Z",
+      "side": 1,
+      "message": "Thanks for the review! I updated the CL to clear the array join stack when unwinding the termination exception, so that all the TerminationException can be handled. WDYT? Thanks!\n\nI added the case in which side-effect check fails in `test/inspector/runtime/evaluate-repl-mode-side-effecting-array-join.js`. E.g., when invoking RegExp#toString in Array#join, RegExp#toString has side-effect and throws termination exception, leaving the array join stack in an invalid state. And the same problem could happen in other cases that are not in debug, E.g. in `ThreadTerminationTest.TerminationClearArrayJoinStack` in `test/unittests/execution/thread-termination-unittest.cc`. When we request the termination exception in invoking Array#join, the array join stack is leaved in an invalid state too.",
+      "parentUuid": "ce4b3026_ec46c3ff",
+      "revId": "b27dcf71ce45431c9bb16958faea48523a7e65fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
