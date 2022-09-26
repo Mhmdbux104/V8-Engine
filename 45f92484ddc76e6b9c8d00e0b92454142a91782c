@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f67f3b4_74793901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-09-26T09:09:58Z",
+      "side": 1,
+      "message": "On some Android bots we\u0027re running out of virtual address space inside the sandbox as some tests create ~32 ArrayBufferAllocators (see linked bug). With this CL, these allocators all share the same \"BackendAllocator\", and so share one 8GB region for their allocations. I double-checked that the BackendAllocator instance is not created when running inside Chromium (which would be wasteful, as that 8GB region wouldn\u0027t be used for anything).",
+      "revId": "45f92484ddc76e6b9c8d00e0b92454142a91782c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
