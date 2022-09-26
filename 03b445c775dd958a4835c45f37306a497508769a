@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d191e4_4f0d7936",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-26T13:13:52Z",
+      "side": 0,
+      "message": "This was unused",
+      "range": {
+        "startLine": 2185,
+        "startChar": 9,
+        "endLine": 2185,
+        "endChar": 32
+      },
+      "revId": "03b445c775dd958a4835c45f37306a497508769a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23c90b7a_4485cb0c",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-26T13:13:52Z",
+      "side": 0,
+      "message": "This is the main part that was missing for MinorMC.\n\nNote that with scavenger objects could only be accounted here twice but with MinorMC they can be accounted many times. As a result, the space tends to grow faster. I see that happening on local runs.",
+      "range": {
+        "startLine": 2301,
+        "startChar": 9,
+        "endLine": 2301,
+        "endChar": 39
+      },
+      "revId": "03b445c775dd958a4835c45f37306a497508769a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
