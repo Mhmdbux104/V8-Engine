@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d844489_b848d19f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-26T12:32:56Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing!",
+      "revId": "7c25e15c75b4491bab4e202b85676aff6d2dcfa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576ee617_9c47d6e7",
+        "filename": "test/mjsunit/regress/regress-crbug-1357318.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-26T12:32:56Z",
+      "side": 1,
+      "message": "Nit: a better name for this would be returnCallCount or such",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "7c25e15c75b4491bab4e202b85676aff6d2dcfa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
