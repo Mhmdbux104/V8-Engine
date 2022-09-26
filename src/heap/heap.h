@@ -1040,6 +1040,11 @@ class Heap {
   V8_EXPORT_PRIVATE void CollectSharedGarbage(
       GarbageCollectionReason gc_reason);
 
+  V8_EXPORT_PRIVATE bool CollectGarbageBackground(
+      LocalHeap* local_heap,
+      GarbageCollectionReason gc_reason =
+          GarbageCollectionReason::kBackgroundAllocationFailure);
+
   // Reports and external memory pressure event, either performs a major GC or
   // completes incremental marking in order to free external resources.
   void ReportExternalMemoryPressure();
