@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4beeb4a8_7f05fa3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-26T11:08:45Z",
+      "side": 1,
+      "message": "lg in general but I don\u0027t understand yet what the expected behavior for synchronous compiles is (both TF and ML). For TF, sync compiles still use the old tracing macros, and for ML we don\u0027t emit finalize events.",
+      "revId": "a5c6968950461752f965882bed9aee00190c8631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb524665_80214be1",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-26T11:08:45Z",
+      "side": 1,
+      "message": "Is there more tracing you plan to add or can we remove this?",
+      "revId": "a5c6968950461752f965882bed9aee00190c8631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06549252_687a78e8",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-26T11:08:45Z",
+      "side": 1,
+      "message": "It\u0027s not necessarily Concurrent.",
+      "revId": "a5c6968950461752f965882bed9aee00190c8631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ace8a6_cfc865e2",
+        "filename": "src/maglev/maglev-concurrent-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-26T11:08:45Z",
+      "side": 1,
+      "message": "Why not put this in Compiler::FinalizeMaglevCompilationJob? TF has it there too.. Or is the intent to only add these trace events for concurrent compiles?",
+      "revId": "a5c6968950461752f965882bed9aee00190c8631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
