@@ -22,6 +22,30 @@
       },
       "revId": "43ab23451cd5bfbed6146b5bf04a7677b38de554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9404924_04d43e38",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-26T20:19:25Z",
+      "side": 1,
+      "message": "I actually do what it to trigger for that callsite as well.\nThose pages are not promoted, so unless the live bytes are reported during sweeping they will not be reported at all.\nWe can move it the caller, but then it will just be added to all 4 callers that use NEW_SPACE.",
+      "parentUuid": "aff870f0_93c34b16",
+      "range": {
+        "startLine": 611,
+        "startChar": 32,
+        "endLine": 611,
+        "endChar": 41
+      },
+      "revId": "43ab23451cd5bfbed6146b5bf04a7677b38de554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
