@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11eabeaf_5dc2d220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-26T07:36:41Z",
+      "side": 1,
+      "message": "Thanks! looks good, thorough tests 👍",
+      "revId": "2819ee07281577ca73ccadd2fb8b1cda88038720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ce7920_3f55642e",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-26T07:36:41Z",
+      "side": 1,
+      "message": "Still needed?",
+      "revId": "2819ee07281577ca73ccadd2fb8b1cda88038720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b4c36b_c43e80f9",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-26T07:36:41Z",
+      "side": 1,
+      "message": "nit: n.context() and n.frame_state() (I\u0027d just inline them into the NewNode call below).",
+      "revId": "2819ee07281577ca73ccadd2fb8b1cda88038720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b822f399_c8ed5611",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-26T07:36:41Z",
+      "side": 1,
+      "message": "Does it need the exact context? It passes it to `Create`",
+      "revId": "2819ee07281577ca73ccadd2fb8b1cda88038720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a72fb225_7f0bc2e2",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-26T07:36:41Z",
+      "side": 1,
+      "message": "Ah right, only when setting breakpoints.\n\nWhat\u0027s \"inspecting stack traces in Dev Tools\"? You mean for thrown exceptions? If so, I think there\u0027s quite a few other places that might have the same issue, for example higher order Array builtins like Array.forEach.  \n\nI\u0027m not sure \u0027deopt when debug is active\u0027 will be the solution, perhaps leave this TODO open-ended (something like \u0027... fix the incomplete stack trace\u0027).",
+      "parentUuid": "56e99c09_bc869bf4",
+      "revId": "14065c59199c331e258d89a0748d2278efb189e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ef657fa_6b64e067",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 13
@@ -206,6 +224,24 @@
       "side": 1,
       "message": "Aren\u0027t these the types of the elements of the tuple (first element - boolean, second element - object, third element - any)?\n\nAnyhow, it was a hack to use this 3-element tuple ctor, since the 2-element version didn\u0027t exist -\u003e added the 2-element version.",
       "parentUuid": "7102b109_c88996dd",
+      "revId": "14065c59199c331e258d89a0748d2278efb189e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6b7d1e_45e18174",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-26T07:36:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e69f08ac_41e2c56c",
       "revId": "14065c59199c331e258d89a0748d2278efb189e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
