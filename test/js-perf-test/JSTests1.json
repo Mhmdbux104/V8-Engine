@@ -129,6 +129,17 @@
           ]
         },
         {
+          "name": "Add-Opt",
+          "main": "run.js",
+          "flags": ["--allow-natives-syntax"],
+          "resources": ["add-opt.js", "bigint-util.js"],
+          "test_flags": ["add-opt"],
+          "results_regexp": "^BigInt\\-%s\\(Score\\): (.+)$",
+          "tests": [
+            { "name": "Add-Small" }
+          ]
+        },
+        {
           "name": "Subtract",
           "main": "run.js",
           "flags": ["--allow-natives-syntax"],
