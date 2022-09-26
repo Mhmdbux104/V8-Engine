@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c553bbce_d4cfe688",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-26T14:10:40Z",
+      "side": 1,
+      "message": "optional: worth merging this into BasicBlockType, as kResumableLoopHeader? No strong opinion from me.",
+      "range": {
+        "startLine": 848,
+        "startChar": 7,
+        "endLine": 848,
+        "endChar": 25
+      },
+      "revId": "f76fd15bd4bde28cefd824410b04d1a3167fef18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
