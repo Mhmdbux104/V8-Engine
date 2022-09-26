@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f662ece1_b44414bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-26T13:03:06Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL\n@manoskouk@chromium.org: FYI. I didn\u0027t go for the `RttCanon` suggestion (yet). Still, it might be a worthwhile follow-up as the RTT- / non-RTT-cast branches make the code somewhat ugly.",
+      "revId": "8e9974a5397dfd3d40db963a67590404e88193f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91f575f_215451de",
+        "filename": "test/mjsunit/wasm/gc-casts.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-26T13:03:06Z",
+      "side": 1,
+      "message": "There is huge amounts of copy-paste here that could be replaced with a table.\nI\u0027m not sure how you feel about it in terms of readability? I\u0027d be fine either way.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 69
+      },
+      "revId": "8e9974a5397dfd3d40db963a67590404e88193f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

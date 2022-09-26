@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f34a6c_879de820",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5442,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-26T13:03:06Z",
+      "side": 1,
+      "message": "I don\u0027t know how strongly you feel about it. Similar to `object_can_be_null` we could add a parameter to decide whether to call `succeed_if(gasm_.\u003eIsI31(...))` or `fail_if` in line 5448 and then call the given implementation in EqCheck / DataCheck. However, I currently lean towards just removing the `TODO` and cleaning the whole implementation up once we don\u0027t need all the functions any more for the old op codes.",
+      "revId": "422067ca16613634a507f4dbbf95b6e09e7efcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5b2ee6_ae6e99e9",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-26T13:03:06Z",
+      "side": 1,
+      "message": "This is just for consistency. There isn\u0027t any `ref.is_eq` instruction, yet it makes the implementation look consistent and can be consolidated once the `ref.is_x` instructions are gone.",
+      "revId": "422067ca16613634a507f4dbbf95b6e09e7efcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
