@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe1371b_6f63c847",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-26T15:21:12Z",
+      "side": 1,
+      "message": "I think what I would do would be to check `object`\u0027s type, and based on that (plus the rtt argument) I would decide what checks to perform. TypeCheckConfig is redundant in that sense and we should probably remove it.",
+      "parentUuid": "2d1cb6fc_7facb29d",
+      "revId": "4f4f6d474f8a7e2f6d19f5767b14cfeed8995a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f515a11d_3dc75044",
