@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd28034_8eb26333",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5434,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-26T16:44:48Z",
+      "side": 1,
+      "message": "This check doesn\u0027t seem to be strictly necessary as `IsDataRefMap` can handle null just fine. I\u0027ll keep it for now for consistency but it might be worthwhile checking the performance implications of having it / not having it. This might also apply to liftoff which has similar control flow.",
+      "revId": "835a9ed9ad073eb5b1c5188efdbc1dc86b815479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
