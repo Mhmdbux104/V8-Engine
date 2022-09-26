@@ -306,7 +306,9 @@ void CodeGenerator::AssembleCode() {
         tasm()->InitializeRootRegister();
       }
     }
-
+#ifdef V8_TARGET_ARCH_RISCV64
+    tasm()->VU.clear();
+#endif
     if (v8_flags.enable_embedded_constant_pool && !block->needs_frame()) {
       ConstantPoolUnavailableScope constant_pool_unavailable(tasm());
       result_ = AssembleBlock(block);
