@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "613b476ff2079488bf2531e7a931993210ebbc79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c77fb98_dd9a6330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-26T10:30:04Z",
+      "side": 1,
+      "message": "Adding bots based on regexp, makes them not really experimental anymore. I think the bots should also become tree closers then, as breakages on those bots would constantly block submission. Note that right now the single-generation bot is red and would hence, block any submission to these folders (except the fix...)",
+      "revId": "613b476ff2079488bf2531e7a931993210ebbc79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
