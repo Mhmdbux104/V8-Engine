@@ -50,6 +50,23 @@
       "message": "You\u0027re totally right.\n\nI thought about excluding clang-cl for this patch (https://chromium-review.googlesource.com/c/v8/v8/+/3913036), but not this one.",
       "revId": "c43f9bd4d0fa6756b8a6acbf26f42a1bcfa7d2fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5d29a2_d9a0a428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-26T14:40:43Z",
+      "side": 1,
+      "message": "LGTM, thanks.",
+      "revId": "c43f9bd4d0fa6756b8a6acbf26f42a1bcfa7d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
