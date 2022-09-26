@@ -65,10 +65,18 @@ class V8_NODISCARD RwxMemoryWriteScope {
   // access.
   V8_EXPORT_PRIVATE static void SetDefaultPermissionsForNewThread();
 
+  // Initializes RwxMemoryWriteScope class, must be done once before the first
+  // use.
+#if V8_HAS_PTHREAD_JIT_WRITE_PROTECT
+  inline static void InitializeMemoryProtection();
+#elif V8_HAS_PKU_JIT_WRITE_PROTECT
+  static void InitializeMemoryProtection();
+#else
+  static void InitializeMemoryProtection() {}
+#endif  // V8_HAS_PTHREAD_JIT_WRITE_PROTECT || V8_HAS_PKU_JIT_WRITE_PROTECT
+
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   static int memory_protection_key() { return memory_protection_key_; }
-
-  static void InitializeMemoryProtectionKey();
 
   static bool IsPKUWritable();
 
@@ -95,6 +103,10 @@ class V8_NODISCARD RwxMemoryWriteScope {
   // This counter is used for supporting scope reentrance.
   static thread_local int code_space_write_nesting_level_;
 #endif  // V8_HAS_PTHREAD_JIT_WRITE_PROTECT || V8_HAS_PKU_JIT_WRITE_PROTECT
+
+#if V8_HAS_PTHREAD_JIT_WRITE_PROTECT
+  static bool is_supported_;
+#endif  // V8_HAS_PTHREAD_JIT_WRITE_PROTECT
 
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   static int memory_protection_key_;

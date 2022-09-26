@@ -5626,7 +5626,17 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
   }
 
   write_protect_code_memory_ = v8_flags.write_protect_code_memory;
-#if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
+#if V8_HAS_PTHREAD_JIT_WRITE_PROTECT
+  // On MacOS on ARM64 ("Apple M1"/Apple Silicon) code modification
+  // protection must be used. It can be achieved by one of the following
+  // approaches:
+  // 1) switching memory protection between RW-RX as on other architectures
+  //    => set to true,
+  // 2) fast W^X machinery (see V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT) which
+  //    doesn not require memory protection changes => set to false.
+  write_protect_code_memory_ = !RwxMemoryWriteScope::IsSupported();
+
+#elif V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
   if (RwxMemoryWriteScope::IsSupported()) {
     // If PKU machinery is available then use it instead of conventional
     // mprotect.

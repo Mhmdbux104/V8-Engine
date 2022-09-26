@@ -257,8 +257,8 @@ void V8::Initialize() {
 
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   base::MemoryProtectionKey::InitializeMemoryProtectionKeySupport();
-  RwxMemoryWriteScope::InitializeMemoryProtectionKey();
 #endif
+  RwxMemoryWriteScope::InitializeMemoryProtection();
 
 #if V8_ENABLE_WEBASSEMBLY
   wasm::WasmEngine::InitializeOncePerProcess();

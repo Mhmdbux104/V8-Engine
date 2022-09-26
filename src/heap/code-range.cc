@@ -168,7 +168,8 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
     }
   }
   if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT &&
-      params.jit == JitPermission::kMapAsJittable) {
+      params.jit == JitPermission::kMapAsJittable &&
+      RwxMemoryWriteScope::IsSupported()) {
     void* base = reinterpret_cast<void*>(page_allocator_->begin());
     size_t size = page_allocator_->size();
     CHECK(params.page_allocator->SetPermissions(
@@ -277,7 +278,8 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
     }
   }
 
-  if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT) {
+  if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT &&
+      RwxMemoryWriteScope::IsSupported()) {
     if (!page_allocator()->RecommitPages(embedded_blob_code_copy, code_size,
                                          PageAllocator::kReadWriteExecute)) {
       V8::FatalProcessOutOfMemory(isolate,

@@ -35,10 +35,11 @@ RwxMemoryWriteScope::~RwxMemoryWriteScope() {
 #pragma clang diagnostic ignored "-Wunguarded-availability-new"
 
 // static
-bool RwxMemoryWriteScope::IsSupported() { return true; }
+bool RwxMemoryWriteScope::IsSupported() { return is_supported_; }
 
 // static
 void RwxMemoryWriteScope::SetWritable() {
+  if (V8_UNLIKELY(!IsSupported())) return;
   if (code_space_write_nesting_level_ == 0) {
     pthread_jit_write_protect_np(0);
   }
@@ -47,11 +48,18 @@ void RwxMemoryWriteScope::SetWritable() {
 
 // static
 void RwxMemoryWriteScope::SetExecutable() {
+  if (V8_UNLIKELY(!IsSupported())) return;
   code_space_write_nesting_level_--;
   if (code_space_write_nesting_level_ == 0) {
     pthread_jit_write_protect_np(1);
   }
 }
+
+// static
+void RwxMemoryWriteScope::InitializeMemoryProtection() {
+  is_supported_ = pthread_jit_write_protect_supported_np() != 0;
+}
+
 #pragma clang diagnostic pop
 
 #elif V8_HAS_PKU_JIT_WRITE_PROTECT

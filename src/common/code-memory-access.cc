@@ -26,7 +26,7 @@ bool RwxMemoryWriteScope::is_key_permissions_initialized_for_current_thread() {
 }
 #endif  // DEBUG
 
-void RwxMemoryWriteScope::InitializeMemoryProtectionKey() {
+void RwxMemoryWriteScope::InitializeMemoryProtection() {
   // Flip {pkey_initialized} (in debug mode) and check the new value.
   DCHECK_EQ(true, pkey_initialized = !pkey_initialized);
   memory_protection_key_ = base::MemoryProtectionKey::AllocateKey();
