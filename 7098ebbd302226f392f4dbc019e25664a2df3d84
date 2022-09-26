@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "410f08d7_0510b9eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-26T14:43:40Z",
+      "side": 1,
+      "message": "LGTM overall, but I worry that proper deopt support is missing: If we escape-analyze away an inline allocation with a BoundedSize (do we have these?), then the shift-logic will still be in the store operation. Therefore, we\u0027d need to perform the shift inside of the deoptimizer when materializing the object. At least we should place a corresponding `CHECK` in the deoptimizer to protect such a path.",
+      "revId": "7098ebbd302226f392f4dbc019e25664a2df3d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "467f9620_4159e20f",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-26T14:43:40Z",
+      "side": 1,
+      "message": "Could we add a sentence here that it\u0027s stored left-shifted in memory?",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 75
+      },
+      "revId": "7098ebbd302226f392f4dbc019e25664a2df3d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c31db9_04891d93",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-26T14:43:40Z",
+      "side": 1,
+      "message": "Cloning the node is not necessary here. I think its unnecessary in some other lowerings here too, I don\u0027t know where this convention comes from.",
+      "range": {
+        "startLine": 511,
+        "startChar": 40,
+        "endLine": 511,
+        "endChar": 49
+      },
+      "revId": "7098ebbd302226f392f4dbc019e25664a2df3d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
