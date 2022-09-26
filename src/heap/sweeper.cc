@@ -608,6 +608,11 @@ void Sweeper::AddPage(AllocationSpace space, Page* page,
   DCHECK_EQ(Page::ConcurrentSweepingState::kPending,
             page->concurrent_sweeping_state());
   sweeping_list_[GetSweepSpaceIndex(space)].push_back(page);
+  if (page->owner_identity() == NEW_SPACE) {
+    size_t live_bytes = marking_state_->live_bytes(page);
+    heap_->IncrementNewSpaceSurvivingObjectSize(live_bytes);
+    heap_->IncrementYoungSurvivorsCounter(live_bytes);
+  }
 }
 
 void Sweeper::PrepareToBeSweptPage(AllocationSpace space, Page* page) {
