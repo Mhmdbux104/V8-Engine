@@ -54,6 +54,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c9a87af5_a0f923f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-26T13:36:52Z",
+      "side": 1,
+      "message": "I find this behavior of builtins with fixed arguments to not automatically adapt arguments and expose them as undefined ... unfortunate. But that\u0027s a different matter.",
+      "revId": "50056a1a4ce73e50ca9dd5d9adff84d4a9e2980f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6b2f1cce_e680f1d6",
         "filename": "src/builtins/wasm.tq",
         "patchSetId": 1
