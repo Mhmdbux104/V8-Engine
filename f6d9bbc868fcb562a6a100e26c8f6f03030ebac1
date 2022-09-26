@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7105d21_08bcfd1d",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-09-26T09:07:59Z",
+      "side": 1,
+      "message": "yes, it is ok.\n\nvset{i}vl{i} only is emitted by VectorUnit.",
+      "parentUuid": "58f3b1a7_12211af1",
+      "revId": "f6d9bbc868fcb562a6a100e26c8f6f03030ebac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "771fa3b7_f160f032",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2022-09-26T08:49:55Z",
       "side": 1,
       "message": "Please add a brief comment what this is and why we\u0027re clearing it.",
+      "revId": "f6d9bbc868fcb562a6a100e26c8f6f03030ebac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d261d7fb_e9e1e013",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2022-09-26T09:07:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "771fa3b7_f160f032",
       "revId": "f6d9bbc868fcb562a6a100e26c8f6f03030ebac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
