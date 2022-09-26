@@ -33,6 +33,40 @@
       "message": "PTAL.",
       "revId": "50056a1a4ce73e50ca9dd5d9adff84d4a9e2980f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9d6713_e78006e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-26T10:06:50Z",
+      "side": 1,
+      "message": "Thanks!\nI\u0027ll wait for your CL to rebase and merge mine.",
+      "revId": "50056a1a4ce73e50ca9dd5d9adff84d4a9e2980f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b2f1cce_e680f1d6",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-26T10:06:50Z",
+      "side": 1,
+      "message": "I verified in https://chromium-review.googlesource.com/c/v8/v8/+/3916088/5/test/mjsunit/wasm/gc-experimental-string-conversions.js that this CL fixes the issue found by the fuzzer.",
+      "revId": "50056a1a4ce73e50ca9dd5d9adff84d4a9e2980f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
