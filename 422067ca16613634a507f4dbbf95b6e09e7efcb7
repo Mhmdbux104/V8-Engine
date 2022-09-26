@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c70a4dcc_f8bd0a00",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5442,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-26T17:33:50Z",
+      "side": 1,
+      "message": "I\u0027m totally fine with having some duplication for now. It keeps the code simpler, and we can de-duplicate it later.",
+      "parentUuid": "08f34a6c_879de820",
+      "revId": "422067ca16613634a507f4dbbf95b6e09e7efcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fd5b2ee6_ae6e99e9",

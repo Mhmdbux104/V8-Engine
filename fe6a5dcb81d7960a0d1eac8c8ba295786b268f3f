@@ -16,6 +16,24 @@
       "message": "I realized that some of the stuff will change with the upcoming change to the type system.\nI\u0027m not sure if it might make sense to first change the type hierarchy before continuing with the other cast instructions?",
       "revId": "fe6a5dcb81d7960a0d1eac8c8ba295786b268f3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b725174e_6bef8928",
+        "filename": "test/mjsunit/wasm/gc-casts.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-26T17:33:50Z",
+      "side": 1,
+      "message": "I don\u0027t think it makes much of a difference. Feel free to do the \"-`data` +`struct`\" change first.",
+      "parentUuid": "739f8ba0_17c12155",
+      "revId": "fe6a5dcb81d7960a0d1eac8c8ba295786b268f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
