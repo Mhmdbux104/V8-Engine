@@ -33,6 +33,23 @@
       "message": "Is it OK to clear and set default to invalid?",
       "revId": "f6d9bbc868fcb562a6a100e26c8f6f03030ebac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771fa3b7_f160f032",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-26T08:49:55Z",
+      "side": 1,
+      "message": "Please add a brief comment what this is and why we\u0027re clearing it.",
+      "revId": "f6d9bbc868fcb562a6a100e26c8f6f03030ebac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
