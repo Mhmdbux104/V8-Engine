@@ -33,6 +33,23 @@
       "message": "+leszeks, will think this through tomorrow",
       "revId": "c447004e57a1bb1b8bccaabfa83869ede04b3108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1791c137_965c050d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-26T15:06:35Z",
+      "side": 1,
+      "message": "I don\u0027t see how this would fix the linked bug, but the race sounds real.",
+      "revId": "c447004e57a1bb1b8bccaabfa83869ede04b3108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
