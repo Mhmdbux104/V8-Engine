@@ -16,6 +16,23 @@
       "message": "Hi",
       "revId": "c43f9bd4d0fa6756b8a6acbf26f42a1bcfa7d2fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10bc1df9_dc610d5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283828
+      },
+      "writtenOn": "2022-09-26T13:46:34Z",
+      "side": 1,
+      "message": "Hi Jakob, Igor,\n\nCould you please take a look at this CL?\nThanks,\nAdam",
+      "revId": "c43f9bd4d0fa6756b8a6acbf26f42a1bcfa7d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
