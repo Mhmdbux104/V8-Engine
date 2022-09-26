@@ -60,8 +60,8 @@ class EvacuationAllocator {
   inline AllocationResult AllocateInLAB(int object_size,
                                         AllocationAlignment alignment);
   inline void FreeLastInNewSpace(HeapObject object, int object_size);
-  inline void FreeLastInOldSpace(HeapObject object, int object_size);
-  inline void FreeLastInMapSpace(HeapObject object, int object_size);
+  inline void FreeLastInCompactionSpace(AllocationSpace space,
+                                        HeapObject object, int object_size);
 
   Heap* const heap_;
   NewSpace* const new_space_;
