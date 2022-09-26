@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35f864e3_272946f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-26T08:17:57Z",
+      "side": 1,
+      "message": "Discussed with Jakob, we\u0027ll change the flag to experimental-wasm-gc.\nI\u0027ll upload a new patchset for it.",
+      "revId": "2f3f0f02a3799166d4fb1fb2b56fb6596202123e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe25dba6_85ce7413",
