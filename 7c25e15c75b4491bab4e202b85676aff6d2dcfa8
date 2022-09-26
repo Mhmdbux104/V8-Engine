@@ -39,6 +39,30 @@
       },
       "revId": "7c25e15c75b4491bab4e202b85676aff6d2dcfa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60296adc_fd071745",
+        "filename": "test/mjsunit/regress/regress-crbug-1357318.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-09-26T13:03:22Z",
+      "side": 1,
+      "message": "Good point. I called it just `count`.",
+      "parentUuid": "576ee617_9c47d6e7",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "7c25e15c75b4491bab4e202b85676aff6d2dcfa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
