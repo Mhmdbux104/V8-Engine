@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8ab082_bf9adc88",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-26T12:43:36Z",
+      "side": 1,
+      "message": "Yes, in particular, we cannot fix a stack trace which was already produced, but it would be nice to not run this code which produces partial stack traces when debug is active -\u003e reformulated the comment.",
+      "parentUuid": "a72fb225_7f0bc2e2",
+      "revId": "14065c59199c331e258d89a0748d2278efb189e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ef657fa_6b64e067",
