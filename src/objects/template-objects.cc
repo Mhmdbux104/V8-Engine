@@ -7,12 +7,39 @@
 #include "src/base/functional.h"
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
+#include "src/objects/js-array.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/property-descriptor.h"
 #include "src/objects/template-objects-inl.h"
 
 namespace v8 {
 namespace internal {
+
+namespace {
+bool CachedTemplateMatches(Isolate* isolate, JSArray entry,
+                           int function_literal_id, int slot_id) {
+  if (entry.map(isolate)
+          .native_context(isolate)
+          .is_js_array_template_literal_object_map(entry.map())) {
+    TemplateLiteralObject template_object = TemplateLiteralObject::cast(entry);
+    return template_object.function_literal_id() == function_literal_id &&
+           template_object.slot_id() == slot_id;
+  }
+
+  Handle<JSArray> entry_handle(entry, isolate);
+  Smi cached_function_literal_id = Smi::cast(*JSReceiver::GetDataProperty(
+      isolate, entry_handle,
+      isolate->factory()->template_literal_function_literal_id_symbol()));
+  if (cached_function_literal_id.value() != function_literal_id) return false;
+
+  Smi cached_slot_id = Smi::cast(*JSReceiver::GetDataProperty(
+      isolate, entry_handle,
+      isolate->factory()->template_literal_slot_id_symbol()));
+  if (cached_slot_id.value() != slot_id) return false;
+
+  return true;
+}
+}  // namespace
 
 // static
 Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
@@ -22,54 +49,41 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
   int function_literal_id = shared_info->function_literal_id();
 
   // Check the template weakmap to see if the template object already exists.
-  Handle<EphemeronHashTable> template_weakmap;
   Handle<Script> script(Script::cast(shared_info->script(isolate)), isolate);
   int32_t hash =
       EphemeronHashTable::ShapeT::Hash(ReadOnlyRoots(isolate), script);
-  Handle<HeapObject> cached_templates_head;
-  MaybeHandle<CachedTemplateObject> existing_cached_template;
+  MaybeHandle<WeakArrayList> maybe_cached_templates;
+  int insertion_index = -1;
 
-  if (native_context->template_weakmap().IsUndefined(isolate)) {
-    template_weakmap = EphemeronHashTable::New(isolate, 1);
-    cached_templates_head = isolate->factory()->the_hole_value();
-  } else {
+  if (!native_context->template_weakmap().IsUndefined(isolate)) {
     DisallowGarbageCollection no_gc;
     ReadOnlyRoots roots(isolate);
-    template_weakmap = handle(
-        EphemeronHashTable::cast(native_context->template_weakmap()), isolate);
-    cached_templates_head = handle(
-        HeapObject::cast(template_weakmap->Lookup(isolate, script, hash)),
-        isolate);
+    EphemeronHashTable template_weakmap =
+        EphemeronHashTable::cast(native_context->template_weakmap());
+    Object cached_templates_lookup =
+        template_weakmap.Lookup(isolate, script, hash);
+    if (!cached_templates_lookup.IsTheHole(roots)) {
+      WeakArrayList cached_templates =
+          WeakArrayList::cast(cached_templates_lookup);
+      maybe_cached_templates = handle(cached_templates, isolate);
 
-    HeapObject maybe_cached_template = *cached_templates_head;
-    CachedTemplateObject previous_cached_template;
-    while (!maybe_cached_template.IsTheHole(roots)) {
-      CachedTemplateObject cached_template =
-          CachedTemplateObject::cast(maybe_cached_template);
-      if (cached_template.function_literal_id() == function_literal_id &&
-          cached_template.slot_id() == slot_id) {
-        HeapObject template_object;
-        if (!cached_template.template_object(isolate).GetHeapObject(
-                &template_object)) {
-          // If the existing cached template is a cleared ref, update it
-          // in-place.
-          existing_cached_template = handle(cached_template, isolate);
-          break;
-        }
-        return handle(JSArray::cast(template_object), isolate);
-      }
-      maybe_cached_template = cached_template.next();
-
-      // Remove this entry from the list if it has a cleared object ref.
-      if (cached_template.template_object(isolate).IsCleared()) {
-        if (!previous_cached_template.is_null()) {
-          previous_cached_template.set_next(maybe_cached_template);
-        } else {
-          DCHECK_EQ(cached_template, *cached_templates_head);
-          cached_templates_head = handle(maybe_cached_template, isolate);
+      // Linear search over the cached template weak array list for a template
+      // object matching the given function_literal_id + slot_id.
+      // TODO(leszeks): Consider keeping this list sorted for faster lookup.
+      for (int i = 0; i < cached_templates.length(); i++) {
+        HeapObject entry;
+        if (cached_templates.Get(i).GetHeapObject(&entry)) {
+          JSArray template_object = JSArray::cast(entry);
+          if (CachedTemplateMatches(isolate, template_object,
+                                    function_literal_id, slot_id)) {
+            return handle(template_object, isolate);
+          }
+        } else if (insertion_index == -1) {
+          // If this is a cleared entry, we can reuse it for inserting instead
+          // of appending.
+          insertion_index = i;
         }
       }
-      previous_cached_template = cached_template;
     }
   }
 
@@ -77,25 +91,54 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
   Handle<FixedArray> raw_strings(description->raw_strings(), isolate);
   Handle<FixedArray> cooked_strings(description->cooked_strings(), isolate);
   Handle<JSArray> template_object =
-      isolate->factory()->NewJSArrayForTemplateLiteralArray(cooked_strings,
-                                                            raw_strings);
+      isolate->factory()->NewJSArrayForTemplateLiteralArray(
+          cooked_strings, raw_strings, function_literal_id, slot_id);
 
-  // Insert the template object into the template weakmap.
-  Handle<CachedTemplateObject> cached_template;
-  if (existing_cached_template.ToHandle(&cached_template)) {
-    cached_template->set_template_object(
-        HeapObjectReference::Weak(*template_object));
-    // The existing cached template is already in the weakmap, so don't add it
-    // again.
+  // Insert the template object into the cached template weak array list.
+  Handle<WeakArrayList> cached_templates;
+  if (!maybe_cached_templates.ToHandle(&cached_templates)) {
+    cached_templates = isolate->factory()->NewWeakArrayList(1);
+    DCHECK_EQ(insertion_index, -1);
+  }
+
+  if (insertion_index == -1) {
+    cached_templates = WeakArrayList::AddToEnd(
+        isolate, cached_templates, MaybeObjectHandle::Weak(template_object));
   } else {
-    cached_template = isolate->factory()->NewCachedTemplateObject(
-        function_literal_id, slot_id, cached_templates_head, template_object);
+    // TODO(leszeks): Compact when there are too many weak entries.
+    cached_templates->Set(insertion_index,
+                          HeapObjectReference::Weak(*template_object));
+  }
 
-    // Add the new cached template to the weakmap as the new linked list head.
+  // Compare the cached_templates to the original maybe_cached_templates loaded
+  // from the weakmap -- if it doesn't match, we need to update the weakmap.
+  Handle<WeakArrayList> old_cached_templates;
+  if (insertion_index == -1 &&
+      (!maybe_cached_templates.ToHandle(&old_cached_templates) ||
+       *old_cached_templates != *cached_templates)) {
+    HeapObject maybe_template_weakmap = native_context->template_weakmap();
+    Handle<EphemeronHashTable> template_weakmap;
+    if (maybe_template_weakmap.IsUndefined()) {
+      template_weakmap = EphemeronHashTable::New(isolate, 1);
+    } else {
+      template_weakmap =
+          handle(EphemeronHashTable::cast(maybe_template_weakmap), isolate);
+    }
     template_weakmap = EphemeronHashTable::Put(isolate, template_weakmap,
-                                               script, cached_template, hash);
+                                               script, cached_templates, hash);
     native_context->set_template_weakmap(*template_weakmap);
   }
+
+  // Check that the weak list is in the appropriate location on the weakmap, and
+  // that the appropriate entry is in the right location in this weak list.
+  DCHECK_EQ(EphemeronHashTable::cast(native_context->template_weakmap())
+                .Lookup(isolate, script, hash),
+            *cached_templates);
+  DCHECK_IMPLIES(insertion_index == -1,
+                 cached_templates->Get(insertion_index == -1
+                                           ? cached_templates->length() - 1
+                                           : insertion_index) ==
+                     HeapObjectReference::Weak(*template_object));
 
   return template_object;
 }
