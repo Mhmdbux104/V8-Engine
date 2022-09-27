@@ -688,10 +688,12 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   Handle<JSArrayBuffer> NewJSArrayBuffer(
       std::shared_ptr<BackingStore> backing_store,
+      ResizableFlag resizable = ResizableFlag::kNotResizable,
       AllocationType allocation = AllocationType::kYoung);
 
   MaybeHandle<JSArrayBuffer> NewJSArrayBufferAndBackingStore(
       size_t byte_length, InitializedFlag initialized,
+      ResizableFlag resizable = ResizableFlag::kNotResizable,
       AllocationType allocation = AllocationType::kYoung);
 
   Handle<JSArrayBuffer> NewJSSharedArrayBuffer(
