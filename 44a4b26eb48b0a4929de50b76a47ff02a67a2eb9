@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b6c2db_c2f37a03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550803
+      },
+      "writtenOn": "2022-09-27T08:58:42Z",
+      "side": 1,
+      "message": "ko",
+      "tag": "mailMessageId\u003d\u003cCAD6iCiegU5e_CQn6E_K4WMY5F9V4nxsXSNjyWPzwN0qkxvHe_A@mail.gmail.com\u003e",
+      "revId": "44a4b26eb48b0a4929de50b76a47ff02a67a2eb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
