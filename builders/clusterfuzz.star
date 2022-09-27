@@ -4,7 +4,7 @@
 
 load("//lib/lib.star", "GCLIENT_VARS", "GOMA", "greedy_batching_of_1", "in_console", "v8_builder")
 
-def clusterfuzz_builder(properties, close_tree = True, use_goma = GOMA.DEFAULT, **kwargs):
+def clusterfuzz_builder(properties, close_tree = True, use_goma = GOMA.NO, **kwargs):
     properties["builder_group"] = "client.v8.clusterfuzz"
     properties["default_targets"] = ["v8_clusterfuzz"]
     return v8_builder(
@@ -41,11 +41,13 @@ in_category(
         name = "V8 Clusterfuzz Mac64 ASAN - release builder",
         dimensions = {"os": "Mac-10.15", "cpu": "x86-64"},
         properties = {"clobber": True, "clusterfuzz_archive": {"bucket": "v8-asan", "name": "d8-asan"}},
+        use_goma = GOMA.DEFAULT,
     ),
     clusterfuzz_builder(
         name = "V8 Clusterfuzz Mac64 ASAN - debug builder",
         dimensions = {"os": "Mac-10.15", "cpu": "x86-64"},
         properties = {"clobber": True, "clusterfuzz_archive": {"bucket": "v8-asan", "name": "d8-asan"}},
+        use_goma = GOMA.DEFAULT,
     ),
 )
 
@@ -67,68 +69,81 @@ in_category(
         name = "V8 Clusterfuzz Linux64 ASAN - debug builder",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"clobber": True, "clusterfuzz_archive": {"bucket": "v8-asan", "name": "d8-asan"}},
+        use_goma = GOMA.DEFAULT,
     ),
     clusterfuzz_builder(
         name = "V8 Clusterfuzz Linux64 ASAN arm64 - debug builder",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"clobber": True, "clusterfuzz_archive": {"bucket": "v8-asan", "name": "d8-arm64-asan"}},
+        use_goma = GOMA.DEFAULT,
     ),
     clusterfuzz_builder(
         name = "V8 Clusterfuzz Linux64 ASAN no inline - release builder",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"clobber": True, "clusterfuzz_archive": {"bucket": "v8-asan", "name": "d8-asan-no-inline"}},
+        use_goma = GOMA.DEFAULT,
     ),
     clusterfuzz_builder(
         name = "V8 Clusterfuzz Linux64 CFI - release builder",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"clobber": True, "clusterfuzz_archive": {"bucket": "v8-cfi", "name": "d8-cfi"}},
+        use_goma = GOMA.DEFAULT,
     ),
     clusterfuzz_builder(
         name = "V8 Clusterfuzz Linux64 TSAN - release builder",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"clusterfuzz_archive": {"bucket": "v8-tsan", "name": "d8-tsan"}},
+        use_goma = GOMA.DEFAULT,
     ),
     clusterfuzz_builder(
         name = "V8 Clusterfuzz Linux64 UBSan - release builder",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"clobber": True, "clusterfuzz_archive": {"bucket": "v8-ubsan", "name": "d8-ubsan"}},
+        use_goma = GOMA.DEFAULT,
     ),
     clusterfuzz_builder(
         name = "V8 Clusterfuzz Linux - debug builder",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"clusterfuzz_archive": {"bitness": "32", "bucket": "v8-asan", "name": "d8"}},
+        use_goma = GOMA.DEFAULT,
     ),
     clusterfuzz_builder(
         name = "V8 Clusterfuzz Linux ASAN - debug builder",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"clobber": True, "clusterfuzz_archive": {"bitness": "32", "bucket": "v8-asan", "name": "d8-asan"}},
+        use_goma = GOMA.DEFAULT,
     ),
     clusterfuzz_builder(
         name = "V8 Clusterfuzz Linux ASAN arm - debug builder",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"clobber": True, "clusterfuzz_archive": {"bucket": "v8-asan", "name": "d8-arm-asan"}},
+        use_goma = GOMA.DEFAULT,
     ),
     clusterfuzz_builder(
         name = "V8 Clusterfuzz Linux ASAN no inline - release builder",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"clobber": True, "clusterfuzz_archive": {"bitness": "32", "bucket": "v8-asan", "name": "d8-asan-no-inline"}},
+        use_goma = GOMA.DEFAULT,
     ),
     clusterfuzz_builder(
         name = "V8 Clusterfuzz Linux MSAN chained origins",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"clobber": True, "clusterfuzz_archive": {"bucket": "v8-msan", "name": "d8-msan-chained-origins"}},
         gclient_vars = [GCLIENT_VARS.INSTRUMENTED_LIBRARIES],
+        use_goma = GOMA.DEFAULT,
     ),
     clusterfuzz_builder(
         name = "V8 Clusterfuzz Linux MSAN no origins",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"clobber": True, "clusterfuzz_archive": {"bucket": "v8-msan", "name": "d8-msan-no-origins"}},
         gclient_vars = [GCLIENT_VARS.INSTRUMENTED_LIBRARIES],
+        use_goma = GOMA.DEFAULT,
     ),
     clusterfuzz_builder(
         name = "V8 Clusterfuzz Linux64 ASAN sandbox testing - release builder",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"clobber": True, "clusterfuzz_archive": {"bucket": "v8-asan", "name": "d8-asan-sandbox-testing"}},
+        use_goma = GOMA.DEFAULT,
     ),
 )
 
