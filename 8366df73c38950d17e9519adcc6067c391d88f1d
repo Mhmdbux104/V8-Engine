@@ -46,6 +46,30 @@
       },
       "revId": "8366df73c38950d17e9519adcc6067c391d88f1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf83dc5_41e763ed",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-27T13:14:40Z",
+      "side": 0,
+      "message": "Thanks for the clarification! No idea about the bot choice. Maybe check what runs on a typical CL to chromium. E.g. I find:\n android-marshmallow-arm64-rel\n android-pie-arm64-rel\n android_compile_dbg\n android_cronet\n cast_shell_android\n \n 1-2 of those?",
+      "parentUuid": "cac2d019_237b7b3d",
+      "range": {
+        "startLine": 1109,
+        "startChar": 8,
+        "endLine": 1109,
+        "endChar": 52
+      },
+      "revId": "8366df73c38950d17e9519adcc6067c391d88f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
