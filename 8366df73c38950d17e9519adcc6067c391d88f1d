@@ -22,6 +22,30 @@
       },
       "revId": "8366df73c38950d17e9519adcc6067c391d88f1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac2d019_237b7b3d",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2022-09-27T11:44:36Z",
+      "side": 0,
+      "message": "So we set these flags in `//build` according to `arm_control_flow_integrity` already:\n  - android: https://source.chromium.org/chromium/chromium/src/+/main:build/config/android/BUILD.gn;l\u003d58;drc\u003d73a09d1a67a9bab66eba08b51372f431ab709b2d\n  - linux: https://source.chromium.org/chromium/chromium/src/+/main:build/config/linux/BUILD.gn;l\u003d22;drc\u003d73a09d1a67a9bab66eba08b51372f431ab709b2d\n  \nAnd with this CL, we set `v8_control_flow_integrity` based on `arm_control_flow_integrity`. In other words, if the C++ code is build with CFI, we should also configure V8 with CFI (which includes runtime jitted support and embedded builtins). So setting the cflags in V8\u0027s BUILD.gn is redundant.\n  \nI believe the reason is just that we added CFI support in V8 first and temporarily added those cflags here, planning to remove them when chromium support landed. But we forgot to do that.\n\nHowever we do need to keep `-mmark-bti-property` in V8, as it indicates that assembly files in V8 were ported, which may not be the case in the rest of chromium.\n\nHopefully that makes sense! This can probably be cleaned up further.\n\nThis reminds me, I\u0027d like to trigger at least one android chromium trybot to make sure there are no build issues, do you know which bots I should pick for this?",
+      "parentUuid": "90bf4aa3_f3f7b614",
+      "range": {
+        "startLine": 1109,
+        "startChar": 8,
+        "endLine": 1109,
+        "endChar": 52
+      },
+      "revId": "8366df73c38950d17e9519adcc6067c391d88f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
