@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "9c1c865d80c34e0f16d24de2383394c605b55558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a552a4e_354b279d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-27T09:02:36Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "9c1c865d80c34e0f16d24de2383394c605b55558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6cd957_02692950",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-27T09:02:36Z",
+      "side": 1,
+      "message": "This will crash in the fuzzer:\n- either add throw statements, \n- or don\u0027t install performance.measure with --fuzzing",
+      "range": {
+        "startLine": 1839,
+        "startChar": 0,
+        "endLine": 1839,
+        "endChar": 29
+      },
+      "revId": "9c1c865d80c34e0f16d24de2383394c605b55558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a46a775_87adb892",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1879,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-27T09:02:36Z",
+      "side": 1,
+      "message": "I forgot how painful our API is to create data objects.",
+      "range": {
+        "startLine": 1861,
+        "startChar": 0,
+        "endLine": 1879,
+        "endChar": 15
+      },
+      "revId": "9c1c865d80c34e0f16d24de2383394c605b55558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6c1259_b969d18b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3408,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-27T09:02:36Z",
+      "side": 1,
+      "message": "nit: could you add a minimal mjsunit test with --no-fuzzing so we don\u0027t accidentally break this.",
+      "range": {
+        "startLine": 3405,
+        "startChar": 0,
+        "endLine": 3408,
+        "endChar": 79
+      },
+      "revId": "9c1c865d80c34e0f16d24de2383394c605b55558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
