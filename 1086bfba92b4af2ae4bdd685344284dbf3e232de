@@ -22,6 +22,30 @@
       },
       "revId": "1086bfba92b4af2ae4bdd685344284dbf3e232de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38962ac_f7c24353",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-27T13:35:10Z",
+      "side": 1,
+      "message": "I chose this branch because MAP_SPACE and SHARED_SPACE need the exact same code.\n\nWe could also have OLD_SPACE, MAP_SPACE and SHARED_SPACE share the same branch when we are okay with that unnecessary if (`if (V8_UNLIKELY(v8_flags.minor_mc))`) in the MAP_SPACE/SHARED_SPACE case.",
+      "parentUuid": "f3521565_6d73528d",
+      "range": {
+        "startLine": 1795,
+        "startChar": 44,
+        "endLine": 1795,
+        "endChar": 56
+      },
+      "revId": "1086bfba92b4af2ae4bdd685344284dbf3e232de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
