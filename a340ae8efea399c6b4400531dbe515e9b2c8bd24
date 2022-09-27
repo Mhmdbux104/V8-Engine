@@ -16,6 +16,23 @@
       "message": "@Tobian could you add to commit queue as I don\u0027t have permission to do it? Thanks.",
       "revId": "a340ae8efea399c6b4400531dbe515e9b2c8bd24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54123529_fb744a2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519610
+      },
+      "writtenOn": "2022-09-27T10:44:32Z",
+      "side": 1,
+      "message": "@tebbi@chromium.org Could you submit this to CQ on my behalf as I don\u0027t have commit access? Thanks!",
+      "revId": "a340ae8efea399c6b4400531dbe515e9b2c8bd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
