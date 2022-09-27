@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90bf4aa3_f3f7b614",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-27T07:34:59Z",
+      "side": 0,
+      "message": "One more double check: We don\u0027t need the cflags anymore now for the build_with_chromium case? E.g. previously arm_control_flow_integrity \u003d\u003d \"standard\" implied \ncflags +\u003d [ \"-mbranch-protection\u003dstandard\" ]\nand arm_control_flow_integrity \u003d\u003d \"pac\" implied\ncflags +\u003d [ \"-mbranch-protection\u003dpac-ret\" ]\n\nAre those obsolete?",
+      "range": {
+        "startLine": 1109,
+        "startChar": 8,
+        "endLine": 1109,
+        "endChar": 52
+      },
+      "revId": "8366df73c38950d17e9519adcc6067c391d88f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
