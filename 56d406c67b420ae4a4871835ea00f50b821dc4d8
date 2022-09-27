@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "56d406c67b420ae4a4871835ea00f50b821dc4d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b798c61_2f602a54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-27T12:14:39Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "56d406c67b420ae4a4871835ea00f50b821dc4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "118d3fb1_485a6576",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2473,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-27T12:14:39Z",
+      "side": 1,
+      "message": "`CollectGarbageFromAnyThread()`/`...FromAnyHeap`/`...FromAnyIsolate`?\n\nI got stuck in following `CollectGarbageShared()` and couldn\u0027t make sense of the \"Background\" naming here as we can call this from the main thread.",
+      "range": {
+        "startLine": 2473,
+        "startChar": 11,
+        "endLine": 2473,
+        "endChar": 35
+      },
+      "revId": "56d406c67b420ae4a4871835ea00f50b821dc4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
