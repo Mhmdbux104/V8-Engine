@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76071385_83ca11a0",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1552659
+      },
+      "writtenOn": "2022-09-27T00:42:27Z",
+      "side": 1,
+      "message": "I was thinking about what if the public method sew() and vlmax() are called before set(). But apparently the only user is set()...",
+      "parentUuid": "b7105d21_08bcfd1d",
+      "revId": "f6d9bbc868fcb562a6a100e26c8f6f03030ebac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "771fa3b7_f160f032",
