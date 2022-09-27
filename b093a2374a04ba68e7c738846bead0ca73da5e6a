@@ -16,6 +16,24 @@
       "message": "This is a fix to https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1367589\n\nPlease let me know if you prefer a revert/reland. Thanks!",
       "revId": "b093a2374a04ba68e7c738846bead0ca73da5e6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c61d2d_bedfe40c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-27T18:50:57Z",
+      "side": 1,
+      "message": "Thanks for the fix! I think it\u0027s fine to land it like this.",
+      "parentUuid": "e57564fb_0ec101e0",
+      "revId": "b093a2374a04ba68e7c738846bead0ca73da5e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
