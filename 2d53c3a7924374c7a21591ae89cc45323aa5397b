@@ -22,6 +22,30 @@
       },
       "revId": "2d53c3a7924374c7a21591ae89cc45323aa5397b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10c3884_2a536948",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-09-27T23:59:12Z",
+      "side": 0,
+      "message": "No, I moved it cuz\u0027 I needed `v8::OutputStream` class to be declared first,the easiest one is simply move the `v8::OutputStream` (which is shorter); that is what I\u0027ll do.",
+      "parentUuid": "e59c5054_ba52e0ec",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 28
+      },
+      "revId": "2d53c3a7924374c7a21591ae89cc45323aa5397b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
