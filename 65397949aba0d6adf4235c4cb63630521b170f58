@@ -67,6 +67,24 @@
       "message": "Can there be a `SharedHeapDoesNotContain` to test these promotion cases?",
       "revId": "65397949aba0d6adf4235c4cb63630521b170f58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad5687c_1d40fa22",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-27T21:13:46Z",
+      "side": 1,
+      "message": "Those are probably better renamed `SharedSpace` from `SharedHeap` in a later CL.",
+      "parentUuid": "724287ad_00850a45",
+      "revId": "65397949aba0d6adf4235c4cb63630521b170f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
