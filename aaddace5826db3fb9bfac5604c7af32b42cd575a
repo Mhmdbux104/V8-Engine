@@ -123,6 +123,29 @@
       "parentUuid": "945d70e9_34f6a0b2",
       "revId": "aaddace5826db3fb9bfac5604c7af32b42cd575a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d364d9_689ad908",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-27T08:25:35Z",
+      "side": 1,
+      "message": "Why not use a function that skips the conversion without modifying the node?\n```\nNode* value \u003d TrySkipBitcastWordToTaggedSigned(node-\u003eInputAt(2));\n```",
+      "range": {
+        "startLine": 602,
+        "startChar": 2,
+        "endLine": 603,
+        "endChar": 33
+      },
+      "revId": "aaddace5826db3fb9bfac5604c7af32b42cd575a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
