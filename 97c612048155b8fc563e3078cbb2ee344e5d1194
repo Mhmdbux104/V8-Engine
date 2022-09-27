@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f417f19_8372edfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-27T11:15:54Z",
+      "side": 1,
+      "message": "Thanks for working on this! The first round of comments below. I\u0027ll still need to read the spec in more detail to give more detailed comments...",
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72ed3f4_c873c702",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-27T11:15:54Z",
+      "side": 1,
+      "message": "Here and below (but not above, this doesn\u0027t apply to InitializeGlobal_harmony_json_parse_with_source)\n\nI think these would be clearer if you always wrote the \"with feature\" part first.\n\nif (feature_enabled) {\n ...\n} else {\n ...\n}\n\n-\u003e less mental churn for the reader, since they\u0027re always the same way around.",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 7
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08c7f48_8fcfc996",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-27T11:15:54Z",
+      "side": 1,
+      "message": "Style nit: when the if clause body doesn\u0027t fit on the same line, please add { }",
+      "range": {
+        "startLine": 174,
+        "startChar": 10,
+        "endLine": 174,
+        "endChar": 12
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb447ca_bd756f0e",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-27T11:15:54Z",
+      "side": 1,
+      "message": "Could this be:\ndefault:",
+      "range": {
+        "startLine": 915,
+        "startChar": 0,
+        "endLine": 923,
+        "endChar": 31
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d812e9_e8d0110b",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-27T11:15:54Z",
+      "side": 1,
+      "message": "Could you avoid the val_node bookkeeping when there\u0027s no custom reviver? In that case, we don\u0027t need to do the extra work of keeping track of the \u0027source\u0027.\n\nThis should make sure we don\u0027t regress the performance of doing JSON.parse(\"...\");",
+      "range": {
+        "startLine": 948,
+        "startChar": 17,
+        "endLine": 948,
+        "endChar": 25
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00b3b42_4c75b9e4",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-27T11:15:54Z",
+      "side": 1,
+      "message": "You could add a comment here describing how the val node stack handling works.",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 953,
+        "endChar": 54
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20701fe4_abf87998",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-27T11:15:54Z",
+      "side": 1,
+      "message": "Why is this needed? (A comment would be helpful here.)",
+      "range": {
+        "startLine": 1055,
+        "startChar": 6,
+        "endLine": 1060,
+        "endChar": 7
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a8db11_2c8f18e3",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-27T11:15:54Z",
+      "side": 1,
+      "message": "I\u0027m a bit lost here, why do we need an ObjectHashTable? Even in a object parsed from JSON, there\u0027s a natural ordering of the property keys and property values, why not use arrays?",
+      "range": {
+        "startLine": 1131,
+        "startChar": 12,
+        "endLine": 1132,
+        "endChar": 56
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8520bc1_ff28d1b7",
+        "filename": "src/json/json-parser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-27T11:15:54Z",
+      "side": 1,
+      "message": "Ha, this is confusing, I was already wondering why you\u0027re omitting the size of the SmallVector and why this compiles!",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 47
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d96243f_978f6fad",
+        "filename": "test/mjsunit/harmony/json-parse-with-source.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-27T11:15:54Z",
+      "side": 1,
+      "message": "As a separate test, you could add a test testing in more detail what kind of object this \u0027context\u0027 object passed to the reviver is (see below for another similar suggestion).\n\nIn addition, here you don\u0027t differentiate between the case where there\u0027s no property called \"source\" and the case where there is, but its value is undefined, could you also add a test asserting that the \u0027source\u0027 property is missing in the case where it\u0027s supposed to be missing?",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 41
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041f6d95_01bb0e36",
+        "filename": "test/mjsunit/harmony/json-parse-with-source.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-27T11:15:54Z",
+      "side": 1,
+      "message": "You could add a comment about what the \u0027undefined\u0027s are",
+      "range": {
+        "startLine": 106,
+        "startChar": 46,
+        "endLine": 106,
+        "endChar": 55
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf11431_848f2a7c",
+        "filename": "test/mjsunit/harmony/json-parse-with-source.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-27T11:15:54Z",
+      "side": 1,
+      "message": "These tests would be interesting:\n\nTest what kind of an object we get back from JSON.rawJSON(), e.g., that its `__proto__` is Object.prototype, that it only has the rawJSON property etc.",
+      "range": {
+        "startLine": 159,
+        "startChar": 10,
+        "endLine": 159,
+        "endChar": 21
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8adf635a_7123aed6",
+        "filename": "test/mjsunit/harmony/json-parse-with-source.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-27T11:15:54Z",
+      "side": 1,
+      "message": "It would make sense to always add the error type to assertThrows, this guards against a bug where something throws for a different reason than what was intended. (Doesn\u0027t fully make that bug impossible, but in some cases it\u0027s possible to catch it.)",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 16
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
