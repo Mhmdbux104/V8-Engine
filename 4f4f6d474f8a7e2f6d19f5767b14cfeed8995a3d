@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "07484664_f7e34cd1",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-09-28T13:25:35Z",
+      "side": 1,
+      "message": "I see, I did not think about that. I see two possible solutions:\n- Preserve types through lowering. This might not be possible, as renamings of a single node can have different types, but get lowered to the same node.\n- Extend `TypeCheckConfig` to include object type, as you suggested before. In fact, type can replace the current information. In wasm-gc-operator-reducer we need to update the type whenever we find it is refined.",
+      "parentUuid": "a999a01c_0e500c96",
+      "revId": "4f4f6d474f8a7e2f6d19f5767b14cfeed8995a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f515a11d_3dc75044",
