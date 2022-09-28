@@ -54,21 +54,11 @@ AllocationResult LocalHeap::AllocateRaw(int size_in_bytes, AllocationType type,
     return alloc;
   }
 
-  if (type == AllocationType::kOld) {
-    if (large_object)
-      return heap()->lo_space()->AllocateRawBackground(this, size_in_bytes);
-    else
-      return old_space_allocator()->AllocateRaw(size_in_bytes, alignment,
-                                                origin);
-  }
-
-  DCHECK_EQ(type, AllocationType::kSharedOld);
+  DCHECK_EQ(type, AllocationType::kOld);
   if (large_object) {
-    return heap()->shared_lo_allocation_space()->AllocateRawBackground(
-        this, size_in_bytes);
+    return heap()->lo_space()->AllocateRawBackground(this, size_in_bytes);
   } else {
-    return shared_old_space_allocator()->AllocateRaw(size_in_bytes, alignment,
-                                                     origin);
+    return old_space_allocator()->AllocateRaw(size_in_bytes, alignment, origin);
   }
 }
 
