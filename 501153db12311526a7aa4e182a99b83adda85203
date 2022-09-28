@@ -165,6 +165,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76dbcd1e_dca7fe40",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4711,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-28T11:31:52Z",
+      "side": 1,
+      "message": "You can create a separate profiler helper file, you can find existing solutions in the same directory [1]\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/assembler-helper-arm.h",
+      "parentUuid": "2777cad3_1a03b00f",
+      "range": {
+        "startLine": 4711,
+        "startChar": 0,
+        "endLine": 4711,
+        "endChar": 48
+      },
+      "revId": "501153db12311526a7aa4e182a99b83adda85203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6cb443c_ca35a89b",
         "filename": "test/cctest/test-cpu-profiler.cc",
         "patchSetId": 1
@@ -247,6 +271,30 @@
       "side": 1,
       "message": "I will, do you think it is ok to send another CL \"updating\" the snapshot test?",
       "parentUuid": "af5b8b85_6335699c",
+      "range": {
+        "startLine": 4777,
+        "startChar": 0,
+        "endLine": 4782,
+        "endChar": 58
+      },
+      "revId": "501153db12311526a7aa4e182a99b83adda85203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01690602_eaf2e7b8",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4782,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-28T11:31:52Z",
+      "side": 1,
+      "message": "I\u0027d say fix the newly added tests and then if you want, you can send another CL for the existing tests 👍",
+      "parentUuid": "6b044360_eee1369a",
       "range": {
         "startLine": 4777,
         "startChar": 0,
