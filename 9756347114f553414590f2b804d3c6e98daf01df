@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "9756347114f553414590f2b804d3c6e98daf01df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f356aaf_2f81a29b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-28T11:27:23Z",
+      "side": 1,
+      "message": "LGTM with comment/nit",
+      "revId": "9756347114f553414590f2b804d3c6e98daf01df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e576d2db_059a5b13",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-28T11:27:23Z",
+      "side": 1,
+      "message": "nit: why not just `new Function(code);` ?",
+      "range": {
+        "startLine": 603,
+        "startChar": 19,
+        "endLine": 603,
+        "endChar": 28
+      },
+      "revId": "9756347114f553414590f2b804d3c6e98daf01df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
