@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "053e7cd0_5e59520c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-09-28T07:55:27Z",
+      "side": 1,
+      "message": "PTAL, this is the meat of the implementation",
+      "revId": "ebc0a79fff9a8f1b0a1c95c5a06d449c095d92e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7edd38_06753c4b",
+        "filename": "src/debug/debug-scopes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-09-28T07:55:27Z",
+      "side": 1,
+      "message": "I don\u0027t like this interface very much. Basically we need to take an existing ScopeIterator, and once we iterated to the right position we can do the block list calculation.\n\nIn theory, we could hide that in a static function of ScopeIterator: Create a new ScopeIterator under the hood, iterate it to the right place and collect the locals. But, creating a ScopeIterator is the expensive bit, since it triggers a full reparse of the script, which we want to avoid.\n\nWe could rip out the re-parsing of the scope iterator and make the re-parse result shareable between different ScopeIterators, but I was thinking we could wait with the refactoring until more places of the implementation are in place.\n\nMaybe you have some ideas on how to do this better?",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 56
+      },
+      "revId": "ebc0a79fff9a8f1b0a1c95c5a06d449c095d92e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
