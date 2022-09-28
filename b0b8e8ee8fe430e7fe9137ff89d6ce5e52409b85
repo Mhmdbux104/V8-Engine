@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "608f065c_d4007a6f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6165,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T10:18:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddd911d3_9c002ef9",
+      "range": {
+        "startLine": 6165,
+        "startChar": 4,
+        "endLine": 6165,
+        "endChar": 25
+      },
+      "revId": "b0b8e8ee8fe430e7fe9137ff89d6ce5e52409b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39e57e79_cae2e6de",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-26T17:33:50Z",
       "side": 1,
       "message": "I guess clang-format inserted this automatically. If you want to keep it, put it in the sorted list below (near line 18).",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 29
+      },
+      "revId": "b0b8e8ee8fe430e7fe9137ff89d6ce5e52409b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684fd12b_f38147be",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T10:18:27Z",
+      "side": 1,
+      "message": "Yeah, I had to update my clangd settings once again after switching to my workstation. 😊",
+      "parentUuid": "39e57e79_cae2e6de",
       "range": {
         "startLine": 5,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91099899_00bb446a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T10:18:27Z",
+      "side": 1,
+      "message": "Yes, that was a deliberate decision for consistency with the other calls.\nI think, these functions are of temporary existence as they don\u0027t provide much value any more once the old casts can be removed.",
+      "parentUuid": "7fa50a1c_0d20d1b8",
+      "range": {
+        "startLine": 1069,
+        "startChar": 4,
+        "endLine": 1069,
+        "endChar": 19
+      },
+      "revId": "b0b8e8ee8fe430e7fe9137ff89d6ce5e52409b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3938b3d4_8529648c",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-26T17:33:50Z",
       "side": 1,
       "message": "I think this part is outdated, let\u0027s drop it. (Same in 4267.)",
+      "range": {
+        "startLine": 4254,
+        "startChar": 73,
+        "endLine": 4255,
+        "endChar": 33
+      },
+      "revId": "b0b8e8ee8fe430e7fe9137ff89d6ce5e52409b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f11889_a8628deb",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 4255,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T10:18:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3938b3d4_8529648c",
       "range": {
         "startLine": 4254,
         "startChar": 73,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78e84cd_75af6fbf",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 4266,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T10:18:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be0e36b1_ab7e2a5a",
+      "range": {
+        "startLine": 4266,
+        "startChar": 12,
+        "endLine": 4266,
+        "endChar": 14
+      },
+      "revId": "b0b8e8ee8fe430e7fe9137ff89d6ce5e52409b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fde5ca5d_9bf7f069",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-09-26T17:33:50Z",
       "side": 1,
       "message": "As discussed offline: we need to check that `obj.type` and `imm.type` are in the same hierarchy (both \u003c: any or both \u003c: func).",
+      "range": {
+        "startLine": 4718,
+        "startChar": 22,
+        "endLine": 4718,
+        "endChar": 33
+      },
+      "revId": "b0b8e8ee8fe430e7fe9137ff89d6ce5e52409b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae6c522_ab8e64b3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 4718,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T10:18:27Z",
+      "side": 1,
+      "message": "Done. As discussed offline, also extern is allowed here.",
+      "parentUuid": "fde5ca5d_9bf7f069",
       "range": {
         "startLine": 4718,
         "startChar": 22,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "609e4057_a4b7149e",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T10:18:27Z",
+      "side": 1,
+      "message": "I\u0027m a bit worried of breaking the existing instructions. I\u0027ll make sure to still have the required coverage for the new instructions.\nTests also show quite some semantic differences between the old and new instructions.",
+      "parentUuid": "0dc58905_057cf4e8",
+      "range": {
+        "startLine": 525,
+        "startChar": 18,
+        "endLine": 525,
+        "endChar": 40
+      },
+      "revId": "b0b8e8ee8fe430e7fe9137ff89d6ce5e52409b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9af6a90e_bb4b56cb",
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9e993e_37eabb91",
+        "filename": "test/mjsunit/wasm/gc-casts.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T10:18:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af6a90e_bb4b56cb",
+      "range": {
+        "startLine": 16,
+        "startChar": 80,
+        "endLine": 16,
+        "endChar": 81
+      },
+      "revId": "b0b8e8ee8fe430e7fe9137ff89d6ce5e52409b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7ef3eeb_ab3e5526",
@@ -198,6 +390,30 @@
       "writtenOn": "2022-09-26T17:33:50Z",
       "side": 1,
       "message": "I think you\u0027re missing a boolean-not here.",
+      "range": {
+        "startLine": 47,
+        "startChar": 38,
+        "endLine": 47,
+        "endChar": 63
+      },
+      "revId": "b0b8e8ee8fe430e7fe9137ff89d6ce5e52409b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0069076_fe1cf3e7",
+        "filename": "test/mjsunit/wasm/gc-casts.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T10:18:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7ef3eeb_ab3e5526",
       "range": {
         "startLine": 47,
         "startChar": 38,

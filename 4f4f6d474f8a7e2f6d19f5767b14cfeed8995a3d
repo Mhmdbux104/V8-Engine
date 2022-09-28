@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a999a01c_0e500c96",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T10:18:27Z",
+      "side": 1,
+      "message": "How do I do that? I\u0027m trying `compiler::NodeProperties::GetType(object).AsWasm()`, however it hits assertions as the object (node) isn\u0027t typed.\n\nThis is how the object looks like in one of those assertions, so it looks like it has already been lowered and doesn\u0027t have type information any more?\n```\n24: LoadImmutable[kRepWord64](22, 23)\n  22: LoadImmutable[kRepWord64](1, 21)\n  23: Int64Constant[336]\n```",
+      "parentUuid": "8fe1371b_6f63c847",
+      "revId": "4f4f6d474f8a7e2f6d19f5767b14cfeed8995a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f515a11d_3dc75044",

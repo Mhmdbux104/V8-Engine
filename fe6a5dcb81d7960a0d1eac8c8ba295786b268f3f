@@ -34,6 +34,24 @@
       "parentUuid": "739f8ba0_17c12155",
       "revId": "fe6a5dcb81d7960a0d1eac8c8ba295786b268f3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d3aca8_c88cc2c4",
+        "filename": "test/mjsunit/wasm/gc-casts.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T10:18:27Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "b725174e_6bef8928",
+      "revId": "fe6a5dcb81d7960a0d1eac8c8ba295786b268f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

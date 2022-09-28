@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c9cc7d_e3f1183a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T10:18:27Z",
+      "side": 1,
+      "message": "The new patch set addresses the code review and also addresses the issue that `ref.test` also allows casts between unrelated types (as long as they are in the same type hierarchy) differently to the old instructions.",
+      "revId": "9a369c922eced157f93b8f0864ac485c4ed117b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7fbb7f7_4294c5c6",
+        "filename": "test/mjsunit/wasm/gc-casts-subtypes.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T10:18:27Z",
+      "side": 1,
+      "message": "I just want to make sure that I have all the required checks even if the static source type isn\u0027t any in all cases.\nI can understand if this test is barely readable and if we decide not to check it in, that would be fine for me as well. 😊",
+      "revId": "9a369c922eced157f93b8f0864ac485c4ed117b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
