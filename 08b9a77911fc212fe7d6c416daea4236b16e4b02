@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c66e93_06ba6df9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-28T11:28:52Z",
+      "side": 1,
+      "message": "Right, this is rebased on the revert, so now re-introduces the script keying, and I fixed the map change bug by adding a slow path for the lookup.",
+      "revId": "08b9a77911fc212fe7d6c416daea4236b16e4b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
