@@ -1143,6 +1143,9 @@ Object Object::GetSimpleHash(Object object) {
   } else if (InstanceTypeChecker::IsScript(instance_type)) {
     int id = Script::cast(object).id();
     return Smi::FromInt(ComputeUnseededHash(id) & Smi::kMaxValue);
+  } else if (InstanceTypeChecker::IsScopeInfo(instance_type)) {
+    uint32_t hash = ScopeInfo::cast(object).Hash();
+    return Smi::FromInt(hash & Smi::kMaxValue);
   }
   DCHECK(object.IsJSReceiver());
   return object;
