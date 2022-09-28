@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd54031c_206928df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "I totally understand and that is why I try to avoid that in my implementation.",
+      "parentUuid": "de58a53a_0951c566",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2823f190_7041b449",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-28T00:29:48Z",
       "side": 1,
       "message": "Why add a use counter for this feature?",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b855dcea_1fc7fbde",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "\u003e Why add a use counter for this feature?\n\nWe want to know the usage after launch so we can justify which Intl objects need higher priority to spend efforts to optimize if needed.",
+      "parentUuid": "2823f190_7041b449",
       "revId": "4f7ea134492668b61801bdc253f426e35186263f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1583e1_b039fb30",
+        "filename": "src/objects/js-duration-format-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "sorry, I should change it to DCHECK",
+      "parentUuid": "495f4497_321c1e68",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14a5c81e_a1f08641",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9479e23c_6f688694",
+        "filename": "src/objects/js-duration-format-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "sorry, I should change it to DCHECK",
+      "parentUuid": "14a5c81e_a1f08641",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c8c09c3_578e6f48",
@@ -82,6 +154,30 @@
       "writtenOn": "2022-09-28T00:29:48Z",
       "side": 1,
       "message": "Please make this a 2-value enum instead of a bool for better readability at the callsites.",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a10ffb_2c85ee42",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c8c09c3_578e6f48",
       "range": {
         "startLine": 46,
         "startChar": 9,
@@ -115,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db7312e2_dd86dbf1",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a23cd26e_39a0e451",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fe84188_b63073f4",
@@ -128,6 +248,24 @@
       "writtenOn": "2022-09-28T00:29:48Z",
       "side": 1,
       "message": "Should you `DCHECK` that `unit` is indeed not one of these?",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16b9bbc_1ab334d1",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fe84188_b63073f4",
       "revId": "4f7ea134492668b61801bdc253f426e35186263f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +287,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62cc8eeb_c03f0ee5",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42936c8b_1b97a700",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "282b4d0a_79d15b23",
@@ -162,6 +318,30 @@
       "writtenOn": "2022-09-28T00:29:48Z",
       "side": 1,
       "message": "Stray `*`?",
+      "range": {
+        "startLine": 207,
+        "startChar": 34,
+        "endLine": 207,
+        "endChar": 35
+      },
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e92bb2f7_5081a152",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "282b4d0a_79d15b23",
       "range": {
         "startLine": 207,
         "startChar": 34,
@@ -191,6 +371,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d2956de_7665bffe",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "yes, I add a note in the comment.",
+      "parentUuid": "61096dfd_cc96c8ab",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47030a53_7d3c1ddd",
         "filename": "src/objects/js-duration-format.cc",
         "patchSetId": 21
@@ -202,6 +400,24 @@
       "writtenOn": "2022-09-28T00:29:48Z",
       "side": 1,
       "message": "What is this if block supposed to be doing? `numbering_system_str` is a `std::unique_ptr\u003cchar[]\u003e`, doing a `!\u003d` isn\u0027t string comparison.",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6fdb4c9_0f359d31",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "r.extensions is a std::map\u003cstd::string, std::string\u003e\nso r.extensions.find(\"nu\")-\u003esecond is a std::string, right? and std::string !\u003d of char* should be string comparison, right?",
+      "parentUuid": "47030a53_7d3c1ddd",
       "revId": "4f7ea134492668b61801bdc253f426e35186263f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +441,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4f9f163_e7f19ab4",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "I cannot, I need to save the value of r_locale into icu_locale before it got changed by the following block.",
+      "parentUuid": "f58f0520_bcf274df",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2429a0c4_07a682a7",
         "filename": "src/objects/js-duration-format.cc",
         "patchSetId": 21
@@ -236,6 +470,30 @@
       "writtenOn": "2022-09-28T00:29:48Z",
       "side": 1,
       "message": "Both this `if` block and the above one are guarded by `numbering_system_str !\u003d nullptr`. Should they be combined?",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 3
+      },
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff79838_f6c00355",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "I cannot merge the block of the two \"if (numbering_system_str !\u003d nullptr)\" because the icu_locale need to be set to the state between these two setUnicodeKeywordValue calls, not before the first one, nor after the second one.",
+      "parentUuid": "2429a0c4_07a682a7",
       "range": {
         "startLine": 239,
         "startChar": 0,
@@ -286,6 +544,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af05255_80c8399f",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18897669_f0228b4d",
+      "range": {
+        "startLine": 294,
+        "startChar": 29,
+        "endLine": 294,
+        "endChar": 53
+      },
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef7bb08_8c8df576",
@@ -299,6 +581,30 @@
       "writtenOn": "2022-09-28T00:29:48Z",
       "side": 1,
       "message": "Leftover comment?",
+      "range": {
+        "startLine": 341,
+        "startChar": 2,
+        "endLine": 341,
+        "endChar": 19
+      },
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558a9924_57da4375",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef7bb08_8c8df576",
       "range": {
         "startLine": 341,
         "startChar": 2,
@@ -326,6 +632,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3014e1a_528d08f1",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7db199e_c4cec96e",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97b27d34_41f80d5a",
@@ -339,6 +663,30 @@
       "writtenOn": "2022-09-28T00:29:48Z",
       "side": 1,
       "message": "Nit: Would prefer more specific name like `OUTPUT_STYLE_AND_DISPLAY_PROPERTIES`.",
+      "range": {
+        "startLine": 451,
+        "startChar": 8,
+        "endLine": 451,
+        "endChar": 28
+      },
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc3f70fd_4ae7d99d",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b27d34_41f80d5a",
       "range": {
         "startLine": 451,
         "startChar": 8,
@@ -372,6 +720,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "382f5ce1_5412b22b",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b09d4136_a0f67dbc",
+      "range": {
+        "startLine": 501,
+        "startChar": 5,
+        "endLine": 501,
+        "endChar": 22
+      },
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb0dad46_14b9b9c0",
@@ -391,6 +763,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38899d03_fd8972e6",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Step 3.l.ii.1-3.l.ii.8 are done calling to the OutputThreeStyles function.\nStep 3.l.i.1-3.l.i.6 are done in the calling to the OutputFourStyles and OutputFiveStyles function\nNotice the calling of fmt on the stack while calling these functions are the same as constructing the number formatter\n\nYou are correct that I miss one part of adding \"literal\". This is because the current logic in the spec is actually flaw (see https://github.com/tc39/proposal-intl-duration-format/issues/55 ) and I am still waiting for the spec champion to fix that to see how could I implement it.",
+      "parentUuid": "cb0dad46_14b9b9c0",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d62cbf7e_6bf8e107",
         "filename": "src/objects/js-duration-format.cc",
         "patchSetId": 21
@@ -402,6 +792,24 @@
       "writtenOn": "2022-09-28T00:29:48Z",
       "side": 1,
       "message": "Why is this vector called `types`? Isn\u0027t this a vector of fields?",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2e3671_f520cb98",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "This is the vector of [[Type]] in \"  Record { [[Type]]: unit, [[Value]]: concat }\" of step 3-l-ii-8",
+      "parentUuid": "d62cbf7e_6bf8e107",
       "revId": "4f7ea134492668b61801bdc253f426e35186263f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -429,6 +837,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b7d45f8_0f7bc431",
+        "filename": "src/objects/js-duration-format.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e9b7f22_edd45333",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "069718b7_735db1da",
@@ -442,6 +874,24 @@
       "writtenOn": "2022-09-28T00:29:48Z",
       "side": 1,
       "message": "Please add a comment that the ordering of these values is significant, because sub-ranges are encoded using bitfields.",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50cb679c_07052a3a",
+        "filename": "src/objects/js-duration-format.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "069718b7_735db1da",
       "revId": "4f7ea134492668b61801bdc253f426e35186263f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -463,6 +913,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e3ba089_948b5471",
+        "filename": "src/objects/js-duration-format.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ab8c19d_629238fd",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68f7460b_2449ec8c",
@@ -476,6 +944,24 @@
       "writtenOn": "2022-09-28T00:29:48Z",
       "side": 1,
       "message": "Similarly for these STYLE3, STYLE4, and STYLE5 variants, I\u0027d have\n\n```\nenum class FieldStyle {\n  kLong,\n  kShort,\n  kNarrow,\n  kNumeric,\n  k2Digit,\n  kUndefined,\n  \n  kStyle3Max \u003d kNarrow,\n  kStyle4Max \u003d kNumeric,\n  kStyle5Max \u003d k2Digit\n};\n\nstatic_assert(YearsStyleBits::is_valid(FieldStyle::kStyle3Max));\nstatic_assert(MonthsStyleBits::is_valid(FieldStyle::kStyle3Max));\n// and so on\n```\n\nThen you wouldn\u0027t need these macros.",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea08a7af_99a7a53f",
+        "filename": "src/objects/js-duration-format.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-28T21:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f7460b_2449ec8c",
       "revId": "4f7ea134492668b61801bdc253f426e35186263f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
