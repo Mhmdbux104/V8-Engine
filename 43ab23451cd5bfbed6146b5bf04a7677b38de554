@@ -63,6 +63,30 @@
       },
       "revId": "43ab23451cd5bfbed6146b5bf04a7677b38de554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9082152_dd77a236",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-28T11:56:17Z",
+      "side": 1,
+      "message": "we do refine live bytes after sweeping: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/paged-spaces.cc;drc\u003da432cd59d51281057ba2a2673ca645a9600bb927;bpv\u003d1;bpt\u003d1;l\u003d284?q\u003dRefillFreeList\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\nI think the dependency from Sweeper here is also a bit weird. Can we have a wrapping call outside that does the accounting?",
+      "parentUuid": "e9404924_04d43e38",
+      "range": {
+        "startLine": 611,
+        "startChar": 32,
+        "endLine": 611,
+        "endChar": 41
+      },
+      "revId": "43ab23451cd5bfbed6146b5bf04a7677b38de554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
