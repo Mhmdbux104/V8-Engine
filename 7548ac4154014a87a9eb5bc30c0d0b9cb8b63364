@@ -70,6 +70,24 @@
       "parentUuid": "7d8c4ce9_9f0379dd",
       "revId": "7548ac4154014a87a9eb5bc30c0d0b9cb8b63364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9712d59_09e1afa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2022-09-28T17:42:05Z",
+      "side": 1,
+      "message": "The thing is that at the moment the tree is blocked. Noone can submit a CL.\n\nIt would be better to revert, fix offline and reland.\n\nFrancis",
+      "tag": "mailMessageId\u003d\u003cCAE65UWBrqiuh1U-rxfyrKioZzbx3vyfoGc_2d1vk-xMan_20-w@mail.gmail.com\u003e",
+      "revId": "7548ac4154014a87a9eb5bc30c0d0b9cb8b63364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
