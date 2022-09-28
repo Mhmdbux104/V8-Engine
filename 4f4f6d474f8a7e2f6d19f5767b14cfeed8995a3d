@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b8e55315_0dcd3024",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T13:41:30Z",
+      "side": 1,
+      "message": "As discussed offline, this will be addressed in a follow-up change.",
+      "parentUuid": "07484664_f7e34cd1",
+      "revId": "4f4f6d474f8a7e2f6d19f5767b14cfeed8995a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f515a11d_3dc75044",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 5
