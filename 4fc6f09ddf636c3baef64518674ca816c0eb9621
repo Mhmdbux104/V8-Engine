@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "4fc6f09ddf636c3baef64518674ca816c0eb9621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17217b99_82b4813f",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-09-28T09:04:59Z",
+      "side": 1,
+      "message": "Since you\u0027re teaching all these places anyways, please rename to V8_EMBEDDED_CONSTANT_POOL_BOOL (that\u0027s the naming scheme for other true/false macros).",
+      "revId": "4fc6f09ddf636c3baef64518674ca816c0eb9621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
