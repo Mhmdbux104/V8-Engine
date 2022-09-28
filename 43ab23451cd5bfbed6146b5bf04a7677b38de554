@@ -87,6 +87,30 @@
       },
       "revId": "43ab23451cd5bfbed6146b5bf04a7677b38de554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1837e6a9_fa2b5a08",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-28T13:03:35Z",
+      "side": 1,
+      "message": "The updates currently in RefineAllocatedBytesAfterSweeping don\u0027t update the relevant counters.\nWe can move this to RefineAllocatedBytesAfterSweeping. That should also work.\nThe difference is whether we update heuristics before sweeping or after sweeping.\nWith atomic sweeping it doesn\u0027t yet matter. Once we have concurrent sweeping it will be.\nWith Scavenger all counters are updated by the end of the final pause. With concurrent sweeping, the updates may be delayed until the next GC. This would delay space growing.\nSince the growing schedule is anyways not the same between Scavenger and MinorMC, that\u0027s probably not that big of an issue.\nWdyt?",
+      "parentUuid": "c9082152_dd77a236",
+      "range": {
+        "startLine": 611,
+        "startChar": 32,
+        "endLine": 611,
+        "endChar": 41
+      },
+      "revId": "43ab23451cd5bfbed6146b5bf04a7677b38de554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
