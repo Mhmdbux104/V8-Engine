@@ -34,6 +34,24 @@
       "parentUuid": "dc723e2a_27237ba1",
       "revId": "7548ac4154014a87a9eb5bc30c0d0b9cb8b63364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d8c4ce9_9f0379dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2022-09-28T17:16:10Z",
+      "side": 1,
+      "message": "It breaks the build",
+      "tag": "mailMessageId\u003d\u003cCAE65UWCvXM-CDN7UwMBjmpA6h99A9hbMs_G-EODPU0Pt0Sy79Q@mail.gmail.com\u003e",
+      "revId": "7548ac4154014a87a9eb5bc30c0d0b9cb8b63364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
