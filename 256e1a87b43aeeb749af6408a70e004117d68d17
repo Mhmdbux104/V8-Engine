@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb32ef5_7d316cd1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5441,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T16:48:56Z",
+      "side": 1,
+      "message": "Could also be\n```\nauto callback \u003d null_succeeds ? callbacks.succeed_if : callbacks.fail_if;\ncallback(IsNull(object, BranchHint::kFalse);\n```\nOr\n```\n(null_succeeds ? callbacks.succeed_if : callbacks.fail_if)(\n    IsNull(object, BranchHint::kFalse);\n```\n(Although the latter is somewhat bad for readability imho.)\nOpinions?\nThe same pattern is used below twice.",
+      "range": {
+        "startLine": 5435,
+        "startChar": 0,
+        "endLine": 5441,
+        "endChar": 5
+      },
+      "revId": "256e1a87b43aeeb749af6408a70e004117d68d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce83668_84b477ba",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5586,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T16:48:56Z",
+      "side": 1,
+      "message": "These should probably be replaced with a parameter on the `ref.cast null` change.",
+      "revId": "256e1a87b43aeeb749af6408a70e004117d68d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25b0f08_2539f297",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5648,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T16:48:56Z",
+      "side": 1,
+      "message": "This is my naive implementation of `IsI31 || IsNull`.\nDepending on the cost of checking for null it might be better to avoid the branch and instead check both and just bitwise or the results, i.e. `IsI31 | IsNull`.\nOr would it be the job of the scheduling pass to figure out the best choices here?",
+      "range": {
+        "startLine": 5646,
+        "startChar": 0,
+        "endLine": 5648,
+        "endChar": 46
+      },
+      "revId": "256e1a87b43aeeb749af6408a70e004117d68d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

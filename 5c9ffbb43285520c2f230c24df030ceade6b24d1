@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a03851b_eb14c948",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T16:48:56Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL.\n@manoskouk@chromium.org: FYI.",
+      "revId": "5c9ffbb43285520c2f230c24df030ceade6b24d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39bd77e5_03ba8f64",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6126,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T16:48:56Z",
+      "side": 1,
+      "message": "Having a boolean parameter decide who takes care of checking for null depending on whether null means success or failure is a poor design.\nThe difficulty is having a matrix of:\n- test, cast, br_on, br_on_non ops\n- data, eq, array, ... type\n- null succeeds / null fails\n\nThis might be easier to solve once the old instructions are gone.\nIf you have already a proposal to make this less ugly, I\u0027m happy to try it out. 😊",
+      "revId": "5c9ffbb43285520c2f230c24df030ceade6b24d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d36c0e_f5ee2d99",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6230,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-28T16:48:56Z",
+      "side": 1,
+      "message": "These operations will have to take care of `null` for `null_succeeds` in some way once they are implemented for the new op codes. I\u0027ll revisit the null check design when tackling these.",
+      "revId": "5c9ffbb43285520c2f230c24df030ceade6b24d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
