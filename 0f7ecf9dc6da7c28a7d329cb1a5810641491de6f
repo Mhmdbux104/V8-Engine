@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0083630_4403f003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-28T12:39:48Z",
+      "side": 1,
+      "message": "Camillo, please review (not rubberstamp because this isn\u0027t a clean CP of the reverts). I locally verified that this is equivalent to reverting https://chromium-review.googlesource.com/c/v8/v8/+/3902223 and https://chromium-review.googlesource.com/c/v8/v8/+/3892787.",
+      "revId": "0f7ecf9dc6da7c28a7d329cb1a5810641491de6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
