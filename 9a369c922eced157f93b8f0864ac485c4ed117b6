@@ -18,6 +18,121 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b6df2a8_65539095",
+        "filename": "src/wasm/wasm-subtyping.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-28T11:48:05Z",
+      "side": 1,
+      "message": "nit: `Is...` (UpperCamelCase)",
+      "range": {
+        "startLine": 167,
+        "startChar": 5,
+        "endLine": 167,
+        "endChar": 24
+      },
+      "revId": "9a369c922eced157f93b8f0864ac485c4ed117b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55766eb8_01c04c62",
+        "filename": "test/mjsunit/wasm/gc-casts-from-any.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-28T11:48:05Z",
+      "side": 1,
+      "message": "`ref.is_not_null` doesn\u0027t exist. Try `!ref.is_null` 😊",
+      "range": {
+        "startLine": 48,
+        "startChar": 51,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "revId": "9a369c922eced157f93b8f0864ac485c4ed117b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7f34b3_1f691c3f",
+        "filename": "test/mjsunit/wasm/gc-casts-invalid.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-28T11:48:05Z",
+      "side": 1,
+      "message": "I think you have to create a fresh `builder` in this function too, otherwise the leftovers of the first iteration of the `forEach` loop are enough to create the `CompileError` that the further iterations expect. (Or am I missing something?)\n\nUpdate: I see you did that in PS14. OK.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 11
+      },
+      "revId": "9a369c922eced157f93b8f0864ac485c4ed117b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de55a80e_9f5dbb73",
+        "filename": "test/mjsunit/wasm/gc-casts-subtypes.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-28T11:48:05Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 66
+      },
+      "revId": "9a369c922eced157f93b8f0864ac485c4ed117b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d9134e_3c248868",
+        "filename": "test/mjsunit/wasm/gc-casts-subtypes.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-28T11:48:05Z",
+      "side": 1,
+      "message": "Somewhat surprising, but I guess this makes sense: `ref.test` always returns 0 for `null`, so the combination `ref.test \u003cnullexternref\u003e` just happens to be utterly useless, and non-useless code would have to use (the not-yet-implemented) `ref.test_null \u003cnullexternref\u003e` instead.",
+      "range": {
+        "startLine": 98,
+        "startChar": 19,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "9a369c922eced157f93b8f0864ac485c4ed117b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a7fbb7f7_4294c5c6",
