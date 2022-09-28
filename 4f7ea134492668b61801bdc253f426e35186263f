@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b55004f_e5eded0e",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-28T23:48:51Z",
+      "side": 1,
+      "message": "Seems reasonable. Out of curiosity is there a lot of room for optimization for these Intl features? Do you mean optimization within ICU or within V8? I\u0027m guessing ICU?",
+      "parentUuid": "b855dcea_1fc7fbde",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "495f4497_321c1e68",
         "filename": "src/objects/js-duration-format-inl.h",
         "patchSetId": 21
@@ -387,6 +405,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdbba860_8bf36762",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-28T23:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d2956de_7665bffe",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47030a53_7d3c1ddd",
@@ -424,6 +460,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33222f70_56bcd6df",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-28T23:48:51Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t realize `r.extensions` is a `std::map\u003cstd::string, std::string\u003e`. Thanks for the clarification.\n\nStill, what is this doing? If there is a numbering system requested, and if there is a \"nu\" extension present but is different from the numbering system requested, set a `nullptr` for \"nu\"? What does that do?",
+      "parentUuid": "b6fdb4c9_0f359d31",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f58f0520_bcf274df",
         "filename": "src/objects/js-duration-format.cc",
         "patchSetId": 21
@@ -453,6 +507,24 @@
       "side": 1,
       "message": "I cannot, I need to save the value of r_locale into icu_locale before it got changed by the following block.",
       "parentUuid": "f58f0520_bcf274df",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae935c73_23500f21",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-28T23:48:51Z",
+      "side": 1,
+      "message": "Ah, you\u0027re quite right.",
+      "parentUuid": "a4f9f163_e7f19ab4",
       "revId": "4f7ea134492668b61801bdc253f426e35186263f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -506,6 +578,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41b0be87_2f1d0ce4",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-28T23:48:51Z",
+      "side": 1,
+      "message": "Hm, you could do\n\n```\nicu::Locale icu_locale;\nif (numbering_system_str !\u003d nullptr) {\n  if (/* \"nu\" stuff */) {\n    ...\n  }\n  icu_locale \u003d r_locale;\n  if (/* is valid numbering system */) {\n   ...\n  }\n}\n```\n\nMight be a little bit clearer. The main confusion for me still is what the first block does.",
+      "parentUuid": "cff79838_f6c00355",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 3
+      },
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1ea36ba_684603df",
         "filename": "src/objects/js-duration-format.cc",
         "patchSetId": 21
@@ -517,6 +613,24 @@
       "writtenOn": "2022-09-28T00:29:48Z",
       "side": 1,
       "message": "Please indent the lettered steps. Also lol wtf, this options handling...",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "985f8c9a_f3c7384e",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-28T23:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1ea36ba_684603df",
       "revId": "4f7ea134492668b61801bdc253f426e35186263f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -781,6 +895,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b343b44_9b49c351",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-28T23:48:51Z",
+      "side": 1,
+      "message": "I see, is the adding \"literal\" part the only spec deviation here? Please document it with a link to the discussion thread.",
+      "parentUuid": "38899d03_fd8972e6",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d62cbf7e_6bf8e107",
         "filename": "src/objects/js-duration-format.cc",
         "patchSetId": 21
@@ -810,6 +942,24 @@
       "side": 1,
       "message": "This is the vector of [[Type]] in \"  Record { [[Type]]: unit, [[Value]]: concat }\" of step 3-l-ii-8",
       "parentUuid": "d62cbf7e_6bf8e107",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d16d8bc_414e645f",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-28T23:48:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bf2e3671_f520cb98",
       "revId": "4f7ea134492668b61801bdc253f426e35186263f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
