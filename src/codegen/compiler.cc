@@ -2547,6 +2547,33 @@ bool Compiler::Compile(Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
     CompileAllWithBaseline(isolate, finalize_unoptimized_compilation_data_list);
   }
 
+  while (true) {
+    if (isolate->lazy_function_compiled_callback() == nullptr) break;
+    if (!shared_info->script().IsScript()) break;
+
+    Object name = Script::cast(shared_info->script()).name();
+    if (!name.IsString()) break;
+    String name_string = String::cast(name);
+    if (!name_string.IsOneByteRepresentation()) break;
+    int start = shared_info->StartPosition();
+    int length = name_string.length();
+    while (start > 0) {
+      ++length;
+      start /= 10;
+    }
+    std::unique_ptr<uint8_t[]> data(new uint8_t[length]);
+    String::WriteToFlat(name_string, data.get(), 0, name_string.length());
+    start = shared_info->StartPosition();
+    int i = length - 1;
+    while (start > 0) {
+      data[i] = (start % 10) + '0';
+      start /= 10;
+      --i;
+    }
+    isolate->lazy_function_compiled_callback()(data.get(), length);
+    break;
+  }
+
   DCHECK(!isolate->has_pending_exception());
   DCHECK(is_compiled_scope->is_compiled());
   return true;

@@ -2249,7 +2249,6 @@ void Debug::OnException(Handle<Object> exception, Handle<Object> promise,
   DebugScope debug_scope(this);
   HandleScope scope(isolate_);
   DisableBreak no_recursive_break(this);
-
   {
     RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebuggerCallback);
     Handle<Context> native_context(isolate_->native_context());
