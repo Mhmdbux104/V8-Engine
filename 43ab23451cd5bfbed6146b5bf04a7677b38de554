@@ -135,6 +135,30 @@
       },
       "revId": "43ab23451cd5bfbed6146b5bf04a7677b38de554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c510e3_1db998a5",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-28T13:45:00Z",
+      "side": 1,
+      "message": "I wrapped it with `Sweeper::AddNewSpacePage`.\n\nI suspected you want a wrapping call in mark-compact. The call would have to be used by both MarkCompactCollector and MinorMarkCompactCollector. Putting it in the CollectorBase class didn\u0027t feel right. Having it as a free-floating method also felt odd. Since Sweeper anyway already has dependencies on Heap, I think it makes sense to have it in the Sweeper.\nWdyt?",
+      "parentUuid": "54fe4b29_81b05e67",
+      "range": {
+        "startLine": 611,
+        "startChar": 32,
+        "endLine": 611,
+        "endChar": 41
+      },
+      "revId": "43ab23451cd5bfbed6146b5bf04a7677b38de554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
