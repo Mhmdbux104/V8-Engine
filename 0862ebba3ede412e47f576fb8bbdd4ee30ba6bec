@@ -16,6 +16,75 @@
       "message": "Leszek PTAL. Let me know if you have any suggestions on how to do this better. The hash table lookup will happen in `Context::Lookup` where we have only the `Context` and `ScopeInfo` available, none of which provide better sources for the hash.",
       "revId": "0862ebba3ede412e47f576fb8bbdd4ee30ba6bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b624b6_7f936bf2",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-28T08:25:39Z",
+      "side": 1,
+      "message": "Looks good enough, maybe mix the scope flags in there too (which includes the type)?",
+      "range": {
+        "startLine": 1103,
+        "startChar": 20,
+        "endLine": 1103,
+        "endChar": 24
+      },
+      "revId": "0862ebba3ede412e47f576fb8bbdd4ee30ba6bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c23a9fe_90519461",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-28T08:25:39Z",
+      "side": 1,
+      "message": "Note that the start/end position is mutable under liveedit, unlikely to be a problem for you but good to be aware of it.",
+      "range": {
+        "startLine": 1109,
+        "startChar": 27,
+        "endLine": 1109,
+        "endChar": 40
+      },
+      "revId": "0862ebba3ede412e47f576fb8bbdd4ee30ba6bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff2fe73_ca90b2a7",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-09-28T08:25:39Z",
+      "side": 1,
+      "message": "similarly, this could be the entire flags instead of just the type",
+      "range": {
+        "startLine": 1113,
+        "startChar": 25,
+        "endLine": 1113,
+        "endChar": 35
+      },
+      "revId": "0862ebba3ede412e47f576fb8bbdd4ee30ba6bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
