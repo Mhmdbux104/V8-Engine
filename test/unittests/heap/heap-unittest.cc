@@ -204,7 +204,15 @@ TEST_F(HeapTest, GrowAndShrinkNewSpace) {
   old_capacity = new_space->TotalCapacity();
   GrowNewSpace();
   new_capacity = new_space->TotalCapacity();
-  CHECK_EQ(2 * old_capacity, new_capacity);
+  CHECK_GE(2 * old_capacity, new_capacity);
+
+  old_capacity = new_space->TotalCapacity();
+  {
+    v8::HandleScope temporary_scope(reinterpret_cast<v8::Isolate*>(isolate()));
+    SimulateFullSpace(new_space);
+  }
+  new_capacity = new_space->TotalCapacity();
+  CHECK_LE(old_capacity, new_capacity);
 
   old_capacity = new_space->TotalCapacity();
   {
@@ -259,7 +267,7 @@ TEST_F(HeapTest, CollectingAllAvailableGarbageShrinksNewSpace) {
   old_capacity = new_space->TotalCapacity();
   GrowNewSpace();
   new_capacity = new_space->TotalCapacity();
-  CHECK_EQ(2 * old_capacity, new_capacity);
+  CHECK_GE(2 * old_capacity, new_capacity);
   {
     v8::HandleScope temporary_scope(iso);
     SimulateFullSpace(new_space);
