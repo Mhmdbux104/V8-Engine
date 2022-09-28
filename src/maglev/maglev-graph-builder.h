@@ -729,7 +729,8 @@ class MaglevGraphBuilder {
     if (result->opcode() == Opcode::kCallRuntime) {
       DCHECK_EQ(result->Cast<CallRuntime>()->ReturnCount(), 2);
     } else {
-      DCHECK_EQ(result->opcode(), Opcode::kForInPrepare);
+      DCHECK_EQ(result->opcode(), Opcode::kCallBuiltin);
+      DCHECK_EQ(result->Cast<CallBuiltin>()->ReturnCount(), 2);
     }
     // {result} must be the last node in the current block.
     DCHECK(current_block_->nodes().Contains(result));
