@@ -111,6 +111,30 @@
       },
       "revId": "43ab23451cd5bfbed6146b5bf04a7677b38de554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54fe4b29_81b05e67",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-28T13:22:07Z",
+      "side": 1,
+      "message": "We usually grow at the end of the atomic pause.\n\nI think i would just create a wrapping call for the `Sweeper::AddPage()` and use that. \n\nSo in that sense: Approach in the CL sg but I\u0027d move it to a wrapping call.",
+      "parentUuid": "1837e6a9_fa2b5a08",
+      "range": {
+        "startLine": 611,
+        "startChar": 32,
+        "endLine": 611,
+        "endChar": 41
+      },
+      "revId": "43ab23451cd5bfbed6146b5bf04a7677b38de554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
