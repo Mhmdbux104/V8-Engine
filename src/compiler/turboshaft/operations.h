@@ -182,10 +182,14 @@ class OpIndex {
   static constexpr uint32_t kTurbofanNodeIdFlag = 1;
 };
 
+std::ostream& operator<<(std::ostream& os, OpIndex idx);
+
 template <>
 struct fast_hash<OpIndex> {
   V8_INLINE size_t operator()(OpIndex op) { return op.id(); }
 };
+
+V8_INLINE size_t hash_value(OpIndex op) { return base::hash_value(op.id()); }
 
 // `BlockIndex` is the index of a bound block.
 // A dominating block always has a smaller index.
@@ -215,6 +219,8 @@ template <>
 struct fast_hash<BlockIndex> {
   V8_INLINE size_t operator()(BlockIndex op) { return op.id(); }
 };
+
+V8_INLINE size_t hash_value(BlockIndex op) { return base::hash_value(op.id()); }
 
 std::ostream& operator<<(std::ostream& os, BlockIndex b);
 std::ostream& operator<<(std::ostream& os, const Block* b);
@@ -1845,6 +1851,8 @@ inline size_t Operation::StorageSlotCount(Opcode opcode, size_t input_count) {
   static_assert(sizeof(OperationStorageSlot) % sizeof(OpIndex) == 0);
   return std::max<size_t>(2, (r - 1 + size + input_count) / r);
 }
+
+RegisterRepresentation GetRegisterRepresentation(const Operation& operation);
 
 }  // namespace v8::internal::compiler::turboshaft
 
