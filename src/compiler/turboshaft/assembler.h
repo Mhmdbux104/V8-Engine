@@ -21,6 +21,9 @@
 
 namespace v8::internal::compiler::turboshaft {
 
+// Forward declaration
+struct OptimizationPhaseState;
+
 // This class is used to extend an assembler with useful short-hands that still
 // forward to the regular operations of the deriving assembler.
 template <class Subclass, class Superclass>
@@ -499,13 +502,23 @@ class AssemblerBase {
 class Assembler
     : public AssemblerInterface<Assembler, AssemblerBase<Assembler>> {
  public:
-  Block* NewBlock(Block::Kind kind) { return graph_.NewBlock(kind); }
+  Block* NewBlock(Block::Kind kind) { return output_graph().NewBlock(kind); }
 
-  void EnterBlock(const Block& block) { USE(block); }
-  void ExitBlock(const Block& block) { USE(block); }
+  // Default implementation for MapToNewGraph and CreateOldToNewMapping, which
+  // do not do anything. Assemblers are responsible for implementing those
+  // functions if they need them.
+  OpIndex MapToNewGraph(OpIndex old_index) { return OpIndex::Invalid(); }
+  bool CreateOldToNewMapping(OpIndex old_index, OpIndex new_index,
+                             const Block* new_block) {
+    return false;
+  }
+
+  void EnterBlock(const Block* input_block) { input_block_ = input_block; }
+  void ExitBlock(const Block*) {}
+  void SkipBlock(const Block*) {}
 
   V8_INLINE bool Bind(Block* block) {
-    if (!graph().Add(block)) return false;
+    if (!output_graph().Add(block)) return false;
     DCHECK_NULL(current_block_);
     current_block_ = block;
     return true;
@@ -553,21 +566,40 @@ class Assembler
     return Base::Switch(input, cases, default_case);
   }
 
-  explicit Assembler(Graph* graph, Zone* phase_zone)
-      : graph_(*graph), phase_zone_(phase_zone) {
-    graph_.Reset();
+  explicit Assembler(Graph& input_graph, Graph& output_graph, Zone* phase_zone)
+      : input_graph_(input_graph),
+        output_graph_(output_graph),
+        phase_zone_(phase_zone) {
+    output_graph_.Reset();
     SupportedOperations::Initialize();
   }
 
-  Block* current_block() { return current_block_; }
-  Zone* graph_zone() { return graph().graph_zone(); }
-  Graph& graph() { return graph_; }
+  void SetOptimizationPhaseState(
+      OptimizationPhaseState* optimization_phase_state) {
+    optimization_phase_state_ = optimization_phase_state;
+  }
+
+  Block* current_block() const { return current_block_; }
+  const Block* input_block() const { return input_block_; }
+  Zone* graph_zone() const { return input_graph().graph_zone(); }
+  Graph& input_graph() const { return input_graph_; }
+  Graph& output_graph() const { return output_graph_; }
+  OpIndex current_operation_origin() const { return current_operation_origin_; }
   Zone* phase_zone() { return phase_zone_; }
+  OptimizationPhaseState* optimization_phase_state() const {
+    return optimization_phase_state_;
+  }
+
+ protected:
+  // FinalizeBlock() is called when Emitting an block-terminating Operation,
+  // except if {finalize_terminator_} is false. For instance,
+  // BranchEliminationAssembler sometimes sets it to false.
+  bool finalize_terminator_ = true;
 
  private:
   friend class AssemblerBase<Assembler>;
   void FinalizeBlock() {
-    graph().Finalize(current_block_);
+    output_graph().Finalize(current_block_);
     current_block_ = nullptr;
   }
 
@@ -576,16 +608,24 @@ class Assembler
     static_assert((std::is_base_of<Operation, Op>::value));
     static_assert(!(std::is_same<Op, Operation>::value));
     DCHECK_NOT_NULL(current_block_);
-    OpIndex result = graph().Add<Op>(args...);
-    graph().operation_origins()[result] = current_operation_origin_;
-    if (Op::properties.is_block_terminator) FinalizeBlock();
+    PrintF("Before emit; finalize_terminator_ = %d\n", finalize_terminator_);
+    OpIndex result = output_graph().Add<Op>(args...);
+    PrintF("After emit; finalize_terminator_ = %d\n", finalize_terminator_);
+    output_graph().operation_origins()[result] = current_operation_origin_;
+    if (Op::properties.is_block_terminator && finalize_terminator_) {
+      std::cout << "Finalizing Current Block\n";
+      FinalizeBlock();
+    }
     return result;
   }
 
   Block* current_block_ = nullptr;
-  Graph& graph_;
+  Graph& input_graph_;
+  Graph& output_graph_;
   OpIndex current_operation_origin_ = OpIndex::Invalid();
   Zone* const phase_zone_;
+  const Block* input_block_ = nullptr;
+  OptimizationPhaseState* optimization_phase_state_;
 };
 
 }  // namespace v8::internal::compiler::turboshaft
