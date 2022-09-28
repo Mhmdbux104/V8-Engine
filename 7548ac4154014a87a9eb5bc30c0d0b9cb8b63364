@@ -88,6 +88,24 @@
       "tag": "mailMessageId\u003d\u003cCAE65UWBrqiuh1U-rxfyrKioZzbx3vyfoGc_2d1vk-xMan_20-w@mail.gmail.com\u003e",
       "revId": "7548ac4154014a87a9eb5bc30c0d0b9cb8b63364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e43c0e_2ed92d42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-09-28T17:45:46Z",
+      "side": 1,
+      "message": "I totally agree, of course! :)\nMy only point was that if the error is not caused by that CL (and it shouldn\u0027t), it might be a transient failure in one build machine (and retrying the build might fix it) or if there is some other configuration problem it might be not fixed by a revert.",
+      "parentUuid": "b9712d59_09e1afa6",
+      "revId": "7548ac4154014a87a9eb5bc30c0d0b9cb8b63364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
