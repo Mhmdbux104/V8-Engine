@@ -304,6 +304,9 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
   // Gives access to raw memory which stores the ScopeInfo's data.
   inline ObjectSlot data_start();
 
+  // Hash based on position info. Falls back to type + context local count.
+  V8_EXPORT_PRIVATE uint32_t Hash();
+
  private:
   friend class WebSnapshotDeserializer;
 
