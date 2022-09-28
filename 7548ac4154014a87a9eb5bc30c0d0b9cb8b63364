@@ -124,6 +124,24 @@
       "parentUuid": "30e43c0e_2ed92d42",
       "revId": "7548ac4154014a87a9eb5bc30c0d0b9cb8b63364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f62374f_9dc638cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-09-28T18:21:22Z",
+      "side": 1,
+      "message": "The error message is also very strange: (https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8801762772072350961/+/u/build/generate_build_files/stdout)\n\nDone. Made 196 targets from 102 files in 895ms\nGN gen failed: 3221226356\n\nIt seems that gn.exe managed to complete all its work (so there were no configuration errors) and then failed, as if the process had crashed before exiting.",
+      "parentUuid": "97450562_37652b65",
+      "revId": "7548ac4154014a87a9eb5bc30c0d0b9cb8b63364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
