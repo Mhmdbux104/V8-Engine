@@ -150,6 +150,30 @@
       },
       "revId": "9c1c865d80c34e0f16d24de2383394c605b55558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a31cc9_94e76673",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3408,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-09-28T13:12:18Z",
+      "side": 1,
+      "message": "I added this comment earlier, so it would have been a bit easier (and uglier) to guard this behind `--no-fuzzing`.",
+      "parentUuid": "c81579e6_0358956a",
+      "range": {
+        "startLine": 3405,
+        "startChar": 0,
+        "endLine": 3408,
+        "endChar": 79
+      },
+      "revId": "9c1c865d80c34e0f16d24de2383394c605b55558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
