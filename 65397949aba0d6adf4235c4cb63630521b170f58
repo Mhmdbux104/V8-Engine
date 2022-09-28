@@ -103,6 +103,24 @@
       "parentUuid": "724287ad_00850a45",
       "revId": "65397949aba0d6adf4235c4cb63630521b170f58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc3f2aa_d1efcc14",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-09-28T08:09:43Z",
+      "side": 1,
+      "message": "Hmm, I am not sure I understand. I might be missing something but don\u0027t we CHECK in the next line that this object is actually in the shared space?\n\nI thought that a method like `LocalHeapContains` would make sense but then isn\u0027t that implied by the next line anyways? So I was thinking to simply drop this CHECK here and have just `CHECK(heap-\u003eSharedHeapContains(*one_byte_seq));`. Wdyt?",
+      "parentUuid": "dad5687c_1d40fa22",
+      "revId": "65397949aba0d6adf4235c4cb63630521b170f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
