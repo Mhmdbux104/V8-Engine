@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "004677d4_e422d361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-09-28T09:25:06Z",
+      "side": 1,
+      "message": "LGTM, as long as we double-check the live edit. (Thanks, Leszek, for pointing that out!)",
+      "revId": "0862ebba3ede412e47f576fb8bbdd4ee30ba6bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67b624b6_7f936bf2",
