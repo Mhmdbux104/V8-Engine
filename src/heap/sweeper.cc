@@ -359,6 +359,8 @@ int Sweeper::RawSweep(
          (space->identity() == NEW_SPACE && v8_flags.minor_mc));
   DCHECK_IMPLIES(space->identity() == NEW_SPACE,
                  sweeping_mode == SweepingMode::kEagerDuringGC);
+  DCHECK_EQ(space->identity() == NEW_SPACE,
+            current_collector_ == GarbageCollector::MINOR_MARK_COMPACTOR);
   DCHECK(!p->IsEvacuationCandidate() && !p->SweepingDone());
 
   // Phase 1: Prepare the page for sweeping.

@@ -961,7 +961,6 @@ void GCTracer::PrintNVP() const {
           "sweep.map=%.1f "
           "sweep.new=%.1f "
           "sweep.old=%.1f "
-          "sweep.finish_new_space=%.2f "
           "incremental=%.1f "
           "incremental.finalize=%.1f "
           "incremental.finalize.external.prologue=%.1f "
@@ -1047,7 +1046,6 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::MC_SWEEP_MAP),
           current_scope(Scope::MC_SWEEP_NEW),
           current_scope(Scope::MC_SWEEP_OLD),
-          current_scope(Scope::MC_SWEEP_FINISH_NEW),
           current_scope(Scope::MC_INCREMENTAL),
           current_scope(Scope::MC_INCREMENTAL_FINALIZE),
           current_scope(Scope::MC_INCREMENTAL_EXTERNAL_PROLOGUE),
