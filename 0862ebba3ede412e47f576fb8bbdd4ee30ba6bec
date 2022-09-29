@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "678e433c_277a23e2",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-09-29T07:19:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67b624b6_7f936bf2",
+      "range": {
+        "startLine": 1103,
+        "startChar": 20,
+        "endLine": 1103,
+        "endChar": 24
+      },
+      "revId": "0862ebba3ede412e47f576fb8bbdd4ee30ba6bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c23a9fe_90519461",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb3945c_0f821859",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-09-29T07:19:08Z",
+      "side": 1,
+      "message": "Thanks for pointing this out! This indeed constitutes a problem, since debug-evaluates can leak closures that still need the old ScopeInfo + block list in place.\n\nThe solution is to modify what we do in LiveEdit a little bit. We only update the source positions for functions that haven\u0027t changed themselves, they might just have been moved due to other functions changing. Instead of just updating the source position, we\u0027ll update the whole ScopeInfo object. We take the ScopeInfo from the newly compiled SFI and put it onto the old SFI. They should be identical modulo source position. This leaves old ScopeInfo + block list entries in place while at the same time guarantees that we will recalculate block lists for future debug-evaluates.\n\nI\u0027ll send a follow-up CL that implements this.",
+      "parentUuid": "6c23a9fe_90519461",
+      "range": {
+        "startLine": 1109,
+        "startChar": 27,
+        "endLine": 1109,
+        "endChar": 40
+      },
+      "revId": "0862ebba3ede412e47f576fb8bbdd4ee30ba6bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ff2fe73_ca90b2a7",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-09-28T08:25:39Z",
       "side": 1,
       "message": "similarly, this could be the entire flags instead of just the type",
+      "range": {
+        "startLine": 1113,
+        "startChar": 25,
+        "endLine": 1113,
+        "endChar": 35
+      },
+      "revId": "0862ebba3ede412e47f576fb8bbdd4ee30ba6bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28df722b_c480906b",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-09-29T07:19:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff2fe73_ca90b2a7",
       "range": {
         "startLine": 1113,
         "startChar": 25,
