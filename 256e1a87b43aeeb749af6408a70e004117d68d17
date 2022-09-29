@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0469bba_00be0b67",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5441,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-29T13:31:42Z",
+      "side": 1,
+      "message": "I agree that between these options, the former is more readable.\nThe `TODO` comment is most easily expressed in the way it\u0027s currently written, which is a reason to just keep that.",
+      "parentUuid": "5eb32ef5_7d316cd1",
+      "range": {
+        "startLine": 5435,
+        "startChar": 0,
+        "endLine": 5441,
+        "endChar": 5
+      },
+      "revId": "256e1a87b43aeeb749af6408a70e004117d68d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5ce83668_84b477ba",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-28T16:48:56Z",
       "side": 1,
       "message": "This is my naive implementation of `IsI31 || IsNull`.\nDepending on the cost of checking for null it might be better to avoid the branch and instead check both and just bitwise or the results, i.e. `IsI31 | IsNull`.\nOr would it be the job of the scheduling pass to figure out the best choices here?",
+      "range": {
+        "startLine": 5646,
+        "startChar": 0,
+        "endLine": 5648,
+        "endChar": 46
+      },
+      "revId": "256e1a87b43aeeb749af6408a70e004117d68d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238601d0_23d1db50",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5648,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-29T13:31:42Z",
+      "side": 1,
+      "message": "I think the current implementation is fine. We can muck with it further if/when it ever shows up high on some profile.\n\n\u003e the cost of checking for null\n\nDepends: the `null` sentinel has to be loaded from the instance and compared against; how expensive that is depends on how recently it\u0027s been used before (because the value might still be around, or need to be reloaded).\n\n\u003e would it be the job of the scheduling pass to figure out the best choices here?\n\nIn theory, yes; in practice, I don\u0027t think it has an opinion.",
+      "parentUuid": "c25b0f08_2539f297",
       "range": {
         "startLine": 5646,
         "startChar": 0,

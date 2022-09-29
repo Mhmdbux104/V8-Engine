@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eea265ab_8d7a414a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-29T13:31:42Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "5c9ffbb43285520c2f230c24df030ceade6b24d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "39bd77e5_03ba8f64",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 2
@@ -37,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dbc97d25_36cec1b7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6126,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-29T13:31:42Z",
+      "side": 1,
+      "message": "I agree that it\u0027d be nicer to handle both cases here in the helper. I think adding a `Label* match` to `struct TypeCheck` would give you all you need to implement the null_succeeds case here, probably as easy as:\n```\nif (!check.obj_type.is_nullable()) {\n  __ emit_cond_jump(kEqual,\n                    check.null_succeeds ? check.match : check.no_match,\n                    kRefNull, check.obj_reg, check.null_reg(), frozen);\n}\n```\n(Or am I missing something?)\nEither way, I\u0027m fine with revisiting this in a follow-up.",
+      "parentUuid": "39bd77e5_03ba8f64",
+      "revId": "5c9ffbb43285520c2f230c24df030ceade6b24d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "88d36c0e_f5ee2d99",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 2
@@ -48,6 +83,29 @@
       "writtenOn": "2022-09-28T16:48:56Z",
       "side": 1,
       "message": "These operations will have to take care of `null` for `null_succeeds` in some way once they are implemented for the new op codes. I\u0027ll revisit the null check design when tackling these.",
+      "revId": "5c9ffbb43285520c2f230c24df030ceade6b24d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5501893_00b19e4a",
+        "filename": "test/mjsunit/wasm/gc-casts-subtypes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-09-29T13:31:42Z",
+      "side": 1,
+      "message": "80col",
+      "range": {
+        "startLine": 243,
+        "startChar": 80,
+        "endLine": 243,
+        "endChar": 87
+      },
       "revId": "5c9ffbb43285520c2f230c24df030ceade6b24d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
