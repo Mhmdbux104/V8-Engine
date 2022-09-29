@@ -18,8 +18,8 @@ namespace internal {
   VISIT(Disjunction)                      \
   VISIT(Alternative)                      \
   VISIT(Assertion)                        \
-  VISIT(CharacterClass)                   \
-  VISIT(ClassSet)                         \
+  VISIT(ClassRanges)                      \
+  VISIT(ClassSetExpression)               \
   VISIT(Atom)                             \
   VISIT(Quantifier)                       \
   VISIT(Capture)                          \
@@ -299,7 +299,7 @@ class CharacterSet final {
   base::Optional<StandardCharacterSet> standard_set_type_;
 };
 
-class RegExpCharacterClass final : public RegExpTree {
+class RegExpClassRanges final : public RegExpTree {
  public:
   // NEGATED: The character class is negated and should match everything but
   //     the specified ranges.
@@ -311,7 +311,7 @@ class RegExpCharacterClass final : public RegExpTree {
   };
   using CharacterClassFlags = base::Flags<Flag>;
 
-  RegExpCharacterClass(
+  RegExpClassRanges(
       Zone* zone, ZoneList<CharacterRange>* ranges,
       CharacterClassFlags character_class_flags = CharacterClassFlags())
       : set_(ranges), character_class_flags_(character_class_flags) {
@@ -321,10 +321,10 @@ class RegExpCharacterClass final : public RegExpTree {
       character_class_flags_ ^= NEGATED;
     }
   }
-  explicit RegExpCharacterClass(StandardCharacterSet standard_set_type)
+  explicit RegExpClassRanges(StandardCharacterSet standard_set_type)
       : set_(standard_set_type), character_class_flags_() {}
 
-  DECL_BOILERPLATE(CharacterClass);
+  DECL_BOILERPLATE(ClassRanges);
 
   bool IsTextElement() override { return true; }
   int min_match() override { return 1; }
@@ -357,15 +357,15 @@ class RegExpCharacterClass final : public RegExpTree {
   CharacterClassFlags character_class_flags_;
 };
 
-class RegExpClassSet final : public RegExpTree {
+class RegExpClassSetExpression final : public RegExpTree {
  public:
   enum class OperationType { kUnion, kIntersection, kSubtraction };
 
-  RegExpClassSet(OperationType op, bool is_negated,
-                 ZoneList<RegExpTree*>* operands)
+  RegExpClassSetExpression(OperationType op, bool is_negated,
+                           ZoneList<RegExpTree*>* operands)
       : operation_(op), is_negated_(is_negated), operands_(operands) {}
 
-  DECL_BOILERPLATE(ClassSet);
+  DECL_BOILERPLATE(ClassSetExpression);
 
   bool IsTextElement() override { return true; }
   // At least 1 character is consumed.
@@ -378,7 +378,7 @@ class RegExpClassSet final : public RegExpTree {
   const ZoneList<RegExpTree*>* operands() const { return operands_; }
 
  private:
-  RegExpCharacterClass* ToCharacterClass(Zone* zone);
+  RegExpClassRanges* ToCharacterClass(Zone* zone);
 
   // Recursively evaluates the tree rooted at |root|, computing the valid
   // CharacterRanges after applying all set operations and storing the result in
@@ -421,7 +421,7 @@ class TextElement final {
   enum TextType { ATOM, CHAR_CLASS };
 
   static TextElement Atom(RegExpAtom* atom);
-  static TextElement CharClass(RegExpCharacterClass* char_class);
+  static TextElement CharClass(RegExpClassRanges* char_class);
 
   int cp_offset() const { return cp_offset_; }
   void set_cp_offset(int cp_offset) { cp_offset_ = cp_offset; }
@@ -436,9 +436,9 @@ class TextElement final {
     return reinterpret_cast<RegExpAtom*>(tree());
   }
 
-  RegExpCharacterClass* char_class() const {
+  RegExpClassRanges* char_class() const {
     DCHECK(text_type() == CHAR_CLASS);
-    return reinterpret_cast<RegExpCharacterClass*>(tree());
+    return reinterpret_cast<RegExpClassRanges*>(tree());
   }
 
  private:

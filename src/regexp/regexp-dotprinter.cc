@@ -136,7 +136,7 @@ void DotPrinterImpl::VisitText(TextNode* that) {
         break;
       }
       case TextElement::CHAR_CLASS: {
-        RegExpCharacterClass* node = elm.char_class();
+        RegExpClassRanges* node = elm.char_class();
         os_ << "[";
         if (node->is_negated()) os_ << "^";
         for (int j = 0; j < node->ranges(zone)->length(); j++) {
