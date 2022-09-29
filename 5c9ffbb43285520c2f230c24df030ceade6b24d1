@@ -72,6 +72,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c5b5558a_7c92f211",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6126,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-29T14:44:22Z",
+      "side": 1,
+      "message": "Yes, actually I tried that out (still have it stashed, but forgot about it in the meantime 😊), the main issue are the cases like `BrOnAbstractType` where we don\u0027t even have two labels, `null_succeeds` is always false until it gets implemented, so I ended up passing the same label as match and no_match which made me very unhappy about it.\n\nFor now I will just add a `TODO\u0027 to reiterate this check once the casts are all implemented, then it might be more natural to have two labels in all cases.",
+      "parentUuid": "dbc97d25_36cec1b7",
+      "revId": "5c9ffbb43285520c2f230c24df030ceade6b24d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "88d36c0e_f5ee2d99",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 2
@@ -100,6 +118,30 @@
       "writtenOn": "2022-09-29T13:31:42Z",
       "side": 1,
       "message": "80col",
+      "range": {
+        "startLine": 243,
+        "startChar": 80,
+        "endLine": 243,
+        "endChar": 87
+      },
+      "revId": "5c9ffbb43285520c2f230c24df030ceade6b24d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e019de8_f2239ae2",
+        "filename": "test/mjsunit/wasm/gc-casts-subtypes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-29T14:44:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5501893_00b19e4a",
       "range": {
         "startLine": 243,
         "startChar": 80,
