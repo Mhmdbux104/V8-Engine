@@ -793,6 +793,8 @@ class V8_EXPORT_PRIVATE PagedNewSpace final : public NewSpace {
   }
 #endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
 
+  void ReleasePage(Page* page) { paged_space_.ReleasePage(page); }
+
  private:
   bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
                         AllocationOrigin origin,
