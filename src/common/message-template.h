@@ -701,7 +701,8 @@ namespace internal {
   /* AggregateError */                                                         \
   T(AllPromisesRejected, "All promises were rejected")                         \
   /* Web snapshots */                                                          \
-  T(WebSnapshotError, "Web snapshot failed: %")
+  T(WebSnapshotError, "Web snapshot failed: %")                                \
+  T(InvalidRawJsonValue, "Invalid value for JSON.rawJSON")
 
 enum class MessageTemplate {
 #define TEMPLATE(NAME, STRING) k##NAME,
