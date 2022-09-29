@@ -43,7 +43,7 @@ TEST_F(FactoryCodeBuilderTest, Factory_CodeBuilder) {
 
 // This needs to be large enough to create a new nosnap Isolate, but smaller
 // than kMaximalCodeRangeSize so we can recover from the OOM.
-constexpr int kInstructionSize = 100 * MB;
+constexpr int kInstructionSize = kMaximalCodeRangeSize - 16 * MB;
 static_assert(kInstructionSize < kMaximalCodeRangeSize ||
               !kPlatformRequiresCodeRange);
 

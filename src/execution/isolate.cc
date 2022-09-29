@@ -4280,8 +4280,9 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 #else
     // Check if the system has more than 4GB of physical memory by comparing the
     // old space size with respective threshold value.
-    is_short_builtin_calls_enabled_ = (heap_.MaxOldGenerationSize() >=
-                                       kShortBuiltinCallsOldSpaceSizeThreshold);
+    // is_short_builtin_calls_enabled_ = (heap_.MaxOldGenerationSize() >=
+    //                                    kShortBuiltinCallsOldSpaceSizeThreshold);
+    is_short_builtin_calls_enabled_ = true;
 #endif  // defined(V8_OS_ANDROID)
     // Additionally, enable if there is already a process-wide CodeRange that
     // has re-embedded builtins.

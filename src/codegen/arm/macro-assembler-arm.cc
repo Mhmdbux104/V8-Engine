@@ -288,7 +288,9 @@ void TurboAssembler::CallBuiltin(Builtin builtin, Condition cond) {
       break;
     }
     case BuiltinCallJumpMode::kPCRelative:
-      UNREACHABLE();
+      bl(static_cast<int>(builtin) * kInstrSize, cond,
+         RelocInfo::NEAR_BUILTIN_ENTRY);
+      break;
     case BuiltinCallJumpMode::kIndirect:
       ldr(ip, EntryFromBuiltinAsOperand(builtin));
       Call(ip, cond);
@@ -320,7 +322,9 @@ void TurboAssembler::TailCallBuiltin(Builtin builtin, Condition cond) {
       break;
     }
     case BuiltinCallJumpMode::kPCRelative:
-      UNREACHABLE();
+      b(static_cast<int>(builtin) * kInstrSize, cond,
+        RelocInfo::NEAR_BUILTIN_ENTRY);
+      break;
     case BuiltinCallJumpMode::kIndirect:
       ldr(ip, EntryFromBuiltinAsOperand(builtin));
       Jump(ip, cond);
