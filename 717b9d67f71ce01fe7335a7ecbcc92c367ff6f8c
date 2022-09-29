@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "656e68d2_13972b35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-29T15:53:41Z",
+      "side": 1,
+      "message": "I\u0027m not done, but already sending some comments. I\u0027m very sorry that it took me so long to get to this.",
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb67623b_321b168f",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-29T15:53:41Z",
+      "side": 1,
+      "message": "nit: How about removing the `return true;` from the macro and instead just emit it once?",
+      "range": {
+        "startLine": 1219,
+        "startChar": 4,
+        "endLine": 1219,
+        "endChar": 16
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f6330cd_3ea13167",
@@ -37,6 +77,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48afb4db_060900ff",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-29T15:53:41Z",
+      "side": 1,
+      "message": "We usually use anonymous namespaces for this purpose.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a70c64_7acec665",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-29T15:53:41Z",
+      "side": 1,
+      "message": "I find the name of this method a bit surprising, what does it mean?",
+      "range": {
+        "startLine": 66,
+        "startChar": 13,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b02c7d8_287f3a90",
         "filename": "src/compiler/revectorizer.cc",
         "patchSetId": 16
@@ -48,6 +134,190 @@
       "writtenOn": "2022-09-08T23:22:20Z",
       "side": 1,
       "message": "Would it be possible to simplify this by only recording 128-bit stores? We can check whether the representation is kSimd128, and reduce this to a DCHECK. Perhaps there\u0027s another reason to record all stores that I\u0027m missing? It looks like reducing the store chains also return false on non-continuous stores.",
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f3e38a_5a043335",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-29T15:53:41Z",
+      "side": 1,
+      "message": "nit: \"Type\" sounds like type-system, how about `AllSameOperator`?",
+      "range": {
+        "startLine": 118,
+        "startChar": 12,
+        "endLine": 118,
+        "endChar": 23
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2825e203_53b4598b",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-29T15:53:41Z",
+      "side": 1,
+      "message": "Sometimes the operator has additional properties which might matter. How about comparing `-\u003eop()`, this should also work usually and seems a bit safer.",
+      "range": {
+        "startLine": 119,
+        "startChar": 36,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6807b7eb_9cf3aadd",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-29T15:53:41Z",
+      "side": 1,
+      "message": "nit: Why not `return nodes_ \u003d\u003d node_group;`?",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395840e9_30e03ea9",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-29T15:53:41Z",
+      "side": 1,
+      "message": "nit: We normally don\u0027t use `unsigned`, but rather `size_t` for indices.",
+      "range": {
+        "startLine": 44,
+        "startChar": 23,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a5153c_154f63ef",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-29T15:53:41Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t really add information. I\u0027d rather remove it.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f965a1_ed1efaea",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-29T15:53:41Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 54,
+        "startChar": 18,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfbfb6f9_804f4957",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-29T15:53:41Z",
+      "side": 1,
+      "message": "nit: `BuildTree`",
+      "range": {
+        "startLine": 95,
+        "startChar": 35,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b5ddfc_b51d58b1",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-09-29T15:53:41Z",
+      "side": 1,
+      "message": "The style-guide says parameters should be lower-case.",
+      "range": {
+        "startLine": 96,
+        "startChar": 72,
+        "endLine": 96,
+        "endChar": 77
+      },
       "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
