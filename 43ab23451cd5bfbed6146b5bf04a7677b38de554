@@ -159,6 +159,30 @@
       },
       "revId": "43ab23451cd5bfbed6146b5bf04a7677b38de554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "583e163e_1cd257e8",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-09-29T10:01:01Z",
+      "side": 1,
+      "message": "I wanted to have it outside of the sweeper, yes :/\n\nWe do some other accounting from in there as well, so I guess we don\u0027t make it worse.",
+      "parentUuid": "44c510e3_1db998a5",
+      "range": {
+        "startLine": 611,
+        "startChar": 32,
+        "endLine": 611,
+        "endChar": 41
+      },
+      "revId": "43ab23451cd5bfbed6146b5bf04a7677b38de554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
