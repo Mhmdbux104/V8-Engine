@@ -292,6 +292,7 @@
   'RunJSObjectsTest.*': [SKIP],
   'RunJSOpsTest.*': [SKIP],
   'RunTailCallsTest.*': [SKIP],
+  'RunBytecodeGraphBuilderTest.*': [SKIP],
 
   # Tests generated irregexp code.
   'RegExpTestWithContext.RegExpInterruptReentrantExecution': [SKIP],

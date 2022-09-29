@@ -15,20 +15,20 @@
 #include "src/interpreter/interpreter.h"
 #include "src/objects/objects-inl.h"
 #include "src/parsing/parse-info.h"
-#include "test/cctest/cctest.h"
+#include "test/unittests/test-utils.h"
 
 namespace v8 {
 namespace internal {
 namespace compiler {
 
-#define SHARD_TEST_BY_2(x)    \
-  TEST(x##_0) { Test##x(0); } \
-  TEST(x##_1) { Test##x(1); }
-#define SHARD_TEST_BY_4(x)    \
-  TEST(x##_0) { Test##x(0); } \
-  TEST(x##_1) { Test##x(1); } \
-  TEST(x##_2) { Test##x(2); } \
-  TEST(x##_3) { Test##x(3); }
+#define SHARD_TEST_BY_2(x)                                   \
+  TEST_F(RunBytecodeGraphBuilderTest, x##_0) { Test##x(0); } \
+  TEST_F(RunBytecodeGraphBuilderTest, x##_1) { Test##x(1); }
+#define SHARD_TEST_BY_4(x)                                   \
+  TEST_F(RunBytecodeGraphBuilderTest, x##_0) { Test##x(0); } \
+  TEST_F(RunBytecodeGraphBuilderTest, x##_1) { Test##x(1); } \
+  TEST_F(RunBytecodeGraphBuilderTest, x##_2) { Test##x(2); } \
+  TEST_F(RunBytecodeGraphBuilderTest, x##_3) { Test##x(3); }
 
 static const char kFunctionName[] = "f";
 
@@ -54,6 +54,22 @@ static MaybeHandle<Object> CallFunction(Isolate* isolate,
   return Execution::Call(isolate, function,
                          isolate->factory()->undefined_value(), sizeof...(args),
                          argv);
+}
+
+static v8::Local<v8::Value> CompileRun(v8::Isolate* isolate,
+                                       const char* source) {
+  v8::Local<v8::Context> context = isolate->GetCurrentContext();
+  v8::Local<v8::Script> script =
+      v8::Script::Compile(
+          context, v8::String::NewFromUtf8(isolate, source).ToLocalChecked())
+          .ToLocalChecked();
+
+  v8::Local<v8::Value> result;
+  if (script->Run(context).ToLocal(&result)) {
+    return result;
+  } else {
+    return v8::Local<v8::Value>();
+  }
 }
 
 template <class... A>
@@ -102,8 +118,8 @@ class BytecodeGraphTester {
     return try_catch.Message();
   }
 
-  static Handle<Object> NewObject(const char* script) {
-    return v8::Utils::OpenHandle(*CompileRun(script));
+  static Handle<Object> NewObject(v8::Isolate* v8_isolate, const char* script) {
+    return v8::Utils::OpenHandle(*CompileRun(v8_isolate, script));
   }
 
  private:
@@ -111,10 +127,15 @@ class BytecodeGraphTester {
   const char* script_;
 
   Handle<JSFunction> GetFunction(const char* functionName) {
-    CompileRun(script_);
+    v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+    v8::Local<v8::Context> context = v8_isolate->GetCurrentContext();
+
+    CompileRun(v8_isolate, script_);
+
     Local<Function> api_function = Local<Function>::Cast(
-        CcTest::global()
-            ->Get(CcTest::isolate()->GetCurrentContext(), v8_str(functionName))
+        context->Global()
+            ->Get(context, v8::String::NewFromUtf8(v8_isolate, functionName)
+                               .ToLocalChecked())
             .ToLocalChecked());
     Handle<JSFunction> function =
         Handle<JSFunction>::cast(v8::Utils::OpenHandle(*api_function));
@@ -185,9 +206,200 @@ struct ExpectedSnippet {
   }
 };
 
-TEST(BytecodeGraphBuilderReturnStatements) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+class RunBytecodeGraphBuilderTest : public TestWithContext {
+ public:
+  void TestBytecodeGraphBuilderNamedStore(size_t shard) {
+    Factory* factory = i_isolate()->factory();
+
+    ExpectedSnippet<1> snippets[] = {
+        {"return p1.val = 20;",
+         {factory->NewNumberFromInt(20),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
+        {"p1.type = 'int'; return p1.type;",
+         {factory->NewStringFromStaticChars("int"),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
+        {"p1.name = 'def'; return p1[\"name\"];",
+         {factory->NewStringFromStaticChars("def"),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({name : 'abc'})")}},
+        {"'use strict'; p1.val = 20; return p1.val;",
+         {factory->NewNumberFromInt(20),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10 })")}},
+        {"'use strict'; return p1.type = 'int';",
+         {factory->NewStringFromStaticChars("int"),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
+        {"'use strict'; p1.val = 20; return p1[\"val\"];",
+         {factory->NewNumberFromInt(20),
+          BytecodeGraphTester::NewObject(v8_isolate(),
+                                         "({val : 10, name : 'abc'})")}},
+        {"var b = 'abc';\n" REPEAT_127(
+             SPACE, " p1.name = b; ") " p1.name = 'def'; return p1.name;\n",
+         {factory->NewStringFromStaticChars("def"),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({name : 'abc'})")}},
+        {"'use strict'; var b = 'def';\n" REPEAT_127(
+             SPACE, " p1.name = 'abc'; ") "p1.name = b; return p1.name;\n",
+         {factory->NewStringFromStaticChars("def"),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({ name : 'abc'})")}},
+    };
+
+    for (size_t i = 0; i < arraysize(snippets); i++) {
+      if ((i % 2) != shard) continue;
+      base::ScopedVector<char> script(3072);
+      SNPrintF(script, "function %s(p1) { %s };\n%s({});", kFunctionName,
+               snippets[i].code_snippet, kFunctionName);
+
+      BytecodeGraphTester tester(i_isolate(), script.begin());
+      auto callable = tester.GetCallable<Handle<Object>>();
+      Handle<Object> return_value =
+          callable(snippets[i].parameter(0)).ToHandleChecked();
+      CHECK(return_value->SameValue(*snippets[i].return_value()));
+    }
+  }
+
+  void TestBytecodeGraphBuilderKeyedStore(size_t shard) {
+    Isolate* isolate = i_isolate();
+    Factory* factory = isolate->factory();
+
+    ExpectedSnippet<2> snippets[] = {
+        {"p1[p2] = 20; return p1[p2];",
+         {factory->NewNumberFromInt(20),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})"),
+          factory->NewStringFromStaticChars("val")}},
+        {"return p1[100] = 'def';",
+         {factory->NewStringFromStaticChars("def"),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({100 : 'abc'})"),
+          factory->NewNumberFromInt(0)}},
+        {"var b = 100; p1[b] = 'def'; return p1[b];",
+         {factory->NewStringFromStaticChars("def"),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({100 : 'abc'})"),
+          factory->NewNumberFromInt(0)}},
+        {"'use strict'; p1[p2] = 20; return p1[p2];",
+         {factory->NewNumberFromInt(20),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10 })"),
+          factory->NewStringFromStaticChars("val")}},
+        {"'use strict'; return p1[100] = 20;",
+         {factory->NewNumberFromInt(20),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({100 : 10})"),
+          factory->NewNumberFromInt(0)}},
+        {"'use strict'; var b = p2; p1[b] = 'def'; return p1[b];",
+         {factory->NewStringFromStaticChars("def"),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({100 : 'abc'})"),
+          factory->NewNumberFromInt(100)}},
+        {"var b;\n" REPEAT_127(
+             SPACE, " b = p1[p2]; ") " p1[p2] = 'def'; return p1[p2];\n",
+         {factory->NewStringFromStaticChars("def"),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({100 : 'abc'})"),
+          factory->NewNumberFromInt(100)}},
+        {"'use strict'; var b;\n" REPEAT_127(
+             SPACE, " b = p1[p2]; ") " p1[p2] = 'def'; return p1[p2];\n",
+         {factory->NewStringFromStaticChars("def"),
+          BytecodeGraphTester::NewObject(v8_isolate(), "({ 100 : 'abc'})"),
+          factory->NewNumberFromInt(100)}},
+    };
+
+    for (size_t i = 0; i < arraysize(snippets); i++) {
+      if ((i % 2) != shard) continue;
+      base::ScopedVector<char> script(2048);
+      SNPrintF(script, "function %s(p1, p2) { %s };\n%s({});", kFunctionName,
+               snippets[i].code_snippet, kFunctionName);
+
+      BytecodeGraphTester tester(isolate, script.begin());
+      auto callable = tester.GetCallable<Handle<Object>>();
+      Handle<Object> return_value =
+          callable(snippets[i].parameter(0)).ToHandleChecked();
+      CHECK(return_value->SameValue(*snippets[i].return_value()));
+    }
+  }
+
+  void TestBytecodeGraphBuilderGlobals(size_t shard) {
+    Isolate* isolate = i_isolate();
+    Factory* factory = isolate->factory();
+
+    ExpectedSnippet<0> snippets[] = {
+        {"var global = 321;\n function f() { return global; };\n f();",
+         {factory->NewNumberFromInt(321)}},
+        {"var global = 321;\n"
+         "function f() { global = 123; return global };\n f();",
+         {factory->NewNumberFromInt(123)}},
+        {"var global = function() { return 'abc'};\n"
+         "function f() { return global(); };\n f();",
+         {factory->NewStringFromStaticChars("abc")}},
+        {"var global = 456;\n"
+         "function f() { 'use strict'; return global; };\n f();",
+         {factory->NewNumberFromInt(456)}},
+        {"var global = 987;\n"
+         "function f() { 'use strict'; global = 789; return global };\n f();",
+         {factory->NewNumberFromInt(789)}},
+        {"var global = function() { return 'xyz'};\n"
+         "function f() { 'use strict'; return global(); };\n f();",
+         {factory->NewStringFromStaticChars("xyz")}},
+        {"var global = 'abc'; var global_obj = {val:123};\n"
+         "function f() {\n" REPEAT_127(
+             SPACE, " var b = global_obj.name;\n") "return global; };\n f();\n",
+         {factory->NewStringFromStaticChars("abc")}},
+        {"var global = 'abc'; var global_obj = {val:123};\n"
+         "function f() { 'use strict';\n" REPEAT_127(
+             SPACE, " var b = global_obj.name;\n") "global = 'xyz'; return "
+                                                   "global };\n f();\n",
+         {factory->NewStringFromStaticChars("xyz")}},
+        {"function f() { return typeof(undeclared_var); }\n; f();\n",
+         {factory->NewStringFromStaticChars("undefined")}},
+        {"var defined_var = 10; function f() { return typeof(defined_var); "
+         "}\n; "
+         "f();\n",
+         {factory->NewStringFromStaticChars("number")}},
+    };
+
+    for (size_t i = 0; i < arraysize(snippets); i++) {
+      if ((i % 2) != shard) continue;
+      BytecodeGraphTester tester(isolate, snippets[i].code_snippet);
+      auto callable = tester.GetCallable<>();
+      Handle<Object> return_value = callable().ToHandleChecked();
+      CHECK(return_value->SameValue(*snippets[i].return_value()));
+    }
+  }
+
+  void TestJumpWithConstantsAndWideConstants(size_t shard) {
+    const int kStep = 46;
+    int start = static_cast<int>(7 + 17 * shard);
+    for (int constants = start; constants < 300; constants += kStep) {
+      std::stringstream filler_os;
+      // Generate a string that consumes constant pool entries and
+      // spread out branch distances in script below.
+      for (int i = 0; i < constants; i++) {
+        filler_os << "var x_ = 'x_" << i << "';\n";
+      }
+      std::string filler(filler_os.str());
+
+      std::stringstream script_os;
+      script_os << "function " << kFunctionName << "(a) {\n";
+      script_os << "  " << filler;
+      script_os << "  for (var i = a; i < 2; i++) {\n";
+      script_os << "  " << filler;
+      script_os << "    if (i == 0) { " << filler << "i = 10; continue; }\n";
+      script_os << "    else if (i == a) { " << filler << "i = 12; break; }\n";
+      script_os << "    else { " << filler << " }\n";
+      script_os << "  }\n";
+      script_os << "  return i;\n";
+      script_os << "}\n";
+      script_os << kFunctionName << "(0);\n";
+      std::string script(script_os.str());
+
+      Isolate* isolate = i_isolate();
+      Factory* factory = isolate->factory();
+      BytecodeGraphTester tester(isolate, script.c_str());
+      auto callable = tester.GetCallable<Handle<Object>>();
+      for (int a = 0; a < 3; a++) {
+        Handle<Object> return_val =
+            callable(factory->NewNumberFromInt(a)).ToHandleChecked();
+        static const int results[] = {11, 12, 2};
+        CHECK_EQ(Handle<Smi>::cast(return_val)->value(), results[a]);
+      }
+    }
+  }
+};
+
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderReturnStatements) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -219,9 +431,8 @@ TEST(BytecodeGraphBuilderReturnStatements) {
   }
 }
 
-TEST(BytecodeGraphBuilderPrimitiveExpressions) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderPrimitiveExpressions) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -244,9 +455,8 @@ TEST(BytecodeGraphBuilderPrimitiveExpressions) {
   }
 }
 
-TEST(BytecodeGraphBuilderTwoParameterTests) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderTwoParameterTests) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<2> snippets[] = {
@@ -302,33 +512,31 @@ TEST(BytecodeGraphBuilderTwoParameterTests) {
   }
 }
 
-
-TEST(BytecodeGraphBuilderNamedLoad) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderNamedLoad) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<1> snippets[] = {
       {"return p1.val;",
        {factory->NewNumberFromInt(10),
-        BytecodeGraphTester::NewObject("({val : 10})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
       {"return p1[\"name\"];",
        {factory->NewStringFromStaticChars("abc"),
-        BytecodeGraphTester::NewObject("({name : 'abc'})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(), "({name : 'abc'})")}},
       {"'use strict'; return p1.val;",
        {factory->NewNumberFromInt(10),
-        BytecodeGraphTester::NewObject("({val : 10 })")}},
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10 })")}},
       {"'use strict'; return p1[\"val\"];",
        {factory->NewNumberFromInt(10),
-        BytecodeGraphTester::NewObject("({val : 10, name : 'abc'})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(),
+                                       "({val : 10, name : 'abc'})")}},
       {"var b;\n" REPEAT_127(SPACE, " b = p1.name; ") " return p1.name;\n",
        {factory->NewStringFromStaticChars("abc"),
-        BytecodeGraphTester::NewObject("({name : 'abc'})")}},
-      {"'use strict'; var b;\n"
-       REPEAT_127(SPACE, " b = p1.name; ")
-       "return p1.name;\n",
+        BytecodeGraphTester::NewObject(v8_isolate(), "({name : 'abc'})")}},
+      {"'use strict'; var b;\n" REPEAT_127(
+           SPACE, " b = p1.name; ") "return p1.name;\n",
        {factory->NewStringFromStaticChars("abc"),
-        BytecodeGraphTester::NewObject("({ name : 'abc'})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(), "({ name : 'abc'})")}},
   };
 
   for (size_t i = 0; i < arraysize(snippets); i++) {
@@ -344,44 +552,43 @@ TEST(BytecodeGraphBuilderNamedLoad) {
   }
 }
 
-TEST(BytecodeGraphBuilderKeyedLoad) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderKeyedLoad) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<2> snippets[] = {
       {"return p1[p2];",
        {factory->NewNumberFromInt(10),
-        BytecodeGraphTester::NewObject("({val : 10})"),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})"),
         factory->NewStringFromStaticChars("val")}},
       {"return p1[100];",
        {factory->NewStringFromStaticChars("abc"),
-        BytecodeGraphTester::NewObject("({100 : 'abc'})"),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({100 : 'abc'})"),
         factory->NewNumberFromInt(0)}},
       {"var b = 100; return p1[b];",
        {factory->NewStringFromStaticChars("abc"),
-        BytecodeGraphTester::NewObject("({100 : 'abc'})"),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({100 : 'abc'})"),
         factory->NewNumberFromInt(0)}},
       {"'use strict'; return p1[p2];",
        {factory->NewNumberFromInt(10),
-        BytecodeGraphTester::NewObject("({val : 10 })"),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10 })"),
         factory->NewStringFromStaticChars("val")}},
       {"'use strict'; return p1[100];",
        {factory->NewNumberFromInt(10),
-        BytecodeGraphTester::NewObject("({100 : 10})"),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({100 : 10})"),
         factory->NewNumberFromInt(0)}},
       {"'use strict'; var b = p2; return p1[b];",
        {factory->NewStringFromStaticChars("abc"),
-        BytecodeGraphTester::NewObject("({100 : 'abc'})"),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({100 : 'abc'})"),
         factory->NewNumberFromInt(100)}},
       {"var b;\n" REPEAT_127(SPACE, " b = p1[p2]; ") " return p1[p2];\n",
        {factory->NewStringFromStaticChars("abc"),
-        BytecodeGraphTester::NewObject("({100 : 'abc'})"),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({100 : 'abc'})"),
         factory->NewNumberFromInt(100)}},
       {"'use strict'; var b;\n" REPEAT_127(SPACE,
                                            " b = p1[p2]; ") "return p1[p2];\n",
        {factory->NewStringFromStaticChars("abc"),
-        BytecodeGraphTester::NewObject("({ 100 : 'abc'})"),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({ 100 : 'abc'})"),
         factory->NewNumberFromInt(100)}},
   };
 
@@ -399,129 +606,27 @@ TEST(BytecodeGraphBuilderKeyedLoad) {
   }
 }
 
-void TestBytecodeGraphBuilderNamedStore(size_t shard) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
-  Factory* factory = isolate->factory();
-
-  ExpectedSnippet<1> snippets[] = {
-      {"return p1.val = 20;",
-       {factory->NewNumberFromInt(20),
-        BytecodeGraphTester::NewObject("({val : 10})")}},
-      {"p1.type = 'int'; return p1.type;",
-       {factory->NewStringFromStaticChars("int"),
-        BytecodeGraphTester::NewObject("({val : 10})")}},
-      {"p1.name = 'def'; return p1[\"name\"];",
-       {factory->NewStringFromStaticChars("def"),
-        BytecodeGraphTester::NewObject("({name : 'abc'})")}},
-      {"'use strict'; p1.val = 20; return p1.val;",
-       {factory->NewNumberFromInt(20),
-        BytecodeGraphTester::NewObject("({val : 10 })")}},
-      {"'use strict'; return p1.type = 'int';",
-       {factory->NewStringFromStaticChars("int"),
-        BytecodeGraphTester::NewObject("({val : 10})")}},
-      {"'use strict'; p1.val = 20; return p1[\"val\"];",
-       {factory->NewNumberFromInt(20),
-        BytecodeGraphTester::NewObject("({val : 10, name : 'abc'})")}},
-      {"var b = 'abc';\n" REPEAT_127(
-           SPACE, " p1.name = b; ") " p1.name = 'def'; return p1.name;\n",
-       {factory->NewStringFromStaticChars("def"),
-        BytecodeGraphTester::NewObject("({name : 'abc'})")}},
-      {"'use strict'; var b = 'def';\n" REPEAT_127(
-           SPACE, " p1.name = 'abc'; ") "p1.name = b; return p1.name;\n",
-       {factory->NewStringFromStaticChars("def"),
-        BytecodeGraphTester::NewObject("({ name : 'abc'})")}},
-  };
-
-  for (size_t i = 0; i < arraysize(snippets); i++) {
-    if ((i % 2) != shard) continue;
-    base::ScopedVector<char> script(3072);
-    SNPrintF(script, "function %s(p1) { %s };\n%s({});", kFunctionName,
-             snippets[i].code_snippet, kFunctionName);
-
-    BytecodeGraphTester tester(isolate, script.begin());
-    auto callable = tester.GetCallable<Handle<Object>>();
-    Handle<Object> return_value =
-        callable(snippets[i].parameter(0)).ToHandleChecked();
-    CHECK(return_value->SameValue(*snippets[i].return_value()));
-  }
-}
-
 SHARD_TEST_BY_2(BytecodeGraphBuilderNamedStore)
-
-void TestBytecodeGraphBuilderKeyedStore(size_t shard) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
-  Factory* factory = isolate->factory();
-
-  ExpectedSnippet<2> snippets[] = {
-      {"p1[p2] = 20; return p1[p2];",
-       {factory->NewNumberFromInt(20),
-        BytecodeGraphTester::NewObject("({val : 10})"),
-        factory->NewStringFromStaticChars("val")}},
-      {"return p1[100] = 'def';",
-       {factory->NewStringFromStaticChars("def"),
-        BytecodeGraphTester::NewObject("({100 : 'abc'})"),
-        factory->NewNumberFromInt(0)}},
-      {"var b = 100; p1[b] = 'def'; return p1[b];",
-       {factory->NewStringFromStaticChars("def"),
-        BytecodeGraphTester::NewObject("({100 : 'abc'})"),
-        factory->NewNumberFromInt(0)}},
-      {"'use strict'; p1[p2] = 20; return p1[p2];",
-       {factory->NewNumberFromInt(20),
-        BytecodeGraphTester::NewObject("({val : 10 })"),
-        factory->NewStringFromStaticChars("val")}},
-      {"'use strict'; return p1[100] = 20;",
-       {factory->NewNumberFromInt(20),
-        BytecodeGraphTester::NewObject("({100 : 10})"),
-        factory->NewNumberFromInt(0)}},
-      {"'use strict'; var b = p2; p1[b] = 'def'; return p1[b];",
-       {factory->NewStringFromStaticChars("def"),
-        BytecodeGraphTester::NewObject("({100 : 'abc'})"),
-        factory->NewNumberFromInt(100)}},
-      {"var b;\n" REPEAT_127(
-           SPACE, " b = p1[p2]; ") " p1[p2] = 'def'; return p1[p2];\n",
-       {factory->NewStringFromStaticChars("def"),
-        BytecodeGraphTester::NewObject("({100 : 'abc'})"),
-        factory->NewNumberFromInt(100)}},
-      {"'use strict'; var b;\n" REPEAT_127(
-           SPACE, " b = p1[p2]; ") " p1[p2] = 'def'; return p1[p2];\n",
-       {factory->NewStringFromStaticChars("def"),
-        BytecodeGraphTester::NewObject("({ 100 : 'abc'})"),
-        factory->NewNumberFromInt(100)}},
-  };
-
-  for (size_t i = 0; i < arraysize(snippets); i++) {
-    if ((i % 2) != shard) continue;
-    base::ScopedVector<char> script(2048);
-    SNPrintF(script, "function %s(p1, p2) { %s };\n%s({});", kFunctionName,
-             snippets[i].code_snippet, kFunctionName);
-
-    BytecodeGraphTester tester(isolate, script.begin());
-    auto callable = tester.GetCallable<Handle<Object>>();
-    Handle<Object> return_value =
-        callable(snippets[i].parameter(0)).ToHandleChecked();
-    CHECK(return_value->SameValue(*snippets[i].return_value()));
-  }
-}
 
 SHARD_TEST_BY_2(BytecodeGraphBuilderKeyedStore)
 
-TEST(BytecodeGraphBuilderPropertyCall) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderPropertyCall) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<1> snippets[] = {
       {"return p1.func();",
        {factory->NewNumberFromInt(25),
-        BytecodeGraphTester::NewObject("({func() { return 25; }})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(),
+                                       "({func() { return 25; }})")}},
       {"return p1.func('abc');",
        {factory->NewStringFromStaticChars("abc"),
-        BytecodeGraphTester::NewObject("({func(a) { return a; }})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(),
+                                       "({func(a) { return a; }})")}},
       {"return p1.func(1, 2, 3, 4, 5, 6, 7, 8);",
        {factory->NewNumberFromInt(36),
         BytecodeGraphTester::NewObject(
+            v8_isolate(),
             "({func(a, b, c, d, e, f, g, h) {\n"
             "  return a + b + c + d + e + f + g + h;}})")}},
   };
@@ -539,9 +644,8 @@ TEST(BytecodeGraphBuilderPropertyCall) {
   }
 }
 
-TEST(BytecodeGraphBuilderCallNew) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderCallNew) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -575,9 +679,8 @@ TEST(BytecodeGraphBuilderCallNew) {
   }
 }
 
-TEST(BytecodeGraphBuilderCreateClosure) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderCreateClosure) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -611,16 +714,16 @@ TEST(BytecodeGraphBuilderCreateClosure) {
   }
 }
 
-TEST(BytecodeGraphBuilderCallRuntime) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderCallRuntime) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<1> snippets[] = {
       {"function f(arg0) { return %MaxSmi(); }\nf()",
        {factory->NewNumberFromInt(Smi::kMaxValue), factory->undefined_value()}},
       {"function f(arg0) { return %IsArray(arg0) }\nf(undefined)",
-       {factory->true_value(), BytecodeGraphTester::NewObject("[1, 2, 3]")}},
+       {factory->true_value(),
+        BytecodeGraphTester::NewObject(v8_isolate(), "[1, 2, 3]")}},
       {"function f(arg0) { return %Add(arg0, 2) }\nf(1)",
        {factory->NewNumberFromInt(5), factory->NewNumberFromInt(3)}},
   };
@@ -634,63 +737,14 @@ TEST(BytecodeGraphBuilderCallRuntime) {
   }
 }
 
-void TestBytecodeGraphBuilderGlobals(size_t shard) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
-  Factory* factory = isolate->factory();
-
-  ExpectedSnippet<0> snippets[] = {
-      {"var global = 321;\n function f() { return global; };\n f();",
-       {factory->NewNumberFromInt(321)}},
-      {"var global = 321;\n"
-       "function f() { global = 123; return global };\n f();",
-       {factory->NewNumberFromInt(123)}},
-      {"var global = function() { return 'abc'};\n"
-       "function f() { return global(); };\n f();",
-       {factory->NewStringFromStaticChars("abc")}},
-      {"var global = 456;\n"
-       "function f() { 'use strict'; return global; };\n f();",
-       {factory->NewNumberFromInt(456)}},
-      {"var global = 987;\n"
-       "function f() { 'use strict'; global = 789; return global };\n f();",
-       {factory->NewNumberFromInt(789)}},
-      {"var global = function() { return 'xyz'};\n"
-       "function f() { 'use strict'; return global(); };\n f();",
-       {factory->NewStringFromStaticChars("xyz")}},
-      {"var global = 'abc'; var global_obj = {val:123};\n"
-       "function f() {\n" REPEAT_127(
-           SPACE, " var b = global_obj.name;\n") "return global; };\n f();\n",
-       {factory->NewStringFromStaticChars("abc")}},
-      {"var global = 'abc'; var global_obj = {val:123};\n"
-       "function f() { 'use strict';\n" REPEAT_127(
-           SPACE, " var b = global_obj.name;\n") "global = 'xyz'; return "
-                                                 "global };\n f();\n",
-       {factory->NewStringFromStaticChars("xyz")}},
-      {"function f() { return typeof(undeclared_var); }\n; f();\n",
-       {factory->NewStringFromStaticChars("undefined")}},
-      {"var defined_var = 10; function f() { return typeof(defined_var); }\n; "
-       "f();\n",
-       {factory->NewStringFromStaticChars("number")}},
-  };
-
-  for (size_t i = 0; i < arraysize(snippets); i++) {
-    if ((i % 2) != shard) continue;
-    BytecodeGraphTester tester(isolate, snippets[i].code_snippet);
-    auto callable = tester.GetCallable<>();
-    Handle<Object> return_value = callable().ToHandleChecked();
-    CHECK(return_value->SameValue(*snippets[i].return_value()));
-  }
-}
-
 SHARD_TEST_BY_2(BytecodeGraphBuilderGlobals)
 
-TEST(BytecodeGraphBuilderToObject) {
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderToObject) {
   // TODO(mythria): tests for ToObject. Needs ForIn.
 }
 
-TEST(BytecodeGraphBuilderToName) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderToName) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -730,15 +784,14 @@ TEST(BytecodeGraphBuilderToName) {
   }
 }
 
-TEST(BytecodeGraphBuilderLogicalNot) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderLogicalNot) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<1> snippets[] = {
       {"return !p1;",
        {factory->false_value(),
-        BytecodeGraphTester::NewObject("({val : 10})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
       {"return !p1;", {factory->true_value(), factory->NewNumberFromInt(0)}},
       {"return !p1;", {factory->true_value(), factory->undefined_value()}},
       {"return !p1;", {factory->false_value(), factory->NewNumberFromInt(10)}},
@@ -760,15 +813,14 @@ TEST(BytecodeGraphBuilderLogicalNot) {
   }
 }
 
-TEST(BytecodeGraphBuilderTypeOf) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderTypeOf) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<1> snippets[] = {
       {"return typeof p1;",
        {factory->NewStringFromStaticChars("object"),
-        BytecodeGraphTester::NewObject("({val : 10})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
       {"return typeof p1;",
        {factory->NewStringFromStaticChars("undefined"),
         factory->undefined_value()}},
@@ -795,9 +847,8 @@ TEST(BytecodeGraphBuilderTypeOf) {
   }
 }
 
-TEST(BytecodeGraphBuilderCompareTypeOf) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderCompareTypeOf) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<1> snippets[] = {
@@ -814,10 +865,11 @@ TEST(BytecodeGraphBuilderCompareTypeOf) {
       {"return typeof p1 === 'object';",
        {factory->true_value(), factory->null_value()}},
       {"return typeof p1 === 'object';",
-       {factory->true_value(), BytecodeGraphTester::NewObject("({val : 10})")}},
+       {factory->true_value(),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
       {"return typeof p1 === 'function';",
        {factory->false_value(),
-        BytecodeGraphTester::NewObject("({val : 10})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
       {"return typeof p1 === 'symbol';",
        {factory->true_value(), factory->NewSymbol()}},
       {"return typeof p1 === 'symbol';",
@@ -839,9 +891,8 @@ TEST(BytecodeGraphBuilderCompareTypeOf) {
   }
 }
 
-TEST(BytecodeGraphBuilderCountOperation) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderCountOperation) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<1> snippets[] = {
@@ -863,13 +914,13 @@ TEST(BytecodeGraphBuilderCountOperation) {
        {factory->NewNumberFromInt(29), factory->NewNumberFromInt(10)}},
       {"return p1.val--;",
        {factory->NewNumberFromInt(10),
-        BytecodeGraphTester::NewObject("({val : 10})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
       {"return ++p1['val'];",
        {factory->NewNumberFromInt(11),
-        BytecodeGraphTester::NewObject("({val : 10})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
       {"return ++p1[1];",
        {factory->NewNumberFromInt(11),
-        BytecodeGraphTester::NewObject("({1 : 10})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(), "({1 : 10})")}},
       {" function inner() { return p1 } return --p1;",
        {factory->NewNumberFromInt(9), factory->NewNumberFromInt(10)}},
       {" function inner() { return p1 } return p1--;",
@@ -891,28 +942,31 @@ TEST(BytecodeGraphBuilderCountOperation) {
   }
 }
 
-TEST(BytecodeGraphBuilderDelete) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderDelete) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<1> snippets[] = {
       {"return delete p1.val;",
-       {factory->true_value(), BytecodeGraphTester::NewObject("({val : 10})")}},
+       {factory->true_value(),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
       {"delete p1.val; return p1.val;",
        {factory->undefined_value(),
-        BytecodeGraphTester::NewObject("({val : 10})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
       {"delete p1.name; return p1.val;",
        {factory->NewNumberFromInt(10),
-        BytecodeGraphTester::NewObject("({val : 10, name:'abc'})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(),
+                                       "({val : 10, name:'abc'})")}},
       {"'use strict'; return delete p1.val;",
-       {factory->true_value(), BytecodeGraphTester::NewObject("({val : 10})")}},
+       {factory->true_value(),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
       {"'use strict'; delete p1.val; return p1.val;",
        {factory->undefined_value(),
-        BytecodeGraphTester::NewObject("({val : 10})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
       {"'use strict'; delete p1.name; return p1.val;",
        {factory->NewNumberFromInt(10),
-        BytecodeGraphTester::NewObject("({val : 10, name:'abc'})")}},
+        BytecodeGraphTester::NewObject(v8_isolate(),
+                                       "({val : 10, name:'abc'})")}},
   };
 
   for (size_t i = 0; i < arraysize(snippets); i++) {
@@ -928,9 +982,8 @@ TEST(BytecodeGraphBuilderDelete) {
   }
 }
 
-TEST(BytecodeGraphBuilderDeleteGlobal) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderDeleteGlobal) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -978,23 +1031,24 @@ TEST(BytecodeGraphBuilderDeleteGlobal) {
   }
 }
 
-TEST(BytecodeGraphBuilderDeleteLookupSlot) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderDeleteLookupSlot) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   // TODO(mythria): Add more tests when we have support for LdaLookupSlot.
-  const char* function_prologue = "var f;"
-                                  "var x = 1;"
-                                  "y = 10;"
-                                  "var obj = {val:10};"
-                                  "var z = 30;"
-                                  "function f1() {"
-                                  "  var z = 20;"
-                                  "  eval(\"function t() {";
-  const char* function_epilogue = "        }; f = t; t();\");"
-                                  "}"
-                                  "f1();";
+  const char* function_prologue =
+      "var f;"
+      "var x = 1;"
+      "y = 10;"
+      "var obj = {val:10};"
+      "var z = 30;"
+      "function f1() {"
+      "  var z = 20;"
+      "  eval(\"function t() {";
+  const char* function_epilogue =
+      "        }; f = t; t();\");"
+      "}"
+      "f1();";
 
   ExpectedSnippet<0> snippets[] = {
       {"return delete y;", {factory->true_value()}},
@@ -1013,22 +1067,23 @@ TEST(BytecodeGraphBuilderDeleteLookupSlot) {
   }
 }
 
-TEST(BytecodeGraphBuilderLookupSlot) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderLookupSlot) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
-  const char* function_prologue = "var f;"
-                                  "var x = 12;"
-                                  "y = 10;"
-                                  "var obj = {val:3.1414};"
-                                  "var z = 30;"
-                                  "function f1() {"
-                                  "  var z = 20;"
-                                  "  eval(\"function t() {";
-  const char* function_epilogue = "        }; f = t; t();\");"
-                                  "}"
-                                  "f1();";
+  const char* function_prologue =
+      "var f;"
+      "var x = 12;"
+      "y = 10;"
+      "var obj = {val:3.1414};"
+      "var z = 30;"
+      "function f1() {"
+      "  var z = 20;"
+      "  eval(\"function t() {";
+  const char* function_epilogue =
+      "        }; f = t; t();\");"
+      "}"
+      "f1();";
 
   ExpectedSnippet<0> snippets[] = {
       {"return x;", {factory->NewNumber(12)}},
@@ -1052,9 +1107,8 @@ TEST(BytecodeGraphBuilderLookupSlot) {
   }
 }
 
-TEST(BytecodeGraphBuilderLookupContextSlot) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderLookupContextSlot) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   // Testing with eval called in the current context.
@@ -1101,9 +1155,8 @@ TEST(BytecodeGraphBuilderLookupContextSlot) {
   }
 }
 
-TEST(BytecodeGraphBuilderLookupGlobalSlot) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderLookupGlobalSlot) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   // Testing with eval called in the current context.
@@ -1150,9 +1203,8 @@ TEST(BytecodeGraphBuilderLookupGlobalSlot) {
   }
 }
 
-TEST(BytecodeGraphBuilderLookupSlotWide) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderLookupSlotWide) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   const char* function_prologue =
@@ -1191,9 +1243,8 @@ TEST(BytecodeGraphBuilderLookupSlotWide) {
   }
 }
 
-TEST(BytecodeGraphBuilderCallLookupSlot) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderCallLookupSlot) {
+  Isolate* isolate = i_isolate();
 
   ExpectedSnippet<0> snippets[] = {
       {"g = function(){ return 2 }; eval(''); return g();",
@@ -1218,9 +1269,8 @@ TEST(BytecodeGraphBuilderCallLookupSlot) {
   }
 }
 
-TEST(BytecodeGraphBuilderEval) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderEval) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -1268,9 +1318,8 @@ TEST(BytecodeGraphBuilderEval) {
   }
 }
 
-TEST(BytecodeGraphBuilderEvalParams) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderEvalParams) {
+  Isolate* isolate = i_isolate();
 
   ExpectedSnippet<1> snippets[] = {
       {"var x = 10; return eval('x + p1;');",
@@ -1295,9 +1344,8 @@ TEST(BytecodeGraphBuilderEvalParams) {
   }
 }
 
-TEST(BytecodeGraphBuilderEvalGlobal) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderEvalGlobal) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -1368,9 +1416,8 @@ const char* get_code_snippet(Token::Value opcode) {
   }
 }
 
-TEST(BytecodeGraphBuilderCompare) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderCompare) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
   Handle<Object> lhs_values[] = {
       factory->NewNumberFromInt(10), factory->NewHeapNumber(3.45),
@@ -1403,36 +1450,42 @@ TEST(BytecodeGraphBuilderCompare) {
   }
 }
 
-TEST(BytecodeGraphBuilderTestIn) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderTestIn) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<2> snippets[] = {
       {"return p2 in p1;",
-       {factory->true_value(), BytecodeGraphTester::NewObject("({val : 10})"),
+       {factory->true_value(),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})"),
         factory->NewStringFromStaticChars("val")}},
       {"return p2 in p1;",
-       {factory->true_value(), BytecodeGraphTester::NewObject("[]"),
+       {factory->true_value(),
+        BytecodeGraphTester::NewObject(v8_isolate(), "[]"),
         factory->NewStringFromStaticChars("length")}},
       {"return p2 in p1;",
-       {factory->true_value(), BytecodeGraphTester::NewObject("[]"),
+       {factory->true_value(),
+        BytecodeGraphTester::NewObject(v8_isolate(), "[]"),
         factory->NewStringFromStaticChars("toString")}},
       {"return p2 in p1;",
-       {factory->true_value(), BytecodeGraphTester::NewObject("({val : 10})"),
+       {factory->true_value(),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})"),
         factory->NewStringFromStaticChars("toString")}},
       {"return p2 in p1;",
-       {factory->false_value(), BytecodeGraphTester::NewObject("({val : 10})"),
+       {factory->false_value(),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})"),
         factory->NewStringFromStaticChars("abc")}},
       {"return p2 in p1;",
-       {factory->false_value(), BytecodeGraphTester::NewObject("({val : 10})"),
+       {factory->false_value(),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})"),
         factory->NewNumberFromInt(10)}},
       {"return p2 in p1;",
-       {factory->true_value(), BytecodeGraphTester::NewObject("({10 : 'val'})"),
+       {factory->true_value(),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({10 : 'val'})"),
         factory->NewNumberFromInt(10)}},
       {"return p2 in p1;",
        {factory->false_value(),
-        BytecodeGraphTester::NewObject("({10 : 'val'})"),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({10 : 'val'})"),
         factory->NewNumberFromInt(1)}},
   };
 
@@ -1450,14 +1503,14 @@ TEST(BytecodeGraphBuilderTestIn) {
   }
 }
 
-TEST(BytecodeGraphBuilderTestInstanceOf) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderTestInstanceOf) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<1> snippets[] = {
       {"return p1 instanceof Object;",
-       {factory->true_value(), BytecodeGraphTester::NewObject("({val : 10})")}},
+       {factory->true_value(),
+        BytecodeGraphTester::NewObject(v8_isolate(), "({val : 10})")}},
       {"return p1 instanceof String;",
        {factory->false_value(), factory->NewStringFromStaticChars("string")}},
       {"var cons = function() {};"
@@ -1479,9 +1532,8 @@ TEST(BytecodeGraphBuilderTestInstanceOf) {
   }
 }
 
-TEST(BytecodeGraphBuilderTryCatch) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderTryCatch) {
+  Isolate* isolate = i_isolate();
 
   ExpectedSnippet<0> snippets[] = {
       {"var a = 1; try { a = 2 } catch(e) { a = 3 }; return a;",
@@ -1507,9 +1559,8 @@ TEST(BytecodeGraphBuilderTryCatch) {
   }
 }
 
-TEST(BytecodeGraphBuilderTryFinally1) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderTryFinally1) {
+  Isolate* isolate = i_isolate();
 
   ExpectedSnippet<0> snippets[] = {
       {"var a = 1; try { a = a + 1; } finally { a = a + 2; }; return a;",
@@ -1544,9 +1595,8 @@ TEST(BytecodeGraphBuilderTryFinally1) {
   }
 }
 
-TEST(BytecodeGraphBuilderTryFinally2) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderTryFinally2) {
+  Isolate* isolate = i_isolate();
 
   ExpectedSnippet<0, const char*> snippets[] = {
       {"var a = 1; try { a = 2; throw 23; } finally { a = 3 }; return a;",
@@ -1562,16 +1612,15 @@ TEST(BytecodeGraphBuilderTryFinally2) {
 
     BytecodeGraphTester tester(isolate, script.begin());
     v8::Local<v8::String> message = tester.CheckThrowsReturnMessage()->Get();
-    v8::Local<v8::String> expected_string = v8_str(snippets[i].return_value());
-    CHECK(
-        message->Equals(CcTest::isolate()->GetCurrentContext(), expected_string)
-            .FromJust());
+    v8::Local<v8::String> expected_string =
+        NewString(snippets[i].return_value());
+    CHECK(message->Equals(v8_isolate()->GetCurrentContext(), expected_string)
+              .FromJust());
   }
 }
 
-TEST(BytecodeGraphBuilderThrow) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderThrow) {
+  Isolate* isolate = i_isolate();
 
   // TODO(mythria): Add more tests when real try-catch and deoptimization
   // information are supported.
@@ -1590,16 +1639,15 @@ TEST(BytecodeGraphBuilderThrow) {
 
     BytecodeGraphTester tester(isolate, script.begin());
     v8::Local<v8::String> message = tester.CheckThrowsReturnMessage()->Get();
-    v8::Local<v8::String> expected_string = v8_str(snippets[i].return_value());
-    CHECK(
-        message->Equals(CcTest::isolate()->GetCurrentContext(), expected_string)
-            .FromJust());
+    v8::Local<v8::String> expected_string =
+        NewString(snippets[i].return_value());
+    CHECK(message->Equals(v8_isolate()->GetCurrentContext(), expected_string)
+              .FromJust());
   }
 }
 
-TEST(BytecodeGraphBuilderContext) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderContext) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -1654,9 +1702,8 @@ TEST(BytecodeGraphBuilderContext) {
   }
 }
 
-TEST(BytecodeGraphBuilderLoadContext) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderLoadContext) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<1> snippets[] = {
@@ -1718,9 +1765,9 @@ TEST(BytecodeGraphBuilderLoadContext) {
   }
 }
 
-TEST(BytecodeGraphBuilderCreateArgumentsNoParameters) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest,
+       BytecodeGraphBuilderCreateArgumentsNoParameters) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -1747,9 +1794,8 @@ TEST(BytecodeGraphBuilderCreateArgumentsNoParameters) {
   }
 }
 
-TEST(BytecodeGraphBuilderCreateArguments) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderCreateArguments) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<3> snippets[] = {
@@ -1792,9 +1838,8 @@ TEST(BytecodeGraphBuilderCreateArguments) {
   }
 }
 
-TEST(BytecodeGraphBuilderCreateRestArguments) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderCreateRestArguments) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<3> snippets[] = {
@@ -1834,18 +1879,16 @@ TEST(BytecodeGraphBuilderCreateRestArguments) {
   }
 }
 
-TEST(BytecodeGraphBuilderRegExpLiterals) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderRegExpLiterals) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
       {"return /abd/.exec('cccabbdd');", {factory->null_value()}},
       {"return /ab+d/.exec('cccabbdd')[0];",
        {factory->NewStringFromStaticChars("abbd")}},
-      {"var a = 3.1414;"
-       REPEAT_256(SPACE, "a = 3.1414;")
-       "return /ab+d/.exec('cccabbdd')[0];",
+      {"var a = 3.1414;" REPEAT_256(
+           SPACE, "a = 3.1414;") "return /ab+d/.exec('cccabbdd')[0];",
        {factory->NewStringFromStaticChars("abbd")}},
       {"return /ab+d/.exec('cccabbdd')[1];", {factory->undefined_value()}},
       {"return /AbC/i.exec('ssaBC')[0];",
@@ -1868,9 +1911,8 @@ TEST(BytecodeGraphBuilderRegExpLiterals) {
   }
 }
 
-TEST(BytecodeGraphBuilderArrayLiterals) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderArrayLiterals) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -1883,9 +1925,8 @@ TEST(BytecodeGraphBuilderArrayLiterals) {
        {factory->NewNumberFromInt(103)}},
       {"var a = 100; return [a, ++a, a + 2, a + 3][1];",
        {factory->NewNumberFromInt(101)}},
-      {"var a = 9.2;"
-       REPEAT_256(SPACE, "a = 9.34;")
-       "return [a, ++a, a + 2, a + 3][2];",
+      {"var a = 9.2;" REPEAT_256(
+           SPACE, "a = 9.34;") "return [a, ++a, a + 2, a + 3][2];",
        {factory->NewHeapNumber(12.34)}},
       {"return [[1, 2, 3], ['a', 'b', 'c']][1][0];",
        {factory->NewStringFromStaticChars("a")}},
@@ -1906,26 +1947,23 @@ TEST(BytecodeGraphBuilderArrayLiterals) {
   }
 }
 
-TEST(BytecodeGraphBuilderObjectLiterals) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderObjectLiterals) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
       {"return { }.name;", {factory->undefined_value()}},
       {"return { name: 'string', val: 9.2 }.name;",
        {factory->NewStringFromStaticChars("string")}},
-      {"var a;\n"
-       REPEAT_256(SPACE, "a = 1.23;\n")
-       "return { name: 'string', val: 9.2 }.name;",
+      {"var a;\n" REPEAT_256(
+           SPACE, "a = 1.23;\n") "return { name: 'string', val: 9.2 }.name;",
        {factory->NewStringFromStaticChars("string")}},
       {"return { name: 'string', val: 9.2 }['name'];",
        {factory->NewStringFromStaticChars("string")}},
       {"var a = 15; return { name: 'string', val: a }.val;",
        {factory->NewNumberFromInt(15)}},
-      {"var a;"
-       REPEAT_256(SPACE, "a = 1.23;")
-       "return { name: 'string', val: a }.val;",
+      {"var a;" REPEAT_256(
+           SPACE, "a = 1.23;") "return { name: 'string', val: a }.val;",
        {factory->NewHeapNumber(1.23)}},
       {"var a = 15; var b = 'val'; return { name: 'string', val: a }[b];",
        {factory->NewNumberFromInt(15)}},
@@ -1968,9 +2006,8 @@ TEST(BytecodeGraphBuilderObjectLiterals) {
   }
 }
 
-TEST(BytecodeGraphBuilderIf) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderIf) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<1> snippets[] = {
@@ -2076,9 +2113,8 @@ TEST(BytecodeGraphBuilderIf) {
   }
 }
 
-TEST(BytecodeGraphBuilderConditionalOperator) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderConditionalOperator) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<1> snippets[] = {
@@ -2105,9 +2141,8 @@ TEST(BytecodeGraphBuilderConditionalOperator) {
   }
 }
 
-TEST(BytecodeGraphBuilderSwitch) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderSwitch) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   const char* switch_code =
@@ -2151,9 +2186,8 @@ TEST(BytecodeGraphBuilderSwitch) {
   }
 }
 
-TEST(BytecodeGraphBuilderSwitchMerge) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderSwitchMerge) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   const char* switch_code =
@@ -2199,9 +2233,8 @@ TEST(BytecodeGraphBuilderSwitchMerge) {
   }
 }
 
-TEST(BytecodeGraphBuilderNestedSwitch) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderNestedSwitch) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   const char* switch_code =
@@ -2258,9 +2291,8 @@ TEST(BytecodeGraphBuilderNestedSwitch) {
   }
 }
 
-TEST(BytecodeGraphBuilderBreakableBlocks) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderBreakableBlocks) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -2297,9 +2329,8 @@ TEST(BytecodeGraphBuilderBreakableBlocks) {
   }
 }
 
-TEST(BytecodeGraphBuilderWhile) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderWhile) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -2344,9 +2375,8 @@ TEST(BytecodeGraphBuilderWhile) {
   }
 }
 
-TEST(BytecodeGraphBuilderDo) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderDo) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -2391,9 +2421,8 @@ TEST(BytecodeGraphBuilderDo) {
   }
 }
 
-TEST(BytecodeGraphBuilderFor) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderFor) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -2483,9 +2512,8 @@ TEST(BytecodeGraphBuilderFor) {
   }
 }
 
-TEST(BytecodeGraphBuilderForIn) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderForIn) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
   ExpectedSnippet<0> snippets[] = {
       {"var sum = 0;\n"
@@ -2553,9 +2581,8 @@ TEST(BytecodeGraphBuilderForIn) {
   }
 }
 
-TEST(BytecodeGraphBuilderForOf) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderForOf) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
   ExpectedSnippet<0> snippets[] = {
       {"  var r = 0;\n"
@@ -2644,51 +2671,10 @@ TEST(BytecodeGraphBuilderForOf) {
   }
 }
 
-void TestJumpWithConstantsAndWideConstants(size_t shard) {
-  const int kStep = 46;
-  int start = static_cast<int>(7 + 17 * shard);
-  for (int constants = start; constants < 300; constants += kStep) {
-    std::stringstream filler_os;
-    // Generate a string that consumes constant pool entries and
-    // spread out branch distances in script below.
-    for (int i = 0; i < constants; i++) {
-      filler_os << "var x_ = 'x_" << i << "';\n";
-    }
-    std::string filler(filler_os.str());
-
-    std::stringstream script_os;
-    script_os << "function " << kFunctionName << "(a) {\n";
-    script_os << "  " << filler;
-    script_os << "  for (var i = a; i < 2; i++) {\n";
-    script_os << "  " << filler;
-    script_os << "    if (i == 0) { " << filler << "i = 10; continue; }\n";
-    script_os << "    else if (i == a) { " << filler << "i = 12; break; }\n";
-    script_os << "    else { " << filler << " }\n";
-    script_os << "  }\n";
-    script_os << "  return i;\n";
-    script_os << "}\n";
-    script_os << kFunctionName << "(0);\n";
-    std::string script(script_os.str());
-
-    HandleAndZoneScope scope;
-    auto isolate = scope.main_isolate();
-    auto factory = isolate->factory();
-    BytecodeGraphTester tester(isolate, script.c_str());
-    auto callable = tester.GetCallable<Handle<Object>>();
-    for (int a = 0; a < 3; a++) {
-      Handle<Object> return_val =
-          callable(factory->NewNumberFromInt(a)).ToHandleChecked();
-      static const int results[] = {11, 12, 2};
-      CHECK_EQ(Handle<Smi>::cast(return_val)->value(), results[a]);
-    }
-  }
-}
-
 SHARD_TEST_BY_4(JumpWithConstantsAndWideConstants)
 
-TEST(BytecodeGraphBuilderWithStatement) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderWithStatement) {
+  Isolate* isolate = i_isolate();
 
   ExpectedSnippet<0> snippets[] = {
       {"with({x:42}) return x;", {handle(Smi::FromInt(42), isolate)}},
@@ -2722,9 +2708,8 @@ TEST(BytecodeGraphBuilderWithStatement) {
   }
 }
 
-TEST(BytecodeGraphBuilderConstDeclaration) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderConstDeclaration) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -2780,9 +2765,9 @@ TEST(BytecodeGraphBuilderConstDeclaration) {
   }
 }
 
-TEST(BytecodeGraphBuilderConstDeclarationLookupSlots) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest,
+       BytecodeGraphBuilderConstDeclarationLookupSlots) {
+  Isolate* isolate = i_isolate();
   Factory* factory = isolate->factory();
 
   ExpectedSnippet<0> snippets[] = {
@@ -2821,9 +2806,9 @@ TEST(BytecodeGraphBuilderConstDeclarationLookupSlots) {
   }
 }
 
-TEST(BytecodeGraphBuilderConstInLookupContextChain) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest,
+       BytecodeGraphBuilderConstInLookupContextChain) {
+  Isolate* isolate = i_isolate();
 
   const char* prologue =
       "function OuterMost() {\n"
@@ -2868,9 +2853,9 @@ TEST(BytecodeGraphBuilderConstInLookupContextChain) {
   }
 }
 
-TEST(BytecodeGraphBuilderIllegalConstDeclaration) {
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+TEST_F(RunBytecodeGraphBuilderTest,
+       BytecodeGraphBuilderIllegalConstDeclaration) {
+  Isolate* isolate = i_isolate();
 
   ExpectedSnippet<0, const char*> illegal_const_decl[] = {
       {"const x = x = 10 + 3; return x;",
@@ -2896,10 +2881,9 @@ TEST(BytecodeGraphBuilderIllegalConstDeclaration) {
     BytecodeGraphTester tester(isolate, script.begin());
     v8::Local<v8::String> message = tester.CheckThrowsReturnMessage()->Get();
     v8::Local<v8::String> expected_string =
-        v8_str(illegal_const_decl[i].return_value());
-    CHECK(
-        message->Equals(CcTest::isolate()->GetCurrentContext(), expected_string)
-            .FromJust());
+        NewString(illegal_const_decl[i].return_value());
+    CHECK(message->Equals(v8_isolate()->GetCurrentContext(), expected_string)
+              .FromJust());
   }
 
   // Tests for strict mode.
@@ -2911,10 +2895,9 @@ TEST(BytecodeGraphBuilderIllegalConstDeclaration) {
     BytecodeGraphTester tester(isolate, script.begin());
     v8::Local<v8::String> message = tester.CheckThrowsReturnMessage()->Get();
     v8::Local<v8::String> expected_string =
-        v8_str(illegal_const_decl[i].return_value());
-    CHECK(
-        message->Equals(CcTest::isolate()->GetCurrentContext(), expected_string)
-            .FromJust());
+        NewString(illegal_const_decl[i].return_value());
+    CHECK(message->Equals(v8_isolate()->GetCurrentContext(), expected_string)
+              .FromJust());
   }
 }
 
@@ -2928,12 +2911,11 @@ class CountBreakDebugDelegate : public v8::debug::DebugDelegate {
   int debug_break_count = 0;
 };
 
-TEST(BytecodeGraphBuilderDebuggerStatement) {
+TEST_F(RunBytecodeGraphBuilderTest, BytecodeGraphBuilderDebuggerStatement) {
   CountBreakDebugDelegate delegate;
-  HandleAndZoneScope scope;
-  Isolate* isolate = scope.main_isolate();
+  Isolate* isolate = i_isolate();
 
-  v8::debug::SetDebugDelegate(CcTest::isolate(), &delegate);
+  v8::debug::SetDebugDelegate(v8_isolate(), &delegate);
 
   ExpectedSnippet<0> snippet = {
       "function f() {"
@@ -2946,7 +2928,7 @@ TEST(BytecodeGraphBuilderDebuggerStatement) {
   auto callable = tester.GetCallable<>();
   Handle<Object> return_value = callable().ToHandleChecked();
 
-  v8::debug::SetDebugDelegate(CcTest::isolate(), nullptr);
+  v8::debug::SetDebugDelegate(v8_isolate(), nullptr);
   CHECK(return_value.is_identical_to(snippet.return_value()));
   CHECK_EQ(2, delegate.debug_break_count);
 }
