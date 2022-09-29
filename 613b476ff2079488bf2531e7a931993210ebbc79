@@ -51,6 +51,24 @@
       "parentUuid": "8c77fb98_dd9a6330",
       "revId": "613b476ff2079488bf2531e7a931993210ebbc79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5484ac_7b2d0745",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-29T14:54:27Z",
+      "side": 1,
+      "message": "Thanks, please ping me once the bot is stable.",
+      "parentUuid": "6db880d6_a7037441",
+      "revId": "613b476ff2079488bf2531e7a931993210ebbc79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
