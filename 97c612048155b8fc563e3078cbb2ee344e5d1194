@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb7a079d_d5436caf",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-29T13:43:20Z",
+      "side": 1,
+      "message": "Hi Marja, not all the existing tests pass with turning on the flag locally. But I think it\u0027s a bug in the spec. I file a issue [here](https://github.com/tc39/proposal-json-parse-with-source/issues/35). E.g., the test below in `test/mjsunit/json.js` failed.\n```\nreviver \u003d function(p, v) {\n  if (p \u003d\u003d \"a\") {\n    this.b \u003d { get x() {return null}, set x(_){throw 666} }\n  }\n  return v;\n}\nassertEquals({a: 0, b: {x: null}}, JSON.parse(\u0027{\"a\":0,\"b\":1}\u0027, reviver));\n\n```\nThe spec will assert the typedValNode is ObjectLiteral Parse Node when calling InternalizeJSONProperty for the `b` property, but it\u0027s NumberLiteral Parse Node[1] actually.",
+      "parentUuid": "fac11d2e_530ca9f5",
+      "range": {
+        "startLine": 124,
+        "startChar": 43,
+        "endLine": 124,
+        "endChar": 54
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a72ed3f4_c873c702",
         "filename": "src/json/json-parser.cc",
         "patchSetId": 12
@@ -71,6 +95,30 @@
       "writtenOn": "2022-09-27T11:15:54Z",
       "side": 1,
       "message": "Here and below (but not above, this doesn\u0027t apply to InitializeGlobal_harmony_json_parse_with_source)\n\nI think these would be clearer if you always wrote the \"with feature\" part first.\n\nif (feature_enabled) {\n ...\n} else {\n ...\n}\n\n-\u003e less mental churn for the reader, since they\u0027re always the same way around.",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 7
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "612bef26_af0cb706",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-29T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a72ed3f4_c873c702",
       "range": {
         "startLine": 134,
         "startChar": 2,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae64d12_30b18b5a",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-29T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b08c7f48_8fcfc996",
+      "range": {
+        "startLine": 174,
+        "startChar": 10,
+        "endLine": 174,
+        "endChar": 12
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eb447ca_bd756f0e",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-09-27T11:15:54Z",
       "side": 1,
       "message": "Could this be:\ndefault:",
+      "range": {
+        "startLine": 915,
+        "startChar": 0,
+        "endLine": 923,
+        "endChar": 31
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deac92a4_a857bf3a",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-29T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eb447ca_bd756f0e",
       "range": {
         "startLine": 915,
         "startChar": 0,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74871d45_5ec3911f",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-29T13:43:20Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "60d812e9_e8d0110b",
+      "range": {
+        "startLine": 948,
+        "startChar": 17,
+        "endLine": 948,
+        "endChar": 25
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b00b3b42_4c75b9e4",
@@ -163,6 +283,30 @@
       "writtenOn": "2022-09-27T11:15:54Z",
       "side": 1,
       "message": "You could add a comment here describing how the val node stack handling works.",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 953,
+        "endChar": 54
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "322472f4_06ab3cfe",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-29T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b00b3b42_4c75b9e4",
       "range": {
         "startLine": 948,
         "startChar": 0,
@@ -220,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd024f4c_15a2873a",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-29T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f783498_c38059c9",
+      "range": {
+        "startLine": 1055,
+        "startChar": 6,
+        "endLine": 1060,
+        "endChar": 7
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1a8db11_2c8f18e3",
@@ -233,6 +401,30 @@
       "writtenOn": "2022-09-27T11:15:54Z",
       "side": 1,
       "message": "I\u0027m a bit lost here, why do we need an ObjectHashTable? Even in a object parsed from JSON, there\u0027s a natural ordering of the property keys and property values, why not use arrays?",
+      "range": {
+        "startLine": 1131,
+        "startChar": 12,
+        "endLine": 1132,
+        "endChar": 56
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbc78f4_810670ae",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-29T13:43:20Z",
+      "side": 1,
+      "message": "Because for JSObject values, the order in which properties are defined may be different from the order in which properties are enumerated when calling InternalizeJSONProperty for the JSObject value. E.g., the json source string is \u0027{\"a\": 1, \"1\": 2}\u0027, and the properties enumerate order is [\"1\", \"a\"]. Moreover, properties may be defined repeatedly in the json string. E.g., the json string is \u0027{\"a\": 1, \"a\": 1}\u0027, and the properties enumerate order is [\"a\"]. So I use a ObjectHashTable here to record the property name and the property\u0027s parse node, and then look up the property\u0027s parse node by the property name when calling InternalizeJSONProperty. WDYT? Thanks!",
+      "parentUuid": "d1a8db11_2c8f18e3",
       "range": {
         "startLine": 1131,
         "startChar": 12,
@@ -289,6 +481,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d9dba1_8687a029",
+        "filename": "test/mjsunit/harmony/json-parse-with-source.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-29T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d96243f_978f6fad",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 41
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "041f6d95_01bb0e36",
@@ -302,6 +518,30 @@
       "writtenOn": "2022-09-27T11:15:54Z",
       "side": 1,
       "message": "You could add a comment about what the \u0027undefined\u0027s are",
+      "range": {
+        "startLine": 106,
+        "startChar": 46,
+        "endLine": 106,
+        "endChar": 55
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f88e93_f7c89cb7",
+        "filename": "test/mjsunit/harmony/json-parse-with-source.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-29T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "041f6d95_01bb0e36",
       "range": {
         "startLine": 106,
         "startChar": 46,
@@ -335,6 +575,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b727b7_4dac8647",
+        "filename": "test/mjsunit/harmony/json-parse-with-source.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-29T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faf11431_848f2a7c",
+      "range": {
+        "startLine": 159,
+        "startChar": 10,
+        "endLine": 159,
+        "endChar": 21
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8adf635a_7123aed6",
@@ -348,6 +612,30 @@
       "writtenOn": "2022-09-27T11:15:54Z",
       "side": 1,
       "message": "It would make sense to always add the error type to assertThrows, this guards against a bug where something throws for a different reason than what was intended. (Doesn\u0027t fully make that bug impossible, but in some cases it\u0027s possible to catch it.)",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 16
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec841779_8af76d96",
+        "filename": "test/mjsunit/harmony/json-parse-with-source.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-09-29T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8adf635a_7123aed6",
       "range": {
         "startLine": 184,
         "startChar": 4,
