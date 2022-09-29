@@ -16,6 +16,23 @@
       "message": "PTAL at the second attempt",
       "revId": "ad81522c98c4cf317fb19b1c05db33bd7dbf42b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74fcfb0_27908847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-09-29T11:27:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ad81522c98c4cf317fb19b1c05db33bd7dbf42b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
