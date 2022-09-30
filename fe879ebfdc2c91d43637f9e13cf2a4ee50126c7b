@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffaa40b2_3349b738",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-09-30T09:02:49Z",
+      "side": 0,
+      "message": "This was broken since https://crrev.com/c/3823129.",
+      "revId": "fe879ebfdc2c91d43637f9e13cf2a4ee50126c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
