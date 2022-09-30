@@ -512,6 +512,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d981738a_e08a5be0",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-30T21:28:44Z",
+      "side": 1,
+      "message": "I see, thanks for the explanation.",
+      "parentUuid": "ab97f205_3e41e5e3",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f58f0520_bcf274df",
@@ -650,6 +668,30 @@
       "side": 1,
       "message": "we cannot, because in that case icu_locale will not be set if numbering_system_str is nullptr.",
       "parentUuid": "41b0be87_2f1d0ce4",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 3
+      },
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c2bfd8_c9281046",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-09-30T21:28:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a544160_89ac0676",
       "range": {
         "startLine": 239,
         "startChar": 0,
