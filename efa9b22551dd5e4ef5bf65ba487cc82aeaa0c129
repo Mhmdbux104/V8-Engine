@@ -34,6 +34,24 @@
       "parentUuid": "2cf9ca12_14f9474d",
       "revId": "efa9b22551dd5e4ef5bf65ba487cc82aeaa0c129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ddf8e6_b555c5ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-30T10:06:18Z",
+      "side": 1,
+      "message": "By the time they move back to the to space, wouldn\u0027t the markbits have been cleared? You mentioned that they are eventually cleared but not in time for IPR.",
+      "parentUuid": "1d3979b9_587329b1",
+      "revId": "efa9b22551dd5e4ef5bf65ba487cc82aeaa0c129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
