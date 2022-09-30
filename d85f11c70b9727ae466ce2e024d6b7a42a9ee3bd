@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35664d8a_d3cfb668",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6146,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-09-30T08:30:54Z",
+      "side": 1,
+      "message": "Same as `ArrayCheck` but with `WASM_STRUCT_TYPE`.",
+      "revId": "d85f11c70b9727ae466ce2e024d6b7a42a9ee3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
