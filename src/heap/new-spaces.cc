@@ -523,6 +523,10 @@ void NewSpace::VerifyImpl(Isolate* isolate, const Page* current_page,
       CHECK(!page->IsFlagSet(Page::PAGE_NEW_NEW_PROMOTION));
       current_address = page->area_start();
     }
+
+#ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
+    current_page->object_start_bitmap()->Verify();
+#endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
   }
 
   for (int i = 0; i < kNumTypes; i++) {
@@ -536,10 +540,6 @@ void NewSpace::VerifyImpl(Isolate* isolate, const Page* current_page,
     CHECK_EQ(bytes,
              ExternalBackingStoreBytes(ExternalBackingStoreType::kArrayBuffer));
   }
-
-#ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
-  page->object_start_bitmap()->Verify();
-#endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
 }
 #endif  // VERIFY_HEAP
 
@@ -882,6 +882,12 @@ void SemiSpaceNewSpace::ZapUnusedMemory() {
     heap_->memory_allocator()->ZapBlock(
         page->area_start(), page->HighWaterMark() - page->area_start(),
         heap_->ZapValue());
+
+#ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_MB
+    // Clear the page markbits when zapping a page, otherwise inner pointer
+    // resolution may lead to invalid objects.
+    page->marking_bitmap<AccessMode::NON_ATOMIC>()->Clear();
+#endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_MB
   }
 }
 
