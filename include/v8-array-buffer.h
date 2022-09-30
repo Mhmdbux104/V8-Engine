@@ -249,6 +249,16 @@ class V8_EXPORT ArrayBuffer : public Object {
   void Detach();
 
   /**
+   * Like Detach() but passes an ArrayBufferDetachKey.
+   */
+  void Detach(v8::Local<v8::Value> key);
+
+  /**
+   * Sets the ArrayBufferDetachKey.
+   */
+  void SetDetachKey(v8::Local<v8::Value> key);
+
+  /**
    * Get a shared pointer to the backing store of this array buffer. This
    * pointer coordinates the lifetime management of the internal storage
    * with any live ArrayBuffers on the heap, even across isolates. The embedder
