@@ -16,6 +16,24 @@
       "message": "The chromium.star builders might be disruptive. Could you check what is needed for those on the chromium/src side? I think they have entries in chromium\u0027s mb_config.pyl that will make this more complicated. My hack was just for the V8 recipe. Those chromium builders are ok to be red for a few builds, but we\u0027ll face the same problem on the integration console...\n\nOr is there any prerequisite in the chromium recipe that makes this more smooth?",
       "revId": "a0d77a65a08d839870b4759bac0ff0592f0a0b2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa2082d_4d5f364b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2022-09-30T07:00:29Z",
+      "side": 1,
+      "message": "Could you clarify re integration console? I\u0027m assuming this is a different issue from the V8 recipe hack preventing branch builders from breaking, given there is e.g. v8/ci/Linux - Future but no v8/ci.br.beta/Linux - Future",
+      "parentUuid": "d7db3763_7e06fa9b",
+      "revId": "a0d77a65a08d839870b4759bac0ff0592f0a0b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
