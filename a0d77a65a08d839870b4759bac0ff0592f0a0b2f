@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7db3763_7e06fa9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-09-30T06:45:55Z",
+      "side": 1,
+      "message": "The chromium.star builders might be disruptive. Could you check what is needed for those on the chromium/src side? I think they have entries in chromium\u0027s mb_config.pyl that will make this more complicated. My hack was just for the V8 recipe. Those chromium builders are ok to be red for a few builds, but we\u0027ll face the same problem on the integration console...\n\nOr is there any prerequisite in the chromium recipe that makes this more smooth?",
+      "revId": "a0d77a65a08d839870b4759bac0ff0592f0a0b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
