@@ -68,21 +68,48 @@ using protocol::Runtime::PrivatePropertyDescriptor;
 using protocol::Runtime::PropertyDescriptor;
 using protocol::Runtime::RemoteObject;
 
+// static
+void EvaluateCallback::sendSuccess(
+    EvaluateCallback* callback, InjectedScript* injectedScript,
+    std::unique_ptr<protocol::Runtime::RemoteObject> result,
+    protocol::Maybe<protocol::Runtime::ExceptionDetails> exceptionDetails) {
+  std::unique_ptr<EvaluateCallback> ownedCallback =
+      injectedScript->takeEvaluateCallback(callback);
+  if (!ownedCallback) return;
+  ownedCallback->sendSuccess(std::move(result), std::move(exceptionDetails));
+}
+
+// static
+void EvaluateCallback::sendFailure(EvaluateCallback* callback,
+                                   InjectedScript* injectedScript,
+                                   const protocol::DispatchResponse& response) {
+  std::unique_ptr<EvaluateCallback> ownedCallback =
+      injectedScript->takeEvaluateCallback(callback);
+  if (!ownedCallback) return;
+  ownedCallback->sendFailure(response);
+}
+
 class InjectedScript::ProtocolPromiseHandler {
  public:
-  static bool add(V8InspectorSessionImpl* session,
+  static void add(V8InspectorSessionImpl* session,
                   v8::Local<v8::Context> context, v8::Local<v8::Value> value,
                   int executionContextId, const String16& objectGroup,
                   WrapMode wrapMode, bool replMode, bool throwOnSideEffect,
                   EvaluateCallback* callback) {
+    InjectedScript::ContextScope scope(session, executionContextId);
+    Response response = scope.initialize();
+    if (!response.IsSuccess()) return;
+
     v8::Local<v8::Promise::Resolver> resolver;
     if (!v8::Promise::Resolver::New(context).ToLocal(&resolver)) {
-      callback->sendFailure(Response::InternalError());
-      return false;
+      EvaluateCallback::sendFailure(callback, scope.injectedScript(),
+                                    Response::InternalError());
+      return;
     }
     if (!resolver->Resolve(context, value).FromMaybe(false)) {
-      callback->sendFailure(Response::InternalError());
-      return false;
+      EvaluateCallback::sendFailure(callback, scope.injectedScript(),
+                                    Response::InternalError());
+      return;
     }
 
     v8::MaybeLocal<v8::Promise> originalPromise =
@@ -104,10 +131,13 @@ class InjectedScript::ProtocolPromiseHandler {
     v8::Local<v8::Promise> promise = resolver->GetPromise();
     if (promise->Then(context, thenCallbackFunction, catchCallbackFunction)
             .IsEmpty()) {
-      callback->sendFailure(Response::InternalError());
-      return false;
+      // Re-initialize after returning from JS.
+      Response response = scope.initialize();
+      if (!response.IsSuccess()) return;
+      EvaluateCallback::sendFailure(callback, scope.injectedScript(),
+                                    Response::InternalError());
+      return;
     }
-    return true;
   }
 
  private:
@@ -184,24 +214,22 @@ class InjectedScript::ProtocolPromiseHandler {
     Response response = scope.initialize();
     if (!response.IsSuccess()) return;
 
-    std::unique_ptr<EvaluateCallback> callback =
-        scope.injectedScript()->takeEvaluateCallback(m_callback);
-    if (!callback) return;
-
     // In REPL mode the result is additionally wrapped in an object.
     // The evaluation result can be found at ".repl_result".
     v8::Local<v8::Value> result = value;
     if (m_replMode) {
       v8::Local<v8::Object> object;
       if (!result->ToObject(scope.context()).ToLocal(&object)) {
-        callback->sendFailure(response);
+        EvaluateCallback::sendFailure(m_callback, scope.injectedScript(),
+                                      response);
         return;
       }
 
       v8::Local<v8::String> name =
           GetDotReplResultString(m_inspector->isolate());
       if (!object->Get(scope.context(), name).ToLocal(&result)) {
-        callback->sendFailure(response);
+        EvaluateCallback::sendFailure(m_callback, scope.injectedScript(),
+                                      response);
         return;
       }
     }
@@ -214,11 +242,13 @@ class InjectedScript::ProtocolPromiseHandler {
     response = scope.injectedScript()->wrapObject(result, m_objectGroup,
                                                   m_wrapMode, &wrappedValue);
     if (!response.IsSuccess()) {
-      callback->sendFailure(response);
+      EvaluateCallback::sendFailure(m_callback, scope.injectedScript(),
+                                    response);
       return;
     }
-    callback->sendSuccess(std::move(wrappedValue),
-                          Maybe<protocol::Runtime::ExceptionDetails>());
+    EvaluateCallback::sendSuccess(m_callback, scope.injectedScript(),
+                                  std::move(wrappedValue),
+                                  Maybe<protocol::Runtime::ExceptionDetails>());
   }
 
   void catchCallback(v8::Local<v8::Value> result) {
@@ -228,14 +258,12 @@ class InjectedScript::ProtocolPromiseHandler {
     InjectedScript::ContextScope scope(session, m_executionContextId);
     Response response = scope.initialize();
     if (!response.IsSuccess()) return;
-    std::unique_ptr<EvaluateCallback> callback =
-        scope.injectedScript()->takeEvaluateCallback(m_callback);
-    if (!callback) return;
     std::unique_ptr<protocol::Runtime::RemoteObject> wrappedValue;
     response = scope.injectedScript()->wrapObject(result, m_objectGroup,
                                                   m_wrapMode, &wrappedValue);
     if (!response.IsSuccess()) {
-      callback->sendFailure(response);
+      EvaluateCallback::sendFailure(m_callback, scope.injectedScript(),
+                                    response);
       return;
     }
     v8::Isolate* isolate = session->inspector()->isolate();
@@ -258,12 +286,14 @@ class InjectedScript::ProtocolPromiseHandler {
       response = scope.injectedScript()->createExceptionDetails(
           message, exception, m_objectGroup, &exceptionDetails);
       if (!response.IsSuccess()) {
-        callback->sendFailure(response);
+        EvaluateCallback::sendFailure(m_callback, scope.injectedScript(),
+                                      response);
         return;
       }
 
-      callback->sendSuccess(std::move(wrappedValue),
-                            std::move(exceptionDetails));
+      EvaluateCallback::sendSuccess(m_callback, scope.injectedScript(),
+                                    std::move(wrappedValue),
+                                    std::move(exceptionDetails));
       return;
     }
 
@@ -304,7 +334,8 @@ class InjectedScript::ProtocolPromiseHandler {
     response = scope.injectedScript()->addExceptionToDetails(
         result, exceptionDetails.get(), m_objectGroup);
     if (!response.IsSuccess()) {
-      callback->sendFailure(response);
+      EvaluateCallback::sendFailure(m_callback, scope.injectedScript(),
+                                    response);
       return;
     }
     if (stack)
@@ -313,7 +344,9 @@ class InjectedScript::ProtocolPromiseHandler {
     if (stack && !stack->isEmpty())
       exceptionDetails->setScriptId(
           String16::fromInteger(stack->topScriptId()));
-    callback->sendSuccess(std::move(wrappedValue), std::move(exceptionDetails));
+    EvaluateCallback::sendSuccess(m_callback, scope.injectedScript(),
+                                  std::move(wrappedValue),
+                                  std::move(exceptionDetails));
   }
 
   void sendPromiseCollected() {
@@ -323,10 +356,9 @@ class InjectedScript::ProtocolPromiseHandler {
     InjectedScript::ContextScope scope(session, m_executionContextId);
     Response response = scope.initialize();
     if (!response.IsSuccess()) return;
-    std::unique_ptr<EvaluateCallback> callback =
-        scope.injectedScript()->takeEvaluateCallback(m_callback);
-    if (!callback) return;
-    callback->sendFailure(Response::ServerError("Promise was collected"));
+    EvaluateCallback::sendFailure(
+        m_callback, scope.injectedScript(),
+        Response::ServerError("Promise was collected"));
   }
 
   V8InspectorImpl* m_inspector;
@@ -656,27 +688,31 @@ void InjectedScript::addPromiseCallback(
     V8InspectorSessionImpl* session, v8::MaybeLocal<v8::Value> value,
     const String16& objectGroup, WrapMode wrapMode, bool replMode,
     bool throwOnSideEffect, std::unique_ptr<EvaluateCallback> callback) {
+  EvaluateCallback* cb = callback.release();
+  m_evaluateCallbacks.insert(cb);
+
   if (value.IsEmpty()) {
-    callback->sendFailure(Response::InternalError());
+    EvaluateCallback::sendFailure(cb, this, Response::InternalError());
     return;
   }
+
   v8::MicrotasksScope microtasksScope(m_context->isolate(),
                                       v8::MicrotasksScope::kRunMicrotasks);
-  if (ProtocolPromiseHandler::add(
-          session, m_context->context(), value.ToLocalChecked(),
-          m_context->contextId(), objectGroup, wrapMode, replMode,
-          throwOnSideEffect, callback.get())) {
-    m_evaluateCallbacks.insert(callback.release());
-  }
+  ProtocolPromiseHandler::add(session, m_context->context(),
+                              value.ToLocalChecked(), m_context->contextId(),
+                              objectGroup, wrapMode, replMode,
+                              throwOnSideEffect, cb);
 }
 
 void InjectedScript::discardEvaluateCallbacks() {
-  for (auto& callback : m_evaluateCallbacks) {
-    callback->sendFailure(
+  // Make a copy since we modify m_evaluateCallbacks during the loop.
+  std::unordered_set<EvaluateCallback*> callbacks = m_evaluateCallbacks;
+  for (auto& callback : callbacks) {
+    EvaluateCallback::sendFailure(
+        callback, this,
         Response::ServerError("Execution context was destroyed."));
-    delete callback;
   }
-  m_evaluateCallbacks.clear();
+  CHECK(m_evaluateCallbacks.empty());
 }
 
 std::unique_ptr<EvaluateCallback> InjectedScript::takeEvaluateCallback(
