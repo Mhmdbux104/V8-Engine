@@ -17,6 +17,7 @@
 #include "src/base/template-utils.h"
 #include "src/codegen/reloc-info.h"
 #include "src/compiler/turboshaft/graph.h"
+#include "src/compiler/turboshaft/operation-matching.h"
 #include "src/compiler/turboshaft/operations.h"
 
 namespace v8::internal::compiler::turboshaft {
@@ -414,7 +415,6 @@ class AssemblerInterface : public Superclass {
   OpIndex WordConstant(uint64_t value, WordRepresentation rep) {
     switch (rep) {
       case WordRepresentation::Word32():
-        DCHECK(value <= WordRepresentation::Word32().MaxUnsignedValue());
         return Word32Constant(static_cast<uint32_t>(value));
       case WordRepresentation::Word64():
         return Word64Constant(value);
@@ -514,7 +514,8 @@ class AssemblerBase {
 };
 
 class Assembler
-    : public AssemblerInterface<Assembler, AssemblerBase<Assembler>> {
+    : public AssemblerInterface<Assembler, AssemblerBase<Assembler>>,
+      public OperationMatching<Assembler> {
  public:
   Block* NewBlock(Block::Kind kind) { return graph_.NewBlock(kind); }
 
