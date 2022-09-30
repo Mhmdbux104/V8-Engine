@@ -70,6 +70,24 @@
       "parentUuid": "00ddf8e6_b555c5ba",
       "revId": "efa9b22551dd5e4ef5bf65ba487cc82aeaa0c129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "039411c0_26d2d097",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-09-30T13:38:35Z",
+      "side": 1,
+      "message": "I had the impression that they are cleared when copying individual objects but they are not. They are cleared however in `SemiSpaceNewSpace::ResetLinearAllocationArea`, which is called right after the only call to `SemiSpace::Swap` in `SemiSpaceNewSpace::EvacuationPrologue`, which is OK. After a long offline discussion, we decided that this is not necessary and I\u0027m just adding a bailing out for \"from\" pages.",
+      "parentUuid": "00ddf8e6_b555c5ba",
+      "revId": "efa9b22551dd5e4ef5bf65ba487cc82aeaa0c129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
