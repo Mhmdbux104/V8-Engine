@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe571b9_f9da1806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-09-30T11:52:20Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027ll include the minimal fix here and replace the dangling pointer in a follow-up.",
+      "revId": "ad6fea9e03517ee37c18dbf8baf710d1e93932c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
