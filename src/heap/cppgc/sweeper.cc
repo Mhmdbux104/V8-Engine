@@ -934,6 +934,16 @@ class Sweeper::SweeperImpl final {
     // Synchronize with the concurrent sweeper and call remaining finalizers.
     SynchronizeAndFinalizeConcurrentSweeping();
 
+    {
+      static size_t counter = 0;
+      if (++counter % 5 == 0) {
+        fprintf(
+            stderr,
+            "**********************Flushing types***********************\n");
+        TypeRegistry::Flush();
+      }
+    }
+
     // Clear space taken up by sweeper metadata.
     space_states_.clear();
 

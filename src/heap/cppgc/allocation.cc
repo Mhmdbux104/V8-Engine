@@ -4,8 +4,11 @@
 
 #include "include/cppgc/allocation.h"
 
+#include <numeric>
+
 #include "include/cppgc/internal/api-constants.h"
 #include "src/base/macros.h"
+#include "src/base/lazy-instance.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/object-allocator.h"
 
@@ -66,6 +69,28 @@ CPPGC_FORCE_ALWAYS_INLINE void* MakeGarbageCollectedTraitInternal::Allocate(
     GCInfoIndex index, CustomSpaceIndex space_index) {
   return static_cast<ObjectAllocator&>(handle).AllocateObject(
       size, alignment, index, space_index);
+}
+
+TypeRegistry& TypeRegistry::Instance() {
+  static v8::base::LeakyObject<TypeRegistry> instance;
+  return *instance.get();
+}
+
+void TypeRegistry::Flush() {
+  auto& instance = Instance();
+  std::lock_guard<std::mutex> lock(instance.mutex_);
+  std::vector<std::pair<std::string, size_t>> sorted(instance.hist_.size());
+  std::copy(instance.hist_.begin(), instance.hist_.end(), sorted.begin());
+  std::sort(sorted.begin(), sorted.end(),
+            [](const auto& l, const auto& r) { return l.second > r.second; });
+  const size_t overall =
+      std::accumulate(sorted.begin(), sorted.end(), static_cast<size_t>(0),
+                      [](size_t a, auto& pair) { return a + pair.second; });
+  for (const auto& item: sorted) {
+    const double rate = item.second / static_cast<double>(overall);
+    fprintf(stderr, "Occurences: %lu (%.3lf), type: %s\n", item.second, rate,
+            item.first.c_str());
+  }
 }
 
 }  // namespace internal

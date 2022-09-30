@@ -5,16 +5,21 @@
 #ifndef INCLUDE_CPPGC_ALLOCATION_H_
 #define INCLUDE_CPPGC_ALLOCATION_H_
 
+#include <algorithm>
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <mutex>
 #include <new>
 #include <type_traits>
+#include <unordered_map>
 #include <utility>
+#include <vector>
 
 #include "cppgc/custom-space.h"
 #include "cppgc/internal/api-constants.h"
 #include "cppgc/internal/gc-info.h"
+#include "cppgc/internal/name-trait.h"
 #include "cppgc/type-traits.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
@@ -135,6 +140,22 @@ class V8_EXPORT MakeGarbageCollectedTraitInternal {
   friend class HeapObjectHeader;
 };
 
+struct TypeRegistry {
+  template <typename T>
+  static void Register() {
+    auto& instance = Instance();
+    std::lock_guard<std::mutex> lock(instance.mutex_);
+    ++instance.hist_[GetTypename<T>()];
+  }
+
+  static void Flush();
+
+  static TypeRegistry& Instance();
+
+  std::mutex mutex_;
+  std::unordered_map<std::string, size_t> hist_;
+};
+
 }  // namespace internal
 
 /**
@@ -165,6 +186,7 @@ class MakeGarbageCollectedTraitBase
    * \returns the memory to construct an object of type T on.
    */
   V8_INLINE static void* Allocate(AllocationHandle& handle, size_t size) {
+    internal::TypeRegistry::Register<T>();
     static_assert(
         std::is_base_of<typename T::ParentMostGarbageCollectedType, T>::value,
         "U of GarbageCollected<U> must be a base of T. Check "

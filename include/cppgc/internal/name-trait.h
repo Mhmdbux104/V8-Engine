@@ -15,8 +15,11 @@
 namespace cppgc {
 namespace internal {
 
-#if CPPGC_SUPPORTS_OBJECT_NAMES && defined(__clang__)
+#if defined(__clang__)
+
+#if CPPGC_SUPPORTS_OBJECT_NAMES
 #define CPPGC_SUPPORTS_COMPILE_TIME_TYPENAME 1
+#endif  // CPPGC_SUPPORTS_OBJECT_NAMES
 
 // Provides constexpr c-string storage for a name of fixed |Size| characters.
 // Automatically appends terminating 0 byte.
@@ -49,10 +52,11 @@ const char* GetTypename() {
       NameBuffer<kTypenameSize>::FromCString(kTypenameStart);
   return buffer.name;
 }
+#endif // defined(__clang__)
 
-#else
+#if !defined(CPPGC_SUPPORTS_COMPILE_TIME_TYPENAME)
 #define CPPGC_SUPPORTS_COMPILE_TIME_TYPENAME 0
-#endif
+#endif  // !defined(CPPGC_SUPPORTS_COMPILE_TIME_TYPENAME)
 
 struct HeapObjectName {
   const char* value;
