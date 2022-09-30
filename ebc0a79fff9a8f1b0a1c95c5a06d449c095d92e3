@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "854ed806_7010793d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-09-30T06:25:49Z",
+      "side": 1,
+      "message": "Looks good, thanks!",
+      "revId": "ebc0a79fff9a8f1b0a1c95c5a06d449c095d92e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b3e575_42d1cab6",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-09-30T06:25:49Z",
+      "side": 1,
+      "message": "Maybe insert a comment before this line that makes it clear that this implements step `1.`?",
+      "range": {
+        "startLine": 1248,
+        "startChar": 4,
+        "endLine": 1248,
+        "endChar": 38
+      },
+      "revId": "ebc0a79fff9a8f1b0a1c95c5a06d449c095d92e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df7edd38_06753c4b",
