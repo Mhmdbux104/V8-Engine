@@ -16,6 +16,24 @@
       "message": "the approach generally lgtm\n\nHowever, why are we even looking at from space pages? These are not pages we should be concerned with _and_ they have a page tag to identify them\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/basic-memory-chunk.h;l\u003d50;drc\u003dca79bd5301566d1a3fc573c6e6858b5880c00fbd?q\u003dkPointersToHere\u0026ss\u003dchromium",
       "revId": "efa9b22551dd5e4ef5bf65ba487cc82aeaa0c129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3979b9_587329b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-09-30T10:04:02Z",
+      "side": 1,
+      "message": "When they are in the \"from\" space we can indeed skip IPR entirely. But when the two semispaces are swapped, these will move to the \"to\" space and we\u0027ll have the same problem, if the markbits are not clean. We don\u0027t have a good way of distinguishing between a used page and an unused page in the \"to\" space.",
+      "parentUuid": "2cf9ca12_14f9474d",
+      "revId": "efa9b22551dd5e4ef5bf65ba487cc82aeaa0c129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
