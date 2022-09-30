@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d4d96126_2ac38e35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-30T12:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccc3e18d_9f83867f",
+      "revId": "2c04ca64a1092c4ccc4c136bf252bf53adf54d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "681f0307_c4064b1d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b69bdc3_72b93b5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-30T12:20:32Z",
+      "side": 1,
+      "message": "If you have a better idea, I\u0027m open to suggestions.",
+      "parentUuid": "28af2c16_acc7df39",
+      "revId": "2c04ca64a1092c4ccc4c136bf252bf53adf54d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e59cbefa_d35e4860",
@@ -65,6 +101,30 @@
       "writtenOn": "2022-09-29T11:29:55Z",
       "side": 1,
       "message": "We can mark all pages, including pages in other spaces.\nThat would also mean that we need to clear it for all spaces during sweeping.\nI opted to do it only for new space to reduce churn on page flags for other spaces.",
+      "range": {
+        "startLine": 435,
+        "startChar": 12,
+        "endLine": 435,
+        "endChar": 36
+      },
+      "revId": "2c04ca64a1092c4ccc4c136bf252bf53adf54d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32404482_5692c25b",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-09-30T12:20:32Z",
+      "side": 1,
+      "message": "(Resolving)",
+      "parentUuid": "e59cbefa_d35e4860",
       "range": {
         "startLine": 435,
         "startChar": 12,
