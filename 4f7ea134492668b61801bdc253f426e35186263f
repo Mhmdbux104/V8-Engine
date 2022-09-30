@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0121aedb_272dbe4c",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-30T00:14:21Z",
+      "side": 1,
+      "message": "not sure, if we do need to optimize it, we need to run profile and maybe in someway some object can be cached?",
+      "parentUuid": "9b55004f_e5eded0e",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "495f4497_321c1e68",
         "filename": "src/objects/js-duration-format-inl.h",
         "patchSetId": 21
@@ -478,6 +496,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab97f205_3e41e5e3",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-30T00:14:21Z",
+      "side": 1,
+      "message": "so when the constructor got called\n1. we may have a locale with a -u-nu-$numberingSystem (OR not) in locale.\n2. we may also have a numberingSystem: $numberingSystem in the option bag.\n3. the .resolvedOptions().locale and .resolvedOptions().numberingSystem need to return the resolved locale and resolved numberingSystem\na. If both #1 and #2 have the same $numberingSystem, then the locale will have -u-nu-$numberingSystem .\nb. If both #1 and #2 have $numberingSystem, but they are different, then we need to remove the \"nu-$numberingSystem\" from the locale returned by .resolvedOptions().locale. And that is the part of  r_locale.setUnicodeKeywordValue(\"nu\", nullptr, status); and icu_locale \u003d r_locale doing. that icu_locale is later set into the object and the resolvedOptions() will return that value.\n\n4. now, we also need to resolve the numberingSystem , and that could from three different places \na. the numberingSystem in the option bag\nb. the explicit \"-u-nu-$numberingSystem\" in the locale OR\nif neither a and b provide such information, we got it from\nc. the implicit numberingSystem from the locale, by calling Intl::GetNumberingSystem(r_locale);\nTherefore, if we have a) above, we need set it to the r_locale before we call \nIntl::GetNumberingSystem(r_locale);\nthat is the call for \n  r_locale.setUnicodeKeywordValue(\"nu\", numbering_system_str.get(), status);\n  \nso the first setUnicodeKeywordValue(\"nu\", nullptr) is to clear out the nu in the locale while the numberingSystem in option bag conflict with the value of nu in the locale\nand the second  r_locale.setUnicodeKeywordValue(\"nu\", numbering_system_str.get(), status);\nis to preparing the r_locale to be used to resolve the numberingSystem from a, b, and c.",
+      "parentUuid": "33222f70_56bcd6df",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f58f0520_bcf274df",
         "filename": "src/objects/js-duration-format.cc",
         "patchSetId": 21
@@ -590,6 +626,30 @@
       "side": 1,
       "message": "Hm, you could do\n\n```\nicu::Locale icu_locale;\nif (numbering_system_str !\u003d nullptr) {\n  if (/* \"nu\" stuff */) {\n    ...\n  }\n  icu_locale \u003d r_locale;\n  if (/* is valid numbering system */) {\n   ...\n  }\n}\n```\n\nMight be a little bit clearer. The main confusion for me still is what the first block does.",
       "parentUuid": "cff79838_f6c00355",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 3
+      },
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a544160_89ac0676",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-30T00:14:21Z",
+      "side": 1,
+      "message": "we cannot, because in that case icu_locale will not be set if numbering_system_str is nullptr.",
+      "parentUuid": "41b0be87_2f1d0ce4",
       "range": {
         "startLine": 239,
         "startChar": 0,
@@ -907,6 +967,24 @@
       "side": 1,
       "message": "I see, is the adding \"literal\" part the only spec deviation here? Please document it with a link to the discussion thread.",
       "parentUuid": "38899d03_fd8972e6",
+      "revId": "4f7ea134492668b61801bdc253f426e35186263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b431d0a_80d20422",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-09-30T00:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b343b44_9b49c351",
       "revId": "4f7ea134492668b61801bdc253f426e35186263f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
