@@ -22,6 +22,30 @@
       },
       "revId": "f899a058ec0081aff711b2ec664aca7e4b0832e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6fe9f1_4e83f4c8",
+        "filename": "test/unittests/compiler/run-bytecode-graph-builder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2022-09-30T13:29:02Z",
+      "side": 1,
+      "message": "Thanks for the review.\n\nThere is not a RunJS that returns Handle\u003cObject\u003e in TestWithContext, so I use TestWithNativeContext instead because it includes WithInternalIsolateMixin which contains a RunJS that returns Handle\u003cObject\u003e.",
+      "parentUuid": "a82e2385_5d0055e8",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 3
+      },
+      "revId": "f899a058ec0081aff711b2ec664aca7e4b0832e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
