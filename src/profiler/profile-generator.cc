@@ -5,12 +5,14 @@
 #include "src/profiler/profile-generator.h"
 
 #include <algorithm>
+#include <vector>
 
 #include "include/v8-profiler.h"
 #include "src/base/lazy-instance.h"
 #include "src/codegen/source-position.h"
 #include "src/objects/shared-function-info-inl.h"
 #include "src/profiler/cpu-profiler.h"
+#include "src/profiler/output-stream-writer.h"
 #include "src/profiler/profile-generator-inl.h"
 #include "src/profiler/profiler-stats.h"
 #include "src/tracing/trace-event.h"
@@ -760,6 +762,173 @@ void CpuProfile::FinishProfile() {
   value->SetDouble("endTime", end_time_.since_origin().InMicroseconds());
   TRACE_EVENT_SAMPLE_WITH_ID1(TRACE_DISABLED_BY_DEFAULT("v8.cpu_profiler"),
                               "ProfileChunk", id_, "data", std::move(value));
+}
+
+// type, name|index, to_node.
+const int CpuProfileJSONSerializer::kEdgeFieldsCount = 3;
+// type, name, id, self_size, edge_count, trace_node_id, detachedness.
+const int CpuProfileJSONSerializer::kNodeFieldsCount = 7;
+
+void CpuProfileJSONSerializer::Serialize(v8::OutputStream* stream) {
+  DCHECK_NULL(writer_);
+  writer_ = new OutputStreamWriter(stream);
+  SerializeImpl();
+  delete writer_;
+  writer_ = nullptr;
+}
+
+struct CpuProfileCallFrame {
+  const char* functionName;
+  int scriptId;
+  const char* url;
+  int lineNumber;
+  int columnNumber;
+};
+
+struct CpuProfilePositionTickInfo {
+  unsigned hit_count;
+  int line;
+};
+
+struct CpuProfileNodeStruct {
+  unsigned id;
+  CpuProfileCallFrame callFrame;
+  unsigned hitCount;
+  std::vector<int> children;
+  const char* deoptReason;
+  std::vector<CpuProfilePositionTickInfo> positionTicks;
+};
+
+std::vector<CpuProfilePositionTickInfo> buildPositionTicksObjFor(
+    const v8::CpuProfileNode* node, int lineCount) {
+  std::vector<CpuProfilePositionTickInfo> array;
+  std::vector<v8::CpuProfileNode::LineTick> entries(lineCount);
+  if (node->GetLineTicks(&entries[0], lineCount)) {
+    for (int i = 0; i < lineCount; i++) {
+      CpuProfilePositionTickInfo positionTickInfo;
+      positionTickInfo.line = entries[i].line;
+      positionTickInfo.hit_count = entries[i].hit_count;
+      array.emplace_back(positionTickInfo);
+    }
+  }
+  return array;
+}
+
+CpuProfileCallFrame buildCallFrameObjFor(const v8::CpuProfileNode* node) {
+  CpuProfileCallFrame callFrame;
+  callFrame.functionName = node->GetFunctionNameStr();
+  callFrame.scriptId = node->GetScriptId();
+  callFrame.url = node->GetScriptResourceNameStr();
+  callFrame.lineNumber = node->GetLineNumber() - 1;
+  callFrame.columnNumber = node->GetColumnNumber() - 1;
+
+  return callFrame;
+}
+
+std::vector<int> buildChildrenObjFor(const v8::CpuProfileNode* node,
+                                     int childrenCount) {
+  std::vector<int> children;
+  for (int i = 0; i < childrenCount; i++)
+    children.emplace_back(node->GetChild(i)->GetNodeId());
+  return children;
+}
+
+CpuProfileNodeStruct buildObjectFor(const v8::CpuProfileNode* node) {
+  CpuProfileNodeStruct profileNode;
+  profileNode.id = node->GetNodeId();
+  profileNode.hitCount = node->GetHitCount();
+  profileNode.callFrame = buildCallFrameObjFor(node);
+
+  const char* deoptReason = node->GetBailoutReason();
+  if (deoptReason && deoptReason[0] && strcmp(deoptReason, "no reason"))
+    profileNode.deoptReason = deoptReason;
+
+  const int childrenCount = node->GetChildrenCount();
+  if (childrenCount)
+    profileNode.children = buildChildrenObjFor(node, childrenCount);
+
+  unsigned lineCount = node->GetHitLineCount();
+  if (lineCount)
+    profileNode.positionTicks = buildPositionTicksObjFor(node, lineCount);
+
+  return profileNode;
+}
+
+void flattenNodesTree(const v8::CpuProfileNode* node,
+                      std::vector<CpuProfileNodeStruct>* list) {
+  list->emplace_back(buildObjectFor(node));
+  const int childrenCount = node->GetChildrenCount();
+  for (int i = 0; i < childrenCount; i++)
+    flattenNodesTree(node->GetChild(i), list);
+}
+
+void CpuProfileJSONSerializer::SerializeNodes() {
+  std::vector<CpuProfileNodeStruct>* nodes = nullptr;
+  flattenNodesTree(
+      reinterpret_cast<const v8::CpuProfileNode*>(profile_->top_down()->root()),
+      nodes);
+
+  // TOOD(juan): do the whole serialization thing here
+  for (int i = 0; i < nodes.size(); i++) {
+    writer_->AddNumber(nodes[i]);
+    if (i != (nodes.size() - 1)) writer_->AddString(",");
+    if (writer_->aborted()) return;
+  }
+}
+
+void CpuProfileJSONSerializer::SerializeTimeDeltas() {
+  std::vector<int> list;
+  int count = profile_->samples_count();
+  uint64_t lastTime = profile_->start_time().since_origin().InMicroseconds();
+  for (int i = 0; i < count; i++) {
+    uint64_t ts = profile_->sample(i).timestamp.since_origin().InMicroseconds();
+    list.emplace_back(static_cast<int>(ts - lastTime));
+    lastTime = ts;
+  }
+
+  for (int i = 0; i < count; i++) {
+    writer_->AddNumber(list[i]);
+    if (i != (count - 1)) writer_->AddString(",");
+    if (writer_->aborted()) return;
+  }
+}
+
+void CpuProfileJSONSerializer::SerializeSamples() {
+  std::vector<int> list;
+  int count = profile_->samples_count();
+  for (int i = 0; i < count; i++) {
+    list.emplace_back(profile_->sample(i).node->id());
+  }
+
+  for (int i = 0; i < count; i++) {
+    writer_->AddNumber(list[i]);
+    if (i != (count - 1)) writer_->AddString(",");
+    if (writer_->aborted()) return;
+  }
+}
+
+void CpuProfileJSONSerializer::SerializeImpl() {
+  writer_->AddCharacter('{');
+  writer_->AddString("\"nodes\":[");
+  SerializeNodes();
+  if (writer_->aborted()) return;
+  writer_->AddString("],");
+  writer_->AddString("\"startTime\":");
+  writer_->AddNumber(static_cast<unsigned>(
+      profile_->start_time().since_origin().InMicroseconds()));
+  writer_->AddString(",\"endTime\":");
+  writer_->AddNumber(static_cast<unsigned>(
+      profile_->end_time().since_origin().InMicroseconds()));
+  writer_->AddString(",\"samples\":[");
+  SerializeSamples();
+  if (writer_->aborted()) return;
+  writer_->AddString("]");
+  writer_->AddString(",\"timeDeltas\":[");
+  SerializeTimeDeltas();
+  if (writer_->aborted()) return;
+  writer_->AddString("]");
+  writer_->AddCharacter('}');
+  writer_->Finalize();
 }
 
 void CpuProfile::Print() const {
