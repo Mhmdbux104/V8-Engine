@@ -159,6 +159,88 @@ expression: new WeakSet([{}])
 ]
 
 
+Running test: symbolEntriesInMapAndSet
+expression: new Map([[Symbol('123'), Symbol('123')]])
+{
+    name : size
+    type : number
+    value : 1
+}
+[[Entries]]:
+[
+    [0] : {
+        key : {
+            description : Symbol(123)
+            overflow : false
+            properties : [
+            ]
+            type : symbol
+        }
+        value : {
+            description : Symbol(123)
+            overflow : false
+            properties : [
+            ]
+            type : symbol
+        }
+    }
+]
+
+expression: new Set([Symbol('123')])
+{
+    name : size
+    type : number
+    value : 1
+}
+[[Entries]]:
+[
+    [0] : {
+        value : {
+            description : Symbol(123)
+            overflow : false
+            properties : [
+            ]
+            type : symbol
+        }
+    }
+]
+
+expression: new WeakMap([[Symbol('123'), Symbol('123')]])
+[[Entries]]:
+[
+    [0] : {
+        key : {
+            description : Symbol(123)
+            overflow : false
+            properties : [
+            ]
+            type : symbol
+        }
+        value : {
+            description : Symbol(123)
+            overflow : false
+            properties : [
+            ]
+            type : symbol
+        }
+    }
+]
+
+expression: new WeakSet([Symbol('123')])
+[[Entries]]:
+[
+    [0] : {
+        value : {
+            description : Symbol(123)
+            overflow : false
+            properties : [
+            ]
+            type : symbol
+        }
+    }
+]
+
+
 Running test: iteratorObject
 expression: (new Map([[1,2]])).entries()
 [[Entries]]:
@@ -370,3 +452,4 @@ expression: new Proxy(() => {}, { get: () => x++ })
     type : string
     value :
 }
+
