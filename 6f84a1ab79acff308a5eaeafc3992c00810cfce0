@@ -16,6 +16,23 @@
       "message": "Thanks for the review Camilo! I have addressed all your nits, unless there are more pending things or maybe another refactor, the only missing part will be finishng the \"Serializenodes\" implementation. Nothing to worry about.",
       "revId": "6f84a1ab79acff308a5eaeafc3992c00810cfce0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f1523a4_a92d4978",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-10-01T06:48:53Z",
+      "side": 1,
+      "message": "This is the missing part, after this is done and tested in chrome devtools, this could be considered as done in terms of functionality.\n\nPlease remember that this code is open to follow any suggestion, any change to make this better/faster or whatever is welcome.",
+      "revId": "6f84a1ab79acff308a5eaeafc3992c00810cfce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
