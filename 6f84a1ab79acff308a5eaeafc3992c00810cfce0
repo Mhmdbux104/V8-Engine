@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6838fce_bb13ee15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-10-01T06:43:53Z",
+      "side": 1,
+      "message": "Thanks for the review Camilo! I have addressed all your nits, unless there are more pending things or maybe another refactor, the only missing part will be finishng the \"Serializenodes\" implementation. Nothing to worry about.",
+      "revId": "6f84a1ab79acff308a5eaeafc3992c00810cfce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
