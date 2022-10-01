@@ -639,6 +639,19 @@ class SymbolMirror final : public ValueMirror {
     return Response::Success();
   }
 
+  void buildEntryPreview(
+      v8::Local<v8::Context> context, int* nameLimit, int* indexLimit,
+      std::unique_ptr<ObjectPreview>* preview) const override {
+    *preview =
+        ObjectPreview::create()
+            .setType(RemoteObject::TypeEnum::Symbol)
+            .setDescription(
+                abbreviateString(descriptionForSymbol(context, m_symbol), kEnd))
+            .setOverflow(false)
+            .setProperties(std::make_unique<protocol::Array<PropertyPreview>>())
+            .build();
+  }
+
   void buildPropertyPreview(v8::Local<v8::Context> context,
                             const String16& name,
                             std::unique_ptr<protocol::Runtime::PropertyPreview>*
