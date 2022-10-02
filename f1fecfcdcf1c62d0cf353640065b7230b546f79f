@@ -16,6 +16,230 @@
       "message": "PTAL\nThanks!",
       "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50cdfa3a_c87dd07a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-02T11:05:11Z",
+      "side": 1,
+      "message": "I added a few comments. Feel free to resolve them without me and continue the review with machenbach next week.",
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba1ed72_ab769b1c",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-02T11:05:11Z",
+      "side": 1,
+      "message": "nit: Maybe name this `lines`?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 9
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a0db8a_e799b2b0",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-02T11:05:11Z",
+      "side": 1,
+      "message": "Can you clarify the difference between `ProgressIndicator._test_record`, and `test_record`?",
+      "range": {
+        "startLine": 428,
+        "startChar": 6,
+        "endLine": 428,
+        "endChar": 18
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16278fa8_a577a3ae",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-02T11:05:11Z",
+      "side": 1,
+      "message": "Maybe be consistent with the dict update in l.39?",
+      "range": {
+        "startLine": 431,
+        "startChar": 8,
+        "endLine": 431,
+        "endChar": 43
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff3c7dd_9a4330e5",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-02T11:05:11Z",
+      "side": 1,
+      "message": "Maybe add a comment, or name it `strip_ascii_control_characters`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc4d8e5_b42a0533",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-02T11:05:11Z",
+      "side": 1,
+      "message": "nit: If `sanitize` is not needed elsewhere, we could keep it as an instance method?",
+      "range": {
+        "startLine": 50,
+        "startChar": 44,
+        "endLine": 50,
+        "endChar": 52
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e465b091_df90adeb",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-02T11:05:11Z",
+      "side": 1,
+      "message": "Are `tags` used somewhere? Should they be send to ResultsDB?",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 13
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c69b1ac_b205518d",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-02T11:05:11Z",
+      "side": 1,
+      "message": "These brackets aren\u0027t needed.",
+      "range": {
+        "startLine": 61,
+        "startChar": 17,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2743862_428428ea",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-02T11:05:11Z",
+      "side": 1,
+      "message": "nit: You could initialise session with None at the beginning of the __init__ method so it\u0027s not accidentally missed if we add more guards in the future.",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 25
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e1a03f_640a18db",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-02T11:05:11Z",
+      "side": 1,
+      "message": "nit: `payload` might be the contextual name.",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
