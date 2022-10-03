@@ -16,6 +16,23 @@
       "message": "As discussed offline, I\u0027ll include the minimal fix here and replace the dangling pointer in a follow-up.",
       "revId": "ad6fea9e03517ee37c18dbf8baf710d1e93932c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd64d466_8e5e42f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-10-03T17:04:52Z",
+      "side": 1,
+      "message": "LGTM as a quick fix.\n\nAs discussed in person, I am not a big fan of those naked pointers flying around and being stored in the set.\n\nFor a longer term fix, how about storing `std::shared_ptr\u003cEvaluateCallback\u003e` in the set and then taking `std::weak_ptr` in ProtocolPromiseHandler:add as an argument? (While locking the weak pointer and on successful lock removing the callback shared pointer from the injected script just before sending the response.)",
+      "revId": "ad6fea9e03517ee37c18dbf8baf710d1e93932c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
