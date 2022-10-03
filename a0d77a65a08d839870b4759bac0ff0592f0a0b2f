@@ -52,6 +52,24 @@
       "parentUuid": "baa2082d_4d5f364b",
       "revId": "a0d77a65a08d839870b4759bac0ff0592f0a0b2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a50f798_c45c7a67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2022-10-03T06:06:29Z",
+      "side": 1,
+      "message": "Thanks for clarifying - looks like there are lines to change in mb_config. Sent out https://crrev.com/c/3932433 for review, looks like the owners are in PDT so this CL is probably ready tomorrow at the earliest",
+      "parentUuid": "d99fd93d_f320674b",
+      "revId": "a0d77a65a08d839870b4759bac0ff0592f0a0b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
