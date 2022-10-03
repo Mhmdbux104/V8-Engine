@@ -5937,6 +5937,10 @@ v8_source_set("cppgc_base") {
     ":cppgc_base_config",
   ]
 
+  deps = [
+    ":v8_internal_headers",
+  ]
+
   public_deps = [
     ":cppgc_headers",
     ":v8_heap_base",
