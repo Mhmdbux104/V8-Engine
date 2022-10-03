@@ -850,6 +850,7 @@ void InstructionSelector::VisitLoad(Node* node) {
       break;
     case MachineRepresentation::kSimd256:  // Fall through.
     case MachineRepresentation::kMapWord:  // Fall through.
+    case MachineRepresentation::kBoundedSize:  // Fall through.
     case MachineRepresentation::kNone:
       UNREACHABLE();
   }
@@ -960,6 +961,7 @@ void InstructionSelector::VisitStore(Node* node) {
         break;
       case MachineRepresentation::kSimd256:  // Fall through.
       case MachineRepresentation::kMapWord:  // Fall through.
+      case MachineRepresentation::kBoundedSize:  // Fall through.
       case MachineRepresentation::kNone:
         UNREACHABLE();
     }

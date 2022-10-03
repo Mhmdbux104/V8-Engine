@@ -94,6 +94,7 @@ class MemoryLowering final : public Reducer {
   Reduction ReduceLoadFromObject(Node* node);
   Reduction ReduceLoadElement(Node* node);
   Reduction ReduceLoadField(Node* node);
+  Reduction ReduceLoad(Node* node);
   Reduction ReduceStoreToObject(Node* node,
                                 AllocationState const* state = nullptr);
   Reduction ReduceStoreElement(Node* node,
@@ -109,6 +110,7 @@ class MemoryLowering final : public Reducer {
                                            AllocationState const* state,
                                            WriteBarrierKind);
   Reduction ReduceLoadExternalPointerField(Node* node);
+  Reduction ReduceLoadBoundedSize(Node* node);
   Reduction ReduceLoadMap(Node* node);
   Node* ComputeIndex(ElementAccess const& access, Node* node);
   void EnsureAllocateOperator();
