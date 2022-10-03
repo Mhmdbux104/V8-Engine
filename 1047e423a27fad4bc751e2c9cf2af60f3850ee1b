@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf4f18e3_6e17e731",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-10-03T17:57:32Z",
+      "side": 1,
+      "message": "Since this CL, the Linux64 gcov builder has been complaining about the implicit conversion in the `switch` statements in representations.h:\n\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20gcov%20coverage/30315/overview\n\nLooks like calling `value()` would likely solve that. PTAL.",
+      "revId": "1047e423a27fad4bc751e2c9cf2af60f3850ee1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
