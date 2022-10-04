@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d9ca1cc_f0d12c13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-04T10:59:43Z",
+      "side": 1,
+      "message": "So this is a function being created dynamically during a breakpoint, which wants to look at both its own scopes\u0027 blocklists and the breakpointed script\u0027s scopes\u0027 blocklists?",
+      "parentUuid": "030f65e2_e64bef97",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "276fcb60_bbb8b881",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "With this change LiveEdit would show these behaviors:\n\n  * Every \"unchanged\" SFI has its `ScopeInfo` object updated to the new one\n  * Every \"changed\" SFI is replaced anyway, since we replace the SFIs in all the JSFunction objects.\n  \nThis means ALL SFIs of the script have only the ScopeInfo objects created by the new compilation run. No old ScopeInfo object should survive other than those held by closure contexts.\n  \nI assumed that ouer scope info is set by the compiler, but if its not, that is indeed a problem.",
       "parentUuid": "e3d44728_8a5022ce",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 29
+      },
+      "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b1a790_319adaa7",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-04T10:59:43Z",
+      "side": 1,
+      "message": "For the outer scope info field, this is not set by the compiler, but for the compiler (specifically, for lazy compilation). You\u0027ll need to update the outer scope info of inner functions, if present.\n\nFor the rest, this is true for functions syntactically in the script, but don\u0027t you have the issue described above, that closures created dynamically will be part of the old ScopeInfo chain?",
+      "parentUuid": "af5a818b_181c814e",
       "range": {
         "startLine": 745,
         "startChar": 0,
