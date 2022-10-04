@@ -20,10 +20,14 @@ const integer_index = long_key.substring(3,8);
     12345: 'integer_index'
   };
 
-  assertEquals('long_key_value', obj[long_key]);
-  assertEquals('substr_value', obj[substr_key]);
-  assertEquals('long_key_value', obj[consstr_key]);
-  assertEquals('integer_index', obj[integer_index]);
+  (function exerciseICs() {
+    for (let i = 0; i < 10; i++) {
+      assertEquals('long_key_value', obj[long_key]);
+      assertEquals('substr_value', obj[substr_key]);
+      assertEquals('long_key_value', obj[consstr_key]);
+      assertEquals('integer_index', obj[integer_index]);
+    }
+  })();
 }
 
 // Test object with dictionary properties.
@@ -38,10 +42,14 @@ const integer_index = long_key.substring(3,8);
   obj['1234567890abcd'] = 'substr_value';
   obj[12345] = 'integer_index';
 
-  assertEquals('long_key_value', obj[long_key]);
-  assertEquals('substr_value', obj[substr_key]);
-  assertEquals('long_key_value', obj[consstr_key]);
-  assertEquals('integer_index', obj[integer_index]);
+  (function exerciseICs() {
+    for (let i = 0; i < 10; i++) {
+      assertEquals('long_key_value', obj[long_key]);
+      assertEquals('substr_value', obj[substr_key]);
+      assertEquals('long_key_value', obj[consstr_key]);
+      assertEquals('integer_index', obj[integer_index]);
+    }
+  })();
 
   // Externalize keys.
   // Externalization might fail in various stress modes (the strings might be
@@ -52,8 +60,13 @@ const integer_index = long_key.substring(3,8);
     externalizeString(consstr_key);
     externalizeString(integer_index);
   } catch {}
-  assertEquals('long_key_value', obj[long_key]);
-  assertEquals('substr_value', obj[substr_key]);
-  assertEquals('long_key_value', obj[consstr_key]);
-  assertEquals('integer_index', obj[integer_index]);
+
+  (function exerciseICs() {
+    for (let i = 0; i < 10; i++) {
+      assertEquals('long_key_value', obj[long_key]);
+      assertEquals('substr_value', obj[substr_key]);
+      assertEquals('long_key_value', obj[consstr_key]);
+      assertEquals('integer_index', obj[integer_index]);
+    }
+  })();
 }

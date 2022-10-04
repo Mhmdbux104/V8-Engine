@@ -411,7 +411,7 @@ bool String::MakeExternal(v8::String::ExternalStringResource* resource) {
   // string.
   if (IsReadOnlyHeapObject(*this)) return false;
   Isolate* isolate = GetIsolateFromWritableObject(*this);
-  if (IsShared(isolate)) {
+  if (IsShared(isolate) || v8_flags.always_use_string_forwarding_table) {
     return MarkForExternalizationDuringGC(isolate, resource);
   }
   bool is_internalized = this->IsInternalizedString();
@@ -495,7 +495,7 @@ bool String::MakeExternal(v8::String::ExternalOneByteStringResource* resource) {
   // string.
   if (IsReadOnlyHeapObject(*this)) return false;
   Isolate* isolate = GetIsolateFromWritableObject(*this);
-  if (IsShared(isolate)) {
+  if (IsShared(isolate) || v8_flags.always_use_string_forwarding_table) {
     return MarkForExternalizationDuringGC(isolate, resource);
   }
   bool is_internalized = this->IsInternalizedString();

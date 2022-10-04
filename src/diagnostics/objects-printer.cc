@@ -1402,6 +1402,7 @@ void String::StringPrint(std::ostream& os) {
   os << PrefixForDebugPrint();
   PrintUC16(os, 0, length());
   os << SuffixForDebugPrint();
+  if (HasForwardingIndex(kAcquireLoad)) os << " (forwarded)";
 }
 
 void Name::NamePrint(std::ostream& os) {
