@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c784977a_80fb70f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-04T11:17:43Z",
+      "side": 1,
+      "message": "Exactly, anytime we call `window.foo()`, the block lists still need to be in-place. The closure still keeps the \"old context chain\" alive, so we need the block lists that match that context chain.",
+      "parentUuid": "5d9ca1cc_f0d12c13",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "276fcb60_bbb8b881",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -173,6 +197,30 @@
       "side": 1,
       "message": "For the outer scope info field, this is not set by the compiler, but for the compiler (specifically, for lazy compilation). You\u0027ll need to update the outer scope info of inner functions, if present.\n\nFor the rest, this is true for functions syntactically in the script, but don\u0027t you have the issue described above, that closures created dynamically will be part of the old ScopeInfo chain?",
       "parentUuid": "af5a818b_181c814e",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 29
+      },
+      "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae0347e_093f4315",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-04T11:17:43Z",
+      "side": 1,
+      "message": "Once the LiveEdit goes through, any new debug-evaluate needs to use the new block lists that match the new context chains that will be created.\n\nAfter LiveEdit it\u0027s impossible to create new closures that have old (\"leaked\") ScopeInfo on their context chain.\n\nLiveEdit is eagerly compiled: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/debug/liveedit.cc;l\u003d790;drc\u003d5f2ed43ac6add2683505e130be73826cbb3dddfd\n\nDoes that mean the outer scope infos are set? Or do we need to still do it in case the functions get optimized later?",
+      "parentUuid": "a5b1a790_319adaa7",
       "range": {
         "startLine": 745,
         "startChar": 0,
