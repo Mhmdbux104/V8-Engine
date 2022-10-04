@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "276fcb60_bbb8b881",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-04T08:52:25Z",
+      "side": 1,
+      "message": "Leszek: PTAL. Is this really safe to do?\n\nThe CL currently takes the new ScopeInfo from the newly parsed\u0026compiled `FunctionLiteral` instead of the new SFI. I assume those are identical?",
+      "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
