@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca57265_bcff6320",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-04T06:12:09Z",
+      "side": 1,
+      "message": "This still feels a bit unwieldy and runs the risk that we get this magic incantation wrong (lock + call the delete method before sending the callback).\n\nMaybe we could also revive my earlier idea and move the \"sending\" bit into a static method on `EvaluateCallback` that guarantees deletion before we send the response?\n\n```\nEvaluateCallback::sendFailure(callback, scope.injectedScript(), response);\n\n// ...\n// static\nvoid EvaluateCallback::sendFailure(std::shared_ptr\u003cEvaluateCallback\u003e cb, \n    InjectedScript* injectedScript, Response response) {\n  injectedScript-\u003edeleteEvaluateCallback(cb);\n  cb-\u003esendFailure(response);\n}\n```\n\nWe could also pass the weak_ptr and aquire the lock in the static methods. Then we would basically mirror my initial refactoring, just with weak_ptr instead of raw pointer.",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 0
+      },
+      "revId": "ab28f5a296727bb58775e2bec0d611874d5139bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
