@@ -16,6 +16,23 @@
       "message": "PTAL, fuzz bugs from staging.",
       "revId": "fb83792ab9c3a94fe9f123f7d1c5e7fcc6696070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa960d2a_61175acb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-04T06:25:11Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing",
+      "revId": "fb83792ab9c3a94fe9f123f7d1c5e7fcc6696070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
