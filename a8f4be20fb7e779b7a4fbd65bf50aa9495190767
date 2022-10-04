@@ -253,6 +253,30 @@
       },
       "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28e43d3e_8f87a87d",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-04T13:08:30Z",
+      "side": 1,
+      "message": "Let\u0027s say we have the following script:\n\n```\n(function f() {\n  let a \u003d 5; () \u003d\u003e a;  // context-allocated.\n  (function g() {\n    let a \u003d 42;        // stack-allocated.\n    (function h() {\n      debugger;\n    })();\n  })();\n})();\n```\n\nAnd at the debugger statement we say:\n\n```\nwindow[\u0027foo\u0027] \u003d function() { console.log(a); }\n```\n\nThen we continue and live edit the script to be:\n\n```\n(function f() {\n  let a \u003d 5; () \u003d\u003e a;  // context-allocated.\n  (function g() {\n    let b \u003d 42;        // stack-allocated.\n    (function h() {\n      debugger;\n    })();\n  })();\n})();\n```\n\nand call f() again. I\u0027d expect `windows.foo()` to still throw a `ReferenceError` give that it was captured \"in the old script\". And that is how it would work with this CL, since the old \"ScopeInfo\" of \"h\" with the blocklist [\u0027a\u0027] is part of the context chain of the \"window.foo\" closure.\n\nWhereas any new closure created after would use the new ScopeInfo of \"h\" that we\u0027ll create a blocklist of [\u0027b\u0027] for, the first time we debug-evaluate/pause.",
+      "parentUuid": "c2161405_b1b1c566",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 29
+      },
+      "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
