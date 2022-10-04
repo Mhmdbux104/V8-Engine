@@ -16,6 +16,24 @@
       "message": "unused var in release mode?",
       "revId": "c4586d6a1f40c67e0dd901ab24114fee208993ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21140e8e_9ab60185",
+        "filename": "src/objects/template-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-04T09:23:14Z",
+      "side": 1,
+      "message": "It\u0027s used to get the native context (btw I\u0027m very open to a better way of extracting the native context from the JSArray)",
+      "parentUuid": "1c2ea9f0_f5282256",
+      "revId": "c4586d6a1f40c67e0dd901ab24114fee208993ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
