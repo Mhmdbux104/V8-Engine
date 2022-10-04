@@ -16,6 +16,23 @@
       "message": "As discussed offline, killed the shared_ptr early, added some comments and CHECKs.",
       "revId": "6e0784fba29c4462b8bc8fbf04cbd686a8acbc8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2709ff_a9f4aede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-10-04T08:15:27Z",
+      "side": 1,
+      "message": "Thank you, ship it!",
+      "revId": "6e0784fba29c4462b8bc8fbf04cbd686a8acbc8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
