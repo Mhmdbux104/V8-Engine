@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebe6d5c_03453b8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-10-04T12:55:17Z",
+      "side": 1,
+      "message": "Gentle ping to PTAL. Thanks!",
+      "revId": "59402471498c51e78a990c5f8a011ac3ba4ba33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
