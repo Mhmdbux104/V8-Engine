@@ -33,6 +33,24 @@
       "message": "LGTM as a quick fix.\n\nAs discussed in person, I am not a big fan of those naked pointers flying around and being stored in the set.\n\nFor a longer term fix, how about storing `std::shared_ptr\u003cEvaluateCallback\u003e` in the set and then taking `std::weak_ptr` in ProtocolPromiseHandler:add as an argument? (While locking the weak pointer and on successful lock removing the callback shared pointer from the injected script just before sending the response.)",
       "revId": "ad6fea9e03517ee37c18dbf8baf710d1e93932c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10306d1a_598236c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-04T05:11:29Z",
+      "side": 1,
+      "message": "Sounds like a plan. Will implement in a follow-up :)",
+      "parentUuid": "fd64d466_8e5e42f5",
+      "revId": "ad6fea9e03517ee37c18dbf8baf710d1e93932c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
