@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "030f65e2_e64bef97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-04T09:32:01Z",
+      "side": 1,
+      "message": "The issue is with closures that escape debug-evaluate. E.g. assume we are stopped at a breakpoint and do the following:\n\n```\nwindow[\u0027foo\u0027] \u003d function(x) {\n   // ...\n   // Any \"stack-local\" access in here should keep throwing even\n   // after we continue.\n   // Any future pause e.g. via debugger statement in here also needs the old\n   // block lists in-place, since these are not recoverable with a full re-parse.\n};\n\n// Continue now.\n// window.foo(); somewhere else.\n```\n\nLiveEdit is normally transparent to such things, since we\u0027d restart the function and re-pause if we edit the currently paused function. The only problem are closures that escape debug-evaluate.",
+      "parentUuid": "9b65f938_fdab99b9",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "276fcb60_bbb8b881",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -77,6 +101,30 @@
       "writtenOn": "2022-10-04T09:18:31Z",
       "side": 1,
       "message": "not quite safe yet, because the ScopeInfo is also part of a ScopeInfo chain, we would also need to update inner functions\u0027 outer scope info pointers.",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 29
+      },
+      "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5a818b_181c814e",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-04T09:32:01Z",
+      "side": 1,
+      "message": "With this change LiveEdit would show these behaviors:\n\n  * Every \"unchanged\" SFI has its `ScopeInfo` object updated to the new one\n  * Every \"changed\" SFI is replaced anyway, since we replace the SFIs in all the JSFunction objects.\n  \nThis means ALL SFIs of the script have only the ScopeInfo objects created by the new compilation run. No old ScopeInfo object should survive other than those held by closure contexts.\n  \nI assumed that ouer scope info is set by the compiler, but if its not, that is indeed a problem.",
+      "parentUuid": "e3d44728_8a5022ce",
       "range": {
         "startLine": 745,
         "startChar": 0,
