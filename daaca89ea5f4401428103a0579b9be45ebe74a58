@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2d0e6f_dccba1a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-04T15:01:52Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL.\n@jkummerow@chromium.org: FYI.",
+      "revId": "daaca89ea5f4401428103a0579b9be45ebe74a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98357e43_4940dfba",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-04T15:01:52Z",
+      "side": 1,
+      "message": "I did this for the unrelated types optimization below but somehow I missed this branch or assumed that it wouldn\u0027t need to be updated...",
+      "revId": "daaca89ea5f4401428103a0579b9be45ebe74a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
