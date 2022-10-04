@@ -468,8 +468,8 @@
   'staging/Temporal/ZonedDateTime/old/toPlainMonthDay': [FAIL],
   'staging/Temporal/ZonedDateTime/old/toPlainYearMonth': [FAIL],
 
-  # UBSan complain about static_cast<int32_t> from double in AddISODate()
-  'built-ins/Temporal/Calendar/prototype/dateAdd/argument-duration-years-and-months-number-max-value': [SKIP],
+  # https://github.com/tc39/proposal-temporal/issues/2315
+  'built-ins/Temporal/Calendar/prototype/dateAdd/argument-duration-years-and-months-number-max-value': [PASS, FAIL],
 
   'harness/temporalHelpers-one-shift-time-zone': [SKIP],
 

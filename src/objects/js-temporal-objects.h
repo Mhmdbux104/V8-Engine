@@ -1052,18 +1052,18 @@ class JSTemporalZonedDateTime
 namespace temporal {
 
 struct DateRecord {
-  int32_t year;
-  int32_t month;
-  int32_t day;
+  double year;
+  double month;
+  double day;
 };
 
 struct TimeRecord {
-  int32_t hour;
-  int32_t minute;
-  int32_t second;
-  int32_t millisecond;
-  int32_t microsecond;
-  int32_t nanosecond;
+  double hour;
+  double minute;
+  double second;
+  double millisecond;
+  double microsecond;
+  double nanosecond;
 };
 
 struct DateTimeRecord {
