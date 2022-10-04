@@ -16,6 +16,23 @@
       "message": "PTAL. This is currently blocking the shared memory feature flag in Chrome Canary from working, as dictionary lookups with externalized string keys are resulting in not found.\n\nI\u0027ve kicked off some pinpoint jobs to see if there are regressions here, and if they\u0027re acceptable:\n\nhttps://pinpoint-dot-chromeperf.appspot.com/job/14f7fcd11a0000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/13a3e5ab1a0000",
       "revId": "8cd09a1f9a61a46296baa6079a7f1020db3b4939",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d7e918_696257b9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8655,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-10-04T00:38:53Z",
+      "side": 1,
+      "message": "Note the `CSA_DCHECK(this, IsUniqueName(unique_name))` check above.",
+      "revId": "8cd09a1f9a61a46296baa6079a7f1020db3b4939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
