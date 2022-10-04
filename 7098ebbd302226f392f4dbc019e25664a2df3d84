@@ -128,6 +128,30 @@
       },
       "revId": "7098ebbd302226f392f4dbc019e25664a2df3d84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf308a6_d870fb6f",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-10-04T16:06:05Z",
+      "side": 1,
+      "message": "IIRC the cloning is necessary because we essentially replace \"load external pointer/bounded size\" with \"load external pointer/bounded size\" + decoding which depends on the load. If we just update the current node then we\u0027ll break the effect/control chains.",
+      "parentUuid": "c00aacd6_721b2a46",
+      "range": {
+        "startLine": 511,
+        "startChar": 40,
+        "endLine": 511,
+        "endChar": 49
+      },
+      "revId": "7098ebbd302226f392f4dbc019e25664a2df3d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
