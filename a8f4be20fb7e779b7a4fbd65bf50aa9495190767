@@ -277,6 +277,30 @@
       },
       "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d62afd8_eb3e68d0",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-04T13:17:43Z",
+      "side": 1,
+      "message": "I see, so it\u0027s actually desirable that the escaped closure preserves the old scopes. That\u0027s kind of funky, it means that we sort of keep the old script half alive after liveedit. I\u0027d be concerned about this having some sort of knock-on effects on context vs scope info consistency, but I suppose it\u0027s no less safe than before, and we\u0027re assuming that the two scope infos are compatible?",
+      "parentUuid": "28e43d3e_8f87a87d",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 29
+      },
+      "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
