@@ -16,6 +16,23 @@
       "message": "There might still be a couple tests failing (due to new SLV rules), but the overall logic should be okay now.\n\nYou can start the review, while I\u0027m gone.\n\nThanks for the patience!",
       "revId": "67aa607d87050a477d0a941a9ade0bdab7f39f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9b020a5_be4670d2",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-04T06:32:00Z",
+      "side": 1,
+      "message": "Two generic level comments:\n\n1) I think it makes sense to add a another flag for TF optimization of RAB / GSAB, so that if there are TF bugs we don\u0027t need to unship RAB / GSAB. The DataView stuff can\u0027t be behind this flag though, since otherwise it\u0027s a correctness issue. Wdyt?\n\n2) Would it make sense to add a protector and generate simpler code if RAB / GSAB have never been created? (There we need to be cautious of Wasm memories!)\n\n3) Can the DataView stuff be done as a prequel to the element access optimization?",
+      "revId": "67aa607d87050a477d0a941a9ade0bdab7f39f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
