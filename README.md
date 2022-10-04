@@ -36,5 +36,5 @@ configuration in `.git/config`:
 Contributing
 =============
 
-Please follow the instructions mentioned at
+Please follow the instructions mentioned at 
 [v8.dev/docs/contribute](https://v8.dev/docs/contribute).
