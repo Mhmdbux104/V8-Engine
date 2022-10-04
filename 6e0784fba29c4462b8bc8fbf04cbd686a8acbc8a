@@ -80,6 +80,30 @@
       },
       "revId": "6e0784fba29c4462b8bc8fbf04cbd686a8acbc8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fb22ea5_a35c83ce",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-04T09:32:35Z",
+      "side": 1,
+      "message": "Nice catch! Done",
+      "parentUuid": "79501975_0dc585ff",
+      "range": {
+        "startLine": 702,
+        "startChar": 34,
+        "endLine": 702,
+        "endChar": 42
+      },
+      "revId": "6e0784fba29c4462b8bc8fbf04cbd686a8acbc8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
