@@ -16,6 +16,24 @@
       "message": "Replaced with `ManagedObjectInstanceCheck` for `structref` casts.",
       "revId": "61a7b4b5e8388628d8f1719613a3f8bb66774a47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6316e72d_b909deaf",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5433,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-04T10:37:39Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "fde3560a_c1e0fa4a",
+      "revId": "61a7b4b5e8388628d8f1719613a3f8bb66774a47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
