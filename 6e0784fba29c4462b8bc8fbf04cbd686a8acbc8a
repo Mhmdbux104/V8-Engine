@@ -33,6 +33,29 @@
       "message": "Thank you, ship it!",
       "revId": "6e0784fba29c4462b8bc8fbf04cbd686a8acbc8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79501975_0dc585ff",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-10-04T09:17:11Z",
+      "side": 1,
+      "message": "This should be `weak_callback`.",
+      "range": {
+        "startLine": 702,
+        "startChar": 34,
+        "endLine": 702,
+        "endChar": 42
+      },
+      "revId": "6e0784fba29c4462b8bc8fbf04cbd686a8acbc8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
