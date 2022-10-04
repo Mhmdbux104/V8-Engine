@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53723287_1534c560",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-04T06:02:04Z",
+      "side": 1,
+      "message": "Note, there are more mac builders in this file that compile. They all seem to have a goma default value from main_multibranch_builder. I think roughly all builders do compilation that don\u0027t have a parent_builder field.",
+      "range": {
+        "startLine": 289,
+        "startChar": 8,
+        "endLine": 290,
+        "endChar": 42
+      },
+      "revId": "5bda53af2dcc8b8ec2cbdb48cb1c73d715e99b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
