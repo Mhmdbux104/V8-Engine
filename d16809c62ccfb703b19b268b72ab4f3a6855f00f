@@ -772,6 +772,24 @@
       "parentUuid": "4e640fa3_ad08d917",
       "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1bfce8e_adb8c07e",
+        "filename": "test/mjsunit/wasm/wasm-rab-integration.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-10-04T22:19:16Z",
+      "side": 1,
+      "message": "As discussed in the VC, flag refactor is here: https://chromium-review.googlesource.com/c/v8/v8/+/3933771. I\u0027ll rebase this on that CL once it lands.",
+      "parentUuid": "32188bbc_2170e036",
+      "revId": "d16809c62ccfb703b19b268b72ab4f3a6855f00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

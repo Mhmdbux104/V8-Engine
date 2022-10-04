@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ee1ada0_f2fc63c1",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-10-04T22:19:16Z",
+      "side": 1,
+      "message": "Good point, done,",
+      "parentUuid": "fce10c51_874bded8",
+      "range": {
+        "startLine": 687,
+        "startChar": 51,
+        "endLine": 687,
+        "endChar": 74
+      },
+      "revId": "f2dd466df2ac854ce6e7666b24ff9ca7c9c95666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "994652c4_e4521cdf",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-01T08:55:35Z",
       "side": 1,
       "message": "Is there a tracking bug?",
+      "range": {
+        "startLine": 1048,
+        "startChar": 13,
+        "endLine": 1048,
+        "endChar": 20
+      },
+      "revId": "f2dd466df2ac854ce6e7666b24ff9ca7c9c95666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14171e8d_6ff6c15f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-10-04T22:19:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "994652c4_e4521cdf",
       "range": {
         "startLine": 1048,
         "startChar": 13,
