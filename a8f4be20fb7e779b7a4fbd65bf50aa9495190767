@@ -229,6 +229,30 @@
       },
       "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2161405_b1b1c566",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-04T12:25:24Z",
+      "side": 1,
+      "message": "Eager compilation should be fine I think, then the outer scope info is accessed via the scope info (assuming nothing gets flushed in between...)\n\nYou still need to update the position of uncompiled data though, like what SetPosition used to do.\n\n\u003e After LiveEdit it\u0027s impossible to create new closures that have old (\"leaked\") ScopeInfo on their context chain.\n\nWhat I meant was, if you leak a closure first and then do a live edit.",
+      "parentUuid": "4ae0347e_093f4315",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 29
+      },
+      "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
