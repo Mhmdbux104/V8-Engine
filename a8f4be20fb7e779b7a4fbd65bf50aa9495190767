@@ -301,6 +301,30 @@
       },
       "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b44e25c_e7da68b6",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-04T13:26:17Z",
+      "side": 1,
+      "message": "I\u0027d actually find it funkier if the escaped closure didn\u0027t preserve the old scopes. That would mean that a context and its ScopeInfo could diverge.\n\nEven for functions that change we don\u0027t touch captured closures, or attempt to modify the context chain on the fly. So I think this behavior keeps contexts and ScopeInfo consistent with each other. Remember that we only update the ScopeInfo for SFI\u0027s that haven\u0027t changed and still have the same exact JS \u0026 bytecode. It might just hvae moved around in the source file. And for those the ScopeInfo between old and new are identical.",
+      "parentUuid": "4d62afd8_eb3e68d0",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 29
+      },
+      "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
