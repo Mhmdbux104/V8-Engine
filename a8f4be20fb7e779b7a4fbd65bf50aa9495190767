@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee0782e9_41b2429e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-04T09:18:31Z",
+      "side": 1,
+      "message": "ScopeInfo",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b65f938_fdab99b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-04T09:18:31Z",
+      "side": 1,
+      "message": "Would it be possible to instead clear the ScopeInfo-based blocklist on live-edit? AFAIU it\u0027s more of a cache, and could be recovered with a full re-parse? Are the blocklists even valid under live-edit?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "276fcb60_bbb8b881",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +60,29 @@
       "writtenOn": "2022-10-04T08:52:25Z",
       "side": 1,
       "message": "Leszek: PTAL. Is this really safe to do?\n\nThe CL currently takes the new ScopeInfo from the newly parsed\u0026compiled `FunctionLiteral` instead of the new SFI. I assume those are identical?",
+      "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d44728_8a5022ce",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-04T09:18:31Z",
+      "side": 1,
+      "message": "not quite safe yet, because the ScopeInfo is also part of a ScopeInfo chain, we would also need to update inner functions\u0027 outer scope info pointers.",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 29
+      },
       "revId": "a8f4be20fb7e779b7a4fbd65bf50aa9495190767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
