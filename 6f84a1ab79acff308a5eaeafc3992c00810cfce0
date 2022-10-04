@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f6e7160_39b1e600",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-10-04T22:58:35Z",
+      "side": 1,
+      "message": "Yeap, that makes sense; fixing",
+      "parentUuid": "d2713792_b888c013",
+      "range": {
+        "startLine": 780,
+        "startChar": 0,
+        "endLine": 800,
+        "endChar": 2
+      },
+      "revId": "6f84a1ab79acff308a5eaeafc3992c00810cfce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94413b23_045b91f6",
         "filename": "src/profiler/profile-generator.cc",
         "patchSetId": 2
@@ -123,6 +147,30 @@
       "writtenOn": "2022-10-03T08:29:11Z",
       "side": 1,
       "message": "nit:\n- fix the naming -\u003e CameCase\n- Let\u0027s put these helpers inside a anonymous namespace \n```\nnamespace {\n...\n} // namespace\n```",
+      "range": {
+        "startLine": 802,
+        "startChar": 40,
+        "endLine": 802,
+        "endChar": 64
+      },
+      "revId": "6f84a1ab79acff308a5eaeafc3992c00810cfce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212174b9_e2110fff",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-10-04T22:58:35Z",
+      "side": 1,
+      "message": "I will",
+      "parentUuid": "94413b23_045b91f6",
       "range": {
         "startLine": 802,
         "startChar": 40,
@@ -158,6 +206,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96d32d25_7952f087",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-10-04T22:58:35Z",
+      "side": 1,
+      "message": "Sure! Fixing it!",
+      "parentUuid": "cea4217e_d79aa75b",
+      "range": {
+        "startLine": 847,
+        "startChar": 0,
+        "endLine": 847,
+        "endChar": 20
+      },
+      "revId": "6f84a1ab79acff308a5eaeafc3992c00810cfce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3138f875_0ec7cbc5",
         "filename": "src/profiler/profile-generator.cc",
         "patchSetId": 2
@@ -181,6 +253,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e961cac4_d910948f",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-10-04T22:58:35Z",
+      "side": 1,
+      "message": "Sure!",
+      "parentUuid": "3138f875_0ec7cbc5",
+      "range": {
+        "startLine": 880,
+        "startChar": 0,
+        "endLine": 880,
+        "endChar": 24
+      },
+      "revId": "6f84a1ab79acff308a5eaeafc3992c00810cfce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc35df0c_42b629a6",
         "filename": "src/profiler/profile-generator.cc",
         "patchSetId": 2
@@ -192,6 +288,30 @@
       "writtenOn": "2022-10-03T08:29:11Z",
       "side": 1,
       "message": "Let\u0027s drop the temporary list here and directly iterate and serialize the node-ids",
+      "range": {
+        "startLine": 899,
+        "startChar": 0,
+        "endLine": 901,
+        "endChar": 3
+      },
+      "revId": "6f84a1ab79acff308a5eaeafc3992c00810cfce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2fda7e_cf333b7b",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-10-04T22:58:35Z",
+      "side": 1,
+      "message": "Sure",
+      "parentUuid": "cc35df0c_42b629a6",
       "range": {
         "startLine": 899,
         "startChar": 0,
