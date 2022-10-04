@@ -357,6 +357,8 @@ TNode<Float64T> CodeStubAssembler::Float64Ceil(TNode<Float64T> x) {
   if (IsFloat64RoundUpSupported()) {
     return Float64RoundUp(x);
   }
+  Print(__FUNCTION__);
+  DebugBreak();
 
   TNode<Float64T> one = Float64Constant(1.0);
   TNode<Float64T> zero = Float64Constant(0.0);
@@ -409,6 +411,8 @@ TNode<Float64T> CodeStubAssembler::Float64Floor(TNode<Float64T> x) {
   if (IsFloat64RoundDownSupported()) {
     return Float64RoundDown(x);
   }
+  Print(__FUNCTION__);
+  DebugBreak();
 
   TNode<Float64T> one = Float64Constant(1.0);
   TNode<Float64T> zero = Float64Constant(0.0);
@@ -461,6 +465,9 @@ TNode<Float64T> CodeStubAssembler::Float64RoundToEven(TNode<Float64T> x) {
   if (IsFloat64RoundTiesEvenSupported()) {
     return Float64RoundTiesEven(x);
   }
+  Print(__FUNCTION__);
+  DebugBreak();
+
   // See ES#sec-touint8clamp for details.
   TNode<Float64T> f = Float64Floor(x);
   TNode<Float64T> f_and_half = Float64Add(f, Float64Constant(0.5));
@@ -492,6 +499,8 @@ TNode<Float64T> CodeStubAssembler::Float64Trunc(TNode<Float64T> x) {
   if (IsFloat64RoundTruncateSupported()) {
     return Float64RoundTruncate(x);
   }
+  Print(__FUNCTION__);
+  DebugBreak();
 
   TNode<Float64T> one = Float64Constant(1.0);
   TNode<Float64T> zero = Float64Constant(0.0);

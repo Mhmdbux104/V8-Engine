@@ -239,7 +239,17 @@ int main(int argc, char** argv) {
     return result;
   }
 
-  i::CpuFeatures::Probe(true);
+  i::CpuFeatures::Probe(false);
+#if V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_X64
+  i::CpuFeatures::IsSupported(i::CpuFeature::AVX);
+#elif V8_TARGET_ARCH_ARM
+  i::CpuFeatures::IsSupported(i::CpuFeature::ARMv7);
+  i::CpuFeatures::IsSupported(i::CpuFeature::ARMv7_SUDIV);
+  i::CpuFeatures::IsSupported(i::CpuFeature::ARMv8);
+#elif V8_TARGET_ARCH_ARM64
+  i::CpuFeatures::IsSupported(i::CpuFeature::JSCVT);
+#endif
+
   v8::V8::InitializeICUDefaultLocation(argv[0]);
   std::unique_ptr<v8::Platform> platform = v8::platform::NewDefaultPlatform();
   v8::V8::InitializePlatform(platform.get());

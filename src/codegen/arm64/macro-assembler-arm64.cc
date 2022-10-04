@@ -2793,6 +2793,7 @@ void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
     Fjcvtzs(result.W(), double_input);
     return;
   }
+  DebugBreak();
 
   Label done;
 
