@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d76c3ed_34a9497c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-10-04T06:13:51Z",
+      "side": 1,
+      "message": "Good point, thanks! So from what I can tell, we cannot currently materialize such an object, for example because the materialization code appears to only support tagged-sized fields. But I\u0027m not very familiar with that part of the codebase... \nI\u0027m not sure it\u0027s easily possible to CHECK that we never materialize a field that uses a bounded size machine representation, so I\u0027ve instead added some pretty crude CHECKs into translated-state.cc and that seems to work. Not sure we want to keep those around though. I\u0027d expect things to crash very quickly if we ever materialize such fields.",
+      "parentUuid": "410f08d7_0510b9eb",
+      "revId": "7098ebbd302226f392f4dbc019e25664a2df3d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "467f9620_4159e20f",
         "filename": "src/codegen/machine-type.h",
         "patchSetId": 16
@@ -31,6 +49,30 @@
       "writtenOn": "2022-09-26T14:43:40Z",
       "side": 1,
       "message": "Could we add a sentence here that it\u0027s stored left-shifted in memory?",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 75
+      },
+      "revId": "7098ebbd302226f392f4dbc019e25664a2df3d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2576c942_af2667e2",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-10-04T06:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "467f9620_4159e20f",
       "range": {
         "startLine": 48,
         "startChar": 2,
@@ -54,6 +96,30 @@
       "writtenOn": "2022-09-26T14:43:40Z",
       "side": 1,
       "message": "Cloning the node is not necessary here. I think its unnecessary in some other lowerings here too, I don\u0027t know where this convention comes from.",
+      "range": {
+        "startLine": 511,
+        "startChar": 40,
+        "endLine": 511,
+        "endChar": 49
+      },
+      "revId": "7098ebbd302226f392f4dbc019e25664a2df3d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c00aacd6_721b2a46",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-10-04T06:13:51Z",
+      "side": 1,
+      "message": "So when I try to remove the `CloneNode` I get errors such as\n```\nNode #3226:Uint64LessThan in B440 is not dominated by input@1 #9637:Word64Shr\n```\nBut I also do not understand why the `CloneNode` appears to be necessary here...?",
+      "parentUuid": "13c31db9_04891d93",
       "range": {
         "startLine": 511,
         "startChar": 40,
