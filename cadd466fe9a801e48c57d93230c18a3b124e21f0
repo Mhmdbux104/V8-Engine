@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84fa9ff9_8bc24a23",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1115629
+      },
+      "writtenOn": "2022-10-05T17:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d8e3f9c_db5ad19b",
+      "range": {
+        "startLine": 1928,
+        "startChar": 21,
+        "endLine": 1928,
+        "endChar": 40
+      },
+      "revId": "cadd466fe9a801e48c57d93230c18a3b124e21f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdeb5f18_003478c5",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-05T09:09:52Z",
       "side": 1,
       "message": "this, you can\u0027t do, because different JSFunctions can have different code (e.g. because of tiering, OSR, function context specialisation...)",
+      "range": {
+        "startLine": 1954,
+        "startChar": 0,
+        "endLine": 1955,
+        "endChar": 63
+      },
+      "revId": "cadd466fe9a801e48c57d93230c18a3b124e21f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635e4834_e31f5abd",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1115629
+      },
+      "writtenOn": "2022-10-05T17:06:41Z",
+      "side": 1,
+      "message": "I\u0027m a little confused about that—this is passing in the same objects, `record` deduplicates on the heap address. So how could adding duplicates here possibly result in different behavior downstream from this function?",
+      "parentUuid": "bdeb5f18_003478c5",
       "range": {
         "startLine": 1954,
         "startChar": 0,
