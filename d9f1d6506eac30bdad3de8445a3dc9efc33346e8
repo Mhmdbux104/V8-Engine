@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f0f824_dca92f19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-05T06:23:02Z",
+      "side": 1,
+      "message": "ninja-code-review lgtm\n\nthanks!",
+      "revId": "d9f1d6506eac30bdad3de8445a3dc9efc33346e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0453f3_d7a0094c",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-05T06:23:02Z",
+      "side": 1,
+      "message": "This function is called for non-wasm memories so this comment is misleading. You could move the comment on top of the function call if you want to keep it.\n\nAlso could we DCHECK(is_resizable_by_js_ || is_wasm_memory_); ?",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 18
+      },
+      "revId": "d9f1d6506eac30bdad3de8445a3dc9efc33346e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
