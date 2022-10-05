@@ -121,6 +121,24 @@
       "parentUuid": "dad5687c_1d40fa22",
       "revId": "65397949aba0d6adf4235c4cb63630521b170f58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "606e2c73_eba5238f",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-10-05T17:30:29Z",
+      "side": 1,
+      "message": "Sorry for the late reply. What you said seems correct to me, so I\u0027m retracting the original suggestion.",
+      "parentUuid": "abc3f2aa_d1efcc14",
+      "revId": "65397949aba0d6adf4235c4cb63630521b170f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
