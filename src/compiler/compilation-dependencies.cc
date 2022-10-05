@@ -34,7 +34,8 @@ namespace compiler {
   V(Protector)                          \
   V(PrototypeProperty)                  \
   V(StableMap)                          \
-  V(Transition)
+  V(Transition)                         \
+  V(OffThreadRead)
 
 CompilationDependencies::CompilationDependencies(JSHeapBroker* broker,
                                                  Zone* zone)
@@ -868,6 +869,37 @@ class ProtectorDependency final : public CompilationDependency {
   const PropertyCellRef cell_;
 };
 
+class OffThreadReadDependency final : public CompilationDependency {
+ public:
+  explicit OffThreadReadDependency(Handle<HeapObject> object, int offset,
+                                   Handle<Object> value)
+      : CompilationDependency(kOffThreadRead),
+        object_(object),
+        offset_(offset),
+        value_(value) {}
+
+  bool IsValid() const override {
+    PtrComprCageBase cage_base = GetPtrComprCageBase(*object_);
+    Object current_value =
+        offset_ == HeapObject::kMapOffset
+            ? object_->map()
+            : TaggedField<Object>::Relaxed_Load(cage_base, *object_, offset_);
+    return *value_ == current_value;
+  }
+  void Install(PendingDependencies* deps) const override {}
+
+ private:
+  size_t Hash() const override { return reinterpret_cast<size_t>(this); }
+
+  bool Equals(const CompilationDependency* that) const override {
+    return this == that;
+  }
+
+  Handle<HeapObject> object_;
+  int offset_;
+  Handle<Object> value_;
+};
+
 class ElementsKindDependency final : public CompilationDependency {
  public:
   ElementsKindDependency(const AllocationSiteRef& site, ElementsKind kind)
@@ -1118,6 +1150,12 @@ void CompilationDependencies::DependOnElementsKind(
   if (AllocationSite::ShouldTrack(kind)) {
     RecordDependency(zone_->New<ElementsKindDependency>(site, kind));
   }
+}
+
+void CompilationDependencies::RecordOffThreadRead(Handle<HeapObject> object,
+                                                  int offset,
+                                                  Handle<Object> value) {
+  RecordDependency(zone_->New<OffThreadReadDependency>(object, offset, value));
 }
 
 void CompilationDependencies::DependOnOwnConstantElement(
