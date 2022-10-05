@@ -33,6 +33,24 @@
       "message": "Thanks! LGTM",
       "revId": "43db5f803a4c5a84d42e119599083de5882563e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363d667d_5032c9e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-05T07:43:19Z",
+      "side": 1,
+      "message": "Thanks. It seems gerrit missed your lgtm and didn\u0027t add a +1.",
+      "parentUuid": "cb7b9e08_4bfbf95a",
+      "revId": "43db5f803a4c5a84d42e119599083de5882563e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
