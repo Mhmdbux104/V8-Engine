@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a3aa97_e63bc227",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-05T18:41:53Z",
+      "side": 1,
+      "message": "Great catch! LGTM",
+      "revId": "567701ca2f60ee7feca65bc9c7b5a1d95c8a310d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451b0bc4_868ae3d6",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-05T18:41:53Z",
+      "side": 1,
+      "message": "Nit: Could you add here why we are using the NotifyObjectLayoutChange.",
+      "revId": "567701ca2f60ee7feca65bc9c7b5a1d95c8a310d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
