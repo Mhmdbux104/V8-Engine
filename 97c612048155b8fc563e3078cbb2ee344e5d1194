@@ -148,6 +148,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c893b06_8e9e15ce",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-10-05T16:16:25Z",
+      "side": 1,
+      "message": "Done. Thanks! I added some tests for the \"source text + reviver modifications\" combo in `TestReviverModifyJsonValue` in `test/mjsunit/harmony/json-parse-with-source.js`. And I will add more tests after the [issue](https://github.com/tc39/proposal-json-parse-with-source/issues/35) is resolved. WDYT? Thanks!",
+      "parentUuid": "fd70b7b2_35e01e46",
+      "range": {
+        "startLine": 124,
+        "startChar": 43,
+        "endLine": 124,
+        "endChar": 54
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a72ed3f4_c873c702",
