@@ -10,7 +10,6 @@
 namespace v8 {
 namespace internal {
 
-#ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_MB
 namespace {
 
 class InnerPointerResolutionTest : public TestWithIsolate {
@@ -203,17 +202,17 @@ class InnerPointerResolutionTest : public TestWithIsolate {
       case ObjectRequest::WHITE:
         break;
       case ObjectRequest::GREY:
-        collector()->marking_state()->WhiteToGrey(
+        heap()->marking_state()->WhiteToGrey(
             HeapObject::FromAddress(object.address));
         break;
       case ObjectRequest::BLACK:
         DCHECK_LE(2 * kTaggedSize, object.size);
-        collector()->marking_state()->WhiteToBlack(
+        heap()->marking_state()->WhiteToBlack(
             HeapObject::FromAddress(object.address));
         break;
       case ObjectRequest::BLACK_AREA: {
         MemoryChunk* page = LookupPage(object.page_id);
-        collector()->marking_state()->bitmap(page)->SetRange(
+        heap()->marking_state()->bitmap(page)->SetRange(
             page->AddressToMarkbitIndex(object.address),
             page->AddressToMarkbitIndex(object.address + object.size));
         break;
@@ -690,7 +689,7 @@ TEST_F(InnerPointerResolutionHeapTest, UnusedRegularYoungPages) {
       marking->Start(GarbageCollector::MARK_COMPACTOR,
                      i::GarbageCollectionReason::kTesting);
     }
-    MarkingState* marking_state = marking->marking_state();
+    MarkingState* marking_state = heap()->marking_state();
     marking_state->WhiteToGrey(obj3);
     marking_state->GreyToBlack(obj3);
   }
@@ -859,8 +858,6 @@ TEST_F(InnerPointerResolutionHeapTest, LargePageAfterEnd) {
   heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
                                    page);
 }
-
-#endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_MB
 
 }  // namespace internal
 }  // namespace v8
