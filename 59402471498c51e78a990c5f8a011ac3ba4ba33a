@@ -34,6 +34,161 @@
       "parentUuid": "9ebe6d5c_03453b8e",
       "revId": "59402471498c51e78a990c5f8a011ac3ba4ba33a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92abeef5_71832a3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-05T07:37:23Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "59402471498c51e78a990c5f8a011ac3ba4ba33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bfd87df_95ce72c6",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-05T07:37:23Z",
+      "side": 1,
+      "message": "Around here would be a good place for the added error msg",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 80
+      },
+      "revId": "59402471498c51e78a990c5f8a011ac3ba4ba33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f0708c_b285451b",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-05T07:37:23Z",
+      "side": 1,
+      "message": "This could be moved up where the other TypeErrors are, I don\u0027t think we need a separate section for this feature as there\u0027s only one error message.",
+      "range": {
+        "startLine": 705,
+        "startChar": 1,
+        "endLine": 705,
+        "endChar": 58
+      },
+      "revId": "59402471498c51e78a990c5f8a011ac3ba4ba33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439450af_2710a938",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-05T07:37:23Z",
+      "side": 1,
+      "message": "You could also DCHECK the length",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 35
+      },
+      "revId": "59402471498c51e78a990c5f8a011ac3ba4ba33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5da30e7_26a25124",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-05T07:37:23Z",
+      "side": 1,
+      "message": "This (and other \"Internalize\" funcs are only called when the reviver is callable, right? Could you add DCHECK(reviver_-\u003eIsCallable()); to make that clearer?",
+      "range": {
+        "startLine": 148,
+        "startChar": 43,
+        "endLine": 148,
+        "endChar": 66
+      },
+      "revId": "59402471498c51e78a990c5f8a011ac3ba4ba33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7339401e_cfb3843e",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-05T07:37:23Z",
+      "side": 1,
+      "message": "Nit: Better would be: \"containing the parse nodes of the elements\", or if you want it this way, then \"containing all the elements\u0027 parse nodes\".",
+      "range": {
+        "startLine": 946,
+        "startChar": 16,
+        "endLine": 946,
+        "endChar": 56
+      },
+      "revId": "59402471498c51e78a990c5f8a011ac3ba4ba33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ef5a5e_e9b048fa",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-05T07:37:23Z",
+      "side": 1,
+      "message": "You could create one bool which stores this value, something like: should_track_json_source or something along those lines (maybe you have a better idea for a name?)",
+      "range": {
+        "startLine": 984,
+        "startChar": 10,
+        "endLine": 984,
+        "endChar": 73
+      },
+      "revId": "59402471498c51e78a990c5f8a011ac3ba4ba33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

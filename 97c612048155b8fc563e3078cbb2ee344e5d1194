@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9c80683_c838ecfb",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-05T07:37:23Z",
+      "side": 1,
+      "message": "Ok, good to know that early!",
+      "parentUuid": "fb7a079d_d5436caf",
+      "range": {
+        "startLine": 124,
+        "startChar": 43,
+        "endLine": 124,
+        "endChar": 54
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a72ed3f4_c873c702",
         "filename": "src/json/json-parser.cc",
         "patchSetId": 12
@@ -443,6 +467,30 @@
       "side": 1,
       "message": "Because for JSObject values, the order in which properties are defined may be different from the order in which properties are enumerated when calling InternalizeJSONProperty for the JSObject value. E.g., the json source string is \u0027{\"a\": 1, \"1\": 2}\u0027, and the properties enumerate order is [\"1\", \"a\"]. Moreover, properties may be defined repeatedly in the json string. E.g., the json string is \u0027{\"a\": 1, \"a\": 1}\u0027, and the properties enumerate order is [\"a\"]. So I use a ObjectHashTable here to record the property name and the property\u0027s parse node, and then look up the property\u0027s parse node by the property name when calling InternalizeJSONProperty. WDYT? Thanks!",
       "parentUuid": "d1a8db11_2c8f18e3",
+      "range": {
+        "startLine": 1131,
+        "startChar": 12,
+        "endLine": 1132,
+        "endChar": 56
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce79d5a5_ca573ad3",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-05T07:37:23Z",
+      "side": 1,
+      "message": "Ack; I also saw you added a comment explaining that above, thanks!",
+      "parentUuid": "bbbc78f4_810670ae",
       "range": {
         "startLine": 1131,
         "startChar": 12,
