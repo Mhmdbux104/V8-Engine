@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfdb0a1_51fb8b0c",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-05T09:58:26Z",
+      "side": 1,
+      "message": "Using this to account for padding in MemoryChunk.",
+      "range": {
+        "startLine": 78,
+        "startChar": 24,
+        "endLine": 78,
+        "endChar": 77
+      },
+      "revId": "99a79b4f7ee9c9c36eca28e031beb554a3688566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
