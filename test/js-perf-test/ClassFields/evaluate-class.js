@@ -28,6 +28,12 @@ function CreateBenchmark(name, optimize) {
     case "EvaluateMultiPrivateMethodClass":
       factory = EvaluateMultiPrivateMethodClass;
       break;
+    case "EvaluateSinglePrivateAccessorClass":
+      factory = EvaluateSinglePrivateAccessorClass;
+      break;
+    case "EvaluateMultiPrivateAccessorClass":
+      factory = EvaluateMultiPrivateAccessorClass;
+      break;
     case "EvaluateSingleComputedFieldClass":
       factory = EvaluateSingleComputedFieldClass;
       break;
@@ -103,5 +109,7 @@ CreateBenchmark("EvaluateSinglePrivateFieldClass", optimize);
 CreateBenchmark("EvaluateMultiPrivateFieldClass", optimize);
 CreateBenchmark("EvaluateSinglePrivateMethodClass", optimize);
 CreateBenchmark("EvaluateMultiPrivateMethodClass", optimize);
+CreateBenchmark("EvaluateSinglePrivateAccessorClass", optimize);
+CreateBenchmark("EvaluateMultiPrivateAccessorClass", optimize);
 CreateBenchmark("EvaluateSingleComputedFieldClass", optimize);
 CreateBenchmark("EvaluateMultiComputedFieldClass", optimize);
