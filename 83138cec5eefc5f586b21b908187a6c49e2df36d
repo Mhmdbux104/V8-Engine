@@ -127,6 +127,30 @@
       },
       "revId": "83138cec5eefc5f586b21b908187a6c49e2df36d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51cd4be_b5e72648",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-05T11:33:49Z",
+      "side": 1,
+      "message": "\u003e I think that\u0027s actually the case right now.\n\u003e I saw races with concurrent compilation when I was using the page flag, and in practice all other cases I\u0027m familiar with where we change flags during execution are from the GC.\n\u003e Regardless whether or not it was intentional, I think the comment should reflect what we actually have.\n\u003e \n\nDefinitely.\n\n\u003e Re limit compilation limiting what we can do with flags, isn\u0027t that already the case in practice?\n\nIt seems so, yes :/",
+      "parentUuid": "45ba3c95_fc162eb7",
+      "range": {
+        "startLine": 356,
+        "startChar": 38,
+        "endLine": 356,
+        "endChar": 49
+      },
+      "revId": "83138cec5eefc5f586b21b908187a6c49e2df36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
