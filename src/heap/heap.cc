@@ -2048,12 +2048,18 @@ void Heap::StartIncrementalMarking(int gc_flags,
     CompleteSweepingFull();
   }
 
+  base::Optional<GlobalSafepointScope> global_safepoint_scope;
   base::Optional<SafepointScope> safepoint_scope;
 
   {
     AllowGarbageCollection allow_shared_gc;
     IgnoreLocalGCRequests ignore_gc_requests(this);
-    safepoint_scope.emplace(this);
+
+    if (isolate()->is_shared_heap_isolate()) {
+      global_safepoint_scope.emplace(isolate());
+    } else {
+      safepoint_scope.emplace(this);
+    }
   }
 
 #ifdef DEBUG
@@ -2357,6 +2363,14 @@ size_t Heap::PerformGarbageCollection(
   }
 
   collection_barrier_->StopTimeToCollectionTimer();
+
+  if (isolate()->is_shared_heap_isolate() &&
+      collector == GarbageCollector::MARK_COMPACTOR) {
+    isolate()->global_safepoint()->IterateClientIsolates([](Isolate* client) {
+      if (client->is_shared_heap_isolate()) return;
+      client->heap()->MakeHeapIterable();
+    });
+  }
 
   HeapVerifier::VerifyHeapIfEnabled(this);
 
@@ -4856,9 +4870,11 @@ void Heap::IterateRootsIncludingClients(RootVisitor* v,
 
 void Heap::IterateRootsFromStackIncludingClient(RootVisitor* v) {
   IterateStackRoots(v);
-  if (isolate()->is_shared()) {
-    isolate()->global_safepoint()->IterateClientIsolates(
-        [v](Isolate* client) { client->heap()->IterateStackRoots(v); });
+  if (isolate()->is_shared_heap_isolate()) {
+    isolate()->global_safepoint()->IterateClientIsolates([v](Isolate* client) {
+      if (client->is_shared_space_isolate()) return;
+      client->heap()->IterateStackRoots(v);
+    });
   }
 }
 
