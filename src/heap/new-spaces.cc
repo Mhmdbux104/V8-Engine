@@ -955,22 +955,19 @@ void PagedSpaceForNewSpace::Grow() {
 }
 
 void PagedSpaceForNewSpace::Shrink() {
-  target_capacity_ =
+  size_t new_target_capacity =
       RoundUp(std::max(initial_capacity_, 2 * Size()), Page::kPageSize);
-  if (target_capacity_ < current_capacity_) {
-    // Try to shrink by freeing empty pages.
-    for (Page* page = first_page();
-         page != last_page() && (current_capacity_ > target_capacity_);) {
-      Page* current_page = page;
-      page = page->next_page();
-      if (current_page->allocated_bytes() == 0) {
-        memory_chunk_list().Remove(current_page);
-        ReleasePage(current_page);
-      }
-    }
+  target_capacity_ = std::max(current_capacity_,
+                              std::min(target_capacity_, new_target_capacity));
+#ifdef DEBUG
+  int pages_to_free = 0;
+  for (Page* page : *this) {
+    if (page->allocated_bytes() == 0) pages_to_free++;
   }
-  // Shrinking to the new target capacity may not have been possible.
-  target_capacity_ = std::max(target_capacity_, current_capacity_);
+  // Shrinking could free at most a single page (i.e. the single empty page kept
+  // by sweeping).
+  DCHECK_LE(pages_to_free, 1);
+#endif  // DEBUG
 }
 
 void PagedSpaceForNewSpace::UpdateInlineAllocationLimit(size_t size_in_bytes) {
