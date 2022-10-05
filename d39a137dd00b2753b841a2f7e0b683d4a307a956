@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "537384a6_33a7ae66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-05T08:45:52Z",
+      "side": 1,
+      "message": "As discussed offline I updated the CL with these changes:\n\n  - If the SFI is not compiled yet, update the position of the UncompiledData\n  - If the SFI is not compiled yet set the outer scope info\n  - Added a test that fails on the debug-eval prototype without this CL\n\nPT(another)L",
+      "revId": "d39a137dd00b2753b841a2f7e0b683d4a307a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
