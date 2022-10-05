@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a6d81c_bcae0a92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-05T10:18:50Z",
+      "side": 1,
+      "message": "The bug doesn\u0027t exist.",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "83138cec5eefc5f586b21b908187a6c49e2df36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a2f86dcf_a7cba79d",
@@ -14,6 +37,46 @@
       "writtenOn": "2022-10-05T09:58:26Z",
       "side": 1,
       "message": "ptal",
+      "revId": "83138cec5eefc5f586b21b908187a6c49e2df36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03cb5bbb_b1435c28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-05T10:18:50Z",
+      "side": 1,
+      "message": "Adding a flag is generally okay. I am not sure whether we want to support the compiler case though as it really limits what we can do with flags.",
+      "revId": "83138cec5eefc5f586b21b908187a6c49e2df36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d14a6133_86b0ee0a",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-05T10:18:50Z",
+      "side": 1,
+      "message": "I don\u0027t think we intended to make this safe wrt to compilation. Since compilation may kick in at any point, this essentially means that we can only change the flags from code that has compilation on pause, which is only the GC (by accident)?",
+      "range": {
+        "startLine": 356,
+        "startChar": 38,
+        "endLine": 356,
+        "endChar": 49
+      },
       "revId": "83138cec5eefc5f586b21b908187a6c49e2df36d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
