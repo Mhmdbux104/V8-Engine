@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c90ca70d_f9585fdc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-05T10:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a6d81c_bcae0a92",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "83138cec5eefc5f586b21b908187a6c49e2df36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a2f86dcf_a7cba79d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2022-10-05T10:18:50Z",
       "side": 1,
       "message": "I don\u0027t think we intended to make this safe wrt to compilation. Since compilation may kick in at any point, this essentially means that we can only change the flags from code that has compilation on pause, which is only the GC (by accident)?",
+      "range": {
+        "startLine": 356,
+        "startChar": 38,
+        "endLine": 356,
+        "endChar": 49
+      },
+      "revId": "83138cec5eefc5f586b21b908187a6c49e2df36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45ba3c95_fc162eb7",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-05T10:34:51Z",
+      "side": 1,
+      "message": "I think that\u0027s actually the case right now.\nI saw races with concurrent compilation when I was using the page flag, and in practice all other cases I\u0027m familiar with where we change flags during execution are from the GC.\nRegardless whether or not it was intentional, I think the comment should reflect what we actually have.\n\nRe limit compilation limiting what we can do with flags, isn\u0027t that already the case in practice?",
+      "parentUuid": "d14a6133_86b0ee0a",
       "range": {
         "startLine": 356,
         "startChar": 38,
