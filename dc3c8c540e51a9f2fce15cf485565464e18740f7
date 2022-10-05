@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d12592_918ba512",
+        "filename": "BUILD.gn",
+        "patchSetId": 14
+      },
+      "lineNbr": 6258,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T13:40:35Z",
+      "side": 1,
+      "message": "Wonder why you don\u0027t have a merge conflict after https://crrev.com/c/3913027 ? Does it auto-merge this?",
+      "range": {
+        "startLine": 6258,
+        "startChar": 12,
+        "endLine": 6258,
+        "endChar": 21
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e0564d_2cb5d897",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T13:40:35Z",
+      "side": 1,
+      "message": "Fly-by: I\u0027m not so happy that we rely on the implementation of __str__ here. This should have a dedicated method on testcase.",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5cdd383_59e6eb1f",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T13:40:35Z",
+      "side": 1,
+      "message": "nit: formatted",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1922eca_1eb7af66",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T13:40:35Z",
+      "side": 1,
+      "message": "Can we share this? I see a few similarities between json progress and results db. Also the enumerate loop below? Maybe they should get the same super class?\n\nAlso e.g. the framework_name property should end up in results db.",
+      "range": {
+        "startLine": 384,
+        "startChar": 2,
+        "endLine": 388,
+        "endChar": 42
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0735d3_6c0f0137",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T13:40:35Z",
+      "side": 1,
+      "message": "Do other resultsdb clients do the same?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a00e7324_d817d50d",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T13:40:35Z",
+      "side": 1,
+      "message": "This line might benefit from a comment.",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 64
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c98f3c8_61fb6a93",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T13:40:35Z",
+      "side": 1,
+      "message": "Re testId: What I miss in this record is some key that differentiates our whole project scope from other projects. Something that guarantees that our testId\u0027s never clash with somebody else\u0027s in this huge ecosystem. Is there such a key? I.e. something like project\u003dv8 like in swarming comes to mind.",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "403a25dd_9939a56a",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T13:40:35Z",
+      "side": 1,
+      "message": "Also here, please call a dedicated (new) method on test objects and let\u0027s not rely on the \"str\" implementation.",
+      "range": {
+        "startLine": 41,
+        "startChar": 46,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc8917b_b459475c",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T13:40:35Z",
+      "side": 1,
+      "message": "Note that the inner content isn\u0027t very html-ish. Where is this used or shown? Is this for the test-results tab and shown there verbatim?\n\nAlso, note that this can get huge, with all the stdout in there.",
+      "range": {
+        "startLine": 51,
+        "startChar": 24,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b25e73_3499ce3b",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T13:40:35Z",
+      "side": 1,
+      "message": "This piece of code could get extracted easily.",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 73
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa269b7_97e859fb",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T13:40:35Z",
+      "side": 1,
+      "message": "nit: Use logging in new code, now that we started elsewhere?",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24fcf24a_bae34b0e",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T13:40:35Z",
+      "side": 1,
+      "message": "nit: You could make a small creator method somewhere that either returns a working ResultsDB indicator or None, and then use that to add the indicator. Like that we wouldn\u0027t have the indicator in the pipeline at all if it isn\u0027t used.\n\nConsider ice-boxing this.",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863ed7da_4ca7fe1c",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T13:40:35Z",
+      "side": 1,
+      "message": "Is this typically running in the main thread? Can this block longer? Is it an option to have a separate resultdb sender thread?",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 68
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
