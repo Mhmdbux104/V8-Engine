@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "533f8e83_0772c249",
+        "filename": "builders/try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T16:35:14Z",
+      "side": 1,
+      "message": "nit: Consider dropping \"enabled\" from the name. Also on other bot. We usually don\u0027t add that and we have lots of other feature builders that enable something.",
+      "range": {
+        "startLine": 100,
+        "startChar": 26,
+        "endLine": 100,
+        "endChar": 34
+      },
+      "revId": "17807618246b5ccda7219fab37172bb79ab916d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
