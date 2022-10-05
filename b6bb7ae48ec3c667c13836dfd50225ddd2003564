@@ -16,6 +16,23 @@
       "message": "Thanks for the review!",
       "revId": "b6bb7ae48ec3c667c13836dfd50225ddd2003564",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d320176_c5c3eeb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-10-05T16:24:05Z",
+      "side": 1,
+      "message": "Hi, Marja, I added some comments in `mjsunit/json.js` which is newly modified and the approval got outdated. Would you mind voting again if you think the CL is ok? Thanks a lot!",
+      "revId": "b6bb7ae48ec3c667c13836dfd50225ddd2003564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
