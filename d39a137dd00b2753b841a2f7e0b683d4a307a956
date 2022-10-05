@@ -16,6 +16,52 @@
       "message": "As discussed offline I updated the CL with these changes:\n\n  - If the SFI is not compiled yet, update the position of the UncompiledData\n  - If the SFI is not compiled yet set the outer scope info\n  - Added a test that fails on the debug-eval prototype without this CL\n\nPT(another)L",
       "revId": "d39a137dd00b2753b841a2f7e0b683d4a307a956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400d1fd3_bc422441",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-05T08:53:41Z",
+      "side": 1,
+      "message": "Can you add a DCHECK for this?",
+      "range": {
+        "startLine": 722,
+        "startChar": 0,
+        "endLine": 723,
+        "endChar": 31
+      },
+      "revId": "d39a137dd00b2753b841a2f7e0b683d4a307a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd5d02c_a55b1489",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-05T08:53:41Z",
+      "side": 1,
+      "message": "there can also be a scope info if the bytecode was flushed -- maybe guard this behind HasScopeInfo and the second part behind is_compiled?",
+      "range": {
+        "startLine": 724,
+        "startChar": 4,
+        "endLine": 724,
+        "endChar": 16
+      },
+      "revId": "d39a137dd00b2753b841a2f7e0b683d4a307a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
