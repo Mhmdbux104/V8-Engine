@@ -385,7 +385,8 @@ def multibranch_builder(**kwargs):
         first_branch_version = args.pop("first_branch_version", None)
         if triggered_by_gitiles:
             args.setdefault("triggered_by", []).append(branch.poller_name)
-            args["use_goma"] = args.get("use_goma", GOMA.DEFAULT)
+            args["use_goma"] = args.get("use_goma", GOMA.NO)
+            args["use_remoteexec"] = args.get("use_remoteexec", RECLIENT.DEFAULT)
         args["priority"] = branch.priority
         if branch.bucket == "ci":
             if close_tree:
