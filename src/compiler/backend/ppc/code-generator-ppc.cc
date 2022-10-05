@@ -1432,6 +1432,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ mulld(i.OutputRegister(), i.InputRegister(0), i.InputRegister(1),
                LeaveOE, i.OutputRCBit());
       break;
+    case kPPC_MulWithOverflow64:
+      __ mulld(i.OutputRegister(), i.InputRegister(0), i.InputRegister(1),
+               SetOE, i.OutputRCBit());
+      break;
 #endif
 
     case kPPC_Mul32WithHigh32:

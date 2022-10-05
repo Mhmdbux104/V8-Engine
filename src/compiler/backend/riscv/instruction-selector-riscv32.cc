@@ -855,6 +855,7 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
                 return VisitBinop(this, node, kRiscvMulOvf32, cont);
               case IrOpcode::kInt64AddWithOverflow:
               case IrOpcode::kInt64SubWithOverflow:
+              case IrOpcode::kInt64MulWithOverflow:
                 TRACE_UNIMPL();
                 break;
               default:

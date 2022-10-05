@@ -48,6 +48,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kPPC_Mul64:
     case kPPC_MulHighS64:
     case kPPC_MulHighU64:
+    case kPPC_MulWithOverflow64:
     case kPPC_MulHigh32:
     case kPPC_MulHighU32:
     case kPPC_MulPair:
