@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14116a0_a11796da",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-05T11:53:57Z",
+      "side": 1,
+      "message": "As discussed offline, will do in a follow-up since such a DCHECK currently fires for:\n\n - Modules scopes: `SourceTextModuleInfo::Equals` expects exact identity of all it\u0027s fields (which of course doesn\u0027t hold for LiveEdit as it creates a new module)\n - Two `debugger` tests that update `eval`d scripts which need some investigation",
+      "parentUuid": "400d1fd3_bc422441",
+      "range": {
+        "startLine": 722,
+        "startChar": 0,
+        "endLine": 723,
+        "endChar": 31
+      },
+      "revId": "d39a137dd00b2753b841a2f7e0b683d4a307a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bd5d02c_a55b1489",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-05T08:53:41Z",
       "side": 1,
       "message": "there can also be a scope info if the bytecode was flushed -- maybe guard this behind HasScopeInfo and the second part behind is_compiled?",
+      "range": {
+        "startLine": 724,
+        "startChar": 4,
+        "endLine": 724,
+        "endChar": 16
+      },
+      "revId": "d39a137dd00b2753b841a2f7e0b683d4a307a956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06cc7445_33ba4106",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-05T11:53:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bd5d02c_a55b1489",
       "range": {
         "startLine": 724,
         "startChar": 4,
