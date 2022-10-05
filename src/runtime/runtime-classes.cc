@@ -144,7 +144,8 @@ MaybeHandle<Object> GetMethodAndSetName(Isolate* isolate,
   int int_index = index.value();
 
   // Class constructor and prototype values do not require post processing.
-  if (int_index < ClassBoilerplate::kFirstDynamicArgumentIndex) {
+  if (int_index <
+      static_cast<int>(ClassBoilerplate::DefineClassArguments::kFirstDynamic)) {
     return args.at<Object>(int_index);
   }
 
@@ -175,7 +176,8 @@ Object GetMethodWithSharedName(Isolate* isolate, RuntimeArguments& args,
   int int_index = Smi::ToInt(index);
 
   // Class constructor and prototype values do not require post processing.
-  if (int_index < ClassBoilerplate::kFirstDynamicArgumentIndex) {
+  if (int_index <
+      static_cast<int>(ClassBoilerplate::DefineClassArguments::kFirstDynamic)) {
     return args[int_index];
   }
 
@@ -611,7 +613,7 @@ MaybeHandle<Object> DefineClass(Isolate* isolate,
       }
       // Create new handle to avoid |constructor_parent| corruption because of
       // |super_class| handle value overwriting via storing to
-      // args[ClassBoilerplate::kPrototypeArgumentIndex] below.
+      // args[ClassBoilerplate::DefineClassArguments::kPrototype] below.
       constructor_parent = handle(HeapObject::cast(*super_class), isolate);
     } else {
       THROW_NEW_ERROR(isolate,
@@ -622,13 +624,17 @@ MaybeHandle<Object> DefineClass(Isolate* isolate,
   }
 
   Handle<JSObject> prototype = CreateClassPrototype(isolate);
-  DCHECK_EQ(*constructor, args[ClassBoilerplate::kConstructorArgumentIndex]);
-  // Temporarily change ClassBoilerplate::kPrototypeArgumentIndex for the
-  // subsequent calls, but use a scope to make sure to change it back before
+  DCHECK_EQ(*constructor,
+            args[static_cast<int>(
+                ClassBoilerplate::DefineClassArguments::kConstructor)]);
+  // Temporarily change ClassBoilerplate::DefineClassArguments::kPrototype for
+  // the subsequent calls, but use a scope to make sure to change it back before
   // returning, to not corrupt the caller's argument frame (in particular, for
   // the interpreter, to not clobber the register frame).
   RuntimeArguments::ChangeValueScope set_prototype_value_scope(
-      isolate, &args, ClassBoilerplate::kPrototypeArgumentIndex, *prototype);
+      isolate, &args,
+      static_cast<int>(ClassBoilerplate::DefineClassArguments::kPrototype),
+      *prototype);
 
   if (!InitClassConstructor(isolate, class_boilerplate, constructor_parent,
                             constructor, args) ||
@@ -653,19 +659,99 @@ MaybeHandle<Object> DefineClass(Isolate* isolate,
   return prototype;
 }
 
+MaybeHandle<Object> DefineClassPrivateNames(
+    Isolate* isolate, Handle<ClassBoilerplate> class_boilerplate,
+    Handle<Context> context, RuntimeArguments& args) {
+  Handle<FixedArray> context_tmpl =
+      handle(class_boilerplate->context_slots_template(), isolate);
+  int length = context_tmpl->length();
+  int dynamic_argument_index = static_cast<int>(
+      ClassBoilerplate::DefineClassPrivateNamesArguments::kFirstDynamic);
+  for (int i = 0; i < length; i++) {
+    Handle<Object> flags_obj = FixedArray::get(*context_tmpl, i, isolate);
+    DCHECK(flags_obj->IsSmi());
+    int flags = Smi::ToInt(Smi::cast(*flags_obj));
+    int32_t index = ClassBoilerplate::ContextSlotIndexField::decode(flags);
+    ClassBoilerplate::ContextSlotKind kind =
+        ClassBoilerplate::ContextSlotKindField::decode(flags);
+
+    switch (kind) {
+      case ClassBoilerplate::kPrivateBrand:
+      case ClassBoilerplate::kPrivateField: {
+        DCHECK_LE(i + 1, length);
+        Handle<Object> name_obj = FixedArray::get(*context_tmpl, ++i, isolate);
+        DCHECK(name_obj->IsString());
+        Handle<String> name = Handle<String>::cast(name_obj);
+        Handle<Symbol> symbol = isolate->factory()->NewPrivateNameSymbol(name);
+        if (kind == ClassBoilerplate::kPrivateBrand) {
+          symbol->set_is_private_brand();
+        }
+        context->set(index, *symbol);
+        break;
+      }
+      case ClassBoilerplate::kPrivateGetter:
+      case ClassBoilerplate::kPrivateSetter: {
+        Handle<Object> slot = handle(context->get(index), isolate);
+        bool is_initialized = slot->IsAccessorPair();
+        Handle<AccessorPair> pair = is_initialized
+                                        ? Handle<AccessorPair>::cast(slot)
+                                        : isolate->factory()->NewAccessorPair();
+        AccessorComponent component = kind == ClassBoilerplate::kPrivateGetter
+                                          ? ACCESSOR_GETTER
+                                          : ACCESSOR_SETTER;
+        DCHECK(pair->get(component).IsNull());
+        DCHECK_LE(dynamic_argument_index, args.length());
+        pair->set(component, args[dynamic_argument_index++]);
+        if (!is_initialized) {
+          context->set(index, *pair);
+        }
+        break;
+      }
+    }
+  }
+  // Check that we use up all the dynamic arguments.
+  DCHECK_EQ(dynamic_argument_index, args.length());
+
+  return context;
+}
+
 }  // namespace
 
 RUNTIME_FUNCTION(Runtime_DefineClass) {
   HandleScope scope(isolate);
-  DCHECK_LE(ClassBoilerplate::kFirstDynamicArgumentIndex, args.length());
-  Handle<ClassBoilerplate> class_boilerplate = args.at<ClassBoilerplate>(0);
-  Handle<JSFunction> constructor = args.at<JSFunction>(1);
-  Handle<Object> super_class = args.at(2);
+  DCHECK_LE(
+      static_cast<int>(ClassBoilerplate::DefineClassArguments::kFirstDynamic),
+      args.length());
+  Handle<ClassBoilerplate> class_boilerplate =
+      args.at<ClassBoilerplate>(static_cast<int>(
+          ClassBoilerplate::DefineClassArguments::kClassBoilerplate));
+  Handle<JSFunction> constructor = args.at<JSFunction>(
+      static_cast<int>(ClassBoilerplate::DefineClassArguments::kConstructor));
+  Handle<Object> super_class = args.at(
+      static_cast<int>(ClassBoilerplate::DefineClassArguments::kPrototype));
   DCHECK_EQ(class_boilerplate->arguments_count(), args.length());
 
   RETURN_RESULT_OR_FAILURE(
       isolate,
       DefineClass(isolate, class_boilerplate, super_class, constructor, args));
+}
+
+RUNTIME_FUNCTION(Runtime_DefineClassPrivateNames) {
+  HandleScope scope(isolate);
+  DCHECK_LE(
+      static_cast<int>(
+          ClassBoilerplate::DefineClassPrivateNamesArguments::kFirstDynamic),
+      args.length());
+  Handle<ClassBoilerplate> class_boilerplate = args.at<
+      ClassBoilerplate>(static_cast<int>(
+      ClassBoilerplate::DefineClassPrivateNamesArguments::kClassBoilerplate));
+  Handle<Context> context = args.at<Context>(static_cast<int>(
+      ClassBoilerplate::DefineClassPrivateNamesArguments::kContext));
+  DCHECK_EQ(class_boilerplate->private_arguments_count(), args.length());
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate,
+      DefineClassPrivateNames(isolate, class_boilerplate, context, args));
 }
 
 namespace {

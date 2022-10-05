@@ -14,39 +14,36 @@ snippet: "
     }
   }
 "
-frame size: 6
+frame size: 7
 parameter count: 1
-bytecode array length: 56
+bytecode array length: 50
 bytecodes: [
   /*   30 E> */ B(CreateBlockContext), U8(0),
                 B(PushContext), R(1),
-                B(LdaConstant), U8(2),
+                B(CreateClosure), U8(2), U8(0), U8(2),
+                B(Star5),
+                B(CreateClosure), U8(3), U8(1), U8(2),
+                B(Star6),
+                B(LdaConstant), U8(1),
                 B(Star3),
-                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(3), U8(1),
-                B(StaCurrentContextSlot), U8(3),
+                B(Mov), R(context), R(4),
+                B(CallRuntime), U16(Runtime::kDefineClassPrivateNames), R(3), U8(4),
                 B(LdaTheHole),
                 B(Star5),
-                B(CreateClosure), U8(3), U8(0), U8(2),
+                B(CreateClosure), U8(4), U8(2), U8(2),
                 B(Star2),
                 B(LdaConstant), U8(1),
                 B(Star3),
                 B(Mov), R(2), R(4),
                 B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(3),
-                B(CreateClosure), U8(4), U8(1), U8(2),
-                B(Star3),
-                B(CreateClosure), U8(5), U8(2), U8(2),
-                B(Star4),
-                B(CallRuntime), U16(Runtime::kCreatePrivateAccessors), R(3), U8(2),
-                B(StaCurrentContextSlot), U8(2),
                 B(PopContext), R(1),
-                B(Mov), R(2), R(0),
+                B(Mov), R(4), R(0),
                 B(LdaUndefined),
   /*  101 S> */ B(Return),
 ]
 constant pool: [
   SCOPE_INFO_TYPE,
   FIXED_ARRAY_TYPE,
-  ONE_BYTE_INTERNALIZED_STRING_TYPE ["A"],
   SHARED_FUNCTION_INFO_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
@@ -64,37 +61,32 @@ snippet: "
 "
 frame size: 6
 parameter count: 1
-bytecode array length: 53
+bytecode array length: 45
 bytecodes: [
   /*   30 E> */ B(CreateBlockContext), U8(0),
                 B(PushContext), R(1),
-                B(LdaConstant), U8(2),
+                B(CreateClosure), U8(2), U8(0), U8(2),
+                B(Star5),
+                B(LdaConstant), U8(1),
                 B(Star3),
-                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(3), U8(1),
-                B(StaCurrentContextSlot), U8(3),
+                B(Mov), R(context), R(4),
+                B(CallRuntime), U16(Runtime::kDefineClassPrivateNames), R(3), U8(3),
                 B(LdaTheHole),
                 B(Star5),
-                B(CreateClosure), U8(3), U8(0), U8(2),
+                B(CreateClosure), U8(3), U8(1), U8(2),
                 B(Star2),
                 B(LdaConstant), U8(1),
                 B(Star3),
                 B(Mov), R(2), R(4),
                 B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(3),
-                B(CreateClosure), U8(4), U8(1), U8(2),
-                B(Star3),
-                B(LdaNull),
-                B(Star4),
-                B(CallRuntime), U16(Runtime::kCreatePrivateAccessors), R(3), U8(2),
-                B(StaCurrentContextSlot), U8(2),
                 B(PopContext), R(1),
-                B(Mov), R(2), R(0),
+                B(Mov), R(4), R(0),
                 B(LdaUndefined),
   /*   81 S> */ B(Return),
 ]
 constant pool: [
   SCOPE_INFO_TYPE,
   FIXED_ARRAY_TYPE,
-  ONE_BYTE_INTERNALIZED_STRING_TYPE ["B"],
   SHARED_FUNCTION_INFO_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
 ]
@@ -111,37 +103,32 @@ snippet: "
 "
 frame size: 6
 parameter count: 1
-bytecode array length: 53
+bytecode array length: 45
 bytecodes: [
   /*   30 E> */ B(CreateBlockContext), U8(0),
                 B(PushContext), R(1),
-                B(LdaConstant), U8(2),
+                B(CreateClosure), U8(2), U8(0), U8(2),
+                B(Star5),
+                B(LdaConstant), U8(1),
                 B(Star3),
-                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(3), U8(1),
-                B(StaCurrentContextSlot), U8(3),
+                B(Mov), R(context), R(4),
+                B(CallRuntime), U16(Runtime::kDefineClassPrivateNames), R(3), U8(3),
                 B(LdaTheHole),
                 B(Star5),
-                B(CreateClosure), U8(3), U8(0), U8(2),
+                B(CreateClosure), U8(3), U8(1), U8(2),
                 B(Star2),
                 B(LdaConstant), U8(1),
                 B(Star3),
                 B(Mov), R(2), R(4),
                 B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(3),
-                B(LdaNull),
-                B(Star3),
-                B(CreateClosure), U8(4), U8(1), U8(2),
-                B(Star4),
-                B(CallRuntime), U16(Runtime::kCreatePrivateAccessors), R(3), U8(2),
-                B(StaCurrentContextSlot), U8(2),
                 B(PopContext), R(1),
-                B(Mov), R(2), R(0),
+                B(Mov), R(4), R(0),
                 B(LdaUndefined),
   /*   74 S> */ B(Return),
 ]
 constant pool: [
   SCOPE_INFO_TYPE,
   FIXED_ARRAY_TYPE,
-  ONE_BYTE_INTERNALIZED_STRING_TYPE ["C"],
   SHARED_FUNCTION_INFO_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
 ]
@@ -162,66 +149,60 @@ snippet: "
     }
   }
 "
-frame size: 7
+frame size: 8
 parameter count: 1
-bytecode array length: 111
+bytecode array length: 99
 bytecodes: [
   /*   30 E> */ B(CreateBlockContext), U8(0),
                 B(PushContext), R(2),
-                B(LdaConstant), U8(2),
+                B(CreateClosure), U8(2), U8(0), U8(2),
+                B(Star6),
+                B(CreateClosure), U8(3), U8(1), U8(2),
+                B(Star7),
+                B(LdaConstant), U8(1),
                 B(Star4),
-                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(4), U8(1),
-                B(StaCurrentContextSlot), U8(3),
+                B(Mov), R(context), R(5),
+                B(CallRuntime), U16(Runtime::kDefineClassPrivateNames), R(4), U8(4),
                 B(LdaTheHole),
                 B(Star6),
-                B(CreateClosure), U8(3), U8(0), U8(2),
+                B(CreateClosure), U8(4), U8(2), U8(2),
                 B(Star3),
                 B(LdaConstant), U8(1),
                 B(Star4),
                 B(Mov), R(3), R(5),
                 B(CallRuntime), U16(Runtime::kDefineClass), R(4), U8(3),
-                B(CreateClosure), U8(4), U8(1), U8(2),
-                B(Star4),
-                B(CreateClosure), U8(5), U8(2), U8(2),
-                B(Star5),
-                B(CallRuntime), U16(Runtime::kCreatePrivateAccessors), R(4), U8(2),
-                B(StaCurrentContextSlot), U8(2),
                 B(PopContext), R(2),
-                B(Mov), R(3), R(0),
-  /*   38 E> */ B(CreateBlockContext), U8(6),
+                B(Mov), R(5), R(0),
+  /*   38 E> */ B(CreateBlockContext), U8(5),
                 B(PushContext), R(2),
-                B(LdaConstant), U8(8),
+                B(CreateClosure), U8(7), U8(3), U8(2),
+                B(Star6),
+                B(CreateClosure), U8(8), U8(4), U8(2),
+                B(Star7),
+                B(LdaConstant), U8(6),
                 B(Star4),
-                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(4), U8(1),
-                B(StaCurrentContextSlot), U8(3),
-  /*  118 E> */ B(CreateClosure), U8(9), U8(3), U8(2),
+                B(Mov), R(context), R(5),
+                B(CallRuntime), U16(Runtime::kDefineClassPrivateNames), R(4), U8(4),
+  /*  118 E> */ B(CreateClosure), U8(9), U8(5), U8(2),
                 B(Star3),
-                B(LdaConstant), U8(7),
+                B(LdaConstant), U8(6),
                 B(Star4),
                 B(Mov), R(3), R(5),
                 B(Mov), R(0), R(6),
                 B(CallRuntime), U16(Runtime::kDefineClass), R(4), U8(3),
-                B(CreateClosure), U8(10), U8(4), U8(2),
-                B(Star4),
-                B(CreateClosure), U8(11), U8(5), U8(2),
-                B(Star5),
-                B(CallRuntime), U16(Runtime::kCreatePrivateAccessors), R(4), U8(2),
-                B(StaCurrentContextSlot), U8(2),
                 B(PopContext), R(2),
-                B(Mov), R(3), R(1),
+                B(Mov), R(5), R(1),
                 B(LdaUndefined),
   /*  175 S> */ B(Return),
 ]
 constant pool: [
   SCOPE_INFO_TYPE,
   FIXED_ARRAY_TYPE,
-  ONE_BYTE_INTERNALIZED_STRING_TYPE ["D"],
   SHARED_FUNCTION_INFO_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
   SCOPE_INFO_TYPE,
   FIXED_ARRAY_TYPE,
-  ONE_BYTE_INTERNALIZED_STRING_TYPE ["E"],
   SHARED_FUNCTION_INFO_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
@@ -241,7 +222,7 @@ snippet: "
 "
 frame size: 8
 parameter count: 1
-bytecode array length: 99
+bytecode array length: 87
 bytecodes: [
   /*   30 E> */ B(CreateBlockContext), U8(0),
                 B(PushContext), R(2),
@@ -259,11 +240,13 @@ bytecodes: [
                 B(Mov), R(5), R(0),
   /*   38 E> */ B(CreateBlockContext), U8(4),
                 B(PushContext), R(2),
-                B(LdaConstant), U8(6),
+                B(CreateClosure), U8(6), U8(2), U8(2),
+                B(Star6),
+                B(LdaConstant), U8(5),
                 B(Star4),
-                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(4), U8(1),
-                B(StaCurrentContextSlot), U8(3),
-  /*   77 E> */ B(CreateClosure), U8(7), U8(2), U8(2),
+                B(Mov), R(context), R(5),
+                B(CallRuntime), U16(Runtime::kDefineClassPrivateNames), R(4), U8(3),
+  /*   77 E> */ B(CreateClosure), U8(7), U8(3), U8(2),
                 B(Star3),
                 B(LdaConstant), U8(5),
                 B(Star4),
@@ -273,16 +256,9 @@ bytecodes: [
                 B(StaCurrentContextSlot), U8(4),
                 B(Ldar), R(5),
                 B(StaCurrentContextSlot), U8(5),
-                B(CreateClosure), U8(8), U8(3), U8(2),
-                B(Star4),
-                B(LdaNull),
-                B(Star5),
-                B(CallRuntime), U16(Runtime::kCreatePrivateAccessors), R(4), U8(2),
-                B(StaCurrentContextSlot), U8(2),
                 B(PopContext), R(2),
-                B(Mov), R(3), R(1),
-  /*  122 S> */ B(Ldar), R(1),
-  /*  122 E> */ B(Construct), R(1), R(0), U8(0), U8(0),
+                B(Star1),
+  /*  122 S> */ B(Construct), R(1), R(0), U8(0), U8(0),
                 B(LdaUndefined),
   /*  133 S> */ B(Return),
 ]
@@ -293,7 +269,6 @@ constant pool: [
   SHARED_FUNCTION_INFO_TYPE,
   SCOPE_INFO_TYPE,
   FIXED_ARRAY_TYPE,
-  ONE_BYTE_INTERNALIZED_STRING_TYPE ["C"],
   SHARED_FUNCTION_INFO_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
 ]
@@ -312,7 +287,7 @@ snippet: "
 "
 frame size: 8
 parameter count: 1
-bytecode array length: 99
+bytecode array length: 87
 bytecodes: [
   /*   30 E> */ B(CreateBlockContext), U8(0),
                 B(PushContext), R(2),
@@ -330,11 +305,13 @@ bytecodes: [
                 B(Mov), R(5), R(0),
   /*   38 E> */ B(CreateBlockContext), U8(4),
                 B(PushContext), R(2),
-                B(LdaConstant), U8(6),
+                B(CreateClosure), U8(6), U8(2), U8(2),
+                B(Star6),
+                B(LdaConstant), U8(5),
                 B(Star4),
-                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(4), U8(1),
-                B(StaCurrentContextSlot), U8(3),
-  /*   80 E> */ B(CreateClosure), U8(7), U8(2), U8(2),
+                B(Mov), R(context), R(5),
+                B(CallRuntime), U16(Runtime::kDefineClassPrivateNames), R(4), U8(3),
+  /*   80 E> */ B(CreateClosure), U8(7), U8(3), U8(2),
                 B(Star3),
                 B(LdaConstant), U8(5),
                 B(Star4),
@@ -344,16 +321,9 @@ bytecodes: [
                 B(StaCurrentContextSlot), U8(4),
                 B(Ldar), R(5),
                 B(StaCurrentContextSlot), U8(5),
-                B(LdaNull),
-                B(Star4),
-                B(CreateClosure), U8(8), U8(3), U8(2),
-                B(Star5),
-                B(CallRuntime), U16(Runtime::kCreatePrivateAccessors), R(4), U8(2),
-                B(StaCurrentContextSlot), U8(2),
                 B(PopContext), R(2),
-                B(Mov), R(3), R(1),
-  /*  126 S> */ B(Ldar), R(1),
-  /*  126 E> */ B(Construct), R(1), R(0), U8(0), U8(0),
+                B(Star1),
+  /*  126 S> */ B(Construct), R(1), R(0), U8(0), U8(0),
                 B(LdaUndefined),
   /*  137 S> */ B(Return),
 ]
@@ -364,7 +334,6 @@ constant pool: [
   SHARED_FUNCTION_INFO_TYPE,
   SCOPE_INFO_TYPE,
   FIXED_ARRAY_TYPE,
-  ONE_BYTE_INTERNALIZED_STRING_TYPE ["C"],
   SHARED_FUNCTION_INFO_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
 ]

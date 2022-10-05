@@ -5,6 +5,7 @@
 #include "src/objects/literal-objects.h"
 
 #include "src/ast/ast.h"
+#include "src/ast/scopes.h"
 #include "src/base/logging.h"
 #include "src/builtins/accessors.h"
 #include "src/common/globals.h"
@@ -599,6 +600,7 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
   auto* factory = isolate->factory();
   ObjectDescriptor<IsolateT> static_desc(kMinimumClassPropertiesCount);
   ObjectDescriptor<IsolateT> instance_desc(kMinimumPrototypePropertiesCount);
+  Handle<FixedArray> context_slots_tmpl;
 
   for (int i = 0; i < expr->public_members()->length(); i++) {
     ClassLiteral::Property* property = expr->public_members()->at(i);
@@ -613,6 +615,40 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
         desc.IncPropertiesCount();
       } else {
         desc.IncElementsCount();
+      }
+    }
+  }
+
+  // Collect size of the context slot template.
+  int context_slots_tmpl_size = 0;
+  Variable* private_brand = nullptr;
+  if (expr->private_members()->length() > 0) {
+    private_brand = expr->scope()->brand();
+    if (private_brand != nullptr) {
+      context_slots_tmpl_size += 2;
+    }
+  }
+
+  for (int i = 0; i < expr->private_members()->length(); i++) {
+    ClassLiteral::Property* property = expr->private_members()->at(i);
+    switch (property->kind()) {
+      case ClassLiteral::Property::FIELD: {
+        // For each private field, we need
+        // 1. A flag that encodes the context slot index and the slot kind,
+        // 2. A name string for the private symbol.
+        context_slots_tmpl_size += 2;
+        break;
+      }
+      case ClassLiteral::Property::GETTER:
+      case ClassLiteral::Property::SETTER: {
+        // For each private accessor component, we need a slot to hold the
+        // flag that encodes the context slot index and the slot kind.
+        context_slots_tmpl_size++;
+        break;
+      }
+      case ClassLiteral::Property::METHOD: {
+        // This will be handled with the usual StoreContextSlot codes.
+        break;
       }
     }
   }
@@ -657,7 +693,9 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
   instance_desc.CreateTemplates(isolate);
   {
     Handle<Object> value(
-        Smi::FromInt(ClassBoilerplate::kConstructorArgumentIndex), isolate);
+        Smi::FromInt(static_cast<int>(
+            ClassBoilerplate::DefineClassArguments::kConstructor)),
+        isolate);
     instance_desc.AddConstant(isolate, factory->constructor_string(), value,
                               DONT_ENUM);
   }
@@ -665,7 +703,10 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
   //
   // Fill in class boilerplate.
   //
-  int dynamic_argument_index = ClassBoilerplate::kFirstDynamicArgumentIndex;
+  int dynamic_argument_index =
+      static_cast<int>(ClassBoilerplate::DefineClassArguments::kFirstDynamic);
+  int private_dynamic_argument_index = static_cast<int>(
+      ClassBoilerplate::DefineClassPrivateNamesArguments::kFirstDynamic);
 
   for (int i = 0; i < expr->public_members()->length(); i++) {
     ClassLiteral::Property* property = expr->public_members()->at(i);
@@ -713,10 +754,64 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
   static_desc.Finalize(isolate);
   instance_desc.Finalize(isolate);
 
+  // Fill in the context slot template.
+  if (context_slots_tmpl_size > 0) {
+    context_slots_tmpl =
+        factory->NewFixedArray(context_slots_tmpl_size, AllocationType::kOld);
+  }
+  int context_index = 0;
+  if (private_brand != nullptr) {
+    int flags = ContextSlotIndexField::encode(private_brand->index()) |
+                ContextSlotKindField::encode(kPrivateBrand);
+    context_slots_tmpl->set(context_index++, Smi::FromInt(flags));
+    Variable* class_variable = expr->scope()->class_variable();
+    Handle<String> class_name_string =
+        class_variable != nullptr ? class_variable->raw_name()->string()
+                                  : factory->anonymous_string();
+    context_slots_tmpl->set(context_index++, *class_name_string);
+  }
+  for (int i = 0; i < expr->private_members()->length(); i++) {
+    ClassLiteral::Property* property = expr->private_members()->at(i);
+    switch (property->kind()) {
+      case ClassLiteral::Property::FIELD: {
+        int flags = ContextSlotIndexField::encode(
+                        property->private_name_var()->index()) |
+                    ContextSlotKindField::encode(kPrivateField);
+        context_slots_tmpl->set(context_index++, Smi::FromInt(flags));
+        Handle<String> name =
+            property->private_name_var()->raw_name()->string();
+        context_slots_tmpl->set(context_index++, *name);
+        break;
+      }
+      case ClassLiteral::Property::GETTER:
+      case ClassLiteral::Property::SETTER: {
+        ClassBoilerplate::ContextSlotKind kind =
+            property->kind() == ClassLiteral::Property::GETTER
+                ? ClassBoilerplate::ContextSlotKind::kPrivateGetter
+                : ClassBoilerplate::ContextSlotKind::kPrivateSetter;
+        int flags = ContextSlotIndexField::encode(
+                        property->private_name_var()->index()) |
+                    ContextSlotKindField::encode(kind);
+        context_slots_tmpl->set(context_index++, Smi::FromInt(flags));
+        private_dynamic_argument_index++;
+        break;
+      }
+      case ClassLiteral::Property::METHOD: {
+        // This will be handled with the usual StoreContextSlot codes.
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+  }
+  DCHECK_EQ(context_slots_tmpl_size, context_index);
+
   Handle<ClassBoilerplate> class_boilerplate = Handle<ClassBoilerplate>::cast(
       factory->NewFixedArray(kBoilerplateLength, AllocationType::kOld));
 
   class_boilerplate->set_arguments_count(dynamic_argument_index);
+  class_boilerplate->set_private_arguments_count(
+      private_dynamic_argument_index);
 
   class_boilerplate->set_static_properties_template(
       *static_desc.properties_template());
@@ -731,6 +826,10 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
       *instance_desc.elements_template());
   class_boilerplate->set_instance_computed_properties(
       *instance_desc.computed_properties());
+
+  if (context_slots_tmpl_size > 0) {
+    class_boilerplate->set_context_slots_template(*context_slots_tmpl);
+  }
 
   return scope.CloseAndEscape(class_boilerplate);
 }

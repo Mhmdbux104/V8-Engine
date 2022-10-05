@@ -28,6 +28,8 @@
             {"name": "EvaluateMultiPrivateFieldClassOpt"},
             {"name": "EvaluateSinglePrivateMethodClassOpt"},
             {"name": "EvaluateMultiPrivateMethodClassOpt"},
+            {"name": "EvaluateSinglePrivateAccessorClassOpt"},
+            {"name": "EvaluateMultiPrivateAccessorClassOpt"},
             {"name": "EvaluateSingleComputedFieldClassOpt"},
             {"name": "EvaluateMultiComputedFieldClassOpt"}
           ]
@@ -44,6 +46,8 @@
             {"name": "EvaluateMultiPrivateFieldClassNoOpt"},
             {"name": "EvaluateSinglePrivateMethodClassNoOpt"},
             {"name": "EvaluateMultiPrivateMethodClassNoOpt"},
+            {"name": "EvaluateSinglePrivateAccessorClassNoOpt"},
+            {"name": "EvaluateMultiPrivateAccessorClassNoOpt"},
             {"name": "EvaluateSingleComputedFieldClassNoOpt"},
             {"name": "EvaluateMultiComputedFieldClassNoOpt"}
           ]
