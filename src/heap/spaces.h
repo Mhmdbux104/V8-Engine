@@ -350,7 +350,9 @@ static_assert(sizeof(Page) <= MemoryChunk::kHeaderSize);
 
 class V8_EXPORT_PRIVATE ObjectIterator : public Malloced {
  public:
-  virtual ~ObjectIterator() = default;
+  // Workaround: With this destructor defined as `= default`, this causes
+  // -Wundefined-inline warnings with std=c++20 on clang.
+  virtual ~ObjectIterator() {}
   virtual HeapObject Next() = 0;
 };
 
