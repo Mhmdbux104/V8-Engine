@@ -5,11 +5,13 @@
 #ifndef V8_HEAP_CONSERVATIVE_STACK_VISITOR_H_
 #define V8_HEAP_CONSERVATIVE_STACK_VISITOR_H_
 
+#include "include/v8-internal.h"
 #include "src/heap/base/stack.h"
-#include "src/heap/memory-chunk.h"
 
 namespace v8 {
 namespace internal {
+
+class RootVisitor;
 
 class ConservativeStackVisitor : public ::heap::base::StackVisitor {
  public:
@@ -18,9 +20,7 @@ class ConservativeStackVisitor : public ::heap::base::StackVisitor {
   void VisitPointer(const void* pointer) final;
 
  private:
-  bool CheckPage(Address address, MemoryChunk* page);
-
-  void VisitConservativelyIfPointer(const void* pointer);
+  void VisitConservativelyIfPointer(Address address);
 
   Isolate* isolate_ = nullptr;
   RootVisitor* delegate_ = nullptr;

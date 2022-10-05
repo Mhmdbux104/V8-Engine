@@ -10,7 +10,6 @@
 namespace v8 {
 namespace internal {
 
-#ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_MB
 namespace {
 
 class InnerPointerResolutionTest : public TestWithIsolate {
@@ -859,8 +858,6 @@ TEST_F(InnerPointerResolutionHeapTest, LargePageAfterEnd) {
   heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
                                    page);
 }
-
-#endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_MB
 
 }  // namespace internal
 }  // namespace v8
