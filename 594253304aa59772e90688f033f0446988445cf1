@@ -69,6 +69,24 @@
       "parentUuid": "167c1bb1_0f64662f",
       "revId": "594253304aa59772e90688f033f0446988445cf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2bb4bc8_4bf20769",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-10-05T08:14:28Z",
+      "side": 1,
+      "message": "Yeah agreed. Added the flag, the CL msg, and a fix in the latest PS.",
+      "parentUuid": "66e65a19_7f63d946",
+      "revId": "594253304aa59772e90688f033f0446988445cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
