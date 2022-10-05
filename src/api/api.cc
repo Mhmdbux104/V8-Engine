@@ -9535,6 +9535,9 @@ CALLBACK_SETTER(SharedArrayBufferConstructorEnabledCallback,
                 SharedArrayBufferConstructorEnabledCallback,
                 sharedarraybuffer_constructor_enabled_callback)
 
+CALLBACK_SETTER(LazyFunctionCompiledCallback, LazyFunctionCompiledCallback,
+                lazy_function_compiled_callback)
+
 void Isolate::InstallConditionalFeatures(Local<Context> context) {
   v8::HandleScope handle_scope(this);
   v8::Context::Scope context_scope(context);
