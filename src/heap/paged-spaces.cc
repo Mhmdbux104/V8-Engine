@@ -12,6 +12,7 @@
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/execution/vm-state-inl.h"
+#include "src/flags/flags.h"
 #include "src/heap/allocation-observer.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/gc-tracer-inl.h"
@@ -551,6 +552,7 @@ void PagedSpaceBase::FreeLinearAllocationArea() {
 }
 
 void PagedSpaceBase::ReleasePage(Page* page) {
+  DCHECK(page->SweepingDone());
   DCHECK_EQ(0, heap()->non_atomic_marking_state()->live_bytes(page));
   DCHECK_EQ(page->owner(), this);
 
@@ -945,11 +947,6 @@ void PagedSpaceBase::UpdateInlineAllocationLimit(size_t min_size) {
 // -----------------------------------------------------------------------------
 // OldSpace implementation
 
-void PagedSpaceBase::PrepareForMarkCompact() {
-  // Clear the free list before a full GC---it will be rebuilt afterward.
-  free_list_->Reset();
-}
-
 bool PagedSpaceBase::RefillLabMain(int size_in_bytes, AllocationOrigin origin) {
   VMState<GC> state(heap()->isolate());
   RCS_SCOPE(heap()->isolate(),
@@ -987,15 +984,11 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
 
   if (TryAllocationFromFreeListMain(size_in_bytes, origin)) return true;
 
-  if (identity() == NEW_SPACE) {
-    return TryExpand(size_in_bytes, origin);
-  }
-
   const bool is_main_thread =
       heap()->IsMainThread() || heap()->IsSharedMainThread();
-  const auto sweeping_scope_id = is_main_thread
-                                     ? GCTracer::Scope::MC_SWEEP
-                                     : GCTracer::Scope::MC_BACKGROUND_SWEEPING;
+  const auto sweeping_scope_id =
+      is_main_thread ? heap()->sweeper()->GetTracingScope()
+                     : heap()->sweeper()->GetBackgroundTracingScope();
   const auto sweeping_scope_kind =
       is_main_thread ? ThreadKind::kMain : ThreadKind::kBackground;
   // Sweeping is still in progress.
@@ -1034,9 +1027,10 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
     }
   }
 
-  if (heap()->ShouldExpandOldGenerationOnSlowAllocation(
-          heap()->main_thread_local_heap()) &&
-      heap()->CanExpandOldGeneration(AreaSize())) {
+  if (identity() == NEW_SPACE ||
+      (heap()->ShouldExpandOldGenerationOnSlowAllocation(
+           heap()->main_thread_local_heap()) &&
+       heap()->CanExpandOldGeneration(AreaSize()))) {
     if (TryExpand(size_in_bytes, origin)) {
       return true;
     }
@@ -1059,10 +1053,6 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
 bool PagedSpaceBase::ContributeToSweepingMain(int required_freed_bytes,
                                               int max_pages, int size_in_bytes,
                                               AllocationOrigin origin) {
-  // TODO(v8:12612): New space is not currently swept so new space allocation
-  // shoudl not contribute to sweeping, Revisit this once sweeping for young gen
-  // is implemented.
-  DCHECK_NE(NEW_SPACE, identity());
   // Cleanup invalidated old-to-new refs for compaction space in the
   // final atomic pause.
   Sweeper::SweepingMode sweeping_mode =
