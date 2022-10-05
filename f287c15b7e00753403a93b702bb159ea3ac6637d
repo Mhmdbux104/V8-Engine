@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab094c61_5e579c86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-05T11:45:20Z",
+      "side": 1,
+      "message": "Removed the weakness from the list, and added a test which tests weakmaps combined with literals",
+      "revId": "f287c15b7e00753403a93b702bb159ea3ac6637d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
