@@ -16,6 +16,52 @@
       "message": "Hi Leszek! I\u0027m not an expert in this part of the code so I might be doing something completely wrong here, but this seems to improve things in my limited testing, so I thought I\u0027d send it along to get some feedback. Please let me know if there\u0027s another reviewer who\u0027d be more appropriate for this CL!\n\nThanks,\nJeremy",
       "revId": "cadd466fe9a801e48c57d93230c18a3b124e21f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d8e3f9c_db5ad19b",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-05T09:09:52Z",
+      "side": 1,
+      "message": "you can make this a pair\u003cSharedFunctionInfo, AbstractCode\u003e, you\u0027re in a DisallowGarbageCollection scope anyway",
+      "range": {
+        "startLine": 1928,
+        "startChar": 21,
+        "endLine": 1928,
+        "endChar": 40
+      },
+      "revId": "cadd466fe9a801e48c57d93230c18a3b124e21f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdeb5f18_003478c5",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-05T09:09:52Z",
+      "side": 1,
+      "message": "this, you can\u0027t do, because different JSFunctions can have different code (e.g. because of tiering, OSR, function context specialisation...)",
+      "range": {
+        "startLine": 1954,
+        "startChar": 0,
+        "endLine": 1955,
+        "endChar": 63
+      },
+      "revId": "cadd466fe9a801e48c57d93230c18a3b124e21f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
