@@ -1902,6 +1902,19 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
                 cont->OverwriteAndNegateIfEqual(kOverflow);
                 return VisitWord64BinOp(this, node, kS390_Sub64, SubOperandMode,
                                         cont);
+              case IrOpcode::kInt64MulWithOverflow:
+                if (CpuFeatures::IsSupported(MISC_INSTR_EXT2)) {
+                  cont->OverwriteAndNegateIfEqual(kOverflow);
+                  return VisitWord64BinOp(
+                      this, node, kS390_Mul64,
+                      OperandMode::kAllowRRR | OperandMode::kAllowRM, cont);
+                } else {
+                  cont->OverwriteAndNegateIfEqual(kNotEqual);
+                  return VisitWord64BinOp(
+                      this, node, kS390_Mul64WithOverflow,
+                      OperandMode::kInt64Imm | OperandMode::kAllowDistinctOps,
+                      cont);
+                }
 #endif
               default:
                 break;
