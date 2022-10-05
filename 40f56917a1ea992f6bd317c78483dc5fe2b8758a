@@ -46,6 +46,30 @@
       },
       "revId": "40f56917a1ea992f6bd317c78483dc5fe2b8758a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b34d665_2e39e48d",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 7691,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T08:16:20Z",
+      "side": 1,
+      "message": "Not sure about this difference. NONE I think is used for builders that don\u0027t compile at all, and NO for builders that compile but should not use goma/reclient. But it might not make a difference in the end to use one of those for both.\n\nBut let\u0027s keep this for a separate clean-up CL to not mix things up. I\u0027ll land this now.",
+      "parentUuid": "fe599bc2_90bd4b41",
+      "range": {
+        "startLine": 7685,
+        "startChar": 8,
+        "endLine": 7691,
+        "endChar": 14
+      },
+      "revId": "40f56917a1ea992f6bd317c78483dc5fe2b8758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

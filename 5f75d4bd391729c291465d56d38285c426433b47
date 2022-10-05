@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0a3dd52_cb41bf13",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 4446,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T08:16:20Z",
+      "side": 1,
+      "message": "I think this added property is fine. We had an explicit use_goma false before and now we have both...",
+      "range": {
+        "startLine": 4444,
+        "startChar": 11,
+        "endLine": 4446,
+        "endChar": 14
+      },
+      "revId": "5f75d4bd391729c291465d56d38285c426433b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
