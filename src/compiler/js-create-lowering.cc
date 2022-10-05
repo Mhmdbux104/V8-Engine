@@ -1673,6 +1673,8 @@ base::Optional<Node*> JSCreateLowering::TryAllocateFastLiteral(
 
   // Now that we hold the migration lock, get the current map.
   MapRef boilerplate_map = boilerplate.map();
+  dependencies()->RecordOffThreadRead(
+      boilerplate.object(), HeapObject::kMapOffset, boilerplate_map.object());
   {
     base::Optional<MapRef> current_boilerplate_map =
         boilerplate.map_direct_read();
@@ -1838,10 +1840,16 @@ base::Optional<Node*> JSCreateLowering::TryAllocateFastLiteralElements(
       boilerplate.elements(kRelaxedLoad);
   if (!maybe_boilerplate_elements.has_value()) return {};
   FixedArrayBaseRef boilerplate_elements = maybe_boilerplate_elements.value();
+  dependencies()->RecordOffThreadRead(boilerplate.object(),
+                                      JSObject::kElementsOffset,
+                                      boilerplate_elements.object());
 
   // Empty or copy-on-write elements just store a constant.
   int const elements_length = boilerplate_elements.length();
   MapRef elements_map = boilerplate_elements.map();
+  dependencies()->RecordOffThreadRead(boilerplate_elements.object(),
+                                      HeapObject::kMapOffset,
+                                      elements_map.object());
   if (boilerplate_elements.length() == 0 || elements_map.IsFixedCowArrayMap()) {
     if (allocation == AllocationType::kOld &&
         !boilerplate.IsElementsTenured(boilerplate_elements)) {
