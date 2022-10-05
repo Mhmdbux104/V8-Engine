@@ -188,6 +188,20 @@
           ]
         },
         {
+          "name": "Multiply-No-Opt",
+          "main": "run.js",
+          "flags": ["--allow-natives-syntax", "--no-turbofan"],
+          "resources": ["multiply-no-opt.js", "bigint-util.js"],
+          "test_flags": ["multiply-no-opt"],
+          "results_regexp": "^BigInt\\-%s\\(Score\\): (.+)$",
+          "tests": [
+            { "name": "Multiply-Small" },
+            { "name": "Multiply-Large" },
+            { "name": "Multiply-LargerThanSmall" },
+            { "name": "Multiply-Random" }
+          ]
+        },
+        {
           "name": "Divide",
           "main": "run.js",
           "flags": ["--allow-natives-syntax"],
@@ -202,6 +216,20 @@
           ]
         },
         {
+          "name": "Divide-No-Opt",
+          "main": "run.js",
+          "flags": ["--allow-natives-syntax", "--no-turbofan"],
+          "resources": ["divide-no-opt.js", "bigint-util.js"],
+          "test_flags": ["divide-no-opt"],
+          "results_regexp": "^BigInt\\-%s\\(Score\\): (.+)$",
+          "tests": [
+            { "name": "Divide-Small" },
+            { "name": "Divide-Large" },
+            { "name": "Divide-LargerThanSmall" },
+            { "name": "Divide-Random" }
+          ]
+        },
+        {
           "name": "BitwiseAnd",
           "main": "run.js",
           "flags": ["--allow-natives-syntax"],
@@ -212,6 +240,20 @@
             { "name": "BitwiseAnd-Zero" },
             { "name": "BitwiseAnd-Small" },
             { "name": "BitwiseAnd-Small-Truncated" },
+            { "name": "BitwiseAnd-Random" }
+          ]
+        },
+        {
+          "name": "BitwiseAnd-No-Opt",
+          "main": "run.js",
+          "flags": ["--allow-natives-syntax", "--no-turbofan"],
+          "resources": ["bitise-and-no-opt.js", "bigint-util.js"],
+          "test_flags": ["bitwise-and-no-opt"],
+          "results_regexp": "^BigInt\\-%s\\(Score\\): (.+)$",
+          "tests": [
+            { "name": "BitwiseAnd-Small" },
+            { "name": "BitwiseAnd-Large" },
+            { "name": "BitwiseAnd-LargerThanSmall" },
             { "name": "BitwiseAnd-Random" }
           ]
         },
