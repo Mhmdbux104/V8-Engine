@@ -126,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd70b7b2_35e01e46",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-05T07:40:01Z",
+      "side": 1,
+      "message": "Hmm, now that I\u0027m thinking... so you didn\u0027t have test coverage for this case (reviver modifying the thing), after this has been sorted out, I think it would be good to add test coverage for the \"source text + reviver modifications\" combo.\n\nAlso could you add a comment into the source code with a link to the bug?",
+      "parentUuid": "c9c80683_c838ecfb",
+      "range": {
+        "startLine": 124,
+        "startChar": 43,
+        "endLine": 124,
+        "endChar": 54
+      },
+      "revId": "97c612048155b8fc563e3078cbb2ee344e5d1194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a72ed3f4_c873c702",
         "filename": "src/json/json-parser.cc",
         "patchSetId": 12
