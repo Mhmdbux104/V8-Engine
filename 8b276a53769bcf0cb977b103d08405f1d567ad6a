@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3522a8d2_73443984",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-10-05T09:13:24Z",
+      "side": 1,
+      "message": "Note the latest PS adds these fixes - for ML it\u0027s very possible to go through these paths and we need to pass the appropriate jump mode.",
+      "revId": "8b276a53769bcf0cb977b103d08405f1d567ad6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

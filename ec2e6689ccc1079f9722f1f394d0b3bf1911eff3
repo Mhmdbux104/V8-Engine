@@ -22,6 +22,30 @@
       },
       "revId": "ec2e6689ccc1079f9722f1f394d0b3bf1911eff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d97b9f_c253fcdb",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-10-05T09:13:24Z",
+      "side": 1,
+      "message": "There\u0027s no need, but it\u0027s a common pattern in V8 to repeat the negated condition in a far-removed `else` block as documentation. This `then` block used to be longer, it made more sense then.. ¯\\_(ツ)_/¯\nDone.",
+      "parentUuid": "607a5484_c35a5e4a",
+      "range": {
+        "startLine": 1484,
+        "startChar": 6,
+        "endLine": 1484,
+        "endChar": 44
+      },
+      "revId": "ec2e6689ccc1079f9722f1f394d0b3bf1911eff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
