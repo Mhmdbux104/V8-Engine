@@ -104,6 +104,24 @@
       "parentUuid": "1d5484ac_7b2d0745",
       "revId": "613b476ff2079488bf2531e7a931993210ebbc79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "845a308b_d464705d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T14:20:16Z",
+      "side": 1,
+      "message": "Almothana (added as reviewer now) usually takes care of this. He can either advice you on how to do it, or take over in a separate CL.\n\nIn short, the 2 bots need to be moved from the experimental to main console (with a minimum milestone number of the current milestone, to not fail on beta/stable). There they will automatically close the tree.",
+      "parentUuid": "c45d69bf_d6d28f3e",
+      "revId": "613b476ff2079488bf2531e7a931993210ebbc79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
