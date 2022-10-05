@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375544c0_c1577425",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-10-05T23:15:41Z",
+      "side": 1,
+      "message": "Please take another look. The only difference is that the generic tests were moved to the new file (basic-slot-set-unittest.cc).",
+      "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
