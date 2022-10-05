@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6249dba5_92648375",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 7691,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-05T06:59:51Z",
+      "side": 1,
+      "message": "I think this is not correct yet. There are some builders, like this one that pass GOMA.NO or GOMA.NONE and that do not yet use reclient (i.e. they build locally or they don\u0027t build at all). I think this should be preserved.\n\nMaybe you can go through the files multibranch/main and ports and add to each builder that has GOMA.NO or GOMA.NONE (and not yet any reclient setting) also reclient.NO?\n\nIn the end, in this expectations file we should only see additions of reclient properties where goma properties get removed.",
+      "range": {
+        "startLine": 7685,
+        "startChar": 8,
+        "endLine": 7691,
+        "endChar": 14
+      },
+      "revId": "40f56917a1ea992f6bd317c78483dc5fe2b8758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
