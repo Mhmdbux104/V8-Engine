@@ -72,7 +72,10 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout {
 #ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
     FIELD(ObjectStartBitmap, ObjectStartBitmap),
 #endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
-    kMarkingBitmapOffset,
+    FIELD(bool, WasUsedForAllocation),
+    kLastFieldEnd = kWasUsedForAllocationEnd,
+    kMarkingBitmapOffset =
+        kLastFieldEnd + (sizeof(size_t) - (kLastFieldEnd % sizeof(size_t))),
     kMemoryChunkHeaderSize = kMarkingBitmapOffset,
     kMemoryChunkHeaderStart = kSlotSetOffset,
     kBasicMemoryChunkHeaderSize = kMemoryChunkHeaderStart,
@@ -89,6 +92,8 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout {
   static size_t AllocatableMemoryInMemoryChunk(AllocationSpace space);
 
   static int MaxRegularCodeObjectSize();
+
+  static_assert(kMemoryChunkHeaderSize % sizeof(size_t) == 0);
 };
 
 }  // namespace internal
