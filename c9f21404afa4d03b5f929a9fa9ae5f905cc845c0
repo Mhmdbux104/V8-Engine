@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2085c554_16ff4ab6",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2139,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-10-05T05:41:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc7f1681_217be307",
+      "range": {
+        "startLine": 2130,
+        "startChar": 1,
+        "endLine": 2139,
+        "endChar": 0
+      },
+      "revId": "c9f21404afa4d03b5f929a9fa9ae5f905cc845c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7484de6a_c5ba7935",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-27T09:08:40Z",
       "side": 1,
       "message": "nit: please share code with Script",
+      "range": {
+        "startLine": 2144,
+        "startChar": 0,
+        "endLine": 2152,
+        "endChar": 3
+      },
+      "revId": "c9f21404afa4d03b5f929a9fa9ae5f905cc845c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b38c8595_53d37f35",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-10-05T05:41:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7484de6a_c5ba7935",
       "range": {
         "startLine": 2144,
         "startChar": 0,
