@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28d9c04d_45e6c893",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-05T12:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba1ed72_ab769b1c",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 9
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19a0db8a_e799b2b0",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-10-02T11:05:11Z",
       "side": 1,
       "message": "Can you clarify the difference between `ProgressIndicator._test_record`, and `test_record`?",
+      "range": {
+        "startLine": 428,
+        "startChar": 6,
+        "endLine": 428,
+        "endChar": 18
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b10a93_00aeaa8d",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-05T12:28:19Z",
+      "side": 1,
+      "message": "Renamed the static one to `base_test_record`.",
+      "parentUuid": "19a0db8a_e799b2b0",
       "range": {
         "startLine": 428,
         "startChar": 6,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6aea92f_fc85aa83",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-05T12:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16278fa8_a577a3ae",
+      "range": {
+        "startLine": 431,
+        "startChar": 8,
+        "endLine": 431,
+        "endChar": 43
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bff3c7dd_9a4330e5",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-10-02T11:05:11Z",
       "side": 1,
       "message": "Maybe add a comment, or name it `strip_ascii_control_characters`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e657f5_60b8e693",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-05T12:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff3c7dd_9a4330e5",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f510f063_7964d79c",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-05T12:28:19Z",
+      "side": 1,
+      "message": "Not a good practice. Functions that do not depend on internal state and functionality of a class should not cling. Sometimes that lets you see what methods do the arguments seem to lack. Though `string.strip_ascii_control_characters()` might be a bit too much now.",
+      "parentUuid": "8fc4d8e5_b42a0533",
+      "range": {
+        "startLine": 50,
+        "startChar": 44,
+        "endLine": 50,
+        "endChar": 52
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e465b091_df90adeb",
@@ -163,6 +283,30 @@
       "writtenOn": "2022-10-02T11:05:11Z",
       "side": 1,
       "message": "Are `tags` used somewhere? Should they be send to ResultsDB?",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 13
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd2e4ff_8aeabc42",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-05T12:28:19Z",
+      "side": 1,
+      "message": "Ah! Indeed.",
+      "parentUuid": "e465b091_df90adeb",
       "range": {
         "startLine": 51,
         "startChar": 4,
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64054758_7fa7fa17",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-05T12:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c69b1ac_b205518d",
+      "range": {
+        "startLine": 61,
+        "startChar": 17,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2743862_428428ea",
@@ -219,6 +387,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ed1498_2f0f4642",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-05T12:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2743862_428428ea",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 25
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90e1a03f_640a18db",
@@ -232,6 +424,30 @@
       "writtenOn": "2022-10-02T11:05:11Z",
       "side": 1,
       "message": "nit: `payload` might be the contextual name.",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "f1fecfcdcf1c62d0cf353640065b7230b546f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94de5476_00514676",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-05T12:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90e1a03f_640a18db",
       "range": {
         "startLine": 86,
         "startChar": 6,
