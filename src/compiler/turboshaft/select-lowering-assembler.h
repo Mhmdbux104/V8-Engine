@@ -34,12 +34,15 @@ template <class Base>
 class SelectLoweringAssembler
     : public AssemblerInterface<SelectLoweringAssembler<Base>, Base> {
  public:
-  SelectLoweringAssembler(Graph* graph, Zone* phase_zone)
-      : AssemblerInterface<SelectLoweringAssembler, Base>(graph, phase_zone) {}
+  SelectLoweringAssembler(Graph& input_graph, Graph& output_graph,
+                          Zone* phase_zone)
+      : AssemblerInterface<SelectLoweringAssembler, Base>(
+            input_graph, output_graph, phase_zone) {}
 
   OpIndex Select(OpIndex cond, OpIndex vtrue, OpIndex vfalse,
                  RegisterRepresentation rep, BranchHint hint,
                  SelectOp::Implementation implem) {
+    PrintF("SELECT, yes\n");
     if (implem == SelectOp::Implementation::kCMove) {
       // We do not lower Select operations that should be implemented with
       // CMove.
@@ -58,12 +61,21 @@ class SelectLoweringAssembler
     this->Branch(cond, true_block, false_block);
 
     this->Bind(true_block);
+    if (this->optimization_phase_state()->IsDominatorOrder()) {
+      true_block->ComputeDominator();
+    }
     this->Goto(merge_block);
 
     this->Bind(false_block);
+    if (this->optimization_phase_state()->IsDominatorOrder()) {
+      false_block->ComputeDominator();
+    }
     this->Goto(merge_block);
 
     this->Bind(merge_block);
+    if (this->optimization_phase_state()->IsDominatorOrder()) {
+      merge_block->ComputeDominator();
+    }
     return this->Phi(base::VectorOf({vtrue, vfalse}), rep);
   }
 };
