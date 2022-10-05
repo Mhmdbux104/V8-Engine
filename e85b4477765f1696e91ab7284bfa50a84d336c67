@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b95d451_b22e9c55",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-05T08:18:18Z",
+      "side": 1,
+      "message": "I think we may be able to optimize this such that unmapping can run while another GC is happening, but it will make accounting (i.e. scopes, metrics, etc.) complicated. Not sure it\u0027s worth it. We can explore it later if needed.",
+      "range": {
+        "startLine": 2112,
+        "startChar": 38,
+        "endLine": 2112,
+        "endChar": 62
+      },
+      "revId": "e85b4477765f1696e91ab7284bfa50a84d336c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa84a747_fdefad51",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-05T08:18:18Z",
+      "side": 1,
+      "message": "`VerifyCountersBeforeConcurrentSweeping` contains a sweeping scope. Moving it here so that it\u0027s not nested in the finish scope",
+      "range": {
+        "startLine": 952,
+        "startChar": 10,
+        "endLine": 952,
+        "endChar": 48
+      },
+      "revId": "e85b4477765f1696e91ab7284bfa50a84d336c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeca7084_bd5f790e",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-05T08:18:18Z",
+      "side": 1,
+      "message": "Releasing empty pages during sweeping means we shouldn\u0027t actually have anything to free when we shrink (which happens only at the end of a GC cycle)",
+      "range": {
+        "startLine": 957,
+        "startChar": 28,
+        "endLine": 957,
+        "endChar": 34
+      },
+      "revId": "e85b4477765f1696e91ab7284bfa50a84d336c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
