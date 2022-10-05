@@ -69,6 +69,41 @@
       "parentUuid": "6db880d6_a7037441",
       "revId": "613b476ff2079488bf2531e7a931993210ebbc79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb94e83_87200511",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-05T11:04:24Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "613b476ff2079488bf2531e7a931993210ebbc79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c45d69bf_d6d28f3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-05T11:04:24Z",
+      "side": 1,
+      "message": "Both bots are green and stable now.\n\nAlso, we agree that these 2 bots should become tree closers.\nHow do we do that? Is it something we can update in this CL already or would it need to be a separate CL?",
+      "parentUuid": "1d5484ac_7b2d0745",
+      "revId": "613b476ff2079488bf2531e7a931993210ebbc79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
