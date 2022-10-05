@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607a5484_c35a5e4a",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-05T08:54:01Z",
+      "side": 1,
+      "message": "no need to DCHECK a boolean in its own `else`",
+      "range": {
+        "startLine": 1484,
+        "startChar": 6,
+        "endLine": 1484,
+        "endChar": 44
+      },
+      "revId": "ec2e6689ccc1079f9722f1f394d0b3bf1911eff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
