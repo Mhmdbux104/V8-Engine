@@ -599,13 +599,13 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   // Returns false if this isn't possible or reasonable (i.e., there
   // are no pages, or the current page is already empty), or true
   // if successful.
-  bool AddFreshPage();
+  bool AddFreshPage() { return false; }
 
   bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
                         AllocationOrigin origin,
                         int* out_max_aligned_size) final;
 
-  bool EnsureCurrentCapacity() { return true; }
+  bool EnsureCurrentCapacity();
 
   Page* InitializePage(MemoryChunk* chunk) final;
 
@@ -625,16 +625,15 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   void Verify(Isolate* isolate, ObjectVisitor* visitor) const final;
 #endif
 
-  void MakeIterable() { DCHECK(free_list()->IsEmpty()); }
+  void MakeIterable() { free_list()->RepairLists(heap()); }
 
 #ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
   void ClearUnusedObjectStartBitmaps() {}
 #endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
 
- protected:
-  Page* TryExpandImpl() final;
-
  private:
+  bool PreallocatePages();
+
   const size_t initial_capacity_;
   const size_t max_capacity_;
   size_t target_capacity_ = 0;

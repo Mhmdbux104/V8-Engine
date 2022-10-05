@@ -97,6 +97,8 @@ class Sweeper {
 
   void EnsurePageIsSwept(Page* page);
 
+  void ForceSweepNewSpacePage(Page* page);
+
   int RawSweep(
       Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
       SweepingMode sweeping_mode, const base::MutexGuard& page_guard,

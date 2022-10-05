@@ -294,7 +294,9 @@ class CollectorBase {
     return non_atomic_marking_state_;
   }
 
-  void StartSweepSpace(PagedSpaceBase* space);
+  void StartSweepSpace(PagedSpace* space);
+  void StartSweepNewSpace();
+  void SweepEmptyNewSpacePages();
 
   Heap* heap_;
   GarbageCollector garbage_collector_;
@@ -304,6 +306,8 @@ class CollectorBase {
 
   MarkingState* const marking_state_;
   NonAtomicMarkingState* const non_atomic_marking_state_;
+
+  std::vector<Page*> empty_new_space_pages_;
 
   explicit CollectorBase(Heap* heap, GarbageCollector collector);
   virtual ~CollectorBase() = default;

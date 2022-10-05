@@ -762,6 +762,7 @@ void GCTracer::PrintNVP() const {
           "heap.prologue=%.2f "
           "heap.epilogue=%.2f "
           "heap.epilogue.reduce_new_space=%.2f "
+          "heap.epilogue.rebalance_new_space=%.2f "
           "heap.external.prologue=%.2f "
           "heap.external.epilogue=%.2f "
           "heap.external_weak_global_handles=%.2f "
@@ -803,6 +804,7 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::HEAP_PROLOGUE),
           current_scope(Scope::HEAP_EPILOGUE),
           current_scope(Scope::HEAP_EPILOGUE_REDUCE_NEW_SPACE),
+          current_scope(Scope::HEAP_EPILOGUE_REBALANCE_NEW_SPACE),
           current_scope(Scope::HEAP_EXTERNAL_PROLOGUE),
           current_scope(Scope::HEAP_EXTERNAL_EPILOGUE),
           current_scope(Scope::HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES),
@@ -842,6 +844,10 @@ void GCTracer::PrintNVP() const {
           "reduce_memory=%d "
           "minor_mc=%.2f "
           "time_to_safepoint=%.2f "
+          "heap.prologue=%.2f "
+          "heap.epilogue=%.2f "
+          "heap.epilogue.reduce_new_space=%.2f "
+          "heap.epilogue.rebalance_new_space=%.2f "
           "mark=%.2f "
           "mark.incremental_roots=%.2f "
           "mark.finish_incremental=%.2f "
@@ -857,12 +863,12 @@ void GCTracer::PrintNVP() const {
           "evacuate.copy=%.2f "
           "evacuate.prologue=%.2f "
           "evacuate.epilogue=%.2f "
-          "evacuate.rebalance=%.2f "
           "evacuate.update_pointers=%.2f "
           "evacuate.update_pointers.slots=%.2f "
           "evacuate.update_pointers.weak=%.2f "
           "sweep=%.2f "
           "sweep.new=%.2f "
+          "sweep.finish_new=%.2f "
           "finish=%.2f "
           "finish.sweep_array_buffers=%.2f "
           "background.mark=%.2f "
@@ -890,6 +896,10 @@ void GCTracer::PrintNVP() const {
           duration, spent_in_mutator, "mmc", current_.reduce_memory,
           current_scope(Scope::MINOR_MC),
           current_scope(Scope::TIME_TO_SAFEPOINT),
+          current_scope(Scope::HEAP_PROLOGUE),
+          current_scope(Scope::HEAP_EPILOGUE),
+          current_scope(Scope::HEAP_EPILOGUE_REDUCE_NEW_SPACE),
+          current_scope(Scope::HEAP_EPILOGUE_REBALANCE_NEW_SPACE),
           current_scope(Scope::MINOR_MC_MARK),
           current_scope(Scope::MINOR_MC_MARK_ROOTS),
           current_scope(Scope::MINOR_MC_MARK_FINISH_INCREMENTAL),
@@ -905,11 +915,12 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::MINOR_MC_EVACUATE_COPY),
           current_scope(Scope::MINOR_MC_EVACUATE_PROLOGUE),
           current_scope(Scope::MINOR_MC_EVACUATE_EPILOGUE),
-          current_scope(Scope::MINOR_MC_EVACUATE_REBALANCE),
           current_scope(Scope::MINOR_MC_EVACUATE_UPDATE_POINTERS),
           current_scope(Scope::MINOR_MC_EVACUATE_UPDATE_POINTERS_SLOTS),
           current_scope(Scope::MINOR_MC_EVACUATE_UPDATE_POINTERS_WEAK),
-          current_scope(Scope::MC_SWEEP), current_scope(Scope::MC_SWEEP_NEW),
+          current_scope(Scope::MINOR_MC_SWEEP),
+          current_scope(Scope::MINOR_MC_SWEEP_NEW),
+          current_scope(Scope::MINOR_MC_SWEEP_FINISH_NEW),
           current_scope(Scope::MINOR_MC_FINISH),
           current_scope(Scope::MINOR_MC_FINISH_SWEEP_ARRAY_BUFFERS),
           current_scope(Scope::MINOR_MC_BACKGROUND_MARKING),
@@ -941,6 +952,7 @@ void GCTracer::PrintNVP() const {
           "heap.embedder_tracing_epilogue=%.2f "
           "heap.epilogue=%.2f "
           "heap.epilogue.reduce_new_space=%.2f "
+          "heap.epilogue.rebalance_new_space=%.2f "
           "heap.external.prologue=%.1f "
           "heap.external.epilogue=%.1f "
           "heap.external.weak_global_handles=%.1f "
@@ -963,7 +975,6 @@ void GCTracer::PrintNVP() const {
           "evacuate.copy=%.1f "
           "evacuate.prologue=%.1f "
           "evacuate.epilogue=%.1f "
-          "evacuate.rebalance=%.1f "
           "evacuate.update_pointers=%.1f "
           "evacuate.update_pointers.to_new_roots=%.1f "
           "evacuate.update_pointers.slots.main=%.1f "
@@ -985,6 +996,7 @@ void GCTracer::PrintNVP() const {
           "sweep.map=%.1f "
           "sweep.new=%.1f "
           "sweep.old=%.1f "
+          "sweep.finish_new=%.1f "
           "incremental=%.1f "
           "incremental.finalize=%.1f "
           "incremental.finalize.external.prologue=%.1f "
@@ -1028,6 +1040,7 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::HEAP_EMBEDDER_TRACING_EPILOGUE),
           current_scope(Scope::HEAP_EPILOGUE),
           current_scope(Scope::HEAP_EPILOGUE_REDUCE_NEW_SPACE),
+          current_scope(Scope::HEAP_EPILOGUE_REBALANCE_NEW_SPACE),
           current_scope(Scope::HEAP_EXTERNAL_PROLOGUE),
           current_scope(Scope::HEAP_EXTERNAL_EPILOGUE),
           current_scope(Scope::HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES),
@@ -1049,7 +1062,6 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::MC_EVACUATE_COPY),
           current_scope(Scope::MC_EVACUATE_PROLOGUE),
           current_scope(Scope::MC_EVACUATE_EPILOGUE),
-          current_scope(Scope::MC_EVACUATE_REBALANCE),
           current_scope(Scope::MC_EVACUATE_UPDATE_POINTERS),
           current_scope(Scope::MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS),
           current_scope(Scope::MC_EVACUATE_UPDATE_POINTERS_SLOTS_MAIN),
@@ -1070,6 +1082,7 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::MC_SWEEP_MAP),
           current_scope(Scope::MC_SWEEP_NEW),
           current_scope(Scope::MC_SWEEP_OLD),
+          current_scope(Scope::MC_SWEEP_FINISH_NEW),
           current_scope(Scope::MC_INCREMENTAL),
           current_scope(Scope::MC_INCREMENTAL_FINALIZE),
           current_scope(Scope::MC_INCREMENTAL_EXTERNAL_PROLOGUE),

@@ -356,7 +356,7 @@ bool CollectorBase::IsMajorMC() {
   return !heap_->IsYoungGenerationCollector(garbage_collector_);
 }
 
-void CollectorBase::StartSweepSpace(PagedSpaceBase* space) {
+void CollectorBase::StartSweepSpace(PagedSpace* space) {
   space->ClearAllocatorState();
 
   int will_be_swept = 0;
@@ -385,24 +385,62 @@ void CollectorBase::StartSweepSpace(PagedSpaceBase* space) {
         space->memory_chunk_list().Remove(p);
         space->ReleasePage(p);
         continue;
-      } else if (space->identity() == NEW_SPACE) {
-        sweeper->AddNewSpacePage(p, Sweeper::REGULAR);
-        will_be_swept++;
       }
       unused_page_present = true;
     }
 
-    // Non-empty new-space pages will be evacuated/promoted.
-    if (space->identity() != NEW_SPACE) {
-      sweeper->AddPage(space->identity(), p, Sweeper::REGULAR);
-      will_be_swept++;
-    }
+    sweeper->AddPage(space->identity(), p, Sweeper::REGULAR);
+    will_be_swept++;
   }
 
   if (v8_flags.gc_verbose) {
     PrintIsolate(isolate(), "sweeping: space=%s initialized_for_sweeping=%d",
                  space->name(), will_be_swept);
   }
+}
+
+void CollectorBase::StartSweepNewSpace() {
+  PagedSpaceBase* paged_space = heap()->paged_new_space()->paged_space();
+  paged_space->ClearAllocatorState();
+
+  int will_be_swept = 0;
+
+  for (auto it = paged_space->begin(); it != paged_space->end();) {
+    Page* p = *(it++);
+    DCHECK(p->SweepingDone());
+
+    if (non_atomic_marking_state()->live_bytes(p) > 0) {
+      // Non-empty pages will be evacuated/promoted.
+      continue;
+    }
+
+    // New space preallocates all its pages. Don't free empty pages since they
+    // will just be reallocated.
+    DCHECK_EQ(NEW_SPACE, paged_space->identity());
+    empty_new_space_pages_.push_back(p);
+    will_be_swept++;
+  }
+
+  if (v8_flags.gc_verbose) {
+    PrintIsolate(isolate(), "sweeping: space=%s initialized_for_sweeping=%d",
+                 paged_space->name(), will_be_swept);
+  }
+}
+
+void CollectorBase::SweepEmptyNewSpacePages() {
+  if (empty_new_space_pages_.empty()) return;
+
+  TRACE_GC(heap()->tracer(),
+           IsMajorMC() ? GCTracer::Scope::ScopeId::MC_SWEEP_FINISH_NEW
+                       : GCTracer::Scope::ScopeId::MINOR_MC_SWEEP_FINISH_NEW);
+  Sweeper* sweeper = heap()->sweeper();
+
+  for (Page* page : empty_new_space_pages_) {
+    sweeper->ForceSweepNewSpacePage(page);
+  }
+  heap()->paged_new_space()->paged_space()->RefillFreeList();
+
+  empty_new_space_pages_.clear();
 }
 
 MarkCompactCollector::MarkCompactCollector(Heap* heap)
@@ -946,6 +984,8 @@ void MarkCompactCollector::Finish() {
                                   ThreadKind::kMain);
       SweepLargeSpace(heap()->new_lo_space());
     }
+
+    SweepEmptyNewSpacePages();
   }
 
 #ifdef DEBUG
@@ -4483,13 +4523,6 @@ void MarkCompactCollector::Evacuate() {
 
   UpdatePointersAfterEvacuation();
 
-  if (heap()->new_space()) {
-    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_EVACUATE_REBALANCE);
-    if (!heap()->new_space()->EnsureCurrentCapacity()) {
-      heap()->FatalProcessOutOfMemory("NewSpace::Rebalance");
-    }
-  }
-
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_EVACUATE_CLEAN_UP);
 
@@ -4501,11 +4534,10 @@ void MarkCompactCollector::Evacuate() {
         DCHECK_EQ(OLD_SPACE, p->owner_identity());
         sweeper()->AddPage(OLD_SPACE, p, Sweeper::REGULAR);
       } else if (v8_flags.minor_mc) {
+        // Sweep non-promoted pages to add them back to the free list.
+        DCHECK_EQ(NEW_SPACE, p->owner_identity());
         DCHECK_EQ(0, non_atomic_marking_state()->live_bytes(p));
-        DCHECK(p->SweepingDone());
-        PagedSpaceBase* paged_space = heap()->paged_new_space()->paged_space();
-        paged_space->memory_chunk_list().Remove(p);
-        paged_space->ReleasePage(p);
+        empty_new_space_pages_.push_back(p);
       }
     }
     new_space_evacuation_pages_.clear();
@@ -5357,7 +5389,7 @@ void MarkCompactCollector::Sweep() {
   if (v8_flags.minor_mc && heap()->new_space()) {
     GCTracer::Scope sweep_scope(heap()->tracer(), GCTracer::Scope::MC_SWEEP_NEW,
                                 ThreadKind::kMain);
-    StartSweepSpace(heap()->paged_new_space()->paged_space());
+    StartSweepNewSpace();
   }
   sweeper()->StartSweeping(garbage_collector_);
 }
@@ -5700,6 +5732,8 @@ void MinorMarkCompactCollector::StartMarking() {
 }
 
 void MinorMarkCompactCollector::Finish() {
+  SweepEmptyNewSpacePages();
+
 #ifdef DEBUG
   heap()->VerifyCountersBeforeConcurrentSweeping(true);
 #endif
@@ -6238,13 +6272,6 @@ void MinorMarkCompactCollector::Evacuate() {
   UpdatePointersAfterEvacuation();
 
   {
-    TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_EVACUATE_REBALANCE);
-    if (!heap()->new_space()->EnsureCurrentCapacity()) {
-      heap()->FatalProcessOutOfMemory("NewSpace::Rebalance");
-    }
-  }
-
-  {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_EVACUATE_CLEAN_UP);
     for (Page* p : new_space_evacuation_pages_) {
       DCHECK(!p->IsFlagSet(Page::PAGE_NEW_NEW_PROMOTION));
@@ -6376,7 +6403,7 @@ void MinorMarkCompactCollector::Sweep() {
     GCTracer::Scope sweep_scope(heap()->tracer(),
                                 GCTracer::Scope::MINOR_MC_SWEEP_NEW,
                                 ThreadKind::kMain);
-    StartSweepSpace(heap()->paged_new_space()->paged_space());
+    StartSweepNewSpace();
   }
   sweeper_->StartSweeping(garbage_collector_);
 }

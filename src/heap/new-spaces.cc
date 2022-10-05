@@ -923,6 +923,10 @@ PagedSpaceForNewSpace::PagedSpaceForNewSpace(
       max_capacity_(RoundDown(max_capacity, Page::kPageSize)),
       target_capacity_(initial_capacity_) {
   DCHECK_LE(initial_capacity_, max_capacity_);
+
+  if (!PreallocatePages()) {
+    V8::FatalProcessOutOfMemory(heap->isolate(), "New space setup");
+  }
 }
 
 Page* PagedSpaceForNewSpace::InitializePage(MemoryChunk* chunk) {
@@ -952,22 +956,27 @@ void PagedSpaceForNewSpace::Grow() {
                RoundUp(static_cast<size_t>(v8_flags.semi_space_growth_factor) *
                            TotalCapacity(),
                        Page::kPageSize));
+  CHECK(EnsureCurrentCapacity());
 }
 
 void PagedSpaceForNewSpace::Shrink() {
-  size_t new_target_capacity =
-      RoundUp(std::max(initial_capacity_, 2 * Size()), Page::kPageSize);
-  target_capacity_ = std::max(current_capacity_,
-                              std::min(target_capacity_, new_target_capacity));
-#ifdef DEBUG
-  int pages_to_free = 0;
-  for (Page* page : *this) {
-    if (page->allocated_bytes() == 0) pages_to_free++;
+  target_capacity_ = std::min(
+      RoundUp(std::max(initial_capacity_, 2 * Size()), Page::kPageSize),
+      target_capacity_);
+  if (target_capacity_ < current_capacity_) {
+    // Try to shrink by freeing empty pages.
+    for (Page* page = first_page();
+         page != last_page() && (current_capacity_ > target_capacity_);) {
+      Page* current_page = page;
+      page = page->next_page();
+      if (current_page->allocated_bytes() == 0) {
+        memory_chunk_list().Remove(current_page);
+        ReleasePage(current_page);
+      }
+    }
   }
-  // Shrinking could free at most a single page (i.e. the single empty page kept
-  // by sweeping).
-  DCHECK_LE(pages_to_free, 1);
-#endif  // DEBUG
+  // Shrinking to target capacity may not have been possible.
+  target_capacity_ = std::max(current_capacity_, target_capacity_);
 }
 
 void PagedSpaceForNewSpace::UpdateInlineAllocationLimit(size_t size_in_bytes) {
@@ -992,17 +1001,22 @@ void PagedSpaceForNewSpace::ReleasePage(Page* page) {
   PagedSpaceBase::ReleasePage(page);
 }
 
-Page* PagedSpaceForNewSpace::TryExpandImpl() {
+bool PagedSpaceForNewSpace::PreallocatePages() {
   // Verify that the free space map is already initialized. Otherwise, new free
   // list entries will be invalid.
-  DCHECK_NE(kNullAddress,
-            heap()->isolate()->root(RootIndex::kFreeSpaceMap).ptr());
-  DCHECK_LE(TotalCapacity(), MaximumCapacity());
-  if (current_capacity_ >= target_capacity_) return nullptr;
-  return PagedSpaceBase::TryExpandImpl();
+  while (current_capacity_ < target_capacity_) {
+    if (!TryExpandImpl()) return false;
+  }
+  DCHECK_EQ(current_capacity_, target_capacity_);
+  return true;
 }
 
-bool PagedSpaceForNewSpace::AddFreshPage() { return TryExpandImpl(); }
+bool PagedSpaceForNewSpace::EnsureCurrentCapacity() {
+  // Verify that the free space map is already initialized. Otherwise, new free
+  // list entries will be invalid.
+  DCHECK_NE(0, heap()->isolate()->root(RootIndex::kFreeSpaceMap).ptr());
+  return PreallocatePages();
+}
 
 void PagedSpaceForNewSpace::FreeLinearAllocationArea() {
   size_t remaining_allocation_area_size = limit() - top();
@@ -1016,7 +1030,7 @@ void PagedSpaceForNewSpace::Verify(Isolate* isolate,
                                    ObjectVisitor* visitor) const {
   PagedSpaceBase::Verify(isolate, visitor);
 
-  DCHECK_LE(current_capacity_, target_capacity_);
+  DCHECK_EQ(current_capacity_, target_capacity_);
   DCHECK_EQ(current_capacity_, Page::kPageSize * CountTotalPages());
 }
 #endif  // VERIFY_HEAP

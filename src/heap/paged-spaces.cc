@@ -967,6 +967,7 @@ bool CompactionSpace::RefillLabMain(int size_in_bytes,
 }
 
 bool PagedSpaceBase::TryExpand(int size_in_bytes, AllocationOrigin origin) {
+  DCHECK_NE(NEW_SPACE, identity());
   Page* page = TryExpandImpl();
   if (!page) return false;
   if (!is_compaction_space() && identity() != NEW_SPACE) {
@@ -1027,10 +1028,10 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
     }
   }
 
-  if (identity() == NEW_SPACE ||
-      (heap()->ShouldExpandOldGenerationOnSlowAllocation(
-           heap()->main_thread_local_heap()) &&
-       heap()->CanExpandOldGeneration(AreaSize()))) {
+  if (identity() != NEW_SPACE &&
+      heap()->ShouldExpandOldGenerationOnSlowAllocation(
+          heap()->main_thread_local_heap()) &&
+      heap()->CanExpandOldGeneration(AreaSize())) {
     if (TryExpand(size_in_bytes, origin)) {
       return true;
     }
@@ -1042,7 +1043,8 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
     if (ContributeToSweepingMain(0, 0, size_in_bytes, origin)) return true;
   }
 
-  if (heap()->gc_state() != Heap::NOT_IN_GC && !heap()->force_oom()) {
+  if (identity() != NEW_SPACE && heap()->gc_state() != Heap::NOT_IN_GC &&
+      !heap()->force_oom()) {
     // Avoid OOM crash in the GC in order to invoke NearHeapLimitCallback after
     // GC and give it a chance to increase the heap limit.
     return TryExpand(size_in_bytes, origin);

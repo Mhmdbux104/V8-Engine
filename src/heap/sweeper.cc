@@ -683,5 +683,13 @@ GCTracer::Scope::ScopeId Sweeper::GetTracingScope() {
              : GCTracer::Scope::MC_SWEEP;
 }
 
+void Sweeper::ForceSweepNewSpacePage(Page* page) {
+  DCHECK_EQ(NEW_SPACE, page->owner_identity());
+  DCHECK(page->SweepingDone());
+  page->ClearWasUsedForAllocation();
+  PrepareToBeSweptPage(NEW_SPACE, page);
+  ParallelSweepPage(page, NEW_SPACE, &local_pretenuring_feedback_,
+                    SweepingMode::kEagerDuringGC);
+}
 }  // namespace internal
 }  // namespace v8

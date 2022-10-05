@@ -1278,6 +1278,13 @@ void Heap::GarbageCollectionEpilogueInSafepoint(GarbageCollector collector) {
     TRACE_GC(tracer(), GCTracer::Scope::HEAP_EPILOGUE_REDUCE_NEW_SPACE);
     ReduceNewSpaceSize();
 
+    {
+      TRACE_GC(tracer(), GCTracer::Scope::HEAP_EPILOGUE_REBALANCE_NEW_SPACE);
+      if (!new_space_->EnsureCurrentCapacity()) {
+        FatalProcessOutOfMemory("NewSpace::Rebalance");
+      }
+    }
+
     if (!v8_flags.minor_mc) {
       SemiSpaceNewSpace::From(new_space())->MakeAllPagesInFromSpaceIterable();
     }
