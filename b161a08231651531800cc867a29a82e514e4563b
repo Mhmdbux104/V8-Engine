@@ -34,6 +34,24 @@
       "parentUuid": "df27d902_b1ad7fce",
       "revId": "b161a08231651531800cc867a29a82e514e4563b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5afb50_359b6dc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-06T14:46:42Z",
+      "side": 1,
+      "message": "The only solution I can think of would be a stand-alone assembly file. As there are slight differences between darwin and non-darwin, we would need two such files then...\n\nDid you test if the current code actually works?\n\nIf you don\u0027t care about running Wasm code in simulator builds compiled on MSVC (the V8 team certainly does not care), you could also add an `UNIMPLEMENTED()` call in the `ProbeMemory` function and call it a day.",
+      "parentUuid": "8d9b2200_3950c670",
+      "revId": "b161a08231651531800cc867a29a82e514e4563b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
