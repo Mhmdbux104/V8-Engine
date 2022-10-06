@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32a7dc8_2e158c4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-06T13:35:27Z",
+      "side": 1,
+      "message": "One question, and as this is your first CL on V8, please add yourself to the AUTHORS file.",
+      "revId": "85583d4501dab8742d4d9ed0a138d7f564c9ca0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5533394_1b4de74f",
+        "filename": "src/inspector/v8-string-conversions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-06T13:35:27Z",
+      "side": 1,
+      "message": "Is this for `size_t`? Shouldn\u0027t it be `cstddef` then?",
+      "revId": "85583d4501dab8742d4d9ed0a138d7f564c9ca0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
