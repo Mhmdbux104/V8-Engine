@@ -110,6 +110,30 @@
       },
       "revId": "cadd466fe9a801e48c57d93230c18a3b124e21f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822bc2b3_df028de7",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-06T09:23:43Z",
+      "side": 1,
+      "message": "Ah yes, because you\u0027re double-keying on both SFI and code, that\u0027s true. Yeah this is fine then, sorry for misreading.",
+      "parentUuid": "635e4834_e31f5abd",
+      "range": {
+        "startLine": 1954,
+        "startChar": 0,
+        "endLine": 1955,
+        "endChar": 63
+      },
+      "revId": "cadd466fe9a801e48c57d93230c18a3b124e21f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
