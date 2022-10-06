@@ -16,6 +16,23 @@
       "message": "@Jakob: PTAL at the microbenchmarks.",
       "revId": "68912da86e88407a7ef1cd5be2e07909c1e97d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3585f1cb_7aa046ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-06T13:19:24Z",
+      "side": 1,
+      "message": "As discussed offline, I don\u0027t think we need to check these in. Local verification that type feedback collection causes no undue regressions is enough. Benchmarks can focus on the default configuration, i.e. Turbofan being enabled.",
+      "revId": "68912da86e88407a7ef1cd5be2e07909c1e97d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
