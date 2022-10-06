@@ -8,6 +8,7 @@
 #include "include/cppgc/internal/base-page-handle.h"
 #include "src/base/iterator.h"
 #include "src/base/macros.h"
+#include "src/heap/base/basic-slot-set.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/object-start-bitmap.h"
@@ -20,6 +21,10 @@ class NormalPageSpace;
 class LargePageSpace;
 class HeapBase;
 class PageBackend;
+
+#if defined(CPPGC_YOUNG_GENERATION)
+using SlotSet = ::heap::base::BasicSlotSet<kSlotSize>;
+#endif  //  defined(CPPGC_YOUNG_GENERATION)
 
 class V8_EXPORT_PRIVATE BasePage : public BasePageHandle {
  public:
@@ -44,6 +49,9 @@ class V8_EXPORT_PRIVATE BasePage : public BasePageHandle {
   ConstAddress PayloadStart() const;
   Address PayloadEnd();
   ConstAddress PayloadEnd() const;
+
+  // Size of the payload with the page header.
+  size_t AllocatedSize() const;
 
   // Returns the size of live objects on the page at the last GC.
   // The counter is update after sweeping.
@@ -92,6 +100,12 @@ class V8_EXPORT_PRIVATE BasePage : public BasePageHandle {
     contains_young_objects_ = value;
   }
 
+#if defined(CPPGC_YOUNG_GENERATION)
+  V8_INLINE SlotSet* slot_set() const { return slot_set_; }
+  V8_INLINE SlotSet& GetOrAllocateSlotSet();
+  void DeallocateSlotSet();
+#endif  // defined(CPPGC_YOUNG_GENERATION)
+
  protected:
   enum class PageType : uint8_t { kNormal, kLarge };
   BasePage(HeapBase&, BaseSpace&, PageType);
@@ -100,6 +114,9 @@ class V8_EXPORT_PRIVATE BasePage : public BasePageHandle {
   BaseSpace& space_;
   PageType type_;
   bool contains_young_objects_ = false;
+#if defined(CPPGC_YOUNG_GENERATION)
+  SlotSet* slot_set_ = nullptr;
+#endif  // defined(CPPGC_YOUNG_GENERATION)
   size_t discarded_memory_ = 0;
 };
 
@@ -309,6 +326,12 @@ const HeapObjectHeader& BasePage::ObjectHeaderFromInnerAddress(
       ObjectHeaderFromInnerAddressImpl<mode>(this, address);
   DCHECK_NE(kFreeListGCInfoIndex, header->GetGCInfoIndex<mode>());
   return *header;
+}
+
+SlotSet& BasePage::GetOrAllocateSlotSet() {
+  if (!slot_set_)
+    slot_set_ = SlotSet::Allocate(SlotSet::BucketsForSize(AllocatedSize()));
+  return *slot_set_;
 }
 
 }  // namespace internal
