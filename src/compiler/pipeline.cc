@@ -79,6 +79,7 @@
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/store-store-elimination.h"
 #include "src/compiler/turboshaft/assembler.h"
+#include "src/compiler/turboshaft/branch-elimination-assembler.h"
 #include "src/compiler/turboshaft/decompression-optimization.h"
 #include "src/compiler/turboshaft/graph-builder.h"
 #include "src/compiler/turboshaft/graph-visualizer.h"
@@ -88,6 +89,7 @@
 #include "src/compiler/turboshaft/select-lowering-assembler.h"
 #include "src/compiler/turboshaft/simplify-tf-loops.h"
 #include "src/compiler/turboshaft/value-numbering-assembler.h"
+#include "src/compiler/turboshaft/variable-assembler.h"
 #include "src/compiler/type-narrowing-reducer.h"
 #include "src/compiler/typed-optimization.h"
 #include "src/compiler/typer.h"
@@ -1911,7 +1913,7 @@ struct LoadEliminationPhase {
     TypeNarrowingReducer type_narrowing_reducer(&graph_reducer, data->jsgraph(),
                                                 data->broker());
 
-    AddReducer(data, &graph_reducer, &branch_condition_elimination);
+    // AddReducer(data, &graph_reducer, &branch_condition_elimination);
     AddReducer(data, &graph_reducer, &dead_code_elimination);
     AddReducer(data, &graph_reducer, &redundancy_elimination);
     AddReducer(data, &graph_reducer, &load_elimination);
@@ -1958,12 +1960,16 @@ struct LateOptimizationPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(LateOptimization)
 
   void Run(PipelineData* data, Zone* temp_zone) {
+    setvbuf(stdout, NULL, _IONBF, 0);
     if (data->HasTurboshaftGraph()) {
+      UnparkedScopeIfNeeded scope(data->broker());
       // TODO(dmercadier,tebbi): add missing assemblers (LateEscapeAnalysis,
-      // BranchElimination, MachineOperatorReducer, CommonOperatorReducer).
-      turboshaft::OptimizationPhase<turboshaft::LivenessAnalyzer,
-                                    turboshaft::SelectLoweringAssembler<
-                                        turboshaft::ValueNumberingAssembler>>::
+      // MachineOperatorReducer, CommonOperatorReducer).
+      turboshaft::OptimizationPhase<
+          turboshaft::LivenessAnalyzer,
+          turboshaft::VariableAssembler<turboshaft::BranchEliminationAssembler<
+              turboshaft::SelectLoweringAssembler<
+                  turboshaft::ValueNumberingAssembler>>>>::
           Run(&data->turboshaft_graph(), temp_zone, data->node_origins(),
               turboshaft::VisitOrder::kDominator);
     } else {
@@ -1985,7 +1991,9 @@ struct LateOptimizationPhase {
       JSGraphAssembler graph_assembler(data->jsgraph(), temp_zone);
       SelectLowering select_lowering(&graph_assembler, data->graph());
       AddReducer(data, &graph_reducer, &escape_analysis);
-      AddReducer(data, &graph_reducer, &branch_condition_elimination);
+      if (!FLAG_turboshaft) {
+        AddReducer(data, &graph_reducer, &branch_condition_elimination);
+      }
       AddReducer(data, &graph_reducer, &dead_code_elimination);
       AddReducer(data, &graph_reducer, &machine_reducer);
       AddReducer(data, &graph_reducer, &common_reducer);
@@ -3003,22 +3011,31 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   ComputeScheduledGraph();
 
   if (v8_flags.turboshaft) {
+    std::cout << "@@@@@@\nTURBOSHAAAAAAFTTTT\n@@@@@@@@@@@@@@@@@@\n\n\n\n\n\n";
+    std::cout << "Function: " << data->debug_name() << "\n\n\n\n";
     if (base::Optional<BailoutReason> bailout = Run<BuildTurboshaftPhase>()) {
       info()->AbortOptimization(*bailout);
       data->EndPhaseKind();
       return false;
     }
+
+    std::cout << "BuildTurboshaftPhase\n";
     Run<PrintTurboshaftGraphPhase>(BuildTurboshaftPhase::phase_name());
 
+    std::cout << "LateOptimizationPhase\n";
     Run<LateOptimizationPhase>();
+    Run<PrintTurboshaftGraphPhase>(LateOptimizationPhase::phase_name());
 
+    std::cout << "OptimizeTurboshaftPhase\n";
     Run<OptimizeTurboshaftPhase>();
     Run<PrintTurboshaftGraphPhase>(OptimizeTurboshaftPhase::phase_name());
 
+    std::cout << "DecompressionOptimizationPhase\n";
     Run<DecompressionOptimizationPhase>();
     Run<PrintTurboshaftGraphPhase>(
         DecompressionOptimizationPhase::phase_name());
 
+    std::cout << "TurboshaftRecreateSchedulePhase\n";
     Run<TurboshaftRecreateSchedulePhase>(linkage);
     TraceSchedule(data->info(), data, data->schedule(),
                   TurboshaftRecreateSchedulePhase::phase_name());
