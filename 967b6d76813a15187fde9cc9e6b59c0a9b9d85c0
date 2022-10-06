@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7367cbcb_f2846676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115629
+      },
+      "writtenOn": "2022-10-06T19:10:36Z",
+      "side": 1,
+      "message": "oops, that bool is the wrong way around",
+      "revId": "967b6d76813a15187fde9cc9e6b59c0a9b9d85c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
