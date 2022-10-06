@@ -22,6 +22,30 @@
       },
       "revId": "6e76d3e70941dd4112426e1f8a4fc2eb7ef94578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cecf14c_c35fcaa5",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-06T20:32:18Z",
+      "side": 1,
+      "message": "It was a bad copy paste from the bot above it.\nThanks for noticing.",
+      "parentUuid": "f5d388b2_a787836e",
+      "range": {
+        "startLine": 161,
+        "startChar": 36,
+        "endLine": 161,
+        "endChar": 38
+      },
+      "revId": "6e76d3e70941dd4112426e1f8a4fc2eb7ef94578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
