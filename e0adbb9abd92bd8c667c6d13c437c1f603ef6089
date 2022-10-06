@@ -145,6 +145,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0346ac4c_0999fb54",
+        "filename": "src/heap/base/basic-slot-set.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-10-06T08:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8810fb50_010096c8",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66a6c648_6bd37d39",
