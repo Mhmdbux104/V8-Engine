@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df27d902_b1ad7fce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-06T13:16:56Z",
+      "side": 1,
+      "message": "The proposed solution here looks very fragile. The memory load needs to be the very first machine instruction in the generated function, otherwise this check would not trigger:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/trap-handler/handler-inside-posix.cc;l\u003d137;drc\u003da1faaf06a496cb85e4b26eefd20fd35265388923\n\nIs this guaranteed by the code?",
+      "revId": "b161a08231651531800cc867a29a82e514e4563b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
