@@ -1097,7 +1097,7 @@ class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
     Object object = *p;
     if (!object.IsHeapObject()) return;
     HeapObject heap_object = HeapObject::cast(object);
-    if (!collector_->ShouldMarkObject(heap_object)) return;
+    if (!collector_->ShouldMarkRootObject(heap_object)) return;
     collector_->MarkRootObject(root, heap_object);
   }
 
@@ -4718,7 +4718,8 @@ class RememberedSetUpdatingItem : public UpdatingItem {
         marking_state_(marking_state),
         chunk_(chunk),
         updating_mode_(updating_mode),
-        record_old_to_shared_slots_(heap->isolate()->has_shared_heap()) {}
+        record_old_to_shared_slots_(heap->isolate()->has_shared_heap() &&
+                                    !chunk->InSharedHeap()) {}
   ~RememberedSetUpdatingItem() override = default;
 
   void Process() override {
