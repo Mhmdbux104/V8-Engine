@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a36cf9a_98ab9d2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-06T13:11:57Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "2212e0308ebb1d62036bffe4e0c826d0f0b2f7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd1dfbb_741f46d4",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-06T13:11:57Z",
+      "side": 1,
+      "message": "Took me a minute to understand the logic here. I\u0027d appreciate a comment like:\n```\n  // Test whether {high} is a sign-extension of {result}.\n```",
+      "range": {
+        "startLine": 1702,
+        "startChar": 6,
+        "endLine": 1704,
+        "endChar": 39
+      },
+      "revId": "2212e0308ebb1d62036bffe4e0c826d0f0b2f7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d449cf_22886831",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-06T13:11:57Z",
+      "side": 1,
+      "message": "nit: I\u0027d drop this block. It doesn\u0027t provide any benefit (variable lifetime management, or visual separation) that we wouldn\u0027t also get from the block in line 438.",
+      "range": {
+        "startLine": 440,
+        "startChar": 4,
+        "endLine": 440,
+        "endChar": 5
+      },
+      "revId": "2212e0308ebb1d62036bffe4e0c826d0f0b2f7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2773b38_edb3b528",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-06T13:11:57Z",
+      "side": 1,
+      "message": "I don\u0027t think you need `if_overflow` at all, you can just jump straight to `if_both_bigint` here.",
+      "range": {
+        "startLine": 457,
+        "startChar": 58,
+        "endLine": 457,
+        "endChar": 69
+      },
+      "revId": "2212e0308ebb1d62036bffe4e0c826d0f0b2f7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f343e5f1_67c70d3d",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-06T13:11:57Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 468,
+        "startChar": 58,
+        "endLine": 468,
+        "endChar": 69
+      },
+      "revId": "2212e0308ebb1d62036bffe4e0c826d0f0b2f7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a66b3725_0c1a7176",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-06T13:11:57Z",
+      "side": 1,
+      "message": "I\u0027d appreciate another test that tests that `numeric_limits\u003cintptr_t\u003e::max() * 2` overflows. That would exercise the situation where the top bit of the low half is 1, while the high half is 0. (If you want even more coverage, you could use `max()/2` as the hard-coded constant, and test that `*2` doesn\u0027t overflow but `*4` does.)",
+      "range": {
+        "startLine": 4509,
+        "startChar": 43,
+        "endLine": 4509,
+        "endChar": 74
+      },
+      "revId": "2212e0308ebb1d62036bffe4e0c826d0f0b2f7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
