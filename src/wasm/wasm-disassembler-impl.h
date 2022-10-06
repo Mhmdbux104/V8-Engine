@@ -11,7 +11,6 @@
 
 #include <iomanip>
 
-#include "src/wasm/function-body-decoder-impl.h"
 #include "src/wasm/names-provider.h"
 #include "src/wasm/string-builder-multiline.h"
 #include "src/wasm/wasm-opcodes.h"
