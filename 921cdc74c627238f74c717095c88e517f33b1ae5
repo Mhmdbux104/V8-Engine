@@ -16,6 +16,23 @@
       "message": "Please take a look",
       "revId": "921cdc74c627238f74c717095c88e517f33b1ae5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb033b62_984a2f13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-06T15:44:48Z",
+      "side": 1,
+      "message": "Is the problem that the linker puts global data (the `v8_flags` struct) in shared memory if you do a component build? Then not only the test will fail, but also d8 will fail on start-up, no?\nMaybe it\u0027s better to disable flag freezing by default in that configuration (in `flag-definitions.h`).",
+      "revId": "921cdc74c627238f74c717095c88e517f33b1ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
