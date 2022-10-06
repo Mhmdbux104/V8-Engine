@@ -170,8 +170,6 @@ BackingStore::BackingStore(void* buffer_start, size_t byte_length,
       globally_registered_(false),
       custom_deleter_(custom_deleter),
       empty_deleter_(empty_deleter) {
-  // TODO(v8:11111): RAB / GSAB - Wasm integration.
-  DCHECK_IMPLIES(is_wasm_memory_, !is_resizable_by_js_);
   DCHECK_IMPLIES(is_resizable_by_js_, !custom_deleter_);
   DCHECK_IMPLIES(is_resizable_by_js_, free_on_destruct_);
   DCHECK_IMPLIES(!is_wasm_memory && !is_resizable_by_js_,
@@ -190,8 +188,7 @@ BackingStore::~BackingStore() {
 
 #if V8_ENABLE_WEBASSEMBLY
   if (is_wasm_memory_) {
-    // TODO(v8:11111): RAB / GSAB - Wasm integration.
-    DCHECK(!is_resizable_by_js_);
+    DCHECK(!FLAG_wasm_rab_integration && !is_resizable_by_js_);
     size_t reservation_size =
         GetReservationSize(has_guard_regions_, byte_capacity_);
     TRACE_BS(
@@ -407,8 +404,17 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateAndPartiallyCommitMemory(
                                   : AllocationStatus::kSuccess);
 
   const bool is_wasm_memory = wasm_memory != WasmMemoryFlag::kNotWasm;
+
+#if V8_ENABLE_WEBASSEMBLY
+  // TODO(v8:12746): Wasm shared memory GSAB integration
   ResizableFlag resizable =
-      is_wasm_memory ? ResizableFlag::kNotResizable : ResizableFlag::kResizable;
+      (is_wasm_memory && !FLAG_wasm_rab_integration) ||
+              (is_wasm_memory && shared == SharedFlag::kShared)
+          ? ResizableFlag::kNotResizable
+          : ResizableFlag::kResizable;
+#else
+  ResizableFlag resizable = ResizableFlag::kResizable;
+#endif
 
   auto result = new BackingStore(buffer_start,     // start
                                  byte_length,      // length
