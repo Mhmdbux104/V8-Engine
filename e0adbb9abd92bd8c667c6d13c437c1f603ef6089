@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c51b572a_030ea06e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-06T08:32:46Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf5332e6_8d398d05",
@@ -48,6 +65,47 @@
       "writtenOn": "2022-10-06T07:40:54Z",
       "side": 1,
       "message": "Nit: Can/Should we convert this into enum class now as well?",
+      "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc4c3308_b5c19fb4",
+        "filename": "src/heap/base/basic-slot-set.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-06T08:32:46Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "cf5332e6_8d398d05",
+      "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8810fb50_010096c8",
+        "filename": "src/heap/base/basic-slot-set.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-06T08:32:46Z",
+      "side": 1,
+      "message": "As discussed over VC, I think you can use `v8::base::AlignedAlloc()` for now and fail with a CHECK failure on OOM. We can try to generalize the retry logic with the memory pressure signal later. (At this point it\u0027s just giving up a large reservation in Blink in some configurations.)",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 43
+      },
       "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
