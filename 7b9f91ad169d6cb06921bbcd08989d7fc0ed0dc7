@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfddc771_976f07cd",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-06T12:42:38Z",
+      "side": 0,
+      "message": "I had to drop these 2 attributes and \"triggered_by\" above when I moved it main.star.\nWas that the right thing to do?",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "7b9f91ad169d6cb06921bbcd08989d7fc0ed0dc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
