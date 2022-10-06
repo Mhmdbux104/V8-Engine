@@ -280,6 +280,19 @@ void JSGraphAssembler::TransitionAndStoreElement(MapRef double_map,
                            object, index, value, effect(), control()));
 }
 
+void JSGraphAssembler::TransitionElementsKind(TNode<JSReceiver> receiver,
+                                              MapRef transition_source,
+                                              MapRef transition_target) {
+  AddNode(graph()->NewNode(
+      simplified()->TransitionElementsKind(ElementsTransition(
+          IsSimpleMapChangeTransition(transition_source.elements_kind(),
+                                      transition_target.elements_kind())
+              ? ElementsTransition::kFastTransition
+              : ElementsTransition::kSlowTransition,
+          transition_source.object(), transition_target.object())),
+      receiver, effect(), control()));
+}
+
 TNode<Number> JSGraphAssembler::StringLength(TNode<String> string) {
   return AddNode<Number>(
       graph()->NewNode(simplified()->StringLength(), string));
@@ -335,6 +348,15 @@ TNode<String> JSGraphAssembler::StringSubstring(TNode<String> string,
                                                 TNode<Number> to) {
   return AddNode<String>(graph()->NewNode(
       simplified()->StringSubstring(), string, from, to, effect(), control()));
+}
+
+TNode<Boolean> JSGraphAssembler::ObjectIsSmi(TNode<Object> value) {
+  return AddNode<Boolean>(graph()->NewNode(simplified()->ObjectIsSmi(), value));
+}
+
+TNode<Boolean> JSGraphAssembler::ObjectIsNumber(TNode<Object> value) {
+  return AddNode<Boolean>(
+      graph()->NewNode(simplified()->ObjectIsNumber(), value));
 }
 
 TNode<Boolean> JSGraphAssembler::ObjectIsCallable(TNode<Object> value) {

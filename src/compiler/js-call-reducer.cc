@@ -4,6 +4,7 @@
 
 #include "src/compiler/js-call-reducer.h"
 
+#include <algorithm>
 #include <functional>
 
 #include "src/base/small-vector.h"
@@ -717,7 +718,8 @@ class IteratingArrayBuiltinReducerAssembler : public JSCallReducerAssembler {
                                        Node* receiver_kind);
   TNode<Object> ReduceArrayPrototypeIndexOfIncludes(
       ElementsKind kind, ArrayIndexOfIncludesVariant variant);
-  TNode<Number> ReduceArrayPrototypePush(MapInference* inference);
+  TNode<Number> ReduceArrayPrototypePush(
+      MapInference* inference, const std::vector<ElementsKind>& kinds);
 
  private:
   // Returns {index,value}. Assumes that the map has not changed, but possibly
@@ -1404,49 +1406,131 @@ TNode<Object> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeAt(
   return out.PhiAt<Object>(0);
 }
 
+namespace {
+base::Optional<MapRef> TryAsElementsKindWithRootMapCheck(MapRef map,
+                                                         ElementsKind to_kind) {
+  // We can't use map.AsElementsKind if we're not "close enough" to the root
+  // map.
+  MapRef root_map = map.FindRootMap();
+  if (root_map.NumberOfOwnDescriptors() != map.NumberOfOwnDescriptors()) {
+    return {};
+  }
+  return map.AsElementsKind(to_kind);
+}
+}  // namespace
+
 TNode<Number> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypePush(
-    MapInference* inference) {
+    MapInference* inference, const std::vector<ElementsKind>& kinds) {
   int const num_push_arguments = ArgumentCount();
   ZoneVector<MapRef> const& receiver_maps = inference->GetMaps();
+  const bool has_double_kind =
+      std::any_of(kinds.begin(), kinds.end(), &IsDoubleElementsKind);
 
-  base::SmallVector<MachineRepresentation, 4> argument_reps;
-  base::SmallVector<Node*, 4> argument_nodes;
-
+  // Vectors for the phi inputs flowing into `smi_or_tagged_elements_label`.
+  base::SmallVector<MachineRepresentation, 4> argument_reps(num_push_arguments);
+  base::SmallVector<Node*, 4> argument_nodes(num_push_arguments);
   for (int i = 0; i < num_push_arguments; ++i) {
-    argument_reps.push_back(MachineRepresentation::kTagged);
-    argument_nodes.push_back(Argument(i));
+    argument_reps[i] = MachineRepresentation::kTagged;
+    argument_nodes[i] = Argument(i);
   }
 
   TNode<JSArray> receiver = ReceiverInputAs<JSArray>();
   TNode<Map> receiver_map = LoadMap(receiver);
 
-  auto double_label = MakeLabel(argument_reps);
-  auto smi_label = MakeLabel(argument_reps);
-  auto object_label = MakeLabel(argument_reps);
+  auto double_elements_label = MakeLabel();
+  auto check_smi_label = MakeLabel();
+
+  // The object label allows both tagged and Smi elements kinds, but needs the
+  // Smis to be checked first, so the label needs Phis for the CheckSmis.
+  auto smi_or_tagged_elements_label = MakeLabel(argument_reps);
 
   for (size_t i = 0; i < receiver_maps.size(); i++) {
     const MapRef& map = receiver_maps[i];
     ElementsKind kind = map.elements_kind();
 
-    if (i < receiver_maps.size() - 1) {
-      TNode<Boolean> is_map_equal = ReferenceEqual(receiver_map, Constant(map));
-      if (IsDoubleElementsKind(kind)) {
-        GotoIf(is_map_equal, &double_label, argument_nodes);
-      } else if (IsSmiElementsKind(kind)) {
-        GotoIf(is_map_equal, &smi_label, argument_nodes);
+    TNode<Boolean> is_map_equal = ReferenceEqual(receiver_map, Constant(map));
+    if (IsDoubleElementsKind(kind)) {
+      // For double elements, go to shared code which checks for Number values
+      // and pushes to the FixedDoubleArray.
+      //
+      // TODO(leszeks): We could also transition this map to Object rather than
+      // deopting in double_elements_label for tagged inputs.
+      GotoIf(is_map_equal, &double_elements_label);
+    } else if (IsSmiElementsKind(kind)) {
+      // For object elements, check if we can transition the map to Object
+      // elements kind.
+      base::Optional<MapRef> maybe_object_kind_map =
+          TryAsElementsKindWithRootMapCheck(map,
+                                            FastSmiToObjectElementsKind(kind));
+      if (num_push_arguments > 0 && maybe_object_kind_map) {
+        // If we can transition, then check for Smis and transition if any of
+        // these checks fail. This code is not shared because the map transition
+        // requires static knowledge of the concrete map.
+        auto continue_map_checks = MakeLabel();
+        auto transition_to_object_map = MakeDeferredLabel();
+        auto transition_to_double_map = MakeDeferredLabel();
+        GotoIfNot(is_map_equal, &continue_map_checks);
+
+        // Check for:
+        //   * All values being Smi (in which case we can go directly to the
+        //     smi_or_tagged_elements_label, skipping the CheckSmi deopts)
+        //   * All values being Number, but some being non-Smi (in which case we
+        //     transition to a double array and jump to double_elements_label,
+        //     which will re-check inputs to convert any Smis to doubles, or
+        //     we just deopt if there is no double_elements_label path)
+        //   * Any value being non-Number (in which case we immediately abort,
+        //     transition to object, and go to smi_or_tagged_elements_label)
+        TNode<Boolean> all_smi;
+        for (int i = 0; i < num_push_arguments; ++i) {
+          GotoIfNot(ObjectIsNumber(Argument(i)), &transition_to_object_map);
+          // Only emit the smi-to-double transition if there exists another map
+          // which is emitting the double-kind code, otherwise deopt for non-Smi
+          // numbers.
+          if (has_double_kind) {
+            TNode<Boolean> is_smi = ObjectIsSmi(Argument(i));
+            // We don't have a good way of representing an "or" of is_smi and
+            // all_smi before simplified lowering, so use Select instead.
+            all_smi = i == 0 ? is_smi
+                             : AddNode<Boolean>(graph()->NewNode(
+                                   common()->Select(MachineRepresentation::kBit,
+                                                    BranchHint::kTrue),
+                                   is_smi, all_smi, is_smi));
+          } else {
+            CheckSmi(Argument(i));
+          }
+        }
+        if (has_double_kind) {
+          GotoIfNot(all_smi, &transition_to_double_map);
+        }
+        Goto(&smi_or_tagged_elements_label, argument_nodes);
+
+        Bind(&transition_to_object_map);
+        TransitionElementsKind(receiver, map, *maybe_object_kind_map);
+        Goto(&smi_or_tagged_elements_label, argument_nodes);
+
+        if (transition_to_double_map.IsUsed()) {
+          Bind(&transition_to_double_map);
+          TransitionElementsKind(
+              receiver, map,
+              *map.AsElementsKind(kind == PACKED_SMI_ELEMENTS
+                                      ? PACKED_DOUBLE_ELEMENTS
+                                      : HOLEY_DOUBLE_ELEMENTS));
+          Goto(&double_elements_label);
+        }
+
+        Bind(&continue_map_checks);
       } else {
-        GotoIf(is_map_equal, &object_label, argument_nodes);
+        // Otherwise, go to shared code which checks for Smis.
+        GotoIf(is_map_equal, &check_smi_label);
       }
+
     } else {
-      if (IsDoubleElementsKind(kind)) {
-        Goto(&double_label, argument_nodes);
-      } else if (IsSmiElementsKind(kind)) {
-        Goto(&smi_label, argument_nodes);
-      } else {
-        Goto(&object_label, argument_nodes);
-      }
+      DCHECK(IsObjectElementsKind(kind));
+      // For object elements, go to shared code which pushes to the FixedArray.
+      GotoIf(is_map_equal, &smi_or_tagged_elements_label, argument_nodes);
     }
   }
+  Unreachable();
 
   auto return_label = MakeLabel(MachineRepresentation::kTagged);
 
@@ -1490,12 +1574,14 @@ TNode<Number> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypePush(
     Goto(&return_label, return_value);
   };
 
-  if (double_label.IsUsed()) {
-    Bind(&double_label);
+  if (double_elements_label.IsUsed()) {
+    Bind(&double_elements_label);
+    // We haven't passed in any Phi values to this label, so the push arguments
+    // are still the node arguments.
+    DCHECK_EQ(double_elements_label.Count(), 0);
     base::SmallVector<Node*, 1> push_arguments(num_push_arguments);
     for (int i = 0; i < num_push_arguments; ++i) {
-      Node* value =
-          CheckNumber(TNode<Object>::UncheckedCast(double_label.PhiAt(i)));
+      Node* value = CheckNumber(Argument(i));
       // Make sure we do not store signaling NaNs into double arrays.
       value = AddNode<Number>(
           graph()->NewNode(simplified()->NumberSilenceNaN(), value));
@@ -1504,21 +1590,25 @@ TNode<Number> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypePush(
     build_array_push(PACKED_DOUBLE_ELEMENTS, push_arguments);
   }
 
-  if (smi_label.IsUsed()) {
-    Bind(&smi_label);
-    base::SmallVector<Node*, 4> push_arguments(num_push_arguments);
+  if (check_smi_label.IsUsed()) {
+    Bind(&check_smi_label);
+    // We haven't passed in any Phi values to this label, so the push arguments
+    // are still the node arguments.
+    DCHECK_EQ(check_smi_label.Count(), 0);
+    base::SmallVector<Node*, 4> smi_checked_args(num_push_arguments);
     for (int i = 0; i < num_push_arguments; ++i) {
-      Node* value = CheckSmi(TNode<Object>::UncheckedCast(smi_label.PhiAt(i)));
-      push_arguments[i] = value;
+      smi_checked_args[i] = CheckSmi(Argument(i));
     }
-    Goto(&object_label, push_arguments);
+    Goto(&smi_or_tagged_elements_label, smi_checked_args);
   }
 
-  if (object_label.IsUsed()) {
-    Bind(&object_label);
+  if (smi_or_tagged_elements_label.IsUsed()) {
+    Bind(&smi_or_tagged_elements_label);
+    // We passed in the push arguments as Phi values to this label.
+    DCHECK_EQ(smi_or_tagged_elements_label.Count(), num_push_arguments);
     base::SmallVector<Node*, 1> push_arguments(num_push_arguments);
     for (int i = 0; i < num_push_arguments; ++i) {
-      push_arguments[i] = object_label.PhiAt(i);
+      push_arguments[i] = smi_or_tagged_elements_label.PhiAt(i);
     }
     build_array_push(PACKED_ELEMENTS, push_arguments);
   }
@@ -5828,7 +5918,7 @@ Reduction JSCallReducer::ReduceArrayPrototypePush(Node* node) {
   IteratingArrayBuiltinReducerAssembler a(this, node);
   a.InitializeEffectControl(effect, control);
 
-  TNode<Object> subgraph = a.ReduceArrayPrototypePush(&inference);
+  TNode<Object> subgraph = a.ReduceArrayPrototypePush(&inference, kinds);
   return ReplaceWithSubgraph(&a, subgraph);
 }
 

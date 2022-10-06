@@ -55,7 +55,9 @@ function array_natives_test() {
   assertTrue(%HasSmiElements(a0));
   assertEquals(4, a0.push(4));
   assertTrue(%HasSmiElements(a0));
+  %DebugPrint(a0);
   assertEquals(5, a0.push(1.3));
+  %DebugPrint(a0);
   assertTrue(%HasDoubleElements(a0));
   assertEquals(6, a0.push(1.5));
   assertTrue(%HasDoubleElements(a0));

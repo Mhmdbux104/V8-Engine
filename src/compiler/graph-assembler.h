@@ -932,6 +932,9 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
   void TransitionAndStoreElement(MapRef double_map, MapRef fast_map,
                                  TNode<HeapObject> object, TNode<Number> index,
                                  TNode<Object> value);
+  void TransitionElementsKind(TNode<JSReceiver> receiver,
+                              MapRef transition_source,
+                              MapRef transition_target);
   TNode<Number> StringLength(TNode<String> string);
   TNode<Boolean> ReferenceEqual(TNode<Object> lhs, TNode<Object> rhs);
   TNode<Number> PlainPrimitiveToNumber(TNode<Object> value);
@@ -944,6 +947,8 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
   TNode<Number> NumberSubtract(TNode<Number> lhs, TNode<Number> rhs);
   TNode<String> StringSubstring(TNode<String> string, TNode<Number> from,
                                 TNode<Number> to);
+  TNode<Boolean> ObjectIsSmi(TNode<Object> value);
+  TNode<Boolean> ObjectIsNumber(TNode<Object> value);
   TNode<Boolean> ObjectIsCallable(TNode<Object> value);
   TNode<Boolean> ObjectIsUndetectable(TNode<Object> value);
   Node* CheckIf(Node* cond, DeoptimizeReason reason);
