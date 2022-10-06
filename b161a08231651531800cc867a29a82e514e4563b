@@ -16,6 +16,24 @@
       "message": "The proposed solution here looks very fragile. The memory load needs to be the very first machine instruction in the generated function, otherwise this check would not trigger:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/trap-handler/handler-inside-posix.cc;l\u003d137;drc\u003da1faaf06a496cb85e4b26eefd20fd35265388923\n\nIs this guaranteed by the code?",
       "revId": "b161a08231651531800cc867a29a82e514e4563b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d9b2200_3950c670",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-10-06T13:31:03Z",
+      "side": 1,
+      "message": "Indeed, this requirement is not guaranteed with this implementation.\nI only thought a load was needed. Do you think about a better solution, considering inline assembly is not available with mscv?\n\nCould the code you pointed above allow a \"wider\" range (something like 32 bytes maximum) above ProbeMemory address instead of doing a simple compare?\n\nI can help, but I don\u0027t even know how it\u0027s used, nor how to test it. I came to help fixing compilation with msvc for allowing an update of nodejs. If you have more information, I\u0027m willing to find a better way.",
+      "parentUuid": "df27d902_b1ad7fce",
+      "revId": "b161a08231651531800cc867a29a82e514e4563b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
