@@ -70,6 +70,24 @@
       "parentUuid": "9a5afb50_359b6dc4",
       "revId": "b161a08231651531800cc867a29a82e514e4563b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17dd8cf1_c8727906",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-06T16:37:51Z",
+      "side": 1,
+      "message": "Compiling V8 for arm64 while on x64 hardware, and then running the test suite, should hit his. When your `args.gn` says:\n```\ntarget_cpu \u003d \"x64\"\nv8_target_cpu \u003d \"arm64\"\n```\nthen it\u0027s a simulator build, and then several of the tests in test/mjsunit/wasm/ should cover OOB accesses.",
+      "parentUuid": "474f6255_787b7bd9",
+      "revId": "b161a08231651531800cc867a29a82e514e4563b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
