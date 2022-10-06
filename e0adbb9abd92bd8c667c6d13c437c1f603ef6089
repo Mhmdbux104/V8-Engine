@@ -16,6 +16,57 @@
       "message": "Please take another look. The only difference is that the generic tests were moved to the new file (basic-slot-set-unittest.cc).",
       "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5108402d_aa5b6e81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-06T07:40:54Z",
+      "side": 1,
+      "message": "Cool! LGTM",
+      "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf5332e6_8d398d05",
+        "filename": "src/heap/base/basic-slot-set.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-06T07:40:54Z",
+      "side": 1,
+      "message": "Nit: Can/Should we convert this into enum class now as well?",
+      "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a6c648_6bd37d39",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-06T07:40:54Z",
+      "side": 1,
+      "message": "Nit: Wdyt about simply naming this BasicSlotSet?",
+      "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
