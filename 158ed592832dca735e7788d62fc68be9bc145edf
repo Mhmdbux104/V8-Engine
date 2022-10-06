@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde5889d_fc6d1758",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-06T12:41:45Z",
+      "side": 1,
+      "message": "The change to the flag in `gni/v8.gni` is only for running the tests.\nIt will be reverted.",
+      "revId": "158ed592832dca735e7788d62fc68be9bc145edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
