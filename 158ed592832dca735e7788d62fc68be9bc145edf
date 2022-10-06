@@ -33,6 +33,46 @@
       "message": "lgtm",
       "revId": "158ed592832dca735e7788d62fc68be9bc145edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96d0e86_d131622d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-06T13:27:01Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "158ed592832dca735e7788d62fc68be9bc145edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7090e07_08d9f5de",
+        "filename": "gni/v8.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-06T13:27:01Z",
+      "side": 1,
+      "message": "You need to revert now as otherwise our lgtm won\u0027t stick 😊",
+      "range": {
+        "startLine": 88,
+        "startChar": 42,
+        "endLine": 88,
+        "endChar": 46
+      },
+      "revId": "158ed592832dca735e7788d62fc68be9bc145edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
