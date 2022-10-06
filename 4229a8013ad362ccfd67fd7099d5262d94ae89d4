@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "decf70ff_161fdabb",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-06T10:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca87e1e7_e260f583",
+      "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f2670bd_a22dfbc5",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "There is no technical advantage, but the design was to eliminate Handle uses from the compiler/ directory, in order to avoid accidental misuse due to calling arbitrary functionality on these handles.\n\nRemoving the indirection here does make technical sense, but IMO we should keep Dependency class impls consistent (so either have them all store Refs or all store Handles).\n\nOne option btw is to pass Refs to the constructor and store handles underneath - that both eliminates the repeated indirection, and keeps the interface and callsites clean since callers don\u0027t have to call `.object()`.",
       "parentUuid": "1bf2bde7_87093dba",
+      "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47cf8398_268cf7b1",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-06T10:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d2423db_4b4602f8",
       "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -176,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22405e7d_46a42b31",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-06T10:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aee4a7a7_ad31e796",
+      "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a6f39d6_4e03acee",
@@ -193,6 +247,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5e9447_06160996",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-06T10:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a6f39d6_4e03acee",
+      "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff05c179_03513dda",
@@ -206,6 +278,24 @@
       "writtenOn": "2022-10-06T09:32:23Z",
       "side": 1,
       "message": "Please comment here (and below) why the dependency is needed.",
+      "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7135aa3_022c5758",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-06T10:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff05c179_03513dda",
       "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
