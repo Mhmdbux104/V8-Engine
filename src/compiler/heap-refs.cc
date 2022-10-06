@@ -1194,7 +1194,13 @@ FeedbackCellRef FeedbackVectorRef::GetClosureFeedbackCell(int index) const {
 }
 
 base::Optional<ObjectRef> JSObjectRef::raw_properties_or_hash() const {
-  return TryMakeRef(broker(), object()->raw_properties_or_hash());
+  base::Optional<ObjectRef> result =
+      TryMakeRef(broker(), object()->raw_properties_or_hash());
+  if (result) {
+    broker()->dependencies()->RecordOffThreadRead(
+        object(), JSObject::kPropertiesOrHashOffset, result->object());
+  }
+  return result;
 }
 
 base::Optional<ObjectRef> JSObjectRef::RawInobjectPropertyAt(
@@ -1221,6 +1227,8 @@ base::Optional<ObjectRef> JSObjectRef::RawInobjectPropertyAt(
       return {};
     }
     value = broker()->CanonicalPersistentHandle(maybe_value.value());
+    broker()->dependencies()->RecordOffThreadRead(object(), index.offset(),
+                                                  value);
   }
   return TryMakeRef(broker(), value);
 }
@@ -2007,7 +2015,13 @@ base::Optional<JSObjectRef> AllocationSiteRef::boilerplate() const {
 
 base::Optional<FixedArrayBaseRef> JSObjectRef::elements(
     RelaxedLoadTag tag) const {
-  return TryMakeRef(broker(), object()->elements(tag));
+  base::Optional<FixedArrayBaseRef> result =
+      TryMakeRef(broker(), object()->elements(tag));
+  if (result) {
+    broker()->dependencies()->RecordOffThreadRead(
+        object(), JSObject::kElementsOffset, result->object());
+  }
+  return result;
 }
 
 int FixedArrayBaseRef::length() const {
