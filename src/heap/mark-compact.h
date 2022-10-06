@@ -607,6 +607,7 @@ class MarkCompactCollector final : public CollectorBase {
   void RightTrimDescriptorArray(DescriptorArray array, int descriptors_to_trim);
 
   V8_INLINE bool ShouldMarkObject(HeapObject) const;
+  V8_INLINE bool ShouldMarkRootObject(HeapObject) const;
 
   base::Mutex mutex_;
   base::Semaphore page_parallel_job_semaphore_{0};
