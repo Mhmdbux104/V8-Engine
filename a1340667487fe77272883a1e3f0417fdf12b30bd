@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7a3650_1a1cfc58",
+        "filename": "test/mjsunit/compiler/array-multiple-receiver-maps.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-06T15:29:35Z",
+      "side": 0,
+      "message": "these no longer deopt when a Smi array has a tagged pointer push, so I removed them.",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 25
+      },
+      "revId": "a1340667487fe77272883a1e3f0417fdf12b30bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
