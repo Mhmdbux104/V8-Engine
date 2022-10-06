@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec4e194f_a6461b14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-10-06T08:33:00Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf5332e6_8d398d05",
@@ -82,6 +99,24 @@
       "writtenOn": "2022-10-06T08:32:46Z",
       "side": 1,
       "message": "+1",
+      "parentUuid": "cf5332e6_8d398d05",
+      "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4baf76_c769c7df",
+        "filename": "src/heap/base/basic-slot-set.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-10-06T08:33:00Z",
+      "side": 1,
+      "message": "I thought about it, but realized that many callsites would have to be updated (scavenger.cc, scavenger-inl.h, remembered-set.h, tests). I think it would be good refactoring on its own in a separate CL.",
       "parentUuid": "cf5332e6_8d398d05",
       "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -123,6 +158,24 @@
       "writtenOn": "2022-10-06T07:40:54Z",
       "side": 1,
       "message": "Nit: Wdyt about simply naming this BasicSlotSet?",
+      "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a127c8a9_45857b49",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-10-06T08:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66a6c648_6bd37d39",
       "revId": "e0adbb9abd92bd8c667c6d13c437c1f603ef6089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
