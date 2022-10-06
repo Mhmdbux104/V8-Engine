@@ -19,6 +19,7 @@
 #include "src/execution/isolate-utils-inl.h"
 #include "src/execution/isolate-utils.h"
 #include "src/execution/vm-state-inl.h"
+#include "src/flags/flags.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/basic-memory-chunk.h"
@@ -898,12 +899,6 @@ void MarkCompactCollector::Prepare() {
 
   heap_->FreeLinearAllocationAreas();
 
-  PagedSpaceIterator spaces(heap());
-  for (PagedSpace* space = spaces.Next(); space != nullptr;
-       space = spaces.Next()) {
-    space->PrepareForMarkCompact();
-  }
-
   // All objects are guaranteed to be initialized in atomic pause
   if (heap()->new_lo_space()) {
     heap()->new_lo_space()->ResetPendingObject();
@@ -911,9 +906,6 @@ void MarkCompactCollector::Prepare() {
 
   NewSpace* new_space = heap()->new_space();
   if (new_space) {
-    if (v8_flags.minor_mc) {
-      PagedNewSpace::From(new_space)->paged_space()->PrepareForMarkCompact();
-    }
     DCHECK_EQ(new_space->top(), new_space->original_top_acquire());
   }
 }
@@ -981,26 +973,17 @@ void MarkCompactCollector::Finish() {
                                   ThreadKind::kMain);
       SweepLargeSpace(heap()->new_lo_space());
     }
-
-    if (v8_flags.minor_mc && heap()->new_space()) {
-      // Keep new space sweeping atomic.
-      GCTracer::Scope sweep_scope(heap()->tracer(),
-                                  GCTracer::Scope::MC_SWEEP_FINISH_NEW,
-                                  ThreadKind::kMain);
-      sweeper()->ParallelSweepSpace(NEW_SPACE,
-                                    Sweeper::SweepingMode::kEagerDuringGC, 0);
-      heap()->paged_new_space()->paged_space()->RefillFreeList();
-    }
   }
+
+#ifdef DEBUG
+  heap()->VerifyCountersBeforeConcurrentSweeping(false);
+#endif
+
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_FINISH);
 
   heap()->isolate()->global_handles()->ClearListOfYoungNodes();
 
   SweepArrayBufferExtensions();
-
-#ifdef DEBUG
-  heap()->VerifyCountersBeforeConcurrentSweeping();
-#endif
 
   marking_visitor_.reset();
   local_marking_worklists_.reset();
@@ -5375,50 +5358,48 @@ void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
 }
 
 void MarkCompactCollector::Sweep() {
+  DCHECK(!sweeper()->sweeping_in_progress());
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_SWEEP);
 #ifdef DEBUG
   state_ = SWEEP_SPACES;
 #endif
 
   {
-    {
-      GCTracer::Scope sweep_scope(
-          heap()->tracer(), GCTracer::Scope::MC_SWEEP_LO, ThreadKind::kMain);
-      SweepLargeSpace(heap()->lo_space());
-    }
-    {
-      GCTracer::Scope sweep_scope(heap()->tracer(),
-                                  GCTracer::Scope::MC_SWEEP_CODE_LO,
-                                  ThreadKind::kMain);
-      SweepLargeSpace(heap()->code_lo_space());
-    }
-    {
-      GCTracer::Scope sweep_scope(
-          heap()->tracer(), GCTracer::Scope::MC_SWEEP_OLD, ThreadKind::kMain);
-      StartSweepSpace(heap()->old_space());
-    }
-    {
-      GCTracer::Scope sweep_scope(
-          heap()->tracer(), GCTracer::Scope::MC_SWEEP_CODE, ThreadKind::kMain);
-      StartSweepSpace(heap()->code_space());
-    }
-    if (heap()->map_space()) {
-      GCTracer::Scope sweep_scope(
-          heap()->tracer(), GCTracer::Scope::MC_SWEEP_MAP, ThreadKind::kMain);
-      StartSweepSpace(heap()->map_space());
-    }
-    if (heap()->shared_space()) {
-      GCTracer::Scope sweep_scope(
-          heap()->tracer(), GCTracer::Scope::MC_SWEEP_MAP, ThreadKind::kMain);
-      StartSweepSpace(heap()->shared_space());
-    }
-    if (v8_flags.minor_mc && heap()->new_space()) {
-      GCTracer::Scope sweep_scope(
-          heap()->tracer(), GCTracer::Scope::MC_SWEEP_NEW, ThreadKind::kMain);
-      StartSweepNewSpace();
-    }
-    sweeper()->StartSweeping(garbage_collector_);
+    GCTracer::Scope sweep_scope(heap()->tracer(), GCTracer::Scope::MC_SWEEP_LO,
+                                ThreadKind::kMain);
+    SweepLargeSpace(heap()->lo_space());
   }
+  {
+    GCTracer::Scope sweep_scope(
+        heap()->tracer(), GCTracer::Scope::MC_SWEEP_CODE_LO, ThreadKind::kMain);
+    SweepLargeSpace(heap()->code_lo_space());
+  }
+  {
+    GCTracer::Scope sweep_scope(heap()->tracer(), GCTracer::Scope::MC_SWEEP_OLD,
+                                ThreadKind::kMain);
+    StartSweepSpace(heap()->old_space());
+  }
+  {
+    GCTracer::Scope sweep_scope(
+        heap()->tracer(), GCTracer::Scope::MC_SWEEP_CODE, ThreadKind::kMain);
+    StartSweepSpace(heap()->code_space());
+  }
+  if (heap()->map_space()) {
+    GCTracer::Scope sweep_scope(heap()->tracer(), GCTracer::Scope::MC_SWEEP_MAP,
+                                ThreadKind::kMain);
+    StartSweepSpace(heap()->map_space());
+  }
+  if (heap()->shared_space()) {
+    GCTracer::Scope sweep_scope(heap()->tracer(), GCTracer::Scope::MC_SWEEP_MAP,
+                                ThreadKind::kMain);
+    StartSweepSpace(heap()->shared_space());
+  }
+  if (v8_flags.minor_mc && heap()->new_space()) {
+    GCTracer::Scope sweep_scope(heap()->tracer(), GCTracer::Scope::MC_SWEEP_NEW,
+                                ThreadKind::kMain);
+    StartSweepNewSpace();
+  }
+  sweeper()->StartSweeping(garbage_collector_);
 }
 
 namespace {
@@ -5735,6 +5716,12 @@ class MinorMarkCompactCollector::RootMarkingVisitor : public RootVisitor {
 };
 
 void MinorMarkCompactCollector::Prepare() {
+  DCHECK(!sweeper()->sweeping_in_progress());
+
+  // Unmapper tasks needs to be stopped during the GC, otherwise pages queued
+  // for freeing might get unmapped during the GC.
+  DCHECK(!heap_->memory_allocator()->unmapper()->IsRunning());
+
   // Probably requires more.
   if (!heap()->incremental_marking()->IsMarking()) {
     StartMarking();
@@ -5757,20 +5744,18 @@ void MinorMarkCompactCollector::StartMarking() {
 }
 
 void MinorMarkCompactCollector::Finish() {
-  {
-    TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_SWEEP);
-    // Keep new space sweeping atomic.
-    GCTracer::Scope sweep_scope(heap()->tracer(),
-                                GCTracer::Scope::MINOR_MC_SWEEP_FINISH_NEW,
-                                ThreadKind::kMain);
-    sweeper_->EnsureCompleted(Sweeper::SweepingMode::kEagerDuringGC);
-    heap()->paged_new_space()->paged_space()->RefillFreeList();
-  }
+#ifdef DEBUG
+  heap()->VerifyCountersBeforeConcurrentSweeping(true);
+#endif
 
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_FINISH);
 
   local_marking_worklists_.reset();
   main_marking_visitor_.reset();
+
+  sweeper()->StartSweeperTasks();
+
+  DCHECK(!heap_->memory_allocator()->unmapper()->IsRunning());
 }
 
 void MinorMarkCompactCollector::CollectGarbage() {
@@ -5795,7 +5780,9 @@ void MinorMarkCompactCollector::CollectGarbage() {
   Finish();
 
 #ifdef VERIFY_HEAP
-  if (v8_flags.verify_heap) {
+  // If concurrent sweeping is active, evacaution will be verified once sweeping
+  // is done using the FullEvacuationVerifier.
+  if (v8_flags.verify_heap && !sweeper()->sweeping_in_progress()) {
     YoungGenerationEvacuationVerifier verifier(heap());
     verifier.Run();
   }
@@ -6428,6 +6415,7 @@ void MinorMarkCompactCollector::EvacuatePagesInParallel() {
 }
 
 void MinorMarkCompactCollector::Sweep() {
+  DCHECK(!sweeper()->sweeping_in_progress());
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_SWEEP);
   {
     GCTracer::Scope sweep_scope(heap()->tracer(),
