@@ -16,6 +16,40 @@
       "message": "@Jakob PTAL again",
       "revId": "cb94b4399174209a583449093849a517d7b45570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0394bdc_cb37cc08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-10-06T10:56:07Z",
+      "side": 1,
+      "message": "Thanks! LGTM. To be clear, I agree the changes you proposed in previous patchsets are a good idea, just I\u0027d prefer them to be done in separate followup work and update existing code at the same time.",
+      "revId": "cb94b4399174209a583449093849a517d7b45570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022fcff0_90a01a6f",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-10-06T10:56:07Z",
+      "side": 1,
+      "message": "nit: Refs should be passed by `const\u0026`, if possible",
+      "revId": "cb94b4399174209a583449093849a517d7b45570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
