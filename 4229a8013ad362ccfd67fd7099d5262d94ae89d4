@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca87e1e7_e260f583",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-06T10:11:18Z",
+      "side": 1,
+      "message": "Sorry, I should disable this IDE feature...",
+      "parentUuid": "ef7532fc_eab27284",
+      "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f2670bd_a22dfbc5",
         "filename": "src/compiler/compilation-dependencies.cc",
         "patchSetId": 3
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bf2bde7_87093dba",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-06T10:11:18Z",
+      "side": 1,
+      "message": "Storing the Ref instead of the underlying handle just adds unnecessary indirection when hashing, comparing equality, and most importantly when validating on the main thread. I don\u0027t see an advantage in storing the Ref, we will certainly never need it.",
+      "parentUuid": "9f2670bd_a22dfbc5",
+      "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19da321f_e4b767af",
         "filename": "src/compiler/compilation-dependencies.h",
         "patchSetId": 3
@@ -82,6 +118,24 @@
       "writtenOn": "2022-10-06T09:32:23Z",
       "side": 1,
       "message": "I\u0027d follow the naming convention \u0027DependOnFoo\u0027 here. IMO the OffThreadRead part would also be better as \u0027ObjectSlotValue\u0027 or so, so DependOnObjectSlotValue. Wdyt?",
+      "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f44a342_ab5b41a3",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-06T10:11:18Z",
+      "side": 1,
+      "message": "I find it confusing to mix up proper compilation dependencies that cause deopts with the double reads to ensure reading a consistent state. One could easily misunderstand `DependOnObjectSlotValue` as meaning that this value is guaranteed even after the compilation. I\u0027m aware that this confusion already exists in this header, I just didn\u0027t want to add to it.",
+      "parentUuid": "19da321f_e4b767af",
       "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
