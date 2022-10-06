@@ -85,7 +85,7 @@ declare_args() {
   v8_enable_inner_pointer_resolution_osb = false
 
   # Use the marking bitmap for inner pointer resolution.
-  v8_enable_inner_pointer_resolution_mb = false
+  v8_enable_inner_pointer_resolution_mb = true
 
   v8_enable_google_benchmark = false
 
