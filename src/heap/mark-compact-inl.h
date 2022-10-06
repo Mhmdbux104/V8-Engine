@@ -100,6 +100,20 @@ bool MarkCompactCollector::ShouldMarkObject(HeapObject object) const {
   }
 }
 
+bool MarkCompactCollector::ShouldMarkRootObject(HeapObject object) const {
+  if (V8_LIKELY(!uses_shared_heap_)) return true;
+  if (v8_flags.shared_space) {
+    if (is_shared_heap_isolate_) {
+      if (object.InSharedHeap()) return true;
+      return heap() == MemoryChunk::FromHeapObject(object)->heap();
+    } else {
+      return !object.InSharedHeap();
+    }
+  } else {
+    return is_shared_heap_isolate_ == object.InSharedHeap();
+  }
+}
+
 template <typename MarkingState>
 template <typename T, typename TBodyDescriptor>
 int MainMarkingVisitor<MarkingState>::VisitJSObjectSubclass(Map map, T object) {

@@ -76,6 +76,10 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
   static void InitializeOncePerProcess();
 #endif  // V8_ENABLE_ALLOCATION_TIMEOUT
 
+  ConcurrentAllocator* shared_old_allocator() const {
+    return shared_old_allocator_;
+  }
+
  private:
   V8_INLINE PagedSpace* code_space() const;
   V8_INLINE CodeLargeObjectSpace* code_lo_space() const;
