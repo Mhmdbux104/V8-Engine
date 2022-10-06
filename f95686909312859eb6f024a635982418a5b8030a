@@ -16,6 +16,23 @@
       "message": "Hi Jakob, I shinked this CL. Please take another look.",
       "revId": "f95686909312859eb6f024a635982418a5b8030a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7969d0_5c3c841a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-06T13:44:22Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "f95686909312859eb6f024a635982418a5b8030a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
