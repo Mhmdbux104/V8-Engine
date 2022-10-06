@@ -20,6 +20,7 @@
 #include "src/compiler/linkage.h"
 #include "src/compiler/map-inference.h"
 #include "src/compiler/node-matchers.h"
+#include "src/compiler/opcodes.h"
 #include "src/compiler/property-access-builder.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/type-cache.h"
@@ -572,6 +573,7 @@ JSNativeContextSpecialization::ReduceJSFindNonDefaultConstructorOrConstruct(
 
   // Walk the class inheritance tree until we find a ctor which is not a default
   // derived ctor.
+  bool found_default_base_ctor = false;
   while (true) {
     if (!current.IsJSFunction()) {
       return NoChange();
@@ -598,15 +600,17 @@ JSNativeContextSpecialization::ReduceJSFindNonDefaultConstructorOrConstruct(
       }
 
       if (kind == FunctionKind::kDefaultBaseConstructor) {
+        found_default_base_ctor = true;
         return_value = jsgraph()->BooleanConstant(true);
 
         // Generate a builtin call for creating the instance.
         Node* constructor = jsgraph()->Constant(current_function);
 
-        effect = ctor_or_instance = graph()->NewNode(
+        effect = control = ctor_or_instance = graph()->NewNode(
             jsgraph()->javascript()->Create(), constructor, new_target,
             n.context(), n.frame_state(), effect, control);
       } else {
+        found_default_base_ctor = false;
         return_value = jsgraph()->BooleanConstant(false);
         ctor_or_instance = jsgraph()->Constant(current_function);
       }
@@ -620,15 +624,74 @@ JSNativeContextSpecialization::ReduceJSFindNonDefaultConstructorOrConstruct(
   dependencies()->DependOnStablePrototypeChain(function_map,
                                                WhereToStart::kStartAtReceiver);
 
-  // Update the uses of {node}.
+  // Update the uses of {node}. Handling of control / effect edges depends on
+  // whether we found a base default ctor or something else.
+  if (found_default_base_ctor) {
+    for (Edge edge : node->use_edges()) {
+      if (NodeProperties::IsEffectEdge(edge)) {
+        // Update to the new effect node (JSCreate).
+        edge.UpdateTo(effect);
+      } else if (NodeProperties::IsControlEdge(edge)) {
+        // Update to the new control node (JSCreate).
+        edge.UpdateTo(control);
+      }
+    }
+  } else {
+    // If we didn't find a default base ctor, we're replacing the
+    // FindNonDefaultConstructorOrConstruct node with a constant, and that
+    // cannot throw an exception. Remove potentially following IfSuccess /
+    // IfException nodes.
+    // Control / effect edges before:
+    // <A> -> FindNonDefaultConstructorOrConstruct -> IfSuccess -> <B>
+    //                                        \-----> IfException -> <C>
+    // Control / effect edges after:
+    // <A> -> <B>
+    for (Edge edge : node->use_edges()) {
+      Node* const user = edge.from();
+      if (NodeProperties::IsEffectEdge(edge)) {
+        if (user->opcode() == IrOpcode::kIfSuccess ||
+            user->opcode() == IrOpcode::kIfException) {
+          // Iterate the effect users of IfSuccess / IfException and connect
+          // them to the original effect.
+          for (Edge edge2 : user->use_edges()) {
+            if (NodeProperties::IsEffectEdge(edge2)) {
+              edge2.UpdateTo(effect);
+            }
+          }
+          edge.UpdateTo(nullptr);
+          user->NullAllInputs();
+          DCHECK(user->IsDead());
+          user->Print();
+        } else {
+          edge.UpdateTo(effect);
+        }
+      } else if (NodeProperties::IsControlEdge(edge)) {
+        if (user->opcode() == IrOpcode::kIfSuccess ||
+            user->opcode() == IrOpcode::kIfException) {
+          // Iterate the control users of IfSuccess / IfException and connect
+          // them to the original control.
+          for (Edge edge2 : user->use_edges()) {
+            if (NodeProperties::IsControlEdge(edge2)) {
+              edge2.UpdateTo(control);
+            }
+          }
+          edge.UpdateTo(nullptr);
+          user->NullAllInputs();
+          DCHECK(user->IsDead());
+          user->Print();
+        } else {
+          edge.UpdateTo(effect);
+        }
+      }
+    }
+  }
+
+  // Update value edges.
   for (Edge edge : node->use_edges()) {
-    Node* const user = edge.from();
-    if (NodeProperties::IsEffectEdge(edge)) {
-      edge.UpdateTo(effect);
-    } else if (NodeProperties::IsControlEdge(edge)) {
-      edge.UpdateTo(control);
-    } else {
-      DCHECK(NodeProperties::IsValueEdge(edge));
+    if (NodeProperties::IsValueEdge(edge)) {
+      Node* const user = edge.from();
+      DCHECK_NE(user->opcode(), IrOpcode::kIfSuccess);
+      DCHECK_NE(user->opcode(), IrOpcode::kIfException);
       switch (ProjectionIndexOf(user->op())) {
         case 0:
           Replace(user, return_value);
