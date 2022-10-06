@@ -33,6 +33,29 @@
       "message": "PTAL",
       "revId": "ac6b3f476224677485c48819011fc2cee9b0a8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3433d30_367ca928",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-06T09:46:50Z",
+      "side": 1,
+      "message": "Wait, where is this from? Note this is the Focal image. We have only very few bots with that, reserved for gcc and bazel. Please use the usual ubuntu image used for all other linux testing...",
+      "range": {
+        "startLine": 116,
+        "startChar": 36,
+        "endLine": 116,
+        "endChar": 38
+      },
+      "revId": "ac6b3f476224677485c48819011fc2cee9b0a8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
