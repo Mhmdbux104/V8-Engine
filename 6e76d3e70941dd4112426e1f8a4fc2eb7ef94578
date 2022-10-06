@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d388b2_a787836e",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-10-06T14:23:29Z",
+      "side": 1,
+      "message": "is this intentional? or did you mean to use `Ubuntu-18.04`?",
+      "range": {
+        "startLine": 161,
+        "startChar": 36,
+        "endLine": 161,
+        "endChar": 38
+      },
+      "revId": "6e76d3e70941dd4112426e1f8a4fc2eb7ef94578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
