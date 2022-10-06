@@ -2026,6 +2026,25 @@ TNode<Uint32T> CodeStubAssembler::LoadNameRawHash(TNode<Name> name) {
 
   BIND(&if_forwarding_index);
   {
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
+    DebugBreak();
     CSA_DCHECK(this,
                IsEqualInWord32<Name::HashFieldTypeBits>(
                    raw_hash_field, Name::HashFieldType::kForwardingIndex));
@@ -8651,7 +8670,8 @@ void CodeStubAssembler::NameDictionaryLookup(
 
   TNode<IntPtrT> capacity = SmiUntag(GetCapacity<Dictionary>(dictionary));
   TNode<IntPtrT> mask = IntPtrSub(capacity, IntPtrConstant(1));
-  TNode<UintPtrT> hash = ChangeUint32ToWord(LoadNameHash(unique_name));
+  TNode<UintPtrT> hash =
+      ChangeUint32ToWord(LoadNameHashAssumeComputed(unique_name));
 
   // See Dictionary::FirstProbe().
   TNode<IntPtrT> count = IntPtrConstant(0);
