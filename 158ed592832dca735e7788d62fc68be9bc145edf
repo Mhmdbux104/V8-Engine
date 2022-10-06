@@ -16,6 +16,23 @@
       "message": "The change to the flag in `gni/v8.gni` is only for running the tests.\nIt will be reverted.",
       "revId": "158ed592832dca735e7788d62fc68be9bc145edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4c2554_8659cdae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-06T12:53:14Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "158ed592832dca735e7788d62fc68be9bc145edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
