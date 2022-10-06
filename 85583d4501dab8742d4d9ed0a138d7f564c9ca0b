@@ -33,6 +33,24 @@
       "message": "Is this for `size_t`? Shouldn\u0027t it be `cstddef` then?",
       "revId": "85583d4501dab8742d4d9ed0a138d7f564c9ca0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e514b676_28c7b5f8",
+        "filename": "src/inspector/v8-string-conversions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1549607
+      },
+      "writtenOn": "2022-10-06T16:25:48Z",
+      "side": 1,
+      "message": "No, it\u0027s for `uint16_t` instead. But do we want to preemptively add `cstddef` just in case a similar change like this is necessary in the future?",
+      "parentUuid": "b5533394_1b4de74f",
+      "revId": "85583d4501dab8742d4d9ed0a138d7f564c9ca0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
