@@ -33,6 +33,24 @@
       "message": "Nit: Could you add here why we are using the NotifyObjectLayoutChange.",
       "revId": "567701ca2f60ee7feca65bc9c7b5a1d95c8a310d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81eaef79_ba474417",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-06T08:11:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "451b0bc4_868ae3d6",
+      "revId": "567701ca2f60ee7feca65bc9c7b5a1d95c8a310d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
