@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "701fc068_3a1b51a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-10-06T10:27:28Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "2add082e_f9c82d6c",
+      "revId": "b6bb7ae48ec3c667c13836dfd50225ddd2003564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d0a7729_164d40fa",
@@ -82,6 +100,30 @@
       "writtenOn": "2022-10-06T07:25:11Z",
       "side": 1,
       "message": "Style nit: please wrap to 80 chars (sadly the auto-formatter won\u0027t do that)",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 190
+      },
+      "revId": "b6bb7ae48ec3c667c13836dfd50225ddd2003564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0605aa3b_cf541905",
+        "filename": "test/mjsunit/json.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-10-06T10:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d0a7729_164d40fa",
       "range": {
         "startLine": 492,
         "startChar": 0,
