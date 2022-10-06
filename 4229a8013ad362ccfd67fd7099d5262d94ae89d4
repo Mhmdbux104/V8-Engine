@@ -33,6 +33,91 @@
       "message": "lgtm",
       "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7532fc_eab27284",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-10-06T09:32:23Z",
+      "side": 1,
+      "message": "Why this new include?",
+      "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2670bd_a22dfbc5",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-10-06T09:32:23Z",
+      "side": 1,
+      "message": "Store Refs like all the other deps?",
+      "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19da321f_e4b767af",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-10-06T09:32:23Z",
+      "side": 1,
+      "message": "I\u0027d follow the naming convention \u0027DependOnFoo\u0027 here. IMO the OffThreadRead part would also be better as \u0027ObjectSlotValue\u0027 or so, so DependOnObjectSlotValue. Wdyt?",
+      "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a6f39d6_4e03acee",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-10-06T09:32:23Z",
+      "side": 1,
+      "message": "Are these 3 spots necessary because there\u0027s a bug? If not, personally I\u0027d remove these (in this CL) and only create deps for spots that affect the current issue.",
+      "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff05c179_03513dda",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-10-06T09:32:23Z",
+      "side": 1,
+      "message": "Please comment here (and below) why the dependency is needed.",
+      "revId": "4229a8013ad362ccfd67fd7099d5262d94ae89d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
