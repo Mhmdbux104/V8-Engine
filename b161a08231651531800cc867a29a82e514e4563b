@@ -52,6 +52,24 @@
       "parentUuid": "8d9b2200_3950c670",
       "revId": "b161a08231651531800cc867a29a82e514e4563b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474f6255_787b7bd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-10-06T16:28:16Z",
+      "side": 1,
+      "message": "As I said, I don\u0027t know how to trigger a \"trap in simulator\", so I could not test this implementation. I just ensured a load was emitted at assembly level.\n\nI don\u0027t see why it\u0027s so important to do that at assembly level, instead of just considering a given offset above the symbol. It\u0027s the only place where inline assembly is needed in v8.\n\nI\u0027m fine with UNIMPLEMENTED(), but can you please give me an concrete example (of v8 execution) where it will be triggered?\n\nThanks,\nPierrick",
+      "parentUuid": "9a5afb50_359b6dc4",
+      "revId": "b161a08231651531800cc867a29a82e514e4563b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
