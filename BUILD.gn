@@ -376,6 +376,10 @@ declare_args() {
   # Compile V8 using zlib as dependency.
   # Sets -DV8_USE_ZLIB
   v8_use_zlib = true
+
+  # Make PartitionAlloc default ZoneBackingAllocator.
+  # (sets -dV8_USE_PARTITION_ALLOC).
+  v8_use_partition_alloc = !build_with_chromium
 }
 
 # Derived defaults.
@@ -1052,6 +1056,9 @@ config("features") {
   }
   if (v8_use_zlib) {
     defines += [ "V8_USE_ZLIB" ]
+  }
+  if (v8_use_partition_alloc) {
+    defines += [ "V8_USE_PARTITION_ALLOC" ]
   }
 }
 
@@ -5658,6 +5665,14 @@ v8_component("v8_libplatform") {
 
   if (v8_current_cpu == "riscv64" || v8_current_cpu == "riscv32") {
     libs = [ "atomic" ]
+  }
+
+  if (v8_use_partition_alloc) {
+    sources += [
+      "src/libplatform/default-platform-with-pa.cc",
+      "src/libplatform/default-platform-with-pa.h",
+    ]
+    deps += [ "base/allocator/partition_allocator:partition_alloc" ]
   }
 }
 

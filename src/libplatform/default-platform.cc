@@ -16,6 +16,7 @@
 #include "src/base/sys-info.h"
 #include "src/libplatform/default-foreground-task-runner.h"
 #include "src/libplatform/default-job.h"
+#include "src/libplatform/default-platform-with-pa.h"
 #include "src/libplatform/default-worker-threads-task-runner.h"
 
 namespace v8 {
@@ -50,8 +51,13 @@ std::unique_ptr<v8::Platform> NewDefaultPlatform(
     v8::base::debug::EnableInProcessStackDumping();
   }
   thread_pool_size = GetActualThreadPoolSize(thread_pool_size);
+#if !V8_USE_PARTITION_ALLOC
   auto platform = std::make_unique<DefaultPlatform>(
       thread_pool_size, idle_task_support, std::move(tracing_controller));
+#else
+  auto platform = std::make_unique<DefaultPlatformWithPA>(
+      thread_pool_size, idle_task_support, std::move(tracing_controller));
+#endif
   return platform;
 }
 

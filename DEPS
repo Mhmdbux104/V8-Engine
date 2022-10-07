@@ -97,6 +97,8 @@ vars = {
 deps = {
   'base/trace_event/common':
     Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + '521ac34ebd795939c7e16b37d9d3ddb40e8ed556',
+  'base/allocator/partition_allocator':
+    Var('chromium_url') + '/chromium/src/base/allocator/partition_allocator.git' + '@' + '1d9f1822f91ea86ffef547f7bba5a7c67d53ecb6',
   'build':
     Var('chromium_url') + '/chromium/src/build.git' + '@' + '7e7c21a9ac34c4fc2b255aa44d639efec9c33b90',
   'buildtools':
@@ -242,6 +244,10 @@ deps = {
     Var('chromium_url') + '/external/github.com/open-source-parsers/jsoncpp.git'+ '@' + '42e892d96e47b1f6e29844cc705e148ec4856448',
   'third_party/logdog/logdog':
     Var('chromium_url') + '/infra/luci/luci-py/client/libs/logdog' + '@' + '0b2078a90f7a638d576b3a7c407d136f2fb62399',
+  'third_party/lss': {
+      'url': Var('chromium_url') + '/linux-syscall-support.git' + '@' + 'ce877209e11aa69dcfffbd53ef90ea1d07136521',
+      'condition': 'checkout_android or checkout_linux',
+  },
   'third_party/markupsafe':
     Var('chromium_url') + '/chromium/src/third_party/markupsafe.git' + '@' + '1b882ef6372b58bfd55a3285f37ed801be9137cd',
   'third_party/ninja': {
