@@ -16,6 +16,97 @@
       "message": "Clemens: PTAL.\n\nAndreas: FYI.\n\nNote to PPC/RISCV/etc platform porting teams: there\u0027s less new assembly code here than it looks at first, because the new WasmGetFeedbackVector builtin intentionally shares most of what it does with the existing WasmCompileLazy builtin. In particular, it is important that the stack layout after saving registers and pushing runtime call arguments is *exactly* identical for these two! For the register assignments: pick registers that are in `kLiftoffAssemblerGpCacheRegs` but not in `kGpParamRegisters` and also don\u0027t overlap with `kWasmInstanceRegister`. Choose two different registers if you can (and follow the arm/arm64/x64 ports), or pick the same register for both if you must and follow the ia32 version.",
       "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af00c1c_fb7a7cf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-07T13:11:22Z",
+      "side": 1,
+      "message": "Nice! Leaving some first (minor) comments. Generally looking good. Is this ready for review?",
+      "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14680176_d1ea47ba",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-07T13:11:22Z",
+      "side": 1,
+      "message": "It\u0027s probably slightly faster to fall through to an immediately following return in the fast (default) case. I.e.\n\n__ JumpIfSmi(result, \u0026allocate_feedback_vector);\n__ ret(0);\n__ bind(\u0026allocate_feedback_vector);\n...\n__ ret(0);",
+      "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55313873_e77ca877",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-07T13:11:22Z",
+      "side": 1,
+      "message": "This special case is already handled inside of `NewFixedArrayWithZeroes`.",
+      "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bbadd53_20a6be3e",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-07T13:11:22Z",
+      "side": 1,
+      "message": "I think it would be nicer to just define two scratch registers here, without specifying what exactly they are used for internally.",
+      "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f51e3078_fe9ca732",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-07T13:11:22Z",
+      "side": 1,
+      "message": "Again: This special handling is not redundant.",
+      "range": {
+        "startLine": 1256,
+        "startChar": 0,
+        "endLine": 1258,
+        "endChar": 1
+      },
+      "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
