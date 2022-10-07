@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59940964_15b101f8",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-10-07T12:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "985d6e02_2b5d6249",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 38
+      },
+      "revId": "35076fd659ea08cdd106cafff6b40821749a93b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aad4f32c_7166d954",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d53bc28_4c87befb",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-10-07T12:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad4f32c_7166d954",
+      "range": {
+        "startLine": 249,
+        "startChar": 33,
+        "endLine": 249,
+        "endChar": 68
+      },
+      "revId": "35076fd659ea08cdd106cafff6b40821749a93b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3493bdc7_4135062d",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-10-07T10:59:21Z",
       "side": 1,
       "message": "Given that `v8_flags.string_slices` is enabled by default you might want to add a TODO to consider creating a substring right away instead of doing that lazily in InternalizeJsonProperty. If you switch to strings then you can also avoid creating a FixedArray for the true/false/null cases and use respective root strings.",
+      "range": {
+        "startLine": 958,
+        "startChar": 13,
+        "endLine": 961,
+        "endChar": 25
+      },
+      "revId": "35076fd659ea08cdd106cafff6b40821749a93b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8defb56a_6705c7ce",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-10-07T12:07:56Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "3493bdc7_4135062d",
       "range": {
         "startLine": 958,
         "startChar": 13,
