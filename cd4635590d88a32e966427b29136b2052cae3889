@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cbd7c4e_bac87880",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-10-07T04:15:54Z",
+      "side": 1,
+      "message": "Done. Thanks! I updated the CL to use the template argument to do this check once.",
+      "parentUuid": "1b2a4454_798638c0",
+      "range": {
+        "startLine": 979,
+        "startChar": 7,
+        "endLine": 979,
+        "endChar": 31
+      },
+      "revId": "cd4635590d88a32e966427b29136b2052cae3889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b5db23d_a01d8b82",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4314f3fc_8c707c63",
+        "filename": "src/objects/js-raw-json-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-10-07T04:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b5db23d_a01d8b82",
+      "revId": "cd4635590d88a32e966427b29136b2052cae3889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "984868e1_623439a9",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-10-06T16:58:56Z",
       "side": 1,
       "message": "Please add an empty line after the header comment.",
+      "revId": "cd4635590d88a32e966427b29136b2052cae3889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a275827_76e2c75c",
+        "filename": "src/objects/js-raw-json.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-10-07T04:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "984868e1_623439a9",
       "revId": "cd4635590d88a32e966427b29136b2052cae3889",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
