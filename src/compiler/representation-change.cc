@@ -167,17 +167,20 @@ Node* RepresentationChanger::GetRepresentationFor(
   }
 
   // Rematerialize any truncated BigInt if user is not expecting a BigInt.
+  // Rematerialize truncated UnsignedBigInt64 as well if user is expecting a
+  // (Signed)BigInt64.
   if (output_type.Is(Type::BigInt()) &&
       output_rep == MachineRepresentation::kWord64 &&
-      !TypeCheckIsBigInt(use_info.type_check())) {
+      use_info.type_check() != TypeCheckKind::kBigInt) {
     if (output_type.Is(Type::UnsignedBigInt64())) {
       node = InsertConversion(node, simplified()->ChangeUint64ToBigInt(),
                               use_node);
-    } else {
+      output_rep = MachineRepresentation::kTaggedPointer;
+    } else if (use_info.type_check() != TypeCheckKind::kBigInt64) {
       node =
           InsertConversion(node, simplified()->ChangeInt64ToBigInt(), use_node);
+      output_rep = MachineRepresentation::kTaggedPointer;
     }
-    output_rep = MachineRepresentation::kTaggedPointer;
   }
 
   // Handle the no-op shortcuts when no checking is necessary.
@@ -496,12 +499,15 @@ Node* RepresentationChanger::GetTaggedPointerRepresentationFor(
     // for TaggedSigned output representation.
     op = simplified()->CheckedTaggedToTaggedPointer(use_info.feedback());
   } else if (IsAnyTagged(output_rep)) {
-    if (output_type.Is(Type::BigInt())) {
-      return node;
-    }
     if (use_info.type_check() == TypeCheckKind::kBigInt) {
+      if (output_type.Is(Type::BigInt())) {
+        return node;
+      }
       op = simplified()->CheckBigInt(use_info.feedback());
     } else if (use_info.type_check() == TypeCheckKind::kBigInt64) {
+      if (output_type.Is(Type::SignedBigInt64())) {
+        return node;
+      }
       op = simplified()->CheckBigInt64(use_info.feedback());
     } else {
       return TypeError(node, output_rep, output_type,
