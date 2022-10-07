@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5593f0a3_25807188",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-07T08:48:36Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "caa337f11c640c28a6e695b6d27d167c774d6e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd793c23_2c5654ed",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "I think I just copied the comment from Oilpan.\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/visitor.cc;drc\u003db9539659f98e35ba63b84c1adf299a7a2590e07e;l\u003d102",
       "parentUuid": "fd793c23_2c5654ed",
+      "range": {
+        "startLine": 77,
+        "startChar": 19,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "revId": "caa337f11c640c28a6e695b6d27d167c774d6e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360f9c6f_8b073c05",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-07T08:48:36Z",
+      "side": 1,
+      "message": "V8 doesn\u0027t have those which is why I think this can be confusing here.\n\nLet\u0027s just rephrase to say that there may still be compressed values on the stack that may be used for subsequent operations.",
+      "parentUuid": "292daf78_55bcaea6",
       "range": {
         "startLine": 77,
         "startChar": 19,
