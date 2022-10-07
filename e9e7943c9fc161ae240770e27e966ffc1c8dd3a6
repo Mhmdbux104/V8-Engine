@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4147bb59_1ee57792",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-07T12:59:00Z",
+      "side": 1,
+      "message": "Clemens: PTAL.\n\nAndreas: FYI.\n\nNote to PPC/RISCV/etc platform porting teams: there\u0027s less new assembly code here than it looks at first, because the new WasmGetFeedbackVector builtin intentionally shares most of what it does with the existing WasmCompileLazy builtin. In particular, it is important that the stack layout after saving registers and pushing runtime call arguments is *exactly* identical for these two! For the register assignments: pick registers that are in `kLiftoffAssemblerGpCacheRegs` but not in `kGpParamRegisters` and also don\u0027t overlap with `kWasmInstanceRegister`. Choose two different registers if you can (and follow the arm/arm64/x64 ports), or pick the same register for both if you must and follow the ia32 version.",
+      "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
