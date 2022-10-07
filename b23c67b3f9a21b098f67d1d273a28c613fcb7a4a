@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae4b331_aef5e7ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-07T13:34:59Z",
+      "side": 1,
+      "message": "Thanks, LGTM from my side.\n+Simon for inspector.",
+      "revId": "b23c67b3f9a21b098f67d1d273a28c613fcb7a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
