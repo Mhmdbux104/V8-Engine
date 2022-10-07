@@ -10705,6 +10705,10 @@ void CodeStubAssembler::ReportFeedbackUpdate(
   // Reset profiler ticks.
   StoreObjectFieldNoWriteBarrier(
       feedback_vector, FeedbackVector::kProfilerTicksOffset, Int32Constant(0));
+  StoreObjectFieldNoWriteBarrier<Uint16T>(
+      feedback_vector, FeedbackVector::kLastUpdateInvocationCountOffset,
+      LoadObjectField<Uint16T>(feedback_vector,
+                               FeedbackVector::kInvocationCountOffset));
 
 #ifdef V8_TRACE_FEEDBACK_UPDATES
   // Trace the update.

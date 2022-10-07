@@ -972,6 +972,13 @@ DEFINE_BOOL(turboshaft_trace_reduction, false,
 DEFINE_BOOL(turboshaft_wasm, false,
             "enable TurboFan's Turboshaft phases for wasm")
 
+DEFINE_BOOL(profile_guided_early_turbo, false,
+            "Early Turbofan compilation if Turbofan compiled and feedback "
+            "stable within specific invocation")
+DEFINE_INT(max_feedback_stable_invocation_count_to_trigger_early_turbo, 5,
+           "maximum feedback stable invocation count to trigger early Turbofan "
+           "compilation")
+
 // Favor memory over execution speed.
 DEFINE_BOOL(optimize_for_size, false,
             "Enables optimizations which favor memory size over execution "
