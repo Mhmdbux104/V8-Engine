@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce614865_53877c13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-07T09:02:35Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "caa337f11c640c28a6e695b6d27d167c774d6e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd793c23_2c5654ed",
@@ -101,6 +118,29 @@
         "startChar": 19,
         "endLine": 77,
         "endChar": 50
+      },
+      "revId": "caa337f11c640c28a6e695b6d27d167c774d6e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39fe60b6_da7ca5d7",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-07T09:02:35Z",
+      "side": 1,
+      "message": "Does this mean we can get rid of the object start bitmap implementation if it\u0027s not supported?",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 58
       },
       "revId": "caa337f11c640c28a6e695b6d27d167c774d6e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
