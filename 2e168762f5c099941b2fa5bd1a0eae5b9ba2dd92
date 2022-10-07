@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505b5117_764bf7f2",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-07T08:28:05Z",
+      "side": 1,
+      "message": "nit: this variable is unused, and gcc will error about \"unused variable\" -- add a `USE(iter)` to the if body to silence it.",
+      "range": {
+        "startLine": 1934,
+        "startChar": 14,
+        "endLine": 1934,
+        "endChar": 18
+      },
+      "revId": "2e168762f5c099941b2fa5bd1a0eae5b9ba2dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
