@@ -209,9 +209,7 @@ class DominatorForwardTreeNode {
     return result;
   }
 
- private:
-  friend class Block;
-
+ protected:
   Derived* neighboring_child_ = nullptr;
   Derived* last_child_ = nullptr;
 };
@@ -229,14 +227,18 @@ class RandomAccessStackDominatorNode
   Derived* GetDominator() { return nxt_; }
 
   // Returns the lowest common dominator of {this} and {other}.
-  Derived* GetCommonDominator(RandomAccessStackDominatorNode<Derived>* other);
+  Derived* GetCommonDominator(const Derived* other);
+
+  bool IsDominatedBy(const Derived* other) {
+    // TODO(dmercadier): we don't have to call GetCommonDominator and could
+    // determine quicker that {this} isn't dominated by {other}.
+    return GetCommonDominator(other) == other;
+  }
 
   int Depth() const { return len_; }
 
- private:
-  friend class Graph;
+ protected:
   friend class DominatorForwardTreeNode<Derived>;
-
   // Myers' original datastructure requires to often check jmp_->len_, which is
   // not so great on modern computers (memory access, caches & co). To speed up
   // things a bit, we store here jmp_len_.
@@ -247,6 +249,47 @@ class RandomAccessStackDominatorNode
   Derived* jmp_ = nullptr;
 };
 
+template <class Derived>
+Derived* RandomAccessStackDominatorNode<Derived>::GetCommonDominator(
+    const Derived* b) {
+  const Derived* a = static_cast<const Derived*>(this);
+  std::cout << "GetCommonDominator(" << a->index() << "," << b->index()
+            << ")\n";
+  if (b->len_ > a->len_) {
+    // Swapping |a| and |b| so that |a| always has a greater length.
+    std::swap(a, b);
+  }
+  DCHECK_GE(a->len_, 0);
+  DCHECK_GE(b->len_, 0);
+
+  // Going up the dominators of |a| in order to reach the level of |b|.
+  while (a->len_ != b->len_) {
+    DCHECK_GE(a->len_, 0);
+    if (a->jmp_len_ >= b->len_) {
+      a = a->jmp_;
+    } else {
+      a = a->nxt_;
+    }
+  }
+
+  // Going up the dominators of |a| and |b| simultaneously until |a| == |b|
+  while (a != b) {
+    DCHECK_EQ(a->len_, b->len_);
+    DCHECK_GE(a->len_, 0);
+    if (a->jmp_ == b->jmp_) {
+      // We found a common dominator, but we actually want to find the smallest
+      // one, so we go down in the current subtree.
+      a = a->nxt_;
+      b = b->nxt_;
+    } else {
+      a = a->jmp_;
+      b = b->jmp_;
+    }
+  }
+
+  return const_cast<Derived*>(a);
+}
+
 // A basic block
 class Block : public RandomAccessStackDominatorNode<Block> {
  public:
@@ -255,9 +298,12 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   bool IsLoopOrMerge() const { return IsLoop() || IsMerge(); }
   bool IsLoop() const { return kind_ == Kind::kLoopHeader; }
   bool IsMerge() const { return kind_ == Kind::kMerge; }
+  bool IsBranchTarget() const { return kind_ == Kind::kBranchTarget; }
   bool IsHandler() const { return false; }
   bool IsSwitchCase() const { return false; }
+
   Kind kind() const { return kind_; }
+  void SetKind(Kind kind) { kind_ = kind; }
 
   BlockIndex index() const { return index_; }
 
@@ -271,6 +317,7 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   bool IsBound() const { return index_ != BlockIndex::Invalid(); }
 
   void AddPredecessor(Block* predecessor) {
+    PrintF("Block %p : Adding predecessor %p\n", this, predecessor);
     DCHECK(!IsBound() ||
            (Predecessors().size() == 1 && kind_ == Kind::kLoopHeader));
     DCHECK_EQ(predecessor->neighboring_predecessor_, nullptr);
@@ -288,8 +335,9 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     return result;
   }
 
-#ifdef DEBUG
-  int PredecessorCount() {
+  // TODO(dm): re-enable DEBUG here
+  // #ifdef DEBUG
+  int PredecessorCount() const {
     int count = 0;
     for (Block* pred = last_predecessor_; pred != nullptr;
          pred = pred->neighboring_predecessor_) {
@@ -297,11 +345,24 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     }
     return count;
   }
-#endif
+  // #endif
+
+  // HasExactlyNPredecessors(n) returns the same result as
+  // `PredecessorCount() == n`, but stops early and iterates at most the first
+  // {n} predecessors.
+  bool HasExactlyNPredecessors(unsigned int n) const {
+    Block* current_pred = last_predecessor_;
+    while (current_pred != nullptr && n != 0) {
+      current_pred = current_pred->neighboring_predecessor_;
+      n--;
+    }
+    return n == 0 && current_pred == nullptr;
+  }
 
   Block* LastPredecessor() const { return last_predecessor_; }
   Block* NeighboringPredecessor() const { return neighboring_predecessor_; }
   bool HasPredecessors() const { return last_predecessor_ != nullptr; }
+  void ResetLastPredecessor() { last_predecessor_ = nullptr; }
 
   // The block from the previous graph which produced the current block. This is
   // used for translating phi nodes from the previous graph.
@@ -320,6 +381,29 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     DCHECK(end_.valid());
     return end_;
   }
+
+  void Reset() {
+    index_ = BlockIndex::Invalid();
+    last_predecessor_ = nullptr;
+    neighboring_predecessor_ = nullptr;
+  }
+
+  const Operation& LastOperation(const Graph& graph) const;
+
+  bool EndsWithBranchingOp(const Graph& graph) const {
+    switch (LastOperation(graph).opcode) {
+      case Opcode::kBranch:
+      case Opcode::kSwitch:
+      case Opcode::kCatchException:
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  // Computes the dominators of the this block, assuming that the dominators of
+  // its predecessors are already computed.
+  void ComputeDominator();
 
   void PrintDominatorTree(
       std::vector<const char*> tree_symbols = std::vector<const char*>(),
@@ -361,7 +445,13 @@ class Graph {
     bound_blocks_.clear();
     source_positions_.Reset();
     operation_origins_.Reset();
+    for (size_t i = 0; i < next_block_; i++) {
+      all_blocks_[i]->Reset();
+    }
     next_block_ = 0;
+#ifdef DEBUG
+    dominators_computed_ = false;
+#endif  // DEBUG
   }
 
   void GenerateDominatorTree();
@@ -401,6 +491,11 @@ class Graph {
   }
 
   OpIndex Index(const Operation& op) const { return operations_.Index(op); }
+
+  OpIndex NextIndex(const OpIndex idx) const { return operations_.Next(idx); }
+  OpIndex PreviousIndex(const OpIndex idx) const {
+    return operations_.Previous(idx);
+  }
 
   OperationStorageSlot* Allocate(size_t slot_count) {
     return operations_.Allocate(slot_count);
@@ -632,6 +727,11 @@ class Graph {
   }
   GrowingSidetable<OpIndex>& operation_origins() { return operation_origins_; }
 
+  uint32_t DominatorTreeDepth() { return dominator_tree_depth_; }
+#ifdef DEBUG
+  bool DominatorsComputed() { return dominators_computed_; }
+#endif  // DEBUG
+
   Graph& GetOrCreateCompanion() {
     if (!companion_) {
       companion_ = std::make_unique<Graph>(graph_zone_, operations_.size());
@@ -701,16 +801,22 @@ class Graph {
   Zone* graph_zone_;
   GrowingSidetable<SourcePosition> source_positions_;
   GrowingSidetable<OpIndex> operation_origins_;
+  uint32_t dominator_tree_depth_;
 
   std::unique_ptr<Graph> companion_ = {};
 #ifdef DEBUG
   size_t generation_ = 1;
+  bool dominators_computed_ = false;
 #endif  // DEBUG
 };
 
 V8_INLINE OperationStorageSlot* AllocateOpStorage(Graph* graph,
                                                   size_t slot_count) {
   return graph->Allocate(slot_count);
+}
+
+V8_INLINE const Operation& Block::LastOperation(const Graph& graph) const {
+  return graph.Get(graph.PreviousIndex(end()));
 }
 
 struct PrintAsBlockHeader {
