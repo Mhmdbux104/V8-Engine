@@ -254,6 +254,7 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   bool IsLoopOrMerge() const { return IsLoop() || IsMerge(); }
   bool IsLoop() const { return kind_ == Kind::kLoopHeader; }
   bool IsMerge() const { return kind_ == Kind::kMerge; }
+  bool IsBranchTarget() const { return kind_ == Kind::kBranchTarget; }
   bool IsHandler() const { return false; }
   bool IsSwitchCase() const { return false; }
   Kind kind() const { return kind_; }
@@ -626,6 +627,11 @@ class Graph {
                                                 bound_blocks_.size())};
   }
 
+  bool IsLoopBackedge(const GotoOp& op) const {
+    DCHECK(op.destination->IsBound());
+    return op.destination->begin() <= Index(op);
+  }
+
   bool IsValid(OpIndex i) const { return i < next_operation_index(); }
 
   const GrowingSidetable<SourcePosition>& source_positions() const {
@@ -719,6 +725,9 @@ class Graph {
 V8_INLINE OperationStorageSlot* AllocateOpStorage(Graph* graph,
                                                   size_t slot_count) {
   return graph->Allocate(slot_count);
+}
+V8_INLINE bool IsBranchTarget(const Block* block) {
+  return block->IsBranchTarget();
 }
 
 struct PrintAsBlockHeader {

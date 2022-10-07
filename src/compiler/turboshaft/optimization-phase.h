@@ -117,6 +117,17 @@ class OptimizationPhase {
       phase.template Run<false>();
     }
   }
+  static void Run(Graph* input, Zone* phase_zone, NodeOriginTable* origins,
+                  Isolate* isolate,
+                  VisitOrder visit_order = VisitOrder::kAsEmitted) {
+    Impl phase{*input, phase_zone, origins, visit_order};
+    phase.assembler.SetIsolate(isolate);
+    if (FLAG_turboshaft_trace_reduction) {
+      phase.template Run<true>();
+    } else {
+      phase.template Run<false>();
+    }
+  }
   static void RunWithoutTracing(
       Graph* input, Zone* phase_zone,
       VisitOrder visit_order = VisitOrder::kAsEmitted) {
@@ -145,6 +156,7 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
   template <bool trace_reduction>
   void Run() {
     analyzer.Run();
+    assembler.Analyze(input_graph);
 
     for (const Block& input_block : input_graph.blocks()) {
       block_mapping[input_block.index().id()] =
@@ -204,7 +216,10 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
     assembler.EnterBlock(input_block);
     current_input_block = &input_block;
     if constexpr (trace_reduction) {
-      std::cout << PrintAsBlockHeader{input_block} << "\n";
+      std::cout << "\nold " << PrintAsBlockHeader{input_block} << "\n";
+      std::cout << "new "
+                << PrintAsBlockHeader{*MapToNewGraph(input_block.index())}
+                << "\n";
     }
     if (!assembler.Bind(MapToNewGraph(input_block.index()))) {
       if constexpr (trace_reduction) TraceBlockUnreachable();
@@ -224,7 +239,8 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
     }
     assembler.current_block()->SetDeferred(input_block.IsDeferred());
     for (OpIndex index : input_graph.OperationIndices(input_block)) {
-      if (!assembler.current_block()) break;
+      Block* current_block = assembler.current_block();
+      if (!current_block) break;
       assembler.SetCurrentOrigin(index);
       OpIndex first_output_index = assembler.graph().next_operation_index();
       USE(first_output_index);
@@ -240,7 +256,7 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
         new_index = assembler.PendingLoopPhi(MapToNewGraph(phi.inputs()[0]),
                                              phi.rep, phi.inputs()[1]);
         if constexpr (trace_reduction) {
-          TraceReductionResult(first_output_index, new_index);
+          TraceReductionResult(current_block, first_output_index, new_index);
         }
       } else {
         switch (op.opcode) {
@@ -252,7 +268,7 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
 #undef EMIT_INSTR_CASE
         }
         if constexpr (trace_reduction) {
-          TraceReductionResult(first_output_index, new_index);
+          TraceReductionResult(current_block, first_output_index, new_index);
         }
       }
       op_mapping[index.id()] = new_index;
@@ -268,7 +284,8 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
   }
   void TraceOperationUnused() { std::cout << "╰─> unused\n\n"; }
   void TraceBlockUnreachable() { std::cout << "╰─> unreachable\n\n"; }
-  void TraceReductionResult(OpIndex first_output_index, OpIndex new_index) {
+  void TraceReductionResult(Block* current_block, OpIndex first_output_index,
+                            OpIndex new_index) {
     if (new_index < first_output_index) {
       // The operation was replaced with an already existing one.
       std::cout << "╰─> #n" << new_index.id() << "\n";
@@ -290,6 +307,12 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
                 << PaddingSpace{5 - CountDecimalDigits(index.id())}
                 << OperationPrintStyle{assembler.graph().Get(index), "#n"}
                 << "\n";
+      if (op.properties().is_block_terminator && assembler.current_block() &&
+          assembler.current_block() != current_block) {
+        current_block =
+            &assembler.graph().Get(BlockIndex(current_block->index().id() + 1));
+        std::cout << "new " << PrintAsBlockHeader{*current_block} << "\n";
+      }
     }
     std::cout << "\n";
   }
@@ -499,6 +522,13 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
     return assembler.ProtectedStore(MapToNewGraph(op.base()),
                                     MapToNewGraph(op.index()),
                                     MapToNewGraph(op.value()), op.stored_rep);
+  }
+  OpIndex ReduceAllocate(const AllocateOp& op) {
+    return assembler.Allocate(MapToNewGraph(op.size()), op.type,
+                              op.allow_large_objects);
+  }
+  OpIndex ReduceDecodeExternalPointer(const DecodeExternalPointerOp& op) {
+    return assembler.DecodeExternalPointer(MapToNewGraph(op.handle()), op.tag);
   }
   OpIndex ReduceRetain(const RetainOp& op) {
     return assembler.Retain(MapToNewGraph(op.retained()));

@@ -20,7 +20,13 @@
 #include "src/compiler/turboshaft/operation-matching.h"
 #include "src/compiler/turboshaft/operations.h"
 
+namespace v8::internal {
+enum class Builtin : int32_t;
+}
+
 namespace v8::internal::compiler::turboshaft {
+
+Handle<CodeT> BuiltinCodeHandle(Builtin builtin, Isolate* isolate);
 
 // This class is used to extend an assembler with useful short-hands that still
 // forward to the regular operations of the deriving assembler.
@@ -47,6 +53,8 @@ class AssemblerInterface : public Superclass {
   DECL_MULTI_REP_BINOP(WordAdd, WordBinop, WordRepresentation, Add)
   DECL_SINGLE_REP_BINOP(Word32Add, WordBinop, Add, WordRepresentation::Word32())
   DECL_SINGLE_REP_BINOP(Word64Add, WordBinop, Add, WordRepresentation::Word64())
+  DECL_SINGLE_REP_BINOP(PointerAdd, WordBinop, Add,
+                        WordRepresentation::PointerSized())
 
   DECL_MULTI_REP_BINOP(WordMul, WordBinop, WordRepresentation, Mul)
   DECL_SINGLE_REP_BINOP(Word32Mul, WordBinop, Mul, WordRepresentation::Word32())
@@ -75,6 +83,8 @@ class AssemblerInterface : public Superclass {
   DECL_MULTI_REP_BINOP(WordSub, WordBinop, WordRepresentation, Sub)
   DECL_SINGLE_REP_BINOP(Word32Sub, WordBinop, Sub, WordRepresentation::Word32())
   DECL_SINGLE_REP_BINOP(Word64Sub, WordBinop, Sub, WordRepresentation::Word64())
+  DECL_SINGLE_REP_BINOP(PointerSub, WordBinop, Sub,
+                        WordRepresentation::PointerSized())
 
   DECL_MULTI_REP_BINOP(IntDiv, WordBinop, WordRepresentation, SignedDiv)
   DECL_SINGLE_REP_BINOP(Int32Div, WordBinop, SignedDiv,
@@ -235,6 +245,8 @@ class AssemblerInterface : public Superclass {
                         WordRepresentation::Word32())
   DECL_SINGLE_REP_BINOP(Uint64LessThan, Comparison, UnsignedLessThan,
                         WordRepresentation::Word64())
+  DECL_SINGLE_REP_BINOP(UintPtrLessThan, Comparison, UnsignedLessThan,
+                        WordRepresentation::PointerSized())
   DECL_MULTI_REP_BINOP(FloatLessThan, Comparison, RegisterRepresentation,
                        SignedLessThan)
   DECL_SINGLE_REP_BINOP(Float32LessThan, Comparison, SignedLessThan,
@@ -254,6 +266,9 @@ class AssemblerInterface : public Superclass {
                         UnsignedLessThanOrEqual, WordRepresentation::Word32())
   DECL_SINGLE_REP_BINOP(Uint64LessThanOrEqual, Comparison,
                         UnsignedLessThanOrEqual, WordRepresentation::Word64())
+  DECL_SINGLE_REP_BINOP(UintPtrLessThanOrEqual, Comparison,
+                        UnsignedLessThanOrEqual,
+                        WordRepresentation::PointerSized())
   DECL_MULTI_REP_BINOP(FloatLessThanOrEqual, Comparison, RegisterRepresentation,
                        SignedLessThanOrEqual)
   DECL_SINGLE_REP_BINOP(Float32LessThanOrEqual, Comparison,
@@ -420,6 +435,13 @@ class AssemblerInterface : public Superclass {
         return Word64Constant(value);
     }
   }
+  OpIndex IntPtrConstant(intptr_t value) {
+    return UintPtrConstant(static_cast<uintptr_t>(value));
+  }
+  OpIndex UintPtrConstant(uintptr_t value) {
+    return WordConstant(static_cast<uint64_t>(value),
+                        WordRepresentation::PointerSized());
+  }
   OpIndex Float32Constant(float value) {
     return subclass().Constant(ConstantOp::Kind::kFloat32, value);
   }
@@ -443,6 +465,9 @@ class AssemblerInterface : public Superclass {
   }
   OpIndex HeapConstant(Handle<HeapObject> value) {
     return subclass().Constant(ConstantOp::Kind::kHeapObject, value);
+  }
+  OpIndex BuiltinCode(Builtin builtin, Isolate* isolate) {
+    return HeapConstant(BuiltinCodeHandle(builtin, isolate));
   }
   OpIndex CompressedHeapConstant(Handle<HeapObject> value) {
     return subclass().Constant(ConstantOp::Kind::kHeapObject, value);
@@ -554,9 +579,75 @@ class AssemblerInterface : public Superclass {
 #undef DECL_CHANGE
 #undef DECL_TRY_CHANGE
 
+  OpIndex BitcastPointerToTagged(OpIndex pointer) {
+    return subclass().TaggedBitcast(pointer,
+                                    RegisterRepresentation::PointerSized(),
+                                    RegisterRepresentation::Tagged());
+  }
+  OpIndex BitcastTaggedToPointer(OpIndex tagged) {
+    return subclass().TaggedBitcast(tagged, RegisterRepresentation::Tagged(),
+                                    RegisterRepresentation::PointerSized());
+  }
+
   using Base::Tuple;
   OpIndex Tuple(OpIndex a, OpIndex b) {
     return subclass().Tuple(base::VectorOf({a, b}));
+  }
+
+  using Base::Phi;
+  OpIndex Phi(std::initializer_list<OpIndex> inputs,
+              RegisterRepresentation rep) {
+    return subclass().Phi(base::VectorOf(inputs), rep);
+  }
+
+  using Base::Call;
+  OpIndex Call(OpIndex callee, std::initializer_list<OpIndex> arguments,
+               CallDescriptor* descriptor) {
+    return subclass().Call(callee, base::VectorOf(arguments), descriptor);
+  }
+
+  OpIndex LoadOffHeap(OpIndex address, MemoryRepresentation rep) {
+    return LoadOffHeap(address, 0, rep);
+  }
+  OpIndex LoadOffHeap(OpIndex address, int32_t offset,
+                      MemoryRepresentation rep) {
+    return subclass().Load(address, LoadOp::Kind::kRawAligned, rep,
+                           rep.ToRegisterRepresentation(), offset);
+  }
+  OpIndex LoadOffHeap(OpIndex address, OpIndex index, int32_t offset,
+                      MemoryRepresentation rep) {
+    return subclass().IndexedLoad(address, index, LoadOp::Kind::kRawAligned,
+                                  rep, rep.ToRegisterRepresentation(), offset,
+                                  rep.SizeInBytesLog2());
+  }
+
+  OpIndex StoreOffHeap(OpIndex address, OpIndex value,
+                       MemoryRepresentation rep) {
+    return StoreOffHeap(address, value, 0, rep);
+  }
+  OpIndex StoreOffHeap(OpIndex address, OpIndex value, int32_t offset,
+                       MemoryRepresentation rep) {
+    return subclass().Store(address, value, StoreOp::Kind::kRawAligned, rep,
+                            WriteBarrierKind::kNoWriteBarrier, offset);
+  }
+  OpIndex StoreOffHeap(OpIndex address, OpIndex index, OpIndex value,
+                       int32_t offset, MemoryRepresentation rep) {
+    return subclass().IndexedStore(
+        address, index, value, StoreOp::Kind::kRawAligned, rep,
+        WriteBarrierKind::kNoWriteBarrier, offset, rep.SizeInBytesLog2());
+  }
+
+  // Return `true` if the control flow after the conditional jump is reachable.
+  bool GotoIf(OpIndex condition, Block* if_true) {
+    Block* if_false = subclass().NewBlock(Block::Kind::kBranchTarget);
+    subclass().Branch(condition, if_true, if_false);
+    return subclass().Bind(if_false);
+  }
+  // Return `true` if the control flow after the conditional jump is reachable.
+  bool GotoIfNot(OpIndex condition, Block* if_false) {
+    Block* if_true = subclass().NewBlock(Block::Kind::kBranchTarget);
+    subclass().Branch(condition, if_true, if_false);
+    return subclass().Bind(if_true);
   }
 
  private:
@@ -597,9 +688,14 @@ class Assembler
     current_operation_origin_ = operation_origin;
   }
 
+  OpIndex CurrentOrigin() const { return current_operation_origin_; }
+
   OpIndex Phi(base::Vector<const OpIndex> inputs, RegisterRepresentation rep) {
     DCHECK(current_block()->IsMerge() &&
            inputs.size() == current_block()->Predecessors().size());
+    if (inputs.size() == 1) {
+      return inputs[0];
+    }
     return Base::Phi(inputs, rep);
   }
 
@@ -611,13 +707,29 @@ class Assembler
 
   OpIndex Goto(Block* destination) {
     destination->AddPredecessor(current_block());
-    return Base::Goto(destination);
+    Base::Goto(destination);
+    return OpIndex::Invalid();
   }
 
   OpIndex Branch(OpIndex condition, Block* if_true, Block* if_false) {
-    if_true->AddPredecessor(current_block());
-    if_false->AddPredecessor(current_block());
-    return Base::Branch(condition, if_true, if_false);
+    Block* if_true_target = if_true->IsBranchTarget()
+                                ? if_true
+                                : this->NewBlock(Block::Kind::kBranchTarget);
+    Block* if_false_target = if_false->IsBranchTarget()
+                                 ? if_false
+                                 : this->NewBlock(Block::Kind::kBranchTarget);
+    if_true_target->AddPredecessor(current_block());
+    if_false_target->AddPredecessor(current_block());
+    Base::Branch(condition, if_true_target, if_false_target);
+    if (if_true != if_true_target) {
+      this->Bind(if_true_target);
+      this->Goto(if_true);
+    }
+    if (if_false != if_false_target) {
+      this->Bind(if_false_target);
+      this->Goto(if_false);
+    }
+    return OpIndex::Invalid();
   }
 
   OpIndex CatchException(OpIndex call, Block* if_success, Block* if_exception) {
@@ -644,7 +756,13 @@ class Assembler
   Block* current_block() { return current_block_; }
   Zone* graph_zone() { return graph().graph_zone(); }
   Graph& graph() { return graph_; }
+  const Graph& input_graph() {
+    DCHECK_NOT_NULL(input_graph_);
+    return *input_graph_;
+  }
   Zone* phase_zone() { return phase_zone_; }
+
+  void Analyze(const Graph& input_graph) { input_graph_ = &input_graph; }
 
  private:
   friend class AssemblerBase<Assembler>;
@@ -666,6 +784,7 @@ class Assembler
 
   Block* current_block_ = nullptr;
   Graph& graph_;
+  const Graph* input_graph_ = nullptr;
   OpIndex current_operation_origin_ = OpIndex::Invalid();
   Zone* const phase_zone_;
 };
