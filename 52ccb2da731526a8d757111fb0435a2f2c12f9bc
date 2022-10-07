@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff6ec0f_27579ad9",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-10-07T12:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b379a325_8d4a95a6",
+      "range": {
+        "startLine": 442,
+        "startChar": 8,
+        "endLine": 444,
+        "endChar": 19
+      },
+      "revId": "52ccb2da731526a8d757111fb0435a2f2c12f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "130eafcf_1daed8a2",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-10-07T11:08:01Z",
       "side": 1,
       "message": "Please add `Label::kDeferred` for rarely-taken/slow-path labels.",
+      "range": {
+        "startLine": 457,
+        "startChar": 62,
+        "endLine": 457,
+        "endChar": 63
+      },
+      "revId": "52ccb2da731526a8d757111fb0435a2f2c12f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd4b0b4_5dc91a1a",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-10-07T12:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "130eafcf_1daed8a2",
       "range": {
         "startLine": 457,
         "startChar": 62,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3037db_2382fad7",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-10-07T12:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3086df8_a9d8f7b5",
+      "range": {
+        "startLine": 461,
+        "startChar": 8,
+        "endLine": 466,
+        "endChar": 19
+      },
+      "revId": "52ccb2da731526a8d757111fb0435a2f2c12f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f6bb820_b6d335b7",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e506ed9_8a1947e5",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-10-07T12:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f6bb820_b6d335b7",
+      "range": {
+        "startLine": 487,
+        "startChar": 8,
+        "endLine": 491,
+        "endChar": 19
+      },
+      "revId": "52ccb2da731526a8d757111fb0435a2f2c12f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73a32dc7_ef3f675a",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-10-07T11:08:01Z",
       "side": 1,
       "message": "Accidental change?\n\nIf not, i.e. if this assertion is outdated, then please just drop it entirely.",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 5
+      },
+      "revId": "52ccb2da731526a8d757111fb0435a2f2c12f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6c7ee8_2530ea4e",
+        "filename": "test/mjsunit/compiler/bigint-multiply-truncate.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-10-07T12:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a32dc7_ef3f675a",
       "range": {
         "startLine": 14,
         "startChar": 2,
