@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80ceb81d_e416aa8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-10-07T12:20:13Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "6c72e5cb1854e431631210b24fdc95392c192af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57d577a_4eb399cb",
+        "filename": "test/unittests/heap/conservative-stack-visitor-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-10-07T12:20:13Z",
+      "side": 1,
+      "message": "Here and below: you might want to use `if (TAGGED_SIZE_8_BYTES)` to simplify the expectations checks.",
+      "revId": "6c72e5cb1854e431631210b24fdc95392c192af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
