@@ -1097,7 +1097,7 @@ class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
     Object object = *p;
     if (!object.IsHeapObject()) return;
     HeapObject heap_object = HeapObject::cast(object);
-    if (!collector_->ShouldMarkObject(heap_object)) return;
+    if (!collector_->ShouldMarkRootObject(heap_object)) return;
     collector_->MarkRootObject(root, heap_object);
   }
 
