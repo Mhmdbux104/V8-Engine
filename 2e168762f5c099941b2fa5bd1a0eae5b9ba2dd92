@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6853c0_a4bb104b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-07T12:36:48Z",
+      "side": 1,
+      "message": "Note, CQ is in a bad state and doesn\u0027t seem to recover. It might be necessary to create a fake patchset (that changes something) to make it start fresh. E.g. create two patchsets that add/revert some minor change.",
+      "revId": "2e168762f5c099941b2fa5bd1a0eae5b9ba2dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "505b5117_764bf7f2",
