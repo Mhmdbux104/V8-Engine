@@ -123,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a96f63_8379e164",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-07T09:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "360f9c6f_8b073c05",
+      "range": {
+        "startLine": 77,
+        "startChar": 19,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "revId": "caa337f11c640c28a6e695b6d27d167c774d6e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39fe60b6_da7ca5d7",
@@ -142,6 +166,47 @@
         "endLine": 38,
         "endChar": 58
       },
+      "revId": "caa337f11c640c28a6e695b6d27d167c774d6e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "783074b6_ec93c88a",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-07T09:08:49Z",
+      "side": 1,
+      "message": "Yes. I\u0027m keeping it around in case we want to compare its performance to that of the markbits again later. If so, we\u0027ll need to fix IPR based on the OSB because, as it is, it just handles the basic cases (e.g., no page lookups).",
+      "parentUuid": "39fe60b6_da7ca5d7",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 58
+      },
+      "revId": "caa337f11c640c28a6e695b6d27d167c774d6e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87ace09_41d8a923",
+        "filename": "test/unittests/heap/conservative-stack-visitor-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-07T09:08:49Z",
+      "side": 1,
+      "message": "The main difference between this set of tests and the corresponding ones in Oilpan\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/unittests/heap/cppgc/stack-unittest.cc;drc\u003d7a02c5c02613eb97b23695664830fbb2fc0ebaa2;l\u003d78\nis this line, and four more `EXPECT_FALSE` down below.\n\nThey are assuming that the pointer is not on the stack (or registers) at the time `IteratePointers` is called. I\u0027m pretty sure it won\u0027t be on the stack (unless `V8_NOINLINE` is ignored by the compiler) but in principle it could be in caller saved registers and I don\u0027t think there\u0027s a portable way of flushing those.\n\nWe can definitely argue that this is fragile but I wanted to test whether it will fail on the bots. It seems that it is not failing, so far.",
       "revId": "caa337f11c640c28a6e695b6d27d167c774d6e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
