@@ -33,6 +33,24 @@
       "message": "Is the problem that the linker puts global data (the `v8_flags` struct) in shared memory if you do a component build? Then not only the test will fail, but also d8 will fail on start-up, no?\nMaybe it\u0027s better to disable flag freezing by default in that configuration (in `flag-definitions.h`).",
       "revId": "921cdc74c627238f74c717095c88e517f33b1ae5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60843f1_a597d160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-10-07T15:41:31Z",
+      "side": 1,
+      "message": "\u003e Is the problem that the linker puts global data (the v8_flags struct) in shared memory if you do a component build? Then not only the test will fail, but also d8 will fail on start-up, no?\n\nYes, it looks like v8_flags are exported from libv8.so on Aix, so it is put into shared memory by the linker.\nAlso checked x64 Ubuntu and the same thing is happening, v8_flags is located in initialized data section of libv8.so\n(\"dump -X64 -Tv libv8.so\" and \"nm -D libv8.so\" respectively). I am not aware why v8 would fail on startup because of this, could you clarify?\n\n\u003e Maybe it\u0027s better to disable flag freezing by default in that configuration (in flag-definitions.h).\n\nThat could be a good idea for when os\u003daix and component_build\u003dtrue, but it only affects d8 and does not change the behavior of unittest (so it does not solve this test failure).\nPatch: https://chromium-review.googlesource.com/c/v8/v8/+/3935215",
+      "parentUuid": "cb033b62_984a2f13",
+      "revId": "921cdc74c627238f74c717095c88e517f33b1ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
