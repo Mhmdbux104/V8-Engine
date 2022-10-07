@@ -227,6 +227,24 @@
       "parentUuid": "a87ace09_41d8a923",
       "revId": "caa337f11c640c28a6e695b6d27d167c774d6e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6ca804_6c64606c",
+        "filename": "test/unittests/heap/conservative-stack-visitor-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-07T15:27:29Z",
+      "side": 1,
+      "message": "After our offline discussion, I\u0027m removing the negative tests with a comment.",
+      "parentUuid": "7c0fc385_049dfa33",
+      "revId": "caa337f11c640c28a6e695b6d27d167c774d6e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "836c072d_3115d1fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-07T15:27:29Z",
+      "side": 1,
+      "message": "I removed the negative tests and added a call to `MakeHeapIterable` before CSS, as this is required by IPR.",
+      "revId": "a5a39a0990ac45f316783e39120f9474c220a81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
