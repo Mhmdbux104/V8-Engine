@@ -34,6 +34,23 @@
       "parentUuid": "ada5776a_32325ba1",
       "revId": "3c9141167b1e085bedccb7fa632ee2bae26cb412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe446370_3a4f5e2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-07T19:59:12Z",
+      "side": 1,
+      "message": "This is just bad luck. When you added and reverted the dummy patchsets, the root cause was still not fixed. And the new attempt hit the bug again (which had a 36% chance as I learned...). By now the root cause is fixed, so I think to convince CQ to not reuse the old builds you might need to do the dummy-patchset dance once more... sorry for the inconvenience!",
+      "revId": "3c9141167b1e085bedccb7fa632ee2bae26cb412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
