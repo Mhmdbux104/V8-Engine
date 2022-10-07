@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7864d7ec_832f9882",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-10-07T08:40:13Z",
+      "side": 1,
+      "message": "you can use this property to add the current milestone to both of these builders (as mentioned in michaels note)",
+      "range": {
+        "startLine": 156,
+        "startChar": 8,
+        "endLine": 156,
+        "endChar": 28
+      },
+      "revId": "9cdf48f24f5101532584af82bbb61ccc91839bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
