@@ -22,6 +22,30 @@
       },
       "revId": "9cdf48f24f5101532584af82bbb61ccc91839bc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec11271c_60f201c4",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-07T08:53:43Z",
+      "side": 1,
+      "message": "Thanks. I forgot about that part.",
+      "parentUuid": "7864d7ec_832f9882",
+      "range": {
+        "startLine": 156,
+        "startChar": 8,
+        "endLine": 156,
+        "endChar": 28
+      },
+      "revId": "9cdf48f24f5101532584af82bbb61ccc91839bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
