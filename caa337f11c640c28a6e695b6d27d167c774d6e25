@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c2d68d_dfb9b06c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-07T08:28:21Z",
+      "side": 1,
+      "message": "Igor, PTAL at `V8HeapCompressionScheme::ProcessIntermediatePointers` (a better name is welcome). It\u0027s used in `src/heap/conservative-stack-visitor.cc:26`.",
+      "revId": "caa337f11c640c28a6e695b6d27d167c774d6e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd793c23_2c5654ed",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-10-07T08:11:52Z",
       "side": 1,
       "message": "What are you referring to here?",
+      "range": {
+        "startLine": 77,
+        "startChar": 19,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "revId": "caa337f11c640c28a6e695b6d27d167c774d6e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292daf78_55bcaea6",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-07T08:28:21Z",
+      "side": 1,
+      "message": "I think I just copied the comment from Oilpan.\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/visitor.cc;drc\u003db9539659f98e35ba63b84c1adf299a7a2590e07e;l\u003d102",
+      "parentUuid": "fd793c23_2c5654ed",
       "range": {
         "startLine": 77,
         "startChar": 19,
