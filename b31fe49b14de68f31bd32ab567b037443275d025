@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b48426f_79732147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-07T18:05:47Z",
+      "side": 1,
+      "message": "lgtm, good catch",
+      "revId": "b31fe49b14de68f31bd32ab567b037443275d025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcaab631_e86230dc",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-07T18:05:47Z",
+      "side": 1,
+      "message": "I know it currently makes not difference, but what about aligning this with the deferred builder and making it `ResultType\u0026\u0026 GetResult(bool)`?",
+      "range": {
+        "startLine": 277,
+        "startChar": 2,
+        "endLine": 277,
+        "endChar": 12
+      },
+      "revId": "b31fe49b14de68f31bd32ab567b037443275d025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
