@@ -6823,6 +6823,10 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
         isolate, date_until,
         Object::GetMethod(calendar, factory->dateUntil_string()),
         Nothing<DateDurationRecord>());
+    // To avoid double precision issue while months is very large,
+    // accumlate the one_year_months during the loop and added it once into
+    // months after the loop.
+    double added_months = 0;
     // d. Repeat, while years ≠ 0,
     while (result.years != 0) {
       // i. Let newRelativeTo be ? CalendarDateAdd(calendar, relativeTo,
@@ -6856,8 +6860,10 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
       // vii. Set years to years − sign.
       result.years -= sign;
       // viii. Set months to months + oneYearMonths.
-      result.months += one_year_months;
+      added_months += one_year_months;
     }
+    // Add added_months to months after the loop.
+    result.months += added_months;
     // 10. Else if largestUnit is "week", then
   } else if (largest_unit == Unit::kWeek) {
     // a. If calendar is undefined, then
@@ -6867,6 +6873,10 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
                                    NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
                                    Nothing<DateDurationRecord>());
     }
+    // To avoid double precision issue while days is very large,
+    // accumlate the moveResult.[[Days]]  during the loop and added it once into
+    // months after the loop.
+    double added_days = 0;
     // b. Repeat, while years ≠ 0,
     while (result.years != 0) {
       // i. Let moveResult be ? MoveRelativeDate(calendar, relativeTo, oneYear).
@@ -6879,10 +6889,11 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
       // ii. Set relativeTo to moveResult.[[RelativeTo]].
       relative_to = move_result.relative_to;
       // iii. Set days to days + moveResult.[[Days]].
-      result.days += move_result.days;
+      added_days += move_result.days;
       // iv. Set years to years - sign.
       result.years -= sign;
     }
+    // Do not add the added_days here, add it after the next loop.
     // c. Repeat, while months ≠ 0,
     while (result.months != 0) {
       // i. Let moveResult be ? MoveRelativeDate(calendar, relativeTo,
@@ -6896,10 +6907,11 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
       // ii. Set relativeTo to moveResult.[[RelativeTo]].
       relative_to = move_result.relative_to;
       // iii. Set days to days + moveResult.[[Days]].
-      result.days += move_result.days;
+      added_days += move_result.days;
       // iv. Set months to months - sign.
       result.months -= sign;
     }
+    result.days += added_days;
     // 11. Else,
   } else {
     // a. If any of years, months, and weeks are not zero, then
@@ -6911,6 +6923,10 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
                                      NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
                                      Nothing<DateDurationRecord>());
       }
+      // To avoid double precision issue while days is very large,
+      // accumlate the moveResult.[[Days]]  during the loop and added it once
+      // into months after the loop.
+      double added_days = 0;
       // b. Repeat, while years ≠ 0,
       while (result.years != 0) {
         // i. Let moveResult be ? MoveRelativeDate(calendar, relativeTo,
@@ -6924,10 +6940,12 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
         // ii. Set relativeTo to moveResult.[[RelativeTo]].
         relative_to = move_result.relative_to;
         // iii. Set days to days + moveResult.[[Days]].
-        result.days += move_result.days;
+        added_days += move_result.days;
         // iv. Set years to years - sign.
         result.years -= sign;
       }
+      // Do not add added_days here, add it after the months and weeks loop.
+
       // c. Repeat, while months ≠ 0,
       while (result.months != 0) {
         // i. Let moveResult be ? MoveRelativeDate(calendar, relativeTo,
@@ -6941,10 +6959,12 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
         // ii. Set relativeTo to moveResult.[[RelativeTo]].
         relative_to = move_result.relative_to;
         // iii. Set days to days + moveResult.[[Days]].
-        result.days += move_result.days;
+        added_days += move_result.days;
         // iv. Set months to years - sign.
         result.months -= sign;
       }
+      // Do not add added_days here, add it after the weeks loop.
+
       // d. Repeat, while weeks ≠ 0,
       while (result.weeks != 0) {
         // i. Let moveResult be ? MoveRelativeDate(calendar, relativeTo,
@@ -6958,10 +6978,11 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
         // ii. Set relativeTo to moveResult.[[RelativeTo]].
         relative_to = move_result.relative_to;
         // iii. Set days to days + moveResult.[[Days]].
-        result.days += move_result.days;
+        added_days += move_result.days;
         // iv. Set weeks to years - sign.
         result.weeks -= sign;
       }
+      result.days += added_days;
     }
   }
   // 12. Return ? CreateDateDurationRecord(years, months, weeks, days).
