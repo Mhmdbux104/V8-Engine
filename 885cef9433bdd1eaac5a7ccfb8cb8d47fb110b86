@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5471d9a5_9ca190d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-10-09T07:35:24Z",
+      "side": 1,
+      "message": "Currently, the only way to set the host-defined options for modules is still to set the host-defined options in the `ScriptOrigin` and pass it to the `ScriptCompiler::CompileModule`. The `ScriptOrigin` still verifies that the host-defined options is a primitive array (`ScriptOrigin::VerifyHostDefinedOptions`). Should we remove the `ScriptOrigin` verification on the host-defined options or add a parameter `host_defined_options` to `Module::Evaluate`, just like `Script::Run`?",
+      "revId": "885cef9433bdd1eaac5a7ccfb8cb8d47fb110b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6b542ac_5e9b4723",
         "filename": "src/api/api.cc",
         "patchSetId": 50
