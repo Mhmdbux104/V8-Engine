@@ -621,6 +621,11 @@ DEFINE_INT(bytecode_size_allowance_per_tick, 150,
 DEFINE_INT(
     max_bytecode_size_for_early_opt, 81,
     "Maximum bytecode length for a function to be optimized on the first tick")
+DEFINE_INT(early_stable_invocation_count, 10,
+           "the number of invocation count threshold feedback become stable")
+DEFINE_INT(invocation_count_before_optimization, 600,
+           "the number of invocation count before considering this function "
+           "for optimization")
 
 // Flags for inline caching and feedback vectors.
 DEFINE_BOOL(use_ic, true, "use inline caching")

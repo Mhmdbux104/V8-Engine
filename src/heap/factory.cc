@@ -517,6 +517,7 @@ Handle<FeedbackVector> Factory::NewFeedbackVector(
                                   kReleaseStore);
   vector.set_length(length);
   vector.set_invocation_count(0);
+  vector.set_last_update_invocation_count(0);
   vector.set_profiler_ticks(0);
   vector.set_placeholder0(0);
   vector.reset_osr_state();
