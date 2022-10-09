@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "464d2aa4_1878894e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-10-09T08:11:32Z",
+      "side": 1,
+      "message": "I have attended to all your nits in the new revision and tested (the serializer output) w/ chrome dev tools; it seems to be working as expected.",
+      "revId": "6f9267e6da0b122fe3909c7fdcb96228515c595c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
