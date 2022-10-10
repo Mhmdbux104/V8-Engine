@@ -1270,6 +1270,11 @@ PipelineCompilationJob::Status PipelineCompilationJob::FinalizeJobImpl(
     }
     return FAILED;
   }
+  if (compilation_info()->closure()->feedback_vector().deopt_in_compilation()) {
+    compilation_info()->closure()->feedback_vector().set_deopt_in_compilation(
+        false);
+    return RetryOptimization(BailoutReason::kBailedOutDueToDependencyChange);
+  }
   if (!pipeline_.CommitDependencies(code)) {
     return RetryOptimization(BailoutReason::kBailedOutDueToDependencyChange);
   }

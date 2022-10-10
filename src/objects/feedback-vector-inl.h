@@ -219,6 +219,14 @@ base::Optional<CodeT> FeedbackVector::GetOptimizedOsrCode(Isolate* isolate,
   return codet;
 }
 
+bool FeedbackVector::deopt_in_compilation() const {
+  return DeoptInCompilationBit::decode(flags());
+}
+
+void FeedbackVector::set_deopt_in_compilation(bool value) {
+  set_flags(DeoptInCompilationBit::update(flags(), value));
+}
+
 // Conversion from an integer index to either a slot or an ic slot.
 // static
 FeedbackSlot FeedbackVector::ToSlot(intptr_t index) {
