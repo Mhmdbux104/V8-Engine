@@ -2169,6 +2169,28 @@ Local<Value> Script::GetResourceName() {
       i::handle(i::Script::cast(sfi.script()).name(), i_isolate));
 }
 
+std::vector<int> Script::GetCompiledLazyFunctionPositions() const {
+  i::DisallowGarbageCollection no_gc;
+  i::Handle<i::JSFunction> func = Utils::OpenHandle(this);
+  i::Isolate* i_isolate = func->GetIsolate();
+  i::SharedFunctionInfo sfi = (*func).shared();
+  CHECK(sfi.script().IsScript());
+  i::Script script = i::Script::cast(sfi.script());
+  i::Object maybe_list = script.compiled_lazy_function_positions();
+
+  std::vector<int> result;
+  if (!maybe_list.IsUndefined(i_isolate)) {
+    i::ArrayList list = i::ArrayList::cast(list);
+    result.reserve(list.Length());
+    for (int i = 0; i < list.Length(); ++i) {
+      i::Object item = list.Get(i);
+      CHECK(item.IsSmi());
+      result.emplace_back(i::Smi::ToInt(item));
+    }
+  }
+  return result;
+}
+
 // static
 Local<PrimitiveArray> PrimitiveArray::New(Isolate* v8_isolate, int length) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);

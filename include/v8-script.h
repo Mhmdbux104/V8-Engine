@@ -339,6 +339,8 @@ class V8_EXPORT Script {
    * ScriptOrigin. This can be either a v8::String or v8::Undefined.
    */
   Local<Value> GetResourceName();
+
+  std::vector<int> GetCompiledLazyFunctionPositions() const;
 };
 
 enum class ScriptType { kClassic, kModule };
