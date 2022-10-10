@@ -16,6 +16,23 @@
       "message": "Deepti, mind stamping this reland for an incorrect revert?",
       "revId": "cad91c4e0b286a71eb996474be4473833f333d57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f50d964_a2b6d3aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-10-10T21:20:50Z",
+      "side": 1,
+      "message": "Sure, rubberstamp +1",
+      "revId": "cad91c4e0b286a71eb996474be4473833f333d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
