@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d93febe_e9ca847c",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab501bd7_d7ce35e1",
+      "range": {
+        "startLine": 109,
+        "startChar": 21,
+        "endLine": 110,
+        "endChar": 62
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cf7f4f3_d992fe96",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-07T14:58:57Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 119,
+        "startChar": 22,
+        "endLine": 120,
+        "endChar": 63
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "730d4d94_3df0adc3",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cf7f4f3_d992fe96",
       "range": {
         "startLine": 119,
         "startChar": 22,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f3af53_2c5a81e7",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd910b06_90076d48",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 128,
+        "endChar": 58
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dbd7234_c36e5613",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-10-07T14:58:57Z",
       "side": 1,
       "message": "This is redundant with l.121.",
+      "range": {
+        "startLine": 145,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 7
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b58fe254_5963233b",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dbd7234_c36e5613",
       "range": {
         "startLine": 145,
         "startChar": 6,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad796ed6_2cf48619",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7203430c_25d147fa",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 151,
+        "endChar": 62
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c00c11ff_693a7928",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-10-07T14:58:57Z",
       "side": 1,
       "message": "nit: Please add braces.",
+      "range": {
+        "startLine": 394,
+        "startChar": 6,
+        "endLine": 394,
+        "endChar": 51
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56efe11b_2fb10647",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c00c11ff_693a7928",
       "range": {
         "startLine": 394,
         "startChar": 6,
@@ -181,6 +325,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "936644c8_54add598",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "We are in the case that the right-hand side is a constant, so the division will be replaced with a multiplication, which should be faster (seems to be 3-4x faster on modern architectures: https://dougallj.github.io/applecpu/firestorm-int.html, https://www.agner.org/optimize/instruction_tables.pdf).",
+      "parentUuid": "fc342bd3_ced7db13",
+      "range": {
+        "startLine": 797,
+        "startChar": 10,
+        "endLine": 799,
+        "endChar": 18
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e4e0bc9_5205648e",
         "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
         "patchSetId": 12
@@ -192,6 +360,30 @@
       "writtenOn": "2022-10-07T14:58:57Z",
       "side": 1,
       "message": "nit: Please add braces.",
+      "range": {
+        "startLine": 958,
+        "startChar": 6,
+        "endLine": 958,
+        "endChar": 64
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45021054_f5659de4",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e4e0bc9_5205648e",
       "range": {
         "startLine": 958,
         "startChar": 6,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a923a8e6_d4dc95a5",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "782f1bea_3307deaa",
+      "range": {
+        "startLine": 1139,
+        "startChar": 8,
+        "endLine": 1139,
+        "endChar": 21
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7174bdb_6722a7a7",
@@ -238,6 +454,30 @@
       "writtenOn": "2022-10-07T14:58:57Z",
       "side": 1,
       "message": "x",
+      "range": {
+        "startLine": 1237,
+        "startChar": 11,
+        "endLine": 1237,
+        "endChar": 12
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4046f846_e6551363",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7174bdb_6722a7a7",
       "range": {
         "startLine": 1237,
         "startChar": 11,
@@ -273,6 +513,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb47a8ea_ed0feee5",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "I\u0027ll add a comment:\nWe only perform the transformation if the shift is not used yet, to avoid keeping both the shift and x alive.\n\nAlso, I just realised we need to check `saturated_use_count \u003d\u003d 0` to achieve this effect :)",
+      "parentUuid": "f981e177_c6e779f2",
+      "range": {
+        "startLine": 1275,
+        "startChar": 12,
+        "endLine": 1275,
+        "endChar": 46
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "937efd79_a9550679",
         "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
         "patchSetId": 12
@@ -284,6 +548,30 @@
       "writtenOn": "2022-10-07T14:58:57Z",
       "side": 1,
       "message": "nit: Can you please document why this works?",
+      "range": {
+        "startLine": 1456,
+        "startChar": 36,
+        "endLine": 1456,
+        "endChar": 52
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f3c717_294ac0bd",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "I restructured the code, it should be clearer now.",
+      "parentUuid": "937efd79_a9550679",
       "range": {
         "startLine": 1456,
         "startChar": 36,
@@ -317,6 +605,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ada996a_f28e0c51",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14f40ff3_2999c9d6",
+      "range": {
+        "startLine": 1466,
+        "startChar": 6,
+        "endLine": 1466,
+        "endChar": 79
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "682d638f_4cd5bb2b",
@@ -330,6 +642,30 @@
       "writtenOn": "2022-10-07T14:58:57Z",
       "side": 1,
       "message": "nit: Please add a description for this function.",
+      "range": {
+        "startLine": 1579,
+        "startChar": 10,
+        "endLine": 1579,
+        "endChar": 27
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da68b744_1badee07",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "682d638f_4cd5bb2b",
       "range": {
         "startLine": 1579,
         "startChar": 10,
@@ -363,6 +699,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd870e3d_fa1bc2da",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3860e6b0_69995203",
+      "range": {
+        "startLine": 1717,
+        "startChar": 10,
+        "endLine": 1717,
+        "endChar": 30
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbd59271_9638db4b",
@@ -376,6 +736,30 @@
       "writtenOn": "2022-10-07T14:58:57Z",
       "side": 1,
       "message": "nit: If this is important, maybe also add `x \u0026 k \u003d\u003d k`?",
+      "range": {
+        "startLine": 1898,
+        "startChar": 6,
+        "endLine": 1898,
+        "endChar": 51
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79dfc69c_4ea8193f",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1898,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T10:02:45Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t see how?",
+      "parentUuid": "dbd59271_9638db4b",
       "range": {
         "startLine": 1898,
         "startChar": 6,
