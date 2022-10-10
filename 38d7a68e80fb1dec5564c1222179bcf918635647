@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "38d7a68e80fb1dec5564c1222179bcf918635647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09e10d93_c5554ca4",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3620,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-10-10T15:32:18Z",
+      "side": 1,
+      "message": "a little weird to have the imbalance between FBV / scratch1 if they are both scratch registers at this point",
+      "revId": "38d7a68e80fb1dec5564c1222179bcf918635647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
