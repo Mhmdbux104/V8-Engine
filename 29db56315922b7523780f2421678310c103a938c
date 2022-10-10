@@ -68,6 +68,23 @@
       "message": "This would need changing too",
       "revId": "29db56315922b7523780f2421678310c103a938c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2064d42e_a076aa6f",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-10T09:53:50Z",
+      "side": 1,
+      "message": "I just found this include, which is in a weird position. Was this auto-inserted? Maybe you want to configure your editor to avoid that?",
+      "revId": "29db56315922b7523780f2421678310c103a938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
