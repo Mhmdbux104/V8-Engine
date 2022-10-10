@@ -1810,6 +1810,12 @@ void TranslatedState::EnsureCapturedObjectAllocatedAt(
     }
 
     default:
+      // JSObjects with fields stored using a special representation, such as
+      // sandboxed pointers our bounded sizes, cannot curently be materialized.
+      CHECK_NE(map->instance_type(), JS_ARRAY_BUFFER_TYPE);
+      CHECK_NE(map->instance_type(), JS_TYPED_ARRAY_TYPE);
+      CHECK_NE(map->instance_type(), JS_DATA_VIEW_TYPE);
+
       EnsureJSObjectAllocated(slot, map);
       int remaining_children_count = slot->GetChildrenCount() - 1;
 

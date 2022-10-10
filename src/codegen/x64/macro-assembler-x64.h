@@ -635,6 +635,7 @@ class V8_EXPORT_PRIVATE TurboAssembler
   // Encode and store a SandboxedPointer to the heap.
   void StoreSandboxedPointerField(Operand dst_field_operand, Register value);
 
+  // Load and decode a SandboxedPointer from the heap.
   enum class IsolateRootLocation { kInScratchRegister, kInRootRegister };
   // Loads a field containing off-heap pointer and does necessary decoding
   // if sandboxed external pointers are enabled.

@@ -313,7 +313,8 @@ void MemoryOptimizer::VisitLoadFromObject(Node* node,
          node->opcode() == IrOpcode::kLoadImmutableFromObject);
   Reduction reduction = memory_lowering()->ReduceLoadFromObject(node);
   EnqueueUses(node, state);
-  if (V8_MAP_PACKING_BOOL && reduction.replacement() != node) {
+  if (reduction.replacement() != node) {
+    CHECK(V8_MAP_PACKING_BOOL || V8_ENABLE_SANDBOX_BOOL);
     ReplaceUsesAndKillNode(node, reduction.replacement());
   }
 }
