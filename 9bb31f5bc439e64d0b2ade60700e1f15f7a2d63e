@@ -34,6 +34,24 @@
       "parentUuid": "15952235_4b7fff24",
       "revId": "9bb31f5bc439e64d0b2ade60700e1f15f7a2d63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "127f994f_d18c33a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-10T15:29:00Z",
+      "side": 1,
+      "message": "Ah, indeed. Great catch!\n\nI am wondering whether this could happen already on tip-of-tree with OLD_TO_NEW slots. That may cause some crashes AFAIU.\n\nLocally I was able to fix this by always passing ClearRecordedSlots::kYes at this line here (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/string.cc;l\u003d254;drc\u003d416bc691f0aab3a1f344b673df60a00b26cd482a;bpv\u003d1;bpt\u003d1?q\u003dString::MakeThin\u0026ss\u003dchromium). It should then clear the slots if `!page-\u003eDoneSweeping()` is true. If the condition is false instead, we don\u0027t clear slots but also don\u0027t verify their absence. So while subtle I think this should work - although I didn\u0027t try it on bots.\n\nI guess it would be a bit nicer if we would ensure `has_pointers` is set to `true` for external strings as well? Wdyt?",
+      "parentUuid": "7b42a096_96e3febf",
+      "revId": "9bb31f5bc439e64d0b2ade60700e1f15f7a2d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
