@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60473a3f_bd8e516d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-10T08:06:52Z",
+      "side": 1,
+      "message": "PTAL, diff between PS1 and PS2 shows the newly added early exit if we don\u0027t find the right ScopeInfo for our DCHECK.",
+      "revId": "b0021f906ec1e41ad9c6a9e61bcaa7c953994b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
