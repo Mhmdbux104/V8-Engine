@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35ae44d1_1789329f",
+        "filename": "src/compiler/turboshaft/graph.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T09:37:08Z",
+      "side": 1,
+      "message": "If we always compute dominators on the fly, these two cases can go away and the last one is good enough.",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 5
+      },
+      "revId": "303849b173df1cd3e087b279499c038a2c3ea3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4b8f0ea_d81347ee",
         "filename": "src/compiler/turboshaft/optimization-phase.h",
         "patchSetId": 3
