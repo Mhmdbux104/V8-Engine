@@ -121,6 +121,24 @@
       "message": "IIUC, this has to be `kInt64` so that the `type \u003d\u003d MachineType::BoundedSize()` in code-generator.cc in line 1174 works correctly after the deopt machine type has been determined to be `MachineSemantic::kInt64` in `DeoptMachineTypeOf` in simplified-lowering.cc. But please double check that this is correct :)",
       "revId": "3d0c6a03d1a0d92cdaa894892dc355565c856c80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b701e189_9002917d",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-10-10T16:15:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7527f137_1dfb3ccb",
+      "revId": "3d0c6a03d1a0d92cdaa894892dc355565c856c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
