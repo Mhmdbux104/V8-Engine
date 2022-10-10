@@ -331,6 +331,9 @@ using WasmExceptionsEnabledCallback = bool (*)(Local<Context> context);
 using SharedArrayBufferConstructorEnabledCallback =
     bool (*)(Local<Context> context);
 
+// --- JavaScript compilation callbacks ---
+using LazyFunctionCompiledCallback = void (*)(uint8_t* data, size_t length);
+
 /**
  * HostImportModuleDynamicallyCallback is called when we
  * require the embedder to load a module. This is used as part of the dynamic

@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <memory>
 
+#include <time.h>
+
 #include "src/api/api-inl.h"
 #include "src/asmjs/asm-js.h"
 #include "src/ast/prettyprinter.h"
@@ -2546,6 +2548,56 @@ bool Compiler::Compile(Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
   if (v8_flags.always_sparkplug) {
     CompileAllWithBaseline(isolate, finalize_unoptimized_compilation_data_list);
   }
+
+  // Store compile event in the script
+  if (true /* enable tracking lazy compiles*/) {
+    Handle<ArrayList> list;
+    if (script->compiled_lazy_function_positions().IsUndefined()) {
+      constexpr int kInitialLazyFunctionPositionListSize = 100;
+      list = ArrayList::New(isolate, kInitialLazyFunctionPositionListSize);
+    } else {
+      list = handle(ArrayList::cast(script->compiled_lazy_function_positions()), isolate);
+    }
+    list = ArrayList::Add(isolate, list, Smi::FromInt(shared_info->StartPosition()));
+    script->set_compiled_lazy_function_positions(*list);
+  }
+
+  clock_t t = clock();
+
+  for (int temp = 0; temp < 100; ++temp) { // Just for measuring the time
+
+  while (true) {
+    if (isolate->lazy_function_compiled_callback() == nullptr) break;
+
+    Object name = script->name();
+    if (!name.IsString()) break;
+    String name_string = String::cast(name);
+    if (!name_string.IsOneByteRepresentation()) break;
+    int start = shared_info->StartPosition();
+    int length = name_string.length() + 2; // name : <position> \n
+    while (start > 0) {
+      ++length;
+      start /= 10;
+    }
+    std::unique_ptr<uint8_t[]> data(new uint8_t[length]);
+    String::WriteToFlat(name_string, data.get(), 0, name_string.length());
+    start = shared_info->StartPosition();
+    int i = length - 1;
+    data[i--] = '\0';
+    while (start > 0) {
+      data[i--] = (start % 10) + '0';
+      start /= 10;
+    }
+    data[i] = ':';
+    isolate->lazy_function_compiled_callback()(data.get(), length);
+    // FIXME: the script names are long, hash them already now
+    break;
+  }
+  }
+  t = clock() - t;
+  double time_ms = ((double)t * 1000)/CLOCKS_PER_SEC; //
+  printf("time: %f\n", time_ms);
+
 
   DCHECK(!isolate->has_pending_exception());
   DCHECK(is_compiled_scope->is_compiled());
