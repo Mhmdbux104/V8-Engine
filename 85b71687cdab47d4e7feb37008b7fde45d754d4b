@@ -16,6 +16,63 @@
       "message": "@Clemens: Could you do an OWNER review of `src/base`?",
       "revId": "85b71687cdab47d4e7feb37008b7fde45d754d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0334045b_9b048437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-10T10:18:09Z",
+      "side": 1,
+      "message": "base LGTM with nits.",
+      "revId": "85b71687cdab47d4e7feb37008b7fde45d754d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4417e0c2_5790c4d9",
+        "filename": "src/base/bits.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-10T10:18:09Z",
+      "side": 1,
+      "message": "`ReverseBytes`.",
+      "range": {
+        "startLine": 73,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 14
+      },
+      "revId": "85b71687cdab47d4e7feb37008b7fde45d754d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16bcf165_af2966b6",
+        "filename": "src/base/bits.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-10T10:18:09Z",
+      "side": 1,
+      "message": "Wouldn\u0027t a ternary be easier to understand than the max?\nIt also should not produce more code.",
+      "revId": "85b71687cdab47d4e7feb37008b7fde45d754d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
