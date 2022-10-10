@@ -2158,6 +2158,14 @@ size_t Heap::PerformGarbageCollection(
 
   collection_barrier_->StopTimeToCollectionTimer();
 
+  if (isolate()->is_shared_heap_isolate() &&
+      collector == GarbageCollector::MARK_COMPACTOR) {
+    isolate()->global_safepoint()->IterateClientIsolates([](Isolate* client) {
+      if (client->is_shared_heap_isolate()) return;
+      client->heap()->MakeHeapIterable();
+    });
+  }
+
   HeapVerifier::VerifyHeapIfEnabled(this);
 
   if (isolate()->is_shared_heap_isolate()) {
@@ -4675,7 +4683,7 @@ void Heap::IterateRootsIncludingClients(RootVisitor* v,
                                         base::EnumSet<SkipRoot> options) {
   IterateRoots(v, options);
 
-  if (isolate()->is_shared()) {
+  if (isolate()->is_shared_heap_isolate()) {
     isolate()->global_safepoint()->IterateClientIsolates(
         [v, options](Isolate* client) {
           client->heap()->IterateRoots(v, options);
@@ -4683,11 +4691,46 @@ void Heap::IterateRootsIncludingClients(RootVisitor* v,
   }
 }
 
+class ClientRootVisitor : public RootVisitor {
+ public:
+  explicit ClientRootVisitor(RootVisitor* actual_visitor)
+      : actual_visitor_(actual_visitor) {}
+
+  void VisitRootPointers(Root root, const char* description,
+                         FullObjectSlot start, FullObjectSlot end) final {
+    for (FullObjectSlot p = start; p < end; ++p) {
+      MaybeForwardSlot(root, description, p);
+    }
+  }
+
+  void VisitRunningCode(FullObjectSlot slot) final {
+#if DEBUG
+    HeapObject object = HeapObject::cast(*slot);
+    DCHECK(!object.InSharedWritableHeap());
+#endif
+  }
+
+ private:
+  void MaybeForwardSlot(Root root, const char* description,
+                        FullObjectSlot slot) {
+    Object object = *slot;
+    if (!object.IsHeapObject()) return;
+    HeapObject heap_object = HeapObject::cast(object);
+    if (heap_object.InSharedWritableHeap())
+      actual_visitor_->VisitRootPointer(root, description, slot);
+  }
+
+  RootVisitor* const actual_visitor_;
+};
+
 void Heap::IterateRootsFromStackIncludingClient(RootVisitor* v) {
   IterateStackRoots(v);
-  if (isolate()->is_shared()) {
+  if (isolate()->is_shared_heap_isolate()) {
+    ClientRootVisitor client_root_visitor(v);
     isolate()->global_safepoint()->IterateClientIsolates(
-        [v](Isolate* client) { client->heap()->IterateStackRoots(v); });
+        [v = &client_root_visitor](Isolate* client) {
+          client->heap()->IterateStackRoots(v);
+        });
   }
 }
 
