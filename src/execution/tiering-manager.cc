@@ -11,6 +11,7 @@
 #include "src/codegen/compilation-cache.h"
 #include "src/codegen/compiler.h"
 #include "src/codegen/pending-optimization-table.h"
+#include "src/common/globals.h"
 #include "src/diagnostics/code-tracer.h"
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
@@ -300,13 +301,14 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
     // OSR kicks in only once we've previously decided to tier up, but we are
     // still in the lower-tier frame (this implies a long-running loop).
     //
-    // TODO(v8:7700): In the presence of Maglev, OSR is triggered much earlier
-    // than with the old pipeline since we tier up to Maglev earlier which
-    // affects both conditions above. This *seems* fine (when stuck in a loop
-    // we want to tier up, regardless of the active tier), but we may want to
-    // think about this again at some point.
-    if (SmallEnoughForOSR(isolate_, function, code_kind)) {
-      TryIncrementOsrUrgency(isolate_, function);
+    // TODO(v8:7700): Currently we can only OSR to TurboFan, so we should only
+    // kick off OSR if TurboFan is available (or pending).
+    if (IsRequestTurbofan_Concurrent(tiering_state) ||
+        IsRequestTurbofan_Synchronous(tiering_state) ||
+        function.HasAvailableCodeKind(CodeKind::TURBOFAN)) {
+      if (SmallEnoughForOSR(isolate_, function, code_kind)) {
+        TryIncrementOsrUrgency(isolate_, function);
+      }
     }
 
     // Return unconditionally and don't run through the optimization decision
