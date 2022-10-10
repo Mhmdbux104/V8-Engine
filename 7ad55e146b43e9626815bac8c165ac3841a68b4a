@@ -39,6 +39,30 @@
       },
       "revId": "7ad55e146b43e9626815bac8c165ac3841a68b4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33cfc224_a4b38a32",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6613,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-10-10T05:56:07Z",
+      "side": 1,
+      "message": "I briefly discussed this with Jaro: My thinking here is that if you use comma here then you only use `y` for the side effect (the result is discarded). So `y` is basically a statement here in the mental model. You could also rewrite this to `y; x \u003d z`, but for syntactic preferences the developer chose the comma.",
+      "parentUuid": "7a1ec6d6_ec485859",
+      "range": {
+        "startLine": 6613,
+        "startChar": 24,
+        "endLine": 6613,
+        "endChar": 28
+      },
+      "revId": "7ad55e146b43e9626815bac8c165ac3841a68b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
