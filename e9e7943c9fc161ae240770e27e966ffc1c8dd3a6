@@ -35,6 +35,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece5bc20_6f8d7b01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-10T09:50:58Z",
+      "side": 1,
+      "message": "Thanks, LGTM with nits. I think we should reorder the builtin code on all architectures to make it more streamlined in the fast path, as commented on x64.",
+      "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb14524c_682fe946",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-10T09:50:58Z",
+      "side": 1,
+      "message": "nit: Missing \")\".",
+      "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14680176_d1ea47ba",
@@ -86,6 +120,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e4b47b_a528c5a8",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-10T09:50:58Z",
+      "side": 1,
+      "message": "Retracted :)",
+      "parentUuid": "7bbadd53_20a6be3e",
+      "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f51e3078_fe9ca732",
@@ -99,6 +151,30 @@
       "writtenOn": "2022-10-07T13:11:22Z",
       "side": 1,
       "message": "Again: This special handling is not redundant.",
+      "range": {
+        "startLine": 1256,
+        "startChar": 0,
+        "endLine": 1258,
+        "endChar": 1
+      },
+      "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0bbdb3_f46f9d1b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-10T09:50:58Z",
+      "side": 1,
+      "message": "Sorry, typo. I meant \"is redundant\" or \"is not required\".",
+      "parentUuid": "f51e3078_fe9ca732",
       "range": {
         "startLine": 1256,
         "startChar": 0,
