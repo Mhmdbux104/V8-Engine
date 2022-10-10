@@ -52,6 +52,24 @@
       "parentUuid": "7b42a096_96e3febf",
       "revId": "9bb31f5bc439e64d0b2ade60700e1f15f7a2d63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c9d8d7_b4d95987",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-10-10T21:40:41Z",
+      "side": 1,
+      "message": "Thanks for the pointers. I\u0027ve locally applied that fix for the reland and renamed `has_pointers` to `may_contain_recorded_slots`. I\u0027ve also filed https://bugs.chromium.org/p/v8/issues/detail?id\u003d13374 to see if this requires a more general fix for multiple consecutive transitions for the same string object.",
+      "parentUuid": "127f994f_d18c33a7",
+      "revId": "9bb31f5bc439e64d0b2ade60700e1f15f7a2d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
