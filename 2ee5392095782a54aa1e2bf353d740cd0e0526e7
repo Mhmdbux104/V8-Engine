@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b871c6ec_8a6fd73b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-10T10:21:35Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "2ee5392095782a54aa1e2bf353d740cd0e0526e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54158d6c_192fe1ec",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-10T10:21:35Z",
+      "side": 1,
+      "message": "Nit: is this not the same as JSCall?",
+      "range": {
+        "startLine": 2327,
+        "startChar": 6,
+        "endLine": 2327,
+        "endChar": 79
+      },
+      "revId": "2ee5392095782a54aa1e2bf353d740cd0e0526e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
