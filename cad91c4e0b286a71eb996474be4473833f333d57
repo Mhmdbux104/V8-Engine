@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f809e90_e6880b97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-10-10T21:13:44Z",
+      "side": 1,
+      "message": "Deepti, mind stamping this reland for an incorrect revert?",
+      "revId": "cad91c4e0b286a71eb996474be4473833f333d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
