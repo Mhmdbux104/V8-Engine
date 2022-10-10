@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5a8327_167c5dbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-10T08:48:07Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "144bd53db288932d4caa70cad8c76b89a122b713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4454a5d_a7cd2f47",
+        "filename": "flakes/flakes.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-10T08:48:07Z",
+      "side": 1,
+      "message": "The one below is about the same test, but on a different platform and for a different bug report. So keeping both entries.",
+      "range": {
+        "startLine": 93,
+        "startChar": 43,
+        "endLine": 93,
+        "endChar": 79
+      },
+      "revId": "144bd53db288932d4caa70cad8c76b89a122b713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
