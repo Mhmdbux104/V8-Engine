@@ -347,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d59358a_22f59598",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-10-10T11:48:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "936644c8_54add598",
+      "range": {
+        "startLine": 797,
+        "startChar": 10,
+        "endLine": 799,
+        "endChar": 18
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e4e0bc9_5205648e",
@@ -535,6 +559,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d5eaacb_b9262abd",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-10-10T11:48:42Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "fb47a8ea_ed0feee5",
+      "range": {
+        "startLine": 1275,
+        "startChar": 12,
+        "endLine": 1275,
+        "endChar": 46
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "937efd79_a9550679",
@@ -572,6 +620,30 @@
       "side": 1,
       "message": "I restructured the code, it should be clearer now.",
       "parentUuid": "937efd79_a9550679",
+      "range": {
+        "startLine": 1456,
+        "startChar": 36,
+        "endLine": 1456,
+        "endChar": 52
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f22776_01e018f0",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-10-10T11:48:42Z",
+      "side": 1,
+      "message": "I see, thanks.",
+      "parentUuid": "a5f3c717_294ac0bd",
       "range": {
         "startLine": 1456,
         "startChar": 36,
@@ -760,6 +832,30 @@
       "side": 1,
       "message": "Hmm, I don\u0027t see how?",
       "parentUuid": "dbd59271_9638db4b",
+      "range": {
+        "startLine": 1898,
+        "startChar": 6,
+        "endLine": 1898,
+        "endChar": 51
+      },
+      "revId": "a06b915ff4ca95363bb31e1f93f50cbd8f50cfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba600d26_ae067645",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1898,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-10-10T11:48:42Z",
+      "side": 1,
+      "message": "Right, there is no easy way to simplify the general case.",
+      "parentUuid": "79dfc69c_4ea8193f",
       "range": {
         "startLine": 1898,
         "startChar": 6,
