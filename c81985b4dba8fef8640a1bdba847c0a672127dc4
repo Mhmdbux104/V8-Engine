@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "c81985b4dba8fef8640a1bdba847c0a672127dc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "556f9af8_70315edf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-10T13:55:23Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c81985b4dba8fef8640a1bdba847c0a672127dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a427a0a0_f362a2f6",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-10T13:55:23Z",
+      "side": 1,
+      "message": "Nit: Should we DCHECK here that `is_sweeping_on_mutator_thread_` and `is_marking_` aren\u0027t both true at the same time?",
+      "revId": "c81985b4dba8fef8640a1bdba847c0a672127dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
