@@ -209,7 +209,7 @@ class DominatorForwardTreeNode {
     return result;
   }
 
- private:
+ protected:
   friend class Block;
 
   Derived* neighboring_child_ = nullptr;
@@ -229,11 +229,18 @@ class RandomAccessStackDominatorNode
   Derived* GetDominator() { return nxt_; }
 
   // Returns the lowest common dominator of {this} and {other}.
-  Derived* GetCommonDominator(RandomAccessStackDominatorNode<Derived>* other);
+  Derived* GetCommonDominator(
+      RandomAccessStackDominatorNode<Derived>* other) const;
+
+  bool IsDominatedBy(const Derived* other) const {
+    // TODO(dmercadier): we don't have to call GetCommonDominator and could
+    // determine quicker that {this} isn't dominated by {other}.
+    return GetCommonDominator(other) == other;
+  }
 
   int Depth() const { return len_; }
 
- private:
+ protected:
   friend class Graph;
   friend class DominatorForwardTreeNode<Derived>;
 
@@ -254,9 +261,11 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   bool IsLoopOrMerge() const { return IsLoop() || IsMerge(); }
   bool IsLoop() const { return kind_ == Kind::kLoopHeader; }
   bool IsMerge() const { return kind_ == Kind::kMerge; }
+  bool IsBranchTarget() const { return kind_ == Kind::kBranchTarget; }
   bool IsHandler() const { return false; }
   bool IsSwitchCase() const { return false; }
   Kind kind() const { return kind_; }
+  void SetKind(Kind kind) { kind_ = kind; }
 
   BlockIndex index() const { return index_; }
 
@@ -319,6 +328,10 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     DCHECK(end_.valid());
     return end_;
   }
+
+  // Computes the dominators of the this block, assuming that the dominators of
+  // its predecessors are already computed.
+  void ComputeDominator();
 
   void PrintDominatorTree(
       std::vector<const char*> tree_symbols = std::vector<const char*>(),
