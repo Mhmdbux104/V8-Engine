@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cafa0f1_900663a0",
+        "filename": "src/compiler/turboshaft/graph.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-10T11:54:50Z",
+      "side": 1,
+      "message": "Actually, I like having separate kBranchTarget and kLoopHeader cases, because:\n  - they each come with a comment explaining what is happening and why\n  - they each come with a DCHECK that could be useful to catch bugs.\nWhat do you think?",
+      "parentUuid": "ba2912eb_060d7c07",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 5
+      },
+      "revId": "303849b173df1cd3e087b279499c038a2c3ea3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4b8f0ea_d81347ee",
