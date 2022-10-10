@@ -209,7 +209,7 @@ class DominatorForwardTreeNode {
     return result;
   }
 
- private:
+ protected:
   friend class Block;
 
   Derived* neighboring_child_ = nullptr;
@@ -229,11 +229,18 @@ class RandomAccessStackDominatorNode
   Derived* GetDominator() { return nxt_; }
 
   // Returns the lowest common dominator of {this} and {other}.
-  Derived* GetCommonDominator(RandomAccessStackDominatorNode<Derived>* other);
+  Derived* GetCommonDominator(
+      RandomAccessStackDominatorNode<Derived>* other) const;
+
+  bool IsDominatedBy(const Derived* other) const {
+    // TODO(dmercadier): we don't have to call GetCommonDominator and could
+    // determine quicker that {this} isn't dominated by {other}.
+    return GetCommonDominator(other) == other;
+  }
 
   int Depth() const { return len_; }
 
- private:
+ protected:
   friend class Graph;
   friend class DominatorForwardTreeNode<Derived>;
 
@@ -254,9 +261,11 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   bool IsLoopOrMerge() const { return IsLoop() || IsMerge(); }
   bool IsLoop() const { return kind_ == Kind::kLoopHeader; }
   bool IsMerge() const { return kind_ == Kind::kMerge; }
+  bool IsBranchTarget() const { return kind_ == Kind::kBranchTarget; }
   bool IsHandler() const { return false; }
   bool IsSwitchCase() const { return false; }
   Kind kind() const { return kind_; }
+  void SetKind(Kind kind) { kind_ = kind; }
 
   BlockIndex index() const { return index_; }
 
@@ -320,6 +329,10 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     return end_;
   }
 
+  // Computes the dominators of the this block, assuming that the dominators of
+  // its predecessors are already computed.
+  void ComputeDominator();
+
   void PrintDominatorTree(
       std::vector<const char*> tree_symbols = std::vector<const char*>(),
       bool has_next = false) const;
@@ -361,9 +374,11 @@ class Graph {
     source_positions_.Reset();
     operation_origins_.Reset();
     next_block_ = 0;
+    dominators_computed_ = false;
   }
 
   void GenerateDominatorTree();
+  void SetDominatorsComputed(bool computed) { dominators_computed_ = computed; }
 
   const Operation& Get(OpIndex i) const {
     // `Operation` contains const fields and can be overwritten with placement
@@ -650,6 +665,7 @@ class Graph {
     std::swap(graph_zone_, companion.graph_zone_);
     std::swap(source_positions_, companion.source_positions_);
     std::swap(operation_origins_, companion.operation_origins_);
+    std::swap(dominators_computed_, companion.dominators_computed_);
 #ifdef DEBUG
     // Update generation index.
     DCHECK_EQ(generation_ + 1, companion.generation_);
@@ -698,6 +714,7 @@ class Graph {
   Zone* graph_zone_;
   GrowingSidetable<SourcePosition> source_positions_;
   GrowingSidetable<OpIndex> operation_origins_;
+  bool dominators_computed_ = false;
 
   std::unique_ptr<Graph> companion_ = {};
 #ifdef DEBUG
