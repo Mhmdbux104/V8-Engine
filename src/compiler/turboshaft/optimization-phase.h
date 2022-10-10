@@ -184,7 +184,6 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
   template <bool trace_reduction>
   void RunDominatorOrder() {
     base::SmallVector<Block*, 128> dominator_visit_stack;
-    input_graph.GenerateDominatorTree();
 
     dominator_visit_stack.push_back(input_graph.GetPtr(0));
     while (!dominator_visit_stack.empty()) {
@@ -206,7 +205,23 @@ struct OptimizationPhase<Analyzer, Assembler>::Impl {
     if constexpr (trace_reduction) {
       std::cout << PrintAsBlockHeader{input_block} << "\n";
     }
-    if (!assembler.Bind(MapToNewGraph(input_block.index()))) {
+    Block* new_block = MapToNewGraph(input_block.index());
+    if (new_block->IsBranchTarget() &&
+        new_block->LastPredecessor() != nullptr) {
+      if (new_block->LastPredecessor()->NeighboringPredecessor() != nullptr) {
+        // This block used to be a BranchTarget in the old graph, but is a Merge
+        // in the new graph.
+        new_block->SetKind(Block::Kind::kMerge);
+      }
+    } else if (new_block->IsMerge() &&
+               new_block->LastPredecessor() != nullptr) {
+      if (new_block->LastPredecessor()->NeighboringPredecessor() == nullptr) {
+        // This block used to be a Merge in the old graph, but is a BranchTarget
+        // in the new graph.
+        new_block->SetKind(Block::Kind::kBranchTarget);
+      }
+    }
+    if (!assembler.Bind(new_block)) {
       if constexpr (trace_reduction) TraceBlockUnreachable();
       assembler.ExitBlock(input_block);
       return;

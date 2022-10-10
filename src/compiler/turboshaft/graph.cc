@@ -4,44 +4,49 @@
 
 #include "src/compiler/turboshaft/graph.h"
 
+#include <algorithm>
 #include <iomanip>
 
 namespace v8::internal::compiler::turboshaft {
 
-void Graph::GenerateDominatorTree() {
-  for (Block* block : bound_blocks_) {
-    if (block->index() == StartBlock().index()) {
-      // Start block has no dominators. We create a jmp_ edge to itself, so that
-      // the SetDominator algorithm does not need a special case for when the
-      // start block is reached.
-      block->jmp_ = block;
-      block->nxt_ = nullptr;
-      block->len_ = 0;
-      block->jmp_len_ = 0;
-      continue;
+void Block::ComputeDominator() {
+  // Resetting current dominees
+  neighboring_child_ = nullptr;
+  last_child_ = nullptr;
+
+  if (LastPredecessor() == nullptr) {
+    // If the block has no predecessors, then it's the start block. We create a
+    // jmp_ edge to itself, so that the SetDominator algorithm does not need a
+    // special case for when the start block is reached.
+    jmp_ = this;
+    nxt_ = nullptr;
+    len_ = 0;
+    jmp_len_ = 0;
+  } else if (kind_ == Block::Kind::kBranchTarget) {
+    // kBranchTarget blocks always have a single predecessor, which dominates
+    // them.
+    DCHECK_EQ(PredecessorCount(), 1);
+    SetDominator(LastPredecessor());
+  } else if (kind_ == Block::Kind::kLoopHeader) {
+    // Since we compute dominators on the fly, when we reach a kLoopHeader, we
+    // haven't visited its body yet, and it should only have one predecessor
+    // (the backedge is not here yet), which is its dominator.
+    DCHECK_EQ(PredecessorCount(), 1);
+    SetDominator(LastPredecessor());
+  } else {
+    // kMerge has (more or less) an arbitrary number of predecessors. We need
+    // to find the lowest common ancestor (LCA) of all of the predecessors.
+    DCHECK_EQ(kind_, Block::Kind::kMerge);
+    Block* dominator = LastPredecessor();
+    for (Block* pred = dominator->NeighboringPredecessor(); pred != nullptr;
+         pred = pred->NeighboringPredecessor()) {
+      dominator = dominator->GetCommonDominator(pred);
     }
-    if (block->kind_ == Block::Kind::kBranchTarget) {
-      // kBranchTarget blocks always have a single predecessor, which dominates
-      // them.
-      DCHECK_EQ(block->PredecessorCount(), 1);
-      block->SetDominator(block->LastPredecessor());
-    } else if (block->kind_ == Block::Kind::kLoopHeader) {
-      // kLoopHeader blocks have 2 predecessors, but their dominator is
-      // always their first predecessor (the 2nd one is the loop's backedge).
-      DCHECK_EQ(block->PredecessorCount(), 2);
-      block->SetDominator(block->LastPredecessor()->NeighboringPredecessor());
-    } else {
-      // kMerge has (more or less) an arbitrary number of predecessors. We need
-      // to find the lowest common ancestor (LCA) of all of the predecessors.
-      DCHECK_EQ(block->kind_, Block::Kind::kMerge);
-      Block* dominator = block->LastPredecessor();
-      for (Block* pred = dominator->NeighboringPredecessor(); pred != nullptr;
-           pred = pred->NeighboringPredecessor()) {
-        dominator = dominator->GetCommonDominator(pred);
-      }
-      block->SetDominator(dominator);
-    }
+    SetDominator(dominator);
   }
+  DCHECK_NE(jmp_, nullptr);
+  DCHECK_IMPLIES(nxt_ == nullptr, LastPredecessor() == nullptr);
+  DCHECK_IMPLIES(len_ == 0, LastPredecessor() == nullptr);
 }
 
 template <class Derived>
@@ -64,8 +69,9 @@ void RandomAccessStackDominatorNode<Derived>::SetDominator(Derived* dominator) {
 
 template <class Derived>
 Derived* RandomAccessStackDominatorNode<Derived>::GetCommonDominator(
-    RandomAccessStackDominatorNode<Derived>* b) {
-  RandomAccessStackDominatorNode* a = this;
+    RandomAccessStackDominatorNode<Derived>* other) const {
+  const RandomAccessStackDominatorNode* a = this;
+  const RandomAccessStackDominatorNode* b = other;
   if (b->len_ > a->len_) {
     // Swapping |a| and |b| so that |a| always has a greater length.
     std::swap(a, b);
@@ -98,7 +104,8 @@ Derived* RandomAccessStackDominatorNode<Derived>::GetCommonDominator(
     }
   }
 
-  return static_cast<Derived*>(a);
+  return static_cast<Derived*>(
+      const_cast<RandomAccessStackDominatorNode<Derived>*>(a));
 }
 
 // PrintDominatorTree prints the dominator tree in a format that looks like:
