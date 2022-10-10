@@ -74,6 +74,12 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to JSCollectionIterator::index() field.
   static FieldAccess ForJSCollectionIteratorIndex();
 
+  // Provides access to JSExternalObject::value() size
+  static FieldAccess ForJSExternalObjectValue();
+
+  // Provides access to JSExternalObject instance size
+  static FieldAccess ForJSExternalObjectInstanceSizeInWords();
+
   // Provides access to JSFunction::prototype_or_initial_map() field.
   static FieldAccess ForJSFunctionPrototypeOrInitialMap();
 

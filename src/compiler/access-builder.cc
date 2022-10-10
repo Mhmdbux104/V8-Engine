@@ -11,6 +11,7 @@
 #include "src/objects/heap-number.h"
 #include "src/objects/js-collection.h"
 #include "src/objects/js-generator.h"
+#include "src/objects/js-objects.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/ordered-hash-table.h"
 #include "src/objects/source-text-module.h"
@@ -152,6 +153,25 @@ FieldAccess AccessBuilder::ForJSCollectionIteratorIndex() {
                         MachineType::TaggedSigned(),
                         kNoWriteBarrier,
                         "JSCollectionIteratorIndex"};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForJSExternalObjectValue() {
+  FieldAccess access = {kTaggedBase,           JSExternalObject::kValueOffset,
+                        MaybeHandle<Name>(),   MaybeHandle<Map>(),
+                        Type::OtherInternal(), MachineType::Pointer(),
+                        kPointerWriteBarrier,  "JSExternalObjectValue"};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForJSExternalObjectInstanceSizeInWords() {
+  FieldAccess access = {
+      kTaggedBase,          Map::kInstanceSizeInWordsOffset,
+      MaybeHandle<Name>(),  MaybeHandle<Map>(),
+      Type::Signed32(),     MachineType::Uint8(),
+      kPointerWriteBarrier, "JSExternalObjectInstanceSizeInWords"};
   return access;
 }
 
