@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25bf8637_9e9cad12",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb67623b_321b168f",
+      "range": {
+        "startLine": 1219,
+        "startChar": 4,
+        "endLine": 1219,
+        "endChar": 16
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f6330cd_3ea13167",
@@ -93,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c292ba3_e68ec89a",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f6330cd_3ea13167",
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48afb4db_060900ff",
@@ -106,6 +148,30 @@
       "writtenOn": "2022-09-29T15:53:41Z",
       "side": 1,
       "message": "We usually use anonymous namespaces for this purpose.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ede0991_edc4942e",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48afb4db_060900ff",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -141,6 +207,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef9fa911_b65c54d6",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "we want to get the address of load/store Node, if the address of two nodes are continuous, we can combine two simd128 load/store into one simd256 load/store,",
+      "parentUuid": "02a70c64_7acec665",
+      "range": {
+        "startLine": 66,
+        "startChar": 13,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b02c7d8_287f3a90",
         "filename": "src/compiler/revectorizer.cc",
         "patchSetId": 16
@@ -152,6 +242,24 @@
       "writtenOn": "2022-09-08T23:22:20Z",
       "side": 1,
       "message": "Would it be possible to simplify this by only recording 128-bit stores? We can check whether the representation is kSimd128, and reduce this to a DCHECK. Perhaps there\u0027s another reason to record all stores that I\u0027m missing? It looks like reducing the store chains also return false on non-continuous stores.",
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697e2ec5_93352177",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "Yes, only 128-bit stores are recorded, and the store nodes are sorted by their address, if the address of two store nodes are continuous(diff\u003d\u003d16), they will be used as seeds of revectorization.",
+      "parentUuid": "2b02c7d8_287f3a90",
       "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -179,6 +287,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "931db6b8_9fb25d08",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f3e38a_5a043335",
+      "range": {
+        "startLine": 118,
+        "startChar": 12,
+        "endLine": 118,
+        "endChar": 23
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2825e203_53b4598b",
@@ -192,6 +324,30 @@
       "writtenOn": "2022-09-29T15:53:41Z",
       "side": 1,
       "message": "Sometimes the operator has additional properties which might matter. How about comparing `-\u003eop()`, this should also work usually and seems a bit safer.",
+      "range": {
+        "startLine": 119,
+        "startChar": 36,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2dac2a_18d99f9c",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2825e203_53b4598b",
       "range": {
         "startLine": 119,
         "startChar": 36,
@@ -227,6 +383,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84723f5d_bd90573f",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "in current implementation, node_group is std::vector, and nodes_ is ZoneVector, so I can\u0027t use \u003d\u003d directly",
+      "parentUuid": "6807b7eb_9cf3aadd",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "395840e9_30e03ea9",
         "filename": "src/compiler/revectorizer.h",
         "patchSetId": 16
@@ -238,6 +418,30 @@
       "writtenOn": "2022-09-29T15:53:41Z",
       "side": 1,
       "message": "nit: We normally don\u0027t use `unsigned`, but rather `size_t` for indices.",
+      "range": {
+        "startLine": 44,
+        "startChar": 23,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8ab1ce_ecc0e06f",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "395840e9_30e03ea9",
       "range": {
         "startLine": 44,
         "startChar": 23,
@@ -271,6 +475,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf8ba01_675f47e7",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6a5153c_154f63ef",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7f965a1_ed1efaea",
@@ -284,6 +512,30 @@
       "writtenOn": "2022-09-29T15:53:41Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 54,
+        "startChar": 18,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da19718_b5493f2d",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7f965a1_ed1efaea",
       "range": {
         "startLine": 54,
         "startChar": 18,
@@ -317,6 +569,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b4d0c1_7e1e8c66",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfbfb6f9_804f4957",
+      "range": {
+        "startLine": 95,
+        "startChar": 35,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3b5ddfc_b51d58b1",
@@ -340,6 +616,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "173f85d5_635cb599",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3b5ddfc_b51d58b1",
+      "range": {
+        "startLine": 96,
+        "startChar": 72,
+        "endLine": 96,
+        "endChar": 77
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "814fe5ed_271d3918",
@@ -353,6 +653,24 @@
       "writtenOn": "2022-09-08T23:22:20Z",
       "side": 1,
       "message": "Stray debug printf, please remove.",
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f8f76d_6299dcae",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 8362,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "814fe5ed_271d3918",
       "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

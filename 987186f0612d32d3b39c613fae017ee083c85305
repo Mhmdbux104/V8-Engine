@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ebe4d1_b8862a6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-10T09:43:21Z",
+      "side": 1,
+      "message": "Hi Deepti/Tobias, Thanks! New patchset is uploaded. PTAL.",
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
