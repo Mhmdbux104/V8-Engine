@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "666d7a1c_5eb8f4f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-10T21:12:59Z",
+      "side": 1,
+      "message": "Thanks for the iteration already. I added a few more comments for the remaining snippets I haven\u0027t reviewed before my OOO.\n\nGenerally, I am not sure about the usage of the `dict(...)` vs. `{...}` constructor. I have not seen the dict-approach in many other projects so far and the other files in the testproc project use the {}-approach. If there is no recent change in python\u0027s style guidelines, I\u0027d probably prefer the {}-approach.",
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80eb93a3_d23713c7",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-10T21:12:59Z",
+      "side": 1,
+      "message": "nit: *Here* and *just* are redundant fill words",
+      "range": {
+        "startLine": 37,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 46
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2208a88f_73a4a96e",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-10T21:12:59Z",
+      "side": 1,
+      "message": "Some trailing whitespaces in this comment.",
+      "range": {
+        "startLine": 37,
+        "startChar": 76,
+        "endLine": 37,
+        "endChar": 77
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3c98be_712780c3",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-10T21:12:59Z",
+      "side": 1,
+      "message": "Brackets should not be needed.",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7344bfc8_a73686c8",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-10T21:12:59Z",
+      "side": 1,
+      "message": "There are multiple occurrences of `dict()` in this file. More consistent with the testproc project would be the built-in constructor `{}`.",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7022b4db_366001f3",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-10T21:12:59Z",
+      "side": 1,
+      "message": "Are there limits for resultdb? A simple safe guard might be `{sanitized[:1000]}`.",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 71
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2187968_01004698",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-10T21:12:59Z",
+      "side": 1,
+      "message": "nit: This might be a good use case for inline iterations:\n\n```\n      tags +\u003d [\n        {\u0027key\u0027: k, \u0027value\u0027: strip_ascii_control_charachters(e)}\n        for e in v]\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 78
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b4edf5_410980fe",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-10T21:12:59Z",
+      "side": 1,
+      "message": "That looks like we are re-implementing depot_tool\u0027s rdp_wrapper [1]. Could we use their client directly instead? depot_tools is already a dependency of v8, and we have a helper script to add it to the path [2].\n\n\n[1] https://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:rdb_wrapper.py\n\n[2] https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/find_depot_tools.py?q\u003ddepot_tools\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2Ftools%2F",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ff00e6_10b8fb77",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-10T21:12:59Z",
+      "side": 1,
+      "message": "Missing L in Resu**l**tDB, two more occurrences in the logging statements below.",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 17
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "940044a5_ee3ab67b",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-10T21:12:59Z",
+      "side": 1,
+      "message": "nit: Without *will be* the message could be shorter by keeping its validity.",
+      "range": {
+        "startLine": 79,
+        "startChar": 58,
+        "endLine": 79,
+        "endChar": 65
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b675d139_006cab16",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-10T21:12:59Z",
+      "side": 1,
+      "message": "This is automatically added when using `session.post(..., json\u003d...)`, e.g.\n\n```\nimport requests\nwith requests.Session() as s:\n  r \u003d s.post(\u0027https://httpbin.org/anything\u0027, json\u003d{\u0027foo\u0027: \u0027bar\u0027})\n  print(r.text)\n```\n\nThe `Accept` header might not be needed as well as luci/resultdb only returns json.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 43
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
