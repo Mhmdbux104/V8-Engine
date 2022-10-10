@@ -141,7 +141,8 @@ class MemoryChunk : public BasicMemoryChunk {
   void ReleaseInvalidatedSlots();
   template <RememberedSetType type>
   V8_EXPORT_PRIVATE void RegisterObjectWithInvalidatedSlots(HeapObject object,
-                                                            int new_size);
+                                                            int new_size,
+                                                            bool* was_added);
   template <RememberedSetType type>
   V8_EXPORT_PRIVATE void UpdateInvalidatedObjectSize(HeapObject object,
                                                      int new_size);

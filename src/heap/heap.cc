@@ -3781,7 +3781,8 @@ void Heap::InvokeIncrementalMarkingEpilogueCallbacks() {
 
 void Heap::NotifyObjectLayoutChange(
     HeapObject object, const DisallowGarbageCollection&,
-    InvalidateRecordedSlots invalidate_recorded_slots, int new_size) {
+    InvalidateRecordedSlots invalidate_recorded_slots, int new_size,
+    bool* was_added) {
   if (invalidate_recorded_slots == InvalidateRecordedSlots::kYes) {
     const bool may_contain_recorded_slots = MayContainRecordedSlots(object);
 
@@ -3789,15 +3790,18 @@ void Heap::NotifyObjectLayoutChange(
       incremental_marking()->MarkBlackAndVisitObjectDueToLayoutChange(object);
       if (may_contain_recorded_slots && incremental_marking()->IsCompacting()) {
         MemoryChunk::FromHeapObject(object)
-            ->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(object, new_size);
+            ->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(object, new_size,
+                                                             was_added);
       }
     }
 
     if (may_contain_recorded_slots) {
       MemoryChunk::FromHeapObject(object)
-          ->RegisterObjectWithInvalidatedSlots<OLD_TO_NEW>(object, new_size);
+          ->RegisterObjectWithInvalidatedSlots<OLD_TO_NEW>(object, new_size,
+                                                           was_added);
       MemoryChunk::FromHeapObject(object)
-          ->RegisterObjectWithInvalidatedSlots<OLD_TO_SHARED>(object, new_size);
+          ->RegisterObjectWithInvalidatedSlots<OLD_TO_SHARED>(object, new_size,
+                                                              was_added);
     }
   }
 #ifdef VERIFY_HEAP

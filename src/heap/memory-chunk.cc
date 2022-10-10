@@ -369,16 +369,19 @@ void MemoryChunk::ReleaseInvalidatedSlots() {
 
 template V8_EXPORT_PRIVATE void
 MemoryChunk::RegisterObjectWithInvalidatedSlots<OLD_TO_NEW>(HeapObject object,
-                                                            int new_size);
+                                                            int new_size,
+                                                            bool* was_added);
 template V8_EXPORT_PRIVATE void
 MemoryChunk::RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(HeapObject object,
-                                                            int new_size);
+                                                            int new_size,
+                                                            bool* was_added);
 template V8_EXPORT_PRIVATE void MemoryChunk::RegisterObjectWithInvalidatedSlots<
-    OLD_TO_SHARED>(HeapObject object, int new_size);
+    OLD_TO_SHARED>(HeapObject object, int new_size, bool* was_added);
 
 template <RememberedSetType type>
 void MemoryChunk::RegisterObjectWithInvalidatedSlots(HeapObject object,
-                                                     int new_size) {
+                                                     int new_size,
+                                                     bool* was_added) {
   // ByteArray and FixedArray are still invalidated in tests.
   DCHECK(object.IsString() || object.IsByteArray() || object.IsFixedArray());
   bool skip_slot_recording;
@@ -412,7 +415,8 @@ void MemoryChunk::RegisterObjectWithInvalidatedSlots(HeapObject object,
   InvalidatedSlots& invalidated_slots = *this->invalidated_slots<type>();
   DCHECK_IMPLIES(invalidated_slots.count(object) > 0,
                  new_size <= invalidated_slots[object]);
-  invalidated_slots.insert_or_assign(object, new_size);
+  auto result = invalidated_slots.insert_or_assign(object, new_size);
+  if (was_added != nullptr) *was_added = result.second;
 }
 
 template V8_EXPORT_PRIVATE void

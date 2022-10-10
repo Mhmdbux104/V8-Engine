@@ -229,8 +229,15 @@ void String::MakeThin(IsolateT* isolate, String internalized) {
     // with a tagged pointer).
     // ExternalString -> ThinString transitions can only happen on the
     // main-thread.
+    bool was_added;
     isolate->AsIsolate()->heap()->NotifyObjectLayoutChange(
-        *this, no_gc, InvalidateRecordedSlots::kYes, ThinString::kSize);
+        *this, no_gc, InvalidateRecordedSlots::kYes, ThinString::kSize,
+        &was_added);
+    // If this string has previous transitions, conservatively assume that there
+    // are pointers from a previous transition and clear slots below in
+    // NotifyObjectSizeChange.
+    // TODO(v8:13374): Fix this more uniformly.
+    if (!was_added) has_pointers = true;
     MigrateExternalString(isolate->AsIsolate(), *this, internalized);
   }
 
