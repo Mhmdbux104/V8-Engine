@@ -1858,7 +1858,7 @@ void VisitFloatBinop(InstructionSelector* selector, Node* node,
 }
 
 void VisitFloatUnop(InstructionSelector* selector, Node* node, Node* input,
-                    ArchOpcode opcode) {
+                    InstructionCode opcode) {
   X64OperandGenerator g(selector);
   if (selector->IsSupported(AVX)) {
     selector->Emit(opcode, g.DefineAsRegister(node), g.UseRegister(input));
@@ -3279,32 +3279,19 @@ VISIT_ATOMIC_BINOP(Xor)
 #undef VISIT_ATOMIC_BINOP
 
 #define SIMD_BINOP_SSE_AVX_LIST(V) \
-  V(F64x2Add)                      \
-  V(F64x2Sub)                      \
-  V(F64x2Mul)                      \
-  V(F64x2Div)                      \
   V(F64x2Eq)                       \
   V(F64x2Ne)                       \
   V(F64x2Lt)                       \
   V(F64x2Le)                       \
-  V(F32x4Add)                      \
-  V(F32x4Sub)                      \
-  V(F32x4Mul)                      \
-  V(F32x4Div)                      \
   V(F32x4Eq)                       \
   V(F32x4Ne)                       \
   V(F32x4Lt)                       \
   V(F32x4Le)                       \
-  V(I64x2Add)                      \
-  V(I64x2Sub)                      \
   V(I64x2Eq)                       \
   V(I64x2ExtMulLowI32x4S)          \
   V(I64x2ExtMulHighI32x4S)         \
   V(I64x2ExtMulLowI32x4U)          \
   V(I64x2ExtMulHighI32x4U)         \
-  V(I32x4Add)                      \
-  V(I32x4Sub)                      \
-  V(I32x4Mul)                      \
   V(I32x4MinS)                     \
   V(I32x4MaxS)                     \
   V(I32x4Eq)                       \
@@ -3318,11 +3305,8 @@ VISIT_ATOMIC_BINOP(Xor)
   V(I32x4ExtMulHighI16x8U)         \
   V(I16x8SConvertI32x4)            \
   V(I16x8UConvertI32x4)            \
-  V(I16x8Add)                      \
   V(I16x8AddSatS)                  \
-  V(I16x8Sub)                      \
   V(I16x8SubSatS)                  \
-  V(I16x8Mul)                      \
   V(I16x8MinS)                     \
   V(I16x8MaxS)                     \
   V(I16x8Eq)                       \
@@ -3340,9 +3324,7 @@ VISIT_ATOMIC_BINOP(Xor)
   V(I16x8RelaxedQ15MulRS)          \
   V(I8x16SConvertI16x8)            \
   V(I8x16UConvertI16x8)            \
-  V(I8x16Add)                      \
   V(I8x16AddSatS)                  \
-  V(I8x16Sub)                      \
   V(I8x16SubSatS)                  \
   V(I8x16MinS)                     \
   V(I8x16MaxS)                     \
@@ -3356,6 +3338,26 @@ VISIT_ATOMIC_BINOP(Xor)
   V(S128And)                       \
   V(S128Or)                        \
   V(S128Xor)
+
+#define SIMD_BINOP_SSE_AVX_LANE_SIZE_VECTOR_LENGTH_LIST(V) \
+  V(F64x2Add, FAdd, kL64, kV128)                           \
+  V(F32x4Add, FAdd, kL32, kV128)                           \
+  V(I64x2Add, IAdd, kL64, kV128)                           \
+  V(I32x4Add, IAdd, kL32, kV128)                           \
+  V(I16x8Add, IAdd, kL16, kV128)                           \
+  V(I8x16Add, IAdd, kL8, kV128)                            \
+  V(F64x2Sub, FSub, kL64, kV128)                           \
+  V(F32x4Sub, FSub, kL32, kV128)                           \
+  V(I64x2Sub, ISub, kL64, kV128)                           \
+  V(I32x4Sub, ISub, kL32, kV128)                           \
+  V(I16x8Sub, ISub, kL16, kV128)                           \
+  V(I8x16Sub, ISub, kL8, kV128)                            \
+  V(F64x2Mul, FMul, kL64, kV128)                           \
+  V(F32x4Mul, FMul, kL32, kV128)                           \
+  V(I32x4Mul, IMul, kL32, kV128)                           \
+  V(I16x8Mul, IMul, kL16, kV128)                           \
+  V(F64x2Div, FDiv, kL64, kV128)                           \
+  V(F32x4Div, FDiv, kL32, kV128)
 
 #define SIMD_BINOP_LIST(V) \
   V(F64x2Min)              \
@@ -3377,12 +3379,8 @@ VISIT_ATOMIC_BINOP(Xor)
   V(I8x16GeU)
 
 #define SIMD_UNOP_LIST(V)   \
-  V(F64x2Sqrt)              \
   V(F64x2ConvertLowI32x4S)  \
   V(F32x4SConvertI32x4)     \
-  V(F32x4Abs)               \
-  V(F32x4Neg)               \
-  V(F32x4Sqrt)              \
   V(F32x4DemoteF64x2Zero)   \
   V(I64x2BitMask)           \
   V(I64x2SConvertI32x4Low)  \
@@ -3391,26 +3389,32 @@ VISIT_ATOMIC_BINOP(Xor)
   V(I64x2UConvertI32x4High) \
   V(I32x4SConvertI16x8Low)  \
   V(I32x4SConvertI16x8High) \
-  V(I32x4Neg)               \
   V(I32x4UConvertI16x8Low)  \
   V(I32x4UConvertI16x8High) \
-  V(I32x4Abs)               \
   V(I32x4BitMask)           \
   V(I16x8SConvertI8x16Low)  \
   V(I16x8SConvertI8x16High) \
-  V(I16x8Neg)               \
   V(I16x8UConvertI8x16Low)  \
   V(I16x8UConvertI8x16High) \
-  V(I16x8Abs)               \
   V(I16x8BitMask)           \
-  V(I8x16Neg)               \
-  V(I8x16Abs)               \
   V(I8x16BitMask)           \
   V(I64x2AllTrue)           \
   V(I32x4AllTrue)           \
   V(I16x8AllTrue)           \
   V(I8x16AllTrue)           \
   V(S128Not)
+
+#define SIMD_UNOP_LANE_SIZE_VECTOR_LENGTH_LIST(V) \
+  V(F32x4Abs, FAbs, kL32, kV128)                  \
+  V(I32x4Abs, IAbs, kL32, kV128)                  \
+  V(I16x8Abs, IAbs, kL16, kV128)                  \
+  V(I8x16Abs, IAbs, kL8, kV128)                   \
+  V(F32x4Neg, FNeg, kL32, kV128)                  \
+  V(I32x4Neg, INeg, kL32, kV128)                  \
+  V(I16x8Neg, INeg, kL16, kV128)                  \
+  V(I8x16Neg, INeg, kL8, kV128)                   \
+  V(F64x2Sqrt, FSqrt, kL64, kV128)                \
+  V(F32x4Sqrt, FSqrt, kL32, kV128)
 
 #define SIMD_SHIFT_OPCODES(V) \
   V(I64x2Shl)                 \
@@ -3452,61 +3456,82 @@ void InstructionSelector::VisitS128Zero(Node* node) {
   Emit(kX64S128Zero, g.DefineAsRegister(node));
 }
 
-#define SIMD_TYPES_FOR_SPLAT(V) \
-  V(I64x2)                      \
-  V(I32x4)                      \
-  V(I16x8)                      \
-  V(I8x16)
+// Name, LaneSize, VectorLength
+#define SIMD_INT_TYPES_FOR_SPLAT(V) \
+  V(I64x2, kL64, kV128)             \
+  V(I32x4, kL32, kV128)             \
+  V(I16x8, kL16, kV128)             \
+  V(I8x16, kL8, kV128)
 
 // Splat with an optimization for const 0.
-#define VISIT_SIMD_SPLAT(Type)                                               \
+#define VISIT_INT_SIMD_SPLAT(Type, LaneSize, VectorLength)                   \
   void InstructionSelector::Visit##Type##Splat(Node* node) {                 \
     X64OperandGenerator g(this);                                             \
     Node* input = node->InputAt(0);                                          \
     if (g.CanBeImmediate(input) && g.GetImmediateIntegerValue(input) == 0) { \
       Emit(kX64S128Zero, g.DefineAsRegister(node));                          \
     } else {                                                                 \
-      Emit(kX64##Type##Splat, g.DefineAsRegister(node), g.Use(input));       \
+      Emit(kX64ISplat | LaneSizeField::encode(LaneSize) |                    \
+               VectorLengthField::encode(VectorLength),                      \
+           g.DefineAsRegister(node), g.Use(input));                          \
     }                                                                        \
   }
-SIMD_TYPES_FOR_SPLAT(VISIT_SIMD_SPLAT)
-#undef VISIT_SIMD_SPLAT
-#undef SIMD_TYPES_FOR_SPLAT
+SIMD_INT_TYPES_FOR_SPLAT(VISIT_INT_SIMD_SPLAT)
+#undef VISIT_INT_SIMD_SPLAT
+#undef SIMD_INT_TYPES_FOR_SPLAT
 
 void InstructionSelector::VisitF64x2Splat(Node* node) {
   X64OperandGenerator g(this);
-  Emit(kX64F64x2Splat, g.DefineAsRegister(node), g.Use(node->InputAt(0)));
+  Emit(kX64FSplat | LaneSizeField::encode(kL64) |
+           VectorLengthField::encode(kV128),
+       g.DefineAsRegister(node), g.Use(node->InputAt(0)));
 }
 
 void InstructionSelector::VisitF32x4Splat(Node* node) {
   X64OperandGenerator g(this);
-  Emit(kX64F32x4Splat, g.DefineAsRegister(node),
-       g.UseRegister(node->InputAt(0)));
+  Emit(kX64FSplat | LaneSizeField::encode(kL32) |
+           VectorLengthField::encode(kV128),
+       g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)));
 }
 
-#define SIMD_VISIT_EXTRACT_LANE(Type, Sign, Op)                               \
-  void InstructionSelector::Visit##Type##ExtractLane##Sign(Node* node) {      \
-    X64OperandGenerator g(this);                                              \
-    int32_t lane = OpParameter<int32_t>(node->op());                          \
-    Emit(kX64##Op, g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)), \
-         g.UseImmediate(lane));                                               \
+#define SIMD_VISIT_EXTRACT_LANE(IF, Type, Sign, LaneSize, VectorLength)  \
+  void InstructionSelector::Visit##Type##ExtractLane##Sign(Node* node) { \
+    X64OperandGenerator g(this);                                         \
+    int32_t lane = OpParameter<int32_t>(node->op());                     \
+    Emit(kX64##IF##ExtractLane##Sign | LaneSizeField::encode(LaneSize) | \
+             VectorLengthField::encode(VectorLength),                    \
+         g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)),      \
+         g.UseImmediate(lane));                                          \
   }
-SIMD_VISIT_EXTRACT_LANE(F64x2, , F64x2ExtractLane)
-SIMD_VISIT_EXTRACT_LANE(F32x4, , F32x4ExtractLane)
-SIMD_VISIT_EXTRACT_LANE(I64x2, , I64x2ExtractLane)
-SIMD_VISIT_EXTRACT_LANE(I32x4, , I32x4ExtractLane)
-SIMD_VISIT_EXTRACT_LANE(I16x8, S, I16x8ExtractLaneS)
-SIMD_VISIT_EXTRACT_LANE(I16x8, U, Pextrw)
-SIMD_VISIT_EXTRACT_LANE(I8x16, S, I8x16ExtractLaneS)
-SIMD_VISIT_EXTRACT_LANE(I8x16, U, Pextrb)
+SIMD_VISIT_EXTRACT_LANE(F, F64x2, , kL64, kV128)
+SIMD_VISIT_EXTRACT_LANE(F, F32x4, , kL32, kV128)
+SIMD_VISIT_EXTRACT_LANE(I, I64x2, , kL64, kV128)
+SIMD_VISIT_EXTRACT_LANE(I, I32x4, , kL32, kV128)
+SIMD_VISIT_EXTRACT_LANE(I, I16x8, S, kL16, kV128)
+SIMD_VISIT_EXTRACT_LANE(I, I8x16, S, kL8, kV128)
 #undef SIMD_VISIT_EXTRACT_LANE
+
+void InstructionSelector::VisitI16x8ExtractLaneU(Node* node) {
+  X64OperandGenerator g(this);
+  int32_t lane = OpParameter<int32_t>(node->op());
+  Emit(kX64Pextrw, g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)),
+       g.UseImmediate(lane));
+}
+
+void InstructionSelector::VisitI8x16ExtractLaneU(Node* node) {
+  X64OperandGenerator g(this);
+  int32_t lane = OpParameter<int32_t>(node->op());
+  Emit(kX64Pextrb, g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)),
+       g.UseImmediate(lane));
+}
 
 void InstructionSelector::VisitF32x4ReplaceLane(Node* node) {
   X64OperandGenerator g(this);
   int32_t lane = OpParameter<int32_t>(node->op());
-  Emit(kX64F32x4ReplaceLane, g.DefineSameAsFirst(node),
-       g.UseRegister(node->InputAt(0)), g.UseImmediate(lane),
-       g.Use(node->InputAt(1)));
+  Emit(kX64FReplaceLane | LaneSizeField::encode(kL32) |
+           VectorLengthField::encode(kV128),
+       g.DefineSameAsFirst(node), g.UseRegister(node->InputAt(0)),
+       g.UseImmediate(lane), g.Use(node->InputAt(1)));
 }
 
 void InstructionSelector::VisitF64x2ReplaceLane(Node* node) {
@@ -3515,8 +3540,10 @@ void InstructionSelector::VisitF64x2ReplaceLane(Node* node) {
   // When no-AVX, define dst == src to save a move.
   InstructionOperand dst =
       IsSupported(AVX) ? g.DefineAsRegister(node) : g.DefineSameAsFirst(node);
-  Emit(kX64F64x2ReplaceLane, dst, g.UseRegister(node->InputAt(0)),
-       g.UseImmediate(lane), g.UseRegister(node->InputAt(1)));
+  Emit(kX64FReplaceLane | LaneSizeField::encode(kL64) |
+           VectorLengthField::encode(kV128),
+       dst, g.UseRegister(node->InputAt(0)), g.UseImmediate(lane),
+       g.UseRegister(node->InputAt(1)));
 }
 
 #define VISIT_SIMD_REPLACE_LANE(TYPE, OPCODE)                               \
@@ -3582,6 +3609,20 @@ SIMD_UNOP_LIST(VISIT_SIMD_UNOP)
 #undef VISIT_SIMD_UNOP
 #undef SIMD_UNOP_LIST
 
+#define VISIT_SIMD_UNOP_LANE_SIZE_VECTOR_LENGTH(Name, Opcode, LaneSize, \
+                                                VectorLength)           \
+  void InstructionSelector::Visit##Name(Node* node) {                   \
+    X64OperandGenerator g(this);                                        \
+    Emit(kX64##Opcode | LaneSizeField::encode(LaneSize) |               \
+             VectorLengthField::encode(VectorLength),                   \
+         g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)));    \
+  }
+
+SIMD_UNOP_LANE_SIZE_VECTOR_LENGTH_LIST(VISIT_SIMD_UNOP_LANE_SIZE_VECTOR_LENGTH)
+
+#undef VISIT_SIMD_UNOP_LANE_SIZE_VECTOR_LENGTH
+#undef SIMD_UNOP_LANE_SIZE_VECTOR_LENGTH_LIST
+
 #define VISIT_SIMD_BINOP(Opcode)                                            \
   void InstructionSelector::Visit##Opcode(Node* node) {                     \
     X64OperandGenerator g(this);                                            \
@@ -3607,6 +3648,28 @@ SIMD_BINOP_SSE_AVX_LIST(VISIT_SIMD_BINOP)
 #undef VISIT_SIMD_BINOP
 #undef SIMD_BINOP_SSE_AVX_LIST
 
+#define VISIT_SIMD_BINOP_LANE_SIZE_VECTOR_LENGTH(Name, Opcode, LaneSize, \
+                                                 VectorLength)           \
+  void InstructionSelector::Visit##Name(Node* node) {                    \
+    X64OperandGenerator g(this);                                         \
+    if (IsSupported(AVX)) {                                              \
+      Emit(kX64##Opcode | LaneSizeField::encode(LaneSize) |              \
+               VectorLengthField::encode(VectorLength),                  \
+           g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)),    \
+           g.UseRegister(node->InputAt(1)));                             \
+    } else {                                                             \
+      Emit(kX64##Opcode | LaneSizeField::encode(LaneSize) |              \
+               VectorLengthField::encode(VectorLength),                  \
+           g.DefineSameAsFirst(node), g.UseRegister(node->InputAt(0)),   \
+           g.UseRegister(node->InputAt(1)));                             \
+    }                                                                    \
+  }
+
+SIMD_BINOP_SSE_AVX_LANE_SIZE_VECTOR_LENGTH_LIST(
+    VISIT_SIMD_BINOP_LANE_SIZE_VECTOR_LENGTH)
+#undef VISIT_SIMD_BINOP_LANE_SIZE_VECTOR_LENGTH
+#undef SIMD_BINOP_SSE_AVX_LANE_SIZE_VECTOR_LENGTH_LIST
+
 void InstructionSelector::VisitV128AnyTrue(Node* node) {
   X64OperandGenerator g(this);
   Emit(kX64V128AnyTrue, g.DefineAsRegister(node),
@@ -3629,11 +3692,15 @@ void InstructionSelector::VisitS128AndNot(Node* node) {
 }
 
 void InstructionSelector::VisitF64x2Abs(Node* node) {
-  VisitFloatUnop(this, node, node->InputAt(0), kX64F64x2Abs);
+  VisitFloatUnop(this, node, node->InputAt(0),
+                 kX64FAbs | LaneSizeField::encode(kL64) |
+                     VectorLengthField::encode(kV128));
 }
 
 void InstructionSelector::VisitF64x2Neg(Node* node) {
-  VisitFloatUnop(this, node, node->InputAt(0), kX64F64x2Neg);
+  VisitFloatUnop(this, node, node->InputAt(0),
+                 kX64FNeg | LaneSizeField::encode(kL64) |
+                     VectorLengthField::encode(kV128));
 }
 
 void InstructionSelector::VisitF32x4UConvertI32x4(Node* node) {
@@ -3660,7 +3727,9 @@ void InstructionSelector::VisitI64x2Neg(Node* node) {
   InstructionOperand operand0 = IsSupported(AVX)
                                     ? g.UseRegister(node->InputAt(0))
                                     : g.UseUnique(node->InputAt(0));
-  Emit(kX64I64x2Neg, g.DefineAsRegister(node), operand0);
+  Emit(
+      kX64INeg | LaneSizeField::encode(kL64) | VectorLengthField::encode(kV128),
+      g.DefineAsRegister(node), operand0);
 }
 
 void InstructionSelector::VisitI64x2ShrS(Node* node) {
@@ -3681,9 +3750,10 @@ void InstructionSelector::VisitI64x2ShrS(Node* node) {
 void InstructionSelector::VisitI64x2Mul(Node* node) {
   X64OperandGenerator g(this);
   InstructionOperand temps[] = {g.TempSimd128Register()};
-  Emit(kX64I64x2Mul, g.DefineAsRegister(node),
-       g.UseUniqueRegister(node->InputAt(0)),
-       g.UseUniqueRegister(node->InputAt(1)), arraysize(temps), temps);
+  Emit(
+      kX64IMul | LaneSizeField::encode(kL64) | VectorLengthField::encode(kV128),
+      g.DefineAsRegister(node), g.UseUniqueRegister(node->InputAt(0)),
+      g.UseUniqueRegister(node->InputAt(1)), arraysize(temps), temps);
 }
 
 void InstructionSelector::VisitI32x4SConvertF32x4(Node* node) {
@@ -4313,11 +4383,13 @@ void InstructionSelector::VisitI64x2GeS(Node* node) {
 void InstructionSelector::VisitI64x2Abs(Node* node) {
   X64OperandGenerator g(this);
   if (CpuFeatures::IsSupported(AVX)) {
-    Emit(kX64I64x2Abs, g.DefineAsRegister(node),
-         g.UseUniqueRegister(node->InputAt(0)));
+    Emit(kX64IAbs | LaneSizeField::encode(kL64) |
+             VectorLengthField::encode(kV128),
+         g.DefineAsRegister(node), g.UseUniqueRegister(node->InputAt(0)));
   } else {
-    Emit(kX64I64x2Abs, g.DefineSameAsFirst(node),
-         g.UseRegister(node->InputAt(0)));
+    Emit(kX64IAbs | LaneSizeField::encode(kL64) |
+             VectorLengthField::encode(kV128),
+         g.DefineSameAsFirst(node), g.UseRegister(node->InputAt(0)));
   }
 }
 

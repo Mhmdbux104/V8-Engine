@@ -134,16 +134,16 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64Cvttpd2dq:
     case kX64I32x4TruncF64x2UZero:
     case kX64I32x4TruncF32x4U:
-    case kX64F64x2Splat:
-    case kX64F64x2ExtractLane:
-    case kX64F64x2ReplaceLane:
-    case kX64F64x2Abs:
-    case kX64F64x2Neg:
-    case kX64F64x2Sqrt:
-    case kX64F64x2Add:
-    case kX64F64x2Sub:
-    case kX64F64x2Mul:
-    case kX64F64x2Div:
+    case kX64FSplat:
+    case kX64FExtractLane:
+    case kX64FReplaceLane:
+    case kX64FAbs:
+    case kX64FNeg:
+    case kX64FSqrt:
+    case kX64FAdd:
+    case kX64FSub:
+    case kX64FMul:
+    case kX64FDiv:
     case kX64F64x2Min:
     case kX64F64x2Max:
     case kX64F64x2Eq:
@@ -158,18 +158,8 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64F64x2ConvertLowI32x4S:
     case kX64F64x2ConvertLowI32x4U:
     case kX64F64x2PromoteLowF32x4:
-    case kX64F32x4Splat:
-    case kX64F32x4ExtractLane:
-    case kX64F32x4ReplaceLane:
     case kX64F32x4SConvertI32x4:
     case kX64F32x4UConvertI32x4:
-    case kX64F32x4Abs:
-    case kX64F32x4Neg:
-    case kX64F32x4Sqrt:
-    case kX64F32x4Add:
-    case kX64F32x4Sub:
-    case kX64F32x4Mul:
-    case kX64F32x4Div:
     case kX64F32x4Min:
     case kX64F32x4Max:
     case kX64F32x4Eq:
@@ -182,16 +172,16 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64Maxps:
     case kX64F32x4Round:
     case kX64F32x4DemoteF64x2Zero:
-    case kX64I64x2Splat:
-    case kX64I64x2ExtractLane:
-    case kX64I64x2Abs:
-    case kX64I64x2Neg:
+    case kX64ISplat:
+    case kX64IExtractLane:
+    case kX64IAbs:
+    case kX64INeg:
     case kX64I64x2BitMask:
     case kX64I64x2Shl:
     case kX64I64x2ShrS:
-    case kX64I64x2Add:
-    case kX64I64x2Sub:
-    case kX64I64x2Mul:
+    case kX64IAdd:
+    case kX64ISub:
+    case kX64IMul:
     case kX64I64x2Eq:
     case kX64I64x2GtS:
     case kX64I64x2GeS:
@@ -205,17 +195,11 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64I64x2SConvertI32x4High:
     case kX64I64x2UConvertI32x4Low:
     case kX64I64x2UConvertI32x4High:
-    case kX64I32x4Splat:
-    case kX64I32x4ExtractLane:
     case kX64I32x4SConvertF32x4:
     case kX64I32x4SConvertI16x8Low:
     case kX64I32x4SConvertI16x8High:
-    case kX64I32x4Neg:
     case kX64I32x4Shl:
     case kX64I32x4ShrS:
-    case kX64I32x4Add:
-    case kX64I32x4Sub:
-    case kX64I32x4Mul:
     case kX64I32x4MinS:
     case kX64I32x4MaxS:
     case kX64I32x4Eq:
@@ -230,7 +214,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64I32x4MaxU:
     case kX64I32x4GtU:
     case kX64I32x4GeU:
-    case kX64I32x4Abs:
     case kX64I32x4BitMask:
     case kX64I32x4DotI16x8S:
     case kX64I32x4ExtMulLowI16x8S:
@@ -242,19 +225,14 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64I32x4TruncSatF64x2SZero:
     case kX64I32x4TruncSatF64x2UZero:
     case kX64I32X4ShiftZeroExtendI8x16:
-    case kX64I16x8Splat:
-    case kX64I16x8ExtractLaneS:
+    case kX64IExtractLaneS:
     case kX64I16x8SConvertI8x16Low:
     case kX64I16x8SConvertI8x16High:
-    case kX64I16x8Neg:
     case kX64I16x8Shl:
     case kX64I16x8ShrS:
     case kX64I16x8SConvertI32x4:
-    case kX64I16x8Add:
     case kX64I16x8AddSatS:
-    case kX64I16x8Sub:
     case kX64I16x8SubSatS:
-    case kX64I16x8Mul:
     case kX64I16x8MinS:
     case kX64I16x8MaxS:
     case kX64I16x8Eq:
@@ -272,7 +250,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64I16x8GtU:
     case kX64I16x8GeU:
     case kX64I16x8RoundingAverageU:
-    case kX64I16x8Abs:
     case kX64I16x8BitMask:
     case kX64I16x8ExtMulLowI8x16S:
     case kX64I16x8ExtMulHighI8x16S:
@@ -283,15 +260,10 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64I16x8Q15MulRSatS:
     case kX64I16x8RelaxedQ15MulRS:
     case kX64I16x8DotI8x16I7x16S:
-    case kX64I8x16Splat:
-    case kX64I8x16ExtractLaneS:
     case kX64I8x16SConvertI16x8:
-    case kX64I8x16Neg:
     case kX64I8x16Shl:
     case kX64I8x16ShrS:
-    case kX64I8x16Add:
     case kX64I8x16AddSatS:
-    case kX64I8x16Sub:
     case kX64I8x16SubSatS:
     case kX64I8x16MinS:
     case kX64I8x16MaxS:
@@ -308,7 +280,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64I8x16GtU:
     case kX64I8x16GeU:
     case kX64I8x16RoundingAverageU:
-    case kX64I8x16Abs:
     case kX64I8x16BitMask:
     case kX64S128And:
     case kX64S128Or:
