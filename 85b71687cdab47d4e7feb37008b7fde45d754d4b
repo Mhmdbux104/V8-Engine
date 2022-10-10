@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace61980_7d5e7049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-10T10:49:57Z",
+      "side": 1,
+      "message": "Sorry, meant to LGTM already. LGTM :)",
+      "parentUuid": "0b27f244_76c22492",
+      "revId": "85b71687cdab47d4e7feb37008b7fde45d754d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4417e0c2_5790c4d9",
