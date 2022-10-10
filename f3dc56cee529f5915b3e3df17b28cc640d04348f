@@ -39,6 +39,30 @@
       },
       "revId": "f3dc56cee529f5915b3e3df17b28cc640d04348f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade54e2b_e4c44751",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-10T15:41:30Z",
+      "side": 1,
+      "message": "Interesting; no idea why presubmit did not complain. Manually running `git cl format` fixed it.",
+      "parentUuid": "e1f806ec_d15fcd66",
+      "range": {
+        "startLine": 1682,
+        "startChar": 38,
+        "endLine": 1682,
+        "endChar": 48
+      },
+      "revId": "f3dc56cee529f5915b3e3df17b28cc640d04348f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
