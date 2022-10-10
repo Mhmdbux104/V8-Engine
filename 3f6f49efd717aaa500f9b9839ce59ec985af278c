@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "831f0e18_3d65d602",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T15:55:39Z",
+      "side": 1,
+      "message": "PTAL again: Only very small changes are between PS1 and PS2.",
+      "revId": "3f6f49efd717aaa500f9b9839ce59ec985af278c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
