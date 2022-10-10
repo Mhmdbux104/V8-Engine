@@ -307,6 +307,8 @@ class EffectControlLinearizer {
   // Pass {bitfield} = {digit} = nullptr to construct the canoncial 0n BigInt.
   Node* BuildAllocateBigInt(Node* bitfield, Node* digit);
 
+  Node* BuildAllocateExternal(Node* pointer);
+
   void TransitionElementsTo(Node* node, Node* array, ElementsKind from,
                             ElementsKind to);
 
@@ -5128,6 +5130,28 @@ Node* EffectControlLinearizer::AdaptFastCallArgument(
           case CTypeInfo::Type::kFloat32: {
             return __ TruncateFloat64ToFloat32(node);
           }
+          case CTypeInfo::Type::kPointer: {
+            // Check that the value is a HeapObject.
+            Node* value_is_smi = ObjectIsSmi(node);
+            __ GotoIf(value_is_smi, if_error);
+
+            // Check that the value is a JSObject.
+            Node* value_map = __ LoadField(AccessBuilder::ForMap(), node);
+            ReadOnlyRoots roots(isolate());
+            Node* const external_map = jsgraph()->Constant(
+                // MapRef(broker(), roots.external_map())
+                // MapRef(broker(),
+                // broker()->GetOrCreateData(factory()->external_map()))
+                MakeRef(broker(), factory()->external_map()));
+            Node* is_external = __ TaggedEqual(value_map, external_map);
+
+            __ GotoIfNot(is_external, if_error);
+
+            Node* external_pointer =
+                __ LoadField(AccessBuilder::ForJSExternalObjectValue(), node);
+
+            return external_pointer;
+          }
           default: {
             return node;
           }
@@ -5333,6 +5357,8 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
           case CTypeInfo::Type::kFloat64:
             return ChangeFloat64ToTagged(
                 c_call_result, CheckForMinusZeroMode::kCheckForMinusZero);
+          case CTypeInfo::Type::kPointer:
+            return BuildAllocateExternal(c_call_result);
           case CTypeInfo::Type::kV8Value:
           case CTypeInfo::Type::kApiObject:
           case CTypeInfo::Type::kUint8:
@@ -6703,6 +6729,22 @@ Node* EffectControlLinearizer::BuildAllocateBigInt(Node* bitfield,
     __ StoreField(AccessBuilder::ForBigIntLeastSignificantDigit64(), result,
                   digit);
   }
+  return result;
+}
+
+Node* EffectControlLinearizer::BuildAllocateExternal(Node* pointer) {
+  Node* map = __ HeapConstant(factory()->external_map());
+
+  Node* size_in_words_uint8 = __ LoadField(
+      AccessBuilder::ForJSExternalObjectInstanceSizeInWords(), map);
+
+  Node* result = __ Allocate(AllocationType::kYoung,
+                             ChangeInt32ToIntPtr(size_in_words_uint8));
+
+  __ StoreField(AccessBuilder::ForMap(), result, map);
+
+  __ StoreField(AccessBuilder::ForJSExternalObjectValue(), result, pointer);
+
   return result;
 }
 
