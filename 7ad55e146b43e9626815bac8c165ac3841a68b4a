@@ -111,6 +111,30 @@
       },
       "revId": "7ad55e146b43e9626815bac8c165ac3841a68b4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20bbabde_54372483",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6613,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-10-10T05:59:44Z",
+      "side": 1,
+      "message": "Yes, what confuses the developers is that the debugger doesn\u0027t stop *after* the left-hand side of the expression. It all comes down to the\n\n```\nfoo(),\nfoo();\n```\n\nvs.\n\n```\nfoo();\nfoo();\n```\n\nexample.",
+      "parentUuid": "9d5d3bc9_88193fbe",
+      "range": {
+        "startLine": 6613,
+        "startChar": 24,
+        "endLine": 6613,
+        "endChar": 28
+      },
+      "revId": "7ad55e146b43e9626815bac8c165ac3841a68b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
