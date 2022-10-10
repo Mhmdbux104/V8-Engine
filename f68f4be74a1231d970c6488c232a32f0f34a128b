@@ -51,6 +51,24 @@
       "parentUuid": "b1a5488b_50925d48",
       "revId": "f68f4be74a1231d970c6488c232a32f0f34a128b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04565f85_304109e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T13:48:53Z",
+      "side": 1,
+      "message": "Yeah, the left side has been around for a while and didn\u0027t seem to cause any issues. But it could happen anytime if we introduce a new operator ... that\u0027s why I wanted to land this CL.",
+      "parentUuid": "88708d30_18a34cef",
+      "revId": "f68f4be74a1231d970c6488c232a32f0f34a128b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
