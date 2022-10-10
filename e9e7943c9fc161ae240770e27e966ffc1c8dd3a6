@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64fd3bb2_d4fbbc71",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-10T14:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb14524c_682fe946",
+      "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14680176_d1ea47ba",
@@ -86,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1566e7bc_87f3c91c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-10T14:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14680176_d1ea47ba",
+      "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55313873_e77ca877",
@@ -99,6 +135,24 @@
       "writtenOn": "2022-10-07T13:11:22Z",
       "side": 1,
       "message": "This special case is already handled inside of `NewFixedArrayWithZeroes`.",
+      "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c30ec3_72238322",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-10T14:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55313873_e77ca877",
       "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -175,6 +229,30 @@
       "side": 1,
       "message": "Sorry, typo. I meant \"is redundant\" or \"is not required\".",
       "parentUuid": "f51e3078_fe9ca732",
+      "range": {
+        "startLine": 1256,
+        "startChar": 0,
+        "endLine": 1258,
+        "endChar": 1
+      },
+      "revId": "e9e7943c9fc161ae240770e27e966ffc1c8dd3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e820f86_b694b142",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-10T14:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f0bbdb3_f46f9d1b",
       "range": {
         "startLine": 1256,
         "startChar": 0,
