@@ -16,6 +16,29 @@
       "message": "Jaro, Leszek, can you take a look please? It\u0027s a pretty straight-forward change. Thanks",
       "revId": "7ad55e146b43e9626815bac8c165ac3841a68b4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1ec6d6_ec485859",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6613,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-10T05:49:51Z",
+      "side": 1,
+      "message": "something I didn\u0027t think about in the initial design -- what happens if the whole comma expression is not an expression statement? e.g.\n\n    x \u003d (y,z);\n    \nshould `z` be a statement? If it is, should `y`? I\u0027m guessing it\u0027d be odd for them to be different.",
+      "range": {
+        "startLine": 6613,
+        "startChar": 24,
+        "endLine": 6613,
+        "endChar": 28
+      },
+      "revId": "7ad55e146b43e9626815bac8c165ac3841a68b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
