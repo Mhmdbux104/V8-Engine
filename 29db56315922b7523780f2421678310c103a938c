@@ -85,6 +85,24 @@
       "message": "I just found this include, which is in a weird position. Was this auto-inserted? Maybe you want to configure your editor to avoid that?",
       "revId": "29db56315922b7523780f2421678310c103a938c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f68f144_8958f8ab",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-10-10T12:51:07Z",
+      "side": 1,
+      "message": "Yes, it was auto-inserted. This feature usually works well but but it probably got confused by the macro below. That happened before and I usually edit it manually, but I missed this one...",
+      "parentUuid": "2064d42e_a076aa6f",
+      "revId": "29db56315922b7523780f2421678310c103a938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
