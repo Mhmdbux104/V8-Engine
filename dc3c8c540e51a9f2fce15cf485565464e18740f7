@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e57e8c_447a6798",
+        "filename": "BUILD.gn",
+        "patchSetId": 14
+      },
+      "lineNbr": 6258,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-10T12:00:34Z",
+      "side": 1,
+      "message": "Rebasing eliminated this change.",
+      "parentUuid": "f5d12592_918ba512",
+      "range": {
+        "startLine": 6258,
+        "startChar": 12,
+        "endLine": 6258,
+        "endChar": 21
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35e0564d_2cb5d897",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-05T13:40:35Z",
       "side": 1,
       "message": "Fly-by: I\u0027m not so happy that we rely on the implementation of __str__ here. This should have a dedicated method on testcase.",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f4f3e0_908bc075",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-10T12:00:34Z",
+      "side": 1,
+      "message": "Do you want me to rename this?\n```\ndef __str__(self):\n    return self.suite.name + \u0027/\u0027 + self.name\n```",
+      "parentUuid": "35e0564d_2cb5d897",
       "range": {
         "startLine": 29,
         "startChar": 14,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f193b84_d7738728",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-10T12:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5cdd383_59e6eb1f",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1922eca_1eb7af66",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-10-05T13:40:35Z",
       "side": 1,
       "message": "Can we share this? I see a few similarities between json progress and results db. Also the enumerate loop below? Maybe they should get the same super class?\n\nAlso e.g. the framework_name property should end up in results db.",
+      "range": {
+        "startLine": 384,
+        "startChar": 2,
+        "endLine": 388,
+        "endChar": 42
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea14ca1_82373b60",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-10T12:00:34Z",
+      "side": 1,
+      "message": "Refactored. Thanks!",
+      "parentUuid": "d1922eca_1eb7af66",
       "range": {
         "startLine": 384,
         "startChar": 2,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "825fcb0c_7762115a",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-10T12:00:34Z",
+      "side": 1,
+      "message": "DevTools has `.` as their choice of replacement. Maybe I should use `?`. It a more common replacement for unrepresentable chars.",
+      "parentUuid": "cb0735d3_6c0f0137",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a00e7324_d817d50d",
         "filename": "tools/testrunner/testproc/resultdb.py",
         "patchSetId": 14
@@ -129,6 +249,30 @@
       "writtenOn": "2022-10-05T13:40:35Z",
       "side": 1,
       "message": "This line might benefit from a comment.",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 64
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3cc8aef_c010474e",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-10T12:00:34Z",
+      "side": 1,
+      "message": "Done. Not happy with the verbosity though. Care to improve?",
+      "parentUuid": "a00e7324_d817d50d",
       "range": {
         "startLine": 39,
         "startChar": 4,
@@ -185,6 +329,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fbc2c5d_c4c742e1",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-10T12:00:34Z",
+      "side": 1,
+      "message": "We will not clash as soon as we have the infra config to dump everything in a v8 table. But I am not sure I will keep testId in this exact form anyway.",
+      "parentUuid": "1c98f3c8_61fb6a93",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7dc4e02_7545f401",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-10T12:00:34Z",
+      "side": 1,
+      "message": "addressed above",
+      "parentUuid": "403a25dd_9939a56a",
+      "range": {
+        "startLine": 41,
+        "startChar": 46,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dc8917b_b459475c",
@@ -198,6 +390,30 @@
       "writtenOn": "2022-10-05T13:40:35Z",
       "side": 1,
       "message": "Note that the inner content isn\u0027t very html-ish. Where is this used or shown? Is this for the test-results tab and shown there verbatim?\n\nAlso, note that this can get huge, with all the stdout in there.",
+      "range": {
+        "startLine": 51,
+        "startChar": 24,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8605933c_dd191634",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-10T12:00:34Z",
+      "side": 1,
+      "message": "I am not sure what I want to show here. Just dumping what I felt was interesting to see in case of failures. We can decide later. This did not fail yet due to huge output. Adding a note so I come back before we activate it in production.",
+      "parentUuid": "0dc8917b_b459475c",
       "range": {
         "startLine": 51,
         "startChar": 24,
@@ -231,6 +447,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de134cb_4528620a",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-10T12:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6b25e73_3499ce3b",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 73
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fa269b7_97e859fb",
@@ -244,6 +484,30 @@
       "writtenOn": "2022-10-05T13:40:35Z",
       "side": 1,
       "message": "nit: Use logging in new code, now that we started elsewhere?",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c17fbfc_9cd724a8",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-10T12:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fa269b7_97e859fb",
       "range": {
         "startLine": 69,
         "startChar": 6,
@@ -277,6 +541,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13a270f_cb4537c5",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-10T12:00:34Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "24fcf24a_bae34b0e",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "863ed7da_4ca7fe1c",
@@ -290,6 +578,30 @@
       "writtenOn": "2022-10-05T13:40:35Z",
       "side": 1,
       "message": "Is this typically running in the main thread? Can this block longer? Is it an option to have a separate resultdb sender thread?",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 68
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47be555_6582d8f8",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-10T12:00:34Z",
+      "side": 1,
+      "message": "Locally I have observed a very small overhead (2s). We can decide after we see it running on bots.",
+      "parentUuid": "863ed7da_4ca7fe1c",
       "range": {
         "startLine": 89,
         "startChar": 8,
