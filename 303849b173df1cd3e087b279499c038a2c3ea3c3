@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a110eaba_5f795849",
+        "filename": "src/compiler/turboshaft/graph.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T12:04:12Z",
+      "side": 1,
+      "message": "Having a `DCHECK_IMPLIES(IsLoop(), PredecessorCount() \u003d\u003d 1);` makes sense, but that doesn\u0027t require duplicating and specializing the code. The reason that everything can be done in one go is because it\u0027s simple: We just compute the dominator as the common dominator of all predecessors. Therefore, I think the clearest and easiest to understand code is the one that says just that. The `DCHECK` that a branch target has a single predecessor doesn\u0027t belong here, it\u0027s an invariant that should hold independently of dominator computation. We could put it in `AddPredecessor` for example.",
+      "parentUuid": "5cafa0f1_900663a0",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 5
+      },
+      "revId": "303849b173df1cd3e087b279499c038a2c3ea3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4b8f0ea_d81347ee",
