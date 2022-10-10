@@ -69,6 +69,24 @@
       "parentUuid": "c60843f1_a597d160",
       "revId": "921cdc74c627238f74c717095c88e517f33b1ae5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec1be525_f6a00f21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-10T07:23:30Z",
+      "side": 1,
+      "message": "If `v8_flags` cannot be frozen on AIX, then not only the test will fail, but also d8, which also calls `FlagList::FreezeFlags` on initialization (in `V8::Initialize`):\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/v8.cc;l\u003d233;drc\u003da3c8b449b6ed0ded0f54b34f267ae075fc01230b\n\nCan you explain why it\u0027s enough to skip the test, or do you plan to also disable the `freeze_flags_after_init` flag to fix the d8 startup failure?",
+      "parentUuid": "81f418b6_313bdad6",
+      "revId": "921cdc74c627238f74c717095c88e517f33b1ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
