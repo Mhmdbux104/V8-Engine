@@ -134,7 +134,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64Cvttpd2dq:
     case kX64I32x4TruncF64x2UZero:
     case kX64I32x4TruncF32x4U:
-    case kX64F64x2Splat:
+    case kX64FSplat:
     case kX64F64x2ExtractLane:
     case kX64F64x2ReplaceLane:
     case kX64F64x2Abs:
@@ -158,7 +158,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64F64x2ConvertLowI32x4S:
     case kX64F64x2ConvertLowI32x4U:
     case kX64F64x2PromoteLowF32x4:
-    case kX64F32x4Splat:
     case kX64F32x4ExtractLane:
     case kX64F32x4ReplaceLane:
     case kX64F32x4SConvertI32x4:
@@ -182,7 +181,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64Maxps:
     case kX64F32x4Round:
     case kX64F32x4DemoteF64x2Zero:
-    case kX64I64x2Splat:
+    case kX64ISplat:
     case kX64I64x2ExtractLane:
     case kX64I64x2Abs:
     case kX64I64x2Neg:
@@ -205,7 +204,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64I64x2SConvertI32x4High:
     case kX64I64x2UConvertI32x4Low:
     case kX64I64x2UConvertI32x4High:
-    case kX64I32x4Splat:
     case kX64I32x4ExtractLane:
     case kX64I32x4SConvertF32x4:
     case kX64I32x4SConvertI16x8Low:
@@ -242,7 +240,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64I32x4TruncSatF64x2SZero:
     case kX64I32x4TruncSatF64x2UZero:
     case kX64I32X4ShiftZeroExtendI8x16:
-    case kX64I16x8Splat:
     case kX64I16x8ExtractLaneS:
     case kX64I16x8SConvertI8x16Low:
     case kX64I16x8SConvertI8x16High:
@@ -283,7 +280,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64I16x8Q15MulRSatS:
     case kX64I16x8RelaxedQ15MulRS:
     case kX64I16x8DotI8x16I7x16S:
-    case kX64I8x16Splat:
     case kX64I8x16ExtractLaneS:
     case kX64I8x16SConvertI16x8:
     case kX64I8x16Neg:

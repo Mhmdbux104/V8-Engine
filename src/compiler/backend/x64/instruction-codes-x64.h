@@ -190,7 +190,7 @@ namespace compiler {
   V(X64Cvttpd2dq)                                    \
   V(X64I32x4TruncF64x2UZero)                         \
   V(X64I32x4TruncF32x4U)                             \
-  V(X64F64x2Splat)                                   \
+  V(X64FSplat)                                       \
   V(X64F64x2ExtractLane)                             \
   V(X64F64x2ReplaceLane)                             \
   V(X64F64x2Abs)                                     \
@@ -213,7 +213,6 @@ namespace compiler {
   V(X64F64x2Round)                                   \
   V(X64F64x2ConvertLowI32x4S)                        \
   V(X64F64x2ConvertLowI32x4U)                        \
-  V(X64F32x4Splat)                                   \
   V(X64F32x4ExtractLane)                             \
   V(X64F32x4ReplaceLane)                             \
   V(X64F32x4SConvertI32x4)                           \
@@ -237,7 +236,7 @@ namespace compiler {
   V(X64Maxps)                                        \
   V(X64F32x4Round)                                   \
   V(X64F32x4DemoteF64x2Zero)                         \
-  V(X64I64x2Splat)                                   \
+  V(X64ISplat)                                       \
   V(X64I64x2ExtractLane)                             \
   V(X64I64x2Abs)                                     \
   V(X64I64x2Neg)                                     \
@@ -260,7 +259,6 @@ namespace compiler {
   V(X64I64x2SConvertI32x4High)                       \
   V(X64I64x2UConvertI32x4Low)                        \
   V(X64I64x2UConvertI32x4High)                       \
-  V(X64I32x4Splat)                                   \
   V(X64I32x4ExtractLane)                             \
   V(X64I32x4SConvertF32x4)                           \
   V(X64I32x4SConvertI16x8Low)                        \
@@ -297,7 +295,6 @@ namespace compiler {
   V(X64I32x4TruncSatF64x2SZero)                      \
   V(X64I32x4TruncSatF64x2UZero)                      \
   V(X64I32X4ShiftZeroExtendI8x16)                    \
-  V(X64I16x8Splat)                                   \
   V(X64I16x8ExtractLaneS)                            \
   V(X64I16x8SConvertI8x16Low)                        \
   V(X64I16x8SConvertI8x16High)                       \
@@ -338,7 +335,6 @@ namespace compiler {
   V(X64I16x8Q15MulRSatS)                             \
   V(X64I16x8RelaxedQ15MulRS)                         \
   V(X64I16x8DotI8x16I7x16S)                          \
-  V(X64I8x16Splat)                                   \
   V(X64I8x16ExtractLaneS)                            \
   V(X64I8x16SConvertI16x8)                           \
   V(X64I8x16Neg)                                     \
