@@ -97,10 +97,13 @@ class DebugEvaluate : public AllStatic {
       Handle<StringSet> blocklist;
     };
 
+    static bool HasBlockList(Isolate* isolate, Handle<JSFunction> function);
+
     Handle<Context> evaluation_context_;
     std::vector<ContextChainElement> context_chain_;
     Isolate* isolate_;
     FrameInspector frame_inspector_;
+    bool has_blocklist_;
     ScopeIterator scope_iterator_;
   };
 

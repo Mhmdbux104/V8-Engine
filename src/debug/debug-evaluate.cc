@@ -19,6 +19,7 @@
 #include "src/interpreter/bytecodes.h"
 #include "src/objects/code-inl.h"
 #include "src/objects/contexts.h"
+#include "src/objects/string-set-inl.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects.h"
@@ -209,8 +210,11 @@ DebugEvaluate::ContextBuilder::ContextBuilder(Isolate* isolate,
                                               int inlined_jsframe_index)
     : isolate_(isolate),
       frame_inspector_(frame, inlined_jsframe_index, isolate),
+      has_blocklist_(HasBlockList(isolate, frame_inspector_.GetFunction())),
       scope_iterator_(isolate, &frame_inspector_,
-                      ScopeIterator::ReparseStrategy::kScript) {
+                      has_blocklist_
+                          ? ScopeIterator::ReparseStrategy::kFunctionLiteral
+                          : ScopeIterator::ReparseStrategy::kScript) {
   Handle<Context> outer_context(frame_inspector_.GetFunction()->context(),
                                 isolate);
   evaluation_context_ = outer_context;
@@ -250,7 +254,14 @@ DebugEvaluate::ContextBuilder::ContextBuilder(Isolate* isolate,
         !v8_flags.experimental_reuse_locals_blocklists) {
       context_chain_element.blocklist = scope_iterator_.GetLocals();
     }
-    context_chain_.push_back(context_chain_element);
+    if (scope_iterator_.IsAtClosureScope() &&
+        v8_flags.experimental_reuse_locals_blocklists && !has_blocklist_) {
+      scope_iterator_.CollectAndStoreLocalBlocklists();
+    }
+    if (scope_iterator_.InInnerScope() ||
+        !v8_flags.experimental_reuse_locals_blocklists) {
+      context_chain_.push_back(context_chain_element);
+    }
   }
 
   Handle<ScopeInfo> scope_info =
@@ -266,10 +277,36 @@ DebugEvaluate::ContextBuilder::ContextBuilder(Isolate* isolate,
       scope_info = ScopeInfo::RecreateWithBlockList(isolate, scope_info,
                                                     element.blocklist);
     }
+
+    if (v8_flags.experimental_reuse_locals_blocklists &&
+        rit == context_chain_.rbegin()) {
+      // The DebugEvaluateContext we create for the closure scope is the only
+      // DebugEvaluateContext with a block list. This means we'll retrieve
+      // the existing block list from the paused function scope
+      // and also associate the temporary scope_info we create here with that
+      // blocklist.
+      Handle<ScopeInfo> function_scope_info = handle(
+          frame_inspector_.GetFunction()->shared().scope_info(), isolate_);
+      Handle<Object> block_list = handle(
+          isolate_->LocalsBlockListCacheGet(function_scope_info), isolate_);
+      CHECK(!block_list->IsTheHole());
+      isolate_->LocalsBlockListCacheSet(scope_info, Handle<ScopeInfo>::null(),
+                                        Handle<StringSet>::cast(block_list));
+    }
+
     evaluation_context_ = factory->NewDebugEvaluateContext(
         evaluation_context_, scope_info, element.materialized_object,
         element.wrapped_context);
   }
+}
+
+// static
+bool DebugEvaluate::ContextBuilder::HasBlockList(Isolate* isolate,
+                                                 Handle<JSFunction> function) {
+  Handle<ScopeInfo> scope_info =
+      handle(function->shared().scope_info(), isolate);
+  Object block_list = isolate->LocalsBlockListCacheGet(scope_info);
+  return !block_list.IsTheHole();
 }
 
 void DebugEvaluate::ContextBuilder::UpdateValues() {

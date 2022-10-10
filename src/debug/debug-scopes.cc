@@ -1160,7 +1160,6 @@ class LocalBlocklistsCollector {
   void CollectCurrentLocalsIntoBlocklists();
   Handle<ScopeInfo> FindScopeInfoForScope(Scope* scope) const;
   void StoreFunctionBlocklists(Handle<ScopeInfo> outer_scope_info);
-
   Isolate* isolate_;
   Handle<Script> script_;
   Handle<Context> context_;
@@ -1276,7 +1275,6 @@ void LocalBlocklistsCollector::CollectAndStore() {
       function_blocklists_.emplace(scope_, StringSet::New(isolate_));
     }
   }
-
   // In case we don't have any outer scopes we still need to record the empty
   // block list for the paused function to prevent future re-parses.
   StoreFunctionBlocklists(handle(context_->scope_info(), isolate_));
