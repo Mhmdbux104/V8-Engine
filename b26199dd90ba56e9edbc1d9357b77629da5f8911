@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdcc4949_e435eee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-10T08:58:10Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "b26199dd90ba56e9edbc1d9357b77629da5f8911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93279a6_99aa67cd",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-10T08:58:10Z",
+      "side": 1,
+      "message": "I\u0027m not really happy about this. We have to iterate to the right scope before we can calculate the block lists. In the future I\u0027d like to do this on debugger paused in a more explicit step. But on debugger paused we\u0027ll have to do it for each stack frame separately and I first want to look into sharing parse results for `ScopeIterators` to make that fast enough.",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 5
+      },
+      "revId": "b26199dd90ba56e9edbc1d9357b77629da5f8911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
