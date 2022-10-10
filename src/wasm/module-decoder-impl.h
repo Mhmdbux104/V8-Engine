@@ -1678,7 +1678,7 @@ class ModuleDecoderTemplate : public Decoder {
   }
 
   // Decodes a single anonymous function starting at {start_}.
-  FunctionResult DecodeSingleFunction(Zone* zone,
+  FunctionResult DecodeSingleFunctionForTesting(Zone* zone,
                                       const ModuleWireBytes& wire_bytes,
                                       const WasmModule* module) {
     pc_ = start_;
