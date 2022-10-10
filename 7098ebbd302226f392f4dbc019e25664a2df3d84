@@ -152,6 +152,30 @@
       },
       "revId": "7098ebbd302226f392f4dbc019e25664a2df3d84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b6c990_87c95b3e",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T14:07:05Z",
+      "side": 1,
+      "message": "Wow, I\u0027m slowly understanding how this works, the `CloneNode` is needed indeed because of how `ReplaceUsesAndKillNode` works in `MemoryOptimization`. This is all really confusing and brittle ... oh well.",
+      "parentUuid": "5bf308a6_d870fb6f",
+      "range": {
+        "startLine": 511,
+        "startChar": 40,
+        "endLine": 511,
+        "endChar": 49
+      },
+      "revId": "7098ebbd302226f392f4dbc019e25664a2df3d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
