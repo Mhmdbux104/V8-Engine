@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b614f7_1dd6d78b",
+        "filename": "src/compiler/turboshaft/graph.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T12:37:49Z",
+      "side": 1,
+      "message": "Maybe we should move this function to the header to allow inlining? It\u0027s fairly little code, after all.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 31
+      },
+      "revId": "e1fcb6c1333c1b651703dfcba8a37a677a96e0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7f951b_d2d25b95",
+        "filename": "src/compiler/turboshaft/graph.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T12:37:49Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary, since we reset all fields in blocks anyway, no? Maybe it could be a `DCHECK` in `SetDominator`?",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "e1fcb6c1333c1b651703dfcba8a37a677a96e0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b90a294_5880e073",
+        "filename": "src/compiler/turboshaft/graph.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T12:37:49Z",
+      "side": 1,
+      "message": "How about a `V8_UNLIKELY`, since it only happens once per graph.",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "e1fcb6c1333c1b651703dfcba8a37a677a96e0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4eb152_c550389a",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T12:37:49Z",
+      "side": 1,
+      "message": "How about adding a method `SetAsDominatorRoot` that for making a block the root of the dominator tree? Then we don\u0027t need to expose these fields directly.",
+      "range": {
+        "startLine": 243,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 11
+      },
+      "revId": "e1fcb6c1333c1b651703dfcba8a37a677a96e0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e19a0d_46cb7dfc",
+        "filename": "src/compiler/turboshaft/value-numbering-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-10T12:37:49Z",
+      "side": 1,
+      "message": "nit: I would call this `Reset` instead of `Replay`. I\u0027d call it `Replay` if we re-visit the operations in block to populate the hash table again.",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "e1fcb6c1333c1b651703dfcba8a37a677a96e0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
