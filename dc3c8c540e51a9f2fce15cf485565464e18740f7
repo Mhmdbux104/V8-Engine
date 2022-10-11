@@ -525,6 +525,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76578a3e_1c4d5e3d",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-11T10:25:52Z",
+      "side": 1,
+      "message": "Or, to make the `expected` param more clear:\n\n```\n        \u0027expected\u0027: run_failed \u003d\u003d test.is_fail,\n```",
+      "parentUuid": "cded026e_131edee9",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 64
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c98f3c8_61fb6a93",
         "filename": "tools/testrunner/testproc/resultdb.py",
         "patchSetId": 14
