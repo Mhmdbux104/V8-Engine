@@ -16,6 +16,23 @@
       "message": "Michael your +1 was reset due to adding a field in mark-compact.h.",
       "revId": "4127f05321f09ceb4c73a50cc7c36a7a4fc49bf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20ede76_11856dae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-11T12:05:34Z",
+      "side": 1,
+      "message": "Thanks, very cool! LGTM",
+      "revId": "4127f05321f09ceb4c73a50cc7c36a7a4fc49bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
