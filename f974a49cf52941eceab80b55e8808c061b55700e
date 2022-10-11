@@ -16,6 +16,24 @@
       "message": "As suggested by Tobias, now going with a slightly different approach: for CSA, the encoding/decoding happens directly in CSA. For turbofan, a new field in FieldAccess indicates whether bounded size decoding should be performed in memory-lowering.cc, avoiding the need for a new MachineType.",
       "revId": "f974a49cf52941eceab80b55e8808c061b55700e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "738384be_d3a2d6b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-10-11T13:33:09Z",
+      "side": 1,
+      "message": "It was so much nicer to rely on TF to generate whatever is necessary to load/store these values. Oh well...",
+      "parentUuid": "68875d78_3f2a6fa1",
+      "revId": "f974a49cf52941eceab80b55e8808c061b55700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
