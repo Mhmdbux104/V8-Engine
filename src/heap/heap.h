@@ -2552,6 +2552,7 @@ class V8_NODISCARD AlwaysAllocateScope {
   friend class Heap;
   friend class HeapAllocator;
   friend class Isolate;
+  friend class LocalHeap;
 
   explicit inline AlwaysAllocateScope(Heap* heap);
   Heap* heap_;
