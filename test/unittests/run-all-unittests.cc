@@ -10,12 +10,36 @@
 #include "src/base/compiler-specific.h"
 #include "src/base/page-allocator.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "testing/gtest/include/gtest/gtest.h"
 
 #ifdef V8_USE_PERFETTO
 #include "src/tracing/trace-event.h"
 #endif  // V8_USE_PERFETTO
 
+#if V8_OS_POSIX
+#include <signal.h>
+#endif  // V8_OS_POSIX
+
 namespace {
+
+#ifdef V8_OS_POSIX
+void unittest_sigterm_handler(int signal, siginfo_t* info, void* context) {
+  // Dump stacktraces when terminating d8 instances with SIGTERM.
+  // SIGKILL is not intercepted.
+  ASSERT_THAT(signal == SIGTERM,
+              "unittest: Received SIGTERM signal (likely due to a TIMEOUT)\n");
+}
+
+class SigtermStackTraceEnvironment final : public ::testing::Environment {
+  void SetUp() override {
+    struct sigaction sa;
+    sa.sa_sigaction = unittest_sigterm_handler;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = 0;
+    ASSERT_THAT(sigaction(SIGTERM, &sa, NULL) == -1, "Could not install SIGTERM handler"));
+  }
+}
+#endif  // V8_OS_POSIX
 
 class CppGCEnvironment final : public ::testing::Environment {
  public:
@@ -48,6 +72,9 @@ int main(int argc, char** argv) {
   testing::FLAGS_gtest_death_test_style = "threadsafe";
 
   testing::InitGoogleMock(&argc, argv);
+#ifdef V8_OS_POSIX
+  testing::AddGlobalTestEnvironment(new SigtermStackTraceEnvironment);
+#endif  // V8_OS_POSIX
   testing::AddGlobalTestEnvironment(new CppGCEnvironment);
   v8::V8::SetFlagsFromCommandLine(&argc, argv, true);
   v8::V8::InitializeExternalStartupData(argv[0]);
