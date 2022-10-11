@@ -240,11 +240,6 @@ RECLIENT = struct(
         "metrics_project": "chromium-reclient-metrics",
         "cache_silo": True,
     },
-    COMPARE = {
-        "instance": "rbe-chromium-trusted",
-        "metrics_project": "chromium-reclient-metrics",
-        "compare": True,
-    },
     NO = {"use_remoteexec": False},
     NONE = {},
 )
@@ -265,13 +260,6 @@ def _reclient_properties(use_remoteexec, name):
         rewrapper_env.update({
             "RBE_cache_silo": name,
         })
-
-    if reclient.get("compare"):
-        reclient.pop("compare")
-        rewrapper_env.update({
-            "RBE_compare": "true",
-        })
-        reclient["ensure_verified"] = True
 
     if rewrapper_env:
         reclient["rewrapper_env"] = rewrapper_env

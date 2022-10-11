@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-load("//lib/lib.star", "GCLIENT_VARS", "GOMA", "RECLIENT", "ci_pair_factory", "in_console", "v8_builder", "v8_failure_notifier")
+load("//lib/lib.star", "GOMA", "RECLIENT", "ci_pair_factory", "in_console", "v8_builder", "v8_failure_notifier")
 
 def experiment_builder(**kwargs):
     notify_owners = kwargs.pop("notify_owners", None)
@@ -234,110 +234,5 @@ in_category(
         use_goma = GOMA.NO,
         use_remoteexec = RECLIENT.DEFAULT,
         notifies = ["sheriffs on new failure", "blamelist"],
-    ),
-)
-
-in_category(
-    "Reclient",
-    experiment_builder(
-        name = "V8 Linux64 - builder (goma cache silo)",
-        triggered_by = ["v8-trigger"],
-        dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
-        use_goma = GOMA.CACHE_SILO,
-        notify_owners = ["richardwa@google.com"],
-    ),
-    experiment_builder(
-        name = "V8 Linux64 - builder (reclient)",
-        triggered_by = ["v8-trigger"],
-        dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
-        use_goma = GOMA.NO,
-        use_remoteexec = RECLIENT.CACHE_SILO,
-        notify_owners = ["richardwa@google.com"],
-    ),
-    experiment_builder(
-        name = "V8 Linux64 - builder (reclient compare)",
-        triggered_by = ["v8-trigger"],
-        dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
-        use_goma = GOMA.NO,
-        use_remoteexec = RECLIENT.COMPARE,
-        notify_owners = ["richardwa@google.com"],
-    ),
-    experiment_builder(
-        name = "V8 Linux64 - node.js integration ng (goma cache silo)",
-        triggered_by = ["v8-trigger"],
-        executable = "recipe:v8/node_integration_ng",
-        dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
-        properties = {"v8_tot": True},
-        use_goma = GOMA.CACHE_SILO,
-        notify_owners = ["richardwa@google.com"],
-    ),
-    experiment_builder(
-        name = "V8 Linux64 - node.js integration ng (reclient)",
-        triggered_by = ["v8-trigger"],
-        executable = "recipe:v8/node_integration_ng",
-        dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
-        properties = {"v8_tot": True},
-        use_goma = GOMA.NO,
-        use_remoteexec = RECLIENT.CACHE_SILO,
-        notify_owners = ["richardwa@google.com"],
-    ),
-    experiment_builder(
-        name = "V8 Linux64 - node.js integration ng (reclient compare)",
-        triggered_by = ["v8-trigger"],
-        executable = "recipe:v8/node_integration_ng",
-        dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
-        properties = {"v8_tot": True},
-        use_goma = GOMA.NO,
-        use_remoteexec = RECLIENT.COMPARE,
-        notify_owners = ["richardwa@google.com"],
-    ),
-    experiment_builder(
-        name = "V8 Win32 - builder (goma cache silo)",
-        triggered_by = ["v8-trigger"],
-        dimensions = {"os": "Windows-10", "cpu": "x86-64"},
-        use_goma = GOMA.CACHE_SILO,
-        notify_owners = ["richardwa@google.com"],
-    ),
-    experiment_builder(
-        name = "V8 Win32 - builder (reclient)",
-        triggered_by = ["v8-trigger"],
-        dimensions = {"os": "Windows-10", "cpu": "x86-64"},
-        use_goma = GOMA.NO,
-        use_remoteexec = RECLIENT.CACHE_SILO,
-        notify_owners = ["richardwa@google.com"],
-    ),
-    experiment_builder(
-        name = "V8 Win32 - builder (reclient compare)",
-        triggered_by = ["v8-trigger"],
-        dimensions = {"os": "Windows-10", "cpu": "x86-64"},
-        execution_timeout = 9000,
-        use_goma = GOMA.NO,
-        use_remoteexec = RECLIENT.COMPARE,
-        notify_owners = ["richardwa@google.com"],
-    ),
-    experiment_builder(
-        name = "V8 Win64 - builder (reclient)",
-        triggered_by = ["v8-trigger"],
-        dimensions = {"os": "Windows-10", "cpu": "x86-64"},
-        use_goma = GOMA.NO,
-        use_remoteexec = RECLIENT.CACHE_SILO,
-        notify_owners = ["richardwa@google.com"],
-    ),
-    experiment_builder(
-        name = "V8 Win64 - builder (reclient compare)",
-        triggered_by = ["v8-trigger"],
-        dimensions = {"os": "Windows-10", "cpu": "x86-64"},
-        execution_timeout = 9000,
-        use_goma = GOMA.NO,
-        use_remoteexec = RECLIENT.COMPARE,
-        notify_owners = ["richardwa@google.com"],
-    ),
-    experiment_builder(
-        name = "V8 Mac64 - builder (reclient)",
-        triggered_by = ["v8-trigger"],
-        dimensions = {"os": "Mac-10.15", "cpu": "x86-64"},
-        use_goma = GOMA.NO,
-        use_remoteexec = RECLIENT.CACHE_SILO,
-        notify_owners = ["richardwa@google.com"],
     ),
 )
