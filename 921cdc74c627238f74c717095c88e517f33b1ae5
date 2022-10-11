@@ -87,6 +87,24 @@
       "parentUuid": "81f418b6_313bdad6",
       "revId": "921cdc74c627238f74c717095c88e517f33b1ae5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a60b7c5_a1bda426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-10-11T13:58:45Z",
+      "side": 1,
+      "message": "On Aix, if you call `mprotect()` on shared memory it succeeds but takes no affect, so calling `FlagList::FreezeFlags()` during V8 Initialization here https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/v8.cc;l\u003d233;drc\u003da3c8b449b6ed0ded0f54b34f267ae075fc01230b will not crash the v8 process.\n\nI plan to skip freezing flags on init in the case where OS\u003dAix and component_build\u003dtrue in this patch: https://chromium-review.googlesource.com/c/v8/v8/+/3935215, and also skip this test for component build (it works fine otherwise).\n\nI think this is the best solution, as there is no reason to skip freezing flags when component_build\u003dfalse.",
+      "parentUuid": "ec1be525_f6a00f21",
+      "revId": "921cdc74c627238f74c717095c88e517f33b1ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
