@@ -33,6 +33,75 @@
       "message": "I think I have a brain knot regarding the test states and expectations. Maybe you can try to convince me once more 😊",
       "revId": "92d2f11bc9ad12ba36b3f41fda07de5d0a1a57ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0240ed15_e2691e00",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-11T11:20:24Z",
+      "side": 1,
+      "message": "Typo in `test_o**bs**erved_as_failing`. nit: An alternative naming might be `test_run_failed`.",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "92d2f11bc9ad12ba36b3f41fda07de5d0a1a57ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "091f864e_8adc822d",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-11T11:20:24Z",
+      "side": 1,
+      "message": "Sorry, I added the toggled values in the `has_unexpected_output` and `result_expected` column in my previous table [1]. That\u0027s the updated one to my understanding:\n\n```\n   POSSIBLE SCENARIOS (1-4) | EXPECTED VALUES\n   run state  test.is_fail | result.has_unexpected_output  status  result_expected\n   ---------  ------------ | ----------------------------  ------  ---------------\n1) PASS       true         | true                          PASS    false\n2) PASS       false        | false                         PASS    true\n3) FAIL       true         | false                         FAIL    true\n4) FAIL       false        | true                          FAIL    false\n```\n\nSo, your unequal sign `test.is_fail !\u003d result.has_unexpected_output` should be correct. Not sure if you want to add such a table to the comment section to make it more clear in the code. It might support your explanation.\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/3905385/comment/a00e7324_d817d50d/",
+      "range": {
+        "startLine": 40,
+        "startChar": 60,
+        "endLine": 40,
+        "endChar": 62
+      },
+      "revId": "92d2f11bc9ad12ba36b3f41fda07de5d0a1a57ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0fef02e_3812b56d",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-11T11:20:24Z",
+      "side": 1,
+      "message": "I still think that your initial `expected` param `not result.has_unexpected_output` is correct, since the parameter indicates \"whether the result of test case execution is expected\" [1].\n\nMy understanding of `test.is_fail` is, that it indicates if the test is supposed to fail or not (\u003d the expectation).\n\n[1] https://crsrc.org/i/go/src/go.chromium.org/luci/resultdb/proto/v1/test_result.proto;l\u003d83?q\u003dtest_result.proto\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "92d2f11bc9ad12ba36b3f41fda07de5d0a1a57ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
