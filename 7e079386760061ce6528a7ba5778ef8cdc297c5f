@@ -175,6 +175,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9941a1a_a094385f",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-11T08:43:34Z",
+      "side": 1,
+      "message": "nit: Maybe we can extract these state-less methods to a dedicated helper module, so we keep the global scope of the testproc.resultdb module lean.",
+      "parentUuid": "8379c4bc_879cac05",
+      "range": {
+        "startLine": 60,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 23
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2187968_01004698",
         "filename": "tools/testrunner/testproc/resultdb.py",
         "patchSetId": 19
