@@ -16,6 +16,91 @@
       "message": "ping.",
       "revId": "9ede60861f9d6886cbabd8b2bfa290321dcab550",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd8f574_035807d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-11T14:46:58Z",
+      "side": 1,
+      "message": "This looks like a reasonable idea. After v8-internal review, this will also need to review by security folks, but we can include them later.\n\nI left a few minor comments, in particular I would like us to avoid the additional `TrapHandlerConfig` enum.",
+      "revId": "9ede60861f9d6886cbabd8b2bfa290321dcab550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b55ee87d_33deed5f",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 3838,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-11T14:46:58Z",
+      "side": 1,
+      "message": "Please wrap the line at 80 columns.",
+      "revId": "9ede60861f9d6886cbabd8b2bfa290321dcab550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d594facf_117c891a",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 4924,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-11T14:46:58Z",
+      "side": 1,
+      "message": "Please wrap the line at 80 columns.",
+      "revId": "9ede60861f9d6886cbabd8b2bfa290321dcab550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0334e427_82755eb5",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4900,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-11T14:46:58Z",
+      "side": 1,
+      "message": "This logic makes us still emit explicit bounds checks for atomic loads, right? Is that needed?",
+      "revId": "9ede60861f9d6886cbabd8b2bfa290321dcab550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652aae58_fd6f5b35",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-11T14:46:58Z",
+      "side": 1,
+      "message": "Can we merge this into the `BoundsCheckStrategy` enum above? I.e. having separate `kTrapHandlerOnLoad`?",
+      "revId": "9ede60861f9d6886cbabd8b2bfa290321dcab550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
