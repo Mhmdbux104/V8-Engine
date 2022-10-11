@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a5524f7_12241971",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-11T07:26:12Z",
+      "side": 1,
+      "message": "Maybe we should have a separate method where business logic depends on. the str method could just call that new method. Using this str conversion is ok for logging and similar. Can put to ice box for later...",
+      "parentUuid": "f1f4f3e0_908bc075",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5cdd383_59e6eb1f",
         "filename": "tools/testrunner/testproc/indicators.py",
         "patchSetId": 14
@@ -262,6 +286,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab2b59ca_bd21614e",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-11T07:26:12Z",
+      "side": 1,
+      "message": "Yea ? is common for output processors.",
+      "parentUuid": "825fcb0c_7762115a",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a00e7324_d817d50d",
         "filename": "tools/testrunner/testproc/resultdb.py",
         "patchSetId": 14
@@ -320,6 +368,30 @@
       "writtenOn": "2022-10-10T21:12:59Z",
       "side": 1,
       "message": "I give it a try – let\u0027s see if I got it right:\n\n```\n  def send_result(self, test, result, run):\n    # Check the test result against its expectation. The test run failed if\n    # `result.has_unexpected_output \u003d\u003d True`. The expectation is defined in\n    # `test.is_fail`.\n    expectation_mismatch \u003d result.has_unexpected_output !\u003d test.is_fail\n    rdb_result \u003d {\n        \u0027testId\u0027: strip_ascii_control_characters(test),\n        \u0027status\u0027: \u0027FAIL\u0027 if expectation_mismatch else \u0027PASS\u0027,\n        \u0027expected\u0027: not result.has_unexpected_output,\n    }\n    \n    ... \n```\n\nHowever, based on the docs [1], I\u0027d expect the result to be more like this:\n\n```\n    status_expected \u003d result.has_unexpected_output \u003d\u003d test.is_fail\n    rdb_result \u003d {\n        \u0027testId\u0027: strip_ascii_control_characters(test),\n        \u0027status\u0027: \u0027FAIL\u0027 if result.has_unexpected_output else \u0027PASS\u0027,\n        \u0027expected\u0027: status_expected,\n    }\n```\n\n\n[1] https://crsrc.org/i/go/src/go.chromium.org/luci/resultdb/proto/v1/test_result.proto?q\u003dtest_result.proto\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "parentUuid": "c3cc8aef_c010474e",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 64
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef6cc06_63565862",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-11T07:26:12Z",
+      "side": 1,
+      "message": "But isn\u0027t below then:\nexpected\u003d(not test.is_fail)\n?",
       "parentUuid": "c3cc8aef_c010474e",
       "range": {
         "startLine": 39,
