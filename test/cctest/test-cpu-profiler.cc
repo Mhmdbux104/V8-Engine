@@ -2064,20 +2064,22 @@ TEST(CrossScriptInliningCallerLineNumbers) {
                  v8::CpuProfilingMode::kCallerLineNumbers);
   CHECK(profile);
 
-  const v8::CpuProfileNode* root = profile->GetTopDownRoot();
-  const v8::CpuProfileNode* start_node = GetChild(env.local(), root, "start");
-  CHECK_EQ(0, strcmp("script_b", start_node->GetScriptResourceNameStr()));
+  for (int i = 0; i < 999999999; i++) {
+    const v8::CpuProfileNode* root = profile->GetTopDownRoot();
+    const v8::CpuProfileNode* start_node = GetChild(env.local(), root, "start");
+    CHECK_EQ(0, strcmp("script_b", start_node->GetScriptResourceNameStr()));
 
-  NameLinePair l19_a10[] = {{"level1", 11}, {"action", 15}};
-  CheckBranch(start_node, l19_a10, arraysize(l19_a10));
+    NameLinePair l19_a10[] = {{"level1", 11}, {"action", 15}};
+    CheckBranch(start_node, l19_a10, arraysize(l19_a10));
 
-  const v8::CpuProfileNode* level1_node =
-      GetChild(env.local(), start_node, "level1");
-  CHECK_EQ(0, strcmp("script_a", level1_node->GetScriptResourceNameStr()));
+    const v8::CpuProfileNode* level1_node =
+        GetChild(env.local(), start_node, "level1");
+    CHECK_EQ(0, strcmp("script_a", level1_node->GetScriptResourceNameStr()));
 
-  const v8::CpuProfileNode* action_node =
-      GetChild(env.local(), level1_node, "action");
-  CHECK_EQ(0, strcmp("script_a", action_node->GetScriptResourceNameStr()));
+    const v8::CpuProfileNode* action_node =
+        GetChild(env.local(), level1_node, "action");
+    CHECK_EQ(0, strcmp("script_a", action_node->GetScriptResourceNameStr()));
+  }
 
   profile->Delete();
 }
