@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c3498d_701c7564",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-11T12:02:59Z",
+      "side": 1,
+      "message": "nit: all this back and forth between `std::string` and `base::Vector` seems unnecessary. This vector here can be avoided by using `.data()` and `.size()` on the string directly. Alternatively, store the copy in a `base::OwnedVector` instead of a `std::string`.\nAnd of course all this is irrelevant if we switch to a `std::shared_ptr`.",
+      "revId": "c4c845486b7e5eeda3686d14e1f2783f837f083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
