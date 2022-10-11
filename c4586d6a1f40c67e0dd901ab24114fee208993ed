@@ -34,6 +34,24 @@
       "parentUuid": "1c2ea9f0_f5282256",
       "revId": "c4586d6a1f40c67e0dd901ab24114fee208993ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1e113af_9492c1b8",
+        "filename": "src/objects/template-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-11T12:23:03Z",
+      "side": 1,
+      "message": "How about passing the natiive_context to this function (at least that avoids some overhead in the fast case.",
+      "parentUuid": "21140e8e_9ab60185",
+      "revId": "c4586d6a1f40c67e0dd901ab24114fee208993ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
