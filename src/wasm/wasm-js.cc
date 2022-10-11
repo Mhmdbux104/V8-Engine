@@ -83,12 +83,14 @@ class WasmStreaming::WasmStreamingImpl {
 
   void SetMoreFunctionsCanBeSerializedCallback(
       std::function<void(CompiledWasmModule)> callback) {
+    std::string url(streaming_decoder_->url().begin(),
+                    streaming_decoder_->url().size());
     streaming_decoder_->SetMoreFunctionsCanBeSerializedCallback(
-        [callback = std::move(callback),
-         streaming_decoder = streaming_decoder_](
+        [callback = std::move(callback), url = std::move(url)](
             const std::shared_ptr<i::wasm::NativeModule>& native_module) {
-          base::Vector<const char> url = streaming_decoder->url();
-          callback(CompiledWasmModule{native_module, url.begin(), url.size()});
+          base::Vector<const char> url_vector = base::VectorOf(url);
+          callback(CompiledWasmModule{native_module, url_vector.begin(),
+                                      url_vector.size()});
         });
   }
 
