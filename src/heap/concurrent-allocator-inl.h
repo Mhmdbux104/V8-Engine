@@ -35,13 +35,23 @@ AllocationResult ConcurrentAllocator::AllocateRaw(int size_in_bytes,
 
   AllocationResult result;
   if (USE_ALLOCATION_ALIGNMENT_BOOL && alignment != kTaggedAligned) {
-    result = lab_.AllocateRawAligned(size_in_bytes, alignment);
+    result = AllocateInLabFastAligned(size_in_bytes, alignment);
   } else {
-    result = lab_.AllocateRawUnaligned(size_in_bytes);
+    result = AllocateInLabFastUnaligned(size_in_bytes);
   }
   return result.IsFailure()
              ? AllocateInLabSlow(size_in_bytes, alignment, origin)
              : result;
+}
+
+AllocationResult ConcurrentAllocator::AllocateInLabFastUnaligned(
+    int size_in_bytes) {
+  return lab_.AllocateRawUnaligned(size_in_bytes);
+}
+
+AllocationResult ConcurrentAllocator::AllocateInLabFastAligned(
+    int size_in_bytes, AllocationAlignment alignment) {
+  return lab_.AllocateRawAligned(size_in_bytes, alignment);
 }
 
 }  // namespace internal

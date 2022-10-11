@@ -59,6 +59,12 @@ class ConcurrentAllocator {
       "size <= kMaxLabObjectSize will fit into a newly allocated LAB of size "
       "kLabSize after computing the alignment requirements.");
 
+  V8_EXPORT_PRIVATE V8_INLINE AllocationResult
+  AllocateInLabFastUnaligned(int size_in_bytes);
+
+  V8_EXPORT_PRIVATE V8_INLINE AllocationResult
+  AllocateInLabFastAligned(int size_in_bytes, AllocationAlignment alignment);
+
   V8_EXPORT_PRIVATE AllocationResult
   AllocateInLabSlow(int size_in_bytes, AllocationAlignment alignment,
                     AllocationOrigin origin);
