@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9262326_d68425fd",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-11T08:28:26Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: How do you feel about it? Should we instead add a new function to the `StreamingDecoder` that allows us to get a shared_ptr to the url and change the member to be a shared_ptr?\nThis would prevent the need for copying but add more stuff to the Decoder and add some additional complexity in terms of life times.",
+      "revId": "f88bf5eb6337098aaf49c297c736dee62e5c30ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
