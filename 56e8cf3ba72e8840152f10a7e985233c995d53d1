@@ -16,6 +16,115 @@
       "message": "Hi Camillo, ptal at this small test fix, thanks!",
       "revId": "56e8cf3ba72e8840152f10a7e985233c995d53d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9ba24a0_ae3d6c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-11T11:58:27Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "56e8cf3ba72e8840152f10a7e985233c995d53d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717094cd_8961762f",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-11T11:58:27Z",
+      "side": 1,
+      "message": "random-side-comment: Just noticed, since you already do the `IsNumber` check above, this can be simplified: `args[2].As\u003cNumber\u003e()-\u003eValue()`",
+      "range": {
+        "startLine": 833,
+        "startChar": 10,
+        "endLine": 833,
+        "endChar": 71
+      },
+      "revId": "56e8cf3ba72e8840152f10a7e985233c995d53d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522c1205_bb840e9e",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-11T11:58:27Z",
+      "side": 1,
+      "message": "Can this be just `checked_arg_dbl !\u003d std::numeric_limits\u003cdouble\u003e::max()` ?",
+      "range": {
+        "startLine": 841,
+        "startChar": 10,
+        "endLine": 841,
+        "endChar": 50
+      },
+      "revId": "56e8cf3ba72e8840152f10a7e985233c995d53d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e7f98eb_34d1e2aa",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-11T11:58:27Z",
+      "side": 1,
+      "message": "You can rely on `std::clamp` for this part no?",
+      "range": {
+        "startLine": 850,
+        "startChar": 0,
+        "endLine": 855,
+        "endChar": 55
+      },
+      "revId": "56e8cf3ba72e8840152f10a7e985233c995d53d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b304e29_385e5c86",
+        "filename": "test/mjsunit/compiler/regress-crbug-1373339.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-11T11:58:27Z",
+      "side": 1,
+      "message": "nit: maybe just combine the tests since they\u0027re so small or add both to existing ones",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "56e8cf3ba72e8840152f10a7e985233c995d53d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
