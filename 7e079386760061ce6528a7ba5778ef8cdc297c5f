@@ -247,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b17191a_a7d62d12",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T10:41:47Z",
+      "side": 1,
+      "message": "Yah... premature optimisation in Python feels weirder than any place else. I am choosing readability until that dict becomes a bottleneck.",
+      "parentUuid": "b7bbd49b_f8e30be1",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7022b4db_366001f3",

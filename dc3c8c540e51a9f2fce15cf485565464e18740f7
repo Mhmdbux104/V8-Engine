@@ -547,6 +547,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6190db51_bb46b249",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T10:41:47Z",
+      "side": 1,
+      "message": "\u0027run state\u0027 \u003d\u003d \u0027status\u0027 and \u0027test.is_fail\u0027 \u003d\u003d \u0027expected\u0027 always.\nNow we have test.is_fail and \u0027result.has_unexpected_output\u0027, so we need to recalculate \u0027run state\u0027.\n\nIf something still remains unclear, let\u0027s continue the discussion on the updated code.",
+      "parentUuid": "76578a3e_1c4d5e3d",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 64
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c98f3c8_61fb6a93",
