@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9f1bec11_21d60564",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-11T07:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "848c9f67_ccfe07e5",
+      "revId": "6b84ef343af51190b4c0ea06113b4938d0e19861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e097358a_ac478a2d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -99,6 +117,24 @@
       "writtenOn": "2022-10-11T07:22:16Z",
       "side": 1,
       "message": "Nit: I guess this wasn\u0027t inserted on purpose?",
+      "revId": "6b84ef343af51190b4c0ea06113b4938d0e19861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23aa48a6_aa963f99",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-11T07:35:57Z",
+      "side": 1,
+      "message": "No, it was not. Removed",
+      "parentUuid": "a6ba434a_67a53d91",
       "revId": "6b84ef343af51190b4c0ea06113b4938d0e19861",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
