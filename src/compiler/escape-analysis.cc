@@ -541,6 +541,9 @@ int OffsetOfFieldAccess(const Operator* op) {
   DCHECK(op->opcode() == IrOpcode::kLoadField ||
          op->opcode() == IrOpcode::kStoreField);
   FieldAccess access = FieldAccessOf(op);
+  // BoundedSize fields cannot currently be materialized by the deoptimizer, so
+  // we must not dematerialze them here.
+  DCHECK(!access.is_bounded_size_access);
   return access.offset;
 }
 
