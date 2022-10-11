@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9065635_84b82f9c",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T09:38:26Z",
+      "side": 1,
+      "message": "Added a `full_name` prop.",
+      "parentUuid": "5a5524f7_12241971",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5cdd383_59e6eb1f",
@@ -308,6 +332,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51f0fe5_ceff85e4",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T09:38:26Z",
+      "side": 1,
+      "message": "Done already.",
+      "parentUuid": "ab2b59ca_bd21614e",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a00e7324_d817d50d",
@@ -416,6 +464,30 @@
       "writtenOn": "2022-10-11T08:43:34Z",
       "side": 1,
       "message": "Maybe; I interpreted the ResultDB docs (the link above) that the expected field indicates if the failure (or pass) is expected or not:\n\n\u003e Whether the result of test case execution is expected. In a typical Chromium CL, 99%+ of test results are expected. Users are typically interested only in the unexpected results. An unexpected result !\u003d test case failure. There are test cases that are expected to fail/skip/crash. **The test harness compares the actual status with the expected one(s) and this field is the result of the comparison.**\n\nMy understanding is that the *actual status* is `result.has_unexpected_output` and the *expected one* is `test.is_fail`.",
+      "parentUuid": "2ef6cc06_63565862",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 64
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da83f7b_108174e5",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T09:38:26Z",
+      "side": 1,
+      "message": "Incorrect. `test.is_failed` is the expected result. The raw result of the test is kind of lost at this point. If the test fails (as observed before interpretation) but we expect it to fail, then `result.has_unexpected_output` is false. Therefore `result.has_unexpected_output` is the V8\u0027s internal interpretation of the result. We need to send to ResultDB the observed behaviour and the expectation; not the interpretation.\n\n@machenbach@chromium.org indeed, that is a mistake. Corrected.",
       "parentUuid": "2ef6cc06_63565862",
       "range": {
         "startLine": 39,

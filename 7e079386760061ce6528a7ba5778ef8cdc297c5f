@@ -81,6 +81,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a87c6d1_34487b87",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T09:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2208a88f_73a4a96e",
+      "range": {
+        "startLine": 37,
+        "startChar": 76,
+        "endLine": 37,
+        "endChar": 77
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e0ef27e_b9828369",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T09:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80eb93a3_d23713c7",
+      "range": {
+        "startLine": 37,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 46
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b3c98be_712780c3",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-10-10T21:12:59Z",
       "side": 1,
       "message": "Brackets should not be needed.",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ebfe3d_2093fe82",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T09:38:26Z",
+      "side": 1,
+      "message": "The expression does not need brackets for correctness. But it reads better with the brackets. I am keeping them.",
+      "parentUuid": "5b3c98be_712780c3",
       "range": {
         "startLine": 41,
         "startChar": 30,
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e85b68_a4bfbfec",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T09:38:26Z",
+      "side": 1,
+      "message": "`dict()` was rather a recent \u0027aha!\u0027 moment for me. It\u0027s easier to read symbols than strings. It is consistent with `**kvargs` pseudo dict and by extension it goes well with `dict.update()`. I will come back to update the rest of the framework. Hopefully I do not have to deal with too many \u0027non-symbolizable\u0027 strings.",
+      "parentUuid": "7344bfc8_a73686c8",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7022b4db_366001f3",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-10-10T21:12:59Z",
       "side": 1,
       "message": "Are there limits for resultdb? A simple safe guard might be `{sanitized[:1000]}`.",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 71
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038b636f_5df59e29",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T09:38:26Z",
+      "side": 1,
+      "message": "Seems the max len on protobuf strings is 2^32. We do not need to guard that, right?",
+      "parentUuid": "7022b4db_366001f3",
       "range": {
         "startLine": 54,
         "startChar": 8,
@@ -197,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5d2598_c5c08615",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T09:38:26Z",
+      "side": 1,
+      "message": "Moved.",
+      "parentUuid": "d9941a1a_a094385f",
+      "range": {
+        "startLine": 60,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 23
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2187968_01004698",
@@ -210,6 +354,30 @@
       "writtenOn": "2022-10-10T21:12:59Z",
       "side": 1,
       "message": "nit: This might be a good use case for inline iterations:\n\n```\n      tags +\u003d [\n        {\u0027key\u0027: k, \u0027value\u0027: strip_ascii_control_charachters(e)}\n        for e in v]\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 78
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8832020_e9e03762",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T09:38:26Z",
+      "side": 1,
+      "message": "Pythonic, yes. Done. Personally I felt I lost some readability centimes, but then extracted another function and regained more centimes than I lost 😊.",
+      "parentUuid": "d2187968_01004698",
       "range": {
         "startLine": 64,
         "startChar": 0,
@@ -266,6 +434,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a2a77e_8320f7d8",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T09:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91ff00e6_10b8fb77",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 17
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "978152e8_ac677a77",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T09:38:26Z",
+      "side": 1,
+      "message": "I am not so keen to do that now. Maybe icebox.",
+      "parentUuid": "45b4edf5_410980fe",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "940044a5_ee3ab67b",
@@ -289,6 +505,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "987c0504_a9639683",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T09:38:26Z",
+      "side": 1,
+      "message": "There is no attempt to send a result at this point. We want to warn about future (from this point) behaviour.",
+      "parentUuid": "940044a5_ee3ab67b",
+      "range": {
+        "startLine": 79,
+        "startChar": 58,
+        "endLine": 79,
+        "endChar": 65
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b675d139_006cab16",
@@ -302,6 +542,30 @@
       "writtenOn": "2022-10-10T21:12:59Z",
       "side": 1,
       "message": "This is automatically added when using `session.post(..., json\u003d...)`, e.g.\n\n```\nimport requests\nwith requests.Session() as s:\n  r \u003d s.post(\u0027https://httpbin.org/anything\u0027, json\u003d{\u0027foo\u0027: \u0027bar\u0027})\n  print(r.text)\n```\n\nThe `Accept` header might not be needed as well as luci/resultdb only returns json.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 43
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ba65a3_92cc305a",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T09:38:26Z",
+      "side": 1,
+      "message": "Even depot_tools got this wrong 😊. Done. Testing takes some time with this.\n\nBtw `{}` make sense to me here as some header names symbol \u0027friendly\u0027.",
+      "parentUuid": "b675d139_006cab16",
       "range": {
         "startLine": 89,
         "startChar": 0,
