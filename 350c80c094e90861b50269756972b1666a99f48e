@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c601a0_8ad7f9d2",
+        "filename": "tools/release/mergeinfo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-11T12:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fae8b14_3dc1a368",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "350c80c094e90861b50269756972b1666a99f48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a65edf5_ec7553f4",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-10-11T09:46:07Z",
       "side": 1,
       "message": "Maybe convert this to a generator expression as well, they are preferred for most cases?\n\n```\n  return {b.strip() for b in branches}\n```",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 38
+      },
+      "revId": "350c80c094e90861b50269756972b1666a99f48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12ed7208_b827de01",
+        "filename": "tools/release/mergeinfo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-11T12:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a65edf5_ec7553f4",
       "range": {
         "startLine": 78,
         "startChar": 9,
