@@ -11,6 +11,7 @@
 #include "src/base/strings.h"
 #include "src/common/globals.h"
 #include "src/execution/thread-id.h"
+#include "src/flags/flags.h"
 #include "src/heap/cppgc-js/cpp-heap.h"
 #include "src/heap/cppgc/metric-recorder.h"
 #include "src/heap/gc-tracer-inl.h"
@@ -190,8 +191,9 @@ void GCTracer::ResetForTesting() {
   current_.end_time = MonotonicallyIncreasingTimeInMs();
   previous_ = current_;
   start_of_observable_pause_ = 0.0;
-  notified_sweeping_completed_ = false;
+  notified_full_sweeping_completed_ = false;
   notified_full_cppgc_completed_ = false;
+  notified_young_sweeping_completed_ = false;
   notified_young_cppgc_completed_ = false;
   notified_young_cppgc_running_ = false;
   young_gc_while_full_gc_ = false;
@@ -221,14 +223,6 @@ void GCTracer::ResetForTesting() {
   for (int i = 0; i < Scope::NUMBER_OF_SCOPES; i++) {
     background_counter_[i].total_duration_ms = 0;
   }
-}
-
-void GCTracer::NotifyYoungGenerationHandling(
-    YoungGenerationHandling young_generation_handling) {
-  DCHECK_GE(1, start_counter_);
-  DCHECK_EQ(Event::SCAVENGER, current_.type);
-  heap_->isolate()->counters()->young_generation_handling()->AddSample(
-      static_cast<int>(young_generation_handling));
 }
 
 void GCTracer::StartObservablePause() {
@@ -269,6 +263,8 @@ void GCTracer::StartCycle(GarbageCollector collector,
   DCHECK_IMPLIES(young_gc_while_full_gc_,
                  Heap::IsYoungGenerationCollector(collector) &&
                      !Event::IsYoungGenerationEvent(current_.type));
+  DCHECK_IMPLIES(collector != GarbageCollector::SCAVENGER,
+                 !young_gc_while_full_gc_);
 
   Event::Type type;
   switch (collector) {
@@ -468,6 +464,7 @@ void GCTracer::StopCycle(GarbageCollector collector) {
     // If a young generation GC interrupted an unfinished full GC cycle, restore
     // the event corresponding to the full GC cycle.
     if (young_gc_while_full_gc_) {
+      DCHECK_EQ(current_.type, Event::Type::SCAVENGER);
       std::swap(current_, previous_);
       young_gc_while_full_gc_ = false;
     }
@@ -487,18 +484,19 @@ void GCTracer::StopCycle(GarbageCollector collector) {
 
 void GCTracer::StopFullCycleIfNeeded() {
   if (current_.state != Event::State::SWEEPING) return;
-  if (!notified_sweeping_completed_) return;
+  if (!notified_full_sweeping_completed_) return;
   if (heap_->cpp_heap() && !notified_full_cppgc_completed_) return;
   StopCycle(GarbageCollector::MARK_COMPACTOR);
-  notified_sweeping_completed_ = false;
+  notified_full_sweeping_completed_ = false;
   notified_full_cppgc_completed_ = false;
 }
 
 void GCTracer::StopYoungCycleIfNeeded() {
-  // We rely here on the fact that young GCs in V8 are atomic and by the time
-  // this is called, the Scavenger or Minor MC has already finished.
   DCHECK(Event::IsYoungGenerationEvent(current_.type));
   if (current_.state != Event::State::SWEEPING) return;
+  if (current_.type == Event::MINOR_MARK_COMPACTOR &&
+      !notified_young_sweeping_completed_)
+    return;
   // Check if young cppgc was scheduled but hasn't completed yet.
   if (heap_->cpp_heap() && notified_young_cppgc_running_ &&
       !notified_young_cppgc_completed_)
@@ -506,18 +504,29 @@ void GCTracer::StopYoungCycleIfNeeded() {
   StopCycle(current_.type == Event::SCAVENGER
                 ? GarbageCollector::SCAVENGER
                 : GarbageCollector::MINOR_MARK_COMPACTOR);
+  notified_young_sweeping_completed_ = false;
   notified_young_cppgc_running_ = false;
   notified_young_cppgc_completed_ = false;
 }
 
 void GCTracer::NotifySweepingCompleted() {
+  if (Event::IsYoungGenerationEvent(current_.type)) {
+    DCHECK(current_.type == Event::Type::MINOR_MARK_COMPACTOR ||
+           current_.type == Event::Type::INCREMENTAL_MINOR_MARK_COMPACTOR);
+    NotifyYoungSweepingCompleted();
+  } else {
+    NotifyFullSweepingCompleted();
+  }
+}
+
+void GCTracer::NotifyFullSweepingCompleted() {
   if (v8_flags.verify_heap) {
     // If heap verification is enabled, sweeping finalization can also be
     // triggered from inside a full GC cycle's atomic pause.
     DCHECK((current_.type == Event::MARK_COMPACTOR ||
             current_.type == Event::INCREMENTAL_MARK_COMPACTOR) &&
            (current_.state == Event::State::SWEEPING ||
-            (v8_flags.verify_heap && current_.state == Event::State::ATOMIC)));
+            current_.state == Event::State::ATOMIC));
   } else {
     DCHECK(IsSweepingInProgress());
   }
@@ -535,9 +544,26 @@ void GCTracer::NotifySweepingCompleted() {
     heap_->code_space()->PrintAllocationsOrigins();
     heap_->map_space()->PrintAllocationsOrigins();
   }
-  DCHECK(!notified_sweeping_completed_);
-  notified_sweeping_completed_ = true;
+  DCHECK(!notified_full_sweeping_completed_);
+  notified_full_sweeping_completed_ = true;
   StopFullCycleIfNeeded();
+}
+
+void GCTracer::NotifyYoungSweepingCompleted() {
+  if (v8_flags.verify_heap) {
+    // If heap verification is enabled, sweeping finalization can also be
+    // triggered from inside a full GC cycle's atomic pause.
+    DCHECK((current_.type == Event::MINOR_MARK_COMPACTOR ||
+            current_.type == Event::INCREMENTAL_MINOR_MARK_COMPACTOR) &&
+           (current_.state == Event::State::SWEEPING ||
+            current_.state == Event::State::ATOMIC));
+  } else {
+    DCHECK(IsSweepingInProgress());
+  }
+
+  DCHECK(!notified_young_sweeping_completed_);
+  notified_young_sweeping_completed_ = true;
+  StopYoungCycleIfNeeded();
 }
 
 void GCTracer::NotifyFullCppGCCompleted() {
@@ -837,7 +863,6 @@ void GCTracer::PrintNVP() const {
           "evacuate.update_pointers.weak=%.2f "
           "sweep=%.2f "
           "sweep.new=%.2f "
-          "sweep.finish_new_space=%.2f "
           "finish=%.2f "
           "finish.sweep_array_buffers=%.2f "
           "background.mark=%.2f "
@@ -885,7 +910,6 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::MINOR_MC_EVACUATE_UPDATE_POINTERS_SLOTS),
           current_scope(Scope::MINOR_MC_EVACUATE_UPDATE_POINTERS_WEAK),
           current_scope(Scope::MC_SWEEP), current_scope(Scope::MC_SWEEP_NEW),
-          current_scope(Scope::MINOR_MC_SWEEP_FINISH_NEW),
           current_scope(Scope::MINOR_MC_FINISH),
           current_scope(Scope::MINOR_MC_FINISH_SWEEP_ARRAY_BUFFERS),
           current_scope(Scope::MINOR_MC_BACKGROUND_MARKING),
@@ -961,7 +985,6 @@ void GCTracer::PrintNVP() const {
           "sweep.map=%.1f "
           "sweep.new=%.1f "
           "sweep.old=%.1f "
-          "sweep.finish_new_space=%.2f "
           "incremental=%.1f "
           "incremental.finalize=%.1f "
           "incremental.finalize.external.prologue=%.1f "
@@ -1047,7 +1070,6 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::MC_SWEEP_MAP),
           current_scope(Scope::MC_SWEEP_NEW),
           current_scope(Scope::MC_SWEEP_OLD),
-          current_scope(Scope::MC_SWEEP_FINISH_NEW),
           current_scope(Scope::MC_INCREMENTAL),
           current_scope(Scope::MC_INCREMENTAL_FINALIZE),
           current_scope(Scope::MC_INCREMENTAL_EXTERNAL_PROLOGUE),
