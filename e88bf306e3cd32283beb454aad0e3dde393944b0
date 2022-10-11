@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "e88bf306e3cd32283beb454aad0e3dde393944b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b0c385_c92cfdb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-10-11T13:13:27Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "e88bf306e3cd32283beb454aad0e3dde393944b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4869007_c78d9a64",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-10-11T13:13:27Z",
+      "side": 1,
+      "message": "Here and below: d8? ))",
+      "range": {
+        "startLine": 117,
+        "startChar": 39,
+        "endLine": 117,
+        "endChar": 41
+      },
+      "revId": "e88bf306e3cd32283beb454aad0e3dde393944b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b1accf5_1552d316",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-10-11T13:13:27Z",
+      "side": 1,
+      "message": "I wonder if it makes sense to put this new piece of code into a separate .cc file and use it from d8/cctest/unittests? Maybe somewhere around EnableInProcessStackDumping().",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 120,
+        "endChar": 19
+      },
+      "revId": "e88bf306e3cd32283beb454aad0e3dde393944b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
