@@ -22,6 +22,30 @@
       },
       "revId": "f029c7bcad91f00a3e8f6c5fa6a2c495d9a16565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf6e88d_5a940241",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 30
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-11T13:01:38Z",
+      "side": 1,
+      "message": "I retract my *expresses word above 😊",
+      "parentUuid": "4e6845a8_25853e83",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "f029c7bcad91f00a3e8f6c5fa6a2c495d9a16565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
