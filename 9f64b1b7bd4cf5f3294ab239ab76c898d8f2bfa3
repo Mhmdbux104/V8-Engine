@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c39acd_1e078521",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-11T08:44:01Z",
+      "side": 1,
+      "message": "As discussed offline, I think I would prefer if we would move that field to mark-compact.h. AFAIU this field is set, used and reset by the GC. So it seems to me that value is tied to the GC even if its value only affects that particular space.\n\nI think this makes it easier to understand the lifetime of that value. When is it set vs. when not.",
+      "revId": "9f64b1b7bd4cf5f3294ab239ab76c898d8f2bfa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
