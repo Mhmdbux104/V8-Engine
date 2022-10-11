@@ -16,6 +16,40 @@
       "message": "PTAL again, I had to change some tier-up logic to fix direct SP-\u003eTF OSR",
       "revId": "3e685795a4b76f05676ab45a665943a9ab6c5132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513361d8_0cec6d39",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-10-11T09:23:11Z",
+      "side": 1,
+      "message": "Make it 2 DCHECKs to make it easier to see which part fails.",
+      "revId": "3e685795a4b76f05676ab45a665943a9ab6c5132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11387d8c_3b8f9118",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-10-11T09:23:11Z",
+      "side": 1,
+      "message": "side-note: it\u0027s a little confusing what is the current code_kind and what\u0027s the target code kind",
+      "revId": "3e685795a4b76f05676ab45a665943a9ab6c5132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
