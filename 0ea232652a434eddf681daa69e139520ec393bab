@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25847372_84f2f959",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-11T12:39:48Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks for the iterations. `send_result` should also work without the comment now.",
+      "revId": "0ea232652a434eddf681daa69e139520ec393bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
