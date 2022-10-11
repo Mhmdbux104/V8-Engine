@@ -16,6 +16,23 @@
       "message": "PTAL. Thanks!",
       "revId": "92d2f11bc9ad12ba36b3f41fda07de5d0a1a57ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "073dbbf6_1cb7786d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-11T10:23:46Z",
+      "side": 1,
+      "message": "I think I have a brain knot regarding the test states and expectations. Maybe you can try to convince me once more 😊",
+      "revId": "92d2f11bc9ad12ba36b3f41fda07de5d0a1a57ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

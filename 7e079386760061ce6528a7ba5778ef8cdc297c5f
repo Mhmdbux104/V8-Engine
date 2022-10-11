@@ -225,6 +225,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7bbd49b_f8e30be1",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-11T10:23:46Z",
+      "side": 1,
+      "message": "While `dict()` is more verbose, best practice in the python world seems to be `{}`. \n\nIt\u0027s also 4 times faster:\n\n```\n$ python3 -m timeit \u0027dict(a\u003d5)\u0027\n2000000 loops, best of 5: 172 nsec per loop\n\n$ python3 -m timeit \u0027{\"a\": 5}\u0027           ✔ \n5000000 loops, best of 5: 41.3 nsec per loop\n```",
+      "parentUuid": "e4e85b68_a4bfbfec",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "7e079386760061ce6528a7ba5778ef8cdc297c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7022b4db_366001f3",
         "filename": "tools/testrunner/testproc/resultdb.py",
         "patchSetId": 19
