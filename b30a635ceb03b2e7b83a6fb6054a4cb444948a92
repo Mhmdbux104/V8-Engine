@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2bd0e49_52422833",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-11T07:26:59Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s sufficient to do this once per node in `CpuProfileJSONSerializer::SerializeNodes`",
+      "range": {
+        "startLine": 836,
+        "startChar": 0,
+        "endLine": 836,
+        "endChar": 33
+      },
+      "revId": "b30a635ceb03b2e7b83a6fb6054a4cb444948a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c9cbab_8f998b02",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-11T07:26:59Z",
+      "side": 1,
+      "message": "nit: I would say this is only needed after larger work items.",
+      "range": {
+        "startLine": 907,
+        "startChar": 0,
+        "endLine": 907,
+        "endChar": 33
+      },
+      "revId": "b30a635ceb03b2e7b83a6fb6054a4cb444948a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
