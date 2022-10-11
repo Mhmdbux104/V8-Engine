@@ -16,6 +16,24 @@
       "message": "As discussed offline, I think I would prefer if we would move that field to mark-compact.h. AFAIU this field is set, used and reset by the GC. So it seems to me that value is tied to the GC even if its value only affects that particular space.\n\nI think this makes it easier to understand the lifetime of that value. When is it set vs. when not.",
       "revId": "9f64b1b7bd4cf5f3294ab239ab76c898d8f2bfa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5358ffa_cda65e5f",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-11T11:43:56Z",
+      "side": 1,
+      "message": "I replaced the Shrink call in PagedNewSpace with explicit StartShrinking and FinishShrinking calls. PagedNewSpace no longer knows whether it should be shrinking, but it will only accept a current capacity higher than target capacity in the *Shrinking methods.",
+      "parentUuid": "b2c39acd_1e078521",
+      "revId": "9f64b1b7bd4cf5f3294ab239ab76c898d8f2bfa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
