@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8be074_c56d9c59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-11T08:40:16Z",
+      "side": 1,
+      "message": "PTAL again, I had to change some tier-up logic to fix direct SP-\u003eTF OSR",
+      "revId": "3e685795a4b76f05676ab45a665943a9ab6c5132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
