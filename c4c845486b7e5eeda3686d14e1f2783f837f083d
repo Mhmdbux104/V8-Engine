@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8836851b_a49acb7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-11T12:03:35Z",
+      "side": 1,
+      "message": "Oh, and can we reproduce the leak in d8? If so, we should add a regression test.",
+      "revId": "c4c845486b7e5eeda3686d14e1f2783f837f083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6c3498d_701c7564",
