@@ -69,15 +69,8 @@ class Sweeper::SweeperJob final : public JobTask {
 
   void Run(JobDelegate* delegate) final {
     RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
-    DCHECK(sweeper_->current_collector_.has_value());
-    if (delegate->IsJoiningThread()) {
-      TRACE_GC(tracer_, sweeper_->GetTracingScope());
-      RunImpl(delegate);
-    } else {
-      TRACE_GC_EPOCH(tracer_, sweeper_->GetBackgroundTracingScope(),
-                     ThreadKind::kBackground);
-      RunImpl(delegate);
-    }
+    DCHECK(sweeper_->current_new_space_collector_.has_value());
+    RunImpl(delegate, delegate->IsJoiningThread());
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
@@ -90,13 +83,46 @@ class Sweeper::SweeperJob final : public JobTask {
   }
 
  private:
-  void RunImpl(JobDelegate* delegate) {
+  void RunImpl(JobDelegate* delegate, bool is_joininig_thread) {
     const int offset = delegate->GetTaskId();
     DCHECK_LT(offset, concurrent_sweepers_->size());
     ConcurrentSweeper& sweeper = (*concurrent_sweepers_)[offset];
-    for (int i = 0; i < kNumberOfSweepingSpaces; i++) {
+    if (is_joininig_thread) {
+      {
+        TRACE_GC_EPOCH(tracer_, sweeper_->GetTracingScopeForNewSpace(),
+                       ThreadKind::kMain);
+        if (!SweepNewSpace(delegate, sweeper)) return;
+      }
+      TRACE_GC_EPOCH(tracer_, GCTracer::Scope::MC_SWEEP, ThreadKind::kMain);
+      SweepNonNewSpaces(delegate, sweeper, offset);
+    } else {
+      {
+        TRACE_GC_EPOCH(tracer_,
+                       sweeper_->GetBackgroundTracingScopeForNewSpace(),
+                       ThreadKind::kBackground);
+        if (!SweepNewSpace(delegate, sweeper)) return;
+      }
+      TRACE_GC_EPOCH(tracer_, GCTracer::Scope::MC_BACKGROUND_SWEEPING,
+                     ThreadKind::kBackground);
+      SweepNonNewSpaces(delegate, sweeper, offset);
+    }
+  }
+
+  bool SweepNewSpace(JobDelegate* delegate, ConcurrentSweeper& sweeper) {
+    DCHECK(IsValidSweepingSpace(NEW_SPACE));
+    return sweeper.ConcurrentSweepSpace(NEW_SPACE, delegate);
+  }
+
+  void SweepNonNewSpaces(JobDelegate* delegate, ConcurrentSweeper& sweeper,
+                         int offset) {
+    constexpr int non_new_space_sweeping_spaces = kNumberOfSweepingSpaces - 1;
+    static_assert(NEW_SPACE ==
+                  FIRST_SWEEPABLE_SPACE + non_new_space_sweeping_spaces);
+    for (int i = 0; i < non_new_space_sweeping_spaces; i++) {
       const AllocationSpace space_id = static_cast<AllocationSpace>(
-          FIRST_SWEEPABLE_SPACE + ((i + offset) % kNumberOfSweepingSpaces));
+          FIRST_SWEEPABLE_SPACE +
+          ((i + offset) % non_new_space_sweeping_spaces));
+      DCHECK_NE(NEW_SPACE, space_id);
       DCHECK(IsValidSweepingSpace(space_id));
       if (!sweeper.ConcurrentSweepSpace(space_id, delegate)) return;
     }
@@ -166,7 +192,7 @@ void Sweeper::TearDown() {
 void Sweeper::StartSweeping(GarbageCollector collector) {
   DCHECK(local_pretenuring_feedback_.empty());
   sweeping_in_progress_ = true;
-  current_collector_ = collector;
+  current_new_space_collector_ = collector;
   should_reduce_memory_ = heap_->ShouldReduceMemory();
   ForAllSweepingSpaces([this](AllocationSpace space) {
     // Sorting is done in order to make compaction more efficient: by sweeping
@@ -186,32 +212,16 @@ void Sweeper::StartSweeping(GarbageCollector collector) {
 }
 
 int Sweeper::NumberOfConcurrentSweepers() const {
-  DCHECK_IMPLIES(current_collector_ == GarbageCollector::MARK_COMPACTOR,
-                 v8_flags.concurrent_sweeping);
-  DCHECK_IMPLIES(current_collector_ == GarbageCollector::MINOR_MARK_COMPACTOR,
-                 v8_flags.concurrent_minor_mc_sweeping);
+  DCHECK(v8_flags.concurrent_sweeping);
   return std::min(Sweeper::kMaxSweeperTasks,
                   V8::GetCurrentPlatform()->NumberOfWorkerThreads() + 1);
 }
 
-namespace {
-bool IsConcurrentSweepingEnabled(GarbageCollector collector) {
-  switch (collector) {
-    case GarbageCollector::MARK_COMPACTOR:
-      return v8_flags.concurrent_sweeping;
-    case GarbageCollector::MINOR_MARK_COMPACTOR:
-      return v8_flags.concurrent_minor_mc_sweeping;
-    default:
-      UNREACHABLE();
-  }
-}
-}  // namespace
-
 void Sweeper::StartSweeperTasks() {
-  DCHECK(current_collector_.has_value());
+  DCHECK(current_new_space_collector_.has_value());
   DCHECK(!job_handle_ || !job_handle_->IsValid());
-  if (IsConcurrentSweepingEnabled(current_collector_.value()) &&
-      sweeping_in_progress_ && !heap_->delay_sweeper_tasks_for_testing_) {
+  if (v8_flags.concurrent_sweeping && sweeping_in_progress_ &&
+      !heap_->delay_sweeper_tasks_for_testing_) {
     if (concurrent_sweepers_.empty()) {
       for (int i = 0; i < NumberOfConcurrentSweepers(); ++i) {
         concurrent_sweepers_.emplace_back(this);
@@ -236,13 +246,13 @@ Page* Sweeper::GetSweptPageSafe(PagedSpaceBase* space) {
   return nullptr;
 }
 
-void Sweeper::EnsureCompleted(SweepingMode sweeping_mode) {
+void Sweeper::EnsureCompleted() {
   if (!sweeping_in_progress_) return;
 
   // If sweeping is not completed or not running at all, we try to complete it
   // here.
-  ForAllSweepingSpaces([this, sweeping_mode](AllocationSpace space) {
-    ParallelSweepSpace(space, sweeping_mode, 0);
+  ForAllSweepingSpaces([this](AllocationSpace space) {
+    ParallelSweepSpace(space, SweepingMode::kLazyOrConcurrent, 0);
   });
 
   if (job_handle_ && job_handle_->IsValid()) job_handle_->Join();
@@ -260,8 +270,30 @@ void Sweeper::EnsureCompleted(SweepingMode sweeping_mode) {
   local_pretenuring_feedback_.clear();
   concurrent_sweepers_.clear();
 
-  current_collector_.reset();
+  current_new_space_collector_.reset();
   sweeping_in_progress_ = false;
+}
+
+void Sweeper::PauseAndEnsureNewSpaceCompleted() {
+  if (!sweeping_in_progress_) return;
+
+  ParallelSweepSpace(NEW_SPACE, SweepingMode::kLazyOrConcurrent, 0);
+
+  if (job_handle_ && job_handle_->IsValid()) job_handle_->Cancel();
+
+  ParallelSweepSpace(NEW_SPACE, SweepingMode::kLazyOrConcurrent, 0);
+
+  CHECK(sweeping_list_[GetSweepSpaceIndex(NEW_SPACE)].empty());
+
+  pretenuring_handler_->MergeAllocationSitePretenuringFeedback(
+      local_pretenuring_feedback_);
+  for (ConcurrentSweeper& concurrent_sweeper : concurrent_sweepers_) {
+    pretenuring_handler_->MergeAllocationSitePretenuringFeedback(
+        *concurrent_sweeper.local_pretenuring_feedback());
+  }
+  local_pretenuring_feedback_.clear();
+
+  current_new_space_collector_.reset();
 }
 
 void Sweeper::DrainSweepingWorklistForSpace(AllocationSpace space) {
@@ -623,9 +655,8 @@ void Sweeper::AddPageImpl(AllocationSpace space, Page* page,
                           Sweeper::AddPageMode mode) {
   base::MutexGuard guard(&mutex_);
   DCHECK(IsValidSweepingSpace(space));
-  DCHECK((!v8_flags.concurrent_sweeping &&
-          !v8_flags.concurrent_minor_mc_sweeping) ||
-         !job_handle_ || !job_handle_->IsValid());
+  DCHECK(!v8_flags.concurrent_sweeping || !job_handle_ ||
+         !job_handle_->IsValid());
   if (mode == Sweeper::REGULAR) {
     PrepareToBeSweptPage(space, page);
   } else {
@@ -671,16 +702,27 @@ Page* Sweeper::GetSweepingPageSafe(AllocationSpace space) {
   return page;
 }
 
-GCTracer::Scope::ScopeId Sweeper::GetBackgroundTracingScope() {
-  return current_collector_ == GarbageCollector::MINOR_MARK_COMPACTOR
+GCTracer::Scope::ScopeId Sweeper::GetBackgroundTracingScopeForNewSpace() {
+  return current_new_space_collector_ == GarbageCollector::MINOR_MARK_COMPACTOR
              ? GCTracer::Scope::MINOR_MC_BACKGROUND_SWEEPING
              : GCTracer::Scope::MC_BACKGROUND_SWEEPING;
 }
 
-GCTracer::Scope::ScopeId Sweeper::GetTracingScope() {
-  return current_collector_ == GarbageCollector::MINOR_MARK_COMPACTOR
+GCTracer::Scope::ScopeId Sweeper::GetTracingScopeForNewSpace() {
+  return current_new_space_collector_ == GarbageCollector::MINOR_MARK_COMPACTOR
              ? GCTracer::Scope::MINOR_MC_SWEEP
              : GCTracer::Scope::MC_SWEEP;
+}
+
+GCTracer::Scope::ScopeId Sweeper::GetTracingScopeForNewSpaceCompleteSweep() {
+  return current_new_space_collector_ == GarbageCollector::MINOR_MARK_COMPACTOR
+             ? GCTracer::Scope::MINOR_MC_COMPLETE_SWEEPING
+             : GCTracer::Scope::MC_COMPLETE_SWEEPING;
+}
+
+bool Sweeper::IsSweepingDoneForSpace(AllocationSpace space) {
+  DCHECK(!AreSweeperTasksRunning());
+  return sweeping_list_[GetSweepSpaceIndex(space)].empty();
 }
 
 }  // namespace internal
