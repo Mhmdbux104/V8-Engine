@@ -71,6 +71,8 @@ class V8_EXPORT_PRIVATE StreamingProcessor {
 // and function bodies.
 class V8_EXPORT_PRIVATE StreamingDecoder {
  public:
+  StreamingDecoder() : url_(std::make_shared<std::string>()) {}
+
   virtual ~StreamingDecoder() = default;
 
   // The buffer passed into OnBytesReceived is owned by the caller.
@@ -104,10 +106,10 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
   virtual void NotifyNativeModuleCreated(
       const std::shared_ptr<NativeModule>& native_module) = 0;
 
-  base::Vector<const char> url() { return base::VectorOf(url_); }
+  std::shared_ptr<std::string>& url() { return url_; }
 
   void SetUrl(base::Vector<const char> url) {
-    url_.assign(url.begin(), url.length());
+    url_->assign(url.begin(), url.length());
   }
 
   static std::unique_ptr<StreamingDecoder> CreateAsyncStreamingDecoder(
@@ -121,7 +123,7 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
  protected:
   bool deserializing() const { return !compiled_module_bytes_.empty(); }
 
-  std::string url_;
+  std::shared_ptr<std::string> url_;
   MoreFunctionsCanBeSerializedCallback
       more_functions_can_be_serialized_callback_;
   // The content of `compiled_module_bytes_` shouldn't be used until
