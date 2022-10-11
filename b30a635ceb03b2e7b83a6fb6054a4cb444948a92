@@ -93,6 +93,30 @@
       },
       "revId": "b30a635ceb03b2e7b83a6fb6054a4cb444948a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1016bf55_15a80c0d",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-10-11T08:04:41Z",
+      "side": 1,
+      "message": "I will leave this just for each node as recommended and for samples and timedeltas.",
+      "parentUuid": "36bd2af5_d6d54115",
+      "range": {
+        "startLine": 907,
+        "startChar": 0,
+        "endLine": 907,
+        "endChar": 33
+      },
+      "revId": "b30a635ceb03b2e7b83a6fb6054a4cb444948a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
