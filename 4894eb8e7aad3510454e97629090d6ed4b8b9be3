@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b4f5959_9a888818",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-11T13:24:56Z",
+      "side": 1,
+      "message": "For consistency with the existing code. I don\u0027t know if one could call `url()` getter before calling `setUrl` which currently falls back to empty string.",
+      "revId": "4894eb8e7aad3510454e97629090d6ed4b8b9be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

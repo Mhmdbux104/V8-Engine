@@ -34,6 +34,24 @@
       "parentUuid": "f9262326_d68425fd",
       "revId": "f88bf5eb6337098aaf49c297c736dee62e5c30ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "351361d5_06428da1",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-11T13:24:56Z",
+      "side": 1,
+      "message": "Done, using shared_ptr now.",
+      "parentUuid": "9d7b74db_110ae8b0",
+      "revId": "f88bf5eb6337098aaf49c297c736dee62e5c30ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
