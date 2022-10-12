@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3334d33_2d010cad",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 30
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-12T11:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a9b201e_773508cb",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "f029c7bcad91f00a3e8f6c5fa6a2c495d9a16565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "114c7ab2_71736b1e",
@@ -85,6 +109,30 @@
       "writtenOn": "2022-10-12T09:56:32Z",
       "side": 1,
       "message": "Btw, do we have other expected outcomes internally? I know we had them at some point, but I might have tidied up some.\n\nE.g. if we can get outcome TIMEOUT, then it\u0027s a kind of FAIL, but if we expect only outcome FAIL, then it\u0027s still not as expected.\n\nBut I also remember that we might have tidied this all up, because it gets overly confusing...",
+      "range": {
+        "startLine": 45,
+        "startChar": 42,
+        "endLine": 45,
+        "endChar": 46
+      },
+      "revId": "f029c7bcad91f00a3e8f6c5fa6a2c495d9a16565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a645f8d_348d3354",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 30
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-12T11:29:14Z",
+      "side": 1,
+      "message": "I\u0027ll see what mapping I can do in the near future here. Ref: https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_proto/go.chromium.org/luci/resultdb/proto/v1/test_result.proto;l\u003d142?q\u003dtest_result.proto%20teststatus\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "parentUuid": "114c7ab2_71736b1e",
       "range": {
         "startLine": 45,
         "startChar": 42,
