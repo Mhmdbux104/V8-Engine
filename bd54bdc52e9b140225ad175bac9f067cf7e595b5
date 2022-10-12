@@ -87,6 +87,30 @@
       },
       "revId": "bd54bdc52e9b140225ad175bac9f067cf7e595b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71e4b23_f0dcbba6",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-10-12T09:31:07Z",
+      "side": 1,
+      "message": "Sure, but in that case you want to actually check the with scope normally. And only move to the next scope if the `with` scope doesn\u0027t have an outer stack local:\n\n```\nfunction f() {\n  let a;\n  with (proxy_object) {\n    let b;\n    (function g() { debugger; })();\n  }\n}\nf()\n```\n\nIn this case the `with` scope gets the blocklist with `a`. But any lookup for `a` we actually wanna do on the proxy object.",
+      "parentUuid": "6ddc0c31_088a042a",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 5
+      },
+      "revId": "bd54bdc52e9b140225ad175bac9f067cf7e595b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
