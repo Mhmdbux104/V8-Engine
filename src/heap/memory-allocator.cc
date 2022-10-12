@@ -106,8 +106,6 @@ class MemoryAllocator::Unmapper::UnmapFreeMemoryJob : public JobTask {
 void MemoryAllocator::Unmapper::FreeQueuedChunks() {
   if (NumberOfChunks() == 0) return;
 
-  DCHECK_IMPLIES(v8_flags.concurrent_minor_mc_sweeping,
-                 v8_flags.concurrent_sweeping);
   if (!heap_->IsTearingDown() && v8_flags.concurrent_sweeping) {
     if (job_handle_ && job_handle_->IsValid()) {
       job_handle_->NotifyConcurrencyIncrease();

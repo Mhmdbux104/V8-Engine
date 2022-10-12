@@ -263,8 +263,6 @@ void GCTracer::StartCycle(GarbageCollector collector,
   DCHECK_IMPLIES(young_gc_while_full_gc_,
                  Heap::IsYoungGenerationCollector(collector) &&
                      !Event::IsYoungGenerationEvent(current_.type));
-  DCHECK_IMPLIES(collector != GarbageCollector::SCAVENGER,
-                 !young_gc_while_full_gc_);
 
   Event::Type type;
   switch (collector) {
@@ -464,7 +462,11 @@ void GCTracer::StopCycle(GarbageCollector collector) {
     // If a young generation GC interrupted an unfinished full GC cycle, restore
     // the event corresponding to the full GC cycle.
     if (young_gc_while_full_gc_) {
-      DCHECK_EQ(current_.type, Event::Type::SCAVENGER);
+      // Sweeping for full GC could have occured during the young GC. Copy over
+      // any sweeping scope values to the previous_ event.
+      previous_.scopes[Scope::MC_SWEEP] += current_.scopes[Scope::MC_SWEEP];
+      previous_.scopes[Scope::MC_BACKGROUND_SWEEPING] +=
+          current_.scopes[Scope::MC_BACKGROUND_SWEEPING];
       std::swap(current_, previous_);
       young_gc_while_full_gc_ = false;
     }
@@ -509,17 +511,13 @@ void GCTracer::StopYoungCycleIfNeeded() {
   notified_young_cppgc_completed_ = false;
 }
 
-void GCTracer::NotifySweepingCompleted() {
-  if (Event::IsYoungGenerationEvent(current_.type)) {
-    DCHECK(current_.type == Event::Type::MINOR_MARK_COMPACTOR ||
-           current_.type == Event::Type::INCREMENTAL_MINOR_MARK_COMPACTOR);
-    NotifyYoungSweepingCompleted();
-  } else {
-    NotifyFullSweepingCompleted();
-  }
-}
-
 void GCTracer::NotifyFullSweepingCompleted() {
+  if (Event::IsYoungGenerationEvent(current_.type)) {
+    bool was_young_gc_while_full_gc_ = young_gc_while_full_gc_;
+    NotifyYoungSweepingCompleted();
+    if (!was_young_gc_while_full_gc_) return;
+  }
+  DCHECK(!Event::IsYoungGenerationEvent(current_.type));
   if (v8_flags.verify_heap) {
     // If heap verification is enabled, sweeping finalization can also be
     // triggered from inside a full GC cycle's atomic pause.
@@ -550,6 +548,7 @@ void GCTracer::NotifyFullSweepingCompleted() {
 }
 
 void GCTracer::NotifyYoungSweepingCompleted() {
+  if (!Event::IsYoungGenerationEvent(current_.type)) return;
   if (v8_flags.verify_heap) {
     // If heap verification is enabled, sweeping finalization can also be
     // triggered from inside a full GC cycle's atomic pause.
@@ -863,6 +862,7 @@ void GCTracer::PrintNVP() const {
           "evacuate.update_pointers.weak=%.2f "
           "sweep=%.2f "
           "sweep.new=%.2f "
+          "sweep.new_lo=%.2f "
           "finish=%.2f "
           "finish.sweep_array_buffers=%.2f "
           "background.mark=%.2f "
@@ -871,7 +871,6 @@ void GCTracer::PrintNVP() const {
           "background.evacuate.update_pointers=%.2f "
           "background.unmapper=%.2f "
           "unmapper=%.2f "
-          "reset_liveness=%.2f "
           "total_size_before=%zu "
           "total_size_after=%zu "
           "holes_size_before=%zu "
@@ -909,7 +908,9 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::MINOR_MC_EVACUATE_UPDATE_POINTERS),
           current_scope(Scope::MINOR_MC_EVACUATE_UPDATE_POINTERS_SLOTS),
           current_scope(Scope::MINOR_MC_EVACUATE_UPDATE_POINTERS_WEAK),
-          current_scope(Scope::MC_SWEEP), current_scope(Scope::MC_SWEEP_NEW),
+          current_scope(Scope::MINOR_MC_SWEEP),
+          current_scope(Scope::MINOR_MC_SWEEP_NEW),
+          current_scope(Scope::MINOR_MC_SWEEP_NEW_LO),
           current_scope(Scope::MINOR_MC_FINISH),
           current_scope(Scope::MINOR_MC_FINISH_SWEEP_ARRAY_BUFFERS),
           current_scope(Scope::MINOR_MC_BACKGROUND_MARKING),
@@ -917,11 +918,10 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::MINOR_MC_BACKGROUND_EVACUATE_COPY),
           current_scope(Scope::MINOR_MC_BACKGROUND_EVACUATE_UPDATE_POINTERS),
           current_scope(Scope::BACKGROUND_UNMAPPER),
-          current_scope(Scope::UNMAPPER),
-          current_scope(Scope::MINOR_MC_RESET_LIVENESS),
-          current_.start_object_size, current_.end_object_size,
-          current_.start_holes_size, current_.end_holes_size,
-          allocated_since_last_gc, heap_->promoted_objects_size(),
+          current_scope(Scope::UNMAPPER), current_.start_object_size,
+          current_.end_object_size, current_.start_holes_size,
+          current_.end_holes_size, allocated_since_last_gc,
+          heap_->promoted_objects_size(),
           heap_->new_space_surviving_object_size(),
           heap_->nodes_died_in_new_space_, heap_->nodes_copied_in_new_space_,
           heap_->nodes_promoted_, heap_->promotion_ratio_,
@@ -984,6 +984,7 @@ void GCTracer::PrintNVP() const {
           "sweep.code=%.1f "
           "sweep.map=%.1f "
           "sweep.new=%.1f "
+          "sweep.new_lo=%.1f "
           "sweep.old=%.1f "
           "incremental=%.1f "
           "incremental.finalize=%.1f "
@@ -1069,6 +1070,7 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::MC_SWEEP_CODE),
           current_scope(Scope::MC_SWEEP_MAP),
           current_scope(Scope::MC_SWEEP_NEW),
+          current_scope(Scope::MC_SWEEP_NEW_LO),
           current_scope(Scope::MC_SWEEP_OLD),
           current_scope(Scope::MC_INCREMENTAL),
           current_scope(Scope::MC_INCREMENTAL_FINALIZE),
