@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "e0dc0e4338370b862a9a78e6289d324c077f39bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dda0191_cd1afa8c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1794,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-12T14:00:57Z",
+      "side": 1,
+      "message": "the reason this was put later was because of the future possibility of storing double fields. Maybe change to GetAccumulator without conversion, and force Tagged conversion closer to the store location?",
+      "range": {
+        "startLine": 1794,
+        "startChar": 21,
+        "endLine": 1794,
+        "endChar": 41
+      },
+      "revId": "e0dc0e4338370b862a9a78e6289d324c077f39bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
