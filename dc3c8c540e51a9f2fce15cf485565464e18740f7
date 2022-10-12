@@ -571,6 +571,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57cd26d4_9752216e",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-12T09:56:32Z",
+      "side": 1,
+      "message": "Thanks for explanations. If those assumptions are correct, I think the code is correct.",
+      "parentUuid": "6190db51_bb46b249",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 64
+      },
+      "revId": "dc3c8c540e51a9f2fce15cf485565464e18740f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c98f3c8_61fb6a93",

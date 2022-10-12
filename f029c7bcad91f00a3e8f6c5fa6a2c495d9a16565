@@ -46,6 +46,53 @@
       },
       "revId": "f029c7bcad91f00a3e8f6c5fa6a2c495d9a16565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a9b201e_773508cb",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 30
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-12T09:56:32Z",
+      "side": 1,
+      "message": "I understand it now, also just from the code, but maybe my future me still likes the comment. The comment as such now indeed mainly describes the code, so maybe just keep the first line?\n\nThe thing I mainly tripped over was the \"expected\" parameter below.\nMy first intuition was that it means: expected\u003dTrue -\u003e \"test expected to pass\". But it seems to mean \"test behaved as it should\". Maybe leave a comment that just explains that?",
+      "parentUuid": "0cf6e88d_5a940241",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "f029c7bcad91f00a3e8f6c5fa6a2c495d9a16565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114c7ab2_71736b1e",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 30
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-12T09:56:32Z",
+      "side": 1,
+      "message": "Btw, do we have other expected outcomes internally? I know we had them at some point, but I might have tidied up some.\n\nE.g. if we can get outcome TIMEOUT, then it\u0027s a kind of FAIL, but if we expect only outcome FAIL, then it\u0027s still not as expected.\n\nBut I also remember that we might have tidied this all up, because it gets overly confusing...",
+      "range": {
+        "startLine": 45,
+        "startChar": 42,
+        "endLine": 45,
+        "endChar": 46
+      },
+      "revId": "f029c7bcad91f00a3e8f6c5fa6a2c495d9a16565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
