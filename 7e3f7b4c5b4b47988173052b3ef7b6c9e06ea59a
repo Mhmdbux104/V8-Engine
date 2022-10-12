@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7fcb28c_be0c872e",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-12T08:21:37Z",
+      "side": 1,
+      "message": "super nit: let\u0027s remove this new line here",
+      "revId": "7e3f7b4c5b4b47988173052b3ef7b6c9e06ea59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
