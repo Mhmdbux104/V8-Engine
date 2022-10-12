@@ -913,8 +913,12 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
   const bool is_main_thread =
       heap()->IsMainThread() || heap()->IsSharedMainThread();
   const auto sweeping_scope_id =
-      is_main_thread ? heap()->sweeper()->GetTracingScope()
-                     : heap()->sweeper()->GetBackgroundTracingScope();
+      (identity() == NEW_SPACE)
+          ? (is_main_thread
+                 ? heap()->sweeper()->GetTracingScopeForNewSpace()
+                 : heap()->sweeper()->GetBackgroundTracingScopeForNewSpace())
+          : (is_main_thread ? GCTracer::Scope::MC_SWEEP
+                            : GCTracer::Scope::MC_BACKGROUND_SWEEPING);
   const auto sweeping_scope_kind =
       is_main_thread ? ThreadKind::kMain : ThreadKind::kBackground;
   // Sweeping is still in progress.
