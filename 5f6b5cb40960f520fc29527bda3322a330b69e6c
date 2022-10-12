@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7303e97e_d9de84e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-12T13:36:10Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "5f6b5cb40960f520fc29527bda3322a330b69e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eedec16c_928e6604",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5760,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-12T13:36:10Z",
+      "side": 1,
+      "message": "Align handling of NewLargeObjectSpace between MarkCompactCollector and MinorMarkCompactCollector.",
+      "range": {
+        "startLine": 5760,
+        "startChar": 6,
+        "endLine": 5760,
+        "endChar": 21
+      },
+      "revId": "5f6b5cb40960f520fc29527bda3322a330b69e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

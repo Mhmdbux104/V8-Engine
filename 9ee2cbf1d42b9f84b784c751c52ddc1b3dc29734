@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791afd8f_c1d2051a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4395,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-12T13:36:10Z",
+      "side": 0,
+      "message": "Moved the scope to the caller",
+      "range": {
+        "startLine": 4395,
+        "startChar": 6,
+        "endLine": 4395,
+        "endChar": 20
+      },
+      "revId": "9ee2cbf1d42b9f84b784c751c52ddc1b3dc29734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a256c1fc_769234d8",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-12T13:36:10Z",
+      "side": 0,
+      "message": "Moving to globals.h to eliminate dependency from GCTracer to Heap.",
+      "range": {
+        "startLine": 157,
+        "startChar": 11,
+        "endLine": 157,
+        "endChar": 34
+      },
+      "revId": "9ee2cbf1d42b9f84b784c751c52ddc1b3dc29734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3dcf1b_638ef18f",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-12T13:36:10Z",
+      "side": 0,
+      "message": "Redundant since the free list is reset for sweeping anyway.",
+      "range": {
+        "startLine": 948,
+        "startChar": 21,
+        "endLine": 948,
+        "endChar": 42
+      },
+      "revId": "9ee2cbf1d42b9f84b784c751c52ddc1b3dc29734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a8d161_97b137ee",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-12T13:36:10Z",
+      "side": 0,
+      "message": "Deprecated since M85",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "9ee2cbf1d42b9f84b784c751c52ddc1b3dc29734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
