@@ -106,6 +106,7 @@
 #include "src/objects/value-serializer.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/parser.h"
+#include "src/parsing/parser-base.h"
 #include "src/parsing/pending-compilation-error-handler.h"
 #include "src/parsing/scanner-character-streams.h"
 #include "src/profiler/cpu-profiler.h"
@@ -2169,6 +2170,24 @@ Local<Value> Script::GetResourceName() {
       i::handle(i::Script::cast(sfi.script()).name(), i_isolate));
 }
 
+void Script::GetCompiledLazyFunctionPositions(std::function<void(int)> lambda) const {
+  i::DisallowGarbageCollection no_gc;
+  i::Handle<i::JSFunction> func = Utils::OpenHandle(this);
+  i::Isolate* i_isolate = func->GetIsolate();
+  i::SharedFunctionInfo sfi = (*func).shared();
+  CHECK(sfi.script().IsScript());
+  i::Script script = i::Script::cast(sfi.script());
+  i::Object maybe_array_list = script.compiled_lazy_function_positions();
+  if (!maybe_array_list.IsUndefined(i_isolate)) {
+    i::ArrayList array_list = i::ArrayList::cast(maybe_array_list);
+    for (int i = 0; i < array_list.Length(); ++i) {
+      i::Object item = array_list.Get(i);
+      CHECK(item.IsSmi());
+      lambda(i::Smi::ToInt(item));
+    }
+  }
+}
+
 // static
 Local<PrimitiveArray> PrimitiveArray::New(Isolate* v8_isolate, int length) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
@@ -2570,6 +2589,16 @@ MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
   if (!maybe.ToLocal(&result)) return MaybeLocal<Script>();
   v8::Context::Scope scope(context);
   return result->BindToCurrentContext();
+}
+
+MaybeLocal<Script> ScriptCompiler::CompileAndPrintFunctionPositions(Local<Context> context,
+                                           Source* source,
+                                           CompileOptions options,
+                                           NoCacheReason no_cache_reason) {
+  i::Parser::print_function_positions = true;
+  auto val = Compile(context, source, options, no_cache_reason);
+  i::Parser::print_function_positions = false;
+  return val;
 }
 
 MaybeLocal<Module> ScriptCompiler::CompileModule(

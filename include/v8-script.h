@@ -10,6 +10,7 @@
 
 #include <memory>
 #include <vector>
+#include <functional>
 
 #include "v8-data.h"          // NOLINT(build/include_directory)
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
@@ -339,6 +340,8 @@ class V8_EXPORT Script {
    * ScriptOrigin. This can be either a v8::String or v8::Undefined.
    */
   Local<Value> GetResourceName();
+
+  void GetCompiledLazyFunctionPositions(std::function<void(int)> callback) const;
 };
 
 enum class ScriptType { kClassic, kModule };
@@ -609,6 +612,11 @@ class V8_EXPORT ScriptCompiler {
    *   context.
    */
   static V8_WARN_UNUSED_RESULT MaybeLocal<Script> Compile(
+      Local<Context> context, Source* source,
+      CompileOptions options = kNoCompileOptions,
+      NoCacheReason no_cache_reason = kNoCacheNoReason);
+
+  static V8_WARN_UNUSED_RESULT MaybeLocal<Script> CompileAndPrintFunctionPositions(
       Local<Context> context, Source* source,
       CompileOptions options = kNoCompileOptions,
       NoCacheReason no_cache_reason = kNoCacheNoReason);
