@@ -967,14 +967,21 @@ void ShrinkPagesToObjectSizes(Heap* heap, OldLargeObjectSpace* space) {
 }  // namespace
 
 void MarkCompactCollector::Finish() {
-  {
-    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_SWEEP);
-    if (heap()->new_lo_space()) {
-      GCTracer::Scope sweep_scope(heap()->tracer(),
-                                  GCTracer::Scope::MC_SWEEP_FINISH_NEW_LO,
-                                  ThreadKind::kMain);
-      SweepLargeSpace(heap()->new_lo_space());
-    }
+  if (heap()->new_lo_space()) {
+    TRACE_GC_EPOCH(heap()->tracer(), GCTracer::Scope::MC_SWEEP,
+                   ThreadKind::kMain);
+    GCTracer::Scope sweep_scope(
+        heap()->tracer(), GCTracer::Scope::MC_SWEEP_NEW_LO, ThreadKind::kMain);
+    // Since we promote all surviving large objects immediately, all remaining
+    // large objects must be dead.
+    NonAtomicMarkingState* const marking_state = non_atomic_marking_state();
+    heap()->new_lo_space()->FreeDeadObjects([marking_state](HeapObject obj) {
+      // New large object space is not swept and markbits for non-promoted
+      // objects are still in tact.
+      USE(marking_state);
+      DCHECK(marking_state->IsWhite(obj));
+      return true;
+    });
   }
 
 #ifdef DEBUG
@@ -5369,7 +5376,8 @@ void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
 
 void MarkCompactCollector::Sweep() {
   DCHECK(!sweeper()->sweeping_in_progress());
-  TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_SWEEP);
+  TRACE_GC_EPOCH(heap()->tracer(), GCTracer::Scope::MC_SWEEP,
+                 ThreadKind::kMain);
 #ifdef DEBUG
   state_ = SWEEP_SPACES;
 #endif
@@ -5400,8 +5408,8 @@ void MarkCompactCollector::Sweep() {
     StartSweepSpace(heap()->map_space());
   }
   if (heap()->shared_space()) {
-    GCTracer::Scope sweep_scope(heap()->tracer(), GCTracer::Scope::MC_SWEEP_MAP,
-                                ThreadKind::kMain);
+    GCTracer::Scope sweep_scope(
+        heap()->tracer(), GCTracer::Scope::MC_SWEEP_SHARED, ThreadKind::kMain);
     StartSweepSpace(heap()->shared_space());
   }
   if (v8_flags.minor_mc && heap()->new_space()) {
@@ -5726,7 +5734,7 @@ class MinorMarkCompactCollector::RootMarkingVisitor : public RootVisitor {
 };
 
 void MinorMarkCompactCollector::Prepare() {
-  DCHECK(!sweeper()->sweeping_in_progress());
+  DCHECK(sweeper()->IsSweepingDoneForSpace(NEW_SPACE));
 
   // Unmapper tasks needs to be stopped during the GC, otherwise pages queued
   // for freeing might get unmapped during the GC.
@@ -5799,7 +5807,8 @@ void MinorMarkCompactCollector::CollectGarbage() {
 #endif  // VERIFY_HEAP
 
   {
-    TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_RESET_LIVENESS);
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_SWEEP);
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_SWEEP_NEW_LO);
     // Since we promote all surviving large objects immediately, all remaining
     // large objects must be dead.
     NonAtomicMarkingState* const marking_state = non_atomic_marking_state();
@@ -6430,7 +6439,7 @@ void MinorMarkCompactCollector::EvacuatePagesInParallel() {
 }
 
 void MinorMarkCompactCollector::Sweep() {
-  DCHECK(!sweeper()->sweeping_in_progress());
+  DCHECK(!sweeper()->AreSweeperTasksRunning());
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_SWEEP);
   {
     GCTracer::Scope sweep_scope(heap()->tracer(),

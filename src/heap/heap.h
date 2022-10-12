@@ -1589,6 +1589,7 @@ class Heap {
   // Note: Can only be called safely from main thread.
   V8_EXPORT_PRIVATE void EnsureSweepingCompleted(
       SweepingForcedFinalizationMode mode);
+  void PauseSweepingAndEnsureMinorSweepingCompleted();
 
   void DrainSweepingWorklistForSpace(AllocationSpace space);
 
