@@ -37,6 +37,10 @@ std::ostream& operator<<(std::ostream& os, const FeedbackSource& p) {
   return os << "FeedbackSource(INVALID)";
 }
 
+size_t hash_value(const FeedbackSource& value) {
+  return FeedbackSource::Hash()(value);
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

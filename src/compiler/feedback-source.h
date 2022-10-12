@@ -43,6 +43,7 @@ bool operator!=(FeedbackSource const&, FeedbackSource const&);
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
                                            FeedbackSource const&);
+V8_EXPORT_PRIVATE size_t hash_value(const FeedbackSource& value);
 
 }  // namespace compiler
 }  // namespace internal
