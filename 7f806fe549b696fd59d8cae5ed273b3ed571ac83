@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca7dfbb1_c7fc2bdd",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4401,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-12T14:11:10Z",
+      "side": 1,
+      "message": "The new space part is shared for both",
+      "parentUuid": "addf95f0_42eab406",
+      "range": {
+        "startLine": 4401,
+        "startChar": 6,
+        "endLine": 4401,
+        "endChar": 15
+      },
+      "revId": "7f806fe549b696fd59d8cae5ed273b3ed571ac83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c36dba92_30c2d809",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 14
