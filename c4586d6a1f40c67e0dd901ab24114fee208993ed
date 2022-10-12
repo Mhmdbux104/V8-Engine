@@ -52,6 +52,24 @@
       "parentUuid": "21140e8e_9ab60185",
       "revId": "c4586d6a1f40c67e0dd901ab24114fee208993ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "278d6b64_ba050fe4",
+        "filename": "src/objects/template-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-12T09:01:28Z",
+      "side": 1,
+      "message": "Oh yeah that\u0027s true, we already have it in the caller 🤦",
+      "parentUuid": "c1e113af_9492c1b8",
+      "revId": "c4586d6a1f40c67e0dd901ab24114fee208993ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

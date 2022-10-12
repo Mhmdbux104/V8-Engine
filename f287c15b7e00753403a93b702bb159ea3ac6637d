@@ -50,6 +50,24 @@
       "message": "Maybe something to teach the fuzzer in general?",
       "revId": "f287c15b7e00753403a93b702bb159ea3ac6637d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7681d5a6_cff1530c",
+        "filename": "test/mjsunit/regress/regress-v8-13190.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-12T09:01:28Z",
+      "side": 1,
+      "message": "Yeah not a bad idea.",
+      "parentUuid": "bee61d2b_4242cbd2",
+      "revId": "f287c15b7e00753403a93b702bb159ea3ac6637d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
