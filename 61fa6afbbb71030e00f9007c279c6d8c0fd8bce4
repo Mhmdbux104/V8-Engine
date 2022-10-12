@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6793008_2530449a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-10-12T15:29:41Z",
+      "side": 1,
+      "message": "New headers for `std::min`, `SNPrintF` and `strlen` calls in `output-stream-writer.h` file included.",
+      "revId": "61fa6afbbb71030e00f9007c279c6d8c0fd8bce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
