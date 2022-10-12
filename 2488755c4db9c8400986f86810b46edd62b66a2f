@@ -16,6 +16,24 @@
       "message": "Nit: There seems to be a method for this (Heap::IsYoungGenerationCollector): see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.h;l\u003d457;drc\u003d9eb3b57e381e6c525ca8bd1494de5eb20fac58c7;bpv\u003d1;bpt\u003d1?q\u003dIsYoungG\u0026ss\u003dchromium%2Fchromium%2Fsrc",
       "revId": "2488755c4db9c8400986f86810b46edd62b66a2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d674686d_87aaef8f",
+        "filename": "src/profiler/sampling-heap-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-10-12T12:46:27Z",
+      "side": 0,
+      "message": "Excellent point, thanks.",
+      "parentUuid": "60689e4c_3712b86a",
+      "revId": "2488755c4db9c8400986f86810b46edd62b66a2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
