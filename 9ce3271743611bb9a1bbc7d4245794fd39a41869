@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d506beae_0b219b26",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-12T08:39:46Z",
+      "side": 1,
+      "message": "I cannot have both\nvoid Detach();\nMaybe\u003cbool\u003e Detach(someparam \u003d defaultvalue);\nbecause the call to Detach() would be ambiguous.\n\nI also cannot just add the new version and get rid of the old one, because of the V8_WARN_UNUSED_RESULT.\n\n-\u003e Added the new version without the default param, deprecate_soon for the old one.",
+      "parentUuid": "18347e8a_f8f9bd73",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 13
+      },
+      "revId": "9ce3271743611bb9a1bbc7d4245794fd39a41869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f495b9b_f87b15fd",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-05T09:09:04Z",
       "side": 1,
       "message": "Add V8_WARN_UNUSED_RESULT since it can throw now",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 258,
+        "endChar": 13
+      },
+      "revId": "9ce3271743611bb9a1bbc7d4245794fd39a41869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30d832c_ae72b3db",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-12T08:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f495b9b_f87b15fd",
       "range": {
         "startLine": 258,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc366eea_ebe17a09",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8071,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-12T08:39:46Z",
+      "side": 1,
+      "message": "Oops, yes, this is wrong, this branch also needs \"has_pending_exception \u003d\"",
+      "parentUuid": "3d28008d_bae522a9",
+      "range": {
+        "startLine": 8071,
+        "startChar": 0,
+        "endLine": 8071,
+        "endChar": 34
+      },
+      "revId": "9ce3271743611bb9a1bbc7d4245794fd39a41869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94a21ae5_12793af5",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f011d331_c973fc87",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-12T08:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a21ae5_12793af5",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 4
+      },
+      "revId": "9ce3271743611bb9a1bbc7d4245794fd39a41869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2cf64d0_d1731282",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-10-05T09:09:04Z",
       "side": 1,
       "message": "Should we just use a null Handle instead? I\u0027m always a bit hesitant to use MaybeHandle as optional\u003cHandle\u003c\u003e\u003e replacement if there are no errors involved.",
+      "range": {
+        "startLine": 109,
+        "startChar": 26,
+        "endLine": 109,
+        "endChar": 56
+      },
+      "revId": "9ce3271743611bb9a1bbc7d4245794fd39a41869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "401ffa16_2b8119e7",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-12T08:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2cf64d0_d1731282",
       "range": {
         "startLine": 109,
         "startChar": 26,
@@ -179,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d9245b5_6dac8760",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-12T08:39:46Z",
+      "side": 1,
+      "message": "Done. Detaching should be a rare operation though, so this probably won\u0027t matter super much.",
+      "parentUuid": "c929ec00_2abf823f",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "9ce3271743611bb9a1bbc7d4245794fd39a41869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fab4f455_7c801955",
@@ -192,6 +336,30 @@
       "writtenOn": "2022-10-05T09:09:04Z",
       "side": 1,
       "message": "haven\u0027t you read OOB laready at this point above?",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "9ce3271743611bb9a1bbc7d4245794fd39a41869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6d0677_05476e60",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-12T08:39:46Z",
+      "side": 1,
+      "message": "Done, oops",
+      "parentUuid": "fab4f455_7c801955",
       "range": {
         "startLine": 22,
         "startChar": 6,
@@ -225,6 +393,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f672db12_1494e940",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-12T08:39:46Z",
+      "side": 1,
+      "message": "No, the case \u003d\u003d 1 is what remains. Anyhow, restructured this..",
+      "parentUuid": "2ca202d0_23333552",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "9ce3271743611bb9a1bbc7d4245794fd39a41869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9820966a_9a284f59",
@@ -248,6 +440,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e1a6fdc_6ef61408",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-12T08:39:46Z",
+      "side": 1,
+      "message": "There wasn\u0027t atOrUndefined in RuntimeArguments but I added it now.\n\nWe cannot have atOrUndefined in the superclass Arguments though, because at() is not virtual, and BuiltinArguments::atOrUndefined needs to delegate to BuiltinArguments::at, not to Arguments::at.",
+      "parentUuid": "9820966a_9a284f59",
+      "range": {
+        "startLine": 29,
+        "startChar": 66,
+        "endLine": 29,
+        "endChar": 76
+      },
+      "revId": "9ce3271743611bb9a1bbc7d4245794fd39a41869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51fd8051_8653c979",
@@ -261,6 +477,30 @@
       "writtenOn": "2022-10-05T09:09:04Z",
       "side": 1,
       "message": "Here and/or above: Use the MAYBE_RETURN or friends macro (not sure exactly which one anymore) that also does the pending_excpetion checks.",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 5
+      },
+      "revId": "9ce3271743611bb9a1bbc7d4245794fd39a41869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73cf2482_e2fd2699",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-12T08:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51fd8051_8653c979",
       "range": {
         "startLine": 33,
         "startChar": 3,
