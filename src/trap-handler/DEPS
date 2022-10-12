@@ -8,6 +8,8 @@ include_rules = [
   "+src/trap-handler",
   # Use the IMMEDIATE_CRASH() macro for crashing non-recoverably on check failure.
   "+src/base/immediate-crash.h",
+  # Use the UNIMPLEMENTED() macro for missing inline assembly with MSVC.
+  "+src/base/logging.h",
   # Allow include/v8config.h for V8_OS_* macros.
   "+include/v8config.h",
 ]
