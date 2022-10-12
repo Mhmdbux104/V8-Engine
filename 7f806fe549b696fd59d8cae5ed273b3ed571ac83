@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "addf95f0_42eab406",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4401,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-12T13:55:20Z",
+      "side": 1,
+      "message": "IIUC the method doesn\u0027t have common code for minor and full GCs, right? If so, what do you think of splitting this method into two separate methods?",
+      "parentUuid": "c617e4d0_d5127b4f",
+      "range": {
+        "startLine": 4401,
+        "startChar": 6,
+        "endLine": 4401,
+        "endChar": 15
+      },
+      "revId": "7f806fe549b696fd59d8cae5ed273b3ed571ac83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c36dba92_30c2d809",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 14
