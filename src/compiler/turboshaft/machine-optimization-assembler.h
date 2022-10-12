@@ -49,12 +49,12 @@ class MachineOptimizationAssembler
   const T* TryCast(OpIndex op) {
     return Base::template TryCast<T>(op);
   }
-  using Base::Get;
-  using Base::graph;
+  using Base::GetOp;
 
-  MachineOptimizationAssembler(Graph* graph, Zone* phase_zone)
-      : AssemblerInterface<MachineOptimizationAssembler, Base>(graph,
-                                                               phase_zone) {}
+  MachineOptimizationAssembler(Graph& input_graph, Graph& output_graph,
+                               Zone* phase_zone)
+      : AssemblerInterface<MachineOptimizationAssembler, Base>(
+            input_graph, output_graph, phase_zone) {}
 
   OpIndex Change(OpIndex input, ChangeOp::Kind kind,
                  ChangeOp::Assumption assumption, RegisterRepresentation from,
@@ -157,7 +157,7 @@ class MachineOptimizationAssembler
       }
     }
 
-    const Operation& input_op = Get(input);
+    const Operation& input_op = GetOp(input);
     if (const ChangeOp* change_op = input_op.TryCast<ChangeOp>()) {
       if (change_op->from == to && change_op->to == from &&
           change_op->IsReversibleBy(kind, signalling_nan_possible)) {
@@ -1126,7 +1126,7 @@ class MachineOptimizationAssembler
                   left, &x, rep_w, &k1) &&
               this->MatchWordConstant(right, rep_w, &k2) &&
               CountLeadingSignBits(k2, rep_w) > k1 &&
-              Get(left).saturated_use_count == 0) {
+              GetOp(left).saturated_use_count == 0) {
             return this->Equal(
                 x, this->WordConstant(base::bits::Unsigned(k2) << k1, rep_w),
                 rep_w);
@@ -1286,7 +1286,7 @@ class MachineOptimizationAssembler
                                                                  rep_w, &k1) &&
             this->MatchWordConstant(right, rep_w, &k2) &&
             CountLeadingSignBits(k2, rep_w) > k1 &&
-            Get(left).saturated_use_count == 0) {
+            GetOp(left).saturated_use_count == 0) {
           return this->Comparison(
               x, this->WordConstant(base::bits::Unsigned(k2) << k1, rep_w),
               kind, rep_w);
@@ -1298,7 +1298,7 @@ class MachineOptimizationAssembler
                                                                  rep_w, &k1) &&
             this->MatchWordConstant(left, rep_w, &k2) &&
             CountLeadingSignBits(k2, rep_w) > k1 &&
-            Get(right).saturated_use_count == 0) {
+            GetOp(right).saturated_use_count == 0) {
           return this->Comparison(
               this->WordConstant(base::bits::Unsigned(k2) << k1, rep_w), x,
               kind, rep_w);
@@ -1550,7 +1550,7 @@ class MachineOptimizationAssembler
         if (OpIndex left, right;
             this->MatchWordAdd(base, &left, &right,
                                WordRepresentation::PointerSized()) &&
-            TryAdjustOffset(&offset, Get(right), element_scale)) {
+            TryAdjustOffset(&offset, GetOp(right), element_scale)) {
           base = left;
           continue;
         }
@@ -1606,7 +1606,7 @@ class MachineOptimizationAssembler
   OpIndex ReduceMemoryIndex(OpIndex index, int32_t* offset,
                             uint8_t* element_scale) {
     while (index.valid()) {
-      const Operation& index_op = Get(index);
+      const Operation& index_op = GetOp(index);
       if (TryAdjustOffset(offset, index_op, *element_scale)) {
         index = OpIndex::Invalid();
         *element_scale = 0;
@@ -1619,7 +1619,8 @@ class MachineOptimizationAssembler
       } else if (const WordBinopOp* binary_op =
                      index_op.TryCast<WordBinopOp>()) {
         if (binary_op->kind == WordBinopOp::Kind::kAdd &&
-            TryAdjustOffset(offset, Get(binary_op->right()), *element_scale)) {
+            TryAdjustOffset(offset, GetOp(binary_op->right()),
+                            *element_scale)) {
           index = binary_op->left();
           continue;
         }

@@ -7,10 +7,12 @@
 
 #include "src/base/logging.h"
 #include "src/base/vector.h"
+#include "src/codegen/machine-type.h"
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/fast-hash.h"
 #include "src/compiler/turboshaft/graph.h"
 #include "src/compiler/turboshaft/operations.h"
+#include "src/compiler/turboshaft/optimization-phase.h"
 #include "src/utils/utils.h"
 #include "src/zone/zone-containers.h"
 
@@ -76,26 +78,27 @@ class ValueNumberingAssembler : public Assembler {
   using Base = Assembler;
 
  public:
-  ValueNumberingAssembler(Graph* graph, Zone* phase_zone)
-      : Assembler(graph, phase_zone),
+  ValueNumberingAssembler(Graph& input_graph, Graph& output_graph,
+                          Zone* phase_zone)
+      : Assembler(input_graph, output_graph, phase_zone),
         dominator_path_(phase_zone),
         depths_heads_(phase_zone) {
     table_ = phase_zone->NewVector<Entry>(
         base::bits::RoundUpToPowerOfTwo(
-            std::max<size_t>(128, graph->op_id_capacity() / 2)),
+            std::max<size_t>(128, input_graph.op_id_capacity() / 2)),
         Entry());
     entry_count_ = 0;
     mask_ = table_.size() - 1;
   }
 
-#define EMIT_OP(Name)                                    \
-  template <class... Args>                               \
-  OpIndex Name(Args... args) {                           \
-    OpIndex next_index = graph().next_operation_index(); \
-    USE(next_index);                                     \
-    OpIndex result = Base::Name(args...);                \
-    DCHECK_EQ(next_index, result);                       \
-    return AddOrFind<Name##Op>(result);                  \
+#define EMIT_OP(Name)                                           \
+  template <class... Args>                                      \
+  OpIndex Name(Args... args) {                                  \
+    OpIndex next_index = output_graph().next_operation_index(); \
+    USE(next_index);                                            \
+    OpIndex result = Base::Name(args...);                       \
+    DCHECK_EQ(next_index, result);                              \
+    return AddOrFind<Name##Op>(result);                         \
   }
   TURBOSHAFT_OPERATION_LIST(EMIT_OP)
 #undef EMIT_OP
@@ -138,13 +141,15 @@ class ValueNumberingAssembler : public Assembler {
 
   template <class Op>
   OpIndex AddOrFind(OpIndex op_idx) {
+    // std::cout << "Dealing with " << op_idx.id() << "\n";
     if constexpr (!Op::properties.can_be_eliminated ||
                   std::is_same<Op, PendingLoopPhiOp>::value) {
+      // std::cout << " --> Just returning it\n";
       return op_idx;
     }
     RehashIfNeeded();
 
-    const Op& op = graph().Get(op_idx).Cast<Op>();
+    const Op& op = output_graph().Get(op_idx).Cast<Op>();
     constexpr bool same_block_only = std::is_same<Op, PhiOp>::value;
     size_t hash = ComputeHash<same_block_only>(op);
     size_t start_index = hash & mask_;
@@ -156,14 +161,16 @@ class ValueNumberingAssembler : public Assembler {
             Entry{op_idx, current_block()->index(), hash, depths_heads_.back()};
         depths_heads_.back() = &table_[i];
         ++entry_count_;
+        // std::cout << " --> Adding in table, returning now\n";
         return op_idx;
       }
       if (entry.hash == hash) {
-        const Operation& entry_op = graph().Get(entry.value);
+        const Operation& entry_op = output_graph().Get(entry.value);
         if (entry_op.Is<Op>() &&
             (!same_block_only || entry.block == current_block()->index()) &&
             entry_op.Cast<Op>() == op) {
-          graph().RemoveLast();
+          output_graph().RemoveLast();
+          // std::cout << "Found in table, eliminating\n";
           return entry.value;
         }
       }
