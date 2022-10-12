@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4ad041_f4755aa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-12T15:21:41Z",
+      "side": 1,
+      "message": "LGTM! :)\n(with one nit, just for the pleasure of being annoying :) )",
+      "revId": "a17fc7f100c40c217e1b9a70cc3745742d9492fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556d9452_940815ed",
+        "filename": "src/compiler/feedback-source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-12T15:21:41Z",
+      "side": 1,
+      "message": "nit: might be worth defining in the header; things would be a bit faster, and given how small this function is, I\u0027m not even sure if code size would increase.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "a17fc7f100c40c217e1b9a70cc3745742d9492fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
