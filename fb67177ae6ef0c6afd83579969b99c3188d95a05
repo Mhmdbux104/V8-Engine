@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b9dc1e_02d8506a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-12T15:10:55Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "fb67177ae6ef0c6afd83579969b99c3188d95a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3c13802_1908150e",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-10-12T15:07:03Z",
       "side": 1,
       "message": "double checking -- this is safe to call with `AccessMode::kDefine`?",
+      "range": {
+        "startLine": 1411,
+        "startChar": 13,
+        "endLine": 1411,
+        "endChar": 34
+      },
+      "revId": "fb67177ae6ef0c6afd83579969b99c3188d95a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa9147d_118b19ee",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-12T15:10:55Z",
+      "side": 1,
+      "message": "TF seems to do the same! 😊",
+      "parentUuid": "c3c13802_1908150e",
       "range": {
         "startLine": 1411,
         "startChar": 13,
