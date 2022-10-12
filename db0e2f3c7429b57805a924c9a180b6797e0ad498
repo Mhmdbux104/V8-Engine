@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703169e6_d9b7ad53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-12T14:39:23Z",
+      "side": 1,
+      "message": "LGTM, just a few small comments",
+      "revId": "db0e2f3c7429b57805a924c9a180b6797e0ad498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576cc814_7d3733b7",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-12T14:39:23Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is necessarily true here. Why do we think this holds?",
+      "range": {
+        "startLine": 1270,
+        "startChar": 13,
+        "endLine": 1270,
+        "endChar": 62
+      },
+      "revId": "db0e2f3c7429b57805a924c9a180b6797e0ad498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee811f69_1790c19b",
+        "filename": "test/mjsunit/regress/regress-1371935.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-12T14:39:23Z",
+      "side": 1,
+      "message": "Maybe add a small comment here that this addition is speculatited to be BigInt64Add and then triggers the deopt for the large value coming in through `t`.",
+      "range": {
+        "startLine": 11,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "db0e2f3c7429b57805a924c9a180b6797e0ad498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f526a7_e681e7e2",
+        "filename": "test/mjsunit/regress/regress-1371935.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-12T14:39:23Z",
+      "side": 1,
+      "message": "Can you extend this slightly to check that we are optimized before the call and then deoptimized after the call?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "db0e2f3c7429b57805a924c9a180b6797e0ad498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
