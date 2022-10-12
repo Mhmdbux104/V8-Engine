@@ -16,6 +16,24 @@
       "message": "I forgot some includes in the `src/profiler/output-stream-writer.h` file. Frankly, I don\u0027t know which ones.",
       "revId": "37fe39ddcf43a89b392f82a6279392f1540efe06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8afb5a80_3ea54060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-12T09:10:54Z",
+      "side": 1,
+      "message": "In the `output-stream-writer.h` header you have to include everything you use there:\n- src/base/logging.h (for DCHECK_*)\n- v8/src/base/vector.h for ScopedVector\nIn general, you can code search [2] for the parts the build bot [2] complains and add these header files. It\u0027s not super ergonomic 😊 \n\n\nThere seems to be a memory leak as well [1] in void `CpuProfileJSONSerializer::SerializeNodes()`. Stack-allocating the vector should solved this.\n\n\n[1] https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8800600669517857697/+/u/Check/CpuProfileJSONSerialization\n[2] https://source.chromium.org/search?q\u003d%20base::ScopedVector%20-path:gen\u0026sq\u003d\n[3] https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8800600933783197761/+/u/build/compile/stdout",
+      "parentUuid": "ec8624bc_3ede7c99",
+      "revId": "37fe39ddcf43a89b392f82a6279392f1540efe06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
