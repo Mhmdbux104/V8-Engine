@@ -12,6 +12,7 @@ bitfield struct JSArrayBufferFlags extends uint32 {
 }
 
 extern class JSArrayBuffer extends JSObjectWithEmbedderSlots {
+  detach_key: Object;
   byte_length: uintptr;
   max_byte_length: uintptr;
   // A SandboxedPtr if the sandbox is enabled
