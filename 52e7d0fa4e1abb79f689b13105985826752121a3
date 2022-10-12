@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "52e7d0fa4e1abb79f689b13105985826752121a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a84496_4b2b475a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-12T09:59:48Z",
+      "side": 1,
+      "message": "Let\u0027s wait till the branch cut (thursday) to land this.",
+      "revId": "52e7d0fa4e1abb79f689b13105985826752121a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
