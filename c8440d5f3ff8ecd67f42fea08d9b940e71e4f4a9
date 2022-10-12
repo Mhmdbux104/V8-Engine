@@ -16,6 +16,24 @@
       "message": "Bazel should not fail now; I don\u0027t see a Bazel file tied to cctests.",
       "revId": "c8440d5f3ff8ecd67f42fea08d9b940e71e4f4a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c87968_417d4f6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-12T13:58:31Z",
+      "side": 1,
+      "message": "You have to add the newly added file to BUILD.bazel, see the compile output:\n\n```\nIn file included from src/profiler/weak-code-registry.cc:5:\nIn file included from ./src/profiler/weak-code-registry.h:12:\n./src/profiler/profile-generator.h:22:10: fatal error: \u0027src/profiler/output-stream-writer.h\u0027 file not found\n#include \"src/profiler/output-stream-writer.h\"\n         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n````",
+      "parentUuid": "e61bea56_46d41424",
+      "revId": "c8440d5f3ff8ecd67f42fea08d9b940e71e4f4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
