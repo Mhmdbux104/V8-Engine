@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a627a66_9a40ca8d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-12T13:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56085b62_de54746f",
+      "range": {
+        "startLine": 2112,
+        "startChar": 38,
+        "endLine": 2112,
+        "endChar": 62
+      },
+      "revId": "e85b4477765f1696e91ab7284bfa50a84d336c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa84a747_fdefad51",
@@ -61,6 +85,30 @@
       "writtenOn": "2022-10-05T08:18:18Z",
       "side": 1,
       "message": "`VerifyCountersBeforeConcurrentSweeping` contains a sweeping scope. Moving it here so that it\u0027s not nested in the finish scope",
+      "range": {
+        "startLine": 952,
+        "startChar": 10,
+        "endLine": 952,
+        "endChar": 48
+      },
+      "revId": "e85b4477765f1696e91ab7284bfa50a84d336c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006166ab_fd492398",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-12T13:43:50Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "fa84a747_fdefad51",
       "range": {
         "startLine": 952,
         "startChar": 10,
