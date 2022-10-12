@@ -33,6 +33,24 @@
       "message": "Two generic level comments:\n\n1) I think it makes sense to add a another flag for TF optimization of RAB / GSAB, so that if there are TF bugs we don\u0027t need to unship RAB / GSAB. The DataView stuff can\u0027t be behind this flag though, since otherwise it\u0027s a correctness issue. Wdyt?\n\n2) Would it make sense to add a protector and generate simpler code if RAB / GSAB have never been created? (There we need to be cautious of Wasm memories!)\n\n3) Can the DataView stuff be done as a prequel to the element access optimization?",
       "revId": "67aa607d87050a477d0a941a9ade0bdab7f39f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "802a45ff_ffe13770",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-12T10:25:34Z",
+      "side": 1,
+      "message": "1) As discussed already, I\u0027ll investigate.\n\n2) Not sure exactly.\n\n3) Lots of code is shared between DataViews and TAs, so I don\u0027t think there is much benefit in landing them separately.",
+      "parentUuid": "f9b020a5_be4670d2",
+      "revId": "67aa607d87050a477d0a941a9ade0bdab7f39f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
