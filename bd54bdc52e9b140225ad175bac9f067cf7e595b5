@@ -63,6 +63,30 @@
       },
       "revId": "bd54bdc52e9b140225ad175bac9f067cf7e595b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ddc0c31_088a042a",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-12T09:27:03Z",
+      "side": 1,
+      "message": "I was thinking of the case where the block list cache is installed on the `with` scope itself, and there\u0027s a DebugEvaluateContext nested deeper -- is that not possible?",
+      "parentUuid": "47730d6f_75ebbd73",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 5
+      },
+      "revId": "bd54bdc52e9b140225ad175bac9f067cf7e595b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
