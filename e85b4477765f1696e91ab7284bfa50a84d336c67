@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56085b62_de54746f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-12T11:56:00Z",
+      "side": 1,
+      "message": "Why would we need to do this here? I don\u0027t see the dependency.",
+      "parentUuid": "9b95d451_b22e9c55",
+      "range": {
+        "startLine": 2112,
+        "startChar": 38,
+        "endLine": 2112,
+        "endChar": 62
+      },
+      "revId": "e85b4477765f1696e91ab7284bfa50a84d336c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa84a747_fdefad51",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 4

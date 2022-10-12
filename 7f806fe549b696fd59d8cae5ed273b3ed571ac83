@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c8ea1b_4658ca8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-12T11:56:00Z",
+      "side": 1,
+      "message": "Already looking good. I think you could probably carve out the drive-by refactorings/fixed/removals to shrink this a bit.",
+      "revId": "7f806fe549b696fd59d8cae5ed273b3ed571ac83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89044c69_11ec2e91",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4401,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-12T11:56:00Z",
+      "side": 1,
+      "message": "I think it\u0027s a little clearer if you just move that condition in the upper branch.",
+      "range": {
+        "startLine": 4401,
+        "startChar": 6,
+        "endLine": 4401,
+        "endChar": 15
+      },
+      "revId": "7f806fe549b696fd59d8cae5ed273b3ed571ac83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c36dba92_30c2d809",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5377,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-12T11:56:00Z",
+      "side": 1,
+      "message": "Separate change here as well (together with some other stuff below)?",
+      "range": {
+        "startLine": 5377,
+        "startChar": 0,
+        "endLine": 5377,
+        "endChar": 3
+      },
+      "revId": "7f806fe549b696fd59d8cae5ed273b3ed571ac83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

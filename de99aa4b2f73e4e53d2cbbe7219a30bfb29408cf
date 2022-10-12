@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67dc024a_5d7a9769",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-12T11:56:00Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "df667695_2d7ac241",
+      "range": {
+        "startLine": 948,
+        "startChar": 21,
+        "endLine": 948,
+        "endChar": 42
+      },
+      "revId": "de99aa4b2f73e4e53d2cbbe7219a30bfb29408cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14a73000_80a53cad",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-05T08:18:18Z",
       "side": 0,
       "message": "This histogram has been deprecated since M85",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "de99aa4b2f73e4e53d2cbbe7219a30bfb29408cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05dfbd51_07e846ae",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-12T11:56:00Z",
+      "side": 0,
+      "message": "You could simply split off this change and the change in `cctest.h` to shrink down the CL a bit.",
+      "parentUuid": "14a73000_80a53cad",
       "range": {
         "startLine": 38,
         "startChar": 32,
