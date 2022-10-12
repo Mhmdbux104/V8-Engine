@@ -2112,6 +2112,12 @@ size_t Heap::PerformGarbageCollection(
       // full GC cycle.
       CompleteSweepingFull();
     }
+
+    if (v8_flags.minor_mc) {
+      DCHECK_EQ(GarbageCollector::MINOR_MARK_COMPACTOR, collector);
+      memory_allocator()->unmapper()->EnsureUnmappingCompleted();
+    }
+
     if (!v8_flags.minor_mc || incremental_marking_->IsStopped()) {
       // If v8_flags.minor_mc is false, then the young GC is Scavenger, which
       // may interrupt an incremental full GC. If MinorMC incremental marking
@@ -2589,9 +2595,6 @@ void Heap::Scavenge() {
     isolate()->PrintWithTimestamp(
         "[IncrementalMarking] Scavenge during marking.\n");
   }
-
-  tracer()->NotifyYoungGenerationHandling(
-      YoungGenerationHandling::kRegularScavenge);
 
   TRACE_GC(tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE);
   base::MutexGuard guard(relocation_mutex());
@@ -4384,18 +4387,24 @@ void Heap::VerifyCountersAfterSweeping() {
   }
 }
 
-void Heap::VerifyCountersBeforeConcurrentSweeping() {
+void Heap::VerifyCountersBeforeConcurrentSweeping(bool is_minor) {
+  TRACE_GC_EPOCH(
+      tracer(),
+      is_minor ? GCTracer::Scope::MINOR_MC_SWEEP : GCTracer::Scope::MC_SWEEP,
+      ThreadKind::kMain);
+  if (v8_flags.minor_mc && new_space()) {
+    PagedSpaceBase* space = paged_new_space()->paged_space();
+    space->RefillFreeList();
+    space->VerifyCountersBeforeConcurrentSweeping();
+  }
+  if (is_minor) return;
   PagedSpaceIterator spaces(this);
   for (PagedSpace* space = spaces.Next(); space != nullptr;
        space = spaces.Next()) {
     // We need to refine the counters on pages that are already swept and have
     // not been moved over to the actual space. Otherwise, the AccountingStats
     // are just an over approximation.
-    {
-      TRACE_GC_EPOCH(tracer(), GCTracer::Scope::MC_SWEEP, ThreadKind::kMain);
-      space->RefillFreeList();
-    }
-
+    space->RefillFreeList();
     space->VerifyCountersBeforeConcurrentSweeping();
   }
 }
@@ -7287,6 +7296,8 @@ void Heap::set_allocation_timeout(int allocation_timeout) {
 #endif  // V8_ENABLE_ALLOCATION_TIMEOUT
 
 void Heap::FinishSweepingIfOutOfWork() {
+  DCHECK_IMPLIES(v8_flags.concurrent_minor_mc_sweeping,
+                 v8_flags.concurrent_sweeping);
   if (sweeper()->sweeping_in_progress() && v8_flags.concurrent_sweeping &&
       !sweeper()->AreSweeperTasksRunning()) {
     // At this point we know that all concurrent sweeping tasks have run
@@ -7320,6 +7331,10 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
     if (map_space()) {
       map_space()->RefillFreeList();
       map_space()->SortFreeList();
+    }
+
+    if (v8_flags.minor_mc && new_space()) {
+      paged_new_space()->paged_space()->RefillFreeList();
     }
 
     tracer()->NotifySweepingCompleted();

@@ -619,7 +619,6 @@
   F(MC_SWEEP_CODE)                                   \
   F(MC_SWEEP_CODE_LO)                                \
   F(MC_SWEEP_FINISH_NEW_LO)                          \
-  F(MC_SWEEP_FINISH_NEW)                             \
   F(MC_SWEEP_LO)                                     \
   F(MC_SWEEP_MAP)                                    \
   F(MC_SWEEP_NEW)                                    \
@@ -650,7 +649,6 @@
   F(MINOR_MC_MARK_CLOSURE)                           \
   F(MINOR_MC_RESET_LIVENESS)                         \
   F(MINOR_MC_SWEEP_NEW)                              \
-  F(MINOR_MC_SWEEP_FINISH_NEW)                       \
   F(SAFEPOINT)                                       \
   F(SCAVENGER)                                       \
   F(SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS)          \
