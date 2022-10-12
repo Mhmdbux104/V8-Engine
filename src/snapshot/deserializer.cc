@@ -408,7 +408,7 @@ void Deserializer<IsolateT>::PostProcessNewJSReceiver(
       ResizableFlag resizable = bs && bs->is_resizable_by_js()
                                     ? ResizableFlag::kResizable
                                     : ResizableFlag::kNotResizable;
-      buffer.Setup(shared, resizable, bs);
+      buffer.Setup(shared, resizable, bs, buffer.GetIsolate());
     }
   }
 }
