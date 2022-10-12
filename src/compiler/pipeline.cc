@@ -79,6 +79,7 @@
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/store-store-elimination.h"
 #include "src/compiler/turboshaft/assembler.h"
+#include "src/compiler/turboshaft/branch-elimination-assembler.h"
 #include "src/compiler/turboshaft/decompression-optimization.h"
 #include "src/compiler/turboshaft/graph-builder.h"
 #include "src/compiler/turboshaft/graph-visualizer.h"
@@ -88,6 +89,7 @@
 #include "src/compiler/turboshaft/select-lowering-assembler.h"
 #include "src/compiler/turboshaft/simplify-tf-loops.h"
 #include "src/compiler/turboshaft/value-numbering-assembler.h"
+#include "src/compiler/turboshaft/variable-assembler.h"
 #include "src/compiler/type-narrowing-reducer.h"
 #include "src/compiler/typed-optimization.h"
 #include "src/compiler/typer.h"
@@ -1959,11 +1961,14 @@ struct LateOptimizationPhase {
 
   void Run(PipelineData* data, Zone* temp_zone) {
     if (data->HasTurboshaftGraph()) {
+      UnparkedScopeIfNeeded scope(data->broker());
       // TODO(dmercadier,tebbi): add missing assemblers (LateEscapeAnalysis,
-      // BranchElimination, MachineOperatorReducer, CommonOperatorReducer).
-      turboshaft::OptimizationPhase<turboshaft::LivenessAnalyzer,
-                                    turboshaft::SelectLoweringAssembler<
-                                        turboshaft::ValueNumberingAssembler>>::
+      // MachineOperatorReducer, CommonOperatorReducer).
+      turboshaft::OptimizationPhase<
+          turboshaft::LivenessAnalyzer,
+          turboshaft::VariableAssembler<turboshaft::BranchEliminationAssembler<
+              turboshaft::SelectLoweringAssembler<
+                  turboshaft::ValueNumberingAssembler>>>>::
           Run(&data->turboshaft_graph(), temp_zone, data->node_origins(),
               turboshaft::VisitOrder::kDominator);
     } else {
@@ -1985,7 +1990,9 @@ struct LateOptimizationPhase {
       JSGraphAssembler graph_assembler(data->jsgraph(), temp_zone);
       SelectLowering select_lowering(&graph_assembler, data->graph());
       AddReducer(data, &graph_reducer, &escape_analysis);
-      AddReducer(data, &graph_reducer, &branch_condition_elimination);
+      if (!FLAG_turboshaft) {
+        AddReducer(data, &graph_reducer, &branch_condition_elimination);
+      }
       AddReducer(data, &graph_reducer, &dead_code_elimination);
       AddReducer(data, &graph_reducer, &machine_reducer);
       AddReducer(data, &graph_reducer, &common_reducer);
@@ -3008,9 +3015,11 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
       data->EndPhaseKind();
       return false;
     }
+
     Run<PrintTurboshaftGraphPhase>(BuildTurboshaftPhase::phase_name());
 
     Run<LateOptimizationPhase>();
+    Run<PrintTurboshaftGraphPhase>(LateOptimizationPhase::phase_name());
 
     Run<OptimizeTurboshaftPhase>();
     Run<PrintTurboshaftGraphPhase>(OptimizeTurboshaftPhase::phase_name());
