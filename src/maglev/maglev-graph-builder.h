@@ -929,17 +929,22 @@ class MaglevGraphBuilder {
 
   void BuildLoadField(compiler::PropertyAccessInfo access_info,
                       ValueNode* lookup_start_object);
+  bool TryBuildStoreField(compiler::PropertyAccessInfo access_info,
+                          ValueNode* receiver, ValueNode* value);
   bool TryBuildPropertyGetterCall(compiler::PropertyAccessInfo access_info,
                                   ValueNode* receiver);
 
   bool TryBuildPropertyLoad(ValueNode* receiver, ValueNode* lookup_start_object,
                             compiler::PropertyAccessInfo const& access_info);
+  bool TryBuildPropertyStore(ValueNode* receiver, ValueNode* value,
+                             compiler::PropertyAccessInfo const& access_info);
   bool TryBuildPropertyAccess(ValueNode* receiver,
-                              ValueNode* lookup_start_object,
+                              ValueNode* lookup_start_object, ValueNode* value,
                               compiler::PropertyAccessInfo const& access_info,
                               compiler::AccessMode access_mode);
 
   bool TryBuildNamedAccess(ValueNode* receiver, ValueNode* lookup_start_object,
+                           ValueNode* value,
                            compiler::NamedAccessFeedback const& feedback,
                            compiler::AccessMode access_mode);
 
@@ -950,12 +955,6 @@ class MaglevGraphBuilder {
                                                     ValueNode* index,
                                                     const compiler::MapRef& map,
                                                     int32_t handler);
-
-  bool TryBuildMonomorphicStore(ValueNode* object, const compiler::MapRef& map,
-                                MaybeObjectHandle handler);
-  bool TryBuildMonomorphicStoreFromSmiHandler(ValueNode* object,
-                                              const compiler::MapRef& map,
-                                              int32_t handler);
 
   template <Operation kOperation>
   void BuildGenericUnaryOperationNode();
