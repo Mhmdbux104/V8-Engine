@@ -132,7 +132,8 @@ WasmGraphBuilder::WasmGraphBuilder(
       parameter_mode_(parameter_mode),
       isolate_(isolate) {
   DCHECK_EQ(isolate == nullptr, parameter_mode_ != kNoSpecialParameterMode);
-  DCHECK_IMPLIES(env && env->bounds_checks == wasm::kTrapHandler,
+  DCHECK_IMPLIES(env && (env->bounds_checks == wasm::kTrapHandler ||
+                         env->bounds_checks == wasm::kTrapHandlerOnLoad),
                  trap_handler::IsTrapHandlerEnabled());
   DCHECK_NOT_NULL(mcgraph_);
 }
@@ -3404,7 +3405,7 @@ WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
   } else if (kSystemPointerSize == kInt32Size) {
     // In memory64 mode on 32-bit systems, the upper 32 bits need to be zero to
     // succeed the bounds check.
-    DCHECK_NE(wasm::kTrapHandler, env_->bounds_checks);
+    DCHECK_GE(wasm::kExplicitBoundsChecks, env_->bounds_checks);
     if (env_->bounds_checks == wasm::kExplicitBoundsChecks) {
       Node* high_word = gasm_->TruncateInt64ToInt32(
           gasm_->Word64Shr(index, Int32Constant(32)));
@@ -3437,7 +3438,8 @@ WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
     return {index, kInBounds};
   }
 
-  if (env_->bounds_checks == wasm::kTrapHandler &&
+  if ((env_->bounds_checks == wasm::kTrapHandler ||
+       env_->bounds_checks == wasm::kTrapHandlerOnLoad) &&
       enforce_check == kCanOmitBoundsCheck) {
     return {index, kTrapHandler};
   }
@@ -3738,9 +3740,10 @@ void WasmGraphBuilder::StoreLane(MachineRepresentation mem_rep, Node* index,
                                  wasm::ValueType type) {
   has_simd_ = true;
   BoundsCheckResult bounds_check_result;
-  std::tie(index, bounds_check_result) =
-      BoundsCheckMem(i::ElementSizeInBytes(mem_rep), index, offset, position,
-                     kCanOmitBoundsCheck);
+  std::tie(index, bounds_check_result) = BoundsCheckMem(
+      i::ElementSizeInBytes(mem_rep), index, offset, position,
+      env_->bounds_checks == wasm::kTrapHandlerOnLoad ? kNeedsBoundsCheck
+                                                      : kCanOmitBoundsCheck);
 
   // {offset} is validated to be within uintptr_t range in {BoundsCheckMem}.
   uintptr_t capped_offset = static_cast<uintptr_t>(offset);
@@ -3768,9 +3771,10 @@ void WasmGraphBuilder::StoreMem(MachineRepresentation mem_rep, Node* index,
   }
 
   BoundsCheckResult bounds_check_result;
-  std::tie(index, bounds_check_result) =
-      BoundsCheckMem(i::ElementSizeInBytes(mem_rep), index, offset, position,
-                     kCanOmitBoundsCheck);
+  std::tie(index, bounds_check_result) = BoundsCheckMem(
+      i::ElementSizeInBytes(mem_rep), index, offset, position,
+      env_->bounds_checks == wasm::kTrapHandlerOnLoad ? kNeedsBoundsCheck
+                                                      : kCanOmitBoundsCheck);
 
 #if defined(V8_TARGET_BIG_ENDIAN)
   val = BuildChangeEndiannessStore(val, mem_rep, type);
