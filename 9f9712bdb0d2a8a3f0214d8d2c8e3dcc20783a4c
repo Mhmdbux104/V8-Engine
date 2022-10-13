@@ -16,6 +16,46 @@
       "message": "PTAL\nAnother complex RegExp review.",
       "revId": "9f9712bdb0d2a8a3f0214d8d2c8e3dcc20783a4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce450b90_3ff363b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-13T13:22:31Z",
+      "side": 1,
+      "message": "LGTM! I am now a regexp expert! 😄",
+      "revId": "9f9712bdb0d2a8a3f0214d8d2c8e3dcc20783a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88ce0d0_3b68a815",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-13T13:22:31Z",
+      "side": 1,
+      "message": "I suppose /v \u003d\u003d unicode_sets?",
+      "range": {
+        "startLine": 1121,
+        "startChar": 16,
+        "endLine": 1121,
+        "endChar": 28
+      },
+      "revId": "9f9712bdb0d2a8a3f0214d8d2c8e3dcc20783a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
