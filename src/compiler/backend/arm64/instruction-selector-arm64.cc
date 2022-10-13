@@ -2155,26 +2155,29 @@ void InstructionSelector::EmitPrepareArguments(
     Node* node) {
   Arm64OperandGenerator g(this);
 
+  int claim_count = static_cast<int>(arguments->size());
+#if !defined(V8_OS_MACOS) || !defined(V8_TARGET_ARCH_ARM64)
   // `arguments` includes alignment "holes". This means that slots bigger than
   // kSystemPointerSize, e.g. Simd128, will span across multiple arguments.
-  int claim_count = static_cast<int>(arguments->size());
   bool needs_padding = claim_count % 2 != 0;
-  int slot = claim_count - 1;
   claim_count = RoundUp(claim_count, 2);
   // Bump the stack pointer.
   if (claim_count > 0) {
     // TODO(titzer): claim and poke probably take small immediates.
     // TODO(titzer): it would be better to bump the sp here only
     //               and emit paired stores with increment for non c frames.
-    Emit(kArm64Claim, g.NoOutput(), g.TempImmediate(claim_count));
+    Emit(kArm64Claim, g.NoOutput(), g.TempImmediate(claim_count),
+         g.TempImmediate(kXRegSize));
 
     if (needs_padding) {
       Emit(kArm64Poke, g.NoOutput(), g.UseImmediate(0),
            g.TempImmediate(claim_count - 1));
     }
   }
+#endif
 
   // Poke the arguments into the stack.
+  int slot = claim_count - 1;
   while (slot >= 0) {
     PushParameter input0 = (*arguments)[slot];
     // Skip holes in the param array. These represent both extra slots for
@@ -2183,9 +2186,10 @@ void InstructionSelector::EmitPrepareArguments(
       slot--;
       continue;
     }
-    PushParameter input1 = slot > 0 ? (*arguments)[slot - 1] : PushParameter();
+#if !defined(V8_OS_MACOS) || !defined(V8_TARGET_ARCH_ARM64)
     // Emit a poke-pair if consecutive parameters have the same type.
     // TODO(arm): Support consecutive Simd128 parameters.
+    PushParameter input1 = slot > 0 ? (*arguments)[slot - 1] : PushParameter();
     if (input1.node != nullptr &&
         input0.location.GetType() == input1.location.GetType()) {
       Emit(kArm64PokePair, g.NoOutput(), g.UseRegister(input0.node),
@@ -2196,6 +2200,13 @@ void InstructionSelector::EmitPrepareArguments(
            g.TempImmediate(slot));
       slot--;
     }
+#else
+    int size = ElementSizeInBytes(input0.location.GetType().representation());
+    Emit(kArm64Claim, g.NoOutput(), g.TempImmediate(1), g.TempImmediate(size));
+    Emit(kArm64Poke, g.NoOutput(), g.UseRegister(input0.node),
+         g.TempImmediate(slot));
+    slot--;
+#endif
   }
 }
 
@@ -3826,9 +3837,9 @@ void InstructionSelector::VisitS128Zero(Node* node) {
 
 void InstructionSelector::VisitI32x4DotI8x16I7x16AddS(Node* node) {
   Arm64OperandGenerator g(this);
-  Emit(
-    kArm64I32x4DotI8x16AddS, g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)),
-    g.UseRegister(node->InputAt(1)), g.UseRegister(node->InputAt(2)));
+  Emit(kArm64I32x4DotI8x16AddS, g.DefineAsRegister(node),
+       g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
+       g.UseRegister(node->InputAt(2)));
 }
 
 #define SIMD_VISIT_EXTRACT_LANE(Type, T, Sign, LaneSize)                     \

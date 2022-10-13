@@ -186,12 +186,16 @@ const add_all_32bit_int_arg3 = -12345678;
 const add_all_32bit_int_arg4 = 0x1fffffff;
 const add_all_32bit_int_arg5 = 1e6;
 const add_all_32bit_int_arg6 = 1e8;
+const add_all_32bit_int_arg7 = 31;
+const add_all_32bit_int_arg8 = 63;
 const add_all_32bit_int_result_4args = add_all_32bit_int_arg1 +
   add_all_32bit_int_arg2 + add_all_32bit_int_arg3 + add_all_32bit_int_arg4;
 const add_all_32bit_int_result_5args = add_all_32bit_int_result_4args +
   add_all_32bit_int_arg5;
 const add_all_32bit_int_result_6args = add_all_32bit_int_result_5args +
   add_all_32bit_int_arg6;
+const add_all_32bit_int_result_8args = add_all_32bit_int_result_6args +
+  add_all_32bit_int_arg7 + add_all_32bit_int_arg8;
 
 (function () {
   function overloaded_add_all(should_fallback = false) {
@@ -211,8 +215,12 @@ const add_all_32bit_int_result_6args = add_all_32bit_int_result_5args +
     let result_5args_with_undefined = fast_c_api.overloaded_add_all_32bit_int(
       should_fallback, add_all_32bit_int_arg1, add_all_32bit_int_arg2,
       add_all_32bit_int_arg3, add_all_32bit_int_arg4, undefined);
+    let result_8args = fast_c_api.overloaded_add_all_32bit_int(should_fallback,
+      add_all_32bit_int_arg1, add_all_32bit_int_arg2, add_all_32bit_int_arg3,
+      add_all_32bit_int_arg4, add_all_32bit_int_arg5, add_all_32bit_int_arg6,
+      add_all_32bit_int_arg7, add_all_32bit_int_arg8);
     return [result_under, result_5args, result_6args, result_over,
-            result_5args_with_undefined];
+            result_5args_with_undefined, result_8args];
   }
 
   %PrepareFunctionForOptimization(overloaded_add_all);
@@ -222,6 +230,7 @@ const add_all_32bit_int_result_6args = add_all_32bit_int_result_5args +
   assertEquals(add_all_32bit_int_result_6args, result[2]);
   assertEquals(add_all_32bit_int_result_6args, result[3]);
   assertEquals(add_all_32bit_int_result_4args, result[4]);
+  assertEquals(add_all_32bit_int_result_8args, result[5]);
 
   fast_c_api.reset_counts();
   %OptimizeFunctionOnNextCall(overloaded_add_all);
@@ -230,11 +239,12 @@ const add_all_32bit_int_result_6args = add_all_32bit_int_result_5args +
 
   // Only the call with less arguments goes falls back to the slow path.
   assertEquals(4, fast_c_api.fast_call_count());
-  assertEquals(1, fast_c_api.slow_call_count());
+  assertEquals(2, fast_c_api.slow_call_count());
 
   assertEquals(add_all_32bit_int_result_4args, result[0]);
   assertEquals(add_all_32bit_int_result_5args, result[1]);
   assertEquals(add_all_32bit_int_result_6args, result[2]);
   assertEquals(add_all_32bit_int_result_6args, result[3]);
   assertEquals(add_all_32bit_int_result_4args, result[4]);
+  assertEquals(add_all_32bit_int_result_8args, result[5]);
 })();

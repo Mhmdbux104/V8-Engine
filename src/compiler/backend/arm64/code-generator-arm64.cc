@@ -1498,11 +1498,12 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     case kArm64Claim: {
       int count = i.InputInt32(0);
+      int size = i.InputInt32(1);
       DCHECK_EQ(count % 2, 0);
       __ AssertSpAligned();
       if (count > 0) {
-        __ Claim(count);
-        frame_access_state()->IncreaseSPDelta(count);
+        __ Claim(count, size);
+        frame_access_state()->IncreaseSPDelta(count * size);
       }
       break;
     }

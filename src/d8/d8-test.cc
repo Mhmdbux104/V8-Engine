@@ -471,6 +471,19 @@ class FastCApiObject {
   }
 
 #ifdef V8_USE_SIMULATOR_WITH_GENERIC_C_CALLS
+  static AnyCType AddAll32BitIntFastCallback_8ArgsPatch(
+      AnyCType receiver, AnyCType should_fallback, AnyCType arg1_i32,
+      AnyCType arg2_i32, AnyCType arg3_i32, AnyCType arg4_u32,
+      AnyCType arg5_u32, AnyCType arg6_u32, AnyCType arg7_u32,
+      AnyCType arg8_u32, AnyCType options) {
+    AnyCType ret;
+    ret.int32_value = AddAll21BitIntFastCallback_8Args(
+        receiver.object_value, should_fallback.bool_value, arg1_i32.int32_value,
+        arg2_i32.int32_value, arg3_i32.int32_value, arg4_u32.uint32_value,
+        arg5_u32.uint32_value, arg6_u32.uint32_value, arg7_u32.uint32_value,
+        arg8_u32.uint32_value, *options.options_value);
+    return ret;
+  }
   static AnyCType AddAll32BitIntFastCallback_6ArgsPatch(
       AnyCType receiver, AnyCType should_fallback, AnyCType arg1_i32,
       AnyCType arg2_i32, AnyCType arg3_i32, AnyCType arg4_u32,
@@ -513,6 +526,28 @@ class FastCApiObject {
     if (result < INT_MIN) return INT_MIN;
     return static_cast<int>(result);
   }
+  static int AddAll32BitIntFastCallback_8Args(
+      Local<Object> receiver, bool should_fallback, int32_t arg1_i32,
+      int32_t arg2_i32, int32_t arg3_i32, uint32_t arg4_u32, uint32_t arg5_u32,
+      uint32_t arg6_u32, uint32_t arg7_u32, uint32_t arg8_u32,
+      FastApiCallbackOptions& options) {
+    FastCApiObject* self = UnwrapObject(receiver);
+    CHECK_SELF_OR_FALLBACK(0);
+    self->fast_call_count_++;
+    printf("FastCallback_8Args\n");
+
+    if (should_fallback) {
+      options.fallback = true;
+      return 0;
+    }
+
+    printf("%u %u \n", arg7_u32, arg8_u32);
+    int64_t result = static_cast<int64_t>(arg1_i32) + arg2_i32 + arg3_i32 +
+                     arg4_u32 + arg5_u32 + arg6_u32 + arg7_u32 + arg8_u32;
+    if (result > INT_MAX) return INT_MAX;
+    if (result < INT_MIN) return INT_MIN;
+    return static_cast<int>(result);
+  }
   static int AddAll32BitIntFastCallback_5Args(
       Local<Object> receiver, bool should_fallback, int32_t arg1_i32,
       int32_t arg2_i32, int32_t arg3_i32, uint32_t arg4_u32, uint32_t arg5_u32,
@@ -549,6 +584,14 @@ class FastCApiObject {
     }
     if (args.Length() > 6 && args[6]->IsNumber()) {
       sum += args[6]->Uint32Value(isolate->GetCurrentContext()).FromJust();
+    }
+    printf("SlowCallback\n");
+    if (args.Length() > 7 && args[7]->IsNumber() && args[8]->IsNumber()) {
+      printf("More than 7 args, sum: %lf\n", sum);
+      sum += args[7]->Uint32Value(isolate->GetCurrentContext()).FromJust();
+      printf("Sum: %lf  ", sum);
+      sum += args[8]->Uint32Value(isolate->GetCurrentContext()).FromJust();
+      printf("Sum: %lf  ", sum);
     }
 
     args.GetReturnValue().Set(Number::New(isolate, sum));
@@ -1021,13 +1064,17 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
             signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, {add_all_invalid_overloads, 2}));
 
+    CFunction add_all_32bit_int_8args_c_func = CFunction::Make(
+        FastCApiObject::AddAll32BitIntFastCallback_8Args V8_IF_USE_SIMULATOR(
+            FastCApiObject::AddAll32BitIntFastCallback_8ArgsPatch));
     CFunction add_all_32bit_int_6args_c_func = CFunction::Make(
         FastCApiObject::AddAll32BitIntFastCallback_6Args V8_IF_USE_SIMULATOR(
             FastCApiObject::AddAll32BitIntFastCallback_6ArgsPatch));
     CFunction add_all_32bit_int_5args_c_func = CFunction::Make(
         FastCApiObject::AddAll32BitIntFastCallback_5Args V8_IF_USE_SIMULATOR(
             FastCApiObject::AddAll32BitIntFastCallback_5ArgsPatch));
-    const CFunction c_function_overloads[] = {add_all_32bit_int_6args_c_func,
+    const CFunction c_function_overloads[] = {add_all_32bit_int_8args_c_func,
+                                              add_all_32bit_int_6args_c_func,
                                               add_all_32bit_int_5args_c_func};
 
     api_obj_ctor->PrototypeTemplate()->Set(
@@ -1035,14 +1082,14 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
         FunctionTemplate::NewWithCFunctionOverloads(
             isolate, FastCApiObject::AddAll32BitIntSlowCallback, Local<Value>(),
             signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, {c_function_overloads, 2}));
+            SideEffectType::kHasSideEffect, {c_function_overloads, 3}));
 
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "overloaded_add_all_32bit_int_no_sig",
         FunctionTemplate::NewWithCFunctionOverloads(
             isolate, FastCApiObject::AddAll32BitIntSlowCallback, Local<Value>(),
             Local<Signature>(), 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, {c_function_overloads, 2}));
+            SideEffectType::kHasSideEffect, {c_function_overloads, 3}));
 
     CFunction add_all_no_options_c_func = CFunction::Make(
         FastCApiObject::AddAllFastCallbackNoOptions V8_IF_USE_SIMULATOR(
