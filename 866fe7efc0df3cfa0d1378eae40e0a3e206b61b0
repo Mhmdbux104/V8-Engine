@@ -65,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d71f52c_6dbda14f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-10-13T13:31:30Z",
+      "side": 1,
+      "message": "You\u0027re right, I\u0027ll add this to commit message.",
+      "parentUuid": "645b387d_7a3308c5",
+      "revId": "866fe7efc0df3cfa0d1378eae40e0a3e206b61b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2f467e8e_16986002",
