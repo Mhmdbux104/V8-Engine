@@ -36,6 +36,8 @@
 namespace v8 {
 namespace internal {
 
+bool Parser::print_function_positions = false;
+
 FunctionLiteral* Parser::DefaultConstructor(const AstRawString* name,
                                             bool call_super, int pos,
                                             int end_pos) {
@@ -477,6 +479,7 @@ Parser::Parser(LocalIsolate* local_isolate, ParseInfo* info,
                                      : FunctionLiteral::kShouldEagerCompile);
   allow_lazy_ = flags().allow_lazy_compile() && flags().allow_lazy_parsing() &&
                 info->extension() == nullptr && can_compile_lazily;
+  //allow_lazy_ = false;
   for (int feature = 0; feature < v8::Isolate::kUseCounterFeatureCount;
        ++feature) {
     use_counts_[feature] = 0;
@@ -2634,6 +2637,9 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   int pos = function_token_pos == kNoSourcePosition ? peek_position()
                                                     : function_token_pos;
   DCHECK_NE(kNoSourcePosition, pos);
+  if (print_function_positions) {
+    printf("parser pos %d\n", pos);
+  }
 
   // Anonymous functions were passed either the empty symbol or a null
   // handle as the function name.  Remember if we were passed a non-empty
@@ -2687,8 +2693,9 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   DCHECK_IMPLIES(parse_lazily(), has_error() || allow_lazy_);
   DCHECK_IMPLIES(parse_lazily(), extension() == nullptr);
 
-  const bool is_lazy =
-      eager_compile_hint == FunctionLiteral::kShouldLazyCompile;
+  /*const bool is_lazy =
+      eager_compile_hint == FunctionLiteral::kShouldLazyCompile;*/
+  const bool is_lazy = false;
   const bool is_top_level = AllowsLazyParsingWithoutUnresolvedVariables();
   const bool is_eager_top_level_function = !is_lazy && is_top_level;
 
