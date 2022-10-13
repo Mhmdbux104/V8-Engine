@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "991cd405_983ebb13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-10-13T13:23:16Z",
+      "side": 1,
+      "message": "Was the prolog the problem? If so, does the `naked` attribute help?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "866fe7efc0df3cfa0d1378eae40e0a3e206b61b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2f467e8e_16986002",
@@ -14,6 +37,23 @@
       "writtenOn": "2022-10-13T10:08:05Z",
       "side": 1,
       "message": "Thanks, LGTM.",
+      "revId": "866fe7efc0df3cfa0d1378eae40e0a3e206b61b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b0395c_fa2872dd",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-10-13T13:23:16Z",
+      "side": 1,
+      "message": "Carrying forward from https://chromium-review.googlesource.com/c/v8/v8/+/3948665/1..2/src/trap-handler/handler-outside-simulator.cc#b17:\n\n\u003e\u003e Please make this a proper sentence with capitalization.\n\u003e Done\n\nIt needs to begin with “the” to make it a proper sentence.",
       "revId": "866fe7efc0df3cfa0d1378eae40e0a3e206b61b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
