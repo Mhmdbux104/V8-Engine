@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70014fbf_28a4c88b",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-10-13T19:59:35Z",
+      "side": 1,
+      "message": "This does not look like a good idea, because the behaviour will still depend on what the compiler happens to generate.\n\nIf the compiler generates a function with a prologue, then every use of ProbeMemory() will produce a safe crash.\n\nIf the compiler generates a function without a prologue and puts the faulting instruction first, the fault handler will treat every access that goes through ProbeMemory() as an out-of-bounds access.  It will return through v8_probe_memory_continuation().  That function is not guaranteed to just be a \"ret\".  It could modify other registers, causing unpredictable behaviour.\n\nBetter courses of action would be:\n\n1. Just remove this definition of ProbeMemory() and don\u0027t attempt to define it for MSVC.\n\n2. Define ProbeMemory() in an .asm file.  That\u0027s the equivalent of a .S file for MSVC.  The syntax is quite different from .S files.  Here\u0027s an example, which gets built in Chromium: https://source.chromium.org/chromium/chromium/src/+/main:native_client/src/trusted/service_runtime/arch/x86_64/nacl_switch_unwind_win.asm",
+      "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
