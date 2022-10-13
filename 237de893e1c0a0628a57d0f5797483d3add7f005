@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59da46dd_6177188a",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T13:19:47Z",
+      "side": 1,
+      "message": "I got this error message when running tests locally. I see that this change is reverted, so that disappeared again, but I am not sure if that was intentional.\n\nAlso, there is a typo here and below: \"ResutDB\".",
+      "revId": "237de893e1c0a0628a57d0f5797483d3add7f005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
