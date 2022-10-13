@@ -274,6 +274,7 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   bool IsBranchTarget() const { return kind_ == Kind::kBranchTarget; }
   bool IsHandler() const { return false; }
   bool IsSwitchCase() const { return false; }
+
   Kind kind() const { return kind_; }
   void SetKind(Kind kind) { kind_ = kind; }
 
@@ -315,14 +316,27 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     return count;
   }
 
+  // HasExactlyNPredecessors(n) returns the same result as
+  // `PredecessorCount() == n`, but stops early and iterates at most the first
+  // {n} predecessors.
+  bool HasExactlyNPredecessors(unsigned int n) const {
+    Block* current_pred = last_predecessor_;
+    while (current_pred != nullptr && n != 0) {
+      current_pred = current_pred->neighboring_predecessor_;
+      n--;
+    }
+    return n == 0 && current_pred == nullptr;
+  }
+
   Block* LastPredecessor() const { return last_predecessor_; }
   Block* NeighboringPredecessor() const { return neighboring_predecessor_; }
   bool HasPredecessors() const { return last_predecessor_ != nullptr; }
+  void ResetLastPredecessor() { last_predecessor_ = nullptr; }
 
   // The block from the previous graph which produced the current block. This is
   // used for translating phi nodes from the previous graph.
   void SetOrigin(const Block* origin) {
-    DCHECK_NULL(origin_);
+    // DCHECK_NULL(origin_);
     DCHECK_EQ(origin->graph_generation_ + 1, graph_generation_);
     origin_ = origin;
   }
@@ -337,9 +351,29 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     return end_;
   }
 
+  void Reset() {
+    index_ = BlockIndex::Invalid();
+    last_predecessor_ = nullptr;
+    neighboring_predecessor_ = nullptr;
+  }
+
+  const Operation& LastOperation(const Graph& graph) const;
+
+  bool EndsWithBranchingOp(const Graph& graph) const {
+    switch (LastOperation(graph).opcode) {
+      case Opcode::kBranch:
+      case Opcode::kSwitch:
+      case Opcode::kCatchException:
+        return true;
+      default:
+        return false;
+    }
+  }
+
   // Computes the dominators of the this block, assuming that the dominators of
-  // its predecessors are already computed.
-  void ComputeDominator();
+  // its predecessors are already computed. Returns the depth of the current
+  // block in the dominator tree.
+  uint32_t ComputeDominator();
 
   void PrintDominatorTree(
       std::vector<const char*> tree_symbols = std::vector<const char*>(),
@@ -381,7 +415,11 @@ class Graph {
     bound_blocks_.clear();
     source_positions_.Reset();
     operation_origins_.Reset();
+    for (size_t i = 0; i < next_block_; i++) {
+      all_blocks_[i]->Reset();
+    }
     next_block_ = 0;
+    dominator_tree_depth_ = 0;
   }
 
   const Operation& Get(OpIndex i) const {
@@ -419,6 +457,11 @@ class Graph {
   }
 
   OpIndex Index(const Operation& op) const { return operations_.Index(op); }
+
+  OpIndex NextIndex(const OpIndex idx) const { return operations_.Next(idx); }
+  OpIndex PreviousIndex(const OpIndex idx) const {
+    return operations_.Previous(idx);
+  }
 
   OperationStorageSlot* Allocate(size_t slot_count) {
     return operations_.Allocate(slot_count);
@@ -496,7 +539,8 @@ class Graph {
     DCHECK_EQ(block->index_, BlockIndex::Invalid());
     block->index_ = BlockIndex(static_cast<uint32_t>(bound_blocks_.size()));
     bound_blocks_.push_back(block);
-    block->ComputeDominator();
+    uint32_t depth = block->ComputeDominator();
+    dominator_tree_depth_ = std::max<uint32_t>(dominator_tree_depth_, depth);
     return true;
   }
 
@@ -664,6 +708,8 @@ class Graph {
   }
   GrowingSidetable<OpIndex>& operation_origins() { return operation_origins_; }
 
+  uint32_t DominatorTreeDepth() { return dominator_tree_depth_; }
+
   Graph& GetOrCreateCompanion() {
     if (!companion_) {
       companion_ = std::make_unique<Graph>(graph_zone_, operations_.size());
@@ -733,6 +779,7 @@ class Graph {
   Zone* graph_zone_;
   GrowingSidetable<SourcePosition> source_positions_;
   GrowingSidetable<OpIndex> operation_origins_;
+  uint32_t dominator_tree_depth_ = 0;
 
   std::unique_ptr<Graph> companion_ = {};
 #ifdef DEBUG
@@ -745,6 +792,10 @@ V8_INLINE OperationStorageSlot* AllocateOpStorage(Graph* graph,
   return graph->Allocate(slot_count);
 }
 
+V8_INLINE const Operation& Block::LastOperation(const Graph& graph) const {
+  return graph.Get(graph.PreviousIndex(end()));
+}
+
 struct PrintAsBlockHeader {
   const Block& block;
 };
@@ -752,7 +803,7 @@ std::ostream& operator<<(std::ostream& os, PrintAsBlockHeader block);
 std::ostream& operator<<(std::ostream& os, const Graph& graph);
 std::ostream& operator<<(std::ostream& os, const Block::Kind& kind);
 
-inline void Block::ComputeDominator() {
+inline uint32_t Block::ComputeDominator() {
   if (V8_UNLIKELY(LastPredecessor() == nullptr)) {
     // If the block has no predecessors, then it's the start block. We create a
     // jmp_ edge to itself, so that the SetDominator algorithm does not need a
@@ -780,6 +831,7 @@ inline void Block::ComputeDominator() {
   DCHECK_NE(jmp_, nullptr);
   DCHECK_IMPLIES(nxt_ == nullptr, LastPredecessor() == nullptr);
   DCHECK_IMPLIES(len_ == 0, LastPredecessor() == nullptr);
+  return Depth();
 }
 
 template <class Derived>
