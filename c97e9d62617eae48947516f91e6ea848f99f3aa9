@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38936969_c5f9769b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-13T08:13:58Z",
+      "side": 1,
+      "message": "How about just moving this to the `OptimizeTurboshaftPhase` for now?",
+      "range": {
+        "startLine": 1966,
+        "startChar": 6,
+        "endLine": 1970,
+        "endChar": 50
+      },
+      "revId": "c97e9d62617eae48947516f91e6ea848f99f3aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fcf3128_c5e83aa9",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-13T08:13:58Z",
+      "side": 1,
+      "message": "Looks like `implem` is missing here?",
+      "range": {
+        "startLine": 1108,
+        "startChar": 43,
+        "endLine": 1108,
+        "endChar": 52
+      },
+      "revId": "c97e9d62617eae48947516f91e6ea848f99f3aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
