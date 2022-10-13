@@ -249,6 +249,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d4aec88_c6292b4f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4900,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T13:14:06Z",
+      "side": 1,
+      "message": "Oh, good point. Thanks for clarifying. Maybe put a comment in the code?",
+      "parentUuid": "c140d676_03542798",
+      "revId": "9ede60861f9d6886cbabd8b2bfa290321dcab550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "652aae58_fd6f5b35",
         "filename": "src/wasm/compilation-environment.h",
         "patchSetId": 3
