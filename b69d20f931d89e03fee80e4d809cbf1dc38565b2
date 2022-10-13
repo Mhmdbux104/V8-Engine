@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0105923_9ee8a7c1",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T10:29:00Z",
+      "side": 1,
+      "message": "This was already wrong before: Use `size()` instead of `length()` to support full `size_t`.",
+      "revId": "b69d20f931d89e03fee80e4d809cbf1dc38565b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

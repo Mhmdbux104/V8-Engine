@@ -16,6 +16,24 @@
       "message": "For consistency with the existing code. I don\u0027t know if one could call `url()` getter before calling `setUrl` which currently falls back to empty string.",
       "revId": "4894eb8e7aad3510454e97629090d6ed4b8b9be3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1636cad5_c129e574",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T10:29:00Z",
+      "side": 1,
+      "message": "Hm, this is not particularly nice, since it forces us to return a reference to a modifiable string the `url()` getter.\nI see two solutions:\n1) Make `url()` return a `const std::string\u0026`, and introduce a separate `shared_url()` which returns `std::shared_ptr\u003cconst std::string\u003e` (no reference).\n2) Skip the initialization (leave it an empty `shared_ptr`), and change the field definition to `std::shared_ptr\u003cconst std::string\u003e`. That way, the string cannot be modified after creation. If callers cannot handle nullptrs, we need to fix them then.",
+      "parentUuid": "8b4f5959_9a888818",
+      "revId": "4894eb8e7aad3510454e97629090d6ed4b8b9be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
