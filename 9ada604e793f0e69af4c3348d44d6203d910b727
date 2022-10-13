@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f8316ca_13211abf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-10-13T14:27:44Z",
+      "side": 1,
+      "message": "@Nico: Please take a look at compiler and codegen.\n@Jakob: Please take a look at ic and codegen.\n\nThe unit test is skipped for variant assert_types because CheckBigInt64 is inserted for intermediate results (asserted as BigInts) thus it is impossible to pass INT_MIN to CheckedBigInt64Div.",
+      "revId": "9ada604e793f0e69af4c3348d44d6203d910b727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
