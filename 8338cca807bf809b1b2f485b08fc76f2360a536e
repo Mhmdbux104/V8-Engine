@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32ae0982_44f4fb8d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-13T14:41:07Z",
+      "side": 1,
+      "message": "nit: A `DCHECK(kind \u003d\u003d HOLEY_SMI_ELEMENTS)` would be nice.",
+      "range": {
+        "startLine": 1517,
+        "startChar": 40,
+        "endLine": 1517,
+        "endChar": 61
+      },
+      "revId": "8338cca807bf809b1b2f485b08fc76f2360a536e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
