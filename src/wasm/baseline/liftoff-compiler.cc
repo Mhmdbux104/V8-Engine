@@ -989,7 +989,9 @@ class LiftoffCompiler {
     DCHECK_IMPLIES(ool->stub != WasmCode::kThrowWasmTrapMemOutOfBounds,
                    ool->pc == 0);
 
-    if (env_->bounds_checks == kTrapHandler && ool->pc != 0) {
+    if ((env_->bounds_checks == kTrapHandler ||
+         env_->bounds_checks == kTrapHandlerOnLoad) &&
+        ool->pc != 0) {
       uint32_t pc = static_cast<uint32_t>(__ pc_offset());
       DCHECK_EQ(pc, __ pc_offset());
       protected_instructions_.emplace_back(
@@ -2997,7 +2999,8 @@ class LiftoffCompiler {
     DCHECK_IMPLIES(env_->module->is_memory64,
                    env_->bounds_checks == kExplicitBoundsChecks);
     if (!force_check && !statically_oob &&
-        env_->bounds_checks == kTrapHandler) {
+        (env_->bounds_checks == kTrapHandler ||
+         env_->bounds_checks == kTrapHandlerOnLoad)) {
       // With trap handlers we should not have a register pair as input (we
       // would only return the lower half).
       DCHECK(index.is_gp());
@@ -3219,7 +3222,8 @@ class LiftoffCompiler {
       uint32_t protected_load_pc = 0;
       __ Load(value, mem, index, offset, type, &protected_load_pc, true,
               i64_offset);
-      if (env_->bounds_checks == kTrapHandler) {
+      if (env_->bounds_checks == kTrapHandler ||
+          env_->bounds_checks == kTrapHandlerOnLoad) {
         AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds,
                          protected_load_pc);
       }
@@ -3261,7 +3265,8 @@ class LiftoffCompiler {
     __ LoadTransform(value, addr, index, offset, type, transform,
                      &protected_load_pc);
 
-    if (env_->bounds_checks == kTrapHandler) {
+    if (env_->bounds_checks == kTrapHandler ||
+        env_->bounds_checks == kTrapHandlerOnLoad) {
       AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds,
                        protected_load_pc);
     }
@@ -3300,7 +3305,8 @@ class LiftoffCompiler {
 
     __ LoadLane(result, value, addr, index, offset, type, laneidx,
                 &protected_load_pc);
-    if (env_->bounds_checks == kTrapHandler) {
+    if (env_->bounds_checks == kTrapHandler ||
+        env_->bounds_checks == kTrapHandlerOnLoad) {
       AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds,
                        protected_load_pc);
     }
@@ -3338,8 +3344,11 @@ class LiftoffCompiler {
                i64_offset);
     } else {
       LiftoffRegister full_index = __ PopToRegister(pinned);
+      ForceCheck force_check = env_->bounds_checks == kTrapHandlerOnLoad
+                                   ? kDoForceCheck
+                                   : kDontForceCheck;
       index = BoundsCheckMem(decoder, type.size(), imm.offset, full_index,
-                             pinned, kDontForceCheck);
+                             pinned, force_check);
       if (index == no_reg) return;
 
       pinned.set(index);
@@ -3371,8 +3380,11 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     LiftoffRegister value = pinned.set(__ PopToRegister());
     LiftoffRegister full_index = __ PopToRegister(pinned);
+    ForceCheck force_check = env_->bounds_checks == kTrapHandlerOnLoad
+                                 ? kDoForceCheck
+                                 : kDontForceCheck;
     Register index = BoundsCheckMem(decoder, type.size(), imm.offset,
-                                    full_index, pinned, kDontForceCheck);
+                                    full_index, pinned, force_check);
     if (index == no_reg) return;
 
     uintptr_t offset = imm.offset;

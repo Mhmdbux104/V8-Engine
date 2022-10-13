@@ -3786,7 +3786,7 @@ v8_header_set("v8_internal_headers") {
     if (v8_enable_webassembly) {
       # iOS Xcode simulator builds run on an x64 target. iOS and macOS are both
       # based on Darwin and thus POSIX-compliant to a similar degree.
-      if (is_linux || is_chromeos || is_mac || is_ios ||
+      if (is_linux || is_chromeos || is_mac || is_ios || is_android ||
           target_os == "freebsd") {
         sources += [ "src/trap-handler/handler-inside-posix.h" ]
       } else if (is_win) {
@@ -3839,9 +3839,10 @@ v8_header_set("v8_internal_headers") {
       sources += [ "src/execution/arm64/pointer-authentication-arm64.h" ]
     }
     if (v8_enable_webassembly) {
-      # Trap handling is enabled on arm64 Mac and in simulators on x64 on Linux
-      # and Mac.
-      if ((current_cpu == "arm64" && is_mac) ||
+      # Trap handling is enabled on arm64 Mac, Linux and Android and in
+      # simulators on x64 on Linux and Mac.
+      if ((current_cpu == "arm64" &&
+           (is_android || is_linux || is_chromeos || is_mac)) ||
           (current_cpu == "x64" && (is_linux || is_chromeos || is_mac))) {
         sources += [ "src/trap-handler/handler-inside-posix.h" ]
       }
@@ -4927,9 +4928,10 @@ v8_source_set("v8_base_without_compiler") {
       "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
     ]
     if (v8_enable_webassembly) {
-      # Trap handling is enabled on arm64 Mac and in simulators on x64 on Linux,
-      # Mac, and Windows.
-      if ((current_cpu == "arm64" && is_mac) ||
+      # Trap handling is enabled on arm64 Mac, Linux and Android and in
+      # simulators on x64 on Linux, Mac, and Windows.
+      if ((current_cpu == "arm64" &&
+           (is_android || is_linux || is_chromeos || is_mac)) ||
           (current_cpu == "x64" && (is_linux || is_chromeos || is_mac))) {
         sources += [
           "src/trap-handler/handler-inside-posix.cc",
