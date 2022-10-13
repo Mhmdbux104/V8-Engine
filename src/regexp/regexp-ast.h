@@ -10,6 +10,7 @@
 #include "src/zone/zone-containers.h"
 #include "src/zone/zone-list.h"
 #include "src/zone/zone.h"
+#include "unicode/uniset.h"
 
 namespace v8 {
 namespace internal {
@@ -129,6 +130,9 @@ class CharacterRange {
   // See https://tc39.es/ecma262/#sec-runtime-semantics-canonicalize-ch Note 4.
   static void AddUnicodeCaseEquivalents(ZoneList<CharacterRange>* ranges,
                                         Zone* zone);
+  // Creates the closeOver of the given UnicodeSet, removing all
+  // characters/strings that can't be derived via simple case folding.
+  static void UnicodeSimpleCloseOver(icu::UnicodeSet& set);
 
   bool Contains(base::uc32 i) const { return from_ <= i && i <= to_; }
   base::uc32 from() const { return from_; }
