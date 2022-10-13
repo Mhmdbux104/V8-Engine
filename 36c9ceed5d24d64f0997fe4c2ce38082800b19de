@@ -16,6 +16,57 @@
       "message": "I changed implementation following Clemens\u0027s advice.\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3913036\n\nI tried to test this, but couldn\u0027t get any example triggering this:\n\npython tools/run-tests.py  --outdir\u003dout/arm64.release \u0027mjsunit/wasm/*\u0027",
       "revId": "36c9ceed5d24d64f0997fe4c2ce38082800b19de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2a1c17_eee0cc4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T08:50:32Z",
+      "side": 1,
+      "message": "Also adding the Marks for security review (as per guideline in the OWNERS file).\nAs this change only affects simulator builds, it should not be security critical anyway.",
+      "revId": "36c9ceed5d24d64f0997fe4c2ce38082800b19de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0e6956_57b3a498",
+        "filename": "src/trap-handler/DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T08:50:32Z",
+      "side": 1,
+      "message": "I think this is not worth relaxing the include rules. Just use IMMEDIATE_CRASH, which is also used for checks in the trap handler (see TH_CHECK).",
+      "revId": "36c9ceed5d24d64f0997fe4c2ce38082800b19de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7325d9c_d18525d7",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T08:50:32Z",
+      "side": 1,
+      "message": "Please make this a proper sentence with capitalization.",
+      "revId": "36c9ceed5d24d64f0997fe4c2ce38082800b19de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
