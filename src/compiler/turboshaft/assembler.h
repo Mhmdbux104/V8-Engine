@@ -22,6 +22,10 @@
 
 namespace v8::internal::compiler::turboshaft {
 
+// Forward declarations
+struct OptimizationPhaseState;
+struct AutoVariable;
+
 // This class is used to extend an assembler with useful short-hands that still
 // forward to the regular operations of the deriving assembler.
 template <class Subclass, class Superclass>
@@ -572,13 +576,23 @@ class Assembler
     : public AssemblerInterface<Assembler, AssemblerBase<Assembler>>,
       public OperationMatching<Assembler> {
  public:
-  Block* NewBlock(Block::Kind kind) { return graph_.NewBlock(kind); }
+  Block* NewBlock(Block::Kind kind) { return output_graph().NewBlock(kind); }
 
-  void EnterBlock(const Block& block) { USE(block); }
-  void ExitBlock(const Block& block) { USE(block); }
+  using OperationMatching::Get;
+  // Get, Set and GetFreshVariable should be overwritten by the
+  // VariableAssembler. If the assembler stack has no VariableAssembler, then
+  // those methods should not be called.
+  OpIndex Get(AutoVariable*) { UNREACHABLE(); }
+  void Set(AutoVariable*, OpIndex) { UNREACHABLE(); }
+  AutoVariable* GetFreshVariable(base::Optional<RegisterRepresentation>) {
+    UNREACHABLE();
+  }
+
+  void EnterBlock(const Block* input_block) { input_block_ = input_block; }
+  void ExitBlock(const Block*) {}
 
   V8_INLINE bool Bind(Block* block) {
-    if (!graph().Add(block)) return false;
+    if (!output_graph().Add(block)) return false;
     DCHECK_NULL(current_block_);
     current_block_ = block;
     return true;
@@ -601,46 +615,74 @@ class Assembler
   }
 
   OpIndex Goto(Block* destination) {
-    destination->AddPredecessor(current_block());
-    return Base::Goto(destination);
+    Block* saved_current_block = current_block();
+    OpIndex new_opindex = Base::Goto(destination);
+    AddPredecessor(saved_current_block, destination, false);
+    return new_opindex;
   }
 
   OpIndex Branch(OpIndex condition, Block* if_true, Block* if_false) {
-    if_true->AddPredecessor(current_block());
-    if_false->AddPredecessor(current_block());
-    return Base::Branch(condition, if_true, if_false);
+    Block* saved_current_block = current_block();
+    OpIndex new_opindex = Base::Branch(condition, if_true, if_false);
+    AddPredecessor(saved_current_block, if_true, true);
+    AddPredecessor(saved_current_block, if_false, true);
+    return new_opindex;
   }
 
   OpIndex CatchException(OpIndex call, Block* if_success, Block* if_exception) {
-    if_success->AddPredecessor(current_block());
-    if_exception->AddPredecessor(current_block());
-    return Base::CatchException(call, if_success, if_exception);
+    Block* saved_current_block = current_block();
+    OpIndex new_opindex = Base::CatchException(call, if_success, if_exception);
+    AddPredecessor(saved_current_block, if_success, true);
+    AddPredecessor(saved_current_block, if_exception, true);
+    return new_opindex;
   }
 
   OpIndex Switch(OpIndex input, base::Vector<const SwitchOp::Case> cases,
                  Block* default_case) {
+    Block* saved_current_block = current_block();
+    OpIndex new_opindex = Base::Switch(input, cases, default_case);
     for (SwitchOp::Case c : cases) {
-      c.destination->AddPredecessor(current_block());
+      AddPredecessor(saved_current_block, c.destination, true);
     }
-    default_case->AddPredecessor(current_block());
-    return Base::Switch(input, cases, default_case);
+    AddPredecessor(saved_current_block, default_case, true);
+    return new_opindex;
   }
 
-  explicit Assembler(Graph* graph, Zone* phase_zone)
-      : graph_(*graph), phase_zone_(phase_zone) {
-    graph_.Reset();
+  explicit Assembler(Graph& input_graph, Graph& output_graph, Zone* phase_zone)
+      : input_graph_(input_graph),
+        output_graph_(output_graph),
+        phase_zone_(phase_zone) {
+    output_graph_.Reset();
     SupportedOperations::Initialize();
   }
 
-  Block* current_block() { return current_block_; }
-  Zone* graph_zone() { return graph().graph_zone(); }
-  Graph& graph() { return graph_; }
+  void SetOptimizationPhaseState(
+      OptimizationPhaseState* optimization_phase_state) {
+    optimization_phase_state_ = optimization_phase_state;
+  }
+
+  Block* current_block() const { return current_block_; }
+  const Block* input_block() const { return input_block_; }
+  Zone* graph_zone() const { return input_graph().graph_zone(); }
+  Graph& input_graph() const { return input_graph_; }
+  Graph& output_graph() const { return output_graph_; }
+  OpIndex current_operation_origin() const { return current_operation_origin_; }
   Zone* phase_zone() { return phase_zone_; }
+  OptimizationPhaseState* optimization_phase_state() const {
+    return optimization_phase_state_;
+  }
+
+ protected:
+  // FinalizeBlock() is called when Emitting an block-terminating Operation,
+  // except if {finalize_terminator_} is false. For instance,
+  // BranchEliminationAssembler sometimes sets it to false.
+  // TODO(dm): this variable is probably useless.
+  bool finalize_terminator_ = true;
 
  private:
   friend class AssemblerBase<Assembler>;
   void FinalizeBlock() {
-    graph().Finalize(current_block_);
+    output_graph().Finalize(current_block_);
     current_block_ = nullptr;
   }
 
@@ -649,16 +691,97 @@ class Assembler
     static_assert((std::is_base_of<Operation, Op>::value));
     static_assert(!(std::is_same<Op, Operation>::value));
     DCHECK_NOT_NULL(current_block_);
-    OpIndex result = graph().Add<Op>(args...);
-    graph().operation_origins()[result] = current_operation_origin_;
-    if (Op::properties.is_block_terminator) FinalizeBlock();
+    OpIndex result = output_graph().Add<Op>(args...);
+    DCHECK(result.valid());
+    output_graph().operation_origins()[result] = current_operation_origin_;
+    // TODO(dm): does "finalize_terminator_" really have an impact?
+    if (Op::properties.is_block_terminator && finalize_terminator_) {
+      FinalizeBlock();
+    }
     return result;
   }
 
+  // Adds {source} to the predecessors of {destination}.
+  void AddPredecessor(Block* source, Block* destination, bool branch) {
+    DCHECK_IMPLIES(branch, source->EndsWithBranchingOp(output_graph()));
+    if (destination->LastPredecessor() == nullptr) {
+      // {destination} has currently no predecessors.
+      if (destination->IsLoop() && branch) {
+        SplitEdge(source, destination);
+      } else {
+        destination->AddPredecessor(source);
+        if (!destination->IsLoop()) {
+          destination->SetKind(branch ? Block::Kind::kBranchTarget
+                                      : Block::Kind::kMerge);
+        }
+      }
+      return;
+    } else if (destination->LastPredecessor()->NeighboringPredecessor() !=
+               nullptr) {
+      // {destination} has multiple predecessors. By construction (thanks to the
+      // current function), none of them can be Branching.
+      DCHECK_EQ(destination->kind(), Block::Kind::kMerge);
+    } else {
+      // {destination} has exactly one predecessor.
+      Block* pred = destination->LastPredecessor();
+      if (pred->EndsWithBranchingOp(output_graph())) {
+        DCHECK(!destination->IsLoopOrMerge());
+        // We need to split this edge.
+        destination->ResetLastPredecessor();
+        SplitEdge(pred, destination);
+      }
+      DCHECK(destination->IsLoopOrMerge());
+    }
+
+    if (branch) {
+      // {destination} already has a predecessor, and {source} ends with a
+      // branch. We need to split this edge: we'll insert a new Block, to which
+      // {source} will branch, and which will "Goto" to {destination}.
+      SplitEdge(source, destination);
+    } else {
+      // {destination} already has a predecessor, and {source} does not end with
+      // a branch.
+      destination->AddPredecessor(source);
+    }
+  }
+
+  // Insert a new Block between {source} and {destination}, in order to maintain
+  // the split-edge form.
+  void SplitEdge(Block* source, Block* destination) {
+    DCHECK(source->EndsWithBranchingOp(output_graph()));
+    // Creating the new intermediate block
+    Block* intermediate_block = NewBlock(Block::Kind::kBranchTarget);
+    // Updating "predecessor" edge of {intermediate_block}. This needs to be
+    // done before calling Bind, because otherwise Bind will think that this
+    // block is not reachable.
+    intermediate_block->AddPredecessor(source);
+    Bind(intermediate_block);
+    // Inserting a Goto in {intermediate_block} to {destination}. This will
+    // create the edge from {intermediate_block} to {destination}. Note that
+    // this will call AddPredecessor, but we've already removed the eventual
+    // edge of {destination} that need splitting, so no risks of inifinite
+    // recursion here.
+    Goto(destination);
+    // Updating {source}'s last Branch.
+    Operation& op =
+        output_graph().Get(output_graph().PreviousIndex(source->end()));
+    DCHECK(op.Is<BranchOp>());
+    BranchOp& branch = op.Cast<BranchOp>();
+    if (branch.if_true == destination) {
+      branch.if_true = intermediate_block;
+    } else {
+      DCHECK_EQ(branch.if_false, destination);
+      branch.if_false = intermediate_block;
+    }
+  }
+
   Block* current_block_ = nullptr;
-  Graph& graph_;
+  Graph& input_graph_;
+  Graph& output_graph_;
   OpIndex current_operation_origin_ = OpIndex::Invalid();
   Zone* const phase_zone_;
+  const Block* input_block_ = nullptr;
+  OptimizationPhaseState* optimization_phase_state_;
 };
 
 }  // namespace v8::internal::compiler::turboshaft
