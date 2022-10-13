@@ -33,6 +33,24 @@
       "message": "Great! Thanks! So, we never really create a _proper_ empty block. I think that was my confusion.",
       "revId": "1494a30ab051ebfca5abfd68ebc839f6d09ba0e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ba7a2a_fa269f97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-13T11:58:51Z",
+      "side": 1,
+      "message": "It is technically possible, e.g. the `else` in\n\n```\nif (bla) {\n  foo();\n} else {\n  x \u003d y // Just an interpreter frame state update, no IR emitted.\n}\n```\n\nIn fact at some point we had a DCHECK checking that blocks weren\u0027t empty, and it was failing because of cases like the above.",
+      "parentUuid": "7abc7e99_83b5d9be",
+      "revId": "1494a30ab051ebfca5abfd68ebc839f6d09ba0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
