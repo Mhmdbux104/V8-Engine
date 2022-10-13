@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "985f2a00_eada57e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-10-13T10:33:24Z",
+      "side": 1,
+      "message": "Yes, sorry, my local testing should be done shortly.",
+      "parentUuid": "bd928a68_0818c2e5",
+      "revId": "9ede60861f9d6886cbabd8b2bfa290321dcab550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b55ee87d_33deed5f",
