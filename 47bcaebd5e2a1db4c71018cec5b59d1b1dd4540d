@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad3420e_40b76390",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-13T06:55:12Z",
+      "side": 1,
+      "message": "PTAL\n\nI will only land this after the branch cut.",
+      "revId": "47bcaebd5e2a1db4c71018cec5b59d1b1dd4540d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
