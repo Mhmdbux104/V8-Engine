@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fe30465_bd8ec351",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-10-13T13:30:44Z",
+      "side": 1,
+      "message": "I didn\u0027t know this attribute, thanks for the proposal.\n\nAlas, from https://learn.microsoft.com/en-us/cpp/cpp/naked-cpp?view\u003dmsvc-170:\n\"Note that the naked attribute is only valid on x86 and ARM, and is not available on x64.\"",
+      "parentUuid": "991cd405_983ebb13",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "866fe7efc0df3cfa0d1378eae40e0a3e206b61b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "645b387d_7a3308c5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -71,6 +95,24 @@
       "writtenOn": "2022-10-13T13:23:16Z",
       "side": 1,
       "message": "Carrying forward from https://chromium-review.googlesource.com/c/v8/v8/+/3948665/1..2/src/trap-handler/handler-outside-simulator.cc#b17:\n\n\u003e\u003e Please make this a proper sentence with capitalization.\n\u003e Done\n\nIt needs to begin with “the” to make it a proper sentence.",
+      "revId": "866fe7efc0df3cfa0d1378eae40e0a3e206b61b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8718e0_2c306310",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-10-13T13:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4b0395c_fa2872dd",
       "revId": "866fe7efc0df3cfa0d1378eae40e0a3e206b61b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
