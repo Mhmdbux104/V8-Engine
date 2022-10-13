@@ -814,7 +814,10 @@ void CppHeap::TraceEpilogue() {
   // The allocated bytes counter in v8 was reset to the current marked bytes, so
   // any pending allocated bytes updates should be discarded.
   buffered_allocated_bytes_ = 0;
+  if (isolate_)
+    isolate_->global_handles()->NotifyStartSweepingOnMutatorThread();
   const size_t bytes_allocated_in_prefinalizers = ExecutePreFinalizers();
+  if (isolate_) isolate_->global_handles()->NotifyEndSweepingOnMutatorThread();
 #if CPPGC_VERIFY_HEAP
   UnifiedHeapMarkingVerifier verifier(*this, *collection_type_);
   verifier.Run(stack_state_of_prev_gc(), stack_end_of_current_gc(),

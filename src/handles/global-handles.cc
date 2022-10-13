@@ -946,9 +946,7 @@ void GlobalHandles::DestroyTracedReference(Address* location) {
   //
   // This allows v8::TracedReference::Reset() calls from destructors on
   // objects that may be used from stack and heap.
-  if (global_handles->is_sweeping_on_mutator_thread_) {
-    return;
-  }
+  CHECK(!global_handles->is_sweeping_on_mutator_thread_);
 
   if (global_handles->is_marking_) {
     // Incremental marking is on. This also covers the scavenge case which
