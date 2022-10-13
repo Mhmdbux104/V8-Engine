@@ -34,6 +34,24 @@
       "parentUuid": "8b4f5959_9a888818",
       "revId": "4894eb8e7aad3510454e97629090d6ed4b8b9be3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35290063_b4837631",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-13T14:17:32Z",
+      "side": 1,
+      "message": "I opted to go for option (1) as there are multiple places where we store the string in a `base::vector` where it may not be `nullptr` without adding further checks.",
+      "parentUuid": "1636cad5_c129e574",
+      "revId": "4894eb8e7aad3510454e97629090d6ed4b8b9be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
