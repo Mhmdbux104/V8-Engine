@@ -58,6 +58,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f4a828_4cd7896c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T10:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d780e34d_e8961dca",
+      "range": {
+        "startLine": 3199,
+        "startChar": 61,
+        "endLine": 3199,
+        "endChar": 66
+      },
+      "revId": "ba73a8d6db3c4a63227e420ab608176e9efe1f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a484ca_c0b92222",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T10:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d780e34d_e8961dca",
+      "range": {
+        "startLine": 3199,
+        "startChar": 61,
+        "endLine": 3199,
+        "endChar": 66
+      },
+      "revId": "ba73a8d6db3c4a63227e420ab608176e9efe1f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2958344_db52709e",
@@ -71,6 +119,30 @@
       "writtenOn": "2022-09-19T12:37:17Z",
       "side": 1,
       "message": "In combination with the deserialization logic, this means we\u0027ll actually compile both LO and TF for tiered-up functions. Is that intentional? It might make sense to only schedule the TF job eagerly, and rely on lazy Liftoff compilation in case the function gets called before its optimized code is available. (I\u0027m also fine with postponing this decision, and keeping what you have for now.)",
+      "range": {
+        "startLine": 87,
+        "startChar": 26,
+        "endLine": 87,
+        "endChar": 39
+      },
+      "revId": "ba73a8d6db3c4a63227e420ab608176e9efe1f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade119e7_26fd08b5",
+        "filename": "src/wasm/pgo.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T10:38:19Z",
+      "side": 1,
+      "message": "I think this is covered by this TODO in `module-compiler.cc`:\n  3210     // TODO(13288): Compile Liftoff code in the background, if lazy compilation  \n  3211     // is enabled.                                                               \n\nFor now, compiling those functions with Liftoff during \"compilation\" is more consistent with the current default eager Liftoff compilation.",
+      "parentUuid": "f2958344_db52709e",
       "range": {
         "startLine": 87,
         "startChar": 26,
@@ -104,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57181b7b_6da3905e",
+        "filename": "src/wasm/pgo.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T10:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0561317_fa0a13c5",
+      "range": {
+        "startLine": 93,
+        "startChar": 39,
+        "endLine": 93,
+        "endChar": 40
+      },
+      "revId": "ba73a8d6db3c4a63227e420ab608176e9efe1f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "670a9f7a_8139d80a",
@@ -117,6 +213,30 @@
       "writtenOn": "2022-09-19T12:37:17Z",
       "side": 1,
       "message": "Debugging leftover? Maybe put this behind a tracing flag? Or just drop it? (Also fine to keep it for now, seeing that the entire feature is experimental and opt-in.)",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 70
+      },
+      "revId": "ba73a8d6db3c4a63227e420ab608176e9efe1f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e9ca92_dca2c1ae",
+        "filename": "src/wasm/pgo.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T10:38:19Z",
+      "side": 1,
+      "message": "Oh, yes, debugging. Removed it.",
+      "parentUuid": "670a9f7a_8139d80a",
       "range": {
         "startLine": 95,
         "startChar": 4,
