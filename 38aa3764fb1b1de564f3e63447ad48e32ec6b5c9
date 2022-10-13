@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a01ec737_866bcdd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T14:22:05Z",
+      "side": 1,
+      "message": "Thanks, this looks good, we should just sprinkle a few more `const`, in particular on `shared_url` to actually prevent the caller from manipulating the shared URL string.",
+      "revId": "38aa3764fb1b1de564f3e63447ad48e32ec6b5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf71cee3_f85dbfd8",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T14:22:05Z",
+      "side": 1,
+      "message": "This should return a `std::shared_ptr\u003cconst std::string\u003e`. Also, both methods should themselves be `const`.",
+      "revId": "38aa3764fb1b1de564f3e63447ad48e32ec6b5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5c55fd_a56d399a",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T14:22:05Z",
+      "side": 1,
+      "message": "I would propose to make this field const and initialize it down here. That avoids the explicit constructor above:\n\nconst std::shared_ptr\u003cstd::string\u003e url_ \u003d std::make_shared\u003cstd::string\u003e();",
+      "revId": "38aa3764fb1b1de564f3e63447ad48e32ec6b5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
