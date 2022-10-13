@@ -56,6 +56,30 @@
       },
       "revId": "9f9712bdb0d2a8a3f0214d8d2c8e3dcc20783a4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19faab6_d07a6156",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-13T13:25:40Z",
+      "side": 1,
+      "message": "Yes correct... /v is the flag that enables the unicode sets feature.",
+      "parentUuid": "e88ce0d0_3b68a815",
+      "range": {
+        "startLine": 1121,
+        "startChar": 16,
+        "endLine": 1121,
+        "endChar": 28
+      },
+      "revId": "9f9712bdb0d2a8a3f0214d8d2c8e3dcc20783a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
