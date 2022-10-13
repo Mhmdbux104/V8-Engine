@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98706796_e0bf62a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-13T13:20:26Z",
+      "side": 1,
+      "message": "PTAL -- the printing is a bit messy but as I say in the commit message, trying to unify the code paths was messier.",
+      "revId": "e0452133410d631f1180902c159090fe56bf277d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
