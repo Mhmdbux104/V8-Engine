@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f24299_5286fb9a",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-10-13T13:29:26Z",
+      "side": 1,
+      "message": "The name `PC` seems more likely to collide with something unrelated than something more descriptive.",
+      "revId": "4a04a092da7c968716ff970343484789d8184da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
