@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "188bd63b_a1095843",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-13T14:41:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf71cee3_f85dbfd8",
+      "revId": "38aa3764fb1b1de564f3e63447ad48e32ec6b5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c5c55fd_a56d399a",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-10-13T14:22:05Z",
       "side": 1,
       "message": "I would propose to make this field const and initialize it down here. That avoids the explicit constructor above:\n\nconst std::shared_ptr\u003cstd::string\u003e url_ \u003d std::make_shared\u003cstd::string\u003e();",
+      "revId": "38aa3764fb1b1de564f3e63447ad48e32ec6b5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa676b2_596e5d85",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-13T14:41:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c5c55fd_a56d399a",
       "revId": "38aa3764fb1b1de564f3e63447ad48e32ec6b5c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
