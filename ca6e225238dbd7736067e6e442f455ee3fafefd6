@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "834243ba_bf0841b0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2389,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T08:37:23Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "f8d48251_b6173571",
+      "range": {
+        "startLine": 2387,
+        "startChar": 0,
+        "endLine": 2389,
+        "endChar": 79
+      },
+      "revId": "ca6e225238dbd7736067e6e442f455ee3fafefd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37feb83f_392cbfee",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-10-12T12:06:17Z",
       "side": 1,
       "message": "nit: Move this to l.2468, closer to where it is used?",
+      "range": {
+        "startLine": 2460,
+        "startChar": 39,
+        "endLine": 2462,
+        "endChar": 61
+      },
+      "revId": "ca6e225238dbd7736067e6e442f455ee3fafefd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf9890c8_aa2a8888",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-13T08:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37feb83f_392cbfee",
       "range": {
         "startLine": 2460,
         "startChar": 39,
