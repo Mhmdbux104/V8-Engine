@@ -35,6 +35,92 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce484cda_a37fb8a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-14T18:26:48Z",
+      "side": 1,
+      "message": "I didn\u0027t know what a \"detach key\" is before reviewing this CL, and I\u0027m not aware of any awareness/handling of detach keys anywhere in src/wasm/. But this CL seems to work so maybe it\u0027s fine?\n\nI do have a nit and a question and a rambling comment; see below.",
+      "revId": "b36c4ec8ec4dabc7ac746b264d863124d78d2afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8019f949_85fc8bfa",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-14T18:26:48Z",
+      "side": 1,
+      "message": "nit: `if`",
+      "range": {
+        "startLine": 259,
+        "startChar": 13,
+        "endLine": 259,
+        "endChar": 15
+      },
+      "revId": "b36c4ec8ec4dabc7ac746b264d863124d78d2afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7cb2828_6e54d1bc",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-14T18:26:48Z",
+      "side": 1,
+      "message": "Why this condition? If the buffer\u0027s detach_key _is_ undefined, and `maybe_key` is something else, shouldn\u0027t that cause an error?",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 40
+      },
+      "revId": "b36c4ec8ec4dabc7ac746b264d863124d78d2afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4837cd67_690ac0ad",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-14T18:26:48Z",
+      "side": 1,
+      "message": "Interesting. The spec just uses the prose word \"is\" to describe equivalence here. Which in particular means that using strings as keys (as https://gpuweb.github.io/gpuweb/#dom-gpubuffer-getmappedrange step 5 suggests) is not 100% safe: if I can guess your key (maybe because you\u0027re following that spec), I can detach your buffers (if I can get my hands on them). Only non-primitives are non-forgeable keys.\n(I don\u0027t see an alternative; we could use `Handle::is_identical_to` here, but (1) that would leave Smis and internalized strings as a gap, and (2) it would be weird if primitives suddenly had identity in one particular place; so I think `StrictEquals` is the best option.)",
+      "range": {
+        "startLine": 115,
+        "startChar": 43,
+        "endLine": 115,
+        "endChar": 55
+      },
+      "revId": "b36c4ec8ec4dabc7ac746b264d863124d78d2afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e8b674a_3367f538",
