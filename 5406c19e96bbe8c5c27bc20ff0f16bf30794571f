@@ -118,6 +118,30 @@
       },
       "revId": "5406c19e96bbe8c5c27bc20ff0f16bf30794571f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb330df_5b367132",
+        "filename": "src/compiler/backend/bitcast-elider.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-10-14T09:24:08Z",
+      "side": 1,
+      "message": "Thanks! I think the code in above comments doesn\u0027t guarantee no GC between definition and use. I will investigate the register allocation to see what we can do to optimize it.\n\nIn the latest patchset I\u0027ve applied this optimization to only `kBitcastWordToTaggedSigned` and `kBitcastTaggedToWordForTagAndSmiBits` (removing \n `kBitcastTaggedToWord` doesn\u0027t reduce the code size of builtins). Do you think it is ready to be submitted?",
+      "parentUuid": "851b19ea_d813251b",
+      "range": {
+        "startLine": 21,
+        "startChar": 37,
+        "endLine": 21,
+        "endChar": 57
+      },
+      "revId": "5406c19e96bbe8c5c27bc20ff0f16bf30794571f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
