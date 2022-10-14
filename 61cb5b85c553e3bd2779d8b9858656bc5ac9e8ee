@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41eacd09_5564c00c",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-10-14T09:25:19Z",
+      "side": 1,
+      "message": "Is None not implied with this return statement? \n\nThe double use is here to avoid passing the sink values through the indicator to the ResultDB_RPC. Since it\u0027s not so expensive to calculate I figured it\u0027s no harm calculating twice.\n\nAnyway no double use now.",
+      "parentUuid": "47c58658_864284c0",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 10
+      },
+      "revId": "61cb5b85c553e3bd2779d8b9858656bc5ac9e8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8c50fcb_8435869b",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-14T08:00:18Z",
       "side": 1,
       "message": "nit: This method name is strange. It fits the purpose of the other call, but here sounds confusing.",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "61cb5b85c553e3bd2779d8b9858656bc5ac9e8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb62af5_bba22b42",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-10-14T09:25:19Z",
+      "side": 1,
+      "message": "My initial \u0027good name\u0027 was `rdb_sink()`. That did not sit well in the ProgessProc, because it would invite the \u0027double use\u0027 objection every time you see it. And as mentioned above single use just means surfacing sink in 2 places that should not care about it. Then I thought I would implement an `def rdb_avaialable(): return rdb_sink()` to have nice names everywhere. But that would not get me a +1, would it? Double naming for the sake of readability it\u0027s a hard sell. So then I thought how about I prioritise the guard name and do not worry about the second use since you do not need to switch files to look it up.\n\nFinally there is no double use and I am unhappy myself.",
+      "parentUuid": "c8c50fcb_8435869b",
       "range": {
         "startLine": 84,
         "startChar": 11,
