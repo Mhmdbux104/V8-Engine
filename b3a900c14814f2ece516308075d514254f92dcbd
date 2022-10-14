@@ -34,6 +34,24 @@
       "parentUuid": "70014fbf_28a4c88b",
       "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f07cc4e_ab701a24",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-10-14T09:33:28Z",
+      "side": 1,
+      "message": "Hi Mark, thanks for taking the time to review this.\n\nIndeed, except by using assembly, there is no strong guarantee about what will be generated. I still think it would be better to add an authorized offset to ProbeMemory address compare, so that no assembly is needed, but that solution didn\u0027t seem to create enthusiasm in previous code review.\n\nThe use case for all this is to allow NodeJS to compile v8 without having patches on their side (thus the MSVC requirement).\n\nRegarding your option to disable V8_TRAP_HANDLER_SUPPORTED, IMHO it is much easier to understand an \"assert(0)\" than an ifdef who silently deactivated some feature, especially when it\u0027s related to compiler used. But if v8 devs think it\u0027s better to do it this way, I\u0027ll follow this 😊",
+      "parentUuid": "59ca8554_67c9cc5e",
+      "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
