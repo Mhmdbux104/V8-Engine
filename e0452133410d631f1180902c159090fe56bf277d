@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "59d02596_ff1668e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-14T08:14:22Z",
+      "side": 1,
+      "message": "I think this duplication is fine!",
+      "range": {
+        "startLine": 15,
+        "startChar": 37,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "e0452133410d631f1180902c159090fe56bf277d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "98706796_e0bf62a4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +37,92 @@
       "writtenOn": "2022-10-13T13:20:26Z",
       "side": 1,
       "message": "PTAL -- the printing is a bit messy but as I say in the commit message, trying to unify the code paths was messier.",
+      "revId": "e0452133410d631f1180902c159090fe56bf277d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63bbd04_66d2e013",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-14T08:14:22Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "e0452133410d631f1180902c159090fe56bf277d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206fe292_b48a4120",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-14T08:14:22Z",
+      "side": 1,
+      "message": "Nit: I guess this is _morally_ the first_input_location.",
+      "range": {
+        "startLine": 266,
+        "startChar": 25,
+        "endLine": 266,
+        "endChar": 47
+      },
+      "revId": "e0452133410d631f1180902c159090fe56bf277d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804e7ae9_917fba53",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-14T08:14:22Z",
+      "side": 1,
+      "message": "Nit: maybe the same first_input_location?",
+      "range": {
+        "startLine": 279,
+        "startChar": 25,
+        "endLine": 279,
+        "endChar": 47
+      },
+      "revId": "e0452133410d631f1180902c159090fe56bf277d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9e70f6_9cb930ce",
+        "filename": "src/maglev/maglev-graph-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-14T08:14:22Z",
+      "side": 1,
+      "message": "Suggestion: Is there an easy way to DCHECK that the number of input locations are the same as number of values in the register frame?",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 33
+      },
       "revId": "e0452133410d631f1180902c159090fe56bf277d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
