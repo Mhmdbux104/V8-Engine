@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "340b2b4a_de8bd7b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-10-14T08:15:28Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s any extra documentation about it, but I\u0027ve updated the commit message. I\u0027ve also removed android support.",
+      "parentUuid": "9fafdf61_c648794a",
+      "revId": "4a04a092da7c968716ff970343484789d8184da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4f24299_5286fb9a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f16b75e_91de61fb",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-10-14T08:15:28Z",
+      "side": 1,
+      "message": "Okay, I\u0027ve gone with CONTEXT_PC instead.",
+      "parentUuid": "f4f24299_5286fb9a",
+      "revId": "4a04a092da7c968716ff970343484789d8184da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3831c65_2c1339d8",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-10-13T19:32:08Z",
       "side": 1,
       "message": "This file is apparently copied from test/unittests/wasm/trap-handler-x64-unittest.cc and modified for ARM64.  I don\u0027t think that duplication is OK.  It would be better to combine the two.",
+      "revId": "4a04a092da7c968716ff970343484789d8184da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d818e60_9759c24b",
+        "filename": "test/unittests/wasm/trap-handler-arm64-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-10-14T08:15:28Z",
+      "side": 1,
+      "message": "Okay. When you say combined, do you mean refactored too?",
+      "parentUuid": "c3831c65_2c1339d8",
       "revId": "4a04a092da7c968716ff970343484789d8184da8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
