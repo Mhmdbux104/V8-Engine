@@ -34,8 +34,10 @@ template <class Base>
 class SelectLoweringAssembler
     : public AssemblerInterface<SelectLoweringAssembler<Base>, Base> {
  public:
-  SelectLoweringAssembler(Graph* graph, Zone* phase_zone)
-      : AssemblerInterface<SelectLoweringAssembler, Base>(graph, phase_zone) {}
+  SelectLoweringAssembler(Graph& input_graph, Graph& output_graph,
+                          Zone* phase_zone)
+      : AssemblerInterface<SelectLoweringAssembler, Base>(
+            input_graph, output_graph, phase_zone) {}
 
   OpIndex ReduceSelect(OpIndex cond, OpIndex vtrue, OpIndex vfalse,
                        RegisterRepresentation rep, BranchHint hint,
