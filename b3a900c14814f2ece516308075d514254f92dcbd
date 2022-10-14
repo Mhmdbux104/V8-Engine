@@ -52,6 +52,24 @@
       "parentUuid": "59ca8554_67c9cc5e",
       "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad35741_1650f770",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-10-14T13:37:26Z",
+      "side": 1,
+      "message": "\u003e Regarding your option to disable V8_TRAP_HANDLER_SUPPORTED, IMHO it is much easier to understand an \"assert(0)\" than an ifdef who silently deactivated some feature, especially when it\u0027s related to compiler used. But if v8 devs think it\u0027s better to do it this way, I\u0027ll follow this 😊\n\nUsually a build-time error for an impossible configuration is preferable to a run-time one.",
+      "parentUuid": "3f07cc4e_ab701a24",
+      "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
