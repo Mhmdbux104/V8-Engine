@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9528363_be63f590",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T12:29:14Z",
+      "side": 1,
+      "message": "How about also adding `MachineOptimizationAssembler` now that we have it?",
+      "range": {
+        "startLine": 1967,
+        "startChar": 9,
+        "endLine": 1967,
+        "endChar": 31
+      },
+      "revId": "6cee21ad12f7b90caa8bad0922e94bd40a81ef5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecad10e9_dca2ae1d",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T12:29:14Z",
+      "side": 1,
+      "message": "nit: It\u0027s better to put `branch` first, because it can probably be inferred by the compiler.",
+      "range": {
+        "startLine": 864,
+        "startChar": 35,
+        "endLine": 864,
+        "endChar": 41
+      },
+      "revId": "6cee21ad12f7b90caa8bad0922e94bd40a81ef5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb4d9ca0_b96d8951",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T12:29:14Z",
+      "side": 1,
+      "message": "As discussed offline, this can be simplified.",
+      "range": {
+        "startLine": 874,
+        "startChar": 6,
+        "endLine": 889,
+        "endChar": 5
+      },
+      "revId": "6cee21ad12f7b90caa8bad0922e94bd40a81ef5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2610860_fa7049d1",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T12:29:14Z",
+      "side": 1,
+      "message": "As discussed, this is missing the other branching operations.",
+      "revId": "6cee21ad12f7b90caa8bad0922e94bd40a81ef5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
