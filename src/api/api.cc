@@ -5687,7 +5687,7 @@ static int WriteUtf8Impl(base::Vector<const Char> string, char* write_start,
         for (; read_index < up_to; read_index++) {
           current_write += unibrow::Utf8::EncodeOneByte(
               current_write, static_cast<uint8_t>(read_start[read_index]));
-          DCHECK(write_capacity == -1 ||
+          DCHECK(write_capacity == -1 &&
                  (current_write - write_start) <= write_capacity);
         }
       }
