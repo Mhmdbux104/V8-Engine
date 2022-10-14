@@ -87,6 +87,8 @@ void ScopeIterator::Restart() {
   current_scope_ = start_scope_;
   DCHECK_NOT_NULL(current_scope_);
   UnwrapEvaluationContext();
+  seen_script_scope_ = false;
+  calculate_blocklists_ = false;
 }
 
 namespace {
@@ -1291,7 +1293,10 @@ void LocalBlocklistsCollector::CollectAndStore() {
 }  // namespace
 
 void ScopeIterator::MaybeCollectAndStoreLocalBlocklists() const {
-  if (!calculate_blocklists_ || current_scope_ != closure_scope_) return;
+  if (!calculate_blocklists_ || current_scope_ != closure_scope_ ||
+      Type() == ScopeTypeScript) {
+    return;
+  }
 
   CHECK(v8_flags.experimental_reuse_locals_blocklists);
   DCHECK(isolate_
