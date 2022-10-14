@@ -159,31 +159,6 @@ bool MockWasmExceptionsEnabledCallback(Local<Context>) {
 
 }  // namespace
 
-TEST_F(ApiWasmTest, TestSetWasmSimdEnabledCallback) {
-  Local<Context> context = Context::New(isolate());
-  i::Handle<i::Context> i_context = Utils::OpenHandle(*context);
-
-  // {Isolate::IsWasmSimdEnabled} calls the callback set by the embedder if
-  // such a callback exists. Otherwise it returns
-  // {v8_flags.experimental_wasm_simd}. First we test that the flag is returned
-  // correctly if no callback is set. Then we test that the flag is ignored if
-  // the callback is set.
-
-  i::v8_flags.experimental_wasm_simd = false;
-  CHECK(!i_isolate()->IsWasmSimdEnabled(i_context));
-
-  i::v8_flags.experimental_wasm_simd = true;
-  CHECK(i_isolate()->IsWasmSimdEnabled(i_context));
-
-  isolate()->SetWasmSimdEnabledCallback(MockWasmSimdEnabledCallback);
-  wasm_simd_enabled_value = false;
-  CHECK(!i_isolate()->IsWasmSimdEnabled(i_context));
-
-  wasm_simd_enabled_value = true;
-  i::v8_flags.experimental_wasm_simd = false;
-  CHECK(i_isolate()->IsWasmSimdEnabled(i_context));
-}
-
 TEST_F(ApiWasmTest, TestSetWasmExceptionsEnabledCallback) {
   Local<Context> context = Context::New(isolate());
   i::Handle<i::Context> i_context = Utils::OpenHandle(*context);

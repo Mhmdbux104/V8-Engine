@@ -51,15 +51,12 @@ using Shuffle = std::array<int8_t, kSimd128Size>;
 #define WASM_SIMD_TEST(name)                                    \
   void RunWasm_##name##_Impl(TestExecutionTier execution_tier); \
   TEST(RunWasm_##name##_turbofan) {                             \
-    EXPERIMENTAL_FLAG_SCOPE(simd);                              \
     RunWasm_##name##_Impl(TestExecutionTier::kTurbofan);        \
   }                                                             \
   TEST(RunWasm_##name##_liftoff) {                              \
-    EXPERIMENTAL_FLAG_SCOPE(simd);                              \
     RunWasm_##name##_Impl(TestExecutionTier::kLiftoff);         \
   }                                                             \
   TEST(RunWasm_##name##_interpreter) {                          \
-    EXPERIMENTAL_FLAG_SCOPE(simd);                              \
     RunWasm_##name##_Impl(TestExecutionTier::kInterpreter);     \
   }                                                             \
   void RunWasm_##name##_Impl(TestExecutionTier execution_tier)
