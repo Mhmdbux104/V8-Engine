@@ -70,6 +70,24 @@
       "parentUuid": "3f07cc4e_ab701a24",
       "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c45b6c_eee6a893",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-10-14T13:44:18Z",
+      "side": 1,
+      "message": "I agree, but in this case, what are the implications to disable TRAP_HANDLER_SUPPORTED? I don\u0027t think NodeJS uses any of that, but implementing this function was needed, so I\u0027m not sure if it won\u0027t break anything (build wise) on their side.",
+      "parentUuid": "bad35741_1650f770",
+      "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
