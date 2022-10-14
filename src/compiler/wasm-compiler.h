@@ -585,8 +585,6 @@ class WasmGraphBuilder {
   Node* IsNull(Node* object);
   Node* TypeGuard(Node* value, wasm::ValueType type);
 
-  bool has_simd() const { return has_simd_; }
-
   wasm::BoundsCheckStrategy bounds_checks() const {
     return env_->bounds_checks;
   }
@@ -850,7 +848,6 @@ class WasmGraphBuilder {
   SetOncePointer<Node> stack_check_code_node_;
   SetOncePointer<const Operator> stack_check_call_operator_;
 
-  bool has_simd_ = false;
   bool needs_stack_check_ = false;
 
   const wasm::FunctionSig* const sig_;

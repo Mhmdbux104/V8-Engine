@@ -126,7 +126,6 @@ WasmGraphBuilder::WasmGraphBuilder(
       zone_(zone),
       mcgraph_(mcgraph),
       env_(env),
-      has_simd_(ContainsSimd(sig)),
       sig_(sig),
       source_position_table_(source_position_table),
       parameter_mode_(parameter_mode),
@@ -1035,7 +1034,6 @@ Node* WasmGraphBuilder::Float64Constant(double value) {
 }
 
 Node* WasmGraphBuilder::Simd128Constant(const uint8_t value[16]) {
-  has_simd_ = true;
   return graph()->NewNode(mcgraph()->machine()->S128Const(value));
 }
 
@@ -3296,7 +3294,6 @@ void WasmGraphBuilder::GetGlobalBaseAndOffset(const wasm::WasmGlobal& global,
 
 Node* WasmGraphBuilder::GlobalGet(uint32_t index) {
   const wasm::WasmGlobal& global = env_->module->globals[index];
-  if (global.type == wasm::kWasmS128) has_simd_ = true;
   Node* base = nullptr;
   Node* offset = nullptr;
   GetGlobalBaseAndOffset(global, &base, &offset);
@@ -3307,7 +3304,6 @@ Node* WasmGraphBuilder::GlobalGet(uint32_t index) {
 
 void WasmGraphBuilder::GlobalSet(uint32_t index, Node* val) {
   const wasm::WasmGlobal& global = env_->module->globals[index];
-  if (global.type == wasm::kWasmS128) has_simd_ = true;
   Node* base = nullptr;
   Node* offset = nullptr;
   GetGlobalBaseAndOffset(global, &base, &offset);
@@ -3610,7 +3606,6 @@ Node* WasmGraphBuilder::LoadLane(wasm::ValueType type, MachineType memtype,
                                  Node* value, Node* index, uint64_t offset,
                                  uint32_t alignment, uint8_t laneidx,
                                  wasm::WasmCodePosition position) {
-  has_simd_ = true;
   Node* load;
   uint8_t access_size = memtype.MemSize();
   BoundsCheckResult bounds_check_result;
@@ -3642,8 +3637,6 @@ Node* WasmGraphBuilder::LoadTransform(wasm::ValueType type, MachineType memtype,
                                       Node* index, uint64_t offset,
                                       uint32_t alignment,
                                       wasm::WasmCodePosition position) {
-  has_simd_ = true;
-
   Node* load;
   // {offset} is validated to be within uintptr_t range in {BoundsCheckMem}.
   uintptr_t capped_offset = static_cast<uintptr_t>(offset);
@@ -3683,10 +3676,6 @@ Node* WasmGraphBuilder::LoadMem(wasm::ValueType type, MachineType memtype,
                                 uint32_t alignment,
                                 wasm::WasmCodePosition position) {
   Node* load;
-
-  if (memtype.representation() == MachineRepresentation::kSimd128) {
-    has_simd_ = true;
-  }
 
   // Wasm semantics throw on OOB. Introduce explicit bounds check and
   // conditioning when not using the trap handler.
@@ -3736,7 +3725,6 @@ void WasmGraphBuilder::StoreLane(MachineRepresentation mem_rep, Node* index,
                                  uint8_t laneidx,
                                  wasm::WasmCodePosition position,
                                  wasm::ValueType type) {
-  has_simd_ = true;
   BoundsCheckResult bounds_check_result;
   std::tie(index, bounds_check_result) =
       BoundsCheckMem(i::ElementSizeInBytes(mem_rep), index, offset, position,
@@ -3763,10 +3751,6 @@ void WasmGraphBuilder::StoreMem(MachineRepresentation mem_rep, Node* index,
                                 uint64_t offset, uint32_t alignment, Node* val,
                                 wasm::WasmCodePosition position,
                                 wasm::ValueType type) {
-  if (mem_rep == MachineRepresentation::kSimd128) {
-    has_simd_ = true;
-  }
-
   BoundsCheckResult bounds_check_result;
   std::tie(index, bounds_check_result) =
       BoundsCheckMem(i::ElementSizeInBytes(mem_rep), index, offset, position,
@@ -4014,12 +3998,10 @@ void WasmGraphBuilder::SetSourcePosition(Node* node,
 }
 
 Node* WasmGraphBuilder::S128Zero() {
-  has_simd_ = true;
   return graph()->NewNode(mcgraph()->machine()->S128Zero());
 }
 
 Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
-  has_simd_ = true;
   switch (opcode) {
     case wasm::kExprF64x2Splat:
       return graph()->NewNode(mcgraph()->machine()->F64x2Splat(), inputs[0]);
@@ -4674,7 +4656,6 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
 
 Node* WasmGraphBuilder::SimdLaneOp(wasm::WasmOpcode opcode, uint8_t lane,
                                    Node* const* inputs) {
-  has_simd_ = true;
   switch (opcode) {
     case wasm::kExprF64x2ExtractLane:
       return graph()->NewNode(mcgraph()->machine()->F64x2ExtractLane(lane),
@@ -4725,7 +4706,6 @@ Node* WasmGraphBuilder::SimdLaneOp(wasm::WasmOpcode opcode, uint8_t lane,
 
 Node* WasmGraphBuilder::Simd8x16ShuffleOp(const uint8_t shuffle[16],
                                           Node* const* inputs) {
-  has_simd_ = true;
   return graph()->NewNode(mcgraph()->machine()->I8x16Shuffle(shuffle),
                           inputs[0], inputs[1]);
 }
