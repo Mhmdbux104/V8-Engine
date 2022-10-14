@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925dff24_f509da14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-10-14T23:18:34Z",
+      "side": 1,
+      "message": "This is going to require a bit of refactoring to keep the usecounter working without the flag. Ignore for now",
+      "revId": "674ebab63e010a16c9bfab3fb961b866d9b44dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
