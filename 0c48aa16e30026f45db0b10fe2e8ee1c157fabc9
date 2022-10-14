@@ -16,6 +16,23 @@
       "message": "Michi, PTAL",
       "revId": "0c48aa16e30026f45db0b10fe2e8ee1c157fabc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b90132f0_8ff6ae7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-14T14:26:53Z",
+      "side": 1,
+      "message": "Omer, PTAL as memory sheriff",
+      "revId": "0c48aa16e30026f45db0b10fe2e8ee1c157fabc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
