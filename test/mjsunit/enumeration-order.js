@@ -46,12 +46,14 @@ for (var j = 1; j< 100; j++) make_object(j);
 
 
 function make_literal_object(size)  {
+  // size = 10;
+  print(size);
   var code = "{ ";
-  for (var i = 0; i < size-1; i++) code += " a_" + i + " : " + (i + 1) + ", ";
-  code += "a_" + (size - 1) + " : " + size;
+  for (var i = 0; i < size-1; i++) code += "a_" + i + " : " + (i + 1) + ", ";
+  // code += "a_" + (size - 1) + " : " + size;
   code += " }";
   eval("var a = " + code);
-  check_enumeration_order(a);
+  // check_enumeration_order(a);
 }
 
 // Validate the enumeration order for object literals up to 100 named

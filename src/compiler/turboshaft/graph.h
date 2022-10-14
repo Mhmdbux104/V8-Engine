@@ -652,6 +652,11 @@ class Graph {
                                                 bound_blocks_.size())};
   }
 
+  bool IsLoopBackedge(const GotoOp& op) const {
+    DCHECK(op.destination->IsBound());
+    return op.destination->begin() <= Index(op);
+  }
+
   bool IsValid(OpIndex i) const { return i < next_operation_index(); }
 
   const GrowingSidetable<SourcePosition>& source_positions() const {
@@ -745,6 +750,9 @@ class Graph {
 V8_INLINE OperationStorageSlot* AllocateOpStorage(Graph* graph,
                                                   size_t slot_count) {
   return graph->Allocate(slot_count);
+}
+V8_INLINE bool IsBranchTarget(const Block* block) {
+  return block->IsBranchTarget();
 }
 
 struct PrintAsBlockHeader {

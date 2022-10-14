@@ -22,6 +22,7 @@
 #include "src/compiler/opcodes.h"
 #include "src/compiler/operator.h"
 #include "src/compiler/schedule.h"
+#include "src/compiler/simplified-operator.h"
 #include "src/compiler/state-values-utils.h"
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/deopt-data.h"
@@ -801,6 +802,155 @@ OpIndex GraphBuilder::Process(
       Node* input = node->InputAt(0);
       size_t index = ProjectionIndexOf(op);
       return assembler.Projection(Map(input), index);
+    }
+
+    case IrOpcode::kAllocateRaw: {
+      Node* size = node->InputAt(0);
+      const AllocateParameters& params = AllocateParametersOf(node->op());
+      return assembler.Allocate(Map(size), params.allocation_type(),
+                                params.allow_large_objects());
+    }
+    case IrOpcode::kStoreToObject: {
+      Node* object = node->InputAt(0);
+      Node* offset = node->InputAt(1);
+      Node* value = node->InputAt(2);
+      ObjectAccess const& access = ObjectAccessOf(node->op());
+      assembler.Store(
+          Map(object), Map(offset), Map(value), StoreOp::Kind::TaggedBase(),
+          MemoryRepresentation::FromMachineType(access.machine_type),
+          access.write_barrier_kind, kHeapObjectTag, 0);
+      return OpIndex::Invalid();
+    }
+    case IrOpcode::kStoreElement: {
+      Node* object = node->InputAt(0);
+      Node* index = node->InputAt(1);
+      Node* value = node->InputAt(2);
+      ElementAccess const& access = ElementAccessOf(node->op());
+      DCHECK(!access.machine_type.IsMapWord());
+      StoreOp::Kind kind;
+      switch (access.base_is_tagged) {
+        case BaseTaggedness::kTaggedBase:
+          kind = StoreOp::Kind::TaggedBase();
+          break;
+        case BaseTaggedness::kUntaggedBase:
+          kind = StoreOp::Kind::RawAligned();
+          break;
+      }
+      MemoryRepresentation rep =
+          MemoryRepresentation::FromMachineType(access.machine_type);
+      assembler.Store(Map(object), Map(index), Map(value), kind, rep,
+                      access.write_barrier_kind, access.header_size,
+                      rep.SizeInBytesLog2());
+      return OpIndex::Invalid();
+    }
+    case IrOpcode::kStoreField: {
+      OpIndex object = Map(node->InputAt(0));
+      OpIndex value = Map(node->InputAt(1));
+      FieldAccess const& access = FieldAccessOf(node->op());
+      // External pointer must never be stored by optimized code.
+      DCHECK(!access.type.Is(Type::ExternalPointer()));
+      // SandboxedPointers are not currently stored by optimized code.
+      DCHECK(!access.type.Is(Type::SandboxedPointer()));
+
+#ifdef V8_ENABLE_SANDBOX
+      if (access.is_bounded_size_access) {
+        value = assembler.ShiftLeft(value, kBoundedSizeShift,
+                                    WordRepresentation::PointerSized());
+      }
+#endif  // V8_ENABLE_SANDBOX
+
+      StoreOp::Kind kind;
+      switch (access.base_is_tagged) {
+        case BaseTaggedness::kTaggedBase:
+          kind = StoreOp::Kind::TaggedBase();
+          break;
+        case BaseTaggedness::kUntaggedBase:
+          kind = StoreOp::Kind::RawAligned();
+          break;
+      }
+      MachineType machine_type = access.machine_type;
+      if (machine_type.IsMapWord()) {
+        machine_type = MachineType::TaggedPointer();
+#ifdef V8_MAP_PACKING
+        UNIMPLEMENTED();
+#endif
+      }
+      MemoryRepresentation rep =
+          MemoryRepresentation::FromMachineType(access.machine_type);
+      assembler.Store(object, value, kind, rep, access.write_barrier_kind,
+                      access.offset);
+      return OpIndex::Invalid();
+    }
+    case IrOpcode::kLoadFromObject:
+    case IrOpcode::kLoadImmutableFromObject: {
+      Node* object = node->InputAt(0);
+      Node* offset = node->InputAt(1);
+      ObjectAccess const& access = ObjectAccessOf(node->op());
+      MemoryRepresentation rep =
+          MemoryRepresentation::FromMachineType(access.machine_type);
+      return assembler.Load(Map(object), Map(offset),
+                            LoadOp::Kind::TaggedBase(), rep, kHeapObjectTag, 0);
+    }
+    case IrOpcode::kLoadField: {
+      Node* object = node->InputAt(0);
+      FieldAccess const& access = FieldAccessOf(node->op());
+      StoreOp::Kind kind;
+      switch (access.base_is_tagged) {
+        case BaseTaggedness::kTaggedBase:
+          kind = StoreOp::Kind::TaggedBase();
+          break;
+        case BaseTaggedness::kUntaggedBase:
+          kind = StoreOp::Kind::RawAligned();
+          break;
+      }
+      MachineType machine_type = access.machine_type;
+      if (machine_type.IsMapWord()) {
+        machine_type = MachineType::TaggedPointer();
+#ifdef V8_MAP_PACKING
+        UNIMPLEMENTED();
+#endif
+      }
+      MemoryRepresentation rep =
+          MemoryRepresentation::FromMachineType(access.machine_type);
+      bool is_sandboxed_external =
+          access.type.Is(Type::ExternalPointer()) &&
+          IsSandboxedExternalPointerType(access.external_pointer_tag);
+      if (is_sandboxed_external) {
+        // Fields for sandboxed external pointer contain a 32-bit handle, not a
+        // 64-bit raw pointer.
+        rep = MemoryRepresentation::Uint32();
+      }
+      OpIndex value = assembler.Load(Map(object), kind, rep, access.offset);
+#ifdef V8_ENABLE_SANDBOX
+      if (is_sandboxed_external) {
+        value =
+            assembler.DecodeExternalPointer(value, access.external_pointer_tag);
+      }
+      if (access.is_bounded_size_access) {
+        DCHECK(!is_sandboxed_external);
+        value = assembler.ShiftRightLogical(value, kBoundedSizeShift,
+                                            WordRepresentation::PointerSized());
+      }
+#endif  // V8_ENABLE_SANDBOX
+      return value;
+    }
+    case IrOpcode::kLoadElement: {
+      Node* object = node->InputAt(0);
+      Node* index = node->InputAt(1);
+      ElementAccess const& access = ElementAccessOf(node->op());
+      LoadOp::Kind kind;
+      switch (access.base_is_tagged) {
+        case BaseTaggedness::kTaggedBase:
+          kind = LoadOp::Kind::TaggedBase();
+          break;
+        case BaseTaggedness::kUntaggedBase:
+          kind = LoadOp::Kind::RawAligned();
+          break;
+      }
+      MemoryRepresentation rep =
+          MemoryRepresentation::FromMachineType(access.machine_type);
+      return assembler.Load(Map(object), Map(index), kind, rep,
+                            access.header_size, rep.SizeInBytesLog2());
     }
 
     default:
