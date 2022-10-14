@@ -85,6 +85,167 @@
       "message": "As discussed, this is missing the other branching operations.",
       "revId": "6cee21ad12f7b90caa8bad0922e94bd40a81ef5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a26e6d_49c38e91",
+        "filename": "src/compiler/turboshaft/branch-elimination-assembler.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T13:31:32Z",
+      "side": 1,
+      "message": "You could also write\n`DCHECK_EQ(new_block, any_of(branch-\u003eif_true, branch-\u003eif_false));`",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 161,
+        "endChar": 64
+      },
+      "revId": "6cee21ad12f7b90caa8bad0922e94bd40a81ef5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c1a1e9a_b2904edc",
+        "filename": "src/compiler/turboshaft/branch-elimination-assembler.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T13:31:32Z",
+      "side": 1,
+      "message": "Why not just `new_block \u003d\u003d branch-\u003eif_true`?",
+      "range": {
+        "startLine": 163,
+        "startChar": 12,
+        "endLine": 165,
+        "endChar": 65
+      },
+      "revId": "6cee21ad12f7b90caa8bad0922e94bd40a81ef5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aca9f74_a428cc97",
+        "filename": "src/compiler/turboshaft/branch-elimination-assembler.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T13:31:32Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this at all. The condition should be in `known_conditions_` in this case.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 5
+      },
+      "revId": "6cee21ad12f7b90caa8bad0922e94bd40a81ef5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8732db86_420ca946",
+        "filename": "src/compiler/turboshaft/branch-elimination-assembler.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T13:31:32Z",
+      "side": 1,
+      "message": "How about using `this-\u003eGoto()` here?",
+      "range": {
+        "startLine": 186,
+        "startChar": 13,
+        "endLine": 186,
+        "endChar": 23
+      },
+      "revId": "6cee21ad12f7b90caa8bad0922e94bd40a81ef5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aac92ea_6188e6c6",
+        "filename": "src/compiler/turboshaft/branch-elimination-assembler.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T13:31:32Z",
+      "side": 1,
+      "message": "Could we check the origin block of `new_dst` instead? At least if we call this from `(Reduce)Branch`, this won\u0027t work.",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 56
+      },
+      "revId": "6cee21ad12f7b90caa8bad0922e94bd40a81ef5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b37424b_b25aba6a",
+        "filename": "src/compiler/turboshaft/branch-elimination-assembler.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T13:31:32Z",
+      "side": 1,
+      "message": "Instead of this `input_block` mechanism, how about asking the `current_block` for its origin block? It needed to have that anyway for the ordinary phi mechanism.",
+      "range": {
+        "startLine": 233,
+        "startChar": 20,
+        "endLine": 233,
+        "endChar": 39
+      },
+      "revId": "6cee21ad12f7b90caa8bad0922e94bd40a81ef5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4098fc_582b7c33",
+        "filename": "src/compiler/turboshaft/branch-elimination-assembler.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T13:31:32Z",
+      "side": 1,
+      "message": "Maybe it would make sense to make this a separate helper function on `Block`, computing the index of a given predecessor block.",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 7
+      },
+      "revId": "6cee21ad12f7b90caa8bad0922e94bd40a81ef5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
