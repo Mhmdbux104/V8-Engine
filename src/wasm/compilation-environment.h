@@ -39,6 +39,8 @@ enum RuntimeExceptionSupport : bool {
 enum BoundsCheckStrategy : int8_t {
   // Emit protected instructions, use the trap handler for OOB detection.
   kTrapHandler,
+  // Emit protected load instructions, use the trap handler for OOB detection.
+  kTrapHandlerOnLoad,
   // Emit explicit bounds checks.
   kExplicitBoundsChecks,
   // Emit no bounds checks at all (for testing only).
