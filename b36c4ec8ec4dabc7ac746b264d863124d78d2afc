@@ -33,6 +33,29 @@
       "message": "src/execution LGTM!",
       "revId": "b36c4ec8ec4dabc7ac746b264d863124d78d2afc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e8b674a_3367f538",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-14T08:38:44Z",
+      "side": 1,
+      "message": "is this main-thread only? If yes, you can use `main_thread_isolate()`. Otherwise, is it thread-safe to call buffer.Setup?",
+      "range": {
+        "startLine": 411,
+        "startChar": 42,
+        "endLine": 411,
+        "endChar": 61
+      },
+      "revId": "b36c4ec8ec4dabc7ac746b264d863124d78d2afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
