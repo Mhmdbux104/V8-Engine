@@ -17,6 +17,7 @@
 #include "src/base/macros.h"
 #include "src/base/optional.h"
 #include "src/base/platform/mutex.h"
+#include "src/base/small-vector.h"
 #include "src/base/template-utils.h"
 #include "src/base/vector.h"
 #include "src/codegen/external-reference.h"
@@ -83,6 +84,8 @@ class Graph;
   V(Constant)                        \
   V(Load)                            \
   V(Store)                           \
+  V(Allocate)                        \
+  V(DecodeExternalPointer)           \
   V(Retain)                          \
   V(Parameter)                       \
   V(OsrValue)                        \
@@ -188,6 +191,8 @@ struct fast_hash<OpIndex> {
   V8_INLINE size_t operator()(OpIndex op) { return op.id(); }
 };
 
+inline size_t hash_value(OpIndex op) { return op.id(); }
+
 // `BlockIndex` is the index of a bound block.
 // A dominating block always has a smaller index.
 // It corresponds to the ordering of basic blocks in the operations buffer.
@@ -222,10 +227,15 @@ std::ostream& operator<<(std::ostream& os, const Block* b);
 
 struct OpProperties {
   // The operation may read memory or depend on other information beyond its
-  // inputs.
+  // inputs. Generating random numbers or nondeterministic behavior counts as
+  // reading.
   const bool can_read;
   // The operation may write memory or have other observable side-effects.
+  // Writing to memory allocated as part of the operation does not count, since
+  // it is not observable.
   const bool can_write;
+  // The operation can allocate memory on the heap, which might also trigger GC.
+  const bool can_allocate;
   // The operation can abort the current execution by throwing an exception or
   // deoptimizing.
   const bool can_abort;
@@ -233,46 +243,56 @@ struct OpProperties {
   const bool is_block_terminator;
   // By being const and not being set in the constructor, these properties are
   // guaranteed to be derived.
-  const bool is_pure =
-      !(can_read || can_write || can_abort || is_block_terminator);
+  const bool is_pure_no_allocation = !(can_read || can_write || can_allocate ||
+                                       can_abort || is_block_terminator);
   const bool is_required_when_unused =
       can_write || can_abort || is_block_terminator;
-  // Nodes that don't read, write and aren't block terminators can be eliminated
-  // via value numbering.
+  // Nodes that don't read, write, allocate and aren't block terminators can be
+  // eliminated via value numbering, which means that if there are two identical
+  // operations where one dominates the other, then the second can be replaced
+  // with the first one. This is safe for deopting or throwing operations,
+  // because the first instance would have aborted the execution already as
+  // `!can_read` guarantees deterministic behavior.
   const bool can_be_eliminated =
-      !(can_read || can_write || is_block_terminator);
+      !(can_read || can_write || can_allocate || is_block_terminator);
 
-  constexpr OpProperties(bool can_read, bool can_write, bool can_abort,
-                         bool is_block_terminator)
+  constexpr OpProperties(bool can_read, bool can_write, bool can_allocate,
+                         bool can_abort, bool is_block_terminator)
       : can_read(can_read),
         can_write(can_write),
+        can_allocate(can_allocate),
         can_abort(can_abort),
         is_block_terminator(is_block_terminator) {}
 
-  static constexpr OpProperties Pure() { return {false, false, false, false}; }
+  static constexpr OpProperties PureNoAllocation() {
+    return {false, false, false, false, false};
+  }
+  static constexpr OpProperties PureMayAllocate() {
+    return {false, false, true, false, false};
+  }
   static constexpr OpProperties Reading() {
-    return {true, false, false, false};
+    return {true, false, false, false, false};
   }
   static constexpr OpProperties Writing() {
-    return {false, true, false, false};
+    return {false, true, false, false, false};
   }
   static constexpr OpProperties CanAbort() {
-    return {false, false, true, false};
+    return {false, false, false, true, false};
   }
   static constexpr OpProperties AnySideEffects() {
-    return {true, true, true, false};
+    return {true, true, true, true, false};
   }
   static constexpr OpProperties BlockTerminator() {
-    return {false, false, false, true};
+    return {false, false, false, false, true};
   }
   static constexpr OpProperties BlockTerminatorWithAnySideEffect() {
-    return {true, true, true, true};
+    return {true, true, true, true, true};
   }
   static constexpr OpProperties ReadingAndCanAbort() {
-    return {true, false, true, false};
+    return {true, false, false, true, false};
   }
   static constexpr OpProperties WritingAndCanAbort() {
-    return {false, true, true, false};
+    return {false, true, false, true, false};
   }
   bool operator==(const OpProperties& other) const {
     return can_read == other.can_read && can_write == other.can_write &&
@@ -365,6 +385,7 @@ inline std::ostream& operator<<(std::ostream& os, const Operation& op) {
 inline void Print(const Operation& op) { std::cout << op << "\n"; }
 
 OperationStorageSlot* AllocateOpStorage(Graph* graph, size_t slot_count);
+bool IsBranchTarget(const Block* block);
 
 // Determine if an operation declares `properties`, which means that its
 // properties are static and don't depend on inputs or options.
@@ -605,7 +626,7 @@ struct WordBinopOp : FixedArityOperationT<2, WordBinopOp> {
   Kind kind;
   WordRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   OpIndex left() const { return input(0); }
   OpIndex right() const { return input(1); }
@@ -689,7 +710,7 @@ struct FloatBinopOp : FixedArityOperationT<2, FloatBinopOp> {
   Kind kind;
   FloatRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   OpIndex left() const { return input(0); }
   OpIndex right() const { return input(1); }
@@ -729,7 +750,7 @@ struct OverflowCheckedBinopOp
   Kind kind;
   WordRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   OpIndex left() const { return input(0); }
   OpIndex right() const { return input(1); }
@@ -762,7 +783,7 @@ struct WordUnaryOp : FixedArityOperationT<1, WordUnaryOp> {
   };
   Kind kind;
   WordRepresentation rep;
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   OpIndex input() const { return Base::input(0); }
 
@@ -808,7 +829,7 @@ struct FloatUnaryOp : FixedArityOperationT<1, FloatUnaryOp> {
   };
   Kind kind;
   FloatRepresentation rep;
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   OpIndex input() const { return Base::input(0); }
 
@@ -834,7 +855,7 @@ struct ShiftOp : FixedArityOperationT<2, ShiftOp> {
   Kind kind;
   WordRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   OpIndex left() const { return input(0); }
   OpIndex right() const { return input(1); }
@@ -875,7 +896,7 @@ std::ostream& operator<<(std::ostream& os, ShiftOp::Kind kind);
 struct EqualOp : FixedArityOperationT<2, EqualOp> {
   RegisterRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   OpIndex left() const { return input(0); }
   OpIndex right() const { return input(1); }
@@ -900,7 +921,7 @@ struct ComparisonOp : FixedArityOperationT<2, ComparisonOp> {
   Kind kind;
   RegisterRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   OpIndex left() const { return input(0); }
   OpIndex right() const { return input(1); }
@@ -1036,7 +1057,7 @@ struct ChangeOp : FixedArityOperationT<1, ChangeOp> {
                         signalling_nan_possible);
   }
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   OpIndex input() const { return Base::input(0); }
 
@@ -1060,7 +1081,7 @@ struct TryChangeOp : FixedArityOperationT<1, TryChangeOp> {
   FloatRepresentation from;
   WordRepresentation to;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   OpIndex input() const { return Base::input(0); }
 
@@ -1076,7 +1097,7 @@ struct Float64InsertWord32Op : FixedArityOperationT<2, Float64InsertWord32Op> {
   enum class Kind { kLowHalf, kHighHalf };
   Kind kind;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   OpIndex float64() const { return input(0); }
   OpIndex word32() const { return input(1); }
@@ -1110,7 +1131,7 @@ struct TaggedBitcastOp : FixedArityOperationT<1, TaggedBitcastOp> {
 struct SelectOp : FixedArityOperationT<3, SelectOp> {
   enum class Implementation : uint8_t { kBranch, kCMove };
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
   RegisterRepresentation rep;
   BranchHint hint;
   Implementation implem;
@@ -1139,7 +1160,7 @@ std::ostream& operator<<(std::ostream& os, SelectOp::Implementation kind);
 struct PhiOp : OperationT<PhiOp> {
   RegisterRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   static constexpr size_t kLoopPhiBackEdgeIndex = 1;
 
@@ -1160,7 +1181,7 @@ struct PendingLoopPhiOp : FixedArityOperationT<1, PendingLoopPhiOp> {
     Node* old_backedge_node;
   };
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   OpIndex first() const { return input(0); }
 
@@ -1206,7 +1227,7 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
     Storage(Handle<HeapObject> constant) : handle(constant) {}
   } storage;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   RegisterRepresentation Representation() const {
     switch (kind) {
@@ -1521,6 +1542,37 @@ struct StoreOp : OperationT<StoreOp> {
   }
 };
 
+struct AllocateOp : FixedArityOperationT<1, AllocateOp> {
+  AllocationType type;
+  AllowLargeObjects allow_large_objects;
+
+  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+
+  OpIndex size() const { return input(0); }
+
+  AllocateOp(OpIndex size, AllocationType type,
+             AllowLargeObjects allow_large_objects)
+      : Base(size), type(type), allow_large_objects(allow_large_objects) {}
+  void PrintOptions(std::ostream& os) const;
+  auto options() const { return std::tuple{type, allow_large_objects}; }
+};
+
+struct DecodeExternalPointerOp
+    : FixedArityOperationT<1, DecodeExternalPointerOp> {
+  ExternalPointerTag tag;
+
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+
+  OpIndex handle() const { return input(0); }
+
+  DecodeExternalPointerOp(OpIndex handle, ExternalPointerTag tag)
+      : Base(handle), tag(tag) {
+    DCHECK(IsSandboxedExternalPointerType(tag));
+  }
+  void PrintOptions(std::ostream& os) const;
+  auto options() const { return std::tuple{tag}; }
+};
+
 // Retain a HeapObject to prevent it from being garbage collected too early.
 struct RetainOp : FixedArityOperationT<1, RetainOp> {
   OpIndex retained() const { return input(0); }
@@ -1567,7 +1619,7 @@ struct FrameConstantOp : FixedArityOperationT<0, FrameConstantOp> {
   enum class Kind { kStackCheckOffset, kFramePointer, kParentFramePointer };
   Kind kind;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   explicit FrameConstantOp(Kind kind) : Base(), kind(kind) {}
   auto options() const { return std::tuple{kind}; }
@@ -1578,7 +1630,7 @@ struct FrameStateOp : OperationT<FrameStateOp> {
   bool inlined;
   const FrameStateData* data;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   OpIndex parent_frame_state() const {
     DCHECK(inlined);
@@ -1657,7 +1709,7 @@ struct ParameterOp : FixedArityOperationT<0, ParameterOp> {
   int32_t parameter_index;
   const char* debug_name;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   explicit ParameterOp(int32_t parameter_index, const char* debug_name = "")
       : Base(), parameter_index(parameter_index), debug_name(debug_name) {}
@@ -1668,7 +1720,7 @@ struct ParameterOp : FixedArityOperationT<0, ParameterOp> {
 struct OsrValueOp : FixedArityOperationT<0, OsrValueOp> {
   int32_t index;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   explicit OsrValueOp(int32_t index) : Base(), index(index) {}
   auto options() const { return std::tuple{index}; }
@@ -1776,7 +1828,10 @@ struct BranchOp : FixedArityOperationT<1, BranchOp> {
   OpIndex condition() const { return input(0); }
 
   BranchOp(OpIndex condition, Block* if_true, Block* if_false)
-      : Base(condition), if_true(if_true), if_false(if_false) {}
+      : Base(condition), if_true(if_true), if_false(if_false) {
+    DCHECK(IsBranchTarget(if_true));
+    DCHECK(IsBranchTarget(if_false));
+  }
   auto options() const { return std::tuple{if_true, if_false}; }
 };
 
@@ -1793,7 +1848,10 @@ struct CatchExceptionOp : FixedArityOperationT<1, CatchExceptionOp> {
 
   explicit CatchExceptionOp(OpIndex call, Block* if_success,
                             Block* if_exception)
-      : Base(call), if_success(if_success), if_exception(if_exception) {}
+      : Base(call), if_success(if_success), if_exception(if_exception) {
+    DCHECK(IsBranchTarget(if_success));
+    DCHECK(IsBranchTarget(if_exception));
+  }
   auto options() const { return std::tuple{if_success, if_exception}; }
 };
 
@@ -1803,7 +1861,9 @@ struct SwitchOp : FixedArityOperationT<1, SwitchOp> {
     Block* destination;
 
     Case(int32_t value, Block* destination)
-        : value(value), destination(destination) {}
+        : value(value), destination(destination) {
+      DCHECK(IsBranchTarget(destination));
+    }
 
     bool operator==(const Case& other) const {
       return value == other.value && destination == other.destination;
@@ -1817,7 +1877,9 @@ struct SwitchOp : FixedArityOperationT<1, SwitchOp> {
   OpIndex input() const { return Base::input(0); }
 
   SwitchOp(OpIndex input, base::Vector<const Case> cases, Block* default_case)
-      : Base(input), cases(cases), default_case(default_case) {}
+      : Base(input), cases(cases), default_case(default_case) {
+    DCHECK(IsBranchTarget(default_case));
+  }
   void PrintOptions(std::ostream& os) const;
   auto options() const { return std::tuple{cases, default_case}; }
 };
@@ -1829,10 +1891,43 @@ struct fast_hash<SwitchOp::Case> {
   }
 };
 
+inline base::SmallVector<Block*, 4> SuccessorBlocks(const Operation& op) {
+  DCHECK(op.Properties().is_block_terminator);
+  switch (op.opcode) {
+    case Opcode::kCatchException: {
+      auto& casted = op.Cast<CatchExceptionOp>();
+      return {casted.if_success, casted.if_exception};
+    }
+    case Opcode::kGoto: {
+      auto& casted = op.Cast<GotoOp>();
+      return {casted.destination};
+    }
+    case Opcode::kBranch: {
+      auto& casted = op.Cast<BranchOp>();
+      return {casted.if_true, casted.if_false};
+    }
+    case Opcode::kReturn:
+    case Opcode::kDeoptimize:
+    case Opcode::kUnreachable:
+      return base::SmallVector<Block*, 4>{};
+    case Opcode::kSwitch: {
+      auto& casted = op.Cast<SwitchOp>();
+      base::SmallVector<Block*, 4> result;
+      for (const SwitchOp::Case& c : casted.cases) {
+        result.push_back(c.destination);
+      }
+      result.push_back(casted.default_case);
+      return result;
+    }
+    default:
+      UNREACHABLE();
+  }
+}
+
 // Tuples are only used to lower operations with multiple outputs.
 // `TupleOp` should be folded away by subsequent `ProjectionOp`s.
 struct TupleOp : OperationT<TupleOp> {
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   explicit TupleOp(base::Vector<const OpIndex> inputs) : Base(inputs) {}
   auto options() const { return std::tuple{}; }
@@ -1843,7 +1938,7 @@ struct TupleOp : OperationT<TupleOp> {
 struct ProjectionOp : FixedArityOperationT<1, ProjectionOp> {
   uint16_t index;
 
-  static constexpr OpProperties properties = OpProperties::Pure();
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
 
   OpIndex input() const { return Base::input(0); }
 

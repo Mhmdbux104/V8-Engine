@@ -138,13 +138,13 @@ class ValueNumberingAssembler : public Assembler {
 
   template <class Op>
   OpIndex AddOrFind(OpIndex op_idx) {
-    if constexpr (!Op::properties.can_be_eliminated ||
-                  std::is_same<Op, PendingLoopPhiOp>::value) {
+    const Op& op = graph().Get(op_idx).Cast<Op>();
+    if (!op.Properties().can_be_eliminated ||
+        std::is_same<Op, PendingLoopPhiOp>::value) {
       return op_idx;
     }
     RehashIfNeeded();
 
-    const Op& op = graph().Get(op_idx).Cast<Op>();
     constexpr bool same_block_only = std::is_same<Op, PhiOp>::value;
     size_t hash = ComputeHash<same_block_only>(op);
     size_t start_index = hash & mask_;
