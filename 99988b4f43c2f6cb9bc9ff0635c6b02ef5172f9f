@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba64f0e3_da5b35b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T15:06:40Z",
+      "side": 1,
+      "message": "I reviewed ~half so far.",
+      "revId": "99988b4f43c2f6cb9bc9ff0635c6b02ef5172f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee7d0cbc_dc1e516e",
+        "filename": "src/base/container-utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T15:06:40Z",
+      "side": 1,
+      "message": "According to the style-guide, this should be a pointer.",
+      "range": {
+        "startLine": 114,
+        "startChar": 26,
+        "endLine": 114,
+        "endChar": 44
+      },
+      "revId": "99988b4f43c2f6cb9bc9ff0635c6b02ef5172f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e76e47f_be0d5b0e",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T15:06:40Z",
+      "side": 1,
+      "message": "How about introducing a helper for loading the elements kind from a map? There is one more instance and it makes this code more readable.",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 79
+      },
+      "revId": "99988b4f43c2f6cb9bc9ff0635c6b02ef5172f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08e2f5b_31d935a0",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T15:06:40Z",
+      "side": 1,
+      "message": "One could add something like\n```\nstatic_assert(\n    std::is_same_v\u003cT, U\u003e || \n    (std::is_same_v\u003cT, UIntPtrT\u003e \u0026\u0026 std::is_same_v\u003cU, Number\u003e)\n  );\n```\nlisting the used type combinations supported by simplified lowering.\nBut as you wish, not sure it\u0027s worth the effort.",
+      "revId": "99988b4f43c2f6cb9bc9ff0635c6b02ef5172f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
