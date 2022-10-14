@@ -70,6 +70,30 @@
       },
       "revId": "5406c19e96bbe8c5c27bc20ff0f16bf30794571f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22a4d3b_f449ff98",
+        "filename": "src/compiler/backend/bitcast-elider.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-10-14T08:22:17Z",
+      "side": 1,
+      "message": "It is `kBitcastWordToTagged` in Builtin_GeneratorPrototypeNext. I\u0027m wondering if there is way to keep the safepoint information unchanged but make the instructions selection behave as the bitcast elision happens.\n\nFor example, if we do not elide `kBitcastWordToTagged`, the codes look like:\n\n    B13:\n        7e  xorl r9,r9\n        81  movl [r8+0x1b],r9\n        85  REX.W movq rax,rcx\n        88  REX.W movq rdx,r8\n        8b  call 0x7fc520055c80    ;; code: Builtin::ResumeGeneratorTrampoline\n    B15:\n        90  REX.W movq rcx,[rbp-0x30]\n        ...\n        \n    Safepoints (entries \u003d 4, byte size \u003d 20)\n    B15:\n        90  slots (sp-\u003efp): 11000000\n\nif we elide `kBitcastWordToTagged`, the codes will be:\n\n    B13:\n        7d  xorl r8,r8\n        80  movl [rdx+0x1b],r8\n        84  REX.W movq rax,rcx\n        (rdx is already assigned by register allocation)\n        87  call 0x7f40e0076e80    ;; code: Builtin::ResumeGeneratorTrampoline\n    B15:\n        8c  REX.W movq rcx,[rbp-0x30]\n        ...\n    \n    Safepoints (entries \u003d 4, byte size \u003d 20)\n    B15:\n        8c  slots (sp-\u003efp): 01000000\n\nThe code seems to be better if we elide `kBitcastWordToTagged`, but the safepoints table entry is also changed. This seems to be a register allocation issue.",
+      "parentUuid": "cc592b21_adb44229",
+      "range": {
+        "startLine": 21,
+        "startChar": 37,
+        "endLine": 21,
+        "endChar": 57
+      },
+      "revId": "5406c19e96bbe8c5c27bc20ff0f16bf30794571f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
