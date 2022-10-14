@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5569c3ac_e30bdb19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-14T07:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74fd2748_1d03a9e3",
+      "revId": "120fae2b0b165cb70ccbd5f52f2a720977a187bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcc5a6cb_d5a14819",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-14T07:01:56Z",
       "side": 1,
       "message": "I\u0027d still very much prefer to not create and hook up the ResultDBIndicator class if the rpc isn\u0027t working. It should be simple to have a helper method that returns a ResultDBIndicator or None if not everything could be set up. Then use that helper method for adding the indicators.\n\nIn the normal test processor chain, we filter None values, maybe the indicator list should do the same.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "120fae2b0b165cb70ccbd5f52f2a720977a187bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1acd48a7_4d60b390",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-14T07:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcc5a6cb_d5a14819",
       "range": {
         "startLine": 27,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da0c388_d72c4af0",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-14T07:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51b83d42_a777e384",
+      "range": {
+        "startLine": 87,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 19
+      },
+      "revId": "120fae2b0b165cb70ccbd5f52f2a720977a187bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ef253a7_4c6ac028",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-10-14T07:01:56Z",
       "side": 1,
       "message": "nit: Please fix Clemens\u0027 comment.",
+      "range": {
+        "startLine": 88,
+        "startChar": 55,
+        "endLine": 88,
+        "endChar": 62
+      },
+      "revId": "120fae2b0b165cb70ccbd5f52f2a720977a187bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad7b5a3_f5ca4015",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-14T07:41:41Z",
+      "side": 1,
+      "message": "They got fixed by using logger.info, right?",
+      "parentUuid": "4ef253a7_4c6ac028",
       "range": {
         "startLine": 88,
         "startChar": 55,
