@@ -6483,7 +6483,7 @@ static i::Handle<ObjectType> CreateEnvironment(
 
     // Restore the access check info and interceptors on the global template.
     if (!maybe_global_template.IsEmpty()) {
-      DCHECK(!global_constructor.is_null());
+      DCHECK(global_constructor.is_null());
       DCHECK(!proxy_constructor.is_null());
       i::FunctionTemplateInfo::SetAccessCheckInfo(
           i_isolate, global_constructor,
