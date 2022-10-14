@@ -175,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39f5b45_4806b027",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3253,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-10-14T19:36:14Z",
+      "side": 1,
+      "message": "That\u0027s much more clear, thanks!",
+      "parentUuid": "1c0af243_0218e15c",
+      "range": {
+        "startLine": 3253,
+        "startChar": 7,
+        "endLine": 3253,
+        "endChar": 11
+      },
+      "revId": "c447004e57a1bb1b8bccaabfa83869ede04b3108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a680906e_0bf59b22",
