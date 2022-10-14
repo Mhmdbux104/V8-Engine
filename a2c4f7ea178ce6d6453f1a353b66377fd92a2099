@@ -22,6 +22,30 @@
       },
       "revId": "a2c4f7ea178ce6d6453f1a353b66377fd92a2099",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d7c222_bf5fceb1",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-14T10:25:08Z",
+      "side": 1,
+      "message": "Documentation does not mention this raising. I will switch to the deport_tool client soon.",
+      "parentUuid": "66e12d76_aa128828",
+      "range": {
+        "startLine": 85,
+        "startChar": 19,
+        "endLine": 85,
+        "endChar": 37
+      },
+      "revId": "a2c4f7ea178ce6d6453f1a353b66377fd92a2099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
