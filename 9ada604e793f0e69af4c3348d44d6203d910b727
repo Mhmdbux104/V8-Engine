@@ -16,6 +16,46 @@
       "message": "@Nico: Please take a look at compiler and codegen.\n@Jakob: Please take a look at ic and codegen.\n\nThe unit test is skipped for variant assert_types because CheckBigInt64 is inserted for intermediate results (asserted as BigInts) thus it is impossible to pass INT_MIN to CheckedBigInt64Div.",
       "revId": "9ada604e793f0e69af4c3348d44d6203d910b727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b09b2f_cd9880d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-14T18:01:18Z",
+      "side": 1,
+      "message": "LGTM with a nit. Sorry for the latency!",
+      "revId": "9ada604e793f0e69af4c3348d44d6203d910b727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10446c8e_c749bc4f",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-14T18:01:18Z",
+      "side": 1,
+      "message": "nit: `excluded`",
+      "range": {
+        "startLine": 465,
+        "startChar": 56,
+        "endLine": 465,
+        "endChar": 64
+      },
+      "revId": "9ada604e793f0e69af4c3348d44d6203d910b727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
