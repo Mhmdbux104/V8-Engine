@@ -46,6 +46,30 @@
       },
       "revId": "5406c19e96bbe8c5c27bc20ff0f16bf30794571f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc592b21_adb44229",
+        "filename": "src/compiler/backend/bitcast-elider.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-14T07:29:49Z",
+      "side": 1,
+      "message": "Hmm, do you mean `kBitcastTaggedToWord`? I think it is safe to remove `kBitcastTaggedToWord` if we have a schedule, since it\u0027s purpose is to prevent uses from being scheduled too early, before a GC operation that still modifies the pointer. But as soon as the schedule is fixed, this should not be an issue anymore.",
+      "parentUuid": "511620ca_3610d4d1",
+      "range": {
+        "startLine": 21,
+        "startChar": 37,
+        "endLine": 21,
+        "endChar": 57
+      },
+      "revId": "5406c19e96bbe8c5c27bc20ff0f16bf30794571f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
