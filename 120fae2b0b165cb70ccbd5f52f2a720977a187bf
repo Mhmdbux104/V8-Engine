@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c60bdf_6b9764b2",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-14T08:00:18Z",
+      "side": 1,
+      "message": "Not really how I would have done it, but no strong opinion left. With the create helper method, we\u0027d not need to call rdb_avaialable() twice.",
+      "parentUuid": "1acd48a7_4d60b390",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "120fae2b0b165cb70ccbd5f52f2a720977a187bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51b83d42_a777e384",
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "They got fixed by using logger.info, right?",
       "parentUuid": "4ef253a7_4c6ac028",
+      "range": {
+        "startLine": 88,
+        "startChar": 55,
+        "endLine": 88,
+        "endChar": 62
+      },
+      "revId": "120fae2b0b165cb70ccbd5f52f2a720977a187bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f18d30_334a57d0",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-14T08:00:18Z",
+      "side": 1,
+      "message": "No he also commented about the missing l in ResutDB",
+      "parentUuid": "cad7b5a3_f5ca4015",
       "range": {
         "startLine": 88,
         "startChar": 55,

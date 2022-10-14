@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c58658_864284c0",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-14T08:00:18Z",
+      "side": 1,
+      "message": "Can you add proper return values everywhere? In one calling context you use this method as if it returns a boolean, and in the other it\u0027s returning a sink. At least return explicit None in the other returns. Though, I\u0027m still not too happy about the double use.",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 10
+      },
+      "revId": "61cb5b85c553e3bd2779d8b9858656bc5ac9e8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c50fcb_8435869b",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-14T08:00:18Z",
+      "side": 1,
+      "message": "nit: This method name is strange. It fits the purpose of the other call, but here sounds confusing.",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "61cb5b85c553e3bd2779d8b9858656bc5ac9e8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
