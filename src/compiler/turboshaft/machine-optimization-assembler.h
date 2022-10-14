@@ -50,11 +50,11 @@ class MachineOptimizationAssembler
     return Base::template TryCast<T>(op);
   }
   using Base::Get;
-  using Base::graph;
 
-  MachineOptimizationAssembler(Graph* graph, Zone* phase_zone)
-      : AssemblerInterface<MachineOptimizationAssembler, Base>(graph,
-                                                               phase_zone) {}
+  MachineOptimizationAssembler(Graph& input_graph, Graph& output_graph,
+                               Zone* phase_zone)
+      : AssemblerInterface<MachineOptimizationAssembler, Base>(
+            input_graph, output_graph, phase_zone) {}
 
   OpIndex ReduceChange(OpIndex input, ChangeOp::Kind kind,
                        ChangeOp::Assumption assumption,
