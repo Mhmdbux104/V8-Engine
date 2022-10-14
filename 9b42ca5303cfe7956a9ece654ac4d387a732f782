@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a4caff_268c661b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-14T08:49:21Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL.\nPatchset 2 contains the changes on top of the original commit.",
+      "revId": "9b42ca5303cfe7956a9ece654ac4d387a732f782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
