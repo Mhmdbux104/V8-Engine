@@ -604,7 +604,7 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
 struct ScriptStreamingData {
   ScriptStreamingData(
       std::unique_ptr<ScriptCompiler::ExternalSourceStream> source_stream,
-      ScriptCompiler::StreamedSource::Encoding encoding);
+      ScriptCompiler::StreamedSource::Encoding encoding, uint64_t script_name_pre_hash);
   ScriptStreamingData(const ScriptStreamingData&) = delete;
   ScriptStreamingData& operator=(const ScriptStreamingData&) = delete;
   ~ScriptStreamingData();
@@ -617,6 +617,8 @@ struct ScriptStreamingData {
 
   // Task that performs background parsing and compilation.
   std::unique_ptr<BackgroundCompileTask> task;
+
+  uint64_t script_name_pre_hash;
 };
 
 class V8_EXPORT_PRIVATE BackgroundDeserializeTask {

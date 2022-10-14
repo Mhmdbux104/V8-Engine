@@ -204,7 +204,7 @@ ParseInfo::ParseInfo(const UnoptimizedCompileFlags flags,
                      UnoptimizedCompileState* state,
                      ReusableUnoptimizedCompileState* reusable_state,
                      uintptr_t stack_limit,
-                     RuntimeCallStats* runtime_call_stats)
+                     RuntimeCallStats* runtime_call_stats, uint64_t script_name_pre_hash)
     : flags_(flags),
       state_(state),
       reusable_state_(reusable_state),
@@ -213,6 +213,7 @@ ParseInfo::ParseInfo(const UnoptimizedCompileFlags flags,
       stack_limit_(stack_limit),
       parameters_end_pos_(kNoSourcePosition),
       max_function_literal_id_(kFunctionLiteralIdInvalid),
+      script_name_pre_hash_(script_name_pre_hash),
       character_stream_(nullptr),
       function_name_(nullptr),
       runtime_call_stats_(runtime_call_stats),
@@ -222,7 +223,7 @@ ParseInfo::ParseInfo(const UnoptimizedCompileFlags flags,
 #if V8_ENABLE_WEBASSEMBLY
       contains_asm_module_(false),
 #endif  // V8_ENABLE_WEBASSEMBLY
-      language_mode_(flags.outer_language_mode()) {
+      language_mode_(flags.outer_language_mode()){
   if (flags.block_coverage_enabled()) {
     AllocateSourceRangeMap();
   }
@@ -230,17 +231,18 @@ ParseInfo::ParseInfo(const UnoptimizedCompileFlags flags,
 
 ParseInfo::ParseInfo(Isolate* isolate, const UnoptimizedCompileFlags flags,
                      UnoptimizedCompileState* state,
-                     ReusableUnoptimizedCompileState* reusable_state)
+                     ReusableUnoptimizedCompileState* reusable_state, uint64_t script_name_pre_hash)
     : ParseInfo(flags, state, reusable_state,
                 isolate->stack_guard()->real_climit(),
-                isolate->counters()->runtime_call_stats()) {}
+                isolate->counters()->runtime_call_stats(), script_name_pre_hash) {
+}
 
 ParseInfo::ParseInfo(LocalIsolate* isolate, const UnoptimizedCompileFlags flags,
                      UnoptimizedCompileState* state,
                      ReusableUnoptimizedCompileState* reusable_state,
-                     uintptr_t stack_limit)
+                     uintptr_t stack_limit, uint64_t script_name_pre_hash)
     : ParseInfo(flags, state, reusable_state, stack_limit,
-                isolate->runtime_call_stats()) {}
+                isolate->runtime_call_stats(), script_name_pre_hash) {}
 
 ParseInfo::~ParseInfo() { reusable_state_->NotifySingleParseCompleted(); }
 

@@ -226,11 +226,11 @@ class V8_EXPORT_PRIVATE ParseInfo {
  public:
   ParseInfo(Isolate* isolate, const UnoptimizedCompileFlags flags,
             UnoptimizedCompileState* state,
-            ReusableUnoptimizedCompileState* reusable_state);
+            ReusableUnoptimizedCompileState* reusable_state, uint64_t script_name_pre_hash = 0);
   ParseInfo(LocalIsolate* isolate, const UnoptimizedCompileFlags flags,
             UnoptimizedCompileState* state,
             ReusableUnoptimizedCompileState* reusable_state,
-            uintptr_t stack_limit);
+            uintptr_t stack_limit, uint64_t script_name_pre_hash = 0);
 
   ~ParseInfo();
 
@@ -340,10 +340,12 @@ class V8_EXPORT_PRIVATE ParseInfo {
 
   void CheckFlagsForFunctionFromScript(Script script);
 
+  uint64_t script_name_pre_hash() const { return script_name_pre_hash_; }
+
  private:
   ParseInfo(const UnoptimizedCompileFlags flags, UnoptimizedCompileState* state,
             ReusableUnoptimizedCompileState* reusable_state,
-            uintptr_t stack_limit, RuntimeCallStats* runtime_call_stats);
+            uintptr_t stack_limit, RuntimeCallStats* runtime_call_stats, uint64_t script_name_pre_hash);
 
   void CheckFlagsForToplevelCompileFromScript(Script script,
                                               bool is_collecting_type_profile);
@@ -358,6 +360,8 @@ class V8_EXPORT_PRIVATE ParseInfo {
   uintptr_t stack_limit_;
   int parameters_end_pos_;
   int max_function_literal_id_;
+
+  uint64_t script_name_pre_hash_ = 0;
 
   //----------- Inputs+Outputs of parsing and scope analysis -----------------
   std::unique_ptr<Utf16CharacterStream> character_stream_;
