@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a118fae6_64c406a3",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-14T08:36:56Z",
+      "side": 1,
+      "message": "Initially it is, but it\u0027s mutated by EmitDeoptFrame, so it doesn\u0027t stay that way (not that we use it otherwise)",
+      "parentUuid": "206fe292_b48a4120",
+      "range": {
+        "startLine": 266,
+        "startChar": 25,
+        "endLine": 266,
+        "endChar": 47
+      },
+      "revId": "e0452133410d631f1180902c159090fe56bf277d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "804e7ae9_917fba53",
@@ -104,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b69d5a6_c0204c03",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-14T08:36:56Z",
+      "side": 1,
+      "message": "As above (except even more so, because now it is mutated by EmitDeoptFrame and then later used by EmitDeoptFrameValues.",
+      "parentUuid": "804e7ae9_917fba53",
+      "range": {
+        "startLine": 279,
+        "startChar": 25,
+        "endLine": 279,
+        "endChar": 47
+      },
+      "revId": "e0452133410d631f1180902c159090fe56bf277d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f9e70f6_9cb930ce",
@@ -117,6 +165,30 @@
       "writtenOn": "2022-10-14T08:14:22Z",
       "side": 1,
       "message": "Suggestion: Is there an easy way to DCHECK that the number of input locations are the same as number of values in the register frame?",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 33
+      },
+      "revId": "e0452133410d631f1180902c159090fe56bf277d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b8c9dc3_d5076f6f",
+        "filename": "src/maglev/maglev-graph-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-14T08:36:56Z",
+      "side": 1,
+      "message": "Unfortunately not really, the `input_locations` field is a raw pointer on deopt info so it doesn\u0027t have an associated size to check (especially not per-frame).",
+      "parentUuid": "8f9e70f6_9cb930ce",
       "range": {
         "startLine": 397,
         "startChar": 0,
