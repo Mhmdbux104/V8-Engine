@@ -6,6 +6,7 @@
 from . import base
 from testrunner.local import utils
 from testrunner.testproc.indicators import JsonTestProgressIndicator, PROGRESS_INDICATORS
+from testrunner.testproc.resultdb import rdb_avaialable, ResultDBIndicator
 
 
 class ResultsTracker(base.TestProcObserver):
@@ -66,7 +67,8 @@ class ProgressProc(base.TestProcObserver):
           0,
           JsonTestProgressIndicator(context, options, test_count,
                                     framework_name))
-
+    if rdb_avaialable():
+      self.procs.append(ResultDBIndicator(context, options, test_count))
     self._requirement = max(proc._requirement for proc in self.procs)
 
   def _on_result_for(self, test, result):
