@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc68ce1_4c408ad6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-14T10:01:36Z",
+      "side": 1,
+      "message": "Another thing for the ice box: Please think about how this can be tested. Ideally I\u0027d have new code always adding tests as well. For system tests we might need some mocking of requests, but that should be doable?",
+      "revId": "c0ac74c3e8017215a27c91eec21c368fdf0b5bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
