@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+
 #include "src/api/api.h"
 
 #include <algorithm>  // For min
@@ -9512,7 +9513,7 @@ size_t Isolate::CopyCodePages(size_t capacity, MemoryRange* code_pages_out) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
   std::vector<MemoryRange>* code_pages = i_isolate->GetCodePages();
 
-  DCHECK_NOT_NULL(code_pages);
+  DCHECK_NULL(code_pages); 
 
   // Copy as many elements into the output vector as we can. If the
   // caller-provided buffer is not big enough, we fill it, and the caller can
