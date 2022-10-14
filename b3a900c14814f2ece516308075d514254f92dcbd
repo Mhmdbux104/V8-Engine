@@ -88,6 +88,24 @@
       "parentUuid": "bad35741_1650f770",
       "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97e78c6b_28a73604",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-10-14T18:37:45Z",
+      "side": 1,
+      "message": "There basically aren\u0027t any implications of disabling TRAP_HANDLER_SUPPORTED.  The trap handler is just an optimisation that allows V8 to omit bounds checks in generated code (when generating code for Wasm).  It is not a feature that is visible to Wasm code.  So it doesn\u0027t make sense for it to crash at run time, especially when it ought to be straightforward to disable its use at build time.\n\nFurthermore, the ProbeMemory function is just a way to test the ARM64 implementation of that optimisation on an x64 machine (using the ARM64 simulator).\n\nAs an aside, can you clarify which build configurations you care about?  I don\u0027t see why you would want an x64 build that uses the ARM64 simulator.  I wonder if you might be getting that configuration by accident.",
+      "parentUuid": "a2c45b6c_eee6a893",
+      "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
