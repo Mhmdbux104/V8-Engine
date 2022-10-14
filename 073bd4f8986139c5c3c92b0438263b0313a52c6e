@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "13205622_5fb6515e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-14T23:45:14Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 24,
+        "startChar": 44,
+        "endLine": 24,
+        "endChar": 54
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52faa781_c044b6f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-14T23:45:14Z",
+      "side": 1,
+      "message": "I suggest you instead copy my scfDirect() function from https://github.com/unicode-org/icu/pull/2225 (incl. second commit)\n- It should be faster than UnicodeSet::closeOver().\n- It works for multi-character strings, which we will need for `/vi`.\n- It seems cleaner to do the right thing directly rather than use a workaround using a different algorithm and adjusting inputs and outputs.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cdeacaa3_7820d643",
@@ -14,6 +60,189 @@
       "writtenOn": "2022-10-13T15:53:15Z",
       "side": 1,
       "message": "Camillo: In the absence of Jakob could you take a look at this RegExp CL? Happy to give you more context if needed.",
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "164d0165_58e5ae46",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-14T23:45:14Z",
+      "side": 1,
+      "message": "FYI: This removes a mere 30 characters out of 1.1 million code points :-)\n\nIn my sample code I have been using `u\"[^[:C:][:Hani:][:Hang:]]\"` which has \"only\" about 39k characters (in Unicode 15).",
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f72f2f5_74fc6cfa",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-14T23:45:14Z",
+      "side": 1,
+      "message": "Please prefix the pattern string literal with `u` to avoid conversion from UTF-8 to UTF-16.",
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b076a7d_3f7f1657",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-14T23:45:14Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 162,
+        "startChar": 20,
+        "endLine": 162,
+        "endChar": 28
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40569b81_3857a35a",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-14T23:45:14Z",
+      "side": 1,
+      "message": "How about\n  CHECK_EQ(c, scf);\n?",
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf6f88a_9faf578e",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-14T23:45:14Z",
+      "side": 1,
+      "message": "This prints just 6 characters, right?",
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430de6d3_d2e42ef1",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-14T23:45:14Z",
+      "side": 1,
+      "message": "I am having a hard time reading this sentence...\nMaybe\n// Remove characters for which closeOver() adds full-case-folding equivalents\n// because we should work only with simple case folding mappings.",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 30
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5218463_06ca4b71",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-14T23:45:14Z",
+      "side": 1,
+      "message": "No need to freeze() a UnicodeSet if you don\u0027t use .contains() or .span(). It costs a little bit of time and memory and makes those faster but has no effect on .removeAll() and .addAll() etc.",
+      "range": {
+        "startLine": 431,
+        "startChar": 2,
+        "endLine": 431,
+        "endChar": 22
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0f97def_a876498e",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-14T23:45:14Z",
+      "side": 1,
+      "message": "Full case folding maps",
+      "range": {
+        "startLine": 435,
+        "startChar": 5,
+        "endLine": 435,
+        "endChar": 26
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94ad7b98_8677db3f",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-14T23:45:14Z",
+      "side": 1,
+      "message": "themselves",
+      "range": {
+        "startLine": 441,
+        "startChar": 5,
+        "endLine": 441,
+        "endChar": 13
+      },
       "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
