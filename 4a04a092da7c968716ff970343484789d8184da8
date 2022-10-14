@@ -104,6 +104,24 @@
       "parentUuid": "c3831c65_2c1339d8",
       "revId": "4a04a092da7c968716ff970343484789d8184da8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5234c1b_b93c34ef",
+        "filename": "test/unittests/wasm/trap-handler-arm64-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-10-14T12:55:05Z",
+      "side": 1,
+      "message": "I\u0027ve merged the test files in the usual way.",
+      "parentUuid": "0d818e60_9759c24b",
+      "revId": "4a04a092da7c968716ff970343484789d8184da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
