@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f77ebf_d87d88d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-10-14T12:23:10Z",
+      "side": 1,
+      "message": "PTAL\n\nExpected results:\n\nlinux:\nhttps://pinpoint-dot-chromeperf.appspot.com/job/14d94ac49a0000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/123745609a0000\n\nWin10:\nhttps://pinpoint-dot-chromeperf.appspot.com/job/1530a5db1a0000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/15c536b11a0000\n\nM1:\nhttps://pinpoint-dot-chromeperf.appspot.com/job/178cad051a0000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/174f41711a0000",
+      "revId": "0b24e0ad3660111a8858826a9a85e67feee603a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
