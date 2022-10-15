@@ -16,6 +16,24 @@
       "message": "Thanks for the cleanup! It\u0027s not used right now, but the WIP CLs for the revectorization pass use this to detect whether the function has SIMD.",
       "revId": "b4c2ce630f379f15024f87a68acdc11a675af0f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a492dc7c_bf813414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-10-15T00:06:59Z",
+      "side": 1,
+      "message": "Ah, good to know. I\u0027ll abandon this then.",
+      "parentUuid": "2181c79e_ab7ac67c",
+      "revId": "b4c2ce630f379f15024f87a68acdc11a675af0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
