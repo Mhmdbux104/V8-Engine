@@ -97,11 +97,13 @@ extern class ExternalTwoByteString extends ExternalString {
 
 @doNotGenerateCast
 extern class InternalizedString extends String {
+  unused_for_test: uint32;
 }
 
 @abstract
 @doNotGenerateCast
 extern class SeqString extends String {
+  unused_for_test: uint32;
 }
 @generateBodyDescriptor
 @doNotGenerateCast
@@ -138,6 +140,7 @@ macro AllocateNonEmptySeqOneByteString<Iterator: type>(
     map: kOneByteStringMap,
     raw_hash_field: kNameEmptyHashField,
     length: Signed(length),
+    unused_for_test: 0,
     chars: ...content
   };
 }
@@ -149,6 +152,7 @@ macro AllocateNonEmptySeqTwoByteString<Iterator: type>(
     map: kStringMap,
     raw_hash_field: kNameEmptyHashField,
     length: Signed(length),
+    unused_for_test: 0,
     chars: ...content
   };
 }
