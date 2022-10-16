@@ -269,7 +269,7 @@ void JumpThreading::ApplyForwarding(Zone* local_zone,
                                     InstructionSequence* code) {
   if (!v8_flags.turbo_jt) return;
 
-  ZoneVector<bool> skip(static_cast<int>(result.size()), false, local_zone);
+  ZoneVector<bool> skip(result.size(), false, local_zone);
 
   // Skip empty blocks when the previous block doesn't fall through.
   bool prev_fallthru = true;
