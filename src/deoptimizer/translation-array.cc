@@ -87,7 +87,13 @@ void TranslationArrayBuilder::Add(int32_t value) {
   if (V8_UNLIKELY(v8_flags.turbo_compress_translation_arrays)) {
     contents_for_compression_.push_back(value);
   } else {
-    base::VLQEncode(&contents_, value);
+    ZoneVector<uint8_t>& data = contents_;
+    base::VLQEncode(
+        [&data](byte value) {
+          data.push_back(value);
+          return &data.back();
+        },
+        value);
   }
 }
 

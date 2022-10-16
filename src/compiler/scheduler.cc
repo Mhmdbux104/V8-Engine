@@ -1623,7 +1623,7 @@ class ScheduleLateNodeVisitor {
 
     // Clear marking bits.
     DCHECK(marking_queue_.empty());
-    std::fill(marked_.begin(), marked_.end(), false);
+    marked_.clear();
     marked_.resize(schedule_->BasicBlockCount() + 1, false);
 
     // Check if the {node} has uses in {block}.
