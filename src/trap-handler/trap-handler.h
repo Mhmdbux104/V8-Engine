@@ -17,8 +17,12 @@ namespace v8 {
 namespace internal {
 namespace trap_handler {
 
+// MSVC does not support inline assembly, which is needed to implement
+// ProbeMemory.
+#if defined(_MSC_VER) && !defined(__clang__)
+#define V8_TRAP_HANDLER_SUPPORTED false
 // X64 on Linux, Windows, MacOS, FreeBSD.
-#if V8_HOST_ARCH_X64 && V8_TARGET_ARCH_X64 &&                        \
+#elif V8_HOST_ARCH_X64 && V8_TARGET_ARCH_X64 &&                        \
     ((V8_OS_LINUX && !V8_OS_ANDROID) || V8_OS_WIN || V8_OS_DARWIN || \
      V8_OS_FREEBSD)
 #define V8_TRAP_HANDLER_SUPPORTED true
