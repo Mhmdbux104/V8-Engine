@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70c1488_a684d821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-10-17T11:31:18Z",
+      "side": 1,
+      "message": "I tried to implement what was expected here, but alas, I have a link error:\n\nFAILED: x64/mksnapshot.exe x64/mksnapshot.exe.pdb                                                                                                                                                                   C:/work/recipes/v8/depot_tools/bootstrap-2@3_8_10_chromium_23_bin/python3/bin/python3.exe ../../build/toolchain/win/tool_wrapper.py link-wrapper environment.x64 False link.exe /OUT:x64/mksnapshot.exe /nologo  /PDB:x64/mksnapshot.exe.pdb @x64/mksnapshot.exe.rsp                                                                                                                                                                    b\u0027handler-inside-win.obj : error LNK2019: unresolved external symbol \"bool __cdecl v8::internal::trap_handler::TryFindLandingPad(unsigned __int64,unsigned __int64 *)\" (?TryFindLandingPad@trap_handler@internal@v8@@YA_N_KPEA_K@Z) referenced in function \"long __cdecl v8::internal::trap_handler::HandleWasmTrap(struct _EXCEPTION_POINTERS *)\" (?HandleWasmTrap@trap_handler@internal@v8@@YAJPEAU_EXCEPTION_POINTERS@@@Z)\\r\\n\u0027      b\u0027x64\\\\mksnapshot.exe : fatal error LNK1120: 1 unresolved externals\\r\\n\u0027\n\nIs something else needed to disable trap handler?",
+      "revId": "2670633afc0b190d0cd84d1823d2a803d7a66fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
