@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "414ef8e0_66ba1208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-17T09:46:14Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "95615c94a9606835e79563f602c60f7c3bc758c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e06ccd_67b1e3ca",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-17T09:46:14Z",
+      "side": 1,
+      "message": "I noticed that we keep this compatibility with the state to allow reuse 2 helper functions. I think it makes sense to remove this as a follow up and just have a bool for is in use.",
+      "range": {
+        "startLine": 628,
+        "startChar": 33,
+        "endLine": 628,
+        "endChar": 43
+      },
+      "revId": "95615c94a9606835e79563f602c60f7c3bc758c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
