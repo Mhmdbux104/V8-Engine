@@ -16,6 +16,24 @@
       "message": "I tried to implement what was expected here, but alas, I have a link error:\n\nFAILED: x64/mksnapshot.exe x64/mksnapshot.exe.pdb                                                                                                                                                                   C:/work/recipes/v8/depot_tools/bootstrap-2@3_8_10_chromium_23_bin/python3/bin/python3.exe ../../build/toolchain/win/tool_wrapper.py link-wrapper environment.x64 False link.exe /OUT:x64/mksnapshot.exe /nologo  /PDB:x64/mksnapshot.exe.pdb @x64/mksnapshot.exe.rsp                                                                                                                                                                    b\u0027handler-inside-win.obj : error LNK2019: unresolved external symbol \"bool __cdecl v8::internal::trap_handler::TryFindLandingPad(unsigned __int64,unsigned __int64 *)\" (?TryFindLandingPad@trap_handler@internal@v8@@YA_N_KPEA_K@Z) referenced in function \"long __cdecl v8::internal::trap_handler::HandleWasmTrap(struct _EXCEPTION_POINTERS *)\" (?HandleWasmTrap@trap_handler@internal@v8@@YAJPEAU_EXCEPTION_POINTERS@@@Z)\\r\\n\u0027      b\u0027x64\\\\mksnapshot.exe : fatal error LNK1120: 1 unresolved externals\\r\\n\u0027\n\nIs something else needed to disable trap handler?",
       "revId": "2670633afc0b190d0cd84d1823d2a803d7a66fb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "132bc15c_ade33218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-10-17T14:49:57Z",
+      "side": 1,
+      "message": "I don’t think you need to build handler-inside-win.cc at all in this case. You need to sync the `V8_TRAP_HANDLER_SUPPORTED` logic with what’s in BUILD.gn at https://chromium.googlesource.com/v8/v8/+/73b070b74fc628b2f47426085b9084f04fbbb3c3/BUILD.gn#4873 (also #3788, #3843, #4931).\n\nOtherwise, you could provide a stub implementation of `TryFindLandingPad` in handler-inside.cc in the same manner as the stubs in handler-outside.cc (https://chromium.googlesource.com/v8/v8/+/8ba70dfea5c6b6aab6dc2563fdba27e45dd159b3/src/trap-handler/handler-outside.cc#244).\n\nThe first option is most in line with how things are handled in other situations where the trap handler is disabled.",
+      "parentUuid": "f70c1488_a684d821",
+      "revId": "2670633afc0b190d0cd84d1823d2a803d7a66fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
