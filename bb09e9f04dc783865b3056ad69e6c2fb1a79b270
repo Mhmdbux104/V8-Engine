@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "bb09e9f04dc783865b3056ad69e6c2fb1a79b270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf20ef7a_cfc9ec0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-10-17T16:23:16Z",
+      "side": 1,
+      "message": "lgtm.\nare you planning to back-merge it to M108?",
+      "revId": "bb09e9f04dc783865b3056ad69e6c2fb1a79b270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
