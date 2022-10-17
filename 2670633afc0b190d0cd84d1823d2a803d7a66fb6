@@ -34,6 +34,24 @@
       "parentUuid": "f70c1488_a684d821",
       "revId": "2670633afc0b190d0cd84d1823d2a803d7a66fb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11bbf327_9e849c42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-10-17T18:16:52Z",
+      "side": 1,
+      "message": "Do you think a combination of \"!is_clang \u0026\u0026 is_win\" in BUILD.gn is a correct way to do it?",
+      "parentUuid": "132bc15c_ade33218",
+      "revId": "2670633afc0b190d0cd84d1823d2a803d7a66fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
