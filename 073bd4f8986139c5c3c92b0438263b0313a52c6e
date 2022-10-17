@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef390fa7_c2cdc13d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-17T15:29:05Z",
+      "side": 1,
+      "message": "\u003e My understanding of why we use closeOver() for building character classes: It is an optimization to speedup case-insensitive unicode matching.\n\u003e closeOver() adds all characters that (lower-case and upper-case) that belong to the same case-insensitive equivalence class.\n\nYes.\nDo you match like in the spec? Compute a modified set, scf() each text character, and see if that is in the set? If so, then you don\u0027t need characters in the set that have scf mappings.\n\n\u003e We do this once for every pattern.\n\u003e In contrast if we implemented the algorithm 1:1 as specified in the spec, we would need to apply scf to every subject pattern.\n\nCan you explain the difference between \"every pattern\" and \"every subject pattern\"?",
+      "parentUuid": "7232dea9_5aa10c67",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cdeacaa3_7820d643",
@@ -143,6 +167,24 @@
       "side": 1,
       "message": "Used a huge set on purpose to cover as many corner cases as possible.\nNote that this code is executed only during V8 build time and not at runtime so performance is not super critical.\nIs the set used in your sample guaranteed to not miss any (possible future) characters that can be case folded (I didn\u0027t find out by readoing the documentation what exactly your pattern produces)?",
       "parentUuid": "164d0165_58e5ae46",
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebd67d6_f55a5d0c",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-17T15:29:05Z",
+      "side": 1,
+      "message": "I understand that this is an offline builder. It just seems odd to reduce the set by 30 characters rather than looking at all code points, or making some obvious reductions.\n\nThe set I am using in the sample code is something I came up with quickly. More could be done if motivated. (E.g., more ideographic scripts.) I also have an ICU ticket for looking into creating a new custom property like Case_Inert.\n\n[:C:] is all of\nCc\tControl\ta C0 or C1 control code\nCf\tFormat\ta format control character\nCs\tSurrogate\ta surrogate code point\nCo\tPrivate_Use\ta private-use character\nCn\tUnassigned\ta reserved unassigned code point or a noncharacter\nsee https://www.unicode.org/reports/tr44/#General_Category_Values\n\n[:Hani:] is all of the Han ideographs (Kanji)\n[:Hang:] is Hangul syllables",
+      "parentUuid": "4e8bc8b0_b2d50dda",
       "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
