@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce7ff3c_b46baea5",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-10-17T12:04:36Z",
+      "side": 1,
+      "message": "Nice catch!",
+      "parentUuid": "10446c8e_c749bc4f",
+      "range": {
+        "startLine": 465,
+        "startChar": 56,
+        "endLine": 465,
+        "endChar": 64
+      },
+      "revId": "9ada604e793f0e69af4c3348d44d6203d910b727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6184b53_96ef0105",
@@ -88,6 +112,30 @@
       "writtenOn": "2022-10-17T10:32:04Z",
       "side": 1,
       "message": "Why do we have to skip this?",
+      "range": {
+        "startLine": 1334,
+        "startChar": 3,
+        "endLine": 1334,
+        "endChar": 47
+      },
+      "revId": "9ada604e793f0e69af4c3348d44d6203d910b727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d1c1c7_069bc170",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 5
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-10-17T12:04:36Z",
+      "side": 1,
+      "message": "The unit test is skipped for variant assert_types because `CheckBigInt64` is inserted for intermediate results (asserted as BigInts) thus it is impossible to pass INT_MIN to CheckedBigInt64Div.",
+      "parentUuid": "f6184b53_96ef0105",
       "range": {
         "startLine": 1334,
         "startChar": 3,
