@@ -56,6 +56,30 @@
       },
       "revId": "c7f1b3fbf8f6ea3202556a4d5ececfc2edc62647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863ab201_76bf4ed5",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-17T15:53:25Z",
+      "side": 1,
+      "message": "yeah good point -- it used to be possible back when we had compilation bailouts, but at the moment it isn\u0027t.",
+      "parentUuid": "6bfcbbcd_fa52005c",
+      "range": {
+        "startLine": 578,
+        "startChar": 6,
+        "endLine": 578,
+        "endChar": 32
+      },
+      "revId": "c7f1b3fbf8f6ea3202556a4d5ececfc2edc62647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
