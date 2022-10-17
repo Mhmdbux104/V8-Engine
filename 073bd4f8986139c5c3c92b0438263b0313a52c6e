@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8699a726_1b1472cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-17T07:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13205622_5fb6515e",
+      "range": {
+        "startLine": 24,
+        "startChar": 44,
+        "endLine": 24,
+        "endChar": 54
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52faa781_c044b6f3",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-14T23:45:14Z",
       "side": 1,
       "message": "I suggest you instead copy my scfDirect() function from https://github.com/unicode-org/icu/pull/2225 (incl. second commit)\n- It should be faster than UnicodeSet::closeOver().\n- It works for multi-character strings, which we will need for `/vi`.\n- It seems cleaner to do the right thing directly rather than use a workaround using a different algorithm and adjusting inputs and outputs.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7232dea9_5aa10c67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-17T07:44:23Z",
+      "side": 1,
+      "message": "My understanding of why we use closeOver() for building character classes: It is an optimization to speedup case-insensitive unicode matching.\ncloseOver() adds all characters that (lower-case and upper-case) that belong to the same case-insensitive equivalence class.\nWe do this once for every pattern.\nIn contrast if we implemented the algorithm 1:1 as specified in the spec, we would need to apply scf to every subject pattern.",
+      "parentUuid": "52faa781_c044b6f3",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -83,6 +131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e8bc8b0_b2d50dda",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-17T07:44:23Z",
+      "side": 1,
+      "message": "Used a huge set on purpose to cover as many corner cases as possible.\nNote that this code is executed only during V8 build time and not at runtime so performance is not super critical.\nIs the set used in your sample guaranteed to not miss any (possible future) characters that can be case folded (I didn\u0027t find out by readoing the documentation what exactly your pattern produces)?",
+      "parentUuid": "164d0165_58e5ae46",
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f72f2f5_74fc6cfa",
         "filename": "src/regexp/gen-regexp-special-case.cc",
         "patchSetId": 3
@@ -94,6 +160,24 @@
       "writtenOn": "2022-10-14T23:45:14Z",
       "side": 1,
       "message": "Please prefix the pattern string literal with `u` to avoid conversion from UTF-8 to UTF-16.",
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade96958_26599bc4",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-17T07:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f72f2f5_74fc6cfa",
       "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a91aa7e_769616d3",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-17T07:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b076a7d_3f7f1657",
+      "range": {
+        "startLine": 162,
+        "startChar": 20,
+        "endLine": 162,
+        "endChar": 28
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40569b81_3857a35a",
@@ -134,6 +242,24 @@
       "writtenOn": "2022-10-14T23:45:14Z",
       "side": 1,
       "message": "How about\n  CHECK_EQ(c, scf);\n?",
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c15da074_eaecca72",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-17T07:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40569b81_3857a35a",
       "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -178,6 +304,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b152eaa3_4c0ddf82",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-17T07:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430de6d3_d2e42ef1",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 30
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5218463_06ca4b71",
@@ -191,6 +341,30 @@
       "writtenOn": "2022-10-14T23:45:14Z",
       "side": 1,
       "message": "No need to freeze() a UnicodeSet if you don\u0027t use .contains() or .span(). It costs a little bit of time and memory and makes those faster but has no effect on .removeAll() and .addAll() etc.",
+      "range": {
+        "startLine": 431,
+        "startChar": 2,
+        "endLine": 431,
+        "endChar": 22
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "643ff8f0_6c9584e0",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-17T07:44:23Z",
+      "side": 1,
+      "message": "Done. Thanks for the explenation.",
+      "parentUuid": "b5218463_06ca4b71",
       "range": {
         "startLine": 431,
         "startChar": 2,
@@ -224,6 +398,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee75b06_310ec291",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-17T07:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0f97def_a876498e",
+      "range": {
+        "startLine": 435,
+        "startChar": 5,
+        "endLine": 435,
+        "endChar": 26
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94ad7b98_8677db3f",
@@ -237,6 +435,30 @@
       "writtenOn": "2022-10-14T23:45:14Z",
       "side": 1,
       "message": "themselves",
+      "range": {
+        "startLine": 441,
+        "startChar": 5,
+        "endLine": 441,
+        "endChar": 13
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22022d7a_d476a047",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-17T07:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94ad7b98_8677db3f",
       "range": {
         "startLine": 441,
         "startChar": 5,
