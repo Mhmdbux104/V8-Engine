@@ -254,6 +254,7 @@ Reduction WasmGCOperatorReducer::ReduceWasmTypeCast(Node* node) {
   if (InDeadBranch(rtt)) return NoChange();
   wasm::TypeInModule rtt_type = NodeProperties::GetType(rtt).AsWasm();
 
+  // FIXME(mliedtke): Adapt for null_succeeds!
   if (wasm::IsHeapSubtypeOf(object_type.type.heap_type(),
                             wasm::HeapType(rtt_type.type.ref_index()),
                             object_type.module, rtt_type.module)) {
