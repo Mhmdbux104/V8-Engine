@@ -396,7 +396,12 @@ Node::Node(NodeId id, const Operator* op, int inline_count, int inline_capacity)
       mark_(0),
       bit_field_(IdField::encode(id) | InlineCountField::encode(inline_count) |
                  InlineCapacityField::encode(inline_capacity)),
-      first_use_(nullptr) {
+      first_use_(nullptr)
+#ifdef DEBUG
+      ,
+      debug_id_(id)
+#endif
+{
   // Check that the id didn't overflow.
   static_assert(IdField::kMax < std::numeric_limits<NodeId>::max());
   CHECK(IdField::is_valid(id));
@@ -405,7 +410,6 @@ Node::Node(NodeId id, const Operator* op, int inline_count, int inline_capacity)
   DCHECK(inline_count == kOutlineMarker || inline_count <= inline_capacity);
   DCHECK_LE(inline_capacity, kMaxInlineCapacity);
 }
-
 
 void Node::AppendUse(Use* use) {
   DCHECK(first_use_ == nullptr || first_use_->prev == nullptr);
