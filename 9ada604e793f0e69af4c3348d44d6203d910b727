@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d587c65_979b08d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-17T10:32:04Z",
+      "side": 1,
+      "message": "Pretty good, just 2 questions",
+      "revId": "9ada604e793f0e69af4c3348d44d6203d910b727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10446c8e_c749bc4f",
@@ -53,6 +70,29 @@
         "startChar": 56,
         "endLine": 465,
         "endChar": 64
+      },
+      "revId": "9ada604e793f0e69af4c3348d44d6203d910b727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6184b53_96ef0105",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 5
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-17T10:32:04Z",
+      "side": 1,
+      "message": "Why do we have to skip this?",
+      "range": {
+        "startLine": 1334,
+        "startChar": 3,
+        "endLine": 1334,
+        "endChar": 47
       },
       "revId": "9ada604e793f0e69af4c3348d44d6203d910b727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
