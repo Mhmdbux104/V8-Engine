@@ -34,8 +34,10 @@ template <class Base>
 class SelectLoweringAssembler
     : public AssemblerInterface<SelectLoweringAssembler<Base>, Base> {
  public:
-  SelectLoweringAssembler(Graph* graph, Zone* phase_zone)
-      : AssemblerInterface<SelectLoweringAssembler, Base>(graph, phase_zone) {}
+  SelectLoweringAssembler(Graph& input_graph, Graph& output_graph,
+                          Zone* phase_zone)
+      : AssemblerInterface<SelectLoweringAssembler, Base>(
+            input_graph, output_graph, phase_zone) {}
 
   OpIndex ReduceSelect(OpIndex cond, OpIndex vtrue, OpIndex vfalse,
                        RegisterRepresentation rep, BranchHint hint,
@@ -45,9 +47,9 @@ class SelectLoweringAssembler
       // CMove.
       return Base::ReduceSelect(cond, vtrue, vfalse, rep, hint, implem);
     }
-    Block* true_block = this->NewBlock(Block::Kind::kBranchTarget);
-    Block* false_block = this->NewBlock(Block::Kind::kBranchTarget);
-    Block* merge_block = this->NewBlock(Block::Kind::kMerge);
+    Block* true_block = this->NewBlock();
+    Block* false_block = this->NewBlock();
+    Block* merge_block = this->NewBlock();
 
     if (hint == BranchHint::kTrue) {
       false_block->SetDeferred(true);
@@ -55,6 +57,7 @@ class SelectLoweringAssembler
       true_block->SetDeferred(true);
     }
 
+    const Block* origin = this->current_block()->Origin();
     this->Branch(cond, true_block, false_block);
 
     // Note that it's possible that other assembler of the stack optimizes the
@@ -67,17 +70,17 @@ class SelectLoweringAssembler
     bool has_true_block = false;
     bool has_false_block = false;
 
-    if (this->Bind(true_block)) {
+    if (this->Bind(true_block, origin)) {
       has_true_block = true;
       this->Goto(merge_block);
     }
 
-    if (this->Bind(false_block)) {
+    if (this->Bind(false_block, origin)) {
       has_false_block = true;
       this->Goto(merge_block);
     }
 
-    this->BindReachable(merge_block);
+    this->BindReachable(merge_block, origin);
 
     if (has_true_block && has_false_block) {
       return this->Phi(base::VectorOf({vtrue, vfalse}), rep);

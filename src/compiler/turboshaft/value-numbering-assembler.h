@@ -76,32 +76,33 @@ class ValueNumberingAssembler : public Assembler {
   using Base = Assembler;
 
  public:
-  ValueNumberingAssembler(Graph* graph, Zone* phase_zone)
-      : Assembler(graph, phase_zone),
+  ValueNumberingAssembler(Graph& input_graph, Graph& output_graph,
+                          Zone* phase_zone)
+      : Assembler(input_graph, output_graph, phase_zone),
         dominator_path_(phase_zone),
         depths_heads_(phase_zone) {
     table_ = phase_zone->NewVector<Entry>(
         base::bits::RoundUpToPowerOfTwo(
-            std::max<size_t>(128, graph->op_id_capacity() / 2)),
+            std::max<size_t>(128, input_graph.op_id_capacity() / 2)),
         Entry());
     entry_count_ = 0;
     mask_ = table_.size() - 1;
   }
 
-#define EMIT_OP(Name)                                    \
-  template <class... Args>                               \
-  OpIndex Name(Args... args) {                           \
-    OpIndex next_index = graph().next_operation_index(); \
-    USE(next_index);                                     \
-    OpIndex result = Base::Reduce##Name(args...);        \
-    DCHECK_EQ(next_index, result);                       \
-    return AddOrFind<Name##Op>(result);                  \
+#define EMIT_OP(Name)                                           \
+  template <class... Args>                                      \
+  OpIndex Name(Args... args) {                                  \
+    OpIndex next_index = output_graph().next_operation_index(); \
+    USE(next_index);                                            \
+    OpIndex result = Base::Reduce##Name(args...);               \
+    DCHECK_EQ(next_index, result);                              \
+    return AddOrFind<Name##Op>(result);                         \
   }
   TURBOSHAFT_OPERATION_LIST(EMIT_OP)
 #undef EMIT_OP
 
-  V8_WARN_UNUSED_RESULT bool Bind(Block* block) {
-    if (!Base::Bind(block)) return false;
+  V8_WARN_UNUSED_RESULT bool Bind(Block* block, const Block* origin) {
+    if (!Base::Bind(block, origin)) return false;
     ResetToBlock(block);
     dominator_path_.push_back(block);
     depths_heads_.push_back(nullptr);
@@ -144,7 +145,7 @@ class ValueNumberingAssembler : public Assembler {
     }
     RehashIfNeeded();
 
-    const Op& op = graph().Get(op_idx).Cast<Op>();
+    const Op& op = output_graph().Get(op_idx).Cast<Op>();
     constexpr bool same_block_only = std::is_same<Op, PhiOp>::value;
     size_t hash = ComputeHash<same_block_only>(op);
     size_t start_index = hash & mask_;
@@ -159,11 +160,11 @@ class ValueNumberingAssembler : public Assembler {
         return op_idx;
       }
       if (entry.hash == hash) {
-        const Operation& entry_op = graph().Get(entry.value);
+        const Operation& entry_op = output_graph().Get(entry.value);
         if (entry_op.Is<Op>() &&
             (!same_block_only || entry.block == current_block()->index()) &&
             entry_op.Cast<Op>() == op) {
-          graph().RemoveLast();
+          output_graph().RemoveLast();
           return entry.value;
         }
       }

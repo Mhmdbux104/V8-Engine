@@ -1068,6 +1068,10 @@ Node* ScheduleBuilder::ProcessOperation(const PhiOp& op) {
 Node* ScheduleBuilder::ProcessOperation(const ProjectionOp& op) {
   return AddNode(common.Projection(op.index), {GetNode(op.input())});
 }
+Node* ScheduleBuilder::ProcessOperation(const StaticAssertOp&) {
+  // Static asserts should be (statically asserted and) removed by turboshaft.
+  UNREACHABLE();
+}
 
 std::pair<Node*, MachineType> ScheduleBuilder::BuildDeoptInput(
     FrameStateData::Iterator* it) {
