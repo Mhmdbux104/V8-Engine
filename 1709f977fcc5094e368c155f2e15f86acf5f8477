@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f794c287_25dc60f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-17T10:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ada73028_43db340b",
+      "revId": "1709f977fcc5094e368c155f2e15f86acf5f8477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b47cf208_8faa8e4a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2022-09-14T12:42:33Z",
       "side": 1,
       "message": "This should be capitalized: \"Worker\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "1709f977fcc5094e368c155f2e15f86acf5f8477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "267d8ba2_114b21c4",
+        "filename": "src/d8/d8-platforms.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-17T10:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24d44c63_b8da71bc",
       "range": {
         "startLine": 17,
         "startChar": 3,
