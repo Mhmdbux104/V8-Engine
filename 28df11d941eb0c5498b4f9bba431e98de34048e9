@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab064b9_a0066a1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-10-17T13:11:41Z",
+      "side": 1,
+      "message": "LGTM modulo a typo.",
+      "revId": "28df11d941eb0c5498b4f9bba431e98de34048e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481a0fbc_bbb17cc7",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5854,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-10-17T13:11:41Z",
+      "side": 1,
+      "message": "Typo: Scpoe -\u003e Scope",
+      "range": {
+        "startLine": 5854,
+        "startChar": 6,
+        "endLine": 5854,
+        "endChar": 11
+      },
+      "revId": "28df11d941eb0c5498b4f9bba431e98de34048e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
