@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0956f125_31313f97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-17T16:31:09Z",
+      "side": 1,
+      "message": "\u003e Can you explain the difference between \"every pattern\" and \"every subject pattern\"?\n\nSorry one extra \"pattern\" at the end, should have been \".. we would need to apply scf to every subject\".\n\nSubject is the input string to match the regular expression against.\nPattern is basically the regular expression itself.\n\nSo we use closeOver() in the pattern (just once per pattern, compiled and cached after the first execution) and don\u0027t apply scf() to the subject(s).\nHope this makes sense now?",
+      "parentUuid": "ef390fa7_c2cdc13d",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cdeacaa3_7820d643",
@@ -185,6 +209,24 @@
       "side": 1,
       "message": "I understand that this is an offline builder. It just seems odd to reduce the set by 30 characters rather than looking at all code points, or making some obvious reductions.\n\nThe set I am using in the sample code is something I came up with quickly. More could be done if motivated. (E.g., more ideographic scripts.) I also have an ICU ticket for looking into creating a new custom property like Case_Inert.\n\n[:C:] is all of\nCc\tControl\ta C0 or C1 control code\nCf\tFormat\ta format control character\nCs\tSurrogate\ta surrogate code point\nCo\tPrivate_Use\ta private-use character\nCn\tUnassigned\ta reserved unassigned code point or a noncharacter\nsee https://www.unicode.org/reports/tr44/#General_Category_Values\n\n[:Hani:] is all of the Han ideographs (Kanji)\n[:Hang:] is Hangul syllables",
       "parentUuid": "4e8bc8b0_b2d50dda",
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a167a4a3_a15a7bf8",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-17T16:31:09Z",
+      "side": 1,
+      "message": "To be perfectly honest: I wasn\u0027t able to find out how to create a UnicodeSet that creates all code points, but using the UnicodeSetIterator on the UnicodeSet is more readable than iterating over the valid code point range and skipping surrogates.",
+      "parentUuid": "8ebd67d6_f55a5d0c",
       "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
