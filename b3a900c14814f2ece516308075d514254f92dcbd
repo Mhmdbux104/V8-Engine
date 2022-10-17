@@ -124,6 +124,24 @@
       "parentUuid": "97e78c6b_28a73604",
       "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70cd98bd_466306ee",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-10-17T18:55:07Z",
+      "side": 1,
+      "message": "\u003e For build configuration, I\u0027m targeting a native Windows on Arm build:\n\nThanks for clarifying!\n\nIn the case you\u0027re building, the file src/trap-handler/handler-outside-simulator.cc should not get built.  In https://source.chromium.org/chromium/chromium/src/+/main:v8/BUILD.gn, it is conditionalised behind these conditions:\n\n```\n  } else if (v8_current_cpu \u003d\u003d \"arm64\") {\n...\n      if (current_cpu \u003d\u003d \"x64\" \u0026\u0026\n          (is_linux || is_chromeos || is_mac || is_win)) {\n        sources +\u003d [ \"src/trap-handler/handler-outside-simulator.cc\" ]\n      }\n```\n\nCan you debug why this file is apparently getting built?  You shouldn\u0027t be getting current_cpu \u003d\u003d \"x64\" if you are setting target_cpu \u003d\u003d \"arm64\".",
+      "parentUuid": "cdd5604c_00ba71b6",
+      "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

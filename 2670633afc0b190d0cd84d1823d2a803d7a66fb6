@@ -52,6 +52,46 @@
       "parentUuid": "132bc15c_ade33218",
       "revId": "2670633afc0b190d0cd84d1823d2a803d7a66fb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624fc3a6_479acc5a",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-10-17T18:55:07Z",
+      "side": 1,
+      "message": "This is not quite right, because ProbeMemory() and inline assembly are only needed for simulator builds, which are when V8_HOST_ARCH is different from V8_TARGET_ARCH.  I think the trap handler would work OK in MSVC in non-simulator x64 builds (while it\u0027s already disabled for non-simulator ARM64 builds).\n\nSo the MSVC case should be a subcase under the simulator case below -- see below.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 44
+      },
+      "revId": "2670633afc0b190d0cd84d1823d2a803d7a66fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19b806f_3404697c",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-10-17T18:55:07Z",
+      "side": 1,
+      "message": "What I\u0027m suggesting is that this should be:\n\n```\n#elif V8_TARGET_ARCH_ARM64 \u0026\u0026 V8_HOST_ARCH_X64 \u0026\u0026 \\\n    (V8_OS_LINUX || V8_OS_DARWIN || V8_OS_WIN)\n#if defined(_MSC_VER) \u0026\u0026 !defined(__clang__)\n#define V8_TRAP_HANDLER_SUPPORTED false\n#else\n#define V8_TRAP_HANDLER_VIA_SIMULATOR\n#define V8_TRAP_HANDLER_SUPPORTED true\n#endif\n```",
+      "revId": "2670633afc0b190d0cd84d1823d2a803d7a66fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
