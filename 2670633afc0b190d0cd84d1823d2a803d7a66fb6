@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98c10c3f_cbed23f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-10-17T23:40:48Z",
+      "side": 1,
+      "message": "\u003e I tried to implement what was expected here, but alas, I have a link error:\n\nI had a look, and I think that is happening partly because some of the files wrap their code in \"#if V8_TRAP_HANDLER_SUPPORTED\" and some don\u0027t:\n\n```\n$ git grep \u0027#if V8_TRAP_HANDLER_SUPPORTED\u0027\nsrc/trap-handler/handler-inside.cc:#if V8_TRAP_HANDLER_SUPPORTED\nsrc/trap-handler/handler-outside-posix.cc:#if V8_TRAP_HANDLER_SUPPORTED\nsrc/trap-handler/handler-outside-simulator.cc:#if V8_TRAP_HANDLER_SUPPORTED\nsrc/trap-handler/handler-outside-win.cc:#if V8_TRAP_HANDLER_SUPPORTED\ntest/unittests/wasm/trap-handler-posix-unittest.cc:#if V8_TRAP_HANDLER_SUPPORTED\ntest/unittests/wasm/trap-handler-win-unittest.cc:#if V8_TRAP_HANDLER_SUPPORTED\n\n$ git grep -L \u0027#if V8_TRAP_HANDLER_SUPPORTED\u0027 src/trap-handler/\nsrc/trap-handler/DEPS\nsrc/trap-handler/DIR_METADATA\nsrc/trap-handler/OWNERS\nsrc/trap-handler/handler-inside-posix.cc\nsrc/trap-handler/handler-inside-posix.h\nsrc/trap-handler/handler-inside-win.cc\nsrc/trap-handler/handler-inside-win.h\nsrc/trap-handler/handler-outside.cc\nsrc/trap-handler/handler-shared.cc\nsrc/trap-handler/trap-handler-internal.h\nsrc/trap-handler/trap-handler-simulator.h\nsrc/trap-handler/trap-handler.h\n```\n\nSo a simple fix is probably to wrap the code in handler-inside-win.cc with \"#if V8_TRAP_HANDLER_SUPPORTED\" to match the file it\u0027s calling into (handler-inside.cc).\n\nThat would be simpler than trying to get the conditionals to match between the C++ #define and GN, especially for configurations like this MSVC case where we don\u0027t have CI/CQ coverage.",
+      "parentUuid": "11bbf327_9e849c42",
+      "revId": "2670633afc0b190d0cd84d1823d2a803d7a66fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "624fc3a6_479acc5a",
         "filename": "src/trap-handler/trap-handler.h",
         "patchSetId": 4
