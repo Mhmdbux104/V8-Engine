@@ -106,6 +106,24 @@
       "parentUuid": "a2c45b6c_eee6a893",
       "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd5604c_00ba71b6",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-10-17T07:18:01Z",
+      "side": 1,
+      "message": "Ok, thanks for explaining this. I\u0027ll change this patch to disable trap handler (for MSVC only) then.\n\nFor build configuration, I\u0027m targeting a native Windows on Arm build:\n$ cat args.gn\nis_component_build \u003d false\nis_debug \u003d false\nv8_current_cpu \u003d \"arm64\"\nv8_target_cpu \u003d \"arm64\"\ntarget_cpu\u003d\"arm64\"\nuse_goma \u003d false\ngoma_dir \u003d \"None\"\nv8_enable_backtrace \u003d true\nv8_enable_disassembler \u003d true\nv8_enable_object_print \u003d true\nv8_enable_verify_heap \u003d true\nis_clang\u003dfalse # force using msvc\ndcheck_always_on\u003dtrue",
+      "parentUuid": "97e78c6b_28a73604",
+      "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
