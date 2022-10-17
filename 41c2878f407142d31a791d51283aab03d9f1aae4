@@ -16,6 +16,190 @@
       "message": "PTAL!",
       "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f358437f_a131aa19",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-17T11:17:48Z",
+      "side": 1,
+      "message": "I think you need a `if (keyed_mode.load_mode() !\u003d STANDARD_LOAD) return false` here, since LOAD_IGNORE_OUT_OF_BOUNDS assumes that you don\u0027t deopt of out-of-bounds (but return undefined instead)",
+      "range": {
+        "startLine": 1509,
+        "startChar": 34,
+        "endLine": 1509,
+        "endChar": 59
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "444905b7_5fb1f0dd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1543,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-17T11:17:48Z",
+      "side": 1,
+      "message": "this is done :)",
+      "range": {
+        "startLine": 1543,
+        "startChar": 0,
+        "endLine": 1543,
+        "endChar": 62
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eac099d_85a59279",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-17T11:17:48Z",
+      "side": 1,
+      "message": "nit: CheckInt32Condition or similar, to distinguish from e.g. CheckSmi (which just checks for the Smi bit)",
+      "range": {
+        "startLine": 1449,
+        "startChar": 5,
+        "endLine": 1449,
+        "endChar": 15
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc723b1_0dd99fe8",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-17T11:17:48Z",
+      "side": 1,
+      "message": "this sounds like a bug in requesting temporaries?",
+      "range": {
+        "startLine": 1874,
+        "startChar": 13,
+        "endLine": 1875,
+        "endChar": 52
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc4ecf3_3f02e180",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-17T11:17:48Z",
+      "side": 1,
+      "message": "might be worth deferring this so that this node isn\u0027t a Call node",
+      "range": {
+        "startLine": 1931,
+        "startChar": 0,
+        "endLine": 1940,
+        "endChar": 3
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41410dbf_331739cd",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1978,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-17T11:17:48Z",
+      "side": 1,
+      "message": "nit: hoist out of the block so that you can refer to `character` below without needing to talk about kReturnRegister0",
+      "range": {
+        "startLine": 1978,
+        "startChar": 4,
+        "endLine": 1978,
+        "endChar": 42
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b2e31b2_5d78793f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1992,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-17T11:17:48Z",
+      "side": 1,
+      "message": "it might be worth deferring the two-byte string path",
+      "range": {
+        "startLine": 1990,
+        "startChar": 0,
+        "endLine": 1992,
+        "endChar": 70
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e9a844_db43c51c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-17T11:17:48Z",
+      "side": 1,
+      "message": "not actually creating, right? Just getting a cached one?",
+      "range": {
+        "startLine": 2012,
+        "startChar": 5,
+        "endLine": 2012,
+        "endChar": 11
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
