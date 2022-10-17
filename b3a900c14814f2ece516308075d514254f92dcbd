@@ -142,6 +142,24 @@
       "parentUuid": "cdd5604c_00ba71b6",
       "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d06a156_0a0965a5",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-10-17T21:18:25Z",
+      "side": 1,
+      "message": "\u003e Can you debug why this file is apparently getting built? You shouldn\u0027t be getting current_cpu \u003d\u003d \"x64\" if you are setting target_cpu \u003d\u003d \"arm64\".\n\nI looked into this, and I see why handler-outside-simulator.cc is getting built in your case.\n\nIt is because V8 builds mksnapshot as a host tool, so that ends up being built with v8_current_cpu \u003d\u003d \"arm64\" and current_cpu \u003d\u003d \"x64\", so it uses the ARM64 simulator.  On Linux, if I use \u0027target_cpu \u003d \"arm64\"\u0027 in args.gn, this file gets built:\n\n$ find out/arm64/ -name handler-outside-simulator.o \nout/arm64/clang_x64_v8_arm64/obj/v8_base_without_compiler/handler-outside-simulator.o\n\nGiven that, I see that it does make sense that we would want to make the ARM64-simulator-on-x64 case build successfully with MSVC",
+      "parentUuid": "70cd98bd_466306ee",
+      "revId": "b3a900c14814f2ece516308075d514254f92dcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
