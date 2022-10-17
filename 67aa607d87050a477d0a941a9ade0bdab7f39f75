@@ -51,6 +51,24 @@
       "parentUuid": "f9b020a5_be4670d2",
       "revId": "67aa607d87050a477d0a941a9ade0bdab7f39f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d98441a_4edf9b1e",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-17T13:42:24Z",
+      "side": 1,
+      "message": "I added a new flag --turbo-rab-gsab. In case --harmony-rab-gsab is set without --turbo-rab-gsab, TurboFan will disable all optimizations that require the new logic to correctly access TAs/DVs.",
+      "parentUuid": "802a45ff_ffe13770",
+      "revId": "67aa607d87050a477d0a941a9ade0bdab7f39f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

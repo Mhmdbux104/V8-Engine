@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60baecc3_b7059850",
+        "filename": "src/base/container-utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-17T13:42:24Z",
+      "side": 1,
+      "message": "Done, although that feels very wrong!",
+      "parentUuid": "ee7d0cbc_dc1e516e",
+      "range": {
+        "startLine": 114,
+        "startChar": 26,
+        "endLine": 114,
+        "endChar": 44
+      },
+      "revId": "99988b4f43c2f6cb9bc9ff0635c6b02ef5172f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e76e47f_be0d5b0e",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab4e88a_cec9b964",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-17T13:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e76e47f_be0d5b0e",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 79
+      },
+      "revId": "99988b4f43c2f6cb9bc9ff0635c6b02ef5172f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e08e2f5b_31d935a0",
@@ -77,6 +125,24 @@
       "writtenOn": "2022-10-14T15:06:40Z",
       "side": 1,
       "message": "One could add something like\n```\nstatic_assert(\n    std::is_same_v\u003cT, U\u003e || \n    (std::is_same_v\u003cT, UIntPtrT\u003e \u0026\u0026 std::is_same_v\u003cU, Number\u003e)\n  );\n```\nlisting the used type combinations supported by simplified lowering.\nBut as you wish, not sure it\u0027s worth the effort.",
+      "revId": "99988b4f43c2f6cb9bc9ff0635c6b02ef5172f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "538206de_891d2f59",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-17T13:42:24Z",
+      "side": 1,
+      "message": "I think the SL should support a number of combinations out of the box. Don\u0027t think it makes much sense to either list them here explictly or limit them to some strict subset for no particular reason.",
+      "parentUuid": "e08e2f5b_31d935a0",
       "revId": "99988b4f43c2f6cb9bc9ff0635c6b02ef5172f9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
