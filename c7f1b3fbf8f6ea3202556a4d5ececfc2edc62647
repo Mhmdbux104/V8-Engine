@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "c7f1b3fbf8f6ea3202556a4d5ececfc2edc62647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5369b423_945b1d00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-17T15:07:48Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "c7f1b3fbf8f6ea3202556a4d5ececfc2edc62647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bfcbbcd_fa52005c",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-17T15:07:48Z",
+      "side": 1,
+      "message": "Can this be null? I guess only if we pass a {compilation_info} that was not yet compiled? Do we ever do that? Can we change that to DCHECK_NOT_NULL?",
+      "range": {
+        "startLine": 578,
+        "startChar": 6,
+        "endLine": 578,
+        "endChar": 32
+      },
+      "revId": "c7f1b3fbf8f6ea3202556a4d5ececfc2edc62647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
