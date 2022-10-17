@@ -1446,6 +1446,20 @@ void CheckJSObjectElementsBounds::GenerateCode(MaglevAssembler* masm,
   __ EmitEagerDeoptIf(above_equal, DeoptimizeReason::kOutOfBounds, this);
 }
 
+void CheckInt32::AllocateVreg(MaglevVregAllocationState* vreg_state) {
+  UseRegister(left_input());
+  UseRegister(right_input());
+}
+void CheckInt32::GenerateCode(MaglevAssembler* masm,
+                              const ProcessingState& state) {
+  __ cmpq(ToRegister(left_input()), ToRegister(right_input()));
+  __ EmitEagerDeoptIf(NegateCondition(ToCondition(condition_)), reason_, this);
+}
+void CheckInt32::PrintParams(std::ostream& os,
+                             MaglevGraphLabeller* graph_labeller) const {
+  os << "(" << condition_ << ")";
+}
+
 void DebugBreak::AllocateVreg(MaglevVregAllocationState* vreg_state) {}
 void DebugBreak::GenerateCode(MaglevAssembler* masm,
                               const ProcessingState& state) {
@@ -1849,6 +1863,163 @@ void StringLength::GenerateCode(MaglevAssembler* masm,
     __ Pop(tmp);
   }
   __ movl(ToRegister(result()), FieldOperand(object, String::kLengthOffset));
+}
+
+void StringAt::AllocateVreg(MaglevVregAllocationState* vreg_state) {
+  UseRegister(string_input());
+  UseRegister(index_input());
+  DefineAsRegister(vreg_state, this);
+  RequireSpecificTemporary(kReturnRegister0);
+  RequireSpecificTemporary(
+      rcx);  // This can be arbitrary, but `set_temporaries_needed()`
+             // were aliasing with kReturnRegister0;
+}
+void StringAt::GenerateCode(MaglevAssembler* masm,
+                            const ProcessingState& state) {
+  Register string_object = ToRegister(string_input());
+  Register index = ToRegister(index_input());
+  Register scratch1 = kReturnRegister0;
+  Register scratch2 = rcx;
+  Label done;
+
+  if (v8_flags.debug_code) {
+    // Check if {string_object} is a string.
+    __ AssertNotSmi(string_object);
+    __ LoadMap(scratch1, string_object);
+    __ CmpInstanceTypeRange(scratch1, scratch1, FIRST_STRING_TYPE,
+                            LAST_STRING_TYPE);
+    __ Check(below_equal, AbortReason::kUnexpectedValue);
+  }
+
+  Label seq_string;
+  Label cons_string;
+  Label sliced_string;
+  Label thin_string;
+  Label runtime_call;
+
+  Label create_string;
+  Label create_one_byte_string;
+
+  // We might need to try more than one time for ConsString, SlicedString and
+  // ThinString.
+  Label loop;
+  __ bind(&loop);
+
+  // Get instance type.
+  Register instance_type = scratch2;
+  __ LoadMap(instance_type, string_object);
+  __ mov_tagged(instance_type,
+                FieldOperand(instance_type, Map::kInstanceTypeOffset));
+
+  {
+    Register representation = scratch1;
+    __ movl(representation, instance_type);
+    __ andl(representation, Immediate(kStringRepresentationMask));
+    __ cmpl(representation, Immediate(kSeqStringTag));
+    __ j(equal, &seq_string);
+    __ cmpl(representation, Immediate(kConsStringTag));
+    __ j(equal, &cons_string);
+    __ cmpl(representation, Immediate(kSlicedStringTag));
+    __ j(equal, &sliced_string);
+    __ cmpl(representation, Immediate(kThinStringTag));
+    __ j(equal, &thin_string);
+    // TODO(victorgomes): Add fast path for external strings.
+    // Fallthrough to runtime call.
+  }
+
+  __ bind(&runtime_call);
+  {
+    __ Push(string_object);
+    __ SmiTag(index);
+    __ Push(index);
+    // This call does not throw nor can deopt.
+    __ CallRuntime(Runtime::kStringCharCodeAt);
+    __ SmiUntag(kReturnRegister0);
+    __ jmp(&create_string);
+  }
+
+  __ bind(&cons_string);
+  {
+    __ CompareRoot(FieldOperand(string_object, ConsString::kSecondOffset),
+                   RootIndex::kempty_string);
+    __ j(not_equal, &runtime_call);
+    __ DecompressAnyTagged(
+        string_object, FieldOperand(string_object, ConsString::kFirstOffset));
+    __ jmp(&loop);  // Try again with first string.
+  }
+
+  __ bind(&sliced_string);
+  {
+    Register offset = rcx;
+    __ movl(offset, FieldOperand(string_object, SlicedString::kOffsetOffset));
+    __ SmiUntag(offset);
+    __ DecompressAnyTagged(
+        string_object,
+        FieldOperand(string_object, SlicedString::kParentOffset));
+    __ addl(index, offset);
+    __ jmp(&loop);
+  }
+
+  __ bind(&thin_string);
+  {
+    __ DecompressAnyTagged(
+        string_object, FieldOperand(string_object, ThinString::kActualOffset));
+    __ jmp(&loop);
+  }
+
+  __ bind(&seq_string);
+  {
+    Label two_byte_string;
+    __ andl(instance_type, Immediate(kStringEncodingMask));
+    __ cmpl(instance_type, Immediate(kTwoByteStringTag));
+    __ j(equal, &two_byte_string);
+
+    Register character = kReturnRegister0;
+    __ movzxbl(character, FieldOperand(string_object, index, times_1,
+                                       SeqOneByteString::kHeaderSize));
+    __ jmp(&create_one_byte_string);
+    __ bind(&two_byte_string);
+    __ movzxwl(character, FieldOperand(string_object, index, times_2,
+                                       SeqTwoByteString::kHeaderSize));
+    // Fallthrough to create string.
+  }
+
+  __ bind(&create_string);
+  __ cmpl(kReturnRegister0, Immediate(String::kMaxOneByteCharCode));
+  __ j(less_equal, &create_one_byte_string);
+
+  // Create two byte string. Character is located in kReturnRegister0.
+  {
+    Register result_string = ToRegister(result());
+    RegisterSnapshot save_registers = register_snapshot();
+    __ Push(kReturnRegister0);  // Spill character before inlined allocation.
+    AllocateRaw(masm, save_registers, result_string,
+                SeqTwoByteString::SizeFor(1));
+    __ LoadRoot(kScratchRegister, RootIndex::kStringMap);
+    __ StoreTaggedField(FieldOperand(result_string, HeapObject::kMapOffset),
+                        kScratchRegister);
+    __ StoreTaggedField(FieldOperand(result_string, Name::kRawHashFieldOffset),
+                        Immediate(Name::kEmptyHashField));
+    __ StoreTaggedField(FieldOperand(result_string, String::kLengthOffset),
+                        Immediate(1));
+    __ Pop(kScratchRegister);  // Restore character.
+    __ movw(FieldOperand(result_string, SeqTwoByteString::kHeaderSize),
+            kScratchRegister);
+    __ jmp(&done);
+  }
+
+  // Create one byte string. Character is located in kReturnRegister0.
+  __ bind(&create_one_byte_string);
+  {
+    // Load string from a predefined table.
+    Register character = kReturnRegister0;
+    Register table = scratch2;
+    __ LoadRoot(table, RootIndex::kSingleCharacterStringTable);
+    __ DecompressAnyTagged(ToRegister(result()),
+                           FieldOperand(table, character, times_tagged_size,
+                                        FixedArray::kHeaderSize));
+  }
+  __ bind(&done);
 }
 
 void DefineNamedOwnGeneric::AllocateVreg(
