@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c6e37c_1a2c05d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-17T17:31:45Z",
+      "side": 1,
+      "message": "Ok, so you do need a kind of closure, and my sample\u0027s scfDirect() won\u0027t help you because when the input contains \u0027k\u0027 it doesn\u0027t add \u0027K\u0027 and the Kelvin sign.\n\nIn upstream ICU, if I added a UnicodeSet::closeOver() option that\n- computes the closure of code points (adding not replacing) but only for scf\n- *replaces* strings with their scf versions like in the sample code\n\nwould you call that?\n\nIt should patch easily on top of your version of ICU, and the patch would disappear next spring when Chromium updatest to ICU 73.",
+      "parentUuid": "0956f125_31313f97",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cdeacaa3_7820d643",
@@ -227,6 +251,24 @@
       "side": 1,
       "message": "To be perfectly honest: I wasn\u0027t able to find out how to create a UnicodeSet that creates all code points, but using the UnicodeSetIterator on the UnicodeSet is more readable than iterating over the valid code point range and skipping surrogates.",
       "parentUuid": "8ebd67d6_f55a5d0c",
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f84ab6b_19e627e2",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1249238
+      },
+      "writtenOn": "2022-10-17T17:31:45Z",
+      "side": 1,
+      "message": "Ok.\nThe simplest way to get a set of all code points is `UnicodeSet all(0, 0x10FFFF);`\nYou can also use `UnicodeSet all(u\"[:any:]\", status);`\nOf course, if you do want to just iterate over all code points, you could just for-loop over 0..10FFFF. You don\u0027t need a set or set iterator for that.\n\nAnd I don\u0027t see you skipping surrogate code points.",
+      "parentUuid": "a167a4a3_a15a7bf8",
       "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
