@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a07d02_ecd8264c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-17T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f358437f_a131aa19",
+      "range": {
+        "startLine": 1509,
+        "startChar": 34,
+        "endLine": 1509,
+        "endChar": 59
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "444905b7_5fb1f0dd",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-17T11:17:48Z",
       "side": 1,
       "message": "this is done :)",
+      "range": {
+        "startLine": 1543,
+        "startChar": 0,
+        "endLine": 1543,
+        "endChar": 62
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15cf3b03_6c789bc3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1543,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-17T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "444905b7_5fb1f0dd",
       "range": {
         "startLine": 1543,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17653a2_59bbc1b2",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-17T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eac099d_85a59279",
+      "range": {
+        "startLine": 1449,
+        "startChar": 5,
+        "endLine": 1449,
+        "endChar": 15
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfc723b1_0dd99fe8",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-10-17T11:17:48Z",
       "side": 1,
       "message": "this sounds like a bug in requesting temporaries?",
+      "range": {
+        "startLine": 1874,
+        "startChar": 13,
+        "endLine": 1875,
+        "endChar": 52
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d5bb41_43079216",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-17T13:25:54Z",
+      "side": 1,
+      "message": "Maybe, I will investigate in another CL. I changed that to use the normal set_temporaries_needed since my motivation was to remove a move in the runtime_call. I don\u0027t think it is worth the hassle.",
+      "parentUuid": "bfc723b1_0dd99fe8",
       "range": {
         "startLine": 1874,
         "startChar": 13,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e817dec_c8185ed4",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-17T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fc4ecf3_3f02e180",
+      "range": {
+        "startLine": 1931,
+        "startChar": 0,
+        "endLine": 1940,
+        "endChar": 3
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41410dbf_331739cd",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-10-17T11:17:48Z",
       "side": 1,
       "message": "nit: hoist out of the block so that you can refer to `character` below without needing to talk about kReturnRegister0",
+      "range": {
+        "startLine": 1978,
+        "startChar": 4,
+        "endLine": 1978,
+        "endChar": 42
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87de85b8_f4631a9d",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1978,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-17T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41410dbf_331739cd",
       "range": {
         "startLine": 1978,
         "startChar": 4,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4b6946_db0e204a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1992,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-17T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b2e31b2_5d78793f",
+      "range": {
+        "startLine": 1990,
+        "startChar": 0,
+        "endLine": 1992,
+        "endChar": 70
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0e9a844_db43c51c",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-10-17T11:17:48Z",
       "side": 1,
       "message": "not actually creating, right? Just getting a cached one?",
+      "range": {
+        "startLine": 2012,
+        "startChar": 5,
+        "endLine": 2012,
+        "endChar": 11
+      },
+      "revId": "41c2878f407142d31a791d51283aab03d9f1aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "933a8cb8_53212218",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-17T13:25:54Z",
+      "side": 1,
+      "message": "Right. Renamed!",
+      "parentUuid": "e0e9a844_db43c51c",
       "range": {
         "startLine": 2012,
         "startChar": 5,
