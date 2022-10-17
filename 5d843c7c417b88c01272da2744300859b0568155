@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf29fea_eb3e4be3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-17T10:53:29Z",
+      "side": 1,
+      "message": "The CL LGTM, except for one issue. We can land it once this is fixed. Thanks a lot for your work!",
+      "revId": "5d843c7c417b88c01272da2744300859b0568155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c1a75f_0c73ccc3",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3740,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-17T10:53:29Z",
+      "side": 1,
+      "message": "This adds this to all pipelines, even though it\u0027s only useful for the CSA pipeline since it\u0027s the only one adding unnnecessary conversions. How about only enabling `BitcastElisionPhase` for CSA?",
+      "range": {
+        "startLine": 3740,
+        "startChar": 2,
+        "endLine": 3740,
+        "endChar": 29
+      },
+      "revId": "5d843c7c417b88c01272da2744300859b0568155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
