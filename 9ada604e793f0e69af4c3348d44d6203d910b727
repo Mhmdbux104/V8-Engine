@@ -144,6 +144,30 @@
       },
       "revId": "9ada604e793f0e69af4c3348d44d6203d910b727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112f459f_51b08337",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 5
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-17T14:26:31Z",
+      "side": 1,
+      "message": "Discussed offline, will improve this in follow up CL.",
+      "parentUuid": "07d1c1c7_069bc170",
+      "range": {
+        "startLine": 1334,
+        "startChar": 3,
+        "endLine": 1334,
+        "endChar": 47
+      },
+      "revId": "9ada604e793f0e69af4c3348d44d6203d910b727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
