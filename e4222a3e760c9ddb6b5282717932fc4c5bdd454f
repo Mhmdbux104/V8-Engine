@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91382c43_3451343d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 56
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-18T08:46:28Z",
+      "side": 1,
+      "message": "still not done ...",
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f187d606_49a16474",
+        "filename": "src/compiler/turboshaft/layered-hash-map.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-18T08:46:28Z",
+      "side": 1,
+      "message": "How about calling this `InsertNewKey` and adding a `DCHECK` that the key is actually new.\nI think we should also mention the restriction of not being able to update values once they are set in the high-level comment above the class.",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 13
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b4c8d5_5b425253",
+        "filename": "src/compiler/turboshaft/layered-hash-map.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-18T08:46:28Z",
+      "side": 1,
+      "message": "to be removed?",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 28
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba09a33_94d6c973",
+        "filename": "src/compiler/turboshaft/layered-hash-map.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-18T08:46:28Z",
+      "side": 1,
+      "message": "I think we should `CHECK` for 32bit overflow here. It\u0027s unlikely to hit it, but it could lead to memory corruption otherwise.",
+      "range": {
+        "startLine": 152,
+        "startChar": 35,
+        "endLine": 152,
+        "endChar": 64
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e42894_ffa8f19e",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-18T08:46:28Z",
+      "side": 1,
+      "message": "This seems a bit verbose. How setting this based on a `current_origin` field in the base assembler that\u0027s set in the `OptimizationPhase` / whoever visits blocks.",
+      "range": {
+        "startLine": 552,
+        "startChar": 40,
+        "endLine": 552,
+        "endChar": 48
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5479fdb_91729d27",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-18T08:46:28Z",
+      "side": 1,
+      "message": "I think this should be in the header. It\u0027s short enough and putting it here prevents inlining.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93aaf4b7_2728ce07",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-18T08:46:28Z",
+      "side": 1,
+      "message": "How about making this a method on the operators, it looks like the callsite could actually know the operator type anyway. Plus it would be nice documentation in the operator definitions.\nI\u0027d suggest to have a method\n```\nbase::Vector\u003cconst RegisterRepresentation\u003e outputs();\n```\nso that we can also model multiple outputs, with `ProjectionOp` picking the corresponding output from its input\u0027s `outputs()`.",
+      "range": {
+        "startLine": 618,
+        "startChar": 39,
+        "endLine": 618,
+        "endChar": 64
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90917495_9c24f917",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-18T08:46:28Z",
+      "side": 1,
+      "message": "How about allocating some additional `Zone` data wrapping around the `CallInterfaceDescriptor` and adding a `base::Vector\u003cconst RegisterRepresentation` for the outputs there.",
+      "range": {
+        "startLine": 660,
+        "startChar": 0,
+        "endLine": 663,
+        "endChar": 40
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e9b1710_ea7cde69",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-18T08:46:28Z",
+      "side": 1,
+      "message": "How about `state_values().size()`? At least a DCHECK would be good.",
+      "range": {
+        "startLine": 1598,
+        "startChar": 47,
+        "endLine": 1598,
+        "endChar": 68
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "514deb3f_65d438de",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-18T08:46:28Z",
+      "side": 1,
+      "message": "How about `state_values()[idx]`?",
+      "range": {
+        "startLine": 1599,
+        "startChar": 55,
+        "endLine": 1599,
+        "endChar": 75
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2446e29_d46a7a33",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-18T08:46:28Z",
+      "side": 1,
+      "message": "It would be good to connect the two implementations of CanBeUsedAsInput using assertions. Or how about generating this implementation using macros? Ideally, we would add it to operator properties I think, since it\u0027s actually static for all operators.",
+      "range": {
+        "startLine": 1970,
+        "startChar": 12,
+        "endLine": 1970,
+        "endChar": 28
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf3b0c9_7d5f152d",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-18T08:46:28Z",
+      "side": 1,
+      "message": "How about getting rid of this now, we always compute dominators for graphs, so we can also make use of the information to visit blocks in the right order :)\nNot necessarily in this CL, just saying.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 59
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a20200a_60a08fbd",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-18T08:46:28Z",
+      "side": 1,
+      "message": "If this is moved into the switch, the condition becomes static. We could also make CreateOldToNewMapping a template, which would remove the need to switch on the opcode to determine the representation.",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 5
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
