@@ -436,11 +436,12 @@ void LocalHeap::InvokeGCEpilogueCallbacksInSafepoint(GCType gc_type,
   gc_epilogue_callbacks_.Invoke(gc_type, flags);
 }
 
-void LocalHeap::NotifyObjectSizeChange(
-    HeapObject object, int old_size, int new_size,
-    ClearRecordedSlots clear_recorded_slots) {
+void LocalHeap::NotifyObjectSizeChange(HeapObject object, int old_size,
+                                       int new_size,
+                                       ClearRecordedSlots clear_recorded_slots,
+                                       Heap::TrimOrigin origin) {
   heap()->NotifyObjectSizeChange(object, old_size, new_size,
-                                 clear_recorded_slots);
+                                 clear_recorded_slots, origin);
 }
 
 }  // namespace internal
