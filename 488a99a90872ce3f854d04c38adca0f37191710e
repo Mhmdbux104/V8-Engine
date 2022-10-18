@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1d8fec_36173291",
+        "filename": "src/wasm/wasm-arguments.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-10-18T00:47:53Z",
+      "side": 1,
+      "message": "Not sure if we can modify value_kind_size() for ref types...",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "488a99a90872ce3f854d04c38adca0f37191710e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
