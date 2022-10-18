@@ -73,6 +73,30 @@
       },
       "revId": "068bc62dfc5103038ad49d298efd984457002559",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbdbae30_e788dfd6",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-18T17:40:38Z",
+      "side": 1,
+      "message": "`GCTracer::Scope` unfortunately doesn\u0027t know whether we pass the epoch as a parameter or not. This is only relevant to the TRACE_EVENT* macros.\nI can make a SLOW_DCHECK if you prefer. Then most builds should not have it. Wdyt?",
+      "parentUuid": "0375201a_29bef2bc",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 11
+      },
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
