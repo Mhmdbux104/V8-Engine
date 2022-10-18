@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b11e21d_0a520b5a",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1481,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-18T07:56:46Z",
+      "side": 1,
+      "message": "Should we add this to bazel as well? https://source.chromium.org/chromium/chromium/src/+/main:v8/bazel/defs.bzl;drc\u003d6e4dea75e8e66d47bbfb0b0832400e32e6e57620;l\u003d122",
+      "range": {
+        "startLine": 1481,
+        "startChar": 5,
+        "endLine": 1481,
+        "endChar": 24
+      },
+      "revId": "17f14ca826fea619eabc4b4e9c9e4c38322451bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
