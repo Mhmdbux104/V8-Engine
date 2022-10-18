@@ -52,6 +52,74 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "958db4f0_9c7f7922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-18T18:25:22Z",
+      "side": 1,
+      "message": "LGTM with a few suggestions.\nFeel free to ignore them.",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d5314d_0697d4a1",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-18T18:25:22Z",
+      "side": 1,
+      "message": "At first, I believed that this way you would be reporting these two scopes twice:\n- Once for the current event, on line 459.\n- Once more, for the previous event, which now becomes current and will eventually be reported.\n\nBut this does not seem to be the case, as a young GC does not report these two scopes.\n\nHowever, it may be a good idea to move the numbers from current to previous before line 459 and, in some subsequent CL, to make sure that we are not overlooking interesting scopes with non-zero values when reporting.",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36f3ede_5faf6f97",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-18T18:25:22Z",
+      "side": 1,
+      "message": "This could have been two `DCHECK`s and, in fact, the first part here is not necessary anymore. It follows directly from line 519.",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc6dfdea_b8412067",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-18T18:25:22Z",
+      "side": 1,
+      "message": "This could be two `DCHECK`s, same as above.\nThe first part has now become equivalent to `current_.type !\u003d Event::SCAVENGER`, as we know it\u0027s a young generation event. I\u0027m not sure if you should prefer it.",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0375201a_29bef2bc",
@@ -95,6 +163,132 @@
         "endLine": 36,
         "endChar": 11
       },
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e4a73b5_3dd7082e",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-18T18:25:22Z",
+      "side": 1,
+      "message": "`GCTracer::Scope` is also inlined so I\u0027m not sure if it would make a difference even if it was possible.\n\nI don\u0027t quite understand, however, what the `DCHECK` is really for. You want to make sure that these scopes will not be accidentally used with `TRACE_GC`, instead of `TRACE_GC_EPOCH`? Are they the only scopes that should always be used like this?",
+      "parentUuid": "0375201a_29bef2bc",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 11
+      },
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ad1476_d2e6fd33",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2372,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-18T18:25:22Z",
+      "side": 1,
+      "message": "I believe the comment above refers to this line only.\nLeave a blank line here?",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21821567_7aa36827",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-18T18:25:22Z",
+      "side": 1,
+      "message": "\"Young\" sweeping, instead of \"minor\", for consistency with the other names?",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9080014_956ca798",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-18T18:25:22Z",
+      "side": 1,
+      "message": "How about hiding this logic in the sweeper and just keep one method?\n```\nheap()-\u003esweeper()-\u003eGetTracingScope(identity(), is_main_thread)\n```",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "161774ba_737f2de3",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-18T18:25:22Z",
+      "side": 1,
+      "message": "s/joininig/joining/",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4885c188_e3a0fc48",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-18T18:25:22Z",
+      "side": 1,
+      "message": "With my previous suggestion:\n```\nauto kind \u003d is_joining_thread ? ThreadKind::kMain : ThreadKind::kBackground;\nauto scope_id \u003d sweeper.GetTracingScope(NEW_SPACE, is_joining_thread);\n```\nyou can avoid the duplication. Not sure if the `SweepNonNewSpaces` method will be necessary, after that.",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375fb131_2c31559c",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-18T18:25:22Z",
+      "side": 1,
+      "message": "Out of curiosity, why do we need this twice?",
       "revId": "068bc62dfc5103038ad49d298efd984457002559",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
