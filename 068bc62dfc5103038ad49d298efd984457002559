@@ -33,6 +33,46 @@
       "message": "ptal",
       "revId": "068bc62dfc5103038ad49d298efd984457002559",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26bfbab2_5a9d0b57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-18T14:24:39Z",
+      "side": 1,
+      "message": "lgtm, I don\u0027t have a better suggestions to structure the accounting",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0375201a_29bef2bc",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-18T14:24:39Z",
+      "side": 1,
+      "message": "Not sure how I like a DCHECK in this scope as it\u0027s inlined everywhere. Can we put that somewhere in `GCTracer::Scope`? (Not sure there\u0027s a better place.)",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 11
+      },
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
