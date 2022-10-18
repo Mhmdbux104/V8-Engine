@@ -12,15 +12,15 @@
 #endif  // !V8_OS_DARWIN
 
 #if defined(_MSC_VER) && !defined(__clang__)
-// MSVC does not accept inline assembly
-#include <intrin.h>
+#if V8_TRAP_HANDLER_SUPPORTED
 extern "C" uintptr_t ProbeMemory(uintptr_t address, uintptr_t pc) {
-  // @pc parameter is unused.
-  // This intrinsic guarantees that a load from address will be done.
-  __iso_volatile_load8(reinterpret_cast<char*>(address));
-  return 0;
+  // The first instruction of this function should be a load from address.
+  // To guarantee this using MSVC, we need to write a separate assembly file, as
+  // inline assembly is not supported. For now, just leave it as unimplemented.
+  static_assert(0, "inline assembly not supported by MSVC");
 }
 extern "C" void v8_probe_memory_continuation() {}
+#endif
 #else
 // Define the ProbeMemory function declared in trap-handler-simulators.h.
 asm(
