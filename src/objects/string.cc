@@ -198,7 +198,8 @@ void InitExternalPointerFieldsDuringExternalization(String string, Map new_map,
 }  // namespace
 
 template <typename IsolateT>
-void String::MakeThin(IsolateT* isolate, String internalized) {
+void String::MakeThin(IsolateT* isolate, String internalized,
+                      Heap::TrimOrigin origin) {
   DisallowGarbageCollection no_gc;
   DCHECK_NE(*this, internalized);
   DCHECK(internalized.IsInternalizedString());
@@ -255,10 +256,11 @@ void String::MakeThin(IsolateT* isolate, String internalized) {
   int size_delta = old_size - ThinString::kSize;
   if (size_delta != 0) {
     if (!Heap::IsLargeObject(thin)) {
+      const ClearRecordedSlots clear_recorded_slots =
+          may_contain_recorded_slots ? ClearRecordedSlots::kYes
+                                     : ClearRecordedSlots::kNo;
       isolate->heap()->NotifyObjectSizeChange(thin, old_size, ThinString::kSize,
-                                              may_contain_recorded_slots
-                                                  ? ClearRecordedSlots::kYes
-                                                  : ClearRecordedSlots::kNo);
+                                              clear_recorded_slots, origin);
     } else {
       // We don't need special handling for the combination IsLargeObject &&
       // may_contain_recorded_slots, because indirect strings never get that
@@ -269,9 +271,9 @@ void String::MakeThin(IsolateT* isolate, String internalized) {
 }
 
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::MakeThin(
-    Isolate* isolate, String internalized);
+    Isolate* isolate, String internalized, Heap::TrimOrigin origin);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::MakeThin(
-    LocalIsolate* isolate, String internalized);
+    LocalIsolate* isolate, String internalized, Heap::TrimOrigin origin);
 
 template <typename T>
 bool String::MarkForExternalizationDuringGC(Isolate* isolate, T* resource) {
@@ -376,8 +378,8 @@ void String::MakeExternalDuringGC(Isolate* isolate, T* resource) {
   DCHECK(!isolate->heap()->IsLargeObject(*this));
   DCHECK(!StringShape(*this).IsIndirect());
 
-  isolate->heap()->NotifyObjectSizeChange(*this, size, new_size,
-                                          ClearRecordedSlots::kNo);
+  isolate->heap()->NotifyObjectSizeChange(
+      *this, size, new_size, ClearRecordedSlots::kNo, Heap::TrimOrigin::kGC);
 
   // The external pointer slots must be initialized before the new map is
   // installed. Otherwise, a GC marking thread may see the new map before the
