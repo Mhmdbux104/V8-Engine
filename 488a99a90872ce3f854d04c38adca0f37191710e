@@ -22,6 +22,30 @@
       },
       "revId": "488a99a90872ce3f854d04c38adca0f37191710e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d04bed58_d7fe0e06",
+        "filename": "src/wasm/wasm-arguments.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-10-18T12:16:24Z",
+      "side": 1,
+      "message": "I think you want t.value_kind_*full*_size(), which does exactly this: return the uncompressed size for ref types, and value_kind_size() for numeric types.",
+      "parentUuid": "ae1d8fec_36173291",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "488a99a90872ce3f854d04c38adca0f37191710e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
