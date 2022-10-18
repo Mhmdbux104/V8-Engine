@@ -78,7 +78,7 @@ class Sweeper {
   enum AddPageMode { REGULAR, READD_TEMPORARY_REMOVED_PAGE };
   enum class SweepingMode { kEagerDuringGC, kLazyOrConcurrent };
 
-  Sweeper(Heap* heap);
+  explicit Sweeper(Heap* heap);
   ~Sweeper();
 
   bool sweeping_in_progress() const { return sweeping_in_progress_; }
@@ -137,7 +137,6 @@ class Sweeper {
     }
     callback(OLD_SPACE);
     callback(CODE_SPACE);
-    callback(MAP_SPACE);
     callback(SHARED_SPACE);
   }
 

@@ -786,8 +786,6 @@ SnapshotSpace GetSnapshotSpace(HeapObject object) {
         return SnapshotSpace::kOld;
       case CODE_SPACE:
         return SnapshotSpace::kCode;
-      case MAP_SPACE:
-        return SnapshotSpace::kMap;
       case SHARED_SPACE:
       case SHARED_LO_SPACE:
       case CODE_LO_SPACE:
