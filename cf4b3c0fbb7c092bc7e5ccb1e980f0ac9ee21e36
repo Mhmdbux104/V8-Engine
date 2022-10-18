@@ -33,6 +33,40 @@
       "message": "lgtm",
       "revId": "cf4b3c0fbb7c092bc7e5ccb1e980f0ac9ee21e36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b99faf_b36f901e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-18T09:47:27Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "cf4b3c0fbb7c092bc7e5ccb1e980f0ac9ee21e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "281aff6c_324357ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-18T09:47:27Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "cf4b3c0fbb7c092bc7e5ccb1e980f0ac9ee21e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
