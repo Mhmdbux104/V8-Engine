@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62e6bd26_fb670b12",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-10-18T19:05:15Z",
+      "side": 1,
+      "message": "\u003e Considering trap_handler can\u0027t be used anytime with MSVC due to missing inline assembly, I don\u0027t see why it would be wrong.\n\nThat is not the case, as I said in my earlier comment -- \"I think the trap handler would work OK in MSVC in non-simulator x64 builds\".  If you think that is wrong, maybe you could say why?\n\nCan you try out this change, please, and tell me whether it works for you? --\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3964232",
+      "parentUuid": "c9b276a3_468a7250",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 44
+      },
+      "revId": "2670633afc0b190d0cd84d1823d2a803d7a66fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b19b806f_3404697c",
         "filename": "src/trap-handler/trap-handler.h",
         "patchSetId": 4
