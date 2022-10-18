@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f4d8ee_2f4d3b9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2022-10-18T23:31:50Z",
+      "side": 1,
+      "message": "BTW, assuming I bisected correctly, this CL breaks 32-bit MSVC: https://ci.chromium.org/ui/p/pdfium/builders/try/win_xfa_msvc_32/16389/overview\n\nCan you take a look?",
+      "revId": "d097af6635a9773079d00cd9845c22f48a074c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
