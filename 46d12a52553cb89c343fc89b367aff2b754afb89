@@ -35,6 +35,120 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55af0d27_138d1123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-18T16:26:02Z",
+      "side": 1,
+      "message": "I like the approach! I am not through yet, will need to continue on Thursday. Some first comments below.",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f076c651_c47ca9dc",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-18T16:26:02Z",
+      "side": 1,
+      "message": "Don\u0027t we also need to return the memory to the zone (via `Zone::DeleteArray`, mostly for statistics)?",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e10e045_5081df89",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-18T16:26:02Z",
+      "side": 1,
+      "message": "nit: `typename` instead of `class` (for consistency)",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ef9c79_b383c6ad",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-18T16:26:02Z",
+      "side": 1,
+      "message": "Why is this dance needed? For the case of `ZoneVector\u003cconst Foo\u003e`? Do we ever do that?",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c8e74c_1786adbf",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-18T16:26:02Z",
+      "side": 1,
+      "message": "what about a single\n  template\u003ctypename... Args\u003e\n  void emplace(size_t target, Args\u0026\u0026.. args) {\n    new (\u0026data[target]) T(std::forward\u003cArgs\u003e(args)...);\n  }",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 59
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3defafbc_526d3540",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-18T16:26:02Z",
+      "side": 1,
+      "message": "Adding default values here (0, 0, nullptr) makes some constructor definitions a bit shorter, and does not hurt the ones that overwrite the fields anyway.",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 11
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5805e32a_0414efb4",
