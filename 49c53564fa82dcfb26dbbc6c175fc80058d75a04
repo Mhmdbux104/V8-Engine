@@ -16,6 +16,23 @@
       "message": "Nice, thanks for cleaning this up!\n\nThe node integration bot is unhappy, though:\nnot ok 3181 parallel/test-worker-message-port-wasm-threads\n  ---\n  duration_ms: 0.12\n  severity: fail\n  exitcode: 9\n  stack: |-\n    /b/s/w/ir/cache/builder/node-ci/out/Release/node: bad option: --experimental-wasm-threads\n    \nThis needs to be fixed on the Node side first, see https://v8.dev/docs/node-integration",
       "revId": "49c53564fa82dcfb26dbbc6c175fc80058d75a04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d8878d2_52bcb4c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-10-18T22:25:19Z",
+      "side": 1,
+      "message": "Created https://github.com/v8/node/pull/149 (CCing syg for context since I asked him to review the PR)",
+      "revId": "49c53564fa82dcfb26dbbc6c175fc80058d75a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
