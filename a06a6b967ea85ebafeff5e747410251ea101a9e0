@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2195f848_41ab7b45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-10-18T08:15:32Z",
+      "side": 1,
+      "message": "After different try with BUILD.gn, I finally stubbed needed function.",
+      "revId": "a06a6b967ea85ebafeff5e747410251ea101a9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
