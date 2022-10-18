@@ -33,6 +33,24 @@
       "message": "lgtm.\nare you planning to back-merge it to M108?",
       "revId": "bb09e9f04dc783865b3056ad69e6c2fb1a79b270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71edac63_e058fb00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-18T12:20:08Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s necessary. We didn\u0027t see regressions on this CL, only on the general switch to std::shared_mutex on all platforms. And that only only landed in M-109 anyway.",
+      "parentUuid": "bf20ef7a_cfc9ec0f",
+      "revId": "bb09e9f04dc783865b3056ad69e6c2fb1a79b270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
