@@ -52,11 +52,23 @@ class CWasmArgumentsPacker {
   static int TotalSize(const FunctionSig* sig) {
     int return_size = 0;
     for (ValueType t : sig->returns()) {
-      return_size += t.value_kind_size();
+      bool is_ref_type =
+          t.kind() == ValueKind::kRef || t.kind() == ValueKind::kRefNull;
+      if (is_ref_type) {
+        return_size += kSystemPointerSize;
+      } else {
+        return_size += t.value_kind_size();
+      }
     }
     int param_size = 0;
     for (ValueType t : sig->parameters()) {
-      param_size += t.value_kind_size();
+      bool is_ref_type =
+          t.kind() == ValueKind::kRef || t.kind() == ValueKind::kRefNull;
+      if (is_ref_type) {
+        param_size += kSystemPointerSize;
+      } else {
+        param_size += t.value_kind_size();
+      }
     }
     return std::max(return_size, param_size);
   }
