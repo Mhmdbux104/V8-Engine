@@ -75,6 +75,9 @@ bool TryFindLandingPad(uintptr_t fault_addr, uintptr_t* landing_pad) {
   }
   return false;
 }
+#else
+// If !V8_TRAP_HANDLER_SUPPORTED, we stub this function.
+bool TryFindLandingPad(uintptr_t, uintptr_t*) { return false; }
 #endif  // V8_TRAP_HANDLER_SUPPORTED
 
 }  // namespace trap_handler
