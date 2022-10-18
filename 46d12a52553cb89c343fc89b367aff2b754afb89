@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2833586c_9ccb6eef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-18T08:31:47Z",
+      "side": 1,
+      "message": "PTAL:\nClemens as main reviewer.\nTobias for src/compiler/.\nLeszek for src/deoptimizer/ and src/maglev/.\n\nThis saves 375 KB of binary size on x64, and 96 KB on android_arm.\n\nI should probably add some tests... but we\u0027re also getting pretty good test coverage via existing tests and even the build itself: it took many fixes to make it through mksnapshot without failing.",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
