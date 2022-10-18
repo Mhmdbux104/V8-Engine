@@ -191,6 +191,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6efc5b4_9ca1baec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-10-18T13:07:25Z",
+      "side": 1,
+      "message": "One more thought on strings:\nIf we use UnicodeSet (and maybe other icu classes) more throughout the parser instead of at selected spots where we need to convert to/from our own `CharacterRange`s and using UnicodeSet\u0027s methods for intersection/subtraction/union, getting scf versions also for strings from closeOver() will surely be beneficial.",
+      "parentUuid": "5e4c5feb_8febb7a6",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "073bd4f8986139c5c3c92b0438263b0313a52c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cdeacaa3_7820d643",
