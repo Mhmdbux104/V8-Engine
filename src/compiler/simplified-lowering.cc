@@ -2972,8 +2972,8 @@ class RepresentationSelector {
         }
         return;
       }
-      case IrOpcode::kCheckBigInt64: {
-        if (InputIs(node, Type::BigInt())) {
+      case IrOpcode::kCheckedBigIntToBigInt64: {
+        if (InputIs(node, Type::SignedBigInt64())) {
           VisitNoop<T>(node, truncation);
         } else {
           VisitUnop<T>(node, UseInfo::AnyTagged(),

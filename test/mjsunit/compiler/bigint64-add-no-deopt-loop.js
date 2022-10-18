@@ -12,10 +12,10 @@
   assertEquals(1n, f(0n, 1n));
   assertEquals(5n, f(2n, 3n));
   %OptimizeFunctionOnNextCall(f);
-  assertEquals(9n, f(4n, 5n));
+  assertEquals(-(2n ** 63n), f(-(2n ** 63n), 0n));
   assertOptimized(f);
   // CheckBigInt64 should trigger deopt.
-  assertEquals(-(2n ** 63n), f(-(2n ** 63n), 0n));
+  assertEquals(-(2n ** 63n) - 1n, f(-(2n ** 63n) - 1n, 0n));
   if (%Is64Bit()) {
     assertUnoptimized(f);
 
@@ -23,10 +23,10 @@
     assertEquals(1n, f(0n, 1n));
     assertEquals(5n, f(2n, 3n));
     %OptimizeFunctionOnNextCall(f);
-    assertEquals(9n, f(4n, 5n));
+    assertEquals(-(2n ** 63n), f(-(2n ** 63n), 0n));
     assertOptimized(f);
     // Ensure there is no deopt loop.
-    assertEquals(-(2n ** 63n), f(-(2n ** 63n), 0n));
+    assertEquals(-(2n ** 63n) - 1n, f(-(2n ** 63n) - 1n, 0n));
     assertOptimized(f);
   }
 })();

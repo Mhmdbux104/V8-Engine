@@ -84,7 +84,7 @@ class EffectControlLinearizer {
   Node* LowerCheckReceiverOrNullOrUndefined(Node* node, Node* frame_state);
   Node* LowerCheckString(Node* node, Node* frame_state);
   Node* LowerCheckBigInt(Node* node, Node* frame_state);
-  Node* LowerCheckBigInt64(Node* node, Node* frame_state);
+  Node* LowerCheckedBigIntToBigInt64(Node* node, Node* frame_state);
   Node* LowerCheckSymbol(Node* node, Node* frame_state);
   void LowerCheckIf(Node* node, Node* frame_state);
   Node* LowerCheckedInt32Add(Node* node, Node* frame_state);
@@ -1009,8 +1009,8 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
     case IrOpcode::kCheckBigInt:
       result = LowerCheckBigInt(node, frame_state);
       break;
-    case IrOpcode::kCheckBigInt64:
-      result = LowerCheckBigInt64(node, frame_state);
+    case IrOpcode::kCheckedBigIntToBigInt64:
+      result = LowerCheckedBigIntToBigInt64(node, frame_state);
       break;
     case IrOpcode::kCheckInternalizedString:
       result = LowerCheckInternalizedString(node, frame_state);
@@ -2937,8 +2937,8 @@ Node* EffectControlLinearizer::LowerCheckBigInt(Node* node, Node* frame_state) {
   return value;
 }
 
-Node* EffectControlLinearizer::LowerCheckBigInt64(Node* node,
-                                                  Node* frame_state) {
+Node* EffectControlLinearizer::LowerCheckedBigIntToBigInt64(Node* node,
+                                                            Node* frame_state) {
   DCHECK(machine()->Is64());
 
   auto done = __ MakeLabel();
@@ -2947,18 +2947,6 @@ Node* EffectControlLinearizer::LowerCheckBigInt64(Node* node,
   Node* value = node->InputAt(0);
   const CheckParameters& params = CheckParametersOf(node->op());
 
-  // Check for Smi.
-  Node* smi_check = ObjectIsSmi(value);
-  __ DeoptimizeIf(DeoptimizeReason::kSmi, params.feedback(), smi_check,
-                  frame_state);
-
-  // Check for BigInt.
-  Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
-  Node* bi_check = __ TaggedEqual(value_map, __ BigIntMapConstant());
-  __ DeoptimizeIfNot(DeoptimizeReason::kWrongInstanceType, params.feedback(),
-                     bi_check, frame_state);
-
-  // Check for BigInt64.
   Node* bitfield = __ LoadField(AccessBuilder::ForBigIntBitfield(), value);
   __ GotoIfNot(__ Word32Equal(bitfield, __ Int32Constant(0)), &if_not_zero);
   __ Goto(&done);
@@ -2969,18 +2957,22 @@ Node* EffectControlLinearizer::LowerCheckBigInt64(Node* node,
     Node* length =
         __ Word32And(bitfield, __ Int32Constant(BigInt::LengthBits::kMask));
     __ DeoptimizeIfNot(
-        DeoptimizeReason::kWrongInstanceType, params.feedback(),
+        DeoptimizeReason::kNotABigInt64, params.feedback(),
         __ Word32Equal(length, __ Int32Constant(uint32_t{1}
                                                 << BigInt::LengthBits::kShift)),
         frame_state);
 
+    Node* sign = __ ChangeUint32ToUint64(
+        __ Word32And(bitfield, __ Int32Constant(BigInt::SignBits::kMask)));
     Node* lsd =
         __ LoadField(AccessBuilder::ForBigIntLeastSignificantDigit64(), value);
-    // Accepted small BigInts are in the range [-2^63 + 1, 2^63 - 1].
-    // Excluding -2^63 from the range makes the check simpler and faster.
+
+    // Subtract the sign bit from the least significant digit to check BigInt64
+    // precisely in a branchless way.
     Node* bi64_check = __ Uint64LessThanOrEqual(
-        lsd, __ Int64Constant(std::numeric_limits<int64_t>::max()));
-    __ DeoptimizeIfNot(DeoptimizeReason::kWrongInstanceType, params.feedback(),
+        __ Int64Sub(lsd, sign),
+        __ Int64Constant(std::numeric_limits<int64_t>::max()));
+    __ DeoptimizeIfNot(DeoptimizeReason::kNotABigInt64, params.feedback(),
                        bi64_check, frame_state);
     __ Goto(&done);
   }
