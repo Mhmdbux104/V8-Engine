@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686090f3_41d48fae",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-18T09:36:54Z",
+      "side": 0,
+      "message": "Isn\u0027t it worth keeping the flag to turn this off individually?",
+      "range": {
+        "startLine": 2004,
+        "startChar": 12,
+        "endLine": 2004,
+        "endChar": 40
+      },
+      "revId": "5eb4be2e4e1d0a17d30bc41c94a0b8aae4dea9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
