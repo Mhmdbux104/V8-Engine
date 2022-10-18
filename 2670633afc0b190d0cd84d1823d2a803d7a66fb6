@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b276a3_468a7250",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-10-18T08:29:02Z",
+      "side": 1,
+      "message": "Considering trap_handler can\u0027t be used anytime with MSVC due to missing inline assembly, I don\u0027t see why it would be wrong. Don\u0027t forget it\u0027s only deactivated for MSVC builds, not for any other compiler.",
+      "parentUuid": "3dd3da27_3b1ac76b",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 44
+      },
+      "revId": "2670633afc0b190d0cd84d1823d2a803d7a66fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b19b806f_3404697c",
