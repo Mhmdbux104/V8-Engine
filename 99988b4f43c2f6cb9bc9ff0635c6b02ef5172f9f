@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc389589_472ee3f4",
+        "filename": "src/base/container-utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-18T07:15:28Z",
+      "side": 1,
+      "message": "Wait, wasn\u0027t this relaxed recently?\n\nLooks like the announcement was \"[C-announce] References and Reference Parameters\", linking to this doc:\n\nhttps://docs.google.com/document/d/1dr_E2ixgndwD21FUGH3Vz-FhX5n5meRjgKrsAkn3VoQ/edit\n\n-\u003e \"Going forward, please use references (rather than pointers) when a parameter is non-optional. \"\n\nAlso the style guide:\n\nhttps://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs\n\n\"non-optional output and input/output parameters should usually be references (which cannot be null)\"\n\nThe Chromium style says:\n\nhttps://chromium.googlesource.com/chromium/src/+/HEAD/styleguide/c++/c++.md#object-ownership-and-calling-conventions\n\n\"When functions need to take raw or smart pointers as parameters...\"\n\nbut I\u0027d argue they no longer *need* to take raw pointers, since the bg style guide was updated.",
+      "parentUuid": "60baecc3_b7059850",
+      "range": {
+        "startLine": 114,
+        "startChar": 26,
+        "endLine": 114,
+        "endChar": 44
+      },
+      "revId": "99988b4f43c2f6cb9bc9ff0635c6b02ef5172f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e76e47f_be0d5b0e",
