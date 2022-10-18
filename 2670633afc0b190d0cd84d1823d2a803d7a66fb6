@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd3da27_3b1ac76b",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-10-18T08:18:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "624fc3a6_479acc5a",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 44
+      },
+      "revId": "2670633afc0b190d0cd84d1823d2a803d7a66fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b19b806f_3404697c",
@@ -108,6 +132,24 @@
       "writtenOn": "2022-10-17T18:55:07Z",
       "side": 1,
       "message": "What I\u0027m suggesting is that this should be:\n\n```\n#elif V8_TARGET_ARCH_ARM64 \u0026\u0026 V8_HOST_ARCH_X64 \u0026\u0026 \\\n    (V8_OS_LINUX || V8_OS_DARWIN || V8_OS_WIN)\n#if defined(_MSC_VER) \u0026\u0026 !defined(__clang__)\n#define V8_TRAP_HANDLER_SUPPORTED false\n#else\n#define V8_TRAP_HANDLER_VIA_SIMULATOR\n#define V8_TRAP_HANDLER_SUPPORTED true\n#endif\n```",
+      "revId": "2670633afc0b190d0cd84d1823d2a803d7a66fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51775f7_a5914268",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1556597
+      },
+      "writtenOn": "2022-10-18T08:18:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b19b806f_3404697c",
       "revId": "2670633afc0b190d0cd84d1823d2a803d7a66fb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
