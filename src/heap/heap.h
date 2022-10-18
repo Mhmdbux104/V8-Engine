@@ -220,6 +220,8 @@ class Heap {
 
   enum class HeapGrowingMode { kSlow, kConservative, kMinimal, kDefault };
 
+  enum class TrimOrigin { kRuntime, kGC };
+
   enum HeapState {
     NOT_IN_GC,
     SCAVENGE,
@@ -521,7 +523,9 @@ class Heap {
   void CreateFillerObjectAtBackground(Address addr, int size);
 
   template <typename T>
-  void CreateFillerForArray(T object, int elements_to_trim, int bytes_to_trim);
+  void CreateFillerForArray(
+      T object, int elements_to_trim, int bytes_to_trim,
+      Heap::TrimOrigin origin = Heap::TrimOrigin::kRuntime);
 
   bool CanMoveObjectStart(HeapObject object);
 
@@ -535,8 +539,9 @@ class Heap {
                                                       int elements_to_trim);
 
   // Trim the given array from the right.
-  V8_EXPORT_PRIVATE void RightTrimFixedArray(FixedArrayBase obj,
-                                             int elements_to_trim);
+  V8_EXPORT_PRIVATE void RightTrimFixedArray(
+      FixedArrayBase obj, int elements_to_trim,
+      TrimOrigin origin = TrimOrigin::kRuntime);
   void RightTrimWeakFixedArray(WeakFixedArray obj, int elements_to_trim);
 
   // Converts the given boolean condition to JavaScript boolean value.
@@ -1122,7 +1127,8 @@ class Heap {
   // GC will fill this area with a filler object and might clear recorded slots
   // in that area.
   void NotifyObjectSizeChange(HeapObject, int old_size, int new_size,
-                              ClearRecordedSlots clear_recorded_slots);
+                              ClearRecordedSlots clear_recorded_slots,
+                              TrimOrigin origin = TrimOrigin::kRuntime);
 
   // ===========================================================================
   // Deoptimization support API. ===============================================

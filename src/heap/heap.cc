@@ -3410,7 +3410,8 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
   return new_object;
 }
 
-void Heap::RightTrimFixedArray(FixedArrayBase object, int elements_to_trim) {
+void Heap::RightTrimFixedArray(FixedArrayBase object, int elements_to_trim,
+                               Heap::TrimOrigin origin) {
   const int len = object.length();
   DCHECK_LE(elements_to_trim, len);
   DCHECK_GE(elements_to_trim, 0);
@@ -3429,7 +3430,8 @@ void Heap::RightTrimFixedArray(FixedArrayBase object, int elements_to_trim) {
     bytes_to_trim = elements_to_trim * kDoubleSize;
   }
 
-  CreateFillerForArray<FixedArrayBase>(object, elements_to_trim, bytes_to_trim);
+  CreateFillerForArray<FixedArrayBase>(object, elements_to_trim, bytes_to_trim,
+                                       origin);
 }
 
 void Heap::RightTrimWeakFixedArray(WeakFixedArray object,
@@ -3439,12 +3441,13 @@ void Heap::RightTrimWeakFixedArray(WeakFixedArray object,
   // invalidates them.
   DCHECK_EQ(gc_state(), MARK_COMPACT);
   CreateFillerForArray<WeakFixedArray>(object, elements_to_trim,
-                                       elements_to_trim * kTaggedSize);
+                                       elements_to_trim * kTaggedSize,
+                                       TrimOrigin::kGC);
 }
 
 template <typename T>
 void Heap::CreateFillerForArray(T object, int elements_to_trim,
-                                int bytes_to_trim) {
+                                int bytes_to_trim, Heap::TrimOrigin origin) {
   DCHECK(object.IsFixedArrayBase() || object.IsByteArray() ||
          object.IsWeakFixedArray());
 
@@ -3480,7 +3483,8 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
   if (!IsLargeObject(object)) {
     NotifyObjectSizeChange(
         object, old_size, old_size - bytes_to_trim,
-        clear_slots ? ClearRecordedSlots::kYes : ClearRecordedSlots::kNo);
+        clear_slots ? ClearRecordedSlots::kYes : ClearRecordedSlots::kNo,
+        origin);
     HeapObject filler = HeapObject::FromAddress(new_end);
     // Clear the mark bits of the black area that belongs now to the filler.
     // This is an optimization. The sweeper will release black fillers anyway.
@@ -3811,13 +3815,17 @@ void Heap::NotifyObjectLayoutChange(
 }
 
 void Heap::NotifyObjectSizeChange(HeapObject object, int old_size, int new_size,
-                                  ClearRecordedSlots clear_recorded_slots) {
+                                  ClearRecordedSlots clear_recorded_slots,
+                                  TrimOrigin origin) {
   old_size = ALIGN_TO_ALLOCATION_ALIGNMENT(old_size);
   new_size = ALIGN_TO_ALLOCATION_ALIGNMENT(new_size);
   DCHECK_LE(new_size, old_size);
   if (new_size == old_size) return;
 
   UpdateInvalidatedObjectSize(object, new_size);
+
+  DCHECK_IMPLIES(origin == TrimOrigin::kGC, gc_state() == MARK_COMPACT);
+  DCHECK_IMPLIES(origin == TrimOrigin::kRuntime, gc_state() == NOT_IN_GC);
 
   const bool is_background = LocalHeap::Current() != nullptr;
   DCHECK_IMPLIES(is_background,
@@ -3828,6 +3836,10 @@ void Heap::NotifyObjectSizeChange(HeapObject object, int old_size, int new_size,
 
   const ClearFreedMemoryMode clear_memory_mode =
       ClearFreedMemoryMode::kDontClearFreedMemory;
+
+  if (origin == TrimOrigin::kGC) {
+    clear_recorded_slots = ClearRecordedSlots::kNo;
+  }
 
   const Address filler = object.address() + new_size;
   const int filler_size = old_size - new_size;
@@ -6158,7 +6170,8 @@ void Heap::ClearRecordedSlotRange(Address start, Address end) {
   Page* page = Page::FromAddress(start);
   DCHECK(!page->IsLargePage());
   if (!page->InYoungGeneration()) {
-    DCHECK_EQ(page->owner_identity(), OLD_SPACE);
+    DCHECK(page->owner_identity() == OLD_SPACE ||
+           page->owner_identity() == SHARED_SPACE);
 
     if (!page->SweepingDone()) {
       RememberedSet<OLD_TO_NEW>::RemoveRange(page, start, end,

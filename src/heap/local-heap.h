@@ -155,7 +155,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
       AllocationAlignment alignment = kTaggedAligned);
 
   void NotifyObjectSizeChange(HeapObject object, int old_size, int new_size,
-                              ClearRecordedSlots clear_recorded_slots);
+                              ClearRecordedSlots clear_recorded_slots,
+                              Heap::TrimOrigin origin);
 
   bool is_main_thread() const { return is_main_thread_; }
   bool deserialization_complete() const {

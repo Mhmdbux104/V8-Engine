@@ -2898,7 +2898,7 @@ class StringForwardingTableCleaner final {
     marking_state_->WhiteToBlack(forward_string);
     // Transition the original string to a ThinString and override the
     // forwarding index with the correct hash.
-    original_string.MakeThin(isolate_, forward_string);
+    original_string.MakeThin(isolate_, forward_string, Heap::TrimOrigin::kGC);
     // Record the slot in the old-to-old remembered set. This is
     // required as the internalized string could be relocated during
     // compaction.
@@ -3420,12 +3420,12 @@ void MarkCompactCollector::TrimEnumCache(Map map, DescriptorArray descriptors) {
   FixedArray keys = enum_cache.keys();
   int to_trim = keys.length() - live_enum;
   if (to_trim <= 0) return;
-  heap_->RightTrimFixedArray(keys, to_trim);
+  heap_->RightTrimFixedArray(keys, to_trim, Heap::TrimOrigin::kGC);
 
   FixedArray indices = enum_cache.indices();
   to_trim = indices.length() - live_enum;
   if (to_trim <= 0) return;
-  heap_->RightTrimFixedArray(indices, to_trim);
+  heap_->RightTrimFixedArray(indices, to_trim, Heap::TrimOrigin::kGC);
 }
 
 void MarkCompactCollector::ClearWeakCollections() {
