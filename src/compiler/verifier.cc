@@ -2043,7 +2043,7 @@ void ScheduleVerifier::Run(Schedule* schedule) {
   }
 
   // Verify that all blocks reachable from start are in the RPO.
-  BoolVector marked(static_cast<int>(count), false, zone);
+  BoolVector marked(count, false, zone);
   {
     ZoneQueue<BasicBlock*> queue(zone);
     queue.push(start);
