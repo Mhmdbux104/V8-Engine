@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "e965ad2b334a1dc09e81b15242fdafe470b3d02f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e877047e_4a05dd40",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6163,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-18T17:59:02Z",
+      "side": 1,
+      "message": "Please add a comment on what\u0027s happening from inside the GC here :)",
+      "range": {
+        "startLine": 6163,
+        "startChar": 63,
+        "endLine": 6163,
+        "endChar": 64
+      },
+      "revId": "e965ad2b334a1dc09e81b15242fdafe470b3d02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
