@@ -16,6 +16,178 @@
       "message": "Hey Nico, please take a look at the CL.",
       "revId": "7facc2ac59d741508756a63db208e793204498cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3e00ab_03857200",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-18T14:49:43Z",
+      "side": 1,
+      "message": "A few comments.\n\nWhat about the other `bigint64-...-no-deopt-loop.js` tests. Don\u0027t they need to be adapted?\n\nPlease also reenable the test you disabled in the other CL.",
+      "revId": "7facc2ac59d741508756a63db208e793204498cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3c33403_e1624d00",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-18T14:49:43Z",
+      "side": 1,
+      "message": "This only works if the mask is exactly `0x00000001`, we should add a `static_assert` here so that we notice when the mask if ever changed (and also to document that the below code exploits that fact).",
+      "range": {
+        "startLine": 2965,
+        "startChar": 3,
+        "endLine": 2966,
+        "endChar": 75
+      },
+      "revId": "7facc2ac59d741508756a63db208e793204498cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb753bb_9df9dd2b",
+        "filename": "src/compiler/redundancy-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-18T14:49:43Z",
+      "side": 1,
+      "message": "I just noticed this. Could we add the other operators here as well?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 35
+      },
+      "revId": "7facc2ac59d741508756a63db208e793204498cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c70a14_86f57d36",
+        "filename": "src/compiler/redundancy-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-18T14:49:43Z",
+      "side": 1,
+      "message": "Oh we actually handle the case here where they ARE different, so then the below case for the BigInt stuff should recognize them as subsuming even if they have different feedback, I guess?",
+      "range": {
+        "startLine": 139,
+        "startChar": 6,
+        "endLine": 139,
+        "endChar": 24
+      },
+      "revId": "7facc2ac59d741508756a63db208e793204498cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697b790b_04375d53",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-18T14:49:43Z",
+      "side": 1,
+      "message": "If we know that `output_type` is `BigInt` we don\u0027t need to add this check.",
+      "range": {
+        "startLine": 508,
+        "startChar": 6,
+        "endLine": 509,
+        "endChar": 74
+      },
+      "revId": "7facc2ac59d741508756a63db208e793204498cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1bbea1_84feda0c",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-18T14:49:43Z",
+      "side": 1,
+      "message": "Add a `CHECK(input_type.Is(Type::BigInt()))` before this line.",
+      "revId": "7facc2ac59d741508756a63db208e793204498cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292a60db_f98d1a31",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-18T14:49:43Z",
+      "side": 1,
+      "message": "Is this case even used? I don\u0027t think we insert that node before SimplifiedLowering?",
+      "range": {
+        "startLine": 2975,
+        "startChar": 11,
+        "endLine": 2975,
+        "endChar": 48
+      },
+      "revId": "7facc2ac59d741508756a63db208e793204498cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6f130e_c00ad55e",
+        "filename": "test/mjsunit/compiler/bigint64-add-no-deopt-loop.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-18T14:49:43Z",
+      "side": 1,
+      "message": "We should also have a test that coveres the positive limit for deopt.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "7facc2ac59d741508756a63db208e793204498cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
