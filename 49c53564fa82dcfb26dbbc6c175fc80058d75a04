@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9340297_24ee5979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-10-19T21:51:23Z",
+      "side": 1,
+      "message": "Updated node to get rid of this flag in https://chromium-review.googlesource.com/c/v8/node-ci/+/3965294.",
+      "parentUuid": "223a2407_9f277bdc",
+      "revId": "49c53564fa82dcfb26dbbc6c175fc80058d75a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6ee685a_0e0d7f3a",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-10-18T22:36:33Z",
       "side": 1,
       "message": "Quick question as I\u0027m not sure if I understand how use counters work, should we be counting when decoding each opcode, or have a more central way of detecting when a module uses one of these feature opcodes? IIRC, exception handling + SIMD gate use counters on flags though that doesn\u0027t seem correct either in cases where we\u0027ve already shipped.",
+      "revId": "49c53564fa82dcfb26dbbc6c175fc80058d75a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa8efe3_d77bf6df",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3682,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-10-19T21:51:23Z",
+      "side": 1,
+      "message": "This CL shouldn\u0027t change any behavior around use counters; this is just inlining the bit of CHECK_PROTOTYPE_OPCODE that\u0027s actually running today.\n\nAs to how we count, `Add` here as a method on an EnumSet, so it just ensures a bit is set. Thus we\u0027re not \"counting\" opcodes, just counting that we saw at least one.",
+      "parentUuid": "e6ee685a_0e0d7f3a",
       "revId": "49c53564fa82dcfb26dbbc6c175fc80058d75a04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
