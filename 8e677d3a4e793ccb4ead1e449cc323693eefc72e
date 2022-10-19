@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047c44f1_a51eb4f9",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:15:47Z",
+      "side": 1,
+      "message": "Personally, I don\u0027t find these reference wrappers worth the effort and would just use a pointer, but it\u0027s up to you.",
+      "range": {
+        "startLine": 301,
+        "startChar": 22,
+        "endLine": 301,
+        "endChar": 45
+      },
+      "revId": "8e677d3a4e793ccb4ead1e449cc323693eefc72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c424e5b8_fdc0241e",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:15:47Z",
+      "side": 1,
+      "message": "This can emit new operations and thereby invalidate the references to the input frame states. Or maybe that\u0027s OK because the memory is not actually recycled, so it kind of stays valid? In any case, we should find an answer for this kind of issue.",
+      "range": {
+        "startLine": 334,
+        "startChar": 44,
+        "endLine": 334,
+        "endChar": 59
+      },
+      "revId": "8e677d3a4e793ccb4ead1e449cc323693eefc72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c91f02_5841c827",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:15:47Z",
+      "side": 1,
+      "message": "Can we move the conversion to `RegisterRepresentation` into the `state_value_type` getter? Eventually, I\u0027d think we want to deprecate `MachineType` anyway.",
+      "range": {
+        "startLine": 354,
+        "startChar": 37,
+        "endLine": 356,
+        "endChar": 68
+      },
+      "revId": "8e677d3a4e793ccb4ead1e449cc323693eefc72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75accaf1_1e33049e",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:15:47Z",
+      "side": 1,
+      "message": "we?",
+      "range": {
+        "startLine": 384,
+        "startChar": 37,
+        "endLine": 384,
+        "endChar": 41
+      },
+      "revId": "8e677d3a4e793ccb4ead1e449cc323693eefc72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -273,6 +273,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7e34e2f_24813d26",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:15:47Z",
+      "side": 1,
+      "message": "How about adding a `DCHECK` that there is no variable yet?",
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a20200a_60a08fbd",
         "filename": "src/compiler/turboshaft/optimization-phase.h",
         "patchSetId": 56
@@ -289,6 +306,213 @@
         "startChar": 0,
         "endLine": 384,
         "endChar": 5
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606ee783_a3cb2777",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:15:47Z",
+      "side": 1,
+      "message": "I wouldn\u0027t call this hoisting, it\u0027s more like we inlined the block, therefore the current block became the only predecessor of the inlined block.",
+      "range": {
+        "startLine": 460,
+        "startChar": 27,
+        "endLine": 460,
+        "endChar": 34
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed3c673b_9ef83a0f",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:15:47Z",
+      "side": 1,
+      "message": "`ReduceStaticAssert` for consistency? Also, `OptimizationPhase` should always use the canonical version with all the parameters in case we introduce short-hands later.",
+      "range": {
+        "startLine": 686,
+        "startChar": 21,
+        "endLine": 686,
+        "endChar": 33
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51bc4261_739bbb17",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:15:47Z",
+      "side": 1,
+      "message": "It would be nice to have a better error message here, something like printing the input that hasn\u0027t been reduced to `true`. I think we do something like this already for Turbofan.",
+      "range": {
+        "startLine": 1073,
+        "startChar": 2,
+        "endLine": 1073,
+        "endChar": 16
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9bea0a4_47b1f775",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:15:47Z",
+      "side": 1,
+      "message": "Instead of `vars_`, how about calling it `merged_vars_`?",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 9
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e925f9_d17b56e3",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:15:47Z",
+      "side": 1,
+      "message": "The `new_block` here is already bound, so you can drop this argument. Which makes me wonder if you need the one with custom block at all?",
+      "range": {
+        "startLine": 105,
+        "startChar": 32,
+        "endLine": 105,
+        "endChar": 41
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed00f88_6d068295",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:15:47Z",
+      "side": 1,
+      "message": "How about `CreateFreshVariable` or `NewFreshVarible`. It\u0027s not too ambiguous, but using `Get` for creating new things is generally easily misunderstood.",
+      "range": {
+        "startLine": 138,
+        "startChar": 12,
+        "endLine": 138,
+        "endChar": 28
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01e2982_8bd02b1f",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:15:47Z",
+      "side": 1,
+      "message": "`seen_` seems to be unused.",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 18
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c867ea_eb2d9ce9",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:15:47Z",
+      "side": 1,
+      "message": "I think this `queue_` will only ever contain a single element ... since we\u0027re just walking up the dominator chain anyway.",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 36
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b940aee3_c295cb30",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:15:47Z",
+      "side": 1,
+      "message": "I don\u0027t think this distinction is necessary.",
+      "range": {
+        "startLine": 212,
+        "startChar": 6,
+        "endLine": 218,
+        "endChar": 7
       },
       "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
