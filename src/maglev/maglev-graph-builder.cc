@@ -680,7 +680,7 @@ void MaglevGraphBuilder::VisitLdaConstant() {
 bool MaglevGraphBuilder::TrySpecializeLoadContextSlotToFunctionContext(
     ValueNode** context, size_t* depth, int slot_index,
     ContextSlotMutability slot_mutability) {
-  DCHECK(compilation_unit_->info()->specialize_to_function_context());
+  // DCHECK(compilation_unit_->info()->specialize_to_function_context());
 
   size_t new_depth = *depth;
   base::Optional<compiler::ContextRef> maybe_context_ref =
@@ -889,6 +889,31 @@ void MaglevGraphBuilder::VisitTestTypeOf() {
   ValueNode* value = GetAccumulatorTagged();
   // TODO(victorgomes): Add fast path for constants.
   SetAccumulator(AddNewNode<TestTypeOf>({value}, literal));
+}
+
+bool MaglevGraphBuilder::TryBuildScriptContextConstantAccess(
+    const compiler::GlobalAccessFeedback& global_access_feedback) {
+  if (!global_access_feedback.immutable()) return false;
+
+  base::Optional<compiler::ObjectRef> maybe_slot_value =
+      global_access_feedback.script_context().get(
+          global_access_feedback.slot_index());
+  if (!maybe_slot_value) return false;
+
+  SetAccumulator(GetConstant(maybe_slot_value.value()));
+  return true;
+}
+
+bool MaglevGraphBuilder::TryBuildScriptContextAccess(
+    const compiler::GlobalAccessFeedback& global_access_feedback) {
+  if (!global_access_feedback.IsScriptContextSlot()) return false;
+  if (TryBuildScriptContextConstantAccess(global_access_feedback)) return true;
+
+  auto script_context = GetConstant(global_access_feedback.script_context());
+  SetAccumulator(AddNewNode<LoadTaggedField>(
+      {script_context},
+      Context::OffsetOfElementAt(global_access_feedback.slot_index())));
+  return true;
 }
 
 bool MaglevGraphBuilder::TryBuildPropertyCellAccess(
@@ -1815,7 +1840,11 @@ void MaglevGraphBuilder::BuildLoadGlobal(
   const compiler::GlobalAccessFeedback& global_access_feedback =
       access_feedback.AsGlobalAccess();
 
-  if (TryBuildPropertyCellAccess(global_access_feedback)) return;
+  if (TryBuildScriptContextAccess(global_access_feedback)) {
+    return;
+  } else if (TryBuildPropertyCellAccess(global_access_feedback)) {
+    return;
+  }
 
   // TODO(leszeks): Handle the IsScriptContextSlot case.
 
