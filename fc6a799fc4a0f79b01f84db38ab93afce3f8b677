@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "590b404c_263c0ca3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3817,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-19T11:58:07Z",
+      "side": 1,
+      "message": "There is a method with the same name as well in Heap. I was thinking about renaming this enum but since this was only a problem here and not from the call sites of NotifyObjectSizeChange I chose not to.",
+      "parentUuid": "346ae900_1e6ce5b8",
+      "range": {
+        "startLine": 3817,
+        "startChar": 4,
+        "endLine": 3817,
+        "endChar": 8
+      },
+      "revId": "fc6a799fc4a0f79b01f84db38ab93afce3f8b677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a58193ba_b7d8a0b2",
         "filename": "src/heap/heap.cc",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-19T11:42:43Z",
       "side": 1,
       "message": "this can be a little more readable if you just write `const auto` as the type is already present on the assignment.",
+      "range": {
+        "startLine": 3850,
+        "startChar": 8,
+        "endLine": 3850,
+        "endChar": 29
+      },
+      "revId": "fc6a799fc4a0f79b01f84db38ab93afce3f8b677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e958d6_bd630d0a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3850,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-19T11:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a58193ba_b7d8a0b2",
       "range": {
         "startLine": 3850,
         "startChar": 8,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-19T11:42:43Z",
       "side": 1,
       "message": "nit: here as well",
+      "range": {
+        "startLine": 3853,
+        "startChar": 8,
+        "endLine": 3853,
+        "endChar": 28
+      },
+      "revId": "fc6a799fc4a0f79b01f84db38ab93afce3f8b677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b6a86b4_c74faba0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3853,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-19T11:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecbf70ea_e334f65a",
       "range": {
         "startLine": 3853,
         "startChar": 8,
