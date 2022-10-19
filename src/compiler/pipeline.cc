@@ -1189,6 +1189,13 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
     return AbortOptimization(BailoutReason::kFunctionTooBig);
   }
 
+  if (v8_flags.trace_opt) {
+    std::cout << "Compiling " << Brief(*compilation_info()->closure())
+              << " with Turbofan\n";
+    BytecodeArray::Disassemble(compilation_info()->bytecode_array(), std::cout);
+    compilation_info()->closure()->feedback_vector().Print(std::cout);
+  }
+
   if (!v8_flags.always_turbofan) {
     compilation_info()->set_bailout_on_uninitialized();
   }
