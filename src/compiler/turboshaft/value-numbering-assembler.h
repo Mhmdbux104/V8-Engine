@@ -51,10 +51,10 @@ namespace turboshaft {
 //
 // For the approach describe above (the pseudocode and the paragraph before it)
 // to be correct, a node should only be replaced by a node defined in blocks
-// that dominate the current block. Thus, this assembler should only be used
-// with OptimizationPhases that iterate the graph in VisitOrder::kDominator
-// order. Then, when going down the dominator tree, we add nodes to the hashmap,
-// and when going back up the dominator tree, we remove nodes from the hashmap.
+// that dominate the current block. Thus, this assembler relies on the fact that
+// OptimizationPhases that iterate the graph dominator order. Then, when going
+// down the dominator tree, we add nodes to the hashmap, and when going back up
+// the dominator tree, we remove nodes from the hashmap.
 //
 // In order to efficiently remove all the nodes of a given block from the
 // hashmap, we maintain a linked-list of hashmap entries per block (this way, we
@@ -76,32 +76,33 @@ class ValueNumberingAssembler : public Assembler {
   using Base = Assembler;
 
  public:
-  ValueNumberingAssembler(Graph* graph, Zone* phase_zone)
-      : Assembler(graph, phase_zone),
+  ValueNumberingAssembler(Graph& input_graph, Graph& output_graph,
+                          Zone* phase_zone)
+      : Assembler(input_graph, output_graph, phase_zone),
         dominator_path_(phase_zone),
         depths_heads_(phase_zone) {
     table_ = phase_zone->NewVector<Entry>(
         base::bits::RoundUpToPowerOfTwo(
-            std::max<size_t>(128, graph->op_id_capacity() / 2)),
+            std::max<size_t>(128, input_graph.op_id_capacity() / 2)),
         Entry());
     entry_count_ = 0;
     mask_ = table_.size() - 1;
   }
 
-#define EMIT_OP(Name)                                    \
-  template <class... Args>                               \
-  OpIndex Name(Args... args) {                           \
-    OpIndex next_index = graph().next_operation_index(); \
-    USE(next_index);                                     \
-    OpIndex result = Base::Reduce##Name(args...);        \
-    DCHECK_EQ(next_index, result);                       \
-    return AddOrFind<Name##Op>(result);                  \
+#define EMIT_OP(Name)                                           \
+  template <class... Args>                                      \
+  OpIndex Reduce##Name(Args... args) {                          \
+    OpIndex next_index = output_graph().next_operation_index(); \
+    USE(next_index);                                            \
+    OpIndex result = Base::Reduce##Name(args...);               \
+    DCHECK_EQ(next_index, result);                              \
+    return AddOrFind<Name##Op>(result);                         \
   }
   TURBOSHAFT_OPERATION_LIST(EMIT_OP)
 #undef EMIT_OP
 
-  V8_WARN_UNUSED_RESULT bool Bind(Block* block) {
-    if (!Base::Bind(block)) return false;
+  V8_WARN_UNUSED_RESULT bool Bind(Block* block, const Block* origin = nullptr) {
+    if (!Base::Bind(block, origin)) return false;
     ResetToBlock(block);
     dominator_path_.push_back(block);
     depths_heads_.push_back(nullptr);
@@ -138,13 +139,21 @@ class ValueNumberingAssembler : public Assembler {
 
   template <class Op>
   OpIndex AddOrFind(OpIndex op_idx) {
-    if constexpr (!Op::properties.can_be_eliminated ||
+    if constexpr ((kOperationPropertiesTable[static_cast<uint8_t>(Op::opcode)]
+                       .has_value() &&
+                   !kOperationPropertiesTable[static_cast<uint8_t>(Op::opcode)]
+                        ->can_be_eliminated) ||
                   std::is_same<Op, PendingLoopPhiOp>::value) {
       return op_idx;
     }
     RehashIfNeeded();
 
-    const Op& op = graph().Get(op_idx).Cast<Op>();
+    const Op& op = output_graph().Get(op_idx).Cast<Op>();
+    if (!kOperationPropertiesTable[static_cast<uint8_t>(Op::opcode)]
+             .has_value() &&
+        !op.Properties().can_be_eliminated) {
+      return op_idx;
+    }
     constexpr bool same_block_only = std::is_same<Op, PhiOp>::value;
     size_t hash = ComputeHash<same_block_only>(op);
     size_t start_index = hash & mask_;
@@ -159,11 +168,11 @@ class ValueNumberingAssembler : public Assembler {
         return op_idx;
       }
       if (entry.hash == hash) {
-        const Operation& entry_op = graph().Get(entry.value);
+        const Operation& entry_op = output_graph().Get(entry.value);
         if (entry_op.Is<Op>() &&
             (!same_block_only || entry.block == current_block()->index()) &&
             entry_op.Cast<Op>() == op) {
-          graph().RemoveLast();
+          output_graph().RemoveLast();
           return entry.value;
         }
       }
