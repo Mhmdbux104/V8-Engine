@@ -198,7 +198,9 @@ void InitExternalPointerFieldsDuringExternalization(String string, Map new_map,
 }  // namespace
 
 template <typename IsolateT>
-void String::MakeThin(IsolateT* isolate, String internalized) {
+void String::MakeThin(
+    IsolateT* isolate, String internalized,
+    UpdateInvalidatedObjectSize update_invalidated_object_size) {
   DisallowGarbageCollection no_gc;
   DCHECK_NE(*this, internalized);
   DCHECK(internalized.IsInternalizedString());
@@ -249,9 +251,17 @@ void String::MakeThin(IsolateT* isolate, String internalized) {
   int size_delta = old_size - ThinString::kSize;
   if (size_delta != 0) {
     if (!Heap::IsLargeObject(thin)) {
+<<<<<<< HEAD   (28f763 Version 10.7.193.16)
       isolate->heap()->NotifyObjectSizeChange(
           thin, old_size, ThinString::kSize,
           has_pointers ? ClearRecordedSlots::kYes : ClearRecordedSlots::kNo);
+=======
+      isolate->heap()->NotifyObjectSizeChange(thin, old_size, ThinString::kSize,
+                                              may_contain_recorded_slots
+                                                  ? ClearRecordedSlots::kYes
+                                                  : ClearRecordedSlots::kNo,
+                                              update_invalidated_object_size);
+>>>>>>> CHANGE (48bc35 [heap, snapshot] Fix String::MakeThin for background deseria)
     } else {
       // We don't need special handling for the combination IsLargeObject &&
       // has_pointers, because indirect strings never get that large.
@@ -261,9 +271,11 @@ void String::MakeThin(IsolateT* isolate, String internalized) {
 }
 
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::MakeThin(
-    Isolate* isolate, String internalized);
+    Isolate* isolate, String internalized,
+    UpdateInvalidatedObjectSize update_invalidated_object_size);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::MakeThin(
-    LocalIsolate* isolate, String internalized);
+    LocalIsolate* isolate, String internalized,
+    UpdateInvalidatedObjectSize update_invalidated_object_size);
 
 template <typename T>
 bool String::MarkForExternalizationDuringGC(Isolate* isolate, T* resource) {
