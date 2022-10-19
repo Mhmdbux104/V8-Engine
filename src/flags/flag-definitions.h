@@ -602,6 +602,7 @@ DEFINE_INT(interrupt_budget_for_maglev, 40 * KB,
 // Tiering: Turbofan.
 DEFINE_INT(interrupt_budget, 66 * KB,
            "interrupt budget which should be used for the profiler counter")
+DEFINE_WEAK_VALUE_IMPLICATION(maglev, interrupt_budget, 110 * KB)
 DEFINE_INT(ticks_before_optimization, 3,
            "the number of times we have to go through the interrupt budget "
            "before considering this function for optimization")
