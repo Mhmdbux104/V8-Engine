@@ -6,6 +6,7 @@
 #define V8_HEAP_MEMORY_CHUNK_H_
 
 #include <atomic>
+#include <type_traits>
 
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
@@ -308,6 +309,8 @@ class MemoryChunk : public BasicMemoryChunk {
   friend class PagedSpace;
 };
 
+static_assert(std::alignment_of<MemoryChunk>::value ==
+              MemoryChunkLayout::kMemoryChunkAlignment);
 }  // namespace internal
 }  // namespace v8
 
