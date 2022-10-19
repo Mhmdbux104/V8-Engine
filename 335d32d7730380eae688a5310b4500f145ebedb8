@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9167df6_69547155",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:22:19Z",
+      "side": 1,
+      "message": "with_trap_handler?",
+      "range": {
+        "startLine": 1429,
+        "startChar": 13,
+        "endLine": 1429,
+        "endChar": 28
+      },
+      "revId": "335d32d7730380eae688a5310b4500f145ebedb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f276c12c_c2c1c017",
+        "filename": "src/compiler/turboshaft/value-numbering-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T08:22:19Z",
+      "side": 1,
+      "message": "How about moving the `const Op\u0026 op \u003d graph().Get(op_idx).Cast\u003cOp\u003e();` above and just writing `op.Properties().can_be_eliminated`? This should still be optimized decently, as it is constant for most operations.",
+      "range": {
+        "startLine": 141,
+        "startChar": 18,
+        "endLine": 144,
+        "endChar": 44
+      },
+      "revId": "335d32d7730380eae688a5310b4500f145ebedb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
