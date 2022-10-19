@@ -41,7 +41,6 @@ enum class TrapId : uint32_t;
 namespace v8::internal::compiler::turboshaft {
 class Block;
 struct FrameStateData;
-class Variable;
 class Graph;
 
 // DEFINING NEW OPERATIONS
@@ -104,7 +103,8 @@ class Graph;
   V(CatchException)                  \
   V(Switch)                          \
   V(Tuple)                           \
-  V(Projection)
+  V(Projection)                      \
+  V(StaticAssert)
 
 enum class Opcode : uint8_t {
 #define ENUM_CONSTANT(Name) k##Name,
@@ -183,10 +183,14 @@ class OpIndex {
   static constexpr uint32_t kTurbofanNodeIdFlag = 1;
 };
 
+std::ostream& operator<<(std::ostream& os, OpIndex idx);
+
 template <>
 struct fast_hash<OpIndex> {
   V8_INLINE size_t operator()(OpIndex op) { return op.id(); }
 };
+
+V8_INLINE size_t hash_value(OpIndex op) { return base::hash_value(op.id()); }
 
 // `BlockIndex` is the index of a bound block.
 // A dominating block always has a smaller index.
@@ -216,6 +220,8 @@ template <>
 struct fast_hash<BlockIndex> {
   V8_INLINE size_t operator()(BlockIndex op) { return op.id(); }
 };
+
+V8_INLINE size_t hash_value(BlockIndex op) { return base::hash_value(op.id()); }
 
 std::ostream& operator<<(std::ostream& os, BlockIndex b);
 std::ostream& operator<<(std::ostream& os, const Block* b);
@@ -323,6 +329,16 @@ struct alignas(OpIndex) Operation {
   const Op& Cast() const {
     DCHECK(Is<Op>());
     return *static_cast<const Op*>(this);
+  }
+  template <class Op>
+  Op* CastPtr() {
+    DCHECK(Is<Op>());
+    return static_cast<Op*>(this);
+  }
+  template <class Op>
+  const Op* CastPtr() const {
+    DCHECK(Is<Op>());
+    return static_cast<const Op*>(this);
   }
   template <class Op>
   const Op* TryCast() const {
@@ -1601,6 +1617,12 @@ struct FrameStateOp : OperationT<FrameStateOp> {
     if (inlined) result += 1;
     return result;
   }
+  uint16_t state_values_count() const {
+    DCHECK_EQ(input_count - inlined, state_values().size());
+    return input_count - inlined;
+  }
+  const OpIndex state_value(size_t idx) const { return state_values()[idx]; }
+  RegisterRepresentation state_value_rep(size_t idx) const;
 
   FrameStateOp(base::Vector<const OpIndex> inputs, bool inlined,
                const FrameStateData* data)
@@ -1863,6 +1885,17 @@ struct ProjectionOp : FixedArityOperationT<1, ProjectionOp> {
   auto options() const { return std::tuple{index}; }
 };
 
+struct StaticAssertOp : FixedArityOperationT<1, StaticAssertOp> {
+  static constexpr OpProperties properties = OpProperties::Pure();
+  const char* source;
+
+  OpIndex input() const { return Base::input(0); }
+
+  explicit StaticAssertOp(OpIndex input, const char* source)
+      : Base(input), source(source) {}
+  auto options() const { return std::tuple{}; }
+};
+
 #define OPERATION_PROPERTIES_CASE(Name) Name##Op::PropertiesIfStatic(),
 static constexpr base::Optional<OpProperties>
     kOperationPropertiesTable[kNumberOfOpcodes] = {
@@ -1927,6 +1960,60 @@ inline size_t Operation::StorageSlotCount(Opcode opcode, size_t input_count) {
   constexpr size_t r = sizeof(OperationStorageSlot) / sizeof(OpIndex);
   static_assert(sizeof(OperationStorageSlot) % sizeof(OpIndex) == 0);
   return std::max<size_t>(2, (r - 1 + size + input_count) / r);
+}
+
+base::Optional<RegisterRepresentation> GetRegisterRepresentation(
+    const Operation& operation, const Graph& graph,
+    base::Optional<uint16_t> projection_index = base::nullopt);
+
+// CanBeUsedAsInput<Op> returns true if Op can be used as an input for another
+// Operation. For instance, a WordBinop can be used as an input of another
+// Operation, but a Goto cannot.
+template <class Op>
+constexpr inline bool CanBeUsedAsInput() {
+  // CatchException is the only block terminator that can be used as input.
+  if (std::is_same<Op, CatchExceptionOp>::value) return true;
+
+  if (kOperationPropertiesTable[static_cast<uint8_t>(Op::opcode)].has_value() &&
+      kOperationPropertiesTable[static_cast<uint8_t>(Op::opcode)]
+          ->is_block_terminator) {
+    return false;
+  }
+
+#define FALSE_CASE(op_to_test)                         \
+  if constexpr (std::is_same<Op, op_to_test>::value) { \
+    return false;                                      \
+  }
+  FALSE_CASE(StoreOp);
+  FALSE_CASE(RetainOp);
+  FALSE_CASE(CheckLazyDeoptOp);
+  FALSE_CASE(DeoptimizeIfOp);
+  FALSE_CASE(TrapIfOp);
+  FALSE_CASE(UnreachableOp);
+#undef FALSE_CASE
+
+  // All other types of Op can be used as input for other Operations.
+  return true;
+}
+
+// A non-static version of CanBeUsedAsInput, that instead takes the operation as
+// input.
+inline bool CanBeUsedAsInput(const Operation& op) {
+  // We need to be careful in the implementation: all block terminators should
+  // return false, except for CatchException which should return true.
+  switch (op.opcode) {
+    case Opcode::kStore:
+    case Opcode::kRetain:
+    case Opcode::kCheckLazyDeopt:
+    case Opcode::kDeoptimizeIf:
+    case Opcode::kTrapIf:
+    case Opcode::kUnreachable:
+      return false;
+    case Opcode::kCatchException:
+      return true;
+    default:
+      return !op.Properties().is_block_terminator;
+  }
 }
 
 }  // namespace v8::internal::compiler::turboshaft

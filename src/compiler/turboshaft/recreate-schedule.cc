@@ -16,6 +16,7 @@
 #include "src/compiler/compiler-source-position-table.h"
 #include "src/compiler/feedback-source.h"
 #include "src/compiler/graph.h"
+#include "src/compiler/js-heap-broker.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/machine-operator.h"
 #include "src/compiler/node-origin-table.h"
@@ -35,6 +36,7 @@ namespace {
 
 struct ScheduleBuilder {
   const Graph& input_graph;
+  JSHeapBroker* broker;
   CallDescriptor* call_descriptor;
   Zone* graph_zone;
   Zone* phase_zone;
@@ -1069,6 +1071,15 @@ Node* ScheduleBuilder::ProcessOperation(const PhiOp& op) {
 Node* ScheduleBuilder::ProcessOperation(const ProjectionOp& op) {
   return AddNode(common.Projection(op.index), {GetNode(op.input())});
 }
+Node* ScheduleBuilder::ProcessOperation(const StaticAssertOp& op) {
+  // Static asserts should be (statically asserted and) removed by turboshaft.
+  UnparkedScopeIfNeeded scope(broker);
+  AllowHandleDereference allow_handle_dereference;
+  std::cout << input_graph.Get(op.input());
+  FATAL(
+      "Expected Turbofan static assert to hold, but got non-true input:\n  %s",
+      op.source);
+}
 
 std::pair<Node*, MachineType> ScheduleBuilder::BuildDeoptInput(
     FrameStateData::Iterator* it) {
@@ -1276,12 +1287,14 @@ Node* ScheduleBuilder::ProcessOperation(const SwitchOp& op) {
 }  // namespace
 
 RecreateScheduleResult RecreateSchedule(const Graph& graph,
+                                        JSHeapBroker* broker,
                                         CallDescriptor* call_descriptor,
                                         Zone* graph_zone, Zone* phase_zone,
                                         SourcePositionTable* source_positions,
                                         NodeOriginTable* origins) {
-  ScheduleBuilder builder{graph,      call_descriptor,  graph_zone,
-                          phase_zone, source_positions, origins};
+  ScheduleBuilder builder{graph,      broker,     call_descriptor,
+                          graph_zone, phase_zone, source_positions,
+                          origins};
   return builder.Run();
 }
 
