@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0df1f48_17406cbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-19T12:10:06Z",
+      "side": 1,
+      "message": "After talking to Thibaud, I realized that disabling the `DCHECK` for Windows 64-bit was not the correct way to fix this. In all platforms it is the case that the OS (thread library) does not know about stack switching and it was only a coincidence that this manifested just for Windows 64-bit.\n\nI am now making sure not to set a marker when wasm stack switching is enabled.",
+      "revId": "96e224f245764cd8b8b138f93cb11ac9c7bc374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
