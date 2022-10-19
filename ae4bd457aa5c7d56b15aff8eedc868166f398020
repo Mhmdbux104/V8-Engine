@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72eacba5_13d0ad04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-10-19T19:13:38Z",
+      "side": 1,
+      "message": "Hi Leszek, would you please review this change? Thanks!",
+      "revId": "ae4bd457aa5c7d56b15aff8eedc868166f398020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
