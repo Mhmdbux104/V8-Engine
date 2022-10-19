@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fced4389_21ce6824",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-19T13:47:39Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "665a1fd527b59fd0c44e387d7c5c8c18bffaa995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7105a70_584804d4",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-10-19T13:46:12Z",
       "side": 1,
       "message": "nit: Enable is a bit misleading. I\u0027d expect it then to be fully enabled. This makes it available and then the other CL footer guard enables it.",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "665a1fd527b59fd0c44e387d7c5c8c18bffaa995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2aa8632_cb20dd41",
+        "filename": "builders/try.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-10-19T13:47:39Z",
+      "side": 1,
+      "message": "Eventually we will not use this param as a guard for adding the config props.",
+      "parentUuid": "c7105a70_584804d4",
       "range": {
         "startLine": 12,
         "startChar": 8,
