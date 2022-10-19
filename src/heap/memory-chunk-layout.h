@@ -5,6 +5,8 @@
 #ifndef V8_HEAP_MEMORY_CHUNK_LAYOUT_H_
 #define V8_HEAP_MEMORY_CHUNK_LAYOUT_H_
 
+#include <type_traits>
+
 #include "src/heap/base/active-system-pages.h"
 #include "src/heap/heap.h"
 #include "src/heap/list.h"
@@ -39,6 +41,8 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout {
  public:
   static const int kNumSets = NUMBER_OF_REMEMBERED_SET_TYPES;
   static const int kNumTypes = ExternalBackingStoreType::kNumTypes;
+  static const int kMemoryChunkAlignment =
+      std::alignment_of<ActiveSystemPages>::value;
 #define FIELD(Type, Name) \
   k##Name##Offset, k##Name##End = k##Name##Offset + sizeof(Type) - 1
   enum Header {
@@ -72,8 +76,13 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout {
 #ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
     FIELD(ObjectStartBitmap, ObjectStartBitmap),
 #endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
-    FIELD(size_t, WasUsedForAllocation),
-    kMarkingBitmapOffset,
+    FIELD(bool, WasUsedForAllocation),
+    kPaddingOffset,
+    kMarkingBitmapOffset =
+        kPaddingOffset + ((kPaddingOffset % kMemoryChunkAlignment) == 0
+                              ? 0
+                              : kMemoryChunkAlignment -
+                                    (kPaddingOffset % kMemoryChunkAlignment)),
     kMemoryChunkHeaderSize = kMarkingBitmapOffset,
     kMemoryChunkHeaderStart = kSlotSetOffset,
     kBasicMemoryChunkHeaderSize = kMemoryChunkHeaderStart,
