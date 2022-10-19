@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7977cf_6b1d893a",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-19T11:29:35Z",
+      "side": 0,
+      "message": "Nit: If we want to maintain the check (which is usually a good idea), we could just pass the bytecode_analysis to the Merge functions (since they\u0027re called from the graph builder).",
+      "range": {
+        "startLine": 425,
+        "startChar": 7,
+        "endLine": 425,
+        "endChar": 29
+      },
+      "revId": "d7cb7b8dbe74c6a8234bc68997a2d7128ad1facc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
