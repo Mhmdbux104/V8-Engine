@@ -22,6 +22,30 @@
       },
       "revId": "d7cb7b8dbe74c6a8234bc68997a2d7128ad1facc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae916822_f0ecc145",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-19T11:36:55Z",
+      "side": 0,
+      "message": "yeah this was the rewiring I was considering, but TBH I\u0027ve never had this DCHECK fail so I think it\u0027s just not necessary to add the compilation. I\u0027ll  hate myself in the future maybe...",
+      "parentUuid": "da7977cf_6b1d893a",
+      "range": {
+        "startLine": 425,
+        "startChar": 7,
+        "endLine": 425,
+        "endChar": 29
+      },
+      "revId": "d7cb7b8dbe74c6a8234bc68997a2d7128ad1facc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
