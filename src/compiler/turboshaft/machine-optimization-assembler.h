@@ -50,11 +50,11 @@ class MachineOptimizationAssembler
     return Base::template TryCast<T>(op);
   }
   using Base::Get;
-  using Base::graph;
 
-  MachineOptimizationAssembler(Graph* graph, Zone* phase_zone)
-      : AssemblerInterface<MachineOptimizationAssembler, Base>(graph,
-                                                               phase_zone) {}
+  MachineOptimizationAssembler(Graph& input_graph, Graph& output_graph,
+                               Zone* phase_zone)
+      : AssemblerInterface<MachineOptimizationAssembler, Base>(
+            input_graph, output_graph, phase_zone) {}
 
   OpIndex ReduceChange(OpIndex input, ChangeOp::Kind kind,
                        ChangeOp::Assumption assumption,
@@ -535,10 +535,10 @@ class MachineOptimizationAssembler
         if (this->MatchFloat(rhs, 0.5)) {
           // lhs ** 0.5  ==>  sqrt(lhs)
           // (unless if lhs is -infinity)
-          Block* if_neg_infinity = this->NewBlock(Block::Kind::kBranchTarget);
+          Block* if_neg_infinity = this->NewBlock();
           if_neg_infinity->SetDeferred(true);
-          Block* otherwise = this->NewBlock(Block::Kind::kBranchTarget);
-          Block* merge = this->NewBlock(Block::Kind::kMerge);
+          Block* otherwise = this->NewBlock();
+          Block* merge = this->NewBlock();
           this->Branch(this->FloatLessThanOrEqual(
                            lhs, this->FloatConstant(-V8_INFINITY, rep), rep),
                        if_neg_infinity, otherwise);
