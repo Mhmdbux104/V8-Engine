@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bdcda54_0a0af5c6",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3385,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-19T18:06:36Z",
+      "side": 1,
+      "message": "I guess not, because the isolate is dying anyway.\nWe just need to ensure that if a GC is triggered before it dies, we will see the correct stack.",
+      "parentUuid": "cbd99d52_a548ae2e",
+      "range": {
+        "startLine": 3385,
+        "startChar": 11,
+        "endLine": 3385,
+        "endChar": 27
+      },
+      "revId": "96e224f245764cd8b8b138f93cb11ac9c7bc374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7cceb16_8bdc9d5d",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "007f4e81_e017d52c",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-19T18:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7cceb16_8bdc9d5d",
+      "range": {
+        "startLine": 181,
+        "startChar": 14,
+        "endLine": 181,
+        "endChar": 28
+      },
+      "revId": "96e224f245764cd8b8b138f93cb11ac9c7bc374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98cf614c_c46a0ba3",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-10-19T14:43:32Z",
       "side": 1,
       "message": "DCHECK_NULL?",
+      "range": {
+        "startLine": 191,
+        "startChar": 2,
+        "endLine": 191,
+        "endChar": 17
+      },
+      "revId": "96e224f245764cd8b8b138f93cb11ac9c7bc374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862416f2_2a4bd51d",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-19T18:06:36Z",
+      "side": 1,
+      "message": "I **am** checking that the marker about to be set **is not** null.\nI **am not** checking that the old marker **is** null, because I don\u0027t want to enforce a strict set/clear sequence for the marker.\nI\u0027m not sure how this will end up being used, if this will need to be re-entrant, etc. Let\u0027s wait and see.",
+      "parentUuid": "98cf614c_c46a0ba3",
       "range": {
         "startLine": 191,
         "startChar": 2,
@@ -123,6 +195,54 @@
       "writtenOn": "2022-10-19T14:43:32Z",
       "side": 1,
       "message": "Why is this branch needed?\nCan\u0027t we just always update it and assume CSS won\u0027t run with stack switching enabled?",
+      "range": {
+        "startLine": 1650,
+        "startChar": 4,
+        "endLine": 1650,
+        "endChar": 6
+      },
+      "revId": "96e224f245764cd8b8b138f93cb11ac9c7bc374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94da2e40_5701923f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-19T18:06:36Z",
+      "side": 1,
+      "message": "No, I copied from `heap/base/stack.cc` where they were needed.",
+      "parentUuid": "0cda1f09_909dd2a6",
+      "range": {
+        "startLine": 1650,
+        "startChar": 9,
+        "endLine": 1650,
+        "endChar": 23
+      },
+      "revId": "96e224f245764cd8b8b138f93cb11ac9c7bc374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba43a1e5_637e9d1f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-19T18:06:36Z",
+      "side": 1,
+      "message": "I\u0027m making this conditional on the CSS flag, as discussed offline.\nI\u0027m also making sure the stack switching tests will not run for CSS.",
+      "parentUuid": "160e1eeb_b42b2eec",
       "range": {
         "startLine": 1650,
         "startChar": 4,
