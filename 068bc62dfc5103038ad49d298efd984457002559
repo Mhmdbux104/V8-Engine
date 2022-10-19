@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc079eb_d14b063a",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-19T13:09:44Z",
+      "side": 1,
+      "message": "I want to copy only when `young_gc_while_full_gc_` is set.\n\nChecking that there are no unreported non-zero scopes will unfortunately fail imo. We have scopes that we add just for traces but don\u0027t want to report them anywhere.\n\nI\u0027m extending the comment instead to clarify that there scopes are not double reported.",
+      "parentUuid": "c4d5314d_0697d4a1",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e36f3ede_5faf6f97",
@@ -103,6 +121,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb19af5_05911d1f",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-19T13:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e36f3ede_5faf6f97",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc6dfdea_b8412067",
@@ -116,6 +152,24 @@
       "writtenOn": "2022-10-18T18:25:22Z",
       "side": 1,
       "message": "This could be two `DCHECK`s, same as above.\nThe first part has now become equivalent to `current_.type !\u003d Event::SCAVENGER`, as we know it\u0027s a young generation event. I\u0027m not sure if you should prefer it.",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "348bfdff_5737cdf2",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-19T13:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc6dfdea_b8412067",
       "revId": "068bc62dfc5103038ad49d298efd984457002559",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -193,6 +247,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8edb77c2_1b0dbc05",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-19T13:09:44Z",
+      "side": 1,
+      "message": "Yes, these are the only scopes that need it. When the tracing scope doesn\u0027t have the epoch as a parameter, the metric calculation will checking scopes in which the current scope is nested to find the relevant epoch. Since full sweeping may now be nested in a minor GC scope, I don\u0027t want these events to get the wrong epoch.",
+      "parentUuid": "3e4a73b5_3dd7082e",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 11
+      },
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04ad1476_d2e6fd33",
         "filename": "src/heap/heap.cc",
         "patchSetId": 18
@@ -204,6 +282,24 @@
       "writtenOn": "2022-10-18T18:25:22Z",
       "side": 1,
       "message": "I believe the comment above refers to this line only.\nLeave a blank line here?",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af028c70_8c05f1d3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2372,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-19T13:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04ad1476_d2e6fd33",
       "revId": "068bc62dfc5103038ad49d298efd984457002559",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +321,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e14abfa_9da1c182",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-19T13:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21821567_7aa36827",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9080014_956ca798",
@@ -242,6 +356,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e27c18_e4463740",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-19T13:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9080014_956ca798",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "161774ba_737f2de3",
@@ -255,6 +387,24 @@
       "writtenOn": "2022-10-18T18:25:22Z",
       "side": 1,
       "message": "s/joininig/joining/",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02439fcc_6ea3b66f",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-19T13:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "161774ba_737f2de3",
       "revId": "068bc62dfc5103038ad49d298efd984457002559",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -278,6 +428,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "876cf59e_98fa8b4d",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-19T13:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4885c188_e3a0fc48",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "375fb131_2c31559c",
         "filename": "src/heap/sweeper.cc",
         "patchSetId": 18
@@ -289,6 +457,24 @@
       "writtenOn": "2022-10-18T18:25:22Z",
       "side": 1,
       "message": "Out of curiosity, why do we need this twice?",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63cdedb6_9191c5dc",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-19T13:09:44Z",
+      "side": 1,
+      "message": "In the general case, cancelling may stop the concurrent task in the middle of a page and then main space will need to pick up the rest of that page.\nIn our current implementation though, this is not needed since concurrent tasks may only yield between pages.\nRemoving.",
+      "parentUuid": "375fb131_2c31559c",
       "revId": "068bc62dfc5103038ad49d298efd984457002559",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
