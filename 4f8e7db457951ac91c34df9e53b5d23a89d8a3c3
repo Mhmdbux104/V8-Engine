@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba8fc74_283d11e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525212
+      },
+      "writtenOn": "2022-10-19T15:34:52Z",
+      "side": 1,
+      "message": "Could you submit to CQ? I don\u0027t have tryjob permissions on this account.",
+      "revId": "4f8e7db457951ac91c34df9e53b5d23a89d8a3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
