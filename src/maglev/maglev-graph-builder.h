@@ -953,6 +953,8 @@ class MaglevGraphBuilder {
   void BuildCheckHeapObject(ValueNode* object);
   void BuildCheckString(ValueNode* object);
   void BuildCheckSymbol(ValueNode* object);
+  void BuildCheckMaps(ValueNode* object,
+                      ZoneVector<compiler::MapRef> const& maps);
   void BuildMapCheck(ValueNode* object, const compiler::MapRef& map);
 
   ValueNode* GetInt32ElementIndex(ValueNode* index_object);

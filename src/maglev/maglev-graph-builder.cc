@@ -1131,20 +1131,38 @@ void MaglevGraphBuilder::BuildCheckSymbol(ValueNode* object) {
   known_info->type = NodeType::kSymbol;
 }
 
-void MaglevGraphBuilder::BuildMapCheck(ValueNode* object,
-                                       const compiler::MapRef& map) {
-  ZoneMap<ValueNode*, compiler::MapRef>& map_of_maps =
-      map.is_stable() ? known_node_aspects().stable_maps
-                      : known_node_aspects().unstable_maps;
-  auto it = map_of_maps.find(object);
-  if (it != map_of_maps.end()) {
-    if (it->second.equals(map)) {
-      // Map is already checked.
-      return;
+void MaglevGraphBuilder::BuildCheckMaps(
+    ValueNode* object, ZoneVector<compiler::MapRef> const& maps) {
+  // Check if {maps} in a subset of known maps for the object.
+  auto it_stable = known_node_aspects().stable_maps.find(object);
+  if (it_stable != known_node_aspects().stable_maps.end()) {
+    // We might have an entry in the {unstable_maps} or not, consider an empty
+    // set if not.
+    auto it_unstable = known_node_aspects().unstable_maps.find(object);
+    ZoneHandleSet<Map> stable_maps = it_stable->second;
+    ZoneHandleSet<Map> unstable_maps =
+        it_unstable != known_node_aspects().unstable_maps.end()
+            ? it_unstable->second
+            : ZoneHandleSet<Map>();
+
+    for (compiler::MapRef map : maps) {
+      auto known_maps = map.is_stable() ? stable_maps : unstable_maps;
+      if (known_maps.contains(map.object())) {
+        continue;
+      } else {
+        EmitUnconditionalDeopt(DeoptimizeReason::kWrongMap);
+        return;
+      }
     }
-    // TODO(leszeks): Insert an unconditional deopt if the known map doesn't
-    // match the required map.
+
+    // All maps were checked.
+    return;
   }
+
+  // We should also not have an entry in the unstable maps.
+  DCHECK_EQ(known_node_aspects().unstable_maps.find(object),
+            known_node_aspects().unstable_maps.end());
+
   NodeInfo* known_info = known_node_aspects().GetOrCreateInfoFor(object);
   if (known_info->type == NodeType::kUnknown) {
     known_info->type = StaticTypeForNode(object);
@@ -1152,30 +1170,48 @@ void MaglevGraphBuilder::BuildMapCheck(ValueNode* object,
       // The only case where the type becomes a heap-object with a known map is
       // when the object is a constant.
       DCHECK(object->Is<Constant>());
-      // For constants with stable maps that match the desired map, we don't
-      // need to emit a map check, and can use the dependency -- we can't do
-      // this for unstable maps because the constant could migrate during
+      // For constants with stable maps that match one of the desired maps, we
+      // don't need to emit a map check, and can use the dependency -- we can't
+      // do this for unstable maps because the constant could migrate during
       // compilation.
-      // TODO(leszeks): Insert an unconditional deopt if the constant map
-      // doesn't match the required map.
       compiler::MapRef constant_map = object->Cast<Constant>()->object().map();
-      if (constant_map.equals(map) && map.is_stable()) {
-        DCHECK_EQ(&map_of_maps, &known_node_aspects().stable_maps);
-        map_of_maps.emplace(object, map);
-        broker()->dependencies()->DependOnStableMap(map);
+      if (std::find(maps.begin(), maps.end(), constant_map) != maps.end()) {
+        if (constant_map.is_stable()) {
+          ZoneHandleSet<Map> stable_maps(constant_map.object());
+          known_node_aspects().stable_maps.emplace(object, stable_maps);
+          broker()->dependencies()->DependOnStableMap(constant_map);
+          return;
+        }
+      } else {
+        EmitUnconditionalDeopt(DeoptimizeReason::kWrongMap);
         return;
       }
     }
   }
 
-  if (map.is_migration_target()) {
-    AddNewNode<CheckMapsWithMigration>({object}, map, GetCheckType(known_info));
-  } else {
-    AddNewNode<CheckMaps>({object}, map, GetCheckType(known_info));
+  ZoneHandleSet<Map> stable_map_set;
+  ZoneHandleSet<Map> unstable_map_set;
+  bool emit_check_with_migration = false;
+  for (compiler::MapRef map : maps) {
+    if (map.is_stable()) {
+      broker()->dependencies()->DependOnStableMap(map);
+      stable_map_set.insert(map.object(), zone());
+    } else {
+      unstable_map_set.insert(map.object(), zone());
+    }
+    emit_check_with_migration |= map.is_migration_target();
   }
-  map_of_maps.emplace(object, map);
-  if (map.is_stable()) {
-    broker()->dependencies()->DependOnStableMap(map);
+  known_node_aspects().stable_maps.emplace(object, stable_map_set);
+  known_node_aspects().unstable_maps.emplace(object, unstable_map_set);
+
+  // Join map sets.
+  stable_map_set.Union(unstable_map_set, zone());
+
+  if (emit_check_with_migration) {
+    AddNewNode<CheckMapsWithMigration>({object}, stable_map_set,
+                                       GetCheckType(known_info));
+  } else {
+    AddNewNode<CheckMaps>({object}, stable_map_set, GetCheckType(known_info));
   }
   known_info->type = NodeType::kHeapObjectWithKnownMap;
 }
@@ -1344,7 +1380,9 @@ bool MaglevGraphBuilder::TryBuildStoreField(
       // Emit a map check for the field type, if needed, otherwise just a
       // HeapObject check.
       if (access_info.field_map().has_value()) {
-        BuildMapCheck(value, access_info.field_map().value());
+        ZoneVector<compiler::MapRef> maps({access_info.field_map().value()},
+                                          zone());
+        BuildCheckMaps(value, maps);
       } else {
         BuildCheckHeapObject(value);
       }
@@ -1427,6 +1465,25 @@ bool MaglevGraphBuilder::TryBuildPropertyAccess(
   }
 }
 
+namespace {
+bool HasOnlyStringMaps(compiler::JSHeapBroker* broker,
+                       ZoneVector<compiler::MapRef> const& maps) {
+  for (compiler::MapRef map : maps) {
+    if (!map.IsStringMap()) return false;
+  }
+  return true;
+}
+
+bool HasOnlyNumberMaps(compiler::JSHeapBroker* broker,
+                       ZoneVector<compiler::MapRef> const& maps) {
+  for (compiler::MapRef map : maps) {
+    if (map.instance_type() != HEAP_NUMBER_TYPE) return false;
+  }
+  return true;
+}
+
+}  // namespace
+
 bool MaglevGraphBuilder::TryBuildNamedAccess(
     ValueNode* receiver, ValueNode* lookup_start_object,
     compiler::NamedAccessFeedback const& feedback,
@@ -1453,22 +1510,17 @@ bool MaglevGraphBuilder::TryBuildNamedAccess(
   // Check for monomorphic case.
   if (access_infos.size() == 1) {
     compiler::PropertyAccessInfo access_info = access_infos.front();
-    if (access_info.lookup_start_object_maps().size() != 1) {
-      // TODO(victorgomes): polymorphic case.
-      return false;
-    }
-    const compiler::MapRef& map =
-        access_info.lookup_start_object_maps().front();
-    if (map.IsStringMap()) {
+    const ZoneVector<compiler::MapRef>& maps =
+        access_info.lookup_start_object_maps();
+    if (HasOnlyStringMaps(broker(), maps)) {
       // Check for string maps before checking if we need to do an access
       // check. Primitive strings always get the prototype from the native
       // context they're operated on, so they don't need the access check.
       BuildCheckString(lookup_start_object);
-    } else if (map.IsHeapNumberMap()) {
-      AddNewNode<CheckNumber>({lookup_start_object},
-                              Object::Conversion::kToNumber);
+    } else if (HasOnlyNumberMaps(broker(), maps)) {
+      BuildCheckNumber(lookup_start_object);
     } else {
-      BuildMapCheck(lookup_start_object, map);
+      BuildCheckMaps(lookup_start_object, maps);
     }
 
     // Generate the actual property access.
@@ -1582,7 +1634,7 @@ bool MaglevGraphBuilder::TryBuildElementAccess(
       // TODO(victorgomes): polymorphic case.
       return false;
     }
-    BuildMapCheck(object, map);
+    BuildCheckMaps(object, access_info.lookup_start_object_maps());
 
     ValueNode* index = GetInt32ElementIndex(index_object);
     if (map.IsJSArrayMap()) {
