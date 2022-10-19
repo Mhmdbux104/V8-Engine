@@ -745,6 +745,10 @@ class V8_EXPORT_PRIVATE MapRef : public HeapObjectRef {
   ObjectRef GetConstructor() const;
 };
 
+inline bool operator==(MapRef const& map1, MapRef const& map2) {
+  return map1.equals(map2);
+}
+
 struct HolderLookupResult {
   HolderLookupResult(CallOptimization::HolderLookup lookup_ =
                          CallOptimization::kHolderNotFound,
