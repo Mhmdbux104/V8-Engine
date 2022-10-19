@@ -386,6 +386,26 @@ TNode<Context> ConstructorBuiltinsAssembler::FastNewFunctionContext(
   return function_context;
 }
 
+// Builtin used by the FindNonDefaultConstructorOrConstruct bytecode.
+TF_BUILTIN(FastNewObjectWithAdditionalReturnValue,
+           ConstructorBuiltinsAssembler) {
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto target = Parameter<JSFunction>(Descriptor::kTarget);
+  auto new_target = Parameter<JSReceiver>(Descriptor::kNewTarget);
+
+  Label call_runtime(this);
+
+  TNode<JSObject> result =
+      FastNewObject(context, target, new_target, &call_runtime);
+  Return(TrueConstant(), result);
+
+  BIND(&call_runtime);
+  // FIXME: no tail call, so how do I return it...
+  TNode<JSObject> runtime_result =
+      CAST(CallRuntime(Runtime::kNewObject, context, target, new_target));
+  Return(TrueConstant(), runtime_result);
+}
+
 TNode<JSRegExp> ConstructorBuiltinsAssembler::CreateRegExpLiteral(
     TNode<HeapObject> maybe_feedback_vector, TNode<TaggedIndex> slot,
     TNode<Object> pattern, TNode<Smi> flags, TNode<Context> context) {

@@ -214,6 +214,18 @@ constexpr Register FastNewObjectDescriptor::NewTargetRegister() {
 }
 
 // static
+constexpr Register
+FastNewObjectWithAdditionalReturnValueDescriptor::TargetRegister() {
+  return kJSFunctionRegister;
+}
+
+// static
+constexpr Register
+FastNewObjectWithAdditionalReturnValueDescriptor::NewTargetRegister() {
+  return kJavaScriptCallNewTargetRegister;
+}
+
+// static
 constexpr Register WriteBarrierDescriptor::ObjectRegister() {
   return std::get<kObject>(registers());
 }
@@ -410,6 +422,11 @@ constexpr auto InterpreterCEntry2Descriptor::registers() {
 
 // static
 constexpr auto FastNewObjectDescriptor::registers() {
+  return RegisterArray(TargetRegister(), NewTargetRegister());
+}
+
+// static
+constexpr auto FastNewObjectWithAdditionalReturnValueDescriptor::registers() {
   return RegisterArray(TargetRegister(), NewTargetRegister());
 }
 

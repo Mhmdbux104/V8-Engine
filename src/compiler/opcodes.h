@@ -143,29 +143,30 @@
   JS_BITWISE_UNOP_LIST(V)      \
   JS_CONVERSION_UNOP_LIST(V)
 
-#define JS_CREATE_OP_LIST(V)     \
-  V(JSCloneObject)               \
-  V(JSCreate)                    \
-  V(JSCreateArguments)           \
-  V(JSCreateArray)               \
-  V(JSCreateArrayFromIterable)   \
-  V(JSCreateArrayIterator)       \
-  V(JSCreateAsyncFunctionObject) \
-  V(JSCreateBoundFunction)       \
-  V(JSCreateClosure)             \
-  V(JSCreateCollectionIterator)  \
-  V(JSCreateEmptyLiteralArray)   \
-  V(JSCreateEmptyLiteralObject)  \
-  V(JSCreateGeneratorObject)     \
-  V(JSCreateIterResultObject)    \
-  V(JSCreateKeyValueArray)       \
-  V(JSCreateLiteralArray)        \
-  V(JSCreateLiteralObject)       \
-  V(JSCreateLiteralRegExp)       \
-  V(JSCreateObject)              \
-  V(JSCreatePromise)             \
-  V(JSCreateStringIterator)      \
-  V(JSCreateTypedArray)          \
+#define JS_CREATE_OP_LIST(V)           \
+  V(JSCloneObject)                     \
+  V(JSCreate)                          \
+  V(JSCreateArguments)                 \
+  V(JSCreateArray)                     \
+  V(JSCreateArrayFromIterable)         \
+  V(JSCreateArrayIterator)             \
+  V(JSCreateAsyncFunctionObject)       \
+  V(JSCreateBoundFunction)             \
+  V(JSCreateClosure)                   \
+  V(JSCreateCollectionIterator)        \
+  V(JSCreateEmptyLiteralArray)         \
+  V(JSCreateEmptyLiteralObject)        \
+  V(JSCreateGeneratorObject)           \
+  V(JSCreateIterResultObject)          \
+  V(JSCreateKeyValueArray)             \
+  V(JSCreateLiteralArray)              \
+  V(JSCreateLiteralObject)             \
+  V(JSCreateLiteralRegExp)             \
+  V(JSCreateObject)                    \
+  V(JSCreatePromise)                   \
+  V(JSCreateStringIterator)            \
+  V(JSCreateTypedArray)                \
+  V(JSCreateWithAdditionalReturnValue) \
   V(JSGetTemplateObject)
 
 #define JS_OBJECT_OP_LIST(V)           \

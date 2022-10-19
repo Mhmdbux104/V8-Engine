@@ -966,6 +966,7 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
       const ObjectBoilerplateDescriptionRef& constant,
       FeedbackSource const& feedback, int literal_flags,
       int number_of_properties);
+  const Operator* CreateWithAdditionalReturnValue();
   const Operator* CloneObject(FeedbackSource const& feedback,
                               int literal_flags);
   const Operator* CreateLiteralRegExp(const StringRef& constant_pattern,

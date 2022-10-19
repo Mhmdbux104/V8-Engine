@@ -614,9 +614,13 @@ JSNativeContextSpecialization::ReduceJSFindNonDefaultConstructorOrConstruct(
         // Generate a builtin call for creating the instance.
         Node* constructor = jsgraph()->Constant(current_function);
 
-        effect = ctor_or_instance = graph()->NewNode(
-            jsgraph()->javascript()->Create(), constructor, new_target,
-            n.context(), n.frame_state(), effect, control);
+        Node* create = effect = graph()->NewNode(
+            jsgraph()->javascript()->CreateWithAdditionalReturnValue(),
+            constructor, new_target, n.context(), n.frame_state(), effect,
+            control);
+
+        ctor_or_instance =
+            graph()->NewNode(common()->Projection(1), create, control);
       } else {
         return_value = jsgraph()->BooleanConstant(false);
         ctor_or_instance = jsgraph()->Constant(current_function);

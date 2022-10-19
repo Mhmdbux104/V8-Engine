@@ -1225,6 +1225,10 @@ Type Typer::Visitor::TypeToBoolean(Node* node) {
 
 Type Typer::Visitor::TypeJSCreate(Node* node) { return Type::Object(); }
 
+Type Typer::Visitor::TypeJSCreateWithAdditionalReturnValue(Node* node) {
+  return Type::OtherInternal();
+}
+
 Type Typer::Visitor::TypeJSCreateArguments(Node* node) {
   switch (CreateArgumentsTypeOf(node->op())) {
     case CreateArgumentsType::kRestParameter:
@@ -1501,7 +1505,7 @@ Type Typer::Visitor::TypeJSCreateCatchContext(Node* node) {
 }
 
 Type Typer::Visitor::TypeJSCreateWithContext(Node* node) {
-  return Type::OtherInternal();
+  return Type::Tuple(Type::Boolean(), Type::Object(), zone());
 }
 
 Type Typer::Visitor::TypeJSCreateBlockContext(Node* node) {

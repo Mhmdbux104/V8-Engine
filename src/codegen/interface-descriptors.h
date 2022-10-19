@@ -72,6 +72,7 @@ namespace internal {
   V(CopyDataPropertiesWithExcludedPropertiesOnStack) \
   V(CppBuiltinAdaptor)                               \
   V(FastNewObject)                                   \
+  V(FastNewObjectWithAdditionalReturnValue)          \
   V(FindNonDefaultConstructorOrConstruct)            \
   V(ForInPrepare)                                    \
   V(GetIteratorStackParameter)                       \
@@ -1116,6 +1117,25 @@ class FastNewObjectDescriptor
   DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),  // kTarget
                          MachineType::AnyTagged())  // kNewTarget
   DECLARE_DESCRIPTOR(FastNewObjectDescriptor)
+
+  static constexpr inline Register TargetRegister();
+  static constexpr inline Register NewTargetRegister();
+
+  static constexpr auto registers();
+};
+
+class FastNewObjectWithAdditionalReturnValueDescriptor
+    : public StaticCallInterfaceDescriptor<
+          FastNewObjectWithAdditionalReturnValueDescriptor> {
+ public:
+  DEFINE_RESULT_AND_PARAMETERS(2, kTarget, kNewTarget)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(
+      MachineType::AnyTagged(),  // result 1 (true constant)
+      MachineType::AnyTagged(),  // result 2 (the constructed instance)
+      MachineType::AnyTagged(),  // kTarget
+      MachineType::AnyTagged())  // kNewTarget
+
+  DECLARE_DESCRIPTOR(FastNewObjectWithAdditionalReturnValueDescriptor)
 
   static constexpr inline Register TargetRegister();
   static constexpr inline Register NewTargetRegister();

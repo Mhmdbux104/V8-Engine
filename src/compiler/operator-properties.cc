@@ -41,6 +41,7 @@ bool OperatorProperties::NeedsExactContext(const Operator* op) {
     case IrOpcode::kJSCreateEmptyLiteralObject:
     case IrOpcode::kJSCreateArrayFromIterable:
     case IrOpcode::kJSCreateLiteralRegExp:
+    case IrOpcode::kJSCreateWithAdditionalReturnValue:
     case IrOpcode::kJSGetTemplateObject:
     case IrOpcode::kJSForInEnumerate:
     case IrOpcode::kJSForInNext:
@@ -192,6 +193,7 @@ bool OperatorProperties::HasFrameStateInput(const Operator* op) {
     case IrOpcode::kJSCreateLiteralObject:
     case IrOpcode::kJSCreateLiteralRegExp:
     case IrOpcode::kJSCreateObject:
+    case IrOpcode::kJSCreateWithAdditionalReturnValue:
     case IrOpcode::kJSCloneObject:
 
     // Property access operations

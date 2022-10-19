@@ -144,6 +144,8 @@ namespace internal {
   ASM(JSConstructStubGeneric, ConstructStub)                                   \
   ASM(JSBuiltinsConstructStub, ConstructStub)                                  \
   TFC(FastNewObject, FastNewObject)                                            \
+  TFC(FastNewObjectWithAdditionalReturnValue,                                  \
+      FastNewObjectWithAdditionalReturnValue)                                  \
   TFS(FastNewClosure, kSharedFunctionInfo, kFeedbackCell)                      \
   /* ES6 section 9.5.14 [[Construct]] ( argumentsList, newTarget) */           \
   TFC(ConstructProxy, JSTrampoline)                                            \

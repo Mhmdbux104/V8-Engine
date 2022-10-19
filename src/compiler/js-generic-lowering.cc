@@ -583,6 +583,10 @@ void JSGenericLowering::LowerJSCreate(Node* node) {
   ReplaceWithBuiltinCall(node, Builtin::kFastNewObject);
 }
 
+void JSGenericLowering::LowerJSCreateWithAdditionalReturnValue(Node* node) {
+  ReplaceWithBuiltinCall(node,
+                         Builtin::kFastNewObjectWithAdditionalReturnValue);
+}
 
 void JSGenericLowering::LowerJSCreateArguments(Node* node) {
   CreateArgumentsType const type = CreateArgumentsTypeOf(node->op());

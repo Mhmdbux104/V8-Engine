@@ -3216,6 +3216,7 @@ void BytecodeGraphBuilder::VisitGetSuperConstructor() {
 }
 
 void BytecodeGraphBuilder::VisitFindNonDefaultConstructorOrConstruct() {
+  PrepareEagerCheckpoint();
   Node* this_function =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   Node* new_target =
@@ -3223,7 +3224,6 @@ void BytecodeGraphBuilder::VisitFindNonDefaultConstructorOrConstruct() {
 
   Node* node = NewNode(javascript()->FindNonDefaultConstructorOrConstruct(),
                        this_function, new_target);
-
   environment()->BindRegistersToProjections(
       bytecode_iterator().GetRegisterOperand(2), node,
       Environment::kAttachFrameState);
