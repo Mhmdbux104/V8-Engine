@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da88d609_152b9f64",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-19T13:07:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8400c76_efa653cb",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 436,
+        "endChar": 57
+      },
+      "revId": "8e6945ebb88552e82aaa94d07320b855ca524e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34ddbbdd_2ad2b0dd",
