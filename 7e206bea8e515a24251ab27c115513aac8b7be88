@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02cfed6c_88d98cfd",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3118,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T21:23:19Z",
+      "side": 1,
+      "message": "I find it confusing that `IsTypedArrayElementsKind` doesn\u0027t include resizable TypedArrays. Maybe it would make sense to rename it?",
+      "range": {
+        "startLine": 3118,
+        "startChar": 6,
+        "endLine": 3118,
+        "endChar": 30
+      },
+      "revId": "7e206bea8e515a24251ab27c115513aac8b7be88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74bfde9_7996c364",
+        "filename": "src/compiler/node.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T21:23:19Z",
+      "side": 1,
+      "message": "Is this redundant information just to be able to read it more easily in the debugger? I found that calling `node-\u003ePrint()` works quite reliably in a debugger.",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 6
+      },
+      "revId": "7e206bea8e515a24251ab27c115513aac8b7be88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031c75f6_7a491354",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T21:23:19Z",
+      "side": 1,
+      "message": "Could you explain what is the effect of this change?",
+      "range": {
+        "startLine": 506,
+        "startChar": 4,
+        "endLine": 511,
+        "endChar": 75
+      },
+      "revId": "7e206bea8e515a24251ab27c115513aac8b7be88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f901c9_6f39ced1",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T21:23:19Z",
+      "side": 1,
+      "message": "This looks wrong?",
+      "range": {
+        "startLine": 324,
+        "startChar": 31,
+        "endLine": 324,
+        "endChar": 40
+      },
+      "revId": "7e206bea8e515a24251ab27c115513aac8b7be88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd6b0d1_8e493a8c",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T21:23:19Z",
+      "side": 1,
+      "message": "Leftover code?",
+      "range": {
+        "startLine": 399,
+        "startChar": 4,
+        "endLine": 399,
+        "endChar": 78
+      },
+      "revId": "7e206bea8e515a24251ab27c115513aac8b7be88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d59f7678_b626a30f",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-19T21:23:19Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 988,
+        "startChar": 4,
+        "endLine": 988,
+        "endChar": 40
+      },
+      "revId": "7e206bea8e515a24251ab27c115513aac8b7be88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
