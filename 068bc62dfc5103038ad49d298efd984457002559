@@ -269,6 +269,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08af80f6_b717faee",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-19T13:21:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8edb77c2_1b0dbc05",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 11
+      },
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04ad1476_d2e6fd33",
@@ -475,6 +499,24 @@
       "side": 1,
       "message": "In the general case, cancelling may stop the concurrent task in the middle of a page and then main space will need to pick up the rest of that page.\nIn our current implementation though, this is not needed since concurrent tasks may only yield between pages.\nRemoving.",
       "parentUuid": "375fb131_2c31559c",
+      "revId": "068bc62dfc5103038ad49d298efd984457002559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac11947_493ef018",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-19T13:21:17Z",
+      "side": 1,
+      "message": "We can assume that we cannot yield in a page as this would be a major new feature.",
+      "parentUuid": "63cdedb6_9191c5dc",
       "revId": "068bc62dfc5103038ad49d298efd984457002559",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
