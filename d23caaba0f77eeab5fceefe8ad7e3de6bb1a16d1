@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1993a2d_a2707cc7",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-19T21:05:27Z",
+      "side": 1,
+      "message": "Since we now anyway account for padding in MemoryChunkLayout, no reason to padd manually anymore.",
+      "range": {
+        "startLine": 300,
+        "startChar": 2,
+        "endLine": 300,
+        "endChar": 6
+      },
+      "revId": "d23caaba0f77eeab5fceefe8ad7e3de6bb1a16d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
