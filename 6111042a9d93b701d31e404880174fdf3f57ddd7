@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "23b1b055_1539c115",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-20T15:51:09Z",
+      "side": 1,
+      "message": "Sg, replaced it.",
+      "parentUuid": "6da023a6_08ef1664",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 10
+      },
+      "revId": "6111042a9d93b701d31e404880174fdf3f57ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "da2d6eb1_62752bc2",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-20T14:08:02Z",
       "side": 1,
       "message": "future cleanup: could be a temp var by now.",
+      "range": {
+        "startLine": 588,
+        "startChar": 34,
+        "endLine": 588,
+        "endChar": 62
+      },
+      "revId": "6111042a9d93b701d31e404880174fdf3f57ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0b1178_864e95e2",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-20T15:51:09Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "da2d6eb1_62752bc2",
       "range": {
         "startLine": 588,
         "startChar": 34,
@@ -77,6 +125,30 @@
       "writtenOn": "2022-10-20T14:08:02Z",
       "side": 1,
       "message": "shouldn\u0027t the test file be called `fast-api-calls-8args.js` ?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "6111042a9d93b701d31e404880174fdf3f57ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ebe725_8266fe09",
+        "filename": "test/mjsunit/compiler/fast-api-calls-9args.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-20T15:51:09Z",
+      "side": 1,
+      "message": "Including the should_fallback, it\u0027s actually 9 args.",
+      "parentUuid": "fe9d517b_b4613036",
       "range": {
         "startLine": 24,
         "startChar": 0,
