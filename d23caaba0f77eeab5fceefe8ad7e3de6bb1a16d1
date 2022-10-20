@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12549ec6_3bd7682e",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-20T19:43:44Z",
+      "side": 1,
+      "message": "Marking bitmap can be unaligned. I fixed that.\n\nActiveSystemPages has the largest alignment out of all fields, so the alignment of that field is the same as alignment of MemoryChunk. I can see how this can be confusing so I implemented an automatic mechanism that goes over the fields and compute the max field alignment and uses that as the alignment of MemoryChunk. Unfortunately it turns out std::alignment_of is prohibited (according to our cpplint). I instead went with hardcoded alignments based compiler and arch.",
+      "parentUuid": "aebb7e59_23e73ef9",
+      "range": {
+        "startLine": 44,
+        "startChar": 19,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "d23caaba0f77eeab5fceefe8ad7e3de6bb1a16d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1993a2d_a2707cc7",
         "filename": "src/heap/memory-chunk.h",
         "patchSetId": 4
