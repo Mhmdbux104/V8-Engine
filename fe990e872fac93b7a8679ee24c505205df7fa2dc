@@ -16,6 +16,23 @@
       "message": "Tests are passing locally:\n\n$ tools/dev/gm.py x64.release.check\n# autoninja -C out/x64.release bigint_shell unittests cctest inspector-test d8 wasm_api_tests\nninja: Entering directory `out/x64.release\u0027\n[571/571] LINK ./cctest\n# \"/usr/local/google/home/rzanoni/venv/bin/python\" tools/run-tests.py --outdir\u003dout/x64.release mjsunit cctest unittests debugger message intl \nBuild found: /usr/local/google/home/rzanoni/projects/v8/v8/out/x64.release\n\u003e\u003e\u003e Autodetected:\npointer_compression\npointer_compression_shared_cage\nwebassembly\n\u003e\u003e\u003e Running tests for x64.release\n\u003e\u003e\u003e Running with test processors\n[00:39|%  97|+ 18243|-   0]: Done                                             \n\u003e\u003e\u003e 18797 base tests produced 18243 (97%) non-filtered tests\n\u003e\u003e\u003e 18243 tests ran\n(venv) rzanoni@rzanon",
       "revId": "fe990e872fac93b7a8679ee24c505205df7fa2dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca3608a_a61998b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2022-10-20T12:37:18Z",
+      "side": 1,
+      "message": "Hello Manos, could you please review this CL? We are merging it to the LTS branch, but we need Code-Owners approval for submitting it",
+      "revId": "fe990e872fac93b7a8679ee24c505205df7fa2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
