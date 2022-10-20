@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ffabfd_c3a1daaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-10-20T20:38:36Z",
+      "side": 1,
+      "message": "Rebased now that the threads flag removal landed, PTAL",
+      "revId": "e26e56f10e7dbd272496f434e4cb74053ff70f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
