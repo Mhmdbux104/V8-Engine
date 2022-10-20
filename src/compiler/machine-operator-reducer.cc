@@ -465,6 +465,10 @@ Reduction MachineOperatorReducer::Reduce(Node* node) {
                            m.right().ResolvedValue());
       }
       if (m.LeftEqualsRight()) return ReplaceBool(true);  // x <= x => true
+      if (m.right().Is(0)) {                              // x <= 0 => x == 0
+        NodeProperties::ChangeOp(node, machine()->Word32Equal());
+        return Changed(node);
+      }
       return ReduceWord32Comparisons(node);
     }
     case IrOpcode::kFloat32Sub: {
@@ -919,6 +923,10 @@ Reduction MachineOperatorReducer::Reduce(Node* node) {
       if (m.IsFoldable()) {  // K <= K => K  (K stands for arbitrary constants)
         return ReplaceBool(m.left().ResolvedValue() <=
                            m.right().ResolvedValue());
+      }
+      if (m.right().Is(0)) {  // x <= 0 => x == 0
+        NodeProperties::ChangeOp(node, machine()->Word64Equal());
+        return Changed(node);
       }
       return ReduceWord64Comparisons(node);
     }
