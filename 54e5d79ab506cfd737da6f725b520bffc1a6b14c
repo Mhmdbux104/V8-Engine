@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc81aec_8d93da6f",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-20T12:50:31Z",
+      "side": 1,
+      "message": "You\u0027re right!",
+      "parentUuid": "33d93029_00e59bfb",
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5618d6e3_fd4ccf20",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-10-20T09:05:57Z",
       "side": 1,
       "message": "empty set here would normally mean \"definitely known to not be any unstable map\", is that correct? If we clear unstable maps for an object, it\u0027s more something like \"not known what unstable map this could be\"",
+      "range": {
+        "startLine": 1152,
+        "startChar": 13,
+        "endLine": 1152,
+        "endChar": 35
+      },
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f070f020_fbc64bab",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-20T12:50:31Z",
+      "side": 1,
+      "message": "This was wrong. Fixed now (I think).",
+      "parentUuid": "5618d6e3_fd4ccf20",
       "range": {
         "startLine": 1152,
         "startChar": 13,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e4df17_49055984",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-20T12:50:31Z",
+      "side": 1,
+      "message": "Right, my mistake... I initially only had the subset logic here, then I added the intersect (I wanted to be smart, then introduced a bug)! lol",
+      "parentUuid": "46411179_f5a4b44e",
+      "range": {
+        "startLine": 1165,
+        "startChar": 8,
+        "endLine": 1165,
+        "endChar": 14
+      },
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d903f53_10a10ffe",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-10-20T09:05:57Z",
       "side": 1,
       "message": "You want this the other way around, no? That the known maps (i.e. the set of possible maps) is a subset of the desired maps.",
+      "range": {
+        "startLine": 1168,
+        "startChar": 8,
+        "endLine": 1168,
+        "endChar": 37
+      },
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fda605e_7c5ad9a8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-20T12:50:31Z",
+      "side": 1,
+      "message": "Ow God! I got the wrong order... you\u0027re right!",
+      "parentUuid": "0d903f53_10a10ffe",
       "range": {
         "startLine": 1168,
         "startChar": 8,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea517e2_ebe93d85",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-20T12:50:31Z",
+      "side": 1,
+      "message": "I am. If we find do CheckMaps(o, {only unstable}), we will intersect the sets, stable will be empty. But we will create an entry.",
+      "parentUuid": "548c6fcb_c62a386c",
+      "range": {
+        "startLine": 1175,
+        "startChar": 4,
+        "endLine": 1175,
+        "endChar": 61
+      },
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4b6f83a_4102e344",
@@ -140,6 +254,30 @@
       "writtenOn": "2022-10-20T09:05:57Z",
       "side": 1,
       "message": "why a set of maps and not maprefs?",
+      "range": {
+        "startLine": 1194,
+        "startChar": 12,
+        "endLine": 1194,
+        "endChar": 66
+      },
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e5b3dc_d845750e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-20T12:50:31Z",
+      "side": 1,
+      "message": "Consistency, ZoneHandleSet\u003cMap\u003e is the used by TF. It is also highly optimised for singleton sets.",
+      "parentUuid": "d4b6f83a_4102e344",
       "range": {
         "startLine": 1194,
         "startChar": 12,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e5bb4b_18da4ad6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-20T12:50:31Z",
+      "side": 1,
+      "message": "Will do in a followup. Let\u0027s just focus on the logic for now.",
+      "parentUuid": "b6c3cbb2_b1c20d55",
+      "range": {
+        "startLine": 1399,
+        "startChar": 37,
+        "endLine": 1399,
+        "endChar": 41
+      },
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "165edffb_11d3c945",
@@ -186,6 +348,30 @@
       "writtenOn": "2022-10-20T09:05:57Z",
       "side": 1,
       "message": "not used in either of these functions?",
+      "range": {
+        "startLine": 1485,
+        "startChar": 47,
+        "endLine": 1485,
+        "endChar": 53
+      },
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46144561_8b34b575",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-20T12:50:31Z",
+      "side": 1,
+      "message": "My bad... Thanks!",
+      "parentUuid": "165edffb_11d3c945",
       "range": {
         "startLine": 1485,
         "startChar": 47,
