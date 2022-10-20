@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c3aa27_e9ae0ccf",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-20T20:28:13Z",
+      "side": 1,
+      "message": "This is not true on 64bit platforms where we should also be 8-byte aligned.",
+      "range": {
+        "startLine": 45,
+        "startChar": 45,
+        "endLine": 45,
+        "endChar": 49
+      },
+      "revId": "6ac0c62ddbd2e8ba39331ed1a5ac436995fe19da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4038cd40_36dd8b5d",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-20T20:28:13Z",
+      "side": 1,
+      "message": "This does not work if e.g. ActiveSystemPages would be used 2x right after something that\u0027s only single-word aligned on 32bit msvc, right?\n\nIs that when the static_assert against sizeof(MemoryChunk) would fail and tell us that we are holding it wrong?",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "6ac0c62ddbd2e8ba39331ed1a5ac436995fe19da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
