@@ -16,6 +16,24 @@
       "message": "Hi llya,\n\nThis looks like a new feature and not enabled on arm64, why is the issue closed ?\nWhen does it start being used on platforms other than x64?",
       "revId": "d7c306a2d94b8af391fd7717ad3e3c0a59ad8c69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2667f0d_f7829424",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-10-20T14:51:54Z",
+      "side": 1,
+      "message": "Hi Liu,\n\nYou are right, we should enable this on other platforms. I will reopen the issue. This CL was landed behind --future, but it should be safe to enable it by default now.\n\nRegarding other platforms, we plan to do some refactoring first. It should be possible to write the argument conversion logic in torque and call it from the asm builtin, so that we don\u0027t need to port it and maintain it for each architecture.",
+      "parentUuid": "12af0dae_becf9c50",
+      "revId": "d7c306a2d94b8af391fd7717ad3e3c0a59ad8c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
