@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9174f4_21c1f18f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2753,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-20T09:49:49Z",
+      "side": 0,
+      "message": "Can you now remove Runtime::CreatePrivateAccessors?\n\nI looked into CreatePrivateAccessors and I\u0027m not sure why we have a runtime call for that to begin with - doesn\u0027t it to something incredibly simple we could also do without a runtime call? (E.g., in a bytecode handler.)\n\nI must be missing something... what am I missing?",
+      "range": {
+        "startLine": 2753,
+        "startChar": 36,
+        "endLine": 2753,
+        "endChar": 59
+      },
+      "revId": "a5da36561e98a016191f74ab9b3a5e2404c5db04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

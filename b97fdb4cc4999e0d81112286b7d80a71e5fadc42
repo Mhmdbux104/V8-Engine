@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d5e05bf_4b776209",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-20T09:49:49Z",
+      "side": 1,
+      "message": "How do the perf numbers for this look like?",
+      "range": {
+        "startLine": 21,
+        "startChar": 43,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "b97fdb4cc4999e0d81112286b7d80a71e5fadc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a33ee9_2a33ec90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-20T09:49:49Z",
+      "side": 1,
+      "message": "The code generally looks like a legit implementation of the plan (some small comments below), but please see the confused question about the CreatePrivateAccessor runtime call",
+      "revId": "b97fdb4cc4999e0d81112286b7d80a71e5fadc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcde06c3_7db0fcce",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2599,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-20T09:49:49Z",
+      "side": 1,
+      "message": "Style nit: this could be\nbool need_define_class_call \u003d expr-\u003escope()-\u003ebrand() !\u003d nullptr;\nDCHECK_IMPLIES(needs_define_class_call, ...);\nDCHECK_IMPLIES(needs_define_class_call, ...);",
+      "range": {
+        "startLine": 2592,
+        "startChar": 0,
+        "endLine": 2599,
+        "endChar": 0
+      },
+      "revId": "b97fdb4cc4999e0d81112286b7d80a71e5fadc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf172eac_cc73650a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-20T09:49:49Z",
+      "side": 1,
+      "message": "Could you add a comment explaining why this cannot be combined with the DefineClass call below? Basically, making the reasoning from your design doc discoverable in the code.",
+      "range": {
+        "startLine": 2637,
+        "startChar": 6,
+        "endLine": 2637,
+        "endChar": 70
+      },
+      "revId": "b97fdb4cc4999e0d81112286b7d80a71e5fadc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b92063_2f9776a2",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-20T09:49:49Z",
+      "side": 1,
+      "message": "Why do you need this if; isn\u0027t expr-\u003escope()-\u003ebrand() nullptr if this is not true?",
+      "range": {
+        "startLine": 625,
+        "startChar": 2,
+        "endLine": 625,
+        "endChar": 46
+      },
+      "revId": "b97fdb4cc4999e0d81112286b7d80a71e5fadc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b70bcf_3a396802",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-20T09:49:49Z",
+      "side": 1,
+      "message": "Handle\u003cString\u003e name \u003d Handle\u003cString\u003e::cast(FixedArray::get(...)) should do the same thing, no? (If the cast fails, you should get a failure in debug mode etc.) In that version it\u0027s easier to see this creates only one handle for the name.",
+      "range": {
+        "startLine": 682,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 61
+      },
+      "revId": "b97fdb4cc4999e0d81112286b7d80a71e5fadc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31435897_65082801",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-20T09:49:49Z",
+      "side": 1,
+      "message": "Random thought: It\u0027s not trivial to see which one is faster, this conditional version or just context-\u003eset() always... does this matter?",
+      "range": {
+        "startLine": 705,
+        "startChar": 0,
+        "endLine": 707,
+        "endChar": 9
+      },
+      "revId": "b97fdb4cc4999e0d81112286b7d80a71e5fadc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
