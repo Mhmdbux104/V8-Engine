@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e559c8fe_5863f67c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-20T14:01:27Z",
+      "side": 1,
+      "message": "Hi Camillo, could you ptal at this small mitigation for a current stack alignment issue? I don\u0027t have a proper fix at hand, so I\u0027m just disabling the fast path in case we need to put function arguments on the stack.",
+      "revId": "6111042a9d93b701d31e404880174fdf3f57ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
