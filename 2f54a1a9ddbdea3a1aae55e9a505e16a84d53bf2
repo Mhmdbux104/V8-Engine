@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "2f54a1a9ddbdea3a1aae55e9a505e16a84d53bf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbcb19f7_3c6d5549",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T09:25:22Z",
+      "side": 1,
+      "message": "Would it be possible to instead add `character` to `save_registers` (as an untagged saved register)?",
+      "range": {
+        "startLine": 2006,
+        "startChar": 0,
+        "endLine": 2008,
+        "endChar": 27
+      },
+      "revId": "2f54a1a9ddbdea3a1aae55e9a505e16a84d53bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
