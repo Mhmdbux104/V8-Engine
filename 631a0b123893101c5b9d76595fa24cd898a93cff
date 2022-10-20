@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8765bdd_68552222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-20T09:58:41Z",
+      "side": 1,
+      "message": "Awesome! LGTM",
+      "revId": "631a0b123893101c5b9d76595fa24cd898a93cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf25e094_74ab2a5f",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-20T09:58:41Z",
+      "side": 1,
+      "message": "Nit: I guess we could `DCHECK_EQ(first_free_node, kInvalidFreeListNodeIndex)` here as well.",
+      "revId": "631a0b123893101c5b9d76595fa24cd898a93cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a3744f3_2c82fdcf",
