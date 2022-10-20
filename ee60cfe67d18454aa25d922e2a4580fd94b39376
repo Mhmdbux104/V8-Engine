@@ -16,6 +16,144 @@
       "message": "PTAL again!",
       "revId": "ee60cfe67d18454aa25d922e2a4580fd94b39376",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d6c1010_69e3e44c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T15:11:43Z",
+      "side": 1,
+      "message": "this wrapping is very helpful.",
+      "range": {
+        "startLine": 1136,
+        "startChar": 6,
+        "endLine": 1136,
+        "endChar": 21
+      },
+      "revId": "ee60cfe67d18454aa25d922e2a4580fd94b39376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0fe578c_0a51d565",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T15:11:43Z",
+      "side": 1,
+      "message": "is there a way to DCHECK that the dependency already exists?",
+      "range": {
+        "startLine": 1206,
+        "startChar": 10,
+        "endLine": 1206,
+        "endChar": 24
+      },
+      "revId": "ee60cfe67d18454aa25d922e2a4580fd94b39376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2810f642_3333f58a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T15:11:43Z",
+      "side": 1,
+      "message": "can you add a TODO to make this non-quadratic?",
+      "range": {
+        "startLine": 1218,
+        "startChar": 0,
+        "endLine": 1219,
+        "endChar": 45
+      },
+      "revId": "ee60cfe67d18454aa25d922e2a4580fd94b39376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bfaf139_9e3dd98d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T15:11:43Z",
+      "side": 1,
+      "message": "DCHECK that the type is kHeapObjectWithKnownMap",
+      "range": {
+        "startLine": 1273,
+        "startChar": 46,
+        "endLine": 1273,
+        "endChar": 52
+      },
+      "revId": "ee60cfe67d18454aa25d922e2a4580fd94b39376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e64375_ddbea2dc",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T15:11:43Z",
+      "side": 1,
+      "message": "strictly speaking, I\u0027m not sure you can guarantee that this is a near jump, because you don\u0027t check how many checks there are between this and the `done` label. In practice I guess this doesn\u0027t matter.",
+      "range": {
+        "startLine": 1444,
+        "startChar": 22,
+        "endLine": 1444,
+        "endChar": 35
+      },
+      "revId": "ee60cfe67d18454aa25d922e2a4580fd94b39376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91ab794_a7178789",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T15:11:43Z",
+      "side": 1,
+      "message": "this is almost exactly the same as the above, except instead of `continue_label` you jump to `\u0026deopt_info-\u003edeopt_entry_label`. Maybe you can unify these by passing in a different label for `i \u003d\u003d map_count - 1` in the loop? You can register the eager deopt outside of the loop, registering doesn\u0027t generate any code.",
+      "range": {
+        "startLine": 1453,
+        "startChar": 7,
+        "endLine": 1453,
+        "endChar": 23
+      },
+      "revId": "ee60cfe67d18454aa25d922e2a4580fd94b39376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
