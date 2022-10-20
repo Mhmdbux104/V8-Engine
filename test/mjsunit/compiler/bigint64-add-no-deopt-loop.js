@@ -4,7 +4,7 @@
 
 // Flags: --allow-natives-syntax --turbofan --no-always-turbofan
 
-(function OptimizeAndTest() {
+(function OptimizeAndTestNegativeLimit() {
   function f(x, y) {
     return x + y;
   }
@@ -12,10 +12,10 @@
   assertEquals(1n, f(0n, 1n));
   assertEquals(5n, f(2n, 3n));
   %OptimizeFunctionOnNextCall(f);
-  assertEquals(9n, f(4n, 5n));
-  assertOptimized(f);
-  // CheckBigInt64 should trigger deopt.
   assertEquals(-(2n ** 63n), f(-(2n ** 63n), 0n));
+  assertOptimized(f);
+  // CheckBigInt64 should trigger deopt on INT_MIN - 1.
+  assertEquals(-(2n ** 63n) - 1n, f(-(2n ** 63n) - 1n, 0n));
   if (%Is64Bit()) {
     assertUnoptimized(f);
 
@@ -23,10 +23,37 @@
     assertEquals(1n, f(0n, 1n));
     assertEquals(5n, f(2n, 3n));
     %OptimizeFunctionOnNextCall(f);
-    assertEquals(9n, f(4n, 5n));
+    assertEquals(-(2n ** 63n), f(-(2n ** 63n), 0n));
     assertOptimized(f);
     // Ensure there is no deopt loop.
-    assertEquals(-(2n ** 63n), f(-(2n ** 63n), 0n));
+    assertEquals(-(2n ** 63n) - 1n, f(-(2n ** 63n) - 1n, 0n));
+    assertOptimized(f);
+  }
+})();
+
+(function OptimizeAndTestPositiveLimit() {
+  function f(x, y) {
+    return x + y;
+  }
+  %PrepareFunctionForOptimization(f);
+  assertEquals(1n, f(0n, 1n));
+  assertEquals(5n, f(2n, 3n));
+  %OptimizeFunctionOnNextCall(f);
+  assertEquals(2n ** 63n - 1n, f(2n ** 63n - 1n, 0n));
+  assertOptimized(f);
+  // CheckBigInt64 should trigger deopt on INT_MAX + 1.
+  assertEquals(2n ** 63n, f(2n ** 63n, 0n));
+  if (%Is64Bit()) {
+    assertUnoptimized(f);
+
+    %PrepareFunctionForOptimization(f);
+    assertEquals(1n, f(0n, 1n));
+    assertEquals(5n, f(2n, 3n));
+    %OptimizeFunctionOnNextCall(f);
+    assertEquals(2n ** 63n - 1n, f(2n ** 63n - 1n, 0n));
+    assertOptimized(f);
+    // Ensure there is no deopt loop.
+    assertEquals(2n ** 63n, f(2n ** 63n, 0n));
     assertOptimized(f);
   }
 })();
