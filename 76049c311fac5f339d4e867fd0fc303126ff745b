@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "76049c311fac5f339d4e867fd0fc303126ff745b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc89d99_2dd9d7b6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4760,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-20T11:13:25Z",
+      "side": 1,
+      "message": "I suspect we don\u0027t need RememberedSetUpdatingMode anymore. The checks in this class for updating_mode_ could all probably just check collector instead.",
+      "revId": "76049c311fac5f339d4e867fd0fc303126ff745b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4093d993_edb32b40",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4929,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-20T11:13:25Z",
+      "side": 1,
+      "message": "Maybe we should just split this method into UpdateUntypedOldToNewPointers, UpdateUntypedOldToSharedPointers, etc. This method is already \u003e100 LOC, which makes it hard to spot that early return here.",
+      "revId": "76049c311fac5f339d4e867fd0fc303126ff745b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
