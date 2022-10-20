@@ -2003,7 +2003,9 @@ void StringAt::GenerateCode(MaglevAssembler* masm,
          StringAt* node) {
         Register result_string = ToRegister(node->result());
         RegisterSnapshot save_registers = node->register_snapshot();
-        __ Push(character);  // Spill character before inlined allocation.
+        // Spill character before inlined allocation (in Smi form).
+        __ SmiTag(character);
+        __ Push(character);
         AllocateRaw(masm, save_registers, result_string,
                     SeqTwoByteString::SizeFor(1));
         __ LoadRoot(kScratchRegister, RootIndex::kStringMap);
@@ -2015,6 +2017,7 @@ void StringAt::GenerateCode(MaglevAssembler* masm,
         __ StoreTaggedField(FieldOperand(result_string, String::kLengthOffset),
                             Immediate(1));
         __ Pop(kScratchRegister);  // Restore character.
+        __ SmiUntag(kScratchRegister);
         __ movw(FieldOperand(result_string, SeqTwoByteString::kHeaderSize),
                 kScratchRegister);
         __ jmp(*done);
