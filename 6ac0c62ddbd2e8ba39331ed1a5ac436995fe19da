@@ -93,6 +93,30 @@
       },
       "revId": "6ac0c62ddbd2e8ba39331ed1a5ac436995fe19da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d89b42b0_53daa152",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-20T20:40:33Z",
+      "side": 1,
+      "message": "Just to clarify, the internal padding issue exists regardless of this CL.",
+      "parentUuid": "ede63bda_01e5f970",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "6ac0c62ddbd2e8ba39331ed1a5ac436995fe19da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
