@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3744f3_2c82fdcf",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-20T09:15:04Z",
+      "side": 1,
+      "message": "Nit: I think I would prefer if we name this `blocks_` and `usable_blocks_`. Since we trace here NodeBlocks and not individual nodes like in `young_nodes_`.",
+      "revId": "631a0b123893101c5b9d76595fa24cd898a93cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0cd8389_43d84f7f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4730,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-20T09:15:04Z",
+      "side": 1,
+      "message": "I guess I don\u0027t really understand here why we iterate traced handles as well. AFAIU traced_handles aren\u0027t weak so I wouldn\u0027t expect them to be iterated here. This method only seems to be used from the heap snapshot generator so we may be able to address this in a follow-up.",
+      "revId": "631a0b123893101c5b9d76595fa24cd898a93cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
