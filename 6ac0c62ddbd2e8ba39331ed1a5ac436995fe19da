@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd7d00fa_e93d9d65",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-20T20:39:18Z",
+      "side": 1,
+      "message": "Thanks. fixed using sizeof(size_t) for the non-msvc case.",
+      "parentUuid": "d2c3aa27_e9ae0ccf",
+      "range": {
+        "startLine": 45,
+        "startChar": 45,
+        "endLine": 45,
+        "endChar": 49
+      },
+      "revId": "6ac0c62ddbd2e8ba39331ed1a5ac436995fe19da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4038cd40_36dd8b5d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-20T20:28:13Z",
       "side": 1,
       "message": "This does not work if e.g. ActiveSystemPages would be used 2x right after something that\u0027s only single-word aligned on 32bit msvc, right?\n\nIs that when the static_assert against sizeof(MemoryChunk) would fail and tell us that we are holding it wrong?",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "6ac0c62ddbd2e8ba39331ed1a5ac436995fe19da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede63bda_01e5f970",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-20T20:39:18Z",
+      "side": 1,
+      "message": "This whole thing is very fragile and generally assumes there is no internal padding anywhere (this is also why I decided not to replace the size_t for WasUsedForAllocation with a bool).\nYou wouldn\u0027t even need to use ActiveSystemPages twice, or even use ActiveSystemPages. If you have a bool field followed by a size_t, all the offsets in this file will be wrong.\n\nThe sizeof(MemoryChunk) static_assert and the DCHECKs in memory-chunk.cc should catch such issues (assuming we remember to update memory-chunk.cc whenever we add fields).",
+      "parentUuid": "4038cd40_36dd8b5d",
       "range": {
         "startLine": 82,
         "startChar": 4,
