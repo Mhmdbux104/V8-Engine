@@ -39,6 +39,30 @@
       },
       "revId": "2f54a1a9ddbdea3a1aae55e9a505e16a84d53bf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d12cd2_34af0ead",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-20T13:44:05Z",
+      "side": 1,
+      "message": "The problem is that `character` can alias with `result_string`, that\u0027s why I pop to `kScratchRegister` later instead.\nI can check if `character \u003d\u003d result_string` and push the tagged value, otherwise add to the `save_registers`. Wdyt?\nAnother solution would be to add a hint to the regalloc to not alias return register with temporaries.\nOr use scratch1 here instead and do a `Move(result_string, scratch1)` after allocation.",
+      "parentUuid": "fbcb19f7_3c6d5549",
+      "range": {
+        "startLine": 2006,
+        "startChar": 0,
+        "endLine": 2008,
+        "endChar": 27
+      },
+      "revId": "2f54a1a9ddbdea3a1aae55e9a505e16a84d53bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
