@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a562e166_dfc7acdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-10-20T12:20:46Z",
+      "side": 1,
+      "message": "Hi Nico, I experimented with the implementation of CheckedBigIntToBigInt64 in effect control linearizer as discussed with Jakob offline two days ago. It turns out that placing the INT_MIN check in a slow path makes the regression less noticeable at least on the microbenchmark. Can you take a look at the change?",
+      "revId": "e7570b1ac9996ed07b1dd9d0e3b1223498e799a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
