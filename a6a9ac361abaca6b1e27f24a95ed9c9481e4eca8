@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed0c00a2_a573075a",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-10-20T07:48:28Z",
+      "side": 1,
+      "message": "@gdeepti@chromium.org\nHi Deepti, we\u0027ve submitted a patch to solve this, PTAL.\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3937467",
+      "parentUuid": "d665d8e4_607af8cf",
+      "revId": "a6a9ac361abaca6b1e27f24a95ed9c9481e4eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "527a2d97_eaf4aa76",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 2
