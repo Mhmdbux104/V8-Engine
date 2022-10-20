@@ -52,6 +52,80 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc54f673_93d3eefb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "Left a number more comments. After fixing the comments, I will need to take another look especially at insertion, which is tricky to understand (hopefully easier after addressing the comments).",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c80632_57b0b869",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "Can you add a comment what this does? In particular I don\u0027t see in which cases the `iterator_category` can be `void`.",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c527e789_2b06e557",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "This seems to be the only field we are interested in. Can\u0027t we inline this instead, via\n`if constexpr (std::is_base_of_v\u003cstd::random_access_iterator_tag, std::iterator_traits\u003cIt\u003e::iterator_category\u003e) {`",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 67
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85fe3b0_ba0d28ca",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "Since the goal here is to check if `It` is an iterator, you should just check if `std::iterator_traits` defines e.g. the `iterator_category`:\n`typename \u003d std::iterator_traits\u003cIt\u003e::iterator_category`",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f076c651_c47ca9dc",
@@ -65,6 +139,80 @@
       "writtenOn": "2022-10-18T16:26:02Z",
       "side": 1,
       "message": "Don\u0027t we also need to return the memory to the zone (via `Zone::DeleteArray`, mostly for statistics)?",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446d73b5_3377671b",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "What happens to the old elements? Shouldn\u0027t we destruct them properly?\nAlso, can\u0027t we reuse the old storage (if `other` is not bigger than our capacity)?",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674488de_3c1e36de",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "Also here we need to destruct the old elements.",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b28eb20e_c325d396",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "This could be optimized by copy-assigning existing elements instead of destructing and re-constructing them.",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "120fc8d4_f1ce8588",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "These should have DCHECKs that the vector is not empty.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 56
+      },
       "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +253,189 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0dc3b18_ee6d09e8",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "`DCHECK_LE(0, last - first)` (because we don\u0027t know what data type that subtraction produces; it might be signed)",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc7c611_2d46ff27",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "Check that `capacity_ * 2` does not overflow (which would not be a security issue here, but a performance issue because we would not grow by a factor of two).",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7091c51d_f385f1da",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "We should special-case this for trivially copyable and trivially destructible types; I think the compiler is typically not smart enough to turn this into a `memcpy`.",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 5
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4f33d4_63c7ab32",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "We should check that `size_ + count` does not overflow.",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e818fcfd_1145cbef",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "This should again be special-cased. Probably deserves a helper method.",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 7
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da9adee_8c2a7b32",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 7
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5cc7d9_35e4db5f",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "I need to look into this whole block a bit more to understand why it\u0027s correct.\nWDYT about a little ascii-art showing the different sections, then defining pointers pointing at the different region starts, and using the pointers in the loops below I think that would be simpler than all the index-based accesses?",
+      "range": {
+        "startLine": 344,
+        "startChar": 6,
+        "endLine": 345,
+        "endChar": 26
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6705823_8efb6854",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "you probably meant to reuse `assignable_slots` here.",
+      "range": {
+        "startLine": 348,
+        "startChar": 29,
+        "endLine": 348,
+        "endChar": 54
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ef2a3b_a89a0b25",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "This could use a DCHECK that `first` is in the expected range.",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2c8e74c_1786adbf",
         "filename": "src/zone/zone-containers.h",
         "patchSetId": 3
@@ -122,6 +453,23 @@
         "endLine": 396,
         "endChar": 59
       },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da194a4_dc456668",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "`std::vector` stores `begin_`, `end_`, and `capacity_` (or similarly named), all as pointers. Is there a reason to deviate here? If not, maybe start with the `std::vector` approach, and only store sizes instead of pointers if it proves to be faster.\nOne benefit of storing `end_` instead of `size_` is that e.g. `back()` or `end()` become simpler and faster. And also for pushing, you only need to load `end_` and `capacity_`, whereas your version needs all three fields.",
       "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -151,6 +499,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92dabd09_12be5341",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "There is also a `std::equal` version which takes four parameters, and checks the size implicitly (which is equally fast here, since you are passing pointers that can easily be subtracted).",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5805e32a_0414efb4",
         "filename": "src/zone/zone-containers.h",
         "patchSetId": 3
@@ -162,6 +527,30 @@
       "writtenOn": "2022-10-18T09:48:11Z",
       "side": 1,
       "message": "`std::vector\u003cbool\u003e` is generally considered a mistake, is it one we want to repeat? How many uses currently exist, could we switch them to (Growable)BitVector?",
+      "range": {
+        "startLine": 425,
+        "startChar": 6,
+        "endLine": 425,
+        "endChar": 21
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c27781_2190197a",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-20T15:53:56Z",
+      "side": 1,
+      "message": "+1, we should only add this specialization if there is really a need (and no existing alternative).",
+      "parentUuid": "5805e32a_0414efb4",
       "range": {
         "startLine": 425,
         "startChar": 6,
