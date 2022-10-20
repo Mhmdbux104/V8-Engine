@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12af0dae_becf9c50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-10-20T13:08:01Z",
+      "side": 1,
+      "message": "Hi llya,\n\nThis looks like a new feature and not enabled on arm64, why is the issue closed ?\nWhen does it start being used on platforms other than x64?",
+      "revId": "d7c306a2d94b8af391fd7717ad3e3c0a59ad8c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
