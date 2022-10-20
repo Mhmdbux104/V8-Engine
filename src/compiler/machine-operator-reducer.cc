@@ -1539,6 +1539,96 @@ Reduction MachineOperatorReducer::ReduceWord64Comparisons(Node* node) {
     }
   }
 
+  /*
+    If Int64Constant(c) can be casted from an Int32Constant:
+    -------------------------------------------------
+    Int64LessThan(Int32ToInt64(a), Int64Constant(c))
+    ====>
+    Int32LessThan(a,Int64Constant(c))
+    -------------------------------------------------
+  */
+  if (node->opcode() == IrOpcode::kInt64LessThan ||
+      node->opcode() == IrOpcode::kInt64LessThanOrEqual) {
+    // Int64LessThan(Int32ToInt64(a), Int64Constant(c))
+    if (m.left().IsChangeInt32ToInt64() && m.right().HasResolvedValue()) {
+      int64_t right_value = static_cast<int64_t>(m.right().ResolvedValue());
+      // Int64Constant can be casted from an Int32Constant
+      if (right_value == static_cast<int32_t>(right_value)) {
+        const Operator* new_op;
+
+        if (node->opcode() == IrOpcode::kInt64LessThan) {
+          new_op = machine()->Int32LessThan();
+        } else {
+          new_op = machine()->Int32LessThanOrEqual();
+        }
+        NodeProperties::ChangeOp(node, new_op);
+        node->ReplaceInput(0, m.left().InputAt(0));
+        return Changed(node);
+      }
+    }
+    // Int64LessThan(Int64Constant(c), Int32ToInt64(a))
+    if (m.right().IsChangeInt32ToInt64() && m.left().HasResolvedValue()) {
+      int64_t left_value = static_cast<int64_t>(m.left().ResolvedValue());
+      // Int64Constant can be casted from an Int32Constant
+      if (left_value == static_cast<int32_t>(left_value)) {
+        const Operator* new_op;
+
+        if (node->opcode() == IrOpcode::kInt64LessThan) {
+          new_op = machine()->Int32LessThan();
+        } else {
+          new_op = machine()->Int32LessThanOrEqual();
+        }
+        NodeProperties::ChangeOp(node, new_op);
+        node->ReplaceInput(1, m.right().InputAt(0));
+        return Changed(node);
+      }
+    }
+  }
+
+  /*
+    If Uint64Constant(c) can be casted from an Uint32Constant:
+    -------------------------------------------------
+    Uint64LessThan(Uint32ToInt64(a), Uint64Constant(c))
+    ====>
+    Uint32LessThan(a,Uint64Constant(c))
+    -------------------------------------------------
+  */
+  if (node->opcode() == IrOpcode::kUint64LessThan ||
+      node->opcode() == IrOpcode::kUint64LessThanOrEqual) {
+    // Uint64LessThan(Uint32ToInt64(a), Uint64Constant(c))
+    if (m.left().IsChangeUint32ToUint64() && m.right().HasResolvedValue()) {
+      uint64_t right_value = static_cast<uint64_t>(m.right().ResolvedValue());
+      // Uint64Constant can be casted from an Uint32Constant
+      if (right_value == static_cast<uint32_t>(right_value)) {
+        const Operator* new_op;
+
+        if (node->opcode() == IrOpcode::kUint64LessThan) {
+          new_op = machine()->Uint32LessThan();
+        } else {
+          new_op = machine()->Uint32LessThanOrEqual();
+        }
+        NodeProperties::ChangeOp(node, new_op);
+        node->ReplaceInput(0, m.left().InputAt(0));
+        return Changed(node);
+      }
+    }
+    // Uint64LessThan(Uint64Constant(c), Uint32ToInt64(a))
+    if (m.right().IsChangeUint32ToUint64() && m.left().HasResolvedValue()) {
+      uint64_t left_value = static_cast<uint64_t>(m.left().ResolvedValue());
+      // Uint64Constant can be casted from an Uint32Constant
+      if (left_value == static_cast<uint32_t>(left_value)) {
+        const Operator* new_op;
+        if (node->opcode() == IrOpcode::kUint64LessThan) {
+          new_op = machine()->Uint32LessThan();
+        } else {
+          new_op = machine()->Uint32LessThanOrEqual();
+        }
+        NodeProperties::ChangeOp(node, new_op);
+        node->ReplaceInput(1, m.right().InputAt(0));
+        return Changed(node);
+      }
+    }
+  }
   return NoChange();
 }
 
@@ -2183,6 +2273,24 @@ Reduction MachineOperatorReducer::ReduceWord64Equal(Node* node) {
       node->ReplaceInput(0, replacements->first);
       node->ReplaceInput(1, Uint64Constant(replacements->second));
       return Changed(node);
+    }
+
+    /*
+      If Int64Constant(c) can be casted from an Int32Constant:
+      -------------------------------------------------
+      Word64Equal(Int32ToInt64(a), Int64Constant(c))
+      ====>
+      Word32Equal(a,Int64Constant(c))
+      -------------------------------------------------
+    */
+    if (m.left().IsChangeInt32ToInt64()) {
+      int64_t right_value = m.right().ResolvedValue();
+      // Int64Constant can be casted from an Int32Constant
+      if (right_value == static_cast<int32_t>(right_value)) {
+        NodeProperties::ChangeOp(node, machine()->Word32Equal());
+        node->ReplaceInput(0, m.left().InputAt(0));
+        return Changed(node);
+      }
     }
   }
 
