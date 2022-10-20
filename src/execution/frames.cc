@@ -679,25 +679,6 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
       }
     }
   } else {
-#if V8_ENABLE_WEBASSEMBLY
-    // If the {pc} does not point into WebAssembly code we can rely on the
-    // returned {wasm_code} to be null and fall back to {GetContainingCode}.
-    wasm::WasmCodeRefScope code_ref_scope;
-    if (wasm::WasmCode* wasm_code =
-            wasm::GetWasmCodeManager()->LookupCode(pc)) {
-      switch (wasm_code->kind()) {
-        case wasm::WasmCode::kWasmFunction:
-          return WASM;
-        case wasm::WasmCode::kWasmToCapiWrapper:
-          return WASM_EXIT;
-        case wasm::WasmCode::kWasmToJsWrapper:
-          return WASM_TO_JS;
-        default:
-          UNREACHABLE();
-      }
-    }
-#endif  // V8_ENABLE_WEBASSEMBLY
-
     // Look up the code object to figure out the type of the stack frame.
     CodeLookupResult lookup_result = GetContainingCode(iterator->isolate(), pc);
     if (lookup_result.IsFound()) {
@@ -749,6 +730,25 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
           break;
       }
     } else {
+#if V8_ENABLE_WEBASSEMBLY
+      // If the {pc} does not point into WebAssembly code we can rely on the
+      // returned {wasm_code} to be null and simply return {NATIVE}.
+      wasm::WasmCodeRefScope code_ref_scope;
+      if (wasm::WasmCode* wasm_code =
+              wasm::GetWasmCodeManager()->LookupCode(pc)) {
+        switch (wasm_code->kind()) {
+          case wasm::WasmCode::kWasmFunction:
+            return WASM;
+          case wasm::WasmCode::kWasmToCapiWrapper:
+            return WASM_EXIT;
+          case wasm::WasmCode::kWasmToJsWrapper:
+            return WASM_TO_JS;
+          default:
+            UNREACHABLE();
+        }
+      }
+#endif  // V8_ENABLE_WEBASSEMBLY
+
       return NATIVE;
     }
   }
