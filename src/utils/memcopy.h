@@ -124,7 +124,7 @@ V8_EXPORT_PRIVATE inline void MemMove(void* dest, const void* src,
       return;
   }
 }
-const size_t kMinComplexMemCopy = 8;
+const size_t kMinComplexMemCopy = 16;
 #endif  // V8_TARGET_ARCH_IA32
 
 // Copies words from |src| to |dst|. The data spans must not overlap.
