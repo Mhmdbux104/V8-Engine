@@ -342,7 +342,10 @@ OptimizationDecision TieringManager::ShouldOptimize(JSFunction function,
   const int ticks_for_optimization =
       v8_flags.ticks_before_optimization +
       (bytecode.length() / v8_flags.bytecode_size_allowance_per_tick);
-  if (ticks >= ticks_for_optimization) {
+  if (ticks >= ticks_for_optimization ||
+      (FLAG_profile_guided_early_turbo && function.shared().early_turbo() &&
+       function.feedback_vector().invocation_count() >
+           FLAG_max_feedback_stable_invocation_count_to_trigger_early_turbo)) {
     return OptimizationDecision::TurbofanHotAndStable();
   } else if (ShouldOptimizeAsSmallFunction(bytecode.length(),
                                            any_ic_changed_)) {

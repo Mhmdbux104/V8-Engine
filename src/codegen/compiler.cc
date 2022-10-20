@@ -523,6 +523,12 @@ void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
                                                     Isolate* isolate) const {
   DCHECK(compilation_info()->IsOptimizing());
   Handle<JSFunction> function = compilation_info()->closure();
+  if (FLAG_profile_guided_early_turbo) {
+    if (function->feedback_vector().last_update_invocation_count() <=
+        FLAG_max_feedback_stable_invocation_count_to_trigger_early_turbo) {
+      function->shared().set_early_turbo(true);
+    }
+  }
   double ms_creategraph = time_taken_to_prepare_.InMillisecondsF();
   double ms_optimize = time_taken_to_execute_.InMillisecondsF();
   double ms_codegen = time_taken_to_finalize_.InMillisecondsF();

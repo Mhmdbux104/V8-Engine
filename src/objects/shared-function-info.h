@@ -452,6 +452,7 @@ class SharedFunctionInfo
   DECL_BOOLEAN_ACCESSORS(maglev_compilation_failed)
 
   DECL_BOOLEAN_ACCESSORS(sparkplug_compiled)
+  DECL_BOOLEAN_ACCESSORS(early_turbo)
 
   // Is this function a top-level function (scripts, evals).
   DECL_BOOLEAN_ACCESSORS(is_toplevel)
