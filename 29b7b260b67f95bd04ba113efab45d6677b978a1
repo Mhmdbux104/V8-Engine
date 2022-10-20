@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbf02b6_75bba60f",
+        "filename": "src/codegen/background-merge-task.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T14:11:42Z",
+      "side": 1,
+      "message": "Ack, thanks.\n\nRe flag on Script -- we haven\u0027t considered it, but it could be a possibility. I\u0027m not sure how happy the concurrent marker would be with us peeking at a SFI\u0027s Script, but it could be worth experimenting with.",
+      "parentUuid": "f3a7679a_a3df503d",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 75
+      },
+      "revId": "29b7b260b67f95bd04ba113efab45d6677b978a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "945c9432_1568ce6b",
