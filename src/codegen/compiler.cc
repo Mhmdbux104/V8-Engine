@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <memory>
 
+#include <time.h>
+
 #include "src/api/api-inl.h"
 #include "src/asmjs/asm-js.h"
 #include "src/ast/prettyprinter.h"
@@ -2547,6 +2549,19 @@ bool Compiler::Compile(Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
     CompileAllWithBaseline(isolate, finalize_unoptimized_compilation_data_list);
   }
 
+  // Store compile event in the script
+  if (true /* FIXME: add a flag for tracking lazy compiles*/) {
+    Handle<ArrayList> list;
+    if (script->compiled_lazy_function_positions().IsUndefined()) {
+      constexpr int kInitialLazyFunctionPositionListSize = 100;
+      list = ArrayList::New(isolate, kInitialLazyFunctionPositionListSize);
+    } else {
+      list = handle(ArrayList::cast(script->compiled_lazy_function_positions()), isolate);
+    }
+    list = ArrayList::Add(isolate, list, Smi::FromInt(shared_info->StartPosition()));
+    script->set_compiled_lazy_function_positions(*list);
+  }
+
   DCHECK(!isolate->has_pending_exception());
   DCHECK(is_compiled_scope->is_compiled());
   return true;
@@ -4087,8 +4102,8 @@ void Compiler::PostInstantiation(Handle<JSFunction> function) {
 
 ScriptStreamingData::ScriptStreamingData(
     std::unique_ptr<ScriptCompiler::ExternalSourceStream> source_stream,
-    ScriptCompiler::StreamedSource::Encoding encoding)
-    : source_stream(std::move(source_stream)), encoding(encoding) {}
+    ScriptCompiler::StreamedSource::Encoding encoding, uint64_t script_name_pre_hash)
+    : source_stream(std::move(source_stream)), encoding(encoding), script_name_pre_hash(script_name_pre_hash) {}
 
 ScriptStreamingData::~ScriptStreamingData() = default;
 

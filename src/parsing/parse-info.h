@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "include/v8-context.h"
 #include "src/base/bit-field.h"
 #include "src/base/export-template.h"
 #include "src/base/logging.h"
@@ -226,11 +227,11 @@ class V8_EXPORT_PRIVATE ParseInfo {
  public:
   ParseInfo(Isolate* isolate, const UnoptimizedCompileFlags flags,
             UnoptimizedCompileState* state,
-            ReusableUnoptimizedCompileState* reusable_state);
+            ReusableUnoptimizedCompileState* reusable_state, v8::Context::CompileHintCallback compile_hint_callback = nullptr, uint64_t script_name_pre_hash = 0);
   ParseInfo(LocalIsolate* isolate, const UnoptimizedCompileFlags flags,
             UnoptimizedCompileState* state,
             ReusableUnoptimizedCompileState* reusable_state,
-            uintptr_t stack_limit);
+            uintptr_t stack_limit, v8::Context::CompileHintCallback compile_hint_callback = nullptr, uint64_t script_name_pre_hash = 0);
 
   ~ParseInfo();
 
@@ -340,10 +341,14 @@ class V8_EXPORT_PRIVATE ParseInfo {
 
   void CheckFlagsForFunctionFromScript(Script script);
 
+  v8::Context::CompileHintCallback compile_hint_callback() const { return compile_hint_callback_; }
+
+  uint64_t script_name_pre_hash() const { return script_name_pre_hash_; }
+
  private:
   ParseInfo(const UnoptimizedCompileFlags flags, UnoptimizedCompileState* state,
             ReusableUnoptimizedCompileState* reusable_state,
-            uintptr_t stack_limit, RuntimeCallStats* runtime_call_stats);
+            uintptr_t stack_limit, RuntimeCallStats* runtime_call_stats, v8::Context::CompileHintCallback compile_hint_callback, uint64_t script_name_pre_hash);
 
   void CheckFlagsForToplevelCompileFromScript(Script script,
                                               bool is_collecting_type_profile);
@@ -358,6 +363,10 @@ class V8_EXPORT_PRIVATE ParseInfo {
   uintptr_t stack_limit_;
   int parameters_end_pos_;
   int max_function_literal_id_;
+
+  // FIXME: how to make sure these are also set when we parse lazy functions?
+  v8::Context::CompileHintCallback compile_hint_callback_ = nullptr;
+  uint64_t script_name_pre_hash_ = 0;
 
   //----------- Inputs+Outputs of parsing and scope analysis -----------------
   std::unique_ptr<Utf16CharacterStream> character_stream_;

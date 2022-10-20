@@ -267,6 +267,14 @@ class V8_EXPORT Context : public Data {
                                                 Local<Context> context);
   void SetAbortScriptExecution(AbortScriptExecutionCallback callback);
 
+
+  /**
+   * Callback for requesting function compile hints.
+   */
+  // FIXME: how to tie to a context at the embedder? void* param?
+  using CompileHintCallback = bool (*)(uint64_t script_name_pre_hash, int location);
+  void SetCompileHintCallback(CompileHintCallback callback);
+
   /**
    * Returns the value that was set or restored by
    * SetContinuationPreservedEmbedderData(), if any.
