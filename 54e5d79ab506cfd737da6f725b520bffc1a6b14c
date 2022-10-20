@@ -16,6 +16,184 @@
       "message": "PTAL!",
       "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d93029_00e59bfb",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T09:05:57Z",
+      "side": 1,
+      "message": "maybe this could be generally ObjectRef?",
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5618d6e3_fd4ccf20",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T09:05:57Z",
+      "side": 1,
+      "message": "empty set here would normally mean \"definitely known to not be any unstable map\", is that correct? If we clear unstable maps for an object, it\u0027s more something like \"not known what unstable map this could be\"",
+      "range": {
+        "startLine": 1152,
+        "startChar": 13,
+        "endLine": 1152,
+        "endChar": 35
+      },
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46411179_f5a4b44e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T09:05:57Z",
+      "side": 1,
+      "message": "I don\u0027t think an early break here is correct, e.g.\n\n```\nknown_maps \u003d {A,C}\n      maps \u003d {A,B,C}\n```\n\nin your case, intersect_maps would become `{A}`, but it should be `{A,C}`.",
+      "range": {
+        "startLine": 1165,
+        "startChar": 8,
+        "endLine": 1165,
+        "endChar": 14
+      },
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d903f53_10a10ffe",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T09:05:57Z",
+      "side": 1,
+      "message": "You want this the other way around, no? That the known maps (i.e. the set of possible maps) is a subset of the desired maps.",
+      "range": {
+        "startLine": 1168,
+        "startChar": 8,
+        "endLine": 1168,
+        "endChar": 37
+      },
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "548c6fcb_c62a386c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T09:05:57Z",
+      "side": 1,
+      "message": "why? Can\u0027t an object have only unstable maps? Or are you forcing an empty entry in the stable map set?",
+      "range": {
+        "startLine": 1175,
+        "startChar": 4,
+        "endLine": 1175,
+        "endChar": 61
+      },
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b6f83a_4102e344",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T09:05:57Z",
+      "side": 1,
+      "message": "why a set of maps and not maprefs?",
+      "range": {
+        "startLine": 1194,
+        "startChar": 12,
+        "endLine": 1194,
+        "endChar": 66
+      },
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c3cbb2_b1c20d55",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T09:05:57Z",
+      "side": 1,
+      "message": "it would be nice to avoid the 1-element ZoneVector here, if possible. Maybe you could pass in a base::Vector (which is initialised either from ZoneVector or from an on-stack single elemen)?",
+      "range": {
+        "startLine": 1399,
+        "startChar": 37,
+        "endLine": 1399,
+        "endChar": 41
+      },
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "165edffb_11d3c945",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T09:05:57Z",
+      "side": 1,
+      "message": "not used in either of these functions?",
+      "range": {
+        "startLine": 1485,
+        "startChar": 47,
+        "endLine": 1485,
+        "endChar": 53
+      },
+      "revId": "54e5d79ab506cfd737da6f725b520bffc1a6b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
