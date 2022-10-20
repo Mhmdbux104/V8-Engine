@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6ee4f7_a71b40ab",
+        "filename": "src/codegen/background-merge-task.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T08:46:24Z",
+      "side": 1,
+      "message": "you\u0027re storing the bytecode array in `forwarded` below, so the new_sfi shouldn\u0027t get flushed I think.",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 75
+      },
+      "revId": "29b7b260b67f95bd04ba113efab45d6677b978a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "945c9432_1568ce6b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2090,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-20T08:46:24Z",
+      "side": 1,
+      "message": "can you DCHECK that there is in fact no DebugInfo? Otherwise, we may need to recurse into the DebugInfo since that can e.g. hold a bytecode array.",
+      "range": {
+        "startLine": 2090,
+        "startChar": 53,
+        "endLine": 2090,
+        "endChar": 73
+      },
+      "revId": "29b7b260b67f95bd04ba113efab45d6677b978a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
