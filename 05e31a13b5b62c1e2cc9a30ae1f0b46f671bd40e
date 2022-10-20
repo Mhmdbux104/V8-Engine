@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "05e31a13b5b62c1e2cc9a30ae1f0b46f671bd40e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d031c1d_9002c6e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-10-20T13:16:01Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "05e31a13b5b62c1e2cc9a30ae1f0b46f671bd40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dadf4bbf_0e34ef2f",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-10-20T13:16:01Z",
+      "side": 1,
+      "message": "Could you please make it the last argument to match what we have in other assemblers?",
+      "range": {
+        "startLine": 2245,
+        "startChar": 37,
+        "endLine": 2245,
+        "endChar": 50
+      },
+      "revId": "05e31a13b5b62c1e2cc9a30ae1f0b46f671bd40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
