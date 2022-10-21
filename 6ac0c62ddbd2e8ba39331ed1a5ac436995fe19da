@@ -117,6 +117,30 @@
       },
       "revId": "6ac0c62ddbd2e8ba39331ed1a5ac436995fe19da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ffda888_f72a6e0c",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-21T09:11:37Z",
+      "side": 1,
+      "message": "Is the offset generated here then actually correct?",
+      "parentUuid": "d89b42b0_53daa152",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "6ac0c62ddbd2e8ba39331ed1a5ac436995fe19da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

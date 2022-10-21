@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cee98cd_674aa43d",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-21T09:11:37Z",
+      "side": 1,
+      "message": "I am aware how alignment works :)",
+      "parentUuid": "12549ec6_3bd7682e",
+      "range": {
+        "startLine": 44,
+        "startChar": 19,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "d23caaba0f77eeab5fceefe8ad7e3de6bb1a16d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1993a2d_a2707cc7",
