@@ -169,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba9b97f3_53e9c70b",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-21T12:04:12Z",
+      "side": 1,
+      "message": "syg@ also pointed out that in the spec, [[ArrayBufferDetachKey]]s are not limited to JS values, but can be whatever. Which makes the question about what \"is\" even means a bit confusing.\n\nhttps://tc39.es/ecma262/#sec-identity  \u003c\u003c here we at least need to mean whether that \"anything\" is a \"value with identity\" or not.",
+      "parentUuid": "4837cd67_690ac0ad",
+      "range": {
+        "startLine": 115,
+        "startChar": 43,
+        "endLine": 115,
+        "endChar": 55
+      },
+      "revId": "b36c4ec8ec4dabc7ac746b264d863124d78d2afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e8b674a_3367f538",
