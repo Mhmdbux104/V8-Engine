@@ -16,6 +16,63 @@
       "message": "Matthias: PTAL.\n\nMichael: FYI. Thanks for the idea!",
       "revId": "f1f1e4edf957577965f31d616a63e7559201625d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae9d39c_855a2afa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-21T13:35:30Z",
+      "side": 1,
+      "message": "LGTM, just two minor comments.",
+      "revId": "f1f1e4edf957577965f31d616a63e7559201625d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f8bedfb_d6abce7b",
+        "filename": "tools/memory/rss.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-21T13:35:30Z",
+      "side": 1,
+      "message": "I\u0027d propose to add a `if __name__ \u003d\u003d \"__main__\":` to make sure this only gets executed when executing this python script and not when e.g. importing it as a package and to also wrap the content in a function to not have all variables in the global scope.",
+      "revId": "f1f1e4edf957577965f31d616a63e7559201625d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb86f4b7_7c72d00d",
+        "filename": "tools/memory/rss.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-21T13:35:30Z",
+      "side": 1,
+      "message": "Could these 3 lines be replaced by `while process.poll() is not None:`?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "f1f1e4edf957577965f31d616a63e7559201625d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
