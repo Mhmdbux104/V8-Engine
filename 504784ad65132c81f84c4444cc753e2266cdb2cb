@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8e4b4b_ad9e55ca",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-21T12:09:20Z",
+      "side": 1,
+      "message": "Done. I\u0027m also renaming the parameter, as the function\u0027s name suggests it\u0027s more general now, and moving the comment about the stack start below.",
+      "parentUuid": "3efa7aff_4d5c911e",
+      "range": {
+        "startLine": 170,
+        "startChar": 5,
+        "endLine": 170,
+        "endChar": 22
+      },
+      "revId": "504784ad65132c81f84c4444cc753e2266cdb2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75d43bce_42494efd",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-10-21T11:22:01Z",
       "side": 1,
       "message": "Where is the marker used in this CL? Will it be used from Stack in a follow up CL?",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "504784ad65132c81f84c4444cc753e2266cdb2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f11c2a2_e997c831",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-10-21T12:09:20Z",
+      "side": 1,
+      "message": "The marker is set and cleared in lines 1647, 1744, 2312, 2347 of `heap.cc`.\nThey are behind the CSS flag.\nIn future CLs, it may be set from elsewhere too (e.g., when parking threads).\n\nThe marker is not used in this CL yet, you\u0027re right.\n`get_marker()` will be called for CSS in a subsequent CL.",
+      "parentUuid": "75d43bce_42494efd",
       "range": {
         "startLine": 50,
         "startChar": 7,
