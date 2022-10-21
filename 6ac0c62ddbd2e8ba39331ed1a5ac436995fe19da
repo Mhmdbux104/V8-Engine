@@ -141,6 +141,30 @@
       },
       "revId": "6ac0c62ddbd2e8ba39331ed1a5ac436995fe19da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a740c75d_37697bfb",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-21T09:30:41Z",
+      "side": 1,
+      "message": "(This is just padding, not an additional offset.)\nYes, it was correct on the platforms I tested (linux+clang, win+msvc).\nDo you have a specific concern here?",
+      "parentUuid": "3ffda888_f72a6e0c",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "6ac0c62ddbd2e8ba39331ed1a5ac436995fe19da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
