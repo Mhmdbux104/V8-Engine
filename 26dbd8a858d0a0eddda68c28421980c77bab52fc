@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "305d9610_93a3e2fb",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4822,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-21T09:31:09Z",
+      "side": 1,
+      "message": "I guess `CheckAndUpdateOldToNewSlot` grew quite large as well, wdyt about splitting it for MINOR_MARK_COMPACTOR vs. MARK_COMPACTOR as well?",
+      "revId": "26dbd8a858d0a0eddda68c28421980c77bab52fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e915da0d_de7ffbef",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4823,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-10-21T09:31:09Z",
+      "side": 1,
+      "message": "I guess we already do this 2 lines above?",
+      "revId": "26dbd8a858d0a0eddda68c28421980c77bab52fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
