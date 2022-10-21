@@ -4,10 +4,13 @@
 
 #include "src/base/ieee754.h"
 
+#include <cmath>
 #include <limits>
 
 #include "src/base/overflowing-math.h"
+#include "src/base/platform/elapsed-timer.h"
 #include "testing/gmock-support.h"
+#include "testing/gtest/include/gtest/gtest.h"
 
 using testing::BitEq;
 using testing::IsNaN;
@@ -398,6 +401,171 @@ TEST(Ieee754, Tanh) {
   EXPECT_THAT(tanh(-kInfinity), -1);
   EXPECT_EQ(0.0, tanh(0.0));
   EXPECT_EQ(-0.0, tanh(-0.0));
+}
+
+using SingleArgNumericFunction = double (*)(double);
+using DoubleArgNumericFunction = double (*)(double, double);
+
+constexpr size_t kNumValues = 10000;
+
+void RunNumericPerfTest(SingleArgNumericFunction* functions,
+                        size_t function_count, const double* values) {
+  for (size_t f = 0; f < function_count; ++f) {
+    ElapsedTimer timer;
+    timer.Start();
+    static constexpr size_t kNumLoops = 20000;
+    double total = 0;
+    for (size_t i = 0; i < kNumLoops; ++i) {
+      double inner_total = 0;
+      for (size_t j = 0; j < kNumValues; ++j) {
+        inner_total += (functions[f])(values[j]);
+      }
+      total += (inner_total / static_cast<double>(kNumValues));
+    }
+    TimeDelta time = timer.Elapsed();
+    printf("function %ld time %ld (ignore me %f)\n", f, time.InMilliseconds(),
+           total);
+    total = 0;
+  }
+}
+
+void RunNumericPerfTest(DoubleArgNumericFunction* functions,
+                        size_t function_count, const double* values) {
+  for (size_t f = 0; f < function_count; ++f) {
+    ElapsedTimer timer;
+    timer.Start();
+    static constexpr size_t kNumLoops = 20000;
+    double total = 0;
+    for (size_t i = 0; i < kNumLoops; ++i) {
+      double inner_total = 0;
+      for (size_t j = 0; j < kNumValues - 1; ++j) {
+        inner_total += (functions[f])(values[j], values[j + 1]);
+      }
+      total += (inner_total / static_cast<double>(kNumValues));
+    }
+    TimeDelta time = timer.Elapsed();
+    printf("function %ld time %ld (ignore me %f)\n", f, time.InMilliseconds(),
+           total);
+    total = 0;
+  }
+}
+
+class Ieee754PerfTest : public testing::Test {
+ public:
+  void SetUp() {
+    // Functions generally expecting -1 to 1.
+    for (size_t i = 0; i < kNumValues; ++i) {
+      values_[i] = std::rand() / static_cast<double>(RAND_MAX) * 2. - 1.;
+    }
+  }
+
+  void AdjustValuesForNextSetOfFunctions() {
+    ++pass_;
+    switch (pass_) {
+      case 1:
+        // Functions generally expecting > 1.
+        for (size_t i = 0; i < kNumValues; ++i) values_[i] += 2.0;
+        break;
+      case 2:
+        // Functions generally expecting > 0.
+        for (size_t i = 0; i < kNumValues; ++i) values_[i] -= 1.0;
+        break;
+      case 3:
+        // Functions generally expecting > -1.
+        for (size_t i = 0; i < kNumValues; ++i) values_[i] -= 1.0;
+        break;
+      case 4:
+        // Functions allowing anything.
+        for (size_t i = 0; i < kNumValues; ++i)
+          values_[i] = values_[i] * 100000 * 50;
+        break;
+      default:
+        ASSERT_TRUE(false);
+    }
+  }
+
+ protected:
+  double values_[kNumValues];
+  int pass_ = 0;
+};
+
+TEST_F(Ieee754PerfTest, BuiltIns) {
+  {
+    SingleArgNumericFunction functions[] = {&acos, &atanh};
+    RunNumericPerfTest(functions, arraysize(functions), values_);
+  }
+
+  {
+    AdjustValuesForNextSetOfFunctions();
+    SingleArgNumericFunction functions[] = {&acosh};
+    RunNumericPerfTest(functions, arraysize(functions), values_);
+  }
+
+  {
+    AdjustValuesForNextSetOfFunctions();
+    SingleArgNumericFunction functions[] = {&log, &log2, &log10};
+    RunNumericPerfTest(functions, arraysize(functions), values_);
+  }
+
+  {
+    AdjustValuesForNextSetOfFunctions();
+    SingleArgNumericFunction functions[] = {&log1p};
+    RunNumericPerfTest(functions, arraysize(functions), values_);
+  }
+
+  {
+    AdjustValuesForNextSetOfFunctions();
+    SingleArgNumericFunction functions[] = {&asin, &asinh, &atan,  &cos,
+                                            &exp,  &cbrt,  &expm1, &sin,
+                                            &tan,  &cosh,  &sinh,  &tanh};
+    RunNumericPerfTest(functions, arraysize(functions), values_);
+  }
+
+  {
+    // Two arg functions.
+    DoubleArgNumericFunction functions[] = {&pow, &atan2};
+    RunNumericPerfTest(functions, arraysize(functions), values_);
+  }
+}
+
+TEST_F(Ieee754PerfTest, StlPerf) {
+  {
+    SingleArgNumericFunction functions[] = {&std::acos, &std::atanh};
+    RunNumericPerfTest(functions, arraysize(functions), values_);
+  }
+
+  {
+    AdjustValuesForNextSetOfFunctions();
+    SingleArgNumericFunction functions[] = {&std::acosh};
+    RunNumericPerfTest(functions, arraysize(functions), values_);
+  }
+
+  {
+    AdjustValuesForNextSetOfFunctions();
+    SingleArgNumericFunction functions[] = {&std::log, &std::log2, &std::log10};
+    RunNumericPerfTest(functions, arraysize(functions), values_);
+  }
+
+  {
+    AdjustValuesForNextSetOfFunctions();
+    SingleArgNumericFunction functions[] = {&std::log1p};
+    RunNumericPerfTest(functions, arraysize(functions), values_);
+  }
+
+  {
+    AdjustValuesForNextSetOfFunctions();
+    SingleArgNumericFunction functions[] = {
+        &std::asin, &std::asinh, &std::atan,  &std::cos,
+        &std::exp,  &std::cbrt,  &std::expm1, &std::sin,
+        &std::tan,  &std::cosh,  &std::sinh,  &std::tanh};
+    RunNumericPerfTest(functions, arraysize(functions), values_);
+  }
+
+  {
+    // Two arg functions.
+    DoubleArgNumericFunction functions[] = {&std::pow, &std::atan2};
+    RunNumericPerfTest(functions, arraysize(functions), values_);
+  }
 }
 
 }  // namespace ieee754
