@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5930b2be_a0f361ea",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-10-21T15:49:19Z",
+      "side": 1,
+      "message": "This is only one heap number map afaik :)",
+      "revId": "0fa3a5fd50c3d6ffe783349bd9852225e84b2042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
