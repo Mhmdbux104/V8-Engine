@@ -423,7 +423,7 @@ void BytecodeRegisterOptimizer::RegisterTransfer(RegisterInfo* input_info,
   }
 
   // Add |output_info| to new equivalence set.
-  if (!in_same_equivalence_set) {
+  if (!in_same_equivalence_set && !output_is_observable) {
     AddToEquivalenceSet(input_info, output_info);
   }
 
@@ -431,6 +431,10 @@ void BytecodeRegisterOptimizer::RegisterTransfer(RegisterInfo* input_info,
     // Force store to be emitted when register is observable.
     output_info->set_materialized(false);
     RegisterInfo* materialized_info = input_info->GetMaterializedEquivalent();
+
+    if (!in_same_equivalence_set) {
+      AddToEquivalenceSet(materialized_info, output_info);
+    }
     OutputRegisterTransfer(materialized_info, output_info);
   }
 

@@ -70,7 +70,7 @@ bytecodes: [
                 B(Star1),
   /*   12 E> */ B(StaGlobal), U8(1), U8(0),
                 B(Mov), R(1), R(0),
-                B(Ldar), R(0),
+                B(Ldar), R(1),
   /*   16 S> */ B(Return),
 ]
 constant pool: [

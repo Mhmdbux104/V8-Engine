@@ -136,7 +136,7 @@ bytecodes: [
                 B(LdaFalse),
                 B(Star6),
                 B(Mov), R(10), R(1),
-  /*   25 S> */ B(Mov), R(1), R(3),
+  /*   25 S> */ B(Mov), R(10), R(3),
   /*   36 S> */ B(LdaFalse),
                 B(Star11),
                 B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(10), U8(2),

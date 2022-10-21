@@ -46,7 +46,7 @@ bytecodes: [
                 B(Star2),
   /*  122 E> */ B(SetNamedProperty), R(1), U8(2), U8(14),
                 B(Mov), R(2), R(0),
-                B(Ldar), R(0),
+                B(Ldar), R(2),
   /*  139 S> */ B(Return),
 ]
 constant pool: [

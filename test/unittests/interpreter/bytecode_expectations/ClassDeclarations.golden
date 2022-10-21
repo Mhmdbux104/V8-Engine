@@ -165,8 +165,8 @@ bytecodes: [
                 B(CallRuntime), U16(Runtime::kDefineClass), R(4), U8(3),
                 B(PopContext), R(2),
                 B(Mov), R(5), R(0),
-  /*   87 S> */ B(Ldar), R(0),
-  /*   94 E> */ B(Construct), R(0), R(0), U8(0), U8(0),
+  /*   87 S> */ B(Ldar), R(5),
+  /*   94 E> */ B(Construct), R(5), R(0), U8(0), U8(0),
   /*  102 S> */ B(Return),
 ]
 constant pool: [

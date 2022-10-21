@@ -30,7 +30,7 @@ bytecodes: [
                 B(Ldar), R(2),
                 B(Return),
                 B(Mov), R(2), R(1),
-                B(Ldar), R(1),
+                B(Ldar), R(2),
   /*   14 S> */ B(Return),
 ]
 constant pool: [
@@ -64,7 +64,7 @@ bytecodes: [
                 B(Ldar), R(2),
                 B(Return),
                 B(Mov), R(2), R(1),
-                B(Ldar), R(1),
+                B(Ldar), R(2),
   /*   25 S> */ B(Return),
 ]
 constant pool: [
@@ -162,7 +162,7 @@ bytecodes: [
                 B(Inc), U8(1),
   /*   42 E> */ B(StaModuleVariable), I8(1), U8(0),
                 B(Mov), R(3), R(1),
-                B(Ldar), R(1),
+                B(Ldar), R(3),
   /*   50 S> */ B(Return),
 ]
 constant pool: [
@@ -215,7 +215,7 @@ bytecodes: [
                 B(Inc), U8(1),
   /*   42 E> */ B(StaModuleVariable), I8(1), U8(0),
                 B(Mov), R(3), R(1),
-                B(Ldar), R(1),
+                B(Ldar), R(3),
   /*   50 S> */ B(Return),
 ]
 constant pool: [
@@ -269,7 +269,7 @@ bytecodes: [
                 B(Inc), U8(1),
   /*   44 E> */ B(CallRuntime), U16(Runtime::kThrowConstAssignError), R(0), U8(0),
                 B(Mov), R(3), R(1),
-                B(Ldar), R(1),
+                B(Ldar), R(3),
   /*   52 S> */ B(Return),
 ]
 constant pool: [
@@ -399,7 +399,7 @@ bytecodes: [
                 B(Ldar), R(2),
                 B(Return),
                 B(Mov), R(2), R(1),
-                B(Ldar), R(1),
+                B(Ldar), R(2),
   /*   31 S> */ B(Return),
 ]
 constant pool: [
@@ -433,7 +433,7 @@ bytecodes: [
                 B(Ldar), R(2),
                 B(Return),
                 B(Mov), R(2), R(1),
-                B(Ldar), R(1),
+                B(Ldar), R(2),
   /*   20 S> */ B(Return),
 ]
 constant pool: [

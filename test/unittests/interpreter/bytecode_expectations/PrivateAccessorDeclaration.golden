@@ -281,8 +281,8 @@ bytecodes: [
                 B(StaCurrentContextSlot), U8(2),
                 B(PopContext), R(2),
                 B(Mov), R(3), R(1),
-  /*  122 S> */ B(Ldar), R(1),
-  /*  122 E> */ B(Construct), R(1), R(0), U8(0), U8(0),
+  /*  122 S> */ B(Ldar), R(3),
+  /*  122 E> */ B(Construct), R(3), R(0), U8(0), U8(0),
                 B(LdaUndefined),
   /*  133 S> */ B(Return),
 ]
@@ -352,8 +352,8 @@ bytecodes: [
                 B(StaCurrentContextSlot), U8(2),
                 B(PopContext), R(2),
                 B(Mov), R(3), R(1),
-  /*  126 S> */ B(Ldar), R(1),
-  /*  126 E> */ B(Construct), R(1), R(0), U8(0), U8(0),
+  /*  126 S> */ B(Ldar), R(3),
+  /*  126 E> */ B(Construct), R(3), R(0), U8(0), U8(0),
                 B(LdaUndefined),
   /*  137 S> */ B(Return),
 ]

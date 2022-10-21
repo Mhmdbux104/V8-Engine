@@ -24,7 +24,7 @@ bytecodes: [
   /*   93 E> */ B(CreateRestParameter),
                 B(Star2),
                 B(Mov), R(closure), R(1),
-  /*   93 S> */ B(Ldar), R(1),
+  /*   93 S> */ B(Ldar), R(closure),
   /*   93 E> */ B(GetSuperConstructor), R(4),
                 B(ThrowIfNotSuperConstructor), R(4),
                 B(Ldar), R(0),
@@ -69,7 +69,7 @@ bytecodes: [
                 B(Ldar), R(this),
                 B(ThrowSuperAlreadyCalledIfNotHole),
                 B(Mov), R(5), R(this),
-                B(Ldar), R(this),
+                B(Ldar), R(5),
                 B(ThrowSuperNotCalledIfHole),
   /*  159 S> */ B(Return),
 ]
@@ -131,7 +131,7 @@ bytecodes: [
                 B(Ldar), R(this),
                 B(ThrowSuperAlreadyCalledIfNotHole),
                 B(Mov), R(5), R(this),
-                B(Ldar), R(this),
+                B(Ldar), R(5),
                 B(ThrowSuperNotCalledIfHole),
   /*  162 S> */ B(Return),
 ]

@@ -35,7 +35,7 @@ parameter count: 1
 bytecode array length: 6
 bytecodes: [
                 B(Mov), R(closure), R(0),
-  /*   26 S> */ B(Ldar), R(0),
+  /*   26 S> */ B(Ldar), R(closure),
   /*   35 S> */ B(Return),
 ]
 constant pool: [

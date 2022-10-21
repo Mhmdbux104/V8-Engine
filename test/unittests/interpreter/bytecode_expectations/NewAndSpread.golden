@@ -28,8 +28,8 @@ bytecodes: [
                 B(Mov), R(4), R(0),
   /*   89 S> */ B(CreateArrayLiteral), U8(3), U8(0), U8(37),
                 B(Star2),
-                B(Ldar), R(0),
-  /*   89 E> */ B(ConstructWithSpread), R(0), R(2), U8(1), U8(1),
+                B(Ldar), R(4),
+  /*   89 E> */ B(ConstructWithSpread), R(4), R(2), U8(1), U8(1),
                 B(LdaUndefined),
   /*  110 S> */ B(Return),
 ]
@@ -67,8 +67,8 @@ bytecodes: [
                 B(Star2),
                 B(CreateArrayLiteral), U8(3), U8(0), U8(37),
                 B(Star3),
-                B(Ldar), R(0),
-  /*   89 E> */ B(ConstructWithSpread), R(0), R(2), U8(2), U8(1),
+                B(Ldar), R(4),
+  /*   89 E> */ B(ConstructWithSpread), R(4), R(2), U8(2), U8(1),
                 B(LdaUndefined),
   /*  113 S> */ B(Return),
 ]

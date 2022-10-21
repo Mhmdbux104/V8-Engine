@@ -170,7 +170,7 @@ TEST_F(BytecodeRegisterOptimizerTest, StoresToLocalsImmediate) {
                            ImplicitRegisterUse::kReadAccumulator>();
   CHECK_EQ(write_count(), 2u);
   CHECK_EQ(output()->at(1).bytecode, Bytecode::kLdar);
-  CHECK_EQ(output()->at(1).input.index(), local.index());
+  CHECK_EQ(output()->at(1).input.index(), parameter.index());
 }
 
 TEST_F(BytecodeRegisterOptimizerTest, SingleTemporaryNotMaterializedForInput) {
