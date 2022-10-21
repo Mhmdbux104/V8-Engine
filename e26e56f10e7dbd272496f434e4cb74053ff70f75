@@ -16,6 +16,23 @@
       "message": "Rebased now that the threads flag removal landed, PTAL",
       "revId": "e26e56f10e7dbd272496f434e4cb74053ff70f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9015fb0_49a1e81d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-10-21T23:30:44Z",
+      "side": 1,
+      "message": "Lgtm, thanks for the cleanup!",
+      "revId": "e26e56f10e7dbd272496f434e4cb74053ff70f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
