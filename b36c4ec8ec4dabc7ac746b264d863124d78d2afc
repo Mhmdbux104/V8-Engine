@@ -214,6 +214,30 @@
       },
       "revId": "b36c4ec8ec4dabc7ac746b264d863124d78d2afc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac7bb1e2_8fc5150e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-21T12:03:25Z",
+      "side": 1,
+      "message": "At this point you could event use `isolate()`, since you\u0027re in the `Isolate` specialization of the implementation.",
+      "parentUuid": "e71dda53_19a8b117",
+      "range": {
+        "startLine": 411,
+        "startChar": 42,
+        "endLine": 411,
+        "endChar": 61
+      },
+      "revId": "b36c4ec8ec4dabc7ac746b264d863124d78d2afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
