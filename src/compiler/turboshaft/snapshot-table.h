@@ -1,0 +1,351 @@
+// Copyright 2022 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_COMPILER_TURBOSHAFT_SNAPSHOT_TABLE_H_
+#define V8_COMPILER_TURBOSHAFT_SNAPSHOT_TABLE_H_
+
+#include <iostream>
+#include <limits>
+
+#include "src/base/iterator.h"
+#include "src/base/small-vector.h"
+#include "src/zone/zone-containers.h"
+
+// A `SnapshotTable` stores a mapping from keys to values and creates snapshots,
+// which capture the current state efficiently and allow us to return to a
+// previous snapshot later. It is opimized for the case where we switch between
+// similar snapshots with a closeby common ancestor.
+//
+// Complexity:
+//   creating a scope   linear in the number of `Set` operations between the
+//                      current state and the common ancestor of all
+//                      predecessors and the current state, plus the `Set`
+//                      operations from the common ancestor to all predecessors.
+//   Scope::Get()       O(1)
+//   Scope::Set()       O(1) + operator== for Value
+//   Scope::Seal()      O(1)
+//   NewKey()           O(1)
+namespace v8::internal::compiler::turboshaft {
+
+template <class Value, class KeyData = std::monostate>
+class SnapshotTable {
+ private:
+  struct TableEntry;
+  struct LogEntry;
+  struct SnapshotData;
+
+ public:
+  // A `Key` identifies an entry in the `SnapshotTable`. For better performance,
+  // keys always have identity. The template parameter `KeyData` can be used to
+  // embed additional data in the keys.
+  // A Key is implemented as a pointer into the table, which also contains the
+  // `KeyData`. Therefore, keys have pointer-size and are cheap to copy.
+  class Key {
+   public:
+    bool operator==(Key other) const { return entry_ == other.entry_; }
+    const KeyData& data() const { return *entry_; }
+    KeyData& data() { return *entry_; }
+
+   private:
+    friend SnapshotTable;
+    TableEntry* entry_;
+    explicit Key(TableEntry& entry) : entry_(&entry) {}
+  };
+
+  // A `Snapshot` captures the state of the `SnapshotTable`. Using a `Scope`,
+  // the state of the table can be reset to a given snapshot.
+  class Snapshot {
+   public:
+    bool operator==(Snapshot other) const { return data_ == other.data_; }
+
+   private:
+    friend SnapshotTable;
+    SnapshotData* data_;
+    explicit Snapshot(SnapshotData& data) : data_(&data) {}
+  };
+
+  // All modifications to the table need to be performed through a `Scope`.
+  // There can only be a single active scope for a table at a time. A new scope
+  // is based on a list of predecessor snapshots. If no predecessor is given,
+  // the scope is based on the initial state of the table. A single predecessor
+  // snapshot resets the table to exactly this snapshot. In the case of multiple
+  // snapshots, a merge function is used to unify values that were set since the
+  // last common ancestor snapshot.
+  class Scope {
+   public:
+    template <class F>
+    Scope(SnapshotTable& table, base::Vector<const Snapshot> predecessors, F f)
+        : snapshot_table_(table),
+          snapshot_(&table.MoveToNewSnapshot(predecessors, f)) {}
+    template <class F>
+    Scope(SnapshotTable& table, std::initializer_list<Snapshot> predecessors,
+          F f)
+        : Scope(table, base::VectorOf(predecessors), f) {}
+    Scope(SnapshotTable& table, Snapshot parent)
+        : Scope(table, {parent}, [](Key, base::Vector<const Value>) -> Value {
+            UNREACHABLE();
+          }) {}
+    explicit Scope(SnapshotTable& table)
+        : Scope(table, {}, [](Key, base::Vector<const Value>) -> Value {
+            UNREACHABLE();
+          }) {}
+
+    Scope(const Scope&) = delete;
+    Scope& operator=(const Scope&) = delete;
+
+    const Value& Get(Key key) {
+      DCHECK_EQ(snapshot_, snapshot_table_.current_snapshot_);
+      return key.entry_->value;
+    }
+
+    void Set(Key key, Value new_value) {
+      DCHECK(!snapshot_->IsSealed());
+      snapshot_table_.Set(key, new_value);
+    }
+
+    // Sealing the current scope means that no more modifications are possible.
+    // Produces a new snapshot which represents the current state.
+    Snapshot Seal() {
+      snapshot_->Seal(snapshot_table_.log_.size());
+      if (snapshot_->log_begin == snapshot_->log_end) {
+        SnapshotData* parent = snapshot_->parent;
+        snapshot_table_.current_snapshot_ = parent;
+        DCHECK_EQ(snapshot_, &snapshot_table_.snapshots_.back());
+        snapshot_table_.snapshots_.pop_back();
+        return Snapshot{*parent};
+      }
+      return Snapshot{*snapshot_};
+    }
+
+    ~Scope() {
+      // Seal() should have been used to obtain the new snapshot.
+      DCHECK(snapshot_->IsSealed());
+    }
+
+   private:
+    SnapshotTable& snapshot_table_;
+    SnapshotData* snapshot_;
+  };
+
+  explicit SnapshotTable(Zone* zone) : zone_(zone) {
+    root_snapshot_ = &NewSnapshot(nullptr);
+    root_snapshot_->Seal(0);
+    current_snapshot_ = root_snapshot_;
+  }
+
+  // The initial value is independent of the snapshot mechanism. Creating a key
+  // with a certain initial value later has the same effect as creating the key
+  // before all modifications to the table.
+  // Keys have identity, and the data embedded in the key is mutable.
+  Key NewKey(KeyData data, Value initial_value = Value{}) {
+    return Key{table_.emplace_back(
+        TableEntry{std::move(initial_value), std::move(data)})};
+  }
+  Key NewKey(Value initial_value = Value{}) {
+    return NewKey(KeyData{}, initial_value);
+  }
+
+ private:
+  Zone* zone_;
+  ZoneDeque<TableEntry> table_{zone_};
+  ZoneDeque<SnapshotData> snapshots_{zone_};
+  ZoneVector<LogEntry> log_{zone_};
+  ZoneVector<TableEntry*> merging_entries_{zone_};
+  ZoneVector<Value> merge_values_{zone_};
+  SnapshotData* root_snapshot_;
+  SnapshotData* current_snapshot_;
+
+  SnapshotData& NewSnapshot(SnapshotData* parent) {
+    return snapshots_.emplace_back(parent, log_.size());
+  }
+
+  base::Vector<LogEntry> LogEntries(SnapshotData* s) {
+    return base::VectorOf(&log_[s->log_begin], s->log_end - s->log_begin);
+  }
+
+  void RevertCurrentSnapshot() {
+    DCHECK(current_snapshot_->IsSealed());
+    for (const LogEntry& entry :
+         base::Reversed(LogEntries(current_snapshot_))) {
+      DCHECK_EQ(entry.table_entry.value, entry.new_value);
+      entry.table_entry.value = entry.old_value;
+    }
+    current_snapshot_ = current_snapshot_->parent;
+    DCHECK_NOT_NULL(current_snapshot_);
+  }
+
+  void ReplaySnapshot(SnapshotData* snapshot) {
+    DCHECK_EQ(snapshot->parent, current_snapshot_);
+    for (const LogEntry& entry : LogEntries(snapshot)) {
+      DCHECK_EQ(entry.table_entry.value, entry.old_value);
+      entry.table_entry.value = entry.new_value;
+    }
+    current_snapshot_ = snapshot;
+  }
+
+  void Set(Key key, Value new_value) {
+    if (key.entry_->value == new_value) return;
+    log_.push_back(LogEntry{*key.entry_, key.entry_->value, new_value});
+    key.entry_->value = new_value;
+  }
+
+  void MergeEntry(TableEntry& entry, const Value& value,
+                  uint32_t predecessor_index, uint32_t predecessor_count);
+  template <class F>
+  SnapshotData& MoveToNewSnapshot(base::Vector<const Snapshot> predecessors,
+                                  F merge_fun);
+
+  static constexpr uint32_t kNoMergeOffset =
+      std::numeric_limits<uint32_t>::max();
+  static constexpr uint32_t kNoMergedPredecessor =
+      std::numeric_limits<uint32_t>::max();
+};
+
+// Place `KeyData` in a superclass to benefit from empty-base optimization.
+template <class Value, class KeyData>
+struct SnapshotTable<Value, KeyData>::TableEntry : KeyData {
+  Value value;
+  //  Used during merging: the offset in `merge_values_` where we store the
+  //  merged values.
+  uint32_t merge_offset = kNoMergeOffset;
+  // Used during merging: the index of the predecessor for which we last
+  // recorded a values. This allows us to only use the last value for a given
+  // predecessor and skip over all earlier ones.
+  uint32_t last_merged_predecessor = kNoMergedPredecessor;
+
+  explicit TableEntry(Value value, KeyData data)
+      : KeyData(std::move(data)), value(std::move(value)) {}
+};
+
+template <class Value, class KeyData>
+struct SnapshotTable<Value, KeyData>::LogEntry {
+  TableEntry& table_entry;
+  Value old_value;
+  Value new_value;
+};
+
+template <class Value, class KeyData>
+struct SnapshotTable<Value, KeyData>::SnapshotData {
+  SnapshotData* parent;
+
+  const uint32_t depth = parent ? parent->depth + 1 : 0;
+  size_t log_begin;
+  size_t log_end = kInvalidOffset;
+
+  static constexpr size_t kInvalidOffset = std::numeric_limits<size_t>::max();
+
+  SnapshotData(SnapshotData* parent, size_t log_begin)
+      : parent(parent), log_begin(log_begin) {}
+
+  SnapshotData* CommonAncestor(SnapshotData* other) {
+    SnapshotData* self = this;
+    while (other->depth > depth) other = other->parent;
+    while (self->depth > other->depth) self = self->parent;
+    while (other != self) {
+      self = self->parent;
+      other = other->parent;
+    }
+    return self;
+  }
+  void Seal(size_t log_end) {
+    DCHECK_WITH_MSG(!IsSealed(), "A scope can only be sealed once.");
+    this->log_end = log_end;
+  }
+
+  bool IsSealed() const { return log_end != kInvalidOffset; }
+};
+
+template <class Value, class KeyData>
+void SnapshotTable<Value, KeyData>::MergeEntry(TableEntry& entry,
+                                               const Value& value,
+                                               uint32_t predecessor_index,
+                                               uint32_t predecessor_count) {
+  if (predecessor_index == entry.last_merged_predecessor) {
+    DCHECK_NE(entry.merge_offset, kNoMergeOffset);
+    return;
+  }
+  if (entry.merge_offset == kNoMergeOffset) {
+    DCHECK_EQ(entry.last_merged_predecessor, kNoMergedPredecessor);
+    CHECK_LE(merge_values_.size() + predecessor_count,
+             std::numeric_limits<uint32_t>::max());
+    entry.merge_offset = static_cast<uint32_t>(merge_values_.size());
+    merging_entries_.push_back(&entry);
+    for (size_t i = 0; i < predecessor_count; ++i) {
+      merge_values_.push_back(entry.value);
+    }
+  }
+  merge_values_[entry.merge_offset + predecessor_index] = value;
+  entry.last_merged_predecessor = predecessor_index;
+}
+
+template <class Value, class KeyData>
+template <class F>
+typename SnapshotTable<Value, KeyData>::SnapshotData&
+SnapshotTable<Value, KeyData>::MoveToNewSnapshot(
+    base::Vector<const Snapshot> predecessors, F merge_fun) {
+  DCHECK_WITH_MSG(
+      current_snapshot_->IsSealed(),
+      "A new scope was opened before the previous scope was sealed.");
+
+  CHECK_LE(predecessors.size(), std::numeric_limits<uint32_t>::max());
+  uint32_t predecessor_count = static_cast<uint32_t>(predecessors.size());
+  SnapshotData* common_ancestor;
+  if (predecessors.empty()) {
+    common_ancestor = root_snapshot_;
+  } else {
+    common_ancestor = predecessors.first().data_;
+    for (Snapshot s : predecessors.SubVectorFrom(1)) {
+      common_ancestor = common_ancestor->CommonAncestor(s.data_);
+    }
+  }
+  SnapshotData* go_back_to = common_ancestor->CommonAncestor(current_snapshot_);
+  while (current_snapshot_ != go_back_to) {
+    RevertCurrentSnapshot();
+  }
+  {
+    // Replay to common_ancestor.
+    base::SmallVector<SnapshotData*, 16> path;
+    for (SnapshotData* s = common_ancestor; s != go_back_to; s = s->parent) {
+      path.push_back(s);
+    }
+    for (SnapshotData* s : base::Reversed(path)) {
+      ReplaySnapshot(s);
+    }
+  }
+
+  DCHECK_EQ(current_snapshot_, common_ancestor);
+  SnapshotData& new_snapshot = NewSnapshot(common_ancestor);
+  new_snapshot.log_begin = log_.size();
+  current_snapshot_ = &new_snapshot;
+
+  if (predecessors.size() > 1) {
+    // We need to merge multiple predecessors.
+    DCHECK(merge_values_.empty());
+    DCHECK(merging_entries_.empty());
+    for (uint32_t i = 0; i < predecessor_count; ++i) {
+      for (SnapshotData* predecessor = predecessors[i].data_;
+           predecessor != common_ancestor; predecessor = predecessor->parent) {
+        for (const LogEntry& entry : base::Reversed(LogEntries(predecessor))) {
+          MergeEntry(entry.table_entry, entry.new_value, i, predecessor_count);
+        }
+      }
+    }
+    for (TableEntry* entry : merging_entries_) {
+      Key key{*entry};
+      Set(key,
+          merge_fun(key, base::VectorOf(&merge_values_[entry->merge_offset],
+                                        predecessor_count)));
+      entry->last_merged_predecessor = kNoMergedPredecessor;
+      entry->merge_offset = kNoMergeOffset;
+    }
+    merge_values_.clear();
+    merging_entries_.clear();
+  }
+
+  return new_snapshot;
+}
+
+}  // namespace v8::internal::compiler::turboshaft
+
+#endif  // V8_COMPILER_TURBOSHAFT_SNAPSHOT_TABLE_H_
