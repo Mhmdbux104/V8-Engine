@@ -73,6 +73,30 @@
       },
       "revId": "f21fac50e4ef13afe4e8429a43f16803f169e749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c045954_1f1b437a",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-10-21T17:02:41Z",
+      "side": 1,
+      "message": "I was going to do that in a separate CL, but OK, I\u0027ll combine it into this CL.\n\nPierrick: Can you confirm that this still builds successfully for you with MSVC?  It should do, but we might as well check.",
+      "parentUuid": "48f1c4f1_7539b992",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 5
+      },
+      "revId": "f21fac50e4ef13afe4e8429a43f16803f169e749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
