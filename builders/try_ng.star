@@ -77,6 +77,7 @@ def try_ng_pair(
         experiments = experiments,
         description = tester_description,
     )
+
     if "experiment_percentage" in cq_properties:
         kwargs["properties"]["triggers"] = None
         v8_builder(
@@ -89,6 +90,33 @@ def try_ng_pair(
             experiments = experiments,
             **kwargs
         )
+
+    v8_builder(
+        defaults_triggered,
+        name = name,
+        bucket = "try",
+        execution_timeout = triggered_timeout,
+        executable = "recipe:v8/orchestrator",
+        cq_properties = CQ.OPTIONAL,
+        cq_branch_properties = CQ.OPTIONAL,
+        in_list = "tryserver",
+        experiments = experiments,
+        description = tester_description,
+    )
+
+    kwargs["properties"]["triggers"] = None
+    v8_builder(
+        defaults_try,
+        name = name[:-4] + "_compile_ng" + name[-4:],
+        bucket = "try",
+        executable = "recipe:v8/compilator",
+        cq_properties = CQ.OPTIONAL,
+        cq_branch_properties = CQ.OPTIONAL,
+        in_list = "tryserver",
+        experiments = experiments,
+        description = compiler_description,
+        **kwargs
+    )
 
 try_ng_pair(
     name = "v8_android_arm64_n5x_rel",
