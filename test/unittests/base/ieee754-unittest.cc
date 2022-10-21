@@ -4,9 +4,11 @@
 
 #include "src/base/ieee754.h"
 
+#include <cmath>
 #include <limits>
 
 #include "src/base/overflowing-math.h"
+#include "src/base/platform/elapsed-timer.h"
 #include "testing/gmock-support.h"
 
 using testing::BitEq;
@@ -398,6 +400,68 @@ TEST(Ieee754, Tanh) {
   EXPECT_THAT(tanh(-kInfinity), -1);
   EXPECT_EQ(0.0, tanh(0.0));
   EXPECT_EQ(-0.0, tanh(-0.0));
+}
+
+using SingleArgNumericFunction = double (*)(double);
+
+TEST(Ieee754, BuiltInPerf) {
+  SingleArgNumericFunction built_in_functions[] = {
+      &sin,  &acosh, &asin, &asinh, &atan, &cos, &exp,  &atanh, &log, &log1p,
+      &log2, &log10, &cbrt, &expm1, &sin,  &tan, &cosh, &sinh,  &tanh};
+  static constexpr size_t kNumValues = 10000;
+  double values[kNumValues];
+
+  for (size_t i = 0; i < kNumValues; ++i) {
+    values[i] = std::rand() / static_cast<double>(RAND_MAX);
+  }
+  for (size_t f = 0; f < arraysize(built_in_functions); ++f) {
+    ElapsedTimer timer;
+    timer.Start();
+    static constexpr size_t kNumLoops = 20000;
+    double total = 0;
+    for (size_t i = 0; i < kNumLoops; ++i) {
+      double inner_total = 0;
+      for (size_t j = 0; j < kNumValues; ++j) {
+        inner_total += (built_in_functions[f])(values[j]);
+      }
+      total += (inner_total / static_cast<double>(kNumValues));
+    }
+    TimeDelta time = timer.Elapsed();
+    printf("function %ld time %ld\n", f, time.InMilliseconds());
+    printf("IGNORE ME %f\n", total);
+    total = 0;
+  }
+}
+
+TEST(Ieee754, StlPerf) {
+  SingleArgNumericFunction built_in_functions[] = {
+      &std::sin,  &std::acosh, &std::asin,  &std::asinh, &std::atan,
+      &std::cos,  &std::exp,   &std::atanh, &std::log,   &std::log1p,
+      &std::log2, &std::log10, &std::cbrt,  &std::expm1, &std::sin,
+      &std::tan,  &std::cosh,  &std::sinh,  &std::tanh};
+  static constexpr size_t kNumValues = 10000;
+  double values[kNumValues];
+
+  for (size_t i = 0; i < kNumValues; ++i) {
+    values[i] = std::rand() / static_cast<double>(RAND_MAX);
+  }
+  for (size_t f = 0; f < arraysize(built_in_functions); ++f) {
+    ElapsedTimer timer;
+    timer.Start();
+    static constexpr size_t kNumLoops = 20000;
+    double total = 0;
+    for (size_t i = 0; i < kNumLoops; ++i) {
+      double inner_total = 0;
+      for (size_t j = 0; j < kNumValues; ++j) {
+        inner_total += (built_in_functions[f])(values[j]);
+      }
+      total += (inner_total / static_cast<double>(kNumValues));
+    }
+    TimeDelta time = timer.Elapsed();
+    printf("function %ld time %ld\n", f, time.InMilliseconds());
+    printf("IGNORE ME %f\n", total);
+    total = 0;
+  }
 }
 
 }  // namespace ieee754
