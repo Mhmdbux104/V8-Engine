@@ -13,6 +13,7 @@
 #include <type_traits>
 
 #include "src/base/functional.h"
+#include "src/base/iterator.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 
@@ -154,17 +155,15 @@ class Vector {
     return std::equal(begin(), end(), other.begin(), other.end());
   }
 
-  bool operator!=(const Vector<T>& other) const {
-    return !operator==(other);
-  }
+  bool operator!=(const Vector<T>& other) const { return !operator==(other); }
 
-  template<typename TT = T>
+  template <typename TT = T>
   std::enable_if_t<!std::is_const_v<TT>, bool> operator==(
       const Vector<const T>& other) const {
     return std::equal(begin(), end(), other.begin(), other.end());
   }
 
-  template<typename TT = T>
+  template <typename TT = T>
   std::enable_if_t<!std::is_const_v<TT>, bool> operator!=(
       const Vector<const T>& other) const {
     return !operator==(other);
@@ -178,6 +177,13 @@ class Vector {
 template <typename T>
 V8_INLINE size_t hash_value(base::Vector<T> v) {
   return hash_range(v.begin(), v.end());
+}
+
+// This overload allows binding to temporaries, since the vector does not own
+// its storage.
+template <typename T>
+auto Reversed(const Vector<T>& v) {
+  return make_iterator_range(v.rbegin(), v.rend());
 }
 
 template <typename T>
