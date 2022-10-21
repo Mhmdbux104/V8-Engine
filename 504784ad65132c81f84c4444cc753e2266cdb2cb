@@ -16,6 +16,69 @@
       "message": "lgtm",
       "revId": "504784ad65132c81f84c4444cc753e2266cdb2cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde173ed_a4a2b2b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-21T11:22:01Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "504784ad65132c81f84c4444cc753e2266cdb2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3efa7aff_4d5c911e",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-21T11:22:01Z",
+      "side": 1,
+      "message": "`IsOnCurrentStack()`",
+      "range": {
+        "startLine": 170,
+        "startChar": 5,
+        "endLine": 170,
+        "endChar": 22
+      },
+      "revId": "504784ad65132c81f84c4444cc753e2266cdb2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d43bce_42494efd",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-10-21T11:22:01Z",
+      "side": 1,
+      "message": "Where is the marker used in this CL? Will it be used from Stack in a follow up CL?",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "504784ad65132c81f84c4444cc753e2266cdb2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
