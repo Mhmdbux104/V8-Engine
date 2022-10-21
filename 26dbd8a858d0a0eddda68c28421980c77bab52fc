@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "165f0662_fa0c3955",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4822,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-21T09:42:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "305d9610_93a3e2fb",
+      "revId": "26dbd8a858d0a0eddda68c28421980c77bab52fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e915da0d_de7ffbef",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-10-21T09:31:09Z",
       "side": 1,
       "message": "I guess we already do this 2 lines above?",
+      "revId": "26dbd8a858d0a0eddda68c28421980c77bab52fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6de3e5_dbe3bc9b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4823,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-21T09:42:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e915da0d_de7ffbef",
       "revId": "26dbd8a858d0a0eddda68c28421980c77bab52fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
