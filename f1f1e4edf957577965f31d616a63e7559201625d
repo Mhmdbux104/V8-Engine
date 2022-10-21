@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf1c316_ee382b5c",
+        "filename": "tools/memory/rss.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-21T14:12:29Z",
+      "side": 1,
+      "message": "You might be able to replace this with something like\n```\nimport argparse\n\nparser \u003d argparse.ArgumentParser(description\u003d\"Runs COMMAND, and samples its RSS memory usage every I milliseconds (or F times per second).\")\nparser.add_argument(\"--interval\", \"-I\", type\u003dint)\nparser.add_argument(\"--freq\", \"-F\", type\u003dfloat)\nparser.add_argument(\"--cmd\", nargs\u003dargparse.REMAINDER, required\u003dTrue)\nargs \u003d parser.parse_args()\n\nif args.interval is not None:\n  assert args.freq is None\n  ...\nelif args.freq is not None:\n  ...\n\n```\nUnfortunately, I couldn\u0027t change the `--cmd` to `--` as it didn\u0027t seem to like that when parsing the arguments, so it isn\u0027t ideal.",
+      "revId": "f1f1e4edf957577965f31d616a63e7559201625d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb86f4b7_7c72d00d",
