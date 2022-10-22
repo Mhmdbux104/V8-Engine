@@ -16,6 +16,24 @@
       "message": "I can confirm the latest patchset is building fine on Windows on Arm.",
       "revId": "f7450b475ee19551a2f8f57b0ade02d4c0d35e09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabed06a_a4716268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-10-22T18:11:32Z",
+      "side": 1,
+      "message": "Good, thanks for checking!",
+      "parentUuid": "9f22945e_872c1e05",
+      "revId": "f7450b475ee19551a2f8f57b0ade02d4c0d35e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
