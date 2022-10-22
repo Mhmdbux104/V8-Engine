@@ -1053,6 +1053,9 @@ config("features") {
   if (v8_use_zlib) {
     defines += [ "V8_USE_ZLIB" ]
   }
+  if (v8_use_stl_numerics) {
+    defines += [ "V8_USE_STL_NUMERICS" ]
+  }
 }
 
 config("toolchain") {

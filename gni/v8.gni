@@ -107,6 +107,8 @@ declare_args() {
   # Enable advanced BigInt algorithms, costing about 10-30 KB binary size
   # depending on platform. Disabled on Android to save binary size.
   v8_advanced_bigint_algorithms = !is_android
+
+  v8_use_stl_numerics = false #true
 }
 
 if (v8_use_external_startup_data == "") {
