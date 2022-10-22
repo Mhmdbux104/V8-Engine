@@ -7,9 +7,57 @@
 
 #include "src/base/base-export.h"
 
+#if defined(V8_USE_STL_NUMERICS)
+#include <cmath>
+#include <limits>
+#endif
+
 namespace v8 {
 namespace base {
 namespace ieee754 {
+
+#if defined(V8_USE_STL_NUMERICS)
+
+inline double acos(double x) { return std::acos(x); }
+inline double acosh(double x) { return std::acosh(x); }
+inline double asin(double x) { return std::asin(x); }
+inline double asinh(double x) { return std::asinh(x); }
+inline double atan(double x) { return std::atan(x); }
+inline double atan2(double y, double x) { return std::atan2(y, x); }
+inline double cos(double x) { return std::cos(x); }
+inline double exp(double x) { return std::exp(x); }
+inline double atanh(double x) { return std::atanh(x); }
+inline double log(double x) { return std::log(x); }
+inline double log1p(double x) { return std::log1p(x); }
+inline double log10(double x) { return std::log10(x); }
+inline double expm1(double x) { return std::expm1(x); }
+inline double pow(double x, double y) {
+  const double result = std::pow(x, y);
+  if (result == 1 && ((x == 1 && y != y) ||
+                      ((x == 1 || x == -1) &&
+                       (y == std::numeric_limits<double>::infinity() ||
+                        -y == std::numeric_limits<double>::infinity())))) {
+    return std::numeric_limits<double>::quiet_NaN();
+  }
+  return result;
+}
+inline double sin(double x) { return std::sin(x); }
+inline double tan(double x) { return std::tan(x); }
+inline double cosh(double x) { return std::cosh(x); }
+inline double sinh(double x) { return std::sinh(x); }
+inline double tanh(double x) { return std::tanh(x); }
+
+// The stl implementation is not as precise for small integers. For example,
+// cbrt(3 * 3 * 3) is not exactly 3. For this reason the stl version is not
+// used.
+V8_BASE_EXPORT double cbrt(double x);
+
+// The stl implementation returns .5 for Math.log2(Math.SQRT2). The exepctation
+// is it returns .5 with a slight rounding error. Similar issue exists for
+// Math.log2(Math.SQRT1_2).
+V8_BASE_EXPORT double log2(double x);
+
+#else
 
 // Returns the arc cosine of |x|; that is the value whose cosine is |x|.
 V8_BASE_EXPORT double acos(double x);
@@ -82,6 +130,8 @@ V8_BASE_EXPORT double sinh(double x);
 
 // Returns the hyperbolic tangent of |x|, where |x| is given radians.
 V8_BASE_EXPORT double tanh(double x);
+
+#endif
 
 }  // namespace ieee754
 }  // namespace base

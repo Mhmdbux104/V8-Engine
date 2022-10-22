@@ -104,6 +104,8 @@ namespace {
     (d) = base::bit_cast<double>(bits);          \
   } while (false)
 
+#if !defined(V8_USE_STL_NUMERICS)
+
 int32_t __ieee754_rem_pio2(double x, double* y) V8_WARN_UNUSED_RESULT;
 double __kernel_cos(double x, double y) V8_WARN_UNUSED_RESULT;
 int __kernel_rem_pio2(double* x, double* y, int e0, int nx, int prec,
@@ -834,7 +836,11 @@ double __kernel_tan(double x, double y, int iy) {
 #undef T
 }
 
+#endif
+
 }  // namespace
+
+#if !defined(V8_USE_STL_NUMERICS)
 
 /* acos(x)
  * Method :
@@ -1875,6 +1881,8 @@ double log1p(double x) {
     return k * ln2_hi - ((hfsq - (s * (hfsq + R) + (k * ln2_lo + c))) - f);
 }
 
+#endif
+
 /*
  * k_log1p(f):
  * Return log(1+f) - f for 1+f in ~[sqrt(2)/2, sqrt(2)].
@@ -2045,6 +2053,8 @@ double log2(double x) {
 
   return val_lo + val_hi;
 }
+
+#if !defined(V8_USE_STL_NUMERICS)
 
 /*
  * Return the base 10 logarithm of x
@@ -2326,6 +2336,8 @@ double expm1(double x) {
   return y;
 }
 
+#endif
+
 double cbrt(double x) {
   static const uint32_t
       B1 = 715094163, /* B1 = (1023-1023/3-0.03306235651)*2**20 */
@@ -2409,6 +2421,8 @@ double cbrt(double x) {
 
   return (t);
 }
+
+#if !defined(V8_USE_STL_NUMERICS)
 
 /* sin(x)
  * Return sine function of x.
@@ -3007,6 +3021,8 @@ double tanh(double x) {
   }
   return (jx >= 0) ? z : -z;
 }
+
+#endif
 
 #undef EXTRACT_WORDS
 #undef GET_HIGH_WORD
