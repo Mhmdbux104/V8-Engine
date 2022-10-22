@@ -66,12 +66,14 @@ namespace {
     (i) = bits >> 32;                            \
   } while (false)
 
-/* Get the less significant 32 bit int from a double.  */
+/* Set the more significant 32 bits of a double from an int.  */
 
-#define GET_LOW_WORD(i, d)                       \
+#define SET_HIGH_WORD(d, v)                      \
   do {                                           \
     uint64_t bits = base::bit_cast<uint64_t>(d); \
-    (i) = bits & 0xFFFFFFFFu;                    \
+    bits &= 0x0000'0000'FFFF'FFFF;               \
+    bits |= static_cast<uint64_t>(v) << 32;      \
+    (d) = base::bit_cast<double>(bits);          \
   } while (false)
 
 /* Set a double from two 32 bit ints.  */
@@ -84,14 +86,14 @@ namespace {
     (d) = base::bit_cast<double>(bits);       \
   } while (false)
 
-/* Set the more significant 32 bits of a double from an int.  */
+#if !defined(V8_USE_STL_NUMERICS)
 
-#define SET_HIGH_WORD(d, v)                      \
+/* Get the less significant 32 bit int from a double.  */
+
+#define GET_LOW_WORD(i, d)                       \
   do {                                           \
     uint64_t bits = base::bit_cast<uint64_t>(d); \
-    bits &= 0x0000'0000'FFFF'FFFF;               \
-    bits |= static_cast<uint64_t>(v) << 32;      \
-    (d) = base::bit_cast<double>(bits);          \
+    (i) = bits & 0xFFFFFFFFu;                    \
   } while (false)
 
 /* Set the less significant 32 bits of a double from an int.  */
@@ -2326,6 +2328,10 @@ double expm1(double x) {
   return y;
 }
 
+#else
+
+}  // namespace
+
 double cbrt(double x) {
   static const uint32_t
       B1 = 715094163, /* B1 = (1023-1023/3-0.03306235651)*2**20 */
@@ -2409,6 +2415,9 @@ double cbrt(double x) {
 
   return (t);
 }
+#endif
+
+#if !defined(V8_USE_STL_NUMERICS)
 
 /* sin(x)
  * Return sine function of x.
@@ -3008,12 +3017,15 @@ double tanh(double x) {
   return (jx >= 0) ? z : -z;
 }
 
+#undef GET_LOW_WORD
+#undef SET_LOW_WORD
+
+#endif
+
 #undef EXTRACT_WORDS
 #undef GET_HIGH_WORD
-#undef GET_LOW_WORD
-#undef INSERT_WORDS
 #undef SET_HIGH_WORD
-#undef SET_LOW_WORD
+#undef INSERT_WORDS
 
 }  // namespace ieee754
 }  // namespace base
