@@ -1053,6 +1053,9 @@ config("features") {
   if (v8_use_zlib) {
     defines += [ "V8_USE_ZLIB" ]
   }
+  if (v8_use_stl_numerics) {
+    defines += [ "V8_USE_STL_NUMERICS" ]
+  }
 }
 
 config("toolchain") {
@@ -5376,7 +5379,6 @@ v8_component("v8_libbase") {
     "src/base/functional.h",
     "src/base/hashmap-entry.h",
     "src/base/hashmap.h",
-    "src/base/ieee754.cc",
     "src/base/ieee754.h",
     "src/base/immediate-crash.h",
     "src/base/iterator.h",
@@ -5599,6 +5601,10 @@ v8_component("v8_libbase") {
   if (using_sanitizer && !build_with_chromium) {
     data_deps +=
         [ "//build/config/clang:llvm-symbolizer_data($host_toolchain)" ]
+  }
+
+  if (!v8_use_stl_numerics) {
+    sources += [ "src/base/ieee754.cc" ]
   }
 
   # TODO(infra): Add support for qnx, freebsd, openbsd, netbsd, and solaris.
