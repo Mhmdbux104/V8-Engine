@@ -16,6 +16,23 @@
       "message": "Hi Nico, the CL is rebased and should be ready to be submitted.",
       "revId": "4619c513221e4a6de612ceb1d138fb46813ee314",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9627f23_02797b4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-24T14:13:07Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "4619c513221e4a6de612ceb1d138fb46813ee314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
