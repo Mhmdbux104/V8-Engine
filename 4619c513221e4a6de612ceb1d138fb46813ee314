@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "488fe2ce_dc114942",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-10-24T13:49:33Z",
+      "side": 1,
+      "message": "Hi Nico, the CL is rebased and should be ready to be submitted.",
+      "revId": "4619c513221e4a6de612ceb1d138fb46813ee314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
