@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "93f728a1_54309e8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T13:56:43Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "06fe122dd4e8a254ee0b314b116aa542b66a5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0868aa64_c156ea41",
         "filename": "src/wasm/decoder.h",
         "patchSetId": 3
@@ -41,6 +58,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "563895b7_b3b18477",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T13:56:43Z",
+      "side": 1,
+      "message": "nit: `is`",
+      "range": {
+        "startLine": 48,
+        "startChar": 18,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "06fe122dd4e8a254ee0b314b116aa542b66a5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7505509b_150b43cf",
@@ -54,6 +94,29 @@
       "writtenOn": "2022-10-24T12:56:08Z",
       "side": 1,
       "message": "One important use of the tag.",
+      "revId": "06fe122dd4e8a254ee0b314b116aa542b66a5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097cb394_b325bf2a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T13:56:43Z",
+      "side": 1,
+      "message": "Why are these checks (here and 3x more below)? Shouldn\u0027t they be either `static_assert`s or `DCHECK`s?",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 7
+      },
       "revId": "06fe122dd4e8a254ee0b314b116aa542b66a5781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
