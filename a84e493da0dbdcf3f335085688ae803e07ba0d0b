@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714592b0_e61e566d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-24T13:54:25Z",
+      "side": 1,
+      "message": "Thank you for the patch! Could you add a corresponding reduction to `src/compiler/turboshaft/machine-optimization-assembler.h` to make sure we keep this optimization in the new pipeline too?",
+      "revId": "a84e493da0dbdcf3f335085688ae803e07ba0d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
