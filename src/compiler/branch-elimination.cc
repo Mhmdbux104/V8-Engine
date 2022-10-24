@@ -110,6 +110,7 @@ void BranchElimination::SimplifyBranchCondition(Node* branch) {
 
     BranchCondition branch_condition = from_input.LookupState(condition);
     if (!branch_condition.IsSet()) return;
+    if (branch_condition.branch->opcode() != IrOpcode::kBranch) return;
     if (SemanticsOf(branch_condition.branch) != semantics) return;
     bool condition_value = branch_condition.is_true;
 
