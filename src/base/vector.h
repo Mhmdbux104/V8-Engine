@@ -13,6 +13,7 @@
 #include <type_traits>
 
 #include "src/base/functional.h"
+#include "src/base/iterator.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 
@@ -178,6 +179,13 @@ class Vector {
 template <typename T>
 V8_INLINE size_t hash_value(base::Vector<T> v) {
   return hash_range(v.begin(), v.end());
+}
+
+// This overload allows binding to temporaries, since the vector does not own
+// its storage.
+template <typename T>
+auto Reversed(const Vector<T>& v) {
+  return make_iterator_range(v.rbegin(), v.rend());
 }
 
 template <typename T>
