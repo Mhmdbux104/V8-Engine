@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4490e04a_7736d3f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-24T12:56:08Z",
+      "side": 1,
+      "message": "PTAL. Most changes are mechanical, I highlighted a few interesting places.",
+      "revId": "06fe122dd4e8a254ee0b314b116aa542b66a5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0868aa64_c156ea41",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-24T12:56:08Z",
+      "side": 1,
+      "message": "This is the definition of the new tags.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "06fe122dd4e8a254ee0b314b116aa542b66a5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7505509b_150b43cf",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-24T12:56:08Z",
+      "side": 1,
+      "message": "One important use of the tag.",
+      "revId": "06fe122dd4e8a254ee0b314b116aa542b66a5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6cca4c_cfcc34ab",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-24T12:56:08Z",
+      "side": 1,
+      "message": "Another place where we use the new tags instead of the enum value.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 49
+      },
+      "revId": "06fe122dd4e8a254ee0b314b116aa542b66a5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e6c2ed_979e330e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-24T12:56:08Z",
+      "side": 1,
+      "message": "Here the detemplatized immediates start. Instead, the constructor is templatized.",
+      "revId": "06fe122dd4e8a254ee0b314b116aa542b66a5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3440f5eb_67216314",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-24T12:56:08Z",
+      "side": 1,
+      "message": "We need to pass an (empty) object of type `ValidationTag` to allow the compiler to deduce the template argument.",
+      "revId": "06fe122dd4e8a254ee0b314b116aa542b66a5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed13f85_7aad7b36",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-24T12:56:08Z",
+      "side": 1,
+      "message": "This list get a bit shorter because immediates are not templatized any more, yay!",
+      "revId": "06fe122dd4e8a254ee0b314b116aa542b66a5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
