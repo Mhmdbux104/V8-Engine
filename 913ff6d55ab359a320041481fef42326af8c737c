@@ -16,6 +16,138 @@
       "message": "PTAL",
       "revId": "913ff6d55ab359a320041481fef42326af8c737c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73cf2b23_829fa3e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-24T13:25:01Z",
+      "side": 1,
+      "message": "LGTM with some comments...",
+      "revId": "913ff6d55ab359a320041481fef42326af8c737c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38ec728_121db11e",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-24T13:25:01Z",
+      "side": 1,
+      "message": "Nit: `lhs \u003d\u003d rhs`?\nSince https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/heap-refs.h;drc\u003df471ad0f8aa75eeaa96b5fea3b3faeb32c5c7377;l\u003d298",
+      "range": {
+        "startLine": 289,
+        "startChar": 9,
+        "endLine": 289,
+        "endChar": 25
+      },
+      "revId": "913ff6d55ab359a320041481fef42326af8c737c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f65c98f_93e2518e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-24T13:25:01Z",
+      "side": 1,
+      "message": "I am not too opinionated here, but I would rather push the RecordKnownProperty to inside TryBuildPropertyLoad. \n```\n...\n    case compiler::PropertyAccessInfo::kDataField:\n    case compiler::PropertyAccessInfo::kFastDataConstant:\n      BuildLoadField(access_info, lookup_start_object);\n      RecordKnownProperty(lookup_start_object, name,\n                                current_interpreter_frame_.accumulator(),\n                                access_info.kind() \u003d\u003d PropertyAccessInfo::kFastDataConstant)\n      return true;\n...\n    case compiler::PropertyAccessInfo::kStringLength:\n      DCHECK_EQ(receiver, lookup_start_object);\n      SetAccumulator(AddNewNode\u003cStringLength\u003e({receiver}));\n      RecordKnownProperty(lookup_start_object, name,\n                                current_interpreter_frame_.accumulator(), true);\n      return true;\n...\n```\nIt makes it easier to read.",
+      "range": {
+        "startLine": 1564,
+        "startChar": 0,
+        "endLine": 1583,
+        "endChar": 5
+      },
+      "revId": "913ff6d55ab359a320041481fef42326af8c737c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70616f8_7dd2cb57",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-24T13:25:01Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 1588,
+        "startChar": 0,
+        "endLine": 1611,
+        "endChar": 19
+      },
+      "revId": "913ff6d55ab359a320041481fef42326af8c737c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc2d4ab_01d44b6b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-24T13:25:01Z",
+      "side": 1,
+      "message": "Nit: I wonder if we want to pass access info kind instead, and then use a switch to select the correct map, wdyt?",
+      "range": {
+        "startLine": 1810,
+        "startChar": 63,
+        "endLine": 1810,
+        "endChar": 76
+      },
+      "revId": "913ff6d55ab359a320041481fef42326af8c737c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3052086_b7b9544e",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-24T13:25:01Z",
+      "side": 1,
+      "message": "Thanks for fixing that!",
+      "range": {
+        "startLine": 207,
+        "startChar": 5,
+        "endLine": 207,
+        "endChar": 33
+      },
+      "revId": "913ff6d55ab359a320041481fef42326af8c737c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
