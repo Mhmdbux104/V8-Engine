@@ -1578,6 +1578,47 @@ bool Isolate::MayAccess(Handle<Context> accessing_context,
   }
 }
 
+Object Isolate::TryToGrowStack() {
+#if V8_ENABLE_WEBASSEMBLY
+  if (v8_flags.experimental_wasm_stack_switching) {
+    WasmContinuationObject current_continuation =
+        WasmContinuationObject::cast(root(RootIndex::kActiveContinuation));
+    wasm::StackMemory* stack =
+        Managed<wasm::StackMemory>::cast(current_continuation.stack())
+            .get()
+            .get();
+    // Mark this stack as empty.
+    DCHECK_EQ(stack->jmpbuf()->state, wasm::JumpBuffer::Active);
+    stack->Grow();
+
+    stack_guard()->SetStackLimit(reinterpret_cast<uintptr_t>(stack->jslimit()));
+    thread_local_top()->new_frame_base_ = stack->base();
+    return Smi::FromInt(1);
+  }
+#endif
+  return Smi::FromInt(0);
+}
+
+Object Isolate::ShrinkStack() {
+#if V8_ENABLE_WEBASSEMBLY
+  if (v8_flags.experimental_wasm_stack_switching) {
+    WasmContinuationObject current_continuation =
+        WasmContinuationObject::cast(root(RootIndex::kActiveContinuation));
+    wasm::StackMemory* stack =
+        Managed<wasm::StackMemory>::cast(current_continuation.stack())
+            .get()
+            .get();
+    // Mark this stack as empty.
+    DCHECK_EQ(stack->jmpbuf()->state, wasm::JumpBuffer::Active);
+    stack->Shrink();
+
+    stack_guard()->SetStackLimit(reinterpret_cast<uintptr_t>(stack->jslimit()));
+    return Smi::FromInt(1);
+  }
+#endif
+  return Smi::FromInt(0);
+}
+
 Object Isolate::StackOverflow() {
   // Whoever calls this method should not have overflown the stack limit by too
   // much. Otherwise we risk actually running out of stack space.

@@ -1069,17 +1069,46 @@ namespace internal {
   TFJ(AsyncIteratorValueUnwrap, kJSArgcReceiverSlots + 1, kReceiver, kValue)   \
                                                                                \
   /* CEntry */                                                                 \
-  ASM(CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit, CEntryDummy)    \
-  ASM(CEntry_Return1_DontSaveFPRegs_ArgvOnStack_BuiltinExit,                   \
+  ASM(CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_NoStackCheck,    \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return1_DontSaveFPRegs_ArgvOnStack_BuiltinExit_NoStackCheck,      \
       CEntry1ArgvOnStack)                                                      \
-  ASM(CEntry_Return1_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit, CEntryDummy) \
-  ASM(CEntry_Return1_SaveFPRegs_ArgvOnStack_NoBuiltinExit, CEntryDummy)        \
-  ASM(CEntry_Return1_SaveFPRegs_ArgvOnStack_BuiltinExit, CEntryDummy)          \
-  ASM(CEntry_Return2_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit, CEntryDummy)    \
-  ASM(CEntry_Return2_DontSaveFPRegs_ArgvOnStack_BuiltinExit, CEntryDummy)      \
-  ASM(CEntry_Return2_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit, CEntryDummy) \
-  ASM(CEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit, CEntryDummy)        \
-  ASM(CEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit, CEntryDummy)          \
+  ASM(CEntry_Return1_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit_NoStackCheck, \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return1_SaveFPRegs_ArgvOnStack_NoBuiltinExit_NoStackCheck,        \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return1_SaveFPRegs_ArgvOnStack_BuiltinExit_NoStackCheck,          \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_NoStackCheck,    \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_DontSaveFPRegs_ArgvOnStack_BuiltinExit_NoStackCheck,      \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit_NoStackCheck, \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit_NoStackCheck,        \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit_NoStackCheck,          \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_StackCheck,      \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return1_DontSaveFPRegs_ArgvOnStack_BuiltinExit_StackCheck,        \
+      CEntry1ArgvOnStack)                                                      \
+  ASM(CEntry_Return1_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit_StackCheck,   \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return1_SaveFPRegs_ArgvOnStack_NoBuiltinExit_StackCheck,          \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return1_SaveFPRegs_ArgvOnStack_BuiltinExit_StackCheck,            \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_StackCheck,      \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_DontSaveFPRegs_ArgvOnStack_BuiltinExit_StackCheck,        \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit_StackCheck,   \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit_StackCheck,          \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit_StackCheck,            \
+      CEntryDummy)                                                             \
   ASM(DirectCEntry, CEntryDummy)                                               \
                                                                                \
   /* String helpers */                                                         \

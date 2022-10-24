@@ -315,20 +315,27 @@ CallDescriptor* Linkage::GetRuntimeCallDescriptor(
         flags & ~CallDescriptor::kNeedsFrameState);
   }
 
-  return GetCEntryStubCallDescriptor(zone, return_count, js_parameter_count,
-                                     debug_name, properties, flags);
+  bool do_stack_check = false;
+  if (function_id == Runtime::kCompileLazy) {
+    do_stack_check = true;
+  }
+
+  return GetCEntryStubCallDescriptor(
+      zone, return_count, js_parameter_count, debug_name, properties, flags,
+      StackArgumentOrder::kDefault, do_stack_check);
 }
 
 CallDescriptor* Linkage::GetCEntryStubCallDescriptor(
     Zone* zone, int return_count, int js_parameter_count,
     const char* debug_name, Operator::Properties properties,
-    CallDescriptor::Flags flags, StackArgumentOrder stack_order) {
+    CallDescriptor::Flags flags, StackArgumentOrder stack_order,
+    bool do_stack_check) {
   const size_t function_count = 1;
   const size_t num_args_count = 1;
   const size_t context_count = 1;
-  const size_t parameter_count = function_count +
-                                 static_cast<size_t>(js_parameter_count) +
-                                 num_args_count + context_count;
+  const size_t parameter_count =
+      function_count + static_cast<size_t>(js_parameter_count) +
+      num_args_count + context_count + (do_stack_check ? 1 : 0);
 
   LocationSignature::Builder locations(zone, static_cast<size_t>(return_count),
                                        static_cast<size_t>(parameter_count));
@@ -356,6 +363,11 @@ CallDescriptor* Linkage::GetCEntryStubCallDescriptor(
   // Add runtime call argument count.
   locations.AddParam(
       regloc(kRuntimeCallArgCountRegister, MachineType::Int32()));
+
+  if (do_stack_check) {
+    locations.AddParam(
+        regloc(kRuntimeCallStackGapRegister, MachineType::Int32()));
+  }
 
   // Add context.
   locations.AddParam(regloc(kContextRegister, MachineType::AnyTagged()));

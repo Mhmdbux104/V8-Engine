@@ -25,20 +25,18 @@ FOR_EACH_INTRINSIC_RETURN_OBJECT(F)
 FOR_EACH_INTRINSIC_RETURN_PAIR(P)
 #undef P
 
-#define F(name, number_of_args, result_size)                                  \
-  {                                                                           \
-    Runtime::k##name, Runtime::RUNTIME, #name, FUNCTION_ADDR(Runtime_##name), \
-        number_of_args, result_size                                           \
-  }                                                                           \
-  ,
+#define F(name, number_of_args, result_size)                                 \
+  {Runtime::k##name, Runtime::RUNTIME, #name, FUNCTION_ADDR(Runtime_##name), \
+   number_of_args,   result_size,      -1},
 
-
-#define I(name, number_of_args, result_size)                       \
-  {                                                                \
-    Runtime::kInline##name, Runtime::INLINE, "_" #name,            \
-        FUNCTION_ADDR(Runtime_##name), number_of_args, result_size \
-  }                                                                \
-  ,
+#define I(name, number_of_args, result_size) \
+  {Runtime::kInline##name,                   \
+   Runtime::INLINE,                          \
+   "_" #name,                                \
+   FUNCTION_ADDR(Runtime_##name),            \
+   number_of_args,                           \
+   result_size,                              \
+   -1},
 
 static const Runtime::Function kIntrinsicFunctions[] = {
     FOR_EACH_INTRINSIC(F) FOR_EACH_INLINE_INTRINSIC(I)};

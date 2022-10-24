@@ -606,6 +606,8 @@ namespace internal {
   F(WasmI64AtomicWait, 5, 1)          \
   F(WasmAtomicNotify, 3, 1)           \
   F(WasmMemoryGrow, 2, 1)             \
+  F(WasmStackGrow, 0, 1)              \
+  F(WasmStackShrink, 0, 1)            \
   F(WasmStackGuard, 0, 1)             \
   F(WasmThrow, 2, 1)                  \
   F(WasmReThrow, 1, 1)                \
@@ -803,6 +805,9 @@ class Runtime : public AllStatic {
     int8_t nargs;
     // Size of result.  Most functions return a single pointer, size 1.
     int8_t result_size;
+
+    // Stack overflow gap check
+    int so_gap;
   };
 
   static const int kNotFound = -1;

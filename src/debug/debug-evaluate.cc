@@ -1091,16 +1091,44 @@ static bool TransitivelyCalledBuiltinHasNoSideEffect(Builtin caller,
     case Builtin::kCall_ReceiverIsNotNullOrUndefined:
     case Builtin::kCall_ReceiverIsNullOrUndefined:
     case Builtin::kCallWithArrayLike:
-    case Builtin::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit:
-    case Builtin::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_BuiltinExit:
-    case Builtin::kCEntry_Return1_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit:
-    case Builtin::kCEntry_Return1_SaveFPRegs_ArgvOnStack_NoBuiltinExit:
-    case Builtin::kCEntry_Return1_SaveFPRegs_ArgvOnStack_BuiltinExit:
-    case Builtin::kCEntry_Return2_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit:
-    case Builtin::kCEntry_Return2_DontSaveFPRegs_ArgvOnStack_BuiltinExit:
-    case Builtin::kCEntry_Return2_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit:
-    case Builtin::kCEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit:
-    case Builtin::kCEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit:
+    case Builtin::
+        kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_NoStackCheck:
+    case Builtin::
+        kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_BuiltinExit_NoStackCheck:
+    case Builtin::
+        kCEntry_Return1_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit_NoStackCheck:
+    case Builtin::
+        kCEntry_Return1_SaveFPRegs_ArgvOnStack_NoBuiltinExit_NoStackCheck:
+    case Builtin::
+        kCEntry_Return1_SaveFPRegs_ArgvOnStack_BuiltinExit_NoStackCheck:
+    case Builtin::
+        kCEntry_Return2_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_NoStackCheck:
+    case Builtin::
+        kCEntry_Return2_DontSaveFPRegs_ArgvOnStack_BuiltinExit_NoStackCheck:
+    case Builtin::
+        kCEntry_Return2_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit_NoStackCheck:
+    case Builtin::
+        kCEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit_NoStackCheck:
+    case Builtin::
+        kCEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit_NoStackCheck:
+    case Builtin::
+        kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_StackCheck:
+    case Builtin::
+        kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_BuiltinExit_StackCheck:
+    case Builtin::
+        kCEntry_Return1_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit_StackCheck:
+    case Builtin::
+        kCEntry_Return1_SaveFPRegs_ArgvOnStack_NoBuiltinExit_StackCheck:
+    case Builtin::kCEntry_Return1_SaveFPRegs_ArgvOnStack_BuiltinExit_StackCheck:
+    case Builtin::
+        kCEntry_Return2_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_StackCheck:
+    case Builtin::
+        kCEntry_Return2_DontSaveFPRegs_ArgvOnStack_BuiltinExit_StackCheck:
+    case Builtin::
+        kCEntry_Return2_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit_StackCheck:
+    case Builtin::
+        kCEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit_StackCheck:
+    case Builtin::kCEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit_StackCheck:
     case Builtin::kCloneFastJSArray:
     case Builtin::kConstruct:
     case Builtin::kConvertToLocaleString:
