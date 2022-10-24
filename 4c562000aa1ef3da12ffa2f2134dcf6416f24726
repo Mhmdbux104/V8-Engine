@@ -51,6 +51,24 @@
       "message": "1) Please use the \"frank@dspeed.eu\" mail address, which is used as the author of this CL and which was used to sign the CLA.\n2) Please keep this list sorted.",
       "revId": "4c562000aa1ef3da12ffa2f2134dcf6416f24726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4f1696_d25d05ae",
+        "filename": "AUTHORS",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-24T10:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca84e25b_b3466559",
+      "revId": "4c562000aa1ef3da12ffa2f2134dcf6416f24726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
