@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d91579_1c7aa4f0",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Obsolete (dropped the whole struct, per your other comments).",
+      "parentUuid": "38c80632_57b0b869",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c527e789_2b06e557",
@@ -99,6 +117,30 @@
       "writtenOn": "2022-10-20T15:53:56Z",
       "side": 1,
       "message": "This seems to be the only field we are interested in. Can\u0027t we inline this instead, via\n`if constexpr (std::is_base_of_v\u003cstd::random_access_iterator_tag, std::iterator_traits\u003cIt\u003e::iterator_category\u003e) {`",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 67
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29a1182_5b440ff9",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c527e789_2b06e557",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -126,6 +168,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74bf6f56_877823f2",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d85fe3b0_ba0d28ca",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f076c651_c47ca9dc",
@@ -139,6 +199,24 @@
       "writtenOn": "2022-10-18T16:26:02Z",
       "side": 1,
       "message": "Don\u0027t we also need to return the memory to the zone (via `Zone::DeleteArray`, mostly for statistics)?",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2cec27_4bd6705a",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f076c651_c47ca9dc",
       "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +238,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb8e54d_6d6d18b1",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "446d73b5_3377671b",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "674488de_3c1e36de",
@@ -177,6 +273,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c7f22e_f062dc2b",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "674488de_3c1e36de",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b28eb20e_c325d396",
@@ -190,6 +304,24 @@
       "writtenOn": "2022-10-20T15:53:56Z",
       "side": 1,
       "message": "This could be optimized by copy-assigning existing elements instead of destructing and re-constructing them.",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a957cc7_d15947f0",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b28eb20e_c325d396",
       "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -217,6 +349,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1daad61c_90ddbe2f",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "120fc8d4_f1ce8588",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 56
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e10e045_5081df89",
@@ -230,6 +386,24 @@
       "writtenOn": "2022-10-18T16:26:02Z",
       "side": 1,
       "message": "nit: `typename` instead of `class` (for consistency)",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d103f92f_5d544f51",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e10e045_5081df89",
       "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -251,6 +425,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "228e4a2b_c4ba4d60",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done. (Had copied that from `ZoneAllocator::construct`, but it indeed doesn\u0027t seem needed here.)",
+      "parentUuid": "29ef9c79_b383c6ad",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0dc3b18_ee6d09e8",
@@ -268,6 +460,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ff82bf_dee92a84",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0dc3b18_ee6d09e8",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fc7c611_2d46ff27",
@@ -281,6 +491,24 @@
       "writtenOn": "2022-10-20T15:53:56Z",
       "side": 1,
       "message": "Check that `capacity_ * 2` does not overflow (which would not be a security issue here, but a performance issue because we would not grow by a factor of two).",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e01c0fa4_bb19d4f6",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Added a comment why overflow doesn\u0027t matter (on 32-bit, we have no better way to handle it than line 307; on 64-bit, it can\u0027t happen).",
+      "parentUuid": "5fc7c611_2d46ff27",
       "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -308,6 +536,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a2d1450_cb228a16",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7091c51d_f385f1da",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 5
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a4f33d4_63c7ab32",
@@ -325,6 +577,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1268dbbb_ed36752b",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a4f33d4_63c7ab32",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e818fcfd_1145cbef",
@@ -338,6 +608,30 @@
       "writtenOn": "2022-10-20T15:53:56Z",
       "side": 1,
       "message": "This should again be special-cased. Probably deserves a helper method.",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 7
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "067ede69_bc255edf",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e818fcfd_1145cbef",
       "range": {
         "startLine": 333,
         "startChar": 0,
@@ -371,6 +665,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a2f043_89a1c2d8",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2da9adee_8c2a7b32",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 7
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb5cc7d9_35e4db5f",
@@ -384,6 +702,30 @@
       "writtenOn": "2022-10-20T15:53:56Z",
       "side": 1,
       "message": "I need to look into this whole block a bit more to understand why it\u0027s correct.\nWDYT about a little ascii-art showing the different sections, then defining pointers pointing at the different region starts, and using the pointers in the loops below I think that would be simpler than all the index-based accesses?",
+      "range": {
+        "startLine": 344,
+        "startChar": 6,
+        "endLine": 345,
+        "endChar": 26
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac35d219_f2f02446",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "ASCII-art done; I\u0027m not sure defining pointers would make things clearer.",
+      "parentUuid": "eb5cc7d9_35e4db5f",
       "range": {
         "startLine": 344,
         "startChar": 6,
@@ -417,6 +759,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f736e6cd_ee0ff2c4",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6705823_8efb6854",
+      "range": {
+        "startLine": 348,
+        "startChar": 29,
+        "endLine": 348,
+        "endChar": 54
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4ef2a3b_a89a0b25",
@@ -434,6 +800,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3433e8e_78afb0c6",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4ef2a3b_a89a0b25",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2c8e74c_1786adbf",
@@ -447,6 +831,30 @@
       "writtenOn": "2022-10-18T16:26:02Z",
       "side": 1,
       "message": "what about a single\n  template\u003ctypename... Args\u003e\n  void emplace(size_t target, Args\u0026\u0026.. args) {\n    new (\u0026data[target]) T(std::forward\u003cArgs\u003e(args)...);\n  }",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 59
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fccb873f_d070da5e",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2c8e74c_1786adbf",
       "range": {
         "startLine": 392,
         "startChar": 0,
@@ -497,6 +905,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21cc67d_ddb50394",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3defafbc_526d3540",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 11
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92dabd09_12be5341",
@@ -510,6 +942,24 @@
       "writtenOn": "2022-10-20T15:53:56Z",
       "side": 1,
       "message": "There is also a `std::equal` version which takes four parameters, and checks the size implicitly (which is equally fast here, since you are passing pointers that can easily be subtracted).",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6b8c68_79882f88",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92dabd09_12be5341",
       "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a096b710_adc1bfc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-24T17:43:55Z",
+      "side": 1,
+      "message": "Thanks for the review! Patch set 4 is an intermediate snapshot that addresses most comments, except for the two that have large-scale ramifications:\n- storing `end_` instead of `size_`\n- replacing the `\u003cbool\u003e` specialization",
+      "revId": "859688f58ffb7a49569359f42405c4dd90a20fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
