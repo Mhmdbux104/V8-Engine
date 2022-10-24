@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ddcbbd_a5f7e618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-24T13:46:00Z",
+      "side": 1,
+      "message": "As expected, the more than 8 arguments test fails on M1: https://ci.chromium.org/ui/p/v8/builders/try.triggered/v8_mac_arm64_rel_ng_triggered/b8799420453775029169/overview\n\nPTAL again, thanks!",
+      "revId": "0d43e159314187ee9c77306b23b5b8a40f5b50cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
