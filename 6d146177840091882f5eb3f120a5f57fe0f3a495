@@ -16,6 +16,23 @@
       "message": "Nico: PTAL.\nI currently don\u0027t have a test case, this issue happened on a huge internal wasm module (even the function on which this fails, is very large), so I\u0027m not quite sure what is needed for a minimal repro case.\n\nI\u0027m just doing an early return here. If you think that `TrapIf` should also be inspected by the optimizer pass, we\u0027ll have to figure out how to adapt `SemanticsOf` to also work with `TrapIf` and `TrapUnless`.",
       "revId": "6d146177840091882f5eb3f120a5f57fe0f3a495",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e982d26_f895d73d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-24T14:08:08Z",
+      "side": 1,
+      "message": "Forwarding to Darius, who is currently working on this.",
+      "revId": "6d146177840091882f5eb3f120a5f57fe0f3a495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
