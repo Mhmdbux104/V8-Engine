@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a7c3dc4_be38e099",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3118,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-10-24T08:52:26Z",
+      "side": 1,
+      "message": "Yea, we can do this as a cleanup after mostly everything has been done.\n\nCurrently there are:\nIsTypedArrayElementsKind\nIsTypedArrayOrRabGsabTypedArrayElementsKind\n\n... what would you propose as a name for the version which excludes RAB / GSAB?",
+      "parentUuid": "f352711b_48613278",
+      "range": {
+        "startLine": 3118,
+        "startChar": 6,
+        "endLine": 3118,
+        "endChar": 30
+      },
+      "revId": "7e206bea8e515a24251ab27c115513aac8b7be88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b74bfde9_7996c364",
         "filename": "src/compiler/node.cc",
         "patchSetId": 20
