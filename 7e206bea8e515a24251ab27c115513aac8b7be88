@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f352711b_48613278",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3118,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-24T08:47:00Z",
+      "side": 1,
+      "message": "Those names are not introduced by my CL. We can rename in a follow up. Marja, wdyt?",
+      "parentUuid": "02cfed6c_88d98cfd",
+      "range": {
+        "startLine": 3118,
+        "startChar": 6,
+        "endLine": 3118,
+        "endChar": 30
+      },
+      "revId": "7e206bea8e515a24251ab27c115513aac8b7be88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b74bfde9_7996c364",
         "filename": "src/compiler/node.cc",
         "patchSetId": 20
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-19T21:23:19Z",
       "side": 1,
       "message": "Is this redundant information just to be able to read it more easily in the debugger? I found that calling `node-\u003ePrint()` works quite reliably in a debugger.",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 6
+      },
+      "revId": "7e206bea8e515a24251ab27c115513aac8b7be88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "588d1586_c3d0f2cd",
+        "filename": "src/compiler/node.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-24T08:47:00Z",
+      "side": 1,
+      "message": "As discussed offline: The purpose was to be able to set conditional breakpoints in the debugger. Removed the debug_id_ here. Will replace the existing bit_field_ by an actual C++ bitfield, which allows breakpoint conditions to be specified. Will do this in a follow up, though.",
+      "parentUuid": "b74bfde9_7996c364",
       "range": {
         "startLine": 400,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c89d3351_758734f2",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-24T08:47:00Z",
+      "side": 1,
+      "message": "My changes triggered a few TypeErrors in RepresentationChanger where the use requested a TaggedPointer representation but the output was specified as just Tagged (e.g. because of the presence of AssertTypes which always produces Tagged output). It should be generally safe to convert from Tagged to TaggedPointer using CheckedTaggedToTaggedPointer, so I introduce this here.",
+      "parentUuid": "031c75f6_7a491354",
+      "range": {
+        "startLine": 506,
+        "startChar": 4,
+        "endLine": 511,
+        "endChar": 75
+      },
+      "revId": "7e206bea8e515a24251ab27c115513aac8b7be88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61f901c9_6f39ced1",
         "filename": "src/compiler/simplified-lowering-verifier.cc",
         "patchSetId": 20
@@ -83,6 +155,30 @@
       "writtenOn": "2022-10-19T21:23:19Z",
       "side": 1,
       "message": "This looks wrong?",
+      "range": {
+        "startLine": 324,
+        "startChar": 31,
+        "endLine": 324,
+        "endChar": 40
+      },
+      "revId": "7e206bea8e515a24251ab27c115513aac8b7be88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4440512d_9e76d92e",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-24T08:47:00Z",
+      "side": 1,
+      "message": "Indeed. Good catch!",
+      "parentUuid": "61f901c9_6f39ced1",
       "range": {
         "startLine": 324,
         "startChar": 31,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5053154d_92b8f380",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-24T08:47:00Z",
+      "side": 1,
+      "message": "Oops. Removed.",
+      "parentUuid": "cdd6b0d1_8e493a8c",
+      "range": {
+        "startLine": 399,
+        "startChar": 4,
+        "endLine": 399,
+        "endChar": 78
+      },
+      "revId": "7e206bea8e515a24251ab27c115513aac8b7be88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d59f7678_b626a30f",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-10-19T21:23:19Z",
       "side": 1,
       "message": "remove?",
+      "range": {
+        "startLine": 988,
+        "startChar": 4,
+        "endLine": 988,
+        "endChar": 40
+      },
+      "revId": "7e206bea8e515a24251ab27c115513aac8b7be88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2e82b8_d064d1a0",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-24T08:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d59f7678_b626a30f",
       "range": {
         "startLine": 988,
         "startChar": 4,
