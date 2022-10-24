@@ -184,18 +184,16 @@ class StackFrame {
   static Type MarkerToType(intptr_t marker) {
     DCHECK(IsTypeMarker(marker));
     intptr_t type = marker >> kSmiTagSize;
-    // TODO(petermarshall): There is a bug in the arm simulators that causes
-    // invalid frame markers.
-#if (defined(USE_SIMULATOR) &&                        \
-     (V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_ARM)) || \
-    (V8_TARGET_ARCH_RISCV32 || V8_TARGET_ARCH_RISCV64)
     if (static_cast<uintptr_t>(type) >= Type::NUMBER_OF_TYPES) {
-      // Appease UBSan.
-      return Type::NUMBER_OF_TYPES;
+      // Any other marker value is likely to be a bogus stack frame when being
+      // called from the profiler (in particular, JavaScript frames, including
+      // interpreted frames, should never have a StackFrame::Type
+      // marker). Consider these frames "native".
+      // Note: There is no guarantee that native frames (e.g. C++ frames) do
+      // not return a a valid marker as there could be any value in that
+      // stack slot.
+      return Type::NATIVE;
     }
-#else
-    DCHECK_LT(static_cast<uintptr_t>(type), Type::NUMBER_OF_TYPES);
-#endif
     return static_cast<Type>(type);
   }
 

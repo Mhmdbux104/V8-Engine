@@ -752,37 +752,7 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
       return NATIVE;
     }
   }
-  DCHECK(StackFrame::IsTypeMarker(marker));
-  StackFrame::Type candidate = StackFrame::MarkerToType(marker);
-  switch (candidate) {
-    case ENTRY:
-    case CONSTRUCT_ENTRY:
-    case EXIT:
-    case BUILTIN_CONTINUATION:
-    case JAVA_SCRIPT_BUILTIN_CONTINUATION:
-    case JAVA_SCRIPT_BUILTIN_CONTINUATION_WITH_CATCH:
-    case BUILTIN_EXIT:
-    case STUB:
-    case INTERNAL:
-    case CONSTRUCT:
-#if V8_ENABLE_WEBASSEMBLY
-    case WASM_TO_JS:
-    case WASM:
-    case WASM_LIFTOFF_SETUP:
-    case WASM_EXIT:
-    case WASM_DEBUG_BREAK:
-    case JS_TO_WASM:
-    case STACK_SWITCH:
-#endif  // V8_ENABLE_WEBASSEMBLY
-      return candidate;
-
-    // Any other marker value is likely to be a bogus stack frame when being
-    // called from the profiler (in particular, JavaScript frames, including
-    // interpreted frames, should never have a StackFrame::Type
-    // marker). Consider these frames "native".
-    default:
-      return NATIVE;
-  }
+  return StackFrame::MarkerToType(marker);
 }
 
 #ifdef DEBUG
