@@ -16,6 +16,52 @@
       "message": "Thanks for the reviews! :)\nAs I mentioned offline, there is still this issue of allowing Assemblers to call OptimizationPhase methods. The current implementation doesn\u0027t work because Assembler inherits from OptimizationPhase\u003cAssembler\u003e rather than OptimizationPhase\u003cMostDerivedAssembler\u003e, which means that OptimizationPhase calls Assembler/AssemblerBase methods rather than MostDerivedAssembler\u0027s methods (making Assembler and AssemblerBase\u0027s methods virtual solves the issue, but at the cost of virtual dispatch of course).",
       "revId": "3eff33d9516a91c5b0f98150569026b0bff05f9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e2e5d96_58df4592",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 65
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-24T12:49:33Z",
+      "side": 1,
+      "message": "Do we ever mark this block as branch target? Because we never use `Assembler::AddPredecessor` on it ...",
+      "range": {
+        "startLine": 953,
+        "startChar": 32,
+        "endLine": 953,
+        "endChar": 40
+      },
+      "revId": "3eff33d9516a91c5b0f98150569026b0bff05f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93cd74d1_dc7bf686",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 65
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-24T12:49:33Z",
+      "side": 1,
+      "message": "Could we DCHECK that the other cases are not `destination`?",
+      "range": {
+        "startLine": 1001,
+        "startChar": 0,
+        "endLine": 1006,
+        "endChar": 9
+      },
+      "revId": "3eff33d9516a91c5b0f98150569026b0bff05f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

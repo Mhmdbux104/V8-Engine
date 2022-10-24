@@ -255,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cc048b5_38c18a86",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-24T12:49:33Z",
+      "side": 1,
+      "message": "Sounds like we should move `OpIndex` into a different header, as it doesn\u0027t depend on anything.",
+      "parentUuid": "0004d1fd_67ffbcc3",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93aaf4b7_2728ce07",
         "filename": "src/compiler/turboshaft/operations.cc",
         "patchSetId": 56
@@ -454,6 +478,30 @@
       "side": 1,
       "message": "I\u0027ve removed this non-static version, since we don\u0027t need it.",
       "parentUuid": "f2446e29_d46a7a33",
+      "range": {
+        "startLine": 1970,
+        "startChar": 12,
+        "endLine": 1970,
+        "endChar": 28
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea3f21e6_2bbccce6",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-24T12:49:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "047c1956_0dd95857",
       "range": {
         "startLine": 1970,
         "startChar": 12,
