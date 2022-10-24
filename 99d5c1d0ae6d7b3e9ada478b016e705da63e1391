@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba4824c_c0f1380d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-24T14:49:26Z",
+      "side": 1,
+      "message": "Sorry for the late response, I am a bit time constrained lately as I am working part-time.\nI think we moved a bit in a wrong direction early on, and even though I realize that it\u0027s quite late to request fundamental changes now, I think we should revisit some of those early decisions.\n\nThe new `kTrapHandlerOnLoad` value does not really do what the name says. We also use it for atomic stores, for example. So this does not feel right.\n\nI think we should revert all changes in the `trap-handler` directory, as the trap handler does not need to know for which instructions we decide to use it.\nWe should then remove the `kTrapHandlerOnLoad` value again, and instead have a global `kPartialOOBWritesAreNoops` (or similarly named). The compiler then needs to decide whether to emit an explicit bounds check depending (a) on the `bounds_checks` mode, (b) the value of `kPartialOOBWritesAreNoops`, and (c) the type of operation that is being emitted (and it\u0027s guaranteed alignment).\n\nI would think that we end up with a smaller and much cleaner implementation then.",
+      "revId": "99d5c1d0ae6d7b3e9ada478b016e705da63e1391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f14dabbe_d9e2a86f",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "Okay, any suggestions @clemensb@chromium.org?",
       "parentUuid": "f14dabbe_d9e2a86f",
+      "revId": "99d5c1d0ae6d7b3e9ada478b016e705da63e1391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9aa114_9e95e676",
+        "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-24T14:49:26Z",
+      "side": 1,
+      "message": "The refactored test is pretty unreadable now. Some places can be refactored to be more similar, but other places are just inherently different. So I would suggest to switch back to platform-specific test files.",
+      "parentUuid": "9e79ab76_e1b9cb3c",
       "revId": "99d5c1d0ae6d7b3e9ada478b016e705da63e1391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
