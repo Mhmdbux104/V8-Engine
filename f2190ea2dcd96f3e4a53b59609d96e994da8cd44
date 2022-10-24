@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "f2190ea2dcd96f3e4a53b59609d96e994da8cd44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc964533_34ff2289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-24T14:25:38Z",
+      "side": 1,
+      "message": "LGTM, but as discussed, let\u0027s try to not update in such short intervals in the future.",
+      "revId": "f2190ea2dcd96f3e4a53b59609d96e994da8cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
