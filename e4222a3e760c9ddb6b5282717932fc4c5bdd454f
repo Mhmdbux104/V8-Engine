@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b689439f_c9c0c68a",
+        "filename": "src/compiler/turboshaft/layered-hash-map.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f187d606_49a16474",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 13
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19b4c8d5_5b425253",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-18T08:46:28Z",
       "side": 1,
       "message": "to be removed?",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 28
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a87197_1813cf81",
+        "filename": "src/compiler/turboshaft/layered-hash-map.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Whups 😄",
+      "parentUuid": "19b4c8d5_5b425253",
       "range": {
         "startLine": 151,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c3e75c_eacffc35",
+        "filename": "src/compiler/turboshaft/layered-hash-map.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fba09a33_94d6c973",
+      "range": {
+        "startLine": 152,
+        "startChar": 35,
+        "endLine": 152,
+        "endChar": 64
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21e42894_ffa8f19e",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-10-18T08:46:28Z",
       "side": 1,
       "message": "This seems a bit verbose. How setting this based on a `current_origin` field in the base assembler that\u0027s set in the `OptimizationPhase` / whoever visits blocks.",
+      "range": {
+        "startLine": 552,
+        "startChar": 40,
+        "endLine": 552,
+        "endChar": 48
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3321c3a_42f67519",
+        "filename": "src/compiler/turboshaft/machine-optimization-assembler.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21e42894_ffa8f19e",
       "range": {
         "startLine": 552,
         "startChar": 40,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0004d1fd_67ffbcc3",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "`deopt-data.h` includes `operations.h`, which means that I can\u0027t include it in `operations.h`. Decoupling the 2 files is a bit tedious, because `deopt-data.h` uses `OpIndex`...\nHence, `state_value_type` defined here rather than in the header.",
+      "parentUuid": "e5479fdb_91729d27",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93aaf4b7_2728ce07",
         "filename": "src/compiler/turboshaft/operations.cc",
         "patchSetId": 56
@@ -146,6 +266,30 @@
       "writtenOn": "2022-10-18T08:46:28Z",
       "side": 1,
       "message": "How about making this a method on the operators, it looks like the callsite could actually know the operator type anyway. Plus it would be nice documentation in the operator definitions.\nI\u0027d suggest to have a method\n```\nbase::Vector\u003cconst RegisterRepresentation\u003e outputs();\n```\nso that we can also model multiple outputs, with `ProjectionOp` picking the corresponding output from its input\u0027s `outputs()`.",
+      "range": {
+        "startLine": 618,
+        "startChar": 39,
+        "endLine": 618,
+        "endChar": 64
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04678593_acfe416c",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93aaf4b7_2728ce07",
       "range": {
         "startLine": 618,
         "startChar": 39,
@@ -202,6 +346,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ac6427_d4bf101a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e9b1710_ea7cde69",
+      "range": {
+        "startLine": 1598,
+        "startChar": 47,
+        "endLine": 1598,
+        "endChar": 68
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "514deb3f_65d438de",
@@ -215,6 +383,30 @@
       "writtenOn": "2022-10-18T08:46:28Z",
       "side": 1,
       "message": "How about `state_values()[idx]`?",
+      "range": {
+        "startLine": 1599,
+        "startChar": 55,
+        "endLine": 1599,
+        "endChar": 75
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15e1125_c3054fcb",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "514deb3f_65d438de",
       "range": {
         "startLine": 1599,
         "startChar": 55,
@@ -250,6 +442,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "047c1956_0dd95857",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "I\u0027ve removed this non-static version, since we don\u0027t need it.",
+      "parentUuid": "f2446e29_d46a7a33",
+      "range": {
+        "startLine": 1970,
+        "startChar": 12,
+        "endLine": 1970,
+        "endChar": 28
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abf3b0c9_7d5f152d",
         "filename": "src/compiler/turboshaft/optimization-phase.h",
         "patchSetId": 56
@@ -261,6 +477,30 @@
       "writtenOn": "2022-10-18T08:46:28Z",
       "side": 1,
       "message": "How about getting rid of this now, we always compute dominators for graphs, so we can also make use of the information to visit blocks in the right order :)\nNot necessarily in this CL, just saying.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 59
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d297e0e_9ff9a46b",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Yep, sounds good :)",
+      "parentUuid": "abf3b0c9_7d5f152d",
       "range": {
         "startLine": 107,
         "startChar": 0,
@@ -288,6 +528,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "083bc55c_9dcc95f5",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7e34e2f_24813d26",
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a20200a_60a08fbd",
@@ -301,6 +559,30 @@
       "writtenOn": "2022-10-18T08:46:28Z",
       "side": 1,
       "message": "If this is moved into the switch, the condition becomes static. We could also make CreateOldToNewMapping a template, which would remove the need to switch on the opcode to determine the representation.",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 5
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dbf6da4_901e0444",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a20200a_60a08fbd",
       "range": {
         "startLine": 382,
         "startChar": 0,
@@ -334,6 +616,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f3c158_3533432d",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606ee783_a3cb2777",
+      "range": {
+        "startLine": 460,
+        "startChar": 27,
+        "endLine": 460,
+        "endChar": 34
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed3c673b_9ef83a0f",
@@ -347,6 +653,30 @@
       "writtenOn": "2022-10-19T08:15:47Z",
       "side": 1,
       "message": "`ReduceStaticAssert` for consistency? Also, `OptimizationPhase` should always use the canonical version with all the parameters in case we introduce short-hands later.",
+      "range": {
+        "startLine": 686,
+        "startChar": 21,
+        "endLine": 686,
+        "endChar": 33
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4def3973_a3445d3c",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Indeed. I wrote this before the switch from Blah to ReduceBlah and forgot to update it ;)",
+      "parentUuid": "ed3c673b_9ef83a0f",
       "range": {
         "startLine": 686,
         "startChar": 21,
@@ -380,6 +710,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac932e62_52ac9445",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51bc4261_739bbb17",
+      "range": {
+        "startLine": 1073,
+        "startChar": 2,
+        "endLine": 1073,
+        "endChar": 16
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9bea0a4_47b1f775",
@@ -393,6 +747,30 @@
       "writtenOn": "2022-10-19T08:15:47Z",
       "side": 1,
       "message": "Instead of `vars_`, how about calling it `merged_vars_`?",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 9
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3427bd6a_6d6a0eee",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "I\u0027ve gone with `vars_to_merge_`, let me know if you don\u0027t like it ;)",
+      "parentUuid": "a9bea0a4_47b1f775",
       "range": {
         "startLine": 92,
         "startChar": 4,
@@ -426,6 +804,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a6d7ff_b43ae25b",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Indeed, I don\u0027t think we need to support custom blocks here for now. And if we do later, it should be easy enough to add.",
+      "parentUuid": "62e925f9_d17b56e3",
+      "range": {
+        "startLine": 105,
+        "startChar": 32,
+        "endLine": 105,
+        "endChar": 41
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fed00f88_6d068295",
@@ -439,6 +841,30 @@
       "writtenOn": "2022-10-19T08:15:47Z",
       "side": 1,
       "message": "How about `CreateFreshVariable` or `NewFreshVarible`. It\u0027s not too ambiguous, but using `Get` for creating new things is generally easily misunderstood.",
+      "range": {
+        "startLine": 138,
+        "startChar": 12,
+        "endLine": 138,
+        "endChar": 28
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b2824d_fafb7911",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fed00f88_6d068295",
       "range": {
         "startLine": 138,
         "startChar": 12,
@@ -472,6 +898,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9281cf0_8a540568",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d01e2982_8bd02b1f",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 18
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0c867ea_eb2d9ce9",
@@ -495,6 +945,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0665d86e_c27276b7",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Yes definitely, good catch :)",
+      "parentUuid": "e0c867ea_eb2d9ce9",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 36
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b940aee3_c295cb30",
@@ -508,6 +982,30 @@
       "writtenOn": "2022-10-19T08:15:47Z",
       "side": 1,
       "message": "I don\u0027t think this distinction is necessary.",
+      "range": {
+        "startLine": 212,
+        "startChar": 6,
+        "endLine": 218,
+        "endChar": 7
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4d96dd_5b66878f",
+        "filename": "src/compiler/turboshaft/variable-assembler.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b940aee3_c295cb30",
       "range": {
         "startLine": 212,
         "startChar": 6,

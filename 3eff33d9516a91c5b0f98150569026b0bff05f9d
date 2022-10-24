@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3595835_e6dbc062",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 65
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T08:00:52Z",
+      "side": 1,
+      "message": "Thanks for the reviews! :)\nAs I mentioned offline, there is still this issue of allowing Assemblers to call OptimizationPhase methods. The current implementation doesn\u0027t work because Assembler inherits from OptimizationPhase\u003cAssembler\u003e rather than OptimizationPhase\u003cMostDerivedAssembler\u003e, which means that OptimizationPhase calls Assembler/AssemblerBase methods rather than MostDerivedAssembler\u0027s methods (making Assembler and AssemblerBase\u0027s methods virtual solves the issue, but at the cost of virtual dispatch of course).",
+      "revId": "3eff33d9516a91c5b0f98150569026b0bff05f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
