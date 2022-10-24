@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a26abe75_b66d7107",
+        "filename": "builders/all.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-24T05:23:10Z",
+      "side": 0,
+      "message": "That\u0027s the definitions we added months ago for the experimental implementation, right?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "6631078a66f6975a6e91939d0e59bc613c9a352b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f24285_4b682f84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-24T05:23:10Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "2c84369ec59b8f29fd1f9d69dc993e1030e9f879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058c3543_8e7bc04f",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-24T05:23:10Z",
+      "side": 1,
+      "message": "Maybe less fragile: `name.rsplit(\"_\", 1)[0] + \"_compile_ng_\" + name.rsplit(\"_\", 1)[1]`. Also, an example in a comment could be helpful.",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 52
+      },
+      "revId": "2c84369ec59b8f29fd1f9d69dc993e1030e9f879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
