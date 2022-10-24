@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc44f26_6b501a2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-10-24T12:00:13Z",
+      "side": 1,
+      "message": "Please add a tracking bug:\nBug: v8:11388",
+      "revId": "c9259dcc56471edb2553743174d60487bba1f623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "526a62f9_f911c9e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-10-24T12:00:13Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "c9259dcc56471edb2553743174d60487bba1f623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
