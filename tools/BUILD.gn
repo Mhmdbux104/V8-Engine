@@ -58,6 +58,7 @@ group("v8_testrunner") {
     "run-num-fuzzer.py",
     "run-tests.py",
     "testrunner/",
+    "non-existing-script.py",
   ]
 
   if (v8_code_coverage && sanitizer_coverage_flags == "bb,trace-pc-guard") {
