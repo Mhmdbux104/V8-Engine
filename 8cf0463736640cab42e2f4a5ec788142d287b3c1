@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2536572e_cf161385",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-10-24T09:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35fc6785_4444b96e",
+      "range": {
+        "startLine": 91,
+        "startChar": 27,
+        "endLine": 92,
+        "endChar": 76
+      },
+      "revId": "8cf0463736640cab42e2f4a5ec788142d287b3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f2bc21d_bf2a9f17",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bff1ade_f44daf79",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-10-24T09:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f2bc21d_bf2a9f17",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 76
+      },
+      "revId": "8cf0463736640cab42e2f4a5ec788142d287b3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bff9529_1a97ba4e",
@@ -94,6 +142,24 @@
       "writtenOn": "2022-10-24T08:53:21Z",
       "side": 1,
       "message": "This isn\u0027t true for the old cast instructions that still exist, is it?\nAnd what about the new casts that trap on null?",
+      "revId": "8cf0463736640cab42e2f4a5ec788142d287b3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20550884_c4d8288a",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-10-24T09:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bff9529_1a97ba4e",
       "revId": "8cf0463736640cab42e2f4a5ec788142d287b3c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
