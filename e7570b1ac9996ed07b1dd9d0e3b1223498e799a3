@@ -16,6 +16,75 @@
       "message": "Hi Nico, I experimented with the implementation of CheckedBigIntToBigInt64 in effect control linearizer as discussed with Jakob offline two days ago. It turns out that placing the INT_MIN check in a slow path makes the regression less noticeable at least on the microbenchmark. Can you take a look at the change?",
       "revId": "e7570b1ac9996ed07b1dd9d0e3b1223498e799a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e9dcef_184a0853",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2987,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-24T13:21:03Z",
+      "side": 1,
+      "message": "We don\u0027t need this anymore if we don\u0027t subtract it.",
+      "range": {
+        "startLine": 2986,
+        "startChar": 0,
+        "endLine": 2987,
+        "endChar": 48
+      },
+      "revId": "e7570b1ac9996ed07b1dd9d0e3b1223498e799a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24142e3a_06508388",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2991,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-24T13:21:03Z",
+      "side": 1,
+      "message": "use `BigInt::SignBits::kMask` here",
+      "range": {
+        "startLine": 2991,
+        "startChar": 61,
+        "endLine": 2991,
+        "endChar": 62
+      },
+      "revId": "e7570b1ac9996ed07b1dd9d0e3b1223498e799a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e9138d6_253971c4",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-10-24T13:21:03Z",
+      "side": 1,
+      "message": "My rab/gsab CL changed a few things here. Please rebase and check if this is still necessary or needs any adaption.",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 70
+      },
+      "revId": "e7570b1ac9996ed07b1dd9d0e3b1223498e799a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
