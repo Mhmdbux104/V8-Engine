@@ -475,7 +475,7 @@ std::ostream& operator<<(std::ostream& os, PrintFlagValue flag_value) {
       os << flag.size_t_variable();
       break;
     case Flag::TYPE_STRING: {
-      const char* str = flag.string_value();
+      const char* str = flag.string_valueX();
       os << std::quoted(str ? str : "");
       break;
     }
