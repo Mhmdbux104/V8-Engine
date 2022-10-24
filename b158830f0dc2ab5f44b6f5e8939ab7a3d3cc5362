@@ -16,6 +16,23 @@
       "message": "@Clemens: src/base/",
       "revId": "b158830f0dc2ab5f44b6f5e8939ab7a3d3cc5362",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc62a68_2dab6724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-24T11:15:06Z",
+      "side": 1,
+      "message": "still LGTM",
+      "revId": "b158830f0dc2ab5f44b6f5e8939ab7a3d3cc5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
