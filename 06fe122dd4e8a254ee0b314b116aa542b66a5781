@@ -83,6 +83,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "49866e22_c6a4a2d6",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-24T14:20:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "563895b7_b3b18477",
+      "range": {
+        "startLine": 48,
+        "startChar": 18,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "06fe122dd4e8a254ee0b314b116aa542b66a5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7505509b_150b43cf",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 3
@@ -111,6 +135,30 @@
       "writtenOn": "2022-10-24T13:56:43Z",
       "side": 1,
       "message": "Why are these checks (here and 3x more below)? Shouldn\u0027t they be either `static_assert`s or `DCHECK`s?",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 7
+      },
+      "revId": "06fe122dd4e8a254ee0b314b116aa542b66a5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a5b61d_66865760",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-24T14:20:48Z",
+      "side": 1,
+      "message": "`static_assert` does not work because there are calls to these methods, but they should be unreachable.\nNote that the condition we check here is a static constant, so the checks do not cost us anything. In order to express this better, I now changed it into `if constexpr (!...) UNREACHABLE();`. That expresses it better I think.",
+      "parentUuid": "097cb394_b325bf2a",
       "range": {
         "startLine": 173,
         "startChar": 2,
