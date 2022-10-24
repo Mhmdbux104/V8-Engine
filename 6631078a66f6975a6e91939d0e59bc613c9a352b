@@ -22,6 +22,30 @@
       },
       "revId": "6631078a66f6975a6e91939d0e59bc613c9a352b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a5ffb0c_aa0efc65",
+        "filename": "builders/all.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-24T07:49:01Z",
+      "side": 0,
+      "message": "Correct. The two hard-coded builders from there are now part of the auto-generated list.",
+      "parentUuid": "a26abe75_b66d7107",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "6631078a66f6975a6e91939d0e59bc613c9a352b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

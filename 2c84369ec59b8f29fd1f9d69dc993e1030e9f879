@@ -39,6 +39,30 @@
       },
       "revId": "2c84369ec59b8f29fd1f9d69dc993e1030e9f879",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "173b6c2a_323c7518",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-24T07:49:01Z",
+      "side": 1,
+      "message": "Thanks! With some local vars it\u0027s even more readable and less fragile.\n\nThis also flushed out a bug. Turns out we had 3 bots that don\u0027t follow the naming convention. I\u0027m updating them to follow it as they are all opt-in and not so relevant trybots.",
+      "parentUuid": "058c3543_8e7bc04f",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 52
+      },
+      "revId": "2c84369ec59b8f29fd1f9d69dc993e1030e9f879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
