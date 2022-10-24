@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "251e32f5_b25c74ac",
+        "filename": "src/objects/elements-kind.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-10-24T15:18:33Z",
+      "side": 1,
+      "message": "Hi Nico, \ngcc complains that UNREACHABLE is not a constexpr function and can\u0027t be used here.\nCan we either remove UNREACHABLEs here or make these new functions non-constexpr?",
+      "revId": "bd590292b3bad80820594bc0a9c39eca47033292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
