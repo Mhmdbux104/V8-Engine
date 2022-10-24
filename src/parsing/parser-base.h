@@ -264,7 +264,8 @@ class ParserBase {
         scanner_(scanner),
         flags_(flags),
         function_literal_id_(0),
-        default_eager_compile_hint_(FunctionLiteral::kShouldLazyCompile) {
+        // default_eager_compile_hint_(FunctionLiteral::kShouldLazyCompile) {
+        default_eager_compile_hint_(FunctionLiteral::kShouldEagerCompile) {
     pointer_buffer_.reserve(32);
     variable_buffer_.reserve(32);
   }

@@ -36,6 +36,8 @@
 namespace v8 {
 namespace internal {
 
+bool Parser::print_function_positions = false;
+
 FunctionLiteral* Parser::DefaultConstructor(const AstRawString* name,
                                             bool call_super, int pos,
                                             int end_pos) {
@@ -455,7 +457,9 @@ Parser::Parser(LocalIsolate* local_isolate, ParseInfo* info,
       total_preparse_skipped_(0),
       consumed_preparse_data_(info->consumed_preparse_data()),
       preparse_data_buffer_(),
-      parameters_end_pos_(info->parameters_end_pos()) {
+      parameters_end_pos_(info->parameters_end_pos()),
+      compile_hint_callback_(info->compile_hint_callback()),
+      script_name_pre_hash_(info->script_name_pre_hash()) {
   // Even though we were passed ParseInfo, we should not store it in
   // Parser - this makes sure that Isolate is not accidentally accessed via
   // ParseInfo during background parsing.
@@ -2634,6 +2638,9 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   int pos = function_token_pos == kNoSourcePosition ? peek_position()
                                                     : function_token_pos;
   DCHECK_NE(kNoSourcePosition, pos);
+  if (print_function_positions) {
+    printf("parser pos %d\n", pos);
+  }
 
   // Anonymous functions were passed either the empty symbol or a null
   // handle as the function name.  Remember if we were passed a non-empty
@@ -2686,6 +2693,13 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   DCHECK_IMPLIES(parse_lazily(), info()->flags().allow_lazy_compile());
   DCHECK_IMPLIES(parse_lazily(), has_error() || allow_lazy_);
   DCHECK_IMPLIES(parse_lazily(), extension() == nullptr);
+
+  // FIXME: this might not be enough for triggering eager *compilation*, not just
+  // eager parsing. Investigate!
+  if (compile_hint_callback_ != nullptr && compile_hint_callback_(script_name_pre_hash_, pos)) {
+    printf("Got an eager compile hint\n");
+    eager_compile_hint = FunctionLiteral::kShouldEagerCompile;
+  }
 
   const bool is_lazy =
       eager_compile_hint == FunctionLiteral::kShouldLazyCompile;
