@@ -21,6 +21,7 @@
 #include "src/interpreter/bytecodes.h"
 #include "src/maglev/maglev-compilation-info.h"
 #include "src/maglev/maglev-compilation-unit.h"
+#include "src/maglev/maglev-graph-printer.h"
 #include "src/maglev/maglev-interpreter-frame-state.h"
 #include "src/maglev/maglev-ir.h"
 #include "src/objects/elements-kind.h"
@@ -1556,17 +1557,58 @@ bool MaglevGraphBuilder::TryBuildPropertyStore(
 }
 
 bool MaglevGraphBuilder::TryBuildPropertyAccess(
-    ValueNode* receiver, ValueNode* lookup_start_object,
+    ValueNode* receiver, ValueNode* lookup_start_object, compiler::NameRef name,
     compiler::PropertyAccessInfo const& access_info,
     compiler::AccessMode access_mode) {
   switch (access_mode) {
-    case compiler::AccessMode::kLoad:
-      return TryBuildPropertyLoad(receiver, lookup_start_object, access_info);
+    case compiler::AccessMode::kLoad: {
+      if (TryBuildPropertyLoad(receiver, lookup_start_object, access_info)) {
+        switch (access_info.kind()) {
+          case compiler::PropertyAccessInfo::kDataField:
+            RecordKnownProperty(lookup_start_object, name,
+                                current_interpreter_frame_.accumulator(),
+                                false);
+            break;
+          case compiler::PropertyAccessInfo::kFastDataConstant:
+          case compiler::PropertyAccessInfo::kStringLength:
+            RecordKnownProperty(lookup_start_object, name,
+                                current_interpreter_frame_.accumulator(), true);
+            break;
+          default:
+            break;
+        }
+        return true;
+      }
+      return false;
+    }
     case compiler::AccessMode::kStore:
     case compiler::AccessMode::kStoreInLiteral:
     case compiler::AccessMode::kDefine:
       DCHECK_EQ(receiver, lookup_start_object);
-      return TryBuildPropertyStore(receiver, access_info);
+      if (TryBuildPropertyStore(receiver, access_info)) {
+        switch (access_info.kind()) {
+          case compiler::PropertyAccessInfo::kDataField:
+            RecordKnownProperty(lookup_start_object, name,
+                                current_interpreter_frame_.accumulator(),
+                                false);
+            break;
+          case compiler::PropertyAccessInfo::kFastDataConstant:
+            // We should have never tried to load a constant property before
+            // setting it.
+            DCHECK_EQ(known_node_aspects().loaded_constant_properties.find(
+                          std::make_pair(lookup_start_object, name)),
+                      known_node_aspects().loaded_constant_properties.end());
+            RecordKnownProperty(lookup_start_object, name,
+                                current_interpreter_frame_.accumulator(), true);
+            break;
+          case compiler::PropertyAccessInfo::kStringLength:
+            UNREACHABLE();
+          default:
+            break;
+        }
+        return true;
+      }
+      return false;
     case compiler::AccessMode::kHas:
       // TODO(victorgomes): BuildPropertyTest.
       return false;
@@ -1630,8 +1672,8 @@ bool MaglevGraphBuilder::TryBuildNamedAccess(
     }
 
     // Generate the actual property access.
-    return TryBuildPropertyAccess(receiver, lookup_start_object, access_info,
-                                  access_mode);
+    return TryBuildPropertyAccess(receiver, lookup_start_object,
+                                  feedback.name(), access_info, access_mode);
   } else {
     // TODO(victorgomes): polymorphic case.
     return false;
@@ -1763,6 +1805,42 @@ bool MaglevGraphBuilder::TryBuildElementAccess(
   }
 }
 
+void MaglevGraphBuilder::RecordKnownProperty(ValueNode* lookup_start_object,
+                                             compiler::NameRef name,
+                                             ValueNode* value, bool is_const) {
+  auto& loaded_properties =
+      is_const ? known_node_aspects().loaded_constant_properties
+               : known_node_aspects().loaded_properties;
+  loaded_properties.emplace(std::make_pair(lookup_start_object, name), value);
+}
+
+bool MaglevGraphBuilder::TryReuseKnownPropertyLoad(
+    ValueNode* lookup_start_object, compiler::NameRef name) {
+  if (auto it = known_node_aspects().loaded_properties.find(
+          {lookup_start_object, name});
+      it != known_node_aspects().loaded_properties.end()) {
+    current_interpreter_frame_.set_accumulator(it->second);
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  * Reusing non-constant loaded property "
+                << PrintNodeLabel(graph_labeller(), it->second) << ": "
+                << PrintNode(graph_labeller(), it->second) << std::endl;
+    }
+    return true;
+  }
+  if (auto it = known_node_aspects().loaded_constant_properties.find(
+          {lookup_start_object, name});
+      it != known_node_aspects().loaded_constant_properties.end()) {
+    current_interpreter_frame_.set_accumulator(it->second);
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  * Reusing constant loaded property "
+                << PrintNodeLabel(graph_labeller(), it->second) << ": "
+                << PrintNode(graph_labeller(), it->second) << std::endl;
+    }
+    return true;
+  }
+  return false;
+}
+
 void MaglevGraphBuilder::VisitGetNamedProperty() {
   // GetNamedProperty <object> <name_index> <slot>
   ValueNode* object = LoadRegisterTagged(0);
@@ -1781,6 +1859,7 @@ void MaglevGraphBuilder::VisitGetNamedProperty() {
       return;
 
     case compiler::ProcessedFeedback::kNamedAccess:
+      if (TryReuseKnownPropertyLoad(object, name)) return;
       if (TryBuildNamedAccess(object, object,
                               processed_feedback.AsNamedAccess(),
                               compiler::AccessMode::kLoad)) {
@@ -1822,6 +1901,7 @@ void MaglevGraphBuilder::VisitGetNamedPropertyFromSuper() {
       return;
 
     case compiler::ProcessedFeedback::kNamedAccess:
+      if (TryReuseKnownPropertyLoad(lookup_start_object, name)) return;
       if (TryBuildNamedAccess(receiver, lookup_start_object,
                               processed_feedback.AsNamedAccess(),
                               compiler::AccessMode::kLoad)) {
