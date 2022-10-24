@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4e020a9_3d1e5b48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 67
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T17:08:12Z",
+      "side": 1,
+      "message": "Thanks for the new comments.\nPatchset 66 reworks the Assembler/Reducer framework.\nPatchset 67 addresses your new comments (in particular, it moves OpIndex and BlockIndex to a new file, and fixes issues in Assembler::AddPredecessor).",
+      "revId": "a96b1852ea70421bd5bbea64543972109a25e78c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

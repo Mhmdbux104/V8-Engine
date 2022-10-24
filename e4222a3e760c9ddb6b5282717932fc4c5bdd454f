@@ -277,6 +277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b8dcce_92813a9f",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T17:08:12Z",
+      "side": 1,
+      "message": "Done: I\u0027ve moved OpIndex and BlockIndex to a separate header.",
+      "parentUuid": "8cc048b5_38c18a86",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "e4222a3e760c9ddb6b5282717932fc4c5bdd454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93aaf4b7_2728ce07",

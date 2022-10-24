@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2646ffaf_360cb810",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 65
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T17:08:12Z",
+      "side": 1,
+      "message": "Good catch. There is already a Goto right after this loop that should have caught this, but I guess that so far we\u0027ve actually never entered this if. Probable explanations: all of the edge splitting that we\u0027ve required so far was about splitting a new edge rather than splitting an existing edge.",
+      "parentUuid": "403a8084_c1edf27f",
+      "range": {
+        "startLine": 924,
+        "startChar": 15,
+        "endLine": 924,
+        "endChar": 45
+      },
+      "revId": "3eff33d9516a91c5b0f98150569026b0bff05f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e2e5d96_58df4592",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-24T12:49:33Z",
       "side": 1,
       "message": "Do we ever mark this block as branch target? Because we never use `Assembler::AddPredecessor` on it ...",
+      "range": {
+        "startLine": 953,
+        "startChar": 32,
+        "endLine": 953,
+        "endChar": 40
+      },
+      "revId": "3eff33d9516a91c5b0f98150569026b0bff05f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1225976_1a4b3e7a",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 65
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T17:08:12Z",
+      "side": 1,
+      "message": "Good catch :)",
+      "parentUuid": "8e2e5d96_58df4592",
       "range": {
         "startLine": 953,
         "startChar": 32,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a36c4c19_07a6db88",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 65
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T17:08:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93cd74d1_dc7bf686",
+      "range": {
+        "startLine": 1001,
+        "startChar": 0,
+        "endLine": 1006,
+        "endChar": 9
+      },
+      "revId": "3eff33d9516a91c5b0f98150569026b0bff05f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9809462_6a42c71f",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-10-24T13:08:33Z",
       "side": 1,
       "message": "You write `base::VectorOf(\u0026rep, 1)` in `ConstantOp`, this should be consistent. I actually prefer the more verbose version, because the other one looks a bit cryptic.",
+      "range": {
+        "startLine": 636,
+        "startChar": 11,
+        "endLine": 636,
+        "endChar": 20
+      },
+      "revId": "3eff33d9516a91c5b0f98150569026b0bff05f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48395131_42aa967b",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 65
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-10-24T17:08:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9809462_6a42c71f",
       "range": {
         "startLine": 636,
         "startChar": 11,
