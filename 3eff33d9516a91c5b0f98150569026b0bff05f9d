@@ -85,6 +85,29 @@
       },
       "revId": "3eff33d9516a91c5b0f98150569026b0bff05f9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9809462_6a42c71f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 65
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-24T13:08:33Z",
+      "side": 1,
+      "message": "You write `base::VectorOf(\u0026rep, 1)` in `ConstantOp`, this should be consistent. I actually prefer the more verbose version, because the other one looks a bit cryptic.",
+      "range": {
+        "startLine": 636,
+        "startChar": 11,
+        "endLine": 636,
+        "endChar": 20
+      },
+      "revId": "3eff33d9516a91c5b0f98150569026b0bff05f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
