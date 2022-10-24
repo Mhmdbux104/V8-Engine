@@ -16,6 +16,86 @@
       "message": "Matthias: PTAL.\nMaya: Please approve pipeline.cc.",
       "revId": "8cf0463736640cab42e2f4a5ec788142d287b3c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f178fb2e_ce49bea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-24T08:53:21Z",
+      "side": 1,
+      "message": "LGTM, I\u0027m just unsure about the added DCHECK.",
+      "revId": "8cf0463736640cab42e2f4a5ec788142d287b3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35fc6785_4444b96e",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-24T08:53:21Z",
+      "side": 1,
+      "message": "What do you think about replacing it with `wasm::IsHeapSubTypeOf(wasm::HeapType::kI31, config.from.heap_type(), module_)`?\nIt would be somewhat slower but be more future-proof in case of changes to the type system.",
+      "range": {
+        "startLine": 91,
+        "startChar": 27,
+        "endLine": 92,
+        "endChar": 76
+      },
+      "revId": "8cf0463736640cab42e2f4a5ec788142d287b3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2bc21d_bf2a9f17",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-24T08:53:21Z",
+      "side": 1,
+      "message": "Same question as above.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 76
+      },
+      "revId": "8cf0463736640cab42e2f4a5ec788142d287b3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bff9529_1a97ba4e",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-10-24T08:53:21Z",
+      "side": 1,
+      "message": "This isn\u0027t true for the old cast instructions that still exist, is it?\nAnd what about the new casts that trap on null?",
+      "revId": "8cf0463736640cab42e2f4a5ec788142d287b3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
