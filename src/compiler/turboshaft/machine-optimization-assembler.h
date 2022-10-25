@@ -1253,6 +1253,10 @@ class MachineOptimizationAssembler
                         k == rep.MaxUnsignedValue()) {
           return this->Word32Constant(1);
         }
+        // x <= 0 => x == 0
+        if (uint64_t k; this->MatchWordConstant(right, rep_w, &k) && k == 0) {
+          return this->Equal(left, this->WordConstant(0, rep_w), rep_w);
+        }
       }
       if (kind == Kind::kUnsignedLessThan) {
         // x < 0  =>  false
