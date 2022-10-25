@@ -16,6 +16,23 @@
       "message": "PTAL! This is an alternative approach to https://chromium-review.googlesource.com/c/chromium/src/+/3954366 that I think should be more resilient to races, client disconnects and other irregularities on part of the client.",
       "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e821c0d_ca9b8ce6",
+        "filename": "src/inspector/v8-debugger-barrier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1410814
+      },
+      "writtenOn": "2022-10-25T05:26:39Z",
+      "side": 1,
+      "message": "forgotten debug log?",
+      "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
