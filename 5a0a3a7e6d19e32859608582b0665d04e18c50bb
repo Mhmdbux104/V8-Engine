@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c2283fa_51eeb14d",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-25T12:29:35Z",
+      "side": 1,
+      "message": "It\u0027s 12.5",
+      "range": {
+        "startLine": 858,
+        "startChar": 17,
+        "endLine": 858,
+        "endChar": 22
+      },
+      "revId": "5a0a3a7e6d19e32859608582b0665d04e18c50bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
