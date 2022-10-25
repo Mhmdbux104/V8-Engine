@@ -18,6 +18,7 @@
 #include "src/flags/flags.h"
 #include "src/snapshot/embedded/embedded-file-writer.h"
 #include "src/snapshot/snapshot.h"
+#include "v8-snapshot.h"
 
 namespace {
 
@@ -152,14 +153,15 @@ char* GetExtraCode(char* filename, const char* description) {
   return chars;
 }
 
-v8::StartupData CreateSnapshotDataBlob(v8::Isolate* isolate,
-                                       const char* embedded_source) {
+v8::StartupData CreateSnapshotDataBlob(
+    v8::Isolate* isolate, const char* embedded_source,
+    v8::StartupData* existing_snapshot = nullptr) {
   v8::base::ElapsedTimer timer;
   timer.Start();
 
   v8::StartupData result = i::CreateSnapshotDataBlobInternal(
       v8::SnapshotCreator::FunctionCodeHandling::kClear, embedded_source,
-      isolate);
+      isolate, existing_snapshot);
 
   if (i::v8_flags.profile_deserialization) {
     i::PrintF("[Creating snapshot took %0.3f ms]\n",
@@ -264,6 +266,15 @@ int main(int argc, char** argv) {
     i::DisableEmbeddedBlobRefcounting();
     v8::StartupData blob;
     {
+#define PRECREATE_RO_OBJ 1
+#ifdef PRECREATE_RO_OBJ
+      i::EmbeddedFileWriter embedded_writer;
+      embedded_writer.SetEmbeddedFile(i::v8_flags.embedded_src);
+      embedded_writer.SetEmbeddedVariant(i::v8_flags.embedded_variant);
+      embedded_writer.SetTargetArch(i::v8_flags.target_arch);
+      embedded_writer.SetTargetOs(i::v8_flags.target_os);
+#endif
+
       v8::Isolate* isolate = v8::Isolate::Allocate();
 
       MaybeSetCounterFunction(isolate);
@@ -285,6 +296,33 @@ int main(int argc, char** argv) {
 
       blob = CreateSnapshotDataBlob(isolate, embed_script.get());
 
+#ifdef PRECREATE_RO_OBJ
+    }
+
+    {
+      blob.recreate_builtins = true;
+      v8::Isolate* isolate = v8::Isolate::Allocate();
+
+      MaybeSetCounterFunction(isolate);
+
+      // Set code range such that relative jumps for builtins to
+      // builtin calls in the snapshot are possible.
+      i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+      size_t code_range_size_mb =
+          i::kMaximalCodeRangeSize == 0
+              ? i::kMaxPCRelativeCodeRangeInMB
+              : std::min(i::kMaximalCodeRangeSize / i::MB,
+                         i::kMaxPCRelativeCodeRangeInMB);
+      v8::ResourceConstraints constraints;
+      constraints.set_code_range_size_in_bytes(code_range_size_mb * i::MB);
+      i_isolate->heap()->ConfigureHeap(constraints);
+      // The isolate contains data from builtin compilation that needs
+      // to be written out if builtins are embedded.
+      i_isolate->RegisterEmbeddedFileWriter(&embedded_writer);
+
+      blob = CreateSnapshotDataBlob(isolate, embed_script.get(), &blob);
+#endif
+
       // At this point, the Isolate has been torn down but the embedded blob
       // is still alive (we called DisableEmbeddedBlobRefcounting above).
       // That's fine as far as the embedded file writer is concerned.
@@ -300,6 +338,7 @@ int main(int argc, char** argv) {
     delete counter_map_;
 
     CHECK(blob.data);
+
     snapshot_writer.WriteSnapshot(blob);
     delete[] blob.data;
   }

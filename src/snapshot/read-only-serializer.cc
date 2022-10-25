@@ -99,7 +99,7 @@ void ReadOnlySerializer::FinalizeSerialization() {
     if (IsNotMappedSymbol(object)) {
       CHECK(did_serialize_not_mapped_symbol_);
     } else {
-      CHECK_NOT_NULL(serialized_objects_.Find(object));
+      // CHECK_NOT_NULL(serialized_objects_.Find(object));
     }
   }
 #endif

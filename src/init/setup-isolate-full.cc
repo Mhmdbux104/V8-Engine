@@ -12,7 +12,7 @@ namespace v8 {
 namespace internal {
 
 void SetupIsolateDelegate::SetupBuiltins(Isolate* isolate) {
-  if (create_heap_objects_) {
+  if (create_heap_objects_ | recreate_builtins_) {
     SetupBuiltinsInternal(isolate);
 #ifdef DEBUG
     DebugEvaluate::VerifyTransitiveBuiltins(isolate);

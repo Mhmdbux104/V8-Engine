@@ -4138,7 +4138,13 @@ VirtualMemoryCage* Isolate::GetPtrComprCodeCageForTesting() {
 
 bool Isolate::Init(SnapshotData* startup_snapshot_data,
                    SnapshotData* read_only_snapshot_data,
-                   SnapshotData* shared_heap_snapshot_data, bool can_rehash) {
+                   SnapshotData* shared_heap_snapshot_data, bool can_rehash,
+                   bool recreate_builtins) {
+  if (recreate_builtins) {
+    std::cout << "RECREATE\n";
+    can_rehash = false;
+    InitializeDefaultEmbeddedBlob();
+  }
   TRACE_ISOLATE(init);
   const bool create_heap_objects = (read_only_snapshot_data == nullptr);
   // We either have all or none.
@@ -4265,6 +4271,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   // SetUp the object heap.
   DCHECK(!heap_.HasBeenSetUp());
   heap_.SetUp(main_thread_local_heap());
+  // 666 setup heap
   ReadOnlyHeap::SetUp(this, read_only_snapshot_data, can_rehash);
   heap_.SetUpSpaces(isolate_data_.new_allocation_info_,
                     isolate_data_.old_allocation_info_);
@@ -4347,7 +4354,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 #endif  // defined(V8_OS_WIN)
 
   if (setup_delegate_ == nullptr) {
-    setup_delegate_ = new SetupIsolateDelegate(create_heap_objects);
+    setup_delegate_ =
+        new SetupIsolateDelegate(create_heap_objects, recreate_builtins);
   }
 
   if (!v8_flags.inline_new) heap_.DisableInlineAllocation();
@@ -4368,9 +4376,28 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   // because it makes use of interrupts.
   tracing_cpu_profiler_.reset(new TracingCpuProfilerImpl(this));
 
-  bootstrapper_->Initialize(create_heap_objects);
+  bootstrapper_->Initialize(create_heap_objects || recreate_builtins);
 
-  if (create_heap_objects) {
+  // string_table()->Print((PtrComprCageBase)isolate_data_.cage_base_);
+
+  // If we are deserializing, read the state into the now-empty heap.
+  {
+    CodePageCollectionMemoryModificationScope modification_scope(heap());
+
+    if (recreate_builtins) {
+      SharedHeapDeserializer shared_heap_deserializer(
+          this, shared_heap_snapshot_data, can_rehash);
+      shared_heap_deserializer.DeserializeIntoIsolate();
+
+      StartupDeserializer startup_deserializer(this, startup_snapshot_data,
+                                               can_rehash);
+      startup_deserializer.DeserializeIntoIsolate(recreate_builtins);
+    }
+  }
+
+  if (create_heap_objects || recreate_builtins) {
+    // 666 setting up builtins compilation
+
     builtins_constants_table_builder_ = new BuiltinsConstantsTableBuilder(this);
 
     setup_delegate_->SetupBuiltins(this);
@@ -4382,6 +4409,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     CreateAndSetEmbeddedBlob();
   } else {
     setup_delegate_->SetupBuiltins(this);
+    // 666 moves builtins into code space for short calls
     MaybeRemapEmbeddedBuiltinsIntoCodeRange();
   }
 
@@ -4410,6 +4438,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
     if (create_heap_objects) {
       read_only_heap_->OnCreateHeapObjectsComplete(this);
+    } else if (recreate_builtins) {
+      snapshot_blob_ = nullptr;
     } else {
       SharedHeapDeserializer shared_heap_deserializer(
           this, shared_heap_snapshot_data, can_rehash);
@@ -4417,7 +4447,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
       StartupDeserializer startup_deserializer(this, startup_snapshot_data,
                                                can_rehash);
-      startup_deserializer.DeserializeIntoIsolate();
+      startup_deserializer.DeserializeIntoIsolate(false);
     }
     load_stub_cache_->Initialize();
     store_stub_cache_->Initialize();

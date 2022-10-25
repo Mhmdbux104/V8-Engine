@@ -20,6 +20,7 @@
 #include "src/snapshot/startup-serializer.h"
 #include "src/utils/memcopy.h"
 #include "src/utils/version.h"
+#include "v8-snapshot.h"
 
 #ifdef V8_SNAPSHOT_COMPRESSION
 #include "src/snapshot/snapshot-compression.h"
@@ -179,9 +180,10 @@ bool Snapshot::Initialize(Isolate* isolate) {
   SnapshotData shared_heap_snapshot_data(
       MaybeDecompress(isolate, shared_heap_data));
 
-  bool success = isolate->InitWithSnapshot(
-      &startup_snapshot_data, &read_only_snapshot_data,
-      &shared_heap_snapshot_data, ExtractRehashability(blob));
+  bool success =
+      isolate->Init(&startup_snapshot_data, &read_only_snapshot_data,
+                    &shared_heap_snapshot_data, ExtractRehashability(blob),
+                    blob->recreate_builtins);
   if (v8_flags.profile_deserialization) {
     double ms = timer.Elapsed().InMillisecondsF();
     int bytes = startup_data.length();
@@ -742,12 +744,13 @@ bool RunExtraCode(v8::Isolate* isolate, v8::Local<v8::Context> context,
 
 v8::StartupData CreateSnapshotDataBlobInternal(
     v8::SnapshotCreator::FunctionCodeHandling function_code_handling,
-    const char* embedded_source, v8::Isolate* isolate) {
+    const char* embedded_source, v8::Isolate* isolate,
+    StartupData* existing_snapshot) {
   // If no isolate is passed in, create it (and a new context) from scratch.
   if (isolate == nullptr) isolate = v8::Isolate::Allocate();
 
   // Optionally run a script to embed, and serialize to create a snapshot blob.
-  v8::SnapshotCreator snapshot_creator(isolate);
+  v8::SnapshotCreator snapshot_creator(isolate, nullptr, existing_snapshot);
   {
     v8::HandleScope scope(isolate);
     v8::Local<v8::Context> context = v8::Context::New(isolate);

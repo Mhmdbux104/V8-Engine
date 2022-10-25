@@ -34,7 +34,8 @@ extern void FreeCurrentEmbeddedBlob();
 
 extern v8::StartupData CreateSnapshotDataBlobInternal(
     v8::SnapshotCreator::FunctionCodeHandling function_code_handling,
-    const char* embedded_source, v8::Isolate* isolate);
+    const char* embedded_source, v8::Isolate* isolate,
+    StartupData* existing_snapshot);
 extern v8::StartupData WarmUpSnapshotDataBlobInternal(
     v8::StartupData cold_snapshot_blob, const char* warmup_source);
 
@@ -820,7 +821,8 @@ int InspectorTestMain(int argc, char* argv[]) {
       argv[i++] = nullptr;
       printf("Embedding script '%s'\n", argv[i]);
       startup_data = i::CreateSnapshotDataBlobInternal(
-          SnapshotCreator::FunctionCodeHandling::kClear, argv[i], nullptr);
+          SnapshotCreator::FunctionCodeHandling::kClear, argv[i], nullptr,
+          nullptr);
       argv[i] = nullptr;
     }
   }

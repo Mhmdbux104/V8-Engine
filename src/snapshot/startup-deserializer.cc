@@ -15,7 +15,7 @@
 namespace v8 {
 namespace internal {
 
-void StartupDeserializer::DeserializeIntoIsolate() {
+void StartupDeserializer::DeserializeIntoIsolate(bool recreate_builtins) {
   HandleScope scope(isolate());
 
   // No active threads.
@@ -29,6 +29,7 @@ void StartupDeserializer::DeserializeIntoIsolate() {
 
   {
     isolate()->heap()->IterateSmiRoots(this);
+
     isolate()->heap()->IterateRoots(
         this,
         base::EnumSet<SkipRoot>{SkipRoot::kUnserializable, SkipRoot::kWeak});
@@ -62,7 +63,7 @@ void StartupDeserializer::DeserializeIntoIsolate() {
   isolate()->heap()->set_dirty_js_finalization_registries_list_tail(
       ReadOnlyRoots(isolate()).undefined_value());
 
-  isolate()->builtins()->MarkInitialized();
+  if (!recreate_builtins) isolate()->builtins()->MarkInitialized();
 
   LogNewMapEvents();
   WeakenDescriptorArrays();

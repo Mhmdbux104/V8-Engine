@@ -189,7 +189,8 @@ namespace {
 // Convenience wrapper around the convenience wrapper.
 v8::StartupData CreateSnapshotDataBlob(const char* embedded_source) {
   v8::StartupData data = CreateSnapshotDataBlobInternal(
-      v8::SnapshotCreator::FunctionCodeHandling::kClear, embedded_source);
+      v8::SnapshotCreator::FunctionCodeHandling::kClear, embedded_source,
+      nullptr);
   return data;
 }
 
@@ -834,7 +835,7 @@ void TestCustomSnapshotDataBlobWithIrregexpCode(
 
   DisableEmbeddedBlobRefcounting();
   v8::StartupData data1 =
-      CreateSnapshotDataBlobInternal(function_code_handling, source);
+      CreateSnapshotDataBlobInternal(function_code_handling, source, nullptr);
 
   v8::Isolate::CreateParams params1;
   params1.snapshot_blob = &data1;

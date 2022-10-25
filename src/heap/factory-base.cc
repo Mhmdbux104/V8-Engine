@@ -623,6 +623,8 @@ Handle<String> FactoryBase<Impl>::InternalizeString(
 template <typename Impl>
 Handle<SeqOneByteString> FactoryBase<Impl>::NewOneByteInternalizedString(
     const base::Vector<const uint8_t>& str, uint32_t raw_hash_field) {
+  if (str.length() == 0)
+    std::cout << "raw_hash_field " << raw_hash_field << "\n";
   Handle<SeqOneByteString> result =
       AllocateRawOneByteInternalizedString(str.length(), raw_hash_field);
   // No synchronization is needed since the shared string hasn't yet escaped to

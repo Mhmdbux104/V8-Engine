@@ -320,8 +320,8 @@ void StringTable::Data::Print(PtrComprCageBase cage_base) const {
   OFStream os(stdout);
   os << "StringTable {" << std::endl;
   for (InternalIndex i : InternalIndex::Range(capacity_)) {
-    os << "  " << i.as_uint32() << ": " << Brief(Get(cage_base, i))
-       << std::endl;
+    os << "  " << i.as_uint32() << ": " << Brief(Get(cage_base, i)) << " "
+       << &elements_[i.as_uint32()] << std::endl;
   }
   os << "}" << std::endl;
 }

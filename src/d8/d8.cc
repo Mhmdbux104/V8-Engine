@@ -18,6 +18,8 @@
 #include <utility>
 #include <vector>
 
+#include "src/common/globals.h"
+
 #ifdef ENABLE_VTUNE_JIT_INTERFACE
 #include "src/third_party/vtune/v8-vtune.h"
 #endif
@@ -4095,6 +4097,7 @@ void Shell::RunShell(Isolate* isolate) {
   PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
   Local<String> name = String::NewFromUtf8Literal(isolate, "(d8)");
   printf("V8 version %s\n", V8::GetVersion());
+  ((i::Isolate*)isolate)->string_table()->Print((i::Isolate*)isolate);
   while (true) {
     HandleScope inner_scope(isolate);
     printf("d8> ");

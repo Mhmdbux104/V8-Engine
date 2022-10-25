@@ -29,6 +29,8 @@ class V8_EXPORT StartupData {
 
   const char* data;
   int raw_size;
+
+  bool recreate_builtins = false;
 };
 
 /**
@@ -91,7 +93,8 @@ class V8_EXPORT SnapshotCreator {
    */
   SnapshotCreator(Isolate* isolate,
                   const intptr_t* external_references = nullptr,
-                  StartupData* existing_blob = nullptr);
+                  StartupData* existing_blob = nullptr,
+                  bool recreate_builtins = false);
 
   /**
    * Create and enter an isolate, and set it up for serialization.

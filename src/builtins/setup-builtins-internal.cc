@@ -19,6 +19,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/smi.h"
+#include "src/roots/roots.h"
 
 namespace v8 {
 namespace internal {
@@ -111,6 +112,7 @@ Code BuildWithMacroAssembler(Isolate* isolate, Builtin builtin,
                       ExternalAssemblerBuffer(buffer, kBufferSize));
   masm.set_builtin(builtin);
   DCHECK(!masm.has_frame());
+  DCHECK_EQ(masm.pc_offset(), 0);
   masm.CodeEntry();
   generator(&masm);
 
@@ -291,6 +293,7 @@ Code GenerateBytecodeHandler(Isolate* isolate, Builtin builtin,
 
 // static
 void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
+  std::cout << HashSeed(ReadOnlyRoots(isolate)) << "\n";
   Builtins* builtins = isolate->builtins();
   DCHECK(!builtins->initialized_);
 

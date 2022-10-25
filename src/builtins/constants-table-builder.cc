@@ -15,8 +15,8 @@ namespace internal {
 BuiltinsConstantsTableBuilder::BuiltinsConstantsTableBuilder(Isolate* isolate)
     : isolate_(isolate), map_(isolate->heap()) {
   // Ensure this is only called once per Isolate.
-  DCHECK_EQ(ReadOnlyRoots(isolate_).empty_fixed_array(),
-            isolate_->heap()->builtins_constants_table());
+  // DCHECK_EQ(ReadOnlyRoots(isolate_).empty_fixed_array(),
+  //          isolate_->heap()->builtins_constants_table());
 
   // And that the initial value of the builtins constants table can be treated
   // as a constant, which means that codegen will load it using the root
@@ -32,8 +32,8 @@ uint32_t BuiltinsConstantsTableBuilder::AddObject(Handle<Object> object) {
   DCHECK(!isolate_->roots_table().IsRootHandle(object, &root_list_index));
 
   // Not yet finalized.
-  DCHECK_EQ(ReadOnlyRoots(isolate_).empty_fixed_array(),
-            isolate_->heap()->builtins_constants_table());
+  // DCHECK_EQ(ReadOnlyRoots(isolate_).empty_fixed_array(),
+  //          isolate_->heap()->builtins_constants_table());
 
   // Must be on the main thread.
   DCHECK_EQ(ThreadId::Current(), isolate_->thread_id());
@@ -65,8 +65,8 @@ void CheckPreconditionsForPatching(Isolate* isolate,
   USE(root_list_index);
 
   // Not yet finalized.
-  DCHECK_EQ(ReadOnlyRoots(isolate).empty_fixed_array(),
-            isolate->heap()->builtins_constants_table());
+  // DCHECK_EQ(ReadOnlyRoots(isolate).empty_fixed_array(),
+  //          isolate->heap()->builtins_constants_table());
 
   DCHECK(isolate->IsGeneratingEmbeddedBuiltins());
 }
@@ -100,8 +100,8 @@ void BuiltinsConstantsTableBuilder::PatchBasicBlockCountersReference(
 void BuiltinsConstantsTableBuilder::Finalize() {
   HandleScope handle_scope(isolate_);
 
-  DCHECK_EQ(ReadOnlyRoots(isolate_).empty_fixed_array(),
-            isolate_->heap()->builtins_constants_table());
+  // DCHECK_EQ(ReadOnlyRoots(isolate_).empty_fixed_array(),
+  //           isolate_->heap()->builtins_constants_table());
   DCHECK(isolate_->IsGeneratingEmbeddedBuiltins());
 
   // An empty map means there's nothing to do.

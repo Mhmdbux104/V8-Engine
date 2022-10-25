@@ -31,8 +31,10 @@ class Isolate;
 // linked in by the latter two Delegate implementations.
 class V8_EXPORT_PRIVATE SetupIsolateDelegate {
  public:
-  explicit SetupIsolateDelegate(bool create_heap_objects)
-      : create_heap_objects_(create_heap_objects) {}
+  explicit SetupIsolateDelegate(bool create_heap_objects,
+                                bool recreate_builtins)
+      : create_heap_objects_(create_heap_objects),
+        recreate_builtins_(recreate_builtins) {}
   virtual ~SetupIsolateDelegate() = default;
 
   virtual void SetupBuiltins(Isolate* isolate);
@@ -48,6 +50,7 @@ class V8_EXPORT_PRIVATE SetupIsolateDelegate {
   static bool SetupHeapInternal(Heap* heap);
 
   const bool create_heap_objects_;
+  const bool recreate_builtins_;
 };
 
 }  // namespace internal
