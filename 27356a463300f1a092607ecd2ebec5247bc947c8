@@ -16,6 +16,23 @@
       "message": "PTAL. Not sure if the chromium or node recipe are fully ready. So this CL is very revertible.",
       "revId": "27356a463300f1a092607ecd2ebec5247bc947c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69bebd12_c2fe78bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-25T13:50:58Z",
+      "side": 1,
+      "message": "FYI, I picked one builder from blink/gpu/compile-only each + node.",
+      "revId": "27356a463300f1a092607ecd2ebec5247bc947c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
