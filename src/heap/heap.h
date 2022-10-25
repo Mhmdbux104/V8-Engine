@@ -1777,6 +1777,9 @@ class Heap {
   // Free all shared LABs.
   void FreeSharedLinearAllocationAreas();
 
+  // Makes all shared LABs iterable.
+  void MakeSharedLinearAllocationAreasIterable();
+
   // Free all shared LABs of main thread.
   void FreeMainThreadSharedLinearAllocationAreas();
 
