@@ -22,6 +22,30 @@
       },
       "revId": "ca92cc863d5cfae309f9c530eb66a40c6654d12e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be3a5b73_b1e761b6",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 2226,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-10-25T13:41:44Z",
+      "side": 1,
+      "message": "It is already added so I doubled its probability, would that be enough?",
+      "parentUuid": "5899de0d_519df68b",
+      "range": {
+        "startLine": 2226,
+        "startChar": 69,
+        "endLine": 2226,
+        "endChar": 81
+      },
+      "revId": "ca92cc863d5cfae309f9c530eb66a40c6654d12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
