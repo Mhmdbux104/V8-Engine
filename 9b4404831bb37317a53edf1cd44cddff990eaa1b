@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e99a59c_dbe7b078",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-25T13:10:57Z",
+      "side": 1,
+      "message": "FYI, for readability I think you can repeat the footer multiple times.\n\nPlease also follow up with the orchestrator migration. Those bots you are using are soon gone. You can use now, e.g.:\nluci.v8.try:v8_mac64_asan_rel\nother names similarly",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "9b4404831bb37317a53edf1cd44cddff990eaa1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a4759f_51e90345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-25T13:10:57Z",
+      "side": 1,
+      "message": "LGTM if bots are green.",
+      "revId": "9b4404831bb37317a53edf1cd44cddff990eaa1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
