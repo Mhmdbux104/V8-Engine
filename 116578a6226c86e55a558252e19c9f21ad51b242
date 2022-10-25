@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6b31570b_2dbaaf03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-10-25T14:16:07Z",
+      "side": 1,
+      "message": "The only remaining register would be r4. It\u0027s not part of kGpParamRegisters or kRootRegister but it is part of kGpReturnRegisters. It is also used heavily in builtins tho outside of Wasm and liftoff (mainly for Js use).\n\nAnother point worth mentioning is, kWasmCompileLazyFuncIndexRegister and kLiftoffFrameSetupFunctionReg are the same in arm32 even if coincidental. To keep this in order for the future I tried to keep this match in place for PPC as r15 is also kWasmCompileLazyFuncIndexRegister in PPC.\n\nPicking r4 could be another choice too so would you recommend picking that over r15?",
+      "parentUuid": "d039c4b5_008bd6fd",
+      "range": {
+        "startLine": 9,
+        "startChar": 49,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "116578a6226c86e55a558252e19c9f21ad51b242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "efe6987d_196e1071",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
