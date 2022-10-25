@@ -16,6 +16,24 @@
       "message": "Hmm, given that we\u0027ve had this all along I think we need to investigate differently why we never flushed out any of the errors. Maybe it is dependent on this dcheck_always_on setting. If that\u0027s the case, maybe we can get a numfuzz builder that compiles with dcheck_always_on. Could you stress test this locally?",
       "revId": "f4a49b0a8ded2bde74ab3c81795351aba1cf601d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8290e2d6_a60b9358",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-25T16:18:20Z",
+      "side": 1,
+      "message": "I think the first premise we talked about might be wrong already. Is numfuzz running cctest at all? I think not. I also think it can\u0027t/shouldn\u0027t, since since in cctest, every unittest has a particular setup and all the gc stress flags are not compatible with that.\n\nHence, maybe this is a dead end.",
+      "parentUuid": "ca2abd2d_bddbb9c4",
+      "revId": "f4a49b0a8ded2bde74ab3c81795351aba1cf601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
