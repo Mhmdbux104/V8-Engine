@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d08696_1cc968e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-25T15:48:14Z",
+      "side": 1,
+      "message": "Ah, yes, we cannot revert everything in `trap-handler` of course, but `V8_TRAP_HANDLER_LOAD_ONLY` and `IsTrapHandlerEnabledOnLoadOnly` is nothing that the trap handler should need to worry about.",
+      "parentUuid": "148c58c4_4de07ad7",
+      "revId": "99d5c1d0ae6d7b3e9ada478b016e705da63e1391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f14dabbe_d9e2a86f",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "\u003e The refactored test is pretty unreadable now. Some places can be refactored to be more similar, but other places are just inherently different. So I would suggest to switch back to platform-specific test files.\n\nDo you mean the test code is unreadable with the #ifs?  It looks OK to me.  I would be concerned about having separate duplicate files, because the test coverage could easily diverge.  (And of course it is already diverged without this change, because x64 has the coverage while ARM64 does not.)\n\nShould you and I talk about this, Clemens, since we are making contradictory requests here?",
       "parentUuid": "bb9aa114_9e95e676",
+      "revId": "99d5c1d0ae6d7b3e9ada478b016e705da63e1391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee769a04_3dfe1edb",
+        "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-25T15:48:14Z",
+      "side": 1,
+      "message": "Yeah, I think the test has so many `#if`s now that it would be easier to have it in two separate files. But I don\u0027t have a strong opinion here, so I am retracting that comment, let\u0027s keep it in one file.\nThe file name is OK for me.",
+      "parentUuid": "940f497c_72679bc9",
       "revId": "99d5c1d0ae6d7b3e9ada478b016e705da63e1391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
