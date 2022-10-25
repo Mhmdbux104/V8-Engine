@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a575c8c1_d84c8c9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-10-25T18:04:57Z",
+      "side": 1,
+      "message": "Rolling again after getting a fix upstreamed",
+      "revId": "de23f515f5f9896afcc8c6e522851a2424b7678c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
