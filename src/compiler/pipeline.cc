@@ -1185,10 +1185,8 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
   // phases happening during PrepareJob.
   PipelineJobScope scope(&data_, isolate->counters()->runtime_call_stats());
 
-  if (compilation_info()->bytecode_array()->length() >
-      v8_flags.max_optimized_bytecode_size) {
-    return AbortOptimization(BailoutReason::kFunctionTooBig);
-  }
+  DCHECK_LT(compilation_info->bytecode_array()->length(),
+            v8_flags.max_optimized_bytecode_size);
 
   if (!v8_flags.always_turbofan) {
     compilation_info()->set_bailout_on_uninitialized();

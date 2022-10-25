@@ -101,7 +101,6 @@ namespace internal {
   V(kCodeGenerationFailed, "Code generation failed")                        \
   V(kFunctionBeingDebugged, "Function is being debugged")                   \
   V(kGraphBuildingFailed, "Optimized graph construction failed")            \
-  V(kFunctionTooBig, "Function is too big to be optimized")                 \
   V(kTooManyArguments, "Function contains a call with too many arguments")  \
   V(kLiveEdit, "LiveEdit")                                                  \
   V(kNativeFunctionLiteral, "Native function literal")                      \
