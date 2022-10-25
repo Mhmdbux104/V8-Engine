@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e8e8519_81372d7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-10-25T16:08:20Z",
+      "side": 1,
+      "message": "This is derived from https://chromium-review.googlesource.com/c/v8/v8/+/3905128; the heap snapshot tests should be using the JSON API.",
+      "revId": "9515b24d41a2cafebb11b057260d366f02e90e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
