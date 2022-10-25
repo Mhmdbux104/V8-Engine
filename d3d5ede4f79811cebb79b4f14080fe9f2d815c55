@@ -33,6 +33,23 @@
       "message": "forgotten debug log?",
       "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb513bf5_507e4002",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1410814
+      },
+      "writtenOn": "2022-10-25T05:50:39Z",
+      "side": 1,
+      "message": "so if there was a barrier with a single reference, reset will be called but client()-\u003erunIfWaitingForDebugger will never be called? (maybe I am misinterpreting)",
+      "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
