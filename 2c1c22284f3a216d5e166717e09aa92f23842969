@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c827d22c_7b95ac47",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6619,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-25T10:17:44Z",
+      "side": 1,
+      "message": "I\u0027m a bit worried that this method adds subtle unsupported corner cases. Let\u0027s be extract strict on when we can change the microtask queue of a native context.\n\n- Please add a unittest for this method\n- The context\u0027s microtask queue should not be running\n- `GetMicrotasksScopeDepth` scope should probably be 0 (I\u0027m not 100% certain about that)\n- The context is currently not entered \n\n- Let\u0027s be a bit more strict on when we can call this method\n```\nUtils::ApiCheck(!i::NativeContext\u003e::cast(*context)-\u003emicrotask_queue().IsRunningMicrotasks(), \"...\")\n```",
+      "range": {
+        "startLine": 6619,
+        "startChar": 0,
+        "endLine": 6619,
+        "endChar": 60
+      },
+      "revId": "2c1c22284f3a216d5e166717e09aa92f23842969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1140de5_b2304768",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6623,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-10-25T10:17:44Z",
+      "side": 1,
+      "message": "typo: \"called\"",
+      "range": {
+        "startLine": 6623,
+        "startChar": 27,
+        "endLine": 6623,
+        "endChar": 32
+      },
+      "revId": "2c1c22284f3a216d5e166717e09aa92f23842969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
