@@ -245,7 +245,7 @@ Handle<Object> Object::WrapForRead(IsolateT* isolate, Handle<Object> object,
                                    Representation representation) {
   DCHECK(!object->IsUninitialized(isolate));
   if (!representation.IsDouble()) {
-    DCHECK(object->FitsRepresentation(representation));
+    CHECK(object->FitsRepresentation(representation));
     return object;
   }
   return isolate->factory()->template NewHeapNumberFromBits<allocation_type>(
