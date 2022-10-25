@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3371d69f_c451a37c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-25T08:08:26Z",
+      "side": 1,
+      "message": "PTAL. A 20% experiment for all builders is too resource intensive. So I\u0027m taking this in batches...",
+      "revId": "2232260b44319b27ac3f870d128a401f1b3ecffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
