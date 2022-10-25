@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "266da045_b22d69de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-25T09:45:28Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s true. The only requirement is that kLiftoffFrameSetupFunctionReg isn\u0027t used for anything else that\u0027s alive at function entry (not as kGpParamRegister, not as kRootRegister, not as kPtrComprBaseRegister). If it isn\u0027t used for anything else, then you may as well use it as a Liftoff cache register, that\u0027s why picking one of the Liftoff cache registers as kLiftoffFrameSetupFunctionReg is a good choice, but there\u0027s no _requirement_.\n\nThat said, if you\u0027ve checked to make sure that r15 indeed isn\u0027t used for anything else, then there\u0027s no reason not to land this CL: you may see minor benefits to Liftoff code execution speed by giving Liftoff one more cache register. (Since PPC already has a good number of them, the benefit of adding another might well be very small.)",
+      "range": {
+        "startLine": 9,
+        "startChar": 49,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "116578a6226c86e55a558252e19c9f21ad51b242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "efe6987d_196e1071",
@@ -14,6 +37,23 @@
       "writtenOn": "2022-10-24T20:22:34Z",
       "side": 1,
       "message": "Hi Jakob,\n\nWould please also help review this CL, thank you.",
+      "revId": "116578a6226c86e55a558252e19c9f21ad51b242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a11570_2dd50a0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-25T09:45:28Z",
+      "side": 1,
+      "message": "LGTM. I don\u0027t think this patch is necessary (see comment below), but it also doesn\u0027t hurt.",
       "revId": "116578a6226c86e55a558252e19c9f21ad51b242",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
