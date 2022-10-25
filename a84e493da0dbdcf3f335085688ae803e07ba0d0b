@@ -16,6 +16,24 @@
       "message": "Thank you for the patch! Could you add a corresponding reduction to `src/compiler/turboshaft/machine-optimization-assembler.h` to make sure we keep this optimization in the new pipeline too?",
       "revId": "a84e493da0dbdcf3f335085688ae803e07ba0d0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e718c186_d7984bcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-10-25T07:36:09Z",
+      "side": 1,
+      "message": "Done. PTAL.\n\nI also have few questions about turboshaft:\n\n1. Is it going to replace the whole turbofan IR (including CSA and JITed JS code)?\n\n2. In src/compiler/machine-operator-reducer.cc, we might be able to refactor the code by Word32Adaptor/Word64Adaptor, to make 64-bits operation do same reduction as its 32-bits version(like ReduceInt32Add/ReduceInt64Add). Considering the plan of turboshaft, do you think we can still do this?",
+      "parentUuid": "714592b0_e61e566d",
+      "revId": "a84e493da0dbdcf3f335085688ae803e07ba0d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
