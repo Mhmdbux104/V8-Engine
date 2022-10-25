@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e22f3ea0_82136061",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-25T14:23:40Z",
+      "side": 1,
+      "message": "I don\u0027t have an opinion on r4 or r15 being preferable.\n\nThe fact that kWasmCompileLazyFuncIndexRegister and kLiftoffFrameSetupFunctionReg are the same on arm32 is coincidental. They share the requirement that they\u0027re not used for parameters (or root/ptrcompr), aside from that they can both be freely chosen. It\u0027s not surprising that platforms with few available registers would pick the same for both, just for lack of alternative choices.",
+      "parentUuid": "6b31570b_2dbaaf03",
+      "range": {
+        "startLine": 9,
+        "startChar": 49,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "116578a6226c86e55a558252e19c9f21ad51b242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "efe6987d_196e1071",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
