@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f56c05_66691fb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-10-25T00:04:34Z",
+      "side": 1,
+      "message": "Sending this out for review in case we want to merge it to M107. See https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1378074",
+      "revId": "c99bb2b1dba6a77aca84005b96112f1d800f4b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
