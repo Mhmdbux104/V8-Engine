@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e73c7f_2c309a0d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6619,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2022-10-25T18:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c827d22c_7b95ac47",
+      "range": {
+        "startLine": 6619,
+        "startChar": 0,
+        "endLine": 6619,
+        "endChar": 60
+      },
+      "revId": "2c1c22284f3a216d5e166717e09aa92f23842969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1140de5_b2304768",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-25T10:17:44Z",
       "side": 1,
       "message": "typo: \"called\"",
+      "range": {
+        "startLine": 6623,
+        "startChar": 27,
+        "endLine": 6623,
+        "endChar": 32
+      },
+      "revId": "2c1c22284f3a216d5e166717e09aa92f23842969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ffbaf74_4e1214c6",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6623,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2022-10-25T18:09:08Z",
+      "side": 1,
+      "message": "This was cloned from GetMicrotaskQueue but I\u0027ve corrected both spots.",
+      "parentUuid": "e1140de5_b2304768",
       "range": {
         "startLine": 6623,
         "startChar": 27,
