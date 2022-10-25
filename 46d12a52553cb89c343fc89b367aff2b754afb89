@@ -882,6 +882,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dca6f66_f8e52433",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-25T17:37:37Z",
+      "side": 1,
+      "message": "No particular reason to do it one way or the other. Tried the alternative in patch set 6, let me know what you think.",
+      "parentUuid": "9da194a4_dc456668",
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3defafbc_526d3540",

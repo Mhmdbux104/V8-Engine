@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d891a90c_17f553d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-25T17:37:37Z",
+      "side": 1,
+      "message": "Patch set 6 stores `end_` instead of `size_`. It\u0027s slightly more verbose, might be slightly more efficient. I haven\u0027t measured binary size impact yet. I can revert this if you don\u0027t think it\u0027s an improvement.",
+      "revId": "6707d0e18de54a65e65d4c963c6b869ba1aae415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
