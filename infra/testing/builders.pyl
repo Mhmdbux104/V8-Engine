@@ -2220,6 +2220,11 @@
         'suffix': 'interrupt',
         'test_args': ['--total-timeout-sec=2100', '--stress-interrupt-budget=1']
       },
+      {
+        'name': 'numfuzz',
+        'suffix': 'minor_mc',
+        'test_args': ['--total-timeout-sec=900', '--stress-deopt=1', '--minor-mc']
+      },
     ],
   },
   'V8 NumFuzz - TSAN': {
@@ -2279,6 +2284,11 @@
         'name': 'numfuzz',
         'suffix': 'scavenge',
         'test_args': ['--total-timeout-sec=2100', '--stress-scavenge=1']
+      },
+      {
+        'name': 'numfuzz',
+        'suffix': 'minor_mc',
+        'test_args': ['--total-timeout-sec=900', '--stress-deopt=1', '--minor-mc']
       },
     ],
   },
@@ -2347,6 +2357,11 @@
         'test_args': ['--total-timeout-sec=2100', '--stress-deopt=1'],
         'shards': 2
       },
+      {
+        'name': 'numfuzz',
+        'suffix': 'minor_mc',
+        'test_args': ['--total-timeout-sec=900', '--stress-deopt=1', '--minor-mc']
+      },
     ],
   },
   'v8_numfuzz_rel_ng_triggered': {
@@ -2363,6 +2378,11 @@
         'name': 'numfuzz',
         'suffix': 'interrupt',
         'test_args': ['--total-timeout-sec=900', '--stress-interrupt-budget=1']
+      },
+      {
+        'name': 'numfuzz',
+        'suffix': 'minor_mc',
+        'test_args': ['--total-timeout-sec=900', '--stress-deopt=1', '--minor-mc']
       },
     ],
   },
@@ -2416,6 +2436,11 @@
         'name': 'numfuzz',
         'suffix': 'scavenge',
         'test_args': ['--total-timeout-sec=900', '--stress-scavenge=1']
+      },
+      {
+        'name': 'numfuzz',
+        'suffix': 'minor_mc',
+        'test_args': ['--total-timeout-sec=900', '--stress-deopt=1', '--minor-mc']
       },
     ],
   },
@@ -2474,6 +2499,11 @@
         'name': 'numfuzz',
         'suffix': 'deopt',
         'test_args': ['--total-timeout-sec=900', '--stress-deopt=1'],
+      },
+      {
+        'name': 'numfuzz',
+        'suffix': 'minor_mc',
+        'test_args': ['--total-timeout-sec=900', '--stress-deopt=1', '--minor-mc']
       },
     ],
   },
