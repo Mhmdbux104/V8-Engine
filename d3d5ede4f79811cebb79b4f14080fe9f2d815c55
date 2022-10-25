@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1827f2f_37fec3d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-10-25T07:24:58Z",
+      "side": 1,
+      "message": "The code looks good - do we have any test coverage for this?",
+      "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0764050c_4240bfcd",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-10-25T07:24:58Z",
+      "side": 1,
+      "message": "Nit: V8 generally prefers enums to bools (see the line above). Please, turn this into an enum. The advantage of enum is that you do not need comments at callsites.",
+      "range": {
+        "startLine": 372,
+        "startChar": 6,
+        "endLine": 372,
+        "endChar": 45
+      },
+      "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e821c0d_ca9b8ce6",
@@ -37,6 +77,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "364ce9ea_16ae60b7",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-10-25T07:24:58Z",
+      "side": 1,
+      "message": "Nit: alread -\u003e already",
+      "range": {
+        "startLine": 157,
+        "startChar": 66,
+        "endLine": 157,
+        "endChar": 73
+      },
+      "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb513bf5_507e4002",
         "filename": "src/inspector/v8-runtime-agent-impl.cc",
         "patchSetId": 5
@@ -48,6 +111,29 @@
       "writtenOn": "2022-10-25T05:50:39Z",
       "side": 1,
       "message": "so if there was a barrier with a single reference, reset will be called but client()-\u003erunIfWaitingForDebugger will never be called? (maybe I am misinterpreting)",
+      "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a413ce1_ff971902",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-10-25T07:24:58Z",
+      "side": 1,
+      "message": "Add a bug reference, please (chromium:1352175, I think).",
+      "range": {
+        "startLine": 500,
+        "startChar": 10,
+        "endLine": 500,
+        "endChar": 15
+      },
       "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
