@@ -20,7 +20,7 @@
   // not cleared by an umtimely gc.
   %PrepareFunctionForOptimization(f);
   assertOptimized(f);
-  // CheckedBigInt64Mul will trigger deopt due to overflow.
+  // CheckedInt64Mul will trigger deopt due to overflow.
   assertEquals(-(2n ** 63n) - 1n, f(-77158673929n, 119537721n));
   if (%Is64Bit()) {
     assertUnoptimized(f);
