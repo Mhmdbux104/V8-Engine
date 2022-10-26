@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "1401da5e9eed93d3449e817de5f88e28e92a083e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d59d54_ecfb050b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-26T11:52:30Z",
+      "side": 1,
+      "message": "Nice! LGTM!",
+      "revId": "1401da5e9eed93d3449e817de5f88e28e92a083e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609b2918_d1ba4736",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-26T11:52:30Z",
+      "side": 1,
+      "message": "Nit: we do a similar thing somewhere else, I wonder if we want to create an utility function.",
+      "range": {
+        "startLine": 1510,
+        "startChar": 0,
+        "endLine": 1513,
+        "endChar": 71
+      },
+      "revId": "1401da5e9eed93d3449e817de5f88e28e92a083e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
