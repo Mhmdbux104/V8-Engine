@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d361d81c_91dccee9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-26T09:40:16Z",
+      "side": 1,
+      "message": "ptal.\nFix is in https://chromium-review.googlesource.com/c/v8/v8/+/3980756/1..3",
+      "revId": "74a756c2c5789fccace42c9958f5bbc1860de36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c686863_ca02f669",
+        "filename": "src/common/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-26T09:40:16Z",
+      "side": 1,
+      "message": "This is just for symmetry.",
+      "range": {
+        "startLine": 990,
+        "startChar": 2,
+        "endLine": 990,
+        "endChar": 14
+      },
+      "revId": "74a756c2c5789fccace42c9958f5bbc1860de36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
