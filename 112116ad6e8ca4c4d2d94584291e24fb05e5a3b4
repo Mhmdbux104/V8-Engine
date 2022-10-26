@@ -16,6 +16,98 @@
       "message": "PTAL!",
       "revId": "112116ad6e8ca4c4d2d94584291e24fb05e5a3b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c425c0_ac14c67a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-26T10:45:59Z",
+      "side": 1,
+      "message": "is this true for two-byte strings?",
+      "range": {
+        "startLine": 1736,
+        "startChar": 40,
+        "endLine": 1736,
+        "endChar": 59
+      },
+      "revId": "112116ad6e8ca4c4d2d94584291e24fb05e5a3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44446fa2_33c28a53",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2485,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-26T10:45:59Z",
+      "side": 1,
+      "message": "same question here",
+      "range": {
+        "startLine": 2485,
+        "startChar": 44,
+        "endLine": 2485,
+        "endChar": 63
+      },
+      "revId": "112116ad6e8ca4c4d2d94584291e24fb05e5a3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0ef6af_eb71c6cb",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-26T10:45:59Z",
+      "side": 1,
+      "message": "Isn\u0027t this just checking for one of the internalized string maps (specifically, the two-byte non-externalized one)? I think constant-\u003eobject().IsInternalizedString() might do what you want.",
+      "range": {
+        "startLine": 677,
+        "startChar": 35,
+        "endLine": 677,
+        "endChar": 58
+      },
+      "revId": "112116ad6e8ca4c4d2d94584291e24fb05e5a3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8acf02d_c5f2bff1",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-26T10:45:59Z",
+      "side": 1,
+      "message": "nit: use the StaticType helper here (and add internalized strings to it)",
+      "range": {
+        "startLine": 678,
+        "startChar": 8,
+        "endLine": 678,
+        "endChar": 20
+      },
+      "revId": "112116ad6e8ca4c4d2d94584291e24fb05e5a3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
