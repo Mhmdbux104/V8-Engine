@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f190d7_cd6b9201",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-26T10:17:09Z",
+      "side": 1,
+      "message": "PTAL. Extending this to all but trybots.",
+      "revId": "3fca84385a1a01f71173b8252e1be2984fd2ef46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d225bf7_cc324fdc",
+        "filename": "lib/lib.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-26T10:17:09Z",
+      "side": 1,
+      "message": "Somewhere this is set to None, which is a valid value, hence I need this extra expression.",
+      "range": {
+        "startLine": 404,
+        "startChar": 56,
+        "endLine": 404,
+        "endChar": 62
+      },
+      "revId": "3fca84385a1a01f71173b8252e1be2984fd2ef46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
