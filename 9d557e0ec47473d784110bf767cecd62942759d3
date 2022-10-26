@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "898a2fbb_75a2f4ab",
         "filename": "src/compiler/operation-typer.cc",
@@ -20,8 +21,31 @@
         "endChar": 33
       },
       "revId": "9d557e0ec47473d784110bf767cecd62942759d3",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc65aeb1_e4a66dce",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1136302
+      },
+      "writtenOn": "2022-10-26T04:17:33Z",
+      "side": 1,
+      "message": "Fixed in https://chromium-review.googlesource.com/#/c/v8/v8/+/758765.",
+      "parentUuid": "898a2fbb_75a2f4ab",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 33
+      },
+      "revId": "9d557e0ec47473d784110bf767cecd62942759d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
