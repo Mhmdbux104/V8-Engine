@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be168d0a_71b1e877",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2022-10-26T17:03:58Z",
+      "side": 1,
+      "message": "I think this will probably be the most controversial CL for the CSS work. In order for `Local`s to work we need to fudge them, this litters the v8-*.h files with a bunch of ifdefs for CSS flags. I\u0027m open to suggestions if there\u0027s a nicer way to do this.",
+      "revId": "5ccdc475856183c90849b6b610a5b7e66879fedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
