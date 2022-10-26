@@ -958,7 +958,7 @@ void PagedSpaceForNewSpace::Grow() {
                RoundUp(static_cast<size_t>(v8_flags.semi_space_growth_factor) *
                            TotalCapacity(),
                        Page::kPageSize));
-  CHECK(EnsureCurrentCapacity());
+  // Preallocation of the new pages is handled by EnsureCurrentCapacity.
 }
 
 bool PagedSpaceForNewSpace::StartShrinking() {

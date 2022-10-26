@@ -405,9 +405,12 @@ void CollectorBase::StartSweepNewSpace() {
 
   int will_be_swept = 0;
 
-  if (heap()->ShouldReduceNewSpaceSize()) {
+  Heap::ResizeNewSpaceMode resize_new_space = heap()->ShouldResizeNewSpace();
+  if (resize_new_space == Heap::ResizeNewSpaceMode::kShrink) {
     paged_space->StartShrinking();
     is_new_space_shrinking_ = true;
+  } else if (resize_new_space == Heap::ResizeNewSpaceMode::kGrow) {
+    heap()->ExpandNewSpaceSize();
   }
 
   Sweeper* sweeper = heap()->sweeper();
