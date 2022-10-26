@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1171fc34_e7a91670",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-26T18:38:08Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "f2804f21a5bd5c184ae97ed6c31dc15d8fd94b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9462c351_e6030b7e",
+        "filename": "generated/commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 3033,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-26T18:38:08Z",
+      "side": 1,
+      "message": "FYI, it\u0027s intended that some configs in this file have vanished. It\u0027s when formerly parent and child had the same regexps, now only the orchestrator keeps them, e.g. here.\n\nThe other bot e.g. here v8_linux_optional_rel_ng_triggered has them removed.",
+      "revId": "f2804f21a5bd5c184ae97ed6c31dc15d8fd94b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
