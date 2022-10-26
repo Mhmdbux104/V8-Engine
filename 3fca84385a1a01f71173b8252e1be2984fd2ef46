@@ -103,6 +103,30 @@
       },
       "revId": "3fca84385a1a01f71173b8252e1be2984fd2ef46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c4838e_1db2edda",
+        "filename": "lib/lib.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-26T10:36:23Z",
+      "side": 1,
+      "message": "It\u0027s my standard procedure to not mutate wherever this comes from. Probably not needed... but I\u0027ll also rip this code out very soon.",
+      "parentUuid": "4478d03a_c5b80d34",
+      "range": {
+        "startLine": 404,
+        "startChar": 22,
+        "endLine": 404,
+        "endChar": 27
+      },
+      "revId": "3fca84385a1a01f71173b8252e1be2984fd2ef46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
