@@ -1705,12 +1705,11 @@ void InlinedBuiltinStringFromCharCode::AllocateTwoByteString(
 void InlinedBuiltinStringFromCharCode::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   Register result_string = ToRegister(result());
-  Register scratch = general_temporaries().PopFirst();
 
   if (Int32Constant* constant = code_input().node()->TryCast<Int32Constant>()) {
     int32_t char_code = constant->value();
-    if (char_code < String::kMaxOneByteCharCode) {
-      Register table = scratch;
+    if (0 <= char_code && char_code < String::kMaxOneByteCharCode) {
+      Register table = kScratchRegister;
       __ LoadRoot(table, RootIndex::kSingleCharacterStringTable);
       __ DecompressAnyTagged(ToRegister(result()),
                              FieldOperand(table, FixedArray::kHeaderSize +
@@ -1721,36 +1720,44 @@ void InlinedBuiltinStringFromCharCode::GenerateCode(
               Immediate(char_code & 0xFFFF));
     }
   } else {
-    Register char_code = ToRegister(code_input());
+    Register original_char_code = ToRegister(code_input());
+    Register char_code = general_temporaries().PopFirst();
 
     ZoneLabelRef done(masm);
+    __ Move(char_code, original_char_code);
+    __ andl(char_code, Immediate(0xFFFF));
     __ cmpl(char_code, Immediate(String::kMaxOneByteCharCode));
 
     // Create two byte string in deferred code.
     __ JumpToDeferredIf(
         greater,
         [](MaglevAssembler* masm, ZoneLabelRef done, Register char_code,
-           Register scratch, InlinedBuiltinStringFromCharCode* node) {
+           InlinedBuiltinStringFromCharCode* node) {
+          Register original_char_code = ToRegister(node->code_input());
           Register result_string = ToRegister(node->result());
           RegisterSnapshot save_registers = node->register_snapshot();
-          // If {char_code} alias with result register, use the scratch
-          // register.
           if (char_code == result_string) {
-            DCHECK_NE(scratch, char_code);
-            __ Move(scratch, char_code);
-            char_code = scratch;
+            // Then we make sure to save the original char code.
+            save_registers.live_registers.set(original_char_code);
+          } else {
+            save_registers.live_registers.set(char_code);
           }
-          save_registers.live_registers.set(char_code);
           node->AllocateTwoByteString(masm, result_string, save_registers);
-          __ Move(scratch, char_code);
-          __ andl(scratch, Immediate(0xFFFF));
+          if (char_code == result_string) {
+            // If char_code alias with the result_register, then we lost its
+            // value. We use another scratch register and recompute its value
+            // from the original one.
+            char_code = kScratchRegister;
+            __ Move(char_code, original_char_code);
+            __ andl(char_code, Immediate(0xFFFF));
+          }
           __ movw(FieldOperand(result_string, SeqTwoByteString::kHeaderSize),
-                  scratch);
+                  char_code);
           __ jmp(*done);
         },
-        done, char_code, scratch, this);
+        done, char_code, this);
 
-    Register table = scratch;
+    Register table = kScratchRegister;
     __ LoadRoot(table, RootIndex::kSingleCharacterStringTable);
     __ DecompressAnyTagged(ToRegister(result()),
                            FieldOperand(table, char_code, times_tagged_size,
