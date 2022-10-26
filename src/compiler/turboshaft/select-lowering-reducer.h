@@ -34,8 +34,9 @@ template <class Next>
 class SelectLoweringReducer : public Next {
  public:
   using Next::Asm;
-  SelectLoweringReducer(Graph* graph, Zone* phase_zone)
-      : Next(graph, phase_zone) {}
+  SelectLoweringReducer(Graph& input_graph, Graph& output_graph,
+                        Zone* phase_zone)
+      : Next(input_graph, output_graph, phase_zone) {}
 
   OpIndex ReduceSelect(OpIndex cond, OpIndex vtrue, OpIndex vfalse,
                        RegisterRepresentation rep, BranchHint hint,
@@ -45,9 +46,10 @@ class SelectLoweringReducer : public Next {
       // CMove.
       return Next::ReduceSelect(cond, vtrue, vfalse, rep, hint, implem);
     }
-    Block* true_block = Asm().NewBlock(Block::Kind::kBranchTarget);
-    Block* false_block = Asm().NewBlock(Block::Kind::kBranchTarget);
-    Block* merge_block = Asm().NewBlock(Block::Kind::kMerge);
+
+    Block* true_block = Asm().NewBlock();
+    Block* false_block = Asm().NewBlock();
+    Block* merge_block = Asm().NewBlock();
 
     if (hint == BranchHint::kTrue) {
       false_block->SetDeferred(true);

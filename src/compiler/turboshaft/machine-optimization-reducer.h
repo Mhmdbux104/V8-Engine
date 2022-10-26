@@ -24,6 +24,7 @@
 #include "src/compiler/backend/instruction.h"
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/operations.h"
+#include "src/compiler/turboshaft/representations.h"
 #include "src/numbers/conversions.h"
 
 namespace v8::internal::compiler::turboshaft {
@@ -47,8 +48,9 @@ class MachineOptimizationReducer : public Next {
  public:
   using Next::Asm;
 
-  MachineOptimizationReducer(Graph* graph, Zone* phase_zone)
-      : Next(graph, phase_zone) {}
+  MachineOptimizationReducer(Graph& input_graph, Graph& output_graph,
+                             Zone* phase_zone)
+      : Next(input_graph, output_graph, phase_zone) {}
 
   OpIndex ReduceChange(OpIndex input, ChangeOp::Kind kind,
                        ChangeOp::Assumption assumption,
@@ -530,10 +532,10 @@ class MachineOptimizationReducer : public Next {
         if (Asm().MatchFloat(rhs, 0.5)) {
           // lhs ** 0.5  ==>  sqrt(lhs)
           // (unless if lhs is -infinity)
-          Block* if_neg_infinity = Asm().NewBlock(Block::Kind::kBranchTarget);
+          Block* if_neg_infinity = Asm().NewBlock();
           if_neg_infinity->SetDeferred(true);
-          Block* otherwise = Asm().NewBlock(Block::Kind::kBranchTarget);
-          Block* merge = Asm().NewBlock(Block::Kind::kMerge);
+          Block* otherwise = Asm().NewBlock();
+          Block* merge = Asm().NewBlock();
           Asm().Branch(Asm().FloatLessThanOrEqual(
                            lhs, Asm().FloatConstant(-V8_INFINITY, rep), rep),
                        if_neg_infinity, otherwise);
@@ -966,11 +968,12 @@ class MachineOptimizationReducer : public Next {
     }
   }
 
-  OpIndex ReduceProjection(OpIndex tuple, uint16_t index) {
+  OpIndex ReduceProjection(OpIndex tuple, uint16_t index,
+                           RegisterRepresentation rep) {
     if (auto* tuple_op = Asm().template TryCast<TupleOp>(tuple)) {
       return tuple_op->input(index);
     }
-    return Next::ReduceProjection(tuple, index);
+    return Next::ReduceProjection(tuple, index, rep);
   }
 
   OpIndex ReduceOverflowCheckedBinop(OpIndex left, OpIndex right,
