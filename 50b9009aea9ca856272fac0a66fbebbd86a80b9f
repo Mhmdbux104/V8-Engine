@@ -16,6 +16,24 @@
       "message": "I couldn\u0027t get this to look nice with clang-format, so I disabled clang-format here and formatted it manually to something I consider I would expect.",
       "revId": "50b9009aea9ca856272fac0a66fbebbd86a80b9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60acb0ea_e7003257",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-26T10:50:35Z",
+      "side": 1,
+      "message": "This macro only has one use so you could also just inline it.",
+      "parentUuid": "c2ae905d_7f676716",
+      "revId": "50b9009aea9ca856272fac0a66fbebbd86a80b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
