@@ -854,7 +854,7 @@
     },
 
     'release_trybot': {
-      'mixins': ['release_bot', 'minimal_symbols', 'dcheck_always_on'],
+      'mixins': ['release_bot', 'shared', 'minimal_symbols', 'dcheck_always_on'],
     },
 
     'official': {
