@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba4e4f5_190fbdf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-26T11:56:02Z",
+      "side": 1,
+      "message": "The CL became way less interesting without StringAt and StringFromCharCode, but\nanyway, we might revise this later when we do some range analysis.\nPTAL again.",
+      "revId": "750e36043a2f5109769206173b4a91906119083a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
