@@ -231,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "047dbe10_91dc7b37",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "Maybe worth adding this explanation as a comment to the method.\nBut also, why do we do this only for `kChangeUint32ToUint64`? Should this somehow be clarified in the name as well?",
+      "parentUuid": "ef9fa911_b65c54d6",
+      "range": {
+        "startLine": 66,
+        "startChar": 13,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b02c7d8_287f3a90",
         "filename": "src/compiler/revectorizer.cc",
         "patchSetId": 16
@@ -395,6 +419,30 @@
       "side": 1,
       "message": "in current implementation, node_group is std::vector, and nodes_ is ZoneVector, so I can\u0027t use \u003d\u003d directly",
       "parentUuid": "6807b7eb_9cf3aadd",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5c0c50_ffc6c14c",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "Btw why don\u0027t we use ZoneVector for `node_group` as well?",
+      "parentUuid": "84723f5d_bd90573f",
       "range": {
         "startLine": 37,
         "startChar": 3,

@@ -16,6 +16,506 @@
       "message": "Hi Deepti/Tobias, Thanks! New patchset is uploaded. PTAL.",
       "revId": "987186f0612d32d3b39c613fae017ee083c85305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffaa4f3_1c0a52ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "Thanks, overall LGTM. My comments are mostly about renaming or better commenting of things, but as well requests for some additional checks. Once we have those, I\u0027ll +1 the CL, but please also wait for Deepti, who knows more about the context.",
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f59a7ef_91670290",
+        "filename": "src/compiler/linear-scheduler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "nit: should we cache this out of the loop?",
+      "range": {
+        "startLine": 102,
+        "startChar": 14,
+        "endLine": 102,
+        "endChar": 55
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c36801b_5553f3c8",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "nit: please spell these in a cleaner way, e.g. `current_offset`, `prev_offset` or `previous_offset`.",
+      "range": {
+        "startLine": 78,
+        "startChar": 19,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0d8dee3_adbaecc3",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "Please add {} around the `if`.",
+      "range": {
+        "startLine": 90,
+        "startChar": 30,
+        "endLine": 90,
+        "endChar": 31
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fdc971_d2dd7a48",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "nit: it should be just as efficient, but more readable, if you simply use `nodes.size()` in the second clause, the compiler will probably optimize it anyway.",
+      "range": {
+        "startLine": 97,
+        "startChar": 25,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b5b24a_1f0a43ef",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "Not sure, but why do we only check the first 2 elements in node_group? Also, for the `AllSame..` methods below, are we sure that the difference is indeed between elements 0 and 1?",
+      "range": {
+        "startLine": 142,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 21
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4a0469_9c4644a3",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "nit, but I find it slightly easier to understand if we flip the conditions, e.g.\n`return NodeProperties::IsSimd128(node_group[0]) || (op \u003d\u003d IrOpcode::kStore) || ...`, wdyt?",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 4
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2fba0b_1fc45ba2",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "What is the difference between `NewPackNode` and `BuildPackNode`? Maybe it\u0027s worth a comment.",
+      "range": {
+        "startLine": 182,
+        "startChar": 19,
+        "endLine": 182,
+        "endChar": 32
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3fd9dc_3ac12845",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "Again, please use {} for the if-else blocks.",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 6
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f9849e_efc1c276",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "Could it be that the group has less than 2 elements?",
+      "range": {
+        "startLine": 222,
+        "startChar": 28,
+        "endLine": 222,
+        "endChar": 38
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8fd9104_61895b7e",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "nit: Maybe rename this to `AllOnStack` or `GroupOnStack` to make it obvious what\u0027s the difference with the previous method.",
+      "range": {
+        "startLine": 236,
+        "startChar": 14,
+        "endLine": 236,
+        "endChar": 21
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aab5a58_da0beedd",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "Again, what if node_group is empty or the stack is empty?",
+      "range": {
+        "startLine": 245,
+        "startChar": 31,
+        "endLine": 245,
+        "endChar": 41
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e136492_a24ce006",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "nit: please give a more descriptive name, e.g. `nodes_inputs` or even something that tells us what is special about this collection?",
+      "range": {
+        "startLine": 263,
+        "startChar": 20,
+        "endLine": 263,
+        "endChar": 25
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e680fdb_09aabfc5",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "Again, please comment about the purpose of this if block.",
+      "range": {
+        "startLine": 299,
+        "startChar": 8,
+        "endLine": 299,
+        "endChar": 22
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f1a673_3b7c812d",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "nit: rename to `sorted_node_group`, please use consistent naming.",
+      "range": {
+        "startLine": 390,
+        "startChar": 25,
+        "endLine": 390,
+        "endChar": 41
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb0c96d_ecc1267c",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "How do we know that all nodes in `node_group` are stores? Looks like `node0` is a load, so maybe rename the comparator?",
+      "range": {
+        "startLine": 393,
+        "startChar": 24,
+        "endLine": 393,
+        "endChar": 43
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "185f52a5_52198210",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "nit: maybe you can move this definition up, and call the variable `node0_op`.",
+      "range": {
+        "startLine": 424,
+        "startChar": 2,
+        "endLine": 424,
+        "endChar": 39
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb37849_95c896f8",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "What does this map from and to? Could you rename the variable so that it\u0027s clear?",
+      "range": {
+        "startLine": 541,
+        "startChar": 36,
+        "endLine": 541,
+        "endChar": 43
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239215ab_9abf35a4",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "nit: we usually use names like `GetOperandsSize` for such.",
+      "range": {
+        "startLine": 49,
+        "startChar": 36,
+        "endLine": 49,
+        "endChar": 50
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b823af3e_6804cbee",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "nit: can we use integer constants for these two?",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 6
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0718bd6_7fc2d19e",
+        "filename": "src/logging/runtime-call-stats.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "nit: looks like this list is alphabetically sorted.",
+      "range": {
+        "startLine": 505,
+        "startChar": 4,
+        "endLine": 505,
+        "endChar": 24
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5db8cec_9a7f12de",
+        "filename": "test/unittests/compiler/revec-unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-26T15:06:55Z",
+      "side": 1,
+      "message": "23 is a pretty peculiar constant, could you add a comment what does it mean here?",
+      "range": {
+        "startLine": 61,
+        "startChar": 44,
+        "endLine": 61,
+        "endChar": 61
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
