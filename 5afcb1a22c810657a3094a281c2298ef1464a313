@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a77ad1_8a29924a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-10-26T08:22:10Z",
+      "side": 1,
+      "message": "@Jakob: Please take a look at ic and builtins.\n@Nico: Please take a look at compiler.",
+      "revId": "5afcb1a22c810657a3094a281c2298ef1464a313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
