@@ -644,28 +644,13 @@ void MaglevGraphBuilder::VisitCompareOperation() {
              kOperation == Operation::kStrictEqual);
       ValueNode *left, *right;
       if (IsRegisterEqualToAccumulator(0)) {
-        interpreter::Register reg = iterator_.GetRegisterOperand(0);
-        ValueNode* value = GetTaggedValue(reg);
-        if (!value->Is<CheckedInternalizedString>()) {
-          value = AddNewNode<CheckedInternalizedString>({value});
-          current_interpreter_frame_.set(reg, value);
-          current_interpreter_frame_.set(
-              interpreter::Register::virtual_accumulator(), value);
-        }
-        left = right = value;
+        left = right = GetInternalizedString(iterator_.GetRegisterOperand(0));
+        current_interpreter_frame_.set(
+            interpreter::Register::virtual_accumulator(), left);
       } else {
-        interpreter::Register reg = iterator_.GetRegisterOperand(0);
-        left = GetTaggedValue(reg);
-        if (!left->Is<CheckedInternalizedString>()) {
-          left = AddNewNode<CheckedInternalizedString>({left});
-          current_interpreter_frame_.set(reg, left);
-        }
-        right = GetAccumulatorTagged();
-        if (!right->Is<CheckedInternalizedString>()) {
-          right = AddNewNode<CheckedInternalizedString>({right});
-          current_interpreter_frame_.set(
-              interpreter::Register::virtual_accumulator(), right);
-        }
+        left = GetInternalizedString(iterator_.GetRegisterOperand(0));
+        right =
+            GetInternalizedString(interpreter::Register::virtual_accumulator());
       }
       if (TryBuildCompareOperation<BranchIfReferenceCompare>(kOperation, left,
                                                              right)) {
@@ -1747,7 +1732,8 @@ bool MaglevGraphBuilder::TryBuildElementAccessOnString(
   AddNewNode<CheckInt32Condition>({index, length}, AssertCondition::kLess,
                                   DeoptimizeReason::kOutOfBounds);
 
-  SetAccumulator(AddNewNode<StringAt>({object, index}));
+  SetAccumulator(SetKnownType(AddNewNode<StringAt>({object, index}),
+                              NodeType::kInternalizedString));
   return true;
 }
 
@@ -2494,8 +2480,9 @@ bool MaglevGraphBuilder::TryInlineBuiltin(base::Optional<int> receiver_index,
   switch (builtin) {
     case Builtin::kStringFromCharCode:
       if (argc_count != 1) return false;
-      SetAccumulator(AddNewNode<InlinedBuiltinStringFromCharCode>(
-          {LoadRegisterInt32(first_arg_index)}));
+      SetAccumulator(SetKnownType(AddNewNode<InlinedBuiltinStringFromCharCode>(
+                                      {LoadRegisterInt32(first_arg_index)}),
+                                  NodeType::kInternalizedString));
       return true;
     default:
       // TODO(v8:7700): Inline more builtins.
