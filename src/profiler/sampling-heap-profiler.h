@@ -148,10 +148,12 @@ class SamplingHeapProfiler {
       }
     }
 
-    intptr_t GetNextStepSize() override { return GetNextSampleInterval(rate_); }
+    intptr_t GetNextStepSize() const override {
+      return GetNextSampleInterval(rate_);
+    }
 
    private:
-    intptr_t GetNextSampleInterval(uint64_t rate);
+    intptr_t GetNextSampleInterval(uint64_t rate) const;
     SamplingHeapProfiler* const profiler_;
     Heap* const heap_;
     base::RandomNumberGenerator* const random_;

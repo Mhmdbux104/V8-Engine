@@ -17,8 +17,10 @@ namespace internal {
 // Observer for allocations that is aware of LAB-based allocation.
 class AllocationObserver {
  public:
+  static constexpr intptr_t kNotUsingFixedStepSize = -1;
   explicit AllocationObserver(intptr_t step_size) : step_size_(step_size) {
-    DCHECK_LE(kTaggedSize, step_size);
+    DCHECK_IMPLIES(step_size != kNotUsingFixedStepSize,
+                   kTaggedSize <= step_size);
   }
   virtual ~AllocationObserver() = default;
   AllocationObserver(const AllocationObserver&) = delete;
@@ -39,8 +41,17 @@ class AllocationObserver {
   //    may change the object size dynamically.
   virtual void Step(int bytes_allocated, Address soon_object, size_t size) = 0;
 
-  // Subclasses can override this method to make step size dynamic.
-  virtual intptr_t GetNextStepSize() { return step_size_; }
+  // Subclasses can override this method to make step size dynamic. Step size
+  // should always be non-zero.
+  virtual intptr_t GetNextStepSize() const {
+    DCHECK_NE(kNotUsingFixedStepSize, step_size_);
+    return step_size_;
+  }
+
+  // Returns true if the observer uses a dynamically sized step size.
+  // Dynamic step size can be queried regardless of whether the current
+  // step has been reached.
+  virtual bool DynamicStepSize() const { return false; }
 
  private:
   const intptr_t step_size_;
@@ -72,9 +83,15 @@ class AllocationCounter final {
 
   bool IsStepInProgress() const { return step_in_progress_; }
 
-  size_t NextBytes() const {
+  size_t GetNextBytes() {
     DCHECK(IsActive());
     return next_counter_ - current_counter_;
+  }
+
+  size_t UpdateAndGetNextBytes() {
+    DCHECK(IsActive());
+    UpdateNextCounter();
+    return GetNextBytes();
   }
 
   void Pause() {
@@ -87,6 +104,8 @@ class AllocationCounter final {
     DCHECK(!step_in_progress_);
     paused_--;
   }
+
+  void UpdateNextCounter();
 
  private:
   bool IsPaused() const { return paused_; }

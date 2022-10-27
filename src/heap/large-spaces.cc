@@ -118,7 +118,7 @@ void LargeObjectSpace::AdvanceAndInvokeAllocationObservers(Address soon_object,
                                                            size_t object_size) {
   if (!allocation_counter_.IsActive()) return;
 
-  if (object_size >= allocation_counter_.NextBytes()) {
+  if (object_size >= allocation_counter_.GetNextBytes()) {
     allocation_counter_.InvokeAllocationObservers(soon_object, object_size,
                                                   object_size);
   }

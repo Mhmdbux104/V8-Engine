@@ -29,16 +29,16 @@ TEST(AllocationObserverTest, AddAndRemoveUnusedObservers) {
   UnusedObserver observer200(200);
 
   counter.AddAllocationObserver(&observer200);
-  CHECK_EQ(counter.NextBytes(), 200);
+  CHECK_EQ(counter.GetNextBytes(), 200);
 
   counter.AddAllocationObserver(&observer100);
-  CHECK_EQ(counter.NextBytes(), 100);
+  CHECK_EQ(counter.GetNextBytes(), 100);
 
   counter.AdvanceAllocationObservers(90);
-  CHECK_EQ(counter.NextBytes(), 10);
+  CHECK_EQ(counter.GetNextBytes(), 10);
 
   counter.RemoveAllocationObserver(&observer100);
-  CHECK_EQ(counter.NextBytes(), 110);
+  CHECK_EQ(counter.GetNextBytes(), 110);
 
   counter.RemoveAllocationObserver(&observer200);
   CHECK(!counter.IsActive());
@@ -93,7 +93,7 @@ TEST(AllocationObserverTest, Step) {
   counter.InvokeAllocationObservers(kSomeObjectAddress, 8, 10);
   CHECK_EQ(observer100.Invocations(), 1);
   CHECK_EQ(observer200.Invocations(), 0);
-  CHECK_EQ(counter.NextBytes(),
+  CHECK_EQ(counter.GetNextBytes(),
            10 /* aligned_object_size */ + 100 /* smallest step size*/);
 
   observer100.Expect(90, 16);
@@ -103,7 +103,7 @@ TEST(AllocationObserverTest, Step) {
   counter.InvokeAllocationObservers(kSomeObjectAddress, 16, 20);
   CHECK_EQ(observer100.Invocations(), 2);
   CHECK_EQ(observer200.Invocations(), 1);
-  CHECK_EQ(counter.NextBytes(),
+  CHECK_EQ(counter.GetNextBytes(),
            20 /* aligned_object_size */ + 100 /* smallest step size*/);
 }
 
@@ -133,11 +133,11 @@ TEST(AllocationObserverTest, RecursiveAdd) {
 
   counter.AddAllocationObserver(&observer100);
 
-  CHECK_EQ(counter.NextBytes(), 100);
+  CHECK_EQ(counter.GetNextBytes(), 100);
   counter.AdvanceAllocationObservers(90);
   counter.InvokeAllocationObservers(kSomeObjectAddress, 10, 10);
 
-  CHECK_EQ(counter.NextBytes(),
+  CHECK_EQ(counter.GetNextBytes(),
            10 /* aligned_object_size */ + 50 /* smallest step size */);
 }
 
@@ -168,11 +168,11 @@ TEST(AllocationObserverTest, RecursiveRemove) {
   counter.AddAllocationObserver(&observer50);
   counter.AddAllocationObserver(&observer75);
 
-  CHECK_EQ(counter.NextBytes(), 50);
+  CHECK_EQ(counter.GetNextBytes(), 50);
   counter.AdvanceAllocationObservers(40);
   counter.InvokeAllocationObservers(kSomeObjectAddress, 10, 10);
 
-  CHECK_EQ(counter.NextBytes(),
+  CHECK_EQ(counter.GetNextBytes(),
            10 /* aligned_object_size */ + 50 /* smallest step size */);
 }
 
