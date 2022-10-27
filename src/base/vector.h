@@ -13,6 +13,7 @@
 #include <type_traits>
 
 #include "src/base/functional.h"
+#include "src/base/iterator.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 
