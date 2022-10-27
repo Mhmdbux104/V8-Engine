@@ -21,6 +21,9 @@
 
 namespace v8::internal::compiler::turboshaft {
 
+// Forward declaration.
+struct Variable;
+
 int CountDecimalDigits(uint32_t value);
 struct PaddingSpace {
   int spaces;
@@ -100,9 +103,6 @@ struct LivenessAnalyzer : AnalyzerBase {
   }
 };
 
-template <class Assembler>
-class OptimizationPhaseImpl;
-
 template <template <class> class... Reducers>
 class OptimizationPhase {
  public:
@@ -131,8 +131,24 @@ struct GraphVisitorState {
         phase_zone(phase_zone),
         origins(origins),
         current_input_block(nullptr),
+        next_block_to_visit(nullptr),
+        visiting_cloned_block_(false),
         block_mapping(input_graph.block_count(), nullptr, phase_zone),
-        op_mapping(input_graph.op_id_count(), OpIndex::Invalid(), phase_zone) {}
+        op_mapping(input_graph.op_id_count(), OpIndex::Invalid(), phase_zone),
+        old_opindex_to_variables(input_graph.op_id_count(), nullptr,
+                                 phase_zone),
+        blocks_needing_variables(phase_zone) {}
+
+  void QueueBlockForVisit(const Block* block, int phi_input_to_use) {
+    next_block_to_visit = block;
+    added_block_phi_input_ = phi_input_to_use;
+  }
+
+  void SetNeedsVariables(const Block* block) {
+    // {block} has been cloned, and the mapping from its old to new operations
+    // should be handled with Variables rather than with {op_mapping}.
+    blocks_needing_variables.insert(block->index());
+  }
 
   OpIndex TryMapToNewGraph(OpIndex old_index) const {
     return op_mapping[old_index.id()];
@@ -144,6 +160,14 @@ struct GraphVisitorState {
     return result;
   }
 
+  Variable* GetVariableFor(OpIndex old_index) const {
+    return old_opindex_to_variables[old_index.id()];
+  }
+  void SetVariableFor(OpIndex old_index, Variable* var) {
+    DCHECK_NULL(old_opindex_to_variables[old_index.id()]);
+    old_opindex_to_variables[old_index.id()] = var;
+  }
+
  private:
   Graph& input_graph;
   Graph& output_graph;
@@ -152,9 +176,31 @@ struct GraphVisitorState {
 
   const Block* current_input_block;
 
+  // An optional block whose content should be visited right when all the
+  // instructions of the current block have been visited.
+  const Block* next_block_to_visit;
+  // {visiting_cloned_block_} is set to true when visiting
+  // {next_block_to_visit}, which impacts how Phis are reduced, and how mappings
+  // from old to new OpIndex are maintained.
+  bool visiting_cloned_block_;
+  // When visiting {new_block_to_visit}, the {added_block_phi_input_}th of Phis
+  // is used to replace those Phis.
+  bool added_block_phi_input_;
+
+  // {current_block_needs_variables_} is set to true if the current block should
+  // use Variables to map old to new OpIndex rather than just {op_mapping}.
+  bool current_block_needs_variables_;
+
   // Mappings from the old graph to the new graph.
   ZoneVector<Block*> block_mapping;
   ZoneVector<OpIndex> op_mapping;
+
+  // Mapping from old OpIndex to Variables.
+  ZoneVector<Variable*> old_opindex_to_variables;
+
+  // Set of Blocks for which Variables should be used rather than
+  // {op_mapping}.
+  ZoneSet<BlockIndex> blocks_needing_variables;
 
   template <class Assembler>
   friend class GraphVisitor;
@@ -176,8 +222,16 @@ class GraphVisitor {
 
     // Creating initial old-to-new Block mapping.
     for (const Block& input_block : state_.input_graph.blocks()) {
-      state_.block_mapping[input_block.index().id()] =
-          assembler().NewBlock(input_block.kind());
+      Block* new_block = input_block.IsLoop() ? assembler().NewLoopHeader()
+                                              : assembler().NewBlock();
+      state_.block_mapping[input_block.index().id()] = new_block;
+      new_block->SetOrigin(state_.input_graph.GetPtr(input_block.index().id()));
+      DCHECK_EQ(
+          state_.block_mapping[input_block.index().id()]->LastPredecessor(),
+          nullptr);
+      DCHECK_EQ(state_.block_mapping[input_block.index().id()]
+                    ->NeighboringPredecessor(),
+                nullptr);
     }
 
     // Visiting the graph.
@@ -202,6 +256,17 @@ class GraphVisitor {
     state_.input_graph.SwapWithCompanion();
   }
 
+  void CloneBlockNow(const Block* input_block, int phi_input_num) {
+    state_.visiting_cloned_block_ = true;
+    state_.added_block_phi_input_ = phi_input_num;
+    for (OpIndex index : state_.input_graph.OperationIndices(*input_block)) {
+      if (!VisitOp<false>(index, input_block)) break;
+    }
+    state_.visiting_cloned_block_ = false;
+  }
+
+  GraphVisitorState* state() { return &state_; }
+
  private:
   template <bool trace_reduction>
   void VisitAllBlocks() {
@@ -222,6 +287,10 @@ class GraphVisitor {
 
   template <bool trace_reduction>
   void VisitBlock(const Block* input_block) {
+    state_.current_block_needs_variables_ =
+        state_.blocks_needing_variables.find(input_block->index()) !=
+        state_.blocks_needing_variables.end();
+    assembler().SetCurrentOrigin(input_block);
     state_.current_input_block = input_block;
     if constexpr (trace_reduction) {
       std::cout << PrintAsBlockHeader{*input_block} << "\n";
@@ -269,6 +338,7 @@ class GraphVisitor {
       const PhiOp& phi = op.Cast<PhiOp>();
       new_index = assembler().PendingLoopPhi(MapToNewGraph(phi.inputs()[0]),
                                              phi.rep, phi.inputs()[1]);
+      CreateOldToNewMapping(index, new_index);
       if constexpr (trace_reduction) {
         TraceReductionResult(first_output_index, new_index);
       }
@@ -277,6 +347,9 @@ class GraphVisitor {
 #define EMIT_INSTR_CASE(Name)                           \
   case Opcode::k##Name:                                 \
     new_index = this->Visit##Name(op.Cast<Name##Op>()); \
+    if constexpr (CanBeUsedAsInput<Name##Op>()) {       \
+      CreateOldToNewMapping(index, new_index);          \
+    }                                                   \
     break;
         TURBOSHAFT_OPERATION_LIST(EMIT_INSTR_CASE)
 #undef EMIT_INSTR_CASE
@@ -285,7 +358,6 @@ class GraphVisitor {
         TraceReductionResult(first_output_index, new_index);
       }
     }
-    state_.op_mapping[index.id()] = new_index;
     return true;
   }
 
@@ -330,7 +402,6 @@ class GraphVisitor {
 
   V8_INLINE OpIndex VisitGoto(const GotoOp& op) {
     Block* destination = state_.MapToNewGraph(op.destination->index());
-    assembler().current_block()->SetOrigin(state_.current_input_block);
     assembler().ReduceGoto(destination);
     if (destination->IsBound()) {
       DCHECK(destination->IsLoop());
@@ -361,6 +432,11 @@ class GraphVisitor {
         state_.MapToNewGraph(op.default_case->index()));
   }
   OpIndex VisitPhi(const PhiOp& op) {
+    if (state_.visiting_cloned_block_) {
+      // This Phi has been cloned/inlined, and has thus now a single
+      // predecessor, and shouldn't be a Phi anymore.
+      return MapToNewGraph(op.input(state_.added_block_phi_input_));
+    }
     base::Vector<const OpIndex> old_inputs = op.inputs();
     base::SmallVector<OpIndex, 8> new_inputs;
     Block* old_pred = state_.current_input_block->LastPredecessor();
@@ -534,7 +610,8 @@ class GraphVisitor {
     return assembler().ReduceRetain(MapToNewGraph(op.retained()));
   }
   OpIndex VisitParameter(const ParameterOp& op) {
-    return assembler().ReduceParameter(op.parameter_index, op.debug_name);
+    return assembler().ReduceParameter(op.parameter_index, op.rep,
+                                       op.debug_name);
   }
   OpIndex VisitOsrValue(const OsrValueOp& op) {
     return assembler().ReduceOsrValue(op.index);
@@ -571,7 +648,8 @@ class GraphVisitor {
         base::VectorOf(MapToNewGraph<4>(op.inputs())));
   }
   OpIndex VisitProjection(const ProjectionOp& op) {
-    return assembler().ReduceProjection(MapToNewGraph(op.input()), op.index);
+    return assembler().ReduceProjection(MapToNewGraph(op.input()), op.index,
+                                        op.rep);
   }
   OpIndex VisitWordBinop(const WordBinopOp& op) {
     return assembler().ReduceWordBinop(
@@ -584,9 +662,39 @@ class GraphVisitor {
   OpIndex VisitUnreachable(const UnreachableOp& op) {
     return assembler().ReduceUnreachable();
   }
+  OpIndex VisitStaticAssert(const StaticAssertOp& op) {
+    return assembler().ReduceStaticAssert(op.input(), op.source);
+  }
+
+  void CreateOldToNewMapping(OpIndex old_index, OpIndex new_index) {
+    if (state_.visiting_cloned_block_ ||
+        state_.current_block_needs_variables_) {
+      Variable* var = state_.GetVariableFor(old_index);
+      if (var == nullptr) {
+        base::Optional<RegisterRepresentation> rep =
+            state_.input_graph.Get(old_index).outputs_rep().size() == 1
+                ? base::Optional<RegisterRepresentation>{state_.input_graph
+                                                             .Get(old_index)
+                                                             .outputs_rep()[0]}
+                : base::nullopt;
+        var = assembler().NewFreshVariable(rep);
+        state_.SetVariableFor(old_index, var);
+      }
+      assembler().Set(var, new_index);
+      return;
+    }
+    state_.op_mapping[old_index.id()] = new_index;
+  }
 
   OpIndex MapToNewGraph(OpIndex old_index) {
     OpIndex result = state_.TryMapToNewGraph(old_index);
+    if (!result.valid()) {
+      // {op_mapping} doesn't have a mapping for {old_index}. The assembler
+      // should provide the mapping.
+      Variable* var = state_.GetVariableFor(old_index);
+      DCHECK_NOT_NULL(var);
+      result = assembler().Get(var);
+    }
     DCHECK(result.valid());
     return result;
   }
