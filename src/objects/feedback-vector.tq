@@ -33,7 +33,8 @@ bitfield struct OsrState extends uint8 {
 @generateBodyDescriptor
 extern class FeedbackVector extends HeapObject {
   const length: int32;
-  invocation_count: int32;
+  invocation_count: uint16;
+  last_update_invocation_count: uint16;
   // TODO(jgruber): We don't need 32 bits to count profiler_ticks (something
   // like 4 bits seems sufficient).
   profiler_ticks: int32;

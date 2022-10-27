@@ -116,12 +116,13 @@ FeedbackMetadata FeedbackVector::metadata(AcquireLoadTag tag) const {
   return shared_function_info().feedback_metadata(tag);
 }
 
-RELAXED_INT32_ACCESSORS(FeedbackVector, invocation_count,
-                        kInvocationCountOffset)
+RELAXED_UINT16_ACCESSORS(FeedbackVector, invocation_count,
+                         kInvocationCountOffset)
 
-void FeedbackVector::clear_invocation_count(RelaxedStoreTag tag) {
-  set_invocation_count(0, tag);
-}
+void FeedbackVector::clear_invocation_count() { set_invocation_count(0); }
+
+RELAXED_UINT16_ACCESSORS(FeedbackVector, last_update_invocation_count,
+                         kLastUpdateInvocationCountOffset)
 
 int FeedbackVector::osr_urgency() const {
   return OsrUrgencyBits::decode(osr_state());
