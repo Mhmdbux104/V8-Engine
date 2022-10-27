@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc82aec_0e1e7209",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-27T15:55:01Z",
+      "side": 1,
+      "message": "maybe we should warm up `known_info-\u003etype` with `StaticTypeForNode(node)` in case the static info is partially helpful (e.g. `ToObject` going into `CheckMaps` doesn\u0027t need a Smi check).",
+      "range": {
+        "startLine": 1157,
+        "startChar": 17,
+        "endLine": 1157,
+        "endChar": 33
+      },
+      "revId": "e311f15fe70ca50c016847a79f888b8681eae2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27e1a2a_ba45b28e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-27T15:55:01Z",
+      "side": 1,
+      "message": "do we not get a naming conflict between this and the `CheckType` enum?",
+      "range": {
+        "startLine": 1161,
+        "startChar": 25,
+        "endLine": 1161,
+        "endChar": 34
+      },
+      "revId": "e311f15fe70ca50c016847a79f888b8681eae2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9156d3eb_2ab4a8fd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-27T15:55:01Z",
+      "side": 1,
+      "message": "if we\u0027re doing this then we probably need to bail out of whatever called BuildCheckMaps too (i.e. return a boolean here). This is why it was a TODO previously.",
+      "range": {
+        "startLine": 1346,
+        "startChar": 6,
+        "endLine": 1346,
+        "endChar": 28
+      },
+      "revId": "e311f15fe70ca50c016847a79f888b8681eae2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f3d9883_7db369aa",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-27T15:55:01Z",
+      "side": 1,
+      "message": "also here, the warming up of known_info-\u003etype",
+      "range": {
+        "startLine": 1351,
+        "startChar": 12,
+        "endLine": 1351,
+        "endChar": 22
+      },
+      "revId": "e311f15fe70ca50c016847a79f888b8681eae2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b857c5_6046e522",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-27T15:55:01Z",
+      "side": 1,
+      "message": "is this guaranteed? we don\u0027t set the field type with non-JSReceiver values? Can you add a DCHECK that the field_map is a JSReceiver map?",
+      "range": {
+        "startLine": 1522,
+        "startChar": 37,
+        "endLine": 1522,
+        "endChar": 60
+      },
+      "revId": "e311f15fe70ca50c016847a79f888b8681eae2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2deb00_c5a468ad",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3053,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-27T15:55:01Z",
+      "side": 1,
+      "message": "no need",
+      "range": {
+        "startLine": 3053,
+        "startChar": 6,
+        "endLine": 3053,
+        "endChar": 20
+      },
+      "revId": "e311f15fe70ca50c016847a79f888b8681eae2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89a6ecf_950cc617",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-27T15:55:01Z",
+      "side": 1,
+      "message": "should this be `kHeapObjectWithKnownMap`?",
+      "range": {
+        "startLine": 80,
+        "startChar": 16,
+        "endLine": 80,
+        "endChar": 30
+      },
+      "revId": "e311f15fe70ca50c016847a79f888b8681eae2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

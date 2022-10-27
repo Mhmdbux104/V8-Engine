@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a17651c_f5add0ab",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3057,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-27T15:55:01Z",
+      "side": 0,
+      "message": "shall we keep a TODO here for primitives?",
+      "range": {
+        "startLine": 3057,
+        "startChar": 2,
+        "endLine": 3057,
+        "endChar": 57
+      },
+      "revId": "0ccd75e47ce2fb37c2b54a672facb1374fd60458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
