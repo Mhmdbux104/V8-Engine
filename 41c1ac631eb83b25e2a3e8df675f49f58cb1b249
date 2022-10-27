@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "41c1ac631eb83b25e2a3e8df675f49f58cb1b249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c549a59_f2dddcdd",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-10-27T13:58:55Z",
+      "side": 1,
+      "message": "You need to load the global proxy of the native context of the called function, not the global proxy of the current context. This is incorrect if target-\u003enative_context() !\u003d function_we_are_optimizing-\u003enative_context()",
+      "revId": "41c1ac631eb83b25e2a3e8df675f49f58cb1b249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
