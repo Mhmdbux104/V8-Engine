@@ -25587,6 +25587,10 @@ TEST(MemoryPressure) {
   v8::Isolate* isolate = CcTest::isolate();
   WeakCallCounter counter(1234);
 
+  // Conservative stack scanning might break results.
+  v8::internal::ScanStackModeScope stack_scanning_scope(
+      CcTest::heap(), v8::internal::Heap::ScanStackMode::kNone);
+
   // Check that critical memory pressure notification sets GC interrupt.
   auto garbage = CreateGarbageWithWeakCallCounter(isolate, &counter);
   CHECK(!v8::Locker::IsLocked(isolate));
