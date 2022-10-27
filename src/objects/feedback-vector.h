@@ -235,8 +235,11 @@ class FeedbackVector
   // Forward declare the non-atomic accessors.
   using TorqueGeneratedFeedbackVector::invocation_count;
   using TorqueGeneratedFeedbackVector::set_invocation_count;
-  DECL_RELAXED_INT32_ACCESSORS(invocation_count)
-  inline void clear_invocation_count(RelaxedStoreTag tag);
+  DECL_RELAXED_UINT16_ACCESSORS(invocation_count)
+  inline void clear_invocation_count();
+  using TorqueGeneratedFeedbackVector::last_update_invocation_count;
+  using TorqueGeneratedFeedbackVector::set_last_update_invocation_count;
+  DECL_RELAXED_UINT16_ACCESSORS(last_update_invocation_count)
 
   // The [osr_urgency] controls when OSR is attempted, and is incremented as
   // the function becomes hotter. When the current loop depth is less than the
