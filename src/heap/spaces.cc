@@ -248,7 +248,8 @@ Address SpaceWithLinearArea::ComputeLimit(Address start, Address end,
 
     // Generated code may allocate inline from the linear allocation area for.
     // To make sure we can observe these allocations, we use a lower ©limit.
-    size_t step = allocation_counter_.NextBytes();
+    size_t step =
+        allocation_counter_.NextBytes(/* should_update_next_counter */ true);
     DCHECK_NE(step, 0);
     size_t rounded_step =
         RoundSizeDownToObjectAlignment(static_cast<int>(step - 1));
@@ -435,7 +436,7 @@ void SpaceWithLinearArea::InvokeAllocationObservers(
   }
 
   DCHECK_IMPLIES(allocation_counter_.IsActive(),
-                 (allocation_info_.limit() - allocation_info_.start()) <
+                 (allocation_info_.limit() - allocation_info_.start()) <=
                      allocation_counter_.NextBytes());
 }
 
