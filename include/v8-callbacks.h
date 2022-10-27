@@ -235,12 +235,13 @@ using LogEventCallback = void (*)(const char* name,
 
 // --- Crashkeys Callback ---
 enum class CrashKeyId {
-  kIsolateAddress,
-  kReadonlySpaceFirstPageAddress,
-  kMapSpaceFirstPageAddress,
   kCodeRangeBaseAddress,
   kCodeSpaceFirstPageAddress,
   kDumpType,
+  kIsolateAddress,
+  kMapSpaceFirstPageAddress,
+  kOldSpaceFirstPageAddress,
+  kReadonlySpaceFirstPageAddress,
   kSnapshotChecksumCalculated,
   kSnapshotChecksumExpected,
 };
