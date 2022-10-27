@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed5768ba_1eb7b970",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-27T17:51:47Z",
+      "side": 1,
+      "message": "Uh, why did you remove the trailing period here? According to the style guide it should be there.",
+      "parentUuid": "dff0079b_72c7de42",
+      "revId": "cd78f8e608f7ecf742a3e0baa53c098029fbe356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1b40291_32f8451e",
         "filename": "src/trap-handler/trap-handler.h",
         "patchSetId": 11
