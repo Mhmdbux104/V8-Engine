@@ -51,6 +51,24 @@
       "parentUuid": "9c549a59_f2dddcdd",
       "revId": "41c1ac631eb83b25e2a3e8df675f49f58cb1b249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5e83c5_88d5d55f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-10-27T15:25:40Z",
+      "side": 1,
+      "message": "Makes sense. Why not just embed the target JSGlobalProxy directly instead of loading the context? You could set it as a JSReceiverRef on ConvertReceiver and load it as a constant here.",
+      "parentUuid": "3e85feeb_5f49b9cf",
+      "revId": "41c1ac631eb83b25e2a3e8df675f49f58cb1b249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
