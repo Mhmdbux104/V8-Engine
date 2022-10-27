@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04debbbd_94fb7e2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-27T11:24:21Z",
+      "side": 1,
+      "message": "Thanks, this is looking much better. A few minor comments, then this is good to land from my side.",
+      "revId": "cd78f8e608f7ecf742a3e0baa53c098029fbe356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d6227b_5967f75d",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-27T11:24:21Z",
+      "side": 1,
+      "message": "Please update the comment.",
+      "revId": "cd78f8e608f7ecf742a3e0baa53c098029fbe356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b40291_32f8451e",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-27T11:24:21Z",
+      "side": 1,
+      "message": "`V8_OS_LINUX` also includes Android. We would need `(V8_OS_LINUX \u0026\u0026 !V8_OS_ANDROID)`, like above.\nI added the `v8_android_arm64_compile_dbg` bot which triggers the warning added in https://chromium-review.googlesource.com/c/v8/v8/+/3956130.",
+      "revId": "cd78f8e608f7ecf742a3e0baa53c098029fbe356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba69e62f_624948d1",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-27T11:24:21Z",
+      "side": 1,
+      "message": "Please make these `constexpr`.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 44
+      },
+      "revId": "cd78f8e608f7ecf742a3e0baa53c098029fbe356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ad93ad_ff25ce31",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-27T11:24:21Z",
+      "side": 1,
+      "message": "Why this new include?",
+      "revId": "cd78f8e608f7ecf742a3e0baa53c098029fbe356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
