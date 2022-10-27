@@ -127,8 +127,10 @@ class CompactInterpreterFrameState;
   V(CallBuiltin)                   \
   V(CallRuntime)                   \
   V(CallWithSpread)                \
+  V(CallKnownJSFunction)           \
   V(Construct)                     \
   V(ConstructWithSpread)           \
+  V(ConvertReceiver)               \
   V(CreateEmptyArrayLiteral)       \
   V(CreateArrayLiteral)            \
   V(CreateShallowArrayLiteral)     \
@@ -3892,6 +3894,48 @@ class CallWithSpread : public ValueNodeT<CallWithSpread> {
   const compiler::FeedbackSource feedback_;
 };
 
+class CallKnownJSFunction : public ValueNodeT<CallKnownJSFunction> {
+  using Base = ValueNodeT<CallKnownJSFunction>;
+
+ public:
+  // We assume function and context as fixed inputs.
+  static constexpr int kReceiverIndex = 0;
+  static constexpr int kFixedInputCount = 1;
+
+  // We need enough inputs to have these fixed inputs plus the maximum arguments
+  // to a function call.
+  static_assert(kMaxInputs >= kFixedInputCount + Code::kMaxArguments);
+
+  // This ctor is used when for variable input counts.
+  // Inputs must be initialized manually.
+  CallKnownJSFunction(uint64_t bitfield, const compiler::JSFunctionRef function,
+                      ValueNode* receiver)
+      : Base(bitfield), function_(function) {
+    set_input(kReceiverIndex, receiver);
+  }
+
+  static constexpr OpProperties kProperties = OpProperties::JSCall();
+
+  Input& receiver() { return input(kReceiverIndex); }
+  const Input& receiver() const { return input(kReceiverIndex); }
+  int num_args() const { return input_count() - kFixedInputCount; }
+  Input& arg(int i) { return input(i + kFixedInputCount); }
+  void set_arg(int i, ValueNode* node) {
+    set_input(i + kFixedInputCount, node);
+  }
+
+  compiler::SharedFunctionInfoRef shared_function_info() const {
+    return function_.shared();
+  }
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+ private:
+  const compiler::JSFunctionRef function_;
+};
+
 class ConstructWithSpread : public ValueNodeT<ConstructWithSpread> {
   using Base = ValueNodeT<ConstructWithSpread>;
 
@@ -3938,6 +3982,27 @@ class ConstructWithSpread : public ValueNodeT<ConstructWithSpread> {
 
  private:
   const compiler::FeedbackSource feedback_;
+};
+
+class ConvertReceiver : public FixedInputValueNodeT<2, ConvertReceiver> {
+  using Base = FixedInputValueNodeT<2, ConvertReceiver>;
+
+ public:
+  explicit ConvertReceiver(uint64_t bitfield, ConvertReceiverMode mode)
+      : Base(bitfield), mode_(mode) {}
+
+  Input& context_input() { return input(0); }
+  Input& receiver_input() { return input(1); }
+
+  // The implementation currently calls runtime.
+  static constexpr OpProperties kProperties = OpProperties::JSCall();
+
+  void AllocateVreg(MaglevVregAllocationState*);
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  ConvertReceiverMode mode_;
 };
 
 class IncreaseInterruptBudget

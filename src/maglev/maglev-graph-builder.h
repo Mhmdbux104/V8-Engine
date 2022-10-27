@@ -13,6 +13,7 @@
 #include "src/base/logging.h"
 #include "src/base/optional.h"
 #include "src/codegen/source-position-table.h"
+#include "src/common/globals.h"
 #include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/bytecode-liveness-map.h"
 #include "src/compiler/heap-refs.h"
@@ -982,6 +983,12 @@ class MaglevGraphBuilder {
   void InlineCallFromRegisters(int argc_count,
                                ConvertReceiverMode receiver_mode,
                                compiler::JSFunctionRef function);
+
+  ValueNode* GetConvertReceiver(compiler::JSFunctionRef function,
+                                ConvertReceiverMode mode, int operand_index);
+  bool TryBuildCallKnownJSFunction(compiler::JSFunctionRef function,
+                                   int argc_count,
+                                   ConvertReceiverMode receiver_mode);
 
   void BuildCallFromRegisterList(ConvertReceiverMode receiver_mode);
   void BuildCallFromRegisters(int argc_count,
