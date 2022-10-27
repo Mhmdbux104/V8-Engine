@@ -50,6 +50,15 @@ enum DynamicTiering : bool {
   kNoDynamicTiering = false
 };
 
+// The Arm architecture does not specify the results in memory of
+// partially-in-bound writes, which does not align with the wasm spec. This
+// affects when trap handlers can be used for OOB detection.
+#if V8_TARGET_ARCH_ARM64 && V8_HOST_ARCH_ARM64 && V8_OS_LINUX
+constexpr bool kPartialOOBWritesAreNoops = false;
+#else
+constexpr bool kPartialOOBWritesAreNoops = true;
+#endif
+
 // The {CompilationEnv} encapsulates the module data that is used during
 // compilation. CompilationEnvs are shareable across multiple compilations.
 struct CompilationEnv {
