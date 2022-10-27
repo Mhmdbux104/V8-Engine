@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9cce92_e23d150d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-27T12:29:43Z",
+      "side": 1,
+      "message": "Sorry, I never find the time to really fully review the whole code. Still need to look at the insertion logic and the bool specialization. Will hopefully come to this tomorrow. I like the switch the store pointers instead of sizes though.",
+      "revId": "7a7f6bfee95a11bf234c2015c496fb310f491534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac03b699_bbd16688",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-27T12:29:43Z",
+      "side": 1,
+      "message": "This method should be pretty similar to copy-assigning from another `ZoneVector`. What about adding an `assign` method that receives two iterators, moving the copy assignment logic there, and calling `assign` from the copy constructor and this assignment operator?",
+      "revId": "7a7f6bfee95a11bf234c2015c496fb310f491534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
