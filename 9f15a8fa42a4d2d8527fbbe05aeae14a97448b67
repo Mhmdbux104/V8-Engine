@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2a23228_447af919",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-27T09:59:55Z",
+      "side": 1,
+      "message": "Thank you for the patch, I think it looks nice! I have one suggestion to avoid reducing the number of bits for `invocation_count`.",
+      "revId": "9f15a8fa42a4d2d8527fbbe05aeae14a97448b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cca33f6_6405bf89",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-27T09:59:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure if 16bit are enough for the `invocation_count`. But you don\u0027t actually need to remember the exact number of invocations when the feedback was updated, it\u0027s enough to know if there was a feedback update when the `invocation_count` was bigger than `v8_flags.max_feedback_stable_invocation_count_to_trigger_early_turbo`, no?\nSo maybe one bit in the `FeedbackVector` is enough to store this information, there is enough space in `FeedbackVectorFlags` by taking one more bit from `all_your_bits_are_belong_to_jgruber`.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "9f15a8fa42a4d2d8527fbbe05aeae14a97448b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
