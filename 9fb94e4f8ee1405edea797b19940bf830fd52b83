@@ -16,6 +16,23 @@
       "message": "PTAL. This is the only difference I found by using a script.",
       "revId": "9fb94e4f8ee1405edea797b19940bf830fd52b83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d75c00_23c6489f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-10-27T10:31:49Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9fb94e4f8ee1405edea797b19940bf830fd52b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
