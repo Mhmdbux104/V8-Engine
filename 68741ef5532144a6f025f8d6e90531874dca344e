@@ -16,6 +16,23 @@
       "message": "Fixed the OSB cctest too, PTAL.",
       "revId": "68741ef5532144a6f025f8d6e90531874dca344e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f84ce87_802ed161",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-27T08:45:36Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "68741ef5532144a6f025f8d6e90531874dca344e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
