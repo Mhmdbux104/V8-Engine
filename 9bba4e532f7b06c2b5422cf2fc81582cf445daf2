@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d10610f5_d07af64f",
+        "filename": "src/heap/allocation-observer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-27T11:33:01Z",
+      "side": 1,
+      "message": "I\u0027m using this as a way to tell the GC that it should query the step size again even we haven\u0027t reached the previous step.\nWe generally assume that step size is never 0, so when new space is full I return",
+      "range": {
+        "startLine": 54,
+        "startChar": 15,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "9bba4e532f7b06c2b5422cf2fc81582cf445daf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2326cd_5dbc1dbb",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-10-27T11:33:01Z",
+      "side": 1,
+      "message": "Moved the scope out of the collectors to make sure observers are disabled until we finish shrinking/growing and the new capacity is set.",
+      "range": {
+        "startLine": 2239,
+        "startChar": 4,
+        "endLine": 2239,
+        "endChar": 33
+      },
+      "revId": "9bba4e532f7b06c2b5422cf2fc81582cf445daf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
