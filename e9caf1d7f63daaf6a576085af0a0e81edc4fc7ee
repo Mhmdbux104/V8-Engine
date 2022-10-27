@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7f78ca3_f5390046",
+        "filename": "builders/try.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-10-27T13:31:59Z",
+      "side": 0,
+      "message": "Ah, actually, here I managed to introduce a little bug. Need to fix that. I probably keep this bot for now and need to change its name, since it has a special meaning due to this property...",
+      "range": {
+        "startLine": 333,
+        "startChar": 18,
+        "endLine": 333,
+        "endChar": 43
+      },
+      "revId": "e9caf1d7f63daaf6a576085af0a0e81edc4fc7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
