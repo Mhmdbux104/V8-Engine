@@ -34,6 +34,24 @@
       "parentUuid": "714592b0_e61e566d",
       "revId": "a84e493da0dbdcf3f335085688ae803e07ba0d0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd16b24_b0fdd93d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-10-27T10:07:30Z",
+      "side": 1,
+      "message": "Thank you, looks good!\n\n1. Yes, we would like to replace the Turbofan sea-of-nodes IR everywhere, but we\u0027ll have to see how it goes. For now, we focus on JS JIT code.\n2. It will take a while to replace sea of nodes completely, so if it improves performance, I think it makes sense to still update the old `MachineOperatorReducer`. But if it\u0027s just about code cleanup, I don\u0027t think it makes sense to spend much effort.",
+      "parentUuid": "e718c186_d7984bcc",
+      "revId": "a84e493da0dbdcf3f335085688ae803e07ba0d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
