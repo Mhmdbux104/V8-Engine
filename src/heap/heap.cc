@@ -37,6 +37,7 @@
 #include "src/flags/flags.h"
 #include "src/handles/global-handles-inl.h"
 #include "src/handles/traced-handles.h"
+#include "src/heap/allocation-observer.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/base/stack.h"
 #include "src/heap/basic-memory-chunk.h"
@@ -185,27 +186,55 @@ void Heap::SetSerializedGlobalProxySizes(FixedArray sizes) {
 void Heap::SetBasicBlockProfilingData(Handle<ArrayList> list) {
   set_basic_block_profiling_data(*list);
 }
-class ScavengeTaskObserver final : public AllocationObserver {
- public:
-  ScavengeTaskObserver(Heap* heap, intptr_t step_size)
-      : AllocationObserver(step_size), heap_(heap) {}
 
-  void Step(int bytes_allocated, Address, size_t) override {
-    heap_->ScheduleScavengeTaskIfNeeded();
+class YoungGenerationTaskObserver : public AllocationObserver {
+ public:
+  explicit YoungGenerationTaskObserver(Heap* heap)
+      : AllocationObserver(kNotUsingFixedStepSize), heap_(heap) {}
+
+  intptr_t GetNextStepSizeImpl(size_t new_space_threshold) const {
+    size_t new_space_size = heap_->new_space()->Size();
+    if (new_space_size < new_space_threshold) {
+      return new_space_threshold - new_space_size;
+    }
+    size_t new_space_capacity = heap_->new_space()->Capacity();
+    if (new_space_size < new_space_capacity) {
+      return new_space_capacity - new_space_size;
+    }
+    // New space is full. This will trigger either a GC or using a parked
+    // allocation. In both cases the step size will be recomputed after size
+    // (and capacity) are updated. In the meantine return the full capacity to
+    // not impose further limitations.
+    return new_space_capacity;
   }
 
- private:
+  bool DynamicStepSize() const override { return true; }
+
+ protected:
   Heap* heap_;
 };
 
-class MinorMCTaskObserver final : public AllocationObserver {
+class ScavengeTaskObserver final : public YoungGenerationTaskObserver {
  public:
-  static constexpr size_t kStepSize = 64 * KB;
+  explicit ScavengeTaskObserver(Heap* heap)
+      : YoungGenerationTaskObserver(heap) {}
 
-  MinorMCTaskObserver(Heap* heap, intptr_t step_size)
-      : AllocationObserver(step_size), heap_(heap) {}
+  void Step(int bytes_allocated, Address, size_t) final {
+    heap_->ScheduleScavengeTaskIfNeeded();
+  }
 
-  void Step(int bytes_allocated, Address, size_t) override {
+  intptr_t GetNextStepSize() const final {
+    return GetNextStepSizeImpl(
+        ScavengeJob::YoungGenerationTaskTriggerSize(heap_));
+  }
+};
+
+class MinorMCTaskObserver final : public YoungGenerationTaskObserver {
+ public:
+  explicit MinorMCTaskObserver(Heap* heap)
+      : YoungGenerationTaskObserver(heap) {}
+
+  void Step(int bytes_allocated, Address, size_t) final {
     if (v8_flags.concurrent_minor_mc_marking) {
       if (heap_->incremental_marking()->IsMinorMarking()) {
         heap_->concurrent_marking()->RescheduleJobIfNeeded(
@@ -216,8 +245,9 @@ class MinorMCTaskObserver final : public AllocationObserver {
     heap_->StartMinorMCIncrementalMarkingIfNeeded();
   }
 
- private:
-  Heap* heap_;
+  intptr_t GetNextStepSize() const final {
+    return GetNextStepSizeImpl(heap_->MinorMCTaskTriggerSize());
+  }
 };
 
 Heap::Heap()
@@ -2201,70 +2231,76 @@ size_t Heap::PerformGarbageCollection(
   size_t start_young_generation_size =
       NewSpaceSize() + (new_lo_space() ? new_lo_space()->SizeOfObjects() : 0);
 
-  if (collector == GarbageCollector::MARK_COMPACTOR) {
-    MarkCompact();
-  } else if (collector == GarbageCollector::MINOR_MARK_COMPACTOR) {
-    MinorMarkCompact();
-  } else {
-    DCHECK_EQ(GarbageCollector::SCAVENGER, collector);
-    Scavenge();
-  }
-
-  pretenuring_handler_.ProcessPretenuringFeedback();
-
-  UpdateSurvivalStatistics(static_cast<int>(start_young_generation_size));
-  ConfigureInitialOldGenerationSize();
-
-  if (collector != GarbageCollector::MARK_COMPACTOR) {
-    // Objects that died in the new space might have been accounted
-    // as bytes marked ahead of schedule by the incremental marker.
-    incremental_marking()->UpdateMarkedBytesAfterScavenge(
-        start_young_generation_size - SurvivedYoungObjectSize());
-  }
-
-  isolate_->counters()->objs_since_last_young()->Set(0);
-
-  isolate_->eternal_handles()->PostGarbageCollectionProcessing();
-
-  // Update relocatables.
-  Relocatable::PostGarbageCollectionProcessing(isolate_);
-
   size_t freed_global_handles;
 
   {
-    TRACE_GC(tracer(), GCTracer::Scope::HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES);
-    // First round weak callbacks are not supposed to allocate and trigger
-    // nested GCs.
-    freed_global_handles =
-        isolate_->global_handles()->InvokeFirstPassWeakCallbacks();
-  }
+    // Make sure allocation observers are disabled until the new new space
+    // capacity is set in the epilogue.
+    PauseAllocationObserversScope pause_observers(this);
 
-  if (collector == GarbageCollector::MARK_COMPACTOR) {
-    TRACE_GC(tracer(), GCTracer::Scope::HEAP_EMBEDDER_TRACING_EPILOGUE);
-    // TraceEpilogue may trigger operations that invalidate global handles. It
-    // has to be called *after* all other operations that potentially touch and
-    // reset global handles. It is also still part of the main garbage
-    // collection pause and thus needs to be called *before* any operation that
-    // can potentially trigger recursive garbage
-    local_embedder_heap_tracer()->TraceEpilogue();
-  }
+    if (collector == GarbageCollector::MARK_COMPACTOR) {
+      MarkCompact();
+    } else if (collector == GarbageCollector::MINOR_MARK_COMPACTOR) {
+      MinorMarkCompact();
+    } else {
+      DCHECK_EQ(GarbageCollector::SCAVENGER, collector);
+      Scavenge();
+    }
+
+    pretenuring_handler_.ProcessPretenuringFeedback();
+
+    UpdateSurvivalStatistics(static_cast<int>(start_young_generation_size));
+    ConfigureInitialOldGenerationSize();
+
+    if (collector != GarbageCollector::MARK_COMPACTOR) {
+      // Objects that died in the new space might have been accounted
+      // as bytes marked ahead of schedule by the incremental marker.
+      incremental_marking()->UpdateMarkedBytesAfterScavenge(
+          start_young_generation_size - SurvivedYoungObjectSize());
+    }
+
+    isolate_->counters()->objs_since_last_young()->Set(0);
+
+    isolate_->eternal_handles()->PostGarbageCollectionProcessing();
+
+    // Update relocatables.
+    Relocatable::PostGarbageCollectionProcessing(isolate_);
+
+    {
+      TRACE_GC(tracer(), GCTracer::Scope::HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES);
+      // First round weak callbacks are not supposed to allocate and trigger
+      // nested GCs.
+      freed_global_handles =
+          isolate_->global_handles()->InvokeFirstPassWeakCallbacks();
+    }
+
+    if (collector == GarbageCollector::MARK_COMPACTOR) {
+      TRACE_GC(tracer(), GCTracer::Scope::HEAP_EMBEDDER_TRACING_EPILOGUE);
+      // TraceEpilogue may trigger operations that invalidate global handles. It
+      // has to be called *after* all other operations that potentially touch
+      // and reset global handles. It is also still part of the main garbage
+      // collection pause and thus needs to be called *before* any operation
+      // that can potentially trigger recursive garbage
+      local_embedder_heap_tracer()->TraceEpilogue();
+    }
 
 #if defined(CPPGC_YOUNG_GENERATION)
-  // Schedule Oilpan's Minor GC. Since the minor GC doesn't support conservative
-  // stack scanning, do it only when Scavenger runs from task, which is
-  // non-nestable.
-  if (cpp_heap() && IsYoungGenerationCollector(collector)) {
-    const bool with_stack = (gc_reason != GarbageCollectionReason::kTask);
-    CppHeap::From(cpp_heap())
-        ->RunMinorGCIfNeeded(with_stack
-                                 ? CppHeap::StackState::kMayContainHeapPointers
-                                 : CppHeap::StackState::kNoHeapPointers);
-  }
+    // Schedule Oilpan's Minor GC. Since the minor GC doesn't support
+    // conservative stack scanning, do it only when Scavenger runs from task,
+    // which is non-nestable.
+    if (cpp_heap() && IsYoungGenerationCollector(collector)) {
+      const bool with_stack = (gc_reason != GarbageCollectionReason::kTask);
+      CppHeap::From(cpp_heap())
+          ->RunMinorGCIfNeeded(
+              with_stack ? CppHeap::StackState::kMayContainHeapPointers
+                         : CppHeap::StackState::kNoHeapPointers);
+    }
 #endif  // defined(CPPGC_YOUNG_GENERATION)
 
-  RecomputeLimits(collector);
+    RecomputeLimits(collector);
 
-  GarbageCollectionEpilogueInSafepoint(collector);
+    GarbageCollectionEpilogueInSafepoint(collector);
+  }
 
   tracer()->StopInSafepoint();
 
@@ -2526,8 +2562,6 @@ void Heap::CallGCEpilogueCallbacks(GCType gc_type, GCCallbackFlags flags) {
 }
 
 void Heap::MarkCompact() {
-  PauseAllocationObserversScope pause_observers(this);
-
   SetGCState(MARK_COMPACT);
 
   PROFILE(isolate_, CodeMovingGCEvent());
@@ -2572,7 +2606,6 @@ void Heap::MinorMarkCompact() {
   DCHECK(new_space());
   DCHECK(!incremental_marking()->IsMajorMarking());
 
-  PauseAllocationObserversScope pause_observers(this);
   SetGCState(MINOR_MARK_COMPACT);
 
   TRACE_GC(tracer(), GCTracer::Scope::MINOR_MC);
@@ -2648,9 +2681,6 @@ void Heap::Scavenge() {
       isolate()->shared_isolate() ? isolate()->shared_isolate()->heap()
                                   : nullptr);
 
-  // Bump-pointer allocations done during scavenge are not real allocations.
-  // Pause the inline allocation steps.
-  PauseAllocationObserversScope pause_observers(this);
   IncrementalMarking::PauseBlackAllocationScope pause_black_allocation(
       incremental_marking());
 
@@ -5574,14 +5604,12 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
       // MinorMC, and to finalize concurrent MinorMC. The condition
       // v8_flags.concurrent_minor_mc_marking can then be changed to
       // v8_flags.minor_mc (here and at the RemoveAllocationObserver call site).
-      minor_mc_task_observer_.reset(
-          new MinorMCTaskObserver(this, MinorMCTaskObserver::kStepSize));
+      minor_mc_task_observer_.reset(new MinorMCTaskObserver(this));
       new_space()->AddAllocationObserver(minor_mc_task_observer_.get());
     } else {
       // ScavengeJob is used by atomic MinorMC and Scavenger.
       scavenge_job_.reset(new ScavengeJob());
-      scavenge_task_observer_.reset(
-          new ScavengeTaskObserver(this, ScavengeJob::kStepSize));
+      scavenge_task_observer_.reset(new ScavengeTaskObserver(this));
       new_space()->AddAllocationObserver(scavenge_task_observer_.get());
     }
   }

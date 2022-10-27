@@ -76,7 +76,7 @@ void AllocationCounter::AdvanceAllocationObservers(size_t allocated) {
   }
 
   DCHECK(!step_in_progress_);
-  DCHECK_LT(allocated, next_counter_ - current_counter_);
+  DCHECK_LE(allocated, next_counter_ - current_counter_);
   current_counter_ += allocated;
 }
 
@@ -158,6 +158,28 @@ void AllocationCounter::InvokeAllocationObservers(Address soon_object,
 
   next_counter_ = current_counter_ + step_size;
   step_in_progress_ = false;
+}
+
+void AllocationCounter::UpdateNextCounter() {
+  DCHECK(!step_in_progress_);
+  size_t next_counter = 0;
+
+  DCHECK(pending_added_.empty());
+  DCHECK(pending_removed_.empty());
+
+  for (AllocationObserverCounter& aoc : observers_) {
+    if (aoc.observer_->DynamicStepSize()) {
+      size_t observer_step_size = aoc.observer_->GetNextStepSize();
+
+      aoc.prev_counter_ = current_counter_;
+      aoc.next_counter_ = current_counter_ + observer_step_size;
+    }
+
+    next_counter = next_counter ? std::min(next_counter, aoc.next_counter_)
+                                : aoc.next_counter_;
+  }
+
+  next_counter_ = next_counter;
 }
 
 PauseAllocationObserversScope::PauseAllocationObserversScope(Heap* heap)
