@@ -33,6 +33,24 @@
       "message": "You need to load the global proxy of the native context of the called function, not the global proxy of the current context. This is incorrect if target-\u003enative_context() !\u003d function_we_are_optimizing-\u003enative_context()",
       "revId": "41c1ac631eb83b25e2a3e8df675f49f58cb1b249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e85feeb_5f49b9cf",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1377944
+      },
+      "writtenOn": "2022-10-27T14:59:08Z",
+      "side": 1,
+      "message": "I passed the target context to the IR.\nrsi should be the target context here.\nSee comment in the graph builder.",
+      "parentUuid": "9c549a59_f2dddcdd",
+      "revId": "41c1ac631eb83b25e2a3e8df675f49f58cb1b249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
