@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "215f30e9_fb1b0017",
+        "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-10-28T08:24:18Z",
+      "side": 1,
+      "message": "Yes, host should be equal to the target here, but I have assumed that the target is arm64 if the host is. I didn\u0027t think that the build system supported anything else (except simulating on a x64 host).\n\nSplitting out the test file changes makes sense to me. I\u0027ve wrapped the test with V8_TRAP_HANDLER_SUPPORTED and changed to only querying the host: https://chromium-review.googlesource.com/c/v8/v8/+/3990564",
+      "parentUuid": "474bf75c_90606527",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "01d4b1c4194007abd71a55c0a3799bc7bc98589a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd98ea78_ca527f95",
         "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
         "patchSetId": 12
@@ -54,6 +78,24 @@
       "writtenOn": "2022-10-28T00:32:34Z",
       "side": 1,
       "message": "This line gets a compile error on https://ci.chromium.org/p/v8/builders/try/v8_android_arm64_compile_dbg/b8799129705277530977.\n\n../../test/unittests/wasm/trap-handler-x64-arm64-unittest.cc:211:20: error: member reference type \u0027mcontext_t\u0027 (aka \u0027sigcontext\u0027) is not a pointer; did you mean to use \u0027.\u0027?\n\nSince this is not intended to work on Android at the moment, we could address that by enclosing the tests in \"#if V8_TRAP_HANDLER_SUPPORTED\".",
+      "revId": "01d4b1c4194007abd71a55c0a3799bc7bc98589a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9a51cf_bd3877f6",
+        "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-10-28T08:24:18Z",
+      "side": 1,
+      "message": "If we can\u0027t check for android in BUILD.gn, then I guess this is the only way?",
+      "parentUuid": "cd98ea78_ca527f95",
       "revId": "01d4b1c4194007abd71a55c0a3799bc7bc98589a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
