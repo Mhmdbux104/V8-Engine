@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20750b5b_c0eead27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-28T09:35:09Z",
+      "side": 1,
+      "message": "Interesting CL... :)",
+      "revId": "149469d4ada8dbe7c43a5b3bcc2024368e32bd80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c410355b_0860f34f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-28T09:35:09Z",
+      "side": 1,
+      "message": "One could also return `base::Optional\u003cNodeInfo*\u003e` instead.\n\nSo for instance:\n```\n  NodeInfo* known_type \u003d EnsureType(object, NodeType::kString);\n  if (!known_type) return;\n  AddNewNode\u003cCheckString\u003e({object}, GetCheckType(*known_type));\n```",
+      "range": {
+        "startLine": 1170,
+        "startChar": 0,
+        "endLine": 1170,
+        "endChar": 35
+      },
+      "revId": "149469d4ada8dbe7c43a5b3bcc2024368e32bd80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126de4ca_cefcd561",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-28T09:35:09Z",
+      "side": 1,
+      "message": "I guess this was done! 😊",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 80
+      },
+      "revId": "149469d4ada8dbe7c43a5b3bcc2024368e32bd80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac0d343_7acd9908",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-28T09:35:09Z",
+      "side": 1,
+      "message": "Nice! I was thinking about the same line as this...",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 26
+      },
+      "revId": "149469d4ada8dbe7c43a5b3bcc2024368e32bd80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
