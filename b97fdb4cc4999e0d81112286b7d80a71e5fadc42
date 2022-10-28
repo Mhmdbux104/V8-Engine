@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7381f1c9_d12041e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-10-28T17:05:00Z",
+      "side": 1,
+      "message": "Here are the numbers I got locally - I think theoratically, fewer runtime calls \u003d lower overhead, but I can\u0027t spot any significant difference from the numbers, though..not sure if it has something to do with how the benchmarks are written. The --prof results show that a significant amount of time was spent on GC.\n\n```\n2022-10-27 16:16:50,967 INFO      \u003e\u003e\u003e Running suite: JSTests/ClassFields/EvaluateClassOpt\n2022-10-27 16:17:01,492 INFO      \u003e\u003e\u003e Stdout (#1):\nEvaluateSinglePublicFieldClassOpt-ClassFields(Score): 830\nEvaluateMultiPublicFieldClassOpt-ClassFields(Score): 800\nEvaluateSinglePrivateFieldClassOpt-ClassFields(Score): 758\nEvaluateMultiPrivateFieldClassOpt-ClassFields(Score): 767\nEvaluateSinglePrivateMethodClassOpt-ClassFields(Score): 1416\nEvaluateMultiPrivateMethodClassOpt-ClassFields(Score): 1127\nEvaluateSinglePrivateAccessorClassOpt-ClassFields(Score): 1168\nEvaluateMultiPrivateAccessorClassOpt-ClassFields(Score): 770\nEvaluateSingleComputedFieldClassOpt-ClassFields(Score): 865\nEvaluateMultiComputedFieldClassOpt-ClassFields(Score): 838\n\n2022-10-27 16:17:11,878 INFO      \u003e\u003e\u003e Stdout (#1) - secondary:\nEvaluateSinglePublicFieldClassOpt-ClassFields(Score): 819\nEvaluateMultiPublicFieldClassOpt-ClassFields(Score): 826\nEvaluateSinglePrivateFieldClassOpt-ClassFields(Score): 779\nEvaluateMultiPrivateFieldClassOpt-ClassFields(Score): 781\nEvaluateSinglePrivateMethodClassOpt-ClassFields(Score): 1467\nEvaluateMultiPrivateMethodClassOpt-ClassFields(Score): 1130\nEvaluateSinglePrivateAccessorClassOpt-ClassFields(Score): 1198\nEvaluateMultiPrivateAccessorClassOpt-ClassFields(Score): 794\nEvaluateSingleComputedFieldClassOpt-ClassFields(Score): 813\nEvaluateMultiComputedFieldClassOpt-ClassFields(Score): 788\n\n2022-10-27 16:17:21,977 INFO      \u003e\u003e\u003e Stdout (#2):\nEvaluateSinglePublicFieldClassOpt-ClassFields(Score): 775\nEvaluateMultiPublicFieldClassOpt-ClassFields(Score): 794\nEvaluateSinglePrivateFieldClassOpt-ClassFields(Score): 766\nEvaluateMultiPrivateFieldClassOpt-ClassFields(Score): 744\nEvaluateSinglePrivateMethodClassOpt-ClassFields(Score): 1357\nEvaluateMultiPrivateMethodClassOpt-ClassFields(Score): 1128\nEvaluateSinglePrivateAccessorClassOpt-ClassFields(Score): 1198\nEvaluateMultiPrivateAccessorClassOpt-ClassFields(Score): 764\nEvaluateSingleComputedFieldClassOpt-ClassFields(Score): 850\nEvaluateMultiComputedFieldClassOpt-ClassFields(Score): 808\n\n2022-10-27 16:17:32,083 INFO      \u003e\u003e\u003e Stdout (#2) - secondary:\nEvaluateSinglePublicFieldClassOpt-ClassFields(Score): 833\nEvaluateMultiPublicFieldClassOpt-ClassFields(Score): 755\nEvaluateSinglePrivateFieldClassOpt-ClassFields(Score): 648\nEvaluateMultiPrivateFieldClassOpt-ClassFields(Score): 673\nEvaluateSinglePrivateMethodClassOpt-ClassFields(Score): 1306\nEvaluateMultiPrivateMethodClassOpt-ClassFields(Score): 1037\nEvaluateSinglePrivateAccessorClassOpt-ClassFields(Score): 1134\nEvaluateMultiPrivateAccessorClassOpt-ClassFields(Score): 797\nEvaluateSingleComputedFieldClassOpt-ClassFields(Score): 849\nEvaluateMultiComputedFieldClassOpt-ClassFields(Score): 785\n\n2022-10-27 16:17:42,168 INFO      \u003e\u003e\u003e Stdout (#3):\nEvaluateSinglePublicFieldClassOpt-ClassFields(Score): 823\nEvaluateMultiPublicFieldClassOpt-ClassFields(Score): 818\nEvaluateSinglePrivateFieldClassOpt-ClassFields(Score): 737\nEvaluateMultiPrivateFieldClassOpt-ClassFields(Score): 788\nEvaluateSinglePrivateMethodClassOpt-ClassFields(Score): 1497\nEvaluateMultiPrivateMethodClassOpt-ClassFields(Score): 1097\nEvaluateSinglePrivateAccessorClassOpt-ClassFields(Score): 1164\nEvaluateMultiPrivateAccessorClassOpt-ClassFields(Score): 708\nEvaluateSingleComputedFieldClassOpt-ClassFields(Score): 772\nEvaluateMultiComputedFieldClassOpt-ClassFields(Score): 794\n\n2022-10-27 16:17:52,272 INFO      \u003e\u003e\u003e Stdout (#3) - secondary:\nEvaluateSinglePublicFieldClassOpt-ClassFields(Score): 803\nEvaluateMultiPublicFieldClassOpt-ClassFields(Score): 839\nEvaluateSinglePrivateFieldClassOpt-ClassFields(Score): 791\nEvaluateMultiPrivateFieldClassOpt-ClassFields(Score): 758\nEvaluateSinglePrivateMethodClassOpt-ClassFields(Score): 1351\nEvaluateMultiPrivateMethodClassOpt-ClassFields(Score): 1126\nEvaluateSinglePrivateAccessorClassOpt-ClassFields(Score): 1176\nEvaluateMultiPrivateAccessorClassOpt-ClassFields(Score): 755\nEvaluateSingleComputedFieldClassOpt-ClassFields(Score): 817\nEvaluateMultiComputedFieldClassOpt-ClassFields(Score): 793\n\n2022-10-27 16:17:52,273 INFO      \u003e\u003e\u003e Running suite: JSTests/ClassFields/EvaluateClassNoOpt\n2022-10-27 16:18:02,365 INFO      \u003e\u003e\u003e Stdout (#1):\nEvaluateSinglePublicFieldClassNoOpt-ClassFields(Score): 818\nEvaluateMultiPublicFieldClassNoOpt-ClassFields(Score): 863\nEvaluateSinglePrivateFieldClassNoOpt-ClassFields(Score): 794\nEvaluateMultiPrivateFieldClassNoOpt-ClassFields(Score): 758\nEvaluateSinglePrivateMethodClassNoOpt-ClassFields(Score): 1443\nEvaluateMultiPrivateMethodClassNoOpt-ClassFields(Score): 1085\nEvaluateSinglePrivateAccessorClassNoOpt-ClassFields(Score): 1096\nEvaluateMultiPrivateAccessorClassNoOpt-ClassFields(Score): 736\nEvaluateSingleComputedFieldClassNoOpt-ClassFields(Score): 758\nEvaluateMultiComputedFieldClassNoOpt-ClassFields(Score): 719\n\n2022-10-27 16:18:12,462 INFO      \u003e\u003e\u003e Stdout (#1) - secondary:\nEvaluateSinglePublicFieldClassNoOpt-ClassFields(Score): 833\nEvaluateMultiPublicFieldClassNoOpt-ClassFields(Score): 762\nEvaluateSinglePrivateFieldClassNoOpt-ClassFields(Score): 744\nEvaluateMultiPrivateFieldClassNoOpt-ClassFields(Score): 769\nEvaluateSinglePrivateMethodClassNoOpt-ClassFields(Score): 1358\nEvaluateMultiPrivateMethodClassNoOpt-ClassFields(Score): 1117\nEvaluateSinglePrivateAccessorClassNoOpt-ClassFields(Score): 1124\nEvaluateMultiPrivateAccessorClassNoOpt-ClassFields(Score): 755\nEvaluateSingleComputedFieldClassNoOpt-ClassFields(Score): 796\nEvaluateMultiComputedFieldClassNoOpt-ClassFields(Score): 728\n\n2022-10-27 16:18:22,567 INFO      \u003e\u003e\u003e Stdout (#2):\nEvaluateSinglePublicFieldClassNoOpt-ClassFields(Score): 770\nEvaluateMultiPublicFieldClassNoOpt-ClassFields(Score): 849\nEvaluateSinglePrivateFieldClassNoOpt-ClassFields(Score): 795\nEvaluateMultiPrivateFieldClassNoOpt-ClassFields(Score): 769\nEvaluateSinglePrivateMethodClassNoOpt-ClassFields(Score): 1365\nEvaluateMultiPrivateMethodClassNoOpt-ClassFields(Score): 1077\nEvaluateSinglePrivateAccessorClassNoOpt-ClassFields(Score): 1148\nEvaluateMultiPrivateAccessorClassNoOpt-ClassFields(Score): 730\nEvaluateSingleComputedFieldClassNoOpt-ClassFields(Score): 799\nEvaluateMultiComputedFieldClassNoOpt-ClassFields(Score): 734\n\n2022-10-27 16:18:32,654 INFO      \u003e\u003e\u003e Stdout (#2) - secondary:\nEvaluateSinglePublicFieldClassNoOpt-ClassFields(Score): 735\nEvaluateMultiPublicFieldClassNoOpt-ClassFields(Score): 772\nEvaluateSinglePrivateFieldClassNoOpt-ClassFields(Score): 760\nEvaluateMultiPrivateFieldClassNoOpt-ClassFields(Score): 750\nEvaluateSinglePrivateMethodClassNoOpt-ClassFields(Score): 1393\nEvaluateMultiPrivateMethodClassNoOpt-ClassFields(Score): 1049\nEvaluateSinglePrivateAccessorClassNoOpt-ClassFields(Score): 1119\nEvaluateMultiPrivateAccessorClassNoOpt-ClassFields(Score): 750\nEvaluateSingleComputedFieldClassNoOpt-ClassFields(Score): 758\nEvaluateMultiComputedFieldClassNoOpt-ClassFields(Score): 706\n\n2022-10-27 16:18:42,763 INFO      \u003e\u003e\u003e Stdout (#3):\nEvaluateSinglePublicFieldClassNoOpt-ClassFields(Score): 797\nEvaluateMultiPublicFieldClassNoOpt-ClassFields(Score): 791\nEvaluateSinglePrivateFieldClassNoOpt-ClassFields(Score): 737\nEvaluateMultiPrivateFieldClassNoOpt-ClassFields(Score): 759\nEvaluateSinglePrivateMethodClassNoOpt-ClassFields(Score): 1289\nEvaluateMultiPrivateMethodClassNoOpt-ClassFields(Score): 1060\nEvaluateSinglePrivateAccessorClassNoOpt-ClassFields(Score): 1133\nEvaluateMultiPrivateAccessorClassNoOpt-ClassFields(Score): 720\nEvaluateSingleComputedFieldClassNoOpt-ClassFields(Score): 807\nEvaluateMultiComputedFieldClassNoOpt-ClassFields(Score): 754\n\n2022-10-27 16:18:52,846 INFO      \u003e\u003e\u003e Stdout (#3) - secondary:\nEvaluateSinglePublicFieldClassNoOpt-ClassFields(Score): 808\nEvaluateMultiPublicFieldClassNoOpt-ClassFields(Score): 853\nEvaluateSinglePrivateFieldClassNoOpt-ClassFields(Score): 794\nEvaluateMultiPrivateFieldClassNoOpt-ClassFields(Score): 739\nEvaluateSinglePrivateMethodClassNoOpt-ClassFields(Score): 1370\nEvaluateMultiPrivateMethodClassNoOpt-ClassFields(Score): 1090\nEvaluateSinglePrivateAccessorClassNoOpt-ClassFields(Score): 1095\nEvaluateMultiPrivateAccessorClassNoOpt-ClassFields(Score): 758\nEvaluateSingleComputedFieldClassNoOpt-ClassFields(Score): 827\nEvaluateMultiComputedFieldClassNoOpt-ClassFields(Score): 746\n```",
+      "parentUuid": "0d5e05bf_4b776209",
+      "range": {
+        "startLine": 21,
+        "startChar": 43,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "b97fdb4cc4999e0d81112286b7d80a71e5fadc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "31a33ee9_2a33ec90",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e4c6e1a_ac6da414",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2599,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-10-28T17:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcde06c3_7db0fcce",
+      "range": {
+        "startLine": 2592,
+        "startChar": 0,
+        "endLine": 2599,
+        "endChar": 0
+      },
+      "revId": "b97fdb4cc4999e0d81112286b7d80a71e5fadc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf172eac_cc73650a",
@@ -128,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18266bd_6a9b1360",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-10-28T17:05:00Z",
+      "side": 1,
+      "message": "I added a comment to the `needs_define_class_call` definition (and renamed that to `needs_define_class_private_names` because it\u0027s now only used for the private names).",
+      "parentUuid": "3904ae6a_31b0f314",
+      "range": {
+        "startLine": 2637,
+        "startChar": 6,
+        "endLine": 2637,
+        "endChar": 70
+      },
+      "revId": "b97fdb4cc4999e0d81112286b7d80a71e5fadc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2b92063_2f9776a2",
@@ -153,6 +225,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e6df32e_b07cff22",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-10-28T17:05:00Z",
+      "side": 1,
+      "message": "It could be the remains of fixing a scope mismatch edge-case, but the code has changed a bit since then so it does seem superfluous now. I\u0027ve removed it and let\u0027s see if any tests fail because of this. If not we can keep it simplified, thanks!",
+      "parentUuid": "a2b92063_2f9776a2",
+      "range": {
+        "startLine": 625,
+        "startChar": 2,
+        "endLine": 625,
+        "endChar": 46
+      },
+      "revId": "b97fdb4cc4999e0d81112286b7d80a71e5fadc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47b70bcf_3a396802",
         "filename": "src/runtime/runtime-classes.cc",
         "patchSetId": 6
@@ -164,6 +260,30 @@
       "writtenOn": "2022-10-20T09:49:49Z",
       "side": 1,
       "message": "Handle\u003cString\u003e name \u003d Handle\u003cString\u003e::cast(FixedArray::get(...)) should do the same thing, no? (If the cast fails, you should get a failure in debug mode etc.) In that version it\u0027s easier to see this creates only one handle for the name.",
+      "range": {
+        "startLine": 682,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 61
+      },
+      "revId": "b97fdb4cc4999e0d81112286b7d80a71e5fadc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aebbe66_76a4928b",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-10-28T17:05:00Z",
+      "side": 1,
+      "message": "Nice suggestion, thanks!",
+      "parentUuid": "47b70bcf_3a396802",
       "range": {
         "startLine": 682,
         "startChar": 0,
@@ -211,6 +331,30 @@
       "side": 1,
       "message": "I think unconditionally calling `context-\u003eset()` can trigger write barriers during marking, which will end up being slower.",
       "parentUuid": "31435897_65082801",
+      "range": {
+        "startLine": 705,
+        "startChar": 0,
+        "endLine": 707,
+        "endChar": 9
+      },
+      "revId": "b97fdb4cc4999e0d81112286b7d80a71e5fadc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a3b65b_621b49e3",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-10-28T17:05:00Z",
+      "side": 1,
+      "message": "This was the byproduct of trying to see if the performance improvement can be made more significant, but it didn\u0027t seem to make a difference in the current benchmarks. Nonetheless theoretically it should improve things a bit, like what Shu said, and it\u0027s not complicating much..",
+      "parentUuid": "08e80be3_d3afd9b6",
       "range": {
         "startLine": 705,
         "startChar": 0,
