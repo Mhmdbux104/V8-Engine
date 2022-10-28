@@ -14,7 +14,7 @@
 namespace heap {
 namespace base {
 
-using IterateStackCallback = void (*)(const Stack*, StackVisitor*, intptr_t*);
+using IterateStackCallback = Stack::Callback<const Stack, StackVisitor>;
 extern "C" void PushAllRegistersAndIterateStack(const Stack*, StackVisitor*,
                                                 IterateStackCallback);
 
@@ -151,7 +151,7 @@ void IteratePointersImpl(const Stack* stack, StackVisitor* visitor,
 
 void Stack::IteratePointers(StackVisitor* visitor) const {
   DCHECK_NOT_NULL(stack_start_);
-  PushAllRegistersAndIterateStack(this, visitor, &IteratePointersImpl);
+  PushAllRegistersAndCallback(this, visitor, &IteratePointersImpl);
   // No need to deal with callee-saved registers as they will be kept alive by
   // the regular conservative stack iteration.
   // TODO(chromium:1056170): Add support for SIMD and/or filtering.
