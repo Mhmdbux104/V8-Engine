@@ -309,9 +309,9 @@ bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
 BitVector* AnalyzeLoopAssignmentForTesting(Zone* zone, uint32_t num_locals,
                                            const byte* start, const byte* end) {
   WasmFeatures no_features = WasmFeatures::None();
-  WasmDecoder<Decoder::FullValidationTag> decoder(
+  WasmDecoder<Decoder::NoValidationTag> decoder(
       zone, nullptr, no_features, &no_features, nullptr, start, end, 0);
-  return WasmDecoder<Decoder::FullValidationTag>::AnalyzeLoopAssignment(
+  return WasmDecoder<Decoder::NoValidationTag>::AnalyzeLoopAssignment(
       &decoder, start, num_locals, zone);
 }
 

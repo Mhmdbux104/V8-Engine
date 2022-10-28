@@ -1785,6 +1785,7 @@ class WasmDecoder : public Decoder {
   template <typename... ImmediateObservers>
   static uint32_t OpcodeLength(WasmDecoder* decoder, const byte* pc,
                                ImmediateObservers&... ios) {
+    static_assert(!ValidationTag::validate);
     WasmOpcode opcode = static_cast<WasmOpcode>(*pc);
     // We don't have information about the module here, so we just assume that
     // memory64 is enabled when parsing memory access immediates. This is
@@ -1805,7 +1806,7 @@ class WasmDecoder : public Decoder {
       case kExprLoop:
       case kExprBlock: {
         BlockTypeImmediate imm(WasmFeatures::All(), decoder, pc + 1, nullptr,
-                               validate);
+                               kNoValidation);
         (ios.BlockType(imm), ...);
         return 1 + imm.length;
       }
@@ -1815,19 +1816,19 @@ class WasmDecoder : public Decoder {
       case kExprBrOnNull:
       case kExprBrOnNonNull:
       case kExprDelegate: {
-        BranchDepthImmediate imm(decoder, pc + 1, validate);
+        BranchDepthImmediate imm(decoder, pc + 1, kNoValidation);
         (ios.BranchDepth(imm), ...);
         return 1 + imm.length;
       }
       case kExprBrTable: {
-        BranchTableImmediate imm(decoder, pc + 1, validate);
+        BranchTableImmediate imm(decoder, pc + 1, kNoValidation);
         (ios.BranchTable(imm), ...);
         BranchTableIterator<ValidationTag> iterator(decoder, imm);
         return 1 + iterator.length();
       }
       case kExprThrow:
       case kExprCatch: {
-        TagIndexImmediate imm(decoder, pc + 1, validate);
+        TagIndexImmediate imm(decoder, pc + 1, kNoValidation);
         (ios.TagIndex(imm), ...);
         return 1 + imm.length;
       }
@@ -1835,20 +1836,20 @@ class WasmDecoder : public Decoder {
       /********** Misc opcodes **********/
       case kExprCallFunction:
       case kExprReturnCall: {
-        CallFunctionImmediate imm(decoder, pc + 1, validate);
+        CallFunctionImmediate imm(decoder, pc + 1, kNoValidation);
         (ios.FunctionIndex(imm), ...);
         return 1 + imm.length;
       }
       case kExprCallIndirect:
       case kExprReturnCallIndirect: {
-        CallIndirectImmediate imm(decoder, pc + 1, validate);
+        CallIndirectImmediate imm(decoder, pc + 1, kNoValidation);
         (ios.CallIndirect(imm), ...);
         return 1 + imm.length;
       }
       case kExprCallRefDeprecated:  // TODO(7748): Drop after grace period.
       case kExprCallRef:
       case kExprReturnCallRef: {
-        SigIndexImmediate imm(decoder, pc + 1, validate);
+        SigIndexImmediate imm(decoder, pc + 1, kNoValidation);
         (ios.TypeIndex(imm), ...);
         return 1 + imm.length;
       }
@@ -1858,7 +1859,7 @@ class WasmDecoder : public Decoder {
         return 1;
       case kExprSelectWithType: {
         SelectTypeImmediate imm(WasmFeatures::All(), decoder, pc + 1, nullptr,
-                                validate);
+                                kNoValidation);
         (ios.SelectType(imm), ...);
         return 1 + imm.length;
       }
@@ -1866,47 +1867,47 @@ class WasmDecoder : public Decoder {
       case kExprLocalGet:
       case kExprLocalSet:
       case kExprLocalTee: {
-        IndexImmediate imm(decoder, pc + 1, "local index", validate);
+        IndexImmediate imm(decoder, pc + 1, "local index", kNoValidation);
         (ios.LocalIndex(imm), ...);
         return 1 + imm.length;
       }
       case kExprGlobalGet:
       case kExprGlobalSet: {
-        GlobalIndexImmediate imm(decoder, pc + 1, validate);
+        GlobalIndexImmediate imm(decoder, pc + 1, kNoValidation);
         (ios.GlobalIndex(imm), ...);
         return 1 + imm.length;
       }
       case kExprTableGet:
       case kExprTableSet: {
-        IndexImmediate imm(decoder, pc + 1, "table index", validate);
+        IndexImmediate imm(decoder, pc + 1, "table index", kNoValidation);
         (ios.TableIndex(imm), ...);
         return 1 + imm.length;
       }
       case kExprI32Const: {
-        ImmI32Immediate imm(decoder, pc + 1, validate);
+        ImmI32Immediate imm(decoder, pc + 1, kNoValidation);
         (ios.I32Const(imm), ...);
         return 1 + imm.length;
       }
       case kExprI64Const: {
-        ImmI64Immediate imm(decoder, pc + 1, validate);
+        ImmI64Immediate imm(decoder, pc + 1, kNoValidation);
         (ios.I64Const(imm), ...);
         return 1 + imm.length;
       }
       case kExprF32Const:
         if (sizeof...(ios) > 0) {
-          ImmF32Immediate imm(decoder, pc + 1, validate);
+          ImmF32Immediate imm(decoder, pc + 1, kNoValidation);
           (ios.F32Const(imm), ...);
         }
         return 5;
       case kExprF64Const:
         if (sizeof...(ios) > 0) {
-          ImmF64Immediate imm(decoder, pc + 1, validate);
+          ImmF64Immediate imm(decoder, pc + 1, kNoValidation);
           (ios.F64Const(imm), ...);
         }
         return 9;
       case kExprRefNull: {
         HeapTypeImmediate imm(WasmFeatures::All(), decoder, pc + 1, nullptr,
-                              validate);
+                              kNoValidation);
         (ios.HeapType(imm), ...);
         return 1 + imm.length;
       }
@@ -1914,7 +1915,7 @@ class WasmDecoder : public Decoder {
       case kExprRefAsNonNull:
         return 1;
       case kExprRefFunc: {
-        IndexImmediate imm(decoder, pc + 1, "function index", validate);
+        IndexImmediate imm(decoder, pc + 1, "function index", kNoValidation);
         (ios.FunctionIndex(imm), ...);
         return 1 + imm.length;
       }
@@ -1928,14 +1929,14 @@ class WasmDecoder : public Decoder {
       FOREACH_LOAD_MEM_OPCODE(DECLARE_OPCODE_CASE)
       FOREACH_STORE_MEM_OPCODE(DECLARE_OPCODE_CASE) {
         MemoryAccessImmediate imm(decoder, pc + 1, UINT32_MAX,
-                                  kConservativelyAssumeMemory64, validate);
+                                  kConservativelyAssumeMemory64, kNoValidation);
         (ios.MemoryAccess(imm), ...);
         return 1 + imm.length;
       }
       // clang-format on
       case kExprMemoryGrow:
       case kExprMemorySize: {
-        MemoryIndexImmediate imm(decoder, pc + 1, validate);
+        MemoryIndexImmediate imm(decoder, pc + 1, kNoValidation);
         (ios.MemoryIndex(imm), ...);
         return 1 + imm.length;
       }
@@ -1955,54 +1956,52 @@ class WasmDecoder : public Decoder {
           case kExprI64UConvertSatF64:
             return length;
           case kExprMemoryInit: {
-            MemoryInitImmediate imm(decoder, pc + length, validate);
+            MemoryInitImmediate imm(decoder, pc + length, kNoValidation);
             (ios.MemoryInit(imm), ...);
             return length + imm.length;
           }
           case kExprDataDrop: {
             IndexImmediate imm(decoder, pc + length, "data segment index",
-                               validate);
+                               kNoValidation);
             (ios.DataSegmentIndex(imm), ...);
             return length + imm.length;
           }
           case kExprMemoryCopy: {
-            MemoryCopyImmediate imm(decoder, pc + length, validate);
+            MemoryCopyImmediate imm(decoder, pc + length, kNoValidation);
             (ios.MemoryCopy(imm), ...);
             return length + imm.length;
           }
           case kExprMemoryFill: {
-            MemoryIndexImmediate imm(decoder, pc + length, validate);
+            MemoryIndexImmediate imm(decoder, pc + length, kNoValidation);
             (ios.MemoryIndex(imm), ...);
             return length + imm.length;
           }
           case kExprTableInit: {
-            TableInitImmediate imm(decoder, pc + length, validate);
+            TableInitImmediate imm(decoder, pc + length, kNoValidation);
             (ios.TableInit(imm), ...);
             return length + imm.length;
           }
           case kExprElemDrop: {
             IndexImmediate imm(decoder, pc + length, "element segment index",
-                               validate);
+                               kNoValidation);
             (ios.ElemSegmentIndex(imm), ...);
             return length + imm.length;
           }
           case kExprTableCopy: {
-            TableCopyImmediate imm(decoder, pc + length, validate);
+            TableCopyImmediate imm(decoder, pc + length, kNoValidation);
             (ios.TableCopy(imm), ...);
             return length + imm.length;
           }
           case kExprTableGrow:
           case kExprTableSize:
           case kExprTableFill: {
-            IndexImmediate imm(decoder, pc + length, "table index", validate);
+            IndexImmediate imm(decoder, pc + length, "table index",
+                               kNoValidation);
             (ios.TableIndex(imm), ...);
             return length + imm.length;
           }
           default:
-            if (ValidationTag::validate) {
-              decoder->DecodeError(pc, "invalid numeric opcode");
-            }
-            return length;
+            UNREACHABLE();
         }
       }
       case kSimdPrefix: {
@@ -2014,23 +2013,24 @@ class WasmDecoder : public Decoder {
             return length;
           FOREACH_SIMD_1_OPERAND_OPCODE(DECLARE_OPCODE_CASE)
         if (sizeof...(ios) > 0) {
-              SimdLaneImmediate lane_imm(decoder, pc + length, validate);
+              SimdLaneImmediate lane_imm(decoder, pc + length, kNoValidation);
              (ios.SimdLane(lane_imm), ...);
             }
             return length + 1;
           FOREACH_SIMD_MEM_OPCODE(DECLARE_OPCODE_CASE) {
             MemoryAccessImmediate imm(decoder, pc + length, UINT32_MAX,
-                                      kConservativelyAssumeMemory64, validate);
+                                      kConservativelyAssumeMemory64,
+                                      kNoValidation);
             (ios.MemoryAccess(imm), ...);
             return length + imm.length;
           }
           FOREACH_SIMD_MEM_1_OPERAND_OPCODE(DECLARE_OPCODE_CASE) {
             MemoryAccessImmediate imm(
                 decoder, pc + length, UINT32_MAX,
-                kConservativelyAssumeMemory64, validate);
+                kConservativelyAssumeMemory64, kNoValidation);
         if (sizeof...(ios) > 0) {
-              SimdLaneImmediate lane_imm(decoder,
-                                         pc + length + imm.length, validate);
+              SimdLaneImmediate lane_imm(decoder, pc + length + imm.length,
+                                         kNoValidation);
              (ios.MemoryAccess(imm), ...);
              (ios.SimdLane(lane_imm), ...);
             }
@@ -2042,15 +2042,12 @@ class WasmDecoder : public Decoder {
           case kExprS128Const:
           case kExprI8x16Shuffle:
             if (sizeof...(ios) > 0) {
-              Simd128Immediate imm(decoder, pc + length, validate);
+              Simd128Immediate imm(decoder, pc + length, kNoValidation);
               (ios.S128Const(imm), ...);
             }
             return length + kSimd128Size;
           default:
-            if (ValidationTag::validate) {
-              decoder->DecodeError(pc, "invalid SIMD opcode");
-            }
-            return length;
+            UNREACHABLE();
         }
       }
       case kAtomicPrefix: {
@@ -2060,7 +2057,8 @@ class WasmDecoder : public Decoder {
         switch (opcode) {
           FOREACH_ATOMIC_OPCODE(DECLARE_OPCODE_CASE) {
             MemoryAccessImmediate imm(decoder, pc + length, UINT32_MAX,
-                                      kConservativelyAssumeMemory64, validate);
+                                      kConservativelyAssumeMemory64,
+                                      kNoValidation);
             (ios.MemoryAccess(imm), ...);
             return length + imm.length;
           }
@@ -2069,10 +2067,7 @@ class WasmDecoder : public Decoder {
             return length + 1;
           }
           default:
-            if (ValidationTag::validate) {
-              decoder->DecodeError(pc, "invalid Atomics opcode");
-            }
-            return length;
+            UNREACHABLE();
         }
       }
       case kGCPrefix: {
@@ -2082,7 +2077,7 @@ class WasmDecoder : public Decoder {
         switch (opcode) {
           case kExprStructNew:
           case kExprStructNewDefault: {
-            StructIndexImmediate imm(decoder, pc + length, validate);
+            StructIndexImmediate imm(decoder, pc + length, kNoValidation);
             (ios.TypeIndex(imm), ...);
             return length + imm.length;
           }
@@ -2090,7 +2085,7 @@ class WasmDecoder : public Decoder {
           case kExprStructGetS:
           case kExprStructGetU:
           case kExprStructSet: {
-            FieldImmediate imm(decoder, pc + length, validate);
+            FieldImmediate imm(decoder, pc + length, kNoValidation);
             (ios.Field(imm), ...);
             return length + imm.length;
           }
@@ -2101,30 +2096,30 @@ class WasmDecoder : public Decoder {
           case kExprArrayGetU:
           case kExprArraySet:
           case kExprArrayLenDeprecated: {
-            ArrayIndexImmediate imm(decoder, pc + length, validate);
+            ArrayIndexImmediate imm(decoder, pc + length, kNoValidation);
             (ios.TypeIndex(imm), ...);
             return length + imm.length;
           }
           case kExprArrayNewFixed: {
-            ArrayIndexImmediate array_imm(decoder, pc + length, validate);
+            ArrayIndexImmediate array_imm(decoder, pc + length, kNoValidation);
             IndexImmediate length_imm(decoder, pc + length + array_imm.length,
-                                      "array length", validate);
+                                      "array length", kNoValidation);
             (ios.TypeIndex(array_imm), ...);
             (ios.Length(length_imm), ...);
             return length + array_imm.length + length_imm.length;
           }
           case kExprArrayCopy: {
-            ArrayIndexImmediate dst_imm(decoder, pc + length, validate);
+            ArrayIndexImmediate dst_imm(decoder, pc + length, kNoValidation);
             ArrayIndexImmediate src_imm(decoder, pc + length + dst_imm.length,
-                                        validate);
+                                        kNoValidation);
             (ios.ArrayCopy(dst_imm, src_imm), ...);
             return length + dst_imm.length + src_imm.length;
           }
           case kExprArrayNewData:
           case kExprArrayNewElem: {
-            ArrayIndexImmediate array_imm(decoder, pc + length, validate);
+            ArrayIndexImmediate array_imm(decoder, pc + length, kNoValidation);
             IndexImmediate data_imm(decoder, pc + length + array_imm.length,
-                                    "segment index", validate);
+                                    "segment index", kNoValidation);
             (ios.TypeIndex(array_imm), ...);
             (ios.DataSegmentIndex(data_imm), ...);
             return length + array_imm.length + data_imm.length;
@@ -2135,7 +2130,7 @@ class WasmDecoder : public Decoder {
           case kExprBrOnNonArray:
           case kExprBrOnNonStruct:
           case kExprBrOnNonI31: {
-            BranchDepthImmediate imm(decoder, pc + length, validate);
+            BranchDepthImmediate imm(decoder, pc + length, kNoValidation);
             (ios.BranchDepth(imm), ...);
             return length + imm.length;
           }
@@ -2144,22 +2139,23 @@ class WasmDecoder : public Decoder {
           case kExprRefTest:
           case kExprRefTestNull: {
             HeapTypeImmediate imm(WasmFeatures::All(), decoder, pc + length,
-                                  nullptr, validate);
+                                  nullptr, kNoValidation);
             (ios.HeapType(imm), ...);
             return length + imm.length;
           }
           case kExprRefTestDeprecated:
           case kExprRefCastDeprecated:
           case kExprRefCastNop: {
-            IndexImmediate imm(decoder, pc + length, "type index", validate);
+            IndexImmediate imm(decoder, pc + length, "type index",
+                               kNoValidation);
             (ios.TypeIndex(imm), ...);
             return length + imm.length;
           }
           case kExprBrOnCast:
           case kExprBrOnCastFail: {
-            BranchDepthImmediate branch(decoder, pc + length, validate);
+            BranchDepthImmediate branch(decoder, pc + length, kNoValidation);
             IndexImmediate index(decoder, pc + length + branch.length,
-                                 "type index", validate);
+                                 "type index", kNoValidation);
             (ios.BranchDepth(branch), ...);
             (ios.TypeIndex(index), ...);
             return length + branch.length + index.length;
@@ -2189,12 +2185,12 @@ class WasmDecoder : public Decoder {
           case kExprStringNewWtf16:
           case kExprStringEncodeWtf16:
           case kExprStringViewWtf16Encode: {
-            MemoryIndexImmediate imm(decoder, pc + length, validate);
+            MemoryIndexImmediate imm(decoder, pc + length, kNoValidation);
             (ios.MemoryIndex(imm), ...);
             return length + imm.length;
           }
           case kExprStringConst: {
-            StringConstImmediate imm(decoder, pc + length, validate);
+            StringConstImmediate imm(decoder, pc + length, kNoValidation);
             (ios.StringConst(imm), ...);
             return length + imm.length;
           }
@@ -2226,11 +2222,7 @@ class WasmDecoder : public Decoder {
           case kExprStringEncodeWtf16Array:
             return length;
           default:
-            // This is unreachable except for malformed modules.
-            if (ValidationTag::validate) {
-              decoder->DecodeError(pc, "invalid gc opcode");
-            }
-            return length;
+            UNREACHABLE();
         }
       }
 
@@ -2250,11 +2242,8 @@ class WasmDecoder : public Decoder {
         // clang-format on
 #undef DECLARE_OPCODE_CASE
     }
-    // Invalid modules will reach this point.
-    if (ValidationTag::validate) {
-      decoder->DecodeError(pc, "invalid opcode");
-    }
-    return 1;
+    // Valid modules never reach this point.
+    UNREACHABLE();
   }
 
   // TODO(clemensb): This is only used by the interpreter; move there.

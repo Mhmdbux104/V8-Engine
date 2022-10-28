@@ -74,9 +74,9 @@ class OffsetsProvider;
 // FunctionBodyDisassembler.
 
 class V8_EXPORT_PRIVATE FunctionBodyDisassembler
-    : public WasmDecoder<Decoder::FullValidationTag> {
+    : public WasmDecoder<Decoder::NoValidationTag> {
  public:
-  using ValidationTag = Decoder::FullValidationTag;
+  using ValidationTag = Decoder::NoValidationTag;
   enum FunctionHeader : bool { kSkipHeader = false, kPrintHeader = true };
 
   FunctionBodyDisassembler(Zone* zone, const WasmModule* module,
