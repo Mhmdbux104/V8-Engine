@@ -7,6 +7,7 @@
 
 #include <iostream>
 #include <limits>
+#include <variant>
 
 #include "src/base/iterator.h"
 #include "src/base/small-vector.h"
