@@ -574,6 +574,9 @@ class MaglevGraphBuilder {
   }
 
   Int32Constant* GetInt32Constant(int constant) {
+    // We constraint an int32 constant to fit in a Smi value. This is needed
+    // because we might need to tag the value in phi merges.
+    DCHECK_LE(constant, kSmiMaxValue);
     auto it = graph_->int32().find(constant);
     if (it == graph_->int32().end()) {
       Int32Constant* node = CreateNewNode<Int32Constant>(0, constant);

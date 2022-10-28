@@ -738,6 +738,10 @@ class MergePointInterpreterFrameState {
         static_assert(String::kMaxLength <= kSmiMaxValue,
                       "String length must fit into a Smi");
         tagged = Node::New<UnsafeSmiTag>(compilation_unit.zone(), {value});
+      } else if (Int32Constant* constant = value->TryCast<Int32Constant>()) {
+        // tagged = Node::New<UnsafeSmiTag>(compilation_unit.zone(), {value});
+        tagged = Node::New<SmiConstant>(compilation_unit.zone(), 0,
+                                        Smi::FromInt(constant->value()));
       } else {
         tagged = Node::New<CheckedSmiTag, std::initializer_list<ValueNode*>>(
             compilation_unit.zone(), compilation_unit,
