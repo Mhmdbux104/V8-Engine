@@ -16,6 +16,24 @@
       "message": "I already created this CL for the same issue: https://chromium-review.googlesource.com/c/v8/v8/+/3990830\nI\u0027ll land it as soon as I get LGTM.",
       "revId": "2ceef0dcb7002d348fc28d4d6534d65f19fa5a88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64b9ea8_482a720d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-10-28T19:09:33Z",
+      "side": 1,
+      "message": "ah thanks for letting me know.",
+      "parentUuid": "357cf97e_18e56241",
+      "revId": "2ceef0dcb7002d348fc28d4d6534d65f19fa5a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
