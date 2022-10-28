@@ -4721,17 +4721,6 @@ class WasmOpcodeLengthTest : public TestWithZone {
     ExpectLength(len + operands + 1, prefix, encoded[0], encoded[1]);
   }
 
-  template <typename... Bytes>
-  void ExpectFailure(Bytes... bytes) {
-    const byte code[] = {static_cast<byte>(bytes)..., 0, 0, 0, 0, 0, 0, 0, 0};
-    WasmFeatures no_features = WasmFeatures::None();
-    WasmDecoder<Decoder::FullValidationTag> decoder(
-        this->zone(), nullptr, no_features, &no_features, nullptr, code,
-        code + sizeof(code), 0);
-    WasmDecoder<Decoder::FullValidationTag>::OpcodeLength(&decoder, code);
-    EXPECT_TRUE(decoder.failed());
-  }
-
   void ExpectNonFailure(WasmOpcode opcode) {
     uint8_t maybe_prefix = WasmOpcodes::ExtractPrefix(opcode);
     byte bytes[32]{0};
@@ -4750,10 +4739,10 @@ class WasmOpcodeLengthTest : public TestWithZone {
       }
     }
     WasmFeatures detected;
-    WasmDecoder<Decoder::BooleanValidationTag> decoder(
+    WasmDecoder<Decoder::NoValidationTag> decoder(
         this->zone(), nullptr, WasmFeatures::All(), &detected, nullptr, bytes,
         bytes + sizeof(bytes), 0);
-    WasmDecoder<Decoder::BooleanValidationTag>::OpcodeLength(&decoder, bytes);
+    WasmDecoder<Decoder::NoValidationTag>::OpcodeLength(&decoder, bytes);
     EXPECT_TRUE(decoder.ok())
         << opcode << " aka " << WasmOpcodes::OpcodeName(opcode) << ": "
         << decoder.error().message();
@@ -4904,11 +4893,6 @@ TEST_F(WasmOpcodeLengthTest, SimdExpressions) {
   ExpectLengthPrefixed(16, kExprI8x16Shuffle);
   // test for bad simd opcode, 0xFF is encoded in two bytes.
   ExpectLength(3, kSimdPrefix, 0xFF, 0x1);
-}
-
-TEST_F(WasmOpcodeLengthTest, IllegalRefIndices) {
-  ExpectFailure(kExprBlock, kRefNullCode, U32V_3(kV8MaxWasmTypes + 1));
-  ExpectFailure(kExprBlock, kRefNullCode, U32V_4(0x01000000));
 }
 
 TEST_F(WasmOpcodeLengthTest, GCOpcodes) {
