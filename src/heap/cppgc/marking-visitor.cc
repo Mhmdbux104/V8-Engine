@@ -70,6 +70,12 @@ void ConservativeMarkingVisitor::VisitInConstructionConservatively(
   // hold a reference to themselves.
   if (!marking_state_.MarkNoPush(header)) return;
   marking_state_.AccountMarkedBytes(header);
+  // An in-construction object can add a reference to a young object that may
+  // miss the write-barrier on initializing store. Mark the object as grey to
+  // be retraced on the next GC.
+  if (heap_.generational_gc_supported()) {
+    heap_.remembered_set().AddInConstructionObjectToBeRetraced(header);
+  }
   callback(this, header);
 }
 
