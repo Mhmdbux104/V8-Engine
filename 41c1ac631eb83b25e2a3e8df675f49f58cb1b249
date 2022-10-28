@@ -69,6 +69,24 @@
       "parentUuid": "3e85feeb_5f49b9cf",
       "revId": "41c1ac631eb83b25e2a3e8df675f49f58cb1b249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed62da51_7b637845",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-10-28T09:14:24Z",
+      "side": 1,
+      "message": "Great idea. I am passing the JSFunction instead, so I can also install the function context if we need to call ToObject.",
+      "parentUuid": "1c5e83c5_88d5d55f",
+      "revId": "41c1ac631eb83b25e2a3e8df675f49f58cb1b249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
