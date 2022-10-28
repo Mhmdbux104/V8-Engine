@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea7094c_01c9d3af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-28T13:40:26Z",
+      "side": 1,
+      "message": "Ok, all looking good. Please go over the remaining comments and rebase (to get the bots green). When landing this we should be prepared to look into perf alerts the days after.",
+      "revId": "7a7f6bfee95a11bf234c2015c496fb310f491534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac03b699_bbd16688",
@@ -31,6 +48,69 @@
       "writtenOn": "2022-10-27T12:29:43Z",
       "side": 1,
       "message": "This method should be pretty similar to copy-assigning from another `ZoneVector`. What about adding an `assign` method that receives two iterators, moving the copy assignment logic there, and calling `assign` from the copy constructor and this assignment operator?",
+      "revId": "7a7f6bfee95a11bf234c2015c496fb310f491534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa867d31_c17f9d28",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-28T13:40:26Z",
+      "side": 1,
+      "message": "I think we should have a method that copies elements, using either `memcpy` or copy assignment or destruction plus copy construction. There seem to be multiple places where we could call this.",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 7
+      },
+      "revId": "7a7f6bfee95a11bf234c2015c496fb310f491534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca57c98a_565a3fb6",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-28T13:40:26Z",
+      "side": 1,
+      "message": "This could also be a private method (`move_elements`), reused by `erase` below.",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 7
+      },
+      "revId": "7a7f6bfee95a11bf234c2015c496fb310f491534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "428bf8c9_bdb6ae6f",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-28T13:40:26Z",
+      "side": 1,
+      "message": "nit: make this a reference and save the last line (653).",
       "revId": "7a7f6bfee95a11bf234c2015c496fb310f491534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

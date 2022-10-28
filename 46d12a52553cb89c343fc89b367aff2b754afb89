@@ -1027,6 +1027,30 @@
       },
       "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a30c69_636c90c7",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-28T13:40:26Z",
+      "side": 1,
+      "message": "We should try to land a follow-up which removes this specialization. It would probably reduce binary size further and might increase performance, at the cost of increasing memory footprint. To save the memory again, we should switch individual uses to `BitVector` or `GrowableBitVector` as needed.",
+      "parentUuid": "b1c27781_2190197a",
+      "range": {
+        "startLine": 425,
+        "startChar": 6,
+        "endLine": 425,
+        "endChar": 21
+      },
+      "revId": "46d12a52553cb89c343fc89b367aff2b754afb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
