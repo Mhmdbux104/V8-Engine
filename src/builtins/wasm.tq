@@ -706,6 +706,10 @@ builtin ThrowWasmTrapArrayTooLarge(): JSAny {
   tail WasmTrap(SmiConstant(MessageTemplate::kWasmTrapArrayTooLarge));
 }
 
+builtin ThrowWasmTrapStringOffsetOutOfBounds(): JSAny {
+  tail WasmTrap(SmiConstant(MessageTemplate::kWasmTrapStringOffsetOutOfBounds));
+}
+
 macro TryNumberToIntptr(value: JSAny): intptr labels Failure {
   typeswitch (value) {
     case (s: Smi): {
@@ -853,6 +857,55 @@ builtin WasmStringNewWtf16Array(
     unreachable;
   }
 }
+
+// Contract: input is any string, output is a string that the optimized code
+// for stringview_wtf16.get_codeunit can handle efficiently. Ideally that's
+// a SeqString; but since SeqStrings can get internalized or externalized at
+// any time, we also have to support ThinStrings and ExternalStrings there.
+builtin WasmStringAsWtf16(str: String): String {
+  let string = str;
+  while (true) {
+    typeswitch (string) {
+      case (s: SeqString): {
+        return s;
+      }
+      case (s: ThinString): {
+        return s.actual;  // Always sequential or external.
+      }
+      case (s: ExternalString): {
+        // TODO(jkummerow): Consider allocating an on-heap copy of uncacheable
+        // external strings. That may not be impactful because it doesn't avoid
+        // the need to handle them in get_codeunit, because other strings
+        // returned here could later be turned into uncacheable external
+        // strings.
+        return s;
+      }
+      case (s: ConsString): {
+        // Could be sliced, so we have to loop.
+        string = Flatten(s);
+      }
+      case (s: SlicedString): {
+        // TODO(jkummerow): It could happen that this is done repeatedly for
+        // the same original string. To mitigate that, we could rewrite the
+        // original string into a flattened ConsString.
+        try {
+          StringToSlice(s) otherwise OneByte, TwoByte;
+        } label OneByte(slice: ConstSlice<char8>) {
+          return AllocateNonEmptySeqOneByteString(
+              Unsigned(s.length), slice.Iterator());
+        } label TwoByte(slice: ConstSlice<char16>) {
+          return AllocateNonEmptySeqTwoByteString(
+              Unsigned(s.length), slice.Iterator());
+        }
+      }
+      case (String): {
+        unreachable;
+      }
+    }
+  }
+  VerifiedUnreachable();
+}
+
 builtin WasmStringConst(index: uint32): String {
   const instance = LoadInstanceFromFrame();
   tail runtime::WasmStringConst(

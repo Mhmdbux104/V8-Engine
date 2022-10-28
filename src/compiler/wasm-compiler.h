@@ -567,6 +567,8 @@ class WasmGraphBuilder {
                             wasm::WasmCodePosition position);
   Node* StringViewWtf8Slice(Node* view, CheckForNull null_check, Node* pos,
                             Node* bytes, wasm::WasmCodePosition position);
+  Node* StringAsWtf16(Node* str, CheckForNull null_check,
+                      wasm::WasmCodePosition position);
   Node* StringViewWtf16GetCodeUnit(Node* string, CheckForNull null_check,
                                    Node* offset,
                                    wasm::WasmCodePosition position);
