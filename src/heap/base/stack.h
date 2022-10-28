@@ -51,10 +51,81 @@ class V8_EXPORT_PRIVATE Stack final {
   void clear_marker();
   const void* get_marker() const;
 
+  // Mechanism for saving the callee-saved registers, required for conservative
+  // stack scanning.
+  static constexpr int NumberOfCalleeSavedRegisters();
+  static constexpr int AlignmentForCalleeSavedRegisters();
+
+  template <typename T1, typename T2>
+  using Callback = void (*)(T1*, T2*, intptr_t*);
+
+  template <typename T1, typename T2>
+  static V8_NOINLINE void PushAllRegistersAndCallback(
+      T1* ptr1, T2* ptr2, Callback<T1, T2> callback);
+
  private:
   const void* stack_start_;
   const void* stack_marker_ = nullptr;
 };
+
+// Function with architecture-specific implementation:
+// Saves all callee-saved registers in the specified buffer.
+extern "C" void SaveCalleeSavedRegisters(intptr_t* buffer);
+
+// Architecture-specific parameters for SaveCalleeSavedRegisters:
+// - the size of the buffer
+// - the alignment that is required for the buffer
+// See Stack::PushAllRegistersAndCallback for an example of how to use it.
+
+#if V8_TARGET_ARCH_IA32
+// Must be consistent with heap/base/asm/ia32/.
+constexpr int Stack::NumberOfCalleeSavedRegisters() { return 3; }
+constexpr int Stack::AlignmentForCalleeSavedRegisters() { return 4; }
+#elif V8_TARGET_ARCH_X64
+// Must be consistent with heap/base/asm/x64/.
+#ifdef _WIN64
+constexpr int Stack::NumberOfCalleeSavedRegisters() { return 28; }
+constexpr int Stack::AlignmentForCalleeSavedRegisters() { return 16; }
+#else   // !_WIN64
+constexpr int Stack::NumberOfCalleeSavedRegisters() { return 5; }
+constexpr int Stack::AlignmentForCalleeSavedRegisters() { return 8; }
+#endif  // !_WIN64
+#elif V8_TARGET_ARCH_ARM64
+// Must be consistent with heap/base/asm/arm64/.
+constexpr int Stack::NumberOfCalleeSavedRegisters() { return 11; }
+constexpr int Stack::AlignmentForCalleeSavedRegisters() { return 8; }
+#elif V8_TARGET_ARCH_ARM
+// Must be consistent with heap/base/asm/arm/.
+#error Not yet!
+#elif V8_TARGET_ARCH_PPC || V8_TARGET_ARCH_PPC64
+// Must be consistent with heap/base/asm/ppc/.
+#error Not yet!
+#elif V8_TARGET_ARCH_MIPS64
+// Must be consistent with heap/base/asm/mips64el/.
+#error Not yet!
+#elif V8_TARGET_ARCH_LOONG64
+// Must be consistent with heap/base/asm/loong64/.
+constexpr int Stack::NumberOfCalleeSavedRegisters() { return 11; }
+constexpr int Stack::AlignmentForCalleeSavedRegisters() { return 8; }
+#elif V8_TARGET_ARCH_S390
+// Must be consistent with heap/base/asm/s390/.
+#error Not yet!
+#elif V8_TARGET_ARCH_RISCV32 || V8_TARGET_ARCH_RISCV64
+// Must be consistent with heap/base/asm/riscv/.
+#error Not yet!
+#else
+#error Unknown architecture.
+#endif
+
+template <typename T1, typename T2>
+V8_NOINLINE void Stack::PushAllRegistersAndCallback(T1* ptr1, T2* ptr2,
+                                                    Callback<T1, T2> callback) {
+  constexpr int size_of_registers = NumberOfCalleeSavedRegisters();
+  constexpr int alignment_for_registers = AlignmentForCalleeSavedRegisters();
+  alignas(alignment_for_registers) intptr_t buffer[size_of_registers];
+  SaveCalleeSavedRegisters(buffer);
+  callback(ptr1, ptr2, buffer);
+}
 
 }  // namespace heap::base
 
