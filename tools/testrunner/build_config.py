@@ -118,7 +118,7 @@ class BuildConfig(object):
     factors = dict(
         lite_mode=2,
         predictable=4,
-        tsan=2,
+        tsan=3,
         use_sanitizer=1.5,
         is_full_debug=4,
     )
