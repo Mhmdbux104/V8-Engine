@@ -16,6 +16,46 @@
       "message": "Thanks, LGTM.",
       "revId": "01d4b1c4194007abd71a55c0a3799bc7bc98589a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474bf75c_90606527",
+        "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-10-28T00:32:34Z",
+      "side": 1,
+      "message": "This is using a mixture of V8_TARGET_ARCH_* and V8_HOST_ARCH_* #ifs, which is inconsistent.\n\nI think V8_HOST_ARCH_* would be more correct.  But I think the two architectures have to match in this file anyway, don\u0027t they?  That\u0027s because we\u0027re mixing signal handler code (host arch specific) with code generation (specific to the target arch which may in general be run via the simulator, though not for this file?).\n\nI am not sure what is stopping us from getting compile errors on this file for unusual combinations of host arch and target arch, because I don\u0027t see a check for that in test/unittests/BUILD.gn.\n\nA solution might be to enclose all these tests in \"#if V8_TRAP_HANDLER_SUPPORTED\".\n\nIt might be worth splitting out the changes to this file into a separate CL to land first, because it\u0027s logically separate, and also because there\u0027s some risk of these changes getting reverted (because V8\u0027s CQ coverage doesn\u0027t match CI in various ways, and some of these arch/OS dependencies are tricky).",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "01d4b1c4194007abd71a55c0a3799bc7bc98589a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd98ea78_ca527f95",
+        "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-10-28T00:32:34Z",
+      "side": 1,
+      "message": "This line gets a compile error on https://ci.chromium.org/p/v8/builders/try/v8_android_arm64_compile_dbg/b8799129705277530977.\n\n../../test/unittests/wasm/trap-handler-x64-arm64-unittest.cc:211:20: error: member reference type \u0027mcontext_t\u0027 (aka \u0027sigcontext\u0027) is not a pointer; did you mean to use \u0027.\u0027?\n\nSince this is not intended to work on Android at the moment, we could address that by enclosing the tests in \"#if V8_TRAP_HANDLER_SUPPORTED\".",
+      "revId": "01d4b1c4194007abd71a55c0a3799bc7bc98589a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
