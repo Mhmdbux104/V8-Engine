@@ -796,9 +796,6 @@ class SideTable : public ZoneObject {
           bool is_loop = opcode == kExprLoop;
           BlockTypeImmediate imm(WasmFeatures::All(), &i, i.pc() + 1, module,
                                  kNoValidate);
-          if (imm.type == kWasmBottom) {
-            imm.sig = module->signature(imm.sig_index);
-          }
           TRACE("control @%u: %s, arity %d->%d\n", i.pc_offset(),
                 is_loop ? "Loop" : "Block", imm.in_arity(), imm.out_arity());
           DCHECK_IMPLIES(!unreachable,
@@ -818,9 +815,6 @@ class SideTable : public ZoneObject {
         case kExprIf: {
           BlockTypeImmediate imm(WasmFeatures::All(), &i, i.pc() + 1, module,
                                  kNoValidate);
-          if (imm.type == kWasmBottom) {
-            imm.sig = module->signature(imm.sig_index);
-          }
           TRACE("control @%u: If, arity %d->%d\n", i.pc_offset(),
                 imm.in_arity(), imm.out_arity());
           DCHECK_IMPLIES(!unreachable,
@@ -879,9 +873,6 @@ class SideTable : public ZoneObject {
         case kExprTry: {
           BlockTypeImmediate imm(WasmFeatures::All(), &i, i.pc() + 1, module,
                                  kNoValidate);
-          if (imm.type == kWasmBottom) {
-            imm.sig = module->signature(imm.sig_index);
-          }
           TRACE("control @%u: Try, arity %d->%d\n", i.pc_offset(),
                 imm.in_arity(), imm.out_arity());
           int target_stack_height = stack_height - imm.in_arity();
