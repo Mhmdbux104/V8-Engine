@@ -144,8 +144,7 @@ class SaveRegisterStateForCall {
 RegList GetGeneralRegistersUsedAsInputs(const EagerDeoptInfo* deopt_info) {
   RegList regs;
   detail::DeepForEachInput(deopt_info,
-                           [&regs](ValueNode* value, interpreter::Register reg,
-                                   InputLocation* input) {
+                           [&regs](ValueNode* value, InputLocation* input) {
                              if (input->IsGeneralRegister()) {
                                regs.set(input->AssignedGeneralRegister());
                              }
@@ -377,9 +376,16 @@ size_t GetInputLocationsArraySize(const DeoptFrame& top_frame) {
   size_t size = 0;
   const DeoptFrame* frame = &top_frame;
   do {
-    const InterpretedDeoptFrame& interpreted_frame = frame->as_interpreted();
-    size += interpreted_frame.frame_state()->size(interpreted_frame.unit());
-    frame = interpreted_frame.parent();
+    switch (frame->type()) {
+      case DeoptFrame::FrameType::kInterpretedFrame:
+        size += frame->as_interpreted().frame_state()->size(
+            frame->as_interpreted().unit());
+        break;
+      case DeoptFrame::FrameType::kBuiltinContinuationFrame:
+        size += frame->as_builtin_continuation().parameters().size() + 1;
+        break;
+    }
+    frame = frame->parent();
   } while (frame != nullptr);
   return size;
 }
@@ -4105,9 +4111,7 @@ void AttemptOnStackReplacement(MaglevAssembler* masm,
       // configurable.
       RegisterSnapshot snapshot = node->register_snapshot();
       detail::DeepForEachInput(
-          node->eager_deopt_info(),
-          [&](ValueNode* node, interpreter::Register reg,
-              InputLocation* input) {
+          node->eager_deopt_info(), [&](ValueNode* node, InputLocation* input) {
             if (!input->IsAnyRegister()) return;
             if (input->IsDoubleRegister()) {
               snapshot.live_double_registers.set(
