@@ -16,6 +16,29 @@
       "message": "Addressed comments; thanks, super useful!",
       "revId": "c2877caa33e93e9fad9362ae4ea2311a9ad44db9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f07853a_d82964c6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-10-28T08:34:11Z",
+      "side": 1,
+      "message": "maybe we should drop the static lookup and just do `if (object-\u003eIs\u003cConstant\u003e)`?",
+      "range": {
+        "startLine": 1335,
+        "startChar": 4,
+        "endLine": 1335,
+        "endChar": 35
+      },
+      "revId": "c2877caa33e93e9fad9362ae4ea2311a9ad44db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
