@@ -484,6 +484,24 @@ TEST(Regress1199526) {
       debug_side_table.get());
 }
 
+TEST(Liftoff_debug_side_table_throw) {
+  LiftoffCompileEnvironment env;
+  FunctionSig sig_v_v(0, 0, nullptr);
+  byte tag = env.builder()->AddException(&sig_v_v);
+  auto debug_side_table = env.GenerateDebugSideTable(
+      {kWasmI32}, {kWasmI32, kWasmI32}, {WASM_THROW(tag)});
+  CheckDebugSideTable(
+      {
+          // function entry, locals in registers.
+          {2, {Register(0, kWasmI32), Register(1, kWasmI32)}},
+          // WasmThrow, locals spilled.
+          {2, {Stack(0, kWasmI32), Stack(1, kWasmI32)}},
+          // OOL stack check, locals spilled, stack empty.
+          {2, {}},
+      },
+      debug_side_table.get());
+}
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
