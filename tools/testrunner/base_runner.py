@@ -96,7 +96,7 @@ RELEASE_FLAGS = ["--nohard-abort"]
 DEBUG_MODE = ModeConfig(
     label='debug',
     flags=DEBUG_FLAGS,
-    timeout_scalefactor=4,
+    timeout_scalefactor=2,
     status_mode="debug",
 )
 
@@ -113,7 +113,7 @@ RELEASE_MODE = ModeConfig(
 TRY_RELEASE_MODE = ModeConfig(
     label='release+dchecks',
     flags=RELEASE_FLAGS,
-    timeout_scalefactor=4,
+    timeout_scalefactor=2,
     status_mode="debug",
 )
 
@@ -284,7 +284,7 @@ class BaseTestRunner(object):
                       help="Default seed for initializing random generator")
     parser.add_option("--run-skipped", help="Also run skipped tests.",
                       default=False, action="store_true")
-    parser.add_option("-t", "--timeout", default=60, type=int,
+    parser.add_option("-t", "--timeout", default=20, type=int,
                       help="Timeout for single test in seconds")
     parser.add_option("-v", "--verbose", default=False, action="store_true",
                       help="Verbose output")
