@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ef3b4c_e31345f6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1601,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-10-28T11:43:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1696b566_b691e748",
+      "range": {
+        "startLine": 1601,
+        "startChar": 15,
+        "endLine": 1601,
+        "endChar": 47
+      },
+      "revId": "437cd43869aa51f9f82ed2a4d7108aede12f8931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cf5dc63_19fb73a8",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-28T10:04:13Z",
       "side": 1,
       "message": "nit: DCHECK that the transition map is JSReceiver (good to document the invariant with a DCHECK)",
+      "range": {
+        "startLine": 1604,
+        "startChar": 32,
+        "endLine": 1604,
+        "endChar": 55
+      },
+      "revId": "437cd43869aa51f9f82ed2a4d7108aede12f8931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9c35e9_a855b6a6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-10-28T11:43:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf5dc63_19fb73a8",
       "range": {
         "startLine": 1604,
         "startChar": 32,
