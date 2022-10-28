@@ -2605,7 +2605,7 @@ ValueNode* MaglevGraphBuilder::GetConvertReceiver(
   ValueNode* receiver = LoadRegisterTagged(operand_index);
   if (Constant* constant = receiver->TryCast<Constant>()) {
     const Handle<HeapObject> object = constant->object().object();
-    if (object->IsUndefined()) {
+    if (object->IsUndefined() || object->IsNull()) {
       return GetConstant(function.native_context().global_proxy_object());
     } else if (object->IsJSReceiver()) {
       return constant;
