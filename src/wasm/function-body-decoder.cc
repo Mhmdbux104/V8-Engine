@@ -254,7 +254,6 @@ bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
         BlockTypeImmediate imm(WasmFeatures::All(), &i, i.pc() + 1, module,
                                Decoder::kNoValidation);
         os << " @" << i.pc_offset();
-        CHECK(decoder.Validate(i.pc() + 1, imm));
         for (uint32_t j = 0; j < imm.out_arity(); j++) {
           os << " " << imm.out_type(j).name();
         }
