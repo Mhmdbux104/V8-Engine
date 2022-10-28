@@ -100,6 +100,9 @@ CAST_ACCESSOR(ClassBoilerplate)
 SMI_ACCESSORS(ClassBoilerplate, arguments_count,
               FixedArray::OffsetOfElementAt(kArgumentsCountIndex))
 
+SMI_ACCESSORS(ClassBoilerplate, private_arguments_count,
+              FixedArray::OffsetOfElementAt(kPrivateArgumentsCountIndex))
+
 ACCESSORS(ClassBoilerplate, static_properties_template, Object,
           FixedArray::OffsetOfElementAt(kClassPropertiesTemplateIndex))
 
@@ -117,6 +120,9 @@ ACCESSORS(ClassBoilerplate, instance_elements_template, Object,
 
 ACCESSORS(ClassBoilerplate, instance_computed_properties, FixedArray,
           FixedArray::OffsetOfElementAt(kPrototypeComputedPropertiesIndex))
+
+ACCESSORS(ClassBoilerplate, context_slots_template, FixedArray,
+          FixedArray::OffsetOfElementAt(kContextSlotsTemplateIndex))
 
 //
 // ArrayBoilerplateDescription
