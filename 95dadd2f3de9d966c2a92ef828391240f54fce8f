@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7804f4b2_c85e3afd",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3103,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-10-28T08:54:34Z",
+      "side": 1,
+      "message": "In that case, a comment would be nice, something like:\n```\n// While the mod-result cannot overflow, the underlying instruction is\n// `idiv` and will trap when the accompanying div-result overflows.\n```",
+      "parentUuid": "9d783b69_b502fcf9",
+      "range": {
+        "startLine": 3097,
+        "startChar": 2,
+        "endLine": 3103,
+        "endChar": 22
+      },
+      "revId": "95dadd2f3de9d966c2a92ef828391240f54fce8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43621088_e0037201",
         "filename": "src/ic/binary-op-assembler.cc",
         "patchSetId": 5
