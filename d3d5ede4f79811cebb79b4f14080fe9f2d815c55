@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc4968d_7969ecdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-10-30T20:50:54Z",
+      "side": 1,
+      "message": "There was some downstream coverage, but I ended up adding some in the v8 land as well, though it did require quite a bit of work as we lacked the infrastructure for this.",
+      "parentUuid": "f1827f2f_37fec3d6",
+      "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0764050c_4240bfcd",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-10-25T07:24:58Z",
       "side": 1,
       "message": "Nit: V8 generally prefers enums to bools (see the line above). Please, turn this into an enum. The advantage of enum is that you do not need comments at callsites.",
+      "range": {
+        "startLine": 372,
+        "startChar": 6,
+        "endLine": 372,
+        "endChar": 45
+      },
+      "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4280cfa_1d7b24dd",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-10-30T20:50:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0764050c_4240bfcd",
       "range": {
         "startLine": 372,
         "startChar": 6,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f6185fe_fe83140b",
+        "filename": "src/inspector/v8-debugger-barrier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-10-30T20:50:54Z",
+      "side": 1,
+      "message": "Done, thanks for spotting!",
+      "parentUuid": "3e821c0d_ca9b8ce6",
+      "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "364ce9ea_16ae60b7",
@@ -88,6 +148,30 @@
       "writtenOn": "2022-10-25T07:24:58Z",
       "side": 1,
       "message": "Nit: alread -\u003e already",
+      "range": {
+        "startLine": 157,
+        "startChar": 66,
+        "endLine": 157,
+        "endChar": 73
+      },
+      "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e63b501_697b0df4",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-10-30T20:50:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "364ce9ea_16ae60b7",
       "range": {
         "startLine": 157,
         "startChar": 66,
@@ -117,6 +201,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71b69f23_86449e77",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-10-30T20:50:54Z",
+      "side": 1,
+      "message": "The barriers is the one that calls `runIfWaitingForDebugger()`. The call here is provisional till the upstream change lands (so things work as before when the client does not supply session_waits_for_debugger bit).",
+      "parentUuid": "fb513bf5_507e4002",
+      "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a413ce1_ff971902",
         "filename": "src/inspector/v8-runtime-agent-impl.cc",
         "patchSetId": 5
@@ -128,6 +230,30 @@
       "writtenOn": "2022-10-25T07:24:58Z",
       "side": 1,
       "message": "Add a bug reference, please (chromium:1352175, I think).",
+      "range": {
+        "startLine": 500,
+        "startChar": 10,
+        "endLine": 500,
+        "endChar": 15
+      },
+      "revId": "d3d5ede4f79811cebb79b4f14080fe9f2d815c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c556344b_7c5f17e9",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-10-30T20:50:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a413ce1_ff971902",
       "range": {
         "startLine": 500,
         "startChar": 10,
