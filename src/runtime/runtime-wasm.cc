@@ -167,6 +167,20 @@ RUNTIME_FUNCTION(Runtime_WasmMemoryGrow) {
   return Smi::FromInt(ret);
 }
 
+RUNTIME_FUNCTION(Runtime_WasmStackGrow) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+
+  return isolate->TryToGrowStack();
+}
+
+RUNTIME_FUNCTION(Runtime_WasmStackShrink) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+
+  return isolate->ShrinkStack();
+}
+
 RUNTIME_FUNCTION(Runtime_ThrowWasmError) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
