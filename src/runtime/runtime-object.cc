@@ -1488,16 +1488,6 @@ RUNTIME_FUNCTION(Runtime_LoadPrivateGetter) {
   return pair->getter();
 }
 
-RUNTIME_FUNCTION(Runtime_CreatePrivateAccessors) {
-  HandleScope scope(isolate);
-  DCHECK_EQ(args.length(), 2);
-  DCHECK(args[0].IsNull() || args[0].IsJSFunction());
-  DCHECK(args[1].IsNull() || args[1].IsJSFunction());
-  Handle<AccessorPair> pair = isolate->factory()->NewAccessorPair();
-  pair->SetComponents(args[0], args[1]);
-  return *pair;
-}
-
 // TODO(v8:11330) This is only here while the CSA/Torque implementaton of
 // SwissNameDictionary is work in progress.
 RUNTIME_FUNCTION(Runtime_SwissTableAllocate) {

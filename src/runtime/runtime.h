@@ -82,17 +82,18 @@ namespace internal {
   F(BigIntUnaryOp, 2, 1)                \
   F(ToBigInt, 1, 1)
 
-#define FOR_EACH_INTRINSIC_CLASSES(F, I)    \
-  F(DefineClass, -1 /* >= 3 */, 1)          \
-  F(LoadFromSuper, 3, 1)                    \
-  F(LoadKeyedFromSuper, 3, 1)               \
-  F(StoreKeyedToSuper, 4, 1)                \
-  F(StoreToSuper, 4, 1)                     \
-  F(ThrowConstructorNonCallableError, 1, 1) \
-  F(ThrowNotSuperConstructor, 2, 1)         \
-  F(ThrowStaticPrototypeError, 0, 1)        \
-  F(ThrowSuperAlreadyCalledError, 0, 1)     \
-  F(ThrowSuperNotCalled, 0, 1)              \
+#define FOR_EACH_INTRINSIC_CLASSES(F, I)       \
+  F(DefineClass, -1 /* >= 3 */, 1)             \
+  F(DefineClassPrivateNames, -1 /* >= 2 */, 1) \
+  F(LoadFromSuper, 3, 1)                       \
+  F(LoadKeyedFromSuper, 3, 1)                  \
+  F(StoreKeyedToSuper, 4, 1)                   \
+  F(StoreToSuper, 4, 1)                        \
+  F(ThrowConstructorNonCallableError, 1, 1)    \
+  F(ThrowNotSuperConstructor, 2, 1)            \
+  F(ThrowStaticPrototypeError, 0, 1)           \
+  F(ThrowSuperAlreadyCalledError, 0, 1)        \
+  F(ThrowSuperNotCalled, 0, 1)                 \
   F(ThrowUnsupportedSuperError, 0, 1)
 
 #define FOR_EACH_INTRINSIC_COLLECTIONS(F, I) \
@@ -305,7 +306,6 @@ namespace internal {
   I(CopyDataPropertiesWithExcludedPropertiesOnStack, -1 /* >= 1 */, 1) \
   I(CreateDataProperty, 3, 1)                                          \
   I(CreateIterResultObject, 2, 1)                                      \
-  F(CreatePrivateAccessors, 2, 1)                                      \
   F(DefineAccessorPropertyUnchecked, 5, 1)                             \
   F(DefineKeyedOwnPropertyInLiteral, 6, 1)                             \
   F(DefineGetterPropertyUnchecked, 4, 1)                               \

@@ -103,13 +103,32 @@ class ClassBoilerplate : public FixedArray {
 #undef COMPUTED_ENTRY_BIT_FIELDS
   };
 
-  enum DefineClassArgumentsIndices {
-    kConstructorArgumentIndex = 1,
-    kPrototypeArgumentIndex = 2,
+  enum ContextSlotKind {
+    kPrivateBrand = 0,
+    kPrivateField = 1,
+    kPrivateGetter = 2,
+    kPrivateSetter = 3,
+  };
+  using ContextSlotKindField = base::BitField<ContextSlotKind, 0, 2>;
+  using ContextSlotIndexField = ContextSlotKindField::Next<int, 29>;
+
+  enum class DefineClassArguments {
+    kClassBoilerplate = 0,
+    kConstructor = 1,
+    kPrototype = 2,
     // The index of a first dynamic argument passed to Runtime::kDefineClass
     // function. The dynamic arguments are consist of method closures and
     // computed property names.
-    kFirstDynamicArgumentIndex = 3,
+    kFirstDynamic = 3,
+  };
+
+  enum class DefineClassPrivateNamesArguments {
+    kClassBoilerplate = 0,
+    kContext = 1,
+    // The index of a first dynamic argument passed to
+    // Runtime::kDefineClassPrivateNames function. The dynamic arguments are
+    // consist of method closures for private accessors.
+    kFirstDynamic = 2,
   };
 
   static const int kMinimumClassPropertiesCount = 6;
@@ -119,12 +138,14 @@ class ClassBoilerplate : public FixedArray {
 
   DECL_BOOLEAN_ACCESSORS(install_class_name_accessor)
   DECL_INT_ACCESSORS(arguments_count)
+  DECL_INT_ACCESSORS(private_arguments_count)
   DECL_ACCESSORS(static_properties_template, Object)
   DECL_ACCESSORS(static_elements_template, Object)
   DECL_ACCESSORS(static_computed_properties, FixedArray)
   DECL_ACCESSORS(instance_properties_template, Object)
   DECL_ACCESSORS(instance_elements_template, Object)
   DECL_ACCESSORS(instance_computed_properties, FixedArray)
+  DECL_ACCESSORS(context_slots_template, FixedArray)
 
   template <typename IsolateT, typename Dictionary>
   static void AddToPropertiesTemplate(IsolateT* isolate,
@@ -144,12 +165,14 @@ class ClassBoilerplate : public FixedArray {
 
   enum {
     kArgumentsCountIndex,
+    kPrivateArgumentsCountIndex,
     kClassPropertiesTemplateIndex,
     kClassElementsTemplateIndex,
     kClassComputedPropertiesIndex,
     kPrototypePropertiesTemplateIndex,
     kPrototypeElementsTemplateIndex,
     kPrototypeComputedPropertiesIndex,
+    kContextSlotsTemplateIndex,
     kBoilerplateLength  // last element
   };
 

@@ -53,26 +53,26 @@ snippet: "
 "
 frame size: 6
 parameter count: 1
-bytecode array length: 43
+bytecode array length: 45
 bytecodes: [
   /*   30 E> */ B(CreateBlockContext), U8(0),
                 B(PushContext), R(1),
+                B(CreateClosure), U8(2), U8(0), U8(2),
+                B(Star5),
+                B(LdaConstant), U8(1),
+                B(Star3),
+                B(Mov), R(context), R(4),
+                B(CallRuntime), U16(Runtime::kDefineClassPrivateNames), R(3), U8(3),
                 B(LdaTheHole),
                 B(Star5),
-                B(CreateClosure), U8(2), U8(0), U8(2),
+                B(CreateClosure), U8(3), U8(1), U8(2),
                 B(Star2),
                 B(LdaConstant), U8(1),
                 B(Star3),
                 B(Mov), R(2), R(4),
                 B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(3),
-                B(CreateClosure), U8(3), U8(1), U8(2),
-                B(Star3),
-                B(LdaNull),
-                B(Star4),
-                B(CallRuntime), U16(Runtime::kCreatePrivateAccessors), R(3), U8(2),
-                B(StaCurrentContextSlot), U8(2),
                 B(PopContext), R(1),
-                B(Mov), R(2), R(0),
+                B(Mov), R(4), R(0),
                 B(LdaUndefined),
   /*   88 S> */ B(Return),
 ]
@@ -95,26 +95,26 @@ snippet: "
 "
 frame size: 6
 parameter count: 1
-bytecode array length: 43
+bytecode array length: 45
 bytecodes: [
   /*   30 E> */ B(CreateBlockContext), U8(0),
                 B(PushContext), R(1),
+                B(CreateClosure), U8(2), U8(0), U8(2),
+                B(Star5),
+                B(LdaConstant), U8(1),
+                B(Star3),
+                B(Mov), R(context), R(4),
+                B(CallRuntime), U16(Runtime::kDefineClassPrivateNames), R(3), U8(3),
                 B(LdaTheHole),
                 B(Star5),
-                B(CreateClosure), U8(2), U8(0), U8(2),
+                B(CreateClosure), U8(3), U8(1), U8(2),
                 B(Star2),
                 B(LdaConstant), U8(1),
                 B(Star3),
                 B(Mov), R(2), R(4),
                 B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(3),
-                B(LdaNull),
-                B(Star3),
-                B(CreateClosure), U8(3), U8(1), U8(2),
-                B(Star4),
-                B(CallRuntime), U16(Runtime::kCreatePrivateAccessors), R(3), U8(2),
-                B(StaCurrentContextSlot), U8(2),
                 B(PopContext), R(1),
-                B(Mov), R(2), R(0),
+                B(Mov), R(4), R(0),
                 B(LdaUndefined),
   /*   81 S> */ B(Return),
 ]
@@ -136,28 +136,30 @@ snippet: "
     }
   }
 "
-frame size: 6
+frame size: 7
 parameter count: 1
-bytecode array length: 46
+bytecode array length: 50
 bytecodes: [
   /*   30 E> */ B(CreateBlockContext), U8(0),
                 B(PushContext), R(1),
+                B(CreateClosure), U8(2), U8(0), U8(2),
+                B(Star5),
+                B(CreateClosure), U8(3), U8(1), U8(2),
+                B(Star6),
+                B(LdaConstant), U8(1),
+                B(Star3),
+                B(Mov), R(context), R(4),
+                B(CallRuntime), U16(Runtime::kDefineClassPrivateNames), R(3), U8(4),
                 B(LdaTheHole),
                 B(Star5),
-                B(CreateClosure), U8(2), U8(0), U8(2),
+                B(CreateClosure), U8(4), U8(2), U8(2),
                 B(Star2),
                 B(LdaConstant), U8(1),
                 B(Star3),
                 B(Mov), R(2), R(4),
                 B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(3),
-                B(CreateClosure), U8(3), U8(1), U8(2),
-                B(Star3),
-                B(CreateClosure), U8(4), U8(2), U8(2),
-                B(Star4),
-                B(CallRuntime), U16(Runtime::kCreatePrivateAccessors), R(3), U8(2),
-                B(StaCurrentContextSlot), U8(2),
                 B(PopContext), R(1),
-                B(Mov), R(2), R(0),
+                B(Mov), R(4), R(0),
                 B(LdaUndefined),
   /*  115 S> */ B(Return),
 ]
@@ -182,21 +184,21 @@ snippet: "
 "
 frame size: 6
 parameter count: 1
-bytecode array length: 51
+bytecode array length: 52
 bytecodes: [
   /*   30 E> */ B(CreateBlockContext), U8(0),
                 B(PushContext), R(1),
-                B(LdaConstant), U8(2),
-                B(Star3),
-                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(3), U8(1),
-                B(StaCurrentContextSlot), U8(4),
-                B(CreateClosure), U8(3), U8(0), U8(2),
+                B(CreateClosure), U8(2), U8(0), U8(2),
                 B(StaCurrentContextSlot), U8(2),
-                B(CreateClosure), U8(4), U8(1), U8(2),
+                B(CreateClosure), U8(3), U8(1), U8(2),
                 B(StaCurrentContextSlot), U8(3),
+                B(LdaConstant), U8(1),
+                B(Star3),
+                B(Mov), R(context), R(4),
+                B(CallRuntime), U16(Runtime::kDefineClassPrivateNames), R(3), U8(2),
                 B(LdaTheHole),
                 B(Star5),
-                B(CreateClosure), U8(5), U8(2), U8(2),
+                B(CreateClosure), U8(4), U8(2), U8(2),
                 B(Star2),
                 B(LdaConstant), U8(1),
                 B(Star3),
@@ -210,7 +212,6 @@ bytecodes: [
 constant pool: [
   SCOPE_INFO_TYPE,
   FIXED_ARRAY_TYPE,
-  ONE_BYTE_INTERNALIZED_STRING_TYPE ["A"],
   SHARED_FUNCTION_INFO_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
   SHARED_FUNCTION_INFO_TYPE,

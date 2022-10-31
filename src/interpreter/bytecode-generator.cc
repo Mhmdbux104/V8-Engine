@@ -2563,84 +2563,91 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
   VisitDeclarations(expr->scope()->declarations());
   Register class_constructor = register_allocator()->NewRegister();
 
-  // Create the class brand symbol and store it on the context during class
-  // evaluation. This will be stored in the instance later in the constructor.
-  // We do this early so that invalid access to private methods or accessors
-  // in computed property keys throw.
-  if (expr->scope()->brand() != nullptr) {
-    Register brand = register_allocator()->NewRegister();
-    const AstRawString* class_name =
-        expr->scope()->class_variable() != nullptr
-            ? expr->scope()->class_variable()->raw_name()
-            : ast_string_constants()->anonymous_string();
-    builder()
-        ->LoadLiteral(class_name)
-        .StoreAccumulatorInRegister(brand)
-        .CallRuntime(Runtime::kCreatePrivateBrandSymbol, brand);
-    register_allocator()->ReleaseRegister(brand);
+  // Collect arguments for Runtime::kDefineClassPrivateNames and invoke it. It
+  // needs to be done before Runtime::kDefineClass, in case private members are
+  // accessed in computed keys.
+  if (expr->private_members()->length() > 0) {
+    RegisterAllocationScope register_scope(this);
+    RegisterList args = register_allocator()->NewGrowableRegisterList();
 
-    BuildVariableAssignment(expr->scope()->brand(), Token::INIT,
-                            HoleCheckMode::kElided);
-  }
+    DCHECK_EQ(0, execution_context()->ContextChainDepth(expr->scope()));
+    Register class_context = execution_context()->reg();
 
-  AccessorTable<ClassLiteral::Property> private_accessors(zone());
-  for (int i = 0; i < expr->private_members()->length(); i++) {
-    ClassLiteral::Property* property = expr->private_members()->at(i);
-    DCHECK(property->is_private());
-    switch (property->kind()) {
-      case ClassLiteral::Property::FIELD: {
-        // Initialize the private field variables early.
-        // Create the private name symbols for fields during class
-        // evaluation and store them on the context. These will be
-        // used as keys later during instance or static initialization.
-        RegisterAllocationScope private_name_register_scope(this);
-        Register private_name = register_allocator()->NewRegister();
-        VisitForRegisterValue(property->key(), private_name);
-        builder()
-            ->LoadLiteral(property->key()->AsLiteral()->AsRawPropertyName())
-            .StoreAccumulatorInRegister(private_name)
-            .CallRuntime(Runtime::kCreatePrivateNameSymbol, private_name);
-        DCHECK_NOT_NULL(property->private_name_var());
-        BuildVariableAssignment(property->private_name_var(), Token::INIT,
-                                HoleCheckMode::kElided);
-        break;
+    Register class_boilerplate_in_args =
+        register_allocator()->GrowRegisterList(&args);
+    Register class_context_in_args =
+        register_allocator()->GrowRegisterList(&args);
+
+    // If the class has no private members, or if it only has static private
+    // methods, the call can be omitted. When it is necessary to define
+    // the private names, we need to do it separately from and before
+    // the `Runtime::kDefineClass` call because the computed keys may access
+    // private names, so the private names must all be available before
+    // the evaluation of computed keys in `Runtime::kDefineClass`.
+    Variable* private_brand = expr->scope()->brand();
+    // If it has a private brand (that is, it has private instance methods
+    // or accessors), it definitely needs a call.
+    bool needs_define_class_private_names = private_brand != nullptr;
+    DCHECK_IMPLIES(needs_define_class_private_names,
+                   private_brand->IsContextSlot());
+    DCHECK_IMPLIES(needs_define_class_private_names,
+                   private_brand->scope() == expr->scope());
+
+    for (int i = 0; i < expr->private_members()->length(); i++) {
+      ClassLiteral::Property* property = expr->private_members()->at(i);
+      DCHECK(property->is_private());
+      DCHECK_EQ(property->private_name_var()->scope(), expr->scope());
+      DCHECK(property->private_name_var()->IsContextSlot());
+      switch (property->kind()) {
+        case ClassLiteral::Property::FIELD: {
+          needs_define_class_private_names = true;
+          break;
+        }
+        case ClassLiteral::Property::GETTER:
+        case ClassLiteral::Property::SETTER: {
+          needs_define_class_private_names = true;
+          Register value = register_allocator()->GrowRegisterList(&args);
+          VisitForRegisterValue(property->value(), value);
+          break;
+        }
+        case ClassLiteral::Property::METHOD: {
+          if (!property->is_static()) {
+            needs_define_class_private_names = true;
+          }
+          RegisterAllocationScope register_scope(this);
+          VisitForAccumulatorValue(property->value());
+          BuildVariableAssignment(property->private_name_var(), Token::INIT,
+                                  HoleCheckMode::kElided);
+          break;
+        }
+        default:
+          UNREACHABLE();
       }
-      case ClassLiteral::Property::METHOD: {
-        RegisterAllocationScope register_scope(this);
-        VisitForAccumulatorValue(property->value());
-        BuildVariableAssignment(property->private_name_var(), Token::INIT,
-                                HoleCheckMode::kElided);
-        break;
-      }
-      // Collect private accessors into a table to merge the creation of
-      // those closures later.
-      case ClassLiteral::Property::GETTER: {
-        Literal* key = property->key()->AsLiteral();
-        DCHECK_NULL(private_accessors.LookupOrInsert(key)->getter);
-        private_accessors.LookupOrInsert(key)->getter = property;
-        break;
-      }
-      case ClassLiteral::Property::SETTER: {
-        Literal* key = property->key()->AsLiteral();
-        DCHECK_NULL(private_accessors.LookupOrInsert(key)->setter);
-        private_accessors.LookupOrInsert(key)->setter = property;
-        break;
-      }
-      default:
-        UNREACHABLE();
+    }
+
+    if (needs_define_class_private_names) {
+      builder()
+          ->LoadConstantPoolEntry(class_boilerplate_entry)
+          .StoreAccumulatorInRegister(class_boilerplate_in_args)
+          .MoveRegister(class_context, class_context_in_args);
+      builder()->CallRuntime(Runtime::kDefineClassPrivateNames, args);
     }
   }
 
+  // Collect arguments for Runtime::kDefineClass and invoke it.
   {
     RegisterAllocationScope register_scope(this);
     RegisterList args = register_allocator()->NewGrowableRegisterList();
 
-    Register class_boilerplate = register_allocator()->GrowRegisterList(&args);
+    Register class_boilerplate_in_args =
+        register_allocator()->GrowRegisterList(&args);
     Register class_constructor_in_args =
         register_allocator()->GrowRegisterList(&args);
     Register super_class = register_allocator()->GrowRegisterList(&args);
-    DCHECK_EQ(ClassBoilerplate::kFirstDynamicArgumentIndex,
-              args.register_count());
+
+    DCHECK_EQ(
+        static_cast<int>(ClassBoilerplate::DefineClassArguments::kFirstDynamic),
+        args.register_count());
 
     VisitForAccumulatorValueOrTheHole(expr->extends());
     builder()->StoreAccumulatorInRegister(super_class);
@@ -2650,7 +2657,7 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
         ->StoreAccumulatorInRegister(class_constructor)
         .MoveRegister(class_constructor, class_constructor_in_args)
         .LoadConstantPoolEntry(class_boilerplate_entry)
-        .StoreAccumulatorInRegister(class_boilerplate);
+        .StoreAccumulatorInRegister(class_boilerplate_in_args);
 
     // Create computed names and method values nodes to store into the literal.
     for (int i = 0; i < expr->public_members()->length(); i++) {
@@ -2727,23 +2734,6 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
     builder()->LoadAccumulatorWithRegister(class_constructor);
     BuildVariableAssignment(class_variable, Token::INIT,
                             HoleCheckMode::kElided);
-  }
-
-  // Define private accessors, using only a single call to the runtime for
-  // each pair of corresponding getters and setters, in the order the first
-  // component is declared.
-  for (auto accessors : private_accessors.ordered_accessors()) {
-    RegisterAllocationScope inner_register_scope(this);
-    RegisterList accessors_reg = register_allocator()->NewRegisterList(2);
-    ClassLiteral::Property* getter = accessors.second->getter;
-    ClassLiteral::Property* setter = accessors.second->setter;
-    VisitLiteralAccessor(getter, accessors_reg[0]);
-    VisitLiteralAccessor(setter, accessors_reg[1]);
-    builder()->CallRuntime(Runtime::kCreatePrivateAccessors, accessors_reg);
-    Variable* var = getter != nullptr ? getter->private_name_var()
-                                      : setter->private_name_var();
-    DCHECK_NOT_NULL(var);
-    BuildVariableAssignment(var, Token::INIT, HoleCheckMode::kElided);
   }
 
   if (expr->instance_members_initializer_function() != nullptr) {
