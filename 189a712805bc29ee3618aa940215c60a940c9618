@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6940a277_6b3ca61f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-10-31T18:29:58Z",
+      "side": 1,
+      "message": "Thank you for fixing!",
+      "revId": "189a712805bc29ee3618aa940215c60a940c9618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab4b4e3_8614e438",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3978,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-10-31T18:29:58Z",
+      "side": 1,
+      "message": "I took a quick look at our other uses of `BIGINT64_ELEMENTS` and `BIGUINT64_ELEMENTS` to make sure they don\u0027t have the same bug. They seem okay: in data-view.tq and CSA, the RAB/GSAB `ElementsKind` values are first converted to non-RAB/GSAB first by subtraction. Would be good to double check me.",
+      "revId": "189a712805bc29ee3618aa940215c60a940c9618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
