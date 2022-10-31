@@ -80,6 +80,46 @@
       "message": "LGTM for src/compiler/loop-analysis.cc, thanks!",
       "revId": "b6668817c6bb67f6e314e485b5546f504b33bd04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc6ff07_c6d40963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-31T11:44:50Z",
+      "side": 1,
+      "message": "Nice, LGTM with one comment.",
+      "revId": "b6668817c6bb67f6e314e485b5546f504b33bd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8884d805_82d83330",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4900,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-10-31T11:44:50Z",
+      "side": 1,
+      "message": "Storing this in a local variable is dangerous, because this slot will be invalidated in the next line. Can we just inline it there instead?\n\nAlso, use `back()` instad of `end()[-1]` for readability. Plus you get a DCHECK for free :)",
+      "range": {
+        "startLine": 4899,
+        "startChar": 0,
+        "endLine": 4900,
+        "endChar": 48
+      },
+      "revId": "b6668817c6bb67f6e314e485b5546f504b33bd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
