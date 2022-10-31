@@ -562,9 +562,13 @@ class OffsetsProvider {
                       const byte* end, AccountingAllocator* allocator) {
     type_offsets_.reserve(module->types.size());
     import_offsets_.reserve(module->import_table.size());
-    table_offsets_.reserve(module->tables.size());
-    tag_offsets_.reserve(module->tags.size());
-    global_offsets_.reserve(module->globals.size());
+
+    table_offsets_.reserve(module->tables.size() - module->num_imported_tables);
+    tag_offsets_.reserve(module->tags.size() - module->num_imported_tags);
+
+    global_offsets_.reserve(
+            module->globals.size() - module->num_imported_globals);
+
     element_offsets_.reserve(module->elem_segments.size());
     data_offsets_.reserve(module->data_segments.size());
 
@@ -617,6 +621,9 @@ class OffsetsProvider {
   uint32_t name##_offset(uint32_t index) { \
     if (!enabled_) return 0;               \
     return name##_offsets_[index];         \
+  }                                        \
+  size_t num_##name##_offsets() const {    \
+    return name##_offsets_.size();         \
   }
   GETTER(type)
   GETTER(import)
@@ -630,6 +637,8 @@ class OffsetsProvider {
   uint32_t memory_offset() { return memory_offset_; }
 
   uint32_t start_offset() { return start_offset_; }
+
+  bool is_enabled() const { return enabled_; }
 
  private:
   bool enabled_{false};
@@ -737,7 +746,6 @@ void ModuleDisassembler::PrintModule(Indentation indentation) {
   // We don't store import/export information on {WasmTag} currently.
   size_t num_tags = module_->tags.size();
   std::vector<bool> exported_tags(num_tags, false);
-  std::vector<bool> imported_tags(num_tags, false);
   for (const WasmExport& ex : module_->export_table) {
     if (ex.kind == kExternalTag) exported_tags[ex.index] = true;
   }
@@ -812,17 +820,39 @@ void ModuleDisassembler::PrintModule(Indentation indentation) {
           PrintExportName(kExternalTag, import.index);
         }
         PrintTagSignature(module_->tags[import.index].sig);
-        imported_tags[import.index] = true;
         break;
     }
     out_ << ")";
   }
 
+  auto num_imported_tables = module_->num_imported_tables;
+  auto num_imported_globals = module_->num_imported_globals;
+  auto num_imported_tags = module_->num_imported_tags;
+
+  DCHECK(!offsets_->is_enabled()
+          || num_imported_tables ==
+            (module_->tables.size() - offsets_->num_table_offsets()));
+
+  DCHECK(!offsets_->is_enabled()
+          || num_imported_globals ==
+            (module_->globals.size() - offsets_->num_global_offsets()));
+
+  DCHECK(!offsets_->is_enabled()
+          || num_imported_tags ==
+            (module_->tags.size() - offsets_->num_tag_offsets()));
+
+  // Imported "things" precede their locally defined counterparts, we have
+  // already processed the import section above.
+  // Only locally defined things have an entry in the table of "thing" offsets,
+  // so care must be taken to adjust the index accordingly...
+  // "thing" of course can be a "table", "global" or "tag".
+  // Technically the same is true for memories and functions but those are
+  // already handled in a different manner below.
+
   // IV. Tables
-  for (uint32_t i = 0; i < module_->tables.size(); i++) {
+  for (uint32_t i = num_imported_tables; i < module_->tables.size(); i++) {
     const WasmTable& table = module_->tables[i];
-    if (table.imported) continue;
-    out_.NextLine(offsets_->table_offset(i));
+    out_.NextLine(offsets_->table_offset(i - num_imported_tables));
     out_ << indentation << "(table ";
     names_->PrintTableName(out_, i, kIndicesAsComments);
     if (table.exported) PrintExportName(kExternalTable, i);
@@ -845,10 +875,9 @@ void ModuleDisassembler::PrintModule(Indentation indentation) {
   }
 
   // VI.Tags
-  for (uint32_t i = 0; i < module_->tags.size(); i++) {
-    if (imported_tags[i]) continue;
+  for (uint32_t i = num_imported_tags; i < module_->tags.size(); i++) {
     const WasmTag& tag = module_->tags[i];
-    out_.NextLine(offsets_->tag_offset(i));
+    out_.NextLine(offsets_->tag_offset(i - num_imported_tags));
     out_ << indentation << "(tag ";
     names_->PrintTagName(out_, i, kIndicesAsComments);
     if (exported_tags[i]) PrintExportName(kExternalTag, i);
@@ -860,10 +889,9 @@ void ModuleDisassembler::PrintModule(Indentation indentation) {
   // TODO(jkummerow/12868): Implement.
 
   // VIII. Globals
-  for (uint32_t i = 0; i < module_->globals.size(); i++) {
+  for (uint32_t i = num_imported_globals; i < module_->globals.size(); i++) {
     const WasmGlobal& global = module_->globals[i];
-    if (global.imported) continue;
-    out_.NextLine(offsets_->global_offset(i));
+    out_.NextLine(offsets_->global_offset(i - num_imported_globals));
     out_ << indentation << "(global ";
     names_->PrintGlobalName(out_, i, kIndicesAsComments);
     if (global.exported) PrintExportName(kExternalGlobal, i);
