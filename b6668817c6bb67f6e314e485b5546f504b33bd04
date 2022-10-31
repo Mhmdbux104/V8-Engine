@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85b8dde_aad08b30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-31T09:35:01Z",
+      "side": 1,
+      "message": "nit: I64AtomicWait (\"C\" was missing).",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "b6668817c6bb67f6e314e485b5546f504b33bd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "99cdf84b_0eff8b71",
@@ -14,6 +37,23 @@
       "writtenOn": "2022-10-31T07:42:37Z",
       "side": 1,
       "message": "PTAL\nClemens, please do a full review.\nMaya, please take a look at loop-analysis.cc.",
+      "revId": "b6668817c6bb67f6e314e485b5546f504b33bd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a93093d0_3d81ffb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-10-31T09:35:01Z",
+      "side": 1,
+      "message": "LGTM for src/compiler/loop-analysis.cc, thanks!",
       "revId": "b6668817c6bb67f6e314e485b5546f504b33bd04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
