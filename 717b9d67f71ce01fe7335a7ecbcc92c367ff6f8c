@@ -253,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6254cbc3_8f376ccf",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-31T10:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "047dbe10_91dc7b37",
+      "range": {
+        "startLine": 66,
+        "startChar": 13,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b02c7d8_287f3a90",
@@ -443,6 +467,30 @@
       "side": 1,
       "message": "Btw why don\u0027t we use ZoneVector for `node_group` as well?",
       "parentUuid": "84723f5d_bd90573f",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb3ca95_5ea29924",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-10-31T10:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5c0c50_ffc6c14c",
       "range": {
         "startLine": 37,
         "startChar": 3,
