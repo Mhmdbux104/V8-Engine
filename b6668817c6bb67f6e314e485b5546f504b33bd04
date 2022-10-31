@@ -120,6 +120,30 @@
       },
       "revId": "b6668817c6bb67f6e314e485b5546f504b33bd04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dfee12e_9798ed67",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4900,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-10-31T13:34:20Z",
+      "side": 1,
+      "message": "Inlining is ugly, so I put everything into a block. I think this makes sense, because the whole block now converts the top of the stack from I64 to BigInt.",
+      "parentUuid": "8884d805_82d83330",
+      "range": {
+        "startLine": 4899,
+        "startChar": 0,
+        "endLine": 4900,
+        "endChar": 48
+      },
+      "revId": "b6668817c6bb67f6e314e485b5546f504b33bd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
