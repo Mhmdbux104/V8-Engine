@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21864b3d_d80d6f05",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-11-01T17:30:44Z",
+      "side": 1,
+      "message": "nit: this doesn\u0027t seem to correspond to the method name. Could add a few words what \"splat\" means? (might be obvious though and just me not familiar enough with SIMD terminology)",
+      "range": {
+        "startLine": 125,
+        "startChar": 50,
+        "endLine": 125,
+        "endChar": 63
+      },
+      "revId": "d6119527d2f1d16ca4fac1f741ee34023727929c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

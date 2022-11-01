@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53480216_84b5848b",
+        "filename": "src/compiler/linear-scheduler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-11-01T17:30:44Z",
+      "side": 1,
+      "message": "Sorry, my bad. I misread the `if (!stack.empty())` for an inner loop.",
+      "parentUuid": "57edd624_fe207680",
+      "range": {
+        "startLine": 102,
+        "startChar": 14,
+        "endLine": 102,
+        "endChar": 55
+      },
+      "revId": "987186f0612d32d3b39c613fae017ee083c85305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c36801b_5553f3c8",
