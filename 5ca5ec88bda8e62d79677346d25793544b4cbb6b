@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d14839ec_89978c78",
+        "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-11-01T00:33:48Z",
+      "side": 1,
+      "message": "Yeah, we could name this \"g_old_other_action\".",
+      "parentUuid": "34f31cd1_bb2def35",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "5ca5ec88bda8e62d79677346d25793544b4cbb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1731cc59_f730c9ab",
         "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-31T15:53:56Z",
       "side": 1,
       "message": "just use `#elif V8_OS_LINUX` here instead of nesting this deeper.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 15
+      },
+      "revId": "5ca5ec88bda8e62d79677346d25793544b4cbb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab5e165_b2f0b1ca",
+        "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-11-01T00:33:48Z",
+      "side": 1,
+      "message": "If we do that, then we have an odd mix of OS and CPU checks in the \"#if ... #elif ...\" list, don\u0027t we?  I think this would run into problems when both Linux and Mac support both ARM64 and x64.\n\nAn alternative would be \"#elif V8_OS_LINUX \u0026\u0026 V8_HOST_ARCH_X64\" etc. if you want to avoid the nesting.\n\nAnother alternative is to use some indentation in the preprocessor directives, of this style:\n\n```\n#if X\n# if Y\n#  define ...\n# endif\n#elif ...\n...\n#endif\n```\n\nI\u0027m not sure what V8\u0027s style policy is on that style, but I see that it is used in include/v8config.h.",
+      "parentUuid": "1731cc59_f730c9ab",
       "range": {
         "startLine": 213,
         "startChar": 0,
