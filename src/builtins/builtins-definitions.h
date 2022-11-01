@@ -245,6 +245,7 @@ namespace internal {
   TFC(AllocateRegularInOldGeneration, Allocate)                                \
                                                                                \
   TFC(NewHeapNumber, NewHeapNumber)                                            \
+  TFC(AllocateJSExternalObject, AllocateJSExternalObject)                      \
                                                                                \
   /* TurboFan support builtins */                                              \
   TFS(CopyFastSmiOrObjectElements, kObject)                                    \
