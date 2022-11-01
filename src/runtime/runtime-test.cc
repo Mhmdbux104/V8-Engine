@@ -1124,14 +1124,20 @@ static void DebugPrintImpl(MaybeObject maybe_object) {
   } else {
     Object object = maybe_object.GetHeapObjectOrSmi();
     bool weak = maybe_object.IsWeak();
+    static int cnt = 0;
 
 #ifdef OBJECT_PRINT
     os << "DebugPrint: ";
     if (weak) os << "[weak] ";
-    object.Print(os);
-    if (object.IsHeapObject()) {
-      HeapObject::cast(object).map().Print(os);
+    if (cnt == 0) {
+      object.Print(os);
+      if (object.IsHeapObject()) {
+        HeapObject::cast(object).map().Print(os);
+      }
+    } else {
+      os << Brief(object);
     }
+    ++cnt;
 #else
     if (weak) os << "[weak] ";
     // ShortPrint is available in release mode. Print is not.

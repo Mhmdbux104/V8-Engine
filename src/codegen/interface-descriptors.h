@@ -24,6 +24,7 @@ namespace internal {
 #define INTERFACE_DESCRIPTOR_LIST(V)                 \
   V(Abort)                                           \
   V(Allocate)                                        \
+  V(AllocateJSExternalObject)                        \
   V(ApiCallback)                                     \
   V(ApiGetter)                                       \
   V(ArrayConstructor)                                \
@@ -734,6 +735,15 @@ class NewHeapNumberDescriptor
   // We need a custom descriptor on ia32 to avoid using xmm0.
   static constexpr inline auto registers();
 #endif
+};
+
+class AllocateJSExternalObjectDescriptor
+    : public StaticCallInterfaceDescriptor<AllocateJSExternalObjectDescriptor> {
+ public:
+  DEFINE_PARAMETERS(kValue)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::TaggedPointer(),  // Result
+                                    MachineType::IntPtr())         // kValue
+  DECLARE_DESCRIPTOR(AllocateJSExternalObjectDescriptor)
 };
 
 // This descriptor defines the JavaScript calling convention that can be used

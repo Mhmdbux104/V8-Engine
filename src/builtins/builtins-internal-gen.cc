@@ -11,6 +11,7 @@
 #include "src/codegen/macro-assembler.h"
 #include "src/common/globals.h"
 #include "src/execution/frame-constants.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/memory-chunk.h"
 #include "src/ic/accessor-assembler.h"
 #include "src/ic/keyed-store-generic.h"
@@ -1162,6 +1163,14 @@ TF_BUILTIN(AdaptorWithBuiltinExitFrame, CodeStubAssembler) {
 TF_BUILTIN(NewHeapNumber, CodeStubAssembler) {
   auto val = UncheckedParameter<Float64T>(Descriptor::kValue);
   Return(ChangeFloat64ToTagged(val));
+}
+
+TF_BUILTIN(AllocateJSExternalObject, CodeStubAssembler) {
+  TNode<IntPtrT> value = UncheckedParameter<IntPtrT>(Descriptor::kValue);
+  // TODO(mslekova): Pass value as BigInt
+  TNode<BigInt> pointer = BigIntFromInt64(value);
+  TailCallRuntime(Runtime::kAllocateJSExternalObject, NoContextConstant(),
+                  pointer);
 }
 
 TF_BUILTIN(AllocateInYoungGeneration, CodeStubAssembler) {

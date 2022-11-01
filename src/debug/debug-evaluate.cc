@@ -375,6 +375,7 @@ bool DebugEvaluate::IsSideEffectFreeIntrinsic(Runtime::FunctionId id) {
   V(CreateRegExpLiteral)                      \
   V(DefineClass)                              \
   /* Called from builtins */                  \
+  V(AllocateJSExternalObject)                 \
   V(AllocateInYoungGeneration)                \
   V(AllocateInOldGeneration)                  \
   V(AllocateSeqOneByteString)                 \
@@ -873,6 +874,7 @@ DebugInfo::SideEffectState BuiltinGetSideEffectState(Builtin id) {
     case Builtin::kReflectOwnKeys:
     // Internal.
     case Builtin::kStrictPoisonPillThrower:
+    case Builtin::kAllocateJSExternalObject:
     case Builtin::kAllocateInYoungGeneration:
     case Builtin::kAllocateInOldGeneration:
     case Builtin::kAllocateRegularInYoungGeneration:

@@ -2906,6 +2906,8 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
       if (constructor.IsHeapObject() &&
           !heap->Contains(HeapObject::cast(constructor))) {
         accumulator->Add("!!!INVALID CONSTRUCTOR!!!");
+        accumulator->Add(" map = %p", map_of_this);
+        accumulator->Add(" constructor = %p", constructor);
       } else {
         bool is_global_proxy = IsJSGlobalProxy();
         if (constructor.IsJSFunction()) {

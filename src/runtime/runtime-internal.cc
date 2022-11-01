@@ -443,8 +443,16 @@ class SaveAndClearThreadInWasmFlag {};
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_AllocateInYoungGeneration) {
+RUNTIME_FUNCTION(Runtime_AllocateJSExternalObject) {
   HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<BigInt> value = args.at<BigInt>(0);
+  uint64_t pointer = value->AsUint64();
+  printf("Runtime got pointer: %p\n", reinterpret_cast<void*>(pointer));
+  return *isolate->factory()->NewExternal(reinterpret_cast<void*>(pointer));
+}
+
+RUNTIME_FUNCTION(Runtime_AllocateInYoungGeneration) {
   DCHECK_EQ(2, args.length());
   // TODO(v8:13070): Align allocations in the builtins that call this.
   int size = ALIGN_TO_ALLOCATION_ALIGNMENT(args.smi_value_at(0));
