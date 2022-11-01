@@ -38,6 +38,7 @@ const kPageSize =  1 << kPageAlignment;
 
 /**
  * Constructs a mapper that maps addresses into code entries.
+ * Uses BigInt internally for arithmetic operations on addresses.
  */
 export class CodeMap {
   /**
@@ -73,7 +74,7 @@ export class CodeMap {
    * @param {CodeEntry} codeEntry Code entry object.
    */
   addAnyCode(start, codeEntry) {
-    const pageAddr = (start / kPageSize) | 0;
+    const pageAddr = Number((BigInt(start) / BigInt(kPageSize)) | 0n);
     if (!this.pages_.has(pageAddr)) return this.addCode(start, codeEntry);
     // We might have loaded static code (builtins, bytecode handlers)
     // and we get more information later in v8.log with code-creation events.
@@ -82,8 +83,9 @@ export class CodeMap {
     if (result === null) return this.addCode(start, codeEntry);
 
     const removedNode = this.statics_.remove(start);
+    let end = Number(BigInt(start) + BigInt(removedNode.value.size));
     this.deleteAllCoveredNodes_(
-        this.statics_, start, start + removedNode.value.size);
+        this.statics_, start, end);
     this.statics_.insert(start, codeEntry);
   }
 
@@ -95,7 +97,8 @@ export class CodeMap {
    * @param {CodeEntry} codeEntry Code entry object.
    */
   addCode(start, codeEntry) {
-    this.deleteAllCoveredNodes_(this.dynamics_, start, start + codeEntry.size);
+    let end = Number(BigInt(start) + BigInt(codeEntry.size));
+    this.deleteAllCoveredNodes_(this.dynamics_, start, end);
     this.dynamics_.insert(start, codeEntry);
   }
 
@@ -108,7 +111,7 @@ export class CodeMap {
    */
   moveCode(from, to) {
     const removedNode = this.dynamics_.remove(from);
-    this.deleteAllCoveredNodes_(this.dynamics_, to, to + removedNode.value.size);
+    this.deleteAllCoveredNodes_(this.dynamics_, to, Number(BigInt(to) + BigInt(removedNode.value.size)));
     this.dynamics_.insert(to, removedNode.value);
   }
 
@@ -129,7 +132,7 @@ export class CodeMap {
    * @param {CodeEntry} codeEntry Code entry object.
    */
   addLibrary(start, codeEntry) {
-    this.markPages_(start, start + codeEntry.size);
+    this.markPages_(start, Number(BigInt(start) + BigInt(codeEntry.size)));
     this.libraries_.insert(start, codeEntry);
   }
 
@@ -147,8 +150,8 @@ export class CodeMap {
    * @private
    */
   markPages_(start, end) {
-    for (let addr = start; addr <= end; addr += kPageSize) {
-      this.pages_.add((addr / kPageSize) | 0);
+    for (let addr = start; addr <= end; Number(BigInt(addr) += BigInt(kPageSize))) {
+      this.pages_.add(Number((BigInt(addr) / BigInt(kPageSize)) | 0n));
     }
   }
 
@@ -156,14 +159,16 @@ export class CodeMap {
    * @private
    */
   deleteAllCoveredNodes_(tree, start, end) {
+    start = BigInt(start);
+    end = BigInt(end);
     const to_delete = [];
-    let addr = end - 1;
+    let addr = end - 1n;
     while (addr >= start) {
-      const node = tree.findGreatestLessThan(addr);
+      const node = tree.findGreatestLessThan(Number(addr));
       if (node === null) break;
-      const start2 = node.key, end2 = start2 + node.value.size;
-      if (start2 < end && start < end2) to_delete.push(start2);
-      addr = start2 - 1;
+      const start2 = BigInt(node.key), end2 = start2 + BigInt(node.value.size);
+      if (start2 < end && start < end2) to_delete.push(Number(start2));
+      addr = start2 - 1n;
     }
     for (let i = 0, l = to_delete.length; i < l; ++i) tree.remove(to_delete[i]);
   }
@@ -172,7 +177,8 @@ export class CodeMap {
    * @private
    */
   isAddressBelongsTo_(addr, node) {
-    return addr >= node.key && addr < (node.key + node.value.size);
+    return BigInt(addr) >= BigInt(node.key)
+           && BigInt(addr) < (BigInt(node.key) + BigInt(node.value.size));
   }
 
   /**
@@ -191,7 +197,7 @@ export class CodeMap {
    * @param {number} addr Address.
    */
   findAddress(addr) {
-    const pageAddr = (addr / kPageSize) | 0;
+    const pageAddr = Number((BigInt(addr) / BigInt(kPageSize)) | 0n);
     if (this.pages_.has(pageAddr)) {
       // Static code entries can contain "holes" of unnamed code.
       // In this case, the whole library is assigned to this address.
@@ -200,12 +206,14 @@ export class CodeMap {
         result = this.findInTree_(this.libraries_, addr);
         if (result === null) return null;
       }
-      return {entry: result.value, offset: addr - result.key};
+      let offset = Number(BigInt(addr) - BigInt(result.key));
+      return {entry: result.value, offset: offset};
     }
     const max = this.dynamics_.findMax();
     if (max === null) return null;
     const min = this.dynamics_.findMin();
-    if (addr >= min.key && addr < (max.key + max.value.size)) {
+    if (BigInt(addr) >= BigInt(min.key)
+        && BigInt(addr) < (BigInt(max.key) + BigInt(max.value.size))) {
       const dynaEntry = this.findInTree_(this.dynamics_, addr);
       if (dynaEntry === null) return null;
       // Dedupe entry name.
@@ -214,7 +222,8 @@ export class CodeMap {
         entry.name = this.dynamicsNameGen_.getName(entry.name);
         entry.nameUpdated_ = true;
       }
-      return {entry, offset: addr - dynaEntry.key};
+      let offset = Number(BigInt(addr) - BigInt(dynaEntry.key));
+      return {entry, offset: offset};
     }
     return null;
   }
