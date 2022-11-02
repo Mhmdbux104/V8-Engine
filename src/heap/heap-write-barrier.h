@@ -70,7 +70,7 @@ class V8_EXPORT_PRIVATE WriteBarrier {
   static void SetForThread(MarkingBarrier*);
   static void ClearForThread(MarkingBarrier*);
 
-  static MarkingBarrier* CurrentMarkingBarrier(Heap* heap);
+  static MarkingBarrier* CurrentMarkingBarrier();
 
 #ifdef ENABLE_SLOW_DCHECKS
   template <typename T>
@@ -78,19 +78,16 @@ class V8_EXPORT_PRIVATE WriteBarrier {
   static bool IsImmortalImmovableHeapObject(HeapObject object);
 #endif
 
-  static void MarkingSlow(Heap* heap, HeapObject host, HeapObjectSlot,
-                          HeapObject value);
+  static void MarkingSlow(HeapObject host, HeapObjectSlot, HeapObject value);
 
  private:
-  static inline base::Optional<Heap*> GetHeapIfMarking(HeapObject object);
+  static inline bool IsMarking(HeapObject object);
   static inline Heap* GetHeap(HeapObject object);
 
-  static void MarkingSlow(Heap* heap, Code host, RelocInfo*, HeapObject value);
-  static void MarkingSlow(Heap* heap, JSArrayBuffer host,
-                          ArrayBufferExtension*);
-  static void MarkingSlow(Heap* heap, DescriptorArray,
-                          int number_of_own_descriptors);
-  static void MarkingSlowFromGlobalHandle(Heap* heap, HeapObject value);
+  static void MarkingSlow(Code host, RelocInfo*, HeapObject value);
+  static void MarkingSlow(JSArrayBuffer host, ArrayBufferExtension*);
+  static void MarkingSlow(DescriptorArray, int number_of_own_descriptors);
+  static void MarkingSlowFromGlobalHandle(HeapObject value);
   static void MarkingSlowFromInternalFields(Heap* heap, JSObject host);
 
   static void SharedSlow(Heap* heap, Code host, RelocInfo*, HeapObject value);
