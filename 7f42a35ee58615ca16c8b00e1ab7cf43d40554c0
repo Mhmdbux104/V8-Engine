@@ -33,6 +33,93 @@
       "message": "Thanks for this!\nI think that we might be better off converting all addresses to bigint (but that\u0027s more work 😞)\nHave you done any performance analysis on how much slower the code is?",
       "revId": "7f42a35ee58615ca16c8b00e1ab7cf43d40554c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "397bba45_0bb93870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-02T08:37:44Z",
+      "side": 1,
+      "message": "I gave this some more thought:\n- The BigInt -\u003e Number conversion might still be lossy in places. I think your fix might just partially solve this.\n- Intel has 48bit address space, that should be fine in general, as we have 51 bits safe payload in Numbers (arm64 seems have more)\n- BigInt math can be quite a bit slower than pure Number math, but the main issue is likely the intermediate allocations of BigInt objects (second priority... correctness does come first)\n\n\nI suggest doing the following:\n- Define a use_bigint setting on the Processor\n- Double check that all Memory and Code ranges are `\u003c\u003d Number.MAX_SAFE_INTEGER` if we\u0027re not using BigInts\n\nThis will prevent hard to debug wrong address arithmetics and leaked unsafe ints and still maintain the same performance for most day-to-day uses. If we\u0027re forcing using BigInts we might get slightly higher parsing cost, but we don\u0027t allocate as many temp BigInts later on.\n\n\nSecondary fix:\nWe then can decide on the first log-entries whether we\u0027re in dangerous territory:\n```\nv8-version,10,8,0,0,1\nv8-platform,linux,linux\nnew,CodeRange,0x7fbb60000000,0\nnew,MemoryChunk,0x34db00000000,262144\nnew,MemoryChunk,0x34db00040000,262144\n```\nBased on the first CodeRange and first MemoryChunk we can globally switch to slower but safe BigInts for addresses.\n\n\nSorry for the wall of text. Feel free to comment on individual items.",
+      "parentUuid": "8a273017_875cc237",
+      "revId": "7f42a35ee58615ca16c8b00e1ab7cf43d40554c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3b1641_9d3a7b8a",
+        "filename": "tools/codemap.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-02T08:37:44Z",
+      "side": 1,
+      "message": "nit: let\u0027s add separate helpers methods to encapsulate the safe ops\n\nAddressAdd()\nAddressToPage()\n\nMost likely we\u0027re still faster if we do a `Number.MAX_SAFE_INTEGER` comparison in the helper and only allocate `BigInt` objects if necessary .",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 68
+      },
+      "revId": "7f42a35ee58615ca16c8b00e1ab7cf43d40554c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e490b905_3db9474c",
+        "filename": "tools/codemap.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-02T08:37:44Z",
+      "side": 1,
+      "message": "Use \"raw\" compare here, as long as we\u0027re not doing any math, comparisons are safe",
+      "range": {
+        "startLine": 180,
+        "startChar": 11,
+        "endLine": 180,
+        "endChar": 43
+      },
+      "revId": "7f42a35ee58615ca16c8b00e1ab7cf43d40554c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc97ec6_b6b39668",
+        "filename": "tools/codemap.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-02T08:37:44Z",
+      "side": 1,
+      "message": "Conversion not needed",
+      "range": {
+        "startLine": 215,
+        "startChar": 8,
+        "endLine": 215,
+        "endChar": 39
+      },
+      "revId": "7f42a35ee58615ca16c8b00e1ab7cf43d40554c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
