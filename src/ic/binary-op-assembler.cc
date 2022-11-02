@@ -513,7 +513,6 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
                    update_feedback_mode);
     switch (op) {
       case Operation::kSubtract: {
-        Label bigint_too_big(this);
         var_result =
             CallBuiltin(Builtin::kBigIntSubtractNoThrow, context(), lhs, rhs);
 
@@ -527,8 +526,7 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
         break;
       }
       case Operation::kMultiply: {
-        Label bigint_too_big(this),
-            termination_requested(this, Label::kDeferred);
+        Label termination_requested(this, Label::kDeferred);
         var_result =
             CallBuiltin(Builtin::kBigIntMultiplyNoThrow, context(), lhs, rhs);
 
@@ -549,8 +547,7 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
         break;
       }
       case Operation::kDivide: {
-        Label bigint_div_zero(this),
-            termination_requested(this, Label::kDeferred);
+        Label termination_requested(this, Label::kDeferred);
         var_result =
             CallBuiltin(Builtin::kBigIntDivideNoThrow, context(), lhs, rhs);
 
@@ -570,7 +567,27 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
         TerminateExecution(context());
         break;
       }
-      case Operation::kModulus:
+      case Operation::kModulus: {
+        Label termination_requested(this, Label::kDeferred);
+        var_result =
+            CallBuiltin(Builtin::kBigIntModulusNoThrow, context(), lhs, rhs);
+
+        GotoIfNot(TaggedIsSmi(var_result.value()), &end);
+
+        // Check for sentinel that signals TerminationReqeusted exception.
+        GotoIf(TaggedEqual(var_result.value(), SmiConstant(1)),
+               &termination_requested);
+
+        // Handles BigIntDivZero exception.
+        // Update feedback to prevent deopt loop.
+        UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+                       maybe_feedback_vector(), slot_id, update_feedback_mode);
+        ThrowRangeError(context(), MessageTemplate::kBigIntDivZero);
+
+        BIND(&termination_requested);
+        TerminateExecution(context());
+        break;
+      }
       case Operation::kExponentiate: {
         // TODO(panq): replace the runtime with builtin once it is implemented.
         var_result = CallRuntime(Runtime::kBigIntBinaryOp, context(), lhs, rhs,
@@ -767,34 +784,21 @@ TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(
   TVARIABLE(Word32T, var_right_word32);
   TVARIABLE(BigInt, var_left_bigint);
   TVARIABLE(BigInt, var_right_bigint);
-  // These are the variables that are passed to BigIntBinaryOp. They are not
-  // guaranteed to be BigInts because the Runtime call handles throwing
-  // exceptions when only one side is a BigInt.
-  TVARIABLE(Object, var_left_maybe_bigint, left);
   TVARIABLE(Numeric, var_right_maybe_bigint);
   Label done(this);
   Label if_left_number(this), do_number_op(this);
-  Label if_left_bigint(this), do_bigint_op(this);
+  Label if_left_bigint(this), if_both_bigint(this), if_both_bigint64(this);
+  Label if_bigint_mix(this, Label::kDeferred);
 
   TaggedToWord32OrBigIntWithFeedback(
       context(), left, &if_left_number, &var_left_word32, &if_left_bigint,
       &var_left_bigint, slot ? &var_left_feedback : nullptr);
 
-  Label right_is_bigint(this);
   BIND(&if_left_number);
   {
     TaggedToWord32OrBigIntWithFeedback(
-        context(), right, &do_number_op, &var_right_word32, &right_is_bigint,
+        context(), right, &do_number_op, &var_right_word32, &if_bigint_mix,
         &var_right_bigint, slot ? &var_right_feedback : nullptr);
-  }
-
-  BIND(&right_is_bigint);
-  {
-    // At this point it's guaranteed that the op will fail because the RHS is a
-    // BigInt while the LHS is not, but that's ok because the Runtime call will
-    // throw the exception.
-    var_right_maybe_bigint = var_right_bigint.value();
-    Goto(&do_bigint_op);
   }
 
   BIND(&do_number_op);
@@ -818,27 +822,150 @@ TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(
   // BigInt cases.
   BIND(&if_left_bigint);
   {
+    // {right} might be non-number.
     TaggedToNumericWithFeedback(context(), right, &var_right_maybe_bigint,
                                 &var_right_feedback);
-    var_left_maybe_bigint = var_left_bigint.value();
-    Goto(&do_bigint_op);
+    GotoIf(TaggedIsSmi(var_right_maybe_bigint.value()), &if_bigint_mix);
+    GotoIfNot(IsBigInt(CAST(var_right_maybe_bigint.value())), &if_bigint_mix);
+    var_right_bigint = CAST(var_right_maybe_bigint.value());
+    if (Is64()) {
+      GotoIfLargeBigInt(var_left_bigint.value(), &if_both_bigint);
+      GotoIfLargeBigInt(var_right_bigint.value(), &if_both_bigint);
+      Goto(&if_both_bigint64);
+    } else {
+      Goto(&if_both_bigint);
+    }
   }
 
-  BIND(&do_bigint_op);
+  if (Is64()) {
+    BIND(&if_both_bigint64);
+    if (slot) {
+      UpdateFeedback(SmiConstant(BinaryOperationFeedback::kBigInt64),
+                     (*maybe_feedback_vector)(), *slot, update_feedback_mode);
+    }
+
+    TVARIABLE(UintPtrT, left_raw);
+    TVARIABLE(UintPtrT, right_raw);
+    BigIntToRawBytes(var_left_bigint.value(), &left_raw, &left_raw);
+    BigIntToRawBytes(var_right_bigint.value(), &right_raw, &right_raw);
+
+    switch (bitwise_op) {
+      case Operation::kBitwiseAnd: {
+        result = BigIntFromInt64(UncheckedCast<IntPtrT>(
+            WordAnd(left_raw.value(), right_raw.value())));
+        Goto(&done);
+        break;
+      }
+      case Operation::kBitwiseOr: {
+        result = BigIntFromInt64(UncheckedCast<IntPtrT>(
+            WordOr(left_raw.value(), right_raw.value())));
+        Goto(&done);
+        break;
+      }
+      case Operation::kBitwiseXor: {
+        result = BigIntFromInt64(UncheckedCast<IntPtrT>(
+            WordXor(left_raw.value(), right_raw.value())));
+        Goto(&done);
+        break;
+      }
+      case Operation::kShiftLeft:
+      case Operation::kShiftRight: {
+        Goto(&if_both_bigint);
+        break;
+      }
+      case Operation::kShiftRightLogical: {
+        if (slot) {
+          // Ensure that the feedback is updated before we throw.
+          UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+                         (*maybe_feedback_vector)(), *slot,
+                         update_feedback_mode);
+        }
+        ThrowTypeError(context(), MessageTemplate::kBigIntShr);
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  BIND(&if_both_bigint);
   {
     if (slot) {
       // Ensure that the feedback is updated even if the runtime call below
       // would throw.
-      TNode<Smi> feedback =
-          SmiOr(var_left_feedback.value(), var_right_feedback.value());
-      UpdateFeedback(feedback, (*maybe_feedback_vector)(), *slot,
-                     update_feedback_mode);
+      UpdateFeedback(SmiConstant(BinaryOperationFeedback::kBigInt),
+                     (*maybe_feedback_vector)(), *slot, update_feedback_mode);
     }
 
-    result = CallRuntime(
-        Runtime::kBigIntBinaryOp, context(), var_left_maybe_bigint.value(),
-        var_right_maybe_bigint.value(), SmiConstant(bitwise_op));
-    Goto(&done);
+    switch (bitwise_op) {
+      case Operation::kBitwiseAnd: {
+        result = CallBuiltin(Builtin::kBigIntBitwiseAndNoThrow, context(), left,
+                             right);
+        // Check for sentinel that signals BigIntTooBig exception.
+        GotoIfNot(TaggedIsSmi(result.value()), &done);
+
+        // Update feedback to prevent deopt loop.
+        UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+                       (*maybe_feedback_vector)(), *slot, update_feedback_mode);
+        ThrowRangeError(context(), MessageTemplate::kBigIntTooBig);
+        break;
+      }
+      case Operation::kBitwiseOr: {
+        result = CallBuiltin(Builtin::kBigIntBitwiseOrNoThrow, context(), left,
+                             right);
+        // Check for sentinel that signals BigIntTooBig exception.
+        GotoIfNot(TaggedIsSmi(result.value()), &done);
+
+        // Update feedback to prevent deopt loop.
+        UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+                       (*maybe_feedback_vector)(), *slot, update_feedback_mode);
+        ThrowRangeError(context(), MessageTemplate::kBigIntTooBig);
+        break;
+      }
+      case Operation::kBitwiseXor: {
+        result = CallBuiltin(Builtin::kBigIntBitwiseXorNoThrow, context(), left,
+                             right);
+        // Check for sentinel that signals BigIntTooBig exception.
+        GotoIfNot(TaggedIsSmi(result.value()), &done);
+
+        // Update feedback to prevent deopt loop.
+        UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+                       (*maybe_feedback_vector)(), *slot, update_feedback_mode);
+        ThrowRangeError(context(), MessageTemplate::kBigIntTooBig);
+        break;
+      }
+      case Operation::kShiftLeft:
+      case Operation::kShiftRight: {
+        // TODO(panq): replace the runtime with builtin once it is implemented.
+        result = CallRuntime(Runtime::kBigIntBinaryOp, context(),
+                             var_left_bigint.value(), var_right_bigint.value(),
+                             SmiConstant(bitwise_op));
+        Goto(&done);
+        break;
+      }
+      case Operation::kShiftRightLogical: {
+        if (slot) {
+          // Ensure that the feedback is updated before we throw.
+          UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+                         (*maybe_feedback_vector)(), *slot,
+                         update_feedback_mode);
+        }
+        ThrowTypeError(context(), MessageTemplate::kBigIntShr);
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  BIND(&if_bigint_mix);
+  {
+    if (slot) {
+      // Ensure that the feedback is updated before we throw.
+      UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+                     (*maybe_feedback_vector)(), *slot, update_feedback_mode);
+    }
+    ThrowTypeError(context(), MessageTemplate::kBigIntMixedTypes);
   }
 
   BIND(&done);
