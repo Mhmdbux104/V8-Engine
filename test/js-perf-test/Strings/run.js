@@ -9,7 +9,7 @@ d8.file.execute(arguments[0] + '.js');
 var success = true;
 
 function PrintResult(name, result) {
-  print(name + '-Strings(Score): ' + result);
+  print(name + '(Score): ' + result);
 }
 
 
