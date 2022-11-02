@@ -125,8 +125,7 @@ inline void CombinedWriteBarrierInternal(HeapObject host, HeapObjectSlot slot,
     CodePageHeaderModificationScope rwx_write_scope(
         "Marking a Code object requires write access to the Code page header");
 #endif
-    WriteBarrier::MarkingSlow(host_chunk->GetHeap(), host, HeapObjectSlot(slot),
-                              value);
+    WriteBarrier::MarkingSlow(host, HeapObjectSlot(slot), value);
   }
 }
 
@@ -208,8 +207,7 @@ inline void CombinedEphemeronWriteBarrier(EphemeronHashTable host,
     // Currently Code values are never stored in EphemeronTables. If this ever
     // changes then the CodePageHeaderModificationScope might be required here.
     DCHECK(!IsCodeSpaceObject(heap_object_value));
-    WriteBarrier::MarkingSlow(host_chunk->GetHeap(), host, HeapObjectSlot(slot),
-                              heap_object_value);
+    WriteBarrier::MarkingSlow(host, HeapObjectSlot(slot), heap_object_value);
   }
 }
 
@@ -301,13 +299,13 @@ void WriteBarrier::Marking(HeapObject host, HeapObjectSlot slot,
                            HeapObject value) {
   auto heap = GetHeapIfMarking(host);
   if (!heap) return;
-  MarkingSlow(*heap, host, slot, value);
+  MarkingSlow(host, slot, value);
 }
 
 void WriteBarrier::Marking(Code host, RelocInfo* reloc_info, HeapObject value) {
   auto heap = GetHeapIfMarking(host);
   if (!heap) return;
-  MarkingSlow(*heap, host, reloc_info, value);
+  MarkingSlow(host, reloc_info, value);
 }
 
 void WriteBarrier::Shared(Code host, RelocInfo* reloc_info, HeapObject value) {
@@ -327,14 +325,14 @@ void WriteBarrier::Marking(JSArrayBuffer host,
   if (!extension) return;
   auto heap = GetHeapIfMarking(host);
   if (!heap) return;
-  MarkingSlow(*heap, host, extension);
+  MarkingSlow(host, extension);
 }
 
 void WriteBarrier::Marking(DescriptorArray descriptor_array,
                            int number_of_own_descriptors) {
   auto heap = GetHeapIfMarking(descriptor_array);
   if (!heap) return;
-  MarkingSlow(*heap, descriptor_array, number_of_own_descriptors);
+  MarkingSlow(descriptor_array, number_of_own_descriptors);
 }
 
 // static
@@ -355,7 +353,7 @@ void WriteBarrier::MarkingFromInternalFields(JSObject host) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return;
   auto heap = GetHeapIfMarking(host);
   if (!heap) return;
-  if (CurrentMarkingBarrier(heap.value())->is_minor()) {
+  if (CurrentMarkingBarrier()->is_minor()) {
     // TODO(v8:13012): We do not currently mark Oilpan objects while MinorMC is
     // active. Once Oilpan uses a generational GC with incremental marking and
     // unified heap, this barrier will be needed again.
