@@ -777,6 +777,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   THREAD_LOCAL_TOP_ADDRESS(Address, pending_handler_sp)
   THREAD_LOCAL_TOP_ADDRESS(uintptr_t, num_frames_above_pending_handler)
 
+  THREAD_LOCAL_TOP_ADDRESS(Address, new_frame_base)
+
   THREAD_LOCAL_TOP_ACCESSOR(bool, external_caught_exception)
 
   v8::TryCatch* try_catch_handler() {
@@ -1054,6 +1056,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // have already been stringified.
   Handle<JSMessageObject> CreateMessageFromException(Handle<Object> exception);
 
+  Object TryToGrowStack();
+  Object ShrinkStack();
   // Out of resource exception helpers.
   Object StackOverflow();
   Object TerminateExecution();
