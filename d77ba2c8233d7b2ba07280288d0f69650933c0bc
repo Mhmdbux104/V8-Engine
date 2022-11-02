@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c6c80b_29486a79",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-11-02T09:24:44Z",
+      "side": 1,
+      "message": "Q: would it be even better to print out a simple error message (without any additional data, so just \"Error: unsupported node type\") to stdout too?\n\nIf we only print to stderr, don\u0027t we have the risk that the correctness fuzzer ignores this error message altogether and doesn\u0027t think it\u0027s a relevant difference? (Unless there are further differences down the line.)\n\nOr am I missing something here?",
+      "range": {
+        "startLine": 787,
+        "startChar": 11,
+        "endLine": 787,
+        "endChar": 15
+      },
+      "revId": "d77ba2c8233d7b2ba07280288d0f69650933c0bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
