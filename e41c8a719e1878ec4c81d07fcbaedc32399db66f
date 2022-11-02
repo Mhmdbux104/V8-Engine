@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24c295d_a7aa7b5e",
+        "filename": "test/js-perf-test/Strings/wasm-type-check.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-02T15:24:30Z",
+      "side": 1,
+      "message": "Run like this in `test/js-perf-test/Strings` folder:\n`path/to/d8 run.js --experimental-wasm-gc --no-wasm-gc-structref-as-dataref -- wasm-type-check`",
+      "revId": "e41c8a719e1878ec4c81d07fcbaedc32399db66f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
