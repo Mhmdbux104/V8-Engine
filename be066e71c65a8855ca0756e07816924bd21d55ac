@@ -33,6 +33,24 @@
       "message": "Fyi, on local runs of Splay, this reduces the number of allocation slow paths from ~4300 to ~700.",
       "revId": "be066e71c65a8855ca0756e07816924bd21d55ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c982d8e_1cff524d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-02T09:18:22Z",
+      "side": 1,
+      "message": "Does it affect the score? Would be nice if we had confirmation that \"slow path allocations\" ~ score.",
+      "parentUuid": "d7e68a1a_d49790e2",
+      "revId": "be066e71c65a8855ca0756e07816924bd21d55ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
