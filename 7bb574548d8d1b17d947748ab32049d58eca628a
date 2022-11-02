@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "7bb574548d8d1b17d947748ab32049d58eca628a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d064a2_93c6a4d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560277
+      },
+      "writtenOn": "2022-11-02T17:00:06Z",
+      "side": 1,
+      "message": "LGTM, apparently I don\u0027t have permission to even +1 this.",
+      "revId": "7bb574548d8d1b17d947748ab32049d58eca628a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
