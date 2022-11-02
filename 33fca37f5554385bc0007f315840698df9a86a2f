@@ -16,6 +16,46 @@
       "message": "PTAL (not urgent)",
       "revId": "33fca37f5554385bc0007f315840698df9a86a2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a5b84c_1a31ed0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-02T16:39:42Z",
+      "side": 1,
+      "message": "I like the simplification! LGTM with an optional idea.\n\nIf we decide in the dependency CL that we want to keep a validating `OpcodeLength` implementation, you\u0027ll have to restore the separate `Validate()` function.",
+      "revId": "33fca37f5554385bc0007f315840698df9a86a2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdceba39_69509ca4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-02T16:39:42Z",
+      "side": 1,
+      "message": "Would it make sense to have\n```\n  FunctionSig sig_storage{1, 0, single_return_sig_storage};\n  FunctionSig* sig \u003d \u0026sig_storage;\n```\nso you could rewire `sig` here without copying? That would also avoid the need for a bunch of `\u0026`-insertion changes below; but on the flip side would increase the size of `BlockTypeImmediate` by yet another word. Just an idea, I don\u0027t feel strongly about it either way.",
+      "range": {
+        "startLine": 594,
+        "startChar": 12,
+        "endLine": 594,
+        "endChar": 13
+      },
+      "revId": "33fca37f5554385bc0007f315840698df9a86a2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
