@@ -355,7 +355,7 @@ void WriteBarrier::MarkingFromInternalFields(JSObject host) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return;
   auto heap = GetHeapIfMarking(host);
   if (!heap) return;
-  if (CurrentMarkingBarrier(heap.value())->is_minor()) {
+  if (CurrentMarkingBarrier(*heap)->is_minor()) {
     // TODO(v8:13012): We do not currently mark Oilpan objects while MinorMC is
     // active. Once Oilpan uses a generational GC with incremental marking and
     // unified heap, this barrier will be needed again.
