@@ -125,6 +125,29 @@ void TraceRecompile(Isolate* isolate, JSFunction function,
   }
 }
 
+void TrySetOsrUrgency(Isolate* isolate, JSFunction function, int osr_urgency) {
+  SharedFunctionInfo shared = function.shared();
+  // Guaranteed since we've got a feedback vector.
+  DCHECK(shared.IsUserJavaScript());
+
+  if (V8_UNLIKELY(!v8_flags.use_osr)) return;
+  if (V8_UNLIKELY(shared.optimization_disabled())) return;
+
+  // We've passed all checks - bump the OSR urgency.
+
+  FeedbackVector fv = function.feedback_vector();
+  if (V8_UNLIKELY(v8_flags.trace_osr)) {
+    CodeTracer::Scope scope(isolate->GetCodeTracer());
+    PrintF(scope.file(),
+           "[OSR - setting osr urgency. function: %s, old urgency: %d, new "
+           "urgency: %d]\n",
+           function.DebugNameCStr().get(), fv.osr_urgency(), osr_urgency);
+  }
+
+  DCHECK_GE(osr_urgency, fv.osr_urgency());  // Never lower urgency here.
+  fv.set_osr_urgency(osr_urgency);
+}
+
 }  // namespace
 
 void TraceManualRecompile(JSFunction function, CodeKind code_kind,
@@ -141,6 +164,9 @@ void TieringManager::Optimize(JSFunction function, OptimizationDecision d) {
   DCHECK(d.should_optimize());
   TraceRecompile(isolate_, function, d);
   function.MarkForOptimization(isolate_, d.code_kind, d.concurrency_mode);
+  if (function.shared().osred_after_first_mark_opt_in_first_invocation()) {
+    TrySetOsrUrgency(isolate_, function, 1);
+  }
 }
 
 namespace {
@@ -225,29 +251,6 @@ bool SmallEnoughForOSR(Isolate* isolate, JSFunction function,
                         : BytecodeArray::kMaxLength;
   DCHECK_GT(limit, 0);
   return function.shared().GetBytecodeArray(isolate).length() <= limit;
-}
-
-void TrySetOsrUrgency(Isolate* isolate, JSFunction function, int osr_urgency) {
-  SharedFunctionInfo shared = function.shared();
-  // Guaranteed since we've got a feedback vector.
-  DCHECK(shared.IsUserJavaScript());
-
-  if (V8_UNLIKELY(!v8_flags.use_osr)) return;
-  if (V8_UNLIKELY(shared.optimization_disabled())) return;
-
-  // We've passed all checks - bump the OSR urgency.
-
-  FeedbackVector fv = function.feedback_vector();
-  if (V8_UNLIKELY(v8_flags.trace_osr)) {
-    CodeTracer::Scope scope(isolate->GetCodeTracer());
-    PrintF(scope.file(),
-           "[OSR - setting osr urgency. function: %s, old urgency: %d, new "
-           "urgency: %d]\n",
-           function.DebugNameCStr().get(), fv.osr_urgency(), osr_urgency);
-  }
-
-  DCHECK_GE(osr_urgency, fv.osr_urgency());  // Never lower urgency here.
-  fv.set_osr_urgency(osr_urgency);
 }
 
 void TryIncrementOsrUrgency(Isolate* isolate, JSFunction function) {
