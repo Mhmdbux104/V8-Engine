@@ -22,6 +22,30 @@
       },
       "revId": "d77ba2c8233d7b2ba07280288d0f69650933c0bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d83de74_964d53f0",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-02T10:59:07Z",
+      "side": 1,
+      "message": "Correctness fuzzing and normal fuzzing use the same underlying fuzzer. If you have a crash, it will be caught by the normal fuzzer (eventually) and be reported once. The correctness fuzzer completely ignores crashes.\n\nE.g. here we will run once into the UNIMPLEMENTED check on some of the normal fuzzer builds.\n\nIf we\u0027d also print to stdout, we\u0027d report it numerous times by the correctness fuzzer on top.\n\nI think so far every case where we had a CHECK and also printed to stdout, it was caught by a normal fuzzer once and then by correctness fuzzing a gazillion of times. That\u0027s all theory... until we have a counter example.",
+      "parentUuid": "47c6c80b_29486a79",
+      "range": {
+        "startLine": 787,
+        "startChar": 11,
+        "endLine": 787,
+        "endChar": 15
+      },
+      "revId": "d77ba2c8233d7b2ba07280288d0f69650933c0bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
