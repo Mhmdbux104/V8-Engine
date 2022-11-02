@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab2b2abc_feb37862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-02T08:44:38Z",
+      "side": 1,
+      "message": "Nice CL! Thanks for that! LGTM % ToBoolean call.",
+      "revId": "b1cfcb5184d10bc10289f3fc5a86275be71559da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb857d8_595de8e5",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3159,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-02T08:44:38Z",
+      "side": 1,
+      "message": "neis? Copy from native-context-specialization? Maybe use v8:7700 instead?",
+      "range": {
+        "startLine": 3159,
+        "startChar": 14,
+        "endLine": 3159,
+        "endChar": 18
+      },
+      "revId": "b1cfcb5184d10bc10289f3fc5a86275be71559da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e11b662_1c8234a8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-02T08:44:38Z",
+      "side": 1,
+      "message": "This would be a great use for an Either type.",
+      "range": {
+        "startLine": 3183,
+        "startChar": 23,
+        "endLine": 3184,
+        "endChar": 44
+      },
+      "revId": "b1cfcb5184d10bc10289f3fc5a86275be71559da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801457e3_d093f9b9",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3266,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-02T08:44:38Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we call ToBoolean here?",
+      "range": {
+        "startLine": 3266,
+        "startChar": 4,
+        "endLine": 3266,
+        "endChar": 34
+      },
+      "revId": "b1cfcb5184d10bc10289f3fc5a86275be71559da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56407284_7cdc5e7c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3280,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-02T08:44:38Z",
+      "side": 1,
+      "message": "Interesting code pattern. I was always putting the Try\u003cFastFoo\u003e out of the Visit\u003cFoo\u003e. But I guess this does the same without polluting MaglevGraphBuilder header.",
+      "range": {
+        "startLine": 3280,
+        "startChar": 7,
+        "endLine": 3280,
+        "endChar": 26
+      },
+      "revId": "b1cfcb5184d10bc10289f3fc5a86275be71559da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
