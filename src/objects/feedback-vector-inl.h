@@ -172,6 +172,16 @@ TieringState FeedbackVector::tiering_state() const {
   return TieringStateBits::decode(flags());
 }
 
+bool FeedbackVector::feedback_changed_after_marking_optimization() const {
+  return FeedbackChangedAfterMarkingOptimizationBit::decode(flags());
+}
+
+void FeedbackVector::set_feedback_changed_after_marking_optimization(
+    bool value) {
+  set_osr_state(
+      FeedbackChangedAfterMarkingOptimizationBit::update(flags(), value));
+}
+
 bool FeedbackVector::has_optimized_code() const {
   DCHECK_IMPLIES(!optimized_code().is_null(),
                  maybe_has_maglev_code() || maybe_has_turbofan_code());
