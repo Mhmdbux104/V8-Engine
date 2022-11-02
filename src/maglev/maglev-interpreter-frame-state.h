@@ -151,21 +151,18 @@ struct KnownNodeAspects {
         stable_maps(zone),
         unstable_maps(zone),
         loaded_constant_properties(zone),
-        loaded_properties(zone) {}
+        loaded_properties(zone),
+        loaded_context_constants(zone),
+        loaded_context_slots(zone) {}
 
-  KnownNodeAspects(const KnownNodeAspects& other) = delete;
+  // Copy constructor is defaulted but private so that we explicitly call the
+  // Clone method.
   KnownNodeAspects& operator=(const KnownNodeAspects& other) = delete;
   KnownNodeAspects(KnownNodeAspects&& other) = delete;
   KnownNodeAspects& operator=(KnownNodeAspects&& other) = delete;
 
   KnownNodeAspects* Clone(Zone* zone) const {
-    KnownNodeAspects* clone = zone->New<KnownNodeAspects>(zone);
-    clone->node_infos = node_infos;
-    clone->stable_maps = stable_maps;
-    clone->unstable_maps = unstable_maps;
-    clone->loaded_constant_properties = loaded_constant_properties;
-    clone->loaded_properties = loaded_properties;
-    return clone;
+    return zone->New<KnownNodeAspects>(*this);
   }
 
   // Loop headers can safely clone the node types, since those won't be
@@ -177,6 +174,7 @@ struct KnownNodeAspects {
     clone->node_infos = node_infos;
     clone->stable_maps = stable_maps;
     clone->loaded_constant_properties = loaded_constant_properties;
+    clone->loaded_context_constants = loaded_context_constants;
     return clone;
   }
 
@@ -219,6 +217,12 @@ struct KnownNodeAspects {
     DestructivelyIntersect(
         loaded_properties, other.loaded_properties,
         [](ValueNode* lhs, ValueNode* rhs) { return lhs == rhs; });
+    DestructivelyIntersect(
+        loaded_context_slots, other.loaded_context_slots,
+        [](ValueNode* lhs, ValueNode* rhs) { return lhs == rhs; });
+    DestructivelyIntersect(
+        loaded_context_constants, other.loaded_context_constants,
+        [](ValueNode* lhs, ValueNode* rhs) { return lhs == rhs; });
   }
 
   // TODO(leszeks): Store these more efficiently than with std::map -- in
@@ -240,6 +244,15 @@ struct KnownNodeAspects {
   // Flushed after side-effecting calls.
   ZoneMap<std::pair<ValueNode*, compiler::NameRef>, ValueNode*>
       loaded_properties;
+
+  // Unconditionally valid across side-effecting calls.
+  ZoneMap<std::tuple<ValueNode*, int>, ValueNode*> loaded_context_constants;
+  // Flushed after side-effecting calls.
+  ZoneMap<std::tuple<ValueNode*, int>, ValueNode*> loaded_context_slots;
+
+ private:
+  friend KnownNodeAspects* Zone::New<>(const KnownNodeAspects&);
+  KnownNodeAspects(const KnownNodeAspects& other) V8_NOEXCEPT = default;
 };
 
 class InterpreterFrameState {
