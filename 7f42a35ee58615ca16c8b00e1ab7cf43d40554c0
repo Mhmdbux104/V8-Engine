@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0388d2e2_caff29d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-02T20:43:14Z",
+      "side": 1,
+      "message": "Some quick running time tests on Mac:\n\nExecuting 1.mjs from https://bugs.chromium.org/p/v8/issues/detail?id\u003d13440 (averaged over 100 times)\nWith current patch: 0.643s\nNo patch: 0.625s\n\nExecuting ./test/mjsunit/tools/processor.mjs (averaged over 100 times)\nWith current patch: 1.031s\nNo patch: 1.018s\n\nI am not too familiar with this code, but my understanding is it is only used by V8 developers to test and profile v8 (talking about `class CodeMap` methods specifically).\n\nHaving this in mind, how critical would be a slight performance decrease if we use BigInts for computation everywhere?",
+      "parentUuid": "397bba45_0bb93870",
+      "revId": "7f42a35ee58615ca16c8b00e1ab7cf43d40554c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc3b1641_9d3a7b8a",
@@ -83,6 +101,30 @@
       "writtenOn": "2022-11-02T08:37:44Z",
       "side": 1,
       "message": "nit: let\u0027s add separate helpers methods to encapsulate the safe ops\n\nAddressAdd()\nAddressToPage()\n\nMost likely we\u0027re still faster if we do a `Number.MAX_SAFE_INTEGER` comparison in the helper and only allocate `BigInt` objects if necessary .",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 68
+      },
+      "revId": "7f42a35ee58615ca16c8b00e1ab7cf43d40554c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86baed3e_11b37719",
+        "filename": "tools/codemap.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-02T20:43:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc3b1641_9d3a7b8a",
       "range": {
         "startLine": 77,
         "startChar": 21,
@@ -116,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a3bbe9_a4ad360a",
+        "filename": "tools/codemap.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-02T20:43:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e490b905_3db9474c",
+      "range": {
+        "startLine": 180,
+        "startChar": 11,
+        "endLine": 180,
+        "endChar": 43
+      },
+      "revId": "7f42a35ee58615ca16c8b00e1ab7cf43d40554c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cc97ec6_b6b39668",
@@ -129,6 +195,30 @@
       "writtenOn": "2022-11-02T08:37:44Z",
       "side": 1,
       "message": "Conversion not needed",
+      "range": {
+        "startLine": 215,
+        "startChar": 8,
+        "endLine": 215,
+        "endChar": 39
+      },
+      "revId": "7f42a35ee58615ca16c8b00e1ab7cf43d40554c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e05f16a_e22b37e5",
+        "filename": "tools/codemap.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-02T20:43:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cc97ec6_b6b39668",
       "range": {
         "startLine": 215,
         "startChar": 8,

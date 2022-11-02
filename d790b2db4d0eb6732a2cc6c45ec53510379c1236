@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a69e289_78d78d0f",
+        "filename": "tools/codemap.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-02T20:43:14Z",
+      "side": 1,
+      "message": "For some reason using addressSubtract here leads to computations error and infinite loop (addr ends up equal to start2) if start2 is very large",
+      "range": {
+        "startLine": 200,
+        "startChar": 6,
+        "endLine": 200,
+        "endChar": 33
+      },
+      "revId": "d790b2db4d0eb6732a2cc6c45ec53510379c1236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
