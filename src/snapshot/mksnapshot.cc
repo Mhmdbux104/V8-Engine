@@ -16,6 +16,7 @@
 #include "src/base/vector.h"
 #include "src/codegen/cpu-features.h"
 #include "src/flags/flags.h"
+#include "src/roots/roots.h"
 #include "src/snapshot/embedded/embedded-file-writer.h"
 #include "src/snapshot/snapshot.h"
 
@@ -218,7 +219,9 @@ void MaybeSetCounterFunction(v8::Isolate* isolate) {
 
 }  // namespace
 
+volatile bool skip = V8_ENABLE_STATIC_RO_CONSTANTS_CPP;
 int main(int argc, char** argv) {
+  if (skip) exit(0);
   v8::base::EnsureConsoleOutput();
 
   // Make mksnapshot runs predictable to create reproducible snapshots.
@@ -289,6 +292,8 @@ int main(int argc, char** argv) {
       // is still alive (we called DisableEmbeddedBlobRefcounting above).
       // That's fine as far as the embedded file writer is concerned.
       WriteEmbeddedFile(&embedded_writer);
+
+      i_isolate->roots_table().dumpCpp();
     }
 
     if (warmup_script) {

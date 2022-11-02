@@ -163,9 +163,30 @@ Operand TurboAssembler::RootAsOperand(RootIndex index) {
   return Operand(kRootRegister, RootRegisterOffsetForRootIndex(index));
 }
 
+Tagged_t TurboAssembler::ReadOnlyRootPtr(RootIndex index) {
+  DCHECK(RootsTable::IsReadOnly(index));
+  DCHECK(isolate()->static_ro_constant_addresses());
+  return V8HeapCompressionScheme::CompressTagged(isolate_->root(index).ptr());
+}
+
+void TurboAssembler::LoadTaggedRoot(Register destination, RootIndex index) {
+  if (isolate()->static_ro_constant_addresses() &&
+      RootsTable::IsReadOnly(index)) {
+    mov_tagged(destination, Immediate(ReadOnlyRootPtr(index)));
+  } else {
+    DCHECK(root_array_available_);
+    movq(destination, RootAsOperand(index));
+  }
+}
+
 void TurboAssembler::LoadRoot(Register destination, RootIndex index) {
-  DCHECK(root_array_available_);
-  movq(destination, RootAsOperand(index));
+  if (isolate()->static_ro_constant_addresses() &&
+      RootsTable::IsReadOnly(index)) {
+    DecompressTaggedPointer(destination, ReadOnlyRootPtr(index));
+  } else {
+    DCHECK(root_array_available_);
+    movq(destination, RootAsOperand(index));
+  }
 }
 
 void MacroAssembler::PushRoot(RootIndex index) {
@@ -174,27 +195,37 @@ void MacroAssembler::PushRoot(RootIndex index) {
 }
 
 void TurboAssembler::CompareRoot(Register with, RootIndex index) {
-  DCHECK(root_array_available_);
-  if (base::IsInRange(index, RootIndex::kFirstStrongOrReadOnlyRoot,
-                      RootIndex::kLastStrongOrReadOnlyRoot)) {
-    cmp_tagged(with, RootAsOperand(index));
+  if (isolate()->static_ro_constant_addresses() &&
+      RootsTable::IsReadOnly(index)) {
+    cmp_tagged(with, Immediate(ReadOnlyRootPtr(index)));
   } else {
-    // Some smi roots contain system pointer size values like stack limits.
-    cmpq(with, RootAsOperand(index));
+    DCHECK(root_array_available_);
+    if (base::IsInRange(index, RootIndex::kFirstStrongOrReadOnlyRoot,
+                        RootIndex::kLastStrongOrReadOnlyRoot)) {
+      cmp_tagged(with, RootAsOperand(index));
+    } else {
+      // Some smi roots contain system pointer size values like stack limits.
+      cmpq(with, RootAsOperand(index));
+    }
   }
 }
 
 void TurboAssembler::CompareRoot(Operand with, RootIndex index) {
-  DCHECK(root_array_available_);
-  DCHECK(!with.AddressUsesRegister(kScratchRegister));
-  if (base::IsInRange(index, RootIndex::kFirstStrongOrReadOnlyRoot,
-                      RootIndex::kLastStrongOrReadOnlyRoot)) {
-    mov_tagged(kScratchRegister, RootAsOperand(index));
-    cmp_tagged(with, kScratchRegister);
+  if (isolate()->static_ro_constant_addresses() &&
+      RootsTable::IsReadOnly(index)) {
+    cmp_tagged(with, Immediate(ReadOnlyRootPtr(index)));
   } else {
-    // Some smi roots contain system pointer size values like stack limits.
-    movq(kScratchRegister, RootAsOperand(index));
-    cmpq(with, kScratchRegister);
+    DCHECK(root_array_available_);
+    DCHECK(!with.AddressUsesRegister(kScratchRegister));
+    if (base::IsInRange(index, RootIndex::kFirstStrongOrReadOnlyRoot,
+                        RootIndex::kLastStrongOrReadOnlyRoot)) {
+      mov_tagged(kScratchRegister, RootAsOperand(index));
+      cmp_tagged(with, kScratchRegister);
+    } else {
+      // Some smi roots contain system pointer size values like stack limits.
+      movq(kScratchRegister, RootAsOperand(index));
+      cmpq(with, kScratchRegister);
+    }
   }
 }
 
@@ -340,21 +371,27 @@ void TurboAssembler::DecompressTaggedPointer(Register destination,
                                              Operand field_operand) {
   ASM_CODE_COMMENT(this);
   movl(destination, field_operand);
-  addq(destination, kPtrComprCageBaseRegister);
+  orq(destination, kPtrComprCageBaseRegister);
 }
 
 void TurboAssembler::DecompressTaggedPointer(Register destination,
                                              Register source) {
   ASM_CODE_COMMENT(this);
   movl(destination, source);
-  addq(destination, kPtrComprCageBaseRegister);
+  orq(destination, kPtrComprCageBaseRegister);
+}
+
+void TurboAssembler::DecompressTaggedPointer(Register destination,
+                                             Tagged_t immediate) {
+  ASM_CODE_COMMENT(this);
+  leaq(destination, Operand(kPtrComprCageBaseRegister, immediate));
 }
 
 void TurboAssembler::DecompressAnyTagged(Register destination,
                                          Operand field_operand) {
   ASM_CODE_COMMENT(this);
   movl(destination, field_operand);
-  addq(destination, kPtrComprCageBaseRegister);
+  orq(destination, kPtrComprCageBaseRegister);
 }
 
 void MacroAssembler::RecordWriteField(Register object, int offset,

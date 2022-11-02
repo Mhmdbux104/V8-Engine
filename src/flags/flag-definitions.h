@@ -1984,6 +1984,9 @@ DEFINE_BOOL(target_is_simulator, false,
 DEFINE_STRING(turbo_profiling_input, nullptr,
               "Path of the input file containing basic block counters for "
               "builtins. (mksnapshot only)")
+DEFINE_BOOL(stable_ro_constants, true,
+            "Create a snapshot with statically known addresses for read only "
+            "objects. Pointers to these objects can be embedded in builtins.")
 
 // On some platforms, the .text section only has execute permissions.
 DEFINE_BOOL(text_is_readable, true,

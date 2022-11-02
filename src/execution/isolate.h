@@ -40,6 +40,7 @@
 #include "src/objects/contexts.h"
 #include "src/objects/debug-objects.h"
 #include "src/objects/js-objects.h"
+#include "src/roots/roots.h"
 #include "src/runtime/runtime.h"
 #include "src/sandbox/external-pointer.h"
 #include "src/utils/allocation.h"
@@ -660,11 +661,25 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void InitializeLoggingAndCounters();
   bool InitializeCounters();  // Returns false if already initialized.
 
+  // For testing
+  SetupIsolateDelegate* setup_delegate() { return setup_delegate_; }
+  void setup_delegate(SetupIsolateDelegate* setup_delegate) {
+    setup_delegate_ = setup_delegate;
+  }
+
   bool InitWithoutSnapshot();
   bool InitWithSnapshot(SnapshotData* startup_snapshot_data,
                         SnapshotData* read_only_snapshot_data,
                         SnapshotData* shared_heap_snapshot_data,
                         bool can_rehash);
+  // To build a snapshot with known constants we generate the heap in two
+  // stages, first setting up heap objects and in the second stage compiling
+  // builtins
+  bool InitWithoutSnapshotStableConstantsStage1();
+  bool InitWithoutSnapshotStableConstantsStage2(
+      SnapshotData* startup_snapshot_data,
+      SnapshotData* read_only_snapshot_data,
+      SnapshotData* shared_heap_snapshot_data);
 
   // True if at least one thread Enter'ed this isolate.
   bool IsInUse() { return entry_stack_ != nullptr; }
@@ -1210,7 +1225,17 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
                                sizeof(IsolateData));
   }
 
-  Object root(RootIndex index) const { return Object(roots_table()[index]); }
+  Object root(RootIndex index) const {
+#if V8_ENABLE_STATIC_RO_CONSTANTS_CPP == 1
+    if (index <= RootIndex::kLastReadOnlyRoot) {
+#include "StaticReadOnlyRoots.h"
+      auto res =
+          cage_base() | ReadOnlyRootsPointerTable[static_cast<size_t>(index)];
+      return Object(res);
+    }
+#endif
+    return Object(roots_table()[index]);
+  }
 
   Handle<Object> root_handle(RootIndex index) {
     return Handle<Object>(&roots_table()[index]);
@@ -1729,6 +1754,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   const uint8_t* embedded_blob_data() const;
   uint32_t embedded_blob_data_size() const;
 
+  bool static_ro_constant_addresses() { return static_ro_constant_addresses_; }
+
   // Returns true if short bultin calls optimization is enabled for the Isolate.
   bool is_short_builtin_calls_enabled() const {
     return V8_SHORT_BUILTIN_CALLS_BOOL && is_short_builtin_calls_enabled_;
@@ -2044,9 +2071,16 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   static Isolate* Allocate(bool is_shared);
 
-  bool Init(SnapshotData* startup_snapshot_data,
+  enum class InitMethod {
+    kInitFromScratch,
+    kInitFromScratchWithStableConstantsStep1,
+    kInitFromScratchWithStableConstantsStep2,
+    kInitFromSnapshot,
+    kInitFromSnapshotNoRehash
+  };
+  bool Init(InitMethod init_method, SnapshotData* startup_snapshot_data,
             SnapshotData* read_only_snapshot_data,
-            SnapshotData* shared_heap_snapshot_data, bool can_rehash);
+            SnapshotData* shared_heap_snapshot_data);
 
   void CheckIsolateLayout();
 
@@ -2221,6 +2255,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   EternalHandles* eternal_handles_ = nullptr;
   ThreadManager* thread_manager_ = nullptr;
   bigint::Processor* bigint_processor_ = nullptr;
+  bool static_ro_constant_addresses_ = false;
   RuntimeState runtime_state_;
   Builtins builtins_;
   SetupIsolateDelegate* setup_delegate_ = nullptr;
@@ -2423,7 +2458,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   BuiltinsConstantsTableBuilder* builtins_constants_table_builder_ = nullptr;
 
   void InitializeDefaultEmbeddedBlob();
-  void CreateAndSetEmbeddedBlob();
+  void CreateAndSetEmbeddedBlob(bool compile_builtins);
   void MaybeRemapEmbeddedBuiltinsIntoCodeRange();
   void TearDownEmbeddedBlob();
   void SetEmbeddedBlob(const uint8_t* code, uint32_t code_size,

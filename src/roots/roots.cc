@@ -4,6 +4,9 @@
 
 #include "src/roots/roots.h"
 
+#include <fstream>
+#include <iostream>
+
 #include "src/objects/elements-kind.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/visitors.h"
@@ -55,6 +58,21 @@ void ReadOnlyRoots::VerifyNameForProtectors() {
 READ_ONLY_ROOT_LIST(ROOT_TYPE_CHECK)
 #undef ROOT_TYPE_CHECK
 #endif
+
+void RootsTable::dumpCpp() {
+  std::ofstream out;
+  out.open("gen/include/StaticReadOnlyRoots.h");
+  out << "constexpr static Tagged_t ReadOnlyRootsPointerTable[] = {\n";
+  for (auto root_index = RootIndex::kFirstReadOnlyRoot;
+       root_index <= RootIndex::kLastReadOnlyRoot; ++root_index) {
+    auto el = (*this)[root_index];
+    auto n = name(root_index);
+    auto cmp = V8HeapCompressionScheme::CompressTagged(el);
+    out << cmp << ", // " << n << "\n";
+  }
+  out << "};\n";
+  out.close();
+}
 
 }  // namespace internal
 }  // namespace v8

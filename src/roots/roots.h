@@ -14,6 +14,8 @@
 #include "src/objects/objects.h"
 #include "src/objects/slots.h"
 
+#define V8_ENABLE_STATIC_RO_CONSTANTS_CPP 0
+
 namespace v8 {
 namespace internal {
 
@@ -516,6 +518,14 @@ class RootsTable {
            static_cast<unsigned>(RootIndex::kLastImmortalImmovableRoot);
   }
 
+  static constexpr bool IsReadOnly(RootIndex root_index) {
+    static_assert(static_cast<int>(RootIndex::kFirstReadOnlyRoot) == 0);
+    return static_cast<unsigned>(root_index) <=
+           static_cast<unsigned>(RootIndex::kLastReadOnlyRoot);
+  }
+
+  void dumpCpp();
+
  private:
   FullObjectSlot begin() {
     return FullObjectSlot(&roots_[static_cast<size_t>(RootIndex::kFirstRoot)]);
@@ -600,9 +610,11 @@ class ReadOnlyRoots {
   // map-word instead of a tagged heap pointer.
   MapWord one_pointer_filler_map_word();
 
-#define ROOT_ACCESSOR(Type, name, CamelName)     \
-  V8_INLINE class Type name() const;             \
-  V8_INLINE class Type unchecked_##name() const; \
+#define ROOT_ACCESSOR(Type, name, CamelName)                       \
+  V8_INLINE class Type name() const;                               \
+  V8_INLINE class Type unchecked_##name() const;                   \
+  V8_INLINE class Type f##name(Address cage_base) const;           \
+  V8_INLINE class Type funchecked_##name(Address cage_base) const; \
   V8_INLINE Handle<Type> name##_handle() const;
 
   READ_ONLY_ROOT_LIST(ROOT_ACCESSOR)
@@ -616,6 +628,7 @@ class ReadOnlyRoots {
 
   // Get the address of a given read-only root index, without type checks.
   V8_INLINE Address at(RootIndex root_index) const;
+  V8_INLINE Address at(Address cage_base, RootIndex root_index) const;
 
   // Iterate over all the read-only roots. This is not necessary for garbage
   // collection and is usually only performed as part of (de)serialization or

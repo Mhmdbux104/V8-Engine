@@ -246,6 +246,8 @@ void SetStickyEmbeddedBlob(const uint8_t* code, uint32_t code_size,
   sticky_embedded_blob_data_size_ = data_size;
 }
 
+SetupIsolateDelegate default_setup_isolate_delegate;
+
 }  // namespace
 
 void DisableEmbeddedBlobRefcounting() {
@@ -3918,7 +3920,7 @@ void Isolate::InitializeDefaultEmbeddedBlob() {
   }
 }
 
-void Isolate::CreateAndSetEmbeddedBlob() {
+void Isolate::CreateAndSetEmbeddedBlob(bool recompile_builtins) {
   base::MutexGuard guard(current_embedded_blob_refcount_mutex_.Pointer());
 
   PrepareBuiltinSourcePositionMap();
@@ -3926,7 +3928,7 @@ void Isolate::CreateAndSetEmbeddedBlob() {
   PrepareBuiltinLabelInfoMap();
 
   // If a sticky blob has been set, we reuse it.
-  if (StickyEmbeddedBlobCode() != nullptr) {
+  if (!recompile_builtins && StickyEmbeddedBlobCode() != nullptr) {
     CHECK_EQ(embedded_blob_code(), StickyEmbeddedBlobCode());
     CHECK_EQ(embedded_blob_data(), StickyEmbeddedBlobData());
     CHECK_EQ(CurrentEmbeddedBlobCode(), StickyEmbeddedBlobCode());
@@ -3940,7 +3942,7 @@ void Isolate::CreateAndSetEmbeddedBlob() {
     OffHeapInstructionStream::CreateOffHeapOffHeapInstructionStream(
         this, &code, &code_size, &data, &data_size);
 
-    CHECK_EQ(0, current_embedded_blob_refs_);
+    if (!recompile_builtins) CHECK_EQ(0, current_embedded_blob_refs_);
     const uint8_t* const_code = const_cast<const uint8_t*>(code);
     const uint8_t* const_data = const_cast<const uint8_t*>(data);
     SetEmbeddedBlob(const_code, code_size, const_data, data_size);
@@ -4001,7 +4003,21 @@ void Isolate::TearDownEmbeddedBlob() {
 }
 
 bool Isolate::InitWithoutSnapshot() {
-  return Init(nullptr, nullptr, nullptr, false);
+  return Init(InitMethod::kInitFromScratch, nullptr, nullptr, nullptr);
+}
+
+bool Isolate::InitWithoutSnapshotStableConstantsStage1() {
+  CHECK(v8_flags.stable_ro_constants);
+  return Init(InitMethod::kInitFromScratchWithStableConstantsStep1, nullptr,
+              nullptr, nullptr);
+}
+bool Isolate::InitWithoutSnapshotStableConstantsStage2(
+    SnapshotData* startup_snapshot_data, SnapshotData* read_only_snapshot_data,
+    SnapshotData* shared_heap_snapshot_data) {
+  CHECK(v8_flags.stable_ro_constants);
+  return Init(InitMethod::kInitFromScratchWithStableConstantsStep2,
+              startup_snapshot_data, read_only_snapshot_data,
+              shared_heap_snapshot_data);
 }
 
 bool Isolate::InitWithSnapshot(SnapshotData* startup_snapshot_data,
@@ -4011,8 +4027,10 @@ bool Isolate::InitWithSnapshot(SnapshotData* startup_snapshot_data,
   DCHECK_NOT_NULL(startup_snapshot_data);
   DCHECK_NOT_NULL(read_only_snapshot_data);
   DCHECK_NOT_NULL(shared_heap_snapshot_data);
-  return Init(startup_snapshot_data, read_only_snapshot_data,
-              shared_heap_snapshot_data, can_rehash);
+  return Init(can_rehash ? InitMethod::kInitFromSnapshot
+                         : InitMethod::kInitFromSnapshotNoRehash,
+              startup_snapshot_data, read_only_snapshot_data,
+              shared_heap_snapshot_data);
 }
 
 namespace {
@@ -4102,19 +4120,27 @@ VirtualMemoryCage* Isolate::GetPtrComprCodeCageForTesting() {
   return V8_EXTERNAL_CODE_SPACE_BOOL ? heap_.code_range() : GetPtrComprCage();
 }
 
-bool Isolate::Init(SnapshotData* startup_snapshot_data,
+bool Isolate::Init(InitMethod init_method, SnapshotData* startup_snapshot_data,
                    SnapshotData* read_only_snapshot_data,
-                   SnapshotData* shared_heap_snapshot_data, bool can_rehash) {
+                   SnapshotData* shared_heap_snapshot_data) {
   TRACE_ISOLATE(init);
-  const bool create_heap_objects = (read_only_snapshot_data == nullptr);
+  const bool create_initial_heap_objects =
+      init_method == InitMethod::kInitFromScratch ||
+      init_method == InitMethod::kInitFromScratchWithStableConstantsStep1;
+  const bool compile_builtins =
+      init_method == InitMethod::kInitFromScratch ||
+      init_method == InitMethod::kInitFromScratchWithStableConstantsStep2;
+  const bool can_rehash = init_method == InitMethod::kInitFromSnapshot;
+
   // We either have all or none.
-  DCHECK_EQ(create_heap_objects, startup_snapshot_data == nullptr);
-  DCHECK_EQ(create_heap_objects, shared_heap_snapshot_data == nullptr);
+  DCHECK_EQ(create_initial_heap_objects, startup_snapshot_data == nullptr);
+  DCHECK_EQ(create_initial_heap_objects, shared_heap_snapshot_data == nullptr);
 
   // Code space setup requires the permissions to be set to default state.
   RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
   base::ElapsedTimer timer;
-  if (create_heap_objects && v8_flags.profile_deserialization) timer.Start();
+  if (create_initial_heap_objects && v8_flags.profile_deserialization)
+    timer.Start();
 
   time_millis_at_init_ = heap_.MonotonicallyIncreasingTimeInMs();
 
@@ -4166,6 +4192,12 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   heap_profiler_ = new HeapProfiler(heap());
   interpreter_ = new interpreter::Interpreter(this);
   bigint_processor_ = bigint::Processor::New(new BigIntPlatform(this));
+  static_ro_constant_addresses_ =
+      init_method == InitMethod::kInitFromScratchWithStableConstantsStep2;
+
+  // Can be overwritten externally for testing
+  if (setup_delegate_ == nullptr)
+    setup_delegate_ = &default_setup_isolate_delegate;
 
   if (is_shared_ || is_shared_space_isolate_) {
     global_safepoint_ = std::make_unique<GlobalSafepoint>(this);
@@ -4312,17 +4344,13 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   }
 #endif  // defined(V8_OS_WIN)
 
-  if (setup_delegate_ == nullptr) {
-    setup_delegate_ = new SetupIsolateDelegate(create_heap_objects);
-  }
-
   if (!v8_flags.inline_new) heap_.DisableInlineAllocation();
 
-  if (!setup_delegate_->SetupHeap(&heap_)) {
-    V8::FatalProcessOutOfMemory(this, "heap object creation");
-  }
+  if (create_initial_heap_objects)
+    if (!setup_delegate_->SetupHeap(&heap_))
+      V8::FatalProcessOutOfMemory(this, "heap object creation");
 
-  if (create_heap_objects) {
+  if (create_initial_heap_objects) {
     // Terminate the startup and shared heap object caches so we can iterate.
     startup_object_cache_.push_back(ReadOnlyRoots(this).undefined_value());
     shared_heap_object_cache_.push_back(ReadOnlyRoots(this).undefined_value());
@@ -4334,20 +4362,37 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   // because it makes use of interrupts.
   tracing_cpu_profiler_.reset(new TracingCpuProfilerImpl(this));
 
-  bootstrapper_->Initialize(create_heap_objects);
+  bootstrapper_->Initialize(create_initial_heap_objects || compile_builtins);
 
-  if (create_heap_objects) {
+  // For creating a heap snapshot in two steps we need to load the constants
+  // from the previous step for compiling builtins.
+  if (init_method == InitMethod::kInitFromScratchWithStableConstantsStep2) {
+    CodePageCollectionMemoryModificationScope modification_scope(heap());
+
+    SharedHeapDeserializer shared_heap_deserializer(
+        this, shared_heap_snapshot_data, can_rehash);
+    shared_heap_deserializer.DeserializeIntoIsolate();
+
+    StartupDeserializer startup_deserializer(this, startup_snapshot_data,
+                                             can_rehash);
+    startup_deserializer.DeserializeIntoIsolate(true);
+
+    snapshot_blob_ = nullptr;
+    shared_heap_snapshot_data = startup_snapshot_data = nullptr;
+  }
+
+  if (create_initial_heap_objects || compile_builtins) {
     builtins_constants_table_builder_ = new BuiltinsConstantsTableBuilder(this);
 
-    setup_delegate_->SetupBuiltins(this);
+    setup_delegate_->SetupBuiltins(this, compile_builtins);
 
     builtins_constants_table_builder_->Finalize();
     delete builtins_constants_table_builder_;
     builtins_constants_table_builder_ = nullptr;
 
-    CreateAndSetEmbeddedBlob();
+    CreateAndSetEmbeddedBlob(
+        init_method == InitMethod::kInitFromScratchWithStableConstantsStep2);
   } else {
-    setup_delegate_->SetupBuiltins(this);
     MaybeRemapEmbeddedBuiltinsIntoCodeRange();
   }
 
@@ -4374,20 +4419,21 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   {
     CodePageCollectionMemoryModificationScope modification_scope(heap());
 
-    if (create_heap_objects) {
+    if (create_initial_heap_objects) {
       read_only_heap_->OnCreateHeapObjectsComplete(this);
-    } else {
+    } else if (!compile_builtins) {
       SharedHeapDeserializer shared_heap_deserializer(
           this, shared_heap_snapshot_data, can_rehash);
       shared_heap_deserializer.DeserializeIntoIsolate();
 
       StartupDeserializer startup_deserializer(this, startup_snapshot_data,
                                                can_rehash);
-      startup_deserializer.DeserializeIntoIsolate();
+      startup_deserializer.DeserializeIntoIsolate(false);
     }
     load_stub_cache_->Initialize();
     store_stub_cache_->Initialize();
-    interpreter_->Initialize();
+    if (init_method != InitMethod::kInitFromScratchWithStableConstantsStep1)
+      interpreter_->Initialize();
     heap_.NotifyDeserializationComplete();
   }
 
@@ -4396,9 +4442,6 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     HeapVerifier::VerifyReadOnlyHeap(&heap_);
   }
 #endif
-
-  delete setup_delegate_;
-  setup_delegate_ = nullptr;
 
   Builtins::InitializeIsolateDataTables(this);
 
@@ -4428,7 +4471,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   clear_scheduled_exception();
 
   // Quiet the heap NaN if needed on target platform.
-  if (!create_heap_objects)
+  if (!create_initial_heap_objects)
     Assembler::QuietNaN(ReadOnlyRoots(this).nan_value());
 
   if (v8_flags.trace_turbo) {
@@ -4441,7 +4484,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     ast_string_constants_ = new AstStringConstants(this, HashSeed(this));
   }
 
-  initialized_from_snapshot_ = !create_heap_objects;
+  initialized_from_snapshot_ =
+      !(create_initial_heap_objects || compile_builtins);
 
   if (v8_flags.stress_sampling_allocation_profiler > 0) {
     uint64_t sample_interval = v8_flags.stress_sampling_allocation_profiler;
@@ -4462,9 +4506,16 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   }
 #endif  // V8_OS_WIN64
 
-  if (create_heap_objects && v8_flags.profile_deserialization) {
+  if (!initialized_from_snapshot_ && v8_flags.profile_deserialization) {
     double ms = timer.Elapsed().InMillisecondsF();
-    PrintF("[Initializing isolate from scratch took %0.3f ms]\n", ms);
+    auto action =
+        init_method == InitMethod::kInitFromScratchWithStableConstantsStep1
+            ? "Setting up initial heap objects for"
+            : (init_method ==
+                       InitMethod::kInitFromScratchWithStableConstantsStep2
+                   ? "Compiling builtins for"
+                   : "Initializing");
+    PrintF("[%s isolate from scratch took %0.3f ms]\n", action, ms);
   }
 
 #ifdef V8_ENABLE_WEBASSEMBLY
@@ -4494,7 +4545,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   DCHECK_IMPLIES(heap()->new_space(), (heap()->new_space()->Size() == 0) &&
                                           (heap()->gc_count() == 0));
 
-  initialized_ = true;
+  if (init_method != InitMethod::kInitFromScratchWithStableConstantsStep1)
+    initialized_ = true;
 
   return true;
 }

@@ -18,6 +18,7 @@
 #include "src/builtins/builtins.h"
 #include "src/common/globals.h"
 #include "src/common/ptr-compr-inl.h"
+#include "src/execution/isolate-utils.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
 #include "src/heap/heap-verifier.h"
@@ -97,28 +98,29 @@ IS_TYPE_FUNCTION_DEF(SmallOrderedHashTable)
 IS_TYPE_FUNCTION_DEF(CodeT)
 #undef IS_TYPE_FUNCTION_DEF
 
-#define IS_TYPE_FUNCTION_DEF(Type, Value)                        \
-  bool Object::Is##Type(Isolate* isolate) const {                \
-    return Is##Type(ReadOnlyRoots(isolate));                     \
-  }                                                              \
-  bool Object::Is##Type(LocalIsolate* isolate) const {           \
-    return Is##Type(ReadOnlyRoots(isolate));                     \
-  }                                                              \
-  bool Object::Is##Type(ReadOnlyRoots roots) const {             \
-    return SafeEquals(roots.Value());                            \
-  }                                                              \
-  bool Object::Is##Type() const {                                \
-    return IsHeapObject() && HeapObject::cast(*this).Is##Type(); \
-  }                                                              \
-  bool HeapObject::Is##Type(Isolate* isolate) const {            \
-    return Object::Is##Type(isolate);                            \
-  }                                                              \
-  bool HeapObject::Is##Type(LocalIsolate* isolate) const {       \
-    return Object::Is##Type(isolate);                            \
-  }                                                              \
-  bool HeapObject::Is##Type(ReadOnlyRoots roots) const {         \
-    return Object::Is##Type(roots);                              \
-  }                                                              \
+#define IS_TYPE_FUNCTION_DEF(Type, Value)                                     \
+  bool Object::Is##Type(Isolate* isolate) const {                             \
+    return SafeEquals(ReadOnlyRoots(isolate).f##Value(isolate->cage_base())); \
+  }                                                                           \
+  bool Object::Is##Type(LocalIsolate* isolate) const {                        \
+    return SafeEquals(ReadOnlyRoots(isolate).f##Value(isolate->cage_base())); \
+  }                                                                           \
+  bool Object::Is##Type(ReadOnlyRoots roots) const {                          \
+    return SafeEquals(roots.f##Value(                                         \
+        internal::GetPtrComprCageBaseFromOnHeapAddress(ptr()).address()));    \
+  }                                                                           \
+  bool Object::Is##Type() const {                                             \
+    return IsHeapObject() && HeapObject::cast(*this).Is##Type();              \
+  }                                                                           \
+  bool HeapObject::Is##Type(Isolate* isolate) const {                         \
+    return Object::Is##Type(isolate);                                         \
+  }                                                                           \
+  bool HeapObject::Is##Type(LocalIsolate* isolate) const {                    \
+    return Object::Is##Type(isolate);                                         \
+  }                                                                           \
+  bool HeapObject::Is##Type(ReadOnlyRoots roots) const {                      \
+    return Object::Is##Type(roots);                                           \
+  }                                                                           \
   bool HeapObject::Is##Type() const { return Is##Type(GetReadOnlyRoots()); }
 ODDBALL_LIST(IS_TYPE_FUNCTION_DEF)
 #undef IS_TYPE_FUNCTION_DEF
