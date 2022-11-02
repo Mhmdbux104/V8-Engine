@@ -34,6 +34,24 @@
       "parentUuid": "ca2abd2d_bddbb9c4",
       "revId": "f4a49b0a8ded2bde74ab3c81795351aba1cf601d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f1cf219_148f0c46",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-11-02T13:00:04Z",
+      "side": 1,
+      "message": "NumFuzz does not seem to run cctests, therefore I will abandon this change since it doesn\u0027t seem to be the right approach",
+      "parentUuid": "8290e2d6_a60b9358",
+      "revId": "f4a49b0a8ded2bde74ab3c81795351aba1cf601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
