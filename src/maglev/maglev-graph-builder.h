@@ -283,6 +283,23 @@ class MaglevGraphBuilder {
       }
 
       StartNewBlock(offset);
+
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "  * {";
+        bool first = true;
+        current_block_->state()->frame_state().ForEachValue(
+            *compilation_unit_,
+            [&](const ValueNode* node, interpreter::Register reg) {
+              if (first) {
+                first = false;
+              } else {
+                std::cout << ", ";
+              }
+              std::cout << reg.ToString() << ":"
+                        << PrintNodeLabel(graph_labeller(), node);
+            });
+        std::cout << "}\n";
+      }
     } else if (V8_UNLIKELY(current_block_ == nullptr)) {
       // If we don't have a current block, the bytecode must be dead (because of
       // some earlier deopt). Mark this bytecode dead too and return.
@@ -550,6 +567,11 @@ class MaglevGraphBuilder {
       SmiConstant* node = CreateNewNode<SmiConstant>(0, Smi::FromInt(constant));
       if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
       graph_->smi().emplace(constant, node);
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "  " << node << "  "
+                  << PrintNodeLabel(graph_labeller(), node) << ": "
+                  << PrintNode(graph_labeller(), node) << std::endl;
+      }
       return node;
     }
     return it->second;
@@ -561,6 +583,11 @@ class MaglevGraphBuilder {
       RootConstant* node = CreateNewNode<RootConstant>(0, index);
       if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
       graph_->root().emplace(index, node);
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "  " << node << "  "
+                  << PrintNodeLabel(graph_labeller(), node) << ": "
+                  << PrintNode(graph_labeller(), node) << std::endl;
+      }
       return node;
     }
     return it->second;
@@ -579,6 +606,11 @@ class MaglevGraphBuilder {
       Int32Constant* node = CreateNewNode<Int32Constant>(0, constant);
       if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
       graph_->int32().emplace(constant, node);
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "  " << node << "  "
+                  << PrintNodeLabel(graph_labeller(), node) << ": "
+                  << PrintNode(graph_labeller(), node) << std::endl;
+      }
       return node;
     }
     return it->second;
@@ -596,6 +628,11 @@ class MaglevGraphBuilder {
       Float64Constant* node = CreateNewNode<Float64Constant>(0, constant);
       if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
       graph_->float64().emplace(constant, node);
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "  " << node << "  "
+                  << PrintNodeLabel(graph_labeller(), node) << ": "
+                  << PrintNode(graph_labeller(), node) << std::endl;
+      }
       return node;
     }
     return it->second;
@@ -611,6 +648,11 @@ class MaglevGraphBuilder {
       Constant* node = CreateNewNode<Constant>(0, constant);
       if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
       graph_->constants().emplace(constant, node);
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "  " << node << "  "
+                  << PrintNodeLabel(graph_labeller(), node) << ": "
+                  << PrintNode(graph_labeller(), node) << std::endl;
+      }
       return node;
     }
     return it->second;
@@ -636,6 +678,12 @@ class MaglevGraphBuilder {
     DCHECK_EQ(0, new_nodes_.count(current_interpreter_frame_.get(src)));
     DCHECK_NOT_NULL(current_interpreter_frame_.get(src));
 
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  * " << dst.ToString() << "←"
+                << PrintNodeLabel(graph_labeller(),
+                                  current_interpreter_frame_.get(src))
+                << std::endl;
+    }
     current_interpreter_frame_.set(dst, current_interpreter_frame_.get(src));
   }
 
@@ -809,6 +857,11 @@ class MaglevGraphBuilder {
     }
     MarkAsLazyDeoptResult(value, target, 1);
     current_interpreter_frame_.set(target, value);
+
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  * " << target.ToString() << "←"
+                << PrintNodeLabel(graph_labeller(), value) << std::endl;
+    }
   }
 
   template <typename NodeT>
@@ -828,6 +881,13 @@ class MaglevGraphBuilder {
     ValueNode* second_value = GetSecondValue(value);
     DCHECK_NE(0, new_nodes_.count(second_value));
     current_interpreter_frame_.set(target1, second_value);
+
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  * " << target0.ToString() << "←"
+                << PrintNodeLabel(graph_labeller(), value) << std::endl;
+      std::cout << "  * " << target1.ToString() << "←"
+                << PrintNodeLabel(graph_labeller(), second_value) << std::endl;
+    }
   }
 
   InterpretedDeoptFrame GetLatestCheckpointedFrame() {

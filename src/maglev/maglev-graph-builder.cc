@@ -1415,6 +1415,11 @@ bool MaglevGraphBuilder::TryFoldLoadDictPrototypeConstant(
         map, access_info.name(), constant.value(), PropertyKind::kData);
   }
 
+  if (v8_flags.trace_maglev_graph_building) {
+    std::cout << "  * Inlining dict prototype constant from "
+              << access_info.holder().value() << ": " << constant.value()
+              << std::endl;
+  }
   SetAccumulator(GetConstant(constant.value()));
   return true;
 }
@@ -1436,6 +1441,10 @@ bool MaglevGraphBuilder::TryFoldLoadConstantDataField(
                                             access_info.field_index(),
                                             broker()->dependencies());
   if (!constant.has_value()) return false;
+  if (v8_flags.trace_maglev_graph_building) {
+    std::cout << "  * Inlining constant data property from " << source.value()
+              << ": " << constant.value() << std::endl;
+  }
   SetAccumulator(GetConstant(constant.value()));
   return true;
 }
