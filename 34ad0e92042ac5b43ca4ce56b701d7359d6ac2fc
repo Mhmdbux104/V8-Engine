@@ -16,6 +16,23 @@
       "message": "PTAL (not urgent)",
       "revId": "34ad0e92042ac5b43ca4ce56b701d7359d6ac2fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ac6367_5ce02b0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-02T15:35:02Z",
+      "side": 1,
+      "message": "I\u0027m not entirely convinced by this. It has been convenient before to be able to use wami on invalid modules and have it print as much as possible, up to and including the first few invalid bytes.\nOTOH I see that it\u0027d be nice to not need to compile validation support into the regular production builds of `OpcodeLength`.\nSince standalone wami doesn\u0027t have binary size concerns, how do you feel about massaging the templates such that wami (tools/wasm/module-inspector.cc) gets validation and users in src/wasm/* don\u0027t? It already defines its own `class ExtendedFunctionDis : public FunctionBodyDisassembler`, which is probably where we\u0027d add the `kFullValidation` argument.",
+      "revId": "34ad0e92042ac5b43ca4ce56b701d7359d6ac2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
