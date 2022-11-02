@@ -51,6 +51,23 @@
       "parentUuid": "2f9b4598_54b4d961",
       "revId": "a6bf5952ccf573daa0fcfb6148ea31df032bea5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb26818_fe6b649e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-11-02T19:47:58Z",
+      "side": 1,
+      "message": "Thank you for reviewing Michael, I also wanted to ask what is \"re-client\" used for? Do we need to build it for our platforms separately?",
+      "revId": "a6bf5952ccf573daa0fcfb6148ea31df032bea5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
