@@ -1119,16 +1119,35 @@ static bool TransitivelyCalledBuiltinHasNoSideEffect(Builtin caller,
     case Builtin::kCall_ReceiverIsNotNullOrUndefined:
     case Builtin::kCall_ReceiverIsNullOrUndefined:
     case Builtin::kCallWithArrayLike:
-    case Builtin::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit:
-    case Builtin::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_BuiltinExit:
-    case Builtin::kCEntry_Return1_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit:
-    case Builtin::kCEntry_Return1_SaveFPRegs_ArgvOnStack_NoBuiltinExit:
-    case Builtin::kCEntry_Return1_SaveFPRegs_ArgvOnStack_BuiltinExit:
-    case Builtin::kCEntry_Return2_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit:
-    case Builtin::kCEntry_Return2_DontSaveFPRegs_ArgvOnStack_BuiltinExit:
-    case Builtin::kCEntry_Return2_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit:
-    case Builtin::kCEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit:
-    case Builtin::kCEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit:
+
+#define CENTRY_SC(F, ...)      \
+  F(__VA_ARGS__, NoStackCheck) \
+  F(__VA_ARGS__, StackCheck)
+
+#define CENTRY_BE(F, ...)                  \
+  CENTRY_SC(F, __VA_ARGS__, NoBuiltinExit) \
+  CENTRY_SC(F, __VA_ARGS__, BuiltinExit)
+
+#define CENTRY_MULTIPLY(F, RS)                                    \
+  CENTRY_SC(F, RS, DontSaveFPRegs, ArgvInRegister, NoBuiltinExit) \
+  CENTRY_BE(F, RS, DontSaveFPRegs, ArgvOnStack)                   \
+  CENTRY_BE(F, RS, SaveFPRegs, ArgvOnStack)
+
+#define CENTRY(F)             \
+  CENTRY_MULTIPLY(F, Return1) \
+  CENTRY_MULTIPLY(F, Return2)
+
+#define F(RS, SD, AM, BE, SC) \
+  case Builtin::kCEntry_##RS##_##SD##_##AM##_##BE##_##SC:
+
+      CENTRY(F)
+
+#undef F
+#undef CENTRY
+#undef CENTRY_MULTIPLY
+#undef CENTRY_BE
+#undef CENTRY_SC
+
     case Builtin::kCloneFastJSArray:
     case Builtin::kConstruct:
     case Builtin::kConvertToLocaleString:

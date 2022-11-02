@@ -1218,57 +1218,39 @@ TF_BUILTIN(AbortCSADcheck, CodeStubAssembler) {
   TailCallRuntime(Runtime::kAbortCSADcheck, NoContextConstant(), message);
 }
 
-void Builtins::Generate_CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit(
-    MacroAssembler* masm) {
-  Generate_CEntry(masm, 1, SaveFPRegsMode::kIgnore, ArgvMode::kStack, false);
-}
+#define CENTRY_SC(F, ...)             \
+  F(__VA_ARGS__, NoStackCheck, false) \
+  F(__VA_ARGS__, StackCheck, true)
 
-void Builtins::Generate_CEntry_Return1_DontSaveFPRegs_ArgvOnStack_BuiltinExit(
-    MacroAssembler* masm) {
-  Generate_CEntry(masm, 1, SaveFPRegsMode::kIgnore, ArgvMode::kStack, true);
-}
+#define CENTRY_BE(F, ...)                         \
+  CENTRY_SC(F, __VA_ARGS__, NoBuiltinExit, false) \
+  CENTRY_SC(F, __VA_ARGS__, BuiltinExit, true)
 
-void Builtins::
-    Generate_CEntry_Return1_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit(
-        MacroAssembler* masm) {
-  Generate_CEntry(masm, 1, SaveFPRegsMode::kIgnore, ArgvMode::kRegister, false);
-}
+#define CENTRY_MULTIPLY(F, ...)                                             \
+  CENTRY_SC(F, __VA_ARGS__, DontSaveFPRegs, SaveFPRegsMode::kIgnore,        \
+            ArgvInRegister, ArgvMode::kRegister, NoBuiltinExit, false)      \
+  CENTRY_BE(F, __VA_ARGS__, DontSaveFPRegs, SaveFPRegsMode::kIgnore,        \
+            ArgvOnStack, ArgvMode::kStack)                                  \
+  CENTRY_BE(F, __VA_ARGS__, SaveFPRegs, SaveFPRegsMode::kSave, ArgvOnStack, \
+            ArgvMode::kStack)
 
-void Builtins::Generate_CEntry_Return1_SaveFPRegs_ArgvOnStack_NoBuiltinExit(
-    MacroAssembler* masm) {
-  Generate_CEntry(masm, 1, SaveFPRegsMode::kSave, ArgvMode::kStack, false);
-}
+#define CENTRY(F)                \
+  CENTRY_MULTIPLY(F, Return1, 1) \
+  CENTRY_MULTIPLY(F, Return2, 2)
 
-void Builtins::Generate_CEntry_Return1_SaveFPRegs_ArgvOnStack_BuiltinExit(
-    MacroAssembler* masm) {
-  Generate_CEntry(masm, 1, SaveFPRegsMode::kSave, ArgvMode::kStack, true);
-}
+#define F(RS, RS_arg, SD, SD_arg, AM, AM_arg, BE, BE_arg, SC, SC_arg) \
+  void Builtins::Generate_CEntry_##RS##_##SD##_##AM##_##BE##_##SC(    \
+      MacroAssembler* masm) {                                         \
+    Generate_CEntry(masm, RS_arg, SD_arg, AM_arg, BE_arg, SC_arg);    \
+  }
 
-void Builtins::Generate_CEntry_Return2_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit(
-    MacroAssembler* masm) {
-  Generate_CEntry(masm, 2, SaveFPRegsMode::kIgnore, ArgvMode::kStack, false);
-}
+CENTRY(F)
 
-void Builtins::Generate_CEntry_Return2_DontSaveFPRegs_ArgvOnStack_BuiltinExit(
-    MacroAssembler* masm) {
-  Generate_CEntry(masm, 2, SaveFPRegsMode::kIgnore, ArgvMode::kStack, true);
-}
-
-void Builtins::
-    Generate_CEntry_Return2_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit(
-        MacroAssembler* masm) {
-  Generate_CEntry(masm, 2, SaveFPRegsMode::kIgnore, ArgvMode::kRegister, false);
-}
-
-void Builtins::Generate_CEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit(
-    MacroAssembler* masm) {
-  Generate_CEntry(masm, 2, SaveFPRegsMode::kSave, ArgvMode::kStack, false);
-}
-
-void Builtins::Generate_CEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit(
-    MacroAssembler* masm) {
-  Generate_CEntry(masm, 2, SaveFPRegsMode::kSave, ArgvMode::kStack, true);
-}
+#undef F
+#undef CENTRY
+#undef CENTRY_MULTIPLY
+#undef CENTRY_BE
+#undef CENTRY_SC
 
 #if !defined(V8_TARGET_ARCH_ARM)
 void Builtins::Generate_MemCopyUint8Uint8(MacroAssembler* masm) {
