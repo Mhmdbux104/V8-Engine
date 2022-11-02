@@ -46,6 +46,30 @@
       },
       "revId": "d77ba2c8233d7b2ba07280288d0f69650933c0bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c70b78_a08397cf",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-11-02T11:12:20Z",
+      "side": 1,
+      "message": "Ah, right, it must be legit to only print to stderr *if* we\u0027re crashing right after, thanks for pointing that out.",
+      "parentUuid": "8d83de74_964d53f0",
+      "range": {
+        "startLine": 787,
+        "startChar": 11,
+        "endLine": 787,
+        "endChar": 15
+      },
+      "revId": "d77ba2c8233d7b2ba07280288d0f69650933c0bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
