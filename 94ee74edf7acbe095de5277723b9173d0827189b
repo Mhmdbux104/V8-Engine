@@ -50,6 +50,23 @@
       "message": "This needs infra review. Maybe should should add a few owners for that file. Do you want to be one?\nIn the meantime, +machenbach.",
       "revId": "94ee74edf7acbe095de5277723b9173d0827189b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "748e3e4a_6b523c9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-02T15:22:51Z",
+      "side": 1,
+      "message": "I think this file should be part of COMMON_OWNERS as nobody in the infra team really owns this.",
+      "revId": "94ee74edf7acbe095de5277723b9173d0827189b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
