@@ -16,6 +16,121 @@
       "message": "ptal",
       "revId": "3502cb2968218b20e46275ee9dd88fe7b547df79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db600499_3ae2f42a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-02T16:25:24Z",
+      "side": 1,
+      "message": "How about adjusting this to `HEAP_EPILOGUE_ADJUST_NEW_SPACE` and cover both cases?",
+      "range": {
+        "startLine": 1281,
+        "startChar": 42,
+        "endLine": 1281,
+        "endChar": 72
+      },
+      "revId": "3502cb2968218b20e46275ee9dd88fe7b547df79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0dd8c7a_a609b8b3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3767,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-02T16:25:24Z",
+      "side": 1,
+      "message": "super-nit: `const`",
+      "range": {
+        "startLine": 3767,
+        "startChar": 2,
+        "endLine": 3767,
+        "endChar": 6
+      },
+      "revId": "3502cb2968218b20e46275ee9dd88fe7b547df79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "401383ce_30ad0673",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3774,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-02T16:25:24Z",
+      "side": 1,
+      "message": "Oh god... thanks...",
+      "range": {
+        "startLine": 3774,
+        "startChar": 9,
+        "endLine": 3774,
+        "endChar": 27
+      },
+      "revId": "3502cb2968218b20e46275ee9dd88fe7b547df79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc50ef9c_9ce70a66",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-02T16:25:24Z",
+      "side": 1,
+      "message": "Here and below: Shouldn\u0027t we cover this somewhow with a scope?",
+      "range": {
+        "startLine": 996,
+        "startChar": 18,
+        "endLine": 996,
+        "endChar": 36
+      },
+      "revId": "3502cb2968218b20e46275ee9dd88fe7b547df79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7300a1c_313f6519",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-02T16:25:24Z",
+      "side": 1,
+      "message": "Do our metrics work if we have multiple `MC_EVACUATE` scopes?",
+      "range": {
+        "startLine": 999,
+        "startChar": 54,
+        "endLine": 999,
+        "endChar": 65
+      },
+      "revId": "3502cb2968218b20e46275ee9dd88fe7b547df79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
