@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1c5918_61946244",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-02T15:57:27Z",
+      "side": 1,
+      "message": "Thanks a lot! Mostly LGTM; I\u0027ve taken the liberty to address what would have been my review comments and uploaded the result at https://chromium-review.googlesource.com/c/v8/v8/+/3998659.",
+      "revId": "5ae0de4aa982ae58a01fc91b3d2c67b87578fa00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
