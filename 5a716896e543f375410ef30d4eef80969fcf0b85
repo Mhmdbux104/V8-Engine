@@ -16,6 +16,40 @@
       "message": "Fixing the wrong printing of float literals is quite a bit more hairy than I thought. See the CL description. What is a good course of action? Losing information or printing ugly long decimal fractions? Or always printing floats in hexadecimal format?",
       "revId": "5a716896e543f375410ef30d4eef80969fcf0b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ee4d38_f5c42afb",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-03T21:39:32Z",
+      "side": 1,
+      "message": "`max_digits10` is the precision required for converting float -\u003e text -\u003e float without losing information. `digits10` is the precision where text -\u003e float -\u003e text doesn\u0027t lose information. So `max_digits10` is appropriate here, I think.",
+      "revId": "5a716896e543f375410ef30d4eef80969fcf0b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72eccf89_4e240218",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wat.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-03T21:39:32Z",
+      "side": 1,
+      "message": "But this is correct 😊",
+      "revId": "5a716896e543f375410ef30d4eef80969fcf0b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

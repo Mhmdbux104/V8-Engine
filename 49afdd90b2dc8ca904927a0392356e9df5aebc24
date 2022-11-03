@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1283ecf_a39d6b54",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wat.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-03T21:39:32Z",
+      "side": 0,
+      "message": "Now this fails: the output is `f32.const 0.100000001` instead of `0.1` 😞",
+      "revId": "49afdd90b2dc8ca904927a0392356e9df5aebc24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
