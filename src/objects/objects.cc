@@ -4432,7 +4432,7 @@ void DescriptorArray::Initialize(EnumCache empty_enum_cache,
   set_number_of_descriptors(nof_descriptors);
   set_raw_number_of_marked_descriptors(0);
   set_filler16bits(0);
-  set_enum_cache(empty_enum_cache, SKIP_WRITE_BARRIER);
+  set_raw_enum_cache(empty_enum_cache, SKIP_WRITE_BARRIER);
   MemsetTagged(GetDescriptorSlot(0), undefined_value,
                number_of_all_descriptors() * kEntrySize);
 }
@@ -4451,15 +4451,45 @@ void DescriptorArray::InitializeOrChangeEnumCache(
     Handle<DescriptorArray> descriptors, Isolate* isolate,
     Handle<FixedArray> keys, Handle<FixedArray> indices,
     AllocationType allocation_if_initialize) {
-  EnumCache enum_cache = descriptors->enum_cache();
-  if (enum_cache == ReadOnlyRoots(isolate).empty_enum_cache()) {
-    enum_cache = *isolate->factory()->NewEnumCache(keys, indices,
-                                                   allocation_if_initialize);
-    descriptors->set_enum_cache(enum_cache);
-  } else {
-    enum_cache.set_keys(*keys);
-    enum_cache.set_indices(*indices);
+  // Relaxed ordering is used here because for shared objects, the enum length
+  // field (see Map::EnumLength and Map::SetEnumLength) is used as the
+  // synchronizing field to publish the enum cache.
+  Handle<EnumCache> old_enum_cache(descriptors->enum_cache(kRelaxedLoad),
+                                   isolate);
+  if (*old_enum_cache == ReadOnlyRoots(isolate).empty_enum_cache()) {
+    EnumCache enum_cache = *isolate->factory()->NewEnumCache(
+        keys, indices, allocation_if_initialize);
+    if (allocation_if_initialize == AllocationType::kSharedOld) {
+      descriptors->CompareAndSwapEnumCache(*old_enum_cache, enum_cache,
+                                           kRelaxedStore);
+    } else {
+      descriptors->set_enum_cache(enum_cache);
+    }
+  } else if (allocation_if_initialize != AllocationType::kSharedOld) {
+    old_enum_cache->set_keys(*keys);
+    old_enum_cache->set_indices(*indices);
   }
+
+#ifdef ENABLE_SLOW_DCHECKS
+  // Enum cache initialization for a shared object may have been concurrent.
+  // Check that enum cache has the same contents as the argument keys and
+  // indices, as shared maps are conceptually immutable.
+  if (allocation_if_initialize == AllocationType::kSharedOld) {
+    EnumCache to_verify = descriptors->enum_cache(kRelaxedLoad);
+    FixedArray to_verify_keys = to_verify.keys();
+    FixedArray to_verify_indices = to_verify.indices();
+    DCHECK_EQ(to_verify_keys.length(), keys->length());
+    DCHECK_EQ(to_verify_indices.length(), indices->length());
+    for (int i = 0; i < to_verify_keys.length(); i++) {
+      DCHECK(
+          Name::cast(to_verify_keys.get(i)).Equals(Name::cast(keys->get(i))));
+    }
+    for (int i = 0; i < to_verify_indices.length(); i++) {
+      DCHECK_EQ(Smi::cast(to_verify_indices.get(i)).value(),
+                Smi::cast(indices->get(i)).value());
+    }
+  }
+#endif  // ENABLE_SLOW_DCHECKS
 }
 
 void DescriptorArray::CopyFrom(InternalIndex index, DescriptorArray src) {

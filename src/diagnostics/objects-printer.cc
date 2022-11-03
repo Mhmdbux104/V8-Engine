@@ -751,12 +751,12 @@ void Symbol::SymbolPrint(std::ostream& os) {
 void DescriptorArray::DescriptorArrayPrint(std::ostream& os) {
   PrintHeader(os, "DescriptorArray");
   os << "\n - enum_cache: ";
-  if (enum_cache().keys().length() == 0) {
+  if (enum_cache(kRelaxedLoad).keys().length() == 0) {
     os << "empty";
   } else {
-    os << enum_cache().keys().length();
-    os << "\n   - keys: " << Brief(enum_cache().keys());
-    os << "\n   - indices: " << Brief(enum_cache().indices());
+    os << enum_cache(kRelaxedLoad).keys().length();
+    os << "\n   - keys: " << Brief(enum_cache(kRelaxedLoad).keys());
+    os << "\n   - indices: " << Brief(enum_cache(kRelaxedLoad).indices());
   }
   os << "\n - nof slack descriptors: " << number_of_slack_descriptors();
   os << "\n - nof descriptors: " << number_of_descriptors();

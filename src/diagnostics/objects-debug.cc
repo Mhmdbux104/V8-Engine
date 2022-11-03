@@ -468,11 +468,11 @@ void JSObject::JSObjectVerify(Isolate* isolate) {
       }
     }
 
-    if (map().EnumLength() != kInvalidEnumCacheSentinel) {
-      EnumCache enum_cache = descriptors.enum_cache();
+    if (map().EnumLength(kAcquireLoad) != kInvalidEnumCacheSentinel) {
+      EnumCache enum_cache = descriptors.enum_cache(kRelaxedLoad);
       FixedArray keys = enum_cache.keys();
       FixedArray indices = enum_cache.indices();
-      CHECK_LE(map().EnumLength(), keys.length());
+      CHECK_LE(map().EnumLength(kAcquireLoad), keys.length());
       CHECK_IMPLIES(indices != ReadOnlyRoots(isolate).empty_fixed_array(),
                     keys.length() == indices.length());
     }

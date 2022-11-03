@@ -233,16 +233,32 @@ InternalIndex::Range Map::IterateOwnDescriptors() const {
 }
 
 int Map::EnumLength() const {
+  DCHECK(!InSharedWritableHeap());
   return Bits3::EnumLengthBits::decode(bit_field3());
 }
 
-void Map::SetEnumLength(int length) {
+int Map::EnumLength(AcquireLoadTag tag) const {
+  return Bits3::EnumLengthBits::decode(release_acquire_bit_field3());
+}
+
+void Map::CheckEnumLength(int length) {
   if (length != kInvalidEnumCacheSentinel) {
     DCHECK_LE(length, NumberOfOwnDescriptors());
     CHECK_LE(static_cast<unsigned>(length),
              static_cast<unsigned>(kMaxNumberOfDescriptors));
   }
+}
+
+void Map::SetEnumLength(int length) {
+  DCHECK(!InSharedWritableHeap());
+  CheckEnumLength(length);
   set_relaxed_bit_field3(Bits3::EnumLengthBits::update(bit_field3(), length));
+}
+
+void Map::SetEnumLength(int length, ReleaseStoreTag tag) {
+  CheckEnumLength(length);
+  set_release_acquire_bit_field3(
+      Bits3::EnumLengthBits::update(relaxed_bit_field3(), length));
 }
 
 FixedArrayBase Map::GetInitialElements() const {

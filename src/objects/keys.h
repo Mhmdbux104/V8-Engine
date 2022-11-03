@@ -211,7 +211,7 @@ class FastKeyAccumulator {
   // Returns the keys.
   static Handle<FixedArray> InitializeFastPropertyEnumCache(
       Isolate* isolate, Handle<Map> map, int enum_length,
-      AllocationType allocation = AllocationType::kOld);
+      AllocationType allocation);
 
  private:
   void Prepare();

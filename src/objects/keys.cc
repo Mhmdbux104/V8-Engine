@@ -352,7 +352,8 @@ void FastKeyAccumulator::Prepare() {
   if (has_prototype_info_cache_) return;
   if (has_empty_prototype_) {
     is_receiver_simple_enum_ =
-        receiver_->map().EnumLength() != kInvalidEnumCacheSentinel &&
+        receiver_->map().EnumLength(kAcquireLoad) !=
+            kInvalidEnumCacheSentinel &&
         !JSObject::cast(*receiver_).HasEnumerableElements();
   } else if (!last_prototype.is_null()) {
     last_non_empty_prototype_ = handle(last_prototype, isolate_);
@@ -368,17 +369,97 @@ Handle<FixedArray> ReduceFixedArrayTo(Isolate* isolate,
   return isolate->factory()->CopyFixedArrayUpTo(array, length);
 }
 
-// Initializes and directly returns the enum cache. Users of this function
-// have to make sure to never directly leak the enum cache.
+// Initialize the the enum cache for a map with all of the following:
+//   - uninitialized enum length
+//   - fast properties (i.e. !is_dictionary_map())
+//   - has >0 enumerable own properties
+//
+// The number of enumerable properties is passed in as an optimization, for
+// when the caller has already computed it.
+//
+// Returns the keys. Users of this function have to make sure to never directly
+// leak the enum cache keys.
+Handle<FixedArray> InitializeFastPropertyEnumCache(Isolate* isolate,
+                                                   Handle<Map> map,
+                                                   int enum_length,
+                                                   AllocationType allocation) {
+  // This DCHECK doesn't hold for shared maps due to concurrent initialization.
+  DCHECK_IMPLIES(!map->InSharedWritableHeap(),
+                 kInvalidEnumCacheSentinel == map->EnumLength());
+  DCHECK_IMPLIES(map->InSharedWritableHeap(), map->OnlyHasSimpleProperties());
+  DCHECK_GT(enum_length, 0);
+  DCHECK_EQ(enum_length, map->NumberOfEnumerableProperties());
+  DCHECK(!map->is_dictionary_map());
+
+  Handle<DescriptorArray> descriptors =
+      Handle<DescriptorArray>(map->instance_descriptors(isolate), isolate);
+
+  // The enum cache should have been a hit if the number of enumerable
+  // properties is fewer than what's already in the cache.
+  DCHECK_LT(descriptors->enum_cache(kRelaxedLoad).keys().length(), enum_length);
+  isolate->counters()->enum_cache_misses()->Increment();
+
+  // Create the keys array.
+  int index = 0;
+  bool fields_only = true;
+  Handle<FixedArray> keys =
+      isolate->factory()->NewFixedArray(enum_length, allocation);
+  for (InternalIndex i : map->IterateOwnDescriptors()) {
+    DisallowGarbageCollection no_gc;
+    PropertyDetails details = descriptors->GetDetails(i);
+    if (details.IsDontEnum()) continue;
+    Object key = descriptors->GetKey(i);
+    if (key.IsSymbol()) continue;
+    keys->set(index, key);
+    if (details.location() != PropertyLocation::kField) fields_only = false;
+    index++;
+  }
+  DCHECK_EQ(index, keys->length());
+
+  // Optionally also create the indices array.
+  Handle<FixedArray> indices = isolate->factory()->empty_fixed_array();
+  if (fields_only) {
+    indices = isolate->factory()->NewFixedArray(enum_length, allocation);
+    index = 0;
+    for (InternalIndex i : map->IterateOwnDescriptors()) {
+      DisallowGarbageCollection no_gc;
+      PropertyDetails details = descriptors->GetDetails(i);
+      if (details.IsDontEnum()) continue;
+      Object key = descriptors->GetKey(i);
+      if (key.IsSymbol()) continue;
+      DCHECK_EQ(PropertyKind::kData, details.kind());
+      DCHECK_EQ(PropertyLocation::kField, details.location());
+      FieldIndex field_index = FieldIndex::ForDescriptor(*map, i);
+      indices->set(index, Smi::FromInt(field_index.GetLoadByFieldIndex()));
+      index++;
+    }
+    DCHECK_EQ(index, indices->length());
+  }
+
+  DescriptorArray::InitializeOrChangeEnumCache(descriptors, isolate, keys,
+                                               indices, allocation);
+  if (map->OnlyHasSimpleProperties())
+    map->SetEnumLength(enum_length, kReleaseStore);
+  return keys;
+}
+
+// Initialize the enum cache if necessary and returns the keys. Users of this
+// function have to make sure to never directly leak the enum cache keys.
 Handle<FixedArray> GetFastEnumPropertyKeys(Isolate* isolate,
                                            Handle<JSObject> object) {
   Handle<Map> map(object->map(), isolate);
-  Handle<FixedArray> keys(
-      map->instance_descriptors(isolate).enum_cache().keys(), isolate);
 
   // Check if the {map} has a valid enum length, which implies that it
   // must have a valid enum cache as well.
-  int enum_length = map->EnumLength();
+  int enum_length = map->EnumLength(kAcquireLoad);
+
+  // Load the enum cache *after* loading EnumLength, because shared objects'
+  // EnumCache are published by a release compare-and-swap. See
+  // DescriptorArray::InitializeOrChangeEnumCache.
+  Handle<FixedArray> keys(
+      map->instance_descriptors(isolate).enum_cache(kRelaxedLoad).keys(),
+      isolate);
+
   if (enum_length != kInvalidEnumCacheSentinel) {
     DCHECK(map->OnlyHasSimpleProperties());
     DCHECK_LE(enum_length, keys->length());
@@ -392,14 +473,22 @@ Handle<FixedArray> GetFastEnumPropertyKeys(Isolate* isolate,
 
   // Check if there's already a shared enum cache on the {map}s
   // DescriptorArray with sufficient number of entries.
-  if (enum_length <= keys->length()) {
+  //
+  // For shared objects the enum cache is published by acquire/release access on
+  // the EnumLength bit field on the map, as shared object maps are always
+  // OnlyHasSimpleProperties(). At this point enum_length ==
+  // kInvalidEnumCacheSentinel, so even if we see a non-empty enum cache at this
+  // point we don't have a guaranteed coherent view of its memory.
+  const bool is_shared = object->IsShared();
+  if (!is_shared && enum_length <= keys->length()) {
     if (map->OnlyHasSimpleProperties()) map->SetEnumLength(enum_length);
     isolate->counters()->enum_cache_hits()->Increment();
     return ReduceFixedArrayTo(isolate, keys, enum_length);
   }
 
-  return FastKeyAccumulator::InitializeFastPropertyEnumCache(isolate, map,
-                                                             enum_length);
+  AllocationType allocation =
+      is_shared ? AllocationType::kSharedOld : AllocationType::kSharedOld;
+  return InitializeFastPropertyEnumCache(isolate, map, enum_length, allocation);
 }
 
 template <bool fast_properties>
@@ -471,7 +560,7 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysFast(
     return GetOwnKeysWithElements<false>(isolate_, object, keys_conversion,
                                          skip_indices_);
   }
-  int enum_length = receiver_->map().EnumLength();
+  int enum_length = receiver_->map().EnumLength(kAcquireLoad);
   if (enum_length == kInvalidEnumCacheSentinel) {
     Handle<FixedArray> keys;
     // Try initializing the enum cache and return own properties.
@@ -481,7 +570,7 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysFast(
                keys->length());
       }
       is_receiver_simple_enum_ =
-          object->map().EnumLength() != kInvalidEnumCacheSentinel;
+          object->map().EnumLength(kAcquireLoad) != kInvalidEnumCacheSentinel;
       return keys;
     }
   }
@@ -489,66 +578,6 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysFast(
   // receiver.
   return GetOwnKeysWithElements<true>(isolate_, object, keys_conversion,
                                       skip_indices_);
-}
-
-// static
-Handle<FixedArray> FastKeyAccumulator::InitializeFastPropertyEnumCache(
-    Isolate* isolate, Handle<Map> map, int enum_length,
-    AllocationType allocation) {
-  DCHECK_EQ(kInvalidEnumCacheSentinel, map->EnumLength());
-  DCHECK_GT(enum_length, 0);
-  DCHECK_EQ(enum_length, map->NumberOfEnumerableProperties());
-  DCHECK(!map->is_dictionary_map());
-
-  Handle<DescriptorArray> descriptors =
-      Handle<DescriptorArray>(map->instance_descriptors(isolate), isolate);
-
-  // The enum cache should have been a hit if the number of enumerable
-  // properties is fewer than what's already in the cache.
-  DCHECK_LT(descriptors->enum_cache().keys().length(), enum_length);
-  isolate->counters()->enum_cache_misses()->Increment();
-
-  // Create the keys array.
-  int index = 0;
-  bool fields_only = true;
-  Handle<FixedArray> keys =
-      isolate->factory()->NewFixedArray(enum_length, allocation);
-  for (InternalIndex i : map->IterateOwnDescriptors()) {
-    DisallowGarbageCollection no_gc;
-    PropertyDetails details = descriptors->GetDetails(i);
-    if (details.IsDontEnum()) continue;
-    Object key = descriptors->GetKey(i);
-    if (key.IsSymbol()) continue;
-    keys->set(index, key);
-    if (details.location() != PropertyLocation::kField) fields_only = false;
-    index++;
-  }
-  DCHECK_EQ(index, keys->length());
-
-  // Optionally also create the indices array.
-  Handle<FixedArray> indices = isolate->factory()->empty_fixed_array();
-  if (fields_only) {
-    indices = isolate->factory()->NewFixedArray(enum_length, allocation);
-    index = 0;
-    for (InternalIndex i : map->IterateOwnDescriptors()) {
-      DisallowGarbageCollection no_gc;
-      PropertyDetails details = descriptors->GetDetails(i);
-      if (details.IsDontEnum()) continue;
-      Object key = descriptors->GetKey(i);
-      if (key.IsSymbol()) continue;
-      DCHECK_EQ(PropertyKind::kData, details.kind());
-      DCHECK_EQ(PropertyLocation::kField, details.location());
-      FieldIndex field_index = FieldIndex::ForDescriptor(*map, i);
-      indices->set(index, Smi::FromInt(field_index.GetLoadByFieldIndex()));
-      index++;
-    }
-    DCHECK_EQ(index, indices->length());
-  }
-
-  DescriptorArray::InitializeOrChangeEnumCache(descriptors, isolate, keys,
-                                               indices, allocation);
-  if (map->OnlyHasSimpleProperties()) map->SetEnumLength(enum_length);
-  return keys;
 }
 
 MaybeHandle<FixedArray>
@@ -564,7 +593,7 @@ FastKeyAccumulator::GetOwnKeysWithUninitializedEnumLength() {
   }
   int number_of_own_descriptors = map.NumberOfOwnDescriptors();
   if (number_of_own_descriptors == 0) {
-    map.SetEnumLength(0);
+    map.SetEnumLength(0, kReleaseStore);
     return isolate_->factory()->empty_fixed_array();
   }
   // We have no elements but possibly enumerable property keys, hence we can

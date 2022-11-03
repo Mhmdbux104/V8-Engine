@@ -646,7 +646,9 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // checks.
   bool OnlyHasSimpleProperties() const;
   inline int EnumLength() const;
+  inline int EnumLength(AcquireLoadTag tag) const;
   inline void SetEnumLength(int length);
+  inline void SetEnumLength(int length, ReleaseStoreTag tag);
 
   DECL_BOOLEAN_ACCESSORS(owns_descriptors)
 
@@ -941,6 +943,8 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // it can be used concurrently without acquire load.
   V8_INLINE bool ConcurrentIsMap(PtrComprCageBase cage_base,
                                  const Object& object) const;
+
+  inline void CheckEnumLength(int length);
 
   // Use the high-level instance_descriptors/SetInstanceDescriptors instead.
   DECL_RELEASE_SETTER(instance_descriptors, DescriptorArray)
