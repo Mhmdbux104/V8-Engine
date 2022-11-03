@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f75f733_7c5a0c95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-03T07:52:55Z",
+      "side": 1,
+      "message": "Ok this is quite a heft slowdown (and in the order of what I kind of expected).\n\nI\u0027ve discussed with a colleague here and they shared the same concern that we might not fix all bugs by only patching the CoeMap class.\n\nWould you be up for doing the proposed why of only conditionally switching to BigInts (but globally) if the first detected code and memory chunks have very high addresses?",
+      "parentUuid": "0388d2e2_caff29d1",
+      "revId": "7f42a35ee58615ca16c8b00e1ab7cf43d40554c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc3b1641_9d3a7b8a",
