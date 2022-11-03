@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0692aa68_e07150fa",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-03T14:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db600499_3ae2f42a",
+      "range": {
+        "startLine": 1281,
+        "startChar": 42,
+        "endLine": 1281,
+        "endChar": 72
+      },
+      "revId": "3502cb2968218b20e46275ee9dd88fe7b547df79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0dd8c7a_a609b8b3",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b9bb75d_dd7a59d9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3767,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-03T14:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0dd8c7a_a609b8b3",
+      "range": {
+        "startLine": 3767,
+        "startChar": 2,
+        "endLine": 3767,
+        "endChar": 6
+      },
+      "revId": "3502cb2968218b20e46275ee9dd88fe7b547df79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "401383ce_30ad0673",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-11-02T16:25:24Z",
       "side": 1,
       "message": "Oh god... thanks...",
+      "range": {
+        "startLine": 3774,
+        "startChar": 9,
+        "endLine": 3774,
+        "endChar": 27
+      },
+      "revId": "3502cb2968218b20e46275ee9dd88fe7b547df79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "374148fb_8b6d00ad",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3774,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-03T14:56:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "401383ce_30ad0673",
       "range": {
         "startLine": 3774,
         "startChar": 9,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b60ff3c4_fc2e023e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-03T14:56:33Z",
+      "side": 1,
+      "message": "We can account for it as part of sweeping but I don\u0027t really think we need to. This case is just for MinorMC and is no a couple of assignments (for non-debug builds). I\u0027d be surprised if it ever shows up on traces/metrics in practice.\n\nAny releasing of pages was accounted as part of sweeping, and if we need to preallocate more pages (e.g. due to growing) then that\u0027s accounted in EVACUATE_REBALANCE below).\nNote that in the previous revision PagedNewSpace::Grow also preallocated the pages, but I changed that. Grow, StartShrinking and FinishShrinking just update the target capacity and preallocation is managed by EnsureCurrentCapacity. I think it simplifies the code here.",
+      "parentUuid": "dc50ef9c_9ce70a66",
+      "range": {
+        "startLine": 996,
+        "startChar": 18,
+        "endLine": 996,
+        "endChar": 36
+      },
+      "revId": "3502cb2968218b20e46275ee9dd88fe7b547df79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7300a1c_313f6519",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 4
@@ -123,6 +219,30 @@
       "writtenOn": "2022-11-02T16:25:24Z",
       "side": 1,
       "message": "Do our metrics work if we have multiple `MC_EVACUATE` scopes?",
+      "range": {
+        "startLine": 999,
+        "startChar": 54,
+        "endLine": 999,
+        "endChar": 65
+      },
+      "revId": "3502cb2968218b20e46275ee9dd88fe7b547df79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579159c2_dc8d6ed1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-03T14:56:33Z",
+      "side": 1,
+      "message": "Yes. For \\*.Cycle.\\* metrics we just sum everything that has the same gc epoch.",
+      "parentUuid": "e7300a1c_313f6519",
       "range": {
         "startLine": 999,
         "startChar": 54,
