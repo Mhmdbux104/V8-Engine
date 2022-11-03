@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1d4647_0a47d495",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-03T13:20:19Z",
+      "side": 1,
+      "message": "Nice work! LGTM with a comment.\n\n(I didn\u0027t review every instruction in detail. The coverage _looks_ comprehensive.)",
+      "revId": "259bd99c3408577770bf077c51cb2ca3070c9235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a2ae82c_f56c7837",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-11-03T12:06:23Z",
       "side": 1,
       "message": "To keep the CL and this module somewhat small, I will add separate WAT/Wasm .inc files (in follow-up CLs) for testing:\n- all finished proposals, except SIMD\n- name section\n- SIMD\n- Wasm GC\n\nDoes that sound like a good subdivision?",
+      "revId": "259bd99c3408577770bf077c51cb2ca3070c9235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d5970c_2252be7c",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-03T13:20:19Z",
+      "side": 1,
+      "message": "Sure. (Feel free to adapt as you go, if needed.)",
+      "parentUuid": "4a2ae82c_f56c7837",
       "revId": "259bd99c3408577770bf077c51cb2ca3070c9235",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
