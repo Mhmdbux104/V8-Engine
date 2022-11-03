@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad7ce3a_53b3519b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-03T16:50:52Z",
+      "side": 1,
+      "message": "PTAL, I added some documentation around this but I think it\u0027s good to link the concepts of clobbering and being free, but not available.",
+      "revId": "c70e633de8384040125f30d8b88321119c025e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
