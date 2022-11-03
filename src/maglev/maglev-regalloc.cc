@@ -589,6 +589,9 @@ void StraightForwardRegisterAllocator::AllocateNode(Node* node) {
 
   if (node->properties().is_call()) SpillAndClearRegisters();
 
+  general_registers_.FreeClobbered();
+  double_registers_.FreeClobbered();
+
   // Allocate node output.
   if (node->Is<ValueNode>()) {
     if (v8_flags.trace_maglev_regalloc) {
