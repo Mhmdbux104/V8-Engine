@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5265f80c_d9d19601",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-03T14:48:00Z",
+      "side": 1,
+      "message": "Yeah I thought that If we would get high-addresses at the beginning there is a chance we might overflow later.\n\nLet\u0027s do the following:\n- Add support to globally switch to BigInts\n- Add an explicit commandline flag to force BigInts (but not do it by default)\n- Add checks for MAX_SAFE_INTEGER addresses while parsing and display a warning\n- Switch to BigInts for AIX by default from the beginning",
+      "parentUuid": "54909d5f_374cecb7",
+      "revId": "7f42a35ee58615ca16c8b00e1ab7cf43d40554c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc3b1641_9d3a7b8a",
         "filename": "tools/codemap.mjs",
         "patchSetId": 3
