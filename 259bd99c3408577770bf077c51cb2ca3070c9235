@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e88f4598_2b307069",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-03T12:06:23Z",
+      "side": 1,
+      "message": "I added all instructions/sections from Wasm MVP. Extensions and name section will follow in a separate CL (see comment). This test might have found a bug in the printing of immediates, but I am not sure (see comment).",
+      "revId": "259bd99c3408577770bf077c51cb2ca3070c9235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2ae82c_f56c7837",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-03T12:06:23Z",
+      "side": 1,
+      "message": "To keep the CL and this module somewhat small, I will add separate WAT/Wasm .inc files (in follow-up CLs) for testing:\n- all finished proposals, except SIMD\n- name section\n- SIMD\n- Wasm GC\n\nDoes that sound like a good subdivision?",
+      "revId": "259bd99c3408577770bf077c51cb2ca3070c9235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

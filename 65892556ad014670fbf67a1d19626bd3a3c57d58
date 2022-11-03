@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ffafd5f_7b920db6",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wat.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-03T12:06:23Z",
+      "side": 1,
+      "message": "It is not incorrect, just a minor inconsistency. I would have expected either all numbers without a fraction to be printed as integers, or none.",
+      "revId": "65892556ad014670fbf67a1d19626bd3a3c57d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef86abdc_390ca39a",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wat.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-03T12:06:23Z",
+      "side": 1,
+      "message": "See FIXME. I think this might be a bug in the `ImmediatesPrinter`, since its output loses precision. I believe the problem is in this line: https://crsrc.org/c/v8/src/wasm/wasm-disassembler.cc;drc\u003d44798fcb6d921c4a8fee8331289021a3b25b4450;l\u003d451\nIs this a bug? If it is, should I replace this constant with one that makes the test pass in the meantime, until the printer is fixed?",
+      "revId": "65892556ad014670fbf67a1d19626bd3a3c57d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
