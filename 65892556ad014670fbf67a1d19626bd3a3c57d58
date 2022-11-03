@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e949ffb_ce6e2814",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wat.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-03T16:27:58Z",
+      "side": 1,
+      "message": "Ok, I will revisit once I update `ImmediatesPrinter`, likely to always include the fractional part.",
+      "parentUuid": "27eb6547_8f05f003",
+      "revId": "65892556ad014670fbf67a1d19626bd3a3c57d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef86abdc_390ca39a",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "You may feel empowered to fix the `ImmediatesPrinter`, either as part of this CL, or as a followup, or as a quick prerequisite 😊\nMaybe it\u0027s enough to s/digits10 + 1/digits10 + 2/? Or does that create unwanted noise for other inputs?",
       "parentUuid": "ef86abdc_390ca39a",
+      "revId": "65892556ad014670fbf67a1d19626bd3a3c57d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7ed425_045e7dca",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wat.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-03T16:27:58Z",
+      "side": 1,
+      "message": "I will land this CL first by replacing this constant with a non-failing one, the submit a fix for the `ImmediatesPrinter` in a separate CL.",
+      "parentUuid": "71062210_18a47dd3",
       "revId": "65892556ad014670fbf67a1d19626bd3a3c57d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
