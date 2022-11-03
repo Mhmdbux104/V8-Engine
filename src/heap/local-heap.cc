@@ -69,6 +69,8 @@ LocalHeap::LocalHeap(Heap* heap, ThreadKind kind,
                 ? MarkingBarrierType::kMinor
                 : MarkingBarrierType::kMajor);
       }
+
+      SetUpSharedMarking();
     }
   });
 
@@ -92,6 +94,7 @@ LocalHeap::~LocalHeap() {
           "Publishing of marking barrier results for Code space pages requires "
           "write access to Code page headers");
       marking_barrier_->Publish();
+      marking_barrier_->PublishShared();
       WriteBarrier::ClearForThread(marking_barrier_.get());
     }
   });
@@ -104,11 +107,16 @@ LocalHeap::~LocalHeap() {
   DCHECK(gc_epilogue_callbacks_.IsEmpty());
 }
 
-void LocalHeap::SetUpMainThreadForTesting() { SetUpMainThread(); }
+void LocalHeap::SetUpMainThreadForTesting() {
+  Unpark();
+  SetUpMainThread();
+}
 
 void LocalHeap::SetUpMainThread() {
   DCHECK(is_main_thread());
   SetUp();
+  DCHECK(IsRunning());
+  SetUpSharedMarking();
 }
 
 void LocalHeap::SetUp() {
@@ -128,6 +136,19 @@ void LocalHeap::SetUp() {
 
   DCHECK_NULL(marking_barrier_);
   marking_barrier_ = std::make_unique<MarkingBarrier>(this);
+}
+
+void LocalHeap::SetUpSharedMarking() {
+  Isolate* isolate = heap_->isolate();
+
+  if (isolate->has_shared_heap() && !isolate->is_shared_heap_isolate()) {
+    if (isolate->shared_heap_isolate()
+            ->heap()
+            ->incremental_marking()
+            ->IsMarking()) {
+      marking_barrier_->ActivateShared();
+    }
+  }
 }
 
 void LocalHeap::EnsurePersistentHandles() {
@@ -426,14 +447,14 @@ Address LocalHeap::PerformCollectionAndAllocateAgain(
 
 void LocalHeap::AddGCEpilogueCallback(GCEpilogueCallback* callback, void* data,
                                       GCType gc_type) {
-  DCHECK(!IsParked());
+  DCHECK(IsRunning());
   gc_epilogue_callbacks_.Add(callback, LocalIsolate::FromHeap(this), gc_type,
                              data);
 }
 
 void LocalHeap::RemoveGCEpilogueCallback(GCEpilogueCallback* callback,
                                          void* data) {
-  DCHECK(!IsParked());
+  DCHECK(IsRunning());
   gc_epilogue_callbacks_.Remove(callback, data);
 }
 
