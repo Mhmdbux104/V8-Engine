@@ -448,7 +448,7 @@ class ImmediatesPrinter {
       }
     } else {
       std::ostringstream o;
-      o << std::setprecision(std::numeric_limits<float>::digits10 + 1) << f;
+      o << std::setprecision(std::numeric_limits<float>::max_digits10) << f;
       out_ << " " << o.str();
     }
   }
