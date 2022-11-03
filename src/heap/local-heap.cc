@@ -69,6 +69,14 @@ LocalHeap::LocalHeap(Heap* heap, ThreadKind kind,
                 ? MarkingBarrierType::kMinor
                 : MarkingBarrierType::kMajor);
       }
+
+      if (heap_->isolate()->has_shared_heap()) {
+        Isolate* shared_heap_isolate = heap_->isolate()->shared_heap_isolate();
+
+        if (shared_heap_isolate->heap()->incremental_marking()->IsMarking()) {
+          marking_barrier_->ActivateShared();
+        }
+      }
     }
   });
 
@@ -92,6 +100,7 @@ LocalHeap::~LocalHeap() {
           "Publishing of marking barrier results for Code space pages requires "
           "write access to Code page headers");
       marking_barrier_->Publish();
+      marking_barrier_->PublishShared();
       WriteBarrier::ClearForThread(marking_barrier_.get());
     }
   });
