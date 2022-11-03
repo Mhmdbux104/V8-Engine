@@ -7,41 +7,29 @@
 
 .model flat, C
 
-public PushAllRegistersAndIterateStack
+public SaveCalleeSavedRegisters
 
 .code
-PushAllRegistersAndIterateStack:
-    ;; Push all callee-saved registers to get them on the stack for conservative
-    ;; stack scanning.
-    ;;
-    ;; We maintain 16-byte alignment at calls. There is an 8-byte return address
-    ;; on the stack and we push 72 bytes which maintains 16-byte stack alignment
-    ;; at the call.
+    ;; Save all callee-saved registers in the specified buffer.
+    ;; extern "C" void SaveCalleeSavedRegisters(volatile intptr_t* buffer);
     ;;
     ;; The following assumes cdecl calling convention.
     ;; Source: https://docs.microsoft.com/en-us/cpp/cpp/cdecl?view=vs-2019
-    ;;
-    ;; [ IterateStackCallback ]
-    ;; [ StackVisitor*        ]
-    ;; [ Stack*               ]
-    ;; [ ret                  ]
+
+SaveCalleeSavedRegisters:
+    ;; 8: [ intptr_t* buffer ]
+    ;; 4: [ ret              ]
+    ;; 0: [ saved %ebp       ]
+    ;; %ebp is callee-saved. Maintain proper frame pointer for debugging.
     push ebp
     mov ebp, esp
-    push ebx
-    push esi
-    push edi
-    ;; Save 3rd parameter (IterateStackCallback).
-    mov ecx, [ esp + 28 ]
-    ;; Pass 3rd parameter as esp (stack pointer).
-    push esp
-    ;; Pass 2nd parameter (StackVisitor*).
-    push [ esp + 28 ]
-    ;; Pass 1st parameter (Stack*).
-    push [ esp + 28 ]
-    call ecx
-    ;; Pop the callee-saved registers.
-    add esp, 24
-    ;; Restore rbp as it was used as frame pointer.
+    ;; Load the buffer's address in %ecx.
+    mov ecx, [ebp + 8]
+    ;; Save the callee-saved registers.
+    mov [ecx], ebx
+    mov [ecx + 4], esi
+    mov [ecx + 8], edi
+    ;; Restore %ebp as it was used as frame pointer and return.
     pop ebp
     ret
 
