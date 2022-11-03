@@ -16,6 +16,24 @@
       "message": "Should fix the issue found by ASAN.",
       "revId": "7e753badc2c8faad1176dcdecf3d19fd9af2ecc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03502b69_d7eeda73",
+        "filename": "src/wasm/string-builder-multiline.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-03T16:29:29Z",
+      "side": 1,
+      "message": "I believe the `memcpy`s below don\u0027t need to be changed to `memmove`, because they copy from the old to the newly allocated line, which should never overlap with each other.",
+      "parentUuid": "f469c8d8_7884f02a",
+      "revId": "7e753badc2c8faad1176dcdecf3d19fd9af2ecc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
