@@ -275,6 +275,17 @@ T TaggedField<T, kFieldOffset, CompressionScheme>::SeqCst_Swap(
   return T(tagged_to_full(cage_base, old_value));
 }
 
+// static
+template <typename T, int kFieldOffset, typename CompressionScheme>
+T TaggedField<T, kFieldOffset, CompressionScheme>::Relaxed_CompareAndSwap(
+    HeapObject host, T old, T value) {
+  Tagged_t old_value = full_to_tagged(old.ptr());
+  Tagged_t new_value = full_to_tagged(value.ptr());
+  Tagged_t result = AsAtomicTagged::Relaxed_CompareAndSwap(
+      location(host), old_value, new_value);
+  return T(tagged_to_full(host.ptr(), result));
+}
+
 }  // namespace internal
 }  // namespace v8
 

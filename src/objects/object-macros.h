@@ -250,19 +250,25 @@
   ACCESSORS_RELAXED_CHECKED(holder, name, type, offset, true)
 
 // Similar to ACCESSORS_RELAXED above but with respective relaxed tags.
+#define RELAXED_GETTER_CHECKED(holder, name, type, offset, get_condition)   \
+  DEF_RELAXED_GETTER(holder, name, type) {                                  \
+    type value = TaggedField<type, offset>::Relaxed_Load(cage_base, *this); \
+    DCHECK(get_condition);                                                  \
+    return value;                                                           \
+  }
+
+#define RELAXED_SETTER_CHECKED(holder, name, type, offset, set_condition) \
+  void holder::set_##name(type value, RelaxedStoreTag,                    \
+                          WriteBarrierMode mode) {                        \
+    DCHECK(set_condition);                                                \
+    TaggedField<type, offset>::Relaxed_Store(*this, value);               \
+    CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);                \
+  }
+
 #define RELAXED_ACCESSORS_CHECKED2(holder, name, type, offset, get_condition, \
                                    set_condition)                             \
-  DEF_RELAXED_GETTER(holder, name, type) {                                    \
-    type value = TaggedField<type, offset>::Relaxed_Load(cage_base, *this);   \
-    DCHECK(get_condition);                                                    \
-    return value;                                                             \
-  }                                                                           \
-  void holder::set_##name(type value, RelaxedStoreTag,                        \
-                          WriteBarrierMode mode) {                            \
-    DCHECK(set_condition);                                                    \
-    TaggedField<type, offset>::Relaxed_Store(*this, value);                   \
-    CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);                    \
-  }
+  RELAXED_GETTER_CHECKED(holder, name, type, offset, get_condition)           \
+  RELAXED_SETTER_CHECKED(holder, name, type, offset, set_condition)
 
 #define RELAXED_ACCESSORS_CHECKED(holder, name, type, offset, condition) \
   RELAXED_ACCESSORS_CHECKED2(holder, name, type, offset, condition, condition)

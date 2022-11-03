@@ -36,6 +36,19 @@ RELAXED_INT16_ACCESSORS(DescriptorArray, raw_number_of_marked_descriptors,
                         kRawNumberOfMarkedDescriptorsOffset)
 RELAXED_INT16_ACCESSORS(DescriptorArray, filler16bits, kFiller16BitsOffset)
 
+ACCESSORS(DescriptorArray, raw_enum_cache, EnumCache, kEnumCacheOffset)
+ACCESSORS_CHECKED(DescriptorArray, enum_cache, EnumCache, kEnumCacheOffset,
+                  !InSharedWritableHeap())
+RELAXED_GETTER_CHECKED(DescriptorArray, enum_cache, EnumCache, kEnumCacheOffset,
+                       true)
+
+EnumCache DescriptorArray::CompareAndSwapEnumCache(EnumCache expected,
+                                                   EnumCache value,
+                                                   RelaxedStoreTag tag) {
+  return TaggedField<EnumCache, kEnumCacheOffset>::Relaxed_CompareAndSwap(
+      *this, expected, value);
+}
+
 inline int16_t DescriptorArray::number_of_slack_descriptors() const {
   return number_of_all_descriptors() - number_of_descriptors();
 }

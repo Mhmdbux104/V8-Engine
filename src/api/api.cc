@@ -4738,10 +4738,12 @@ MaybeLocal<Array> v8::Object::GetPropertyNames(
   RETURN_ON_FAILED_EXECUTION(Array);
   value =
       accumulator.GetKeys(static_cast<i::GetKeysConversion>(key_conversion));
-  DCHECK(self->map().EnumLength() == i::kInvalidEnumCacheSentinel ||
-         self->map().EnumLength() == 0 ||
-         self->map().instance_descriptors(i_isolate).enum_cache().keys() !=
-             *value);
+  DCHECK(self->map().EnumLength(kAcquireLoad) == i::kInvalidEnumCacheSentinel ||
+         self->map().EnumLength(kAcquireLoad) == 0 ||
+         self->map()
+                 .instance_descriptors(i_isolate)
+                 .enum_cache(kRelaxedLoad)
+                 .keys() != *value);
   auto result = i_isolate->factory()->NewJSArrayWithElements(value);
   RETURN_ESCAPED(Utils::ToLocal(result));
 }

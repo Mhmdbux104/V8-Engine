@@ -63,6 +63,12 @@ class DescriptorArray
   inline int16_t number_of_slack_descriptors() const;
   inline int number_of_entries() const;
 
+  DECL_ACCESSORS(raw_enum_cache, EnumCache)
+  DECL_ACCESSORS(enum_cache, EnumCache)
+  DECL_RELAXED_GETTER(enum_cache, EnumCache)
+  inline EnumCache CompareAndSwapEnumCache(EnumCache expected, EnumCache value,
+                                           RelaxedStoreTag);
+
   void ClearEnumCache();
   inline void CopyEnumCacheFrom(DescriptorArray array);
   static void InitializeOrChangeEnumCache(
@@ -162,6 +168,8 @@ class DescriptorArray
 
   static_assert(IsAligned(kStartOfWeakFieldsOffset, kTaggedSize));
   static_assert(IsAligned(kHeaderSize, kTaggedSize));
+
+  // Shared object support
 
   // Garbage collection support.
   DECL_INT16_ACCESSORS(raw_number_of_marked_descriptors)
