@@ -26,8 +26,9 @@ MarkingBarrier* WriteBarrier::CurrentMarkingBarrier(Heap* heap) {
   if (!marking_barrier) {
     marking_barrier =
         Isolate::Current()->heap()->main_thread_local_heap()->marking_barrier();
-    DCHECK_EQ(marking_barrier,
-              heap->main_thread_local_heap()->marking_barrier());
+    DCHECK_IMPLIES(
+        !v8_flags.shared_space,
+        marking_barrier == heap->main_thread_local_heap()->marking_barrier());
   }
   return marking_barrier;
 }
