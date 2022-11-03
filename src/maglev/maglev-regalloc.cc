@@ -589,6 +589,9 @@ void StraightForwardRegisterAllocator::AllocateNode(Node* node) {
 
   if (node->properties().is_call()) SpillAndClearRegisters();
 
+  general_registers_.FreeClobbered();
+  double_registers_.FreeClobbered();
+
   // Allocate node output.
   if (node->Is<ValueNode>()) {
     if (v8_flags.trace_maglev_regalloc) {
@@ -634,9 +637,6 @@ void StraightForwardRegisterAllocator::AllocateNode(Node* node) {
     PrintLiveRegs();
     printing_visitor_->os() << "\n";
   }
-
-  general_registers_.FreeClobbered();
-  double_registers_.FreeClobbered();
 
   // All the temporaries should be free by the end. The exception is the node
   // result, which could be written into a register that was previously
