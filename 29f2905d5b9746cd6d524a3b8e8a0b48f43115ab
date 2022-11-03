@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4c9272_1e29604d",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1296743
+      },
+      "writtenOn": "2022-11-03T12:47:09Z",
+      "side": 1,
+      "message": "`\u003d nullptr`?",
+      "revId": "29f2905d5b9746cd6d524a3b8e8a0b48f43115ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
