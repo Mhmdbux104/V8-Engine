@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <memory>
 
+#include <time.h>
+
 #include "src/api/api-inl.h"
 #include "src/asmjs/asm-js.h"
 #include "src/ast/prettyprinter.h"
@@ -1589,6 +1591,7 @@ BackgroundCompileTask::BackgroundCompileTask(
       worker_thread_runtime_call_stats_(
           isolate->counters()->worker_thread_runtime_call_stats()),
       timer_(isolate->counters()->compile_script_on_background()),
+      compile_hint_callback_(streamed_data->compile_hint_callback),
       start_position_(0),
       end_position_(0),
       function_literal_id_(kFunctionLiteralIdTopLevel) {}
@@ -1794,7 +1797,7 @@ void BackgroundCompileTask::Run(
   bool toplevel_script_compilation = flags_.is_toplevel();
 
   ParseInfo info(isolate, flags_, &compile_state_, reusable_state,
-                 GetCurrentStackPosition() - stack_size_ * KB);
+                 GetCurrentStackPosition() - stack_size_ * KB, compile_hint_callback_);
   info.set_character_stream(std::move(character_stream_));
 
   if (toplevel_script_compilation) {
@@ -2545,6 +2548,19 @@ bool Compiler::Compile(Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
 
   if (v8_flags.always_sparkplug) {
     CompileAllWithBaseline(isolate, finalize_unoptimized_compilation_data_list);
+  }
+
+  // Store compile event in the script
+  if (true /* FIXME: add a flag for tracking lazy compiles*/) {
+    Handle<ArrayList> list;
+    if (script->compiled_lazy_function_positions().IsUndefined()) {
+      constexpr int kInitialLazyFunctionPositionListSize = 100;
+      list = ArrayList::New(isolate, kInitialLazyFunctionPositionListSize);
+    } else {
+      list = handle(ArrayList::cast(script->compiled_lazy_function_positions()), isolate);
+    }
+    list = ArrayList::Add(isolate, list, Smi::FromInt(shared_info->StartPosition()));
+    script->set_compiled_lazy_function_positions(*list);
   }
 
   DCHECK(!isolate->has_pending_exception());
@@ -4087,8 +4103,8 @@ void Compiler::PostInstantiation(Handle<JSFunction> function) {
 
 ScriptStreamingData::ScriptStreamingData(
     std::unique_ptr<ScriptCompiler::ExternalSourceStream> source_stream,
-    ScriptCompiler::StreamedSource::Encoding encoding)
-    : source_stream(std::move(source_stream)), encoding(encoding) {}
+    ScriptCompiler::StreamedSource::Encoding encoding,  uint64_t script_name_pre_hash)
+    : source_stream(std::move(source_stream)), encoding(encoding), script_name_pre_hash(script_name_pre_hash) {}
 
 ScriptStreamingData::~ScriptStreamingData() = default;
 

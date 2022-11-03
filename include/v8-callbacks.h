@@ -331,6 +331,9 @@ using WasmExceptionsEnabledCallback = bool (*)(Local<Context> context);
 using SharedArrayBufferConstructorEnabledCallback =
     bool (*)(Local<Context> context);
 
+// --- JavaScript compilation callbacks ---
+using BloomFilterPreHasherCallback = uint64_t (*)(uint8_t* data, size_t length);
+
 /**
  * HostImportModuleDynamicallyCallback is called when we
  * require the embedder to load a module. This is used as part of the dynamic
@@ -405,6 +408,11 @@ using HostCreateShadowRealmContextCallback =
 using PrepareStackTraceCallback = MaybeLocal<Value> (*)(Local<Context> context,
                                                         Local<Value> error,
                                                         Local<Array> sites);
+
+ /**
+  * Callback for requesting function compile hints from the embedder.
+  */
+using CompileHintCallback = bool (*)(uint64_t script_name_pre_hash, int location);
 
 }  // namespace v8
 
