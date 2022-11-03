@@ -33,6 +33,23 @@
       "message": "Hi Darius, could you ptal? Thanks!",
       "revId": "56ee952245e4590aed5f26dd9ec01a84ef86eba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82cf8a14_45054123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-03T13:26:26Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "56ee952245e4590aed5f26dd9ec01a84ef86eba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
