@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d41a935_a83143d8",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 4758,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-03T08:20:48Z",
+      "side": 1,
+      "message": "Technically this should be suffixed by x64, but since the inl file is currently not suffixed either, I decided to use the generic name for now. We can rename it later.",
+      "range": {
+        "startLine": 4758,
+        "startChar": 6,
+        "endLine": 4758,
+        "endChar": 39
+      },
+      "revId": "31e69e59e07cb3ebee79eafc5a3e80642bcda3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
