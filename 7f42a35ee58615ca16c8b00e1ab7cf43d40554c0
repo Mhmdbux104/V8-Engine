@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54909d5f_374cecb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-03T14:07:35Z",
+      "side": 1,
+      "message": "I have ran some tests and it is the case sometimes that the first memory address to overflow MAX_SAFE_INTEGER appears closer to the end of log string (example: All builtins addresses fit into safe int, but some code created later does not).\n\nI am open to trying, but not sure how switching to BigInts can be done conditionally given the above. For example, if we switch to BigInts halfway - dynamics tree will end up containing a mix of Number and BigInts as we add code.\n\nIs the performance drop due to allocating and destroying BigInt objects all the time? If so we could try parsing everything as BigInt in tools/csvparser.mjs and do all the computation on BigInt objects in the codemap. Do you think we can try this and see if it is an improvement in performance compared to what we have now?",
+      "parentUuid": "3f75f733_7c5a0c95",
+      "revId": "7f42a35ee58615ca16c8b00e1ab7cf43d40554c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc3b1641_9d3a7b8a",
         "filename": "tools/codemap.mjs",
         "patchSetId": 3
