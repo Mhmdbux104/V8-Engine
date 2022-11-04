@@ -66,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65a8da8a_beea0fa2",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-04T10:29:24Z",
+      "side": 1,
+      "message": "GCMole is right to complain here: you need to split this line in two:\n```\n  Handle\u003cFixedArray\u003e functions \u003d isolate-\u003efactory()-\u003eNew...;\n  instance-\u003eset_wasm_internal_functions(*functions);\n```",
+      "range": {
+        "startLine": 1183,
+        "startChar": 40,
+        "endLine": 1183,
+        "endChar": 41
+      },
+      "revId": "bdc4f99795c5651444965fb4e4fd908108869c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b297b9df_8d47bbc6",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 6
