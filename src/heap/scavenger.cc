@@ -498,7 +498,11 @@ void ScavengerCollector::CollectGarbage() {
   }
 
   isolate_->global_handles()->UpdateListOfYoungNodes();
-  isolate_->traced_handles()->UpdateListOfYoungNodes();
+  isolate_->traced_handles()->UpdateListOfYoungNodes(
+      heap_->cpp_heap() &&
+              CppHeap::From(heap_->cpp_heap())->sweeper().IsSweepingInProgress()
+          ? TracedHandles::CurrentSweepingCycle::kInProgress
+          : TracedHandles::CurrentSweepingCycle::kFinished);
 
   // Update how much has survived scavenge.
   heap_->IncrementYoungSurvivorsCounter(heap_->SurvivedYoungObjectSize());

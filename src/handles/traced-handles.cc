@@ -22,6 +22,8 @@ namespace {
 
 class TracedNodeBlock;
 
+// TODO(v8:13372): Avoid constant and instead make use of
+// `v8::base::AllocateAtLeast()` to maximize utilization of the memory.
 constexpr size_t kBlockSize = 256;
 
 constexpr uint16_t kInvalidFreeListNodeIndex = -1;
@@ -340,6 +342,7 @@ class TracedNodeBlock final {
   Iterator end() { return Iterator(this, kBlockSize); }
 
   bool IsFull() const { return used_ == kBlockSize; }
+  bool IsEmpty() const { return used_ == 0; }
 
  private:
   TracedNode nodes_[kBlockSize];
@@ -423,8 +426,8 @@ class TracedHandlesImpl final {
 
   const TracedHandles::NodeBounds GetNodeBounds() const;
 
-  void UpdateListOfYoungNodes();
-  void ClearListOfYoungNodes();
+  void UpdateListOfYoungNodes(TracedHandles::CurrentSweepingCycle);
+  void ClearListOfYoungNodes(TracedHandles::CurrentSweepingCycle);
 
   void ResetDeadNodes(WeakSlotCallbackWithHeap should_reset_handle);
 
@@ -438,7 +441,8 @@ class TracedHandlesImpl final {
 
   size_t used_node_count() const { return used_; }
   size_t total_size_bytes() const {
-    return sizeof(TracedNode) * kBlockSize * blocks_.Size();
+    return sizeof(TracedNode) * kBlockSize *
+           (blocks_.Size() + empty_blocks_.size());
   }
   size_t used_size_bytes() const { return sizeof(TracedNode) * used_; }
 
@@ -455,6 +459,7 @@ class TracedHandlesImpl final {
   TracedNodeBlock::OverallList blocks_;
   TracedNodeBlock::UsableList usable_blocks_;
   std::vector<TracedNode*> young_nodes_;
+  std::vector<TracedNodeBlock*> empty_blocks_;
   Isolate* isolate_;
   bool is_marking_ = false;
   bool is_sweeping_on_mutator_thread_ = false;
@@ -464,7 +469,15 @@ class TracedHandlesImpl final {
 TracedNode* TracedHandlesImpl::AllocateNode() {
   auto* block = usable_blocks_.Front();
   if (!block) {
-    block = new TracedNodeBlock(*this, blocks_, usable_blocks_);
+    if (empty_blocks_.empty()) {
+      block = new TracedNodeBlock(*this, blocks_, usable_blocks_);
+    } else {
+      block = empty_blocks_.back();
+      empty_blocks_.pop_back();
+      DCHECK(block->IsEmpty());
+      usable_blocks_.PushFront(block);
+      blocks_.PushFront(block);
+    }
     DCHECK_EQ(block, usable_blocks_.Front());
   }
   auto* node = block->AllocateNode();
@@ -479,12 +492,16 @@ TracedNode* TracedHandlesImpl::AllocateNode() {
 
 void TracedHandlesImpl::FreeNode(TracedNode* node) {
   auto& block = TracedNodeBlock::From(*node);
-  // TODO(v8:13372): Keep vector of empty blocks that could be freed after
-  // fixing up young nodes.
   if (block.IsFull() && !usable_blocks_.Contains(&block)) {
     usable_blocks_.PushFront(&block);
   }
   block.FreeNode(node);
+  if (block.IsEmpty()) {
+    DCHECK(usable_blocks_.Contains(&block));
+    usable_blocks_.Remove(&block);
+    blocks_.Remove(&block);
+    empty_blocks_.push_back(&block);
+  }
   used_--;
 }
 
@@ -494,6 +511,9 @@ TracedHandlesImpl::~TracedHandlesImpl() {
   while (!blocks_.Empty()) {
     auto* block = blocks_.Front();
     blocks_.PopFront();
+    delete block;
+  }
+  for (auto* block : empty_blocks_) {
     delete block;
   }
 }
@@ -613,7 +633,25 @@ const TracedHandles::NodeBounds TracedHandlesImpl::GetNodeBounds() const {
   return block_bounds;
 }
 
-void TracedHandlesImpl::UpdateListOfYoungNodes() {
+namespace {
+
+void DeleteEmptyBlocks(std::vector<TracedNodeBlock*>& empty_blocks) {
+  // Keep one node block around for fast allocation/deallocation patterns.
+  if (empty_blocks.size() <= 1) return;
+
+  for (size_t i = 1; i < empty_blocks.size(); i++) {
+    auto* block = empty_blocks[i];
+    DCHECK(block->IsEmpty());
+    delete block;
+  }
+  empty_blocks.resize(1);
+  empty_blocks.shrink_to_fit();
+}
+
+}  // namespace
+
+void TracedHandlesImpl::UpdateListOfYoungNodes(
+    TracedHandles::CurrentSweepingCycle current_sweeping_cycle) {
   size_t last = 0;
   for (auto* node : young_nodes_) {
     DCHECK(node->is_in_young_list());
@@ -630,9 +668,17 @@ void TracedHandlesImpl::UpdateListOfYoungNodes() {
   DCHECK_LE(last, young_nodes_.size());
   young_nodes_.resize(last);
   young_nodes_.shrink_to_fit();
+  // Empty blocks may only be deleted if sweeping is not running as destructors
+  // may call `TracedReference::Reset()` which needs to go through the block to
+  // reach `TracedHandlesImpl`.
+  if (current_sweeping_cycle ==
+      TracedHandles::CurrentSweepingCycle::kFinished) {
+    DeleteEmptyBlocks(empty_blocks_);
+  }
 }
 
-void TracedHandlesImpl::ClearListOfYoungNodes() {
+void TracedHandlesImpl::ClearListOfYoungNodes(
+    TracedHandles::CurrentSweepingCycle current_sweeping_cycle) {
   for (auto* node : young_nodes_) {
     DCHECK(node->is_in_young_list());
     // Nodes in use and not in use can have this bit set to false.
@@ -640,10 +686,34 @@ void TracedHandlesImpl::ClearListOfYoungNodes() {
   }
   young_nodes_.clear();
   young_nodes_.shrink_to_fit();
+  // Details see `UpdateListOfYoungNodes()` above.
+  if (current_sweeping_cycle ==
+      TracedHandles::CurrentSweepingCycle::kFinished) {
+    DeleteEmptyBlocks(empty_blocks_);
+  }
 }
 
 void TracedHandlesImpl::ResetDeadNodes(
     WeakSlotCallbackWithHeap should_reset_handle) {
+  // Manual iteration as the block may be deleted in `FreeNode()`.
+  for (auto it = blocks_.begin(); it != blocks_.end();) {
+    auto* block = *(it++);
+    for (auto* node : *block) {
+      if (!node->is_in_use()) continue;
+
+      // Detect unreachable nodes first.
+      if (!node->markbit()) {
+        FreeNode(node);
+        continue;
+      }
+
+      // Node was reachable. Clear the markbit for the next GC.
+      node->clear_markbit();
+      // TODO(v8:13141): Turn into a DCHECK after some time.
+      CHECK(!should_reset_handle(isolate_->heap(), node->location()));
+    }
+  }
+
   for (auto* block : blocks_) {
     for (auto* node : *block) {
       if (!node->is_in_use()) continue;
@@ -777,11 +847,15 @@ const TracedHandles::NodeBounds TracedHandles::GetNodeBounds() const {
   return impl_->GetNodeBounds();
 }
 
-void TracedHandles::UpdateListOfYoungNodes() {
-  impl_->UpdateListOfYoungNodes();
+void TracedHandles::UpdateListOfYoungNodes(
+    CurrentSweepingCycle current_sweeping_cycle) {
+  impl_->UpdateListOfYoungNodes(current_sweeping_cycle);
 }
 
-void TracedHandles::ClearListOfYoungNodes() { impl_->ClearListOfYoungNodes(); }
+void TracedHandles::ClearListOfYoungNodes(
+    CurrentSweepingCycle current_sweeping_cycle) {
+  impl_->ClearListOfYoungNodes(current_sweeping_cycle);
+}
 
 void TracedHandles::ResetDeadNodes(
     WeakSlotCallbackWithHeap should_reset_handle) {
