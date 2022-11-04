@@ -50,11 +50,16 @@ class V8_EXPORT_PRIVATE TracedHandles final {
   void SetIsMarking(bool);
   void SetIsSweepingOnMutatorThread(bool);
 
+  enum class CurrentSweepingCycle {
+    kInProgress,
+    kFinished,
+  };
+
   // Updates the list of young nodes that is maintained separately.
-  void UpdateListOfYoungNodes();
+  void UpdateListOfYoungNodes(CurrentSweepingCycle);
   // Clears the list of young nodes, assuming that the young generation is
   // empty.
-  void ClearListOfYoungNodes();
+  void ClearListOfYoungNodes(CurrentSweepingCycle);
 
   void ResetDeadNodes(WeakSlotCallbackWithHeap should_reset_handle);
 

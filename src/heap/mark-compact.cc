@@ -993,7 +993,8 @@ void MarkCompactCollector::Finish() {
 
   auto* isolate = heap()->isolate();
   isolate->global_handles()->ClearListOfYoungNodes();
-  isolate->traced_handles()->ClearListOfYoungNodes();
+  isolate->traced_handles()->ClearListOfYoungNodes(
+      TracedHandles::CurrentSweepingCycle::kInProgress);
 
   SweepArrayBufferExtensions();
 
@@ -5866,7 +5867,12 @@ void MinorMarkCompactCollector::CollectGarbage() {
 
   auto* isolate = heap()->isolate();
   isolate->global_handles()->UpdateListOfYoungNodes();
-  isolate->traced_handles()->UpdateListOfYoungNodes();
+  isolate->traced_handles()->UpdateListOfYoungNodes(
+      heap()->cpp_heap() && CppHeap::From(heap()->cpp_heap())
+                                ->sweeper()
+                                .IsSweepingInProgress()
+          ? TracedHandles::CurrentSweepingCycle::kInProgress
+          : TracedHandles::CurrentSweepingCycle::kFinished);
 }
 
 void MinorMarkCompactCollector::MakeIterable(
