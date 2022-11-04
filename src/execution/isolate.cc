@@ -4535,6 +4535,12 @@ void Isolate::Enter() {
 
   // In case it's the first time some thread enters the isolate.
   set_thread_id(data->thread_id());
+
+  if (main_thread_local_isolate()) {
+    WriteBarrier::SetForMainThread(main_thread_local_heap()->marking_barrier());
+  } else {
+    WriteBarrier::SetForMainThread(nullptr);
+  }
 }
 
 void Isolate::Exit() {
@@ -4559,6 +4565,13 @@ void Isolate::Exit() {
 
   // Reinit the current thread for the isolate it was running before this one.
   SetIsolateThreadLocals(previous_isolate, previous_thread_data);
+
+  if (previous_isolate && previous_isolate->main_thread_local_isolate()) {
+    WriteBarrier::SetForMainThread(
+        previous_isolate->main_thread_local_heap()->marking_barrier());
+  } else {
+    WriteBarrier::SetForMainThread(nullptr);
+  }
 }
 
 std::unique_ptr<PersistentHandles> Isolate::NewPersistentHandles() {
