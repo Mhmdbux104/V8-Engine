@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7c7c8d_a82fcfb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-04T10:27:39Z",
+      "side": 1,
+      "message": "`not need to be` (or `Therefore it is no longer optional.`)",
+      "range": {
+        "startLine": 13,
+        "startChar": 45,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "bdc4f99795c5651444965fb4e4fd908108869c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bef58f6_f48815c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-04T10:27:39Z",
+      "side": 1,
+      "message": "LGTM with nits and a suggestion.\n\nDid you leave out Liftoff intentionally? I\u0027m fine with that, just asking to make sure. One could argue that both compilers should follow the same logic when there is no reason to let them diverge; one can also argue that for Liftoff, saving code size matters more than avoiding a few runtime calls.",
+      "revId": "bdc4f99795c5651444965fb4e4fd908108869c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aed9ae8_645a16e3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-04T10:27:39Z",
+      "side": 1,
+      "message": "I think `Ptr` is more appropriate than `Any` here. We\u0027re not expecting Smis, right?\nCome to think of it, maybe we should. You could use `NewFixedArrayWithZeroes` to allocate the array, and then `IsSmi()` instead of `IsUndefined()` to check for uninitialized entries -- which has the advantage that it doesn\u0027t need to load the `undefined` sentinel.",
+      "range": {
+        "startLine": 288,
+        "startChar": 34,
+        "endLine": 288,
+        "endChar": 37
+      },
+      "revId": "bdc4f99795c5651444965fb4e4fd908108869c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b297b9df_8d47bbc6",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-04T10:27:39Z",
+      "side": 1,
+      "message": "nit: shorter: just `handle`.\n\nCould also take it a step further and shorten the entire function body to:\n```\n  Object val \u003d instance-\u003ewasm_internal_functions().get(index);\n  if (val.IsUndefined(isolate)) return {};\n  return handle(WasmInternalFunction::cast(val), isolate);\n```",
+      "range": {
+        "startLine": 1332,
+        "startChar": 8,
+        "endLine": 1332,
+        "endChar": 36
+      },
+      "revId": "bdc4f99795c5651444965fb4e4fd908108869c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
