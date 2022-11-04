@@ -2600,6 +2600,12 @@ enum class OsrSourceTier {
 
 void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
                         Register maybe_target_code) {
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ Push(maybe_target_code);
+    __ CallRuntime(Runtime::kMarkOptimizationBeforeEnterOSR);
+    __ Pop(maybe_target_code);
+  }
   Label jump_to_optimized_code;
   {
     // If maybe_target_code is not null, no need to call into runtime. A

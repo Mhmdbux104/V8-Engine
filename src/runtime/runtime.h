@@ -107,6 +107,7 @@ namespace internal {
 #define FOR_EACH_INTRINSIC_COMPILER(F, I) \
   F(CompileOptimizedOSR, 0, 1)            \
   F(CompileOptimizedOSRFromMaglev, 1, 1)  \
+  F(MarkOptimizationBeforeEnterOSR, 0, 1) \
   F(LogOrTraceOptimizedOSREntry, 0, 1)    \
   F(CompileLazy, 1, 1)                    \
   F(CompileBaseline, 1, 1)                \
