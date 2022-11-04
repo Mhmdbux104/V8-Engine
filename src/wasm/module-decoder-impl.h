@@ -1633,6 +1633,101 @@ class ModuleDecoderTemplate : public Decoder {
     return toResult(std::move(module_));
   }
 
+  void ValidateAllFunctions(AccountingAllocator* allocator) {
+    DCHECK(ok());
+
+    // A function to always keep the earliest validation error found.
+    base::Mutex set_error_mutex;
+    auto SetError = [this, &set_error_mutex](int func_index, WasmError error) {
+      base::MutexGuard mutex_guard{&set_error_mutex};
+      if (error_.empty() || error_.offset() > error.offset()) {
+        // Wrap the error message from the function decoder.
+        const WasmFunction& function = module_->functions[func_index];
+        WasmFunctionName func_name{&function,
+                                   ModuleWireBytes{start_, end_}.GetNameOrNull(
+                                       &function, module_.get())};
+        std::ostringstream error_msg;
+        error_msg << "in function " << func_name << ": " << error.message();
+        error_ = WasmError{error.offset(), error_msg.str()};
+      }
+      DCHECK(error_.has_error());
+    };
+
+    // A function to validate a single function, using {SetError} on errors.
+    auto ValidateFunction = [this, allocator, &SetError](int func_index) {
+      DCHECK(!module_->function_was_validated(func_index));
+      WasmFeatures unused_detected_features;
+      const WasmFunction& function = module_->functions[func_index];
+      FunctionBody body{function.sig, function.code.offset(),
+                        start_ + function.code.offset(),
+                        start_ + function.code.end_offset()};
+      DecodeResult validation_result =
+          ValidateFunctionBody(allocator, enabled_features_, module_.get(),
+                               &unused_detected_features, body);
+      if (validation_result.failed()) {
+        SetError(func_index, std::move(validation_result).error());
+        return false;
+      }
+      module_->set_function_validated(func_index);
+      return true;
+    };
+
+    // Define a task that validates multiple functions in parallel, using
+    // {SetError} to store the earliest validation error found.
+    class ValidateFunctionsTask : public JobTask {
+     public:
+      ValidateFunctionsTask(std::function<bool(int)> validate_function,
+                            int first_function_index, int num_functions)
+          : next_function_(first_function_index),
+            after_last_function_(first_function_index + num_functions),
+            validate_function_(std::move(validate_function)) {}
+
+      void Run(JobDelegate* delegate) override {
+        do {
+          int func_index = GetNextFuncIndex();
+          if (func_index == after_last_function_) return;
+
+          if (!validate_function_(func_index)) {
+            // No need to validate any more functions.
+            next_function_.store(after_last_function_,
+                                 std::memory_order_relaxed);
+            return;
+          }
+        } while (!delegate->ShouldYield());
+      }
+
+      size_t GetMaxConcurrency(size_t /* worker_count */) const override {
+        int next_func = next_function_.load(std::memory_order_relaxed);
+        DCHECK_LE(next_func, after_last_function_);
+        return after_last_function_ - next_func;
+      }
+
+     private:
+      int GetNextFuncIndex() {
+        int func_index = next_function_.load(std::memory_order_relaxed);
+        while (func_index != after_last_function_ &&
+               !next_function_.compare_exchange_weak(
+                   func_index, func_index + 1, std::memory_order_relaxed)) {
+          // The failed CMPXCHG updated {func_index}; retry.
+        }
+        return func_index;
+      }
+
+      std::atomic<int> next_function_;
+      const int after_last_function_;
+      std::function<bool(int)> validate_function_;
+    };
+
+    // Now spawn a {ValidateFunctionsTask} and join it. The earliest error found
+    // will be set on this decoder.
+    std::unique_ptr<JobHandle> job_handle = V8::GetCurrentPlatform()->CreateJob(
+        TaskPriority::kUserVisible,
+        std::make_unique<ValidateFunctionsTask>(
+            ValidateFunction, module_->num_imported_functions,
+            module_->num_declared_functions));
+    job_handle->Join();
+  }
+
   // Decodes an entire module.
   ModuleResult DecodeModule(Counters* counters, AccountingAllocator* allocator,
                             bool validate_functions) {
@@ -1664,10 +1759,7 @@ class ModuleDecoderTemplate : public Decoder {
 
     if (ok() && validate_functions) {
       Reset(orig_bytes);
-      ModuleWireBytes wire_bytes{orig_bytes};
-      for (const WasmFunction& function : module_->declared_functions()) {
-        ValidateFunctionBody(allocator, wire_bytes, module_.get(), &function);
-      }
+      ValidateAllFunctions(allocator);
     }
 
     if (v8_flags.dump_wasm_module) DumpModule(orig_bytes);
@@ -1696,7 +1788,7 @@ class ModuleDecoderTemplate : public Decoder {
     FunctionBody body{function.sig, off(pc_), pc_, end_};
 
     WasmFeatures unused_detected_features;
-    DecodeResult result = wasm::ValidateFunctionBody(
+    DecodeResult result = ValidateFunctionBody(
         allocator, enabled_features_, module, &unused_detected_features, body);
 
     if (result.failed()) return FunctionResult{std::move(result).error()};
@@ -1812,45 +1904,6 @@ class ModuleDecoderTemplate : public Decoder {
     }
     module->untagged_globals_buffer_size = untagged_offset;
     module->tagged_globals_buffer_size = tagged_offset;
-  }
-
-  // Validates the body (code) of a given function.
-  void ValidateFunctionBody(AccountingAllocator* allocator,
-                            const ModuleWireBytes& wire_bytes,
-                            const WasmModule* module,
-                            const WasmFunction* function) {
-    DCHECK(!module->function_was_validated(function->func_index));
-    if (v8_flags.trace_wasm_decoder) {
-      WasmFunctionName func_name(function,
-                                 wire_bytes.GetNameOrNull(function, module));
-      StdoutStream{} << "Validating wasm function " << func_name << std::endl;
-    }
-    FunctionBody body{
-        function->sig, function->code.offset(),
-        start_ + GetBufferRelativeOffset(function->code.offset()),
-        start_ + GetBufferRelativeOffset(function->code.end_offset())};
-
-    WasmFeatures unused_detected_features;
-    DecodeResult result = wasm::ValidateFunctionBody(
-        allocator, enabled_features_, module, &unused_detected_features, body);
-
-    if (V8_LIKELY(result.ok())) {
-      module->set_function_validated(function->func_index);
-      return;
-    }
-
-    // If validation failed and this is the first error, set error code and
-    // location.
-    if (ok()) {
-      // Wrap the error message from the function decoder.
-      WasmFunctionName func_name(function,
-                                 wire_bytes.GetNameOrNull(function, module));
-      std::ostringstream error_msg;
-      error_msg << "in function " << func_name << ": "
-                << result.error().message();
-      error_ = WasmError{result.error().offset(), error_msg.str()};
-    }
-    DCHECK(!ok());
   }
 
   uint32_t consume_sig_index(WasmModule* module, const FunctionSig** sig) {
