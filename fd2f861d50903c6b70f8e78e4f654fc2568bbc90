@@ -16,6 +16,23 @@
       "message": "Would you review this patch?",
       "revId": "fd2f861d50903c6b70f8e78e4f654fc2568bbc90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f32fa3_d209f804",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2022-11-04T10:45:42Z",
+      "side": 1,
+      "message": "just one side note: how about referencing the Sync Iterator Chromium bug in the commit message?",
+      "revId": "fd2f861d50903c6b70f8e78e4f654fc2568bbc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
