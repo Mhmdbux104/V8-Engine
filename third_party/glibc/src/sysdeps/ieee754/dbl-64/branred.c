@@ -34,8 +34,9 @@
 #include "endian.h"
 #include "mydefs.h"
 #include "branred.h"
+
 #include <math.h>
-#include <math_private.h>
+// XXX #include <math_private.h>
 
 #ifndef SECTION
 # define SECTION
