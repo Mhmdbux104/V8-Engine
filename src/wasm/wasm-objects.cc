@@ -1180,6 +1180,8 @@ Handle<WasmInstanceObject> WasmInstanceObject::New(
   instance->set_hook_on_function_call_address(
       isolate->debug()->hook_on_function_call_address());
   instance->set_managed_object_maps(*isolate->factory()->empty_fixed_array());
+  instance->set_wasm_internal_functions(*isolate->factory()->NewFixedArray(
+      static_cast<int>(module->functions.size())));
   instance->set_feedback_vectors(*isolate->factory()->empty_fixed_array());
   instance->set_tiering_budget_array(
       module_object->native_module()->tiering_budget_array());
@@ -1324,12 +1326,10 @@ base::Optional<MessageTemplate> WasmInstanceObject::InitTableEntries(
 MaybeHandle<WasmInternalFunction> WasmInstanceObject::GetWasmInternalFunction(
     Isolate* isolate, Handle<WasmInstanceObject> instance, int index) {
   MaybeHandle<WasmInternalFunction> result;
-  if (instance->has_wasm_internal_functions()) {
-    Object val = instance->wasm_internal_functions().get(index);
-    if (!val.IsUndefined(isolate)) {
-      result = Handle<WasmInternalFunction>(WasmInternalFunction::cast(val),
-                                            isolate);
-    }
+  Object val = instance->wasm_internal_functions().get(index);
+  if (!val.IsUndefined(isolate)) {
+    result =
+        Handle<WasmInternalFunction>(WasmInternalFunction::cast(val), isolate);
   }
   return result;
 }
@@ -1387,17 +1387,7 @@ WasmInstanceObject::GetOrCreateWasmInternalFunction(
 void WasmInstanceObject::SetWasmInternalFunction(
     Isolate* isolate, Handle<WasmInstanceObject> instance, int index,
     Handle<WasmInternalFunction> val) {
-  Handle<FixedArray> functions;
-  if (!instance->has_wasm_internal_functions()) {
-    // Lazily allocate the wasm external functions array.
-    functions = isolate->factory()->NewFixedArray(
-        static_cast<int>(instance->module()->functions.size()));
-    instance->set_wasm_internal_functions(*functions);
-  } else {
-    functions =
-        Handle<FixedArray>(instance->wasm_internal_functions(), isolate);
-  }
-  functions->set(index, *val);
+  instance->wasm_internal_functions().set(index, *val);
 }
 
 // static
