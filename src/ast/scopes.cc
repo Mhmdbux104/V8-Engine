@@ -311,6 +311,7 @@ void DeclarationScope::SetDefaults() {
   is_asm_module_ = false;
 #endif  // V8_ENABLE_WEBASSEMBLY
   force_eager_compilation_ = false;
+  //force_eager_compilation_ = true;
   has_arguments_parameter_ = false;
   uses_super_property_ = false;
   has_checked_syntax_ = false;
