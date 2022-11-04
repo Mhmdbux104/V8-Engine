@@ -67,6 +67,24 @@
       "message": "I think this file should be part of COMMON_OWNERS as nobody in the infra team really owns this.",
       "revId": "94ee74edf7acbe095de5277723b9173d0827189b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1980f5_15aa58d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-04T16:03:43Z",
+      "side": 1,
+      "message": "Ack; I uploaded https://crrev.com/c/4004744 to make this file owned by COMMON_OWNERS.",
+      "parentUuid": "748e3e4a_6b523c9f",
+      "revId": "94ee74edf7acbe095de5277723b9173d0827189b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
