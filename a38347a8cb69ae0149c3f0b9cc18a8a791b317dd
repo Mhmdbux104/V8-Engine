@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18fc1d9c_1e4991a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-04T10:15:05Z",
+      "side": 1,
+      "message": "ptal, this changed quite a bit",
+      "revId": "a38347a8cb69ae0149c3f0b9cc18a8a791b317dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e79ab9d_eeb2a19c",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-04T10:15:05Z",
+      "side": 1,
+      "message": "This is really not great. Alternatively, we could implement observers that notify on C++ sweeping completion. We could update the young nodes there and delete empty blocks.\n\n(The current approach should be faster if there\u0027s a Scavenge happening.)",
+      "range": {
+        "startLine": 501,
+        "startChar": 30,
+        "endLine": 501,
+        "endChar": 52
+      },
+      "revId": "a38347a8cb69ae0149c3f0b9cc18a8a791b317dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
