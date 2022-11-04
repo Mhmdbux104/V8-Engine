@@ -5,10 +5,13 @@
 #include "src/handles/traced-handles.h"
 
 #include <iterator>
+#include <limits>
 
 #include "include/v8-internal.h"
 #include "include/v8-traced-handle.h"
 #include "src/base/logging.h"
+#include "src/base/platform/memory.h"
+#include "src/base/sanitizer/asan.h"
 #include "src/common/globals.h"
 #include "src/handles/handles.h"
 #include "src/heap/heap-write-barrier-inl.h"
@@ -22,10 +25,6 @@ namespace {
 
 class TracedNodeBlock;
 
-// TODO(v8:13372): Avoid constant and instead make use of
-// `v8::base::AllocateAtLeast()` to maximize utilization of the memory.
-constexpr size_t kBlockSize = 256;
-
 constexpr uint16_t kInvalidFreeListNodeIndex = -1;
 
 class TracedNode final {
@@ -38,8 +37,7 @@ class TracedNode final {
     return reinterpret_cast<const TracedNode*>(location);
   }
 
-  TracedNode() = default;
-  void Initialize(uint8_t, uint16_t);
+  TracedNode(uint8_t, uint16_t);
 
   uint8_t index() const { return index_; }
 
@@ -114,7 +112,7 @@ class TracedNode final {
   using Markbit = IsRoot::Next<bool, 1>;
 
   Address object_ = kNullAddress;
-  uint8_t index_ = 0;
+  uint8_t index_;
   uint8_t flags_ = 0;
   union {
     // When a node is not in use, this index is used to build the free list.
@@ -124,15 +122,14 @@ class TracedNode final {
   };
 };
 
-void TracedNode::Initialize(uint8_t index, uint16_t next_free_index) {
+TracedNode::TracedNode(uint8_t index, uint16_t next_free_index)
+    : index_(index), next_free_index_(next_free_index) {
   static_assert(offsetof(TracedNode, class_id_) ==
                 Internals::kTracedNodeClassIdOffset);
   DCHECK(!is_in_use());
   DCHECK(!is_in_young_list());
   DCHECK(!is_root());
   DCHECK(!markbit());
-  index_ = index;
-  next_free_index_ = next_free_index;
 }
 
 // Publishes all internal state to be consumed by other threads.
@@ -299,9 +296,7 @@ class TracedNodeBlock final {
       return !(*this == rhs);
     }
     inline NodeIteratorImpl& operator++() {
-      if (current_index_ < kBlockSize) {
-        current_index_++;
-      }
+      current_index_++;
       return *this;
     }
     inline NodeIteratorImpl operator++(int) {
@@ -320,47 +315,88 @@ class TracedNodeBlock final {
   using UsableList = DoublyLinkedList<TracedNodeBlock, UsableListNode>;
   using Iterator = NodeIteratorImpl;
 
+  static constexpr size_t kMinCapacity = 256;
+
+  static TracedNodeBlock* Create(TracedHandlesImpl&, OverallList&, UsableList&);
+  static void Delete(TracedNodeBlock*);
+
   static TracedNodeBlock& From(TracedNode& node);
   static const TracedNodeBlock& From(const TracedNode& node);
-
-  TracedNodeBlock(TracedHandlesImpl&, OverallList&, UsableList&);
 
   TracedNode* AllocateNode();
   void FreeNode(TracedNode*);
 
-  TracedNode* at(uint16_t index) { return &nodes_[index]; }
+  TracedNode* at(uint16_t index) {
+    return &(reinterpret_cast<TracedNode*>(this + 1)[index]);
+  }
   const TracedNode* at(uint16_t index) const {
     return const_cast<TracedNodeBlock*>(this)->at(index);
   }
 
   const void* nodes_begin_address() const { return at(0); }
-  const void* nodes_end_address() const { return at(kBlockSize); }
+  const void* nodes_end_address() const { return at(capacity_); }
 
   TracedHandlesImpl& traced_handles() const { return traced_handles_; }
 
   Iterator begin() { return Iterator(this); }
-  Iterator end() { return Iterator(this, kBlockSize); }
+  Iterator end() { return Iterator(this, capacity_); }
 
-  bool IsFull() const { return used_ == kBlockSize; }
+  bool IsFull() const { return used_ == capacity_; }
   bool IsEmpty() const { return used_ == 0; }
 
  private:
-  TracedNode nodes_[kBlockSize];
+  TracedNodeBlock(TracedHandlesImpl&, OverallList&, UsableList&, uint16_t);
+
   OverallList::ListNode overall_list_node_;
   UsableList::ListNode usable_list_node_;
   TracedHandlesImpl& traced_handles_;
   uint16_t used_ = 0;
+  const uint16_t capacity_ = 0;
   uint16_t first_free_node_ = 0;
 };
 
+#if defined(V8_USE_ADDRESS_SANITIZER) || defined(DEBUG)
+#define ALLOCATE_EXACT_CAPACITY
+#endif  // #if defined(V8_USE_ADDRESS_SANITIZER) || defined(DEBUG)
+
+// static
+TracedNodeBlock* TracedNodeBlock::Create(TracedHandlesImpl& traced_handles,
+                                         OverallList& overall_list,
+                                         UsableList& usable_list) {
+  static_assert(alignof(TracedNodeBlock) >= alignof(TracedNode));
+  static_assert(sizeof(TracedNodeBlock) % alignof(TracedNode) == 0,
+                "TracedNodeBlock size is used to auto-align node FAM storage.");
+#ifdef ALLOCATE_EXACT_CAPACITY
+  const auto result = std::make_pair(
+      v8::base::Malloc(sizeof(TracedNodeBlock) + sizeof(TracedNode)), 1);
+#else   // !ALLOCATE_EXACT_CAPACITY
+  const size_t min_wanted_size =
+      sizeof(TracedNodeBlock) +
+      sizeof(TracedNode) * TracedNodeBlock::kMinCapacity;
+  const auto raw_result = v8::base::AllocateAtLeast<char>(min_wanted_size);
+  const size_t capacity =
+      (raw_result.count - sizeof(TracedNodeBlock)) / sizeof(TracedNode);
+  const auto result = std::make_pair(raw_result.ptr, capacity);
+#endif  // !ALLOCATE_EXACT_CAPACITY
+  CHECK_LT(result.second, std::numeric_limits<uint16_t>::max());
+  return new (result.first)
+      TracedNodeBlock(traced_handles, overall_list, usable_list,
+                      static_cast<uint16_t>(result.second));
+}
+
+#undef ALLOCATE_EXACT_CAPACITY
+
+// static
+void TracedNodeBlock::Delete(TracedNodeBlock* block) { free(block); }
+
 TracedNodeBlock::TracedNodeBlock(TracedHandlesImpl& traced_handles,
                                  OverallList& overall_list,
-                                 UsableList& usable_list)
-    : traced_handles_(traced_handles) {
-  for (size_t i = 0; i < (kBlockSize - 1); i++) {
-    nodes_[i].Initialize(i, i + 1);
+                                 UsableList& usable_list, uint16_t capacity)
+    : traced_handles_(traced_handles), capacity_(capacity) {
+  for (uint16_t i = 0; i < (capacity_ - 1); i++) {
+    new (at(i)) TracedNode(i, i + 1);
   }
-  nodes_[kBlockSize - 1].Initialize(kBlockSize - 1, kInvalidFreeListNodeIndex);
+  new (at(capacity_ - 1)) TracedNode(capacity_ - 1, kInvalidFreeListNodeIndex);
   overall_list.PushFront(this);
   usable_list.PushFront(this);
 }
@@ -368,7 +404,8 @@ TracedNodeBlock::TracedNodeBlock(TracedHandlesImpl& traced_handles,
 // static
 TracedNodeBlock& TracedNodeBlock::From(TracedNode& node) {
   TracedNode* first_node = &node - node.index();
-  return *reinterpret_cast<TracedNodeBlock*>(first_node);
+  return *reinterpret_cast<TracedNodeBlock*>(
+      reinterpret_cast<uintptr_t>(first_node) - sizeof(TracedNodeBlock));
 }
 
 // static
@@ -377,13 +414,13 @@ const TracedNodeBlock& TracedNodeBlock::From(const TracedNode& node) {
 }
 
 TracedNode* TracedNodeBlock::AllocateNode() {
-  if (used_ == kBlockSize) {
+  if (used_ == capacity_) {
     DCHECK_EQ(first_free_node_, kInvalidFreeListNodeIndex);
     return nullptr;
   }
 
   DCHECK_NE(first_free_node_, kInvalidFreeListNodeIndex);
-  auto* node = &nodes_[first_free_node_];
+  auto* node = at(first_free_node_);
   first_free_node_ = node->next_free();
   used_++;
   DCHECK(!node->is_in_use());
@@ -443,7 +480,7 @@ class TracedHandlesImpl final {
 
   size_t used_node_count() const { return used_; }
   size_t total_size_bytes() const {
-    return sizeof(TracedNode) * kBlockSize *
+    return sizeof(TracedNode) * TracedNodeBlock::kMinCapacity *
            (blocks_.Size() + empty_blocks_.size() +
             empty_block_candidates_.size());
   }
@@ -479,7 +516,7 @@ TracedNode* TracedHandlesImpl::AllocateNode() {
   auto* block = usable_blocks_.Front();
   if (!block) {
     if (empty_blocks_.empty() && empty_block_candidates_.empty()) {
-      block = new TracedNodeBlock(*this, blocks_, usable_blocks_);
+      block = TracedNodeBlock::Create(*this, blocks_, usable_blocks_);
     } else {
       // Pick a block from candidates first as such blocks may anyways still be
       // referred to from young nodes and thus are not eligible for freeing.
@@ -524,13 +561,13 @@ TracedHandlesImpl::~TracedHandlesImpl() {
   while (!blocks_.Empty()) {
     auto* block = blocks_.Front();
     blocks_.PopFront();
-    delete block;
+    TracedNodeBlock::Delete(block);
   }
   for (auto* block : empty_block_candidates_) {
-    delete block;
+    TracedNodeBlock::Delete(block);
   }
   for (auto* block : empty_blocks_) {
-    delete block;
+    TracedNodeBlock::Delete(block);
   }
 }
 
@@ -693,7 +730,7 @@ void TracedHandlesImpl::DeleteEmptyBlocks() {
   for (size_t i = 1; i < empty_blocks_.size(); i++) {
     auto* block = empty_blocks_[i];
     DCHECK(block->IsEmpty());
-    delete block;
+    TracedNodeBlock::Delete(block);
   }
   empty_blocks_.resize(1);
   empty_blocks_.shrink_to_fit();
