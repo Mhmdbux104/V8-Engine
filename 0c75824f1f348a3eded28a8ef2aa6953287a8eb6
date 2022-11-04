@@ -16,6 +16,24 @@
       "message": "Alternatively we could most likely have `current_marking_barrier` also to be set on the main thread. It\u0027s a bit tricky though in some cases because Isolate::Enter is run before setting up the main thread\u0027s LocalHeap.",
       "revId": "0c75824f1f348a3eded28a8ef2aa6953287a8eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8d784a_f0c98e80",
+        "filename": "src/heap/heap-write-barrier.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-04T08:04:00Z",
+      "side": 1,
+      "message": "I think we want to avoid `Isolate::Current()` where possible. can you check whether we can set the barrier up properly?",
+      "parentUuid": "20a44568_c03f4734",
+      "revId": "0c75824f1f348a3eded28a8ef2aa6953287a8eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
