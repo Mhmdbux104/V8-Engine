@@ -10,6 +10,7 @@
 
 #include <memory>
 #include <vector>
+#include <functional>
 
 #include "v8-data.h"          // NOLINT(build/include_directory)
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
@@ -339,6 +340,8 @@ class V8_EXPORT Script {
    * ScriptOrigin. This can be either a v8::String or v8::Undefined.
    */
   Local<Value> GetResourceName();
+
+  void GetCompiledLazyFunctionPositions(std::function<void(int)> callback) const;
 };
 
 enum class ScriptType { kClassic, kModule };
@@ -394,11 +397,11 @@ class V8_EXPORT ScriptCompiler {
     // The caller *must* ensure that the cached data is from a trusted source.
     V8_INLINE Source(Local<String> source_string, const ScriptOrigin& origin,
                      CachedData* cached_data = nullptr,
-                     ConsumeCodeCacheTask* consume_cache_task = nullptr);
+                     ConsumeCodeCacheTask* consume_cache_task = nullptr, uint64_t script_name_pre_hash = 0);
     // Source takes ownership of both CachedData and CodeCacheConsumeTask.
     V8_INLINE explicit Source(
         Local<String> source_string, CachedData* cached_data = nullptr,
-        ConsumeCodeCacheTask* consume_cache_task = nullptr);
+        ConsumeCodeCacheTask* consume_cache_task = nullptr, uint64_t script_name_pre_hash = 0);
     V8_INLINE ~Source() = default;
 
     // Ownership of the CachedData or its buffers is *not* transferred to the
@@ -426,6 +429,8 @@ class V8_EXPORT ScriptCompiler {
     // set when calling a compile method.
     std::unique_ptr<CachedData> cached_data;
     std::unique_ptr<ConsumeCodeCacheTask> consume_cache_task;
+
+    uint64_t script_name_pre_hash;
   };
 
   /**
@@ -471,7 +476,7 @@ class V8_EXPORT ScriptCompiler {
     enum Encoding { ONE_BYTE, TWO_BYTE, UTF8, WINDOWS_1252 };
 
     StreamedSource(std::unique_ptr<ExternalSourceStream> source_stream,
-                   Encoding encoding);
+                   Encoding encoding, uint64_t script_name_pre_hash = 0);
     ~StreamedSource();
 
     internal::ScriptStreamingData* impl() const { return impl_.get(); }
@@ -613,6 +618,11 @@ class V8_EXPORT ScriptCompiler {
       CompileOptions options = kNoCompileOptions,
       NoCacheReason no_cache_reason = kNoCacheNoReason);
 
+  static V8_WARN_UNUSED_RESULT MaybeLocal<Script> CompileAndPrintFunctionPositions(
+      Local<Context> context, Source* source,
+      CompileOptions options = kNoCompileOptions,
+      NoCacheReason no_cache_reason = kNoCacheNoReason);
+
   /**
    * Returns a task which streams script data into V8, or NULL if the script
    * cannot be streamed. The user is responsible for running the task on a
@@ -750,7 +760,7 @@ class V8_EXPORT ScriptCompiler {
 
 ScriptCompiler::Source::Source(Local<String> string, const ScriptOrigin& origin,
                                CachedData* data,
-                               ConsumeCodeCacheTask* consume_cache_task)
+                               ConsumeCodeCacheTask* consume_cache_task, uint64_t script_name_pre_hash)
     : source_string(string),
       resource_name(origin.ResourceName()),
       resource_line_offset(origin.LineOffset()),
@@ -759,13 +769,15 @@ ScriptCompiler::Source::Source(Local<String> string, const ScriptOrigin& origin,
       source_map_url(origin.SourceMapUrl()),
       host_defined_options(origin.GetHostDefinedOptions()),
       cached_data(data),
-      consume_cache_task(consume_cache_task) {}
+      consume_cache_task(consume_cache_task),
+      script_name_pre_hash(script_name_pre_hash) {}
 
 ScriptCompiler::Source::Source(Local<String> string, CachedData* data,
-                               ConsumeCodeCacheTask* consume_cache_task)
+                               ConsumeCodeCacheTask* consume_cache_task, uint64_t script_name_pre_hash)
     : source_string(string),
       cached_data(data),
-      consume_cache_task(consume_cache_task) {}
+      consume_cache_task(consume_cache_task),
+      script_name_pre_hash(script_name_pre_hash){}
 
 const ScriptCompiler::CachedData* ScriptCompiler::Source::GetCachedData()
     const {
