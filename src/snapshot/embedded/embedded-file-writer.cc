@@ -160,9 +160,17 @@ void EmbeddedFileWriter::WriteCodeSection(PlatformEmbeddedFileWriterBase* w,
   w->DeclareSymbolGlobal(EmbeddedBlobCodeSymbol().c_str());
   w->DeclareLabel(EmbeddedBlobCodeSymbol().c_str());
 
+  // std::vector<Builtin> order = kIndexMap;
+  std::unordered_map<Builtin, bool> writed;
   static_assert(Builtins::kAllBuiltinsAreIsolateIndependent);
+  for (unsigned long i = 0; i < sizeof(kIndexMap) / sizeof(Builtin); i++) {
+    WriteBuiltin(w, blob, kIndexMap[i]);
+    writed[kIndexMap[i]] = true;
+  }
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
        ++builtin) {
+    if (writed[builtin]) continue;
+    // PrintF("Builtin::k%s,\n", Builtins::name(builtin));
     WriteBuiltin(w, blob, builtin);
   }
   w->AlignToPageSizeIfNeeded();
