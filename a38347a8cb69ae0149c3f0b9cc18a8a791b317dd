@@ -39,6 +39,30 @@
       },
       "revId": "a38347a8cb69ae0149c3f0b9cc18a8a791b317dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0790ec1_f4bd5ec3",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-04T11:03:09Z",
+      "side": 1,
+      "message": "I think it would be good to move the freeing of empty blocks out of `UpdateListOfYoungNodes/ClearListOfYoungNodes`. I guess we could then just invoke `DeleteEmptyBlocks` from `Heap::EnsureSweepingCompleted` right after finishing cppgc sweeping. That should free the empty blocks at least before the next major GC.\n\nBefore invoking the scavenger, we finish sweeping when we\u0027ve run out of work (Heap::FinishSweepingIfOutOfWork). If `CppHeap::FinishSweepingIfOutOfWork` would return a boolean, we could delete empty blocks here as well.",
+      "parentUuid": "1e79ab9d_eeb2a19c",
+      "range": {
+        "startLine": 501,
+        "startChar": 30,
+        "endLine": 501,
+        "endChar": 52
+      },
+      "revId": "a38347a8cb69ae0149c3f0b9cc18a8a791b317dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
