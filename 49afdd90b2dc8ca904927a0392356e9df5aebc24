@@ -34,6 +34,24 @@
       "parentUuid": "a1283ecf_a39d6b54",
       "revId": "49afdd90b2dc8ca904927a0392356e9df5aebc24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5cd109_7aeeb679",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wat.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-04T10:00:52Z",
+      "side": 0,
+      "message": "Yeah, it\u0027s no big deal as it\u0027s mostly for debugging. We can accept 0.100000001 until we have C++20 to make it nicer.\n(For practical usage, we could #ifdef it already, but then the test would fail on non-C++20 platforms, so that\u0027s a no-go.)\nI\u0027d actually keep the \"ugly\" 0.100000001 here (instead of 0.25) so we\u0027ll see what we improve when we move to `std::format`.",
+      "parentUuid": "04ef3922_83188a8a",
+      "revId": "49afdd90b2dc8ca904927a0392356e9df5aebc24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

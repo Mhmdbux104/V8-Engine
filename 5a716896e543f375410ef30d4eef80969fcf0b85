@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5eea44f_4c1b842d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-04T10:00:52Z",
+      "side": 1,
+      "message": "Thanks for digging into this! I agree with your reasoning to use `max_digits10` for now. LGTM % comments (and getting the test to pass).\n\n(Meta-comment: f32 constants are probably uncommon and unimportant enough to not be worth many hours of our time, so I\u0027m fine with a \"good-enough\" solution here.)",
+      "revId": "5a716896e543f375410ef30d4eef80969fcf0b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6ee4d38_f5c42afb",
@@ -31,6 +48,47 @@
       "writtenOn": "2022-11-03T21:39:32Z",
       "side": 1,
       "message": "`max_digits10` is the precision required for converting float -\u003e text -\u003e float without losing information. `digits10` is the precision where text -\u003e float -\u003e text doesn\u0027t lose information. So `max_digits10` is appropriate here, I think.",
+      "revId": "5a716896e543f375410ef30d4eef80969fcf0b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb25e2a_0cfb93b7",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-04T10:00:52Z",
+      "side": 1,
+      "message": "That reasoning makes sense. The key use case is \"I want to know what the module bytes say\", so we need lossless float-\u003etext conversion.\n\nLet\u0027s add a comment though:\n```\n// TODO(dlehmann): Switch to `std::format` once C++20 is available, so\n// that 0.1 isn\u0027t printed as 0.100000001 any more.\n```",
+      "parentUuid": "d6ee4d38_f5c42afb",
+      "revId": "5a716896e543f375410ef30d4eef80969fcf0b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a90089c_64b17fea",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wasm.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-04T10:00:52Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be the same as in line 243?",
+      "range": {
+        "startLine": 332,
+        "startChar": 46,
+        "endLine": 332,
+        "endChar": 53
+      },
       "revId": "5a716896e543f375410ef30d4eef80969fcf0b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
