@@ -16,6 +16,24 @@
       "message": "Now this fails: the output is `f32.const 0.100000001` instead of `0.1` 😞",
       "revId": "49afdd90b2dc8ca904927a0392356e9df5aebc24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ef3922_83188a8a",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wat.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-04T09:25:11Z",
+      "side": 0,
+      "message": "You could use `0.25` to circumvent this issue.\nLLVM actually solves this by printing values which are not convertible without precision loss from binary to decimal in their binary representation.\nE.g.:\n```\n    float x \u003d 0.25;\n    float y \u003d 0.1;\n```\nbecomes\n```\n  store float 2.500000e-01, ptr %1, align 4, !dbg !18\n  store float 0x3FB99999A0000000, ptr %2, align 4, !dbg !20\n```\nAs we don\u0027t support parsing the disasm again (so it\u0027s mainly for investigation), we could ignore this issue I guess.",
+      "parentUuid": "a1283ecf_a39d6b54",
+      "revId": "49afdd90b2dc8ca904927a0392356e9df5aebc24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
