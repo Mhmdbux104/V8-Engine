@@ -63,6 +63,30 @@
       },
       "revId": "a38347a8cb69ae0149c3f0b9cc18a8a791b317dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce4e599_8ac2111e",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-04T11:18:48Z",
+      "side": 1,
+      "message": "The problem is that we then also must go through all the young nodes as well. That essentially introduces another pass over the young nodes that would anyways happen on e.g. Scavenge.",
+      "parentUuid": "b0790ec1_f4bd5ec3",
+      "range": {
+        "startLine": 501,
+        "startChar": 30,
+        "endLine": 501,
+        "endChar": 52
+      },
+      "revId": "a38347a8cb69ae0149c3f0b9cc18a8a791b317dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
