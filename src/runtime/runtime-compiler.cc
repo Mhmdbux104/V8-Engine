@@ -543,6 +543,23 @@ RUNTIME_FUNCTION(Runtime_CompileOptimizedOSRFromMaglev) {
   return CompileOptimizedOSR(isolate, function, osr_offset);
 }
 
+RUNTIME_FUNCTION(Runtime_MarkOptimizationBeforeEnterOSR) {
+  HandleScope handle_scope(isolate);
+  DCHECK_EQ(0, args.length());
+
+  JavaScriptFrameIterator it(isolate);
+  UnoptimizedFrame* frame = UnoptimizedFrame::cast(it.frame());
+  Handle<JSFunction> function(frame->function(), isolate);
+  if (!function->ActiveTierIsTurbofan() &&
+      function->feedback_vector().tiering_state() == TieringState::kNone &&
+      function->feedback_vector().invocation_count() > 1) {
+    function->MarkForOptimization(isolate, CodeKind::TURBOFAN,
+                                  ConcurrencyMode::kConcurrent);
+  }
+
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 RUNTIME_FUNCTION(Runtime_LogOrTraceOptimizedOSREntry) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(0, args.length());
