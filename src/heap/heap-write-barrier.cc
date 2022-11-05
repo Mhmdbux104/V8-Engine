@@ -22,24 +22,40 @@ thread_local MarkingBarrier* current_marking_barrier = nullptr;
 }  // namespace
 
 MarkingBarrier* WriteBarrier::CurrentMarkingBarrier(Heap* heap) {
-  return current_marking_barrier
-             ? current_marking_barrier
-             : heap->main_thread_local_heap()->marking_barrier();
+  MarkingBarrier* marking_barrier = current_marking_barrier;
+  CHECK_NOT_NULL(marking_barrier);
+  return marking_barrier;
 }
 
-void WriteBarrier::SetForThread(MarkingBarrier* marking_barrier) {
-  DCHECK_NULL(current_marking_barrier);
+// static
+void WriteBarrier::VerifyMarkingBarrierForObject(
+    HeapObject object, MarkingBarrier* marking_barrier) {
+#if DEBUG
+  if (!object.InSharedWritableHeap()) {
+    Heap* host_heap = MemoryChunk::FromHeapObject(object)->heap();
+    LocalHeap* local_heap = LocalHeap::Current();
+    if (!local_heap) local_heap = host_heap->main_thread_local_heap();
+    DCHECK_EQ(marking_barrier, local_heap->marking_barrier());
+  }
+#endif
+}
+
+MarkingBarrier* WriteBarrier::SetForThread(MarkingBarrier* marking_barrier,
+                                           MarkingBarrier* expected) {
+  MarkingBarrier* old = current_marking_barrier;
+  DCHECK_IMPLIES(expected, expected == old);
   current_marking_barrier = marking_barrier;
+  return old;
 }
 
-void WriteBarrier::ClearForThread(MarkingBarrier* marking_barrier) {
-  DCHECK_EQ(current_marking_barrier, marking_barrier);
-  current_marking_barrier = nullptr;
+void WriteBarrier::SetForMainThread(MarkingBarrier* marking_barrier) {
+  current_marking_barrier = marking_barrier;
 }
 
 void WriteBarrier::MarkingSlow(Heap* heap, HeapObject host, HeapObjectSlot slot,
                                HeapObject value) {
   MarkingBarrier* marking_barrier = CurrentMarkingBarrier(heap);
+  VerifyMarkingBarrierForObject(host, marking_barrier);
   marking_barrier->Write(host, slot, value);
 }
 
@@ -59,6 +75,7 @@ void WriteBarrier::MarkingSlowFromInternalFields(Heap* heap, JSObject host) {
 void WriteBarrier::MarkingSlow(Heap* heap, Code host, RelocInfo* reloc_info,
                                HeapObject value) {
   MarkingBarrier* marking_barrier = CurrentMarkingBarrier(heap);
+  VerifyMarkingBarrierForObject(host, marking_barrier);
   marking_barrier->Write(host, reloc_info, value);
 }
 
@@ -75,12 +92,14 @@ void WriteBarrier::SharedSlow(Heap* heap, Code host, RelocInfo* reloc_info,
 void WriteBarrier::MarkingSlow(Heap* heap, JSArrayBuffer host,
                                ArrayBufferExtension* extension) {
   MarkingBarrier* marking_barrier = CurrentMarkingBarrier(heap);
+  VerifyMarkingBarrierForObject(host, marking_barrier);
   marking_barrier->Write(host, extension);
 }
 
 void WriteBarrier::MarkingSlow(Heap* heap, DescriptorArray descriptor_array,
                                int number_of_own_descriptors) {
   MarkingBarrier* marking_barrier = CurrentMarkingBarrier(heap);
+  VerifyMarkingBarrierForObject(descriptor_array, marking_barrier);
   marking_barrier->Write(descriptor_array, number_of_own_descriptors);
 }
 

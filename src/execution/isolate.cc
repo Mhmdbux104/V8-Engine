@@ -3350,6 +3350,8 @@ void Isolate::Delete(Isolate* isolate) {
   PerIsolateThreadData* saved_data = isolate->CurrentPerIsolateThreadData();
   Isolate* saved_isolate = isolate->TryGetCurrent();
   SetIsolateThreadLocals(isolate, nullptr);
+  WriteBarrier::SetForMainThread(
+      isolate->main_thread_local_heap()->marking_barrier());
   isolate->set_thread_id(ThreadId::Current());
   isolate->thread_local_top()->stack_ =
       saved_isolate ? saved_isolate->thread_local_top()->stack_
@@ -3374,6 +3376,13 @@ void Isolate::Delete(Isolate* isolate) {
 
   // Restore the previous current isolate.
   SetIsolateThreadLocals(saved_isolate, saved_data);
+
+  if (saved_isolate && saved_isolate->main_thread_local_isolate()) {
+    WriteBarrier::SetForMainThread(
+        saved_isolate->main_thread_local_heap()->marking_barrier());
+  } else {
+    WriteBarrier::SetForMainThread(nullptr);
+  }
 
   // The first isolate, which is usually the main thread isolate, owns the
   // lifetime of the shared isolate.
@@ -4535,6 +4544,12 @@ void Isolate::Enter() {
 
   // In case it's the first time some thread enters the isolate.
   set_thread_id(data->thread_id());
+
+  if (main_thread_local_isolate()) {
+    WriteBarrier::SetForMainThread(main_thread_local_heap()->marking_barrier());
+  } else {
+    WriteBarrier::SetForMainThread(nullptr);
+  }
 }
 
 void Isolate::Exit() {
@@ -4559,6 +4574,13 @@ void Isolate::Exit() {
 
   // Reinit the current thread for the isolate it was running before this one.
   SetIsolateThreadLocals(previous_isolate, previous_thread_data);
+
+  if (previous_isolate && previous_isolate->main_thread_local_isolate()) {
+    WriteBarrier::SetForMainThread(
+        previous_isolate->main_thread_local_heap()->marking_barrier());
+  } else {
+    WriteBarrier::SetForMainThread(nullptr);
+  }
 }
 
 std::unique_ptr<PersistentHandles> Isolate::NewPersistentHandles() {
