@@ -39,6 +39,30 @@
       },
       "revId": "885cde54a3ccdbc96564f628d9400a451c7a1834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "717f1782_cb3b835e",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-07T15:29:37Z",
+      "side": 1,
+      "message": "As discussed offline, this is difficult because of the needed template instantation, and not worth any more effort. Landing as is.",
+      "parentUuid": "4ba5dc0c_87968217",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "885cde54a3ccdbc96564f628d9400a451c7a1834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
