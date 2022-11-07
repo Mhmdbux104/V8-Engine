@@ -228,6 +228,30 @@
       },
       "revId": "61ad65581afb95809141a2e44e5d460745d56e52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4199c45_79aaeebe",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-07T13:52:49Z",
+      "side": 1,
+      "message": "Ack, let\u0027s not waste too much time on this decision. I think I found a good compromise of both now. I now define a single class `ValidateFunctionsTask`, and the other helpers are methods in this class. That encapsulates them quite nicely, and they have access to all fields of the task.",
+      "parentUuid": "ef24595b_59378f15",
+      "range": {
+        "startLine": 1718,
+        "startChar": 6,
+        "endLine": 1718,
+        "endChar": 30
+      },
+      "revId": "61ad65581afb95809141a2e44e5d460745d56e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
