@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277ce26d_2ae80523",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-07T18:51:45Z",
+      "side": 1,
+      "message": "Here the execution timeout was really referring to compilation. But now, the overall time needs to be larger than that.",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 17
+      },
+      "revId": "60fcb44c8a7db78041a8f319acb56448d0b3c97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
