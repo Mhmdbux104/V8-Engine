@@ -16,6 +16,23 @@
       "message": "Thibaud, PTAL.",
       "revId": "07eb8727bf4e8e2bc2c31f8995104f4672d5f5c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72259ef_df26c6f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-11-07T12:38:28Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "07eb8727bf4e8e2bc2c31f8995104f4672d5f5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
