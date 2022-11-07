@@ -16,6 +16,23 @@
       "message": "Review comments addressed, ptal!",
       "revId": "53940880d0d8cc95651e3a442718e27434fa223a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99055b95_53375136",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-11-07T12:11:47Z",
+      "side": 1,
+      "message": "Thank you for adding the test!",
+      "revId": "53940880d0d8cc95651e3a442718e27434fa223a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
