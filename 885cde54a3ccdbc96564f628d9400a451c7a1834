@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59030052_92eeb8c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-07T12:07:42Z",
+      "side": 1,
+      "message": "LGTM with an optional comment.",
+      "revId": "885cde54a3ccdbc96564f628d9400a451c7a1834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba5dc0c_87968217",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-07T12:07:42Z",
+      "side": 1,
+      "message": "Could have moved this (as an un-templatized copy; the duplication is acceptable) into the -unittest.cc file that needs it. I guess the linker will drop it from statically linked release builds, so it\u0027s fine either way.",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "885cde54a3ccdbc96564f628d9400a451c7a1834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
