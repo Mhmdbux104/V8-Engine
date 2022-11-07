@@ -8,6 +8,7 @@
 #include "src/codegen/assembler.h"
 #include "src/codegen/cpu-features.h"
 #include "src/codegen/external-reference.h"
+#include "src/codegen/machine-type.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/codegen/x64/assembler-x64.h"
@@ -23,6 +24,7 @@
 #include "src/heap/memory-chunk.h"
 #include "src/objects/code-kind.h"
 #include "src/objects/smi.h"
+#include "src/roots/roots.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-code-manager.h"
@@ -5178,7 +5180,8 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
   // Helper function to write the given constant to the dst register.
   // If a move type needs the scratch register, this also needs to be recorded
   // in {SetPendingMove} to avoid conflicts with the gap resolver.
-  auto MoveConstantToRegister = [&](Register dst, Constant src) {
+  auto MoveConstantToRegister = [&](Register dst, Constant src,
+                                    bool compressed = false) {
     switch (src.type()) {
       case Constant::kInt32: {
         if (RelocInfo::IsWasmReference(src.rmode())) {
@@ -5213,7 +5216,10 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
         Handle<HeapObject> src_object = src.ToHeapObject();
         RootIndex index;
         if (IsMaterializableFromRoot(src_object, &index)) {
-          __ LoadRoot(dst, index);
+          if (compressed)
+            __ LoadTaggedRoot(dst, index);
+          else
+            __ LoadRoot(dst, index);
         } else {
           __ Move(dst, src_object);
         }
@@ -5223,7 +5229,10 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
         Handle<HeapObject> src_object = src.ToHeapObject();
         RootIndex index;
         if (IsMaterializableFromRoot(src_object, &index)) {
-          __ LoadRoot(dst, index);
+          if (compressed)
+            __ LoadTaggedRoot(dst, index);
+          else
+            __ LoadRoot(dst, index);
         } else {
           __ Move(dst, src_object, RelocInfo::COMPRESSED_EMBEDDED_OBJECT);
         }
@@ -5334,7 +5343,11 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
     case MoveType::kConstantToRegister: {
       Constant src = g.ToConstant(source);
       if (destination->IsRegister()) {
-        MoveConstantToRegister(g.ToRegister(destination), src);
+        MachineRepresentation rep =
+            LocationOperand::cast(destination)->representation();
+        bool compressed = (rep == MachineRepresentation::kCompressed ||
+                           rep == MachineRepresentation::kCompressedPointer);
+        MoveConstantToRegister(g.ToRegister(destination), src, compressed);
       } else {
         DCHECK(destination->IsFPRegister());
         XMMRegister dst = g.ToDoubleRegister(destination);
