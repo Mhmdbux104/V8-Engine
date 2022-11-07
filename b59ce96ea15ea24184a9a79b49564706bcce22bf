@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a640bd_d3d5c026",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-07T15:08:12Z",
+      "side": 1,
+      "message": "Could you please take a look? Nothing too interesting here, I just copied all the SIMD instructions from https://github.com/WebAssembly/simd/blob/main/proposals/simd/NewOpcodes.md and cross-checked with the spec at https://webassembly.github.io/spec/core/appendix/index-instructions.html#index-instr that I hadn\u0027t forgotten any.",
+      "revId": "b59ce96ea15ea24184a9a79b49564706bcce22bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
