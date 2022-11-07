@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882f5c60_0fa57416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-11-07T05:32:03Z",
+      "side": 1,
+      "message": "This could improve the readability of the tests.",
+      "revId": "e3cee6b8f196071abbc401f5dac3fe13c1a96905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
