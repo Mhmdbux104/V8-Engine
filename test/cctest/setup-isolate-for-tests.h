@@ -12,11 +12,9 @@ namespace internal {
 
 class SetupIsolateDelegateForTests : public SetupIsolateDelegate {
  public:
-  explicit SetupIsolateDelegateForTests(bool create_heap_objects)
-      : SetupIsolateDelegate(create_heap_objects) {}
-  ~SetupIsolateDelegateForTests() override = default;
+  SetupIsolateDelegateForTests() = default;
 
-  void SetupBuiltins(Isolate* isolate) override;
+  void SetupBuiltins(Isolate* isolate, bool compile) override;
 
   bool SetupHeap(Heap* heap) override;
 };
