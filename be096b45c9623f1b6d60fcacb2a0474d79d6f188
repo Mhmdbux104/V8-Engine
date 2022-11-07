@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a00c88_1e446c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-11-07T21:50:54Z",
+      "side": 1,
+      "message": "FYI blink CL is at https://chromium-review.googlesource.com/c/chromium/src/+/4009828",
+      "revId": "be096b45c9623f1b6d60fcacb2a0474d79d6f188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
