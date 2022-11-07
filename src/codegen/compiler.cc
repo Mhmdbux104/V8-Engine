@@ -1170,7 +1170,8 @@ void RecordMaglevFunctionCompilation(Isolate* isolate,
   // TODO(v8:13261): We should be able to pass a CodeT AbstractCode in here, but
   // LinuxPerfJitLogger only supports Code AbstractCode.
   Handle<AbstractCode> abstract_code(
-      AbstractCode::cast(FromCodeT(function->code(cage_base))), isolate);
+      AbstractCode::cast(FromCodeT(function->code(cage_base), isolate)),
+      isolate);
   Handle<SharedFunctionInfo> shared(function->shared(cage_base), isolate);
   Handle<Script> script(Script::cast(shared->script(cage_base)), isolate);
   Handle<FeedbackVector> feedback_vector(function->feedback_vector(cage_base),

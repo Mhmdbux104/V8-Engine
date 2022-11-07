@@ -1952,8 +1952,9 @@ EnumerateCompiledFunctions(Heap* heap) {
       // only on a type feedback vector. We should make this mroe precise.
       if (function.HasAttachedOptimizedCode() &&
           Script::cast(function.shared().script()).HasValidSource()) {
+        // TODO(v8:13261): use ToAbstractCode() here.
         record(function.shared(),
-               AbstractCode::cast(FromCodeT(function.code())));
+               AbstractCode::cast(FromCodeT(function.code(), isolate)));
       }
     }
   }
@@ -2369,17 +2370,20 @@ void ExistingCodeLogger::LogCompiledFunctions() {
     Handle<SharedFunctionInfo> shared = pair.first;
     SharedFunctionInfo::EnsureSourcePositionsAvailable(isolate_, shared);
     if (shared->HasInterpreterData()) {
+      // TODO(v8:13261): use ToAbstractCode() here.
       LogExistingFunction(
           shared,
-          Handle<AbstractCode>(
-              AbstractCode::cast(FromCodeT(shared->InterpreterTrampoline())),
-              isolate_));
+          Handle<AbstractCode>(AbstractCode::cast(FromCodeT(
+                                   shared->InterpreterTrampoline(), isolate_)),
+                               isolate_));
     }
     if (shared->HasBaselineCode()) {
-      LogExistingFunction(shared, Handle<AbstractCode>(
-                                      AbstractCode::cast(FromCodeT(
-                                          shared->baseline_code(kAcquireLoad))),
-                                      isolate_));
+      // TODO(v8:13261): use ToAbstractCode() here.
+      LogExistingFunction(
+          shared, Handle<AbstractCode>(
+                      AbstractCode::cast(FromCodeT(
+                          shared->baseline_code(kAcquireLoad), isolate_)),
+                      isolate_));
     }
     // Can't use .is_identical_to() because AbstractCode might be both Code and
     // non-Code object and regular tagged comparison or compressed values might
