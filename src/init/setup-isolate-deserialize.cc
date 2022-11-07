@@ -9,15 +9,12 @@
 namespace v8 {
 namespace internal {
 
-void SetupIsolateDelegate::SetupBuiltins(Isolate* isolate) {
-  CHECK(!create_heap_objects_);
-  // No actual work to be done; builtins will be deserialized from the snapshot.
+void SetupIsolateDelegate::SetupBuiltins(Isolate* isolate, bool compile) {
+  FATAL("Builtin compilation supported only in mksnapshot");
 }
 
 bool SetupIsolateDelegate::SetupHeap(Heap* heap) {
-  CHECK(!create_heap_objects_);
-  // No actual work to be done; heap will be deserialized from the snapshot.
-  return true;
+  FATAL("Heap setup supported only in mksnapshot");
 }
 
 }  // namespace internal

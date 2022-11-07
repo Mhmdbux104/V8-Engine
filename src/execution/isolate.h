@@ -40,6 +40,7 @@
 #include "src/objects/contexts.h"
 #include "src/objects/debug-objects.h"
 #include "src/objects/js-objects.h"
+#include "src/roots/roots.h"
 #include "src/runtime/runtime.h"
 #include "src/sandbox/external-pointer.h"
 #include "src/utils/allocation.h"
@@ -660,11 +661,27 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void InitializeLoggingAndCounters();
   bool InitializeCounters();  // Returns false if already initialized.
 
+  // For testing
+  SetupIsolateDelegate* setup_delegate() { return setup_delegate_; }
+  void setup_delegate(SetupIsolateDelegate* setup_delegate) {
+    setup_delegate_ = setup_delegate;
+  }
+
   bool InitWithoutSnapshot();
   bool InitWithSnapshot(SnapshotData* startup_snapshot_data,
                         SnapshotData* read_only_snapshot_data,
                         SnapshotData* shared_heap_snapshot_data,
                         bool can_rehash);
+#ifdef V8_EMBEDD_STATIC_CONSTANTS
+  // To build a snapshot with known constants we generate the heap in two
+  // stages, first setting up heap objects and in the second stage compiling
+  // builtins
+  bool InitWithoutSnapshotStableConstantsStage1();
+  bool InitWithoutSnapshotStableConstantsStage2(
+      SnapshotData* startup_snapshot_data,
+      SnapshotData* read_only_snapshot_data,
+      SnapshotData* shared_heap_snapshot_data);
+#endif
 
   // True if at least one thread Enter'ed this isolate.
   bool IsInUse() { return entry_stack_ != nullptr; }
@@ -1727,6 +1744,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   const uint8_t* embedded_blob_data() const;
   uint32_t embedded_blob_data_size() const;
 
+  bool static_read_only_roots() { return static_read_only_roots_; }
+
   // Returns true if short bultin calls optimization is enabled for the Isolate.
   bool is_short_builtin_calls_enabled() const {
     return V8_SHORT_BUILTIN_CALLS_BOOL && is_short_builtin_calls_enabled_;
@@ -2042,9 +2061,16 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   static Isolate* Allocate(bool is_shared);
 
-  bool Init(SnapshotData* startup_snapshot_data,
+  enum class InitMethod {
+    kInitFromScratch,
+    kInitFromScratchWithStableConstantsStep1,
+    kInitFromScratchWithStableConstantsStep2,
+    kInitFromSnapshot,
+    kInitFromSnapshotNoRehash
+  };
+  bool Init(InitMethod init_method, SnapshotData* startup_snapshot_data,
             SnapshotData* read_only_snapshot_data,
-            SnapshotData* shared_heap_snapshot_data, bool can_rehash);
+            SnapshotData* shared_heap_snapshot_data);
 
   void CheckIsolateLayout();
 
@@ -2219,6 +2245,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   EternalHandles* eternal_handles_ = nullptr;
   ThreadManager* thread_manager_ = nullptr;
   bigint::Processor* bigint_processor_ = nullptr;
+  bool static_read_only_roots_ = false;
   RuntimeState runtime_state_;
   Builtins builtins_;
   SetupIsolateDelegate* setup_delegate_ = nullptr;
@@ -2421,7 +2448,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   BuiltinsConstantsTableBuilder* builtins_constants_table_builder_ = nullptr;
 
   void InitializeDefaultEmbeddedBlob();
-  void CreateAndSetEmbeddedBlob();
+  void CreateAndSetEmbeddedBlob(bool compile_builtins);
   void MaybeRemapEmbeddedBuiltinsIntoCodeRange();
   void TearDownEmbeddedBlob();
   void SetEmbeddedBlob(const uint8_t* code, uint32_t code_size,

@@ -290,11 +290,17 @@ Code GenerateBytecodeHandler(Isolate* isolate, Builtin builtin,
 }  // namespace
 
 // static
-void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
+void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate,
+                                                 bool compile) {
   Builtins* builtins = isolate->builtins();
   DCHECK(!builtins->initialized_);
 
   PopulateWithPlaceholders(isolate);
+
+  if (!compile) {
+    builtins->MarkInitialized();
+    return;
+  }
 
   // Create a scope for the handles in the builtins.
   HandleScope scope(isolate);

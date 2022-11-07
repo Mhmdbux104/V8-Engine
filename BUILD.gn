@@ -128,6 +128,9 @@ declare_args() {
   v8_enable_pointer_compression_shared_cage = ""
   v8_enable_31bit_smis_on_64bit_arch = false
 
+  # Embedd constant's pointer values in snapshot and builtins
+  v8_enable_static_constants = false
+
   # Sets -dOBJECT_PRINT.
   v8_enable_object_print = ""
 
@@ -549,6 +552,9 @@ assert(!v8_enable_map_packing || v8_current_cpu == "x64",
 assert(!v8_enable_external_code_space || v8_enable_pointer_compression,
        "External code space feature requires pointer compression")
 
+assert(!v8_enable_static_constants || v8_enable_pointer_compression,
+       "Static constants feature requires pointer compression")
+
 assert(!v8_enable_pointer_compression_8gb || v8_enable_pointer_compression,
        "Pointer compression for 8GB cages requires pointer compression")
 
@@ -732,6 +738,7 @@ external_v8_defines = [
   "V8_COMPRESS_POINTERS",
   "V8_COMPRESS_POINTERS_IN_SHARED_CAGE",
   "V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE",
+  "V8_EMBEDD_STATIC_CONSTANTS",
   "V8_31BIT_SMIS_ON_64BIT_ARCH",
   "V8_COMPRESS_ZONES",
   "V8_ENABLE_SANDBOX",
@@ -755,6 +762,9 @@ if (v8_enable_pointer_compression) {
   } else {
     enabled_external_v8_defines += [ "V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE" ]
   }
+}
+if (v8_enable_static_constants) {
+  enabled_external_v8_defines += [ "V8_EMBEDD_STATIC_CONSTANTS" ]
 }
 if (v8_enable_pointer_compression || v8_enable_31bit_smis_on_64bit_arch) {
   enabled_external_v8_defines += [ "V8_31BIT_SMIS_ON_64BIT_ARCH" ]
@@ -2289,6 +2299,7 @@ action("v8_dump_build_config") {
     "v8_enable_pointer_compression=$v8_enable_pointer_compression",
     "v8_enable_pointer_compression_shared_cage=" +
         "$v8_enable_pointer_compression_shared_cage",
+    "v8_enable_static_constants=$v8_enable_static_constants",
     "v8_enable_sandbox=$v8_enable_sandbox",
     "v8_enable_shared_ro_heap=$v8_enable_shared_ro_heap",
     "v8_enable_third_party_heap=$v8_enable_third_party_heap",
