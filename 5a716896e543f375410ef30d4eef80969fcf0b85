@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b7b884_e5688184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-07T10:52:21Z",
+      "side": 1,
+      "message": "I settled on what Jakob proposed: accepting the \"ugly\" long decimal fractions for some numbers, and a TODO once C++20/C++17 formatting code becomes available that allows us to improve it.",
+      "parentUuid": "83b36b19_c668d868",
+      "revId": "5a716896e543f375410ef30d4eef80969fcf0b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6ee4d38_f5c42afb",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bfd4d8d_546c1e9d",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-07T10:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb25e2a_0cfb93b7",
+      "revId": "5a716896e543f375410ef30d4eef80969fcf0b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a90089c_64b17fea",
@@ -93,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b317426_69d244c7",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wasm.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-07T10:52:21Z",
+      "side": 1,
+      "message": "You are right, good catch! I apparently didn\u0027t recompile `wami`, which I used to generate these module bytes. Fixed.",
+      "parentUuid": "5a90089c_64b17fea",
+      "range": {
+        "startLine": 332,
+        "startChar": 46,
+        "endLine": 332,
+        "endChar": 53
+      },
+      "revId": "5a716896e543f375410ef30d4eef80969fcf0b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72eccf89_4e240218",
@@ -106,6 +166,24 @@
       "writtenOn": "2022-11-03T21:39:32Z",
       "side": 1,
       "message": "But this is correct 😊",
+      "revId": "5a716896e543f375410ef30d4eef80969fcf0b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9775be96_0bda5022",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wat.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-07T10:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72eccf89_4e240218",
       "revId": "5a716896e543f375410ef30d4eef80969fcf0b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -52,6 +52,24 @@
       "parentUuid": "04ef3922_83188a8a",
       "revId": "49afdd90b2dc8ca904927a0392356e9df5aebc24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "175a2f22_c7eddc8c",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wat.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-07T10:52:21Z",
+      "side": 0,
+      "message": "Thanks to both of you for the input! The solution by LLVM is quite nice as it makes you aware of the subtleties of IEEE 754. It\u0027s just not easy to implement, since I don\u0027t know of a simple way to check floats for \"is representable without loss of precision as a decimal fraction\".\nFor that reason, I\u0027ll go with what Jakob proposed, assert the \"ugly\" decimal fraction here, and add a comment in the formatting code for future improvement.",
+      "parentUuid": "fd5cd109_7aeeb679",
+      "revId": "49afdd90b2dc8ca904927a0392356e9df5aebc24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
