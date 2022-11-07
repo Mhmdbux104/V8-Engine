@@ -1328,9 +1328,11 @@ void V8DebuggerAgentImpl::cancelPauseOnNextStatement() {
 
 Response V8DebuggerAgentImpl::pause() {
   if (!enabled()) return Response::ServerError(kDebuggerNotEnabled);
-  if (isPaused()) return Response::Success();
+  if (isPubliclyPaused()) return Response::Success();
 
-  if (m_debugger->canBreakProgram()) {
+  if (m_debugger->isInInstrumentationPause()) {
+    m_debugger->requestPauseAfterInstrumentation();
+  } else if (m_debugger->canBreakProgram()) {
     m_debugger->interruptAndBreak(m_session->contextGroupId());
   } else {
     pushBreakDetails(protocol::Debugger::Paused::ReasonEnum::Other, nullptr);
@@ -1711,6 +1713,11 @@ V8DebuggerAgentImpl::currentExternalStackTrace() {
 
 bool V8DebuggerAgentImpl::isPaused() const {
   return m_debugger->isPausedInContextGroup(m_session->contextGroupId());
+}
+
+bool V8DebuggerAgentImpl::isPubliclyPaused() const {
+  return m_debugger->isPausedInContextGroup(m_session->contextGroupId()) &&
+         !m_debugger->isInInstrumentationPause();
 }
 
 static String16 getScriptLanguage(const V8DebuggerScript& script) {

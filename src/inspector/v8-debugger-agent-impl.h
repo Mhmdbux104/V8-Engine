@@ -209,6 +209,7 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
   void resetBlackboxedStateCache();
 
   bool isPaused() const;
+  bool isPubliclyPaused() const;
 
   void setScriptInstrumentationBreakpointIfNeeded(V8DebuggerScript* script);
 
