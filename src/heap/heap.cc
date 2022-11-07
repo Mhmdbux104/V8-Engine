@@ -7186,6 +7186,9 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page, HeapObject object,
                 (kModeMask & kDoMarking));
 
   MarkingBarrier* marking_barrier = WriteBarrier::CurrentMarkingBarrier(this);
+#if DEBUG
+  WriteBarrier::VerifyMarkingBarrier(object, marking_barrier);
+#endif  // DEBUG
   MarkCompactCollector* collector = this->mark_compact_collector();
 
   CodeTPageHeaderModificationScope rwx_write_scope(

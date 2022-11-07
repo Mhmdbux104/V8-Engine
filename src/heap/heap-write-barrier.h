@@ -67,10 +67,11 @@ class V8_EXPORT_PRIVATE WriteBarrier {
   static inline void MarkingFromGlobalHandle(Object value);
   static inline void MarkingFromInternalFields(JSObject host);
 
-  static void SetForThread(MarkingBarrier*);
-  static void ClearForThread(MarkingBarrier*);
+  static MarkingBarrier* SetForThread(MarkingBarrier*);
 
   static MarkingBarrier* CurrentMarkingBarrier(Heap* heap);
+  static void VerifyMarkingBarrier(HeapObject object,
+                                   MarkingBarrier* marking_barrier);
 
 #ifdef ENABLE_SLOW_DCHECKS
   template <typename T>
