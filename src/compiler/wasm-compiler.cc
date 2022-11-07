@@ -1021,8 +1021,12 @@ Node* WasmGraphBuilder::Unop(wasm::WasmOpcode opcode, Node* input,
       return BuildAsmjsLoadMem(MachineType::Float32(), input);
     case wasm::kExprF64AsmjsLoadMem:
       return BuildAsmjsLoadMem(MachineType::Float64(), input);
-    case wasm::kExprExternInternalize:
-      return gasm_->WasmExternInternalize(input);
+    case wasm::kExprExternInternalize: {
+      Node* parameters[] = {GetInstance(), input,
+                            mcgraph()->IntPtrConstant(IntToSmi(static_cast<int>(
+                                wasm::kWasmAnyRef.raw_bit_field())))};
+      return BuildCallToRuntime(Runtime::kWasmJSToWasmObject, parameters, 3);
+    }
     case wasm::kExprExternExternalize:
       return gasm_->WasmExternExternalize(input);
     default:
@@ -6213,16 +6217,15 @@ Node* WasmGraphBuilder::StringViewIterSlice(Node* view, CheckForNull null_check,
                             Operator::kEliminatable, view, codepoints);
 }
 
-// 1 bit V8 Smi tag, 31 bits V8 Smi shift, 1 bit i31ref high-bit truncation.
-constexpr int kI31To32BitSmiShift = 33;
-
 Node* WasmGraphBuilder::I31New(Node* input) {
   if (SmiValuesAre31Bits()) {
     return gasm_->Word32Shl(input, gasm_->BuildSmiShiftBitsConstant32());
   }
   DCHECK(SmiValuesAre32Bits());
+  // In this case, the topmost bit is left arbitrary.
   input = gasm_->BuildChangeInt32ToIntPtr(input);
-  return gasm_->WordShl(input, gasm_->IntPtrConstant(kI31To32BitSmiShift));
+  return gasm_->WordShl(input,
+                        gasm_->IntPtrConstant(kSmiShiftSize + kSmiTagSize));
 }
 
 Node* WasmGraphBuilder::I31GetS(Node* input, CheckForNull null_check,
@@ -6234,8 +6237,10 @@ Node* WasmGraphBuilder::I31GetS(Node* input, CheckForNull null_check,
                                          gasm_->BuildSmiShiftBitsConstant32());
   }
   DCHECK(SmiValuesAre32Bits());
+  // We need to sign-extend the 31st bit of the 32-bit Smi.
   return gasm_->BuildTruncateIntPtrToInt32(
-      gasm_->WordSar(input, gasm_->IntPtrConstant(kI31To32BitSmiShift)));
+      gasm_->WordSar(gasm_->WordShl(input, gasm_->IntPtrConstant(1)),
+                     gasm_->IntPtrConstant(kSmiShiftSize + kSmiTagSize + 1)));
 }
 
 Node* WasmGraphBuilder::I31GetU(Node* input, CheckForNull null_check,
@@ -6246,8 +6251,10 @@ Node* WasmGraphBuilder::I31GetU(Node* input, CheckForNull null_check,
     return gasm_->Word32Shr(input, gasm_->BuildSmiShiftBitsConstant32());
   }
   DCHECK(SmiValuesAre32Bits());
+  // We need to remove the topmost bit of the 32-bit Smi.
   return gasm_->BuildTruncateIntPtrToInt32(
-      gasm_->WordShr(input, gasm_->IntPtrConstant(kI31To32BitSmiShift)));
+      gasm_->WordShr(gasm_->WordShl(input, gasm_->IntPtrConstant(1)),
+                     gasm_->IntPtrConstant(kSmiShiftSize + kSmiTagSize + 1)));
 }
 
 Node* WasmGraphBuilder::SetType(Node* node, wasm::ValueType type) {
@@ -6600,9 +6607,9 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
           case wasm::HeapType::kNone:
           case wasm::HeapType::kNoFunc:
           case wasm::HeapType::kNoExtern:
-          case wasm::HeapType::kAny:
           case wasm::HeapType::kI31:
             UNREACHABLE();
+          case wasm::HeapType::kAny:
           case wasm::HeapType::kFunc:
           case wasm::HeapType::kStruct:
           case wasm::HeapType::kArray:
