@@ -41,6 +41,11 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
   using WrapperInfo = std::pair<void*, void*>;
   using WrapperCache = std::vector<WrapperInfo>;
 
+  enum class CollectionType {
+    kMajor,
+    kMinor,
+  };
+
   // WrapperInfo is passed over the API. Use VerboseWrapperInfo to access pair
   // internals in a named way. See ProcessingScope::TracePossibleJSWrapper()
   // below on how a V8 object is parsed to gather the information.
@@ -102,7 +107,8 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
 
   void SetRemoteTracer(EmbedderHeapTracer* tracer);
   void SetCppHeap(CppHeap* cpp_heap);
-  void PrepareForTrace(EmbedderHeapTracer::TraceFlags flags);
+  void PrepareForTrace(EmbedderHeapTracer::TraceFlags flags,
+                       CollectionType collection_type);
   void TracePrologue(EmbedderHeapTracer::TraceFlags flags);
   void TraceEpilogue();
   void EnterFinalPause();

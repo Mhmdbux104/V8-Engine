@@ -13,6 +13,7 @@
 #include "include/v8-isolate.h"
 #include "include/v8-local-handle.h"
 #include "include/v8-platform.h"
+#include "src/api/api-inl.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/optional.h"
@@ -20,6 +21,8 @@
 #include "src/base/platform/time.h"
 #include "src/execution/isolate-inl.h"
 #include "src/flags/flags.h"
+#include "src/handles/global-handles-inl.h"
+#include "src/handles/global-handles.h"
 #include "src/handles/handles.h"
 #include "src/handles/traced-handles.h"
 #include "src/heap/base/stack.h"
@@ -279,12 +282,12 @@ class UnifiedHeapConcurrentMarker
 std::unique_ptr<cppgc::Visitor>
 UnifiedHeapConcurrentMarker::CreateConcurrentMarkingVisitor(
     cppgc::internal::ConcurrentMarkingState& marking_state) const {
-  if (collection_type_ == CppHeap::CollectionType::kMajor)
-    return std::make_unique<ConcurrentUnifiedHeapMarkingVisitor>(
-        heap(), v8_heap_, marking_state);
-  else
-    return std::make_unique<ConcurrentMinorGCMarkingVisitor>(heap(), v8_heap_,
-                                                             marking_state);
+  // if (collection_type_ == CppHeap::CollectionType::kMajor)
+  return std::make_unique<ConcurrentUnifiedHeapMarkingVisitor>(
+      heap(), v8_heap_, marking_state, collection_type_);
+  // else
+  // return std::make_unique<ConcurrentMinorGCMarkingVisitor>(heap(), v8_heap_,
+  // marking_state);
 }
 
 void FatalOutOfMemoryHandlerImpl(const std::string& reason,
@@ -376,7 +379,8 @@ UnifiedHeapMarker::UnifiedHeapMarker(Heap* v8_heap,
                            ? std::make_unique<MutatorUnifiedHeapMarkingVisitor>(
                                  heap, mutator_marking_state_,
                                  mutator_unified_heap_marking_state_)
-                           : std::make_unique<MutatorMinorGCMarkingVisitor>(
+                           // TODO: unify.
+                           : std::make_unique<MutatorUnifiedHeapMarkingVisitor>(
                                  heap, mutator_marking_state_,
                                  mutator_unified_heap_marking_state_)),
       conservative_marking_visitor_(heap, mutator_marking_state_,
@@ -534,6 +538,7 @@ CppHeap::CppHeap(
           marking_support, sweeping_support, *this),
       minor_gc_heap_growing_(
           std::make_unique<MinorGCHeapGrowing>(*stats_collector())),
+      cross_heap_remembered_set_(*this),
       wrapper_descriptor_(wrapper_descriptor) {
   CHECK_NE(WrapperDescriptor::kUnknownEmbedderId,
            wrapper_descriptor_.embedder_id_for_garbage_collected);
@@ -707,8 +712,8 @@ void CppHeap::InitializeTracing(CollectionType collection_type,
 #if defined(CPPGC_YOUNG_GENERATION)
   if (generational_gc_supported() &&
       *collection_type_ == CollectionType::kMajor) {
-    cppgc::internal::StatsCollector::EnabledScope stats_scope(
-        stats_collector(), cppgc::internal::StatsCollector::kUnmark);
+    // cppgc::internal::StatsCollector::EnabledScope stats_scope(
+    // stats_collector(), cppgc::internal::StatsCollector::kUnmark);
     cppgc::internal::SequentialUnmarker unmarker(raw_heap());
   }
 #endif  // defined(CPPGC_YOUNG_GENERATION)
@@ -734,6 +739,18 @@ void CppHeap::InitializeTracing(CollectionType collection_type,
       marking_config);
 }
 
+namespace {
+MarkingWorklists::Local* GetV8MarkingWorklists(
+    Isolate* isolate, cppgc::internal::CollectionType collection_type) {
+  auto* heap = isolate->heap();
+  if (collection_type == cppgc::internal::CollectionType::kMajor) {
+    return heap->mark_compact_collector()->local_marking_worklists();
+  } else {
+    return heap->minor_mark_compact_collector()->local_marking_worklists();
+  }
+}
+}  // namespace
+
 void CppHeap::StartTracing() {
   if (isolate_) {
     // Reuse the same local worklist for the mutator marking state which results
@@ -742,9 +759,7 @@ void CppHeap::StartTracing() {
     marker_.get()
         ->To<UnifiedHeapMarker>()
         .GetMutatorUnifiedHeapMarkingState()
-        .Update(isolate_->heap()
-                    ->mark_compact_collector()
-                    ->local_marking_worklists());
+        .Update(GetV8MarkingWorklists(isolate_, *collection_type_));
   }
   marker_->StartMarking();
   marking_done_ = false;
@@ -786,7 +801,7 @@ void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state) {
     auto& heap = *isolate()->heap();
     marker.conservative_visitor().SetGlobalHandlesMarkingVisitor(
         std::make_unique<GlobalHandleMarkingVisitor>(
-            heap, *heap.mark_compact_collector()->local_marking_worklists()));
+            heap, *GetV8MarkingWorklists(isolate_, *collection_type_)));
   }
   marker.EnterAtomicPause(stack_state);
   if (isolate_ && *collection_type_ == CollectionType::kMinor) {
@@ -839,6 +854,7 @@ void CppHeap::TraceEpilogue() {
 
 #if defined(CPPGC_YOUNG_GENERATION)
   ResetRememberedSet();
+  ResetV8ToCppGCRememberedSet();
 #endif  // defined(CPPGC_YOUNG_GENERATION)
 
   {
@@ -897,6 +913,16 @@ void CppHeap::RunMinorGCIfNeeded() {
     CHECK(AdvanceTracing(std::numeric_limits<double>::infinity()));
   }
   TraceEpilogue();
+}
+
+void CppHeap::RememberIfYoung(v8::Local<v8::Object> obj, void* address) {
+  DCHECK_NOT_NULL(isolate_);
+  cross_heap_remembered_set_.RememberIfYoung(*isolate_, std::move(obj),
+                                             address);
+}
+
+void CppHeap::ResetV8ToCppGCRememberedSet() {
+  cross_heap_remembered_set_.Reset();
 }
 
 void CppHeap::AllocatedObjectSizeIncreased(size_t bytes) {

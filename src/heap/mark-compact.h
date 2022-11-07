@@ -734,6 +734,9 @@ class MinorMarkCompactCollector final : public CollectorBase {
 
   void SweepArrayBufferExtensions();
 
+  // Perform Wrapper Tracing if in use.
+  void PerformWrapperTracing();
+
   std::unique_ptr<YoungGenerationMainMarkingVisitor> main_marking_visitor_;
 
   base::Semaphore page_parallel_job_semaphore_;

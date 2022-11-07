@@ -500,7 +500,7 @@ void GCTracer::StopYoungCycleIfNeeded() {
       !notified_young_sweeping_completed_)
     return;
   // Check if young cppgc was scheduled but hasn't completed yet.
-  if (heap_->cpp_heap() && notified_young_cppgc_running_ &&
+  if (heap_->cpp_heap() /*&& notified_young_cppgc_running_*/ &&
       !notified_young_cppgc_completed_)
     return;
   StopCycle(current_.type == Event::SCAVENGER
@@ -579,7 +579,7 @@ void GCTracer::NotifyYoungCppGCCompleted() {
   // Stop a young GC cycle only when both v8 and cppgc (if available) GCs have
   // finished sweeping. This method is invoked by cppgc.
   DCHECK(heap_->cpp_heap());
-  DCHECK(notified_young_cppgc_running_);
+  // DCHECK(notified_young_cppgc_running_);
   const auto* metric_recorder =
       CppHeap::From(heap_->cpp_heap())->GetMetricRecorder();
   USE(metric_recorder);
@@ -1709,14 +1709,20 @@ void GCTracer::ReportYoungCycleToRecorder() {
   const std::shared_ptr<metrics::Recorder>& recorder =
       heap_->isolate()->metrics_recorder();
   DCHECK_NOT_NULL(recorder);
-  if (!recorder->HasEmbedderRecorder()) return;
-
+  auto* cpp_heap = v8::internal::CppHeap::From(heap_->cpp_heap());
+  if (!recorder->HasEmbedderRecorder()) {
+    incremental_mark_batched_events_ = {};
+    incremental_sweep_batched_events_ = {};
+    if (cpp_heap) {
+      cpp_heap->GetMetricRecorder()->ClearCachedEvents();
+    }
+    return;
+  }
   v8::metrics::GarbageCollectionYoungCycle event;
   // Reason:
   event.reason = static_cast<int>(current_.gc_reason);
 #if defined(CPPGC_YOUNG_GENERATION)
   // Managed C++ heap statistics:
-  auto* cpp_heap = v8::internal::CppHeap::From(heap_->cpp_heap());
   if (cpp_heap && cpp_heap->generational_gc_supported()) {
     auto* metric_recorder = cpp_heap->GetMetricRecorder();
     const base::Optional<cppgc::internal::MetricRecorder::GCCycle>
