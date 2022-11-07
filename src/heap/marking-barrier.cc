@@ -296,7 +296,7 @@ void MarkingBarrier::Activate(bool is_compacting,
 }
 
 bool MarkingBarrier::IsCurrentMarkingBarrier() {
-  return WriteBarrier::CurrentMarkingBarrier(heap_) == this;
+  return WriteBarrier::CurrentMarkingBarrier() == this;
 }
 
 }  // namespace internal
