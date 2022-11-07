@@ -39,6 +39,30 @@
       },
       "revId": "31baa6933cdc17ea6c808f3f907f2b6478d5d14c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa85f1d_ee7f6e02",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 10738,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-11-07T10:20:06Z",
+      "side": 1,
+      "message": "CodeStubAssembler::ReportFeedbackUpdate() and IC::OnFeedbackChanged() address different feedback update, both reset profiler ticks and trace feedback update.\nCodeStubAssembler::ReportFeedbackUpdate() address value style feedback update, e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-number-gen.cc;drc\u003d712f800e55188e392a30f27ee282ad438b16f6be;l\u003d200\nIC::OnFeedbackChanged() address new map style feedback update, e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/ic/ic.cc;drc\u003df65a3184bad36d922523c53710969ee5e4f4a9ff;l\u003d407",
+      "parentUuid": "53f84ded_ee114d07",
+      "range": {
+        "startLine": 10717,
+        "startChar": 0,
+        "endLine": 10738,
+        "endChar": 13
+      },
+      "revId": "31baa6933cdc17ea6c808f3f907f2b6478d5d14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
