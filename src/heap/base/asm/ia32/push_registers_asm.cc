@@ -2,52 +2,49 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Push all callee-saved registers to get them on the stack for conservative
-// stack scanning.
-//
-// See asm/x64/push_registers_clang.cc for why the function is not generated
+#include <src/heap/base/stack.h>
+
+// Save all callee-saved registers in the specified buffer.
+// extern "C" void SaveCalleeSavedRegisters(intptr_t* buffer);
+
+// See asm/x64/push_registers_asm.cc for why the function is not generated
 // using clang.
 //
 // Do not depend on V8_TARGET_OS_* defines as some embedders may override the
 // GN toolchain (e.g. ChromeOS) and not provide them.
-
-// We maintain 16-byte alignment at calls. There is an 4-byte return address
-// on the stack and we push 28 bytes which maintains 16-byte stack alignment
-// at the call.
 //
 // The following assumes cdecl calling convention.
 // Source: https://en.wikipedia.org/wiki/X86_calling_conventions#cdecl
+
+// 3 32-bit registers = 3 intprt_t
+static_assert(heap::base::Stack::NumberOfCalleeSavedRegisters() == 3,
+              "Mismatch in the number of callee-saved registers");
+static_assert(heap::base::Stack::AlignmentForCalleeSavedRegisters() == 4,
+              "Mismatch in the alignment of callee-saved registers");
+static_assert(sizeof(intptr_t) == 4, "Mismatch in word size");
+
 asm(
 #ifdef _WIN32
-    ".globl _PushAllRegistersAndIterateStack            \n"
-    "_PushAllRegistersAndIterateStack:                  \n"
+    ".globl _SaveCalleeSavedRegisters            \n"
+    "_SaveCalleeSavedRegisters:                  \n"
 #else   // !_WIN32
-    ".globl PushAllRegistersAndIterateStack             \n"
-    ".type PushAllRegistersAndIterateStack, %function   \n"
-    ".hidden PushAllRegistersAndIterateStack            \n"
-    "PushAllRegistersAndIterateStack:                   \n"
+    ".globl SaveCalleeSavedRegisters             \n"
+    ".type SaveCalleeSavedRegisters, %function   \n"
+    ".hidden SaveCalleeSavedRegisters            \n"
+    "SaveCalleeSavedRegisters:                   \n"
 #endif  // !_WIN32
-    // [ IterateStackCallback ]
-    // [ StackVisitor*        ]
-    // [ Stack*               ]
-    // [ ret                  ]
-    // ebp is callee-saved. Maintain proper frame pointer for debugging.
+    // 8: [ intptr_t* buffer ]
+    // 4: [ ret              ]
+    // 0: [ saved %ebp       ]
+    // %ebp is callee-saved. Maintain proper frame pointer for debugging.
     "  push %ebp                                        \n"
     "  movl %esp, %ebp                                  \n"
-    "  push %ebx                                        \n"
-    "  push %esi                                        \n"
-    "  push %edi                                        \n"
-    // Save 3rd parameter (IterateStackCallback).
-    "  movl 28(%esp), %ecx                              \n"
-    // Pass 3rd parameter as esp (stack pointer).
-    "  push %esp                                        \n"
-    // Pass 2nd parameter (StackVisitor*).
-    "  push 28(%esp)                                    \n"
-    // Pass 1st parameter (Stack*).
-    "  push 28(%esp)                                    \n"
-    "  call *%ecx                                       \n"
-    // Pop the callee-saved registers.
-    "  addl $24, %esp                                   \n"
-    // Restore rbp as it was used as frame pointer.
+    // Load the buffer's address in %ecx.
+    "  movl 8(%ebp), %ecx                               \n"
+    // Save the callee-saved registers.
+    "  movl %ebx, 0(%ecx)                               \n"
+    "  movl %esi, 4(%ecx)                               \n"
+    "  movl %edi, 8(%ecx)                               \n"
+    // Restore %ebp as it was used as frame pointer and return.
     "  pop %ebp                                         \n"
     "  ret                                              \n");

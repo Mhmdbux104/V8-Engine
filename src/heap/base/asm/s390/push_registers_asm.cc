@@ -2,34 +2,33 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Push all callee-saved registers to get them on the stack for conservative
-// stack scanning.
+#include <src/heap/base/stack.h>
 
-// See asm/x64/push_registers_clang.cc for why the function is not generated
+// Save all callee-saved registers in the specified buffer.
+// extern "C" void SaveCalleeSavedRegisters(intptr_t* buffer);
+
+// See asm/x64/push_registers_asm.cc for why the function is not generated
 // using clang.
-
+//
 // Do not depend on V8_TARGET_OS_* defines as some embedders may override the
 // GN toolchain (e.g. ChromeOS) and not provide them.
 
 // S390 ABI source:
 // http://refspecs.linuxbase.org/ELF/zSeries/lzsabi0_zSeries.html
-asm(".globl PushAllRegistersAndIterateStack             \n"
-    ".type PushAllRegistersAndIterateStack, %function   \n"
-    ".hidden PushAllRegistersAndIterateStack            \n"
-    "PushAllRegistersAndIterateStack:                   \n"
-    // Push all callee-saved registers.
-    // r6-r13, r14 and sp(r15)
-    "  stmg %r6, %sp, 48(%sp)                           \n"
-    // Allocate frame.
-    "  lay %sp, -160(%sp)                               \n"
-    // Pass 1st parameter (r2) unchanged (Stack*).
-    // Pass 2nd parameter (r3) unchanged (StackVisitor*).
-    // Save 3rd parameter (r4; IterateStackCallback).
-    "  lgr %r5, %r4                                     \n"
-    // Pass sp as 3rd parameter. 160+48 to point
-    // to callee saved region stored above.
-    "  lay %r4, 208(%sp)                                \n"
-    // Call the callback.
-    "  basr %r14, %r5                                   \n"
-    "  lmg %r14,%sp, 272(%sp)                           \n"
-    "  br %r14                                          \n");
+
+// 10 64-bit registers = 10 intprt_t
+static_assert(heap::base::Stack::NumberOfCalleeSavedRegisters() == 10,
+              "Mismatch in the number of callee-saved registers");
+static_assert(heap::base::Stack::AlignmentForCalleeSavedRegisters() == 8,
+              "Mismatch in the alignment of callee-saved registers");
+static_assert(sizeof(intptr_t) == 8, "Mismatch in word size");
+
+asm(".globl SaveCalleeSavedRegisters             \n"
+    ".type SaveCalleeSavedRegisters, %function   \n"
+    ".hidden SaveCalleeSavedRegisters            \n"
+    "SaveCalleeSavedRegisters:                   \n"
+    // r2: [ intptr_t* buffer ]
+    // Save the callee-saved registers: r6-r13, r14 and sp(r15).
+    "  stmg %r6, %sp, 0(%r2)                     \n"
+    // Return.
+    "  br %r14                                   \n");
