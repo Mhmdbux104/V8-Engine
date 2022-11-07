@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46be226e_ad954495",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2476,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-07T13:06:52Z",
+      "side": 1,
+      "message": "I don\u0027t see such a risk for overflows here. The maximum number of functions is limited to 1000000 at the moment, and the maximum number of threads here is limited to the number of functions. Additionally, each thread executes at most one fetch_add after after_last_function_ has been reached. This means the maximum value next_function_ should be able to reach is 2000000, which is far away from an overflow.\n\nIt would be okay to add a `CHECK_LT(0, func_index)`, if you really think it\u0027s necessary. Alternatively we could add a `CHECK_LE(0, next_function_.load());` at the end of the `Run()` function, which would cost less runtime.\n\nWe could also check that after_last_function_ is less than INT_MAX/2.\n \nI don\u0027t think all the other overflow handling here, with the `fetch_sub` and the `return -1`, is necessary here. The following should be sufficient.\n\n```\nint GetNextFuncIndex() {\n  int func_index \u003d next_function_.fetch_add(1, std::memory_order_relaxed);\n  CHECK_LE(0, func_index);\n  return func_index;\n}\n```",
+      "revId": "5452634ac26263af2a04df9ec77e42f67a60e488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

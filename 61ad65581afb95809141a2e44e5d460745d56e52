@@ -204,6 +204,30 @@
       },
       "revId": "61ad65581afb95809141a2e44e5d460745d56e52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef24595b_59378f15",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-07T13:06:52Z",
+      "side": 1,
+      "message": "Ha, now we switched roles for once, with you arguing for pretty code, and I\u0027m arguing for micro-optimizations ;-)\n\nPersonally I think the private methods look good enough and readable enough. I also like that it fits more the coding style that we use elsewhere. That being said, this looks like a bikeshedding discussion, so I leave it up to you.",
+      "parentUuid": "9190f111_7dfce851",
+      "range": {
+        "startLine": 1718,
+        "startChar": 6,
+        "endLine": 1718,
+        "endChar": 30
+      },
+      "revId": "61ad65581afb95809141a2e44e5d460745d56e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
