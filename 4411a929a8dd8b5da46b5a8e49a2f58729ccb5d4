@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b695eea7_cfb96c4d",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-07T18:45:23Z",
+      "side": 0,
+      "message": "I\u0027m pretty sure that most (hopefully all) removed execution_timeout parameters were meant for testing not for building. By now they are all smaller than the default timeout and hence obsolete.\n\nThe default build timeout is 30 minutes, which is more than enough for builds with goma.",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 173,
+        "endChar": 29
+      },
+      "revId": "4411a929a8dd8b5da46b5a8e49a2f58729ccb5d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
