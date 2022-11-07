@@ -33,6 +33,24 @@
       "message": "`\u003d nullptr`?",
       "revId": "29f2905d5b9746cd6d524a3b8e8a0b48f43115ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461bc022_3d6585d8",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-07T09:40:52Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ba4c9272_1e29604d",
+      "revId": "29f2905d5b9746cd6d524a3b8e8a0b48f43115ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
