@@ -1499,9 +1499,10 @@ void TierUpNowForTesting(Isolate* isolate, WasmInstanceObject instance,
 
 namespace {
 
-void RecordStats(CodeT codet, Counters* counters) {
+void RecordStats(CodeT codet, Isolate* isolate) {
   if (codet.is_off_heap_trampoline()) return;
-  Code code = FromCodeT(codet);
+  Code code = FromCodeT(codet, isolate);
+  Counters* counters = isolate->counters();
   counters->wasm_generated_code_size()->Increment(code.raw_body_size());
   counters->wasm_reloc_size()->Increment(code.relocation_info().length());
 }
@@ -3641,7 +3642,7 @@ void CompilationStateImpl::FinalizeJSToWasmWrappers(Isolate* isolate,
         GetExportWrapperIndex(unit->canonical_sig_index(), unit->is_import());
     isolate->heap()->js_to_wasm_wrappers().Set(index,
                                                MaybeObject::FromObject(*code));
-    RecordStats(*code, isolate->counters());
+    RecordStats(*code, isolate);
   }
 }
 
@@ -4087,7 +4088,7 @@ void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module) {
     int wrapper_index = GetExportWrapperIndex(key.second, key.first);
     isolate->heap()->js_to_wasm_wrappers().Set(
         wrapper_index, HeapObjectReference::Strong(*code));
-    RecordStats(*code, isolate->counters());
+    RecordStats(*code, isolate);
   }
 }
 

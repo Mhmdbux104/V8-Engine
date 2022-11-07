@@ -184,7 +184,7 @@ Code Deoptimizer::FindDeoptimizingCode(Address addr) {
     while (!element.IsUndefined(isolate)) {
       CodeT code = CodeT::cast(element);
       CHECK(CodeKindCanDeoptimize(code.kind()));
-      if (code.contains(isolate, addr)) return FromCodeT(code);
+      if (code.contains(isolate, addr)) return FromCodeT(code, isolate);
       element = code.next_code_link();
     }
   }
@@ -392,7 +392,7 @@ void Deoptimizer::DeoptimizeMarkedCodeForContext(NativeContext native_context) {
   // deoptimization data. We do this to ensure that code objects that are
   // unlinked don't transitively keep objects alive unnecessarily.
   for (CodeT code : codes) {
-    isolate->heap()->InvalidateCodeDeoptimizationData(FromCodeT(code));
+    isolate->heap()->InvalidateCodeDeoptimizationData(FromCodeT(code, isolate));
   }
 }
 
@@ -432,7 +432,7 @@ void Deoptimizer::MarkAllCodeForContext(NativeContext native_context) {
   Object element = native_context.OptimizedCodeListHead();
   Isolate* isolate = native_context.GetIsolate();
   while (!element.IsUndefined(isolate)) {
-    Code code = FromCodeT(CodeT::cast(element));
+    CodeT code = CodeT::cast(element);
     CHECK(CodeKindCanDeoptimize(code.kind()));
     code.set_marked_for_deoptimization(true);
     element = code.next_code_link();
@@ -635,7 +635,7 @@ int Deoptimizer::GetDeoptimizedCodeCount(Isolate* isolate) {
     NativeContext native_context = NativeContext::cast(context);
     Object element = native_context.DeoptimizedCodeListHead();
     while (!element.IsUndefined(isolate)) {
-      Code code = FromCodeT(CodeT::cast(element));
+      CodeT code = CodeT::cast(element);
       DCHECK(CodeKindCanDeoptimize(code.kind()));
       if (!code.marked_for_deoptimization()) {
         length++;
