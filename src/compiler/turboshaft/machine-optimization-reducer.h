@@ -1373,9 +1373,19 @@ class MachineOptimizationReducer : public Next {
             }
             [[fallthrough]];
           case Kind::kShiftRightArithmetic:
-            return Asm().WordConstant(c_signed >> amount, rep);
+            if (rep == WordRepresentation::Word32()) {
+              return Asm().WordConstant(
+                  static_cast<int32_t>(c_signed) >> amount, rep);
+            } else {
+              return Asm().WordConstant(c_signed >> amount, rep);
+            }
           case Kind::kShiftRightLogical:
-            return Asm().WordConstant(c_unsigned >> amount, rep);
+            if (rep == WordRepresentation::Word32()) {
+              return Asm().WordConstant(
+                  static_cast<uint32_t>(c_unsigned) >> amount, rep);
+            } else {
+              return Asm().WordConstant(c_unsigned >> amount, rep);
+            }
           case Kind::kShiftLeft:
             return Asm().WordConstant(c_unsigned << amount, rep);
           case Kind::kRotateRight:
