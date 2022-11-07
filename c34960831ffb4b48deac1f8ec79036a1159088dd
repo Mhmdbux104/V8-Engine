@@ -33,6 +33,29 @@
       "message": "uhh, tebbi@ is not an OWNER in src/codegen, this is mildly surprising... leszeks@, ptal",
       "revId": "c34960831ffb4b48deac1f8ec79036a1159088dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9cebb4e_084dff4c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15310,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-07T10:37:58Z",
+      "side": 1,
+      "message": "use `fileno(stdout)` here and `fileno(stderr)` below (also, isn\u0027t `0` `stdin`?)",
+      "range": {
+        "startLine": 15310,
+        "startChar": 64,
+        "endLine": 15310,
+        "endChar": 65
+      },
+      "revId": "c34960831ffb4b48deac1f8ec79036a1159088dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
