@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30edf2c6_7085a3bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-07T09:11:40Z",
+      "side": 1,
+      "message": "Thank you for implementing the bit-approach!",
+      "revId": "31baa6933cdc17ea6c808f3f907f2b6478d5d14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f84ded_ee114d07",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 10738,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-07T09:11:40Z",
+      "side": 1,
+      "message": "Why is this code needed in addition to the one in `ic.cc`?",
+      "range": {
+        "startLine": 10717,
+        "startChar": 0,
+        "endLine": 10738,
+        "endChar": 13
+      },
+      "revId": "31baa6933cdc17ea6c808f3f907f2b6478d5d14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
