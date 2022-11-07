@@ -39,9 +39,6 @@ DEF_GETTER(CallSiteInfo, code_object, HeapObject) {
     // In this mode the callers are fine with CodeT result.
     return value;
   }
-  if (V8_EXTERNAL_CODE_SPACE_BOOL && value.IsCodeT()) {
-    return FromCodeT(CodeT::cast(value));
-  }
   return value;
 }
 
