@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "113bca81_b25317d8",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-07T12:17:01Z",
+      "side": 1,
+      "message": "No, because it contains a function call. It\u0027s also highly unlikely that the compiler can use this information for any optimization.",
+      "parentUuid": "a6587ba9_96cd9caa",
+      "range": {
+        "startLine": 1658,
+        "startChar": 6,
+        "endLine": 1658,
+        "endChar": 12
+      },
+      "revId": "61ad65581afb95809141a2e44e5d460745d56e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ca86b7f_b973dc70",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-07T10:51:23Z",
       "side": 1,
       "message": "This should be a \"\u003e\u003d\", shouldn\u0027t it? At least if you use a fetch_add.",
+      "range": {
+        "startLine": 1688,
+        "startChar": 25,
+        "endLine": 1688,
+        "endChar": 27
+      },
+      "revId": "61ad65581afb95809141a2e44e5d460745d56e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c82d7c8_5a842a9b",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-07T12:17:01Z",
+      "side": 1,
+      "message": "Right, if we switch to `fetch_add` we also need to adapt this.",
+      "parentUuid": "2ca86b7f_b973dc70",
       "range": {
         "startLine": 1688,
         "startChar": 25,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "015e6b6e_475b604b",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1709,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-07T12:17:01Z",
+      "side": 1,
+      "message": "Right, it generally performs better. I was afraid that we might overrun the counter too much, in the extreme case leading to overflows. I\u0027ll add a CHECK to guard against that, and then switch to `fetch_add`.",
+      "parentUuid": "110b3d08_2d494d9b",
+      "range": {
+        "startLine": 1709,
+        "startChar": 31,
+        "endLine": 1709,
+        "endChar": 52
+      },
+      "revId": "61ad65581afb95809141a2e44e5d460745d56e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "784a3b24_480d710d",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-11-07T10:51:23Z",
       "side": 1,
       "message": "What\u0027s your reason to use lambdas and std::function here instead of static functions which get some pointers passed in? I guess the functions are big enough that the std::function overhead does not matter so much. But is the code so much more beautiful with the std::function?",
+      "range": {
+        "startLine": 1718,
+        "startChar": 6,
+        "endLine": 1718,
+        "endChar": 30
+      },
+      "revId": "61ad65581afb95809141a2e44e5d460745d56e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9190f111_7dfce851",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-07T12:17:01Z",
+      "side": 1,
+      "message": "I like lambdas for multiple reasons:\n1) lambdas are function-local,\n2) it\u0027s easy to capture values or references from the environment,\n3) lambdas can access private fields.\n\nThis allows to access everything pretty much like if the helper lambdas would just be inlined in the code (but with more structure, thus more readable).\nIn this case, the allocator and the mutex are easily accessible from the lambdas.\n\nI switched to private methods in PS4, but I think that PS3 reads nicer.\nWDYT?",
+      "parentUuid": "784a3b24_480d710d",
       "range": {
         "startLine": 1718,
         "startChar": 6,
