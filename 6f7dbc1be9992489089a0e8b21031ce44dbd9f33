@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d08eb39_a7bc93e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2022-11-08T08:57:34Z",
+      "side": 1,
+      "message": "Thanks! LGTM, with one question!",
+      "revId": "6f7dbc1be9992489089a0e8b21031ce44dbd9f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb56701_a0a5fa0e",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2022-11-08T08:57:34Z",
+      "side": 1,
+      "message": "Does this need a call to NextLine() to commit the message?",
+      "revId": "6f7dbc1be9992489089a0e8b21031ce44dbd9f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b3382b_d078f6f3",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2022-11-08T08:57:34Z",
+      "side": 1,
+      "message": "as above.",
+      "revId": "6f7dbc1be9992489089a0e8b21031ce44dbd9f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
