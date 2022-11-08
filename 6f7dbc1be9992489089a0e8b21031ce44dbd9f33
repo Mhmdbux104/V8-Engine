@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b1dc50_b275be71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-08T11:00:54Z",
+      "side": 1,
+      "message": "Thanks for the review! Question answered; landing.",
+      "revId": "6f7dbc1be9992489089a0e8b21031ce44dbd9f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eb56701_a0a5fa0e",
@@ -35,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11e33b5_8a3e9cdb",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-08T11:00:54Z",
+      "side": 1,
+      "message": "No, it doesn\u0027t. The `MultiLineStringBuilder` takes care of that automatically.",
+      "parentUuid": "3eb56701_a0a5fa0e",
+      "revId": "6f7dbc1be9992489089a0e8b21031ce44dbd9f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96b3382b_d078f6f3",
@@ -48,6 +83,24 @@
       "writtenOn": "2022-11-08T08:57:34Z",
       "side": 1,
       "message": "as above.",
+      "revId": "6f7dbc1be9992489089a0e8b21031ce44dbd9f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd3f46e_a79030e6",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-08T11:00:54Z",
+      "side": 1,
+      "message": "Same.",
+      "parentUuid": "96b3382b_d078f6f3",
       "revId": "6f7dbc1be9992489089a0e8b21031ce44dbd9f33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
