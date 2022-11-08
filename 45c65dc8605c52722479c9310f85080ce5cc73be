@@ -280,6 +280,30 @@
       },
       "revId": "45c65dc8605c52722479c9310f85080ce5cc73be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1338edf0_f2ead02a",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-08T15:38:56Z",
+      "side": 1,
+      "message": "Can we always double-align the buffer and have a comment that this is ncessary for saving simd registers? (I am not worried of even more alignment in future if it\u0027s really needed.)",
+      "parentUuid": "ea0476e0_cb85f133",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 9
+      },
+      "revId": "45c65dc8605c52722479c9310f85080ce5cc73be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
