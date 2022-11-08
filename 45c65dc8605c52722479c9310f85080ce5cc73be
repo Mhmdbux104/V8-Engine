@@ -16,6 +16,92 @@
       "message": "I will try to rewrite the low-level functions with `__attribute__((naked))` and skip the custom headers, but (if it works) it\u0027s going to be a simple change. Other than that, this CL is ready, so let\u0027s start with it. Thanks!",
       "revId": "45c65dc8605c52722479c9310f85080ce5cc73be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27072c73_ed32e603",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-08T11:59:39Z",
+      "side": 1,
+      "message": "+Anton here",
+      "revId": "45c65dc8605c52722479c9310f85080ce5cc73be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697717ad_a771f726",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-08T11:59:39Z",
+      "side": 1,
+      "message": "This is what may be confusing for the compiler: We need to pass along `registers` to the callback and visit them separately.",
+      "range": {
+        "startLine": 184,
+        "startChar": 36,
+        "endLine": 184,
+        "endChar": 45
+      },
+      "revId": "45c65dc8605c52722479c9310f85080ce5cc73be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6648daaf_0e7a38f6",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-08T11:59:39Z",
+      "side": 1,
+      "message": "Skimming the CL, I don\u0027t see any value here. We need to keep around all the assembly helpers as well anyways. I think we can remove it for now.",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "45c65dc8605c52722479c9310f85080ce5cc73be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "214c731a_0789415a",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-08T11:59:39Z",
+      "side": 1,
+      "message": "Why do we care about alignment in here? It should be regular struct that we can iterate or pointers.",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 9
+      },
+      "revId": "45c65dc8605c52722479c9310f85080ce5cc73be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
