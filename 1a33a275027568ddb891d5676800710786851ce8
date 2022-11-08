@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "930f45ad_6eb69382",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-08T09:58:08Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "1a33a275027568ddb891d5676800710786851ce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a104b5_01cc0feb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-08T09:58:08Z",
+      "side": 1,
+      "message": "PTAL\n\nThe CL should be complete apart from updating Node. I will wait with landing this CL until Node gets updates.",
+      "revId": "1a33a275027568ddb891d5676800710786851ce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
