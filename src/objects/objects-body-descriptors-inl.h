@@ -1517,6 +1517,26 @@ class CallHandlerInfo::BodyDescriptor final : public BodyDescriptorBase {
   static inline int SizeOf(Map map, HeapObject object) { return kSize; }
 };
 
+class Script::BodyDescriptor final : public BodyDescriptorBase {
+ public:
+
+  static bool IsValidSlot(Map map, HeapObject obj, int offset) {
+    return offset < Script::kScriptNamePreHashOffset;
+  }
+
+  template <typename ObjectVisitor>
+  static inline void IterateBody(Map map, HeapObject obj, int object_size,
+                                 ObjectVisitor* v) {
+    IteratePointers(obj, HeapObject::kHeaderSize,
+                    Script::kScriptNamePreHashOffset, v);
+  }
+
+  static inline int SizeOf(Map map, HeapObject object) {
+    return map.instance_size();
+  }
+};
+
+
 #include "torque-generated/objects-body-descriptors-inl.inc"
 
 }  // namespace internal
