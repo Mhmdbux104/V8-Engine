@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99c9ca5_7f1bce1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-11-08T05:45:51Z",
+      "side": 1,
+      "message": "Hi Toon,\n\nCould you please review this patch?",
+      "revId": "b4b57ce5e7ec43ec05dc73da24c757cabdfb5057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

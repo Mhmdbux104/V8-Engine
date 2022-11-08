@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc33159d_027b019d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-11-08T05:45:51Z",
+      "side": 1,
+      "message": "Thanks for your review!",
+      "parentUuid": "30618420_6b6d22ca",
+      "revId": "31baa6933cdc17ea6c808f3f907f2b6478d5d14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "469d706b_7a54c98b",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-11-07T11:17:52Z",
       "side": 1,
       "message": "nit: I think we should use `Word32Or` here. The semantics of loads of small integer values is guaranteed to produce sign- or zero-extended Word32 values.",
+      "range": {
+        "startLine": 10729,
+        "startChar": 12,
+        "endLine": 10729,
+        "endChar": 18
+      },
+      "revId": "31baa6933cdc17ea6c808f3f907f2b6478d5d14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7059e2e2_f2a3a301",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 10729,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-11-08T05:45:51Z",
+      "side": 1,
+      "message": "I changed opcode to Word32Or, and the two operands to Word32T and Uint32Constant.",
+      "parentUuid": "469d706b_7a54c98b",
       "range": {
         "startLine": 10729,
         "startChar": 12,
