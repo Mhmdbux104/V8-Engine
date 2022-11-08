@@ -2074,6 +2074,19 @@ void MaglevGraphBuilder::VisitGetKeyedProperty() {
       break;
     }
 
+    case compiler::ProcessedFeedback::kNamedAccess: {
+      ValueNode* key = GetAccumulatorTagged();
+      compiler::NameRef name = processed_feedback.AsNamedAccess().name();
+      AddNewNode<CheckValue>({key}, name);
+      if (TryReuseKnownPropertyLoad(object, name)) return;
+      if (TryBuildNamedAccess(object, object,
+                              processed_feedback.AsNamedAccess(),
+                              compiler::AccessMode::kLoad)) {
+        return;
+      }
+      break;
+    }
+
     default:
       break;
   }
