@@ -38,8 +38,14 @@ class StackMemory {
   static StackMemory* GetCurrentStackView(Isolate* isolate);
 
   ~StackMemory();
-  void* jslimit() const { return limit_ + kJSLimitOffsetKB * KB; }
-  Address base() const { return reinterpret_cast<Address>(limit_ + size_); }
+  void* jslimit() const {
+    return (active_segment_ ? active_segment_->limit_ : limit_) +
+           kJSLimitOffsetKB * KB;
+  }
+  Address base() const {
+    return active_segment_ ? active_segment_->base()
+                           : reinterpret_cast<Address>(limit_ + size_);
+  }
   JumpBuffer* jmpbuf() { return &jmpbuf_; }
   int id() { return id_; }
 
@@ -50,7 +56,35 @@ class StackMemory {
 
   // Track external memory usage for Managed<StackMemory> objects.
   size_t owned_size() { return sizeof(StackMemory) + (owned_ ? size_ : 0); }
+  size_t used_size() {
+    size_t size = first_segment_->size_;
+    auto segment = first_segment_;
+    while (segment != active_segment_) {
+      segment = segment->next_segment_;
+      size += segment->size_;
+    }
+    return size;
+  }
   bool IsActive() { return jmpbuf_.state == JumpBuffer::Active; }
+  bool Grow();
+  void Shrink();
+
+  class StackSegment {
+   public:
+    Address base() const { return reinterpret_cast<Address>(limit_ + size_); }
+
+   private:
+    explicit StackSegment(size_t size);
+    ~StackSegment();
+    byte* limit_;
+    size_t size_;
+
+    // References to segments of segmented stack
+    StackSegment* next_segment_ = nullptr;
+    StackSegment* prev_segment_ = nullptr;
+
+    friend class StackMemory;
+  };
 
  private:
 #ifdef DEBUG
@@ -74,6 +108,9 @@ class StackMemory {
   // Stacks form a circular doubly linked list per isolate.
   StackMemory* next_ = this;
   StackMemory* prev_ = this;
+
+  StackSegment* first_segment_ = nullptr;
+  StackSegment* active_segment_ = nullptr;
 };
 
 }  // namespace v8::internal::wasm

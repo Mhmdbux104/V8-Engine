@@ -38,6 +38,7 @@ void ThreadLocalTop::Clear() {
   failed_access_check_callback_ = nullptr;
   thread_in_wasm_flag_address_ = kNullAddress;
   stack_ = ::heap::base::Stack();
+  new_frame_base_ = kNullAddress;
 }
 
 void ThreadLocalTop::Initialize(Isolate* isolate) {

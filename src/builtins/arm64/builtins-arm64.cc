@@ -4752,7 +4752,7 @@ void Builtins::Generate_WasmOnStackReplace(MacroAssembler* masm) {
 
 void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
                                SaveFPRegsMode save_doubles, ArgvMode argv_mode,
-                               bool builtin_exit_frame) {
+                               bool builtin_exit_frame, bool do_stack_check) {
   // The Abort mechanism relies on CallRuntime, which in turn relies on
   // CEntry, so until this stub has been generated, we have to use a
   // fall-back Abort mechanism.
@@ -4792,6 +4792,8 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   const Register& argv = x21;
   const Register& argc = x22;
   const Register& target = x23;
+  const Register& old_sp = x24;
+  const Register& stack_switch = x25;
 
   // Derive argv from the stack pointer so that it points to the first argument
   // (arg[argc-2]), or just below the receiver in case there are no arguments.
@@ -4804,13 +4806,12 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   }
 
   // Reserve three slots to preserve x21-x23 callee-saved registers.
-  int extra_stack_space = 3;
+  int extra_stack_space = 5;
   // Enter the exit frame.
   FrameScope scope(masm, StackFrame::MANUAL);
   __ EnterExitFrame(
       save_doubles == SaveFPRegsMode::kSave, x10, extra_stack_space,
       builtin_exit_frame ? StackFrame::BUILTIN_EXIT : StackFrame::EXIT);
-
   // Poke callee-saved registers into reserved space.
   __ Poke(argv, 1 * kSystemPointerSize);
   __ Poke(argc, 2 * kSystemPointerSize);
@@ -4824,6 +4825,71 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   __ Mov(argc, argc_input);
   __ Mov(target, target_input);
   __ Mov(argv, temp_argv);
+
+  if (do_stack_check) {
+    __ Poke(stack_switch, 4 * kSystemPointerSize);
+    __ Poke(old_sp, 5 * kSystemPointerSize);
+
+    __ Mov(stack_switch, 0);
+    __ Mov(old_sp, sp);
+
+    Label no_stack_overflow;
+    const Register& stack_gap_input = x2;
+    UseScratchRegisterScope temps(masm);
+    Register scratch = temps.AcquireX();
+    __ LoadStackLimit(scratch, StackLimitKind::kInterruptStackLimit);
+    __ Add(scratch, scratch, stack_gap_input);
+    __ Cmp(sp, scratch);
+    __ B(gt, &no_stack_overflow);
+    // stack overflow
+    ExternalReference grow_stack_fn =
+        ExternalReference::Create(Runtime::kWasmStackGrow);
+    {
+      __ SmiTag(stack_gap_input);
+      __ Push(stack_gap_input, padreg);
+      __ Mov(x0, 1);           // argc.
+      __ SlotAddress(x1, x0);  // argv.
+      __ Mov(x2, ExternalReference::isolate_address(masm->isolate()));
+      __ CallCFunction(grow_stack_fn, 3);
+      // clean grow_stack_fn params
+      __ Add(sp, sp, 2 * kSystemPointerSize);
+    }
+    // __ CallRuntime(Runtime::kWasmStackGrow);
+    const Register& grow_result = x0;
+    Label throw_stack_overflow;
+    __ SmiUntag(grow_result);
+    __ Cmp(grow_result, 0);
+    __ B(eq, &throw_stack_overflow);
+
+    // interruption was handled
+    __ Cmp(grow_result, 2);
+    __ B(eq, &no_stack_overflow);
+
+    ExternalReference new_frame_base_address = ExternalReference::Create(
+        IsolateAddressId::kNewFrameBaseAddress, masm->isolate());
+    __ Mov(scratch, new_frame_base_address);
+    const Register& new_sp = x2;
+    __ Ldr(new_sp, MemOperand(scratch));
+    // reset new frame base
+    __ Str(xzr, MemOperand(scratch));
+
+    __ Mov(stack_switch, 1);
+
+    // switch sp to new frame
+    __ Mov(sp, new_sp);
+    __ jmp(&no_stack_overflow);
+
+    __ bind(&throw_stack_overflow);
+    {
+      __ CallRuntime(Runtime::kThrowStackOverflow);
+      if (argv_mode == ArgvMode::kStack) {
+        __ DropArguments(argc);
+      }
+      __ Ret();
+    }
+
+    __ bind(&no_stack_overflow);
+  }
 
   // x21 : argv
   // x22 : argc
@@ -4863,8 +4929,11 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   __ Mov(x0, argc);
   __ Mov(x1, argv);
   __ Mov(x2, ExternalReference::isolate_address(masm->isolate()));
-
-  __ StoreReturnAddressAndCall(target);
+  if (do_stack_check) {
+    __ StoreReturnAddressAndCall(target, old_sp);
+  } else {
+    __ StoreReturnAddressAndCall(target);
+  }
 
   // Result returned in x0 or x1:x0 - do not destroy these registers!
 
@@ -4884,6 +4953,28 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
 
   // Restore callee-saved registers x21-x23.
   __ Mov(x11, argc);
+
+  if (do_stack_check) {
+    Label no_stack_change;
+    __ cmp(xzr, stack_switch);
+    __ B(eq, &no_stack_change);
+    __ Mov(sp, old_sp);
+    // shrink stack back
+    __ Push(x0, x1, x11, padreg);
+    ExternalReference shrink_stack_fn =
+        ExternalReference::Create(Runtime::kWasmStackShrink);
+    {
+      __ Mov(x0, 0);  // argc.
+      __ Mov(x1, 0);  // argv.
+      __ Mov(x2, ExternalReference::isolate_address(masm->isolate()));
+      __ CallCFunction(shrink_stack_fn, 3);
+    }
+    __ Pop(padreg, x11, x1, x0);
+    // __ DebugBreak();
+    __ bind(&no_stack_change);
+    __ Peek(stack_switch, 4 * kSystemPointerSize);
+    __ Peek(old_sp, 5 * kSystemPointerSize);
+  }
 
   __ Peek(argv, 1 * kSystemPointerSize);
   __ Peek(argc, 2 * kSystemPointerSize);

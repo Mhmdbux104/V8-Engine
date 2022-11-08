@@ -3267,6 +3267,10 @@ void LiftoffAssembler::StackCheck(Label* ool_code, Register limit_address) {
   B(ool_code, ls);
 }
 
+void LiftoffAssembler::MigrateStack(Register new_sp) {
+  Mov(sp, new_sp);
+}
+
 void LiftoffAssembler::CallTrapCallbackForTesting() {
   CallCFunction(ExternalReference::wasm_call_trap_callback_for_testing(), 0);
 }
