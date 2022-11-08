@@ -16,6 +16,132 @@
       "message": "PTAL; there are more validation paths in the module compiler that can be merged, but this should already fix the regressions.",
       "revId": "a5cdc457480e5985a2c85b79753878adacdb1d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe66c76_f7302e9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-08T06:51:19Z",
+      "side": 1,
+      "message": "LGTM. Just some naming issues. Feel free to ignore them.",
+      "revId": "a5cdc457480e5985a2c85b79753878adacdb1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a30cecf_6df64b1e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2553,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-08T06:51:19Z",
+      "side": 1,
+      "message": "Should this be `ValidateLazilyCompiledFunctions`? It seems like it only validates functions which get compiled lazily.",
+      "range": {
+        "startLine": 2553,
+        "startChar": 10,
+        "endLine": 2553,
+        "endChar": 27
+      },
+      "revId": "a5cdc457480e5985a2c85b79753878adacdb1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b21b8020_95746778",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-08T06:51:19Z",
+      "side": 1,
+      "message": "Could this function also just use `v8_flags.wasm_lazy_compilation` directly?",
+      "range": {
+        "startLine": 2560,
+        "startChar": 7,
+        "endLine": 2560,
+        "endChar": 31
+      },
+      "revId": "a5cdc457480e5985a2c85b79753878adacdb1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583aa49b_fddf84ad",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2568,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-08T06:51:19Z",
+      "side": 1,
+      "message": "Should we add a getter to the `WasmModule` for the declared functions? I saw you using this line here repeatedly.",
+      "range": {
+        "startLine": 2567,
+        "startChar": 2,
+        "endLine": 2568,
+        "endChar": 73
+      },
+      "revId": "a5cdc457480e5985a2c85b79753878adacdb1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb199af_f9408a03",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2575,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-08T06:51:19Z",
+      "side": 1,
+      "message": "This flag is true if the function gets compiled lazily or not. Should it maybe be called `is_lazily_compiled_function`?",
+      "range": {
+        "startLine": 2575,
+        "startChar": 9,
+        "endLine": 2575,
+        "endChar": 42
+      },
+      "revId": "a5cdc457480e5985a2c85b79753878adacdb1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85194cb7_4585dab3",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2693,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-08T06:51:19Z",
+      "side": 1,
+      "message": "Can you add in the comment that here we only have to validate lazily-compiled functions, because other functions get validated later during compilation anyways?\n\nI just wondered if this could change the error message, if there are lazily-compiled and eagerly-compiled functions in one module. But the AsyncCompileJob decodes the whole module anyways again for the error message.",
+      "revId": "a5cdc457480e5985a2c85b79753878adacdb1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
