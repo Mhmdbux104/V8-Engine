@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce67cefa_357473a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-11-08T17:05:16Z",
+      "side": 1,
+      "message": "First round of comments addressed.\nI\u0027m leaving the refactoring of the Stack object for a subsequent CL.\nPTAL.",
+      "revId": "e00ed01c1d75af66460d2bcceaac3493c855c5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
