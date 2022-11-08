@@ -1071,17 +1071,46 @@ namespace internal {
   TFJ(AsyncIteratorValueUnwrap, kJSArgcReceiverSlots + 1, kReceiver, kValue)   \
                                                                                \
   /* CEntry */                                                                 \
-  ASM(CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit, CEntryDummy)    \
-  ASM(CEntry_Return1_DontSaveFPRegs_ArgvOnStack_BuiltinExit,                   \
+  ASM(CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_NoStackCheck,    \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return1_DontSaveFPRegs_ArgvOnStack_BuiltinExit_NoStackCheck,      \
       CEntry1ArgvOnStack)                                                      \
-  ASM(CEntry_Return1_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit, CEntryDummy) \
-  ASM(CEntry_Return1_SaveFPRegs_ArgvOnStack_NoBuiltinExit, CEntryDummy)        \
-  ASM(CEntry_Return1_SaveFPRegs_ArgvOnStack_BuiltinExit, CEntryDummy)          \
-  ASM(CEntry_Return2_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit, CEntryDummy)    \
-  ASM(CEntry_Return2_DontSaveFPRegs_ArgvOnStack_BuiltinExit, CEntryDummy)      \
-  ASM(CEntry_Return2_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit, CEntryDummy) \
-  ASM(CEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit, CEntryDummy)        \
-  ASM(CEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit, CEntryDummy)          \
+  ASM(CEntry_Return1_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit_NoStackCheck, \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return1_SaveFPRegs_ArgvOnStack_NoBuiltinExit_NoStackCheck,        \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return1_SaveFPRegs_ArgvOnStack_BuiltinExit_NoStackCheck,          \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_NoStackCheck,    \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_DontSaveFPRegs_ArgvOnStack_BuiltinExit_NoStackCheck,      \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit_NoStackCheck, \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit_NoStackCheck,        \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit_NoStackCheck,          \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_StackCheck,      \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return1_DontSaveFPRegs_ArgvOnStack_BuiltinExit_StackCheck,        \
+      CEntry1ArgvOnStack)                                                      \
+  ASM(CEntry_Return1_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit_StackCheck,   \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return1_SaveFPRegs_ArgvOnStack_NoBuiltinExit_StackCheck,          \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return1_SaveFPRegs_ArgvOnStack_BuiltinExit_StackCheck,            \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_StackCheck,      \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_DontSaveFPRegs_ArgvOnStack_BuiltinExit_StackCheck,        \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_DontSaveFPRegs_ArgvInRegister_NoBuiltinExit_StackCheck,   \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_SaveFPRegs_ArgvOnStack_NoBuiltinExit_StackCheck,          \
+      CEntryDummy)                                                             \
+  ASM(CEntry_Return2_SaveFPRegs_ArgvOnStack_BuiltinExit_StackCheck,            \
+      CEntryDummy)                                                             \
   ASM(DirectCEntry, CEntryDummy)                                               \
                                                                                \
   /* String helpers */                                                         \
@@ -1991,5 +2020,38 @@ namespace internal {
 
 }  // namespace internal
 }  // namespace v8
+
+#define BUILTIN_CENTRY_SC(F, SEP, ...) \
+  F(__VA_ARGS__, NoStackCheck, false)  \
+  SEP                                  \
+  F(__VA_ARGS__, StackCheck, true)
+
+#define BUILTIN_CENTRY_BE(F, SEP, ...)                         \
+  BUILTIN_CENTRY_SC(F, SEP, __VA_ARGS__, NoBuiltinExit, false) \
+  SEP                                                          \
+  BUILTIN_CENTRY_SC(F, SEP, __VA_ARGS__, BuiltinExit, true)
+
+#define BUILTIN_CENTRY_MULTIPLY(F, SEP, ...)                                \
+  BUILTIN_CENTRY_SC(F, SEP, __VA_ARGS__,                                    \
+                    DontSaveFPRegs, SaveFPRegsMode::kIgnore,                \
+                    ArgvInRegister, ArgvMode::kRegister,                    \
+                    NoBuiltinExit, false)                                   \
+  SEP                                                                       \
+  BUILTIN_CENTRY_BE(F, SEP, __VA_ARGS__,                                    \
+                    DontSaveFPRegs, SaveFPRegsMode::kIgnore,                \
+                    ArgvOnStack, ArgvMode::kStack)                          \
+  SEP                                                                       \
+  BUILTIN_CENTRY_BE(F, SEP, __VA_ARGS__, SaveFPRegs, SaveFPRegsMode::kSave, \
+                    ArgvOnStack, ArgvMode::kStack)
+
+#define BUILTIN_CENTRY_WITH_SEP(F, SEP)       \
+  BUILTIN_CENTRY_MULTIPLY(F, SEP, Return1, 1) \
+  SEP                                         \
+  BUILTIN_CENTRY_MULTIPLY(F, SEP, Return2, 2)
+
+#define BUILTIN_CENTRY_EMPTY_SEP
+
+#define BUILTIN_CENTRY(F) \
+  BUILTIN_CENTRY_WITH_SEP(F, BUILTIN_CENTRY_EMPTY_SEP)
 
 #endif  // V8_BUILTINS_BUILTINS_DEFINITIONS_H_
