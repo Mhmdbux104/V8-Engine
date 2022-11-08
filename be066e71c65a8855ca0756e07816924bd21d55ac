@@ -51,6 +51,24 @@
       "parentUuid": "d7e68a1a_d49790e2",
       "revId": "be066e71c65a8855ca0756e07816924bd21d55ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d43feb6_d2aac620",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-08T17:43:05Z",
+      "side": 1,
+      "message": "I ran it locally on Jetstream. The local results were noisy but I think I saw about 2-3% improvement with MinorMC in total score. It\u0027s a bit hard to be 100% sure how beneficial it is unfortunately.",
+      "parentUuid": "2c982d8e_1cff524d",
+      "revId": "be066e71c65a8855ca0756e07816924bd21d55ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

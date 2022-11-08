@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed498e17_9b72d12d",
+        "filename": "src/heap/allocation-observer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-08T17:43:05Z",
+      "side": 1,
+      "message": "Obsolete",
+      "parentUuid": "d10610f5_d07af64f",
+      "range": {
+        "startLine": 54,
+        "startChar": 15,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "9bba4e532f7b06c2b5422cf2fc81582cf445daf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f2326cd_5dbc1dbb",
