@@ -16,6 +16,23 @@
       "message": "Hey Tobias, PTAL!\nI\u0027m not entirely sure this is the right fix. I tried letting the instruction selector perform the shift as part of the 32-bit AND, but that leads to incorrect results, presumably because then the 32-bit truncation happens before the shift, and so yields invalid results. In that case, I guess not attempting to perform both operations at once is the right thing to do. WDYT?\nAlso this issue only seems to happen with turboshaft, but I\u0027m not sure why.",
       "revId": "eb56782db5dd0dfaca61c081a78e03eefa44f020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1abe7e98_c0171736",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-08T09:18:46Z",
+      "side": 1,
+      "message": "Thanks a lot for this fix!",
+      "revId": "eb56782db5dd0dfaca61c081a78e03eefa44f020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
