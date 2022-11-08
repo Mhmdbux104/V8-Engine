@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "e4deb497909f91965ff6a376dce00431845bded3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff241f3_11c94db8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-08T15:08:29Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "e4deb497909f91965ff6a376dce00431845bded3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb3ebd7_cfb73e41",
+        "filename": "lib/lib.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-08T15:08:29Z",
+      "side": 1,
+      "message": "nit: `is not None`",
+      "range": {
+        "startLine": 348,
+        "startChar": 20,
+        "endLine": 348,
+        "endChar": 29
+      },
+      "revId": "e4deb497909f91965ff6a376dce00431845bded3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
