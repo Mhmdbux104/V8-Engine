@@ -3560,12 +3560,16 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
                                  InstructionOperand* destination) {
   Arm64OperandConverter g(this, nullptr);
   // Helper function to write the given constant to the dst register.
-  auto MoveConstantToRegister = [&](Register dst, Constant src) {
+  auto MoveConstantToRegister = [&](Register dst, Constant src,
+                                    bool compressed) {
     if (src.type() == Constant::kHeapObject) {
       Handle<HeapObject> src_object = src.ToHeapObject();
       RootIndex index;
       if (IsMaterializableFromRoot(src_object, &index)) {
-        __ LoadRoot(dst, index);
+        if (compressed)
+          __ LoadTaggedRoot(dst, index);
+        else
+          __ LoadRoot(dst, index);
       } else {
         __ Mov(dst, src_object);
       }
@@ -3573,7 +3577,10 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
       Handle<HeapObject> src_object = src.ToHeapObject();
       RootIndex index;
       if (IsMaterializableFromRoot(src_object, &index)) {
-        __ LoadRoot(dst, index);
+        if (compressed)
+          __ LoadTaggedRoot(dst, index);
+        else
+          __ LoadRoot(dst, index);
       } else {
         // TODO(v8:8977): Even though this mov happens on 32 bits (Note the
         // .W()) and we are passing along the RelocInfo, we still haven't made
@@ -3646,7 +3653,11 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
     case MoveType::kConstantToRegister: {
       Constant src = g.ToConstant(source);
       if (destination->IsRegister()) {
-        MoveConstantToRegister(g.ToRegister(destination), src);
+        MachineRepresentation rep =
+            LocationOperand::cast(destination)->representation();
+        bool compressed = (rep == MachineRepresentation::kCompressed ||
+                           rep == MachineRepresentation::kCompressedPointer);
+        MoveConstantToRegister(g.ToRegister(destination), src, compressed);
       } else {
         VRegister dst = g.ToDoubleRegister(destination);
         if (destination->IsFloatRegister()) {
@@ -3664,7 +3675,7 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
       if (destination->IsStackSlot()) {
         UseScratchRegisterScope scope(tasm());
         Register temp = scope.AcquireX();
-        MoveConstantToRegister(temp, src);
+        MoveConstantToRegister(temp, src, false);
         __ Str(temp, dst);
       } else if (destination->IsFloatStackSlot()) {
         if (base::bit_cast<int32_t>(src.ToFloat32()) == 0) {

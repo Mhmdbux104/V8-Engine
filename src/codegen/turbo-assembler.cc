@@ -38,6 +38,12 @@ Address TurboAssemblerBase::BuiltinEntry(Builtin builtin) {
   return d.InstructionStartOfBuiltin(builtin);
 }
 
+Tagged_t TurboAssemblerBase::ReadOnlyRootPtr(RootIndex index) {
+  DCHECK(RootsTable::IsReadOnly(index));
+  DCHECK(isolate()->static_read_only_roots());
+  return V8HeapCompressionScheme::CompressTagged(isolate_->root(index).ptr());
+}
+
 void TurboAssemblerBase::IndirectLoadConstant(Register destination,
                                               Handle<HeapObject> object) {
   CHECK(root_array_available_);
