@@ -1742,10 +1742,25 @@ void TurboAssembler::CanonicalizeNaN(const VRegister& dst,
   Fsub(dst, src, fp_zero);
 }
 
+void TurboAssembler::LoadTaggedRoot(Register destination, RootIndex index) {
+  ASM_CODE_COMMENT(this);
+#ifdef V8_EMBED_STATIC_CONSTANTS
+  // static constatns implies pointer compression is enabled
+  if (isolate()->static_read_only_roots() && RootsTable::IsReadOnly(index)) {
+    Mov(destination, ReadOnlyRootPtr(index));
+    return;
+  }
+#endif
+  Ldr(destination,
+      MemOperand(kRootRegister, RootRegisterOffsetForRootIndex(index)));
+}
+
 void TurboAssembler::LoadRoot(Register destination, RootIndex index) {
   ASM_CODE_COMMENT(this);
-  // TODO(jbramley): Most root values are constants, and can be synthesized
-  // without a load. Refer to the ARM back end for details.
+  if (isolate()->static_read_only_roots() && RootsTable::IsReadOnly(index)) {
+    DecompressTaggedPointer(destination, ReadOnlyRootPtr(index));
+    return;
+  }
   Ldr(destination,
       MemOperand(kRootRegister, RootRegisterOffsetForRootIndex(index)));
 }
@@ -3080,7 +3095,7 @@ void MacroAssembler::CompareRoot(const Register& obj, RootIndex index) {
   UseScratchRegisterScope temps(this);
   Register temp = temps.AcquireX();
   DCHECK(!AreAliased(obj, temp));
-  LoadRoot(temp, index);
+  LoadTaggedRoot(temp, index);
   CmpTagged(obj, temp);
 }
 
@@ -3187,6 +3202,12 @@ void TurboAssembler::DecompressTaggedPointer(const Register& destination,
                                              const Register& source) {
   ASM_CODE_COMMENT(this);
   Add(destination, kPtrComprCageBaseRegister, Operand(source, UXTW));
+}
+
+void TurboAssembler::DecompressTaggedPointer(const Register& destination,
+                                             Tagged_t immediate) {
+  ASM_CODE_COMMENT(this);
+  Add(destination, kPtrComprCageBaseRegister, Immediate(immediate));
 }
 
 void TurboAssembler::DecompressAnyTagged(const Register& destination,
