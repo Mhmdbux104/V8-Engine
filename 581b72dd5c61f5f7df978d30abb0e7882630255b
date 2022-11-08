@@ -16,6 +16,69 @@
       "message": "@jkummerow@chromium.org: Please take a look at ic.",
       "revId": "581b72dd5c61f5f7df978d30abb0e7882630255b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b04856_1e17bfc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-08T16:36:02Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "581b72dd5c61f5f7df978d30abb0e7882630255b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea492705_b2095b3e",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-08T16:36:02Z",
+      "side": 1,
+      "message": "How about moving `Is64() \u0026\u0026` into `IsBigInt64OpSupported`, so you only need to check one condition here and below?",
+      "range": {
+        "startLine": 423,
+        "startChar": 10,
+        "endLine": 423,
+        "endChar": 19
+      },
+      "revId": "581b72dd5c61f5f7df978d30abb0e7882630255b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e23773_9d2fb7f8",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-08T16:36:02Z",
+      "side": 1,
+      "message": "Why don\u0027t we need to check `Is64() \u0026\u0026` here? Is that a bug? (If you move that check into the helper, this comment is obsolete.)",
+      "range": {
+        "startLine": 797,
+        "startChar": 6,
+        "endLine": 797,
+        "endChar": 27
+      },
+      "revId": "581b72dd5c61f5f7df978d30abb0e7882630255b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
