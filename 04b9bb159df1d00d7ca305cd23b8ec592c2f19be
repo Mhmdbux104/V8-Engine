@@ -34,6 +34,24 @@
       "parentUuid": "fc756ee3_6a266c5d",
       "revId": "04b9bb159df1d00d7ca305cd23b8ec592c2f19be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc884051_9d3c7587",
+        "filename": "gni/snapshot_toolchain.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2022-11-08T19:26:33Z",
+      "side": 1,
+      "message": "There\u0027s a bot here: https://ci.chromium.org/p/chromium/builders/ci/win32-arm64-rel It\u0027s fyi-only atm. We don\u0027t ship chrome/win/arm binaries, but Edge does ship win/arm binaries.\n\nI think line 86 sets it to blank so that we can reach the line down here.\n\nWho\u0027s a good person to talk to about v8_snapshot_toolchain?",
+      "parentUuid": "232e7a38_b2a4f1a7",
+      "revId": "04b9bb159df1d00d7ca305cd23b8ec592c2f19be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
