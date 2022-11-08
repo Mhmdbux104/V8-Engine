@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7c6792_146c7fe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-08T18:30:46Z",
+      "side": 1,
+      "message": "Also memory sheriff FYI. Revert was speculative, please assess.\n\nWe are for instance hitting this dcheck:\n# Fatal error in ../../v8/src/objects/shared-function-info-inl.h, line 588\n# Debug check failed: data.IsInterpreterData().\n#\n#\n#\n#FailureMessage Object: 0x7ff7b95d64500   Chromium Framework                  0x0000000131db9632 base::debug::CollectStackTrace(void**, unsigned long) + 18\n1   Chromium Framework                  0x0000000131c7eba3 base::debug::StackTrace::StackTrace() + 19\n2   Chromium Framework                  0x0000000134179c9d gin::(anonymous namespace)::PrintStackTrace() + 45\n3   Chromium Framework                  0x0000000133e1c8f7 V8_Fatal(char const*, int, char const*, ...) + 327\n4   Chromium Framework                  0x0000000133e1c355 v8::base::(anonymous namespace)::DefaultDcheckHandler(char const*, int, char const*) + 21\n5   Chromium Framework                  0x000000012d82df3f v8::internal::SharedFunctionInfo::GetActiveBytecodeArray() const + 527\n6   Chromium Framework                  0x000000012d7f3bff v8::internal::BytecodeArray v8::internal::SharedFunctionInfo::GetBytecodeArray\u003cv8::internal::Isolate\u003e(v8::internal::Isolate*) const + 447\n7   Chromium Framework                  0x000000012dc418a6 v8::internal::MarkCompactCollector::ProcessOldCodeCandidates() + 342\n8   Chromium Framework                  0x000000012dc3a201 v8::internal::MarkCompactCollector::ClearNonLiveReferences() + 2593\n9   Chromium Framework                  0x000000012dc385f2 v8::internal::MarkCompactCollector::CollectGarbage() + 34\n10  Chromium Framework                  0x000000012dc093b6 v8::internal::Heap::MarkCompact() + 598\n11  Chromium Framework                  0x000000012dc06d7d v8::internal::Heap::PerformGarbageCollection(v8::internal::GarbageCollector, v8::internal::GarbageCollectionReason, char const*) + 2269\n12  Chromium Framework                  0x000000012dc042a6 v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace, v8::internal::GarbageCollectionReason, v8::GCCallbackFlags) + 1686\n13  Chromium Framework                  0x000000012dc0358f v8::internal::Heap::HandleGCRequest() + 223\n14  Chromium Framework                  0x000000012db58d96 v8::internal::StackGuard::HandleInterrupts() + 630\n15  Chromium Framework                  0x000000012e33747a v8::internal::__RT_impl_Runtime_StackGuardWithGap(v8::internal::Arguments\u003c(v8::internal::ArgumentsType)0\u003e, v8::internal::Isolate*) + 426\n16  Chromium Framework                  0x000000012e336f49 v8::internal::Runtime_StackGuardWithGap(int, unsigned long*, v8::internal::Isolate*) + 185",
+      "revId": "89fb58a83d6a0a66525b2a305a741a02c214ea1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
