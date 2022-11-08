@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ad09f2_7fe80917",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-11-08T16:23:17Z",
+      "side": 1,
+      "message": "PTAL (see crbug for context).",
+      "revId": "4f5a57300df0aca04efb0cce7b2a8c13cdbe321a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea01fc74_0a91a32c",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-11-08T16:23:17Z",
+      "side": 1,
+      "message": "Note that this function didn\u0027t seem to have any use before this change, so changing it should be safe.",
+      "revId": "4f5a57300df0aca04efb0cce7b2a8c13cdbe321a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
