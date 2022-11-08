@@ -49,6 +49,8 @@ class MarkingBarrier {
     return marking_barrier_type_ == MarkingBarrierType::kMinor;
   }
 
+  Heap* heap() const { return heap_; }
+
  private:
   inline bool ShouldMarkObject(HeapObject value) const;
   inline bool WhiteToGreyAndPush(HeapObject value);
