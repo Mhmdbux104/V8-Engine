@@ -2397,6 +2397,8 @@ class Heap {
 
   bool evacuation_ = false;
 
+  bool minor_gc_task_observer_removed_ = false;
+
   std::unique_ptr<third_party_heap::Heap> tp_heap_;
 
   MarkingState marking_state_;
@@ -2448,6 +2450,7 @@ class Heap {
   friend class Space;
   friend class Sweeper;
   friend class UnifiedHeapMarkingState;
+  friend class YoungGenerationTaskObserver;
   friend class heap::TestMemoryAllocatorScope;
   friend class third_party_heap::Heap;
   friend class third_party_heap::Impl;
