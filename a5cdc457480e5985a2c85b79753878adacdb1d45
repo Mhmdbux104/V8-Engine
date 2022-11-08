@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa5cbd74_4ff64f63",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2553,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-08T14:28:14Z",
+      "side": 1,
+      "message": "Ack, I went back and forth with this and ended up with a less specific name. I agree that in this CL your proposed name matches better, so I switched to that. Follow-up CLs will merge with with other paths that also validate non-lazy functions. But we can still rename it then.",
+      "parentUuid": "8a30cecf_6df64b1e",
+      "range": {
+        "startLine": 2553,
+        "startChar": 10,
+        "endLine": 2553,
+        "endChar": 27
+      },
+      "revId": "a5cdc457480e5985a2c85b79753878adacdb1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b21b8020_95746778",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-08T06:51:19Z",
       "side": 1,
       "message": "Could this function also just use `v8_flags.wasm_lazy_compilation` directly?",
+      "range": {
+        "startLine": 2560,
+        "startChar": 7,
+        "endLine": 2560,
+        "endChar": 31
+      },
+      "revId": "a5cdc457480e5985a2c85b79753878adacdb1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d4b0fa7_05f8a634",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-08T14:28:14Z",
+      "side": 1,
+      "message": "Ack, makes sense.",
+      "parentUuid": "b21b8020_95746778",
       "range": {
         "startLine": 2560,
         "startChar": 7,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a07b02_2a6dabfb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2568,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-08T14:28:14Z",
+      "side": 1,
+      "message": "Ah, yes, I actually already added that getter in https://crrev.com/c/4003159.",
+      "parentUuid": "583aa49b_fddf84ad",
+      "range": {
+        "startLine": 2567,
+        "startChar": 2,
+        "endLine": 2568,
+        "endChar": 73
+      },
+      "revId": "a5cdc457480e5985a2c85b79753878adacdb1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cb199af_f9408a03",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c20d45_52cdad83",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2575,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-08T14:28:14Z",
+      "side": 1,
+      "message": "Actually, we can just remove this variable, and `continue` if we are not lazy. Done that.",
+      "parentUuid": "3cb199af_f9408a03",
+      "range": {
+        "startLine": 2575,
+        "startChar": 9,
+        "endLine": 2575,
+        "endChar": 42
+      },
+      "revId": "a5cdc457480e5985a2c85b79753878adacdb1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85194cb7_4585dab3",
@@ -140,6 +236,24 @@
       "writtenOn": "2022-11-08T06:51:19Z",
       "side": 1,
       "message": "Can you add in the comment that here we only have to validate lazily-compiled functions, because other functions get validated later during compilation anyways?\n\nI just wondered if this could change the error message, if there are lazily-compiled and eagerly-compiled functions in one module. But the AsyncCompileJob decodes the whole module anyways again for the error message.",
+      "revId": "a5cdc457480e5985a2c85b79753878adacdb1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ff9546_12f455dd",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2693,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-08T14:28:14Z",
+      "side": 1,
+      "message": "Ack, added a comment and a `DCHECK(start_compilation_)`.\nYes, we could keep the error message (as we do in the decode phase), but since this path here is very unlikely I skipped it. I now added a TODO instead.",
+      "parentUuid": "85194cb7_4585dab3",
       "revId": "a5cdc457480e5985a2c85b79753878adacdb1d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
