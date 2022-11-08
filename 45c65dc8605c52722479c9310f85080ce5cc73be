@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf43000_835e5862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-11-08T14:27:38Z",
+      "side": 1,
+      "message": "I\u0027m removing `getcontext` and explicitly passing the registers.\nIt will take a while before I run all tests again.",
+      "revId": "45c65dc8605c52722479c9310f85080ce5cc73be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "697717ad_a771f726",
@@ -89,6 +106,30 @@
       "side": 1,
       "message": "+1, let\u0027s keep it generic so that we are safe against optimizations such as TCO, etc.",
       "parentUuid": "697717ad_a771f726",
+      "range": {
+        "startLine": 184,
+        "startChar": 36,
+        "endLine": 184,
+        "endChar": 45
+      },
+      "revId": "45c65dc8605c52722479c9310f85080ce5cc73be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e825dc0_92096484",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-11-08T14:27:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2192cad1_3e6391f3",
       "range": {
         "startLine": 184,
         "startChar": 36,
@@ -146,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf2ee4e_77cfef29",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-11-08T14:27:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8e3b88d0_9ec82159",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "45c65dc8605c52722479c9310f85080ce5cc73be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "214c731a_0789415a",
@@ -183,6 +248,30 @@
       "side": 1,
       "message": "I guess if we use `movaps` to write `xmm` regs, we must make sure that the buffer is aligned.",
       "parentUuid": "214c731a_0789415a",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 9
+      },
+      "revId": "45c65dc8605c52722479c9310f85080ce5cc73be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea0476e0_cb85f133",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-11-08T14:27:38Z",
+      "side": 1,
+      "message": "Yes, 16-bit alignment is necessary for win64. Other than that, I don\u0027t think the alignment here is necessary.",
+      "parentUuid": "97ba46c9_116757f8",
       "range": {
         "startLine": 159,
         "startChar": 2,
