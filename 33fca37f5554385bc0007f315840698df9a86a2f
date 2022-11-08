@@ -56,6 +56,30 @@
       },
       "revId": "33fca37f5554385bc0007f315840698df9a86a2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7351a7ba_c16a244e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-08T17:12:10Z",
+      "side": 1,
+      "message": "As discussed, I think copying the three-word-sized `FunctionSig` is more efficient than requiring one indirection on every access.",
+      "parentUuid": "fdceba39_69509ca4",
+      "range": {
+        "startLine": 594,
+        "startChar": 12,
+        "endLine": 594,
+        "endChar": 13
+      },
+      "revId": "33fca37f5554385bc0007f315840698df9a86a2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
