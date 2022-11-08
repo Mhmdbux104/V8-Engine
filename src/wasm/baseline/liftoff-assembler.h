@@ -1570,6 +1570,7 @@ class LiftoffAssembler : public TurboAssembler {
                               LiftoffRegister src2, LiftoffRegister src3);
 
   inline void StackCheck(Label* ool_code, Register limit_address);
+  inline void MigrateStack(Register new_sp, bool save_old_sp = false);
 
   inline void CallTrapCallbackForTesting();
 
