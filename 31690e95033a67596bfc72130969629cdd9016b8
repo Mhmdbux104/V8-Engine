@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "31690e95033a67596bfc72130969629cdd9016b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d8e120_dccee043",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-08T09:32:17Z",
+      "side": 1,
+      "message": "DCHECK that the field representation is Double",
+      "range": {
+        "startLine": 1620,
+        "startChar": 4,
+        "endLine": 1620,
+        "endChar": 14
+      },
+      "revId": "31690e95033a67596bfc72130969629cdd9016b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
