@@ -16,6 +16,24 @@
       "message": "Should we have a `static_assert` to CHECK that this type fits into 2 words?",
       "revId": "8557dd37f34c774d45a48cf19fabb7d5696c6364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2fc99d8_99f32cec",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-08T09:34:57Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "38c17670_88b8e365",
+      "revId": "8557dd37f34c774d45a48cf19fabb7d5696c6364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

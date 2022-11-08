@@ -50,6 +50,24 @@
       "message": "Isn\u0027t kMaxCapacity here 254 (255-1) and smaller than kMinCapacity on 32-bit? Wdyt about decreasing kMinCapacity on 32-bit to give some leeway to avoid unused memory here as well?",
       "revId": "3542ddcecae32921faebae6e46a2ca5305706016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "203f5bdc_157e23e3",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-08T09:34:57Z",
+      "side": 1,
+      "message": "Done, used 128. Let\u0027s see how this goes.",
+      "parentUuid": "e5207f17_e2de6577",
+      "revId": "3542ddcecae32921faebae6e46a2ca5305706016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
