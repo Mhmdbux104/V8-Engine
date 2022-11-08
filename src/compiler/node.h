@@ -41,6 +41,7 @@ using NodeId = uint32_t;
 // by the Node's id.
 class V8_EXPORT_PRIVATE Node final {
  public:
+  NodeId debug_id_;
   static Node* New(Zone* zone, NodeId id, const Operator* op, int input_count,
                    Node* const* inputs, bool has_extensible_inputs);
   static Node* Clone(Zone* zone, NodeId id, const Node* node);
