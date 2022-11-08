@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1885a0d4_18d09cb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-11-08T11:34:45Z",
+      "side": 1,
+      "message": "I will try to rewrite the low-level functions with `__attribute__((naked))` and skip the custom headers, but (if it works) it\u0027s going to be a simple change. Other than that, this CL is ready, so let\u0027s start with it. Thanks!",
+      "revId": "45c65dc8605c52722479c9310f85080ce5cc73be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
