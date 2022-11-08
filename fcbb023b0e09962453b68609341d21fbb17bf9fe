@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aefa376_a96b7b72",
+        "filename": "snapshot_toolchain.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2022-11-08T01:40:02Z",
+      "side": 1,
+      "message": "Do you remember why this was needed? Why didn\u0027t the \"normal\" `_cpus \u003d \"x64_v8_${v8_current_cpu}\"` work for win/arm?",
+      "revId": "fcbb023b0e09962453b68609341d21fbb17bf9fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
