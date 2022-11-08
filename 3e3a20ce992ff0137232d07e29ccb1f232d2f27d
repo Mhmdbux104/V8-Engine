@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc78a5fd_8a98944e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-08T17:26:32Z",
+      "side": 1,
+      "message": "Could you please take a look?\nI tried to cover the instructions and types mentioned in https://github.com/WebAssembly/gc/blob/main/proposals/gc/MVP.md and cross-checked with the spec tests, Binaryen\u0027s tests, and the disassembler output what the correct output could be. See detailed questions below.",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8426e6_2e9489ad",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-08T17:26:32Z",
+      "side": 1,
+      "message": "There was a minor bug, where closing parentheses for non-func types were missing. To make more clear which closing parenthesis matches which opening one, I added these comments.",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ae2cef_d90f159a",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wasm.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-08T17:26:32Z",
+      "side": 1,
+      "message": "As written in the commit message, I generated the .wasm file this time with Binaryen, as its GC support seems to be more mature than WABT\u0027s.",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a474af_a2cd980b",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-08T17:26:32Z",
+      "side": 1,
+      "message": "Regarding the bug in `wasm-disassembler.cc`: This had printed `(type $type0 (struct)` before. Note the missing parenthesis at the end.",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1503dc13_0987f464",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-08T17:26:32Z",
+      "side": 1,
+      "message": "This syntax seems to be quite recent (e.g., I had trouble producing a binary from it with `wasm-as`), so is it fine to comment this out + add a TODO until this has stabilized more?",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc33095_a95fc6ab",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-08T17:26:32Z",
+      "side": 1,
+      "message": "Same here: The GC overview document uses a `sub` keyword for subtypes, some Binaryen tests use this `_subtype` syntax. Should we keep this commented out + add a TODO for now?",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b64fe32_f0537e67",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-08T17:26:32Z",
+      "side": 1,
+      "message": "Just out of interest: What is the difference between `ref.null none` and `ref.null any`? Both seem to be accepted by Binaryen and produce the same output from the disassembler. Same for `ref.null eq` vs `ref.null none`.",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adca5864_26dfae55",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-08T17:26:32Z",
+      "side": 1,
+      "message": "Which one would be the preferred syntax? The disassembler uses `struct.new_default`, Binaryen accepts both `struct.new_default` and `struct.new_canon_default`. Are they equivalent or is there a difference?",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d0e45d_e3fe0935",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-08T17:26:32Z",
+      "side": 1,
+      "message": "I tried `array.new_fixed` or `array.new_fixed_static` with Binaryen, but it accepted neither. Ignore for now + add TODO?",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede300c2_d462c139",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-08T17:26:32Z",
+      "side": 1,
+      "message": "Is there a difference between `ref.test` vs `ref.test_static`? Is one preferred over the other? Binaryen accepts only `ref.test_static`, the disassembler prints what you see here. Same for `ref.cast`.",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4e965c5_a706c654",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-08T17:26:32Z",
+      "side": 1,
+      "message": "This syntax is not accepted by Binaryen. What is the proper way to write `ref.test ... null`?",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca9cc06e_de79a87f",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-08T17:26:32Z",
+      "side": 1,
+      "message": "Is there a difference between `br_on_static_cast` vs `br_on_cast`? Is one preferred over the other? Binaryen accepts only `br_on_static_cast`, the disassembler prints what you see here.",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2224a7da_c800339e",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-08T17:26:32Z",
+      "side": 1,
+      "message": "Binaryen doesn\u0027t accept this `br_on_cast_static ... null` syntax. Exclude from test for now + TODO for later when stabilized?",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
