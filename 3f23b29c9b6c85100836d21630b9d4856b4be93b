@@ -22,6 +22,30 @@
       },
       "revId": "3f23b29c9b6c85100836d21630b9d4856b4be93b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55584c32_8b03f211",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-08T09:42:08Z",
+      "side": 1,
+      "message": "Right, good idea. I\u0027ve also refactored a bit the kShiftLeft and kRotateLeft to have more uniformity: all of the shift cases now do a switch on `rep.value()` and call either Word32Constant or Word64Constant.",
+      "parentUuid": "1345a1ae_170b254b",
+      "range": {
+        "startLine": 1377,
+        "startChar": 27,
+        "endLine": 1377,
+        "endChar": 39
+      },
+      "revId": "3f23b29c9b6c85100836d21630b9d4856b4be93b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
