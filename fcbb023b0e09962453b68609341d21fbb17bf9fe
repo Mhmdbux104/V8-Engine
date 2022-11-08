@@ -16,6 +16,24 @@
       "message": "Do you remember why this was needed? Why didn\u0027t the \"normal\" `_cpus \u003d \"x64_v8_${v8_current_cpu}\"` work for win/arm?",
       "revId": "fcbb023b0e09962453b68609341d21fbb17bf9fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbdd37fc_a03f5462",
+        "filename": "snapshot_toolchain.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1271542
+      },
+      "writtenOn": "2022-11-08T01:54:23Z",
+      "side": 1,
+      "message": "I lost the context on setting `v8_snapshot_toolchain` to `host_toolchain`. Probably `_cpus \u003d \"x64_v8_arm64\" will also work.",
+      "parentUuid": "4aefa376_a96b7b72",
+      "revId": "fcbb023b0e09962453b68609341d21fbb17bf9fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
