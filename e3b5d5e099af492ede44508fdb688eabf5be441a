@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e35a039_48c12f42",
+        "filename": "src/compiler/turboshaft/variable-reducer.h",
+        "patchSetId": 81
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-08T11:50:53Z",
+      "side": 1,
+      "message": "I think this is missing here:\n```\nstd::reverse(predecessors_.begin(), predecessors_.end());\n```",
+      "revId": "e3b5d5e099af492ede44508fdb688eabf5be441a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
