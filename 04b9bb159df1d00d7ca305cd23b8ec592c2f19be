@@ -16,6 +16,24 @@
       "message": "I\u0027m pretty confused about this line btw. How can this work? Doesn\u0027t this mean when building win/arm on a win/x64 host, we use the full x64 host toolchain? I.e. v8 generates x64 code?\n\nMy mental model of v8_snapshot_toolchain is that it\u0027s used to build mksnapshot, which runs as part of the build on the host. So it needs to be a host binary, but it will write a snapshot using v8_current_cpu...oh, no, we actually base that off current_cpu: https://source.chromium.org/chromium/chromium/src/+/main:v8/BUILD.gn;l\u003d2143?q\u003drun_mksnapshot%20file:%5C.gn\n\nMaybe we don\u0027t need v8_snapshot_toolchain anymore at all after https://bugs.chromium.org/p/v8/issues/detail?id\u003d9103 ? Maybe it can just always be host_toolchain?\n\n(Or, maybe not, and I just need a refresher about what v8_snapshot_toolchain is for 😊)\n\n(I did ask about this line in https://chromium-review.googlesource.com/c/v8/v8/+/1285129, but its author doesn\u0027t remember either.)",
       "revId": "04b9bb159df1d00d7ca305cd23b8ec592c2f19be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "232e7a38_b2a4f1a7",
+        "filename": "gni/snapshot_toolchain.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-08T19:14:35Z",
+      "side": 1,
+      "message": "This indeed doesn\u0027t look right really. Also line 86 explicitly sets it blank. Do we have a bot with this anywhere? Otherwise I usually refer to that it\u0027s not officially supported: https://v8.dev/docs/official-support\n\nA bot that builds with this config and produces executables that run on arm64 would be proof enough. I also don\u0027t get in touch with this file often... last time might be with that CL in 2018...",
+      "parentUuid": "fc756ee3_6a266c5d",
+      "revId": "04b9bb159df1d00d7ca305cd23b8ec592c2f19be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
