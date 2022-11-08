@@ -33,6 +33,24 @@
       "message": "Mhm, the x86 Linux bot failed because the module was not OK, but on other platforms it is fine. I thought checking whether the module is valid is independent of the platform, will investigate...",
       "revId": "b59ce96ea15ea24184a9a79b49564706bcce22bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc4b974_2b3e94f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-08T10:47:54Z",
+      "side": 1,
+      "message": "Fixed now by excluding the SIMD test on non-SIMD platforms.",
+      "parentUuid": "72c10dc4_4d72b98f",
+      "revId": "b59ce96ea15ea24184a9a79b49564706bcce22bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
