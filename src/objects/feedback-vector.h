@@ -291,6 +291,10 @@ class FeedbackVector
   TieringState osr_tiering_state();
   void set_osr_tiering_state(TieringState marker);
 
+  inline bool update_after_max_invocation_count_to_trigger_early_turbo() const;
+  inline void set_update_after_max_invocation_count_to_trigger_early_turbo(
+      bool value);
+
   void reset_flags();
 
   // Conversion from a slot to an integer index to the underlying array.

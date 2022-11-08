@@ -10702,6 +10702,7 @@ void CodeStubAssembler::UpdateFeedback(TNode<Smi> feedback,
 void CodeStubAssembler::ReportFeedbackUpdate(
     TNode<FeedbackVector> feedback_vector, TNode<UintPtrT> slot_id,
     const char* reason) {
+  Label end(this);
   // Reset profiler ticks.
   StoreObjectFieldNoWriteBarrier(
       feedback_vector, FeedbackVector::kProfilerTicksOffset, Int32Constant(0));
@@ -10712,6 +10713,29 @@ void CodeStubAssembler::ReportFeedbackUpdate(
               LoadFromParentFrame(StandardFrameConstants::kFunctionOffset),
               SmiTag(Signed(slot_id)), StringConstant(reason));
 #endif  // V8_TRACE_FEEDBACK_UPDATES
+
+  GotoIf(
+      Int32LessThan(
+          LoadObjectField<Int32T>(feedback_vector,
+                                  FeedbackVector::kInvocationCountOffset),
+          Int32Constant(
+              v8_flags
+                  .max_feedback_stable_invocation_count_to_trigger_early_turbo)),
+      &end);
+  {
+    StoreObjectFieldNoWriteBarrier<Uint16T>(
+        feedback_vector, FeedbackVector::kFlagsOffset,
+        ReinterpretCast<Uint16T>(Word32Or(
+            ReinterpretCast<Word32T>(LoadObjectField<Uint16T>(
+                feedback_vector, FeedbackVector::kFlagsOffset)),
+            Uint32Constant(
+                1 << FeedbackVector::
+                    UpdateAfterMaxInvocationCountToTriggerEarlyTurboBit::
+                        kShift))));
+    Goto(&end);
+  }
+
+  BIND(&end);
 }
 
 void CodeStubAssembler::OverwriteFeedback(TVariable<Smi>* existing_feedback,

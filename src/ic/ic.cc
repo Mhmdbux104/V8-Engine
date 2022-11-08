@@ -319,6 +319,12 @@ void IC::OnFeedbackChanged(Isolate* isolate, FeedbackVector vector,
     }
   }
   vector.set_profiler_ticks(0);
+  if (v8_flags.profile_guided_early_turbo &&
+      vector.invocation_count() >=
+          v8_flags
+              .max_feedback_stable_invocation_count_to_trigger_early_turbo) {
+    vector.set_update_after_max_invocation_count_to_trigger_early_turbo(true);
+  }
 
 #ifdef V8_TRACE_FEEDBACK_UPDATES
   if (FLAG_trace_feedback_updates) {

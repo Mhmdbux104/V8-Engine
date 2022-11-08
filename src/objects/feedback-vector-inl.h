@@ -203,6 +203,17 @@ void FeedbackVector::set_log_next_execution(bool value) {
   set_flags(LogNextExecutionBit::update(flags(), value));
 }
 
+bool FeedbackVector::update_after_max_invocation_count_to_trigger_early_turbo()
+    const {
+  return UpdateAfterMaxInvocationCountToTriggerEarlyTurboBit::decode(flags());
+}
+
+void FeedbackVector::
+    set_update_after_max_invocation_count_to_trigger_early_turbo(bool value) {
+  set_flags(UpdateAfterMaxInvocationCountToTriggerEarlyTurboBit::update(flags(),
+                                                                        value));
+}
+
 base::Optional<CodeT> FeedbackVector::GetOptimizedOsrCode(Isolate* isolate,
                                                           FeedbackSlot slot) {
   MaybeObject maybe_code = Get(isolate, slot);
