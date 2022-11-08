@@ -56,6 +56,30 @@
       },
       "revId": "e4deb497909f91965ff6a376dce00431845bded3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894f01a7_d33725a0",
+        "filename": "lib/lib.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-08T15:10:49Z",
+      "side": 1,
+      "message": "doesn\u0027t work in lucicfg...",
+      "parentUuid": "0cb3ebd7_cfb73e41",
+      "range": {
+        "startLine": 348,
+        "startChar": 20,
+        "endLine": 348,
+        "endChar": 29
+      },
+      "revId": "e4deb497909f91965ff6a376dce00431845bded3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
