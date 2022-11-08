@@ -638,6 +638,12 @@ void CppHeap::DetachIsolate() {
   no_gc_scope_++;
 }
 
+::heap::base::Stack* CppHeap::stack() {
+  if (isolate_) return &isolate_->heap()->stack();
+
+  return HeapBase::stack();
+}
+
 namespace {
 
 bool IsMemoryReducingGC(CppHeap::GarbageCollectionFlags flags) {
