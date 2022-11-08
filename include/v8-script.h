@@ -10,6 +10,7 @@
 
 #include <memory>
 #include <vector>
+#include <functional>
 
 #include "v8-data.h"          // NOLINT(build/include_directory)
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
@@ -339,6 +340,8 @@ class V8_EXPORT Script {
    * ScriptOrigin. This can be either a v8::String or v8::Undefined.
    */
   Local<Value> GetResourceName();
+
+  void GetCompiledLazyFunctionPositions(std::function<void(int)> callback) const;
 };
 
 enum class ScriptType { kClassic, kModule };
@@ -426,6 +429,8 @@ class V8_EXPORT ScriptCompiler {
     // set when calling a compile method.
     std::unique_ptr<CachedData> cached_data;
     std::unique_ptr<ConsumeCodeCacheTask> consume_cache_task;
+
+    uint32_t script_name_pre_hash = 0;
   };
 
   /**
@@ -471,7 +476,7 @@ class V8_EXPORT ScriptCompiler {
     enum Encoding { ONE_BYTE, TWO_BYTE, UTF8, WINDOWS_1252 };
 
     StreamedSource(std::unique_ptr<ExternalSourceStream> source_stream,
-                   Encoding encoding);
+                   Encoding encoding, uint32_t script_name_pre_hash = 0);
     ~StreamedSource();
 
     internal::ScriptStreamingData* impl() const { return impl_.get(); }
@@ -759,7 +764,8 @@ ScriptCompiler::Source::Source(Local<String> string, const ScriptOrigin& origin,
       source_map_url(origin.SourceMapUrl()),
       host_defined_options(origin.GetHostDefinedOptions()),
       cached_data(data),
-      consume_cache_task(consume_cache_task) {}
+      consume_cache_task(consume_cache_task),
+      script_name_pre_hash(origin.script_name_pre_hash()) {}
 
 ScriptCompiler::Source::Source(Local<String> string, CachedData* data,
                                ConsumeCodeCacheTask* consume_cache_task)

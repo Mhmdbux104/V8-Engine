@@ -285,6 +285,9 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
   int func_id = GetNextFunctionLiteralId();
   bool skippable_function = false;
 
+  //printf("parser pos %d\n", function_token_pos);
+  //CHECK(false);
+
   // Start collecting data for a new function which might contain skippable
   // functions.
   {
