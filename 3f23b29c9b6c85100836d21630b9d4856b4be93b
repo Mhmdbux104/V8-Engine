@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1345a1ae_170b254b",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-08T09:14:44Z",
+      "side": 1,
+      "message": "How about using `Word32Constant` here and `Word64Constant` in the other one? Also, could you do a switch on `rep` or at least a DCHECK that it is 64bit in the second branch?",
+      "range": {
+        "startLine": 1377,
+        "startChar": 27,
+        "endLine": 1377,
+        "endChar": 39
+      },
+      "revId": "3f23b29c9b6c85100836d21630b9d4856b4be93b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
