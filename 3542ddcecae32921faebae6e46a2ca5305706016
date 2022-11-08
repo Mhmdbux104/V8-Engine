@@ -16,6 +16,40 @@
       "message": "PTAL. I fixed the types now. We have different max capacity for 32-bit and 64-bit. \n\nAlternatives considered:\n- Page allocation: We are forced to at least get 64K (Win). This may work (50%ile is generally larger) but we won\u0027t gain a whole lot. If we compress the pointer we can likely squeeze in everything in 1 word on 64bit.\n- Aligning sizes to pow2: Doesn\u0027t work if the allocator actually adds meta data (which PA does to some extend).",
       "revId": "3542ddcecae32921faebae6e46a2ca5305706016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a504c3_770c9568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-08T08:30:01Z",
+      "side": 1,
+      "message": "LGTM with comment",
+      "revId": "3542ddcecae32921faebae6e46a2ca5305706016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5207f17_e2de6577",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-08T08:30:01Z",
+      "side": 1,
+      "message": "Isn\u0027t kMaxCapacity here 254 (255-1) and smaller than kMinCapacity on 32-bit? Wdyt about decreasing kMinCapacity on 32-bit to give some leeway to avoid unused memory here as well?",
+      "revId": "3542ddcecae32921faebae6e46a2ca5305706016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
