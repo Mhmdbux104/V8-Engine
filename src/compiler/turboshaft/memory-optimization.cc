@@ -1,0 +1,134 @@
+// Copyright 2022 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/compiler/turboshaft/memory-optimization.h"
+
+#include "src/codegen/interface-descriptors-inl.h"
+#include "src/compiler/linkage.h"
+
+namespace v8 ::internal::compiler::turboshaft {
+
+const TSCallDescriptor* CreateAllocateBuiltinDescriptor(Zone* zone) {
+  return TSCallDescriptor::Create(
+      Linkage::GetStubCallDescriptor(
+          zone, AllocateDescriptor{},
+          AllocateDescriptor{}.GetStackParameterCount(),
+          CallDescriptor::kCanUseRoots, Operator::kNoThrow,
+          StubCallMode::kCallCodeObject),
+      zone);
+}
+
+void MemoryAnalyzer::Run() {
+  block_states[current_block] = BlockState{};
+  BlockIndex end = BlockIndex(input_graph.block_count());
+  while (current_block < end) {
+    state = *block_states[current_block];
+    auto operations_range =
+        input_graph.operations(input_graph.Get(current_block));
+    // Set the next block index here already, to allow it to be changed if
+    // needed.
+    current_block = BlockIndex(current_block.id() + 1);
+    for (const Operation& op : operations_range) {
+      Process(op);
+    }
+  }
+}
+
+void MemoryAnalyzer::Process(const Operation& op) {
+  if (auto* alloc = op.TryCast<AllocateOp>()) {
+    ProcessAllocation(*alloc);
+    return;
+  }
+  if (auto* store = op.TryCast<StoreOp>()) {
+    ProcessStore(input_graph.Index(op), store->base());
+    return;
+  }
+  OpProperties properties = op.Properties();
+  if (properties.can_allocate) {
+    state = BlockState();
+  }
+  if (properties.is_block_terminator) {
+    ProcessBlockTerminator(op);
+  }
+}
+
+void MemoryAnalyzer::ProcessBlockTerminator(const Operation& op) {
+  if (auto* goto_op = op.TryCast<GotoOp>()) {
+    if (input_graph.IsLoopBackedge(*goto_op)) {
+      base::Optional<BlockState>& target_state =
+          block_states[goto_op->destination->index()];
+      BlockState old_state = *target_state;
+      MergeState(goto_op->destination);
+      if (old_state != *target_state) {
+        if (old_state.last_allocation == target_state->last_allocation) {
+          // We are trying to fold allocations inside of the loop into an
+          // allocation before the loop. Since this leads to unbounded
+          // allocation size, this cannot work.
+          target_state->reserved_size = base::nullopt;
+        }
+        // Redo the analysis from the beginning of the loop.
+        current_block = goto_op->destination->index();
+      }
+      return;
+    }
+  }
+  for (Block* successor : SuccessorBlocks(op)) {
+    MergeState(successor);
+  }
+}
+
+void MemoryAnalyzer::ProcessAllocation(const AllocateOp& alloc) {
+  if (ShouldSkipOptimizationStep()) return;
+  base::Optional<uint64_t> new_size;
+  if (auto* size = input_graph.Get(alloc.size()).TryCast<ConstantOp>()) {
+    new_size = size->integral();
+  }
+  if (state.last_allocation && new_size.has_value() &&
+      state.reserved_size.has_value() &&
+      alloc.type == state.last_allocation->type &&
+      *new_size <= kMaxRegularHeapObjectSize - *state.reserved_size) {
+    state.reserved_size =
+        static_cast<uint32_t>(*state.reserved_size + *new_size);
+    folded_into[&alloc] = state.last_allocation;
+    uint32_t& max_reserved_size = reserved_size[state.last_allocation];
+    max_reserved_size = std::max(max_reserved_size, *state.reserved_size);
+    return;
+  }
+  state.last_allocation = &alloc;
+  state.reserved_size = base::nullopt;
+  if (new_size.has_value() && *new_size <= kMaxRegularHeapObjectSize) {
+    state.reserved_size = static_cast<uint32_t>(*new_size);
+  }
+  reserved_size.erase(&alloc);
+  folded_into.erase(&alloc);
+}
+
+void MemoryAnalyzer::ProcessStore(OpIndex store, OpIndex object) {
+  if (NeedsNoWriteBarrier(input_graph.Get(object))) {
+    needs_no_write_barrier.insert(store);
+  } else {
+    needs_no_write_barrier.erase(store);
+  }
+}
+
+void MemoryAnalyzer::MergeState(const Block* successor) {
+  base::Optional<BlockState>& target_state = block_states[successor->index()];
+  if (!target_state.has_value()) {
+    target_state = state;
+    return;
+  }
+  if (target_state->last_allocation != state.last_allocation) {
+    target_state = BlockState();
+    return;
+  }
+  if (target_state->reserved_size.has_value() &&
+      state.reserved_size.has_value()) {
+    target_state->reserved_size =
+        std::max(*target_state->reserved_size, *state.reserved_size);
+  } else {
+    target_state->reserved_size = base::nullopt;
+  }
+}
+
+}  // namespace v8::internal::compiler::turboshaft
