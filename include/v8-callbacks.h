@@ -406,6 +406,11 @@ using PrepareStackTraceCallback = MaybeLocal<Value> (*)(Local<Context> context,
                                                         Local<Value> error,
                                                         Local<Array> sites);
 
+ /**
+  * Callback for requesting function compile hints from the embedder.
+  */
+using CompileHintCallback = bool (*)(uint32_t script_name_pre_hash, int location);
+
 }  // namespace v8
 
 #endif  // INCLUDE_V8_ISOLATE_CALLBACKS_H_

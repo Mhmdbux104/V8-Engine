@@ -36,6 +36,8 @@
 namespace v8 {
 namespace internal {
 
+bool Parser::print_function_positions = false;
+
 FunctionLiteral* Parser::DefaultConstructor(const AstRawString* name,
                                             bool call_super, int pos,
                                             int end_pos) {
@@ -455,7 +457,9 @@ Parser::Parser(LocalIsolate* local_isolate, ParseInfo* info,
       total_preparse_skipped_(0),
       consumed_preparse_data_(info->consumed_preparse_data()),
       preparse_data_buffer_(),
-      parameters_end_pos_(info->parameters_end_pos()) {
+      parameters_end_pos_(info->parameters_end_pos()),
+      compile_hint_callback_(info->compile_hint_callback()),
+      script_name_pre_hash_(info->script_name_pre_hash()) {
   // Even though we were passed ParseInfo, we should not store it in
   // Parser - this makes sure that Isolate is not accidentally accessed via
   // ParseInfo during background parsing.
@@ -2634,6 +2638,9 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   int pos = function_token_pos == kNoSourcePosition ? peek_position()
                                                     : function_token_pos;
   DCHECK_NE(kNoSourcePosition, pos);
+  if (print_function_positions) {
+    printf("parser pos %d\n", pos);
+  }
 
   // Anonymous functions were passed either the empty symbol or a null
   // handle as the function name.  Remember if we were passed a non-empty
@@ -2686,6 +2693,27 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   DCHECK_IMPLIES(parse_lazily(), info()->flags().allow_lazy_compile());
   DCHECK_IMPLIES(parse_lazily(), has_error() || allow_lazy_);
   DCHECK_IMPLIES(parse_lazily(), extension() == nullptr);
+
+  // FIXME: this might not be enough for triggering eager *compilation*, not just
+  // eager parsing. Investigate!
+  //static int count = 0;
+  auto compile_hint_position = peek_position();
+  bool eager_parsing_because_of_compile_hint = false;
+  if (eager_compile_hint == FunctionLiteral::kShouldLazyCompile) {
+    printf("Asking for compile hint %d %u %d\n", compile_hint_callback_ != nullptr, script_name_pre_hash_, compile_hint_position);
+    /*if (script_name_pre_hash_ == 0) {
+      ++count;
+    }
+    CHECK(count < 100);*/
+    // FIXME: is it compiling lazy functions which don't have the right compile hints?
+  }
+  if (eager_compile_hint == FunctionLiteral::kShouldLazyCompile && compile_hint_callback_ != nullptr && script_name_pre_hash_ > 0 && compile_hint_callback_(script_name_pre_hash_, compile_hint_position)) {
+    printf("Got an eager compile hint\n");
+    eager_parsing_because_of_compile_hint = true;
+    //eager_compile_hint = FunctionLiteral::kShouldEagerCompile;
+    // FIXME: this messes up skipping functions -> fix that
+  }
+  // FIXME: count lazy compile events both with and without the bloom data.
 
   const bool is_lazy =
       eager_compile_hint == FunctionLiteral::kShouldLazyCompile;
@@ -2768,6 +2796,10 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
                   &num_parameters, &function_length, &has_duplicate_parameters,
                   &expected_property_count, &suspend_count,
                   arguments_for_wrapped_function);
+    // Here: if we're parsing because of a compile hint, skip the function in the skipping data
+    if (eager_parsing_because_of_compile_hint) {
+      DCHECK(!should_preparse);
+    }
   }
 
   if (V8_UNLIKELY(v8_flags.log_function_events)) {
