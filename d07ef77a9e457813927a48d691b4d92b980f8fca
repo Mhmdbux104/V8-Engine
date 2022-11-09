@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e70817_51b7b615",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-09T15:17:39Z",
+      "side": 1,
+      "message": "I think the approach is good now. Few smaller questions remaining.",
+      "revId": "d07ef77a9e457813927a48d691b4d92b980f8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f9f0c5_5bedf042",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-09T15:17:39Z",
+      "side": 1,
+      "message": "Why do we have this API? I\u0027d assume that we either have\n1) a combined API (e.g. `Stack::IteratePointers()`), and/or\n2) separate APIs ( `StoreCalleeSavedRegisters()` + `PushAllRegistersAndCallback()`)\n\nI think we have a combination with public APIs but still cannot call them separately.",
+      "range": {
+        "startLine": 188,
+        "startChar": 12,
+        "endLine": 188,
+        "endChar": 37
+      },
+      "revId": "d07ef77a9e457813927a48d691b4d92b980f8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c44f320_c7e92ddf",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-09T15:17:39Z",
+      "side": 1,
+      "message": "PushAllRegistersAndInvokeCallback?",
+      "range": {
+        "startLine": 192,
+        "startChar": 24,
+        "endLine": 192,
+        "endChar": 51
+      },
+      "revId": "d07ef77a9e457813927a48d691b4d92b980f8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ed1b2c1_acfe6013",
@@ -36,6 +99,52 @@
         "startChar": 2,
         "endLine": 195,
         "endChar": 40
+      },
+      "revId": "d07ef77a9e457813927a48d691b4d92b980f8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76b768f_20f32696",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-09T15:17:39Z",
+      "side": 1,
+      "message": "super-nit: static before rest in decl order",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 8
+      },
+      "revId": "d07ef77a9e457813927a48d691b4d92b980f8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29719803_bf40bfef",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-09T15:17:39Z",
+      "side": 1,
+      "message": "Spurious line break.",
+      "range": {
+        "startLine": 107,
+        "startChar": 11,
+        "endLine": 107,
+        "endChar": 12
       },
       "revId": "d07ef77a9e457813927a48d691b4d92b980f8fca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
