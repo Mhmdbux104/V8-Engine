@@ -16,6 +16,23 @@
       "message": "Kim, could you take a look please?\n\nConnor, this might be relevant for vscode-jsdebug. Not sure how this is currently implemented. 😊",
       "revId": "88e9eb257796ce773d17e2c676fee4bb712ebfa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e71e3a_b88253c7",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-11-09T07:16:22Z",
+      "side": 1,
+      "message": "This comment suggests that we need to update something too in `macros.py`, is that the case?",
+      "revId": "88e9eb257796ce773d17e2c676fee4bb712ebfa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
