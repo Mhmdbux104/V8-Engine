@@ -61,6 +61,7 @@ class V8_EXPORT_PRIVATE MachineOperatorReducer final
     return Word64And(lhs, Uint64Constant(rhs));
   }
   Node* Int32Add(Node* lhs, Node* rhs);
+  Node* Int64Add(Node* lhs, Node* rhs);
   Node* Int32Sub(Node* lhs, Node* rhs);
   Node* Int32Mul(Node* lhs, Node* rhs);
   Node* Int32Div(Node* dividend, int32_t divisor);
