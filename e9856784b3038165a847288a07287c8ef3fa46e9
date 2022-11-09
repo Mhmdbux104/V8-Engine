@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee23c440_8f725ff9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-09T09:00:49Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "e9856784b3038165a847288a07287c8ef3fa46e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc1bfbd_e79543f7",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-09T09:00:49Z",
+      "side": 1,
+      "message": "I wonder if we should do it here given that the address is in the register for which I assume there is no a fake frame (we would anyway visit the fake frame if the compiler preserves the buffer on the stack). I\u0027m not that familiar with fake frames, so just wonder.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 35
+      },
+      "revId": "e9856784b3038165a847288a07287c8ef3fa46e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
