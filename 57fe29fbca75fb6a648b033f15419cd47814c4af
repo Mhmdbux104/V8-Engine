@@ -273,6 +273,114 @@
       },
       "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b52a27_baca0c06",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4127,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T13:58:55Z",
+      "side": 1,
+      "message": "Splitting the modes into a combination of actions {create_heap_objects, compile_builtins} might simplify things (see usages of `base::Flags`).",
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef90927_5ee0c556",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4137,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T13:58:55Z",
+      "side": 1,
+      "message": "Although it\u0027s not required by Google C++ style guide, in V8 sources we prefer to surround single-line then blocks in brackets if they don\u0027t fit into the `if(...)` line.",
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9681aff0_2aa09315",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4195,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T13:58:55Z",
+      "side": 1,
+      "message": "Ditto: {} brackets.\n\nWhy did you have to move this up?",
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8850c657_84987c08",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4344,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T13:58:55Z",
+      "side": 1,
+      "message": "Please combine it with the following if().",
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f53210_8fd3bfa0",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4503,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T13:58:55Z",
+      "side": 1,
+      "message": "This condition doesn\u0027t match the one for starting a timer.",
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c3ec76_01045704",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T13:58:55Z",
+      "side": 1,
+      "message": "Note, that you are ignoring the value of `generate_heap` here. I guess it\u0027s worth removing it.\nGiven that the SetupIsolateDelegate is now stateless we should probably remove the SetupIsolateDelegateForTests class, make the virtual methods static and remove the Isolate::setup_delegate_ field.\nPlease consider making this cleanup as a prerequisite for this CL.",
+      "range": {
+        "startLine": 177,
+        "startChar": 31,
+        "endLine": 177,
+        "endChar": 59
+      },
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
