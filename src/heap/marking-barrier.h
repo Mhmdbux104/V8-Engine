@@ -8,6 +8,7 @@
 #include "include/v8-internal.h"
 #include "src/common/globals.h"
 #include "src/heap/mark-compact.h"
+#include "src/heap/marking-worklist.h"
 
 namespace v8 {
 namespace internal {
@@ -29,6 +30,10 @@ class MarkingBarrier {
   void Deactivate();
   void Publish();
 
+  void ActivateShared();
+  void DeactivateShared();
+  void PublishShared();
+
   static void ActivateAll(Heap* heap, bool is_compacting,
                           MarkingBarrierType marking_barrier_type);
   static void DeactivateAll(Heap* heap);
@@ -43,7 +48,7 @@ class MarkingBarrier {
   void WriteWithoutHost(HeapObject value);
 
   // Returns true if the slot needs to be recorded.
-  inline bool MarkValue(HeapObject host, HeapObject value);
+  inline void MarkValue(HeapObject host, HeapObject value);
 
   bool is_minor() const {
     return marking_barrier_type_ == MarkingBarrierType::kMinor;
@@ -52,16 +57,10 @@ class MarkingBarrier {
   Heap* heap() const { return heap_; }
 
  private:
-  inline bool ShouldMarkObject(HeapObject value) const;
+  inline bool ProcessSharedObject(HeapObject value);
   inline bool WhiteToGreyAndPush(HeapObject value);
 
   void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target);
-
-  void ActivateSpace(PagedSpace*);
-  void ActivateSpace(NewSpace*);
-
-  void DeactivateSpace(PagedSpace*);
-  void DeactivateSpace(NewSpace*);
 
   bool IsCurrentMarkingBarrier(HeapObject verification_candidate);
 
@@ -79,12 +78,14 @@ class MarkingBarrier {
   MarkingWorklist::Local major_worklist_;
   MarkingWorklist::Local minor_worklist_;
   MarkingWorklist::Local* current_worklist_;
+  base::Optional<MarkingWorklist::Local> shared_heap_worklist_;
   MarkingState marking_state_;
   std::unordered_map<MemoryChunk*, std::unique_ptr<TypedSlots>,
                      MemoryChunk::Hasher>
       typed_slots_map_;
   bool is_compacting_ = false;
   bool is_activated_ = false;
+  bool is_shared_activated_ = false;
   bool is_main_thread_barrier_;
   const bool uses_shared_heap_;
   const bool is_shared_heap_isolate_;

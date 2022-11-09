@@ -32,44 +32,52 @@ MarkingBarrier::MarkingBarrier(LocalHeap* local_heap)
       marking_state_(heap_->isolate()),
       is_main_thread_barrier_(local_heap->is_main_thread()),
       uses_shared_heap_(heap_->isolate()->has_shared_heap()),
-      is_shared_heap_isolate_(heap_->isolate()->is_shared_heap_isolate()) {}
+      is_shared_heap_isolate_(heap_->isolate()->is_shared_heap_isolate()) {
+  if (uses_shared_heap_ && !is_shared_heap_isolate_) {
+    Isolate* shared_heap_isolate = heap_->isolate()->shared_heap_isolate();
+    shared_heap_worklist_.emplace(*shared_heap_isolate->heap()
+                                       ->mark_compact_collector()
+                                       ->marking_worklists()
+                                       ->shared());
+  }
+}
 
 MarkingBarrier::~MarkingBarrier() { DCHECK(typed_slots_map_.empty()); }
 
 void MarkingBarrier::Write(HeapObject host, HeapObjectSlot slot,
                            HeapObject value) {
   DCHECK(IsCurrentMarkingBarrier(host));
-  if (MarkValue(host, value)) {
-    if (is_compacting_ && slot.address()) {
-      DCHECK(is_major());
-      major_collector_->RecordSlot(host, slot, value);
+  DCHECK(is_activated_ || is_shared_activated_);
+  MarkValue(host, value);
+
+  if (slot.address()) {
+    if (is_compacting_ ||
+        (is_shared_activated_ && host.InSharedWritableHeap())) {
+      DCHECK_IMPLIES(is_compacting_, is_major());
+      MarkCompactCollector::RecordSlot(host, slot, value);
     }
   }
 }
 
 void MarkingBarrier::WriteWithoutHost(HeapObject value) {
   DCHECK(is_main_thread_barrier_);
-  if (is_minor() && !Heap::InYoungGeneration(value)) return;
-
-  if (WhiteToGreyAndPush(value)) {
-    if (V8_UNLIKELY(v8_flags.track_retaining_path) && is_major()) {
-      heap_->AddRetainingRoot(Root::kWriteBarrier, value);
-    }
-  }
+  DCHECK(is_activated_ || is_shared_activated_);
+  MarkValue(HeapObject(), value);
 }
 
 void MarkingBarrier::Write(Code host, RelocInfo* reloc_info, HeapObject value) {
   DCHECK(IsCurrentMarkingBarrier(host));
-  if (MarkValue(host, value)) {
-    if (is_compacting_) {
-      DCHECK(is_major());
-      if (is_main_thread_barrier_) {
-        // An optimization to avoid allocating additional typed slots for the
-        // main thread.
-        major_collector_->RecordRelocSlot(host, reloc_info, value);
-      } else {
-        RecordRelocSlot(host, reloc_info, value);
-      }
+  DCHECK(!host.InSharedWritableHeap());
+  DCHECK(is_activated_ || is_shared_activated_);
+  MarkValue(host, value);
+  if (is_compacting_) {
+    DCHECK(is_major());
+    if (is_main_thread_barrier_) {
+      // An optimization to avoid allocating additional typed slots for the
+      // main thread.
+      major_collector_->RecordRelocSlot(host, reloc_info, value);
+    } else {
+      RecordRelocSlot(host, reloc_info, value);
     }
   }
 }
@@ -144,27 +152,186 @@ void MarkingBarrier::RecordRelocSlot(Code host, RelocInfo* rinfo,
   typed_slots->Insert(info.slot_type, info.offset);
 }
 
+namespace {
+void ActivateSpace(PagedSpace* space) {
+  for (Page* p : *space) {
+    p->SetOldGenerationPageFlags(true);
+  }
+}
+
+void ActivateSpace(NewSpace* space) {
+  for (Page* p : *space) {
+    p->SetYoungGenerationPageFlags(true);
+  }
+}
+
+void ActivateSpaces(Heap* heap) {
+  ActivateSpace(heap->old_space());
+  {
+    CodePageHeaderModificationScope rwx_write_scope(
+        "Modification of Code page header flags requires write access");
+    ActivateSpace(heap->code_space());
+  }
+  ActivateSpace(heap->new_space());
+  if (heap->shared_space()) {
+    ActivateSpace(heap->shared_space());
+  }
+
+  for (LargePage* p : *heap->new_lo_space()) {
+    p->SetYoungGenerationPageFlags(true);
+    DCHECK(p->IsLargePage());
+  }
+
+  for (LargePage* p : *heap->lo_space()) {
+    p->SetOldGenerationPageFlags(true);
+  }
+
+  {
+    CodePageHeaderModificationScope rwx_write_scope(
+        "Modification of Code page header flags requires write access");
+    for (LargePage* p : *heap->code_lo_space()) {
+      p->SetOldGenerationPageFlags(true);
+    }
+  }
+
+  if (heap->shared_lo_space()) {
+    for (LargePage* p : *heap->shared_lo_space()) {
+      p->SetOldGenerationPageFlags(true);
+    }
+  }
+}
+
+void DeactivateSpace(PagedSpace* space) {
+  for (Page* p : *space) {
+    p->SetOldGenerationPageFlags(false);
+  }
+}
+
+void DeactivateSpace(NewSpace* space) {
+  for (Page* p : *space) {
+    p->SetYoungGenerationPageFlags(false);
+  }
+}
+
+void DeactivateSpaces(Heap* heap) {
+  DeactivateSpace(heap->old_space());
+  DeactivateSpace(heap->code_space());
+  DeactivateSpace(heap->new_space());
+  if (heap->shared_space()) {
+    DeactivateSpace(heap->shared_space());
+  }
+  for (LargePage* p : *heap->new_lo_space()) {
+    p->SetYoungGenerationPageFlags(false);
+    DCHECK(p->IsLargePage());
+  }
+  for (LargePage* p : *heap->lo_space()) {
+    p->SetOldGenerationPageFlags(false);
+  }
+  for (LargePage* p : *heap->code_lo_space()) {
+    p->SetOldGenerationPageFlags(false);
+  }
+  if (heap->shared_lo_space()) {
+    for (LargePage* p : *heap->shared_lo_space()) {
+      p->SetOldGenerationPageFlags(false);
+    }
+  }
+}
+}  // namespace
+
 // static
 void MarkingBarrier::ActivateAll(Heap* heap, bool is_compacting,
                                  MarkingBarrierType marking_barrier_type) {
+  ActivateSpaces(heap);
+
   heap->safepoint()->IterateLocalHeaps(
       [is_compacting, marking_barrier_type](LocalHeap* local_heap) {
         local_heap->marking_barrier()->Activate(is_compacting,
                                                 marking_barrier_type);
       });
+
+  if (heap->isolate()->is_shared_heap_isolate()) {
+    heap->isolate()
+        ->shared_heap_isolate()
+        ->global_safepoint()
+        ->IterateClientIsolates([](Isolate* client) {
+          if (client->is_shared_heap_isolate()) return;
+          client->heap()->safepoint()->IterateLocalHeaps(
+              [](LocalHeap* local_heap) {
+                local_heap->marking_barrier()->ActivateShared();
+              });
+        });
+  }
 }
 
 // static
 void MarkingBarrier::DeactivateAll(Heap* heap) {
+  DeactivateSpaces(heap);
+
   heap->safepoint()->IterateLocalHeaps([](LocalHeap* local_heap) {
     local_heap->marking_barrier()->Deactivate();
   });
+
+  if (heap->isolate()->is_shared_heap_isolate()) {
+    heap->isolate()
+        ->shared_heap_isolate()
+        ->global_safepoint()
+        ->IterateClientIsolates([](Isolate* client) {
+          if (client->is_shared_heap_isolate()) return;
+          client->heap()->safepoint()->IterateLocalHeaps(
+              [](LocalHeap* local_heap) {
+                local_heap->marking_barrier()->DeactivateShared();
+              });
+        });
+  }
+}
+
+void MarkingBarrier::Deactivate() {
+  is_activated_ = false;
+  is_compacting_ = false;
+  DCHECK(typed_slots_map_.empty());
+  DCHECK(current_worklist_->IsLocalEmpty());
+}
+
+void MarkingBarrier::DeactivateShared() {
+  DCHECK(is_shared_activated_);
+  DCHECK(shared_heap_worklist_->IsLocalEmpty());
+  is_shared_activated_ = false;
+}
+
+void MarkingBarrier::Activate(bool is_compacting,
+                              MarkingBarrierType marking_barrier_type) {
+  DCHECK(!is_activated_);
+  DCHECK(major_worklist_.IsLocalEmpty());
+  DCHECK(minor_worklist_.IsLocalEmpty());
+  is_compacting_ = is_compacting;
+  marking_barrier_type_ = marking_barrier_type;
+  current_worklist_ = is_minor() ? &minor_worklist_ : &major_worklist_;
+  is_activated_ = true;
+}
+
+void MarkingBarrier::ActivateShared() {
+  DCHECK(!is_shared_activated_);
+  DCHECK(shared_heap_worklist_->IsLocalEmpty());
+  is_shared_activated_ = true;
 }
 
 // static
 void MarkingBarrier::PublishAll(Heap* heap) {
   heap->safepoint()->IterateLocalHeaps(
       [](LocalHeap* local_heap) { local_heap->marking_barrier()->Publish(); });
+
+  if (heap->isolate()->is_shared_heap_isolate()) {
+    heap->isolate()
+        ->shared_heap_isolate()
+        ->global_safepoint()
+        ->IterateClientIsolates([](Isolate* client) {
+          if (client->is_shared_heap_isolate()) return;
+          client->heap()->safepoint()->IterateLocalHeaps(
+              [](LocalHeap* local_heap) {
+                local_heap->marking_barrier()->PublishShared();
+              });
+        });
+  }
 }
 
 void MarkingBarrier::Publish() {
@@ -191,107 +358,9 @@ void MarkingBarrier::Publish() {
   }
 }
 
-void MarkingBarrier::DeactivateSpace(PagedSpace* space) {
-  DCHECK(is_main_thread_barrier_);
-  for (Page* p : *space) {
-    p->SetOldGenerationPageFlags(false);
-  }
-}
-
-void MarkingBarrier::DeactivateSpace(NewSpace* space) {
-  DCHECK(is_main_thread_barrier_);
-  for (Page* p : *space) {
-    p->SetYoungGenerationPageFlags(false);
-  }
-}
-
-void MarkingBarrier::Deactivate() {
-  is_activated_ = false;
-  is_compacting_ = false;
-  if (is_main_thread_barrier_) {
-    DeactivateSpace(heap_->old_space());
-    DeactivateSpace(heap_->code_space());
-    DeactivateSpace(heap_->new_space());
-    if (heap_->shared_space()) {
-      DeactivateSpace(heap_->shared_space());
-    }
-    for (LargePage* p : *heap_->new_lo_space()) {
-      p->SetYoungGenerationPageFlags(false);
-      DCHECK(p->IsLargePage());
-    }
-    for (LargePage* p : *heap_->lo_space()) {
-      p->SetOldGenerationPageFlags(false);
-    }
-    for (LargePage* p : *heap_->code_lo_space()) {
-      p->SetOldGenerationPageFlags(false);
-    }
-    if (heap_->shared_lo_space()) {
-      for (LargePage* p : *heap_->shared_lo_space()) {
-        p->SetOldGenerationPageFlags(false);
-      }
-    }
-  }
-  DCHECK(typed_slots_map_.empty());
-  DCHECK(current_worklist_->IsLocalEmpty());
-}
-
-void MarkingBarrier::ActivateSpace(PagedSpace* space) {
-  DCHECK(is_main_thread_barrier_);
-  for (Page* p : *space) {
-    p->SetOldGenerationPageFlags(true);
-  }
-}
-
-void MarkingBarrier::ActivateSpace(NewSpace* space) {
-  DCHECK(is_main_thread_barrier_);
-  for (Page* p : *space) {
-    p->SetYoungGenerationPageFlags(true);
-  }
-}
-
-void MarkingBarrier::Activate(bool is_compacting,
-                              MarkingBarrierType marking_barrier_type) {
-  DCHECK(!is_activated_);
-  DCHECK(major_worklist_.IsLocalEmpty());
-  DCHECK(minor_worklist_.IsLocalEmpty());
-  is_compacting_ = is_compacting;
-  marking_barrier_type_ = marking_barrier_type;
-  current_worklist_ = is_minor() ? &minor_worklist_ : &major_worklist_;
-  is_activated_ = true;
-  if (is_main_thread_barrier_) {
-    ActivateSpace(heap_->old_space());
-    {
-      CodePageHeaderModificationScope rwx_write_scope(
-          "Modification of Code page header flags requires write access");
-      ActivateSpace(heap_->code_space());
-    }
-    ActivateSpace(heap_->new_space());
-    if (heap_->shared_space()) {
-      ActivateSpace(heap_->shared_space());
-    }
-
-    for (LargePage* p : *heap_->new_lo_space()) {
-      p->SetYoungGenerationPageFlags(true);
-      DCHECK(p->IsLargePage());
-    }
-
-    for (LargePage* p : *heap_->lo_space()) {
-      p->SetOldGenerationPageFlags(true);
-    }
-
-    {
-      CodePageHeaderModificationScope rwx_write_scope(
-          "Modification of Code page header flags requires write access");
-      for (LargePage* p : *heap_->code_lo_space()) {
-        p->SetOldGenerationPageFlags(true);
-      }
-    }
-
-    if (heap_->shared_lo_space()) {
-      for (LargePage* p : *heap_->shared_lo_space()) {
-        p->SetOldGenerationPageFlags(true);
-      }
-    }
+void MarkingBarrier::PublishShared() {
+  if (is_shared_activated_) {
+    shared_heap_worklist_->Publish();
   }
 }
 
