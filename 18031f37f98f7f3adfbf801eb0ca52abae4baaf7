@@ -16,6 +16,46 @@
       "message": "PTAL\nThat\u0027s the fix to the issue you found while reviewing the other RegExp CL some time ago.",
       "revId": "18031f37f98f7f3adfbf801eb0ca52abae4baaf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc72ed3_c6c55e1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-09T08:08:47Z",
+      "side": 1,
+      "message": "mostly rubberstamp LGTM",
+      "revId": "18031f37f98f7f3adfbf801eb0ca52abae4baaf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75bde7af_e46f29a6",
+        "filename": "test/mjsunit/regress/regress-v8-13410.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-09T08:08:47Z",
+      "side": 1,
+      "message": "So this is the \"only\" one being fixed?\nThe other ones seem to do the right thing on my canary.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 70
+      },
+      "revId": "18031f37f98f7f3adfbf801eb0ca52abae4baaf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
