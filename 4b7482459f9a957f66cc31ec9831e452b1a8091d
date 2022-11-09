@@ -16,6 +16,23 @@
       "message": "Should have addressed your feedback. PTALA",
       "revId": "4b7482459f9a957f66cc31ec9831e452b1a8091d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a6a413d_692b9071",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-09T11:56:35Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4b7482459f9a957f66cc31ec9831e452b1a8091d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
