@@ -3853,21 +3853,41 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(ValueNode* node,
   BasicBlockRef* false_target = jump_type == kJumpIfFalse
                                     ? &jump_targets_[jump_offset]
                                     : &jump_targets_[fallthrough_offset];
-  BasicBlock* block = FinishBlock<BranchIfRootConstant>(
-      {node}, true_target, false_target, root_index);
-  if (jump_type == kJumpIfTrue) {
-    block->control_node()
-        ->Cast<BranchControlNode>()
-        ->set_true_interrupt_correction(
-            iterator_.GetRelativeJumpTargetOffset());
+  if (RootConstant* c = node->TryCast<RootConstant>()) {
+    if (c->index() == root_index) {
+      if (jump_type == kJumpIfTrue) {
+        BasicBlock* block = FinishBlock<Jump>({}, true_target);
+        MergeIntoFrameState(block, jump_offset);
+        MergeDeadIntoFrameState(fallthrough_offset);
+      } else {
+        MergeDeadIntoFrameState(jump_offset);
+      }
+    } else {
+      if (jump_type == kJumpIfFalse) {
+        BasicBlock* block = FinishBlock<Jump>({}, false_target);
+        MergeIntoFrameState(block, jump_offset);
+        MergeDeadIntoFrameState(fallthrough_offset);
+      } else {
+        MergeDeadIntoFrameState(jump_offset);
+      }
+    }
   } else {
-    block->control_node()
-        ->Cast<BranchControlNode>()
-        ->set_false_interrupt_correction(
-            iterator_.GetRelativeJumpTargetOffset());
+    BasicBlock* block = FinishBlock<BranchIfRootConstant>(
+        {node}, true_target, false_target, root_index);
+    if (jump_type == kJumpIfTrue) {
+      block->control_node()
+          ->Cast<BranchControlNode>()
+          ->set_true_interrupt_correction(
+              iterator_.GetRelativeJumpTargetOffset());
+    } else {
+      block->control_node()
+          ->Cast<BranchControlNode>()
+          ->set_false_interrupt_correction(
+              iterator_.GetRelativeJumpTargetOffset());
+    }
+    MergeIntoFrameState(block, jump_offset);
+    StartFallthroughBlock(fallthrough_offset, block);
   }
-  MergeIntoFrameState(block, jump_offset);
-  StartFallthroughBlock(fallthrough_offset, block);
 }
 void MaglevGraphBuilder::BuildBranchIfTrue(ValueNode* node,
                                            JumpType jump_type) {
