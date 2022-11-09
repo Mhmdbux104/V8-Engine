@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c6d45a_66a3d9a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-09T13:46:08Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "d07ef77a9e457813927a48d691b4d92b980f8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed1b2c1_acfe6013",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-09T13:46:08Z",
+      "side": 1,
+      "message": "nit: I would prefer for this struct to not be on stack. Perhaps it can be a field of Stack?\n(Right now, if the struct is on stack then this CL is equivalent to what we had before in the sense that all registers are \"pushed\" to stack and then conservatively scanned.)",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 40
+      },
+      "revId": "d07ef77a9e457813927a48d691b4d92b980f8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
