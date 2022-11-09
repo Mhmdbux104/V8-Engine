@@ -33,6 +33,24 @@
       "message": "I think we can remove the comment for allocation_size as well",
       "revId": "90a105b0239048306dd53229f1594e50e5a042ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf841ff_134404fa",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-09T16:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "586fbcd8_16898b3b",
+      "revId": "90a105b0239048306dd53229f1594e50e5a042ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
