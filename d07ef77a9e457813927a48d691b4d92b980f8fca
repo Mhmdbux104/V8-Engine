@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1221747_31e36c18",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-11-09T16:27:10Z",
+      "side": 1,
+      "message": "You are right. It goes away in the following CL, crrev.com/c/4017512, which just keeps the first API, further simplified. I tried to keep the size of this CL as small as possible and moved this refactoring to the new one.",
+      "parentUuid": "82f9f0c5_5bedf042",
+      "range": {
+        "startLine": 188,
+        "startChar": 12,
+        "endLine": 188,
+        "endChar": 37
+      },
+      "revId": "d07ef77a9e457813927a48d691b4d92b980f8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c44f320_c7e92ddf",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-09T15:17:39Z",
       "side": 1,
       "message": "PushAllRegistersAndInvokeCallback?",
+      "range": {
+        "startLine": 192,
+        "startChar": 24,
+        "endLine": 192,
+        "endChar": 51
+      },
+      "revId": "d07ef77a9e457813927a48d691b4d92b980f8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c1bebf_540b4d07",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-11-09T16:27:10Z",
+      "side": 1,
+      "message": "Done. But it goes away in crrev.com/c/4017512 anyway...",
+      "parentUuid": "5c44f320_c7e92ddf",
       "range": {
         "startLine": 192,
         "startChar": 24,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a0ed03_f73f3d7e",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-11-09T16:27:10Z",
+      "side": 1,
+      "message": "A following CL (crrev.com/c/4017512) moves the buffer to the heap. Unfortunately, it\u0027s not easy to place it in the `Stack` object, as this goes to the thread-local-top memory and its size is being controlled. I suggest we leave this nit for the new CL, which is almost ready.",
+      "parentUuid": "7ed1b2c1_acfe6013",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 40
+      },
+      "revId": "d07ef77a9e457813927a48d691b4d92b980f8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e76b768f_20f32696",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3db6bb_bd374c41",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-11-09T16:27:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e76b768f_20f32696",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 8
+      },
+      "revId": "d07ef77a9e457813927a48d691b4d92b980f8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29719803_bf40bfef",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-11-09T15:17:39Z",
       "side": 1,
       "message": "Spurious line break.",
+      "range": {
+        "startLine": 107,
+        "startChar": 11,
+        "endLine": 107,
+        "endChar": 12
+      },
+      "revId": "d07ef77a9e457813927a48d691b4d92b980f8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d912eb3c_bd78f011",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-11-09T16:27:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29719803_bf40bfef",
       "range": {
         "startLine": 107,
         "startChar": 11,

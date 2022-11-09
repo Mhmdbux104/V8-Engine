@@ -39,6 +39,30 @@
       },
       "revId": "e9856784b3038165a847288a07287c8ef3fa46e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72856136_0c8bf331",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-11-09T16:27:10Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with it either and given that there are only very few registers, I opted for the safe way. In a following CL, I think we will have to discuss again fake frames and sanitizers, so I think this discussion can wait.",
+      "parentUuid": "bdc1bfbd_e79543f7",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 35
+      },
+      "revId": "e9856784b3038165a847288a07287c8ef3fa46e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
