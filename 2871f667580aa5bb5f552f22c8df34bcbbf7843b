@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c3057a_42ffffd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-11-09T15:51:14Z",
+      "side": 1,
+      "message": "Addressed comments",
+      "revId": "2871f667580aa5bb5f552f22c8df34bcbbf7843b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7241de28_b528f9f1",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1224e66a_58182e9c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3858,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-11-09T15:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7241de28_b528f9f1",
+      "range": {
+        "startLine": 3858,
+        "startChar": 6,
+        "endLine": 3858,
+        "endChar": 37
+      },
+      "revId": "2871f667580aa5bb5f552f22c8df34bcbbf7843b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89352dee_ef0eb56b",
@@ -54,6 +95,30 @@
       "writtenOn": "2022-11-09T15:33:11Z",
       "side": 1,
       "message": "use an early return instead of `else`?",
+      "range": {
+        "startLine": 3874,
+        "startChar": 3,
+        "endLine": 3874,
+        "endChar": 10
+      },
+      "revId": "2871f667580aa5bb5f552f22c8df34bcbbf7843b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20fb3740_2c7a1242",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3874,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-11-09T15:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89352dee_ef0eb56b",
       "range": {
         "startLine": 3874,
         "startChar": 3,
