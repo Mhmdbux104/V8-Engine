@@ -16,6 +16,23 @@
       "message": "reviewer switch since cbruni@ is ooo",
       "revId": "18160b24bac1d40533226647685056fa0c180146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6478367d_0d37bf77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-09T15:07:03Z",
+      "side": 1,
+      "message": "As discussed offline, lgtm as long as the graceful failure here is guaranteed graceful regardless of how junk the data is.",
+      "revId": "18160b24bac1d40533226647685056fa0c180146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
