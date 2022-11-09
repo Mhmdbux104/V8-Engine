@@ -897,6 +897,10 @@ void MaglevGraphBuilder::VisitTestReferenceEqual() {
     SetAccumulator(GetRootConstant(RootIndex::kTrueValue));
     return;
   }
+  if (TryBuildCompareOperation<BranchIfReferenceCompare>(
+          Operation::kStrictEqual, lhs, rhs)) {
+    return;
+  }
   SetAccumulator(AddNewNode<TaggedEqual>({lhs, rhs}));
 }
 
@@ -916,6 +920,11 @@ void MaglevGraphBuilder::VisitTestNull() {
     return;
   }
   ValueNode* null_constant = GetRootConstant(RootIndex::kNullValue);
+  // TODO(verwaest): Use BranchIfRootConstant somehow.
+  if (TryBuildCompareOperation<BranchIfReferenceCompare>(
+          Operation::kStrictEqual, value, null_constant)) {
+    return;
+  }
   SetAccumulator(AddNewNode<TaggedEqual>({value, null_constant}));
 }
 
@@ -930,6 +939,11 @@ void MaglevGraphBuilder::VisitTestUndefined() {
     return;
   }
   ValueNode* undefined_constant = GetRootConstant(RootIndex::kUndefinedValue);
+  // TODO(verwaest): Use BranchIfRootConstant somehow.
+  if (TryBuildCompareOperation<BranchIfReferenceCompare>(
+          Operation::kStrictEqual, value, undefined_constant)) {
+    return;
+  }
   SetAccumulator(AddNewNode<TaggedEqual>({value, undefined_constant}));
 }
 
@@ -4001,6 +4015,7 @@ void MaglevGraphBuilder::VisitForInContinue() {
   // ForInContinue <index> <cache_length>
   ValueNode* index = LoadRegisterTagged(0);
   ValueNode* cache_length = LoadRegisterTagged(1);
+  // TODO(verwaest): Fold with the next instruction.
   SetAccumulator(AddNewNode<TaggedNotEqual>({index, cache_length}));
 }
 
