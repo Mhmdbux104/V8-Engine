@@ -139,6 +139,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b46ca0d0_0874f983",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-09T09:59:10Z",
+      "side": 1,
+      "message": "The `canon` variants are deprecated and shouldn\u0027t be used any more. They take an RTT and explicit RTTs have been moved out of the GC MVP.",
+      "parentUuid": "adca5864_26dfae55",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86d0e45d_e3fe0935",
         "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
         "patchSetId": 3
@@ -184,6 +202,24 @@
       "writtenOn": "2022-11-08T17:26:32Z",
       "side": 1,
       "message": "This syntax is not accepted by Binaryen. What is the proper way to write `ref.test ... null`?",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7399da0d_d58d2d16",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-09T09:59:10Z",
+      "side": 1,
+      "message": "`ref.test null`, `ref.cast null` are very new and don\u0027t exist yet in binaryen. We also didn\u0027t finish the new cast instructions on V8 side yet.",
+      "parentUuid": "d4e965c5_a706c654",
       "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
