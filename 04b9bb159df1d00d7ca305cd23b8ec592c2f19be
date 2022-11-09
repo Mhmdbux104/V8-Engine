@@ -52,6 +52,24 @@
       "parentUuid": "232e7a38_b2a4f1a7",
       "revId": "04b9bb159df1d00d7ca305cd23b8ec592c2f19be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5b1bce_11520640",
+        "filename": "gni/snapshot_toolchain.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-09T09:58:58Z",
+      "side": 1,
+      "message": "The bot is compile-only, so we don\u0027t really know if generated JS code would execute... Is there a tester as well?\n\nNot sure if work around the snapshot has a specific owner in V8. CC Leszek.\n\nI think most people that worked on the GN setup are not in the team anymore, except me... I can try to help.",
+      "parentUuid": "fc884051_9d3c7587",
+      "revId": "04b9bb159df1d00d7ca305cd23b8ec592c2f19be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
