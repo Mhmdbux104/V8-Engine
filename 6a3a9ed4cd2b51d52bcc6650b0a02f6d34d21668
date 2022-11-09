@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a29c7d9_989ef592",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-09T16:17:31Z",
+      "side": 1,
+      "message": "Removing the allocation observer and re-adding after the next GC ensures that (1) we always get an accurate step from the observer, and (2) we don\u0027t need to deal with the complexity of computing step size when the threshold has already been reached.",
+      "range": {
+        "startLine": 213,
+        "startChar": 24,
+        "endLine": 213,
+        "endChar": 48
+      },
+      "revId": "6a3a9ed4cd2b51d52bcc6650b0a02f6d34d21668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
