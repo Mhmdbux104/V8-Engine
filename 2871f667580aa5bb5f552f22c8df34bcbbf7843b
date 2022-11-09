@@ -16,6 +16,52 @@
       "message": "ptal",
       "revId": "2871f667580aa5bb5f552f22c8df34bcbbf7843b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7241de28_b528f9f1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3858,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-09T15:33:11Z",
+      "side": 1,
+      "message": "maybe you can merge these two blocks by using something like\n```\n   bool constant_is_match \u003d c-\u003eindex() \u003d\u003d root_index;\n   bool is_jump_taken \u003d constant_is_match \u003d\u003d (jump_type \u003d\u003d kJumpIfTrue);\n   if (is_jump_taken) { ... merge dead into fallthrough ... }\n   else { ... merge dead into jump ...  }\n```",
+      "range": {
+        "startLine": 3858,
+        "startChar": 6,
+        "endLine": 3858,
+        "endChar": 37
+      },
+      "revId": "2871f667580aa5bb5f552f22c8df34bcbbf7843b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89352dee_ef0eb56b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3874,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-09T15:33:11Z",
+      "side": 1,
+      "message": "use an early return instead of `else`?",
+      "range": {
+        "startLine": 3874,
+        "startChar": 3,
+        "endLine": 3874,
+        "endChar": 10
+      },
+      "revId": "2871f667580aa5bb5f552f22c8df34bcbbf7843b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
