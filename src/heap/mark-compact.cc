@@ -155,8 +155,9 @@ class MarkingVerifier : public ObjectVisitorWithCageBases, public RootVisitor {
 void MarkingVerifier::VerifyRoots() {
   // When verifying marking, we never want to scan conservatively the top of the
   // stack.
-  heap_->IterateRootsIncludingClients(
-      this, base::EnumSet<SkipRoot>{SkipRoot::kWeak, SkipRoot::kTopOfStack});
+  heap_->IterateRootsIncludingClients(this,
+                                      base::EnumSet<SkipRoot>{SkipRoot::kWeak});
+  heap_->IterateStackConservatively(this, Heap::ScanStackMode::kFromMarker);
 }
 
 void MarkingVerifier::VerifyMarkingOnPage(const Page* page, Address start,
@@ -2008,7 +2009,7 @@ void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor,
   // Mark the heap roots including global variables, stack variables,
   // etc., and all objects reachable from them.
   heap()->IterateRootsIncludingClients(
-      root_visitor, base::EnumSet<SkipRoot>{SkipRoot::kWeak, SkipRoot::kStack});
+      root_visitor, base::EnumSet<SkipRoot>{SkipRoot::kWeak});
 
   // Custom marking for top optimized frame.
   ProcessTopOptimizedFrame(custom_root_body_visitor, isolate());
@@ -2158,9 +2159,8 @@ Address MarkCompactCollector::FindBasePtrForMarking(Address maybe_inner_ptr) {
 }
 #endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_MB
 
-void MarkCompactCollector::MarkRootsFromStack(RootVisitor* root_visitor) {
-  heap()->IterateRootsFromStackIncludingClient(root_visitor,
-                                               Heap::ScanStackMode::kComplete);
+void MarkCompactCollector::MarkStackConservatively(RootVisitor* root_visitor) {
+  heap()->IterateStackConservatively(root_visitor);
 }
 
 void MarkCompactCollector::MarkObjectsFromClientHeaps() {
@@ -2746,7 +2746,7 @@ void MarkCompactCollector::MarkLiveObjects() {
 
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_ROOTS);
-    MarkRootsFromStack(&root_visitor);
+    MarkStackConservatively(&root_visitor);
   }
 
   {
@@ -5201,8 +5201,7 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
     PointersUpdatingVisitor updating_visitor(heap());
     heap_->IterateRootsIncludingClients(
         &updating_visitor,
-        base::EnumSet<SkipRoot>{SkipRoot::kExternalStringTable,
-                                SkipRoot::kConservativeStack});
+        base::EnumSet<SkipRoot>{SkipRoot::kExternalStringTable});
   }
 
   {

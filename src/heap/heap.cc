@@ -3438,8 +3438,7 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
     LeftTrimmerVerifierRootVisitor root_visitor(object);
     ReadOnlyRoots(this).Iterate(&root_visitor);
 
-    IterateRoots(&root_visitor,
-                 base::EnumSet<SkipRoot>{SkipRoot::kConservativeStack});
+    IterateRoots(&root_visitor, {});
   }
 #endif  // ENABLE_SLOW_DCHECKS
 
@@ -4696,11 +4695,7 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
     v->Synchronize(VisitorSynchronization::kGlobalHandles);
 
     if (!options.contains(SkipRoot::kStack)) {
-      ScanStackMode mode =
-          options.contains(SkipRoot::kConservativeStack) ? ScanStackMode::kNone
-          : options.contains(SkipRoot::kTopOfStack) ? ScanStackMode::kFromMarker
-                                                    : ScanStackMode::kComplete;
-      IterateStackRoots(v, mode);
+      IterateStackRoots(v);
       v->Synchronize(VisitorSynchronization::kStackRoots);
     }
 
@@ -4823,7 +4818,6 @@ void Heap::IterateRootsIncludingClients(RootVisitor* v,
     ClientRootVisitor client_root_visitor(v);
     // TODO(v8:13257): We cannot run CSS on client isolates now, as the
     // stack markers will not be correct.
-    options.Add(SkipRoot::kConservativeStack);
     isolate()->global_safepoint()->IterateClientIsolates(
         [v = &client_root_visitor, options](Isolate* client) {
           client->heap()->IterateRoots(v, options);
@@ -4831,9 +4825,8 @@ void Heap::IterateRootsIncludingClients(RootVisitor* v,
   }
 }
 
-void Heap::IterateRootsFromStackIncludingClient(RootVisitor* v,
-                                                ScanStackMode mode) {
-  IterateStackRoots(v, mode);
+void Heap::IterateRootsFromStackIncludingClient(RootVisitor* v) {
+  IterateStackRoots(v);
 
   if (isolate()->is_shared_heap_isolate()) {
     ClientRootVisitor client_root_visitor(v);
@@ -4841,7 +4834,7 @@ void Heap::IterateRootsFromStackIncludingClient(RootVisitor* v,
         [v = &client_root_visitor](Isolate* client) {
           // TODO(v8:13257): We cannot run CSS on client isolates now, as the
           // stack markers will not be correct.
-          client->heap()->IterateStackRoots(v, ScanStackMode::kNone);
+          client->heap()->IterateStackRoots(v);
         });
   }
 }
@@ -4869,14 +4862,12 @@ void Heap::IterateBuiltins(RootVisitor* v) {
   static_assert(Builtins::AllBuiltinsAreIsolateIndependent());
 }
 
-void Heap::IterateStackRoots(RootVisitor* v, ScanStackMode mode) {
-  isolate_->Iterate(v);
+void Heap::IterateStackRoots(RootVisitor* v) { isolate_->Iterate(v); }
 
+void Heap::IterateStackConservatively(RootVisitor* v, ScanStackMode mode) {
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
-  switch (std::min(mode, scan_stack_mode_for_testing_)) {
-    case ScanStackMode::kNone: {
-      break;
-    }
+  if (disable_conservaive_stack_scanning_for_testing_) return;
+  switch (mode) {
     case ScanStackMode::kComplete: {
       ConservativeStackVisitor stack_visitor(isolate(), v);
       stack().IteratePointers(&stack_visitor);
@@ -6456,6 +6447,7 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
   void MarkReachableObjects() {
     MarkingVisitor visitor(this);
     heap_->IterateRoots(&visitor, {});
+    heap_->IterateStackConservatively(&visitor);
     visitor.TransitiveClosure();
   }
 

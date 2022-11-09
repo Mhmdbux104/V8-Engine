@@ -490,7 +490,7 @@ class MarkCompactCollector final : public CollectorBase {
                  ObjectVisitor* custom_root_body_visitor);
 
   // Mark the stack roots and all objects reachable from them.
-  void MarkRootsFromStack(RootVisitor* root_visitor);
+  void MarkStackConservatively(RootVisitor* root_visitor);
 
   // Mark all objects that are directly referenced from one of the clients
   // heaps.

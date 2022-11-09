@@ -173,8 +173,6 @@ enum class SkipRoot {
   kMainThreadHandles,
   kUnserializable,
   kWeak,
-  kTopOfStack,
-  kConservativeStack,
 };
 
 enum UnprotectMemoryOrigin {
@@ -1032,13 +1030,13 @@ class Heap {
   // The order of this enumeration's elements is important: they should go from
   // more precise to more conservative modes for stack scanning, so that we can
   // use std::min to override for testing purposes.
-  enum class ScanStackMode { kNone, kFromMarker, kComplete };
+  enum class ScanStackMode { kFromMarker, kComplete };
 
   // Iterates over the strong roots and the weak roots.
   void IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options);
   void IterateRootsIncludingClients(RootVisitor* v,
                                     base::EnumSet<SkipRoot> options);
-  void IterateRootsFromStackIncludingClient(RootVisitor* v, ScanStackMode mode);
+  void IterateRootsFromStackIncludingClient(RootVisitor* v);
 
   // Iterates over entries in the smi roots list.  Only interesting to the
   // serializer/deserializer, since GC does not care about smis.
@@ -1047,7 +1045,9 @@ class Heap {
   void IterateWeakRoots(RootVisitor* v, base::EnumSet<SkipRoot> options);
   void IterateWeakGlobalHandles(RootVisitor* v);
   void IterateBuiltins(RootVisitor* v);
-  void IterateStackRoots(RootVisitor* v, ScanStackMode mode);
+  void IterateStackRoots(RootVisitor* v);
+  void IterateStackConservatively(
+      RootVisitor* v, ScanStackMode mode = ScanStackMode::kComplete);
 
   // ===========================================================================
   // Remembered set API. =======================================================
@@ -2391,7 +2391,7 @@ class Heap {
   bool force_oom_ = false;
   bool force_gc_on_next_allocation_ = false;
   bool delay_sweeper_tasks_for_testing_ = false;
-  ScanStackMode scan_stack_mode_for_testing_ = ScanStackMode::kComplete;
+  bool disable_conservaive_stack_scanning_for_testing_ = false;
 
   UnorderedHeapObjectMap<HeapObject> retainer_;
   UnorderedHeapObjectMap<Root> retaining_root_;
@@ -2453,7 +2453,7 @@ class Heap {
   friend class PagedSpaceBase;
   friend class PretenturingHandler;
   friend class ReadOnlyRoots;
-  friend class ScanStackModeScopeForTesting;
+  friend class DisableConservativeStackScanningForTestingScope;
   friend class Scavenger;
   friend class ScavengerCollector;
   friend class StressConcurrentAllocationObserver;
@@ -2673,21 +2673,21 @@ class V8_NODISCARD IgnoreLocalGCRequests {
   Heap* heap_;
 };
 
-class V8_NODISCARD ScanStackModeScopeForTesting {
+class V8_NODISCARD DisableConservativeStackScanningForTestingScope {
  public:
-  explicit inline ScanStackModeScopeForTesting(Heap* heap,
-                                               Heap::ScanStackMode mode)
-      : heap_(heap), old_value_(heap_->scan_stack_mode_for_testing_) {
-    heap_->scan_stack_mode_for_testing_ = mode;
+  explicit inline DisableConservativeStackScanningForTestingScope(Heap* heap)
+      : heap_(heap),
+        old_value_(heap_->disable_conservaive_stack_scanning_for_testing_) {
+    heap_->disable_conservaive_stack_scanning_for_testing_ = true;
   }
 
-  inline ~ScanStackModeScopeForTesting() {
-    heap_->scan_stack_mode_for_testing_ = old_value_;
+  inline ~DisableConservativeStackScanningForTestingScope() {
+    heap_->disable_conservaive_stack_scanning_for_testing_ = old_value_;
   }
 
  protected:
   Heap* heap_;
-  Heap::ScanStackMode old_value_;
+  bool old_value_;
 };
 
 // Visitor class to verify interior pointers in spaces that do not contain

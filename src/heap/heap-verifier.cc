@@ -81,8 +81,7 @@ void HeapVerification::Verify() {
   heap()->array_buffer_sweeper()->EnsureFinished();
 
   VerifyPointersVisitor visitor(heap());
-  heap()->IterateRoots(&visitor,
-                       base::EnumSet<SkipRoot>{SkipRoot::kConservativeStack});
+  heap()->IterateRoots(&visitor, {});
 
   if (!isolate()->context().is_null() &&
       !isolate()->raw_native_context().is_null()) {

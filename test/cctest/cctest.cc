@@ -37,6 +37,7 @@
 #include "include/v8-locker.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/logging.h"
+#include "src/base/optional.h"
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/semaphore.h"
@@ -198,39 +199,49 @@ void CcTest::AddGlobalFunction(v8::Local<v8::Context> env, const char* name,
 }
 
 void CcTest::CollectGarbage(i::AllocationSpace space, i::Isolate* isolate,
-                            i::Heap::ScanStackMode mode) {
+                            v8::StackState stack_state) {
   i::Isolate* iso = isolate ? isolate : i_isolate();
-  i::ScanStackModeScopeForTesting scope(iso->heap(), mode);
+  v8::base::Optional<i::DisableConservativeStackScanningForTestingScope> scope;
+  if (stack_state == v8::StackState::kNoHeapPointers)
+    scope.emplace(iso->heap());
   iso->heap()->CollectGarbage(space, i::GarbageCollectionReason::kTesting);
 }
 
 void CcTest::CollectAllGarbage(i::Isolate* isolate,
-                               i::Heap::ScanStackMode mode) {
+                               v8::StackState stack_state) {
   i::Isolate* iso = isolate ? isolate : i_isolate();
-  i::ScanStackModeScopeForTesting scope(iso->heap(), mode);
+  v8::base::Optional<i::DisableConservativeStackScanningForTestingScope> scope;
+  if (stack_state == v8::StackState::kNoHeapPointers)
+    scope.emplace(iso->heap());
   iso->heap()->CollectAllGarbage(i::Heap::kNoGCFlags,
                                  i::GarbageCollectionReason::kTesting);
 }
 
 void CcTest::CollectAllAvailableGarbage(i::Isolate* isolate,
-                                        i::Heap::ScanStackMode mode) {
+                                        v8::StackState stack_state) {
   i::Isolate* iso = isolate ? isolate : i_isolate();
-  i::ScanStackModeScopeForTesting scope(iso->heap(), mode);
+  v8::base::Optional<i::DisableConservativeStackScanningForTestingScope> scope;
+  if (stack_state == v8::StackState::kNoHeapPointers)
+    scope.emplace(iso->heap());
   iso->heap()->CollectAllAvailableGarbage(i::GarbageCollectionReason::kTesting);
 }
 
 void CcTest::PreciseCollectAllGarbage(i::Isolate* isolate,
-                                      i::Heap::ScanStackMode mode) {
+                                      v8::StackState stack_state) {
   i::Isolate* iso = isolate ? isolate : i_isolate();
-  i::ScanStackModeScopeForTesting scope(iso->heap(), mode);
+  v8::base::Optional<i::DisableConservativeStackScanningForTestingScope> scope;
+  if (stack_state == v8::StackState::kNoHeapPointers)
+    scope.emplace(iso->heap());
   iso->heap()->PreciseCollectAllGarbage(i::Heap::kNoGCFlags,
                                         i::GarbageCollectionReason::kTesting);
 }
 
 void CcTest::CollectSharedGarbage(i::Isolate* isolate,
-                                  i::Heap::ScanStackMode mode) {
+                                  v8::StackState stack_state) {
   i::Isolate* iso = isolate ? isolate : i_isolate();
-  i::ScanStackModeScopeForTesting scope(iso->heap(), mode);
+  v8::base::Optional<i::DisableConservativeStackScanningForTestingScope> scope;
+  if (stack_state == v8::StackState::kNoHeapPointers)
+    scope.emplace(iso->heap());
   iso->heap()->CollectGarbageShared(iso->main_thread_local_heap(),
                                     i::GarbageCollectionReason::kTesting);
 }

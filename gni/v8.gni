@@ -79,13 +79,13 @@ declare_args() {
   v8_fuzzilli = false
 
   # Scan the call stack conservatively during garbage collection.
-  v8_enable_conservative_stack_scanning = false
+  v8_enable_conservative_stack_scanning = true
 
   # Use the object start bitmap for inner pointer resolution.
   v8_enable_inner_pointer_resolution_osb = false
 
   # Use the marking bitmap for inner pointer resolution.
-  v8_enable_inner_pointer_resolution_mb = false
+  v8_enable_inner_pointer_resolution_mb = true
 
   v8_enable_google_benchmark = false
 
