@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18595978_e2f45fa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-09T15:43:13Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "7b38cc414213546f61a408f9e2855a5de831dc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac075be_5da9a433",
+        "filename": "src/heap/pretenuring-handler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-09T15:43:13Z",
+      "side": 1,
+      "message": "I\u0027m keeping this step because the loop also goes over sites that were previously marked as maybe-tenure and weren\u0027t updated in this cycle.",
+      "range": {
+        "startLine": 191,
+        "startChar": 11,
+        "endLine": 191,
+        "endChar": 32
+      },
+      "revId": "7b38cc414213546f61a408f9e2855a5de831dc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
