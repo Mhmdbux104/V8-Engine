@@ -33,6 +33,46 @@
       "message": "Hi Nico, would you please take a look?",
       "revId": "b02150ebf12a246aabafdcef91f18e7b2b5aacdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc8e328_4d35bc23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-09T09:54:06Z",
+      "side": 1,
+      "message": "Hi Jianxiao,\n\nfirst of all, I am very sorry for the late response and second let me say that this is a perfect example on how to write a proper CL that is easy to read and review (the comments are extremely helpful), so thanks for that!\n\nI left a small comment, because I think one of the comments is incorrect.\n\nBesides that, we are in the middle of transitioning into a new IR for the optimizing compiler, which we call Turboshaft. We have already ported the MachineOperatorReducer phase to the new pipeline/IR (see `compiler/turboshaft/machine-optimization-reducer.h`). So ideally, we want this optimization to be added there as well, so that we don\u0027t lose it when switching to Turboshaft eventually. Do you think you can add it there as well? Please let me know if you need help with that!\n\nThanks,\nNico",
+      "revId": "b02150ebf12a246aabafdcef91f18e7b2b5aacdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d205ce2a_49d629b0",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-09T09:54:06Z",
+      "side": 1,
+      "message": "I think this should be `left \u003e right always`",
+      "range": {
+        "startLine": 1655,
+        "startChar": 11,
+        "endLine": 1655,
+        "endChar": 30
+      },
+      "revId": "b02150ebf12a246aabafdcef91f18e7b2b5aacdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
