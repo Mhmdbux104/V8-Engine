@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "943f94ef_1ced01a1",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-09T08:34:27Z",
+      "side": 0,
+      "message": "Would be nice to keep this DCHECK as discussed offline if possible.",
+      "revId": "24bddb56822af9d3a77e437ee626aef52741fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
