@@ -1,0 +1,278 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3cb389_4bfc101c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T12:33:26Z",
+      "side": 1,
+      "message": "Usually we start the CL description sentences from capital letters and it\u0027d be nice to prefix the line with a tag when applicable, for example [static-roots].",
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b131a0f_8f5682f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T12:33:26Z",
+      "side": 1,
+      "message": "Please mention a respective tracking bug like this:\n\nBug: v8:12345",
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d0e0d03_e9dd23ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T12:33:26Z",
+      "side": 1,
+      "message": "first round of comments",
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd7a7c0_4c471c4e",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T12:33:26Z",
+      "side": 1,
+      "message": "BTW, you should also update `BUILD.bazel`.\n\nOn the other hand, given that this mode is relatively cheap unlike ro roots in C++ code and we\u0027d like to enable this mode for all pointer compression builds by default, you can probably skip adding a new build mode and just define the respective constant in globals.h (see definition of `COMPRESS_POINTERS_BOOL`).\nYou might want to define a `V8_STATIC_ROOTS_BOOL` macro as an intermediate step.",
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0a6499_b95d906c",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T12:33:26Z",
+      "side": 1,
+      "message": "How about `v8_enable_static_roots` and `V8_STATIC_READ_ONLY_ROOTS` or `V8_STATIC_ROOTS` or `V8_EMBED_STATIC_ROOTS`?",
+      "range": {
+        "startLine": 767,
+        "startChar": 36,
+        "endLine": 767,
+        "endChar": 61
+      },
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056c8441_cb21502c",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1749,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T12:33:26Z",
+      "side": 1,
+      "message": "Here and below: doesn\u0027t the `V8_EMBED_STATIC_CONSTANTS` imply `static_read_only_roots`? I think by the time we get to the code generation the ro heap shape must already be stabilized according to the `V8_EMBED_STATIC_CONSTANTS` mode.\nMaybe you could turn it into DCHECK or remove completely.",
+      "range": {
+        "startLine": 1749,
+        "startChar": 6,
+        "endLine": 1749,
+        "endChar": 41
+      },
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd62867_c5175259",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T12:33:26Z",
+      "side": 1,
+      "message": "Maybe `#ifdef V8_EMBED_STATIC_CONSTANTS` here too?",
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83aa839_401d97d8",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T12:33:26Z",
+      "side": 1,
+      "message": "Here and below: all roots are tagged, how about naming this `LoadRootCompressed`?",
+      "range": {
+        "startLine": 1318,
+        "startChar": 7,
+        "endLine": 1318,
+        "endChar": 21
+      },
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898705ff_7e19b1b1",
+        "filename": "src/codegen/turbo-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T12:33:26Z",
+      "side": 1,
+      "message": "`ReadOnlyRootCompressedPtr` or `ReadOnlyRootCompressedImmediate` might be a better name for this.\nPlease also consider returning an Immediate instead.",
+      "range": {
+        "startLine": 41,
+        "startChar": 41,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1340254c_c8610bfb",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T12:33:26Z",
+      "side": 1,
+      "message": "Note this TODO here and below.\nYou might want to address them too in a follow-up CL.",
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b2109e_0acbbae5",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T12:33:26Z",
+      "side": 1,
+      "message": "Please consider passing the value as Immediate.",
+      "range": {
+        "startLine": 626,
+        "startChar": 53,
+        "endLine": 626,
+        "endChar": 61
+      },
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c32b9f28_da1d8de1",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3565,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T12:33:26Z",
+      "side": 1,
+      "message": "I wonder if this already implies `!compressed` ...",
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4798c7_9d4ac1d2",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3576,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T12:33:26Z",
+      "side": 1,
+      "message": "... while this implies `compressed`?",
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4475d7ec_58795a10",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5184,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-09T12:33:26Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 5184,
+        "startChar": 36,
+        "endLine": 5184,
+        "endChar": 59
+      },
+      "revId": "57fe29fbca75fb6a648b033f15419cd47814c4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
