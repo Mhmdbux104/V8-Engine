@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db3eee8c_f22c2780",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-09T16:38:52Z",
+      "side": 1,
+      "message": "Can we avoid the new static method in this CL to keep it consistent?",
+      "parentUuid": "b1221747_31e36c18",
+      "range": {
+        "startLine": 188,
+        "startChar": 12,
+        "endLine": 188,
+        "endChar": 37
+      },
+      "revId": "d07ef77a9e457813927a48d691b4d92b980f8fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c44f320_c7e92ddf",
         "filename": "src/heap/base/stack.cc",
         "patchSetId": 18
