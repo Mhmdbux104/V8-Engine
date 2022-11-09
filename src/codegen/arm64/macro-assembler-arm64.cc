@@ -1823,8 +1823,15 @@ void MacroAssembler::CallRuntime(const Runtime::Function* f, int num_arguments,
   Mov(x0, num_arguments);
   Mov(x1, ExternalReference::Create(f));
 
+  bool do_stack_check = false;
+  if (f->so_gap >= 0) {
+    do_stack_check = true;
+    Mov(x3, f->so_gap);
+  }
+
   Handle<CodeT> code =
-      CodeFactory::CEntry(isolate(), f->result_size, save_doubles);
+      CodeFactory::CEntry(isolate(), f->result_size, save_doubles,
+                          ArgvMode::kStack, false, do_stack_check);
   Call(code, RelocInfo::CODE_TARGET);
 }
 
@@ -2401,7 +2408,8 @@ void TurboAssembler::JumpCodeTObject(Register code, JumpMode jump_mode) {
   }
 }
 
-void TurboAssembler::StoreReturnAddressAndCall(Register target) {
+void TurboAssembler::StoreReturnAddressAndCall(Register target,
+                                               Register sp_reg) {
   ASM_CODE_COMMENT(this);
   // This generates the final instruction sequence for calls to C functions
   // once an exit frame has been constructed.
@@ -2419,7 +2427,7 @@ void TurboAssembler::StoreReturnAddressAndCall(Register target) {
   Add(x16, sp, kSystemPointerSize);
   Pacib1716();
 #endif
-  Poke(x17, 0);
+  Str(x17, MemOperand(sp_reg));
 
   if (v8_flags.debug_code) {
     ASM_CODE_COMMENT_STRING(this, "Verify fp[kSPOffset]-8");

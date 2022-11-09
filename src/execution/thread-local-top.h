@@ -30,7 +30,7 @@ class ThreadLocalTop {
   // TODO(all): This is not particularly beautiful. We should probably
   // refactor this to really consist of just Addresses and 32-bit
   // integer fields.
-  static constexpr uint32_t kSizeInBytes = 27 * kSystemPointerSize;
+  static constexpr uint32_t kSizeInBytes = 28 * kSystemPointerSize;
 
   // Does early low-level initialization that does not depend on the
   // isolate being present.
@@ -113,6 +113,8 @@ class ThreadLocalTop {
   uintptr_t num_frames_above_pending_handler_;
 
   Address last_api_entry_;
+
+  Address new_frame_base_;
 
   // Communication channel between Isolate::Throw and message consumers.
   Object pending_message_;
