@@ -9,6 +9,7 @@
 #include "src/heap/memory-chunk.h"
 #include "src/wasm/baseline/liftoff-assembler.h"
 #include "src/wasm/wasm-objects.h"
+#include "src/wasm/object-access.h"
 
 namespace v8 {
 namespace internal {
@@ -58,9 +59,10 @@ inline constexpr Condition ToCondition(LiftoffCondition liftoff_cond) {
 //  -1   | StackFrame::WASM   |
 //  -2   |     instance       |
 //  -3   |     feedback vector|
+//  -4   |     old fp         |
 //  -----+--------------------+---------------------------
-//  -4   |     slot 0         |   ^
-//  -5   |     slot 1         |   |
+//  -5   |     slot 0         |   ^
+//  -6   |     slot 1         |   |
 //       |                    | Frame slots
 //       |                    |   |
 //       |                    |   v
@@ -70,6 +72,7 @@ inline constexpr Condition ToCondition(LiftoffCondition liftoff_cond) {
 
 constexpr int kInstanceOffset = 2 * kSystemPointerSize;
 constexpr int kFeedbackVectorOffset = 3 * kSystemPointerSize;
+constexpr int kOldFpOffset = 4 * kSystemPointerSize;
 
 inline MemOperand GetStackSlot(int offset) { return MemOperand(fp, -offset); }
 
@@ -314,7 +317,8 @@ void LiftoffAssembler::AlignFrameSize() {
 }
 
 void LiftoffAssembler::PatchPrepareStackFrame(
-    int offset, SafepointTableBuilder* safepoint_table_builder) {
+    int offset, SafepointTableBuilder* safepoint_table_builder,
+    size_t stack_param_slots) {
   // The frame_size includes the frame marker and the instance slot. Both are
   // pushed as part of frame construction, so we don't need to allocate memory
   // for them anymore.
@@ -367,14 +371,87 @@ void LiftoffAssembler::PatchPrepareStackFrame(
     Register stack_limit = temps.AcquireX();
     Ldr(stack_limit,
         FieldMemOperand(kWasmInstanceRegister,
-                        WasmInstanceObject::kRealStackLimitAddressOffset));
+                        WasmInstanceObject::kStackLimitAddressOffset));
     Ldr(stack_limit, MemOperand(stack_limit));
     Add(stack_limit, stack_limit, Operand(frame_size));
     Cmp(sp, stack_limit);
     B(hs /* higher or same */, &continuation);
+
+    LiftoffRegList regs_to_save = cache_state()->used_registers;
+    PushRegisters(regs_to_save);
+
+    ExternalReference grow_stack_fn =
+        ExternalReference::Create(Runtime::kWasmStackGrow);
+    {
+      Mov(stack_limit, frame_size);
+      SmiTag(stack_limit);
+      Push(stack_limit, padreg);
+      Mov(x0, 1);           // argc.
+      SlotAddress(x1, x0);  // argv.
+      // loading Isolate to x2
+      // is there easer way to do it?
+      Ldr(x2,
+        FieldMemOperand(kWasmInstanceRegister,
+                        WasmInstanceObject::kIsolateRootOffset));
+      // set context in an isolate for runtime call
+      auto ctx_offset = IsolateData::thread_local_top_offset() +
+          offsetof(ThreadLocalTop, context_);
+      Str(cp, MemOperand(x2, ctx_offset));
+      // adjust isolate address
+      Sub(x2, x2, Isolate::isolate_root_bias());
+      CallCFunction(grow_stack_fn, 3);
+      // clean up grow_stack_fn params
+      Add(sp, sp, 2 * kSystemPointerSize);
+    }
+    const Register& grow_result = x0;
+    Label throw_stack_overflow, restore_regs_and_continue;
+    SmiUntag(grow_result);
+    Cmp(grow_result, 0);
+    B(eq, &throw_stack_overflow);
+
+    // interruption was handled
+    Cmp(grow_result, 2);
+    B(eq, &continuation);
+
+    // DebugBreak();
+    Register new_sp = x2;
+    LoadInstanceFromFrame(kWasmInstanceRegister);
+    Ldr(new_sp,
+        FieldMemOperand(kWasmInstanceRegister,
+                        WasmInstanceObject::kNewStackSegmentAddressOffset));
+    Ldr(new_sp, MemOperand(new_sp));
+
+    // copy params and frame to new stack segment
+    Register copy_ptr = x0;
+    Register tmp = x1;
+    auto last_param_slot = RoundUp(stack_param_slots, 2) + 2;
+    Add(copy_ptr, fp, last_param_slot * kSystemPointerSize);
+    Label frame_copy_loop;
+    bind(&frame_copy_loop);
+    Ldr(tmp, MemOperand(copy_ptr, -kSystemPointerSize, PreIndex));
+    Str(tmp, MemOperand(new_sp, -kSystemPointerSize, PreIndex));
+    Cmp(sp, copy_ptr);
+    B(ne, &frame_copy_loop);
+    // calculate new fp by adding a diff between old fp and sp to new sp
+    Register new_fp = x1;
+    Sub(new_fp, sp, fp);
+    Sub(new_fp, new_sp, new_fp);
+
+    MigrateStack(new_sp);
+    Mov(fp, new_fp);
+
+    bind(&restore_regs_and_continue);
+    PopRegisters(regs_to_save);
+
+    jmp(&continuation);
+
+    bind(&throw_stack_overflow);
+    Call(wasm::WasmCode::kWasmStackOverflow, RelocInfo::WASM_STUB_CALL);
+  } else {
+    Call(wasm::WasmCode::kWasmStackOverflow, RelocInfo::WASM_STUB_CALL);
   }
 
-  Call(wasm::WasmCode::kWasmStackOverflow, RelocInfo::WASM_STUB_CALL);
+  // Call(wasm::WasmCode::kWasmStackOverflow, RelocInfo::WASM_STUB_CALL);
   // The call will not return; just define an empty safepoint.
   safepoint_table_builder->DefineSafepoint(this);
   if (v8_flags.debug_code) Brk(0);
@@ -398,7 +475,7 @@ void LiftoffAssembler::AbortCompilation() { AbortedCodeGeneration(); }
 
 // static
 constexpr int LiftoffAssembler::StaticStackFrameSize() {
-  return liftoff::kFeedbackVectorOffset;
+  return liftoff::kOldFpOffset;
 }
 
 int LiftoffAssembler::SlotSizeForType(ValueKind kind) {
@@ -3265,6 +3342,15 @@ void LiftoffAssembler::StackCheck(Label* ool_code, Register limit_address) {
   Ldr(limit_address, MemOperand(limit_address));
   Cmp(sp, limit_address);
   B(ool_code, ls);
+}
+
+void LiftoffAssembler::MigrateStack(Register new_sp) {
+  Str(fp, liftoff::GetStackSlot(liftoff::kOldFpOffset));
+  Mov(sp, new_sp);
+}
+
+void LiftoffAssembler::RestoreFP() {
+  Ldr(fp, liftoff::GetStackSlot(liftoff::kOldFpOffset));
 }
 
 void LiftoffAssembler::CallTrapCallbackForTesting() {

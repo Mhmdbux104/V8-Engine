@@ -756,7 +756,8 @@ class LiftoffAssembler : public TurboAssembler {
   inline void PrepareTailCall(int num_callee_stack_params,
                               int stack_param_delta);
   inline void AlignFrameSize();
-  inline void PatchPrepareStackFrame(int offset, SafepointTableBuilder*);
+  inline void PatchPrepareStackFrame(int offset, SafepointTableBuilder*,
+                                     size_t stack_param_slots);
   inline void FinishCode();
   inline void AbortCompilation();
   inline static constexpr int StaticStackFrameSize();
@@ -1570,6 +1571,8 @@ class LiftoffAssembler : public TurboAssembler {
                               LiftoffRegister src2, LiftoffRegister src3);
 
   inline void StackCheck(Label* ool_code, Register limit_address);
+  inline void MigrateStack(Register new_sp);
+  inline void RestoreFP();
 
   inline void CallTrapCallbackForTesting();
 

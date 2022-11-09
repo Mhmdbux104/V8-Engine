@@ -3220,8 +3220,11 @@ Node* WasmGraphBuilder::BuildCallToRuntimeWithContext(Runtime::FunctionId f,
   // Isolate independent. At the moment this is only done for CEntryStub(1).
   Node* isolate_root = BuildLoadIsolateRoot();
   DCHECK_EQ(1, fun->result_size);
-  auto centry_id =
-      Builtin::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit;
+  #define CENTRY_ID(SC) \
+    Builtin::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_##SC
+  auto centry_id = fun->so_gap >= 0
+    ? CENTRY_ID(StackCheck)
+    : CENTRY_ID(NoStackCheck);
   int builtin_slot_offset = IsolateData::BuiltinSlotOffset(centry_id);
   Node* centry_stub = gasm_->LoadFromObject(MachineType::Pointer(),
                                             isolate_root, builtin_slot_offset);
@@ -3230,7 +3233,7 @@ Node* WasmGraphBuilder::BuildCallToRuntimeWithContext(Runtime::FunctionId f,
   // increase this constant accordingly.
   static const int kMaxParams = 5;
   DCHECK_GE(kMaxParams, parameter_count);
-  Node* inputs[kMaxParams + 6];
+  Node* inputs[kMaxParams + 7];
   int count = 0;
   inputs[count++] = centry_stub;
   for (int i = 0; i < parameter_count; i++) {
@@ -3239,6 +3242,9 @@ Node* WasmGraphBuilder::BuildCallToRuntimeWithContext(Runtime::FunctionId f,
   inputs[count++] =
       mcgraph()->ExternalConstant(ExternalReference::Create(f));  // ref
   inputs[count++] = Int32Constant(fun->nargs);                    // arity
+  if (fun->so_gap >= 0) {
+    inputs[count++] = Int32Constant(fun->so_gap);  // stack gap
+  }
   inputs[count++] = js_context;                                   // js_context
   inputs[count++] = effect();
   inputs[count++] = control();
