@@ -34,7 +34,7 @@ const result = doWork();
 
 const logString = d8.log.getAndStop();
 assertTrue(logString.length > 0);
-const processor = new Processor();
+const processor = new Processor(true);
 await processor.processChunk(logString);
 await processor.finalize();
 

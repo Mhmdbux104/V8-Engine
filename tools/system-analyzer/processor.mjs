@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {LogReader, parseString, parseVarArgs} from '../logreader.mjs';
+import {LogReader, parseInteger, parseString, parseVarArgs} from '../logreader.mjs';
 import {Profile} from '../profile.mjs';
 import {RemoteLinuxCppEntriesProvider, RemoteMacOSCppEntriesProvider} from '../tickprocessor.mjs'
 
@@ -47,7 +47,6 @@ class AsyncConsumer {
 }
 
 export class Processor extends LogReader {
-  _profile = new Profile();
   _codeTimeline = new Timeline();
   _deoptTimeline = new Timeline();
   _icTimeline = new Timeline();
@@ -70,13 +69,15 @@ export class Processor extends LogReader {
 
   MAJOR_VERSION = 7;
   MINOR_VERSION = 6;
-  constructor() {
-    super();
+  constructor(useBigInt = false) {
+    super(false, false, useBigInt);
+    this.useBigInt = useBigInt;
     this._chunkConsumer =
         new AsyncConsumer((chunk) => this._processChunk(chunk));
+    this._profile = new Profile(useBigInt);
     const propertyICParser = [
-      parseInt, parseInt, parseInt, parseInt, parseString, parseString,
-      parseString, parseString, parseString, parseString
+      parseInteger(useBigInt), parseInt, parseInt, parseInt, parseString,
+      parseString, parseString, parseString, parseString, parseString
     ];
     this.setDispatchTable({
       __proto__: null,
@@ -94,8 +95,8 @@ export class Processor extends LogReader {
       },
       'code-creation': {
         parsers: [
-          parseString, parseInt, parseInt, parseInt, parseInt, parseString,
-          parseVarArgs
+          parseString, parseInt, parseInt, parseInteger(useBigInt),
+          parseInteger(useBigInt), parseString, parseVarArgs
         ],
         processor: this.processCodeCreation
       },
@@ -111,8 +112,8 @@ export class Processor extends LogReader {
       'code-delete': {parsers: [parseInt], processor: this.processCodeDelete},
       'code-source-info': {
         parsers: [
-          parseInt, parseInt, parseInt, parseInt, parseString, parseString,
-          parseString
+          parseInteger(useBigInt), parseInt, parseInt, parseInt, parseString,
+          parseString, parseString
         ],
         processor: this.processCodeSourceInfo
       },
@@ -157,8 +158,8 @@ export class Processor extends LogReader {
           {parsers: [parseInt, parseString], processor: this.processMapCreate},
       'map': {
         parsers: [
-          parseString, parseInt, parseString, parseString, parseInt, parseInt,
-          parseInt, parseString, parseString
+          parseString, parseInt, parseString, parseString,
+          parseInteger(useBigInt), parseInt, parseInt, parseString, parseString
         ],
         processor: this.processMap
       },
@@ -352,7 +353,7 @@ export class Processor extends LogReader {
     let profilerEntry;
     let stateName = '';
     if (maybe_func.length) {
-      const funcAddr = parseInt(maybe_func[0]);
+      const funcAddr = parseInteger(this.useBigInt)(maybe_func[0]);
       stateName = maybe_func[1] ?? '';
       const state = Profile.parseState(maybe_func[1]);
       profilerEntry = this._profile.addFuncCode(
