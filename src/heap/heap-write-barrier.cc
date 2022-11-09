@@ -26,7 +26,8 @@ MarkingBarrier* WriteBarrier::CurrentMarkingBarrier(
   MarkingBarrier* marking_barrier = current_marking_barrier;
   DCHECK_NOT_NULL(marking_barrier);
 #if DEBUG
-  if (!verification_candidate.InSharedHeap()) {
+  if (!verification_candidate.is_null() &&
+      !verification_candidate.InSharedHeap()) {
     Heap* host_heap =
         MemoryChunk::FromHeapObject(verification_candidate)->heap();
     LocalHeap* local_heap = LocalHeap::Current();
