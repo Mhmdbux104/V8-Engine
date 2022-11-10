@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f935f38a_302f67a6",
+        "filename": "src/init/setup-isolate-full.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-10T12:04:44Z",
+      "side": 0,
+      "message": "I think this method should stay the same modulo using `compile` here.",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "7a8d00c38242dd809d82df83218c0390bb0048e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1281d84_1166f502",
+        "filename": "src/init/setup-isolate-full.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-10T12:04:44Z",
+      "side": 0,
+      "message": "As in the function above: `, bool create_heap_objects` and ...",
+      "range": {
+        "startLine": 25,
+        "startChar": 37,
+        "endLine": 25,
+        "endChar": 47
+      },
+      "revId": "7a8d00c38242dd809d82df83218c0390bb0048e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "453b11fa_fbaad4e5",
+        "filename": "src/init/setup-isolate-full.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-10T12:04:44Z",
+      "side": 0,
+      "message": "`create_heap_objects`",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "7a8d00c38242dd809d82df83218c0390bb0048e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

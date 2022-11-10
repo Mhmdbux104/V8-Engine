@@ -16,6 +16,109 @@
       "message": "ptal\n\nsuperseeds: 4008390",
       "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "933e719d_95ac1087",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4313,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-10T12:04:44Z",
+      "side": 1,
+      "message": "What I had in mind here is \n```\n  if (SetupIsolateDelegate::SetupHeap(\u0026heap_, create_heap_objects)) {\n```\nThat way we pass \"the state\" there explicitly and \"deserializing\" implementation can still `CHECK(!create_heap_objects)` and additionally ensure that the r/o roots have expected compressed values while the \"full\" version can still do `DebugEvaluate::VerifyTransitiveBuiltins(isolate)`.",
+      "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28ade9f9_660e0e23",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4334,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-10T12:04:44Z",
+      "side": 1,
+      "message": "const bool kCompileBuiltins \u003d true;\nSetupBuiltins(this, kCompileBuiltins);",
+      "range": {
+        "startLine": 4334,
+        "startChar": 41,
+        "endLine": 4334,
+        "endChar": 45
+      },
+      "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "499aeccf_d3e631f2",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4341,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-10T12:04:44Z",
+      "side": 1,
+      "message": "Same as above but \"false\".",
+      "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "456f20c7_0d52b953",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-10T12:04:44Z",
+      "side": 1,
+      "message": "Nit: it should have been called `set_setup_delegate(..)` but I think we should just remove the `setup_delegate_` field instead.",
+      "range": {
+        "startLine": 665,
+        "startChar": 7,
+        "endLine": 665,
+        "endChar": 21
+      },
+      "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24fc66bb_64633627",
+        "filename": "test/cctest/setup-isolate-for-tests.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-10T12:04:44Z",
+      "side": 1,
+      "message": "I think we can remove this class and make the SetupIsolateDelegate class just a collection of static methods.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
