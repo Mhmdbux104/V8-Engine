@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78aa0c2_f20b8271",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5663,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-10T10:50:42Z",
+      "side": 1,
+      "message": "That\u0027s a better name.",
+      "parentUuid": "6ea81d81_e2a6bdd8",
+      "range": {
+        "startLine": 5663,
+        "startChar": 53,
+        "endLine": 5663,
+        "endChar": 62
+      },
+      "revId": "581b72dd5c61f5f7df978d30abb0e7882630255b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24ad4368_493ca377",
@@ -88,6 +112,30 @@
       "writtenOn": "2022-11-10T09:52:19Z",
       "side": 1,
       "message": "When reading the code I found this logic/naming here a little confusing. Maybe rename this label to something like `maybe_small_bigint` or `check_for_small_bigint`.",
+      "range": {
+        "startLine": 7891,
+        "startChar": 49,
+        "endLine": 7891,
+        "endChar": 58
+      },
+      "revId": "581b72dd5c61f5f7df978d30abb0e7882630255b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea9d1be_c541c537",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7891,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-10T10:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24ad4368_493ca377",
       "range": {
         "startLine": 7891,
         "startChar": 49,
@@ -123,6 +171,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fdedca1_bb551b15",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-10T10:50:42Z",
+      "side": 1,
+      "message": "I think eventually we should remove the `if` statement when all the BigInt operations are supported.",
+      "parentUuid": "74fb096e_2ef2055a",
+      "range": {
+        "startLine": 421,
+        "startChar": 6,
+        "endLine": 428,
+        "endChar": 52
+      },
+      "revId": "581b72dd5c61f5f7df978d30abb0e7882630255b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea492705_b2095b3e",
         "filename": "src/ic/binary-op-assembler.cc",
         "patchSetId": 7
@@ -134,6 +206,30 @@
       "writtenOn": "2022-11-08T16:36:02Z",
       "side": 1,
       "message": "How about moving `Is64() \u0026\u0026` into `IsBigInt64OpSupported`, so you only need to check one condition here and below?",
+      "range": {
+        "startLine": 423,
+        "startChar": 10,
+        "endLine": 423,
+        "endChar": 19
+      },
+      "revId": "581b72dd5c61f5f7df978d30abb0e7882630255b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce8f603_dfeaf8f5",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-10T10:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea492705_b2095b3e",
       "range": {
         "startLine": 423,
         "startChar": 10,
@@ -167,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af9d119_7c9f7d41",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-10T10:50:42Z",
+      "side": 1,
+      "message": "`Is64()` is optional here because it is also checked inside the function.",
+      "parentUuid": "78e23773_9d2fb7f8",
+      "range": {
+        "startLine": 797,
+        "startChar": 6,
+        "endLine": 797,
+        "endChar": 27
+      },
+      "revId": "581b72dd5c61f5f7df978d30abb0e7882630255b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad6ced61_6009657d",
@@ -180,6 +300,30 @@
       "writtenOn": "2022-11-10T09:52:19Z",
       "side": 1,
       "message": "Is something missing here? I don\u0027t see the actual right shift (runtime call or machine operations).",
+      "range": {
+        "startLine": 954,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 16
+      },
+      "revId": "581b72dd5c61f5f7df978d30abb0e7882630255b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d56ed6f1_6a0f4336",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-10T10:50:42Z",
+      "side": 1,
+      "message": "No because BigInt does not support unsigned right shift.",
+      "parentUuid": "ad6ced61_6009657d",
       "range": {
         "startLine": 954,
         "startChar": 0,

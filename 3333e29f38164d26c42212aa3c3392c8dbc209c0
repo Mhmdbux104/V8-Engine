@@ -22,6 +22,30 @@
       },
       "revId": "3333e29f38164d26c42212aa3c3392c8dbc209c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b9eef5a_e7eaa96a",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-10T10:50:42Z",
+      "side": 0,
+      "message": "They were unused but I forgot to clean them up.",
+      "parentUuid": "e7c6f877_c125886a",
+      "range": {
+        "startLine": 516,
+        "startChar": 8,
+        "endLine": 516,
+        "endChar": 35
+      },
+      "revId": "3333e29f38164d26c42212aa3c3392c8dbc209c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
