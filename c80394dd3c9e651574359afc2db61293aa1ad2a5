@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8af2ef_b210682a",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-10T20:48:40Z",
+      "side": 1,
+      "message": "Hm, this comment does not make a lot of sense here now (after PS2)...",
+      "revId": "c80394dd3c9e651574359afc2db61293aa1ad2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
