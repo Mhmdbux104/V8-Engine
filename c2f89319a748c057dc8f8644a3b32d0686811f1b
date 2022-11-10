@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00640e5_91b1641a",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-10T12:17:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06a1819c_1822017c",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 46
+      },
+      "revId": "c2f89319a748c057dc8f8644a3b32d0686811f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bf96247_42ed3fe6",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40135f37_c07ecaf1",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-10T12:17:02Z",
+      "side": 1,
+      "message": "We don\u0027t need this include. My clangd is adding these **** from time to time!",
+      "parentUuid": "7bf96247_42ed3fe6",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "c2f89319a748c057dc8f8644a3b32d0686811f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d9c6b81_658524d3",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-11-10T11:53:30Z",
       "side": 1,
       "message": "time to wrap this up in a helper in MaglevAssembler?",
+      "range": {
+        "startLine": 1888,
+        "startChar": 0,
+        "endLine": 1894,
+        "endChar": 6
+      },
+      "revId": "c2f89319a748c057dc8f8644a3b32d0686811f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a00930a_e121ee70",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-10T12:17:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d9c6b81_658524d3",
       "range": {
         "startLine": 1888,
         "startChar": 0,
