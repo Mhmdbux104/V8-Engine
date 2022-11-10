@@ -1941,6 +1941,46 @@ TEST_F(ParsingTest, StrictOctal) {
                   *exception));
 }
 
+TEST_F(ParsingTest, PriorStrictOctalLiteral) {
+  v8::TryCatch try_catch(v8_isolate());
+  const char* script =
+      "\"use strict\";       \n"
+      "01;                   \n"
+      "foo 1;                \n";
+  CHECK(v8::Script::Compile(v8_context(), NewString(script)).IsEmpty());
+  CHECK(try_catch.HasCaught());
+  v8::String::Utf8Value exception(v8_isolate(), try_catch.Exception());
+  CHECK_EQ(0,
+           strcmp("SyntaxError: Octal literals are not allowed in strict mode.",
+                  *exception));
+}
+
+TEST_F(ParsingTest, PriorStrictOctalEscape) {
+  v8::TryCatch try_catch(v8_isolate());
+  const char* script =
+      "\"use strict\";       \n"
+      "\"\\123\";            \n"
+      "foo 1;                \n";
+  CHECK(v8::Script::Compile(v8_context(), NewString(script)).IsEmpty());
+  CHECK(try_catch.HasCaught());
+  v8::String::Utf8Value exception(v8_isolate(), try_catch.Exception());
+  CHECK_EQ(
+      0,
+      strcmp(
+          "SyntaxError: Octal escape sequences are not allowed in strict mode.",
+          *exception));
+}
+
+TEST_F(ParsingTest, PriorVarDeclConflict) {
+  v8::TryCatch try_catch(v8_isolate());
+  const char* script = "{ let a; var a; foo 1; }";
+  CHECK(v8::Script::Compile(v8_context(), NewString(script)).IsEmpty());
+  CHECK(try_catch.HasCaught());
+  v8::String::Utf8Value exception(v8_isolate(), try_catch.Exception());
+  CHECK_EQ(0, strcmp("SyntaxError: Identifier 'a' has already been declared",
+                     *exception));
+}
+
 TEST_F(ParsingTest, NonOctalDecimalIntegerStrictError) {
   const char* context_data[][2] = {{"\"use strict\";", ""}, {nullptr, nullptr}};
   const char* statement_data[] = {"09", "09.1_2", nullptr};
