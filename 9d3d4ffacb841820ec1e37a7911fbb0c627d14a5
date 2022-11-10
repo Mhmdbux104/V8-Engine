@@ -16,6 +16,24 @@
       "message": "I believe I covered this, so removed the TODO.",
       "revId": "9d3d4ffacb841820ec1e37a7911fbb0c627d14a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8825bd8e_6405e56c",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-10T11:51:05Z",
+      "side": 0,
+      "message": "Some things still missing:\n- name section support for WasmGC things (struct and array type names, struct fields).\n- exception-related instructions (`try`, `catch`, `catch_all`, `delegate`), or named exception tags.\n- atomic instructions (\"threads\" proposal, 0xfe prefix)\n- \"numeric\" instructions (0xfc prefix)",
+      "parentUuid": "02f1309b_772f6580",
+      "revId": "9d3d4ffacb841820ec1e37a7911fbb0c627d14a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

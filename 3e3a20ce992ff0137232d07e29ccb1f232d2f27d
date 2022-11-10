@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f9748be_5f783a23",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-10T11:51:05Z",
+      "side": 1,
+      "message": "Nice catch!\nAs discussed offline, we also need to close \"(func ...\". Seeing that all of the blocks end with a closing \u0027)\u0027, you could drop lines 711 and 728, and change 752 to:\n```\n  out_ \u003c\u003c \"))\";  // Closes \"(type\" and \"(array\" / \"(struct\" / \"(func\".\n```",
+      "parentUuid": "fc8426e6_2e9489ad",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2ae2cef_d90f159a",
         "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wasm.inc",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2022-11-08T17:26:32Z",
       "side": 1,
       "message": "As written in the commit message, I generated the .wasm file this time with Binaryen, as its GC support seems to be more mature than WABT\u0027s.",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092e4bce_9858389e",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wasm.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-10T11:51:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b2ae2cef_d90f159a",
       "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e21831dc_858bdb6e",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-10T11:51:05Z",
+      "side": 1,
+      "message": "Have you tried `wasm-as --hybrid`? If that doesn\u0027t fix it, you can leave it out for now.\n(We also don\u0027t represent rec-groups in the disassembly output yet, but there\u0027s a TODO about it somewhere.)",
+      "parentUuid": "1503dc13_0987f464",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cc33095_a95fc6ab",
         "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
         "patchSetId": 3
@@ -99,6 +153,24 @@
       "writtenOn": "2022-11-08T17:26:32Z",
       "side": 1,
       "message": "Same here: The GC overview document uses a `sub` keyword for subtypes, some Binaryen tests use this `_subtype` syntax. Should we keep this commented out + add a TODO for now?",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91b4ca49_8d06370e",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-10T11:51:05Z",
+      "side": 1,
+      "message": "If it\u0027s not too much trouble, it\u0027d be nice to include a subtype. AFAIK Binaryen and V8 are in sync. The difference to the official spec is that Binaryen needs to support both old and new types in the text format it consumes, so was forced to introduce an artificial distinction. I expect that eventually we\u0027ll all migrate to the official `sub` keyword, at which point we\u0027ll have to update the test expectation here.",
+      "parentUuid": "4cc33095_a95fc6ab",
       "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +188,24 @@
       "writtenOn": "2022-11-08T17:26:32Z",
       "side": 1,
       "message": "Just out of interest: What is the difference between `ref.null none` and `ref.null any`? Both seem to be accepted by Binaryen and produce the same output from the disassembler. Same for `ref.null eq` vs `ref.null none`.",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca63830_bb517a5c",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-10T11:51:05Z",
+      "side": 1,
+      "message": "Interesting; probably a work-in-progress state on Binaryen\u0027s side. `any` is the top type, `none` is the bottom type. I.e. every struct is a subtype of `any`, and `none` is a subtype of every struct.\nThere\u0027s a diagram with more details at https://docs.google.com/document/d/14xWenN0lUoHa9TiDJd8yYR8ZKjgOhgO7iEmfrAuA1_M/edit#heading\u003dh.p3mpdcjnquyq",
+      "parentUuid": "7b64fe32_f0537e67",
       "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -192,6 +282,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05598c6c_f1b361fc",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-10T11:51:05Z",
+      "side": 1,
+      "message": "The M6 prototype spec doc says that this instruction used to be called `array.init_static`, so you could try if Binaryen still wants that. Or you could make use of the fact that we\u0027ve crafted these tests such that they\u0027re hand-editable 😊\n(If all else fails, a TODO is acceptable too.)",
+      "parentUuid": "86d0e45d_e3fe0935",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ede300c2_d462c139",
         "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
         "patchSetId": 3
@@ -203,6 +311,24 @@
       "writtenOn": "2022-11-08T17:26:32Z",
       "side": 1,
       "message": "Is there a difference between `ref.test` vs `ref.test_static`? Is one preferred over the other? Binaryen accepts only `ref.test_static`, the disassembler prints what you see here. Same for `ref.cast`.",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "044823ec_24108763",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-10T11:51:05Z",
+      "side": 1,
+      "message": "The `_static` suffix is outdated, sounds like Binaryen hasn\u0027t caught up yet.",
+      "parentUuid": "ede300c2_d462c139",
       "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -262,6 +388,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8c44b0b_f36e53b9",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-10T11:51:05Z",
+      "side": 1,
+      "message": "You can keep those in the test that we have implemented in V8. The expected syntax is `(ref.test null $type0)` and `(ref.cast null $type0)`.",
+      "parentUuid": "ba7dc62a_12ba1e62",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca9cc06e_de79a87f",
         "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
         "patchSetId": 3
@@ -279,6 +423,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3a3721d_2c7b2fa4",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-10T11:51:05Z",
+      "side": 1,
+      "message": "Same as above: `_static` is obsolete.",
+      "parentUuid": "ca9cc06e_de79a87f",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2224a7da_c800339e",
         "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
         "patchSetId": 3
@@ -290,6 +452,24 @@
       "writtenOn": "2022-11-08T17:26:32Z",
       "side": 1,
       "message": "Binaryen doesn\u0027t accept this `br_on_cast_static ... null` syntax. Exclude from test for now + TODO for later when stabilized?",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d5bbee_d1c466fa",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-10T11:51:05Z",
+      "side": 1,
+      "message": "TODO is good, `br_on_cast null` isn\u0027t implemented yet.",
+      "parentUuid": "2224a7da_c800339e",
       "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
