@@ -1842,9 +1842,16 @@ class LiftoffCompiler {
         __ PushRegister(kI32, dst);
         return;
       }
-      case kExprExternInternalize:
-        // TODO(7748): Canonicalize heap numbers.
+      case kExprExternInternalize: {
+        LiftoffRegList pinned;
+        LiftoffRegister input = pinned.set(__ PopToRegister());
+        LiftoffAssembler::VarState input_state(kRefNull, input, 0);
+        CallRuntimeStub(WasmCode::kWasmExternInternalize,
+                        MakeSig::Returns(kRef).Params(kRef), {input_state},
+                        decoder->position());
+        __ PushRegister(kRef, LiftoffRegister(kReturnRegister0));
         return;
+      }
       case kExprExternExternalize:
         // This is a no-op.
         return;
@@ -5828,9 +5835,6 @@ class LiftoffCompiler {
     __ PushRegister(kRef, result);
   }
 
-  // 1 bit Smi tag, 31 bits Smi shift, 1 bit i31ref high-bit truncation.
-  constexpr static int kI31To32BitSmiShift = 33;
-
   void I31New(FullDecoder* decoder, const Value& input, Value* result) {
     LiftoffRegister src = __ PopToRegister();
     LiftoffRegister dst = __ GetUnusedRegister(kGpReg, {src}, {});
@@ -5839,7 +5843,7 @@ class LiftoffCompiler {
       __ emit_i32_shli(dst.gp(), src.gp(), kSmiTagSize);
     } else {
       DCHECK(SmiValuesAre32Bits());
-      __ emit_i64_shli(dst, src, kI31To32BitSmiShift);
+      __ emit_i64_shli(dst, src, kSmiTagSize + kSmiShiftSize);
     }
     __ PushRegister(kRef, dst);
   }
@@ -5853,7 +5857,9 @@ class LiftoffCompiler {
       __ emit_i32_sari(dst.gp(), src.gp(), kSmiTagSize);
     } else {
       DCHECK(SmiValuesAre32Bits());
-      __ emit_i64_sari(dst, src, kI31To32BitSmiShift);
+      // Sign-extend topmost bit.
+      __ emit_i64_shli(dst, src, 1);
+      __ emit_i64_sari(dst, dst, kSmiTagSize + kSmiShiftSize + 1);
     }
     __ PushRegister(kI32, dst);
   }
@@ -5867,7 +5873,9 @@ class LiftoffCompiler {
       __ emit_i32_shri(dst.gp(), src.gp(), kSmiTagSize);
     } else {
       DCHECK(SmiValuesAre32Bits());
-      __ emit_i64_shri(dst, src, kI31To32BitSmiShift);
+      // Remove topmost bit.
+      __ emit_i64_shli(dst, src, 1);
+      __ emit_i64_shri(dst, dst, kSmiTagSize + kSmiShiftSize + 1);
     }
     __ PushRegister(kI32, dst);
   }
