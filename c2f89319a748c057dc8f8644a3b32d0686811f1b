@@ -16,6 +16,75 @@
       "message": "PTAL! Unsiged integers in an upcoming CL... 😊",
       "revId": "c2f89319a748c057dc8f8644a3b32d0686811f1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a1819c_1822017c",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-10T11:53:30Z",
+      "side": 1,
+      "message": "alternatively, `DCHECK_EQ(size, 4)` in the last branch, instead of the `if (size \u003d\u003d 4)` condition.",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 46
+      },
+      "revId": "c2f89319a748c057dc8f8644a3b32d0686811f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf96247_42ed3fe6",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-10T11:53:30Z",
+      "side": 1,
+      "message": "nit: \u0027include/\u0027 (I\u0027m surprised this passed presubmits?)",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "c2f89319a748c057dc8f8644a3b32d0686811f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9c6b81_658524d3",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-10T11:53:30Z",
+      "side": 1,
+      "message": "time to wrap this up in a helper in MaglevAssembler?",
+      "range": {
+        "startLine": 1888,
+        "startChar": 0,
+        "endLine": 1894,
+        "endChar": 6
+      },
+      "revId": "c2f89319a748c057dc8f8644a3b32d0686811f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
