@@ -16,6 +16,23 @@
       "message": "This broke the GCC build (non-tree closing): https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20gcc%20-%20builder/1599/overview\n\nAndrey, can you take a look?",
       "revId": "aa684004d02589f89cc2ad790f53aebbb81ba99c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc76247_5fdb268b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-10T21:06:05Z",
+      "side": 1,
+      "message": "FYI, breaks gcc: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20gcc%20-%20builder/1599/overview",
+      "revId": "aa684004d02589f89cc2ad790f53aebbb81ba99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
