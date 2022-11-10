@@ -16,6 +16,75 @@
       "message": "PTAL! Let\u0027s land this version to see what happens...",
       "revId": "f77039a1c541451066487bf5513eb2e636740fd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "493bdc95_51af5bf5",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1454,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-10T09:19:07Z",
+      "side": 1,
+      "message": "JSDataView?",
+      "range": {
+        "startLine": 1454,
+        "startChar": 44,
+        "endLine": 1454,
+        "endChar": 51
+      },
+      "revId": "f77039a1c541451066487bf5513eb2e636740fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b2ebfb_b208ae54",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-10T09:19:07Z",
+      "side": 1,
+      "message": "I\u0027d also accept kScratchRegister, though maybe I\u0027m overusing it.",
+      "range": {
+        "startLine": 1458,
+        "startChar": 12,
+        "endLine": 1458,
+        "endChar": 19
+      },
+      "revId": "f77039a1c541451066487bf5513eb2e636740fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a00b31_a1fc3936",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-10T09:19:07Z",
+      "side": 1,
+      "message": "you can pass `masm` directly into `ZoneLabelRef`",
+      "range": {
+        "startLine": 1915,
+        "startChar": 34,
+        "endLine": 1915,
+        "endChar": 38
+      },
+      "revId": "f77039a1c541451066487bf5513eb2e636740fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
