@@ -22,9 +22,12 @@ thread_local MarkingBarrier* current_marking_barrier = nullptr;
 }  // namespace
 
 MarkingBarrier* WriteBarrier::CurrentMarkingBarrier(Heap* heap) {
-  return current_marking_barrier
-             ? current_marking_barrier
-             : heap->main_thread_local_heap()->marking_barrier();
+  MarkingBarrier* marking_barrier =
+      current_marking_barrier
+          ? current_marking_barrier
+          : heap->main_thread_local_heap()->marking_barrier();
+  DCHECK_NOT_NULL(marking_barrier);
+  return marking_barrier;
 }
 
 void WriteBarrier::SetForThread(MarkingBarrier* marking_barrier) {

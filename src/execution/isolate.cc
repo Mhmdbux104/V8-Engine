@@ -4226,6 +4226,11 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   heap_.SetUpSpaces(isolate_data_.new_allocation_info_,
                     isolate_data_.old_allocation_info_);
 
+  DCHECK_EQ(this, Isolate::Current());
+  PerIsolateThreadData* const current_data = CurrentPerIsolateThreadData();
+  DCHECK_EQ(current_data->isolate(), this);
+  SetIsolateThreadLocals(this, current_data);
+
   if (OwnsStringTables()) {
     string_table_ = std::make_shared<StringTable>(this);
     string_forwarding_table_ = std::make_shared<StringForwardingTable>(this);
