@@ -31,23 +31,18 @@ class Isolate;
 // linked in by the latter two Delegate implementations.
 class V8_EXPORT_PRIVATE SetupIsolateDelegate {
  public:
-  explicit SetupIsolateDelegate(bool create_heap_objects)
-      : create_heap_objects_(create_heap_objects) {}
-  virtual ~SetupIsolateDelegate() = default;
+  SetupIsolateDelegate() = default;
 
-  virtual void SetupBuiltins(Isolate* isolate);
-
+  virtual void SetupBuiltins(Isolate* isolate, bool compile);
   virtual bool SetupHeap(Heap* heap);
 
  protected:
-  static void SetupBuiltinsInternal(Isolate* isolate);
+  static void SetupBuiltinsInternal(Isolate* isolate, bool compile);
   static void AddBuiltin(Builtins* builtins, Builtin builtin, Code code);
   static void PopulateWithPlaceholders(Isolate* isolate);
   static void ReplacePlaceholders(Isolate* isolate);
 
   static bool SetupHeapInternal(Heap* heap);
-
-  const bool create_heap_objects_;
 };
 
 }  // namespace internal
