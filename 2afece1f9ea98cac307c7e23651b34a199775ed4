@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3000d735_a5a0412f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558663
+      },
+      "writtenOn": "2022-11-10T09:52:51Z",
+      "side": 1,
+      "message": "Can you please run try job? I don\u0027t have an access to do so.",
+      "revId": "2afece1f9ea98cac307c7e23651b34a199775ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
