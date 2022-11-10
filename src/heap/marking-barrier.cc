@@ -247,6 +247,7 @@ void MarkingBarrier::ActivateAll(Heap* heap, bool is_compacting,
         ->global_safepoint()
         ->IterateClientIsolates([](Isolate* client) {
           if (client->is_shared_heap_isolate()) return;
+          client->heap()->SetIsMarkingFlag(true);
           client->heap()->safepoint()->IterateLocalHeaps(
               [](LocalHeap* local_heap) {
                 local_heap->marking_barrier()->ActivateShared();
@@ -289,6 +290,9 @@ void MarkingBarrier::DeactivateAll(Heap* heap) {
         ->global_safepoint()
         ->IterateClientIsolates([](Isolate* client) {
           if (client->is_shared_heap_isolate()) return;
+          const bool is_marking =
+              client->heap()->incremental_marking()->IsMarking();
+          client->heap()->SetIsMarkingFlag(is_marking);
           client->heap()->safepoint()->IterateLocalHeaps(
               [](LocalHeap* local_heap) {
                 local_heap->marking_barrier()->DeactivateShared();
