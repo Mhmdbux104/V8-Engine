@@ -22,6 +22,30 @@
       },
       "revId": "5ae85ad54901fecd722d0f265bd622203d6298c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e88d06_dd2be073",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-10T09:57:39Z",
+      "side": 1,
+      "message": "I think optional makes it clear that we should test it for validity.",
+      "parentUuid": "19739100_c9c77082",
+      "range": {
+        "startLine": 1062,
+        "startChar": 4,
+        "endLine": 1062,
+        "endChar": 41
+      },
+      "revId": "5ae85ad54901fecd722d0f265bd622203d6298c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
