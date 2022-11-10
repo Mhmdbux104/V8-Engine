@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "089de69f_cec24476",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-10T10:43:43Z",
+      "side": 1,
+      "message": "Yes, I had thought about that. TF does this but it guarantees that byte_length is clamped to zero if negative. Otherwise we need to check if index is negative as well. But if think we can just do another EmitEagetDeopt here!",
+      "parentUuid": "814a400a_bdfbe218",
+      "range": {
+        "startLine": 1458,
+        "startChar": 12,
+        "endLine": 1458,
+        "endChar": 19
+      },
+      "revId": "f77039a1c541451066487bf5513eb2e636740fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7a00b31_a1fc3936",
