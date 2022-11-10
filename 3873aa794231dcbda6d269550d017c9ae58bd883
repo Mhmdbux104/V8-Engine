@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d12968f0_2092f137",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-10T13:12:39Z",
+      "side": 1,
+      "message": "This is the first bit of an actual type system.\n\nSo far, the `TypeInferenceReducer` only types `WordXY` and `FloatXY` constants and the `AssertTypesReducer` inserts corresponding runtime checks for them.\n\nPTAL",
+      "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
