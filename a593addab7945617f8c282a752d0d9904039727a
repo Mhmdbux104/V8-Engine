@@ -16,6 +16,24 @@
       "message": "We ran into the same issue with a partner trying to build emscripten-releases (which includes v8 in its DEPS) for linux-arm64.   It seems that linux-arm64 binaries are also not available.\n\nhttps://chrome-infra-packages.appspot.com/p/infra/rbe/client\n\nShould I add yet more to this condition to exclude linux-arm64?  Is this dependency neede/used?",
       "revId": "a593addab7945617f8c282a752d0d9904039727a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80cac0b2_153db385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-11-10T13:48:03Z",
+      "side": 1,
+      "message": "I guess that would be a question for Michael or Richard.",
+      "parentUuid": "525fad11_5ae217de",
+      "revId": "a593addab7945617f8c282a752d0d9904039727a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
