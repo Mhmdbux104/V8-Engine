@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c38e9049_20430bd1",
+        "filename": "test/inspector/wasm-inspector-test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-10T17:17:24Z",
+      "side": 1,
+      "message": "We saw `undefined` before because a null oddball doesn#t have a description.\n\nNon-null-value: `{\"type\":\"function\",\"className\":\"Function\",\"description\":\"function external_fct() { [native code] }\",\"objectId\":\"1.1.132\"}`\nNull-value: `{\"type\":\"object\",\"subtype\":\"null\",\"value\":null}`",
+      "revId": "ea3b6880bbfd7d4102668c68f318a56dc477607d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
