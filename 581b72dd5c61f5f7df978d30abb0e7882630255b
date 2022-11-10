@@ -193,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1af846_003b5b51",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-10T11:21:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5fdedca1_bb551b15",
+      "range": {
+        "startLine": 421,
+        "startChar": 6,
+        "endLine": 428,
+        "endChar": 52
+      },
+      "revId": "581b72dd5c61f5f7df978d30abb0e7882630255b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea492705_b2095b3e",
@@ -324,6 +348,30 @@
       "side": 1,
       "message": "No because BigInt does not support unsigned right shift.",
       "parentUuid": "ad6ced61_6009657d",
+      "range": {
+        "startLine": 954,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 16
+      },
+      "revId": "581b72dd5c61f5f7df978d30abb0e7882630255b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae159a2_f25bebd3",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-10T11:21:32Z",
+      "side": 1,
+      "message": "Ah it doesn\u0027t support logical right shift, but just arithmetic. Please leave a short comment for this case. Thanks",
+      "parentUuid": "d56ed6f1_6a0f4336",
       "range": {
         "startLine": 954,
         "startChar": 0,
