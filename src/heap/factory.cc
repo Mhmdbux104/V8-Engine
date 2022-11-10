@@ -522,6 +522,7 @@ Handle<FeedbackVector> Factory::NewFeedbackVector(
   vector.set_length(length);
   vector.set_invocation_count(0);
   vector.set_profiler_ticks(0);
+  vector.set_feedback_changes(0);
   vector.set_placeholder0(0);
   vector.reset_osr_state();
   vector.reset_flags();

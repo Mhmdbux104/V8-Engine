@@ -39,6 +39,7 @@ extern class FeedbackVector extends HeapObject {
   profiler_ticks: int32;
   // TODO(jgruber): These bits are available and could be merged with
   // profiler_ticks.
+  feedback_changes: int32;
   placeholder0: uint8;
   osr_state: OsrState;
   flags: FeedbackVectorFlags;

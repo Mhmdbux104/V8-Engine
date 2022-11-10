@@ -162,6 +162,7 @@ class StatsCounter;
   V(insert_remembered_set_function, "Heap::InsertIntoRememberedSetFromCode")   \
   V(invalidate_prototype_chains_function,                                      \
     "JSObject::InvalidatePrototypeChains()")                                   \
+  V(ic_on_feedback_changed_function, "IC::OnFeedbackChanged()")                \
   V(invoke_accessor_getter_callback, "InvokeAccessorGetterCallback")           \
   V(invoke_function_callback, "InvokeFunctionCallback")                        \
   V(jsarray_array_join_concat_to_sequential_string,                            \
