@@ -11,24 +11,15 @@
 namespace v8 {
 namespace internal {
 
-void SetupIsolateDelegate::SetupBuiltins(Isolate* isolate) {
-  if (create_heap_objects_) {
-    SetupBuiltinsInternal(isolate);
+void SetupIsolateDelegate::SetupBuiltins(Isolate* isolate, bool compile) {
+  SetupBuiltinsInternal(isolate, compile);
 #ifdef DEBUG
-    DebugEvaluate::VerifyTransitiveBuiltins(isolate);
+  if (compile) DebugEvaluate::VerifyTransitiveBuiltins(isolate);
 #endif  // DEBUG
-  } else {
-    CHECK(isolate->snapshot_available());
-  }
 }
 
 bool SetupIsolateDelegate::SetupHeap(Heap* heap) {
-  if (create_heap_objects_) {
-    return SetupHeapInternal(heap);
-  } else {
-    CHECK(heap->isolate()->snapshot_available());
-    return true;
-  }
+  return SetupHeapInternal(heap);
 }
 
 }  // namespace internal
