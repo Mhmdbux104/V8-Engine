@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc524d77_ccdbba5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-10T11:17:54Z",
+      "side": 1,
+      "message": "PTAL! Unsiged integers in an upcoming CL... 😊",
+      "revId": "c2f89319a748c057dc8f8644a3b32d0686811f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
