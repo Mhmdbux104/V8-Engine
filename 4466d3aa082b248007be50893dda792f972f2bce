@@ -16,6 +16,29 @@
       "message": "I\u0027ve updated this CL to not depend on the current_marking_barrier CL to not block this one from landing.",
       "revId": "4466d3aa082b248007be50893dda792f972f2bce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ea353c_58dff21e",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-10T11:35:12Z",
+      "side": 1,
+      "message": "How about only adding a worklist when activating and using optional::has_value() as indicator for `is_shared_activated_`?",
+      "range": {
+        "startLine": 40,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "4466d3aa082b248007be50893dda792f972f2bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
