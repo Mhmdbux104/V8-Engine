@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ae478d_4d7ffbbf",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-10T15:32:25Z",
+      "side": 0,
+      "message": "Looks like this function is dead now, along with all occurrences of `IrOpcode::kWasmExternInternalize`. \n\nOr maybe `WasmGCLowering::ReduceWasmExternInternalize` is actually where the runtime call should move?\n\nAnd how about a check to skip the runtime call for everything that isn\u0027t a HeapNumber (or a Smi on SmiValuesAre32Bits() configurations)?",
+      "range": {
+        "startLine": 1025,
+        "startChar": 20,
+        "endLine": 1025,
+        "endChar": 41
+      },
+      "revId": "b278b806f174fddaa90cc77d83fee9b68430e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
