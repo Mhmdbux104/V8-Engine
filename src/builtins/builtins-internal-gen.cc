@@ -314,8 +314,7 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
                                              fp_mode);
 
     BIND(&incremental_barrier);
-    TNode<IntPtrT> value = BitcastTaggedToWord(Load<HeapObject>(slot));
-    IncrementalWriteBarrier(slot, value, fp_mode);
+    IncrementalWriteBarrier(slot, fp_mode);
     Goto(next);
   }
 
@@ -421,9 +420,37 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     }
   }
 
-  void IncrementalWriteBarrier(TNode<IntPtrT> slot, TNode<IntPtrT> value,
-                               SaveFPRegsMode fp_mode) {
-    Label call_incremental_wb(this), is_minor(this), is_major(this), next(this);
+  void SharedMarkingWriteBarrier(TNode<IntPtrT> object, TNode<IntPtrT> slot,
+                                 SaveFPRegsMode fp_mode, Label* next) {
+    TNode<ExternalReference> function = ExternalConstant(
+        ExternalReference::write_barrier_shared_marking_from_code_function());
+    CallCFunctionWithCallerSavedRegisters(
+        function, MachineTypeOf<Int32T>::value, fp_mode,
+        std::make_pair(MachineTypeOf<IntPtrT>::value, object),
+        std::make_pair(MachineTypeOf<IntPtrT>::value, slot));
+
+    Goto(next);
+  }
+
+  void IncrementalWriteBarrier(TNode<IntPtrT> slot, SaveFPRegsMode fp_mode) {
+    Label call_incremental_wb(this), is_minor(this), is_major(this), next(this),
+        write_into_shared_object(this), write_into_local_object(this),
+        local_value(this);
+
+    TNode<IntPtrT> object = BitcastTaggedToWord(
+        UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
+    InSharedHeap(object, &write_into_shared_object, &write_into_local_object);
+
+    BIND(&write_into_shared_object);
+
+    SharedMarkingWriteBarrier(object, slot, fp_mode, &next);
+
+    BIND(&write_into_local_object);
+    TNode<IntPtrT> value = BitcastTaggedToWord(Load<HeapObject>(slot));
+
+    InSharedHeap(object, &next, &local_value);
+
+    BIND(&local_value);
 
     Branch(IsMinorMarking(), &is_minor, &is_major);
 
