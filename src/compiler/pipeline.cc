@@ -80,6 +80,7 @@
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/store-store-elimination.h"
 #include "src/compiler/turboshaft/assembler.h"
+#include "src/compiler/turboshaft/assert-types-reducer.h"
 #include "src/compiler/turboshaft/decompression-optimization.h"
 #include "src/compiler/turboshaft/graph-builder.h"
 #include "src/compiler/turboshaft/graph-visualizer.h"
@@ -89,6 +90,8 @@
 #include "src/compiler/turboshaft/recreate-schedule.h"
 #include "src/compiler/turboshaft/select-lowering-reducer.h"
 #include "src/compiler/turboshaft/simplify-tf-loops.h"
+#include "src/compiler/turboshaft/type-inference-reducer.h"
+#include "src/compiler/turboshaft/types.h"
 #include "src/compiler/turboshaft/value-numbering-reducer.h"
 #include "src/compiler/type-narrowing-reducer.h"
 #include "src/compiler/typed-optimization.h"
@@ -1966,10 +1969,11 @@ struct LateOptimizationPhase {
       // TODO(dmercadier,tebbi): add missing reducers (LateEscapeAnalysis,
       // BranchElimination, MachineOperatorReducer and CommonOperatorReducer).
       turboshaft::OptimizationPhase<
-          turboshaft::SelectLoweringReducer,
-          turboshaft::ValueNumberingReducer>::Run(&data->turboshaft_graph(),
-                                                  temp_zone,
-                                                  data->node_origins());
+          turboshaft::SelectLoweringReducer, turboshaft::ValueNumberingReducer,
+          turboshaft::TypeInferenceReducer>::Run(data->isolate(),
+                                                 &data->turboshaft_graph(),
+                                                 temp_zone,
+                                                 data->node_origins());
     } else {
       GraphReducer graph_reducer(temp_zone, data->graph(),
                                  &data->info()->tick_counter(), data->broker(),
@@ -2066,8 +2070,9 @@ struct BuildTurboshaftPhase {
     data->reset_schedule();
     data->CreateTurboshaftGraph();
     if (auto bailout = turboshaft::BuildGraph(
-            schedule, data->graph_zone(), temp_zone, &data->turboshaft_graph(),
-            data->source_positions(), data->node_origins())) {
+            schedule, data->isolate(), data->graph_zone(), temp_zone,
+            &data->turboshaft_graph(), data->source_positions(),
+            data->node_origins())) {
       return bailout;
     }
     return {};
@@ -2082,9 +2087,30 @@ struct OptimizeTurboshaftPhase {
                                 v8_flags.turboshaft_trace_reduction);
     turboshaft::OptimizationPhase<
         turboshaft::MachineOptimizationReducerSignallingNanImpossible,
-        turboshaft::ValueNumberingReducer>::Run(&data->turboshaft_graph(),
-                                                temp_zone,
-                                                data->node_origins());
+        turboshaft::ValueNumberingReducer,
+        turboshaft::TypeInferenceReducer>::Run(data->isolate(),
+                                               &data->turboshaft_graph(),
+                                               temp_zone, data->node_origins());
+  }
+};
+
+struct TurboshaftTypeAssertionsPhase {
+  DECL_PIPELINE_PHASE_CONSTANTS(TurboshaftTypeAssertions)
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    DCHECK(data->HasTurboshaftGraph());
+    UnparkedScopeIfNeeded scope(data->broker());
+
+    // base::Optional<UnparkedScope> unparked_scope;
+    // if (Asm().isolate()->CurrentLocalHeap()->IsParked()) {
+    //   unparked_scope.emplace(Asm().isolate()->main_thread_local_isolate());
+    // }
+
+    turboshaft::OptimizationPhase<
+        turboshaft::AssertTypesReducer, turboshaft::ValueNumberingReducer,
+        turboshaft::TypeInferenceReducer>::Run(data->isolate(),
+                                               &data->turboshaft_graph(),
+                                               temp_zone, data->node_origins());
   }
 };
 
@@ -2667,6 +2693,17 @@ struct PrintTurboshaftGraphPhase {
             op.PrintOptions(stream);
             return true;
           });
+      PrintTurboshaftCustomDataPerOperation(
+          data->info(), "Types", data->turboshaft_graph(),
+          [](std::ostream& stream, const turboshaft::Graph& graph,
+             turboshaft::OpIndex index) -> bool {
+            turboshaft::Type type = graph.operation_types()[index];
+            if (!type.IsInvalid() && !type.IsNone()) {
+              type.PrintTo(stream);
+              return true;
+            }
+            return false;
+          });
     }
 
     if (data->info()->trace_turbo_graph()) {
@@ -3039,6 +3076,12 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
     Run<DecompressionOptimizationPhase>();
     Run<PrintTurboshaftGraphPhase>(
         DecompressionOptimizationPhase::phase_name());
+
+    if (v8_flags.turboshaft_assert_types) {
+      Run<TurboshaftTypeAssertionsPhase>();
+      Run<PrintTurboshaftGraphPhase>(
+          TurboshaftTypeAssertionsPhase::phase_name());
+    }
 
     Run<TurboshaftRecreateSchedulePhase>(linkage);
     TraceSchedule(data->info(), data, data->schedule(),

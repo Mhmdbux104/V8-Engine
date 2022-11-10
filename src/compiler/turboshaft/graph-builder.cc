@@ -815,13 +815,14 @@ OpIndex GraphBuilder::Process(
 
 }  // namespace
 
-base::Optional<BailoutReason> BuildGraph(Schedule* schedule, Zone* graph_zone,
-                                         Zone* phase_zone, Graph* graph,
+base::Optional<BailoutReason> BuildGraph(Schedule* schedule, Isolate* isolate,
+                                         Zone* graph_zone, Zone* phase_zone,
+                                         Graph* graph,
                                          SourcePositionTable* source_positions,
                                          NodeOriginTable* origins) {
   GraphBuilder builder{
       graph_zone,       phase_zone,
-      *schedule,        Assembler<>(*graph, *graph, phase_zone),
+      *schedule,        Assembler<>(isolate, *graph, *graph, phase_zone),
       source_positions, origins};
   return builder.Run();
 }
