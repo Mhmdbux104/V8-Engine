@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7ddff9_68372746",
+        "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-11-10T10:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acb99ad6_1e03a7eb",
+      "revId": "5ca5ec88bda8e62d79677346d25793544b4cbb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34f31cd1_bb2def35",
@@ -65,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa25f277_3a5bce17",
+        "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-11-10T10:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d14839ec_89978c78",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "5ca5ec88bda8e62d79677346d25793544b4cbb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1731cc59_f730c9ab",
@@ -102,6 +144,30 @@
       "side": 1,
       "message": "If we do that, then we have an odd mix of OS and CPU checks in the \"#if ... #elif ...\" list, don\u0027t we?  I think this would run into problems when both Linux and Mac support both ARM64 and x64.\n\nAn alternative would be \"#elif V8_OS_LINUX \u0026\u0026 V8_HOST_ARCH_X64\" etc. if you want to avoid the nesting.\n\nAnother alternative is to use some indentation in the preprocessor directives, of this style:\n\n```\n#if X\n# if Y\n#  define ...\n# endif\n#elif ...\n...\n#endif\n```\n\nI\u0027m not sure what V8\u0027s style policy is on that style, but I see that it is used in include/v8config.h.",
       "parentUuid": "1731cc59_f730c9ab",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 15
+      },
+      "revId": "5ca5ec88bda8e62d79677346d25793544b4cbb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d24cc83d_5c835e1d",
+        "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-11-10T10:05:17Z",
+      "side": 1,
+      "message": "I\u0027ve opted to use explicit one liners with OS and ARCH, as I think this will be more readable when arm64 linux is added.",
+      "parentUuid": "7ab5e165_b2f0b1ca",
       "range": {
         "startLine": 213,
         "startChar": 0,
