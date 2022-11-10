@@ -9,6 +9,7 @@
 #include "src/codegen/macro-assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/compiler/code-assembler.h"
+#include "src/debug/debug-evaluate.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-inl.h"
@@ -290,11 +291,17 @@ Code GenerateBytecodeHandler(Isolate* isolate, Builtin builtin,
 }  // namespace
 
 // static
-void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
+void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate,
+                                                 bool compile) {
   Builtins* builtins = isolate->builtins();
   DCHECK(!builtins->initialized_);
 
   PopulateWithPlaceholders(isolate);
+
+  if (!compile) {
+    builtins->MarkInitialized();
+    return;
+  }
 
   // Create a scope for the handles in the builtins.
   HandleScope scope(isolate);
@@ -368,6 +375,10 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
 
   BUILTIN_PROMISE_REJECTION_PREDICTION_LIST(SET_PROMISE_REJECTION_PREDICTION)
 #undef SET_PROMISE_REJECTION_PREDICTION
+
+#ifdef DEBUG
+  DebugEvaluate::VerifyTransitiveBuiltins(isolate);
+#endif  // DEBUG
 
   builtins->MarkInitialized();
 }
