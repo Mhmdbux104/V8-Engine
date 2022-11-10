@@ -16,6 +16,207 @@
       "message": "PTAL",
       "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "499e8cdf_f39293ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-10T08:12:32Z",
+      "side": 1,
+      "message": "I haven\u0027t looked at machine-optimization.* yet, but still a few minor comments on the rest ;)",
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1989740b_53b38709",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-10T08:12:32Z",
+      "side": 1,
+      "message": "Use `TSCallDescriptor::Create` here as well?",
+      "range": {
+        "startLine": 763,
+        "startChar": 0,
+        "endLine": 770,
+        "endChar": 56
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c872d38b_a54f6ddb",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-10T08:12:32Z",
+      "side": 1,
+      "message": "If I\u0027m not mistaken, this is the `element_size_log2` parameter, which is optional and defaults to 0. Maybe omit it, since it has its default value?",
+      "range": {
+        "startLine": 860,
+        "startChar": 51,
+        "endLine": 860,
+        "endChar": 54
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48dcc33e_3d6c7d5a",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-10T08:12:32Z",
+      "side": 1,
+      "message": "`machine_type` instead of `access.machine_type`, no?",
+      "range": {
+        "startLine": 918,
+        "startChar": 48,
+        "endLine": 918,
+        "endChar": 67
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade4ff32_96070b60",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-10T08:12:32Z",
+      "side": 1,
+      "message": "nit: here also, omit this argument?",
+      "range": {
+        "startLine": 931,
+        "startChar": 75,
+        "endLine": 931,
+        "endChar": 78
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd818f0_4336d501",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-10T08:12:32Z",
+      "side": 1,
+      "message": "Here as well, `machine_type` instead of `access.machine_type`, no?",
+      "range": {
+        "startLine": 953,
+        "startChar": 48,
+        "endLine": 953,
+        "endChar": 67
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eaf0863_2b47930c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-10T08:12:32Z",
+      "side": 1,
+      "message": "nit: Operations",
+      "range": {
+        "startLine": 152,
+        "startChar": 5,
+        "endLine": 152,
+        "endChar": 10
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78cd8291_bc4cdc47",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-10T08:12:32Z",
+      "side": 1,
+      "message": "This is already defined in `graph.h`. Left-over from a rebase with the BranchElimination CL maybe? :)",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 40
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3adfb5e4_50d5b404",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-10T08:12:32Z",
+      "side": 1,
+      "message": "nit: could we call this `graph_zone` rather than `zone`?",
+      "range": {
+        "startLine": 1778,
+        "startChar": 46,
+        "endLine": 1778,
+        "endChar": 50
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
