@@ -95,6 +95,8 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
 
   inline int shared_function_info_count() const;
 
+  DECL_INT32_ACCESSORS(script_name_pre_hash)
+
 #if V8_ENABLE_WEBASSEMBLY
   // [wasm_breakpoint_infos]: the list of {BreakPointInfo} objects describing
   // all WebAssembly breakpoints for modules/instances managed via this script.
@@ -143,6 +145,8 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
   // this through. Encoded in the 'flags' field.
   inline v8::ScriptOriginOptions origin_options();
   inline void set_origin_options(ScriptOriginOptions origin_options);
+
+  DECL_ACCESSORS(compiled_lazy_function_positions, Object)
 
   // If script source is an external string, check that the underlying
   // resource is accessible. Otherwise, always return true.
@@ -240,7 +244,7 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
   DECL_PRINTER(Script)
   DECL_VERIFIER(Script)
 
-  using BodyDescriptor = StructBodyDescriptor;
+  class BodyDescriptor;
 
  private:
   // Bit positions in the flags field.

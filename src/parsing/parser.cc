@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <memory>
 
+#include "preparse-data.h"
 #include "src/ast/ast-function-literal-id-reindexer.h"
 #include "src/ast/ast-traversal-visitor.h"
 #include "src/ast/ast.h"
@@ -35,6 +36,8 @@
 
 namespace v8 {
 namespace internal {
+
+bool Parser::print_function_positions = false;
 
 FunctionLiteral* Parser::DefaultConstructor(const AstRawString* name,
                                             bool call_super, int pos,
@@ -455,7 +458,9 @@ Parser::Parser(LocalIsolate* local_isolate, ParseInfo* info,
       total_preparse_skipped_(0),
       consumed_preparse_data_(info->consumed_preparse_data()),
       preparse_data_buffer_(),
-      parameters_end_pos_(info->parameters_end_pos()) {
+      parameters_end_pos_(info->parameters_end_pos()),
+      compile_hint_callback_(info->compile_hint_callback()),
+      script_name_pre_hash_(info->script_name_pre_hash()) {
   // Even though we were passed ParseInfo, we should not store it in
   // Parser - this makes sure that Isolate is not accidentally accessed via
   // ParseInfo during background parsing.
@@ -2634,6 +2639,9 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   int pos = function_token_pos == kNoSourcePosition ? peek_position()
                                                     : function_token_pos;
   DCHECK_NE(kNoSourcePosition, pos);
+  if (print_function_positions) {
+    printf("parser pos %d\n", pos);
+  }
 
   // Anonymous functions were passed either the empty symbol or a null
   // handle as the function name.  Remember if we were passed a non-empty
@@ -2687,6 +2695,20 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   DCHECK_IMPLIES(parse_lazily(), has_error() || allow_lazy_);
   DCHECK_IMPLIES(parse_lazily(), extension() == nullptr);
 
+  // FIXME: this might not be enough for triggering eager *compilation*, not just
+  // eager parsing. Investigate!
+  auto compile_hint_position = peek_position();
+  //bool eager_parsing_because_of_compile_hint = false;
+  if (eager_compile_hint == FunctionLiteral::kShouldLazyCompile) {
+    printf("Asking for compile hint %d %u %d\n", compile_hint_callback_ != nullptr, script_name_pre_hash_, compile_hint_position);
+  }
+  /*if (eager_compile_hint == FunctionLiteral::kShouldLazyCompile && compile_hint_callback_ != nullptr && script_name_pre_hash_ > 0 && compile_hint_callback_(script_name_pre_hash_, compile_hint_position)) {
+    printf("Got an eager compile hint\n");
+    //eager_parsing_because_of_compile_hint = true;
+    //eager_compile_hint = FunctionLiteral::kShouldEagerCompile;
+  }*/
+  // FIXME: count lazy compile events both with and without the bloom data.
+
   const bool is_lazy =
       eager_compile_hint == FunctionLiteral::kShouldLazyCompile;
   const bool is_top_level = AllowsLazyParsingWithoutUnresolvedVariables();
@@ -2708,6 +2730,8 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   const bool can_post_parallel_task =
       can_preparse && info()->dispatcher() &&
       scanner()->stream()->can_be_cloned_for_parallel_access();
+
+  // FIXME: I guess parallel tasks should be false if we got an eager compile hint?
 
   // If parallel compile tasks are enabled, and this isn't a re-parse, enable
   // parallel compile for the subset of functions as defined by flags.
@@ -2763,11 +2787,28 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
     // If skipping aborted, it rewound the scanner until before the LPAREN.
     // Consume it in that case.
     if (should_preparse) Consume(Token::LPAREN);
+
+    /*ConsumedPreparseData* old_consumed_preparse_data = consumed_preparse_data_;
+    std::unique_ptr<ConsumedPreparseData> new_consumed_preparse_data;
+    if (eager_parsing_because_of_compile_hint) {
+      DCHECK(!should_preparse);
+      // We're eager parsing because of a compile hint, but the preparse data
+      // will contain data required for skipping the function. Ignore the data.
+
+      //new_consumed_preparse_data = IgnoreSkippableFunctionPreparseData(scope);
+      // The function we're going to eager parse might contain skippable functions; take that data into use.
+      //consumed_preparse_data_ = new_consumed_preparse_data.get();
+      // FIXME:
+      consumed_preparse_data_ = nullptr;
+    }*/
+
     should_post_parallel_task = false;
     ParseFunction(&body, function_name, pos, kind, function_syntax_kind, scope,
                   &num_parameters, &function_length, &has_duplicate_parameters,
                   &expected_property_count, &suspend_count,
                   arguments_for_wrapped_function);
+
+    //consumed_preparse_data_ = old_consumed_preparse_data;
   }
 
   if (V8_UNLIKELY(v8_flags.log_function_events)) {
@@ -2934,6 +2975,14 @@ bool Parser::SkipFunction(const AstRawString* function_name, FunctionKind kind,
   }
 
   return true;
+}
+
+std::unique_ptr<ConsumedPreparseData> Parser::IgnoreSkippableFunctionPreparseData(DeclarationScope* function_scope) {
+  if (!consumed_preparse_data_) {
+    return nullptr;
+  }
+  if (stack_overflow()) return nullptr;
+  return consumed_preparse_data_->IgnoreDataForSkippableFunction(zone(), function_scope->start_position());
 }
 
 Block* Parser::BuildParameterInitializationBlock(
