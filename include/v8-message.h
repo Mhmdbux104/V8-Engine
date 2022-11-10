@@ -69,7 +69,8 @@ class V8_EXPORT ScriptOrigin {
                          Local<Value> source_map_url = Local<Value>(),
                          bool resource_is_opaque = false, bool is_wasm = false,
                          bool is_module = false,
-                         Local<Data> host_defined_options = Local<Data>())
+                         Local<Data> host_defined_options = Local<Data>(),
+                         uint32_t script_name_pre_hash = 0)
       : v8_isolate_(isolate),
         resource_name_(resource_name),
         resource_line_offset_(resource_line_offset),
@@ -78,7 +79,8 @@ class V8_EXPORT ScriptOrigin {
                  is_module),
         script_id_(script_id),
         source_map_url_(source_map_url),
-        host_defined_options_(host_defined_options) {
+        host_defined_options_(host_defined_options),
+        script_name_pre_hash_(script_name_pre_hash) {
     VerifyHostDefinedOptions();
   }
 
@@ -89,7 +91,7 @@ class V8_EXPORT ScriptOrigin {
   V8_INLINE Local<Value> SourceMapUrl() const;
   V8_INLINE Local<Data> GetHostDefinedOptions() const;
   V8_INLINE ScriptOriginOptions Options() const { return options_; }
-
+  V8_INLINE uint32_t script_name_pre_hash() const { return script_name_pre_hash_; }
  private:
   void VerifyHostDefinedOptions() const;
   Isolate* v8_isolate_;
@@ -100,6 +102,7 @@ class V8_EXPORT ScriptOrigin {
   int script_id_;
   Local<Value> source_map_url_;
   Local<Data> host_defined_options_;
+  uint32_t script_name_pre_hash_;
 };
 
 /**

@@ -538,7 +538,6 @@ class OnHeapProducedPreparseData final : public ProducedPreparseData {
     // Not required.
     UNREACHABLE();
   }
-
  private:
   Handle<PreparseData> data_;
 };
@@ -619,6 +618,42 @@ BaseConsumedPreparseData<Data>::GetDataForSkippableFunction(
   // skipped function. If the skipped functions contains inner functions, those
   // can be skipped when the skipped function is eagerly parsed.
   return GetChildData(zone, child_index_++);
+}
+
+template <class Data>
+std::unique_ptr<ConsumedPreparseData>
+BaseConsumedPreparseData<Data>::IgnoreDataForSkippableFunction(
+    Zone* zone, int start_position) {
+  // The skippable function *must* be the next function in the data. Use the
+  // start position as a sanity check.
+  typename ByteData::ReadingScope reading_scope(this);
+  CHECK(scope_data_->HasRemainingBytes(
+      PreparseByteDataConstants::kSkippableFunctionMinDataSize));
+  int start_position_from_data = scope_data_->ReadVarint32();
+  CHECK_EQ(start_position, start_position_from_data);
+  int end_position = scope_data_->ReadVarint32();
+  DCHECK_GT(end_position, start_position);
+  USE(end_position);
+
+  uint32_t has_data_and_num_parameters = scope_data_->ReadVarint32();
+  bool has_data = HasDataField::decode(has_data_and_num_parameters);
+  /**num_parameters =
+      NumberOfParametersField::decode(has_data_and_num_parameters);*/
+  bool length_equals_parameters =
+      LengthEqualsParametersField::decode(has_data_and_num_parameters);
+  if (!length_equals_parameters) {
+    scope_data_->ReadVarint32();  // function length
+  }
+  scope_data_->ReadVarint32();  // num_inner_functions
+
+  scope_data_->ReadQuarter();  // language_and_super
+
+  if (!has_data) return nullptr;
+
+  // Retrieve the corresponding PreparseData and associate it to the
+  // skipped function. If the skipped functions contains inner functions, those
+  // can be skipped when the skipped function is eagerly parsed.
+  return GetConsumedChildData(zone, child_index_++);
 }
 
 template <class Data>
@@ -770,6 +805,12 @@ ProducedPreparseData* OnHeapConsumedPreparseData::GetChildData(Zone* zone,
   return ProducedPreparseData::For(child_data_handle, zone);
 }
 
+std::unique_ptr<ConsumedPreparseData> OnHeapConsumedPreparseData::GetConsumedChildData(Zone* zone, int index) {
+  DisallowGarbageCollection no_gc;
+  Handle<PreparseData> child_data_handle(data_->get_child(index), isolate_);
+  return ConsumedPreparseData::For(isolate_, child_data_handle);
+}
+
 OnHeapConsumedPreparseData::OnHeapConsumedPreparseData(
     LocalIsolate* isolate, Handle<PreparseData> data)
     : BaseConsumedPreparseData<PreparseData>(), isolate_(isolate), data_(data) {
@@ -831,6 +872,14 @@ ProducedPreparseData* ZoneConsumedPreparseData::GetChildData(Zone* zone,
   ZonePreparseData* child_data = data_->get_child(child_index);
   if (child_data == nullptr) return nullptr;
   return ProducedPreparseData::For(child_data, zone);
+}
+
+std::unique_ptr<ConsumedPreparseData> ZoneConsumedPreparseData::GetConsumedChildData(Zone* zone,
+                                                             int child_index) {
+  CHECK_GT(data_->children_length(), child_index);
+  ZonePreparseData* child_data = data_->get_child(child_index);
+  if (child_data == nullptr) return nullptr;
+  return ConsumedPreparseData::For(zone, child_data);
 }
 
 std::unique_ptr<ConsumedPreparseData> ConsumedPreparseData::For(

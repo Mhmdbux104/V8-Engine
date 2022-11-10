@@ -150,11 +150,15 @@ class BaseConsumedPreparseData : public ConsumedPreparseData {
   virtual Data GetScopeData() = 0;
 
   virtual ProducedPreparseData* GetChildData(Zone* zone, int child_index) = 0;
+  virtual std::unique_ptr<ConsumedPreparseData> GetConsumedChildData(Zone* zone, int child_index) = 0;
 
   ProducedPreparseData* GetDataForSkippableFunction(
       Zone* zone, int start_position, int* end_position, int* num_parameters,
       int* function_length, int* num_inner_functions, bool* uses_super_property,
       LanguageMode* language_mode) final;
+
+  // FIXME: zone maybe not needed
+  std::unique_ptr<ConsumedPreparseData> IgnoreDataForSkippableFunction(Zone* zone, int start_position);
 
   void RestoreScopeAllocationData(DeclarationScope* scope,
                                   AstValueFactory* ast_value_factory,
@@ -186,6 +190,7 @@ class OnHeapConsumedPreparseData final
 
   PreparseData GetScopeData() final;
   ProducedPreparseData* GetChildData(Zone* zone, int child_index) final;
+  std::unique_ptr<ConsumedPreparseData> GetConsumedChildData(Zone* zone, int child_index) final;
 
  private:
   LocalIsolate* isolate_;
@@ -236,6 +241,8 @@ class ZoneConsumedPreparseData final
 
   ZoneVectorWrapper GetScopeData() final;
   ProducedPreparseData* GetChildData(Zone* zone, int child_index) final;
+  std::unique_ptr<ConsumedPreparseData> GetConsumedChildData(Zone* zone, int child_index);
+
 
  private:
   ZonePreparseData* data_;

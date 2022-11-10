@@ -131,6 +131,7 @@ struct ParserTypes<Parser> {
 
 class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
  public:
+   static bool print_function_positions;
   Parser(LocalIsolate* local_isolate, ParseInfo* info, Handle<Script> script);
   ~Parser() {
     delete reusable_preparser_;
@@ -448,6 +449,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                     DeclarationScope* function_scope, int* num_parameters,
                     int* function_length,
                     ProducedPreparseData** produced_preparsed_scope_data);
+  std::unique_ptr<ConsumedPreparseData> IgnoreSkippableFunctionPreparseData(DeclarationScope* function_scope, ProducedPreparseData** produced_preparse_data);
 
   Block* BuildParameterInitializationBlock(
       const ParserFormalParameters& parameters);
@@ -1107,6 +1109,10 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   // indicates the correct position of the ')' that closes the parameter list.
   // After that ')' is encountered, this field is reset to kNoSourcePosition.
   int parameters_end_pos_;
+
+  // For getting compile hints from Blink.
+  CompileHintCallback compile_hint_callback_ = nullptr;
+  uint32_t script_name_pre_hash_ = 0;
 };
 
 }  // namespace internal
