@@ -33,6 +33,24 @@
       "message": "Doing this here removes the need to have this additional invocation of SetIsolateThreadLocals in Isolate::Enter (removing that line a bit below). This seems to be required by tests now but I like this approach a bit better in general as well.",
       "revId": "9ffce09ecdcf266de7f53184690a869b1b69c538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a60cc9_8d1a6c37",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4236,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-10T08:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d0317d_f17fc001",
+      "revId": "9ffce09ecdcf266de7f53184690a869b1b69c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

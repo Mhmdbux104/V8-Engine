@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99092028_f6694b7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-10T08:58:46Z",
+      "side": 1,
+      "message": "I\u0027ve updated this CL to not depend on the current_marking_barrier CL to not block this one from landing.",
+      "revId": "4466d3aa082b248007be50893dda792f972f2bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
