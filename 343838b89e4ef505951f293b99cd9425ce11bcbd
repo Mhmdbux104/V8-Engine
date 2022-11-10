@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e37992d_0e8cfd0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-10T16:03:38Z",
+      "side": 1,
+      "message": "LGTM % comments in addition to what Darius already mentioned.",
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8957f1c3_d15475db",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-10T16:03:38Z",
+      "side": 1,
+      "message": "This seems pointless.",
+      "range": {
+        "startLine": 374,
+        "startChar": 4,
+        "endLine": 374,
+        "endChar": 23
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1989740b_53b38709",
@@ -145,6 +185,29 @@
         "startChar": 48,
         "endLine": 953,
         "endChar": 67
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8331e4d_9bb156e3",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-10T16:03:38Z",
+      "side": 1,
+      "message": "This code comes up quite often. Is it worth to put it into a small helper function?",
+      "range": {
+        "startLine": 980,
+        "startChar": 5,
+        "endLine": 988,
+        "endChar": 7
       },
       "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
