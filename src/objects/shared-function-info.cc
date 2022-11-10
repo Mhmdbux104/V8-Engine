@@ -57,6 +57,7 @@ void SharedFunctionInfo::Init(ReadOnlyRoots ro_roots, int unique_id) {
   set_internal_formal_parameter_count(JSParameterCount(0));
   set_expected_nof_properties(0);
   set_raw_function_token_offset(0);
+  set_tierup_feedback_changes(-1);
 
   // All flags default to false or 0, except ConstructAsBuiltinBit just because
   // we're using the kIllegal builtin.
@@ -258,6 +259,7 @@ void SharedFunctionInfo::CopyFrom(SharedFunctionInfo other) {
   set_length(other.length());
   set_formal_parameter_count(other.formal_parameter_count());
   set_function_token_offset(other.function_token_offset());
+  set_tierup_feedback_changes(other.tierup_feedback_changes());
   set_expected_nof_properties(other.expected_nof_properties());
   set_flags2(other.flags2());
   set_flags(other.flags(kRelaxedLoad), kRelaxedStore);

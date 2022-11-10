@@ -273,6 +273,9 @@ class FeedbackVector
                                                  const char* reason);
   void ClearOptimizedCode();
 
+  void MarkForOptimization(Isolate* isolate, CodeKind target_kind,
+                           ConcurrencyMode mode);
+
   // Optimized OSR'd code is cached in JumpLoop feedback vector slots. The
   // slots either contain a Code object or the ClearedValue.
   inline base::Optional<CodeT> GetOptimizedOsrCode(Isolate* isolate,

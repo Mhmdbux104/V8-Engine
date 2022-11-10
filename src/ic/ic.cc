@@ -319,6 +319,14 @@ void IC::OnFeedbackChanged(Isolate* isolate, FeedbackVector vector,
     }
   }
   vector.set_profiler_ticks(0);
+  int new_feedback_changes = 1 + vector.feedback_changes();
+  vector.set_feedback_changes(new_feedback_changes);
+  if (v8_flags.feedback_guided_tiering &&
+      vector.shared_function_info().tierup_feedback_changes() ==
+          new_feedback_changes) {
+    vector.MarkForOptimization(isolate, CodeKind::TURBOFAN,
+                               ConcurrencyMode::kConcurrent);
+  }
 
 #ifdef V8_TRACE_FEEDBACK_UPDATES
   if (v8_flags.trace_feedback_updates) {

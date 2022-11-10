@@ -10801,8 +10801,19 @@ void CodeStubAssembler::ReportFeedbackUpdate(
     TNode<FeedbackVector> feedback_vector, TNode<UintPtrT> slot_id,
     const char* reason) {
   // Reset profiler ticks.
-  StoreObjectFieldNoWriteBarrier(
-      feedback_vector, FeedbackVector::kProfilerTicksOffset, Int32Constant(0));
+  // StoreObjectFieldNoWriteBarrier(
+  //     feedback_vector, FeedbackVector::kProfilerTicksOffset,
+  //     Int32Constant(0));
+  // StoreObjectFieldNoWriteBarrier(
+  //     feedback_vector, FeedbackVector::kFeedbackChangesOffset,
+  //     LoadObjectField<Int32T>(feedback_vector,
+  //                             FeedbackVector::kFeedbackChangesOffset));
+
+  TNode<ExternalReference> function =
+      ExternalConstant(ExternalReference::ic_on_feedback_changed_function());
+  CallCFunction(function, {},
+                std::pair{MachineType::AnyTagged(), feedback_vector},
+                std::pair{MachineType::Int32(), slot_id});
 
 #ifdef V8_TRACE_FEEDBACK_UPDATES
   // Trace the update.

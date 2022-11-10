@@ -1219,6 +1219,13 @@ static Address InvalidatePrototypeChainsWrapper(Address raw_map) {
 FUNCTION_REFERENCE(invalidate_prototype_chains_function,
                    InvalidatePrototypeChainsWrapper)
 
+static void ICOnFeedbackChangedWrapper(Address raw_vector, int raw_slot) {
+  IC::OnFeedbackChanged(Isolate::Current(),
+                        FeedbackVector::cast(Object(raw_vector)),
+                        FeedbackSlot(raw_slot), "feedback changed from CSA");
+}
+FUNCTION_REFERENCE(ic_on_feedback_changed_function, ICOnFeedbackChangedWrapper)
+
 double modulo_double_double(double x, double y) { return Modulo(x, y); }
 
 FUNCTION_REFERENCE_WITH_TYPE(mod_two_doubles_operation, modulo_double_double,

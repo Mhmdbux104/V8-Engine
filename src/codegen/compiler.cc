@@ -3941,6 +3941,8 @@ void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
   if (V8_LIKELY(use_result)) {
     ResetProfilerTicks(*function, osr_offset);
   }
+  function->shared().set_tierup_feedback_changes(
+      function->feedback_vector().feedback_changes());
 
   DCHECK(!shared->HasBreakInfo());
 
