@@ -1,0 +1,86 @@
+// Copyright 2022 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/objects/turboshaft-types.h"
+
+@abstract
+extern class TurboshaftType extends HeapObject {
+}
+
+@generateBodyDescriptor
+@generateUniqueMap
+@generateFactoryFunction
+extern class TurboshaftWord32Type extends TurboshaftType {
+  from: uint32;
+  to: uint32;
+}
+
+@generateBodyDescriptor
+@generateUniqueMap
+@generateFactoryFunction
+extern class TurboshaftWord64Type extends TurboshaftType {
+  from_high: uint32;
+  from_low: uint32;
+  to_high: uint32;
+  to_low: uint32;
+}
+
+macro TestTurboshaftWord32Type(
+    value: uint32, expectedFrom: uint32, expectedTo: uint32): bool {
+  if (expectedFrom > expectedTo) {
+    return value >= expectedFrom || value <= expectedTo;
+  }
+  return value >= expectedFrom && value <= expectedTo;
+}
+
+builtin CheckTurboshaftWord32Type(implicit context: Context)(
+    value: uint32, expectedType: TurboshaftWord32Type, nodeId: Smi): Undefined {
+  if (TestTurboshaftWord32Type(value, expectedType.from, expectedType.to)) {
+    return Undefined;
+  }
+
+  Print('Type assertion failed!');
+  Print('Node id', nodeId);
+  Print('Actual value', Convert<Number>(value));
+  Print('Expected type', expectedType);
+  unreachable;
+}
+
+macro CompareUint64HighLow(
+    lhsHigh: uint32, lhsLow: uint32, rhsHigh: uint32, rhsLow: uint32): int32 {
+  if (lhsHigh == rhsHigh) {
+    if (lhsLow == rhsLow) return 0;
+    return lhsLow < rhsLow ? Convert<int32>(-1) : 1;
+  } else {
+    return lhsHigh < rhsHigh ? Convert<int32>(-1) : 1;
+  }
+}
+
+builtin CheckTurboshaftWord64Type(implicit context: Context)(
+    valueHigh: uint32, valueLow: uint32, expectedType: TurboshaftWord64Type,
+    nodeId: Smi): Undefined {
+  const greaterThanOrEqualFrom =
+      CompareUint64HighLow(
+          valueHigh, valueLow, expectedType.from_high, expectedType.from_low) >=
+      0;
+  const lessThanOrEqualTo =
+      CompareUint64HighLow(
+          valueHigh, valueLow, expectedType.to_high, expectedType.to_low) <= 0;
+  const isWrapping = CompareUint64HighLow(
+                         expectedType.from_high, expectedType.from_low,
+                         expectedType.to_high, expectedType.to_low) < 0;
+
+  if (isWrapping && (greaterThanOrEqualFrom || lessThanOrEqualTo)) {
+    return Undefined;
+  } else if (greaterThanOrEqualFrom && lessThanOrEqualTo) {
+    return Undefined;
+  }
+
+  Print('Type assertion failed!');
+  Print('Node id', nodeId);
+  Print('Actual value (high)', Convert<Number>(valueHigh));
+  Print('Actual vlaue (low)', Convert<Number>(valueLow));
+  Print('Expected type', expectedType);
+  unreachable;
+}

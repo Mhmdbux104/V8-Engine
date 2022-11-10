@@ -240,6 +240,9 @@ class ZoneForwardList;
   V(TemplateLiteralObject)                      \
   V(ThinString)                                 \
   V(TransitionArray)                            \
+  V(TurboshaftType)                             \
+  V(TurboshaftWord32Type)                       \
+  V(TurboshaftWord64Type)                       \
   V(UncompiledData)                             \
   V(UncompiledDataWithPreparseData)             \
   V(UncompiledDataWithoutPreparseData)          \
