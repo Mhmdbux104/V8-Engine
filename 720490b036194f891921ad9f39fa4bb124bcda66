@@ -86,6 +86,24 @@
       "parentUuid": "6627f668_43ebc5de",
       "revId": "720490b036194f891921ad9f39fa4bb124bcda66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5caec855_b4514bd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-11T15:35:34Z",
+      "side": 1,
+      "message": "Yes, let\u0027s remove the std::move there.",
+      "parentUuid": "af832090_dd44038f",
+      "revId": "720490b036194f891921ad9f39fa4bb124bcda66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
