@@ -16,6 +16,75 @@
       "message": "A DCHECK that flushed out a surprising number of small mistakes...\nPTAL.",
       "revId": "1ab34954f6eb2aa4dc69a3bc36d9358967795fd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63df6cef_f4c773ce",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4937,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-11T07:29:47Z",
+      "side": 1,
+      "message": "Just for my interest, what\u0027s the advantage of assigning a new VarState here?",
+      "range": {
+        "startLine": 4937,
+        "startChar": 32,
+        "endLine": 4937,
+        "endChar": 40
+      },
+      "revId": "1ab34954f6eb2aa4dc69a3bc36d9358967795fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f515fb_ebb51fbf",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4938,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-11T07:29:47Z",
+      "side": 1,
+      "message": "Are you sure that this should be kIntPtrKind? Isn\u0027t this an index into the WebAssembly memory, and should therefore always be an I32?",
+      "range": {
+        "startLine": 4938,
+        "startChar": 10,
+        "endLine": 4938,
+        "endChar": 21
+      },
+      "revId": "1ab34954f6eb2aa4dc69a3bc36d9358967795fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5416e5f5_a5d28fac",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5009,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-11T07:29:47Z",
+      "side": 1,
+      "message": "Same here, isn\u0027t index_plus_offset_input just an index into the WebAssembly memory, and should therefore be i32? Is it already for memory64 that it that it has to be kSystemPointerSize?",
+      "range": {
+        "startLine": 5009,
+        "startChar": 8,
+        "endLine": 5009,
+        "endChar": 19
+      },
+      "revId": "1ab34954f6eb2aa4dc69a3bc36d9358967795fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
