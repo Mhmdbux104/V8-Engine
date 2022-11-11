@@ -16,6 +16,23 @@
       "message": "The fixes are in https://chromium-review.googlesource.com/c/v8/v8/+/4020177/1..2\n\nDominik ptal.\n\nMichael you can take a look as well or remain a rubber stamp for src/profiler. As you prefer.",
       "revId": "0e3999c1b29118aa5ca5c5ab6852f81269092157",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62abfb7d_2d4880f4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5735,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-11T14:56:10Z",
+      "side": 1,
+      "message": "I think the comment is now outdated here.",
+      "revId": "0e3999c1b29118aa5ca5c5ab6852f81269092157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
