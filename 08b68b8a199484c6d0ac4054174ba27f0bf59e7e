@@ -34,6 +34,24 @@
       "parentUuid": "7f96c9e2_3f77f907",
       "revId": "08b68b8a199484c6d0ac4054174ba27f0bf59e7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8d346f_18e5a265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-11-11T20:13:14Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t have a good pointer for a doc, my response was based on intuition. \n\nFor this particular change, my stance is basically that this isn\u0027t an improvement: the only difference between the two versions of the code is saving 86 bytes of memory in a unittest, which just isn\u0027t a thing that matters (saving 86 megabytes of memory in a test might matter, but 86 bytes just doesn\u0027t). Both versions have the same functionality, take the same number of lines of code, etc.\n\nI\u0027d expect \"valuable\" changes to meaningfully improve performance, reduce code duplication, improve code readability, etc.",
+      "parentUuid": "459aee5d_de1b771c",
+      "revId": "08b68b8a199484c6d0ac4054174ba27f0bf59e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
