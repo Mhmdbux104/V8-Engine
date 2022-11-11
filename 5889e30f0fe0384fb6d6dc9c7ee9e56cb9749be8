@@ -46,6 +46,30 @@
       },
       "revId": "5889e30f0fe0384fb6d6dc9c7ee9e56cb9749be8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e444becb_20c304e3",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-11T14:21:07Z",
+      "side": 1,
+      "message": "I think when we discussed this we had the assumption that observers are not interested in the LAB setup which seems to be violated here.\n\nAre we trading inconsistencies here?",
+      "parentUuid": "e6c1d82f_e256c0c1",
+      "range": {
+        "startLine": 468,
+        "startChar": 21,
+        "endLine": 468,
+        "endChar": 50
+      },
+      "revId": "5889e30f0fe0384fb6d6dc9c7ee9e56cb9749be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
