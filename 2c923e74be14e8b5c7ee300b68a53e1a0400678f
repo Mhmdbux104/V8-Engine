@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2041b28_fd0020f2",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-11T09:53:57Z",
+      "side": 1,
+      "message": "That should indeed hold I think.",
+      "parentUuid": "6ffceea3_00d30128",
+      "range": {
+        "startLine": 308,
+        "startChar": 32,
+        "endLine": 308,
+        "endChar": 44
+      },
+      "revId": "2c923e74be14e8b5c7ee300b68a53e1a0400678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56ab8ad3_078119c9",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-11T09:29:52Z",
       "side": 1,
       "message": "`PublishSharedIfNeeded()`?",
+      "range": {
+        "startLine": 355,
+        "startChar": 21,
+        "endLine": 355,
+        "endChar": 34
+      },
+      "revId": "2c923e74be14e8b5c7ee300b68a53e1a0400678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "994bac5c_45f012c9",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-11T09:53:57Z",
+      "side": 1,
+      "message": "I wasn\u0027t super happy with this name either but I named it PublishShared() to be uniform with Publish(). If we decide to rename this method, I think we should rename Publish() to PublishIfNeeded() as well. Wdyt?",
+      "parentUuid": "56ab8ad3_078119c9",
       "range": {
         "startLine": 355,
         "startChar": 21,
