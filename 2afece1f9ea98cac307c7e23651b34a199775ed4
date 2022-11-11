@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "607d953a_15ecf9a1",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1558663
+      },
+      "writtenOn": "2022-11-11T01:16:40Z",
+      "side": 1,
+      "message": "Because other modes in addition to kVar and kDynamic became able to reach here because of the deletion of `has_error()` check in CheckConflictingVarDeclarations. This change is to skip them. It\u0027s equivalent to `not (mode \u003d\u003d kVar || mode \u003d\u003d kDynamic)` and doing the same check as DCHECK except it doesn\u0027t quit.\n\nExample: `let a; { var a; }` adds kLet into decls_ and Parser::Declare reports a redeclaration error. Previously, `has_error()` prevented kLet from being processed, but kLet can reach to DCHECK without it.",
+      "parentUuid": "093936b7_219d0f18",
+      "range": {
+        "startLine": 1273,
+        "startChar": 6,
+        "endLine": 1275,
+        "endChar": 17
+      },
+      "revId": "2afece1f9ea98cac307c7e23651b34a199775ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42d15a8d_bb04a733",
         "filename": "src/parsing/pending-compilation-error-handler.cc",
         "patchSetId": 1
