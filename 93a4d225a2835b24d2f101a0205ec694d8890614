@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "93a4d225a2835b24d2f101a0205ec694d8890614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648b043e_9ff1ac7b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2894,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-11T10:31:35Z",
+      "side": 1,
+      "message": "maybe we should rather instead implement a SetAccumulator for generic ValueNode which does the `can_lazy_deopt()` check dynamically.",
+      "range": {
+        "startLine": 2894,
+        "startChar": 42,
+        "endLine": 2894,
+        "endChar": 62
+      },
+      "revId": "93a4d225a2835b24d2f101a0205ec694d8890614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3063ac9b_b0173974",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3555,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-11T10:31:35Z",
+      "side": 1,
+      "message": "add a TODO for checking whether this ToBoolean needs to be called.",
+      "range": {
+        "startLine": 3555,
+        "startChar": 30,
+        "endLine": 3555,
+        "endChar": 39
+      },
+      "revId": "93a4d225a2835b24d2f101a0205ec694d8890614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
