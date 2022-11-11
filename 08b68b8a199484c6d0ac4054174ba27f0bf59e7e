@@ -88,6 +88,24 @@
       "parentUuid": "90b4ae52_2a21031a",
       "revId": "08b68b8a199484c6d0ac4054174ba27f0bf59e7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f538fdac_24d2ea34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-11-11T20:24:49Z",
+      "side": 1,
+      "message": "That\u0027s fine! Thanks for the kind words. I\u0027m just learning how things are done here :)\n\nEvery single piece of feedback is extremely valuable to me at this point",
+      "parentUuid": "da48acd1_01f2439c",
+      "revId": "08b68b8a199484c6d0ac4054174ba27f0bf59e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
