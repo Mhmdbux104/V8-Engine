@@ -118,6 +118,30 @@
       },
       "revId": "5889e30f0fe0384fb6d6dc9c7ee9e56cb9749be8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040d4464_53eac8c5",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-11T23:18:49Z",
+      "side": 1,
+      "message": "We don\u0027t know the origin when starting incremental marking (or at least I didn\u0027t find a clean way to know it). That\u0027s what I tried to achieve with the flag, because I know we won\u0027t get a task while invoking observers.\n\nLet\u0027s go with 2 then.\n\n(I still don\u0027t 100% agree that it\u0027s the observer that cares about LAB size in this case, because black allocation is an internal implementation data that the observer doesn\u0027t need to be aware of and the observer wouldn\u0027t need to change if we dropped black allocation; Regardless, yes, this is a complication that I didn\u0027t observe before when working on this CL, and the sunk cost fallacy makes me not want to abandon it now 😊.)",
+      "parentUuid": "0be4e5fe_03e90c1a",
+      "range": {
+        "startLine": 468,
+        "startChar": 21,
+        "endLine": 468,
+        "endChar": 50
+      },
+      "revId": "5889e30f0fe0384fb6d6dc9c7ee9e56cb9749be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
