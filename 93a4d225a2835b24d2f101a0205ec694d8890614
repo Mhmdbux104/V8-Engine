@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ebb89d_171e04f8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2894,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-11T10:49:52Z",
+      "side": 1,
+      "message": "Yes! I keep hitting this *all* the time! 😊\nI will land this as it is... and fix the SetAccumulator in a follow up.",
+      "parentUuid": "648b043e_9ff1ac7b",
+      "range": {
+        "startLine": 2894,
+        "startChar": 42,
+        "endLine": 2894,
+        "endChar": 62
+      },
+      "revId": "93a4d225a2835b24d2f101a0205ec694d8890614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3063ac9b_b0173974",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-11T10:31:35Z",
       "side": 1,
       "message": "add a TODO for checking whether this ToBoolean needs to be called.",
+      "range": {
+        "startLine": 3555,
+        "startChar": 30,
+        "endLine": 3555,
+        "endChar": 39
+      },
+      "revId": "93a4d225a2835b24d2f101a0205ec694d8890614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7788d000_4a72f593",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3555,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-11T10:49:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3063ac9b_b0173974",
       "range": {
         "startLine": 3555,
         "startChar": 30,
