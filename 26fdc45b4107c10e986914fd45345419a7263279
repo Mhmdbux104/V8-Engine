@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e4754b_fbb876d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-11T11:49:22Z",
+      "side": 1,
+      "message": "LGTM with one more comment.",
+      "revId": "26fdc45b4107c10e986914fd45345419a7263279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bda613e_756c13b4",
+        "filename": "src/wasm/constant-expression-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-11T11:49:22Z",
+      "side": 1,
+      "message": "This is undefined behavior if it changes the sign bit. The fix is to perform the left shift on an unsigned type, i.e. keep `Address raw` in line 309 and then do\n```\n  intptr_t shifted \u003d static_cast\u003cintptr_t\u003e(raw \u003c\u003c (kSmiTagSize + kSmiShiftSize + 1)) \u003e\u003e 1;\n```\nhere.",
+      "range": {
+        "startLine": 314,
+        "startChar": 25,
+        "endLine": 314,
+        "endChar": 27
+      },
+      "revId": "26fdc45b4107c10e986914fd45345419a7263279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
