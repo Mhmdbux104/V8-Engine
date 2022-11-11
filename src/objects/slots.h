@@ -92,6 +92,11 @@ class SlotBase {
 // The slot's contents can be read and written using operator* and store().
 class FullObjectSlot : public SlotBase<FullObjectSlot, Address> {
  public:
+#ifdef V8_EXTERNAL_CODE_SPACE
+  using TCompressionScheme = V8HeapCompressionScheme;
+#else
+  using TCompressionScheme = void;
+#endif
   using TObject = Object;
   using THeapObjectSlot = FullHeapObjectSlot;
 
@@ -136,6 +141,11 @@ class FullObjectSlot : public SlotBase<FullObjectSlot, Address> {
 class FullMaybeObjectSlot
     : public SlotBase<FullMaybeObjectSlot, Address, kSystemPointerSize> {
  public:
+#ifdef V8_EXTERNAL_CODE_SPACE
+  using TCompressionScheme = V8HeapCompressionScheme;
+#else
+  using TCompressionScheme = void;
+#endif
   using TObject = MaybeObject;
   using THeapObjectSlot = FullHeapObjectSlot;
 
@@ -264,6 +274,21 @@ class UnalignedSlot : public SlotBase<UnalignedSlot<T>, T, 1> {
   friend difference_type operator-(UnalignedSlot a, UnalignedSlot b) {
     return static_cast<int>(a.address() - b.address()) / sizeof(T);
   }
+};
+
+// TODO
+class FullCodeObjectSlot : public FullObjectSlot {
+ public:
+#ifdef V8_EXTERNAL_CODE_SPACE
+  using TCompressionScheme = ExternalCodeCompressionScheme;
+#else
+  using TCompressionScheme = V8HeapCompressionScheme;
+#endif
+
+  FullCodeObjectSlot() : FullObjectSlot() {}
+  explicit FullCodeObjectSlot(Address ptr) : FullObjectSlot(ptr) {}
+  explicit FullCodeObjectSlot(const Address* ptr) : FullObjectSlot(ptr) {}
+  inline explicit FullCodeObjectSlot(Object* object);
 };
 
 // An off-heap uncompressed object slot can be the same as an on-heap one, with

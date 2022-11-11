@@ -92,7 +92,7 @@ class RootVisitor {
   }
 
   // Visits a single pointer which is Code from the execution stack.
-  virtual void VisitRunningCode(FullObjectSlot p) {
+  virtual void VisitRunningCode(FullCodeObjectSlot p) {
     // For most visitors, currently running Code is no different than any other
     // on-stack pointer.
     VisitRootPointer(Root::kStackRoots, nullptr, p);

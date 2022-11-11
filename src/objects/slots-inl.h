@@ -94,6 +94,12 @@ Object FullObjectSlot::Release_CompareAndSwap(Object old, Object target) const {
 }
 
 //
+// FullCodeObjectSlot implementation.
+//
+FullCodeObjectSlot::FullCodeObjectSlot(Object* object)
+    : FullObjectSlot(object) {}
+
+//
 // FullMaybeObjectSlot implementation.
 //
 
