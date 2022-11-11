@@ -393,6 +393,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7d379b3_a78c72da",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-11T10:37:36Z",
+      "side": 1,
+      "message": "Ah, I just realized that you need it for when you revisit a loop. Could you add a comment saying that?",
+      "parentUuid": "b76315a0_d8d7f075",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "438e9967_3cf75e9b",
         "filename": "src/compiler/turboshaft/memory-optimization.cc",
         "patchSetId": 8
@@ -404,6 +428,30 @@
       "writtenOn": "2022-11-11T10:16:47Z",
       "side": 1,
       "message": "Why do you need this \"else\"? ProcessStore should only be called at most once per OpIndex, no?\nIf you actually need this \"else\", can you add a comment explaining why?",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 3
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab7b138_7e7c2fd0",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-11T10:37:36Z",
+      "side": 1,
+      "message": "And here as well, you need it for when you revisit a loop I think. Maybe a comment explaining that would be nice :)",
+      "parentUuid": "438e9967_3cf75e9b",
       "range": {
         "startLine": 110,
         "startChar": 4,
