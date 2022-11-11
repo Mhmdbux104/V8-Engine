@@ -15,7 +15,8 @@ namespace v8::internal {
 // places by introducing another CompressionScheme class with a customized
 // implementation. This is useful, for example, for CodeDataContainer::code
 // field (see CodeObjectSlot).
-class V8HeapCompressionScheme {
+template <typename Tag>
+class V8HeapCompressionSchemeImpl {
  public:
   V8_INLINE static Address GetPtrComprCageBaseAddress(Address on_heap_addr);
 
@@ -47,12 +48,28 @@ class V8HeapCompressionScheme {
   V8_INLINE static void ProcessIntermediatePointers(
       PtrComprCageBase cage_base, Address raw_value,
       ProcessPointerCallback callback);
+
+#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+  static __attribute__((const)) uintptr_t base_
+      __attribute__((require_constant_initialization));
+#endif
 };
+
+#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+template <typename Tag>
+uintptr_t V8HeapCompressionSchemeImpl<Tag>::base_;
+#endif
+
+struct MainCageTag;
+class V8HeapCompressionScheme
+    : public V8HeapCompressionSchemeImpl<MainCageTag> {};
 
 #ifdef V8_EXTERNAL_CODE_SPACE
 // Compression scheme used for fields containing Code objects (namely for the
 // CodeDataContainer::code field).
-using ExternalCodeCompressionScheme = V8HeapCompressionScheme;
+struct CodeCageTag;
+class ExternalCodeCompressionScheme
+    : public V8HeapCompressionSchemeImpl<CodeCageTag> {};
 #endif  // V8_EXTERNAL_CODE_SPACE
 
 // Accessors for fields that may be unaligned due to pointer compression.

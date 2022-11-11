@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#define V8_COMPRESS_POINTERS_DONT_USE_BASE
 #include "debug-helper-internal.h"
 #include "src/common/ptr-compr-inl.h"
 #include "torque-generated/class-debug-readers.h"
@@ -65,3 +66,5 @@ bool TqObject::IsSuperclassOf(const TqObject* other) const {
 }  // namespace debug_helper_internal
 }  // namespace internal
 }  // namespace v8
+
+#undef V8_COMPRESS_POINTERS_DONT_USE_BASE
