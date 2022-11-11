@@ -16,6 +16,24 @@
       "message": "A note for @verwaest@chromium.org I looked into writing this with torque, but it seems for that it\u0027s necessary to invent a new bytecode to call into the torque-generated builtin? Is this worth creating a new bytecode for? I am not very certain about what makes it worthy to create a new bytecode, if it meets that criteria I could continue looking into that approach.",
       "revId": "74c23454ffd0ff43ee944eb9a08473cb2b454a8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3598a49a_09a9d7d6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-11T13:00:46Z",
+      "side": 1,
+      "message": "You could call a torque builtin from bytecode by calling an intrinsic (see interpreter-intrinsics-generator.cc)",
+      "parentUuid": "defeda5b_e3fe6ca0",
+      "revId": "74c23454ffd0ff43ee944eb9a08473cb2b454a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
