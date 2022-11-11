@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6846c3db_ab588331",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4937,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-11T14:05:18Z",
+      "side": 1,
+      "message": "We need to change the `kind` in the `VarState` from `i32` to `intptr_t`. There is not method to do that, so we just overwrite the whole `VarState`.\nAlso note that the previous code didn\u0027t actually do anything, as `index` is a copy of the `VarState` from the cache state. I wonder why this ever worked. Maybe we were just lucky?",
+      "parentUuid": "63df6cef_f4c773ce",
+      "range": {
+        "startLine": 4937,
+        "startChar": 32,
+        "endLine": 4937,
+        "endChar": 40
+      },
+      "revId": "1ab34954f6eb2aa4dc69a3bc36d9358967795fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33f515fb_ebb51fbf",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a98cf4_95b398ef",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4938,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-11T14:05:18Z",
+      "side": 1,
+      "message": "We zero-extended above (line 4922) from i32 to ptrsize. This is needed because index+offset can actually overflow the i32 range (on 64-bit machines).",
+      "parentUuid": "33f515fb_ebb51fbf",
+      "range": {
+        "startLine": 4938,
+        "startChar": 10,
+        "endLine": 4938,
+        "endChar": 21
+      },
+      "revId": "1ab34954f6eb2aa4dc69a3bc36d9358967795fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5416e5f5_a5d28fac",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-11-11T07:29:47Z",
       "side": 1,
       "message": "Same here, isn\u0027t index_plus_offset_input just an index into the WebAssembly memory, and should therefore be i32? Is it already for memory64 that it that it has to be kSystemPointerSize?",
+      "range": {
+        "startLine": 5009,
+        "startChar": 8,
+        "endLine": 5009,
+        "endChar": 19
+      },
+      "revId": "1ab34954f6eb2aa4dc69a3bc36d9358967795fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a855d3a_ba08f48f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5009,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-11T14:05:18Z",
+      "side": 1,
+      "message": "Same as above. It\u0027s not only for memory64; also for memory32 we need to compute sum as 64-bit value, otherwise we would never trap if you specify a 4GB memory (as every 32-bit offset would be valid).",
+      "parentUuid": "5416e5f5_a5d28fac",
       "range": {
         "startLine": 5009,
         "startChar": 8,
