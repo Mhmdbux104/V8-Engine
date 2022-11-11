@@ -50,8 +50,9 @@ class V8_EXPORT_PRIVATE TracedHandles final {
   void SetIsMarking(bool);
   void SetIsSweepingOnMutatorThread(bool);
 
+  enum class ClearMarkBit : uint8_t { kYes, kNo };
   // Updates the list of young nodes that is maintained separately.
-  void UpdateListOfYoungNodes();
+  void UpdateListOfYoungNodes(ClearMarkBit);
   // Clears the list of young nodes, assuming that the young generation is
   // empty.
   void ClearListOfYoungNodes();

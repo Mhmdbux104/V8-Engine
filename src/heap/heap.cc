@@ -1668,15 +1668,19 @@ bool Heap::CollectGarbage(AllocationSpace space,
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
     stack().set_marker(stack_marker);
 #endif
-    if (collector == GarbageCollector::MARK_COMPACTOR && cpp_heap()) {
-      // CppHeap needs a stack marker at the top of all entry points to allow
-      // deterministic passes over the stack. E.g., a verifier that should only
-      // find a subset of references of the marker.
-      //
-      // TODO(chromium:1056170): Consider adding a component that keeps track
-      // of relevant GC stack regions where interesting pointers can be found.
-      static_cast<v8::internal::CppHeap*>(cpp_heap())
-          ->SetStackEndOfCurrentGC(stack_marker);
+    if (cpp_heap()) {
+      if (collector == GarbageCollector::MARK_COMPACTOR ||
+          (collector == GarbageCollector::MINOR_MARK_COMPACTOR &&
+           CppHeap::From(cpp_heap())->generational_gc_supported())) {
+        // CppHeap needs a stack marker at the top of all entry points to allow
+        // deterministic passes over the stack. E.g., a verifier that should
+        // only find a subset of references of the marker.
+        //
+        // TODO(chromium:1056170): Consider adding a component that keeps track
+        // of relevant GC stack regions where interesting pointers can be found.
+        static_cast<v8::internal::CppHeap*>(cpp_heap())
+            ->SetStackEndOfCurrentGC(stack_marker);
+      }
     }
 
     GarbageCollectionPrologue(gc_reason, gc_callback_flags);
@@ -2252,7 +2256,8 @@ size_t Heap::PerformGarbageCollection(GarbageCollector collector,
         isolate_->global_handles()->InvokeFirstPassWeakCallbacks();
   }
 
-  if (collector == GarbageCollector::MARK_COMPACTOR) {
+  if (collector == GarbageCollector::MARK_COMPACTOR ||
+      collector == GarbageCollector::MINOR_MARK_COMPACTOR) {
     TRACE_GC(tracer(), GCTracer::Scope::HEAP_EMBEDDER_TRACING_EPILOGUE);
     // TraceEpilogue may trigger operations that invalidate global handles. It
     // has to be called *after* all other operations that potentially touch and
@@ -2262,7 +2267,7 @@ size_t Heap::PerformGarbageCollection(GarbageCollector collector,
     local_embedder_heap_tracer()->TraceEpilogue();
   }
 
-#if defined(CPPGC_YOUNG_GENERATION)
+#if defined(CPPGC_YOUNG_GENERATION) && 0
   // Schedule Oilpan's Minor GC. Since the minor GC doesn't support conservative
   // stack scanning, do it only when Scavenger runs from task, which is
   // non-nestable.

@@ -902,7 +902,8 @@ void MarkCompactCollector::Prepare() {
       TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_EMBEDDER_PROLOGUE);
       // PrepareForTrace should be called before visitor initialization in
       // StartMarking.
-      heap_->local_embedder_heap_tracer()->PrepareForTrace(embedder_flags);
+      heap_->local_embedder_heap_tracer()->PrepareForTrace(
+          embedder_flags, LocalEmbedderHeapTracer::CollectionType::kMajor);
     }
     StartCompaction(StartCompactionMode::kAtomic);
     StartMarking();
@@ -5572,12 +5573,15 @@ void MinorMarkCompactCollector::TearDown() {
 }
 
 void MinorMarkCompactCollector::FinishConcurrentMarking() {
-  if (v8_flags.concurrent_marking) {
+  if (v8_flags.concurrent_minor_mc_marking) {
     DCHECK_EQ(heap()->concurrent_marking()->garbage_collector(),
               GarbageCollector::MINOR_MARK_COMPACTOR);
     heap()->concurrent_marking()->Cancel();
     heap()->concurrent_marking()->FlushMemoryChunkData(
         non_atomic_marking_state());
+  }
+  if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap())) {
+    cpp_heap->FinishConcurrentMarkingIfNeeded();
   }
 }
 
@@ -5624,6 +5628,16 @@ void MinorMarkCompactCollector::SweepArrayBufferExtensions() {
            GCTracer::Scope::MINOR_MC_FINISH_SWEEP_ARRAY_BUFFERS);
   heap_->array_buffer_sweeper()->RequestSweep(
       ArrayBufferSweeper::SweepingType::kYoung);
+}
+
+void MinorMarkCompactCollector::PerformWrapperTracing() {
+  if (heap_->cpp_heap()) {
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_EMBEDDER_TRACING);
+    if (local_marking_worklists()->PublishWrapper()) {
+      heap_->local_embedder_heap_tracer()->Trace(
+          std::numeric_limits<double>::infinity());
+    }
+  }
 }
 
 class YoungGenerationMigrationObserver final : public MigrationObserver {
@@ -5801,15 +5815,73 @@ void MinorMarkCompactCollector::Prepare() {
 
   // Probably requires more.
   if (!heap()->incremental_marking()->IsMarking()) {
+#if 1
+    const auto embedder_flags = heap_->flags_for_embedder_tracer();
+    {
+      TRACE_GC(heap()->tracer(),
+               GCTracer::Scope::MINOR_MC_MARK_EMBEDDER_PROLOGUE);
+      // PrepareForTrace should be called before visitor initialization in
+      // StartMarking.
+      heap_->local_embedder_heap_tracer()->PrepareForTrace(
+          embedder_flags, LocalEmbedderHeapTracer::CollectionType::kMinor);
+    }
+#endif
     StartMarking();
+#if 1
+    {
+      // TODO: Fix
+      TRACE_GC(heap()->tracer(),
+               GCTracer::Scope::MINOR_MC_MARK_EMBEDDER_PROLOGUE);
+      // TracePrologue immediately starts marking which requires V8 worklists to
+      // be set up.
+      heap_->local_embedder_heap_tracer()->TracePrologue(embedder_flags);
+    }
+#endif
   }
 
   heap()->new_space()->FreeLinearAllocationArea();
 }
 
+namespace {
+class V8ToCppGCRememberedSetVisitor final
+    : public YoungGenerationMarkingVisitorBase<V8ToCppGCRememberedSetVisitor,
+                                               MarkingState> {
+ public:
+  V8ToCppGCRememberedSetVisitor(Isolate* isolate, MarkingState* marking_state,
+                                MarkingWorklists::Local* worklists_local)
+      : YoungGenerationMarkingVisitorBase<V8ToCppGCRememberedSetVisitor,
+                                          MarkingState>(isolate,
+                                                        worklists_local),
+        marking_state_(marking_state) {}
+
+  bool ShouldVisit(HeapObject object) {
+    DCHECK(object.IsJSApiObject());
+    DCHECK(!Heap::InYoungGeneration(object));
+    // Just revisit the object.
+    return true;
+  }
+
+ private:
+  MarkingState* marking_state() { return marking_state_; }
+
+  MarkingState* const marking_state_;
+
+  friend class YoungGenerationMarkingVisitorBase<V8ToCppGCRememberedSetVisitor,
+                                                 MarkingState>;
+};
+}  // namespace
+
 void MinorMarkCompactCollector::StartMarking() {
+#if 0
   local_marking_worklists_ =
       std::make_unique<MarkingWorklists::Local>(&marking_worklists_);
+#else
+  auto* cpp_heap = CppHeap::From(heap_->cpp_heap());
+  local_marking_worklists_ = std::make_unique<MarkingWorklists::Local>(
+      marking_worklists(),
+      cpp_heap ? cpp_heap->CreateCppMarkingStateForMutatorThread()
+               : MarkingWorklists::Local::kNoCppMarkingState);
+#endif
   main_marking_visitor_ = std::make_unique<YoungGenerationMainMarkingVisitor>(
       heap()->isolate(), marking_state(), local_marking_worklists());
 
@@ -5898,7 +5970,8 @@ void MinorMarkCompactCollector::CollectGarbage() {
 
   auto* isolate = heap()->isolate();
   isolate->global_handles()->UpdateListOfYoungNodes();
-  isolate->traced_handles()->UpdateListOfYoungNodes();
+  isolate->traced_handles()->UpdateListOfYoungNodes(
+      TracedHandles::ClearMarkBit::kYes);
 }
 
 void MinorMarkCompactCollector::MakeIterable(
@@ -6031,8 +6104,11 @@ class YoungGenerationMarkingTask {
  public:
   YoungGenerationMarkingTask(Isolate* isolate, Heap* heap,
                              MarkingWorklists* global_worklists)
-      : marking_worklists_local_(
-            std::make_unique<MarkingWorklists::Local>(global_worklists)),
+      : marking_worklists_local_(std::make_unique<MarkingWorklists::Local>(
+            global_worklists,
+            heap->cpp_heap() ? CppHeap::From(heap->cpp_heap())
+                                   ->CreateCppMarkingStateForMutatorThread()
+                             : MarkingWorklists::Local::kNoCppMarkingState)),
         marking_state_(heap->marking_state()),
         visitor_(isolate, marking_state_, marking_worklists_local()) {}
 
@@ -6216,6 +6292,16 @@ void MinorMarkCompactCollector::MarkRootSetInParallel(
       isolate()->global_handles()->IterateYoungStrongAndDependentRoots(
           root_visitor);
       isolate()->traced_handles()->IterateYoungRoots(root_visitor);
+      if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap())) {
+        if (cpp_heap->generational_gc_supported()) {
+          V8ToCppGCRememberedSetVisitor visitor(
+              heap()->isolate(), marking_state(), local_marking_worklists());
+          cpp_heap->v8_to_cppgc_remembered_set().Visit(
+              *isolate(), [&visitor](v8::Local<v8::Object> obj) {
+                visitor.Visit(HeapObject::cast(*Utils::OpenHandle(*obj)));
+              });
+        }
+      }
 
       if (!was_marked_incrementally) {
         // Create items for each page.
@@ -6268,10 +6354,12 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
       was_marked_incrementally = true;
     }
   }
+  heap_->local_embedder_heap_tracer()->EnterFinalPause();
 
   RootMarkingVisitor root_visitor(this);
 
   MarkRootSetInParallel(&root_visitor, was_marked_incrementally);
+  FinishConcurrentMarking();
 
   // Mark rest on the main thread.
   {
@@ -6299,14 +6387,20 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
 
 void MinorMarkCompactCollector::DrainMarkingWorklist() {
   PtrComprCageBase cage_base(isolate());
-  HeapObject object;
-  while (local_marking_worklists_->Pop(&object)) {
-    DCHECK(!object.IsFreeSpaceOrFiller(cage_base));
-    DCHECK(object.IsHeapObject());
-    DCHECK(heap()->Contains(object));
-    DCHECK(non_atomic_marking_state()->IsBlack(object));
-    main_marking_visitor_->Visit(object);
-  }
+  do {
+    PerformWrapperTracing();
+
+    HeapObject object;
+    while (local_marking_worklists_->Pop(&object)) {
+      DCHECK(!object.IsFreeSpaceOrFiller(cage_base));
+      DCHECK(object.IsHeapObject());
+      DCHECK(heap()->Contains(object));
+      //DCHECK(non_atomic_marking_state()->IsBlack(object));
+      main_marking_visitor_->Visit(object);
+    }
+  } while (!local_marking_worklists_->IsEmpty() ||
+           !local_marking_worklists_->IsWrapperEmpty() ||
+           !heap()->local_embedder_heap_tracer()->IsRemoteTracingDone());
   DCHECK(local_marking_worklists_->IsEmpty());
 }
 

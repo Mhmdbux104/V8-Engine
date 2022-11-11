@@ -64,6 +64,7 @@
 #include "src/handles/persistent-handles.h"
 #include "src/handles/shared-object-conveyor-handles.h"
 #include "src/handles/traced-handles.h"
+#include "src/heap/cppgc-js/cpp-heap.h"
 #include "src/heap/embedder-tracing.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap-write-barrier.h"
@@ -6144,7 +6145,14 @@ void v8::Object::SetAlignedPointerInInternalField(int index, void* value) {
                       .store_aligned_pointer(obj->GetIsolate(), value),
                   location, "Unaligned pointer");
   DCHECK_EQ(value, GetAlignedPointerFromInternalField(index));
-  internal::WriteBarrier::MarkingFromInternalFields(i::JSObject::cast(*obj));
+  if (!internal::WriteBarrier::MarkingFromInternalFields(
+          i::JSObject::cast(*obj))) {
+    if (i::Heap::InYoungGeneration(*obj)) return;
+    if (auto* cpp_heap = obj->GetIsolate()->heap()->cpp_heap()) {
+      v8::internal::CppHeap::From(cpp_heap)->RememberIfYoung(
+          Utils::ToLocal(obj), value);
+    }
+  }
 }
 
 void v8::Object::SetAlignedPointerInInternalFields(int argc, int indices[],

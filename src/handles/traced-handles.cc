@@ -482,7 +482,7 @@ class TracedHandlesImpl final {
 
   const TracedHandles::NodeBounds GetNodeBounds() const;
 
-  void UpdateListOfYoungNodes();
+  void UpdateListOfYoungNodes(TracedHandles::ClearMarkBit);
   void ClearListOfYoungNodes();
 
   void DeleteEmptyBlocks();
@@ -709,7 +709,8 @@ const TracedHandles::NodeBounds TracedHandlesImpl::GetNodeBounds() const {
   return block_bounds;
 }
 
-void TracedHandlesImpl::UpdateListOfYoungNodes() {
+void TracedHandlesImpl::UpdateListOfYoungNodes(
+    TracedHandles::ClearMarkBit clear_mark_bit) {
   size_t last = 0;
   for (auto* node : young_nodes_) {
     DCHECK(node->is_in_young_list());
@@ -718,11 +719,24 @@ void TracedHandlesImpl::UpdateListOfYoungNodes() {
         young_nodes_[last++] = node;
       } else {
         node->set_is_in_young_list(false);
+        //if (clear_mark_bit == TracedHandles::ClearMarkBit::kYes)
+          //node->clear_markbit();
       }
     } else {
       node->set_is_in_young_list(false);
+      //if (clear_mark_bit == TracedHandles::ClearMarkBit::kYes)
+        //node->clear_markbit();
     }
   }
+
+  if (clear_mark_bit == TracedHandles::ClearMarkBit::kYes) {
+    for (auto* block : blocks_) {
+      for (auto* node : *block) {
+        node->clear_markbit();
+      }
+    }
+  }
+
   DCHECK_LE(last, young_nodes_.size());
   young_nodes_.resize(last);
   young_nodes_.shrink_to_fit();
@@ -898,8 +912,8 @@ const TracedHandles::NodeBounds TracedHandles::GetNodeBounds() const {
   return impl_->GetNodeBounds();
 }
 
-void TracedHandles::UpdateListOfYoungNodes() {
-  impl_->UpdateListOfYoungNodes();
+void TracedHandles::UpdateListOfYoungNodes(ClearMarkBit clear_mark_bit) {
+  impl_->UpdateListOfYoungNodes(clear_mark_bit);
 }
 
 void TracedHandles::ClearListOfYoungNodes() { impl_->ClearListOfYoungNodes(); }

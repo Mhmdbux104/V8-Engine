@@ -50,7 +50,6 @@ class NoGarbageCollectionScope;
 }  // namespace subtle
 
 namespace testing {
-class Heap;
 class OverrideEmbedderStackStateScope;
 }  // namespace testing
 
@@ -306,7 +305,6 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
   friend class MarkerBase::IncrementalMarkingTask;
   friend class cppgc::subtle::DisallowGarbageCollectionScope;
   friend class cppgc::subtle::NoGarbageCollectionScope;
-  friend class cppgc::testing::Heap;
   friend class cppgc::testing::OverrideEmbedderStackStateScope;
 };
 

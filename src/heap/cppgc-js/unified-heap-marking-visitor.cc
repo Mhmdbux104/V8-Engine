@@ -65,15 +65,27 @@ MutatorUnifiedHeapMarkingVisitor::MutatorUnifiedHeapMarkingVisitor(
     : UnifiedHeapMarkingVisitorBase(heap, marking_state,
                                     unified_heap_marking_state) {}
 
+namespace {
+std::unique_ptr<MarkingWorklists::Local> GetV8MarkingWorklists(
+    Heap* heap, cppgc::internal::CollectionType collection_type) {
+  if (!heap) return {};
+  if (collection_type == cppgc::internal::CollectionType::kMajor) {
+    return std::make_unique<MarkingWorklists::Local>(
+        heap->mark_compact_collector()->marking_worklists());
+  } else {
+    return std::make_unique<MarkingWorklists::Local>(
+        heap->minor_mark_compact_collector()->marking_worklists());
+  }
+}
+}  // namespace
+
 ConcurrentUnifiedHeapMarkingVisitor::ConcurrentUnifiedHeapMarkingVisitor(
     HeapBase& heap, Heap* v8_heap,
-    cppgc::internal::ConcurrentMarkingState& marking_state)
+    cppgc::internal::ConcurrentMarkingState& marking_state,
+    CppHeap::CollectionType collection_type)
     : UnifiedHeapMarkingVisitorBase(heap, marking_state,
                                     concurrent_unified_heap_marking_state_),
-      local_marking_worklist_(
-          v8_heap ? std::make_unique<MarkingWorklists::Local>(
-                        v8_heap->mark_compact_collector()->marking_worklists())
-                  : nullptr),
+      local_marking_worklist_(GetV8MarkingWorklists(v8_heap, collection_type)),
       concurrent_unified_heap_marking_state_(v8_heap,
                                              local_marking_worklist_.get()) {}
 

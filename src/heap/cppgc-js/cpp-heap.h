@@ -16,6 +16,7 @@ static_assert(
 #include "src/base/flags.h"
 #include "src/base/macros.h"
 #include "src/base/optional.h"
+#include "src/heap/cppgc-js/cross-heap-remembered-set.h"
 #include "src/heap/cppgc/heap-base.h"
 #include "src/heap/cppgc/marker.h"
 #include "src/heap/cppgc/stats-collector.h"
@@ -149,6 +150,14 @@ class V8_EXPORT_PRIVATE CppHeap final
 
   void RunMinorGCIfNeeded();
 
+#if 1
+  void RememberIfYoung(v8::Local<v8::Object> obj, void*);
+  void ResetV8ToCppGCRememberedSet();
+  CrossHeapRememberedSet& v8_to_cppgc_remembered_set() {
+    return cross_heap_remembered_set_;
+  }
+#endif
+
   // StatsCollector::AllocationObserver interface.
   void AllocatedObjectSizeIncreased(size_t) final;
   void AllocatedObjectSizeDecreased(size_t) final;
@@ -198,6 +207,7 @@ class V8_EXPORT_PRIVATE CppHeap final
   GarbageCollectionFlags current_gc_flags_;
 
   std::unique_ptr<MinorGCHeapGrowing> minor_gc_heap_growing_;
+  CrossHeapRememberedSet cross_heap_remembered_set_;
 
   std::unique_ptr<cppgc::internal::Sweeper::SweepingOnMutatorThreadObserver>
       sweeping_on_mutator_thread_observer_;

@@ -43,9 +43,11 @@ CppHeap::GarbageCollectionFlags ConvertTraceFlags(
 }  // namespace
 
 void LocalEmbedderHeapTracer::PrepareForTrace(
-    EmbedderHeapTracer::TraceFlags flags) {
+    EmbedderHeapTracer::TraceFlags flags, CollectionType collection_type) {
   if (cpp_heap_)
-    cpp_heap()->InitializeTracing(cppgc::internal::CollectionType::kMajor,
+    cpp_heap()->InitializeTracing(collection_type == CollectionType::kMajor
+                                      ? cppgc::internal::CollectionType::kMajor
+                                      : cppgc::internal::CollectionType::kMinor,
                                   ConvertTraceFlags(flags));
 }
 
