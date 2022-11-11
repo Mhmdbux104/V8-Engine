@@ -674,6 +674,12 @@ CppHeap::SweepingType CppHeap::SelectSweepingType() const {
   return sweeping_support();
 }
 
+bool CppHeap::ShouldBailoutForMinorGC() const {
+  DCHECK(collection_type_);
+  return *collection_type_ == CollectionType::kMinor &&
+         !generational_gc_supported();
+}
+
 void CppHeap::ReduceGCCapabilititesFromFlags() {
   CHECK_IMPLIES(v8_flags.cppheap_concurrent_marking,
                 v8_flags.cppheap_incremental_marking);
@@ -694,6 +700,15 @@ void CppHeap::ReduceGCCapabilititesFromFlags() {
 
 void CppHeap::InitializeTracing(CollectionType collection_type,
                                 GarbageCollectionFlags gc_flags) {
+  DCHECK(!collection_type_);
+  collection_type_ = collection_type;
+
+  if (collection_type == CollectionType::kMinor) {
+    if (!generational_gc_supported()) return;
+    // Notify GC tracer that CppGC started young GC cycle.
+    isolate_->heap()->tracer()->NotifyYoungCppGCRunning();
+  }
+
   CHECK(!sweeper_.IsSweepingInProgress());
 
   // Check that previous cycle metrics for the same collection type have been
@@ -704,9 +719,6 @@ void CppHeap::InitializeTracing(CollectionType collection_type,
     else
       DCHECK(!GetMetricRecorder()->YoungGCMetricsReportPending());
   }
-
-  DCHECK(!collection_type_);
-  collection_type_ = collection_type;
 
 #if defined(CPPGC_YOUNG_GENERATION)
   if (generational_gc_supported() &&
@@ -739,6 +751,7 @@ void CppHeap::InitializeTracing(CollectionType collection_type,
 }
 
 void CppHeap::StartTracing() {
+  if (ShouldBailoutForMinorGC()) return;
   if (isolate_) {
     // Reuse the same local worklist for the mutator marking state which results
     // in directly processing the objects by the JS logic. Also avoids
@@ -755,6 +768,7 @@ void CppHeap::StartTracing() {
 }
 
 bool CppHeap::AdvanceTracing(double max_duration) {
+  if (ShouldBailoutForMinorGC()) return true;
   is_in_v8_marking_step_ = true;
   cppgc::internal::StatsCollector::EnabledScope stats_scope(
       stats_collector(),
@@ -778,10 +792,14 @@ bool CppHeap::AdvanceTracing(double max_duration) {
   return marking_done_;
 }
 
-bool CppHeap::IsTracingDone() { return marking_done_; }
+bool CppHeap::IsTracingDone() {
+  if (ShouldBailoutForMinorGC()) return true;
+  return marking_done_;
+}
 
 void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state) {
   CHECK(!in_disallow_gc_scope());
+  if (ShouldBailoutForMinorGC()) return;
   in_atomic_pause_ = true;
   auto& marker = marker_.get()->To<UnifiedHeapMarker>();
   // Scan global handles conservatively in case we are attached to an Isolate.
@@ -802,10 +820,16 @@ void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state) {
 }
 
 bool CppHeap::FinishConcurrentMarkingIfNeeded() {
+  if (ShouldBailoutForMinorGC()) return true;
   return marker_->JoinConcurrentMarkingIfNeeded();
 }
 
 void CppHeap::TraceEpilogue() {
+  if (ShouldBailoutForMinorGC()) {
+    collection_type_.reset();
+    return;
+  }
+
   CHECK(in_atomic_pause_);
   CHECK(marking_done_);
 
@@ -872,35 +896,6 @@ void CppHeap::TraceEpilogue() {
   in_atomic_pause_ = false;
   collection_type_.reset();
   sweeper().NotifyDoneIfNeeded();
-}
-
-void CppHeap::RunMinorGCIfNeeded() {
-  if (!generational_gc_supported()) return;
-  if (in_no_gc_scope()) return;
-  // Minor GC does not support nesting in full GCs.
-  if (IsMarking()) return;
-  // Run only when the limit is reached.
-  if (!minor_gc_heap_growing_->LimitReached()) return;
-
-  DCHECK(!sweeper_.IsSweepingInProgress());
-
-  // Notify GC tracer that CppGC started young GC cycle.
-  isolate_->heap()->tracer()->NotifyYoungCppGCRunning();
-
-  SetStackEndOfCurrentGC(v8::base::Stack::GetCurrentStackPosition());
-
-  // Perform an atomic GC, with starting incremental/concurrent marking and
-  // immediately finalizing the garbage collection.
-  InitializeTracing(CollectionType::kMinor,
-                    GarbageCollectionFlagValues::kNoFlags);
-  StartTracing();
-  // TODO(chromium:1029379): Should be safe to run without stack.
-  EnterFinalPause(cppgc::EmbedderStackState::kMayContainHeapPointers);
-  CHECK(AdvanceTracing(std::numeric_limits<double>::infinity()));
-  if (FinishConcurrentMarkingIfNeeded()) {
-    CHECK(AdvanceTracing(std::numeric_limits<double>::infinity()));
-  }
-  TraceEpilogue();
 }
 
 void CppHeap::AllocatedObjectSizeIncreased(size_t bytes) {
@@ -1098,6 +1093,7 @@ std::unique_ptr<CppMarkingState> CppHeap::CreateCppMarkingState() {
 
 std::unique_ptr<CppMarkingState>
 CppHeap::CreateCppMarkingStateForMutatorThread() {
+  if (ShouldBailoutForMinorGC()) return {};
   DCHECK(IsMarking());
   return std::make_unique<CppMarkingState>(
       isolate(), wrapper_descriptor_,
