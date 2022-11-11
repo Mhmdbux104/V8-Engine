@@ -5579,6 +5579,9 @@ void MinorMarkCompactCollector::FinishConcurrentMarking() {
     heap()->concurrent_marking()->FlushMemoryChunkData(
         non_atomic_marking_state());
   }
+  if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap())) {
+    cpp_heap->FinishConcurrentMarkingIfNeeded();
+  }
 }
 
 // static
@@ -5799,17 +5802,41 @@ class MinorMarkCompactCollector::RootMarkingVisitor : public RootVisitor {
 void MinorMarkCompactCollector::Prepare() {
   DCHECK(sweeper()->IsSweepingDoneForSpace(NEW_SPACE));
 
+  const auto cppgc_flags = [this] {
+    CppHeap::GarbageCollectionFlags flags;
+    if (heap_->is_current_gc_forced())
+      flags |= CppHeap::GarbageCollectionFlagValues::kForced;
+    if (heap_->ShouldReduceMemory())
+      flags |= CppHeap::GarbageCollectionFlagValues::kReduceMemory;
+    return flags;
+  }();
+
   // Probably requires more.
   if (!heap()->incremental_marking()->IsMarking()) {
+    if (heap_->cpp_heap()) {
+      TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_CPPGC_PROLOGUE);
+      // InitializeTracing should be called before visitor initialization in
+      // StartMarking.
+      CppHeap::From(heap_->cpp_heap())
+          ->InitializeTracing(cppgc::internal::CollectionType::kMinor,
+                              cppgc_flags);
+    }
     StartMarking();
+    if (heap_->cpp_heap()) {
+      TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_CPPGC_PROLOGUE);
+      CppHeap::From(heap_->cpp_heap())->StartTracing();
+    }
   }
 
   heap()->new_space()->FreeLinearAllocationArea();
 }
 
 void MinorMarkCompactCollector::StartMarking() {
-  local_marking_worklists_ =
-      std::make_unique<MarkingWorklists::Local>(&marking_worklists_);
+  auto* cpp_heap = CppHeap::From(heap_->cpp_heap());
+  local_marking_worklists_ = std::make_unique<MarkingWorklists::Local>(
+      marking_worklists(),
+      cpp_heap ? cpp_heap->CreateCppMarkingStateForMutatorThread()
+               : MarkingWorklists::Local::kNoCppMarkingState);
   main_marking_visitor_ = std::make_unique<YoungGenerationMainMarkingVisitor>(
       heap()->isolate(), marking_state(), local_marking_worklists());
 
@@ -6031,8 +6058,11 @@ class YoungGenerationMarkingTask {
  public:
   YoungGenerationMarkingTask(Isolate* isolate, Heap* heap,
                              MarkingWorklists* global_worklists)
-      : marking_worklists_local_(
-            std::make_unique<MarkingWorklists::Local>(global_worklists)),
+      : marking_worklists_local_(std::make_unique<MarkingWorklists::Local>(
+            global_worklists,
+            heap->cpp_heap() ? CppHeap::From(heap->cpp_heap())
+                                   ->CreateCppMarkingStateForMutatorThread()
+                             : MarkingWorklists::Local::kNoCppMarkingState)),
         marking_state_(heap->marking_state()),
         visitor_(isolate, marking_state_, marking_worklists_local()) {}
 
@@ -6269,9 +6299,19 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
     }
   }
 
+  if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap())) {
+    cpp_heap->EnterFinalPause(
+        cppgc::EmbedderStackState::kMayContainHeapPointers);
+  }
+
   RootMarkingVisitor root_visitor(this);
 
   MarkRootSetInParallel(&root_visitor, was_marked_incrementally);
+
+  // TODO(v8:13475): Consider moving FinishConcurrentMarking here.
+  if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap())) {
+    cpp_heap->FinishConcurrentMarkingIfNeeded();
+  }
 
   // Mark rest on the main thread.
   {
