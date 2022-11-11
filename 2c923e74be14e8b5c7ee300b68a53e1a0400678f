@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e6dc32_c977103a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-11T09:29:52Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2c923e74be14e8b5c7ee300b68a53e1a0400678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ffceea3_00d30128",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-11T09:29:52Z",
+      "side": 1,
+      "message": "It should be fair to use `IsLocalAndGlobalEmpty()` here? All of this is synchronized across all heaps, right?",
+      "range": {
+        "startLine": 308,
+        "startChar": 32,
+        "endLine": 308,
+        "endChar": 44
+      },
+      "revId": "2c923e74be14e8b5c7ee300b68a53e1a0400678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ab8ad3_078119c9",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-11T09:29:52Z",
+      "side": 1,
+      "message": "`PublishSharedIfNeeded()`?",
+      "range": {
+        "startLine": 355,
+        "startChar": 21,
+        "endLine": 355,
+        "endChar": 34
+      },
+      "revId": "2c923e74be14e8b5c7ee300b68a53e1a0400678f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
