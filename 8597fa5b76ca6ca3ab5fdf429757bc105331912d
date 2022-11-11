@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6137da_0d6a9a0e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-11T22:58:50Z",
+      "side": 1,
+      "message": "Can we instead have a neg neg implication so that not enabling MinorMC disabled cppgc_young_generation?\nI\u0027m concerned of accidentally enabling MinorMC.",
+      "range": {
+        "startLine": 1339,
+        "startChar": 0,
+        "endLine": 1339,
+        "endChar": 18
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ee31b8_9919ee12",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-11T22:58:50Z",
+      "side": 1,
+      "message": "Unrelated to this CL: Would Oilpan young-gen use incremental marking as well or just concurrent marking? Would it use on-allocation marking?\nGiven the smaller size of the young-gen, I anticipate incremental marking in MinorMC won\u0027t be worth it and I suspect we would end up going with just concurrent marking. Perhaps the same would apply to Oilpan.",
+      "range": {
+        "startLine": 822,
+        "startChar": 14,
+        "endLine": 822,
+        "endChar": 45
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17595eaf_84cc1f50",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-11T22:58:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you check v8_flags (lines 840-842 below) in this case as well?",
+      "range": {
+        "startLine": 830,
+        "startChar": 4,
+        "endLine": 830,
+        "endChar": 10
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d755cb11_3c527695",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5825,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-11T22:58:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we use `local_embedder_heap_tracer()` for the unified heap implementation to align with full GC and keep the same unified heap api in both GCs?",
+      "range": {
+        "startLine": 5825,
+        "startChar": 15,
+        "endLine": 5825,
+        "endChar": 23
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a09c4ef7_c45f85ce",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-11T22:58:50Z",
+      "side": 1,
+      "message": "nit: MINOR_MC_MARK_EMBEDDER_PROLOGUE and MINOR_MC_MARK_EMBEDDER_TRACING to align with the rest of the scopes?",
+      "range": {
+        "startLine": 654,
+        "startChar": 4,
+        "endLine": 654,
+        "endChar": 32
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
