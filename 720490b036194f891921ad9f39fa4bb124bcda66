@@ -104,6 +104,24 @@
       "parentUuid": "af832090_dd44038f",
       "revId": "720490b036194f891921ad9f39fa4bb124bcda66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcfeb475_c8da08ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-11T15:39:41Z",
+      "side": 1,
+      "message": "That would probably work, but would still be a bit weird, since we would use the old `WasmModule`, which is not the one connected to the updated `NativeModule`. It should be identical, but any changes (e.g. to validated functions) would not be observed on the other `NativeModule`.",
+      "parentUuid": "5caec855_b4514bd9",
+      "revId": "720490b036194f891921ad9f39fa4bb124bcda66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
