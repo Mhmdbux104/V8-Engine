@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f96c9e2_3f77f907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-11-11T18:12:43Z",
+      "side": 1,
+      "message": "I appreciate the contribution, but I don\u0027t think this change is valuable to land. For a test like this there\u0027s no downside to choosing a buffer size above the required size. Please let me know if I\u0027m missing something.",
+      "revId": "08b68b8a199484c6d0ac4054174ba27f0bf59e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
