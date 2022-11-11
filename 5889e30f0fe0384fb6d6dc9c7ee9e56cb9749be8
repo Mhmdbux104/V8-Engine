@@ -94,6 +94,30 @@
       },
       "revId": "5889e30f0fe0384fb6d6dc9c7ee9e56cb9749be8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0be4e5fe_03e90c1a",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-11T15:50:00Z",
+      "side": 1,
+      "message": "\u003e Define \"interested\"? Observers still don\u0027t care about the LAB size. This is incremental marking that sets up the black allocation area on the temp LAB.\n\u003e \n\nI think it\u0027s inconsistent that the LAB is considered a \"temp LAB\" and the observer should ignore it. (And again, the argument in the beginning was that observers don\u0027t care about the LAB, but they do as we see here.)\n\n\u003e Re inconsistencies, the black allocation area is properly set by the time we return from the allocation, but not when we return from starting incremental marking. Given that we\u0027re starting incremental marking due to allocating a new LAB, I think it\u0027s reasonable to treat it as if there is no LAB yet and thus there should be no black allocation. Once we have a LAB (i.e. returning from the allocation) the black area is already set up properly.\n\u003e \n\u003e I think there\u0027s 2 alternatives here that may help simplify the semantics:\n\u003e 1) Instead of a `invoking_allocation_observers_` flag we can have a `lab_in_construction_` flag and bail from `CreateBlackArea` based on that. Or\n\u003e 2) We could destroy the redundant black allocation when we limit the LAB, same as free the remaining LAB in line 666 of this file (I wanted to avoid spuriously creating and destroying the black allocation area).\n\u003e \n\u003e wdyt?\n\n\nHow about:\n3) Only invoke MarkLinearAllocationAreaBlack() when starting marking from a task. Do we know the origin in this case? It\u0027s more or less 1) but using a different bit of information. As you mentioned: LAB replacement automatically sets up the black area.\n\n2) seems most consistent. In a sense, when the observer is invoked it receives a larger sized LAB compared to what ultimately is provided to the allocation request. It also means that the LAB can be considered as properly set up in the observer. I don\u0027t think performance will be noticeable but I agree that it\u0027s a pitty to do the useless work.",
+      "parentUuid": "2301eb70_5acc472d",
+      "range": {
+        "startLine": 468,
+        "startChar": 21,
+        "endLine": 468,
+        "endChar": 50
+      },
+      "revId": "5889e30f0fe0384fb6d6dc9c7ee9e56cb9749be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
