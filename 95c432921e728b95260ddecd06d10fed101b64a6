@@ -16,6 +16,46 @@
       "message": "There might be some unnatural wordings in my English. I appreciate if you point them out.",
       "revId": "95c432921e728b95260ddecd06d10fed101b64a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a01d3b_8dd75caf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-11-11T08:18:05Z",
+      "side": 1,
+      "message": "Looks good, thanks! Suggesting a test addition (see below) and then we\u0027re good to go",
+      "revId": "95c432921e728b95260ddecd06d10fed101b64a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d1da46_5f57f4c6",
+        "filename": "test/message/fail/strict-prior-octal-escape.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-11-11T08:18:05Z",
+      "side": 1,
+      "message": "I was thinking about whether we should have a test where the string with the octal literal is before the \"use strict\". (And which has multiple possible errors, like this one.)\n\ntest/message/fail/strict-octal-use-strict-before.js is kinda related but not quite the same thing... There we don\u0027t have multiple possible errors.\n\nAm I somehow not finding this test? :)",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "95c432921e728b95260ddecd06d10fed101b64a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
