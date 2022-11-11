@@ -44,6 +44,9 @@ SMI_ACCESSORS_CHECKED(Script, eval_from_position, kEvalFromPositionOffset,
                       CHECK_SCRIPT_NOT_WASM)
 #undef CHECK_SCRIPT_NOT_WASM
 
+ACCESSORS(Script, compiled_lazy_function_positions, Object,
+                  kCompiledLazyFunctionPositionsOffset)
+
 bool Script::is_wrapped() const {
   return eval_from_shared_or_wrapped_arguments_or_sfi_table().IsFixedArray() &&
          type() != TYPE_WEB_SNAPSHOT;
@@ -118,6 +121,8 @@ int Script::shared_function_info_count() const {
   }
   return shared_function_infos().length();
 }
+
+//SMI_ACCESSORS(Script, script_name_pre_hash, kScriptNamePreHashOffset)
 
 #if V8_ENABLE_WEBASSEMBLY
 bool Script::has_wasm_breakpoint_infos() const {
