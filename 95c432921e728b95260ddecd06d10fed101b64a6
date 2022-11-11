@@ -104,6 +104,30 @@
       },
       "revId": "95c432921e728b95260ddecd06d10fed101b64a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867b8dfa_0f1d6d7c",
+        "filename": "test/message/fail/strict-prior-octal-escape.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-11-11T09:11:59Z",
+      "side": 1,
+      "message": "Let\u0027s have both as separate tests.",
+      "parentUuid": "6c08ca02_d4350213",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "95c432921e728b95260ddecd06d10fed101b64a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
