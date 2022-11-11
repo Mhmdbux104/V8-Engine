@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "810b7b37_03838c2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-11-11T10:50:08Z",
+      "side": 1,
+      "message": "LTGM, thanks.",
+      "revId": "ea3b6880bbfd7d4102668c68f318a56dc477607d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c38e9049_20430bd1",
         "filename": "test/inspector/wasm-inspector-test.js",
         "patchSetId": 1
