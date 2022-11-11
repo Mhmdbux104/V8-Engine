@@ -105,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d07b67_1c169f03",
+        "filename": "src/parsing/pending-compilation-error-handler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1558663
+      },
+      "writtenOn": "2022-11-11T01:59:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "42d15a8d_bb04a733",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 76
+      },
+      "revId": "2afece1f9ea98cac307c7e23651b34a199775ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e83e62bf_1cb282ab",
@@ -118,6 +142,30 @@
       "writtenOn": "2022-11-10T16:11:43Z",
       "side": 1,
       "message": "Can you add a comment explaining this?",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "2afece1f9ea98cac307c7e23651b34a199775ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b179fda1_26831ac8",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1558663
+      },
+      "writtenOn": "2022-11-11T01:59:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e83e62bf_1cb282ab",
       "range": {
         "startLine": 47,
         "startChar": 4,
