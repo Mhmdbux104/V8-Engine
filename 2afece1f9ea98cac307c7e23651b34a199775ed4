@@ -199,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eadc4048_efbaf093",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1558663
+      },
+      "writtenOn": "2022-11-11T05:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40535390_29adf30d",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 76
+      },
+      "revId": "2afece1f9ea98cac307c7e23651b34a199775ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "401a7987_8ebe756f",
