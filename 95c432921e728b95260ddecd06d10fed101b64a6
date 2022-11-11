@@ -56,6 +56,30 @@
       },
       "revId": "95c432921e728b95260ddecd06d10fed101b64a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa3e0b7_3e6c8a9a",
+        "filename": "test/message/fail/strict-prior-octal-escape.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1558663
+      },
+      "writtenOn": "2022-11-11T08:59:41Z",
+      "side": 1,
+      "message": "There exist a lot of tests under test/message/, so it\u0027s possible that we could have missed them. But I couldn\u0027t find them either and I don\u0027t think any of them exists.\n\nI\u0027ll write and submit it.",
+      "parentUuid": "80d1da46_5f57f4c6",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "95c432921e728b95260ddecd06d10fed101b64a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
