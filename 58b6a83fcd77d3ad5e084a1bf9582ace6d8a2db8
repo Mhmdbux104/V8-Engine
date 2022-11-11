@@ -22,6 +22,30 @@
       },
       "revId": "58b6a83fcd77d3ad5e084a1bf9582ace6d8a2db8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d875169_03d15410",
+        "filename": "test/message/fail/strict-prior-octal-literal.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1558663
+      },
+      "writtenOn": "2022-11-11T13:56:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f55c8e_c6c7b10f",
+      "range": {
+        "startLine": 5,
+        "startChar": 14,
+        "endLine": 5,
+        "endChar": 15
+      },
+      "revId": "58b6a83fcd77d3ad5e084a1bf9582ace6d8a2db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
