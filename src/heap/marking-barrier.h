@@ -8,7 +8,6 @@
 #include "include/v8-internal.h"
 #include "src/common/globals.h"
 #include "src/heap/mark-compact.h"
-#include "src/heap/marking-worklist.h"
 
 namespace v8 {
 namespace internal {
@@ -28,11 +27,7 @@ class MarkingBarrier {
 
   void Activate(bool is_compacting, MarkingBarrierType marking_barrier_type);
   void Deactivate();
-  void PublishIfNeeded();
-
-  void ActivateShared();
-  void DeactivateShared();
-  void PublishSharedIfNeeded();
+  void Publish();
 
   static void ActivateAll(Heap* heap, bool is_compacting,
                           MarkingBarrierType marking_barrier_type);
@@ -47,14 +42,15 @@ class MarkingBarrier {
   // value is held alive from a global handle.
   void WriteWithoutHost(HeapObject value);
 
-  inline void MarkValue(HeapObject host, HeapObject value);
+  // Returns true if the slot needs to be recorded.
+  inline bool MarkValue(HeapObject host, HeapObject value);
 
   bool is_minor() const {
     return marking_barrier_type_ == MarkingBarrierType::kMinor;
   }
 
  private:
-  inline bool ProcessSharedObject(HeapObject value);
+  inline bool ShouldMarkObject(HeapObject value) const;
   inline bool WhiteToGreyAndPush(HeapObject value);
 
   void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target);
@@ -68,8 +64,6 @@ class MarkingBarrier {
     return marking_barrier_type_ == MarkingBarrierType::kMajor;
   }
 
-  Isolate* isolate() const;
-
   Heap* heap_;
   MarkCompactCollector* major_collector_;
   MinorMarkCompactCollector* minor_collector_;
@@ -77,7 +71,6 @@ class MarkingBarrier {
   MarkingWorklist::Local major_worklist_;
   MarkingWorklist::Local minor_worklist_;
   MarkingWorklist::Local* current_worklist_;
-  base::Optional<MarkingWorklist::Local> shared_heap_worklist_;
   MarkingState marking_state_;
   std::unordered_map<MemoryChunk*, std::unique_ptr<TypedSlots>,
                      MemoryChunk::Hasher>
