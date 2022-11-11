@@ -16,6 +16,293 @@
       "message": "This is the first bit of an actual type system.\n\nSo far, the `TypeInferenceReducer` only types `WordXY` and `FloatXY` constants and the `AssertTypesReducer` inserts corresponding runtime checks for them.\n\nPTAL",
       "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a56a079_880f884a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-11T16:43:01Z",
+      "side": 1,
+      "message": "I didn\u0027t review everything yet.",
+      "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42528454_65acd44c",
+        "filename": "src/compiler/turboshaft/types.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-11T16:43:01Z",
+      "side": 1,
+      "message": "float comparisons behave wrongly for -0...",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708e23d3_0bf67992",
+        "filename": "src/compiler/turboshaft/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-11T16:43:01Z",
+      "side": 1,
+      "message": "I don\u0027t think we need those, as we don\u0027t have any arithmetic for small integer types in Turbofan/Turboshaft.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d31eff9e_47d190c4",
+        "filename": "src/compiler/turboshaft/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-11T16:43:01Z",
+      "side": 1,
+      "message": "I guess this is an unsigned `LessThan`? This function is not correct for signed comparisons, and the logic for a signed less could also handle some wrapping cases. There, the interesting thing is if the range contains the sign-bit flip or not.",
+      "range": {
+        "startLine": 98,
+        "startChar": 16,
+        "endLine": 98,
+        "endChar": 24
+      },
+      "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a060aed_3ca87fc9",
+        "filename": "src/compiler/turboshaft/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-11T16:43:01Z",
+      "side": 1,
+      "message": "Same here, let\u0027s call this `UnsignedLessThanOrEqual`.",
+      "range": {
+        "startLine": 105,
+        "startChar": 16,
+        "endLine": 105,
+        "endChar": 31
+      },
+      "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2465fed3_2f571cb6",
+        "filename": "src/compiler/turboshaft/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-11T16:43:01Z",
+      "side": 1,
+      "message": "Why this design, as opposed to just making it a value type?",
+      "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8884dbc4_8610a915",
+        "filename": "src/compiler/turboshaft/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-11T16:43:01Z",
+      "side": 1,
+      "message": "Why not make this a copy assignment?",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 3
+      },
+      "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a1094bc_c1ff91f1",
+        "filename": "src/compiler/turboshaft/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-11T16:43:01Z",
+      "side": 1,
+      "message": "How about exposing these as constructors / static methods?",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 3
+      },
+      "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "818f96d5_d7da8a45",
+        "filename": "src/compiler/turboshaft/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-11T16:43:01Z",
+      "side": 1,
+      "message": "How about turning this into a helper computing the number of possible values?",
+      "range": {
+        "startLine": 192,
+        "startChar": 11,
+        "endLine": 192,
+        "endChar": 36
+      },
+      "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a3e305_7f057aa2",
+        "filename": "src/compiler/turboshaft/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-11T16:43:01Z",
+      "side": 1,
+      "message": "I think this case can be skipped. Also for Xor.",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 5
+      },
+      "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7f652b_5c6ab3c8",
+        "filename": "src/compiler/turboshaft/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-11T16:43:01Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct. This only works if the dropped bits of the source range are constant (almost, I think there is also a case where the upper bits are neighboring numbers, then it could result in a wrapping range in certain cases...).",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 61
+      },
+      "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f64a3d_06239d3b",
+        "filename": "src/compiler/turboshaft/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-11T16:43:01Z",
+      "side": 1,
+      "message": "Isn\u0027t this a zero-extend, as opposed to a bitcast?",
+      "range": {
+        "startLine": 257,
+        "startChar": 12,
+        "endLine": 257,
+        "endChar": 19
+      },
+      "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81a377d_8d9288ad",
+        "filename": "src/compiler/turboshaft/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-11T16:43:01Z",
+      "side": 1,
+      "message": "We already have `base::bit_cast` for this.",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 1
+      },
+      "revId": "3873aa794231dcbda6d269550d017c9ae58bd883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
