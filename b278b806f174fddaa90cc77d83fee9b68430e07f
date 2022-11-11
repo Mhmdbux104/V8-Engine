@@ -22,6 +22,30 @@
       },
       "revId": "b278b806f174fddaa90cc77d83fee9b68430e07f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2efc754b_13820a21",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-11-11T11:33:42Z",
+      "side": 0,
+      "message": "I suggest we do not remove the code for IrOpcode::WasmExternInternalize for now, as we might want to move the lowering code to WasmGCLowering later.\nAdded a TODO for fast path.",
+      "parentUuid": "f1ae478d_4d7ffbbf",
+      "range": {
+        "startLine": 1025,
+        "startChar": 20,
+        "endLine": 1025,
+        "endChar": 41
+      },
+      "revId": "b278b806f174fddaa90cc77d83fee9b68430e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

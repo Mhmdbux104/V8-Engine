@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dbd0fce_b0578fee",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-11-11T11:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4141b3ed_c1840e29",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 20
+      },
+      "revId": "5da90c2f70aa27928e9d4c2725e463db9d16e627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50c080ad_bf4ee82c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-10T15:32:25Z",
       "side": 1,
       "message": "Please add a comment that we can leave the 32nd bit in arbitrary state because i31.get_s/get_u will take care of it.",
+      "range": {
+        "startLine": 5839,
+        "startChar": 6,
+        "endLine": 5839,
+        "endChar": 62
+      },
+      "revId": "5da90c2f70aa27928e9d4c2725e463db9d16e627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "450ed07a_1db48a66",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5839,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-11-11T11:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50c080ad_bf4ee82c",
       "range": {
         "startLine": 5839,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "319ad4a7_7815003f",
+        "filename": "src/wasm/constant-expression-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-11-11T11:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fd5758b_de6123e6",
+      "range": {
+        "startLine": 311,
+        "startChar": 20,
+        "endLine": 311,
+        "endChar": 57
+      },
+      "revId": "5da90c2f70aa27928e9d4c2725e463db9d16e627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "507b7e76_2163dd3d",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-10T15:32:25Z",
       "side": 1,
       "message": "This is undefined behavior if the `double_value` is outside `int32` range. Use `FastD2IChecked` from conversions.h to fix that.\n\nOr, even better, use an adapted copy of `IsSmiDouble` from conversions-inl.h to also handle -0 correctly:\n```\n  if (double_value \u003e\u003d kInt31MinValue \u0026\u0026 double_value \u003c\u003d kInt31MaxValue \u0026\u0026\n      !IsMinusZero(double_value) \u0026\u0026\n      double_value \u003d\u003d FastI2D(FastD2I(double_value))) {\n    return handle(Smi::FromInt(FastD2I(double_value)), isolate);\n  }\n  return number;\n```",
+      "range": {
+        "startLine": 2210,
+        "startChar": 22,
+        "endLine": 2210,
+        "endChar": 56
+      },
+      "revId": "5da90c2f70aa27928e9d4c2725e463db9d16e627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57347416_57aaad6c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-11-11T11:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "507b7e76_2163dd3d",
       "range": {
         "startLine": 2210,
         "startChar": 22,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66060f5e_6de2ebb8",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-11-11T11:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a713afe5_f9bc8aec",
+      "range": {
+        "startLine": 2226,
+        "startChar": 2,
+        "endLine": 2232,
+        "endChar": 3
+      },
+      "revId": "5da90c2f70aa27928e9d4c2725e463db9d16e627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d243ad24_52a88ca4",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-11-10T15:32:25Z",
       "side": 1,
       "message": "Please also add tests for `NaN`, `-0`, `Infinity`, `-Infinity`. They should all trap on illegal cast.",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 5
+      },
+      "revId": "5da90c2f70aa27928e9d4c2725e463db9d16e627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c8e6f1_76e63e8e",
+        "filename": "test/mjsunit/wasm/i31ref.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-11-11T11:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d243ad24_52a88ca4",
       "range": {
         "startLine": 110,
         "startChar": 2,
