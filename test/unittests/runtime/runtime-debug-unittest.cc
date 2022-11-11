@@ -29,7 +29,7 @@ TEST_F(RuntimeTest, ReturnsPrototype) {
   Local<Array> result = Utils::ToLocal(i_result);
   EXPECT_GE(result->Length(), 1u);
 
-  char name_buffer[100];
+  char name_buffer[13];
   result->Get(context(), 0)
       .ToLocalChecked()
       .As<v8::String>()
