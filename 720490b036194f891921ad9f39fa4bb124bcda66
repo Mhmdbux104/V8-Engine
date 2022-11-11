@@ -33,6 +33,24 @@
       "message": "In principle the fix looks fine, but the whole dangling-pointer issue here looks like a foot-gun. Do you think we could pass a `WasmModule**` to `UpdateNativeModuleCache`, so that `UpdateNativeModuleCache` can update the `WasmModule`?\n\nAn alternative would be to pass the WasmModule around as a std::shared_ptr.\n\nAre there other places where the WasmModule gets deallocated in a function unexpectedly?\n\nI\u0027m a bit worried that even if we fix this issue here now like this CL, it may happen again in the future.",
       "revId": "720490b036194f891921ad9f39fa4bb124bcda66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abbbd247_1192943c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-11T15:06:37Z",
+      "side": 1,
+      "message": "I think we should refactor `UpdateNativeModuleCache` so we pass in a `shared_ptr` to a `NativeModule`, and get back a `shared_ptr` to a `NativeModule`. If we get back the same pointer, there was no cache hit, otherwise there was one. That would make it more obvious that an object is being exchanged here.\nOtherwise I don\u0027t see an easy way to ensure that no one is keeping a raw pointer around.\n\nCan we land this fix first and discuss the refactoring later?",
+      "parentUuid": "ce813394_3688c42a",
+      "revId": "720490b036194f891921ad9f39fa4bb124bcda66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
