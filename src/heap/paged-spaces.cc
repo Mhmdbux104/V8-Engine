@@ -467,6 +467,12 @@ void PagedSpaceBase::DecreaseLimit(Address new_limit) {
 
 void PagedSpaceBase::MarkLinearAllocationAreaBlack() {
   DCHECK(heap()->incremental_marking()->black_allocation());
+  if (invoking_allocation_observers_) {
+    // During observer invocation the LAB is not properly set yet (limit is not
+    // computed). A black allocation area will be created later when the LAB is
+    // updated.
+    return;
+  }
   Address current_top = top();
   Address current_limit = limit();
   if (current_top != kNullAddress && current_top != current_limit) {
@@ -605,8 +611,9 @@ std::unique_ptr<ObjectIterator> PagedSpaceBase::GetObjectIterator(Heap* heap) {
       new PagedSpaceObjectIterator(heap, this));
 }
 
-bool PagedSpaceBase::TryAllocationFromFreeListMain(size_t size_in_bytes,
-                                                   AllocationOrigin origin) {
+bool PagedSpaceBase::TryAllocationFromFreeListMain(
+    size_t size_in_bytes, AllocationOrigin origin,
+    AllocationAlignment alignment) {
   ConcurrentAllocationMutex guard(this);
   DCHECK(IsAligned(size_in_bytes, kTaggedSize));
   DCHECK_LE(top(), limit());
@@ -642,6 +649,12 @@ bool PagedSpaceBase::TryAllocationFromFreeListMain(size_t size_in_bytes,
   DCHECK_EQ(allocation_info_.start(), allocation_info_.top());
   Address start = new_node.address();
   Address end = new_node.address() + new_node_size;
+  SetTopAndLimit(start, end);
+  invoking_allocation_observers_ = true;
+  InvokeAllocationObservers(
+      start + Heap::GetFillToAlign(start, alignment), size_in_bytes,
+      size_in_bytes + Heap::GetFillToAlign(start, alignment));
+  invoking_allocation_observers_ = false;
   Address limit = ComputeLimit(start, end, size_in_bytes);
   DCHECK_LE(limit, end);
   DCHECK_LE(size_in_bytes, limit - start);
@@ -872,11 +885,11 @@ void PagedSpaceBase::UpdateInlineAllocationLimit(size_t min_size) {
 // -----------------------------------------------------------------------------
 // OldSpace implementation
 
-bool PagedSpaceBase::RefillLabMain(int size_in_bytes, AllocationOrigin origin) {
-  VMState<GC> state(heap()->isolate());
+bool PagedSpaceBase::RefillLabMain(int size_in_bytes, AllocationOrigin origin,
+                                   AllocationAlignment alignment) {
   RCS_SCOPE(heap()->isolate(),
             RuntimeCallCounterId::kGC_Custom_SlowAllocateRaw);
-  return RawRefillLabMain(size_in_bytes, origin);
+  return RawRefillLabMain(size_in_bytes, origin, alignment);
 }
 
 Page* CompactionSpace::TryExpandImpl() {
@@ -886,12 +899,13 @@ Page* CompactionSpace::TryExpandImpl() {
   return page;
 }
 
-bool CompactionSpace::RefillLabMain(int size_in_bytes,
-                                    AllocationOrigin origin) {
-  return RawRefillLabMain(size_in_bytes, origin);
+bool CompactionSpace::RefillLabMain(int size_in_bytes, AllocationOrigin origin,
+                                    AllocationAlignment alignment) {
+  return RawRefillLabMain(size_in_bytes, origin, alignment);
 }
 
-bool PagedSpaceBase::TryExpand(int size_in_bytes, AllocationOrigin origin) {
+bool PagedSpaceBase::TryExpand(int size_in_bytes, AllocationOrigin origin,
+                               AllocationAlignment alignment) {
   DCHECK_NE(NEW_SPACE, identity());
   Page* page = TryExpandImpl();
   if (!page) return false;
@@ -899,16 +913,18 @@ bool PagedSpaceBase::TryExpand(int size_in_bytes, AllocationOrigin origin) {
     heap()->NotifyOldGenerationExpansion(identity(), page);
   }
   return TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
-                                       origin);
+                                       origin, alignment);
 }
 
 bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
-                                      AllocationOrigin origin) {
+                                      AllocationOrigin origin,
+                                      AllocationAlignment alignment) {
   // Allocation in this space has failed.
   DCHECK_GE(size_in_bytes, 0);
   const int kMaxPagesToSweep = 1;
 
-  if (TryAllocationFromFreeListMain(size_in_bytes, origin)) return true;
+  if (TryAllocationFromFreeListMain(size_in_bytes, origin, alignment))
+    return true;
 
   const bool is_main_thread =
       heap()->IsMainThread() || heap()->IsSharedMainThread();
@@ -927,13 +943,13 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
 
     // Retry the free list allocation.
     if (TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
-                                      origin))
+                                      origin, alignment))
       return true;
 
     {
       TRACE_GC_EPOCH(heap()->tracer(), sweeping_scope_id, sweeping_scope_kind);
       if (ContributeToSweepingMain(size_in_bytes, kMaxPagesToSweep,
-                                   size_in_bytes, origin))
+                                   size_in_bytes, origin, alignment))
         return true;
     }
   }
@@ -947,7 +963,7 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
     if (page != nullptr) {
       AddPage(page);
       if (TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
-                                        origin))
+                                        origin, alignment))
         return true;
     }
   }
@@ -956,7 +972,7 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
       heap()->ShouldExpandOldGenerationOnSlowAllocation(
           heap()->main_thread_local_heap()) &&
       heap()->CanExpandOldGeneration(AreaSize())) {
-    if (TryExpand(size_in_bytes, origin)) {
+    if (TryExpand(size_in_bytes, origin, alignment)) {
       return true;
     }
   }
@@ -964,21 +980,23 @@ bool PagedSpaceBase::RawRefillLabMain(int size_in_bytes,
   // Try sweeping all pages.
   {
     TRACE_GC_EPOCH(heap()->tracer(), sweeping_scope_id, sweeping_scope_kind);
-    if (ContributeToSweepingMain(0, 0, size_in_bytes, origin)) return true;
+    if (ContributeToSweepingMain(0, 0, size_in_bytes, origin, alignment))
+      return true;
   }
 
   if (identity() != NEW_SPACE && heap()->gc_state() != Heap::NOT_IN_GC &&
       !heap()->force_oom()) {
     // Avoid OOM crash in the GC in order to invoke NearHeapLimitCallback after
     // GC and give it a chance to increase the heap limit.
-    return TryExpand(size_in_bytes, origin);
+    return TryExpand(size_in_bytes, origin, alignment);
   }
   return false;
 }
 
 bool PagedSpaceBase::ContributeToSweepingMain(int required_freed_bytes,
                                               int max_pages, int size_in_bytes,
-                                              AllocationOrigin origin) {
+                                              AllocationOrigin origin,
+                                              AllocationAlignment alignment) {
   // Cleanup invalidated old-to-new refs for compaction space in the
   // final atomic pause.
   Sweeper::SweepingMode sweeping_mode =
@@ -989,7 +1007,7 @@ bool PagedSpaceBase::ContributeToSweepingMain(int required_freed_bytes,
     heap()->sweeper()->ParallelSweepSpace(identity(), sweeping_mode,
                                           required_freed_bytes, max_pages);
     RefillFreeList();
-    return TryAllocationFromFreeListMain(size_in_bytes, origin);
+    return TryAllocationFromFreeListMain(size_in_bytes, origin, alignment);
   }
   return false;
 }
