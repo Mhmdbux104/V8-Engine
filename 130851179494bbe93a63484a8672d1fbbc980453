@@ -39,6 +39,30 @@
       },
       "revId": "130851179494bbe93a63484a8672d1fbbc980453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab0b3ea_f21aadf2",
+        "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-11-11T10:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4e77831_5437b77f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 27
+      },
+      "revId": "130851179494bbe93a63484a8672d1fbbc980453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
