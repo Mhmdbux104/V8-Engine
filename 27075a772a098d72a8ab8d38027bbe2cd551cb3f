@@ -16,6 +16,46 @@
       "message": "This is a small change, but it could help a bit in this particular test.",
       "revId": "27075a772a098d72a8ab8d38027bbe2cd551cb3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9baf4680_693d76d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-11T08:07:29Z",
+      "side": 1,
+      "message": "Thanks for the CL.",
+      "revId": "27075a772a098d72a8ab8d38027bbe2cd551cb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539d19a8_2b593eff",
+        "filename": "test/unittests/runtime/runtime-debug-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-11T08:07:29Z",
+      "side": 1,
+      "message": "I guess the string is `\\0` terminated, so the buffer has to be at least one char longer.",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "27075a772a098d72a8ab8d38027bbe2cd551cb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
