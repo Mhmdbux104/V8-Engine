@@ -70,6 +70,24 @@
       "parentUuid": "ba8d346f_18e5a265",
       "revId": "08b68b8a199484c6d0ac4054174ba27f0bf59e7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da48acd1_01f2439c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-11-11T20:21:58Z",
+      "side": 1,
+      "message": "Thanks for your understanding. To give a positive example, I like the shape of your recent change https://chromium-review.googlesource.com/c/v8/v8/+/4006746, which reduces boilerplate in each test and makes it easier to focus each test case on what\u0027s actually being tested.",
+      "parentUuid": "90b4ae52_2a21031a",
+      "revId": "08b68b8a199484c6d0ac4054174ba27f0bf59e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
