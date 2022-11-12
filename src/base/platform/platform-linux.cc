@@ -323,13 +323,6 @@ bool OS::RemapPages(const void* address, size_t size, void* new_address,
     return false;
   }
 
-  // Not the same file.
-  if (stat_buf.st_dev != enclosing_region.dev ||
-      stat_buf.st_ino != enclosing_region.inode) {
-    close(fd);
-    return false;
-  }
-
   size_t offset_in_mapping = address_addr - enclosing_region.start;
   size_t offset_in_file = enclosing_region.offset + offset_in_mapping;
   int protection = GetProtectionFromMemoryPermission(access);

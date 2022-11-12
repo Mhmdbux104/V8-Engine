@@ -68,7 +68,7 @@ TEST(OS, RemapPages) {
                      OS::MemoryPermission::kReadWrite);
     ASSERT_TRUE(remapped_data);
 
-    EXPECT_TRUE(OS::RemapPages(data, size, remapped_data,
+    ASSERT_TRUE(OS::RemapPages(data, size, remapped_data,
                                OS::MemoryPermission::kReadExecute));
     EXPECT_EQ(0, memcmp(remapped_data, data, size));
 
