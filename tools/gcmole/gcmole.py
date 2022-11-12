@@ -123,6 +123,7 @@ def make_clang_command_line(plugin, plugin_args, options):
       "-DV8_ENABLE_WEBASSEMBLY",
       "-DV8_GC_MOLE",
       "-DV8_INTL_SUPPORT",
+      "--sysroot=build/linux/debian_bullseye_i386-sysroot",
       "-I{}".format(options.v8_root_dir),
       "-I{}".format(options.v8_root_dir / 'include'),
       "-I{}".format(options.v8_build_dir / 'gen'),
@@ -245,31 +246,11 @@ def parse_gn_file(options, for_test):
   return result
 
 
-def evaluate_condition(cond, props):
-  if cond == "all":
-    return True
-
-  m = re.match("(\w+):(\w+)", cond)
-  if m is None:
-    fatal("failed to parse condition: {}", cond)
-  p, v = m.groups()
-  if p not in props:
-    fatal("undefined configuration property: {}", p)
-
-  return props[p] == v
-
-
 def build_file_list(options, for_test):
   sources = parse_gn_file(options, for_test)
-  props = {
-      "os": "linux",
-      "arch": options.v8_target_cpu,
-      "mode": "debug",
-      "simulator": ""
-  }
   ret = []
-  for condition, files in list(sources.items()):
-    if evaluate_condition(condition, props):
+  for condition, files in sources.items():
+    if condition == "all" or condition == options.v8_target_cpu:
       ret += files
   return ret
 
