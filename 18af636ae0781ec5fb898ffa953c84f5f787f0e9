@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a77b365a_34774afe",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 90
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-14T12:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81762a6e_b5da273b",
+      "revId": "18af636ae0781ec5fb898ffa953c84f5f787f0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff2f0d0d_709465e9",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7aafd5_448b159f",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 90
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-14T12:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff2f0d0d_709465e9",
+      "revId": "18af636ae0781ec5fb898ffa953c84f5f787f0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5245fd50_940f3bd6",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-11-14T11:46:42Z",
       "side": 1,
       "message": "Could we add `ShouldSkipOptimizationStep` here? Also for `ReduceTrapIf`.",
+      "revId": "18af636ae0781ec5fb898ffa953c84f5f787f0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da3d167_5d50988f",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 90
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-14T12:31:15Z",
+      "side": 1,
+      "message": "Whups right thanks, I forgot that BranchElimination was more than ReduceBranch and ReduceGoto 😄",
+      "parentUuid": "5245fd50_940f3bd6",
       "revId": "18af636ae0781ec5fb898ffa953c84f5f787f0e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
