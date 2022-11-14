@@ -218,6 +218,92 @@ void PrintImpl(std::ostream& os, MaglevGraphLabeller* graph_labeller,
   }
 }
 
+// ---
+// Verify
+// ---
+
+ValueRepresentation ToValueRepresentation(MachineType type) {
+  switch (type.representation()) {
+    case MachineRepresentation::kTagged:
+    case MachineRepresentation::kTaggedSigned:
+    case MachineRepresentation::kTaggedPointer:
+      return ValueRepresentation::kTagged;
+    case MachineRepresentation::kFloat64:
+      return ValueRepresentation::kFloat64;
+    default:
+      return ValueRepresentation::kInt32;
+  }
+}
+
+void CheckValueInputIs(const NodeBase* node, int i,
+                       ValueRepresentation expected,
+                       MaglevGraphLabeller* graph_labeller) {
+  ValueNode* input = node->input(i).node();
+  ValueRepresentation got = input->properties().value_representation();
+  if (got != expected) {
+    std::ostringstream str;
+    str << "Type representation error: node ";
+    if (graph_labeller) {
+      str << "#" << graph_labeller->NodeId(node) << " : ";
+    }
+    str << node->opcode() << " (input @" << i << " = " << input->opcode()
+        << ") type " << got << " is not " << expected;
+    FATAL("%s", str.str().c_str());
+  }
+}
+
+void CheckValueInputIsWord32(const NodeBase* node, int i,
+                             MaglevGraphLabeller* graph_labeller) {
+  ValueNode* input = node->input(i).node();
+  ValueRepresentation got = input->properties().value_representation();
+  if (got != ValueRepresentation::kInt32 &&
+      got != ValueRepresentation::kUint32) {
+    std::ostringstream str;
+    str << "Type representation error: node ";
+    if (graph_labeller) {
+      str << "#" << graph_labeller->NodeId(node) << " : ";
+    }
+    str << node->opcode() << " (input @" << i << " = " << input->opcode()
+        << ") type " << got << " is not Word32 (Int32 or Uint32)";
+    FATAL("%s", str.str().c_str());
+  }
+}
+
+#define CHECK_NO_INPUTS()              \
+  do {                                 \
+    DCHECK_EQ(this->input_count(), 0); \
+  } while (false)
+
+#define CHECK_1_INPUT(REPR1)                                                \
+  do {                                                                      \
+    DCHECK_EQ(this->input_count(), 1);                                      \
+    CheckValueInputIs(this, 0, ValueRepresentation::REPR1, graph_labeller); \
+  } while (false)
+
+#define CHECK_2_INPUTS(REPR1, REPR2)                                        \
+  do {                                                                      \
+    DCHECK_EQ(this->input_count(), 2);                                      \
+    CheckValueInputIs(this, 0, ValueRepresentation::REPR1, graph_labeller); \
+    CheckValueInputIs(this, 1, ValueRepresentation::REPR2, graph_labeller); \
+  } while (false)
+
+#define CHECK_3_INPUTS(REPR1, REPR2, REPR3)                                 \
+  do {                                                                      \
+    DCHECK_EQ(this->input_count(), 3);                                      \
+    CheckValueInputIs(this, 0, ValueRepresentation::REPR1, graph_labeller); \
+    CheckValueInputIs(this, 1, ValueRepresentation::REPR2, graph_labeller); \
+    CheckValueInputIs(this, 2, ValueRepresentation::REPR3, graph_labeller); \
+  } while (false)
+
+#define CHECK_4_INPUTS(REPR1, REPR2, REPR3, REPR4)                          \
+  do {                                                                      \
+    DCHECK_EQ(this->input_count(), 4);                                      \
+    CheckValueInputIs(this, 0, ValueRepresentation::REPR1, graph_labeller); \
+    CheckValueInputIs(this, 1, ValueRepresentation::REPR2, graph_labeller); \
+    CheckValueInputIs(this, 2, ValueRepresentation::REPR3, graph_labeller); \
+    CheckValueInputIs(this, 3, ValueRepresentation::REPR4, graph_labeller); \
+  } while (false)
+
 }  // namespace
 
 void NodeBase::Print(std::ostream& os, MaglevGraphLabeller* graph_labeller,
@@ -366,6 +452,9 @@ void ValueNode::SetConstantLocation() {
           .virtual_register());
 }
 
+void SmiConstant::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void SmiConstant::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   DefineAsConstant(vreg_state, this);
 }
@@ -382,6 +471,9 @@ void SmiConstant::PrintParams(std::ostream& os,
   os << "(" << value() << ")";
 }
 
+void Float64Constant::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void Float64Constant::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   DefineAsConstant(vreg_state, this);
 }
@@ -399,6 +491,9 @@ void Float64Constant::PrintParams(std::ostream& os,
   os << "(" << value() << ")";
 }
 
+void Constant::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void Constant::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   DefineAsConstant(vreg_state, this);
 }
@@ -415,6 +510,9 @@ void Constant::PrintParams(std::ostream& os,
   os << "(" << object_ << ")";
 }
 
+void DeleteProperty::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_3_INPUTS(kTagged, kTagged, kTagged);
+}
 void DeleteProperty::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kDeleteProperty>::type;
   UseFixed(context(), kContextRegister);
@@ -438,6 +536,11 @@ void DeleteProperty::PrintParams(std::ostream& os,
   os << "(" << LanguageMode2String(mode()) << ")";
 }
 
+void GeneratorStore::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  for (int i = 0; i < input_count(); i++) {
+    CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
+  }
+}
 void GeneratorStore::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseAny(context_input());
   UseRegister(generator_input());
@@ -561,6 +664,10 @@ void GeneratorStore::GenerateCode(MaglevAssembler* masm,
       Smi::FromInt(bytecode_offset()));
 }
 
+void GeneratorRestoreRegister::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void GeneratorRestoreRegister::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(array_input());
@@ -592,6 +699,9 @@ void GeneratorRestoreRegister::GenerateCode(MaglevAssembler* masm,
   }
 }
 
+void ForInPrepare::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
+}
 void ForInPrepare::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kForInPrepare>::type;
   UseFixed(context(), kContextRegister);
@@ -610,6 +720,11 @@ void ForInPrepare::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void ForInNext::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  for (int i = 0; i < input_count(); i++) {
+    CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
+  }
+}
 void ForInNext::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kForInNext>::type;
   UseFixed(context(), kContextRegister);
@@ -636,6 +751,9 @@ void ForInNext::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void GetIterator::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
+}
 void GetIterator::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kGetIteratorWithFeedback>::type;
   UseFixed(context(), kContextRegister);
@@ -656,6 +774,10 @@ void GetIterator::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void GetSecondReturnedValue::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void GetSecondReturnedValue::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   DefineAsFixed(vreg_state, this, kReturnRegister1);
@@ -679,6 +801,9 @@ void GetSecondReturnedValue::GenerateCode(MaglevAssembler* masm,
 #endif  // DEBUG
 }
 
+void InitialValue::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void InitialValue::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   // TODO(leszeks): Make this nicer.
   result().SetUnallocated(compiler::UnallocatedOperand::FIXED_SLOT,
@@ -697,6 +822,9 @@ void InitialValue::PrintParams(std::ostream& os,
   os << "(" << source().ToString() << ")";
 }
 
+void LoadGlobal::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void LoadGlobal::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseFixed(context(), kContextRegister);
   DefineAsFixed(vreg_state, this, kReturnRegister0);
@@ -733,6 +861,9 @@ void LoadGlobal::PrintParams(std::ostream& os,
   os << "(" << name() << ")";
 }
 
+void StoreGlobal::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
+}
 void StoreGlobal::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kStoreGlobalIC>::type;
   UseFixed(context(), kContextRegister);
@@ -757,6 +888,9 @@ void StoreGlobal::PrintParams(std::ostream& os,
   os << "(" << name() << ")";
 }
 
+void RegisterInput::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void RegisterInput::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   DefineAsFixed(vreg_state, this, input());
 }
@@ -769,6 +903,9 @@ void RegisterInput::PrintParams(std::ostream& os,
   os << "(" << input() << ")";
 }
 
+void RootConstant::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void RootConstant::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   DefineAsConstant(vreg_state, this);
 }
@@ -796,6 +933,10 @@ void RootConstant::PrintParams(std::ostream& os,
   os << "(" << RootsTable::name(index()) << ")";
 }
 
+void CreateEmptyArrayLiteral::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void CreateEmptyArrayLiteral::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   DefineAsFixed(vreg_state, this, kReturnRegister0);
@@ -810,6 +951,10 @@ void CreateEmptyArrayLiteral::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void CreateArrayLiteral::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void CreateArrayLiteral::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   DefineAsFixed(vreg_state, this, kReturnRegister0);
 }
@@ -824,6 +969,10 @@ void CreateArrayLiteral::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void CreateShallowArrayLiteral::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void CreateShallowArrayLiteral::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   DefineAsFixed(vreg_state, this, kReturnRegister0);
@@ -842,6 +991,10 @@ void CreateShallowArrayLiteral::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void CreateObjectLiteral::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void CreateObjectLiteral::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   DefineAsFixed(vreg_state, this, kReturnRegister0);
 }
@@ -856,6 +1009,10 @@ void CreateObjectLiteral::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void CreateEmptyObjectLiteral::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void CreateEmptyObjectLiteral::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   DefineAsRegister(vreg_state, this);
@@ -880,6 +1037,10 @@ void CreateEmptyObjectLiteral::GenerateCode(MaglevAssembler* masm,
   }
 }
 
+void CreateShallowObjectLiteral::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void CreateShallowObjectLiteral::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   DefineAsFixed(vreg_state, this, kReturnRegister0);
@@ -897,6 +1058,10 @@ void CreateShallowObjectLiteral::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void CreateFunctionContext::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CreateFunctionContext::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   DCHECK_LE(slot_count(),
@@ -942,6 +1107,10 @@ void CreateFunctionContext::PrintParams(
   os << "(" << *scope_info().object() << ", " << slot_count() << ")";
 }
 
+void FastCreateClosure::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void FastCreateClosure::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kFastNewClosure>::type;
   static_assert(D::HasContextParameter());
@@ -965,6 +1134,9 @@ void FastCreateClosure::PrintParams(std::ostream& os,
      << feedback_cell().object() << ")";
 }
 
+void CreateClosure::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CreateClosure::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseFixed(context(), kContextRegister);
   DefineAsFixed(vreg_state, this, kReturnRegister0);
@@ -987,6 +1159,10 @@ void CreateClosure::PrintParams(std::ostream& os,
   os << ")";
 }
 
+void CreateRegExpLiteral::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void CreateRegExpLiteral::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   DefineAsFixed(vreg_state, this, kReturnRegister0);
 }
@@ -1002,12 +1178,15 @@ void CreateRegExpLiteral::GenerateCode(MaglevAssembler* masm,
   __ CallBuiltin(Builtin::kCreateRegExpLiteral);
 }
 
+void GetTemplateObject::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void GetTemplateObject::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = GetTemplateObjectDescriptor;
   UseFixed(description(), D::GetRegisterParameter(D::kDescription));
   DefineAsFixed(vreg_state, this, kReturnRegister0);
 }
-
 void GetTemplateObject::GenerateCode(MaglevAssembler* masm,
                                      const ProcessingState& state) {
   using D = GetTemplateObjectDescriptor;
@@ -1019,6 +1198,9 @@ void GetTemplateObject::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void Abort::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void Abort::AllocateVreg(MaglevVregAllocationState* vreg_state) {}
 void Abort::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   __ Push(Smi::FromInt(static_cast<int>(reason())));
@@ -1073,6 +1255,9 @@ std::ostream& operator<<(std::ostream& os, const AssertCondition cond) {
 }
 }  // namespace
 
+void AssertInt32::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kInt32, kInt32);
+}
 void AssertInt32::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   UseRegister(right_input());
@@ -1092,6 +1277,9 @@ bool AnyMapIsHeapNumber(const ZoneHandleSet<Map>& maps) {
                      [](Handle<Map> map) { return map->IsHeapNumberMap(); });
 }
 
+void CheckMaps::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CheckMaps::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(receiver_input());
 }
@@ -1145,6 +1333,9 @@ void CheckMaps::PrintParams(std::ostream& os,
   }
   os << ")";
 }
+void CheckValue::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CheckValue::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(target_input());
 }
@@ -1158,6 +1349,10 @@ void CheckValue::GenerateCode(MaglevAssembler* masm,
 void CheckValue::PrintParams(std::ostream& os,
                              MaglevGraphLabeller* graph_labeller) const {
   os << "(" << *value().object() << ")";
+}
+void CheckDynamicValue::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
 }
 void CheckDynamicValue::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(first_input());
@@ -1175,6 +1370,9 @@ void CheckDynamicValue::PrintParams(std::ostream& os,
                                     MaglevGraphLabeller* graph_labeller) const {
 }
 
+void CheckSmi::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CheckSmi::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(receiver_input());
 }
@@ -1188,6 +1386,9 @@ void CheckSmi::GenerateCode(MaglevAssembler* masm,
 void CheckSmi::PrintParams(std::ostream& os,
                            MaglevGraphLabeller* graph_labeller) const {}
 
+void CheckNumber::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CheckNumber::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(receiver_input());
 }
@@ -1211,6 +1412,9 @@ void CheckNumber::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void CheckHeapObject::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CheckHeapObject::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(receiver_input());
 }
@@ -1222,6 +1426,9 @@ void CheckHeapObject::GenerateCode(MaglevAssembler* masm,
 }
 void CheckHeapObject::PrintParams(std::ostream& os,
                                   MaglevGraphLabeller* graph_labeller) const {}
+void CheckSymbol::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CheckSymbol::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(receiver_input());
 }
@@ -1241,6 +1448,10 @@ void CheckSymbol::GenerateCode(MaglevAssembler* masm,
 void CheckSymbol::PrintParams(std::ostream& os,
                               MaglevGraphLabeller* graph_labeller) const {}
 
+void CheckInstanceType::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CheckInstanceType::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(receiver_input());
 }
@@ -1262,6 +1473,9 @@ void CheckInstanceType::PrintParams(std::ostream& os,
   os << "(" << instance_type() << ")";
 }
 
+void CheckString::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CheckString::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(receiver_input());
 }
@@ -1282,6 +1496,10 @@ void CheckString::GenerateCode(MaglevAssembler* masm,
 void CheckString::PrintParams(std::ostream& os,
                               MaglevGraphLabeller* graph_labeller) const {}
 
+void CheckMapsWithMigration::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CheckMapsWithMigration::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(receiver_input());
@@ -1414,6 +1632,10 @@ void CheckMapsWithMigration::PrintParams(
   os << ")";
 }
 
+void CheckJSArrayBounds::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kInt32);
+}
 void CheckJSArrayBounds::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(receiver_input());
   UseRegister(index_input());
@@ -1449,6 +1671,10 @@ int ExternalArrayElementSize(const ExternalArrayType element_type) {
 }
 }  // namespace
 
+void CheckJSDataViewBounds::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kInt32);
+}
 void CheckJSDataViewBounds::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(receiver_input());
@@ -1475,6 +1701,10 @@ void CheckJSDataViewBounds::GenerateCode(MaglevAssembler* masm,
   __ EmitEagerDeoptIf(above_equal, DeoptimizeReason::kOutOfBounds, this);
 }
 
+void CheckJSObjectElementsBounds::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kInt32);
+}
 void CheckJSObjectElementsBounds::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(receiver_input());
@@ -1501,6 +1731,10 @@ void CheckJSObjectElementsBounds::GenerateCode(MaglevAssembler* masm,
   __ EmitEagerDeoptIf(above_equal, DeoptimizeReason::kOutOfBounds, this);
 }
 
+void CheckInt32Condition::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kInt32, kInt32);
+}
 void CheckInt32Condition::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   UseRegister(right_input());
@@ -1515,12 +1749,19 @@ void CheckInt32Condition::PrintParams(
   os << "(" << condition_ << ")";
 }
 
+void DebugBreak::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void DebugBreak::AllocateVreg(MaglevVregAllocationState* vreg_state) {}
 void DebugBreak::GenerateCode(MaglevAssembler* masm,
                               const ProcessingState& state) {
   __ int3();
 }
 
+void CheckedInternalizedString::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CheckedInternalizedString::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
@@ -1577,6 +1818,10 @@ void CheckedInternalizedString::GenerateCode(MaglevAssembler* masm,
   __ bind(*done);
 }
 
+void CheckedObjectToIndex::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CheckedObjectToIndex::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
   DefineAsRegister(vreg_state, this);
@@ -1652,6 +1897,10 @@ void CheckedObjectToIndex::GenerateCode(MaglevAssembler* masm,
   __ bind(*done);
 }
 
+void BuiltinStringFromCharCode::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kInt32);
+}
 void BuiltinStringFromCharCode::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   if (code_input().node()->Is<Int32Constant>()) {
@@ -1685,6 +1934,10 @@ void BuiltinStringFromCharCode::GenerateCode(MaglevAssembler* masm,
   }
 }
 
+void BuiltinStringPrototypeCharCodeAt::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kInt32);
+}
 void BuiltinStringPrototypeCharCodeAt::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseAndClobberRegister(string_input());
@@ -1692,7 +1945,6 @@ void BuiltinStringPrototypeCharCodeAt::AllocateVreg(
   DefineAsRegister(vreg_state, this);
   set_temporaries_needed(1);
 }
-
 void BuiltinStringPrototypeCharCodeAt::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   Register string = ToRegister(string_input());
@@ -1705,6 +1957,9 @@ void BuiltinStringPrototypeCharCodeAt::GenerateCode(
   __ bind(*done);
 }
 
+void LoadTaggedField::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void LoadTaggedField::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
   DefineAsRegister(vreg_state, this);
@@ -1720,6 +1975,9 @@ void LoadTaggedField::PrintParams(std::ostream& os,
   os << "(0x" << std::hex << offset() << std::dec << ")";
 }
 
+void LoadDoubleField::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void LoadDoubleField::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
   DefineAsRegister(vreg_state, this);
@@ -1740,6 +1998,10 @@ void LoadDoubleField::PrintParams(std::ostream& os,
   os << "(0x" << std::hex << offset() << std::dec << ")";
 }
 
+void LoadTaggedElement::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kInt32);
+}
 void LoadTaggedElement::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
   UseRegister(index_input());
@@ -1769,6 +2031,10 @@ void LoadTaggedElement::GenerateCode(MaglevAssembler* masm,
                                FixedArray::kHeaderSize));
 }
 
+void LoadDoubleElement::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kInt32);
+}
 void LoadDoubleElement::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
   UseRegister(index_input());
@@ -1815,6 +2081,10 @@ bool FromConstantToBool(MaglevAssembler* masm, ValueNode* node) {
 }
 }  // namespace
 
+void LoadSignedIntDataViewElement::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_3_INPUTS(kTagged, kInt32, kTagged);
+}
 void LoadSignedIntDataViewElement::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
@@ -1868,6 +2138,10 @@ void LoadSignedIntDataViewElement::GenerateCode(MaglevAssembler* masm,
   }
 }
 
+void StoreSignedIntDataViewElement::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_4_INPUTS(kTagged, kInt32, kInt32, kTagged);
+}
 void StoreSignedIntDataViewElement::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
@@ -1923,6 +2197,10 @@ void StoreSignedIntDataViewElement::GenerateCode(MaglevAssembler* masm,
   __ StoreField(Operand(data_pointer, index, times_1, 0), value, element_size);
 }
 
+void LoadDoubleDataViewElement::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_3_INPUTS(kTagged, kInt32, kTagged);
+}
 void LoadDoubleDataViewElement::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
@@ -1982,6 +2260,10 @@ void LoadDoubleDataViewElement::GenerateCode(MaglevAssembler* masm,
   }
 }
 
+void StoreDoubleDataViewElement::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_4_INPUTS(kTagged, kInt32, kFloat64, kTagged);
+}
 void StoreDoubleDataViewElement::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
@@ -2041,6 +2323,9 @@ void StoreDoubleDataViewElement::GenerateCode(MaglevAssembler* masm,
   }
 }
 
+void StoreDoubleField::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kFloat64);
+}
 void StoreDoubleField::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
   UseRegister(value_input());
@@ -2061,6 +2346,10 @@ void StoreDoubleField::PrintParams(std::ostream& os,
                                    MaglevGraphLabeller* graph_labeller) const {
   os << "(" << std::hex << offset() << std::dec << ")";
 }
+void StoreTaggedFieldNoWriteBarrier::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
+}
 void StoreTaggedFieldNoWriteBarrier::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
@@ -2079,6 +2368,9 @@ void StoreTaggedFieldNoWriteBarrier::PrintParams(
   os << "(" << std::hex << offset() << std::dec << ")";
 }
 
+void StoreMap::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void StoreMap::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseFixed(object_input(), WriteBarrierDescriptor::ObjectRegister());
 }
@@ -2137,6 +2429,10 @@ void StoreMap::PrintParams(std::ostream& os,
   os << "(" << *map_.object() << ")";
 }
 
+void StoreTaggedFieldWithWriteBarrier::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
+}
 void StoreTaggedFieldWithWriteBarrier::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseFixed(object_input(), WriteBarrierDescriptor::ObjectRegister());
@@ -2196,6 +2492,9 @@ void StoreTaggedFieldWithWriteBarrier::PrintParams(
   os << "(" << std::hex << offset() << std::dec << ")";
 }
 
+void LoadNamedGeneric::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
+}
 void LoadNamedGeneric::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = LoadWithVectorDescriptor;
   UseFixed(context(), kContextRegister);
@@ -2219,6 +2518,10 @@ void LoadNamedGeneric::PrintParams(std::ostream& os,
   os << "(" << name_ << ")";
 }
 
+void LoadNamedFromSuperGeneric::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_3_INPUTS(kTagged, kTagged, kTagged);
+}
 void LoadNamedFromSuperGeneric::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   using D = LoadWithReceiverAndVectorDescriptor;
@@ -2247,6 +2550,9 @@ void LoadNamedFromSuperGeneric::PrintParams(
   os << "(" << name_ << ")";
 }
 
+void SetNamedGeneric::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_3_INPUTS(kTagged, kTagged, kTagged);
+}
 void SetNamedGeneric::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kStoreIC>::type;
   UseFixed(context(), kContextRegister);
@@ -2272,6 +2578,9 @@ void SetNamedGeneric::PrintParams(std::ostream& os,
   os << "(" << name_ << ")";
 }
 
+void StringLength::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void StringLength::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
   DefineAsRegister(vreg_state, this);
@@ -2294,6 +2603,9 @@ void StringLength::GenerateCode(MaglevAssembler* masm,
   __ movl(ToRegister(result()), FieldOperand(object, String::kLengthOffset));
 }
 
+void StringAt::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kInt32);
+}
 void StringAt::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseAndClobberRegister(string_input());
   UseAndClobberRegister(index_input());
@@ -2318,6 +2630,10 @@ void StringAt::GenerateCode(MaglevAssembler* masm,
                         char_code, scratch);
 }
 
+void DefineNamedOwnGeneric::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_3_INPUTS(kTagged, kTagged, kTagged);
+}
 void DefineNamedOwnGeneric::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kDefineNamedOwnIC>::type;
@@ -2344,6 +2660,9 @@ void DefineNamedOwnGeneric::PrintParams(
   os << "(" << name_ << ")";
 }
 
+void SetKeyedGeneric::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_4_INPUTS(kTagged, kTagged, kTagged, kTagged);
+}
 void SetKeyedGeneric::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kKeyedStoreIC>::type;
   UseFixed(context(), kContextRegister);
@@ -2366,6 +2685,10 @@ void SetKeyedGeneric::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void DefineKeyedOwnGeneric::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_4_INPUTS(kTagged, kTagged, kTagged, kTagged);
+}
 void DefineKeyedOwnGeneric::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kKeyedStoreIC>::type;
@@ -2389,6 +2712,10 @@ void DefineKeyedOwnGeneric::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void StoreInArrayLiteralGeneric::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_4_INPUTS(kTagged, kTagged, kTagged, kTagged);
+}
 void StoreInArrayLiteralGeneric::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kStoreInArrayLiteralIC>::type;
@@ -2412,6 +2739,9 @@ void StoreInArrayLiteralGeneric::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void GetKeyedGeneric::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_3_INPUTS(kTagged, kTagged, kTagged);
+}
 void GetKeyedGeneric::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kKeyedLoadIC>::type;
   UseFixed(context(), kContextRegister);
@@ -2432,6 +2762,9 @@ void GetKeyedGeneric::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void GapMove::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void GapMove::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UNREACHABLE();
 }
@@ -2472,6 +2805,9 @@ void GapMove::GenerateCode(MaglevAssembler* masm,
 void GapMove::PrintParams(std::ostream& os,
                           MaglevGraphLabeller* graph_labeller) const {
   os << "(" << source() << " → " << target() << ")";
+}
+void ConstantGapMove::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
 }
 void ConstantGapMove::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UNREACHABLE();
@@ -2528,6 +2864,12 @@ constexpr Builtin BuiltinFor(Operation operation) {
 }  // namespace
 
 template <class Derived, Operation kOperation>
+void UnaryWithFeedbackNode<Derived, kOperation>::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
+
+template <class Derived, Operation kOperation>
 void UnaryWithFeedbackNode<Derived, kOperation>::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   using D = UnaryOp_WithFeedbackDescriptor;
@@ -2545,6 +2887,12 @@ void UnaryWithFeedbackNode<Derived, kOperation>::GenerateCode(
   __ Move(D::GetRegisterParameter(D::kFeedbackVector), feedback().vector);
   __ CallBuiltin(BuiltinFor(kOperation));
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
+}
+
+template <class Derived, Operation kOperation>
+void BinaryWithFeedbackNode<Derived, kOperation>::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
 }
 
 template <class Derived, Operation kOperation>
@@ -2569,23 +2917,29 @@ void BinaryWithFeedbackNode<Derived, kOperation>::GenerateCode(
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
-#define DEF_OPERATION(Name)                                        \
-  void Name::AllocateVreg(MaglevVregAllocationState* vreg_state) { \
-    Base::AllocateVreg(vreg_state);                                \
-  }                                                                \
-  void Name::GenerateCode(MaglevAssembler* masm,                   \
-                          const ProcessingState& state) {          \
-    Base::GenerateCode(masm, state);                               \
+#define DEF_OPERATION(Name)                                            \
+  void Name::VerifyInputs(MaglevGraphLabeller* graph_labeller) const { \
+    Base::VerifyInputs(graph_labeller);                                \
+  }                                                                    \
+  void Name::AllocateVreg(MaglevVregAllocationState* vreg_state) {     \
+    Base::AllocateVreg(vreg_state);                                    \
+  }                                                                    \
+  void Name::GenerateCode(MaglevAssembler* masm,                       \
+                          const ProcessingState& state) {              \
+    Base::GenerateCode(masm, state);                                   \
   }
 GENERIC_OPERATIONS_NODE_LIST(DEF_OPERATION)
 #undef DEF_OPERATION
 
+void Int32AddWithOverflow::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kInt32, kInt32);
+}
 void Int32AddWithOverflow::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   UseRegister(right_input());
   DefineSameAsFirst(vreg_state, this);
 }
-
 void Int32AddWithOverflow::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
   Register left = ToRegister(left_input());
@@ -2598,13 +2952,16 @@ void Int32AddWithOverflow::GenerateCode(MaglevAssembler* masm,
   __ EmitEagerDeoptIf(overflow, DeoptimizeReason::kOverflow, this);
 }
 
+void Int32SubtractWithOverflow::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kInt32, kInt32);
+}
 void Int32SubtractWithOverflow::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   UseRegister(right_input());
   DefineSameAsFirst(vreg_state, this);
 }
-
 void Int32SubtractWithOverflow::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
   Register left = ToRegister(left_input());
@@ -2617,6 +2974,10 @@ void Int32SubtractWithOverflow::GenerateCode(MaglevAssembler* masm,
   __ EmitEagerDeoptIf(overflow, DeoptimizeReason::kOverflow, this);
 }
 
+void Int32MultiplyWithOverflow::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kInt32, kInt32);
+}
 void Int32MultiplyWithOverflow::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
@@ -2624,7 +2985,6 @@ void Int32MultiplyWithOverflow::AllocateVreg(
   DefineSameAsFirst(vreg_state, this);
   set_temporaries_needed(1);
 }
-
 void Int32MultiplyWithOverflow::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
   Register result = ToRegister(this->result());
@@ -2657,6 +3017,10 @@ void Int32MultiplyWithOverflow::GenerateCode(MaglevAssembler* masm,
   __ bind(&end);
 }
 
+void Int32ModulusWithOverflow::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kInt32, kInt32);
+}
 void Int32ModulusWithOverflow::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
@@ -2666,7 +3030,6 @@ void Int32ModulusWithOverflow::AllocateVreg(
   RequireSpecificTemporary(rax);
   RequireSpecificTemporary(rdx);
 }
-
 void Int32ModulusWithOverflow::GenerateCode(MaglevAssembler* masm,
                                             const ProcessingState& state) {
   // Using same algorithm as in EffectControlLinearizer:
@@ -2745,6 +3108,10 @@ void Int32ModulusWithOverflow::GenerateCode(MaglevAssembler* masm,
   __ bind(*done);
 }
 
+void Int32DivideWithOverflow::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kInt32, kInt32);
+}
 void Int32DivideWithOverflow::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
@@ -2754,7 +3121,6 @@ void Int32DivideWithOverflow::AllocateVreg(
   RequireSpecificTemporary(rax);
   RequireSpecificTemporary(rdx);
 }
-
 void Int32DivideWithOverflow::GenerateCode(MaglevAssembler* masm,
                                            const ProcessingState& state) {
   DCHECK(general_temporaries().has(rax));
@@ -2821,12 +3187,16 @@ void Int32DivideWithOverflow::GenerateCode(MaglevAssembler* masm,
   DCHECK_EQ(ToRegister(result()), rax);
 }
 
+void Int32BitwiseAnd::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  DCHECK_EQ(input_count(), 2);
+  CheckValueInputIsWord32(this, 0, graph_labeller);
+  CheckValueInputIsWord32(this, 1, graph_labeller);
+}
 void Int32BitwiseAnd::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   UseRegister(right_input());
   DefineSameAsFirst(vreg_state, this);
 }
-
 void Int32BitwiseAnd::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   Register left = ToRegister(left_input());
@@ -2834,12 +3204,16 @@ void Int32BitwiseAnd::GenerateCode(MaglevAssembler* masm,
   __ andl(left, right);
 }
 
+void Int32BitwiseOr::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  DCHECK_EQ(input_count(), 2);
+  CheckValueInputIsWord32(this, 0, graph_labeller);
+  CheckValueInputIsWord32(this, 1, graph_labeller);
+}
 void Int32BitwiseOr::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   UseRegister(right_input());
   DefineSameAsFirst(vreg_state, this);
 }
-
 void Int32BitwiseOr::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
   Register left = ToRegister(left_input());
@@ -2847,12 +3221,16 @@ void Int32BitwiseOr::GenerateCode(MaglevAssembler* masm,
   __ orl(left, right);
 }
 
+void Int32BitwiseXor::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  DCHECK_EQ(input_count(), 2);
+  CheckValueInputIsWord32(this, 0, graph_labeller);
+  CheckValueInputIsWord32(this, 1, graph_labeller);
+}
 void Int32BitwiseXor::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   UseRegister(right_input());
   DefineSameAsFirst(vreg_state, this);
 }
-
 void Int32BitwiseXor::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   Register left = ToRegister(left_input());
@@ -2860,6 +3238,11 @@ void Int32BitwiseXor::GenerateCode(MaglevAssembler* masm,
   __ xorl(left, right);
 }
 
+void Int32ShiftLeft::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  DCHECK_EQ(input_count(), 2);
+  CheckValueInputIsWord32(this, 0, graph_labeller);
+  CheckValueInputIsWord32(this, 1, graph_labeller);
+}
 void Int32ShiftLeft::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   // Use the "shift by cl" variant of shl.
@@ -2867,7 +3250,6 @@ void Int32ShiftLeft::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseFixed(right_input(), rcx);
   DefineSameAsFirst(vreg_state, this);
 }
-
 void Int32ShiftLeft::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
   Register left = ToRegister(left_input());
@@ -2875,6 +3257,11 @@ void Int32ShiftLeft::GenerateCode(MaglevAssembler* masm,
   __ shll_cl(left);
 }
 
+void Int32ShiftRight::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  DCHECK_EQ(input_count(), 2);
+  CheckValueInputIsWord32(this, 0, graph_labeller);
+  CheckValueInputIsWord32(this, 1, graph_labeller);
+}
 void Int32ShiftRight::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   // Use the "shift by cl" variant of sar.
@@ -2882,7 +3269,6 @@ void Int32ShiftRight::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseFixed(right_input(), rcx);
   DefineSameAsFirst(vreg_state, this);
 }
-
 void Int32ShiftRight::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   Register left = ToRegister(left_input());
@@ -2890,6 +3276,12 @@ void Int32ShiftRight::GenerateCode(MaglevAssembler* masm,
   __ sarl_cl(left);
 }
 
+void Int32ShiftRightLogical::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  DCHECK_EQ(input_count(), 2);
+  CheckValueInputIsWord32(this, 0, graph_labeller);
+  CheckValueInputIsWord32(this, 1, graph_labeller);
+}
 void Int32ShiftRightLogical::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
@@ -2898,7 +3290,6 @@ void Int32ShiftRightLogical::AllocateVreg(
   UseFixed(right_input(), rcx);
   DefineSameAsFirst(vreg_state, this);
 }
-
 void Int32ShiftRightLogical::GenerateCode(MaglevAssembler* masm,
                                           const ProcessingState& state) {
   Register left = ToRegister(left_input());
@@ -2929,6 +3320,12 @@ constexpr Condition ConditionFor(Operation operation) {
 }  // namespace
 
 template <class Derived, Operation kOperation>
+void Int32CompareNode<Derived, kOperation>::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kInt32, kInt32);
+}
+
+template <class Derived, Operation kOperation>
 void Int32CompareNode<Derived, kOperation>::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
@@ -2957,13 +3354,16 @@ void Int32CompareNode<Derived, kOperation>::GenerateCode(
   __ bind(&end);
 }
 
-#define DEF_OPERATION(Name)                                        \
-  void Name::AllocateVreg(MaglevVregAllocationState* vreg_state) { \
-    Base::AllocateVreg(vreg_state);                                \
-  }                                                                \
-  void Name::GenerateCode(MaglevAssembler* masm,                   \
-                          const ProcessingState& state) {          \
-    Base::GenerateCode(masm, state);                               \
+#define DEF_OPERATION(Name)                                            \
+  void Name::VerifyInputs(MaglevGraphLabeller* graph_labeller) const { \
+    Base::VerifyInputs(graph_labeller);                                \
+  }                                                                    \
+  void Name::AllocateVreg(MaglevVregAllocationState* vreg_state) {     \
+    Base::AllocateVreg(vreg_state);                                    \
+  }                                                                    \
+  void Name::GenerateCode(MaglevAssembler* masm,                       \
+                          const ProcessingState& state) {              \
+    Base::GenerateCode(masm, state);                                   \
   }
 DEF_OPERATION(Int32Equal)
 DEF_OPERATION(Int32StrictEqual)
@@ -2973,12 +3373,14 @@ DEF_OPERATION(Int32GreaterThan)
 DEF_OPERATION(Int32GreaterThanOrEqual)
 #undef DEF_OPERATION
 
+void Float64Add::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kFloat64, kFloat64);
+}
 void Float64Add::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   UseRegister(right_input());
   DefineSameAsFirst(vreg_state, this);
 }
-
 void Float64Add::GenerateCode(MaglevAssembler* masm,
                               const ProcessingState& state) {
   DoubleRegister left = ToDoubleRegister(left_input());
@@ -2986,12 +3388,14 @@ void Float64Add::GenerateCode(MaglevAssembler* masm,
   __ Addsd(left, right);
 }
 
+void Float64Subtract::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kFloat64, kFloat64);
+}
 void Float64Subtract::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   UseRegister(right_input());
   DefineSameAsFirst(vreg_state, this);
 }
-
 void Float64Subtract::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   DoubleRegister left = ToDoubleRegister(left_input());
@@ -2999,12 +3403,14 @@ void Float64Subtract::GenerateCode(MaglevAssembler* masm,
   __ Subsd(left, right);
 }
 
+void Float64Multiply::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kFloat64, kFloat64);
+}
 void Float64Multiply::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   UseRegister(right_input());
   DefineSameAsFirst(vreg_state, this);
 }
-
 void Float64Multiply::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   DoubleRegister left = ToDoubleRegister(left_input());
@@ -3012,17 +3418,25 @@ void Float64Multiply::GenerateCode(MaglevAssembler* masm,
   __ Mulsd(left, right);
 }
 
+void Float64Divide::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kFloat64, kFloat64);
+}
 void Float64Divide::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   UseRegister(right_input());
   DefineSameAsFirst(vreg_state, this);
 }
-
 void Float64Divide::GenerateCode(MaglevAssembler* masm,
                                  const ProcessingState& state) {
   DoubleRegister left = ToDoubleRegister(left_input());
   DoubleRegister right = ToDoubleRegister(right_input());
   __ Divsd(left, right);
+}
+
+template <class Derived, Operation kOperation>
+void Float64CompareNode<Derived, kOperation>::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kFloat64, kFloat64);
 }
 
 template <class Derived, Operation kOperation>
@@ -3054,13 +3468,16 @@ void Float64CompareNode<Derived, kOperation>::GenerateCode(
   __ bind(&end);
 }
 
-#define DEF_OPERATION(Name)                                        \
-  void Name::AllocateVreg(MaglevVregAllocationState* vreg_state) { \
-    Base::AllocateVreg(vreg_state);                                \
-  }                                                                \
-  void Name::GenerateCode(MaglevAssembler* masm,                   \
-                          const ProcessingState& state) {          \
-    Base::GenerateCode(masm, state);                               \
+#define DEF_OPERATION(Name)                                            \
+  void Name::VerifyInputs(MaglevGraphLabeller* graph_labeller) const { \
+    Base::VerifyInputs(graph_labeller);                                \
+  }                                                                    \
+  void Name::AllocateVreg(MaglevVregAllocationState* vreg_state) {     \
+    Base::AllocateVreg(vreg_state);                                    \
+  }                                                                    \
+  void Name::GenerateCode(MaglevAssembler* masm,                       \
+                          const ProcessingState& state) {              \
+    Base::GenerateCode(masm, state);                                   \
   }
 DEF_OPERATION(Float64Equal)
 DEF_OPERATION(Float64StrictEqual)
@@ -3070,11 +3487,13 @@ DEF_OPERATION(Float64GreaterThan)
 DEF_OPERATION(Float64GreaterThanOrEqual)
 #undef DEF_OPERATION
 
+void CheckedSmiUntag::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CheckedSmiUntag::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
   DefineSameAsFirst(vreg_state, this);
 }
-
 void CheckedSmiUntag::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   Register value = ToRegister(input());
@@ -3087,11 +3506,13 @@ void CheckedSmiUntag::GenerateCode(MaglevAssembler* masm,
   __ SmiToInt32(value);
 }
 
+void UnsafeSmiUntag::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void UnsafeSmiUntag::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
   DefineSameAsFirst(vreg_state, this);
 }
-
 void UnsafeSmiUntag::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
   Register value = ToRegister(input());
@@ -3099,6 +3520,9 @@ void UnsafeSmiUntag::GenerateCode(MaglevAssembler* masm,
   __ SmiToInt32(value);
 }
 
+void CheckInt32IsSmi::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kInt32);
+}
 void CheckInt32IsSmi::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
 }
@@ -3114,6 +3538,9 @@ void CheckInt32IsSmi::GenerateCode(MaglevAssembler* masm,
   __ EmitEagerDeoptIf(overflow, DeoptimizeReason::kNotASmi, this);
 }
 
+void CheckUint32IsSmi::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kUint32);
+}
 void CheckUint32IsSmi::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
 }
@@ -3125,6 +3552,10 @@ void CheckUint32IsSmi::GenerateCode(MaglevAssembler* masm,
   __ EmitEagerDeoptIf(above, DeoptimizeReason::kNotASmi, this);
 }
 
+void CheckedSmiTagInt32::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kInt32);
+}
 void CheckedSmiTagInt32::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
   DefineSameAsFirst(vreg_state, this);
@@ -3140,6 +3571,10 @@ void CheckedSmiTagInt32::GenerateCode(MaglevAssembler* masm,
   __ EmitEagerDeoptIf(overflow, DeoptimizeReason::kOverflow, this);
 }
 
+void CheckedSmiTagUint32::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kUint32);
+}
 void CheckedSmiTagUint32::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
   DefineSameAsFirst(vreg_state, this);
@@ -3154,6 +3589,10 @@ void CheckedSmiTagUint32::GenerateCode(MaglevAssembler* masm,
   __ Assert(no_overflow, AbortReason::kInputDoesNotFitSmi);
 }
 
+void UnsafeSmiTag::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  DCHECK_EQ(input_count(), 1);
+  CheckValueInputIsWord32(this, 0, graph_labeller);
+}
 void UnsafeSmiTag::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
   DefineSameAsFirst(vreg_state, this);
@@ -3174,6 +3613,9 @@ void UnsafeSmiTag::GenerateCode(MaglevAssembler* masm,
   }
 }
 
+void Int32Constant::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void Int32Constant::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   DefineAsConstant(vreg_state, this);
 }
@@ -3190,6 +3632,9 @@ void Int32Constant::PrintParams(std::ostream& os,
   os << "(" << value() << ")";
 }
 
+void Int32ToNumber::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kInt32);
+}
 void Int32ToNumber::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
   DefineAsRegister(vreg_state, this);
@@ -3215,6 +3660,9 @@ void Int32ToNumber::GenerateCode(MaglevAssembler* masm,
   __ bind(*done);
 }
 
+void Uint32ToNumber::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kUint32);
+}
 void Uint32ToNumber::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
   DefineSameAsFirst(vreg_state, this);
@@ -3240,6 +3688,9 @@ void Uint32ToNumber::GenerateCode(MaglevAssembler* masm,
   __ bind(*done);
 }
 
+void Float64Box::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kFloat64);
+}
 void Float64Box::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
   DefineAsRegister(vreg_state, this);
@@ -3251,6 +3702,9 @@ void Float64Box::GenerateCode(MaglevAssembler* masm,
   __ AllocateHeapNumber(register_snapshot(), object, value);
 }
 
+void HoleyFloat64Box::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kFloat64);
+}
 void HoleyFloat64Box::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
   DefineAsRegister(vreg_state, this);
@@ -3274,6 +3728,10 @@ void HoleyFloat64Box::GenerateCode(MaglevAssembler* masm,
   __ bind(*done);
 }
 
+void CheckedFloat64Unbox::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CheckedFloat64Unbox::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
   DefineAsRegister(vreg_state, this);
@@ -3304,6 +3762,10 @@ void CheckedFloat64Unbox::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void CheckedTruncateNumberToInt32::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void CheckedTruncateNumberToInt32::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
@@ -3331,6 +3793,9 @@ void CheckedTruncateNumberToInt32::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void LogicalNot::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void LogicalNot::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(value());
   DefineAsRegister(vreg_state, this);
@@ -3362,12 +3827,15 @@ void LogicalNot::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void SetPendingMessage::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void SetPendingMessage::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(value());
   set_temporaries_needed(1);
   DefineAsRegister(vreg_state, this);
 }
-
 void SetPendingMessage::GenerateCode(MaglevAssembler* masm,
                                      const ProcessingState& state) {
   Register new_message = ToRegister(value());
@@ -3388,6 +3856,9 @@ void SetPendingMessage::GenerateCode(MaglevAssembler* masm,
   }
 }
 
+void ToBoolean::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void ToBoolean::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(value());
   DefineAsRegister(vreg_state, this);
@@ -3409,6 +3880,10 @@ void ToBoolean::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void ToBooleanLogicalNot::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void ToBooleanLogicalNot::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(value());
   DefineAsRegister(vreg_state, this);
@@ -3428,6 +3903,9 @@ void ToBooleanLogicalNot::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void TaggedEqual::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
+}
 void TaggedEqual::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(lhs());
   UseRegister(rhs());
@@ -3445,6 +3923,9 @@ void TaggedEqual::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void TaggedNotEqual::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
+}
 void TaggedNotEqual::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(lhs());
   UseRegister(rhs());
@@ -3462,6 +3943,9 @@ void TaggedNotEqual::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void TestInstanceOf::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_3_INPUTS(kTagged, kTagged, kTagged);
+}
 void TestInstanceOf::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kInstanceOf_WithFeedback>::type;
   UseFixed(context(), kContextRegister);
@@ -3483,6 +3967,9 @@ void TestInstanceOf::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void TestUndetectable::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void TestUndetectable::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(value());
   set_temporaries_needed(1);
@@ -3511,6 +3998,9 @@ void TestUndetectable::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void TestTypeOf::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void TestTypeOf::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(value());
   DefineAsRegister(vreg_state, this);
@@ -3603,6 +4093,9 @@ void TestTypeOf::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void ToName::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
+}
 void ToName::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kToName>::type;
   UseFixed(context(), kContextRegister);
@@ -3619,6 +4112,10 @@ void ToName::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void ToNumberOrNumeric::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
+}
 void ToNumberOrNumeric::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = TypeConversionDescriptor;
   UseFixed(context(), kContextRegister);
@@ -3638,6 +4135,9 @@ void ToNumberOrNumeric::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void ToObject::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
+}
 void ToObject::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kToObject>::type;
   UseFixed(context(), kContextRegister);
@@ -3665,6 +4165,9 @@ void ToObject::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void ToString::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
+}
 void ToString::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kToString>::type;
   UseFixed(context(), kContextRegister);
@@ -3692,6 +4195,10 @@ void ToString::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void CheckedUint32ToInt32::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kUint32);
+}
 void CheckedUint32ToInt32::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
   DefineSameAsFirst(vreg_state, this);
@@ -3705,6 +4212,10 @@ void CheckedUint32ToInt32::GenerateCode(MaglevAssembler* masm,
   __ EmitEagerDeoptIf(not_zero, DeoptimizeReason::kNotInt32, this);
 }
 
+void ChangeInt32ToFloat64::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kInt32);
+}
 void ChangeInt32ToFloat64::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
   DefineAsRegister(vreg_state, this);
@@ -3714,6 +4225,10 @@ void ChangeInt32ToFloat64::GenerateCode(MaglevAssembler* masm,
   __ Cvtlsi2sd(ToDoubleRegister(result()), ToRegister(input()));
 }
 
+void ChangeUint32ToFloat64::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kUint32);
+}
 void ChangeUint32ToFloat64::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
@@ -3727,6 +4242,10 @@ void ChangeUint32ToFloat64::GenerateCode(MaglevAssembler* masm,
   __ Cvtlui2sd(ToDoubleRegister(result()), ToRegister(input()));
 }
 
+void CheckedTruncateFloat64ToInt32::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kFloat64);
+}
 void CheckedTruncateFloat64ToInt32::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
@@ -3761,6 +4280,10 @@ void CheckedTruncateFloat64ToInt32::GenerateCode(MaglevAssembler* masm,
   __ bind(&check_done);
 }
 
+void TruncateUint32ToInt32::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kUint32);
+}
 void TruncateUint32ToInt32::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
@@ -3772,6 +4295,10 @@ void TruncateUint32ToInt32::GenerateCode(MaglevAssembler* masm,
   DCHECK_EQ(ToRegister(input()), ToRegister(result()));
 }
 
+void TruncateFloat64ToInt32::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kFloat64);
+}
 void TruncateFloat64ToInt32::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(input());
@@ -3782,6 +4309,11 @@ void TruncateFloat64ToInt32::GenerateCode(MaglevAssembler* masm,
   __ TruncateDoubleToInt32(ToRegister(result()), ToDoubleRegister(input()));
 }
 
+void Phi::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  for (int i = 0; i < input_count(); i++) {
+    CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
+  }
+}
 void Phi::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   // Phi inputs are processed in the post-process, once loop phis' inputs'
   // v-regs are allocated.
@@ -3807,6 +4339,11 @@ void Phi::PrintParams(std::ostream& os,
   os << "(" << owner().ToString() << ")";
 }
 
+void Call::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  for (int i = 0; i < input_count(); i++) {
+    CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
+  }
+}
 void Call::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   // TODO(leszeks): Consider splitting Call into with- and without-feedback
   // opcodes, rather than checking for feedback validity.
@@ -3915,6 +4452,12 @@ void Call::PrintParams(std::ostream& os,
   os << ")";
 }
 
+void CallKnownJSFunction::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  for (int i = 0; i < input_count(); i++) {
+    CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
+  }
+}
 void CallKnownJSFunction::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseAny(receiver());
   for (int i = 0; i < num_args(); i++) {
@@ -3959,6 +4502,11 @@ void CallKnownJSFunction::PrintParams(
   os << "(" << function_.object() << ")";
 }
 
+void Construct::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  for (int i = 0; i < input_count(); i++) {
+    CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
+  }
+}
 void Construct::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = Construct_WithFeedbackDescriptor;
   UseFixed(function(), D::GetRegisterParameter(D::kTarget));
@@ -3992,6 +4540,34 @@ void Construct::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void CallBuiltin::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
+  int count = input_count();
+  // Verify context.
+  if (descriptor.HasContextParameter()) {
+    CheckValueInputIs(this, count - 1, ValueRepresentation::kTagged,
+                      graph_labeller);
+    count--;
+  }
+
+// {all_input_count} includes the feedback slot and vector.
+#ifdef DEBUG
+  int all_input_count = count + (has_feedback() ? 2 : 0);
+  if (descriptor.AllowVarArgs()) {
+    DCHECK_GE(all_input_count, descriptor.GetParameterCount());
+  } else {
+    DCHECK_EQ(all_input_count, descriptor.GetParameterCount());
+  }
+#endif
+  int i = 0;
+  // Check the rest of inputs.
+  for (; i < count; ++i) {
+    MachineType type = i < descriptor.GetParameterCount()
+                           ? descriptor.GetParameterType(i)
+                           : MachineType::AnyTagged();
+    CheckValueInputIs(this, i, ToValueRepresentation(type), graph_labeller);
+  }
+}
 void CallBuiltin::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
   bool has_context = descriptor.HasContextParameter();
@@ -4068,7 +4644,6 @@ void CallBuiltin::PushFeedback(MaglevAssembler* masm) {
     }
   }
 }
-
 void CallBuiltin::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
   auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
@@ -4098,6 +4673,11 @@ void CallBuiltin::PrintParams(std::ostream& os,
   os << "(" << Builtins::name(builtin()) << ")";
 }
 
+void CallRuntime::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  for (int i = 0; i < input_count(); i++) {
+    CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
+  }
+}
 void CallRuntime::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseFixed(context(), kContextRegister);
   for (int i = 0; i < num_args(); i++) {
@@ -4120,6 +4700,11 @@ void CallRuntime::PrintParams(std::ostream& os,
   os << "(" << Runtime::FunctionForId(function_id())->name << ")";
 }
 
+void CallWithSpread::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  for (int i = 0; i < input_count(); i++) {
+    CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
+  }
+}
 void CallWithSpread::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D =
       CallInterfaceDescriptorFor<Builtin::kCallWithSpread_WithFeedback>::type;
@@ -4155,6 +4740,12 @@ void CallWithSpread::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void ConstructWithSpread::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  for (int i = 0; i < input_count(); i++) {
+    CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
+  }
+}
 void ConstructWithSpread::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<
       Builtin::kConstructWithSpread_WithFeedback>::type;
@@ -4190,6 +4781,9 @@ void ConstructWithSpread::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void ConvertReceiver::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void ConvertReceiver::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   using D = CallInterfaceDescriptorFor<Builtin::kToObject>::type;
   UseFixed(receiver_input(), D::GetRegisterParameter(D::kInput));
@@ -4229,6 +4823,10 @@ void ConvertReceiver::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void ConvertHoleToUndefined::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void ConvertHoleToUndefined::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
@@ -4244,6 +4842,10 @@ void ConvertHoleToUndefined::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void IncreaseInterruptBudget::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void IncreaseInterruptBudget::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   set_temporaries_needed(1);
@@ -4262,6 +4864,10 @@ void IncreaseInterruptBudget::PrintParams(
   os << "(" << amount() << ")";
 }
 
+void ReduceInterruptBudget::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void ReduceInterruptBudget::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   set_temporaries_needed(1);
@@ -4299,6 +4905,10 @@ void ReduceInterruptBudget::PrintParams(
   os << "(" << amount() << ")";
 }
 
+void ThrowReferenceErrorIfHole::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void ThrowReferenceErrorIfHole::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseAny(value());
@@ -4323,6 +4933,10 @@ void ThrowReferenceErrorIfHole::GenerateCode(MaglevAssembler* masm,
       this);
 }
 
+void ThrowSuperNotCalledIfHole::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void ThrowSuperNotCalledIfHole::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseAny(value());
@@ -4346,6 +4960,10 @@ void ThrowSuperNotCalledIfHole::GenerateCode(MaglevAssembler* masm,
       this);
 }
 
+void ThrowSuperAlreadyCalledIfNotHole::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void ThrowSuperAlreadyCalledIfNotHole::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseAny(value());
@@ -4369,6 +4987,10 @@ void ThrowSuperAlreadyCalledIfNotHole::GenerateCode(
       this);
 }
 
+void ThrowIfNotSuperConstructor::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
+}
 void ThrowIfNotSuperConstructor::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(constructor());
@@ -4395,6 +5017,9 @@ void ThrowIfNotSuperConstructor::GenerateCode(MaglevAssembler* masm,
 // ---
 // Control nodes
 // ---
+void Return::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void Return::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseFixed(value_input(), kReturnRegister0);
 }
@@ -4436,6 +5061,9 @@ void Return::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   __ Ret();
 }
 
+void Deopt::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void Deopt::AllocateVreg(MaglevVregAllocationState* vreg_state) {}
 void Deopt::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   __ EmitEagerDeopt(this, reason());
@@ -4445,6 +5073,9 @@ void Deopt::PrintParams(std::ostream& os,
   os << "(" << DeoptimizeReasonToString(reason()) << ")";
 }
 
+void Switch::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kInt32);
+}
 void Switch::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(value());
 }
@@ -4462,6 +5093,9 @@ void Switch::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   }
 }
 
+void Jump::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void Jump::AllocateVreg(MaglevVregAllocationState* vreg_state) {}
 void Jump::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   // Avoid emitting a jump to the next block.
@@ -4470,6 +5104,9 @@ void Jump::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   }
 }
 
+void JumpToInlined::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void JumpToInlined::AllocateVreg(MaglevVregAllocationState* vreg_state) {}
 void JumpToInlined::GenerateCode(MaglevAssembler* masm,
                                  const ProcessingState& state) {
@@ -4483,6 +5120,9 @@ void JumpToInlined::PrintParams(std::ostream& os,
   os << "(" << Brief(*unit()->shared_function_info().object()) << ")";
 }
 
+void JumpFromInlined::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void JumpFromInlined::AllocateVreg(MaglevVregAllocationState* vreg_state) {}
 void JumpFromInlined::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
@@ -4571,6 +5211,9 @@ void AttemptOnStackReplacement(MaglevAssembler* masm,
 
 }  // namespace
 
+void JumpLoopPrologue::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void JumpLoopPrologue::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   set_temporaries_needed(2);
 }
@@ -4596,12 +5239,19 @@ void JumpLoopPrologue::GenerateCode(MaglevAssembler* masm,
   __ bind(*no_code_for_osr);
 }
 
+void JumpLoop::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  CHECK_NO_INPUTS();
+}
 void JumpLoop::AllocateVreg(MaglevVregAllocationState* vreg_state) {}
 void JumpLoop::GenerateCode(MaglevAssembler* masm,
                             const ProcessingState& state) {
   __ jmp(target()->label());
 }
 
+void BranchIfRootConstant::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void BranchIfRootConstant::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(condition_input());
 }
@@ -4615,6 +5265,10 @@ void BranchIfRootConstant::PrintParams(
   os << "(" << RootsTable::name(root_index_) << ")";
 }
 
+void BranchIfUndefinedOrNull::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void BranchIfUndefinedOrNull::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(condition_input());
@@ -4630,6 +5284,10 @@ void BranchIfUndefinedOrNull::GenerateCode(MaglevAssembler* masm,
   }
 }
 
+void BranchIfJSReceiver::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void BranchIfJSReceiver::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(condition_input());
 }
@@ -4642,6 +5300,10 @@ void BranchIfJSReceiver::GenerateCode(MaglevAssembler* masm,
   __ Branch(above_equal, if_true(), if_false(), state.next_block());
 }
 
+void BranchIfInt32Compare::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kInt32, kInt32);
+}
 void BranchIfInt32Compare::AllocateVreg(MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
   UseRegister(right_input());
@@ -4659,6 +5321,10 @@ void BranchIfFloat64Compare::PrintParams(
   os << "(" << operation_ << ")";
 }
 
+void BranchIfFloat64Compare::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kFloat64, kFloat64);
+}
 void BranchIfFloat64Compare::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
@@ -4677,6 +5343,10 @@ void BranchIfInt32Compare::PrintParams(
   os << "(" << operation_ << ")";
 }
 
+void BranchIfReferenceCompare::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_2_INPUTS(kTagged, kTagged);
+}
 void BranchIfReferenceCompare::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(left_input());
@@ -4695,6 +5365,10 @@ void BranchIfReferenceCompare::PrintParams(
   os << "(" << operation_ << ")";
 }
 
+void BranchIfToBooleanTrue::VerifyInputs(
+    MaglevGraphLabeller* graph_labeller) const {
+  CHECK_1_INPUT(kTagged);
+}
 void BranchIfToBooleanTrue::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   // TODO(victorgomes): consider using any input instead.
