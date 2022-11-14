@@ -16,6 +16,52 @@
       "message": "PTAL! Needed for reducing FunctionProtoApply.",
       "revId": "c4df15ce3ab971e251d0b9249dc32625d623ef9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e399d4c2_97df4330",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2915,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-14T14:58:05Z",
+      "side": 1,
+      "message": "DCHECK that receiver mode is Any",
+      "range": {
+        "startLine": 2915,
+        "startChar": 11,
+        "endLine": 2915,
+        "endChar": 21
+      },
+      "revId": "c4df15ce3ab971e251d0b9249dc32625d623ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d8ad87_9877ee07",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2950,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-14T14:58:05Z",
+      "side": 1,
+      "message": "I think you need to add some `args.has_spread()` bailouts here, or in the `TryFoo` reductions",
+      "range": {
+        "startLine": 2950,
+        "startChar": 31,
+        "endLine": 2950,
+        "endChar": 41
+      },
+      "revId": "c4df15ce3ab971e251d0b9249dc32625d623ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
