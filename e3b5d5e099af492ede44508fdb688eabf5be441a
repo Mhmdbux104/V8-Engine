@@ -16,6 +16,24 @@
       "message": "I think this is missing here:\n```\nstd::reverse(predecessors_.begin(), predecessors_.end());\n```",
       "revId": "e3b5d5e099af492ede44508fdb688eabf5be441a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ef0dbd_08cba910",
+        "filename": "src/compiler/turboshaft/variable-reducer.h",
+        "patchSetId": 81
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-14T08:37:27Z",
+      "side": 1,
+      "message": "Good catch, thanks :)",
+      "parentUuid": "5e35a039_48c12f42",
+      "revId": "e3b5d5e099af492ede44508fdb688eabf5be441a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
