@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ccc6b84_c867d7fd",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1792,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-14T14:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d01c3eac_28a9c691",
+      "range": {
+        "startLine": 1792,
+        "startChar": 20,
+        "endLine": 1792,
+        "endChar": 30
+      },
+      "revId": "b46864087c569f8f7b244c1cada394b8af23f511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68f4fe63_82074b74",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-14T13:46:10Z",
       "side": 1,
       "message": "nit: than\n\nAnd could you include in this comment the reasoning why the limit is *half* a code space? Naively one would think that \"never more than exactly one code space\" is the limit to obey...",
+      "range": {
+        "startLine": 2346,
+        "startChar": 20,
+        "endLine": 2346,
+        "endChar": 24
+      },
+      "revId": "b46864087c569f8f7b244c1cada394b8af23f511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b7c541_1151fc48",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-14T14:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f4fe63_82074b74",
       "range": {
         "startLine": 2346,
         "startChar": 20,
