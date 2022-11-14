@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092d9143_74079853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-14T13:53:00Z",
+      "side": 1,
+      "message": "PTAL. As before (not mentioning it on future CLs from now on):\nMaya and Leszek as gcmole owners.\nLiviu and Alex for Python readability and consistency.",
+      "revId": "b9b7e3a90080c54b13722455cfd5efd59efd8cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

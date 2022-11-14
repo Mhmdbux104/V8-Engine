@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7c481c_2f7d2b14",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-14T13:53:00Z",
+      "side": 0,
+      "message": "This must have been dead code, since this option has a default value.",
+      "range": {
+        "startLine": 615,
+        "startChar": 9,
+        "endLine": 615,
+        "endChar": 30
+      },
+      "revId": "9948f88c84e04d00e713ff28519b223831326982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
