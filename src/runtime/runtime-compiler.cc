@@ -53,6 +53,9 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
   }
 
   Handle<SharedFunctionInfo> sfi(function->shared(), isolate);
+  printf("Runtime_CompileLazy\n");
+  Script::cast(sfi->script()).name().Print();
+  printf("%d\n", sfi->StartPosition());
 
   DCHECK(!function->is_compiled());
 #ifdef DEBUG
