@@ -1545,7 +1545,8 @@ class WasmGraphBuildingInterface {
     // use for the Node. (The decoder's Value type must be stringview_wtf16
     // because static type validation relies on it.)
     result->node = builder_->SetType(
-        builder_->AssertNotNull(str.node, decoder->position()),
+        builder_->StringAsWtf16(str.node, NullCheckFor(str.type),
+                                decoder->position()),
         ValueType::Ref(HeapType::kString));
   }
 

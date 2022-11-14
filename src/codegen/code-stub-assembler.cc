@@ -8368,6 +8368,16 @@ TNode<RawPtr<Uint16T>> CodeStubAssembler::ExternalTwoByteStringGetChars(
                     std::make_pair(MachineType::AnyTagged(), string)));
 }
 
+void CodeStubAssembler::RewriteSlicedStringToFlattenedCons(
+    TNode<SlicedString> sliced, TNode<SeqString> target, bool one_byte) {
+  StoreObjectFieldRoot(
+      sliced, HeapObject::kMapOffset,
+      one_byte ? RootIndex::kConsOneByteStringMap : RootIndex::kConsStringMap);
+  StoreObjectField(sliced, ConsString::kFirstOffset, target);
+  StoreObjectFieldRoot(sliced, ConsString::kSecondOffset,
+                       RootIndex::kempty_string);
+}
+
 TNode<RawPtr<Uint8T>> CodeStubAssembler::IntlAsciiCollationWeightsL1() {
 #ifdef V8_INTL_SUPPORT
   TNode<RawPtrT> ptr =
