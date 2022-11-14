@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e402cc8_75a3ace1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-14T10:50:01Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "4e148e1b361692bb7e41576da2bf8de0b46c56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56eb7642_418b9174",
@@ -59,6 +76,29 @@
         "startChar": 11,
         "endLine": 723,
         "endChar": 20
+      },
+      "revId": "4e148e1b361692bb7e41576da2bf8de0b46c56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87cc857_72f101dc",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-14T10:50:01Z",
+      "side": 1,
+      "message": "nit: `check` to be consistent.",
+      "range": {
+        "startLine": 827,
+        "startChar": 37,
+        "endLine": 827,
+        "endChar": 38
       },
       "revId": "4e148e1b361692bb7e41576da2bf8de0b46c56e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

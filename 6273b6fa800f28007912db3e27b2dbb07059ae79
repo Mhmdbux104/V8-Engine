@@ -62,6 +62,30 @@
       },
       "revId": "6273b6fa800f28007912db3e27b2dbb07059ae79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e72af6a_7c4b3b18",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-14T10:50:01Z",
+      "side": 1,
+      "message": "nit: I\u0027d expect the filenames to appear in `IsRelevant`, while the `GetPathsToSearch` method should only return paths (prefixes).\n\nInteresting, that the `SourceFileProcessor` does not provide good defaults for these methods [1].\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/v8_presubmit.py;l\u003d224?q\u003dsourcefileprocessor\u0026sq\u003d\u0026ss\u003dchromium",
+      "parentUuid": "3c161fba_891cf7f2",
+      "range": {
+        "startLine": 733,
+        "startChar": 25,
+        "endLine": 733,
+        "endChar": 30
+      },
+      "revId": "6273b6fa800f28007912db3e27b2dbb07059ae79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
