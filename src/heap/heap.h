@@ -1056,6 +1056,7 @@ class Heap {
   // Used for query incremental marking status in generated code.
   uint8_t* IsMarkingFlagAddress();
   uint8_t* IsMinorMarkingFlagAddress();
+  uint8_t* IsSharedHeapIsolateFlagAddress();
 
   void ClearRecordedSlot(HeapObject object, ObjectSlot slot);
   void ClearRecordedSlotRange(Address start, Address end);

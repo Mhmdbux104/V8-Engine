@@ -28,10 +28,10 @@ class Isolate;
   V(kStackGuardOffset, StackGuard::kSizeInBytes, stack_guard)                 \
   V(kIsMarkingFlag, kUInt8Size, is_marking_flag)                              \
   V(kIsMinorMarkingFlag, kUInt8Size, is_minor_marking_flag)                   \
+  V(kIsSharedHeapIsolateFlag, kUInt8Size, is_shared_heap_isolate_flag)        \
   V(kIsProfilingOffset, kUInt8Size, is_profiling)                             \
   V(kStackIsIterableOffset, kUInt8Size, stack_is_iterable)                    \
-  IF_TARGET_ARCH_64_BIT(V, kTablesAlignmentPaddingOffset,                     \
-                        kSystemPointerSize - 4, tables_alignment_padding)     \
+  V(kTablesAlignmentPaddingOffset, 3, tables_alignment_padding)               \
   /* Tier 0 tables (small but fast access). */                                \
   V(kBuiltinTier0EntryTableOffset,                                            \
     Builtins::kBuiltinTier0Count* kSystemPointerSize,                         \
@@ -182,6 +182,7 @@ class IsolateData final {
   // Only valid values are 0 or 1.
   uint8_t is_marking_flag_ = false;
   uint8_t is_minor_marking_flag_ = false;
+  uint8_t is_shared_heap_isolate_flag_ = false;
 
   // true if the Isolate is being profiled. Causes collection of extra compile
   // info.
