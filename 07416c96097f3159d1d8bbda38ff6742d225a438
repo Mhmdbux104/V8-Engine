@@ -16,6 +16,23 @@
       "message": "PTAL. Full review is messy (git diffing is beyond my understanding), so I created these deltas:\nhttps://crrev.com/c/4026062/4 - main code\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4026062/4..5 - move two lines to make it work.",
       "revId": "07416c96097f3159d1d8bbda38ff6742d225a438",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5cdee0d_819a4597",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-14T15:01:29Z",
+      "side": 1,
+      "message": "Thanks for the split up patchsets, made it a lot easier to review",
+      "revId": "07416c96097f3159d1d8bbda38ff6742d225a438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
