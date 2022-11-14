@@ -16,6 +16,23 @@
       "message": "PTAL. As before (not mentioning it on future CLs from now on):\nMaya and Leszek as gcmole owners.\nLiviu and Alex for Python readability and consistency.",
       "revId": "b9b7e3a90080c54b13722455cfd5efd59efd8cd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdae7bd0_e7de78c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-14T19:13:32Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "b9b7e3a90080c54b13722455cfd5efd59efd8cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
