@@ -226,6 +226,8 @@ void MarkerBase::StartMarking() {
     schedule_.NotifyIncrementalMarkingStart();
     // Scanning the stack is expensive so we only do it at the atomic pause.
     VisitRoots(StackState::kNoHeapPointers);
+    // TODO(13475): Consider to not schedule incremental marking for minor GC
+    // marking.
     ScheduleIncrementalMarkingTask();
     if (config_.marking_type ==
         MarkingConfig::MarkingType::kIncrementalAndConcurrent) {
