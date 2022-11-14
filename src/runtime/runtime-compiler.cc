@@ -53,7 +53,6 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
   }
 
   Handle<SharedFunctionInfo> sfi(function->shared(), isolate);
-
   DCHECK(!function->is_compiled());
 #ifdef DEBUG
   if (v8_flags.trace_lazy && sfi->is_compiled()) {

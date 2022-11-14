@@ -455,7 +455,9 @@ Parser::Parser(LocalIsolate* local_isolate, ParseInfo* info,
       total_preparse_skipped_(0),
       consumed_preparse_data_(info->consumed_preparse_data()),
       preparse_data_buffer_(),
-      parameters_end_pos_(info->parameters_end_pos()) {
+      parameters_end_pos_(info->parameters_end_pos()),
+      compile_hint_callback_(info->compile_hint_callback()),
+      script_name_pre_hash_(info->script_name_pre_hash()) {
   // Even though we were passed ParseInfo, we should not store it in
   // Parser - this makes sure that Isolate is not accidentally accessed via
   // ParseInfo during background parsing.
@@ -2687,6 +2689,26 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   DCHECK_IMPLIES(parse_lazily(), has_error() || allow_lazy_);
   DCHECK_IMPLIES(parse_lazily(), extension() == nullptr);
 
+  // FIXME: this might not be enough for triggering eager *compilation*, not just
+  // eager parsing. Investigate!
+  auto compile_hint_position = peek_position();
+
+  if (eager_compile_hint == FunctionLiteral::kShouldLazyCompile &&
+      compile_hint_callback_ != nullptr &&
+      script_name_pre_hash_ > 0 && parse_lazily() && consumed_preparse_data_ == nullptr) {
+    // Compile hints logic:
+    // - Ask for compile hints for lazy functions
+    // - Don't ask for compile hints if we can also skip the function (consumed_preparse_data_ != nullptr)
+    if (compile_hint_callback_(script_name_pre_hash_, compile_hint_position)) {
+      printf("Compile hint: 1\n");
+      //  printf("Got an eager compile hint\n");
+      eager_compile_hint = FunctionLiteral::kShouldEagerCompile;
+    } else {
+      printf("Compile hint: 0\n");
+    }
+  }
+  // FIXME: count lazy compile events both with and without the bloom data.
+
   const bool is_lazy =
       eager_compile_hint == FunctionLiteral::kShouldLazyCompile;
   const bool is_top_level = AllowsLazyParsingWithoutUnresolvedVariables();
@@ -2763,6 +2785,7 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
     // If skipping aborted, it rewound the scanner until before the LPAREN.
     // Consume it in that case.
     if (should_preparse) Consume(Token::LPAREN);
+
     should_post_parallel_task = false;
     ParseFunction(&body, function_name, pos, kind, function_syntax_kind, scope,
                   &num_parameters, &function_length, &has_duplicate_parameters,
