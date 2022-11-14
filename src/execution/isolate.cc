@@ -4277,6 +4277,13 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     code_cage_base_ =
         ExternalCodeCompressionScheme::GetPtrComprCageBaseAddress(cage_base());
   }
+#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+  if (ExternalCodeCompressionScheme::base_ == kNullAddress) {
+    ExternalCodeCompressionScheme::base_ = code_cage_base_;
+  } else {
+    CHECK_EQ(ExternalCodeCompressionScheme::base_, code_cage_base_);
+  }
+#endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 #endif  // V8_EXTERNAL_CODE_SPACE
 
   isolate_data_.external_reference_table()->Init(this);
