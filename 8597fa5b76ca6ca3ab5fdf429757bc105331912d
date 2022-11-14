@@ -26,6 +26,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2748fa14_68ede83e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-14T09:13:38Z",
+      "side": 1,
+      "message": "Why? If somebone wants cppgc young generation, they need minor MC.",
+      "parentUuid": "4d6137da_0d6a9a0e",
+      "range": {
+        "startLine": 1339,
+        "startChar": 0,
+        "endLine": 1339,
+        "endChar": 18
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0914ec8_18725eb1",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-14T09:13:38Z",
+      "side": 1,
+      "message": "I think the cleaner approach here would be to return a value whether we started tracing and use that to avoid calling into all the subsequent methods.",
+      "range": {
+        "startLine": 754,
+        "startChar": 6,
+        "endLine": 754,
+        "endChar": 29
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1ee31b8_9919ee12",
         "filename": "src/heap/cppgc-js/cpp-heap.cc",
         "patchSetId": 3
@@ -83,6 +130,30 @@
       "writtenOn": "2022-11-11T22:58:50Z",
       "side": 1,
       "message": "Shouldn\u0027t we use `local_embedder_heap_tracer()` for the unified heap implementation to align with full GC and keep the same unified heap api in both GCs?",
+      "range": {
+        "startLine": 5825,
+        "startChar": 15,
+        "endLine": 5825,
+        "endChar": 23
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba147231_36bd4a64",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5825,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-14T09:13:38Z",
+      "side": 1,
+      "message": "+1 here if somehow possible.",
+      "parentUuid": "d755cb11_3c527695",
       "range": {
         "startLine": 5825,
         "startChar": 15,
