@@ -14,7 +14,7 @@
   "is_tsan": false,
   "target_cpu": "x64",
   "v8_current_cpu": "x64",
-  "v8_enable_i18n_support": true,
+  "v8_enable_i18n_support_deprecated": true,
   "v8_enable_verify_predictable": false,
   "v8_target_cpu": "x64",
   "v8_enable_conservative_stack_scanning": false,

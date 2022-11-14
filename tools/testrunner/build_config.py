@@ -36,7 +36,7 @@ class BuildConfig(object):
     self.is_debug = build_config['is_debug']
     self.is_full_debug = build_config['is_full_debug']
     self.msan = build_config['is_msan']
-    self.no_i18n = not build_config['v8_enable_i18n_support']
+    self.no_i18n = not build_config['v8_enable_i18n_support_deprecated']
     self.predictable = build_config['v8_enable_verify_predictable']
     self.simulator_run = (
         build_config['target_cpu'] != build_config['v8_target_cpu'])

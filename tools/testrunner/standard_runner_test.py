@@ -193,16 +193,21 @@ class StandardRunnerTest(TestRunnerTest):
         '--variants=default',
         'sweet/bananas',
         config_overrides=dict(
-          dcheck_always_on=True, is_asan=True, is_cfi=True,
-          is_msan=True, is_tsan=True, is_ubsan_vptr=True, target_cpu='x86',
-          v8_enable_i18n_support=False, v8_target_cpu='x86',
-          v8_enable_verify_csa=False, v8_enable_lite_mode=False,
-          v8_enable_pointer_compression=False,
-          v8_enable_pointer_compression_shared_cage=False,
-          v8_enable_shared_ro_heap=False,
-          v8_enable_sandbox=False
-        )
-    )
+            dcheck_always_on=True,
+            is_asan=True,
+            is_cfi=True,
+            is_msan=True,
+            is_tsan=True,
+            is_ubsan_vptr=True,
+            target_cpu='x86',
+            v8_enable_i18n_support_deprecated=False,
+            v8_target_cpu='x86',
+            v8_enable_verify_csa=False,
+            v8_enable_lite_mode=False,
+            v8_enable_pointer_compression=False,
+            v8_enable_pointer_compression_shared_cage=False,
+            v8_enable_shared_ro_heap=False,
+            v8_enable_sandbox=False))
     expect_text = (
         '>>> Autodetected:\n'
         'asan\n'

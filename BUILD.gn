@@ -923,7 +923,7 @@ config("features") {
     defines += [ "V8_ENABLE_FORCE_SLOW_PATH" ]
     defines += [ "V8_ENABLE_DOUBLE_CONST_STORE_CHECK" ]
   }
-  if (v8_enable_i18n_support) {
+  if (v8_enable_i18n_support_deprecated) {
     defines += [ "V8_INTL_SUPPORT" ]
   }
   if (v8_enable_handle_zapping) {
@@ -1864,7 +1864,7 @@ torque_files = [
   "third_party/v8/builtins/array-sort.tq",
 ]
 
-if (v8_enable_i18n_support) {
+if (v8_enable_i18n_support_deprecated) {
   torque_files += [
     "src/objects/intl-objects.tq",
     "src/objects/js-break-iterator.tq",
@@ -2004,7 +2004,7 @@ if (v8_verify_torque_generation_invariance) {
 }
 
 group("v8_maybe_icu") {
-  if (v8_enable_i18n_support) {
+  if (v8_enable_i18n_support_deprecated) {
     public_deps = [ "//third_party/icu" ]
   }
 }
@@ -2281,7 +2281,7 @@ action("v8_dump_build_config") {
         "$v8_enable_conservative_stack_scanning",
     "v8_enable_concurrent_marking=$v8_enable_concurrent_marking",
     "v8_enable_single_generation=$v8_enable_single_generation",
-    "v8_enable_i18n_support=$v8_enable_i18n_support",
+    "v8_enable_i18n_support_deprecated=$v8_enable_i18n_support_deprecated",
     "v8_enable_verify_predictable=$v8_enable_verify_predictable",
     "v8_enable_verify_csa=$v8_enable_verify_csa",
     "v8_enable_lite_mode=$v8_enable_lite_mode",
@@ -2509,7 +2509,7 @@ v8_source_set("v8_initializers") {
     ]
   }
 
-  if (!v8_enable_i18n_support) {
+  if (!v8_enable_i18n_support_deprecated) {
     sources -= [ "src/builtins/builtins-intl-gen.cc" ]
   }
 
@@ -3693,7 +3693,7 @@ v8_header_set("v8_internal_headers") {
     sources += [ "src/heap/third-party/heap-api.h" ]
   }
 
-  if (v8_enable_i18n_support) {
+  if (v8_enable_i18n_support_deprecated) {
     sources += [
       "src/objects/intl-objects.h",
       "src/objects/js-break-iterator-inl.h",
@@ -5148,7 +5148,7 @@ v8_source_set("v8_base_without_compiler") {
     ":v8_maybe_icu",
   ]
 
-  if (v8_enable_i18n_support) {
+  if (v8_enable_i18n_support_deprecated) {
     deps += [ ":run_gen-regexp-special-case" ]
     sources += [ "$target_gen_dir/src/regexp/special-case.cc" ]
     if (is_win) {
@@ -6208,7 +6208,7 @@ v8_executable("torque-language-server") {
   }
 }
 
-if (v8_enable_i18n_support) {
+if (v8_enable_i18n_support_deprecated) {
   if (current_toolchain == v8_generator_toolchain) {
     v8_executable("gen-regexp-special-case") {
       visibility = [ ":*" ]  # Only targets in this file can depend on this.

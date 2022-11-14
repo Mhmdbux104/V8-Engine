@@ -354,7 +354,7 @@ v8_source_set("cctest_sources") {
     "../..:v8_shared_internal_headers",
   ]
 
-  if (v8_enable_i18n_support) {
+  if (v8_enable_i18n_support_deprecated) {
     defines += [ "V8_INTL_SUPPORT" ]
     public_deps += [ "//third_party/icu" ]
   }
