@@ -4131,6 +4131,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   }
 
   CHECK_IMPLIES(is_shared_space_isolate_, V8_CAN_CREATE_SHARED_HEAP_BOOL);
+  isolate_data_.is_shared_space_isolate_flag_ = is_shared_heap_isolate();
 
   stress_deopt_count_ = v8_flags.deopt_every_n_times;
   force_slow_path_ = v8_flags.force_slow_path;
