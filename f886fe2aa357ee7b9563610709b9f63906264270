@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e9259d_d50c76a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-14T15:12:48Z",
+      "side": 1,
+      "message": "This came up in https://crrev.com/c/4020244.\nPlease both take a look, Andreas to check if this matches what you had in mind, and Thibaud as the author of the original API.",
+      "revId": "f886fe2aa357ee7b9563610709b9f63906264270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
