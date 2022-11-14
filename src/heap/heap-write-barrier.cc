@@ -88,6 +88,7 @@ int WriteBarrier::MarkingFromCode(Address raw_host, Address raw_slot) {
   HeapObject host = HeapObject::cast(Object(raw_host));
   MaybeObjectSlot slot(raw_slot);
   Address value = (*slot).ptr();
+
 #ifdef V8_MAP_PACKING
   if (slot.address() == host.address()) {
     // Clear metadata bits and fix object tag.
@@ -96,7 +97,37 @@ int WriteBarrier::MarkingFromCode(Address raw_host, Address raw_slot) {
             (uint64_t)kHeapObjectTag;
   }
 #endif
+
+  DCHECK(!host.InSharedWritableHeap());
+
+#if DEBUG
+  Heap* heap = MemoryChunk::FromHeapObject(host)->heap();
+  DCHECK(heap->incremental_marking()->IsMarking());
+#endif  // DEBUG
+
   WriteBarrier::Marking(host, slot, MaybeObject(value));
+  // Called by WriteBarrierCodeStubAssembler, which doesn't accept void type
+  return 0;
+}
+
+int WriteBarrier::SharedMarkingFromCode(Address raw_host, Address raw_slot) {
+  HeapObject host = HeapObject::cast(Object(raw_host));
+  MaybeObjectSlot slot(raw_slot);
+  Address raw_value = (*slot).ptr();
+  MaybeObject value(raw_value);
+
+  DCHECK(host.InSharedWritableHeap());
+  DCHECK(v8_flags.shared_space);
+
+#if DEBUG
+  Heap* heap = MemoryChunk::FromHeapObject(host)->heap();
+  DCHECK(heap->incremental_marking()->IsMarking());
+  Isolate* isolate = heap->isolate();
+  DCHECK(isolate->is_shared_space_isolate());
+#endif  // DEBUG
+
+  WriteBarrier::Marking(host, slot, MaybeObject(value));
+
   // Called by WriteBarrierCodeStubAssembler, which doesn't accept void type
   return 0;
 }
