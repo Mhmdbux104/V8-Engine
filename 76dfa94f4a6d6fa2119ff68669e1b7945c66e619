@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2106883_46ea69fe",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-14T13:21:58Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 192,
+        "startChar": 7,
+        "endLine": 192,
+        "endChar": 30
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03878187_77e250fd",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-14T13:21:58Z",
+      "side": 1,
+      "message": "Why is this one needed now?\nWe generally assumed so far that InitializeTracing was always called before the other tracing methods, and I believe it would crash otherwise. With the introduction of this method, crashes would become silent bailouts.\nI assume the same assumed order of calls that we had for full GC should generally apply to young gen as well. Is that not the case?",
+      "range": {
+        "startLine": 194,
+        "startChar": 7,
+        "endLine": 194,
+        "endChar": 25
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf3f4821_bd5186a1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5822,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-14T13:21:58Z",
+      "side": 1,
+      "message": "Where is the matching call to `TraceEpilogue`?",
+      "range": {
+        "startLine": 5822,
+        "startChar": 43,
+        "endLine": 5822,
+        "endChar": 56
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c2d8e9_0a985ce8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6305,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-14T13:21:58Z",
+      "side": 1,
+      "message": "This should not be needed. Cppgc handles it internally as part of parallel marking.",
+      "range": {
+        "startLine": 6305,
+        "startChar": 14,
+        "endLine": 6305,
+        "endChar": 45
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
