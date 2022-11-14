@@ -7369,6 +7369,10 @@ uint8_t* Heap::IsMinorMarkingFlagAddress() {
   return &isolate()->isolate_data()->is_minor_marking_flag_;
 }
 
+uint8_t* Heap::IsSharedHeapIsolateFlagAddress() {
+  return &isolate()->isolate_data()->is_shared_heap_isolate_flag_;
+}
+
 // StrongRootBlocks are allocated as a block of addresses, prefixed with a
 // StrongRootsEntry pointer:
 //
