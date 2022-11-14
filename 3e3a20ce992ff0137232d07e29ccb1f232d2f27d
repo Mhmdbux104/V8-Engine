@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b9e0f9_57d5cca8",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-14T15:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f9748be_5f783a23",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2ae2cef_d90f159a",
@@ -140,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2041a0_6d61ade4",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-14T15:36:57Z",
+      "side": 1,
+      "message": "Thanks for the tip, with `wasm-as --hybrid` I get a binary with rec-groups from a `.wast` input.\n\nAs you said, the disassembler currently doesn\u0027t print the rec-group, just the individual types, so I commented out `(rec` and `)` for now in the output expectation and added a TODO.",
+      "parentUuid": "e21831dc_858bdb6e",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cc33095_a95fc6ab",
@@ -171,6 +207,24 @@
       "side": 1,
       "message": "If it\u0027s not too much trouble, it\u0027d be nice to include a subtype. AFAIK Binaryen and V8 are in sync. The difference to the official spec is that Binaryen needs to support both old and new types in the text format it consumes, so was forced to introduce an artificial distinction. I expect that eventually we\u0027ll all migrate to the official `sub` keyword, at which point we\u0027ll have to update the test expectation here.",
       "parentUuid": "4cc33095_a95fc6ab",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c070ec_002031ab",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-14T15:36:57Z",
+      "side": 1,
+      "message": "OK, I added a `struct_subtype` with a TODO to switch to the `sub` keyword in the future.",
+      "parentUuid": "91b4ca49_8d06370e",
       "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -298,6 +352,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "354fc1a4_b010c185",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-14T15:36:57Z",
+      "side": 1,
+      "message": "Perfect, `array.init_static` is accepted by `wasm-as` for generating the binary. I still assert the new name `array.new_fixed` for the disassembler output.",
+      "parentUuid": "05598c6c_f1b361fc",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ede300c2_d462c139",
@@ -329,6 +401,24 @@
       "side": 1,
       "message": "The `_static` suffix is outdated, sounds like Binaryen hasn\u0027t caught up yet.",
       "parentUuid": "ede300c2_d462c139",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21119da1_2be7695c",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-14T15:36:57Z",
+      "side": 1,
+      "message": "Ack: Keeping as-is, asserting `ref.test`/`ref.cast` in the disassembler output.",
+      "parentUuid": "044823ec_24108763",
       "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -404,6 +494,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bb222a6_6d2f9e64",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-14T15:36:57Z",
+      "side": 1,
+      "message": "Done: I manually encoded `ref.test null` and `ref.cast null` in the module (you were right, good that it is hand-editable) and added them to the output expectation.",
+      "parentUuid": "a8c44b0b_f36e53b9",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca9cc06e_de79a87f",
@@ -439,6 +547,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5253dc56_ef39e105",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-14T15:36:57Z",
+      "side": 1,
+      "message": "Ack: Kept as-is, without `_static`.",
+      "parentUuid": "f3a3721d_2c7b2fa4",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2224a7da_c800339e",
@@ -470,6 +596,24 @@
       "side": 1,
       "message": "TODO is good, `br_on_cast null` isn\u0027t implemented yet.",
       "parentUuid": "2224a7da_c800339e",
+      "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdafa235_36d35743",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-14T15:36:57Z",
+      "side": 1,
+      "message": "Done: Added TODO in output expectation.",
+      "parentUuid": "31d5bbee_d1c466fa",
       "revId": "3e3a20ce992ff0137232d07e29ccb1f232d2f27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

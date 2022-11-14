@@ -34,6 +34,24 @@
       "parentUuid": "02f1309b_772f6580",
       "revId": "9d3d4ffacb841820ec1e37a7911fbb0c627d14a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0fd5948_03ccf7a0",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-mvp.wat.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2022-11-14T15:36:57Z",
+      "side": 0,
+      "message": "Good point. I added a TODO in the `wasm-disassembler-unittest.cc` with this exact list for future reference (but won\u0027t work on it now, since it is not high-priority).",
+      "parentUuid": "8825bd8e_6405e56c",
+      "revId": "9d3d4ffacb841820ec1e37a7911fbb0c627d14a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
