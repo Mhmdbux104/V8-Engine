@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3243f11_73f54b07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-14T09:46:06Z",
+      "side": 1,
+      "message": "n",
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d6137da_0d6a9a0e",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Why? If somebone wants cppgc young generation, they need minor MC.",
       "parentUuid": "4d6137da_0d6a9a0e",
+      "range": {
+        "startLine": 1339,
+        "startChar": 0,
+        "endLine": 1339,
+        "endChar": 18
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ec18e5_57c4f55c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-14T09:46:06Z",
+      "side": 1,
+      "message": "Like I wrote, I\u0027m concerned about accidentally enabling MinorMC before it\u0027s ready.\nNeg neg implication means we can enable them separately with the safety rail of disabling cppgc young gen if minormc is disabled.",
+      "parentUuid": "2748fa14_68ede83e",
       "range": {
         "startLine": 1339,
         "startChar": 0,
