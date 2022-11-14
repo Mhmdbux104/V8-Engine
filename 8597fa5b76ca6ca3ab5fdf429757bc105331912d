@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae69432f_0a30535c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-14T12:26:27Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d6137da_0d6a9a0e",
@@ -112,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dcc2eb9_d62960f4",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-14T12:26:27Z",
+      "side": 1,
+      "message": "Done. I decided to reuse the |collection_type_| optional for that to minimize invariant checks.",
+      "parentUuid": "a0914ec8_18725eb1",
+      "range": {
+        "startLine": 754,
+        "startChar": 6,
+        "endLine": 754,
+        "endChar": 29
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1ee31b8_9919ee12",
@@ -135,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cdb8fbb_8a54eed5",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-14T12:26:27Z",
+      "side": 1,
+      "message": "I\u0027d assume concurrent marking would be enough. I\u0027ve added a TODO in Marker::StartMarking to consider bailing out for kMinor.",
+      "parentUuid": "d1ee31b8_9919ee12",
+      "range": {
+        "startLine": 822,
+        "startChar": 14,
+        "endLine": 822,
+        "endChar": 45
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17595eaf_84cc1f50",
@@ -148,6 +213,30 @@
       "writtenOn": "2022-11-11T22:58:50Z",
       "side": 1,
       "message": "Shouldn\u0027t you check v8_flags (lines 840-842 below) in this case as well?",
+      "range": {
+        "startLine": 830,
+        "startChar": 4,
+        "endLine": 830,
+        "endChar": 10
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "007a0f34_f52b1145",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-14T12:26:27Z",
+      "side": 1,
+      "message": "good catch, thanks",
+      "parentUuid": "17595eaf_84cc1f50",
       "range": {
         "startLine": 830,
         "startChar": 4,
@@ -205,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b32e057_1e1acf68",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5825,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-14T12:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba147231_36bd4a64",
+      "range": {
+        "startLine": 5825,
+        "startChar": 15,
+        "endLine": 5825,
+        "endChar": 23
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a09c4ef7_c45f85ce",
@@ -218,6 +331,30 @@
       "writtenOn": "2022-11-11T22:58:50Z",
       "side": 1,
       "message": "nit: MINOR_MC_MARK_EMBEDDER_PROLOGUE and MINOR_MC_MARK_EMBEDDER_TRACING to align with the rest of the scopes?",
+      "range": {
+        "startLine": 654,
+        "startChar": 4,
+        "endLine": 654,
+        "endChar": 32
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c759ff31_22f2ceeb",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-14T12:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a09c4ef7_c45f85ce",
       "range": {
         "startLine": 654,
         "startChar": 4,

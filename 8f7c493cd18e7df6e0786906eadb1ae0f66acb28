@@ -22,6 +22,30 @@
       },
       "revId": "8f7c493cd18e7df6e0786906eadb1ae0f66acb28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5759dc9_5f66bb94",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2275,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-14T12:26:27Z",
+      "side": 0,
+      "message": "I don\u0027t think we would, given the current regression and only a minor memory improvement due to v8 roots. So I would rather drop and not support it.",
+      "parentUuid": "1774e326_41a21643",
+      "range": {
+        "startLine": 2275,
+        "startChar": 31,
+        "endLine": 2275,
+        "endChar": 49
+      },
+      "revId": "8f7c493cd18e7df6e0786906eadb1ae0f66acb28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
