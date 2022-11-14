@@ -180,6 +180,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9009e063_16a1b4ab",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-14T14:32:30Z",
+      "side": 1,
+      "message": "\u003e I would assume that incremental marking was stable when you worked on concurrent marking. \n\nWe would\u0027ve always implemented it as regular dependency, I think. \n\n\u003eThe difference in my opinion is that in this case both features are still a WIP. My concern is that one WIP feature accidentally enables another WIP feature that is not ready for it. If MinorMC was stable, as I assume incremental marking was, then I wouldn\u0027t be concerned about it.\n\u003e \n\u003e What is the downside of using a neg neg implication here (which to me seems safer)?\n\nNEG_NEG will mean that you need both flags to enable it. `--cppgc-young-generation` simply wouldn\u0027t enable what it should. At best it would crash somehwere in a CHECK telling you to add `--minor-mc` as well.\n\nI personally think that\u0027s surprising given all the other flags and how they work.",
+      "parentUuid": "604851f1_14e5520c",
+      "range": {
+        "startLine": 1339,
+        "startChar": 0,
+        "endLine": 1339,
+        "endChar": 18
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0914ec8_18725eb1",
         "filename": "src/heap/cppgc-js/cpp-heap.cc",
         "patchSetId": 3
