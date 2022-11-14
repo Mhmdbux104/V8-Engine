@@ -25,15 +25,38 @@ RELAXED_SMI_ACCESSORS(FreeSpace, size, kSizeOffset)
 
 int FreeSpace::Size() { return size(kRelaxedLoad); }
 
-FreeSpace FreeSpace::next() {
+FreeSpace FreeSpace::next() const {
   DCHECK(IsValid());
+#ifdef V8_EXTERNAL_CODE_SPACE
+  int32_t diff_to_next = RELAXED_READ_INT32_FIELD(*this, kNextOffset);
+  if (diff_to_next == 0) {
+    return FreeSpace();
+  }
+  Address next_ptr = ptr() + diff_to_next * kObjectAlignment;
+  DCHECK(HAS_STRONG_HEAP_OBJECT_TAG(next_ptr));
+  return FreeSpace::unchecked_cast(Object(next_ptr));
+#else
   return FreeSpace::unchecked_cast(
       TaggedField<Object, kNextOffset>::load(*this));
+#endif  // V8_EXTERNAL_CODE_SPACE
 }
 
 void FreeSpace::set_next(FreeSpace next) {
   DCHECK(IsValid());
-  RELAXED_WRITE_FIELD(*this, kNextOffset, next);
+#ifdef V8_EXTERNAL_CODE_SPACE
+  if (next.is_null()) {
+    RELAXED_WRITE_INT32_FIELD(*this, kNextOffset, 0);
+    return;
+  }
+  intptr_t diff_to_next = next.ptr() - ptr();
+  DCHECK(IsAligned(diff_to_next, kObjectAlignment));
+  diff_to_next = diff_to_next / kObjectAlignment;
+  DCHECK(is_int32(diff_to_next));
+  RELAXED_WRITE_INT32_FIELD(*this, kNextOffset,
+                            static_cast<int32_t>(diff_to_next));
+#else
+  TaggedField<Object, kNextOffset>::Relaxed_Store(*this, next);
+#endif  // V8_EXTERNAL_CODE_SPACE
 }
 
 FreeSpace FreeSpace::cast(HeapObject o) {
@@ -46,7 +69,7 @@ FreeSpace FreeSpace::unchecked_cast(const Object o) {
   return base::bit_cast<FreeSpace>(o);
 }
 
-bool FreeSpace::IsValid() {
+bool FreeSpace::IsValid() const {
   Heap* heap = GetHeapFromWritableObject(*this);
   Object free_space_map =
       Isolate::FromHeap(heap)->root(RootIndex::kFreeSpaceMap);
