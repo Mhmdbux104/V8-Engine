@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f25d6b6_00db3be8",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-14T09:30:40Z",
+      "side": 0,
+      "message": "This and the next were wrong. But we also don\u0027t test for ppc and s390 on our bots to detect that.",
+      "range": {
+        "startLine": 254,
+        "startChar": 43,
+        "endLine": 254,
+        "endChar": 68
+      },
+      "revId": "1c3b8975a4f986e4c0b07b9704ae39704c614eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

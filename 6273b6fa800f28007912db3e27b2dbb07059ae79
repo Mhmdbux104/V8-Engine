@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ba6071_4ed3545b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-14T09:30:40Z",
+      "side": 1,
+      "message": "PTAL.\nMaya and Leszek as gcmole owners.\nLiviu and Alex for Python readability and consistency.",
+      "revId": "6273b6fa800f28007912db3e27b2dbb07059ae79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "838d659f_e905be38",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-14T09:30:40Z",
+      "side": 1,
+      "message": "Now we directly look for the respective architectures beforehand, instead of resolving this later.",
+      "range": {
+        "startLine": 234,
+        "startChar": 36,
+        "endLine": 234,
+        "endChar": 62
+      },
+      "revId": "6273b6fa800f28007912db3e27b2dbb07059ae79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c161fba_891cf7f2",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-14T09:30:40Z",
+      "side": 1,
+      "message": "The implementation here orients on the structure of existing processors. Didn\u0027t invest into improving this yet.\n\nThe files will be at max the two files listed above. Either both in the presubmit check running in CI, or only the changed ones in the presubmit check on upload.",
+      "range": {
+        "startLine": 733,
+        "startChar": 25,
+        "endLine": 733,
+        "endChar": 30
+      },
+      "revId": "6273b6fa800f28007912db3e27b2dbb07059ae79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
