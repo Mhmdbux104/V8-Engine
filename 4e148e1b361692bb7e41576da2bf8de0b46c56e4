@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79038a39_f042f9a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-14T10:48:32Z",
+      "side": 1,
+      "message": "gcmole +1",
+      "revId": "4e148e1b361692bb7e41576da2bf8de0b46c56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56eb7642_418b9174",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-14T10:48:32Z",
+      "side": 1,
+      "message": "can you add a comment linking this to `build_file_list` in gcmole.py, and vice versa?",
+      "range": {
+        "startLine": 722,
+        "startChar": 6,
+        "endLine": 722,
+        "endChar": 21
+      },
+      "revId": "4e148e1b361692bb7e41576da2bf8de0b46c56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3fa5e7e_62544fbf",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-14T10:48:32Z",
+      "side": 1,
+      "message": "nit: relevant (typo)",
+      "range": {
+        "startLine": 723,
+        "startChar": 11,
+        "endLine": 723,
+        "endChar": 20
+      },
+      "revId": "4e148e1b361692bb7e41576da2bf8de0b46c56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
