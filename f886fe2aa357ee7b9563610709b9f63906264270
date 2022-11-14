@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "770c864b_b3577e53",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-14T16:53:48Z",
+      "side": 1,
+      "message": "Just because there is no \"below\" at the moment does not mean that no \"below\" will get introduced in the future. The `reset()` is to avoid problems in a possible future.",
+      "parentUuid": "c18c5026_b0c24ce3",
+      "revId": "f886fe2aa357ee7b9563610709b9f63906264270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2acd2cc_fafacce6",
@@ -189,6 +207,30 @@
       "side": 1,
       "message": "Yes, this is potentially a dangling pointer, which is fine as long we do not dereference it.\n\nOf course it\u0027s never \"necessary\" to skip unneeded work, but it\u0027s also not necessary to do additional work that can be avoided. As so often it\u0027s a tradeoff between code maintainability and performance. I like the previous approach better than keeping two `shared_ptr`s alive for no real reason. I changed the pointer type to `void*` though to prevent any dereferencing, and added a comment.\nDoes this work for you?",
       "parentUuid": "16c3ec8b_8d1dbb1e",
+      "range": {
+        "startLine": 1263,
+        "startChar": 6,
+        "endLine": 1263,
+        "endChar": 10
+      },
+      "revId": "f886fe2aa357ee7b9563610709b9f63906264270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83cd702_9afac2dc",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-14T16:53:48Z",
+      "side": 1,
+      "message": "That\u0027s another bikeshedding discussion, not worth spending much time on it. Do what you think is best. I don\u0027t think there is a better or worse here, other than personal preference.",
+      "parentUuid": "1bedda7a_17be29a5",
       "range": {
         "startLine": 1263,
         "startChar": 6,
