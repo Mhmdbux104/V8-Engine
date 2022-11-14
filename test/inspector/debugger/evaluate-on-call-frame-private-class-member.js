@@ -1,0 +1,32 @@
+// Copyright 2022 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+const {session, contextGroup, Protocol} =
+  InspectorTest.start(`Evaluate private class member out of class scope`);
+
+(async () => {
+  await Protocol.Debugger.enable();
+  contextGroup.addScript(`
+  class A {
+    #name = 1;
+    constructor() {
+    }
+  }
+  const a = new A();
+  debugger;
+  `, 0, 0, 'test.js');
+
+  Protocol.Debugger.enable();
+  Protocol.Runtime.evaluate({expression: 'run()'});
+
+  const {params: {callFrames}} = await Protocol.Debugger.oncePaused();
+  const frame = callFrames[0];
+  InspectorTest.logObject(frame);
+
+  const { result: { result } } =
+    await Protocol.Debugger.evaluateOnCallFrame({ callFrameId: frame.callFrameId, expression: 'this.#name' });
+  InspectorTest.logMessage(result);
+
+  InspectorTest.completeTest();
+})();

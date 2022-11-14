@@ -1,0 +1,60 @@
+Evaluate private class member out of class scope
+{
+    callFrameId : 1.1.0
+    canBeRestarted : true
+    functionLocation : {
+        columnNumber : 0
+        lineNumber : 0
+        scriptId : 3
+    }
+    functionName : 
+    location : {
+        columnNumber : 2
+        lineNumber : 7
+        scriptId : 3
+    }
+    scopeChain : [
+        [0] : {
+            endLocation : {
+                columnNumber : 2
+                lineNumber : 8
+                scriptId : 3
+            }
+            object : {
+                className : Object
+                description : Object
+                objectId : 1.1.1
+                type : object
+            }
+            startLocation : {
+                columnNumber : 0
+                lineNumber : 0
+                scriptId : 3
+            }
+            type : script
+        }
+        [1] : {
+            object : {
+                className : global
+                description : global
+                objectId : 1.1.2
+                type : object
+            }
+            type : global
+        }
+    ]
+    this : {
+        className : global
+        description : global
+        objectId : 1.1.3
+        type : object
+    }
+    url : 
+}
+{
+    className : SyntaxError
+    description : SyntaxError: Private field '#name' must be declared in an enclosing class     at test.js:8:3
+    objectId : <objectId>
+    subtype : error
+    type : object
+}
