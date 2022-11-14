@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8256f60a_e7d45390",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-14T14:34:42Z",
+      "side": 1,
+      "message": "PTAL! Needed for reducing FunctionProtoApply.",
+      "revId": "c4df15ce3ab971e251d0b9249dc32625d623ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
