@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14730021_fbc4aa96",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2022-11-14T13:34:10Z",
+      "side": 0,
+      "message": "Why is it OK for the files to be distinct?",
+      "revId": "b687a05920871bf8e081223b260acdcb72a2451b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
