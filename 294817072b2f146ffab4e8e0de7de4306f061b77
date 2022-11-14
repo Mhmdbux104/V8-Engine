@@ -16,6 +16,24 @@
       "message": "Hi Camillo, please take a look!\nRelated to our discussion here: https://chromium-review.googlesource.com/c/v8/v8/+/3993532\n\nThis enables class Processor to use BigInts if it is instantiated with useBigInt\u003dtrue flag (shows unsafe integer warning otherwise).\n\nThis doesn\u0027t cover all methods of the class Processor yet.",
       "revId": "294817072b2f146ffab4e8e0de7de4306f061b77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91efc1e9_815cbba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-14T15:03:01Z",
+      "side": 1,
+      "message": "I am still not sure how to test the following events (not very familiar with logging features of V8):\n\nshared-library\nfeedback-vector\ncode-deopt\ncode-move\ncode-delete\ncode-disassemble\nsfi-move\ntick\ntimer-event-start\ntimer-event-end\n\nI need to write a test similar to test/mjsunit/tools/processor.mjs to make sure those events are emitted, so that I can make the corresponding Processor methods (processSharedLibrary, processFeedbackVector etc) use bigints as well.\n\n(I have tried using %DeoptimizeFunction \u0026 %DeoptimizeNow in test/mjsunit/tools/processor.mjs, but those don\u0027t seem to produce code-deopt event.Also tried working with Dates to produce timer-event-start/timer-event-end, but that was unsuccessful either.)\n\nAny advice on what JS code would cause those events to be emitted?",
+      "parentUuid": "80c10219_a584c238",
+      "revId": "294817072b2f146ffab4e8e0de7de4306f061b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
