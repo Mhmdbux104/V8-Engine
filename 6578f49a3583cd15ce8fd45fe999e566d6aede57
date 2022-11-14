@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7814b5e_06cf6709",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-14T20:04:10Z",
+      "side": 1,
+      "message": "These are the minimally-intrusive parts of the bigger experimental CL we discussed today. Let\u0027s land this as a first step. It looks like a lot of code, but almost all of it is created by copy-paste and s/32/64/. PTAL.\n\nOn the microbenchmark I was looking at, this improves the score from 1.4 to 6.3 (4.5x)!",
+      "revId": "6578f49a3583cd15ce8fd45fe999e566d6aede57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
