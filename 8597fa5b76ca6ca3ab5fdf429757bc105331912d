@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0eed662_d1b0d97c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-14T12:38:47Z",
+      "side": 1,
+      "message": "We generally enable all deps of a feature and I don\u0027t see why this one is different. (--concurrent-marking \u003d\u003e --incremental-marking)\n\nWhy is this one different?",
+      "parentUuid": "62ec18e5_57c4f55c",
+      "range": {
+        "startLine": 1339,
+        "startChar": 0,
+        "endLine": 1339,
+        "endChar": 18
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0914ec8_18725eb1",
         "filename": "src/heap/cppgc-js/cpp-heap.cc",
         "patchSetId": 3
