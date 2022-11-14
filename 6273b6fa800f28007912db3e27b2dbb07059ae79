@@ -110,6 +110,30 @@
       },
       "revId": "6273b6fa800f28007912db3e27b2dbb07059ae79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0096ee4e_99b81984",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-14T19:05:31Z",
+      "side": 1,
+      "message": "IIUC, the implementation doesn\u0027t walk the entire project but checks for the path prefix only. As this prefix check only gets files which already pass \u0027IsRelevant\u0027, it might be less wasteful by a few cpu ticks [1].\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/v8_presubmit.py;l\u003d248?q\u003dsourcefileprocessor\u0026ss\u003dchromium",
+      "parentUuid": "e7a5cf01_a53bd23f",
+      "range": {
+        "startLine": 733,
+        "startChar": 25,
+        "endLine": 733,
+        "endChar": 30
+      },
+      "revId": "6273b6fa800f28007912db3e27b2dbb07059ae79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
