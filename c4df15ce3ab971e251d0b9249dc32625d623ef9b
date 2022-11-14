@@ -110,6 +110,30 @@
       },
       "revId": "c4df15ce3ab971e251d0b9249dc32625d623ef9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d50802_c10ccb10",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2950,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-14T15:30:04Z",
+      "side": 1,
+      "message": "I don\u0027t see why TryReduceBuiltin is safe, what if someone calls `string.charCodeAt(...[0])`?",
+      "parentUuid": "4f0dddf1_5fe65e7c",
+      "range": {
+        "startLine": 2950,
+        "startChar": 31,
+        "endLine": 2950,
+        "endChar": 41
+      },
+      "revId": "c4df15ce3ab971e251d0b9249dc32625d623ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
