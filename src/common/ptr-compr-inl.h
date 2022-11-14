@@ -31,57 +31,81 @@ Address PtrComprCageBase::address() const {
 //
 
 // static
-Address V8HeapCompressionScheme::GetPtrComprCageBaseAddress(
+template <typename Tag>
+Address V8HeapCompressionSchemeImpl<Tag>::GetPtrComprCageBaseAddress(
     Address on_heap_addr) {
   return RoundDown<kPtrComprCageBaseAlignment>(on_heap_addr);
 }
 
 // static
-Address V8HeapCompressionScheme::GetPtrComprCageBaseAddress(
+template <typename Tag>
+Address V8HeapCompressionSchemeImpl<Tag>::GetPtrComprCageBaseAddress(
     PtrComprCageBase cage_base) {
   return cage_base.address();
 }
 
+#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 // static
-Tagged_t V8HeapCompressionScheme::CompressTagged(Address tagged) {
+template <typename Tag>
+Address V8HeapCompressionSchemeImpl<Tag>::base() {
+  return reinterpret_cast<Address>(V8_ASSUME_ALIGNED(
+      reinterpret_cast<void*>(base_), kPtrComprCageBaseAlignment));
+}
+#endif
+
+// static
+template <typename Tag>
+Tagged_t V8HeapCompressionSchemeImpl<Tag>::CompressTagged(Address tagged) {
   return static_cast<Tagged_t>(static_cast<uint32_t>(tagged));
 }
 
 // static
-Address V8HeapCompressionScheme::DecompressTaggedSigned(Tagged_t raw_value) {
+template <typename Tag>
+Address V8HeapCompressionSchemeImpl<Tag>::DecompressTaggedSigned(
+    Tagged_t raw_value) {
   // For runtime code the upper 32-bits of the Smi value do not matter.
   return static_cast<Address>(raw_value);
 }
 
 // static
+template <typename Tag>
 template <typename TOnHeapAddress>
-Address V8HeapCompressionScheme::DecompressTaggedPointer(
+Address V8HeapCompressionSchemeImpl<Tag>::DecompressTaggedPointer(
     TOnHeapAddress on_heap_addr, Tagged_t raw_value) {
+#if defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE) && \
+    !defined(V8_COMPRESS_POINTERS_DONT_USE_BASE)
+  return base() | static_cast<Address>(raw_value);
+#else
   return GetPtrComprCageBaseAddress(on_heap_addr) +
          static_cast<Address>(raw_value);
+#endif
 }
 
 // static
+template <typename Tag>
 template <typename TOnHeapAddress>
-Address V8HeapCompressionScheme::DecompressTaggedAny(
+Address V8HeapCompressionSchemeImpl<Tag>::DecompressTaggedAny(
     TOnHeapAddress on_heap_addr, Tagged_t raw_value) {
   return DecompressTaggedPointer(on_heap_addr, raw_value);
 }
 
 // static
+template <typename Tag>
 template <typename ProcessPointerCallback>
-void V8HeapCompressionScheme::ProcessIntermediatePointers(
+void V8HeapCompressionSchemeImpl<Tag>::ProcessIntermediatePointers(
     PtrComprCageBase cage_base, Address raw_value,
     ProcessPointerCallback callback) {
   // If pointer compression is enabled, we may have random compressed pointers
   // on the stack that may be used for subsequent operations.
   // Extract, decompress and trace both halfwords.
-  Address decompressed_low = V8HeapCompressionScheme::DecompressTaggedPointer(
-      cage_base, static_cast<Tagged_t>(raw_value));
+  Address decompressed_low =
+      V8HeapCompressionSchemeImpl<Tag>::DecompressTaggedPointer(
+          cage_base, static_cast<Tagged_t>(raw_value));
   callback(decompressed_low);
-  Address decompressed_high = V8HeapCompressionScheme::DecompressTaggedPointer(
-      cage_base,
-      static_cast<Tagged_t>(raw_value >> (sizeof(Tagged_t) * CHAR_BIT)));
+  Address decompressed_high =
+      V8HeapCompressionSchemeImpl<Tag>::DecompressTaggedPointer(
+          cage_base,
+          static_cast<Tagged_t>(raw_value >> (sizeof(Tagged_t) * CHAR_BIT)));
   callback(decompressed_high);
 }
 
@@ -102,37 +126,45 @@ GetPtrComprCageBaseFromOnHeapAddress(Address address) {
 //
 
 // static
-Address V8HeapCompressionScheme::GetPtrComprCageBaseAddress(
+template <typename Tag>
+Address V8HeapCompressionSchemeImpl<Tag>::GetPtrComprCageBaseAddress(
     Address on_heap_addr) {
   UNREACHABLE();
 }
 
 // static
-Tagged_t V8HeapCompressionScheme::CompressTagged(Address tagged) {
+template <typename Tag>
+Tagged_t V8HeapCompressionSchemeImpl<Tag>::CompressTagged(Address tagged) {
   UNREACHABLE();
 }
 
 // static
-Address V8HeapCompressionScheme::DecompressTaggedSigned(Tagged_t raw_value) {
+template <typename Tag>
+Address V8HeapCompressionSchemeImpl<Tag>::DecompressTaggedSigned(
+    Tagged_t raw_value) {
   UNREACHABLE();
 }
 
+// static
+template <typename Tag>
 template <typename TOnHeapAddress>
-Address V8HeapCompressionScheme::DecompressTaggedPointer(
+Address V8HeapCompressionSchemeImpl<Tag>::DecompressTaggedPointer(
     TOnHeapAddress on_heap_addr, Tagged_t raw_value) {
   UNREACHABLE();
 }
 
 // static
+template <typename Tag>
 template <typename TOnHeapAddress>
-Address V8HeapCompressionScheme::DecompressTaggedAny(
+Address V8HeapCompressionSchemeImpl<Tag>::DecompressTaggedAny(
     TOnHeapAddress on_heap_addr, Tagged_t raw_value) {
   UNREACHABLE();
 }
 
 // static
+template <typename Tag>
 template <typename ProcessPointerCallback>
-void V8HeapCompressionScheme::ProcessIntermediatePointers(
+void V8HeapCompressionSchemeImpl<Tag>::ProcessIntermediatePointers(
     PtrComprCageBase cage_base, Address raw_value,
     ProcessPointerCallback callback) {
   UNREACHABLE();

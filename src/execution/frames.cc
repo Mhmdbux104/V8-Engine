@@ -592,7 +592,7 @@ void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
     // The embeded builtins are immovable, so there's no need to update PCs on
     // the stack, just visit the CodeT object.
     Object code = lookup_result.code_data_container();
-    v->VisitRunningCode(FullObjectSlot(&code));
+    v->VisitRootPointer(Root::kStackRoots, "builtin", FullObjectSlot(&code));
     return;
   }
   Code holder = lookup_result.code();
