@@ -247,6 +247,9 @@ void MarkingBarrier::ActivateAll(Heap* heap, bool is_compacting,
         ->global_safepoint()
         ->IterateClientIsolates([](Isolate* client) {
           if (client->is_shared_heap_isolate()) return;
+          // Force the RecordWrite builtin into the incremental marking code
+          // path.
+          client->heap()->SetIsMarkingFlag(true);
           client->heap()->safepoint()->IterateLocalHeaps(
               [](LocalHeap* local_heap) {
                 local_heap->marking_barrier()->ActivateShared();
@@ -289,6 +292,12 @@ void MarkingBarrier::DeactivateAll(Heap* heap) {
         ->global_safepoint()
         ->IterateClientIsolates([](Isolate* client) {
           if (client->is_shared_heap_isolate()) return;
+          // We can't just simply disable the marking barrier for all clients. A
+          // client may still need it to be set for incremental marking in the
+          // local heap.
+          const bool is_marking =
+              client->heap()->incremental_marking()->IsMarking();
+          client->heap()->SetIsMarkingFlag(is_marking);
           client->heap()->safepoint()->IterateLocalHeaps(
               [](LocalHeap* local_heap) {
                 local_heap->marking_barrier()->DeactivateShared();
