@@ -592,7 +592,7 @@ void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
     // The embeded builtins are immovable, so there's no need to update PCs on
     // the stack, just visit the CodeT object.
     Object code = lookup_result.code_data_container();
-    v->VisitRunningCode(FullObjectSlot(&code));
+    v->VisitRootPointer(Root::kStackRoots, "builtin", FullObjectSlot(&code));
     return;
   }
   Code holder = lookup_result.code();
@@ -1116,7 +1116,7 @@ void VisitSpillSlot(Isolate* isolate, RootVisitor* v,
         HeapObject raw = HeapObject::cast(Object(*spill_slot.location()));
         MapWord map_word = raw.map_word(cage_base, kRelaxedLoad);
         HeapObject forwarded = map_word.IsForwardingAddress()
-                                   ? map_word.ToForwardingAddress()
+                                   ? map_word.ToForwardingAddress(raw)
                                    : raw;
         bool is_self_forwarded =
             forwarded.map_word(cage_base, kRelaxedLoad).ptr() ==
@@ -1132,7 +1132,7 @@ void VisitSpillSlot(Isolate* isolate, RootVisitor* v,
           MapWord fwd_map_map_word =
               forwarded_map.map_word(cage_base, kRelaxedLoad);
           if (fwd_map_map_word.IsForwardingAddress()) {
-            forwarded_map = fwd_map_map_word.ToForwardingAddress();
+            forwarded_map = fwd_map_map_word.ToForwardingAddress(forwarded_map);
           }
           CHECK(forwarded_map.IsMap(cage_base));
         }

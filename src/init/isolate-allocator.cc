@@ -71,6 +71,17 @@ void IsolateAllocator::FreeProcessWidePtrComprCageForTesting() {
 }
 #endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 
+#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+template <>
+uintptr_t V8HeapCompressionSchemeImpl<MainCageTag>::base_;
+
+#ifdef V8_EXTERNAL_CODE_SPACE
+template <>
+uintptr_t V8HeapCompressionSchemeImpl<CodeCageTag>::base_;
+#endif  // V8_EXTERNAL_CODE_SPACE
+
+#endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+
 // static
 void IsolateAllocator::InitializeOncePerProcess() {
 #ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
@@ -94,7 +105,8 @@ void IsolateAllocator::InitializeOncePerProcess() {
         "Failed to reserve virtual memory for process-wide V8 "
         "pointer compression cage");
   }
-#endif
+  V8HeapCompressionScheme::base_ = GetProcessWidePtrComprCage()->base();
+#endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 }
 
 IsolateAllocator::IsolateAllocator() {

@@ -28,7 +28,7 @@ class FreeSpace : public TorqueGeneratedFreeSpace<FreeSpace, HeapObject> {
   inline int Size();
 
   // Accessors for the next field.
-  inline FreeSpace next();
+  inline FreeSpace next() const;
   inline void set_next(FreeSpace next);
 
   inline static FreeSpace cast(HeapObject obj);
@@ -40,7 +40,7 @@ class FreeSpace : public TorqueGeneratedFreeSpace<FreeSpace, HeapObject> {
   class BodyDescriptor;
 
  private:
-  inline bool IsValid();
+  inline bool IsValid() const;
 
   TQ_OBJECT_CONSTRUCTORS(FreeSpace)
 };
