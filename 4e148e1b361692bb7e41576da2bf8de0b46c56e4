@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d83737_bfe4f95d",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-14T12:17:21Z",
+      "side": 1,
+      "message": "Done. Also added some more doc string.",
+      "parentUuid": "56eb7642_418b9174",
+      "range": {
+        "startLine": 722,
+        "startChar": 6,
+        "endLine": 722,
+        "endChar": 21
+      },
+      "revId": "4e148e1b361692bb7e41576da2bf8de0b46c56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3fa5e7e_62544fbf",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e655a59_fdcc6e5a",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-14T12:17:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3fa5e7e_62544fbf",
+      "range": {
+        "startLine": 723,
+        "startChar": 11,
+        "endLine": 723,
+        "endChar": 20
+      },
+      "revId": "4e148e1b361692bb7e41576da2bf8de0b46c56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a87cc857_72f101dc",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-11-14T10:50:01Z",
       "side": 1,
       "message": "nit: `check` to be consistent.",
+      "range": {
+        "startLine": 827,
+        "startChar": 37,
+        "endLine": 827,
+        "endChar": 38
+      },
+      "revId": "4e148e1b361692bb7e41576da2bf8de0b46c56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ec55a3_005fc741",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-14T12:17:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a87cc857_72f101dc",
       "range": {
         "startLine": 827,
         "startChar": 37,
