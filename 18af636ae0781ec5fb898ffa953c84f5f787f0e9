@@ -16,6 +16,57 @@
       "message": "I\u0027ve introduced the LABEL_BLOCK macro ;)",
       "revId": "18af636ae0781ec5fb898ffa953c84f5f787f0e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81762a6e_b5da273b",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 90
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-14T11:46:42Z",
+      "side": 1,
+      "message": "I think we should apply `LABEL_BLOCK` consistently. For this CL, at least everywhere in this new file.",
+      "revId": "18af636ae0781ec5fb898ffa953c84f5f787f0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2f0d0d_709465e9",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 90
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-14T11:46:42Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s a bit less surprising with curly braces. For a reader who doesn\u0027t know that `LABEL_BLOCK` is supposed to be a kind of control flow primitive.",
+      "revId": "18af636ae0781ec5fb898ffa953c84f5f787f0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5245fd50_940f3bd6",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 90
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-14T11:46:42Z",
+      "side": 1,
+      "message": "Could we add `ShouldSkipOptimizationStep` here? Also for `ReduceTrapIf`.",
+      "revId": "18af636ae0781ec5fb898ffa953c84f5f787f0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
