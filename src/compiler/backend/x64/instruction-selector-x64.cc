@@ -1434,6 +1434,32 @@ void VisitMod(InstructionSelector* selector, Node* node, ArchOpcode opcode) {
       g.UseUniqueRegister(node->InputAt(1)), arraysize(temps), temps);
 }
 
+void VisitDivMod(InstructionSelector* selector, Node* node, ArchOpcode opcode) {
+  X64OperandGenerator g(selector);
+  Node* div = NodeProperties::FindProjection(node, 0);
+  Node* mod = NodeProperties::FindProjection(node, 1);
+  if (div && mod) {
+    InstructionOperand inputs[] = {g.UseFixed(node->InputAt(0), rax),
+                                   g.UseUniqueRegister(node->InputAt(1))};
+    InstructionOperand outputs[] = {g.DefineAsFixed(div, rax),
+                                    g.DefineAsFixed(mod, rdx)};
+    InstructionOperand* temps = nullptr;
+    selector->Emit(opcode, 2, outputs, 2, inputs, 0, temps);
+  } else if (div) {
+    InstructionOperand temps[] = {g.TempRegister(rdx)};
+    selector->Emit(
+        opcode, g.DefineAsFixed(node, rax), g.UseFixed(node->InputAt(0), rax),
+        g.UseUniqueRegister(node->InputAt(1)), arraysize(temps), temps);
+  } else if (mod) {
+    InstructionOperand temps[] = {g.TempRegister(rax)};
+    selector->Emit(
+        opcode, g.DefineAsFixed(node, rdx), g.UseFixed(node->InputAt(0), rax),
+        g.UseUniqueRegister(node->InputAt(1)), arraysize(temps), temps);
+  } else {
+    UNREACHABLE();  // Should have eliminated the node if it wasn't used.
+  }
+}
+
 }  // namespace
 
 void InstructionSelector::VisitInt32Mul(Node* node) {
@@ -1517,6 +1543,22 @@ void InstructionSelector::VisitUint32Mod(Node* node) {
 
 void InstructionSelector::VisitUint64Mod(Node* node) {
   VisitMod(this, node, kX64Udiv);
+}
+
+void InstructionSelector::VisitInt32DivMod(Node* node) {
+  VisitDivMod(this, node, kX64Idiv32);
+}
+
+void InstructionSelector::VisitInt64DivMod(Node* node) {
+  VisitDivMod(this, node, kX64Idiv);
+}
+
+void InstructionSelector::VisitUint32DivMod(Node* node) {
+  VisitDivMod(this, node, kX64Udiv32);
+}
+
+void InstructionSelector::VisitUint64DivMod(Node* node) {
+  VisitDivMod(this, node, kX64Udiv);
 }
 
 void InstructionSelector::VisitUint32MulHigh(Node* node) {

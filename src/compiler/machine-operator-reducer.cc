@@ -237,9 +237,19 @@ Node* MachineOperatorReducer::Word32Sar(Node* lhs, uint32_t rhs) {
   return graph()->NewNode(machine()->Word32Sar(), lhs, Uint32Constant(rhs));
 }
 
+Node* MachineOperatorReducer::Word64Sar(Node* lhs, uint32_t rhs) {
+  if (rhs == 0) return lhs;
+  return graph()->NewNode(machine()->Word64Sar(), lhs, Uint32Constant(rhs));
+}
+
 Node* MachineOperatorReducer::Word32Shr(Node* lhs, uint32_t rhs) {
   if (rhs == 0) return lhs;
   return graph()->NewNode(machine()->Word32Shr(), lhs, Uint32Constant(rhs));
+}
+
+Node* MachineOperatorReducer::Word64Shr(Node* lhs, uint32_t rhs) {
+  if (rhs == 0) return lhs;
+  return graph()->NewNode(machine()->Word64Shr(), lhs, Uint32Constant(rhs));
 }
 
 Node* MachineOperatorReducer::Word32Equal(Node* lhs, Node* rhs) {
@@ -258,14 +268,30 @@ Node* MachineOperatorReducer::Int32Add(Node* lhs, Node* rhs) {
   return reduction.Changed() ? reduction.replacement() : node;
 }
 
+Node* MachineOperatorReducer::Int64Add(Node* lhs, Node* rhs) {
+  Node* const node = graph()->NewNode(machine()->Int64Add(), lhs, rhs);
+  Reduction const reduction = ReduceInt64Add(node);
+  return reduction.Changed() ? reduction.replacement() : node;
+}
+
 Node* MachineOperatorReducer::Int32Sub(Node* lhs, Node* rhs) {
   Node* const node = graph()->NewNode(machine()->Int32Sub(), lhs, rhs);
   Reduction const reduction = ReduceInt32Sub(node);
   return reduction.Changed() ? reduction.replacement() : node;
 }
 
+Node* MachineOperatorReducer::Int64Sub(Node* lhs, Node* rhs) {
+  Node* const node = graph()->NewNode(machine()->Int64Sub(), lhs, rhs);
+  Reduction const reduction = ReduceInt64Sub(node);
+  return reduction.Changed() ? reduction.replacement() : node;
+}
+
 Node* MachineOperatorReducer::Int32Mul(Node* lhs, Node* rhs) {
   return graph()->NewNode(machine()->Int32Mul(), lhs, rhs);
+}
+
+Node* MachineOperatorReducer::Int64Mul(Node* lhs, Node* rhs) {
+  return graph()->NewNode(machine()->Int64Mul(), lhs, rhs);
 }
 
 Node* MachineOperatorReducer::Int32Div(Node* dividend, int32_t divisor) {
@@ -281,6 +307,21 @@ Node* MachineOperatorReducer::Int32Div(Node* dividend, int32_t divisor) {
     quotient = Int32Sub(quotient, dividend);
   }
   return Int32Add(Word32Sar(quotient, mag.shift), Word32Shr(dividend, 31));
+}
+
+Node* MachineOperatorReducer::Int64Div(Node* dividend, int64_t divisor) {
+  DCHECK_NE(0, divisor);
+  DCHECK_NE(std::numeric_limits<int64_t>::min(), divisor);
+  base::MagicNumbersForDivision<uint64_t> const mag =
+      base::SignedDivisionByConstant(base::bit_cast<uint64_t>(divisor));
+  Node* quotient = graph()->NewNode(machine()->Int64MulHigh(), dividend,
+                                    Uint64Constant(mag.multiplier));
+  if (divisor > 0 && base::bit_cast<int64_t>(mag.multiplier) < 0) {
+    quotient = Int64Add(quotient, dividend);
+  } else if (divisor < 0 && base::bit_cast<int64_t>(mag.multiplier) > 0) {
+    quotient = Int64Sub(quotient, dividend);
+  }
+  return Int64Add(Word64Sar(quotient, mag.shift), Word64Shr(dividend, 63));
 }
 
 Node* MachineOperatorReducer::Uint32Div(Node* dividend, uint32_t divisor) {
@@ -302,6 +343,29 @@ Node* MachineOperatorReducer::Uint32Div(Node* dividend, uint32_t divisor) {
         mag.shift - 1);
   } else {
     quotient = Word32Shr(quotient, mag.shift);
+  }
+  return quotient;
+}
+
+Node* MachineOperatorReducer::Uint64Div(Node* dividend, uint64_t divisor) {
+  DCHECK_LT(0u, divisor);
+  // If the divisor is even, we can avoid using the expensive fixup by shifting
+  // the dividend upfront.
+  unsigned const shift = base::bits::CountTrailingZeros(divisor);
+  dividend = Word64Shr(dividend, shift);
+  divisor >>= shift;
+  // Compute the magic number for the (shifted) divisor.
+  base::MagicNumbersForDivision<uint64_t> const mag =
+      base::UnsignedDivisionByConstant(divisor, shift);
+  Node* quotient = graph()->NewNode(machine()->Uint64MulHigh(), dividend,
+                                    Uint64Constant(mag.multiplier));
+  if (mag.add) {
+    DCHECK_LE(1u, mag.shift);
+    quotient = Word64Shr(
+        Int64Add(Word64Shr(Int64Sub(dividend, quotient), 1), quotient),
+        mag.shift - 1);
+  } else {
+    quotient = Word64Shr(quotient, mag.shift);
   }
   return quotient;
 }
@@ -1303,8 +1367,228 @@ Reduction MachineOperatorReducer::ReduceStore(Node* node) {
   return NoChange();
 }
 
+Reduction MachineOperatorReducer::ReduceInt32DivMod(size_t index, Node* node) {
+  DCHECK(index == 0 || index == 1);
+  Int32BinopMatcher m(node);
+  if (m.left().Is(0)) return Replace(m.left().node());  // 0 / x == 0 % x == 0.
+  if (m.right().Is(1)) {
+    return index == 0 ? Replace(m.left().node())  // x / 1 == x.
+                      : ReplaceInt32(0);          // x % 1 == 0.
+  }
+  if (m.right().Is(-1) && index == 1) return ReplaceInt32(0);  // x % -1 == 0.
+  if (m.LeftEqualsRight()) {
+    if (index == 0) {
+      Node* zero = Int32Constant(0);
+      // TODO(jkummerow): This makes little sense? Just replace with 1?
+      // If we actually end up here with 0/0 we have bigger problems than
+      // constant-folding it to a value other than 1.
+      return Replace(Word32Equal(Word32Equal(m.left().node(), zero), zero));
+    } else {
+      return ReplaceInt32(0);  // x % x == 0.
+    }
+  }
+  if (m.IsFoldable()) {
+    return ReplaceInt32(
+        index == 0 ? base::bits::SignedDiv32(m.left().ResolvedValue(),
+                                             m.right().ResolvedValue())
+                   : base::bits::SignedMod32(m.left().ResolvedValue(),
+                                             m.right().ResolvedValue()));
+  }
+  if (m.right().HasResolvedValue()) {
+    Node* dividend = m.left().node();
+    int32_t divisor = m.right().ResolvedValue();
+    Node* quotient = dividend;
+    if (base::bits::IsPowerOfTwo(Abs(divisor))) {
+      if (index == 0) {
+        uint32_t shift = base::bits::WhichPowerOfTwo(Abs(divisor));
+        DCHECK_NE(0u, shift);
+        if (shift > 1) {
+          quotient = Word32Sar(quotient, 31);
+        }
+        quotient = Int32Add(Word32Shr(quotient, 32u - shift), dividend);
+        quotient = Word32Sar(quotient, shift);
+      } else {
+        DCHECK_EQ(index, 1);
+        uint32_t mask = Abs(divisor) - 1;
+        Node* zero = Int32Constant(0);
+        Diamond d(graph(), common(),
+                  graph()->NewNode(machine()->Int32LessThan(), dividend, zero),
+                  BranchHint::kFalse);
+        return Replace(
+            d.Phi(MachineRepresentation::kWord32,
+                  Int32Sub(zero, Word32And(Int32Sub(zero, dividend), mask)),
+                  Word32And(dividend, mask)));
+      }
+    } else {
+      quotient = Int32Div(quotient, Abs(divisor));
+      if (index == 1) {
+        return Replace(Int32Sub(
+            dividend, Int32Mul(quotient, Int32Constant(Abs(divisor)))));
+      }
+    }
+    DCHECK_EQ(index, 0);
+    return Replace(divisor < 0 ? Int32Sub(Int32Constant(0), quotient)
+                               : quotient);
+  }
+  return NoChange();
+}
+
+Reduction MachineOperatorReducer::ReduceUint32DivMod(size_t index, Node* node) {
+  DCHECK(index == 0 || index == 1);
+  Uint32BinopMatcher m(node);
+  if (m.left().Is(0)) return Replace(m.left().node());  // 0 / x == 0 % x == 0.
+
+  if (m.right().Is(1)) {
+    return index == 0 ? Replace(m.left().node())  // x / 1 == x
+                      : ReplaceUint32(0);         // x % 1 == 0.
+  }
+  if (m.LeftEqualsRight()) {  // x / x => x != 0
+    if (index == 0) {
+      // TODO(jkummerow): This makes little sense? Just replace with 1?
+      // If we actually end up here with 0/0 we have bigger problems than
+      // constant-folding it to a value other than 1.
+      Node* zero = Int32Constant(0);
+      return Replace(Word32Equal(Word32Equal(m.left().node(), zero), zero));
+    } else {
+      return ReplaceInt32(0);  // x % x == 0.
+    }
+  }
+  if (m.IsFoldable()) {
+    return ReplaceUint32(
+        index == 0 ? base::bits::UnsignedDiv32(m.left().ResolvedValue(),
+                                               m.right().ResolvedValue())
+                   : base::bits::UnsignedMod32(m.left().ResolvedValue(),
+                                               m.right().ResolvedValue()));
+  }
+  if (m.right().HasResolvedValue()) {
+    Node* dividend = m.left().node();
+    uint32_t divisor = m.right().ResolvedValue();
+    if (base::bits::IsPowerOfTwo(divisor)) {
+      return Replace(
+          // x / 2^n => x >> n
+          index == 0 ? Word32Shr(dividend, base::bits::WhichPowerOfTwo(divisor))
+                     // x % 2^n == x & 2^n-1
+                     : Word32And(dividend, divisor - 1));
+    } else {
+      Node* quotient = Uint32Div(dividend, divisor);
+      return Replace(
+          index == 0 ? quotient
+                     : Int32Sub(dividend,
+                                Int32Mul(quotient, Uint32Constant(divisor))));
+    }
+  }
+  return NoChange();
+}
+
+Reduction MachineOperatorReducer::ReduceInt64DivMod(size_t index, Node* node) {
+  DCHECK(index == 0 || index == 1);
+  Int64BinopMatcher m(node);
+  if (m.left().Is(0)) return Replace(m.left().node());  // 0 / x == 0 % x == 0.
+  if (m.right().Is(1)) {
+    return index == 0 ? Replace(m.left().node())  // x / 1 == x.
+                      : ReplaceInt64(0);          // x % 1 == 0.
+  }
+  if (m.right().Is(-1) && index == 1) return ReplaceInt64(0);  // x % -1 == 0.
+  if (m.LeftEqualsRight()) {
+    return ReplaceInt64(index == 0 ? 1    // x / x == 1.
+                                   : 0);  // x % x == 0.
+  }
+  if (m.IsFoldable()) {
+    return ReplaceInt64(
+        index == 0 ? base::bits::SignedDiv64(m.left().ResolvedValue(),
+                                             m.right().ResolvedValue())
+                   : base::bits::SignedMod64(m.left().ResolvedValue(),
+                                             m.right().ResolvedValue()));
+  }
+  if (m.right().HasResolvedValue()) {
+    Node* dividend = m.left().node();
+    int64_t divisor = m.right().ResolvedValue();
+    Node* quotient = dividend;
+    if (base::bits::IsPowerOfTwo(Abs(divisor))) {
+      if (index == 0) {
+        uint32_t shift = base::bits::WhichPowerOfTwo(Abs(divisor));
+        DCHECK_NE(0u, shift);
+        if (shift > 1) {
+          quotient = Word64Sar(quotient, 63);
+        }
+        quotient = Int64Add(Word64Shr(quotient, 32u - shift), dividend);
+        quotient = Word64Sar(quotient, shift);
+      } else {
+        DCHECK_EQ(index, 1);
+        uint64_t mask = Abs(divisor) - 1;
+        Node* zero = Int64Constant(0);
+        Diamond d(graph(), common(),
+                  graph()->NewNode(machine()->Int64LessThan(), dividend, zero),
+                  BranchHint::kFalse);
+        return Replace(
+            d.Phi(MachineRepresentation::kWord64,
+                  Int64Sub(zero, Word64And(Int64Sub(zero, dividend), mask)),
+                  Word64And(dividend, mask)));
+      }
+    } else {
+      quotient = Int64Div(quotient, Abs(divisor));
+      if (index == 1) {
+        return Replace(Int64Sub(
+            dividend, Int64Mul(quotient, Int64Constant(Abs(divisor)))));
+      }
+    }
+    DCHECK_EQ(index, 0);
+    return Replace(divisor < 0 ? Int64Sub(Int64Constant(0), quotient)
+                               : quotient);
+  }
+  return NoChange();
+}
+
+Reduction MachineOperatorReducer::ReduceUint64DivMod(size_t index, Node* node) {
+  DCHECK(index == 0 || index == 1);
+  Uint64BinopMatcher m(node);
+  if (m.left().Is(0)) return Replace(m.left().node());  // 0 / x == 0 % x == 0.
+
+  if (m.right().Is(1)) {
+    return index == 0 ? Replace(m.left().node())  // x / 1 == x
+                      : ReplaceUint64(0);         // x % 1 == 0.
+  }
+  if (m.LeftEqualsRight()) {
+    return ReplaceUint64(index == 0 ? 1    // x / x == 1.
+                                    : 0);  // x % x == 0.
+  }
+  if (m.IsFoldable()) {
+    return ReplaceUint64(
+        index == 0 ? base::bits::UnsignedDiv64(m.left().ResolvedValue(),
+                                               m.right().ResolvedValue())
+                   : base::bits::UnsignedMod64(m.left().ResolvedValue(),
+                                               m.right().ResolvedValue()));
+  }
+  if (m.right().HasResolvedValue()) {
+    Node* dividend = m.left().node();
+    uint64_t divisor = m.right().ResolvedValue();
+    if (base::bits::IsPowerOfTwo(divisor)) {
+      return Replace(
+          // x / 2^n == x >> n
+          // x % 2^n == x & 2^n-1
+          index == 0 ? Word64Shr(dividend, base::bits::WhichPowerOfTwo(divisor))
+                     : Word64And(dividend, divisor - 1));
+    } else {
+      Node* quotient = Uint64Div(dividend, divisor);
+      return Replace(
+          index == 0 ? quotient
+                     : Int64Sub(dividend,
+                                Int64Mul(quotient, Uint64Constant(divisor))));
+    }
+  }
+  return NoChange();
+}
+
 Reduction MachineOperatorReducer::ReduceProjection(size_t index, Node* node) {
   switch (node->opcode()) {
+    case IrOpcode::kInt32DivMod:
+      return ReduceInt32DivMod(index, node);
+    case IrOpcode::kUint32DivMod:
+      return ReduceUint32DivMod(index, node);
+    case IrOpcode::kInt64DivMod:
+      return ReduceInt64DivMod(index, node);
+    case IrOpcode::kUint64DivMod:
+      return ReduceUint64DivMod(index, node);
     case IrOpcode::kInt32AddWithOverflow: {
       DCHECK(index == 0 || index == 1);
       Int32BinopMatcher m(node);

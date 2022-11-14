@@ -294,10 +294,12 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(Int32Mul, Operator::kAssociative | Operator::kCommutative, 2, 0, 1)     \
   V(Int32MulHigh, Operator::kAssociative | Operator::kCommutative, 2, 0, 1) \
   V(Int32Div, Operator::kNoProperties, 2, 1, 1)                             \
+  V(Int32DivMod, Operator::kNoProperties, 2, 1, 2)                          \
   V(Int32Mod, Operator::kNoProperties, 2, 1, 1)                             \
   V(Int32LessThan, Operator::kNoProperties, 2, 0, 1)                        \
   V(Int32LessThanOrEqual, Operator::kNoProperties, 2, 0, 1)                 \
   V(Uint32Div, Operator::kNoProperties, 2, 1, 1)                            \
+  V(Uint32DivMod, Operator::kNoProperties, 2, 1, 2)                         \
   V(Uint32LessThan, Operator::kNoProperties, 2, 0, 1)                       \
   V(Uint32LessThanOrEqual, Operator::kNoProperties, 2, 0, 1)                \
   V(Uint32Mod, Operator::kNoProperties, 2, 1, 1)                            \
@@ -319,11 +321,13 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(Int64Mul, Operator::kAssociative | Operator::kCommutative, 2, 0, 1)      \
   V(Int64MulHigh, Operator::kAssociative | Operator::kCommutative, 2, 0, 1)  \
   V(Int64Div, Operator::kNoProperties, 2, 1, 1)                              \
+  V(Int64DivMod, Operator::kNoProperties, 2, 1, 2)                           \
   V(Int64Mod, Operator::kNoProperties, 2, 1, 1)                              \
   V(Int64LessThan, Operator::kNoProperties, 2, 0, 1)                         \
   V(Int64LessThanOrEqual, Operator::kNoProperties, 2, 0, 1)                  \
   V(Uint64MulHigh, Operator::kAssociative | Operator::kCommutative, 2, 0, 1) \
   V(Uint64Div, Operator::kNoProperties, 2, 1, 1)                             \
+  V(Uint64DivMod, Operator::kNoProperties, 2, 1, 2)                          \
   V(Uint64Mod, Operator::kNoProperties, 2, 1, 1)                             \
   V(Uint64LessThan, Operator::kNoProperties, 2, 0, 1)                        \
   V(Uint64LessThanOrEqual, Operator::kNoProperties, 2, 0, 1)

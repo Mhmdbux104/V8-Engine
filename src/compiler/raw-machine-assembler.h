@@ -463,9 +463,13 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
     return AddNode(machine()->Int32MulWithOverflow(), a, b);
   }
   Node* Int32Div(Node* a, Node* b) {
+    //Node* divmod = AddNode(machine()->Int32DivMod(), a, b);
+    //return AddNode(common()->Projection(0), divmod);
     return AddNode(machine()->Int32Div(), a, b);
   }
   Node* Int32Mod(Node* a, Node* b) {
+    // Node* divmod = AddNode(machine()->Int32DivMod(), a, b);
+    // return AddNode(common()->Projection(1), divmod);
     return AddNode(machine()->Int32Mod(), a, b);
   }
   Node* Int32LessThan(Node* a, Node* b) {
@@ -475,6 +479,8 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
     return AddNode(machine()->Int32LessThanOrEqual(), a, b);
   }
   Node* Uint32Div(Node* a, Node* b) {
+    // Node* divmod = AddNode(machine()->Uint32DivMod(), a, b);
+    // return AddNode(common()->Projection(0), divmod);
     return AddNode(machine()->Uint32Div(), a, b);
   }
   Node* Uint32LessThan(Node* a, Node* b) {
@@ -484,6 +490,8 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
     return AddNode(machine()->Uint32LessThanOrEqual(), a, b);
   }
   Node* Uint32Mod(Node* a, Node* b) {
+    // Node* divmod = AddNode(machine()->Uint32DivMod(), a, b);
+    // return AddNode(common()->Projection(1), divmod);
     return AddNode(machine()->Uint32Mod(), a, b);
   }
   Node* Uint32MulHigh(Node* a, Node* b) {
@@ -524,9 +532,13 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
     return AddNode(machine()->Int64MulWithOverflow(), a, b);
   }
   Node* Int64Div(Node* a, Node* b) {
+    // Node* divmod = AddNode(machine()->Int64DivMod(), a, b);
+    // return AddNode(common()->Projection(0), divmod);
     return AddNode(machine()->Int64Div(), a, b);
   }
   Node* Int64Mod(Node* a, Node* b) {
+    // Node* divmod = AddNode(machine()->Int64DivMod(), a, b);
+    // return AddNode(common()->Projection(1), divmod);
     return AddNode(machine()->Int64Mod(), a, b);
   }
   Node* Int64Neg(Node* a) { return Int64Sub(Int64Constant(0), a); }
@@ -551,9 +563,13 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
     return Uint64LessThanOrEqual(b, a);
   }
   Node* Uint64Div(Node* a, Node* b) {
+    // Node* divmod = AddNode(machine()->Uint64DivMod(), a, b);
+    // return AddNode(common()->Projection(0), divmod);
     return AddNode(machine()->Uint64Div(), a, b);
   }
   Node* Uint64Mod(Node* a, Node* b) {
+    // Node* divmod = AddNode(machine()->Uint64DivMod(), a, b);
+    // return AddNode(common()->Projection(1), divmod);
     return AddNode(machine()->Uint64Mod(), a, b);
   }
   Node* Int32PairAdd(Node* a_low, Node* a_high, Node* b_low, Node* b_high) {

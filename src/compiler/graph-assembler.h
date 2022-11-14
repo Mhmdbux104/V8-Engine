@@ -121,18 +121,10 @@ class Reducer;
 #define CHECKED_ASSEMBLER_MACH_BINOP_LIST(V) \
   V(Int32AddWithOverflow)                    \
   V(Int64AddWithOverflow)                    \
-  V(Int32Div)                                \
-  V(Int32Mod)                                \
   V(Int32MulWithOverflow)                    \
   V(Int64MulWithOverflow)                    \
   V(Int32SubWithOverflow)                    \
-  V(Int64SubWithOverflow)                    \
-  V(Int64Div)                                \
-  V(Int64Mod)                                \
-  V(Uint32Div)                               \
-  V(Uint32Mod)                               \
-  V(Uint64Div)                               \
-  V(Uint64Mod)
+  V(Int64SubWithOverflow)
 
 #define JSGRAPH_SINGLETON_CONSTANT_LIST(V)      \
   V(AllocateInOldGenerationStub, Code)          \
@@ -384,6 +376,15 @@ class V8_EXPORT_PRIVATE GraphAssembler {
 
   Node* IntPtrEqual(Node* left, Node* right);
   Node* TaggedEqual(Node* left, Node* right);
+
+  Node* Int32Div(Node* left, Node* right);
+  Node* Int32Mod(Node* left, Node* right);
+  Node* Int64Div(Node* left, Node* right);
+  Node* Int64Mod(Node* left, Node* right);
+  Node* Uint32Div(Node* left, Node* right);
+  Node* Uint32Mod(Node* left, Node* right);
+  Node* Uint64Div(Node* left, Node* right);
+  Node* Uint64Mod(Node* left, Node* right);
 
   Node* SmiSub(Node* left, Node* right);
   Node* SmiLessThan(Node* left, Node* right);

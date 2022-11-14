@@ -1363,6 +1363,17 @@ void InstructionSelector::MarkPairProjectionsAsWord32(Node* node) {
   }
 }
 
+void InstructionSelector::MarkPairProjectionsAsWord64(Node* node) {
+  Node* projection0 = NodeProperties::FindProjection(node, 0);
+  if (projection0) {
+    MarkAsWord64(projection0);
+  }
+  Node* projection1 = NodeProperties::FindProjection(node, 1);
+  if (projection1) {
+    MarkAsWord64(projection1);
+  }
+}
+
 void InstructionSelector::VisitNode(Node* node) {
   tick_counter_->TickAndMaybeEnterSafepoint();
   DCHECK_NOT_NULL(schedule()->block(node));  // should only use scheduled nodes.
@@ -1574,6 +1585,8 @@ void InstructionSelector::VisitNode(Node* node) {
       return MarkAsWord32(node), VisitInt32Div(node);
     case IrOpcode::kInt32Mod:
       return MarkAsWord32(node), VisitInt32Mod(node);
+    case IrOpcode::kInt32DivMod:
+      return MarkPairProjectionsAsWord32(node), VisitInt32DivMod(node);
     case IrOpcode::kInt32LessThan:
       return VisitInt32LessThan(node);
     case IrOpcode::kInt32LessThanOrEqual:
@@ -1586,6 +1599,8 @@ void InstructionSelector::VisitNode(Node* node) {
       return VisitUint32LessThanOrEqual(node);
     case IrOpcode::kUint32Mod:
       return MarkAsWord32(node), VisitUint32Mod(node);
+    case IrOpcode::kUint32DivMod:
+      return MarkPairProjectionsAsWord32(node), VisitUint32DivMod(node);
     case IrOpcode::kUint32MulHigh:
       return VisitUint32MulHigh(node);
     case IrOpcode::kUint64MulHigh:
@@ -1606,6 +1621,8 @@ void InstructionSelector::VisitNode(Node* node) {
       return MarkAsWord64(node), VisitInt64Div(node);
     case IrOpcode::kInt64Mod:
       return MarkAsWord64(node), VisitInt64Mod(node);
+    case IrOpcode::kInt64DivMod:
+      return MarkPairProjectionsAsWord64(node), VisitInt64DivMod(node);
     case IrOpcode::kInt64LessThan:
       return VisitInt64LessThan(node);
     case IrOpcode::kInt64LessThanOrEqual:
@@ -1618,6 +1635,8 @@ void InstructionSelector::VisitNode(Node* node) {
       return VisitUint64LessThanOrEqual(node);
     case IrOpcode::kUint64Mod:
       return MarkAsWord64(node), VisitUint64Mod(node);
+    case IrOpcode::kUint64DivMod:
+      return MarkPairProjectionsAsWord64(node), VisitUint64DivMod(node);
     case IrOpcode::kBitcastTaggedToWord:
     case IrOpcode::kBitcastTaggedToWordForTagAndSmiBits:
       return MarkAsRepresentation(MachineType::PointerRepresentation(), node),
@@ -2924,6 +2943,12 @@ void InstructionSelector::VisitProjection(Node* node) {
         DCHECK_EQ(1u, ProjectionIndexOf(node->op()));
         MarkAsUsed(value);
       }
+      break;
+    case IrOpcode::kInt32DivMod:
+    case IrOpcode::kUint32DivMod:
+    case IrOpcode::kInt64DivMod:
+    case IrOpcode::kUint64DivMod:
+      MarkAsUsed(value);
       break;
     default:
       break;

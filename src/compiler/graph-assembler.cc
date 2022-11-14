@@ -220,6 +220,54 @@ Node* GraphAssembler::TaggedEqual(Node* left, Node* right) {
   }
 }
 
+Node* GraphAssembler::Int32Div(Node* left, Node* right) {
+  Node* divmod = AddNode(
+      graph()->NewNode(machine()->Int32DivMod(), left, right, control()));
+  return AddNode(graph()->NewNode(common()->Projection(0), divmod, control()));
+}
+
+Node* GraphAssembler::Int32Mod(Node* left, Node* right) {
+  Node* divmod = AddNode(
+      graph()->NewNode(machine()->Int32DivMod(), left, right, control()));
+  return AddNode(graph()->NewNode(common()->Projection(1), divmod, control()));
+}
+
+Node* GraphAssembler::Int64Div(Node* left, Node* right) {
+  Node* divmod = AddNode(
+      graph()->NewNode(machine()->Int64DivMod(), left, right, control()));
+  return AddNode(graph()->NewNode(common()->Projection(0), divmod, control()));
+}
+
+Node* GraphAssembler::Int64Mod(Node* left, Node* right) {
+  Node* divmod = AddNode(
+      graph()->NewNode(machine()->Int64DivMod(), left, right, control()));
+  return AddNode(graph()->NewNode(common()->Projection(1), divmod, control()));
+}
+
+Node* GraphAssembler::Uint32Div(Node* left, Node* right) {
+  Node* divmod = AddNode(
+      graph()->NewNode(machine()->Uint32DivMod(), left, right, control()));
+  return AddNode(graph()->NewNode(common()->Projection(0), divmod, control()));
+}
+
+Node* GraphAssembler::Uint32Mod(Node* left, Node* right) {
+  Node* divmod = AddNode(
+      graph()->NewNode(machine()->Uint32DivMod(), left, right, control()));
+  return AddNode(graph()->NewNode(common()->Projection(1), divmod, control()));
+}
+
+Node* GraphAssembler::Uint64Div(Node* left, Node* right) {
+  Node* divmod = AddNode(
+      graph()->NewNode(machine()->Uint64DivMod(), left, right, control()));
+  return AddNode(graph()->NewNode(common()->Projection(0), divmod, control()));
+}
+
+Node* GraphAssembler::Uint64Mod(Node* left, Node* right) {
+  Node* divmod = AddNode(
+      graph()->NewNode(machine()->Uint64DivMod(), left, right, control()));
+  return AddNode(graph()->NewNode(common()->Projection(1), divmod, control()));
+}
+
 Node* GraphAssembler::SmiSub(Node* left, Node* right) {
   if (COMPRESS_POINTERS_BOOL) {
     return Int32Sub(left, right);

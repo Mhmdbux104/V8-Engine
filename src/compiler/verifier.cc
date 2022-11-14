@@ -1755,10 +1755,12 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kInt32MulWithOverflow:
     case IrOpcode::kInt32MulHigh:
     case IrOpcode::kInt32Div:
+    case IrOpcode::kInt32DivMod:
     case IrOpcode::kInt32Mod:
     case IrOpcode::kInt32LessThan:
     case IrOpcode::kInt32LessThanOrEqual:
     case IrOpcode::kUint32Div:
+    case IrOpcode::kUint32DivMod:
     case IrOpcode::kUint32Mod:
     case IrOpcode::kUint32MulHigh:
     case IrOpcode::kUint32LessThan:
@@ -1771,10 +1773,12 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kInt64MulHigh:
     case IrOpcode::kInt64MulWithOverflow:
     case IrOpcode::kInt64Div:
+    case IrOpcode::kInt64DivMod:
     case IrOpcode::kInt64Mod:
     case IrOpcode::kInt64LessThan:
     case IrOpcode::kInt64LessThanOrEqual:
     case IrOpcode::kUint64Div:
+    case IrOpcode::kUint64DivMod:
     case IrOpcode::kUint64Mod:
     case IrOpcode::kUint64MulHigh:
     case IrOpcode::kUint64LessThan:

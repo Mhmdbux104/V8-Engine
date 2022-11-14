@@ -517,10 +517,12 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* Int32MulWithOverflow();
   const Operator* Int32MulHigh();
   const Operator* Int32Div();
+  const Operator* Int32DivMod();
   const Operator* Int32Mod();
   const Operator* Int32LessThan();
   const Operator* Int32LessThanOrEqual();
   const Operator* Uint32Div();
+  const Operator* Uint32DivMod();
   const Operator* Uint32LessThan();
   const Operator* Uint32LessThanOrEqual();
   const Operator* Uint32Mod();
@@ -536,10 +538,12 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* Int64MulHigh();
   const Operator* Int64MulWithOverflow();
   const Operator* Int64Div();
+  const Operator* Int64DivMod();
   const Operator* Int64Mod();
   const Operator* Int64LessThan();
   const Operator* Int64LessThanOrEqual();
   const Operator* Uint64Div();
+  const Operator* Uint64DivMod();
   const Operator* Uint64LessThan();
   const Operator* Uint64LessThanOrEqual();
   const Operator* Uint64Mod();

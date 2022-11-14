@@ -746,6 +746,10 @@
   V(Word64ReverseBytes)                  \
   V(Simd128ReverseBytes)                 \
   V(Int64AbsWithOverflow)                \
+  V(Int32DivMod)                         \
+  V(Uint32DivMod)                        \
+  V(Int64DivMod)                         \
+  V(Uint64DivMod)                        \
   V(BitcastTaggedToWord)                 \
   V(BitcastTaggedToWordForTagAndSmiBits) \
   V(BitcastWordToTagged)                 \
