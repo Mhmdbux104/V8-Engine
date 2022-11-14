@@ -16,6 +16,24 @@
       "message": "Do you want me to hit CQ+2?",
       "revId": "5fbdee0c3be5a6dc1038ac3dbe1aa708f2a60093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4cd304_499a2534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-11-14T13:00:38Z",
+      "side": 1,
+      "message": "If you\u0027re addressing me... yes please :)",
+      "parentUuid": "24f127d1_164d83bc",
+      "revId": "5fbdee0c3be5a6dc1038ac3dbe1aa708f2a60093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
