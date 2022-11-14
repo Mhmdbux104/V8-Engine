@@ -16,6 +16,103 @@
       "message": "This came up in https://crrev.com/c/4020244.\nPlease both take a look, Andreas to check if this matches what you had in mind, and Thibaud as the author of the original API.",
       "revId": "f886fe2aa357ee7b9563610709b9f63906264270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ff7441_bcdf7f34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-14T16:12:04Z",
+      "side": 1,
+      "message": "Thanks, yes, this is what I had in mind.",
+      "revId": "f886fe2aa357ee7b9563610709b9f63906264270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2368d5a7_8b5a64d5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1990,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-14T16:12:04Z",
+      "side": 1,
+      "message": "It may be better to not have the local variable `module` here, as it may become a dangling pointer. We can just use `shared_module-\u003e` instead, the compiler optimizes the indirection anyways I guess.",
+      "revId": "f886fe2aa357ee7b9563610709b9f63906264270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76b5475_4c44ec98",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-14T16:12:04Z",
+      "side": 1,
+      "message": "here you could do a `native_module.reset()`, to make sure to not use the native_module again below.",
+      "revId": "f886fe2aa357ee7b9563610709b9f63906264270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2acd2cc_fafacce6",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-14T16:12:04Z",
+      "side": 1,
+      "message": "Could you use the full type here, when the first use of `auto` was apparently not good enough?",
+      "range": {
+        "startLine": 1259,
+        "startChar": 2,
+        "endLine": 1259,
+        "endChar": 6
+      },
+      "revId": "f886fe2aa357ee7b9563610709b9f63906264270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c3ec8b_8d1dbb1e",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-14T16:12:04Z",
+      "side": 1,
+      "message": "Oho, `prev` here is also potentially already a dangling pointer, isn\u0027t it?\n\nIs it really necessary to pass the native_module above with `std::move`? If you don\u0027t use the `std::move` here, you would not need to create `prev`, and there would not be a dangling pointer. The cost would be a slightly later deallocation of `native_module`, and the increments and decrements of the counter in the shared_ptr. I think that would be acceptable. The code would also be more readable then.",
+      "range": {
+        "startLine": 1263,
+        "startChar": 6,
+        "endLine": 1263,
+        "endChar": 10
+      },
+      "revId": "f886fe2aa357ee7b9563610709b9f63906264270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
