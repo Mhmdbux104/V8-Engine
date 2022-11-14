@@ -196,6 +196,9 @@ class V8_EXPORT_PRIVATE NodeProperties {
   //  - Switch: [ IfValue, ..., IfDefault ]
   static void CollectControlProjections(Node* node, Node** proj, size_t count);
 
+  // Return the MachineRepresentation of a Projection based on its input.
+  static MachineRepresentation GetProjectionType(Node const* projection);
+
   // Checks if two nodes are the same, looking past {CheckHeapObject}.
   static bool IsSame(Node* a, Node* b);
 
