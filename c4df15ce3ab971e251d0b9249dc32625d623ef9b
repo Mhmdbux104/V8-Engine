@@ -134,6 +134,30 @@
       },
       "revId": "c4df15ce3ab971e251d0b9249dc32625d623ef9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66821a0d_c2ea9294",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2950,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-14T16:01:02Z",
+      "side": 1,
+      "message": "I think you\u0027re right! I had tested this, but I think it worked by accident due to `CheckedObjectToIndex([x, ...]) \u003d x`.\nAdded a bailout there as well then!",
+      "parentUuid": "d3d50802_c10ccb10",
+      "range": {
+        "startLine": 2950,
+        "startChar": 31,
+        "endLine": 2950,
+        "endChar": 41
+      },
+      "revId": "c4df15ce3ab971e251d0b9249dc32625d623ef9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

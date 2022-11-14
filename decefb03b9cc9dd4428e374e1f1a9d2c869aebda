@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0e0311_8fe6e4db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-14T16:01:02Z",
+      "side": 1,
+      "message": "PTAL again! I also ported back from the next CL the change where we have a CallWithSpread without feedback. I think it belongs to this CL more than the other.\nCallWithSpread without feedback happens if we simplify a FunctionPrototypeApply to a CallWithSpread.",
+      "revId": "decefb03b9cc9dd4428e374e1f1a9d2c869aebda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
