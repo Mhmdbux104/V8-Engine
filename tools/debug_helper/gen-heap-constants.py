@@ -16,6 +16,7 @@ out = """
 #include <cstdint>
 #include <string>
 
+#define V8_COMPRESS_POINTERS_DONT_USE_BASE
 #include "src/common/ptr-compr-inl.h"
 #include "tools/debug_helper/debug-helper-internal.h"
 
