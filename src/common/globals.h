@@ -1842,8 +1842,8 @@ using FileAndLine = std::pair<const char*, int>;
   V(None, 0b000)                        \
   V(InProgress, 0b001)                  \
   V(RequestMaglev_Synchronous, 0b010)   \
-  V(RequestMaglev_Concurrent, 0b011)    \
-  V(RequestTurbofan_Synchronous, 0b100) \
+  V(RequestTurbofan_Synchronous, 0b011) \
+  V(RequestMaglev_Concurrent, 0b100)    \
   V(RequestTurbofan_Concurrent, 0b101)
 
 enum class TieringState : int32_t {
@@ -1860,6 +1860,8 @@ static_assert(static_cast<int>(TieringState::kNone) == 0b00 &&
               static_cast<int>(TieringState::kInProgress) == 0b01);
 static_assert(static_cast<int>(TieringState::kLastTieringState) <= 0b111);
 static constexpr uint32_t kNoneOrInProgressMask = 0b110;
+static constexpr uint32_t kSynchronousRequestMask = 0b010;
+static constexpr uint32_t kConcurrentRequestMask = 0b100;
 
 #define V(Name, Value)                          \
   constexpr bool Is##Name(TieringState state) { \
