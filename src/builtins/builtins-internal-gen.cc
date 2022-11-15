@@ -126,6 +126,21 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
                           Int32Constant(0));
   }
 
+  TNode<BoolT> IsSharedSpaceIsolate() {
+    TNode<ExternalReference> is_shared_space_isolate_addr = ExternalConstant(
+        ExternalReference::heap_is_shared_space_isolate_flag_address(
+            this->isolate()));
+    return Word32NotEqual(Load<Uint8T>(is_shared_space_isolate_addr),
+                          Int32Constant(0));
+  }
+
+  TNode<BoolT> UsesSharedHeap() {
+    TNode<ExternalReference> uses_shared_heap_addr = ExternalConstant(
+        ExternalReference::heap_uses_shared_heap_flag_address(this->isolate()));
+    return Word32NotEqual(Load<Uint8T>(uses_shared_heap_addr),
+                          Int32Constant(0));
+  }
+
   TNode<BoolT> IsPageFlagSet(TNode<IntPtrT> object, int mask) {
     TNode<IntPtrT> page = PageFromAddress(object);
     TNode<IntPtrT> flags = UncheckedCast<IntPtrT>(
@@ -314,8 +329,7 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
                                              fp_mode);
 
     BIND(&incremental_barrier);
-    TNode<IntPtrT> value = BitcastTaggedToWord(Load<HeapObject>(slot));
-    IncrementalWriteBarrier(slot, value, fp_mode);
+    IncrementalWriteBarrier(slot, fp_mode);
     Goto(next);
   }
 
@@ -389,25 +403,11 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
 
   void IncrementalWriteBarrierMajor(TNode<IntPtrT> slot, TNode<IntPtrT> value,
                                     SaveFPRegsMode fp_mode, Label* next) {
-    Label call_incremental_wb(this);
+    Label marking_cpp_slow_path(this);
 
-    // There are two cases we need to call incremental write barrier.
-    // 1) value_is_white
-    GotoIf(IsWhite(value), &call_incremental_wb);
+    IsValueUnmarkedOrRecordSlot(value, &marking_cpp_slow_path, next);
 
-    // 2) is_compacting && value_in_EC && obj_isnt_skip
-    // is_compacting = true when is_marking = true
-    GotoIfNot(IsPageFlagSet(value, MemoryChunk::kEvacuationCandidateMask),
-              next);
-
-    {
-      TNode<IntPtrT> object = BitcastTaggedToWord(
-          UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
-      Branch(
-          IsPageFlagSet(object, MemoryChunk::kSkipEvacuationSlotsRecordingMask),
-          next, &call_incremental_wb);
-    }
-    BIND(&call_incremental_wb);
+    BIND(&marking_cpp_slow_path);
     {
       TNode<ExternalReference> function = ExternalConstant(
           ExternalReference::write_barrier_marking_from_code_function());
@@ -421,9 +421,73 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     }
   }
 
-  void IncrementalWriteBarrier(TNode<IntPtrT> slot, TNode<IntPtrT> value,
-                               SaveFPRegsMode fp_mode) {
-    Label call_incremental_wb(this), is_minor(this), is_major(this), next(this);
+  void IsValueUnmarkedOrRecordSlot(TNode<IntPtrT> value, Label* true_lablel,
+                                   Label* false_label) {
+    // Conditon looks like: value_is_white || (value_in_EC && obj_isnt_skip)
+
+    // 1) value_is_white || ....
+    GotoIf(IsWhite(value), true_lablel);
+
+    // 2) value_in_EC && obj_isnt_skip
+    GotoIfNot(IsPageFlagSet(value, MemoryChunk::kEvacuationCandidateMask),
+              false_label);
+
+    {
+      TNode<IntPtrT> object = BitcastTaggedToWord(
+          UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
+      Branch(
+          IsPageFlagSet(object, MemoryChunk::kSkipEvacuationSlotsRecordingMask),
+          false_label, true_lablel);
+    }
+  }
+
+  void SharedMarkingWriteBarrier(TNode<IntPtrT> object, TNode<IntPtrT> slot,
+                                 SaveFPRegsMode fp_mode, Label* next) {
+    Label shared_marking_cpp_slow_path(this);
+
+    TNode<IntPtrT> value = BitcastTaggedToWord(Load<HeapObject>(slot));
+
+    IsValueUnmarkedOrRecordSlot(value, &shared_marking_cpp_slow_path, next);
+
+    BIND(&shared_marking_cpp_slow_path);
+    {
+      TNode<ExternalReference> function = ExternalConstant(
+          ExternalReference::write_barrier_shared_marking_from_code_function());
+      CallCFunctionWithCallerSavedRegisters(
+          function, MachineTypeOf<Int32T>::value, fp_mode,
+          std::make_pair(MachineTypeOf<IntPtrT>::value, object),
+          std::make_pair(MachineTypeOf<IntPtrT>::value, slot));
+
+      Goto(next);
+    }
+  }
+
+  void IncrementalWriteBarrier(TNode<IntPtrT> slot, SaveFPRegsMode fp_mode) {
+    Label is_minor(this), is_major(this), next(this),
+        write_into_shared_object(this), write_into_local_object(this),
+        local_object_and_value(this);
+
+    TNode<IntPtrT> object = BitcastTaggedToWord(
+        UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
+    TNode<IntPtrT> value = BitcastTaggedToWord(Load<HeapObject>(slot));
+
+    GotoIfNot(UsesSharedHeap(), &local_object_and_value);
+
+    GotoIfNot(IsPageFlagSet(object, MemoryChunk::kIncrementalMarking), &next);
+
+    InSharedHeap(object, &write_into_shared_object, &write_into_local_object);
+
+    BIND(&write_into_shared_object);
+
+    SharedMarkingWriteBarrier(object, slot, fp_mode, &next);
+
+    BIND(&write_into_local_object);
+
+    GotoIf(IsSharedSpaceIsolate(), &local_object_and_value);
+
+    InSharedHeap(value, &next, &local_object_and_value);
+
+    BIND(&local_object_and_value);
 
     Branch(IsMinorMarking(), &is_minor, &is_major);
 
