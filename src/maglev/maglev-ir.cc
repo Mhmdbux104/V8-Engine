@@ -1435,6 +1435,19 @@ void CheckJSArrayBounds::GenerateCode(MaglevAssembler* masm,
 }
 
 namespace {
+int ElementsKindSize(ElementsKind element_kind) {
+  switch (element_kind) {
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) \
+  case TYPE##_ELEMENTS:                           \
+    DCHECK_LE(sizeof(ctype), 8);                  \
+    return sizeof(ctype);
+    TYPED_ARRAYS(TYPED_ARRAY_CASE)
+    default:
+      UNREACHABLE();
+#undef TYPED_ARRAY_CASE
+  }
+}
+
 int ExternalArrayElementSize(const ExternalArrayType element_type) {
   switch (element_type) {
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) \
@@ -1448,6 +1461,36 @@ int ExternalArrayElementSize(const ExternalArrayType element_type) {
   }
 }
 }  // namespace
+
+void CheckJSTypedArrayBounds::AllocateVreg(
+    MaglevVregAllocationState* vreg_state) {
+  UseRegister(receiver_input());
+  if (ElementsKindSize(elements_kind_) == 1) {
+    UseRegister(index_input());
+  } else {
+    UseAndClobberRegister(index_input());
+  }
+}
+void CheckJSTypedArrayBounds::GenerateCode(MaglevAssembler* masm,
+                                           const ProcessingState& state) {
+  Register object = ToRegister(receiver_input());
+  Register index = ToRegister(index_input());
+  Register byte_length = kScratchRegister;
+  if (v8_flags.debug_code) {
+    __ AssertNotSmi(object);
+    __ CmpObjectType(object, JS_TYPED_ARRAY_TYPE, kScratchRegister);
+    __ Assert(equal, AbortReason::kUnexpectedValue);
+  }
+  __ LoadBoundedSizeFromObject(byte_length, object,
+                               JSTypedArray::kRawByteLengthOffset);
+  int element_size = ElementsKindSize(elements_kind_);
+  if (element_size > 1) {
+    DCHECK(element_size == 2 || element_size == 4);
+    __ shll(index, Immediate(element_size / 2));
+  }
+  __ cmpl(index, byte_length);
+  __ EmitEagerDeoptIf(above_equal, DeoptimizeReason::kOutOfBounds, this);
+}
 
 void CheckJSDataViewBounds::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
@@ -2038,6 +2081,106 @@ void StoreDoubleDataViewElement::GenerateCode(MaglevAssembler* masm,
     __ bswapq(kScratchRegister);
     __ movq(Operand(data_pointer, index, times_1, 0), kScratchRegister);
     __ bind(&done);
+  }
+}
+
+namespace {
+
+ScaleFactor ScaleFactorFromInt(int n) {
+  switch (n) {
+    case 1:
+      return times_1;
+    case 2:
+      return times_2;
+    case 4:
+      return times_4;
+    default:
+      UNREACHABLE();
+  }
+}
+
+}  // namespace
+
+void LoadSignedIntTypedArrayElement::AllocateVreg(
+    MaglevVregAllocationState* vreg_state) {
+  UseRegister(object_input());
+  UseRegister(index_input());
+  DefineAsRegister(vreg_state, this);
+}
+void LoadSignedIntTypedArrayElement::GenerateCode(
+    MaglevAssembler* masm, const ProcessingState& state) {
+  Register object = ToRegister(object_input());
+  Register index = ToRegister(index_input());
+  Register result_reg = ToRegister(result());
+  Register data_pointer = result_reg;
+  __ AssertNotSmi(object);
+  if (v8_flags.debug_code) {
+    __ CmpObjectType(object, JS_TYPED_ARRAY_TYPE, kScratchRegister);
+    __ Assert(above_equal, AbortReason::kUnexpectedValue);
+  }
+  int element_size = ElementsKindSize(elements_kind_);
+  __ LoadExternalPointerField(
+      data_pointer, FieldOperand(object, JSTypedArray::kExternalPointerOffset));
+  __ LoadSignedField(
+      result_reg,
+      Operand(data_pointer, index, ScaleFactorFromInt(element_size), 0),
+      element_size);
+}
+
+void LoadUnsignedIntTypedArrayElement::AllocateVreg(
+    MaglevVregAllocationState* vreg_state) {
+  UseRegister(object_input());
+  UseRegister(index_input());
+  DefineAsRegister(vreg_state, this);
+}
+void LoadUnsignedIntTypedArrayElement::GenerateCode(
+    MaglevAssembler* masm, const ProcessingState& state) {
+  Register object = ToRegister(object_input());
+  Register index = ToRegister(index_input());
+  Register result_reg = ToRegister(result());
+  Register data_pointer = result_reg;
+  __ AssertNotSmi(object);
+  if (v8_flags.debug_code) {
+    __ CmpObjectType(object, JS_TYPED_ARRAY_TYPE, kScratchRegister);
+    __ Assert(above_equal, AbortReason::kUnexpectedValue);
+  }
+  int element_size = ElementsKindSize(elements_kind_);
+  __ LoadExternalPointerField(
+      data_pointer, FieldOperand(object, JSTypedArray::kExternalPointerOffset));
+  __ LoadUnsignedField(
+      result_reg,
+      Operand(data_pointer, index, ScaleFactorFromInt(element_size), 0),
+      element_size);
+}
+
+void LoadDoubleTypedArrayElement::AllocateVreg(
+    MaglevVregAllocationState* vreg_state) {
+  UseRegister(object_input());
+  UseRegister(index_input());
+  set_temporaries_needed(1);
+}
+void LoadDoubleTypedArrayElement::GenerateCode(MaglevAssembler* masm,
+                                               const ProcessingState& state) {
+  Register object = ToRegister(object_input());
+  Register index = ToRegister(index_input());
+  DoubleRegister result_reg = ToDoubleRegister(result());
+  Register data_pointer = kScratchRegister;
+  __ AssertNotSmi(object);
+  if (v8_flags.debug_code) {
+    __ CmpObjectType(object, JS_TYPED_ARRAY_TYPE, kScratchRegister);
+    __ Assert(above_equal, AbortReason::kUnexpectedValue);
+  }
+  __ LoadExternalPointerField(
+      data_pointer, FieldOperand(object, JSTypedArray::kExternalPointerOffset));
+  switch (elements_kind_) {
+    case FLOAT32_ELEMENTS:
+      __ Movss(result_reg, Operand(data_pointer, index, times_4, 0));
+      break;
+    case FLOAT64_ELEMENTS:
+      __ Movsd(result_reg, Operand(data_pointer, index, times_8, 0));
+      break;
+    default:
+      UNREACHABLE();
   }
 }
 
