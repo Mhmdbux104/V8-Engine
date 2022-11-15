@@ -16,6 +16,46 @@
       "message": "@Darius can you please take a quick look at turboshaft/machine-optimization-reducer.h as well",
       "revId": "4859c0600bbc93f42faf1925d5fcfface39c80b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7d6f5c_53de72b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-15T13:07:17Z",
+      "side": 1,
+      "message": "Thanks for implementing this!\nLooks good except for the missing TrimInputCount :)",
+      "revId": "4859c0600bbc93f42faf1925d5fcfface39c80b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2b6045_d141c97a",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2349,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-15T13:07:17Z",
+      "side": 1,
+      "message": "You should also do a `node-\u003eTrimInputCount(0)`.",
+      "range": {
+        "startLine": 2349,
+        "startChar": 8,
+        "endLine": 2349,
+        "endChar": 67
+      },
+      "revId": "4859c0600bbc93f42faf1925d5fcfface39c80b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
