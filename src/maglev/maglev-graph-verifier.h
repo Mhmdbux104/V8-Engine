@@ -325,8 +325,12 @@ class MaglevGraphVerifier {
       case Opcode::kCheckJSArrayBounds:
       case Opcode::kCheckJSDataViewBounds:
       case Opcode::kCheckJSObjectElementsBounds:
+      case Opcode::kCheckJSTypedArrayBounds:
       case Opcode::kLoadTaggedElement:
       case Opcode::kLoadDoubleElement:
+      case Opcode::kLoadSignedIntTypedArrayElement:
+      case Opcode::kLoadUnsignedIntTypedArrayElement:
+      case Opcode::kLoadDoubleTypedArrayElement:
       case Opcode::kStringAt:
       case Opcode::kBuiltinStringPrototypeCharCodeAt:
         DCHECK_EQ(node->input_count(), 2);

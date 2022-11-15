@@ -2010,7 +2010,21 @@ bool MaglevGraphBuilder::TryBuildElementAccess(
 
     // TODO(victorgomes): Support more elements kind.
     ElementsKind elements_kind = access_info.elements_kind();
-    if (!IsFastElementsKind(elements_kind)) return false;
+    if (!IsFastElementsKind(elements_kind)) {
+      if (!IsTypedArrayElementsKind(elements_kind)) {
+        return false;
+      }
+      if (JSTypedArray::kMaxSizeInHeap != 0) {
+        // TODO(victorgomes): Support typed array in heap.
+        // Note that the common configuration is equal to zero (for Chrome
+        // and Node).
+        return false;
+      }
+      if (elements_kind == BIGUINT64_ELEMENTS ||
+          elements_kind == BIGINT64_ELEMENTS) {
+        return false;
+      }
+    }
     if (IsHoleyElementsKind(elements_kind) &&
         !CanTreatHoleAsUndefined(access_info.lookup_start_object_maps())) {
       return false;
@@ -2027,6 +2041,8 @@ bool MaglevGraphBuilder::TryBuildElementAccess(
     ValueNode* index = GetInt32ElementIndex(index_object);
     if (map.IsJSArrayMap()) {
       AddNewNode<CheckJSArrayBounds>({object, index});
+    } else if (map.IsJSTypedArrayMap()) {
+      AddNewNode<CheckJSTypedArrayBounds>({object, index}, elements_kind);
     } else {
       DCHECK(map.IsJSObjectMap());
       AddNewNode<CheckJSObjectElementsBounds>({object, index});
@@ -2038,6 +2054,29 @@ bool MaglevGraphBuilder::TryBuildElementAccess(
         // boxing lazily.
         SetAccumulator(AddNewNode<HoleyFloat64Box>(
             {current_interpreter_frame_.accumulator()}));
+      }
+    } else if (IsTypedArrayElementsKind(elements_kind)) {
+      switch (elements_kind) {
+        case INT8_ELEMENTS:
+        case INT16_ELEMENTS:
+        case INT32_ELEMENTS:
+          SetAccumulator(AddNewNode<LoadSignedIntTypedArrayElement>(
+              {object, index}, elements_kind));
+          break;
+        case UINT8_CLAMPED_ELEMENTS:
+        case UINT8_ELEMENTS:
+        case UINT16_ELEMENTS:
+        case UINT32_ELEMENTS:
+          SetAccumulator(AddNewNode<LoadUnsignedIntTypedArrayElement>(
+              {object, index}, elements_kind));
+          break;
+        case FLOAT32_ELEMENTS:
+        case FLOAT64_ELEMENTS:
+          SetAccumulator(AddNewNode<LoadDoubleTypedArrayElement>(
+              {object, index}, elements_kind));
+          break;
+        default:
+          UNREACHABLE();
       }
     } else {
       SetAccumulator(AddNewNode<LoadTaggedElement>({object, index}));
