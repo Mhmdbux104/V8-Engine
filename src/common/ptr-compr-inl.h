@@ -38,6 +38,26 @@ Address V8HeapCompressionScheme::GetPtrComprCageBaseAddress(
   return base;
 }
 
+#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+
+// static
+void V8HeapCompressionScheme::InitBase(Address base) {
+  if (base_ == kNullAddress || base == kNullAddress) {
+    // Either first initialization of the base_ value or deinitialization due
+    // to deleted cage.
+    base_ = base;
+  } else {
+    CHECK_EQ(base_, base);
+  }
+}
+
+// static
+Address V8HeapCompressionScheme::base() {
+  return reinterpret_cast<Address>(V8_ASSUME_ALIGNED(
+      reinterpret_cast<void*>(base_), kPtrComprCageBaseAlignment));
+}
+#endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+
 // static
 Tagged_t V8HeapCompressionScheme::CompressTagged(Address tagged) {
   return static_cast<Tagged_t>(static_cast<uint32_t>(tagged));
@@ -53,8 +73,13 @@ Address V8HeapCompressionScheme::DecompressTaggedSigned(Tagged_t raw_value) {
 template <typename TOnHeapAddress>
 Address V8HeapCompressionScheme::DecompressTaggedPointer(
     TOnHeapAddress on_heap_addr, Tagged_t raw_value) {
-  return GetPtrComprCageBaseAddress(on_heap_addr) +
-         static_cast<Address>(raw_value);
+#if defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE) && \
+    !defined(V8_COMPRESS_POINTERS_DONT_USE_GLOBAL_BASE)
+  Address cage_base = base();
+#else
+  Address cage_base = GetPtrComprCageBaseAddress(on_heap_addr);
+#endif
+  return cage_base + static_cast<Address>(raw_value);
 }
 
 // static
@@ -102,6 +127,26 @@ Address ExternalCodeCompressionScheme::GetPtrComprCageBaseAddress(
   return base;
 }
 
+#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+
+// static
+void ExternalCodeCompressionScheme::InitBase(Address base) {
+  if (base_ == kNullAddress || base == kNullAddress) {
+    // Either first initialization of the base_ value or deinitialization due
+    // to deleted cage.
+    base_ = base;
+  } else {
+    CHECK_EQ(base_, base);
+  }
+}
+
+// static
+Address ExternalCodeCompressionScheme::base() {
+  return reinterpret_cast<Address>(V8_ASSUME_ALIGNED(
+      reinterpret_cast<void*>(base_), kMinExpectedOSPageSize));
+}
+#endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+
 // static
 Tagged_t ExternalCodeCompressionScheme::CompressTagged(Address tagged) {
   return static_cast<Tagged_t>(static_cast<uint32_t>(tagged));
@@ -118,7 +163,12 @@ Address ExternalCodeCompressionScheme::DecompressTaggedSigned(
 template <typename TOnHeapAddress>
 Address ExternalCodeCompressionScheme::DecompressTaggedPointer(
     TOnHeapAddress on_heap_addr, Tagged_t raw_value) {
+#if defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE) && \
+    !defined(V8_COMPRESS_POINTERS_DONT_USE_GLOBAL_BASE)
+  Address cage_base = base();
+#else
   Address cage_base = GetPtrComprCageBaseAddress(on_heap_addr);
+#endif
   Address diff = static_cast<Address>(static_cast<uint32_t>(raw_value)) -
                  static_cast<Address>(static_cast<uint32_t>(cage_base));
   // The cage base value was chosen such that it's less or equal than any
@@ -173,6 +223,7 @@ Address V8HeapCompressionScheme::DecompressTaggedSigned(Tagged_t raw_value) {
   UNREACHABLE();
 }
 
+// static
 template <typename TOnHeapAddress>
 Address V8HeapCompressionScheme::DecompressTaggedPointer(
     TOnHeapAddress on_heap_addr, Tagged_t raw_value) {
