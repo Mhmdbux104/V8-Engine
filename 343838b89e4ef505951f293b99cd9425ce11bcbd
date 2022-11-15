@@ -94,6 +94,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3220ae7_b642df4b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2090,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-15T13:29:32Z",
+      "side": 1,
+      "message": "I don\u0027t think block cloning is a problem. While memory optimization\u0027s analysis is based on the old graph, it\u0027s predictions should stay true unless we do things like moving allocations to different places. Block cloning is a rather harmless optimization, since it doesn\u0027t affect the sequence of executed operations (except for the skipped Goto and changed phi nodes). So things like write barrier elimination or how many inner allocations can be executed will not change and it is safe to use the old analysis result.\n\nMerging reducers into the same phase is the essence of Turboshaft, and if there really is a soundness danger here, I think it is worth it to try it so that we can find and identify it. In other words, this is the wrong time to play it safe :)",
+      "parentUuid": "36079c84_70c115ff",
+      "range": {
+        "startLine": 2090,
+        "startChar": 20,
+        "endLine": 2090,
+        "endChar": 45
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8957f1c3_d15475db",
         "filename": "src/compiler/turboshaft/assembler.h",
         "patchSetId": 8
@@ -276,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae48f472_5ee93c49",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-15T13:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b9debde_f87c8756",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "432b3145_78774c42",
@@ -299,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "505ccf3b_9e65c694",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-15T13:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "432b3145_78774c42",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 65
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6226f941_cfa01a0c",
@@ -312,6 +384,30 @@
       "writtenOn": "2022-11-11T10:16:47Z",
       "side": 1,
       "message": "Can you also add a comment for this function? Something like \"Try to merge {alloc} with the previous allocation, and/or update the current state based on {alloc}\".",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 65
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f350edea_b5ff7c2d",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-15T13:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6226f941_cfa01a0c",
       "range": {
         "startLine": 81,
         "startChar": 0,
@@ -347,6 +443,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd85fdb6_3c3bd3fe",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-15T13:29:32Z",
+      "side": 1,
+      "message": "Done. We also allow folding allocations across blocks, as long as there is a dominating relationship.",
+      "parentUuid": "bb920c7f_094dc265",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 4
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef075254_e4dae133",
         "filename": "src/compiler/turboshaft/memory-optimization.cc",
         "patchSetId": 8
@@ -358,6 +478,30 @@
       "writtenOn": "2022-11-11T10:16:47Z",
       "side": 1,
       "message": "Shouldn\u0027t this be `reserved_size[state.last_allocation] \u003d`?",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 21
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea01cd7_764dafbf",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-15T13:29:32Z",
+      "side": 1,
+      "message": "It is, `max_reserved_size` is a reference.",
+      "parentUuid": "ef075254_e4dae133",
       "range": {
         "startLine": 95,
         "startChar": 4,
@@ -415,6 +559,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac738f2_df2bbf95",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-15T13:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7d379b3_a78c72da",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "438e9967_3cf75e9b",
@@ -462,6 +630,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ebb091_b70cb5df",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-15T13:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aab7b138_7e7c2fd0",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 3
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54d2da1a_844995fb",
@@ -475,6 +667,30 @@
       "writtenOn": "2022-11-11T10:16:47Z",
       "side": 1,
       "message": "This function is a bit confusing because from the name I\u0027d expect it to take 2 states as argument, but what it does is merging the current state with successor\u0027s state. Could you add a comment stating that?\n\nAlso, I think that it would be useful to explain what happens in different situations:\n  - for a merge where any of the predecessors allocate, {successor}\u0027s state will be empty.\n  - for a diamond where neither branch allocate, {successor}\u0027s state will be the same as the initial branch of the diamond.\n  - anything else of interest?",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 55
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9cd5bc6_09644268",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-15T13:29:32Z",
+      "side": 1,
+      "message": "I renamed the function to `MergeCurrentStateIntoSuccessor`. I guess that\u0027s sufficiently clear?\n\nYour summary is not quite accurate. We can keep folding while merging blocks where some or all of them allocate, as long as all the allocations got folded into the same dominating allocation.\n\nI added some comments, but I find it difficult to do a high-level classification.",
+      "parentUuid": "54d2da1a_844995fb",
       "range": {
         "startLine": 115,
         "startChar": 0,
@@ -510,6 +726,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3235ddf_b3a8a4a4",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-15T13:29:32Z",
+      "side": 1,
+      "message": "I added a (different) comment.",
+      "parentUuid": "fe624b2f_0ea46a22",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 4
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03495d49_9d6a60b7",
         "filename": "src/compiler/turboshaft/memory-optimization.cc",
         "patchSetId": 8
@@ -521,6 +761,30 @@
       "writtenOn": "2022-11-11T10:16:47Z",
       "side": 1,
       "message": "When is this true? I think that a comment would be useful (and this time I can\u0027t suggest a specific comment, since I don\u0027t have the answer :D ).",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 126,
+        "endChar": 38
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917c3467_5bf3ce61",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-15T13:29:32Z",
+      "side": 1,
+      "message": "I added a comment, PTAL.",
+      "parentUuid": "03495d49_9d6a60b7",
       "range": {
         "startLine": 125,
         "startChar": 6,
