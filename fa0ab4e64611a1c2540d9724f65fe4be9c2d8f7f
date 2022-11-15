@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "993c1d82_c0616ec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-15T12:36:13Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "fa0ab4e64611a1c2540d9724f65fe4be9c2d8f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca411feb_60b2074f",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-15T12:36:13Z",
+      "side": 1,
+      "message": "The TODO here suggests that there\u0027s something wrong with it, do we really need it It\u0027s supported out of the box and shouldn\u0027t harm. Whether it\u0027s useful or not we can measure at some point.",
+      "range": {
+        "startLine": 229,
+        "startChar": 12,
+        "endLine": 229,
+        "endChar": 17
+      },
+      "revId": "fa0ab4e64611a1c2540d9724f65fe4be9c2d8f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
