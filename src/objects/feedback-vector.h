@@ -216,6 +216,10 @@ class FeedbackVector
       FeedbackVector::MaybeHasTurbofanCodeBit::kMask;
   static constexpr uint32_t kFlagsTieringStateIsAnyRequested =
       kNoneOrInProgressMask << FeedbackVector::TieringStateBits::kShift;
+  static constexpr uint32_t kFlagsTieringStateIsAnySynchronousRequested =
+      kSynchronousRequestMask << FeedbackVector::TieringStateBits::kShift;
+  static constexpr uint32_t kFlagsTieringStateIsAnyConcurrentRequested =
+      kConcurrentRequestMask << FeedbackVector::TieringStateBits::kShift;
   static constexpr uint32_t kFlagsLogNextExecution =
       FeedbackVector::LogNextExecutionBit::kMask;
 

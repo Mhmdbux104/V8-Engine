@@ -898,14 +898,31 @@ void MacroAssembler::LoadFeedbackVectorFlagsAndJumpIfNeedsProcessing(
   ASM_CODE_COMMENT(this);
   DCHECK(CodeKindCanTierUp(current_code_kind));
   movzxwl(flags, FieldOperand(feedback_vector, FeedbackVector::kFlagsOffset));
-  uint32_t kFlagsMask = FeedbackVector::kFlagsTieringStateIsAnyRequested |
-                        FeedbackVector::kFlagsMaybeHasTurbofanCode |
-                        FeedbackVector::kFlagsLogNextExecution;
+  // Synchronous optimization is by default requested in test or debug scenario
+  // which make sure collect feedback from beginning and one invocation is
+  // enough for collecting all feedback. e.g. %OptimizeFunctionOnNextCall()
+  uint32_t kFlagsMask =
+      FeedbackVector::kFlagsTieringStateIsAnySynchronousRequested |
+      FeedbackVector::kFlagsMaybeHasTurbofanCode |
+      FeedbackVector::kFlagsLogNextExecution;
+
   if (current_code_kind != CodeKind::MAGLEV) {
     kFlagsMask |= FeedbackVector::kFlagsMaybeHasMaglevCode;
   }
   testw(flags, Immediate(kFlagsMask));
   j(not_zero, flags_need_processing);
+  // Concurrent optimization is by default requested by tiering manager, because
+  // of by default lazy feedback allocation, may collect feedback not from
+  // beginning, at least one more invocation except the first inovcation is
+  // needed for making sure optimize after collecting all feedback.
+  Label exit;
+  cmpl(FieldOperand(feedback_vector, FeedbackVector::kInvocationCountOffset),
+       Immediate(2));
+  j(less, &exit);
+  testw(flags,
+        Immediate(FeedbackVector::kFlagsTieringStateIsAnyConcurrentRequested));
+  j(not_zero, flags_need_processing);
+  bind(&exit);
 }
 
 void MacroAssembler::OptimizeCodeOrTailCallOptimizedCodeSlot(
