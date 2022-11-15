@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4c3efb_01cf1a53",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-15T19:11:18Z",
+      "side": 1,
+      "message": "`true_label`",
+      "range": {
+        "startLine": 424,
+        "startChar": 64,
+        "endLine": 424,
+        "endChar": 75
+      },
+      "revId": "ed336c99d6ab0ecc8dc6d89b8e44073b7f924a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d074c76_06b4d7c9",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-15T19:11:18Z",
+      "side": 1,
+      "message": "I\u0027d write: `\n  IsWhite(value) || OnEvacuationCandidate(value) \u0026\u0026 !SkipEvacuationCandidateRecording(value)`",
+      "range": {
+        "startLine": 426,
+        "startChar": 22,
+        "endLine": 426,
+        "endChar": 26
+      },
+      "revId": "ed336c99d6ab0ecc8dc6d89b8e44073b7f924a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
