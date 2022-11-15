@@ -39,6 +39,30 @@
       },
       "revId": "fa0ab4e64611a1c2540d9724f65fe4be9c2d8f7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e093fcb8_57e0fd3f",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-15T14:13:12Z",
+      "side": 1,
+      "message": "To me this is an optimization note, but I\u0027m fine to remove it to avoid the noise.",
+      "parentUuid": "ca411feb_60b2074f",
+      "range": {
+        "startLine": 229,
+        "startChar": 12,
+        "endLine": 229,
+        "endChar": 17
+      },
+      "revId": "fa0ab4e64611a1c2540d9724f65fe4be9c2d8f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
