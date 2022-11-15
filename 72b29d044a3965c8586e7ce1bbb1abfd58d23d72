@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44bd3214_e1fdaad2",
+        "filename": "src/base/container-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-15T09:23:58Z",
+      "side": 1,
+      "message": "Please use the free `begin()` and `end()` functions instead of the container\u0027s members to be a little more flexible for non-standard containers.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 39
+      },
+      "revId": "72b29d044a3965c8586e7ce1bbb1abfd58d23d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
