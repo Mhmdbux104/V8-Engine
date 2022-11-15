@@ -51,6 +51,24 @@
       "parentUuid": "76a12fa0_040274e2",
       "revId": "bf69d827369bd5ca15e5887944f793c5f3034ec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc39ed2_d3b7bed1",
+        "filename": "src/objects/free-space-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-15T11:05:51Z",
+      "side": 1,
+      "message": "The difference is that the next field has to encode Nil value while for MapWord it\u0027s not needed - in forwarded mode we always point to meaningful address. Also, in case of next field the \"base\" pointer is always available. \nSo, I\u0027d prefer to keep them separate for simplicity.",
+      "parentUuid": "3c70aeb7_d7c62b80",
+      "revId": "bf69d827369bd5ca15e5887944f793c5f3034ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
