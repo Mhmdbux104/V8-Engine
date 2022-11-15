@@ -330,10 +330,10 @@ class TracedNodeBlock final {
   using UsableList = DoublyLinkedList<TracedNodeBlock, UsableListNode>;
   using Iterator = NodeIteratorImpl;
 
-#if defined(V8_USE_ADDRESS_SANITIZER)
+#if defined(V8_USE_ADDRESS_SANITIZER) || defined(DEBUG)
   static constexpr size_t kMinCapacity = 1;
   static constexpr size_t kMaxCapacity = 1;
-#else  // !defined(V8_USE_ADDRESS_SANITIZER)
+#else  // !defined(defined(V8_USE_ADDRESS_SANITIZER) || defined(DEBUG))
 #ifdef V8_HOST_ARCH_64_BIT
   static constexpr size_t kMinCapacity = 256;
 #else   // !V8_HOST_ARCH_64_BIT
@@ -341,7 +341,7 @@ class TracedNodeBlock final {
 #endif  // !V8_HOST_ARCH_64_BIT
   static constexpr size_t kMaxCapacity =
       std::numeric_limits<TracedNode::IndexType>::max() - 1;
-#endif  // !defined(V8_USE_ADDRESS_SANITIZER)
+#endif  // !defined(defined(V8_USE_ADDRESS_SANITIZER) || defined(DEBUG))
 
   static constexpr TracedNode::IndexType kInvalidFreeListNodeIndex = -1;
 
