@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cae64ff_662868bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-11-15T07:30:47Z",
+      "side": 1,
+      "message": "Thank you Nico. \nI ported the optimization for Equal into turboshaft.\nAnd it has already been implemented for `ReduceComparison`.",
+      "parentUuid": "dfc8e328_4d35bc23",
+      "revId": "b02150ebf12a246aabafdcef91f18e7b2b5aacdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d205ce2a_49d629b0",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-11-09T09:54:06Z",
       "side": 1,
       "message": "I think this should be `left \u003e right always`",
+      "range": {
+        "startLine": 1655,
+        "startChar": 11,
+        "endLine": 1655,
+        "endChar": 30
+      },
+      "revId": "b02150ebf12a246aabafdcef91f18e7b2b5aacdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c44fa41_0791cf1c",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-11-15T07:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d205ce2a_49d629b0",
       "range": {
         "startLine": 1655,
         "startChar": 11,
