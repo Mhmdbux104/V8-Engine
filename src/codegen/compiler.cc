@@ -523,6 +523,12 @@ void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
                                                     Isolate* isolate) const {
   DCHECK(compilation_info()->IsOptimizing());
   Handle<JSFunction> function = compilation_info()->closure();
+  if (compilation_info()->is_osr() &&
+      function->feedback_vector().invocation_count() == 1 &&
+      !function->feedback_vector()
+           .feedback_changed_after_marking_optimization()) {
+    function->shared().set_osred_after_first_mark_opt_in_first_invocation(true);
+  }
   double ms_creategraph = time_taken_to_prepare_.InMillisecondsF();
   double ms_optimize = time_taken_to_execute_.InMillisecondsF();
   double ms_codegen = time_taken_to_finalize_.InMillisecondsF();
