@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ba9fa6_fcc45d97",
+        "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-11-15T16:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "215f30e9_fb1b0017",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "01d4b1c4194007abd71a55c0a3799bc7bc98589a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd98ea78_ca527f95",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "If we can\u0027t check for android in BUILD.gn, then I guess this is the only way?",
       "parentUuid": "cd98ea78_ca527f95",
+      "revId": "01d4b1c4194007abd71a55c0a3799bc7bc98589a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e957eb60_c99685b5",
+        "filename": "test/unittests/wasm/trap-handler-x64-arm64-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-11-15T16:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c9a51cf_bd3877f6",
       "revId": "01d4b1c4194007abd71a55c0a3799bc7bc98589a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
