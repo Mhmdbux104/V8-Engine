@@ -16,6 +16,23 @@
       "message": "Matthias, PTAL.",
       "revId": "6cbec4a23b9137c4f64357dcf4bbaeb69b3adaa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6072a2e7_7ac4573c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-15T13:58:42Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6cbec4a23b9137c4f64357dcf4bbaeb69b3adaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
