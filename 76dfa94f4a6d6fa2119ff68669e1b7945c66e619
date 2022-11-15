@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d8225be_92a50083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-15T10:59:47Z",
+      "side": 1,
+      "message": "Thanks for the great comments!",
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2106883_46ea69fe",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-11-14T13:21:58Z",
       "side": 1,
       "message": "Unused?",
+      "range": {
+        "startLine": 192,
+        "startChar": 7,
+        "endLine": 192,
+        "endChar": 30
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e0a8ff2_e68fd5d0",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-15T10:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2106883_46ea69fe",
       "range": {
         "startLine": 192,
         "startChar": 7,
@@ -49,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "710e4067_00afae34",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-15T10:59:47Z",
+      "side": 1,
+      "message": "This one is needed for the same reason we had ShouldBailoutForMinorGC() (i.e. to bail out if we didn\u0027t start unsupported minor GC), but it\u0027s a slightly cleaner way, IMO.\n\nYeah, unfortunately we wouldn\u0027t be able to crash on a DCHECK if e.g. major-gc calls EnterFinalPause() before InitializeTracing(). Michi and I discussed it now and the conclusion was that we can\u0027t trust here ourselves, since this is not a public API and we never had an issue with messing up with the states.",
+      "parentUuid": "03878187_77e250fd",
+      "range": {
+        "startLine": 194,
+        "startChar": 7,
+        "endLine": 194,
+        "endChar": 25
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf3f4821_bd5186a1",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 5
@@ -60,6 +125,30 @@
       "writtenOn": "2022-11-14T13:21:58Z",
       "side": 1,
       "message": "Where is the matching call to `TraceEpilogue`?",
+      "range": {
+        "startLine": 5822,
+        "startChar": 43,
+        "endLine": 5822,
+        "endChar": 56
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6389bc_e8d810bf",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5822,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-15T10:59:47Z",
+      "side": 1,
+      "message": "In heap.cc, similar to major-mc.",
+      "parentUuid": "bf3f4821_bd5186a1",
       "range": {
         "startLine": 5822,
         "startChar": 43,
@@ -83,6 +172,30 @@
       "writtenOn": "2022-11-14T13:21:58Z",
       "side": 1,
       "message": "This should not be needed. Cppgc handles it internally as part of parallel marking.",
+      "range": {
+        "startLine": 6305,
+        "startChar": 14,
+        "endLine": 6305,
+        "endChar": 45
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f1111c_5861b0c2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6305,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-15T10:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06c2d8e9_0a985ce8",
       "range": {
         "startLine": 6305,
         "startChar": 14,
