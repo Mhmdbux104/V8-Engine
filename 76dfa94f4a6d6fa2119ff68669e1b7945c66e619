@@ -228,6 +228,30 @@
       },
       "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fdd020_263ef8a3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6305,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-15T19:37:49Z",
+      "side": 1,
+      "message": "We actually start parallel marking in `EnterFinalPause()` (few lines above), but don\u0027t join it there, so I believe the call is still needed, either here or later. I\u0027m fixing it in another CL.",
+      "parentUuid": "13f1111c_5861b0c2",
+      "range": {
+        "startLine": 6305,
+        "startChar": 14,
+        "endLine": 6305,
+        "endChar": 45
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
