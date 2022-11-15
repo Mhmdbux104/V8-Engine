@@ -792,6 +792,8 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* BigIntBitwiseAnd();
   const Operator* BigIntBitwiseOr();
   const Operator* BigIntBitwiseXor();
+  const Operator* BigIntShiftLeft();
+  const Operator* BigIntShiftRight();
   const Operator* BigIntNegate();
 
   const Operator* SpeculativeSafeIntegerAdd(NumberOperationHint hint);
@@ -822,6 +824,8 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* SpeculativeBigIntBitwiseAnd(BigIntOperationHint hint);
   const Operator* SpeculativeBigIntBitwiseOr(BigIntOperationHint hint);
   const Operator* SpeculativeBigIntBitwiseXor(BigIntOperationHint hint);
+  const Operator* SpeculativeBigIntShiftLeft(BigIntOperationHint hint);
+  const Operator* SpeculativeBigIntShiftRight(BigIntOperationHint hint);
   const Operator* SpeculativeBigIntNegate(BigIntOperationHint hint);
   const Operator* SpeculativeBigIntAsIntN(int bits,
                                           const FeedbackSource& feedback);
@@ -1104,6 +1108,10 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   // is equivalent to NumberFloor(NumberDivide(x:Unsigned32, y:Unsigned32)) but
   // is required to allow consistent typing of the graph.
   const Operator* Unsigned32Divide();
+
+  // Extended word64 shift operations that allow negative shift.
+  const Operator* ExtendedWord64Shl();
+  const Operator* ExtendedWord64Sar();
 
   // Represents the inputs necessary to construct a fast and a slow API call.
   const Operator* FastApiCall(
