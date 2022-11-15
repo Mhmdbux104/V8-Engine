@@ -275,6 +275,8 @@ class V8_EXPORT_PRIVATE StatsCollector final {
   void NotifySafePointForTesting();
 
   // Indicates a new garbage collection cycle.
+  void NotifyUnmarkingStarted(CollectionType);
+  // Indicates a new garbage collection cycle.
   void NotifyMarkingStarted(CollectionType, MarkingType, IsForcedGC);
   // Indicates that marking of the current garbage collection cycle is
   // completed.
@@ -323,6 +325,7 @@ class V8_EXPORT_PRIVATE StatsCollector final {
  private:
   enum class GarbageCollectionState : uint8_t {
     kNotRunning,
+    kUnmarking,
     kMarking,
     kSweeping
   };
