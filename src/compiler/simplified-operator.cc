@@ -1204,6 +1204,15 @@ struct SimplifiedOperatorGlobalCache final {
               "AssertNotNull", 1, 1, 1, 1, 1, 1) {}
   };
   AssertNotNullOperator kAssertNotNull;
+
+  struct StringCanonicalizeToViewWtf16Operator final : public Operator {
+    StringCanonicalizeToViewWtf16Operator()
+        : Operator(IrOpcode::kStringCanonicalizeToViewWtf16,
+                   Operator::kEliminatable, "StringCanonicalizeToViewWtf16", 1,
+                   1, 1, 1, 1, 1) {}
+  };
+  StringCanonicalizeToViewWtf16Operator kStringCanonicalizeToViewWtf16;
+
 #endif
 
 #define SPECULATIVE_NUMBER_BINOP(Name)                                      \
@@ -1407,6 +1416,10 @@ const Operator* SimplifiedOperatorBuilder::AssertNotNull() {
 const Operator* SimplifiedOperatorBuilder::IsNull() { return &cache_.kIsNull; }
 const Operator* SimplifiedOperatorBuilder::IsNotNull() {
   return &cache_.kIsNotNull;
+}
+
+const Operator* SimplifiedOperatorBuilder::StringCanonicalizeToViewWtf16() {
+  return &cache_.kStringCanonicalizeToViewWtf16;
 }
 
 const Operator* SimplifiedOperatorBuilder::WasmExternInternalize() {

@@ -62,6 +62,8 @@ Reduction WasmGCLowering::Reduce(Node* node) {
       return ReduceWasmExternInternalize(node);
     case IrOpcode::kWasmExternExternalize:
       return ReduceWasmExternExternalize(node);
+    case IrOpcode::kStringCanonicalizeToViewWtf16:
+      return ReduceStringCanonicalizeToViewWtf16(node);
     default:
       return NoChange();
   }
@@ -301,6 +303,15 @@ Reduction WasmGCLowering::ReduceWasmExternInternalize(Node* node) {
 
 // TODO(7748): WasmExternExternalize is a no-op. Consider removing it.
 Reduction WasmGCLowering::ReduceWasmExternExternalize(Node* node) {
+  DCHECK_EQ(node->opcode(), IrOpcode::kWasmExternExternalize);
+  Node* object = NodeProperties::GetValueInput(node, 0);
+  ReplaceWithValue(node, object);
+  node->Kill();
+  return Replace(object);
+}
+
+// TODO(7748): Temporarily a no-op.
+Reduction WasmGCLowering::ReduceStringCanonicalizeToViewWtf16(Node* node) {
   DCHECK_EQ(node->opcode(), IrOpcode::kWasmExternExternalize);
   Node* object = NodeProperties::GetValueInput(node, 0);
   ReplaceWithValue(node, object);

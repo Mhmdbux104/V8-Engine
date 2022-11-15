@@ -6042,6 +6042,14 @@ Node* WasmGraphBuilder::StringEncodeWtf16(uint32_t memory, Node* string,
                             offset, gasm_->SmiConstant(memory));
 }
 
+Node* WasmGraphBuilder::StringCanonicalizeToViewWtf16(
+    Node* string, CheckForNull null_check, wasm::WasmCodePosition position) {
+  if (null_check == kWithNullCheck) {
+    string = AssertNotNull(string, position);
+  }
+  return gasm_->StringCanonicalizeToViewWtf16(string);
+}
+
 Node* WasmGraphBuilder::StringEncodeWtf16Array(
     Node* string, CheckForNull string_null_check, Node* array,
     CheckForNull array_null_check, Node* start,

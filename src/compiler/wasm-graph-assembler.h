@@ -255,6 +255,8 @@ class WasmGraphAssembler : public GraphAssembler {
 
   Node* WasmExternExternalize(Node* object);
 
+  Node* StringCanonicalizeToViewWtf16(Node* string);
+
   // Generic helpers.
 
   Node* HasInstanceType(Node* heap_object, InstanceType type);

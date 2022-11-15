@@ -1091,6 +1091,7 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* WasmTypeCast(WasmTypeCheckConfig config);
   const Operator* WasmExternInternalize();
   const Operator* WasmExternExternalize();
+  const Operator* StringCanonicalizeToViewWtf16();
 #endif
 
   const Operator* DateNow();
