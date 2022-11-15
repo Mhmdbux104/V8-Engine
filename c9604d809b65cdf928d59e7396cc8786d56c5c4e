@@ -16,6 +16,23 @@
       "message": "A note on why the shift-left test is skipped for the assert_types variant: type asserts block the propagation of truncation so the left shift by a large amount is not truncated and will throw a BigIntTooBig exception as we\u0027ve seen in multiplication. The root cause is the semantic difference between truncated and original operations.",
       "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5973f9d1_0ab6670a",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3375,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-15T17:44:15Z",
+      "side": 1,
+      "message": "Why the truncation is also propagated to the rhs: We know rhs is a heap constant where the propagation of truncation will stop. We don\u0027t care about rhs being changed because it will be discarded anyway. But it is better to only propagate truncation to the lhs.",
+      "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
