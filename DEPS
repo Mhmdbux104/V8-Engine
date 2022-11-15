@@ -65,7 +65,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling Fuchsia sdk
   # and whatever else without interference from each other.
-  'fuchsia_version': 'version:10.20221111.1.1',
+  'fuchsia_version': 'version:10.20221114.2.1',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_build-tools_version
@@ -105,9 +105,9 @@ deps = {
   'base/trace_event/common':
     Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + '521ac34ebd795939c7e16b37d9d3ddb40e8ed556',
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '4f35453d0ebe4f0760ffe549357a8a3f05fc6161',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '38c94fc2373c3f056aea0b4d1da83bfc239aa174',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'c3244c4dbc56624d654600aab25b018ad53024c3',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '02b18cf1ec95d32c5d2bdc96bc4fd36cfee7f84f',
   'buildtools/clang_format/script':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/clang/tools/clang-format.git' + '@' + '8b525d2747f2584fc35d8c7e612e66f377858df7',
   'buildtools/linux64': {
@@ -131,7 +131,7 @@ deps = {
     'condition': 'host_os == "mac"',
   },
   'buildtools/third_party/libc++/trunk':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + 'b343ccbfac72abb94731ac7d761d17343cf754f5',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + '3fc0bf23fe4fcfb3e952ba9f857ef15eb2603429',
   'buildtools/third_party/libc++abi/trunk':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + '1a32724f721e1c3b6c590a07fe4a954344f15e48',
   'buildtools/third_party/libunwind/trunk':
@@ -209,7 +209,7 @@ deps = {
       'dep_type': 'cipd',
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + 'dc9aaefb883a8f6720045d839feedd7bfe653457',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + '161a56fa1daeb3a3fd601d7f68786e60e87c8f85',
     'condition': 'checkout_android',
   },
   'third_party/colorama/src': {
@@ -217,7 +217,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '7aaca9428691c22c7efd6e769487a9bcc17e388b',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '8de7b2d51b8b38fbd04309ee375ff8a3a56286ff',
   'third_party/fuchsia-sdk/sdk': {
     'packages': [
         {
@@ -236,7 +236,7 @@ deps = {
   'third_party/icu':
     Var('chromium_url') + '/chromium/deps/icu.git' + '@' + 'da07448619763d1cde255b361324242646f5b268',
   'third_party/instrumented_libraries':
-    Var('chromium_url') + '/chromium/src/third_party/instrumented_libraries.git' + '@' + '7bb87a375ffc3effd17a50f690099dcfb9ee280b',
+    Var('chromium_url') + '/chromium/src/third_party/instrumented_libraries.git' + '@' + '87467200f117f90dd95f66fe4def980a57075b61',
   'third_party/ittapi': {
     # Force checkout ittapi libraries to pass v8 header includes check on
     # bots that has check_v8_header_includes enabled.
@@ -272,7 +272,7 @@ deps = {
   'third_party/zlib':
     Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '8bbd6c3129b5146489f2321f054e855c347857f4',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + 'd3df9cc5362e0af4cda798b0612dde39783b3dc0',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '2991b63fa29aa3ba70c3917efd147d530f292f13',
   'tools/luci-go': {
       'packages': [
         {
