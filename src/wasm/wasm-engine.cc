@@ -1691,6 +1691,10 @@ uint32_t max_mem64_pages() {
                   v8_flags.wasm_max_mem_pages.value());
 }
 
+size_t max_wasm_functions() {
+  return static_cast<size_t>(v8_flags.max_wasm_functions);
+}
+
 // {max_table_init_entries} is declared in wasm-limits.h.
 uint32_t max_table_init_entries() {
   return std::min(uint32_t{kV8MaxWasmTableInitEntries},

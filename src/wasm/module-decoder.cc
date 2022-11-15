@@ -432,13 +432,11 @@ DecodedNameSection::DecodedNameSection(base::Vector<const uint8_t> wire_bytes,
         break;
       case kLocalCode:
         if (local_names_.is_set()) decoder.consume_bytes(name_payload_len);
-        static_assert(kV8MaxWasmFunctions <= IndirectNameMap::kMaxKey);
         static_assert(kV8MaxWasmFunctionLocals <= NameMap::kMaxKey);
         DecodeIndirectNameMap(local_names_, decoder);
         break;
       case kLabelCode:
         if (label_names_.is_set()) decoder.consume_bytes(name_payload_len);
-        static_assert(kV8MaxWasmFunctions <= IndirectNameMap::kMaxKey);
         static_assert(kV8MaxWasmFunctionSize <= NameMap::kMaxKey);
         DecodeIndirectNameMap(label_names_, decoder);
         break;

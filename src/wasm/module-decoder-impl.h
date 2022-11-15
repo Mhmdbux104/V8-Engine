@@ -859,7 +859,7 @@ class ModuleDecoderTemplate : public Decoder {
 
   void DecodeFunctionSection() {
     uint32_t functions_count =
-        consume_count("functions count", kV8MaxWasmFunctions);
+        consume_count("functions count", max_wasm_functions());
     if (counters_ != nullptr) {
       auto counter = SELECT_WASM_COUNTER(GetCounters(), origin_,
                                          wasm_functions_per, module);
@@ -2436,7 +2436,6 @@ class ModuleDecoderTemplate : public Decoder {
         // {fetch_add} might overrun {after_last_function_} by a bit. Since the
         // number of functions is limited to a value much smaller than the
         // integer range, this is highly unlikely.
-        static_assert(kV8MaxWasmFunctions < kMaxInt / 2);
         int func_index = next_function_.fetch_add(1, std::memory_order_relaxed);
         if (V8_UNLIKELY(func_index >= after_last_function_)) return;
         DCHECK_LE(0, func_index);

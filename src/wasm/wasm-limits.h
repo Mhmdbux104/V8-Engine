@@ -90,6 +90,8 @@ static_assert(kV8MaxWasmMemory64Pages <= kMaxUInt32);
 V8_EXPORT_PRIVATE uint32_t max_mem32_pages();
 V8_EXPORT_PRIVATE uint32_t max_mem64_pages();
 
+V8_EXPORT_PRIVATE size_t max_wasm_functions();
+
 inline uint64_t max_mem32_bytes() {
   return uint64_t{max_mem32_pages()} * kWasmPageSize;
 }
