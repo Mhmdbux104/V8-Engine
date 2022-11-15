@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "403ef9f7_27b3c894",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-15T09:11:48Z",
+      "side": 1,
+      "message": "LGTM with comment",
+      "revId": "bf69d827369bd5ca15e5887944f793c5f3034ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a12fa0_040274e2",
+        "filename": "src/objects/free-space-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-15T09:11:48Z",
+      "side": 1,
+      "message": "Can this encoding be shared with the other CL somehow?",
+      "revId": "bf69d827369bd5ca15e5887944f793c5f3034ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
