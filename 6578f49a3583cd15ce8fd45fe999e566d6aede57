@@ -33,6 +33,23 @@
       "message": "Thanks for porting those optimization :)\nIt\u0027s a bit sad to see so much duplicated code, but I don\u0027t see an easy way to make share 32 and 64 bit code in that case. And given that turboshaft already does this cleanly, it would make little sense to do large changes to turbofan to share 32 and 64-bit code.",
       "revId": "6578f49a3583cd15ce8fd45fe999e566d6aede57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0536c0e0_3550b2d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-15T09:16:54Z",
+      "side": 1,
+      "message": "owner\u0027s approval for src/compiler",
+      "revId": "6578f49a3583cd15ce8fd45fe999e566d6aede57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
