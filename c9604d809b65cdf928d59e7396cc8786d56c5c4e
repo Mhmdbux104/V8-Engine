@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d808a86_c18b78ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-15T15:08:39Z",
+      "side": 1,
+      "message": "A note on why the shift-left test is skipped for the assert_types variant: type asserts block the propagation of truncation so the left shift by a large amount is not truncated and will throw a BigIntTooBig exception as we\u0027ve seen in multiplication. The root cause is the semantic difference between truncated and original operations.",
+      "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
