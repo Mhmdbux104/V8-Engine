@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "f37117a9efeadf151158deca87f8068645e6f084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee44df68_382ab518",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-11-15T10:03:52Z",
+      "side": 1,
+      "message": "LGTM\n\nThese tests should not run with incremental marking running alongside, as they are testing the tracer and that should be done in isolation.",
+      "revId": "f37117a9efeadf151158deca87f8068645e6f084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
