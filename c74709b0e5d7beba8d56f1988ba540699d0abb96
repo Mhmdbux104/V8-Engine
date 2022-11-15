@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c53427_44bdfc30",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-15T20:28:42Z",
+      "side": 1,
+      "message": "SupportsExtractWrapper() is \u003d enabled if --cppgc-young-generation is enabled.",
+      "revId": "c74709b0e5d7beba8d56f1988ba540699d0abb96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
