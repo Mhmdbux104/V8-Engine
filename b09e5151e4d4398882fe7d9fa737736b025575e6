@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "b09e5151e4d4398882fe7d9fa737736b025575e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70734997_e8a85830",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-15T09:54:08Z",
+      "side": 1,
+      "message": "Having two callsites for this macro will inline it twice. Using a shared label would be better I guess.",
+      "range": {
+        "startLine": 914,
+        "startChar": 13,
+        "endLine": 914,
+        "endChar": 37
+      },
+      "revId": "b09e5151e4d4398882fe7d9fa737736b025575e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
