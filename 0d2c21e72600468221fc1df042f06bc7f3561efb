@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e368dc8_03ba0c82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-11-15T10:43:26Z",
+      "side": 1,
+      "message": "ptal (as the lgtm was lost because of a file adding anyway)",
+      "revId": "0d2c21e72600468221fc1df042f06bc7f3561efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
