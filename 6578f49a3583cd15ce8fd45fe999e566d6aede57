@@ -16,6 +16,23 @@
       "message": "These are the minimally-intrusive parts of the bigger experimental CL we discussed today. Let\u0027s land this as a first step. It looks like a lot of code, but almost all of it is created by copy-paste and s/32/64/. PTAL.\n\nOn the microbenchmark I was looking at, this improves the score from 1.4 to 6.3 (4.5x)!",
       "revId": "6578f49a3583cd15ce8fd45fe999e566d6aede57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0818c7d2_559f649f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-15T07:51:19Z",
+      "side": 1,
+      "message": "Thanks for porting those optimization :)\nIt\u0027s a bit sad to see so much duplicated code, but I don\u0027t see an easy way to make share 32 and 64 bit code in that case. And given that turboshaft already does this cleanly, it would make little sense to do large changes to turbofan to share 32 and 64-bit code.",
+      "revId": "6578f49a3583cd15ce8fd45fe999e566d6aede57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
