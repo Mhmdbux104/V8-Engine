@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d37a897f_3e295c88",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 91
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-15T09:02:33Z",
+      "side": 1,
+      "message": "I meant writing it as follows:\n```\nconst BranchOp* branch \u003d old_dst-\u003eLastOperation(Asm().input_graph())\n                                     .template TryCast\u003cBranchOp\u003e();\nif (!branch) goto no_change;\n```",
+      "parentUuid": "5c006e86_6c19da0a",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 240,
+        "endChar": 12
+      },
+      "revId": "b01b93d78589890ca9c0ac9a7b1664f80b910471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6032499d_6b7c57ea",
         "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
         "patchSetId": 91
