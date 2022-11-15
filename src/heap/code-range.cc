@@ -133,19 +133,6 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
 
   if (!VirtualMemoryCage::InitReservation(params)) return false;
 
-#ifdef V8_EXTERNAL_CODE_SPACE
-  // Ensure that ExternalCodeCompressionScheme is applicable to all objects
-  // stored in the code range.
-  using ComprScheme = ExternalCodeCompressionScheme;
-  Address base = page_allocator_->begin();
-  Address last = base + page_allocator_->size() - 1;
-  PtrComprCageBase code_cage_base{base};
-  CHECK_EQ(base, ComprScheme::DecompressTaggedPointer(
-                     code_cage_base, ComprScheme::CompressTagged(base)));
-  CHECK_EQ(last, ComprScheme::DecompressTaggedPointer(
-                     code_cage_base, ComprScheme::CompressTagged(last)));
-#endif  // V8_EXTERNAL_CODE_SPACE
-
   // On some platforms, specifically Win64, we need to reserve some pages at
   // the beginning of an executable space. See
   //   https://cs.chromium.org/chromium/src/components/crash/content/
@@ -309,6 +296,14 @@ std::shared_ptr<CodeRange> CodeRange::EnsureProcessWideCodeRange(
           nullptr, "Failed to reserve virtual memory for CodeRange");
     }
     *process_wide_code_range_.Pointer() = code_range;
+#ifdef V8_EXTERNAL_CODE_SPACE
+#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+    // This might be not the first time we create a code range because previous
+    // code range instance could have been deleted if it wasn't kept alive by an
+    // active Isolate. Let the base be initialized from scratch once again.
+    ExternalCodeCompressionScheme::InitBase(code_range->base());
+#endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+#endif  // V8_EXTERNAL_CODE_SPACE
   }
   return code_range;
 }
