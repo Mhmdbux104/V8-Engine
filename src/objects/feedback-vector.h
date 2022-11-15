@@ -286,6 +286,9 @@ class FeedbackVector
   TieringState osr_tiering_state();
   void set_osr_tiering_state(TieringState marker);
 
+  inline bool feedback_changed_after_marking_optimization() const;
+  inline void set_feedback_changed_after_marking_optimization(bool value);
+
   void reset_flags();
 
   // Conversion from a slot to an integer index to the underlying array.
