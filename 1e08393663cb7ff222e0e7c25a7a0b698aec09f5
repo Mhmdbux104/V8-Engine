@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65649f1f_3b58d19d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-15T15:11:34Z",
+      "side": 1,
+      "message": "PTAL. We could decide at some point to trigger caching even when no new TurboFan code got generated. But I think the change also makes sense without the additional trigger event.",
+      "revId": "1e08393663cb7ff222e0e7c25a7a0b698aec09f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
