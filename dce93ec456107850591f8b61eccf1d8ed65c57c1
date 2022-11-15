@@ -16,6 +16,40 @@
       "message": "ptal;\n\nThe try jobs fail because the test is missing the --harmony-rab-gsab flag, but I don\u0027t want to fix it today... sending this now for timezone reasons.",
       "revId": "dce93ec456107850591f8b61eccf1d8ed65c57c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29f8ba9_1312edd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-11-15T19:01:28Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing",
+      "revId": "dce93ec456107850591f8b61eccf1d8ed65c57c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a1ea93_4997ab1c",
+        "filename": "test/mjsunit/regress/regress-crbug-1384474.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-11-15T19:01:28Z",
+      "side": 1,
+      "message": "Species!!!!!!!!",
+      "revId": "dce93ec456107850591f8b61eccf1d8ed65c57c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
