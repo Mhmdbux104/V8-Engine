@@ -33,6 +33,24 @@
       "message": "Can this encoding be shared with the other CL somehow?",
       "revId": "bf69d827369bd5ca15e5887944f793c5f3034ec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c70aeb7_d7c62b80",
+        "filename": "src/objects/free-space-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-15T09:19:39Z",
+      "side": 1,
+      "message": "It looks a bit different, not sure it\u0027s worth it.",
+      "parentUuid": "76a12fa0_040274e2",
+      "revId": "bf69d827369bd5ca15e5887944f793c5f3034ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
