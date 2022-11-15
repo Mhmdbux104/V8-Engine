@@ -604,6 +604,30 @@
       },
       "revId": "5f3f579a82e3586ceb0603acb80e581868cef578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7216bc2_cee80f9d",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 86
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-15T08:47:58Z",
+      "side": 1,
+      "message": "Right indeed. I\u0027ve switched to a FixedSidetable. Hopefully this doesn\u0027t waste too much memory compared to an `unordered_map`; it\u0027s a bit hard to estimate IMO.",
+      "parentUuid": "9fbff657_3f864910",
+      "range": {
+        "startLine": 712,
+        "startChar": 2,
+        "endLine": 712,
+        "endChar": 12
+      },
+      "revId": "5f3f579a82e3586ceb0603acb80e581868cef578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

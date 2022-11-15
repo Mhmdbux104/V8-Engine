@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0469a11d_bab09585",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 91
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-15T08:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23d1e7e6_cf68adfe",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 39
+      },
+      "revId": "b01b93d78589890ca9c0ac9a7b1664f80b910471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4240a98a_189143c7",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-14T16:56:16Z",
       "side": 1,
       "message": "I think it would be nicer to put the `goto no_change` at the top by inverting the `if` condition.",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 240,
+        "endChar": 12
+      },
+      "revId": "b01b93d78589890ca9c0ac9a7b1664f80b910471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c006e86_6c19da0a",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 91
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-15T08:47:58Z",
+      "side": 1,
+      "message": "I\u0027d prefer to leave that here because the condition declares a variable, and to negate it I\u0027d have to write:\n```\nif (const BranchOp* branch \u003d old_dst-\u003eLastOperation(Asm().input_graph())\n                                     .template TryCast\u003cBranchOp\u003e();\n    !branch) {\n```\nwhich I don\u0027t think is too nice. What do you think?",
+      "parentUuid": "4240a98a_189143c7",
       "range": {
         "startLine": 240,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c68b6ea_2ab80d89",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 91
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-15T08:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6032499d_6b7c57ea",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 256,
+        "endChar": 38
+      },
+      "revId": "b01b93d78589890ca9c0ac9a7b1664f80b910471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "738cf009_afe6d265",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-14T16:56:16Z",
       "side": 1,
       "message": "This is unused, no?",
+      "range": {
+        "startLine": 614,
+        "startChar": 39,
+        "endLine": 614,
+        "endChar": 64
+      },
+      "revId": "b01b93d78589890ca9c0ac9a7b1664f80b910471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb51ff6_3a83f4dd",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 91
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-15T08:47:58Z",
+      "side": 1,
+      "message": "Good point indeed, I\u0027ve removed it.",
+      "parentUuid": "738cf009_afe6d265",
       "range": {
         "startLine": 614,
         "startChar": 39,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa020ef9_113f2c02",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 91
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-15T08:47:58Z",
+      "side": 1,
+      "message": "Whups, left-over from some tests, I\u0027ve undone it.",
+      "parentUuid": "e5f0b42c_98c3f945",
+      "range": {
+        "startLine": 193,
+        "startChar": 15,
+        "endLine": 193,
+        "endChar": 16
+      },
+      "revId": "b01b93d78589890ca9c0ac9a7b1664f80b910471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8669ada7_27ecef26",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3155518_fa47b9e9",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 91
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-15T08:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8669ada7_27ecef26",
+      "range": {
+        "startLine": 1921,
+        "startChar": 59,
+        "endLine": 1921,
+        "endChar": 63
+      },
+      "revId": "b01b93d78589890ca9c0ac9a7b1664f80b910471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "101305fd_a938a99a",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-11-14T16:56:16Z",
       "side": 1,
       "message": "Perhaps we could call this `CloneAndInlineBlock`? To make it clear that it gets emitted into the current block.",
+      "range": {
+        "startLine": 193,
+        "startChar": 7,
+        "endLine": 193,
+        "endChar": 20
+      },
+      "revId": "b01b93d78589890ca9c0ac9a7b1664f80b910471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f4523e_4ec8412c",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 91
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-15T08:47:58Z",
+      "side": 1,
+      "message": "Good idea. I\u0027ve also added a short comment.",
+      "parentUuid": "101305fd_a938a99a",
       "range": {
         "startLine": 193,
         "startChar": 7,
