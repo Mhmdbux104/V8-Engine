@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1492e4_151673af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-11-15T19:54:11Z",
+      "side": 1,
+      "message": "While I was looking into https://chromium-review.googlesource.com/c/v8/v8/+/3990564, I noticed an Infra problem related to this change.\n\nIt looks like we don\u0027t actually have any Infra test coverage for real ARM64 Linux builds.  The only coverage we have is ARM64-on-x64 simulator builds.\n\nYou can see that from the \"lookup GN args\" step of CQ builds.  For example, the Linux CQ build https://ci.chromium.org/p/v8/builders/try/v8_linux_arm64_rel/b8797434039014762865 contains the following:\n\n\u003e target_cpu \u003d \"x64\"\n\u003e v8_target_cpu \u003d \"arm64\"\n\nIn contrast, the Mac CQ build https://ci.chromium.org/p/v8/builders/try/v8_mac_arm64_rel/b8797434039014762737 contains the following and so is a non-simulator ARM64 build:\n\n\u003e target_cpu \u003d \"arm64\"\n\nReal ARM64 Linux is compile-tested, but only in CI, not in the CQ.  For example, the CI build https://ci.chromium.org/p/v8/builders/ci/V8%20Arm64%20-%20builder/22687 (which does compile-testing only) also contains:\n\n\u003e target_cpu \u003d \"arm64\"",
+      "revId": "1eba2e1a8943240d5139c31fc615aa5be95ba43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
