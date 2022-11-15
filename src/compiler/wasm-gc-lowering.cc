@@ -310,13 +310,28 @@ Reduction WasmGCLowering::ReduceWasmExternExternalize(Node* node) {
   return Replace(object);
 }
 
-// TODO(7748): Temporarily a no-op.
 Reduction WasmGCLowering::ReduceStringCanonicalizeToViewWtf16(Node* node) {
-  DCHECK_EQ(node->opcode(), IrOpcode::kWasmExternExternalize);
-  Node* object = NodeProperties::GetValueInput(node, 0);
-  ReplaceWithValue(node, object);
+  DCHECK_EQ(node->opcode(), IrOpcode::kStringCanonicalizeToViewWtf16);
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+  Node* str = NodeProperties::GetValueInput(node, 0);
+
+  gasm_.InitializeEffectControl(effect, control);
+
+  auto done = gasm_.MakeLabel(MachineRepresentation::kTaggedPointer);
+  // auto builtin = gasm_->MakeLabel();
+  Node* instance_type = gasm_.LoadInstanceType(gasm_.LoadMap(str));
+  Node* string_representation = gasm_.Word32And(
+      instance_type, gasm_.Int32Constant(kStringRepresentationMask));
+  gasm_.GotoIf(gasm_.Word32Equal(string_representation,
+                                 gasm_.Int32Constant(kSeqStringTag)),
+               &done, str);
+  gasm_.Goto(&done, gasm_.CallBuiltin(Builtin::kWasmStringAsWtf16,
+                                      Operator::kPure, str));
+  gasm_.Bind(&done);
+  ReplaceWithValue(node, done.PhiAt(0), gasm_.effect(), gasm_.control());
   node->Kill();
-  return Replace(object);
+  return Replace(done.PhiAt(0));
 }
 
 }  // namespace compiler

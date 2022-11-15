@@ -38,6 +38,7 @@
 #include "src/logging/counters.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/instance-type.h"
+#include "src/objects/string.h"
 #include "src/roots/roots.h"
 #include "src/tracing/trace-event.h"
 #include "src/trap-handler/trap-handler.h"
@@ -2891,7 +2892,6 @@ Node* WasmGraphBuilder::BuildLoadExternalPointerFromObject(
     Node* object, int offset, ExternalPointerTag tag) {
 #ifdef V8_ENABLE_SANDBOX
   if (IsSandboxedExternalPointerType(tag)) {
-    DCHECK(!IsSharedExternalPointerType(tag));
     Node* external_pointer = gasm_->LoadFromObject(
         MachineType::Uint32(), object, wasm::ObjectAccess::ToTagged(offset));
     static_assert(kExternalPointerIndexShift > kSystemPointerSizeLog2);
@@ -2899,10 +2899,20 @@ Node* WasmGraphBuilder::BuildLoadExternalPointerFromObject(
                                               kSystemPointerSizeLog2);
     Node* scaled_index = gasm_->Word32Shr(external_pointer, shift_amount);
     Node* isolate_root = BuildLoadIsolateRoot();
-    Node* table =
-        gasm_->LoadFromObject(MachineType::Pointer(), isolate_root,
-                              IsolateData::external_pointer_table_offset() +
-                                  Internals::kExternalPointerTableBufferOffset);
+    Node* table;
+    if (IsSharedExternalPointerType(tag)) {
+      Node* table_address = gasm_->LoadFromObject(
+          MachineType::Pointer(), isolate_root,
+          IsolateData::shared_external_pointer_table_offset());
+      table =
+          gasm_->LoadFromObject(MachineType::Pointer(), table_address,
+                                Internals::kExternalPointerTableBufferOffset);
+    } else {
+      table = gasm_->LoadFromObject(
+          MachineType::Pointer(), isolate_root,
+          IsolateData::external_pointer_table_offset() +
+              Internals::kExternalPointerTableBufferOffset);
+    }
     Node* decoded_ptr =
         gasm_->Load(MachineType::Pointer(), table, scaled_index);
     return gasm_->WordAnd(decoded_ptr, gasm_->IntPtrConstant(~tag));
@@ -6152,9 +6162,122 @@ Node* WasmGraphBuilder::StringViewWtf16GetCodeUnit(
   if (null_check == kWithNullCheck) {
     string = AssertNotNull(string, position);
   }
-  return gasm_->CallBuiltin(Builtin::kWasmStringViewWtf16GetCodeUnit,
-                            Operator::kNoDeopt | Operator::kNoThrow, string,
-                            offset);
+  // When creating a stringview_wtf16, we make sure that it's a sequential
+  // string. However, sequential strings can at any time be turned into
+  // thin strings or external strings or both (i.e. a thin string pointing
+  // at an external string), so we still have to support these cases.
+
+  auto done = gasm_->MakeLabel(MachineRepresentation::kWord32);
+  auto thin = gasm_->MakeLabel();
+  auto unwrapped = gasm_->MakeLabel(MachineRepresentation::kTaggedPointer,
+                                    MachineRepresentation::kWord32,
+                                    MachineRepresentation::kWord32);
+  auto onebyte = gasm_->MakeLabel();
+  auto external = gasm_->MakeLabel();
+  auto external_onebyte = gasm_->MakeLabel();
+  auto external_uncached = gasm_->MakeDeferredLabel();
+
+  Node* instance_type = gasm_->LoadInstanceType(gasm_->LoadMap(string));
+  Node* string_representation = gasm_->Word32And(
+      instance_type, gasm_->Int32Constant(kStringRepresentationMask));
+  static_assert(kOneByteStringTag != 0, "must invert condition");
+  Node* is_onebyte = gasm_->Word32And(
+      instance_type, gasm_->Int32Constant(kStringEncodingMask));
+  Node* offset_intptr = gasm_->BuildChangeUint32ToUintPtr(offset);
+
+  // Check for thin string, and unwrap it if so. In loops without side effects,
+  // this should get hoisted.
+  // TODO(jkummerow): That hoisting is currently not happening. Fix that.
+  gasm_->GotoIf(gasm_->Word32Equal(string_representation,
+                                   gasm_->Int32Constant(kThinStringTag)),
+                &thin);
+  gasm_->Goto(&unwrapped, string, instance_type, string_representation);
+  gasm_->Bind(&thin);
+  {
+    Node* actual = gasm_->LoadImmutableFromObject(
+        MachineType::CompressedPointer(), string, ThinString::kActualOffset);
+    Node* actual_type = gasm_->LoadInstanceType(gasm_->LoadMap(actual));
+    Node* actual_repr = gasm_->Word32And(
+        actual_type, gasm_->Int32Constant(kStringRepresentationMask));
+    gasm_->Goto(&unwrapped, actual, actual_type, actual_repr);
+  }
+
+  // We have a sequential or external string now.
+  gasm_->Bind(&unwrapped);
+  string = unwrapped.PhiAt(0);
+  instance_type = unwrapped.PhiAt(1);
+  string_representation = unwrapped.PhiAt(2);
+
+  // Bounds check. We do this so late because we want to allow everything
+  // before this point to get hoisted out of loops.
+  Node* length = gasm_->LoadImmutableFromObject(
+      MachineType::Int32(), string,
+      wasm::ObjectAccess::ToTagged(String::kLengthOffset));
+  TrapIfFalse(wasm::kTrapStringOffsetOutOfBounds,
+              gasm_->Uint32LessThan(offset, length), position);
+
+  // Dispatch string type.
+  gasm_->GotoIf(gasm_->Word32Equal(string_representation,
+                                   gasm_->Int32Constant(kExternalStringTag)),
+                &external);
+
+  gasm_->GotoIf(is_onebyte, &onebyte);
+  {
+    // Two-byte sequential string.
+    Node* object_offset = gasm_->IntAdd(
+        gasm_->IntMul(offset_intptr, gasm_->IntPtrConstant(2)),
+        gasm_->IntPtrConstant(
+            wasm::ObjectAccess::ToTagged(SeqTwoByteString::kCharsOffset)));
+    Node* result = gasm_->LoadImmutableFromObject(MachineType::Uint16(), string,
+                                                  object_offset);
+    gasm_->Goto(&done, result);
+  }
+
+  gasm_->Bind(&onebyte);
+  {
+    // One-byte sequential string.
+    Node* object_offset = gasm_->IntAdd(
+        offset_intptr, gasm_->IntPtrConstant(wasm::ObjectAccess::ToTagged(
+                           SeqTwoByteString::kCharsOffset)));
+    Node* result = gasm_->LoadImmutableFromObject(MachineType::Uint8(), string,
+                                                  object_offset);
+    gasm_->Goto(&done, result);
+  }
+
+  gasm_->Bind(&external);
+  static_assert(kUncachedExternalStringTag != 0, "must invert condition");
+  gasm_->GotoIf(gasm_->Word32And(instance_type,
+                                 Int32Constant(kUncachedExternalStringMask)),
+                &external_uncached);
+  Node* resource = BuildLoadExternalPointerFromObject(
+      string, ExternalString::kResourceDataOffset,
+      kExternalStringResourceDataTag);
+  gasm_->GotoIf(is_onebyte, &external_onebyte);
+  {
+    // Two-byte external string.
+    Node* result = gasm_->LoadImmutable(
+        LoadRepresentation::Uint16(), resource,
+        gasm_->IntMul(offset_intptr, gasm_->IntPtrConstant(2)));
+    gasm_->Goto(&done, result);
+  }
+
+  gasm_->Bind(&external_onebyte);
+  {
+    // One-byte external string.
+    Node* result = gasm_->LoadImmutable(LoadRepresentation::Uint8(), resource,
+                                        offset_intptr);
+    gasm_->Goto(&done, result);
+  }
+
+  gasm_->Bind(&external_uncached);
+  {
+    Node* result = gasm_->CallBuiltin(Builtin::kWasmStringViewWtf16GetCodeUnit,
+                                      Operator::kPure, string, offset);
+    gasm_->Goto(&done, result);
+  }
+
+  gasm_->Bind(&done);
+  return done.PhiAt(0);
 }
 
 Node* WasmGraphBuilder::StringViewWtf16Encode(uint32_t memory, Node* string,
