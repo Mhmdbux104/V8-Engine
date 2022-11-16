@@ -16,6 +16,57 @@
       "message": "ptal, as discussed",
       "revId": "03964837070616c2326c7a6af6872412ec1d99b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a48461_7ef85e93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-16T09:04:51Z",
+      "side": 1,
+      "message": "Looking forward to see the results! LGTM with comments",
+      "revId": "03964837070616c2326c7a6af6872412ec1d99b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0b65ad_1e43c905",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-16T09:04:51Z",
+      "side": 1,
+      "message": "Maybe DCHECK here that concurrent marking isn\u0027t running?",
+      "revId": "03964837070616c2326c7a6af6872412ec1d99b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06aed37_7328557a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-16T09:04:51Z",
+      "side": 1,
+      "message": "Shall we make this (and the next invocation) conditional for scavenges during incremental marking?",
+      "revId": "03964837070616c2326c7a6af6872412ec1d99b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
