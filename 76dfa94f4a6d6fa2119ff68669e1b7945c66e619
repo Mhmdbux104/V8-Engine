@@ -232,6 +232,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5ec572_048e651a",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-16T13:36:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "417bb22e_382182cc",
+      "range": {
+        "startLine": 194,
+        "startChar": 7,
+        "endLine": 194,
+        "endChar": 25
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf3f4821_bd5186a1",
