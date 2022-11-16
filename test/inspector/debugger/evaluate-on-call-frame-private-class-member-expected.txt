@@ -1,0 +1,13 @@
+Evaluate private class member out of class scope
+{
+    type : string
+    value : old
+}
+{
+    type : string
+    value : new
+}
+{
+    type : string
+    value : new
+}
