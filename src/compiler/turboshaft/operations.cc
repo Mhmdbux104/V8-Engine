@@ -396,6 +396,20 @@ void StoreOp::PrintOptions(std::ostream& os) const {
   os << "]";
 }
 
+void AllocateOp::PrintOptions(std::ostream& os) const {
+  os << "[";
+  os << type << ", ";
+  os << (allow_large_objects == AllowLargeObjects::kTrue ? "allow large objects"
+                                                         : "no large objects");
+  os << "]";
+}
+
+void DecodeExternalPointerOp::PrintOptions(std::ostream& os) const {
+  os << "[";
+  os << "tag: " << std::hex << tag << std::dec;
+  os << "]";
+}
+
 void FrameStateOp::PrintOptions(std::ostream& os) const {
   os << "[";
   os << (inlined ? "inlined" : "not inlined");
@@ -561,8 +575,10 @@ std::ostream& operator<<(std::ostream& os, const Block* b) {
 }
 
 std::ostream& operator<<(std::ostream& os, OpProperties opProperties) {
-  if (opProperties == OpProperties::Pure()) {
-    os << "Pure";
+  if (opProperties == OpProperties::PureMayAllocate()) {
+    os << "PureMayAllocate";
+  } else if (opProperties == OpProperties::PureNoAllocation()) {
+    os << "PureNoAllocation";
   } else if (opProperties == OpProperties::Reading()) {
     os << "Reading";
   } else if (opProperties == OpProperties::Writing()) {
@@ -609,101 +625,6 @@ void SupportedOperations::Initialize() {
 
   SUPPORTED_OPERATIONS_LIST(SET_SUPPORTED)
 #undef SET_SUPPORTED
-}
-
-base::Optional<RegisterRepresentation> GetRegisterRepresentation(
-    const Operation& operation, const Graph& graph,
-    base::Optional<uint16_t> projection_index) {
-#define CASE(op, field)                         \
-  case Opcode::k##op: {                         \
-    const op##Op& c = operation.Cast<op##Op>(); \
-    return c.field;                             \
-  }
-#define CASE_REP(op) CASE(op, rep)
-  switch (operation.opcode) {
-    CASE_REP(WordBinop)
-    CASE_REP(FloatBinop)
-    CASE_REP(OverflowCheckedBinop)
-    CASE_REP(WordUnary)
-    CASE_REP(FloatUnary)
-    CASE_REP(Shift)
-    CASE_REP(Equal)
-    CASE_REP(Comparison)
-    CASE(Change, to)
-    CASE(TaggedBitcast, to)
-    CASE_REP(Phi)
-    CASE_REP(PendingLoopPhi)
-    CASE_REP(Constant)
-    CASE(Load, result_rep)
-#undef CASE_REP
-#undef CASE
-
-    case Opcode::kStackPointerGreaterThan:
-      return RegisterRepresentation::Word32();
-
-    case Opcode::kFrameConstant:
-    case Opcode::kCatchException:
-      return RegisterRepresentation::Tagged();
-
-    case Opcode::kProjection: {
-      const ProjectionOp& projection = operation.Cast<ProjectionOp>();
-      return GetRegisterRepresentation(graph.Get(projection.input()), graph,
-                                       true);
-    }
-
-    case Opcode::kTailCall:
-    case Opcode::kCall: {
-      if (projection_index.has_value()) {
-        const CallOp& call = operation.Cast<CallOp>();
-        MachineType type =
-            call.descriptor->descriptor->GetReturnType(*projection_index);
-        RegisterRepresentation rep = MemoryRepresentation::FromMachineType(type)
-                                         .ToRegisterRepresentation();
-        DCHECK_EQ(rep, call.outputs_rep()[*projection_index]);
-        return rep;
-      } else {
-        // A Call on its own doesn't have a RegisterRepresentation.
-        return base::nullopt;
-      }
-    }
-
-    case Opcode::kTryChange: {
-      if (projection_index.has_value()) {
-        if (*projection_index == 0) {
-          const TryChangeOp& trychange = operation.Cast<TryChangeOp>();
-          return trychange.to;
-        } else {
-          DCHECK_EQ(*projection_index, 1);
-          // The error bit, for which we use the Word32 representation.
-          return RegisterRepresentation::Word32();
-        }
-      } else {
-        // A TryChange on its own doesn't have a RegisterRepresentation.
-        return base::nullopt;
-      }
-    }
-
-    case Opcode::kFloat64InsertWord32:
-    case Opcode::kStore:
-    case Opcode::kRetain:
-    case Opcode::kStackSlot:
-    case Opcode::kFrameState:
-    case Opcode::kCheckLazyDeopt:
-    case Opcode::kDeoptimize:
-    case Opcode::kDeoptimizeIf:
-    case Opcode::kTrapIf:
-    case Opcode::kParameter:
-    case Opcode::kOsrValue:
-    case Opcode::kUnreachable:
-    case Opcode::kReturn:
-    case Opcode::kGoto:
-    case Opcode::kBranch:
-    case Opcode::kSwitch:
-    case Opcode::kTuple:
-    case Opcode::kSelect:
-    case Opcode::kStaticAssert:
-      return base::nullopt;
-  }
 }
 
 }  // namespace v8::internal::compiler::turboshaft
