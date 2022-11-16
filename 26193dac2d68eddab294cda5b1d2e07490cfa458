@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fddc70f_0f7637ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-16T10:30:39Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "26193dac2d68eddab294cda5b1d2e07490cfa458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a8cf2e4_71e1c38c",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-16T10:30:39Z",
+      "side": 1,
+      "message": "Nit: It would be easier to parse like that (IMO):\n```\n      if (target.operand().IsRegister()) {\n        __ Pop(target.AssignedGeneralRegister());\n      } else if (target.operand().IsStackSlot())) {\n        __ Pop(kScratchRegister);\n        __ movq(masm_-\u003eToMemOperand(target.operand()), kScratchRegister);\n      } else {\n        DCHECK(IsConstantNode(move.source-\u003eopcode()));\n        MaterialiseConstantTo(move.source, target_reg);\n      } \n```",
+      "range": {
+        "startLine": 592,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 7
+      },
+      "revId": "26193dac2d68eddab294cda5b1d2e07490cfa458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
