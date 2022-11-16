@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0946db1a_321d2bf3",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-16T09:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c0b65ad_1e43c905",
+      "revId": "03964837070616c2326c7a6af6872412ec1d99b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e06aed37_7328557a",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-11-16T09:04:51Z",
       "side": 1,
       "message": "Shall we make this (and the next invocation) conditional for scavenges during incremental marking?",
+      "revId": "03964837070616c2326c7a6af6872412ec1d99b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7816e706_649fea39",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-16T09:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e06aed37_7328557a",
       "revId": "03964837070616c2326c7a6af6872412ec1d99b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
