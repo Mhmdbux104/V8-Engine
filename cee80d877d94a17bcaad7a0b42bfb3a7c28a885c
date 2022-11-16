@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af016200_e355bc82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-16T08:32:55Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "cee80d877d94a17bcaad7a0b42bfb3a7c28a885c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87d4bc8_69ca03f7",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-16T08:32:55Z",
+      "side": 1,
+      "message": "Let\u0027s mention that the phase is optional here.",
+      "range": {
+        "startLine": 277,
+        "startChar": 3,
+        "endLine": 277,
+        "endChar": 4
+      },
+      "revId": "cee80d877d94a17bcaad7a0b42bfb3a7c28a885c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
