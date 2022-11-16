@@ -46,8 +46,15 @@ std::unique_ptr<v8::Platform> NewDefaultPlatform(
     int thread_pool_size, IdleTaskSupport idle_task_support,
     InProcessStackDumping in_process_stack_dumping,
     std::unique_ptr<v8::TracingController> tracing_controller) {
-  if (in_process_stack_dumping == InProcessStackDumping::kEnabled) {
-    v8::base::debug::EnableInProcessStackDumping();
+  switch (in_process_stack_dumping) {
+    case InProcessStackDumping::kDisabled:
+      break;
+    case InProcessStackDumping::kEnabled:
+      v8::base::debug::EnableInProcessStackDumping();
+      break;
+    case InProcessStackDumping::kEnabledWithTermination:
+      v8::base::debug::EnableInProcessStackDumpingWithTermination();
+      break;
   }
   thread_pool_size = GetActualThreadPoolSize(thread_pool_size);
   auto platform = std::make_unique<DefaultPlatform>(
@@ -59,8 +66,15 @@ std::unique_ptr<v8::Platform> NewSingleThreadedDefaultPlatform(
     IdleTaskSupport idle_task_support,
     InProcessStackDumping in_process_stack_dumping,
     std::unique_ptr<v8::TracingController> tracing_controller) {
-  if (in_process_stack_dumping == InProcessStackDumping::kEnabled) {
-    v8::base::debug::EnableInProcessStackDumping();
+  switch (in_process_stack_dumping) {
+    case InProcessStackDumping::kDisabled:
+      break;
+    case InProcessStackDumping::kEnabled:
+      v8::base::debug::EnableInProcessStackDumping();
+      break;
+    case InProcessStackDumping::kEnabledWithTermination:
+      v8::base::debug::EnableInProcessStackDumpingWithTermination();
+      break;
   }
   auto platform = std::make_unique<DefaultPlatform>(
       0, idle_task_support, std::move(tracing_controller));

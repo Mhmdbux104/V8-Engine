@@ -21,6 +21,10 @@ bool EnableInProcessStackDumping() {
   return false;
 }
 
+bool EnableInProcessStackDumpingWithTermination() {
+  return EnableInProcessStackDumping();
+}
+
 void DisableSignalStackDump() {}
 
 StackTrace::StackTrace() {}

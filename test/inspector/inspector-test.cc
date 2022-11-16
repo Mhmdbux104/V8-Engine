@@ -820,7 +820,9 @@ class InspectorExtension : public InspectorIsolateData::SetupGlobalTask {
 
 int InspectorTestMain(int argc, char* argv[]) {
   v8::V8::InitializeICUDefaultLocation(argv[0]);
-  std::unique_ptr<Platform> platform(platform::NewDefaultPlatform());
+  std::unique_ptr<Platform> platform(platform::NewDefaultPlatform(
+      0, v8::platform::IdleTaskSupport::kDisabled,
+      v8::platform::InProcessStackDumping::kEnabledWithTermination));
   v8::V8::InitializePlatform(platform.get());
   v8_flags.abort_on_contradictory_flags = true;
   v8::V8::SetFlagsFromCommandLine(&argc, argv, true);

@@ -36,7 +36,8 @@ class WithDefaultPlatformMixin : public TMixin {
  public:
   WithDefaultPlatformMixin() {
     platform_ = v8::platform::NewDefaultPlatform(
-        0, v8::platform::IdleTaskSupport::kEnabled);
+        0, v8::platform::IdleTaskSupport::kEnabled,
+        v8::platform::InProcessStackDumping::kEnabledWithTermination);
     CHECK_NOT_NULL(platform_.get());
     v8::V8::InitializePlatform(platform_.get());
     // Allow changing flags in unit tests.

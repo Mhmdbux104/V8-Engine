@@ -1754,6 +1754,7 @@ double Shell::GetTimestamp() {
     return delta.InMillisecondsF();
   }
 }
+
 uint64_t Shell::GetTracingTimestampFromPerformanceTimestamp(
     double performance_timestamp) {
   // Don't use this in --verify-predictable mode, predictable timestamps don't
@@ -5598,39 +5599,9 @@ void Shell::WaitForRunningWorkers(const i::ParkedScope& parked) {
   allow_new_workers_ = true;
 }
 
-namespace {
-
-#ifdef V8_OS_POSIX
-void d8_sigterm_handler(int signal, siginfo_t* info, void* context) {
-  // Dump stacktraces when terminating d8 instances with SIGTERM.
-  // SIGKILL is not intercepted.
-  if (signal == SIGTERM) {
-    FATAL("d8: Received SIGTERM signal (likely due to a TIMEOUT)\n");
-  } else {
-    UNREACHABLE();
-  }
-}
-#endif  // V8_OS_POSIX
-
-void d8_install_sigterm_handler() {
-#ifdef V8_OS_POSIX
-  CHECK(!i::v8_flags.fuzzing);
-  struct sigaction sa;
-  sa.sa_sigaction = d8_sigterm_handler;
-  sigemptyset(&sa.sa_mask);
-  sa.sa_flags = 0;
-  if (sigaction(SIGTERM, &sa, NULL) == -1) {
-    FATAL("Could not install SIGTERM handler");
-  }
-#endif  // V8_OS_POSIX
-}
-
-}  // namespace
-
 int Shell::Main(int argc, char* argv[]) {
   v8::base::EnsureConsoleOutput();
   if (!SetOptions(argc, argv)) return 1;
-  if (!i::v8_flags.fuzzing) d8_install_sigterm_handler();
 
   v8::V8::InitializeICUDefaultLocation(argv[0], options.icu_data_file);
 
@@ -5645,7 +5616,9 @@ int Shell::Main(int argc, char* argv[]) {
   v8::platform::InProcessStackDumping in_process_stack_dumping =
       options.disable_in_process_stack_traces
           ? v8::platform::InProcessStackDumping::kDisabled
-          : v8::platform::InProcessStackDumping::kEnabled;
+      : i::v8_flags.fuzzing
+          ? v8::platform::InProcessStackDumping::kEnabled
+          : v8::platform::InProcessStackDumping::kEnabledWithTermination;
 
   std::ofstream trace_file;
   std::unique_ptr<platform::tracing::TracingController> tracing;

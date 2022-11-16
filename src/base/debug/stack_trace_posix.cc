@@ -254,6 +254,8 @@ void StackDumpSignalHandler(int signal, siginfo_t* info, void* void_context) {
     internal::itoa_r(reinterpret_cast<intptr_t>(info->si_addr), buf,
                      sizeof(buf), 16, 12);
     PrintToStderr(buf);
+  } else if (signal == SIGTERM) {
+    PrintToStderr("Possible Timeout");
   }
   PrintToStderr("\n");
   if (dump_stack_in_signal_handler) {
@@ -324,9 +326,7 @@ void WarmUpBacktrace() {
   StackTrace stack_trace;
 }
 
-}  // namespace
-
-bool EnableInProcessStackDumping() {
+bool InstallStackDumpingWithSigterm(bool with_sigterm) {
   // When running in an application, our code typically expects SIGPIPE
   // to be ignored.  Therefore, when testing that same code, it should run
   // with SIGPIPE ignored as well.
@@ -351,10 +351,23 @@ bool EnableInProcessStackDumping() {
   success &= (sigaction(SIGBUS, &action, nullptr) == 0);
   success &= (sigaction(SIGSEGV, &action, nullptr) == 0);
   success &= (sigaction(SIGSYS, &action, nullptr) == 0);
+  if (with_sigterm) {
+    success &= (sigaction(SIGTERM, &action, nullptr) == 0);
+  }
 
   dump_stack_in_signal_handler = true;
 
   return success;
+}
+
+}  // namespace
+
+bool EnableInProcessStackDumping() {
+  return InstallStackDumpingWithSigterm(false);
+}
+
+bool EnableInProcessStackDumpingWithTermination() {
+  return InstallStackDumpingWithSigterm(true);
 }
 
 void DisableSignalStackDump() {

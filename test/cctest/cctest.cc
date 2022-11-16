@@ -63,6 +63,10 @@
 #endif
 #endif
 
+#if V8_OS_POSIX
+#include <signal.h>
+#endif  // V8_OS_POSIX
+
 enum InitializationState { kUnset, kUninitialized, kInitialized };
 static InitializationState initialization_state_ = kUnset;
 
@@ -109,7 +113,9 @@ CcTest::CcTest(TestFunction* callback, const char* file, const char* name,
 void CcTest::Run(const char* snapshot_directory) {
   v8::V8::InitializeICUDefaultLocation(snapshot_directory);
   std::unique_ptr<v8::Platform> underlying_default_platform(
-      v8::platform::NewDefaultPlatform());
+      v8::platform::NewDefaultPlatform(
+          0, v8::platform::IdleTaskSupport::kDisabled,
+          v8::platform::InProcessStackDumping::kEnabledWithTermination));
   default_platform_ = underlying_default_platform.get();
   std::unique_ptr<v8::Platform> platform;
   if (test_platform_factory_) {
