@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a328b0ab_5d4e038a",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2841,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-11-16T17:03:19Z",
+      "side": 1,
+      "message": "Unfortunately that doesn\u0027t easily work since ICs and TF do still allow same bit patterns / same values to go through while staying const. I\u0027d prefer to drop the checks over making everything more strict.",
+      "parentUuid": "9fb7e50c_aedea41e",
+      "range": {
+        "startLine": 2841,
+        "startChar": 11,
+        "endLine": 2841,
+        "endChar": 36
+      },
+      "revId": "bff5ad8d1d6b122d9eaf01f506ca91074e7cba0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "576a8083_6638233f",
