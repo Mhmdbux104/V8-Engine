@@ -32,9 +32,13 @@ MarkingBarrier::MarkingBarrier(LocalHeap* local_heap)
       marking_state_(isolate()),
       is_main_thread_barrier_(local_heap->is_main_thread()),
       uses_shared_heap_(isolate()->has_shared_heap()),
-      is_shared_heap_isolate_(isolate()->is_shared_heap_isolate()) {}
+      is_shared_space_isolate_(isolate()->is_shared_space_isolate()) {}
 
-MarkingBarrier::~MarkingBarrier() { DCHECK(typed_slots_map_.empty()); }
+MarkingBarrier::~MarkingBarrier() {
+  DCHECK(typed_slots_map_.empty());
+  CHECK_IMPLIES(shared_heap_worklist_.has_value(),
+                shared_heap_worklist_->IsLocalEmpty());
+}
 
 void MarkingBarrier::Write(HeapObject host, HeapObjectSlot slot,
                            HeapObject value) {
