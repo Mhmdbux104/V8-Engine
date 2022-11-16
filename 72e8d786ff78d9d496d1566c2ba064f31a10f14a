@@ -50,6 +50,23 @@
       "message": "+caseq@ who johannes@ said may be able to help.",
       "revId": "72e8d786ff78d9d496d1566c2ba064f31a10f14a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0b49d7_85111b6b",
+        "filename": "third_party/inspector_protocol/crdtp/json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-11-16T22:43:48Z",
+      "side": 1,
+      "message": "Hmm... Doesn\u0027t str.front() return `char\u0026`?",
+      "revId": "72e8d786ff78d9d496d1566c2ba064f31a10f14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
