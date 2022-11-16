@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6ded2d3_81232ca1",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-16T10:16:35Z",
+      "side": 0,
+      "message": "I don\u0027t understand how value and index can alias when value is clobbered -- is this a regalloc bug?",
+      "range": {
+        "startLine": 1877,
+        "startChar": 2,
+        "endLine": 1877,
+        "endChar": 23
+      },
+      "revId": "a8d0f63a9dadef454c0778cee7700ddbca698fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
