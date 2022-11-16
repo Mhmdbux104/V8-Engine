@@ -39,6 +39,30 @@
       },
       "revId": "f70a16caa19f4ef5527435f874d00d6bbcb14031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5962581e_93d56967",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-16T14:02:20Z",
+      "side": 1,
+      "message": "I thought about that, but we cannot call `ConstToBool`, since we need the local isolate.",
+      "parentUuid": "cccd75d4_645caae0",
+      "range": {
+        "startLine": 1876,
+        "startChar": 6,
+        "endLine": 1876,
+        "endChar": 30
+      },
+      "revId": "f70a16caa19f4ef5527435f874d00d6bbcb14031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
