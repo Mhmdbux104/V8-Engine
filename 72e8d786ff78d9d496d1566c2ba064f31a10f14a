@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e0a9569_649b0dec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-11-16T22:54:45Z",
+      "side": 1,
+      "message": "Abandoning in favor of the upstream patch here:\n\nhttp://go/cl-c/4032388",
+      "revId": "72e8d786ff78d9d496d1566c2ba064f31a10f14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f0b49d7_85111b6b",
