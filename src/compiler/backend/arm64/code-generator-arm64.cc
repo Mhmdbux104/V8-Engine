@@ -935,6 +935,27 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Cmp(lhs_register, i.InputRegister(kValueIndex));
       break;
     }
+    case kArchUpdateStackPointer: {
+      constexpr size_t kValueIndex = 0;
+      DCHECK(instr->InputAt(kValueIndex)->IsRegister());
+
+      Register new_sp = i.InputRegister(kValueIndex);
+      Register copy_ptr = i.TempRegister(0);
+      Register tmp = i.TempRegister(1);
+      __ Mov(copy_ptr, fp);
+      Label frame_copy_loop;
+      __ bind(&frame_copy_loop);
+      __ Ldr(tmp, MemOperand(copy_ptr, -kSystemPointerSize, PreIndex));
+      __ Str(tmp, MemOperand(new_sp, -kSystemPointerSize, PreIndex));
+      __ Cmp(sp, copy_ptr);
+      __ B(ne, &frame_copy_loop);
+      // set stack segment switch flag
+      __ Mov(tmp, 1);
+      __ Str(tmp, MemOperand(fp, -3 * kSystemPointerSize));
+
+      __ mov(sp, new_sp);
+      break;
+    }
     case kArchStackCheckOffset:
       __ Move(i.OutputRegister(), Smi::FromInt(GetStackCheckOffset()));
       break;
@@ -3226,7 +3247,9 @@ void CodeGenerator::AssembleConstructFrame() {
         __ Mov(scratch,
                StackFrame::TypeToMarker(info()->GetOutputStackFrameType()));
         __ Push(scratch, kWasmInstanceRegister);
-        __ Claim(required_slots);
+        // zeroing the stack segment switch flag
+        __ Push(padreg, xzr);
+        __ Claim(required_slots - 1);
         break;
       }
       case CallDescriptor::kCallWasmImportWrapper:
@@ -3236,10 +3259,11 @@ void CodeGenerator::AssembleConstructFrame() {
         __ Mov(scratch,
                StackFrame::TypeToMarker(info()->GetOutputStackFrameType()));
         __ Push(scratch, kWasmInstanceRegister);
+        // we added one more slot to wasm frame, so flip extra values
         int extra_slots =
             call_descriptor->kind() == CallDescriptor::kCallWasmImportWrapper
-                ? 0   // Import wrapper: none.
-                : 1;  // C-API function: PC.
+                ? 1   // Import wrapper: none.
+                : 0;  // C-API function: PC.
         __ Claim(required_slots + extra_slots);
         break;
       }
@@ -3276,6 +3300,32 @@ void CodeGenerator::AssembleConstructFrame() {
 
 void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
   auto call_descriptor = linkage()->GetIncomingDescriptor();
+
+#if V8_ENABLE_WEBASSEMBLY
+  if (call_descriptor->kind() == CallDescriptor::kCallWasmFunction) {
+    UseScratchRegisterScope temps(tasm());
+    Register scratch = temps.AcquireX();
+    __ Ldr(scratch, MemOperand(fp, -3 * kSystemPointerSize));
+    Label no_stack_change;
+    __ cmp(xzr, scratch);
+    __ B(eq, &no_stack_change);
+    __ Push(x0, x1, x2, kWasmInstanceRegister);
+    ExternalReference shrink_stack_fn =
+        ExternalReference::Create(Runtime::kWasmStackShrink);
+    {
+      auto ctx_offset = IsolateData::thread_local_top_offset() +
+          offsetof(ThreadLocalTop, context_);
+      __ Str(cp, MemOperand(kRootRegister, ctx_offset));
+      // adjust isolate address
+      __ Mov(x0, 0);  // argc.
+      __ Mov(x1, 0);  // argv.
+      __ Sub(x2, kRootRegister, Isolate::isolate_root_bias());;
+      __ CallCFunction(shrink_stack_fn, 3);
+    }
+    __ Pop(kWasmInstanceRegister, x2, x1, x0);
+    __ bind(&no_stack_change);
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
 
   const int returns = RoundUp(frame()->GetReturnSlotCount(), 2);
   if (returns != 0) {

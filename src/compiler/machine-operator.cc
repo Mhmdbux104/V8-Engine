@@ -1369,6 +1369,14 @@ struct MachineOperatorGlobalCache {
   STACK_POINTER_GREATER_THAN(Wasm)
 #undef STACK_POINTER_GREATER_THAN
 
+  struct UpdateStackPointerOperator : public Operator {
+    UpdateStackPointerOperator()
+        : Operator(IrOpcode::kUpdateStackPointer,
+                   kNoProperties,
+                   "UpdateStackPointer", 1, 1, 1, 1, 1, 0) {}
+  };
+  UpdateStackPointerOperator kUpdateStackPointer;
+
   struct I8x16SwizzleOperator final : public Operator1<bool> {
     I8x16SwizzleOperator()
         : Operator1<bool>(IrOpcode::kI8x16Swizzle, Operator::kPure,
@@ -1713,6 +1721,10 @@ const Operator* MachineOperatorBuilder::StackPointerGreaterThan(
       return &cache_.kStackPointerGreaterThanWasm;
   }
   UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::UpdateStackPointer() {
+  return &cache_.kUpdateStackPointer;
 }
 
 const Operator* MachineOperatorBuilder::BitcastWordToTagged() {

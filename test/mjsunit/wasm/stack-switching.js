@@ -496,6 +496,20 @@ function TestNestedSuspenders(suspend) {
   assertThrows(wrapper, RangeError, /Maximum call stack size exceeded/);
 })();
 
+(function TestStackOverflowWithHeavyFrames() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  builder.addFunction("test", kSig_i_r)
+      .addLocals(kWasmI32, 512)
+      .addBody([
+          kExprLocalGet, 0,
+          kExprCallFunction, 0
+          ]).exportFunc();
+  let instance = builder.instantiate();
+  let wrapper = ToPromising(instance.exports.test);
+  assertThrows(wrapper, RangeError, /Maximum call stack size exceeded/);
+})();
+
 (function TestBadSuspender() {
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
@@ -575,4 +589,109 @@ function TestNestedSuspenders(suspend) {
       instance.exports.test,
       {promising: 'first'});
   assertPromiseResult(exp(), v => assertEquals(42, v));
+})();
+
+(function TestStackGrow() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  const call_stack_depth = 1024
+  builder.addGlobal(kWasmI32, true).exportAs('depth');
+  builder.addImport('m', 'import', kSig_i_r);
+  builder.addFunction("deep_calc", kSig_i_r)
+      .addBody([
+          // decrement global
+          kExprGlobalGet, 0,
+          kExprI32Const, 1,
+          kExprI32Sub,
+          // should we return?
+          kExprGlobalSet, 0,
+          kExprGlobalGet, 0,
+          kExprIf, kWasmI32,
+          // then
+            kExprLocalGet, 0,
+            kExprCallFunction, 1,
+          // else
+          kExprElse,
+            kExprLocalGet, 0,
+            kExprCallFunction, 0,
+          kExprEnd
+          ])
+  builder.addFunction("test", kSig_i_r)
+    .addBody([
+      // do stack expensive job
+      kExprLocalGet, 0,
+      kExprCallFunction, 1,
+      // reload depth global
+      ...wasmI32Const(call_stack_depth),
+      kExprGlobalSet, 0,
+      // do more stack expensive job
+      // to check limits was updated properly on shrink
+      kExprLocalGet, 0,
+      kExprCallFunction, 1,
+      kExprI32Add
+    ]).exportFunc();
+  const js_import = new WebAssembly.Function(
+    {parameters: ['externref'], results: ['i32']},
+    function() {
+      return Promise.resolve(42);
+    },
+    {suspending: "first"}
+  )
+  let instance = builder.instantiate({m: {import: js_import}});
+  let wrapper = ToPromising(instance.exports.test);
+  instance.exports.depth.value = call_stack_depth
+  assertPromiseResult(wrapper(), r => assertEquals(84, r));
+})();
+
+(function TestStackGrowHeavyFrame() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  const call_stack_depth = 10
+  builder.addGlobal(kWasmI32, true).exportAs('depth');
+  builder.addImport('m', 'import', kSig_i_r);
+  builder.addFunction("deep_calc", kSig_i_r)
+      .addLocals(kWasmI32, 512) // make a frame bigger than 4kb
+      .addBody([
+          // decrement global
+          kExprGlobalGet, 0,
+          kExprI32Const, 1,
+          kExprI32Sub,
+          // should we return?
+          kExprGlobalSet, 0,
+          kExprGlobalGet, 0,
+          kExprIf, kWasmI32,
+          // then
+            kExprLocalGet, 0,
+            kExprCallFunction, 1,
+          // else
+          kExprElse,
+            kExprLocalGet, 0,
+            kExprCallFunction, 0,
+          kExprEnd
+          ])
+  builder.addFunction("test", kSig_i_r)
+    .addBody([
+      // do stack expensive job
+      kExprLocalGet, 0,
+      kExprCallFunction, 1,
+      // reload depth global
+      ...wasmI32Const(call_stack_depth),
+      kExprGlobalSet, 0,
+      // do more stack expensive job
+      // to check limits was updated properly on shrink
+      kExprLocalGet, 0,
+      kExprCallFunction, 1,
+      kExprI32Add
+    ]).exportFunc();
+  const js_import = new WebAssembly.Function(
+    {parameters: ['externref'], results: ['i32']},
+    function() {
+      return Promise.resolve(42);
+    },
+    {suspending: "first"}
+  )
+  let instance = builder.instantiate({m: {import: js_import}});
+  let wrapper = ToPromising(instance.exports.test);
+  instance.exports.depth.value = call_stack_depth
+  assertPromiseResult(wrapper(), r => assertEquals(84, r));
 })();

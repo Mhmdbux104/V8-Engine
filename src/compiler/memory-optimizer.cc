@@ -43,6 +43,7 @@ bool CanAllocate(const Node* node) {
     case IrOpcode::kProtectedStore:
     case IrOpcode::kRetain:
     case IrOpcode::kStackPointerGreaterThan:
+    case IrOpcode::kUpdateStackPointer:
     case IrOpcode::kStaticAssert:
     // TODO(turbofan): Store nodes might do a bump-pointer allocation.
     //              We should introduce a special bump-pointer store node to

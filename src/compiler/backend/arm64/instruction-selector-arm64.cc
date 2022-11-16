@@ -1277,6 +1277,17 @@ void InstructionSelector::VisitStackPointerGreaterThan(
                        temp_count, temps, cont);
 }
 
+void InstructionSelector::VisitUpdateStackPointer(Node* node) {
+  Arm64OperandGenerator g(this);
+  auto new_sp = g.UseUniqueRegister(node->InputAt(0));
+
+  InstructionOperand temps[] = {g.TempRegister(), g.TempRegister()};
+  static constexpr int temps_count = arraysize(temps);
+
+  Emit(kArchUpdateStackPointer, g.NoOutput(), new_sp,
+       temps_count, temps);
+}
+
 namespace {
 
 bool TryEmitBitfieldExtract32(InstructionSelector* selector, Node* node) {

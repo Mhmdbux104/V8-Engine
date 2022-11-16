@@ -1830,6 +1830,8 @@ void InstructionSelector::VisitNode(Node* node) {
       return VisitStackSlot(node);
     case IrOpcode::kStackPointerGreaterThan:
       return VisitStackPointerGreaterThan(node);
+    case IrOpcode::kUpdateStackPointer:
+      return VisitUpdateStackPointer(node);
     case IrOpcode::kLoadStackCheckOffset:
       return VisitLoadStackCheckOffset(node);
     case IrOpcode::kLoadFramePointer:
