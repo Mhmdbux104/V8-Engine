@@ -1356,9 +1356,15 @@ bool DeclarationScope::AllocateVariables(ParseInfo* info) {
   // to ensure that UpdateNeedsHoleCheck() can detect import variables.
   if (is_module_scope()) AsModuleScope()->AllocateModuleVariables();
 
+  // TODO(joyee): dynamic lookup private names in debug-evaluate.
+  ClassScope::UnresolvablePrivateNameHandling handling =
+      info->flags().parsing_while_debugging() == ParsingWhileDebugging::kYes
+          ? ClassScope::UnresolvablePrivateNameHandling::kContinue
+          : ClassScope::UnresolvablePrivateNameHandling::kReturn;
   PrivateNameScopeIterator private_name_scope_iter(this);
   if (!private_name_scope_iter.Done() &&
-      !private_name_scope_iter.GetScope()->ResolvePrivateNames(info)) {
+      !private_name_scope_iter.GetScope()->ResolvePrivateNames(info,
+                                                               handling)) {
     DCHECK(info->pending_error_handler()->has_pending_error());
     return false;
   }
@@ -2063,6 +2069,11 @@ Variable* Scope::NonLocal(const AstRawString* name, VariableMode mode) {
   // Allocate it by giving it a dynamic lookup.
   var->AllocateTo(VariableLocation::LOOKUP, -1);
   return var;
+}
+
+void Scope::ForceDynamicLookup(VariableProxy* proxy) {
+  Variable* dynamic = NonLocal(proxy->raw_name(), VariableMode::kDynamic);
+  proxy->BindTo(dynamic);
 }
 
 // static
@@ -2958,8 +2969,10 @@ Variable* ClassScope::LookupPrivateName(VariableProxy* proxy) {
   return nullptr;
 }
 
-bool ClassScope::ResolvePrivateNames(ParseInfo* info) {
+bool ClassScope::ResolvePrivateNames(ParseInfo* info,
+                                     UnresolvablePrivateNameHandling handling) {
   RareData* rare_data = GetRareData();
+  // There is no unresolved private name.
   if (rare_data == nullptr || rare_data->unresolved_private_names.is_empty()) {
     return true;
   }
@@ -2971,11 +2984,17 @@ bool ClassScope::ResolvePrivateNames(ParseInfo* info) {
       // It's only possible to fail to resolve private names here if
       // this is at the top level or the private name is accessed through eval.
       DCHECK(info->flags().is_eval() || outer_scope_->is_script_scope());
-      Scanner::Location loc = proxy->location();
-      info->pending_error_handler()->ReportMessageAt(
-          loc.beg_pos, loc.end_pos,
-          MessageTemplate::kInvalidPrivateFieldResolution, proxy->raw_name());
-      return false;
+      if (handling == UnresolvablePrivateNameHandling::kReturn) {
+        Scanner::Location loc = proxy->location();
+        info->pending_error_handler()->ReportMessageAt(
+            loc.beg_pos, loc.end_pos,
+            MessageTemplate::kInvalidPrivateFieldResolution, proxy->raw_name());
+        return false;
+      } else {
+        // TODO(joyee): do we need to record the original scope where the proxy
+        // is coming from?
+        ForceDynamicLookup(proxy);
+      }
     } else {
       proxy->BindTo(var);
     }
@@ -2987,8 +3006,10 @@ bool ClassScope::ResolvePrivateNames(ParseInfo* info) {
   return true;
 }
 
-VariableProxy* ClassScope::ResolvePrivateNamesPartially() {
+VariableProxy* ClassScope::ResolvePrivateNamesPartially(
+    UnresolvablePrivateNameHandling handling) {
   RareData* rare_data = GetRareData();
+  // There is no unresolved private name.
   if (rare_data == nullptr || rare_data->unresolved_private_names.is_empty()) {
     return nullptr;
   }
@@ -3003,7 +3024,19 @@ VariableProxy* ClassScope::ResolvePrivateNamesPartially() {
   // inside cannot be resolved.
   if (!has_private_names && private_name_scope_iter.Done() &&
       !unresolved.is_empty()) {
-    return unresolved.first();
+    VariableProxy* proxy = unresolved.first();
+    if (handling == UnresolvablePrivateNameHandling::kReturn) {
+      return proxy;
+    } else {
+      while (proxy != nullptr) {
+        DCHECK(proxy->IsPrivateName());
+        VariableProxy* next = proxy->next_unresolved();
+        unresolved.Remove(proxy);
+        ForceDynamicLookup(proxy);
+        proxy = next;
+      }
+      return nullptr;
+    }
   }
 
   for (VariableProxy* proxy = unresolved.first(); proxy != nullptr;) {
@@ -3034,12 +3067,16 @@ VariableProxy* ClassScope::ResolvePrivateNamesPartially() {
       // There's no outer private name scope so we are certain that the variable
       // cannot be resolved later.
       if (private_name_scope_iter.Done()) {
-        return proxy;
+        if (handling == UnresolvablePrivateNameHandling::kReturn) {
+          return unresolved.first();
+        } else {
+          ForceDynamicLookup(proxy);
+        }
+      } else {
+        // The private name may be found later in the outer private name scope,
+        // so push it to the outer scope.
+        private_name_scope_iter.AddUnresolvedPrivateName(proxy);
       }
-
-      // The private name may be found later in the outer private name scope, so
-      // push it to the outer scope.
-      private_name_scope_iter.AddUnresolvedPrivateName(proxy);
     }
 
     proxy = next;
@@ -3113,7 +3150,13 @@ void PrivateNameScopeIterator::AddUnresolvedPrivateName(VariableProxy* proxy) {
   // be new.
   DCHECK(!proxy->is_resolved());
   DCHECK(proxy->IsPrivateName());
-  GetScope()->EnsureRareData()->unresolved_private_names.Add(proxy);
+  if (!Done()) {
+    GetScope()->EnsureRareData()->unresolved_private_names.Add(proxy);
+  } else {
+    // In debug evaluate, resolve the proxy with dynamic lookup if there are no
+    // valid class scopes in the scope chain for the proxy.
+    start_scope_->ForceDynamicLookup(proxy);
+  }
   // Any closure scope that contain uses of private names that skips over a
   // class scope due to heritage expressions need private name context chain
   // recalculation, since not all scopes require a Context or ScopeInfo. See
