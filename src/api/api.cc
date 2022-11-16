@@ -106,6 +106,7 @@
 #include "src/objects/value-serializer.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/parser.h"
+#include "src/parsing/parser-base.h"
 #include "src/parsing/pending-compilation-error-handler.h"
 #include "src/parsing/scanner-character-streams.h"
 #include "src/profiler/cpu-profiler.h"
@@ -1953,8 +1954,19 @@ ScriptCompiler::CachedData::~CachedData() {
 }
 
 ScriptCompiler::StreamedSource::StreamedSource(
-    std::unique_ptr<ExternalSourceStream> stream, Encoding encoding)
-    : impl_(new i::ScriptStreamingData(std::move(stream), encoding)) {}
+    std::unique_ptr<ExternalSourceStream> stream, Encoding encoding, uint32_t script_name_pre_hash)
+    : impl_(new i::ScriptStreamingData(std::move(stream), encoding, script_name_pre_hash)) {
+     v8::Isolate* v8_isolate = v8::Isolate::GetCurrent();
+     i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+     if (v8_isolate != nullptr) {
+     if (isolate->compile_hint_callback() != nullptr) {
+      // FIXME: lifetime of the embedder's data? Should the
+      // ScriptResource keep the LocalDOMWindow or such alive?
+      impl_->compile_hint_callback = isolate->compile_hint_callback();
+     }
+    }
+    //printf("For streaming: %u %d\n", impl_->script_name_pre_hash, impl_->compile_hint_callback != nullptr);
+    }
 
 ScriptCompiler::StreamedSource::~StreamedSource() = default;
 
@@ -2167,6 +2179,24 @@ Local<Value> Script::GetResourceName() {
   CHECK(sfi.script().IsScript());
   return ToApiHandle<Value>(
       i::handle(i::Script::cast(sfi.script()).name(), i_isolate));
+}
+
+void Script::GetCompiledLazyFunctionPositions(std::function<void(int)> lambda) const {
+  i::DisallowGarbageCollection no_gc;
+  i::Handle<i::JSFunction> func = Utils::OpenHandle(this);
+  i::Isolate* i_isolate = func->GetIsolate();
+  i::SharedFunctionInfo sfi = (*func).shared();
+  CHECK(sfi.script().IsScript());
+  i::Script script = i::Script::cast(sfi.script());
+  i::Object maybe_array_list = script.compiled_lazy_function_positions();
+  if (!maybe_array_list.IsUndefined(i_isolate)) {
+    i::ArrayList array_list = i::ArrayList::cast(maybe_array_list);
+    for (int i = 0; i < array_list.Length(); ++i) {
+      i::Object item = array_list.Get(i);
+      CHECK(item.IsSmi());
+      lambda(i::Smi::ToInt(item));
+    }
+  }
 }
 
 // static
@@ -2475,7 +2505,7 @@ namespace {
 i::ScriptDetails GetScriptDetails(
     i::Isolate* i_isolate, Local<Value> resource_name, int resource_line_offset,
     int resource_column_offset, Local<Value> source_map_url,
-    Local<Data> host_defined_options, ScriptOriginOptions origin_options) {
+    Local<Data> host_defined_options, ScriptOriginOptions origin_options, uint32_t script_name_pre_hash = 0) {
   i::ScriptDetails script_details(Utils::OpenHandle(*(resource_name), true),
                                   origin_options);
   script_details.line_offset = resource_line_offset;
@@ -2487,6 +2517,7 @@ i::ScriptDetails GetScriptDetails(
   if (!source_map_url.IsEmpty()) {
     script_details.source_map_url = Utils::OpenHandle(*(source_map_url));
   }
+  script_details.script_name_pre_hash = script_name_pre_hash;
   return script_details;
 }
 
@@ -2508,7 +2539,7 @@ MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
   i::ScriptDetails script_details = GetScriptDetails(
       i_isolate, source->resource_name, source->resource_line_offset,
       source->resource_column_offset, source->source_map_url,
-      source->host_defined_options, source->resource_options);
+      source->host_defined_options, source->resource_options, source->script_name_pre_hash);
 
   i::MaybeHandle<i::SharedFunctionInfo> maybe_function_info;
   if (options == kConsumeCodeCache) {
@@ -2662,7 +2693,7 @@ MaybeLocal<Function> ScriptCompiler::CompileFunctionInternal(
     i::ScriptDetails script_details = GetScriptDetails(
         i_isolate, source->resource_name, source->resource_line_offset,
         source->resource_column_offset, source->source_map_url,
-        source->host_defined_options, source->resource_options);
+        source->host_defined_options, source->resource_options, source->script_name_pre_hash);
 
     std::unique_ptr<i::AlignedCachedData> cached_data;
     if (options == kConsumeCodeCache) {
@@ -2715,6 +2746,7 @@ ScriptCompiler::ScriptStreamingTask* ScriptCompiler::StartStreaming(
   Utils::ApiCheck(options == kNoCompileOptions || options == kEagerCompile,
                   "v8::ScriptCompiler::StartStreaming",
                   "Invalid CompileOptions");
+  //return nullptr;
   if (!i::v8_flags.script_streaming) return nullptr;
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   i::ScriptStreamingData* data = source->impl();
@@ -9534,6 +9566,8 @@ CALLBACK_SETTER(WasmExceptionsEnabledCallback, WasmExceptionsEnabledCallback,
 CALLBACK_SETTER(SharedArrayBufferConstructorEnabledCallback,
                 SharedArrayBufferConstructorEnabledCallback,
                 sharedarraybuffer_constructor_enabled_callback)
+
+CALLBACK_SETTER(CompileHintCallback, CompileHintCallback, compile_hint_callback)
 
 void Isolate::InstallConditionalFeatures(Local<Context> context) {
   v8::HandleScope handle_scope(this);

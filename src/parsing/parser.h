@@ -1107,6 +1107,10 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   // indicates the correct position of the ')' that closes the parameter list.
   // After that ')' is encountered, this field is reset to kNoSourcePosition.
   int parameters_end_pos_;
+
+  // For getting compile hints from Blink.
+  CompileHintCallback compile_hint_callback_ = nullptr;
+  uint32_t script_name_pre_hash_ = 0;
 };
 
 }  // namespace internal

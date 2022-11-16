@@ -8,6 +8,7 @@
 #include <forward_list>
 #include <memory>
 
+#include "include/v8-callbacks.h"
 #include "src/ast/ast-value-factory.h"
 #include "src/base/platform/elapsed-timer.h"
 #include "src/base/small-vector.h"
@@ -577,6 +578,8 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
   int stack_size_;
   WorkerThreadRuntimeCallStats* worker_thread_runtime_call_stats_;
   TimedHistogram* timer_;
+  CompileHintCallback compile_hint_callback_ = nullptr;
+  uint32_t script_name_pre_hash_ = 0;
 
   // Data needed for merging onto the main thread after background finalization.
   std::unique_ptr<PersistentHandles> persistent_handles_;
@@ -604,7 +607,7 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
 struct ScriptStreamingData {
   ScriptStreamingData(
       std::unique_ptr<ScriptCompiler::ExternalSourceStream> source_stream,
-      ScriptCompiler::StreamedSource::Encoding encoding);
+      ScriptCompiler::StreamedSource::Encoding encoding, uint32_t script_name_pre_hash);
   ScriptStreamingData(const ScriptStreamingData&) = delete;
   ScriptStreamingData& operator=(const ScriptStreamingData&) = delete;
   ~ScriptStreamingData();
@@ -617,6 +620,9 @@ struct ScriptStreamingData {
 
   // Task that performs background parsing and compilation.
   std::unique_ptr<BackgroundCompileTask> task;
+
+  CompileHintCallback compile_hint_callback = nullptr;
+  uint32_t script_name_pre_hash;
 };
 
 class V8_EXPORT_PRIVATE BackgroundDeserializeTask {

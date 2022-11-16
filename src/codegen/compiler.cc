@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <memory>
 
+#include <time.h>
+
 #include "src/api/api-inl.h"
 #include "src/asmjs/asm-js.h"
 #include "src/ast/prettyprinter.h"
@@ -1589,6 +1591,8 @@ BackgroundCompileTask::BackgroundCompileTask(
       worker_thread_runtime_call_stats_(
           isolate->counters()->worker_thread_runtime_call_stats()),
       timer_(isolate->counters()->compile_script_on_background()),
+      compile_hint_callback_(streamed_data->compile_hint_callback),
+      script_name_pre_hash_(streamed_data->script_name_pre_hash),
       start_position_(0),
       end_position_(0),
       function_literal_id_(kFunctionLiteralIdTopLevel) {}
@@ -1794,7 +1798,7 @@ void BackgroundCompileTask::Run(
   bool toplevel_script_compilation = flags_.is_toplevel();
 
   ParseInfo info(isolate, flags_, &compile_state_, reusable_state,
-                 GetCurrentStackPosition() - stack_size_ * KB);
+                 GetCurrentStackPosition() - stack_size_ * KB, compile_hint_callback_, script_name_pre_hash_);
   info.set_character_stream(std::move(character_stream_));
 
   if (toplevel_script_compilation) {
@@ -2502,7 +2506,7 @@ bool Compiler::Compile(Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
 
   UnoptimizedCompileState compile_state;
   ReusableUnoptimizedCompileState reusable_state(isolate);
-  ParseInfo parse_info(isolate, flags, &compile_state, &reusable_state);
+  ParseInfo parse_info(isolate, flags, &compile_state, &reusable_state, isolate->compile_hint_callback(), script->script_name_pre_hash());
 
   // Check if the compiler dispatcher has shared_info enqueued for compile.
   LazyCompileDispatcher* dispatcher = isolate->lazy_compile_dispatcher();
@@ -2545,6 +2549,19 @@ bool Compiler::Compile(Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
 
   if (v8_flags.always_sparkplug) {
     CompileAllWithBaseline(isolate, finalize_unoptimized_compilation_data_list);
+  }
+
+  // Store compile event in the script
+  if (v8_flags.produce_compile_hints) {
+    Handle<ArrayList> list;
+    if (script->compiled_lazy_function_positions().IsUndefined()) {
+      constexpr int kInitialLazyFunctionPositionListSize = 100;
+      list = ArrayList::New(isolate, kInitialLazyFunctionPositionListSize);
+    } else {
+      list = handle(ArrayList::cast(script->compiled_lazy_function_positions()), isolate);
+    }
+    list = ArrayList::Add(isolate, list, Smi::FromInt(shared_info->StartPosition()));
+    script->set_compiled_lazy_function_positions(*list);
   }
 
   DCHECK(!isolate->has_pending_exception());
@@ -3274,7 +3291,7 @@ MaybeHandle<SharedFunctionInfo> CompileScriptOnMainThread(
     MaybeHandle<Script> maybe_script, IsCompiledScope* is_compiled_scope) {
   UnoptimizedCompileState compile_state;
   ReusableUnoptimizedCompileState reusable_state(isolate);
-  ParseInfo parse_info(isolate, flags, &compile_state, &reusable_state);
+  ParseInfo parse_info(isolate, flags, &compile_state, &reusable_state, isolate->compile_hint_callback(), script_details.script_name_pre_hash);
   parse_info.set_extension(extension);
 
   Handle<Script> script;
@@ -4087,8 +4104,8 @@ void Compiler::PostInstantiation(Handle<JSFunction> function) {
 
 ScriptStreamingData::ScriptStreamingData(
     std::unique_ptr<ScriptCompiler::ExternalSourceStream> source_stream,
-    ScriptCompiler::StreamedSource::Encoding encoding)
-    : source_stream(std::move(source_stream)), encoding(encoding) {}
+    ScriptCompiler::StreamedSource::Encoding encoding,  uint32_t script_name_pre_hash)
+    : source_stream(std::move(source_stream)), encoding(encoding), script_name_pre_hash(script_name_pre_hash) {}
 
 ScriptStreamingData::~ScriptStreamingData() = default;
 

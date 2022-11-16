@@ -156,6 +156,9 @@ class BaseConsumedPreparseData : public ConsumedPreparseData {
       int* function_length, int* num_inner_functions, bool* uses_super_property,
       LanguageMode* language_mode) final;
 
+  // FIXME: zone maybe not needed
+  std::unique_ptr<ConsumedPreparseData> IgnoreDataForSkippableFunction(Zone* zone, int start_position);
+
   void RestoreScopeAllocationData(DeclarationScope* scope,
                                   AstValueFactory* ast_value_factory,
                                   Zone* zone) final;
