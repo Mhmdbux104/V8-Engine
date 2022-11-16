@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b5139a_e428fa27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-16T17:39:56Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "256b24c361af859ef2cc6c240fbbc7d4f2a721be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4aa10d39_39eb0dab",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "4aa10d39_39eb0dab",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "256b24c361af859ef2cc6c240fbbc7d4f2a721be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858b2792_c5f7f77b",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-16T17:39:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2b2dbf1_f63b8feb",
       "range": {
         "startLine": 21,
         "startChar": 6,
