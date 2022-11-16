@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f5d241_a41f7e9e",
+        "filename": "test/intl/regress-13494.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-11-16T17:19:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccdfa7dd_27110b71",
+      "range": {
+        "startLine": 11,
+        "startChar": 14,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "b21c98b2f5ef9722b640a7c13cc77fa3d99a474d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e2d1bf6_b299852c",
