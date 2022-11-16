@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9b6091_85e6d8de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-16T17:02:28Z",
+      "side": 1,
+      "message": "Assignment will mostly happen automatically anyway, so I think I\u0027ll just handle that manually.",
+      "parentUuid": "a0461dfc_6a107952",
+      "revId": "fc4bc3323e14b06c7836071bf17bf493f4359e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39ef5e40_db40952e",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-11-16T14:41:48Z",
       "side": 1,
       "message": "...and experimental",
+      "range": {
+        "startLine": 44,
+        "startChar": 26,
+        "endLine": 44,
+        "endChar": 32
+      },
+      "revId": "fc4bc3323e14b06c7836071bf17bf493f4359e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2010d561_3215374e",
+        "filename": "test/fuzzer/wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-16T17:02:28Z",
+      "side": 1,
+      "message": "Done (also at other invocations)",
+      "parentUuid": "39ef5e40_db40952e",
       "range": {
         "startLine": 44,
         "startChar": 26,
