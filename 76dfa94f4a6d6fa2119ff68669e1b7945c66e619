@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e1f0db4_24d89a0c",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-16T10:01:24Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure why we needed ShouldBailoutForMinorGC either :)\n\nWe need ShouldBailoutForMinorGC to bail out if --cppgc-young-generation is not enabled.\n\n\u003e Do we have such paths for minor GC? Why?\n\nWith this CL we don\u0027t have a path for minor MC that could skip InitializeTracing. InitializeTracing is called, but if --cppgc-young-generation is not provided it will bail out.",
+      "parentUuid": "bc2be09d_35d89188",
+      "range": {
+        "startLine": 194,
+        "startChar": 7,
+        "endLine": 194,
+        "endChar": 25
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf3f4821_bd5186a1",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 5
@@ -316,6 +340,30 @@
       "side": 1,
       "message": "I see now that it was changed since I implemented it. I think it should be part of MinorMarkCompactCollector::FinishConcurrentMarking (same as it is in MarkCompactCollector::FinishConcurrentMarking) instead of being called here directly.\n\nRegadless, concurrent marking for minor GCs is not yet ready (and FinishConcurrentMarking is not called from the place where it will eventually be), so I wouldn\u0027t waste time deal with that just yet.",
       "parentUuid": "44fdd020_263ef8a3",
+      "range": {
+        "startLine": 6305,
+        "startChar": 14,
+        "endLine": 6305,
+        "endChar": 45
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc30c47_de51c027",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6305,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-16T10:01:24Z",
+      "side": 1,
+      "message": "If it\u0027s not called the parallel marking tasks will not be joined -\u003e will fail on checking that concurrent_marking_handle_ is not valid.",
+      "parentUuid": "c518e0aa_fa89c826",
       "range": {
         "startLine": 6305,
         "startChar": 14,
