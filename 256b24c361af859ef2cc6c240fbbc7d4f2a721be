@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d55c977_d56f88a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-16T09:54:01Z",
+      "side": 1,
+      "message": "Will do another pass in a bit, already looking good.",
+      "revId": "256b24c361af859ef2cc6c240fbbc7d4f2a721be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aa10d39_39eb0dab",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-16T09:54:01Z",
+      "side": 1,
+      "message": "[Ignore if you like] Slightly more readable for me:\n```\nauto* worklist \u003d type \u003d\u003d Major ? ... : ... ;\nreturn make_unique\u003c\u003e(worklist);\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "256b24c361af859ef2cc6c240fbbc7d4f2a721be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
