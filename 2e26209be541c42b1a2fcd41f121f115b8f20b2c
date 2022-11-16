@@ -16,6 +16,23 @@
       "message": "Hi owners, could one of you please lgtm this CL? Thank you!",
       "revId": "2e26209be541c42b1a2fcd41f121f115b8f20b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a40a571d_4619a0a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-16T08:23:52Z",
+      "side": 1,
+      "message": "Please don\u0027t add all OWNERS but only choose a single one in future.",
+      "revId": "2e26209be541c42b1a2fcd41f121f115b8f20b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
