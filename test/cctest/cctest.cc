@@ -63,6 +63,10 @@
 #endif
 #endif
 
+#if V8_OS_POSIX
+#include <signal.h>
+#endif  // V8_OS_POSIX
+
 enum InitializationState { kUnset, kUninitialized, kInitialized };
 static InitializationState initialization_state_ = kUnset;
 
@@ -106,10 +110,38 @@ CcTest::CcTest(TestFunction* callback, const char* file, const char* name,
   v8::internal::DeleteArray(basename);
 }
 
+namespace {
+
+#ifdef V8_OS_POSIX
+void cctest_sigterm_handler(int signal, siginfo_t* info, void* context) {
+  // Dump stacktraces when terminating d8 instances with SIGTERM.
+  // SIGKILL is not intercepted.
+  if (signal == SIGTERM) {
+    FATAL("cctest: Received SIGTERM signal (likely due to a TIMEOUT)\n");
+  } else {
+    UNREACHABLE();
+  }
+}
+
+void install_sigterm_handler() {
+  struct sigaction sa;
+  sa.sa_sigaction = cctest_sigterm_handler;
+  sigemptyset(&sa.sa_mask);
+  sa.sa_flags = 0;
+  if (sigaction(SIGTERM, &sa, NULL) == -1) {
+    FATAL("Could not install SIGTERM handler");
+  }
+}
+#endif  // V8_OS_POSIX
+
+}  // namespace
 void CcTest::Run(const char* snapshot_directory) {
   v8::V8::InitializeICUDefaultLocation(snapshot_directory);
   std::unique_ptr<v8::Platform> underlying_default_platform(
       v8::platform::NewDefaultPlatform());
+#ifdef V8_OS_POSIX
+  install_sigterm_handler();
+#endif  // V8_OS_POSIX
   default_platform_ = underlying_default_platform.get();
   std::unique_ptr<v8::Platform> platform;
   if (test_platform_factory_) {
