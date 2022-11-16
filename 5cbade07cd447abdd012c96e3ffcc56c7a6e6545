@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d6fe7c_ed0b3a5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-16T15:30:48Z",
+      "side": 1,
+      "message": "Calling Seal now resets the {merge_offset}, which means that calling GetPredecessorValue on a Key that doesn\u0027t actually have a predecessor value in the current snapshot will fail on `DCHECK_NE(key.entry_-\u003emerge_offset, kNoMergeOffset);`.",
+      "revId": "5cbade07cd447abdd012c96e3ffcc56c7a6e6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
