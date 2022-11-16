@@ -230,6 +230,7 @@
   'regress/regress-crbug-808192': [SKIP],
   'regress/regress-crbug-941743': [SKIP],
   'regress/regress-create-exception': [SKIP],
+  'wasm/max-wasm-functions': [SKIP],
 
   # These tests run out of stack space in debug mode.
   'big-array-literal': [SKIP],
