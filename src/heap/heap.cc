@@ -2652,6 +2652,11 @@ void Heap::Scavenge() {
   IncrementalMarking::PauseBlackAllocationScope pause_black_allocation(
       incremental_marking());
 
+  // Temporary checks for diagnosing https://crbug.com/1380114.
+  isolate()->traced_handles()->CheckNodeMarkingStateIsConsistent(
+      incremental_marking()->IsMarking(),
+      &MarkCompactCollector::IsUnmarkedHeapObject);
+
   SetGCState(SCAVENGE);
 
   SemiSpaceNewSpace::From(new_space())->EvacuatePrologue();
@@ -2665,6 +2670,11 @@ void Heap::Scavenge() {
   scavenger_collector_->CollectGarbage();
 
   SetGCState(NOT_IN_GC);
+
+  // Temporary checks for diagnosing https://crbug.com/1380114.
+  isolate()->traced_handles()->CheckNodeMarkingStateIsConsistent(
+      incremental_marking()->IsMarking(),
+      &MarkCompactCollector::IsUnmarkedHeapObject);
 }
 
 void Heap::UnprotectAndRegisterMemoryChunk(MemoryChunk* chunk,
