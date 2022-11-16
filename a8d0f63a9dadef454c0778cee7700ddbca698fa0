@@ -22,6 +22,30 @@
       },
       "revId": "a8d0f63a9dadef454c0778cee7700ddbca698fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1722315_98b460df",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-16T12:52:40Z",
+      "side": 0,
+      "message": "Discussed offline: CL that forces UseRegister and UseRegisterAndClobber to not alias hadn\u0027t landed yet.",
+      "parentUuid": "b6ded2d3_81232ca1",
+      "range": {
+        "startLine": 1877,
+        "startChar": 2,
+        "endLine": 1877,
+        "endChar": 23
+      },
+      "revId": "a8d0f63a9dadef454c0778cee7700ddbca698fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
