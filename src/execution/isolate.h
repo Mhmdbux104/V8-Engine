@@ -2545,7 +2545,13 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 // V8_EXPORT_PRIVATE being applied to Isolate.
 extern thread_local Isolate::PerIsolateThreadData*
     g_current_per_isolate_thread_data_ V8_CONSTINIT;
+#if V8_OS_AIX
+// `thread_local` does not link on AIX:
+// https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100641
+extern __thread Isolate* g_current_isolate_ V8_CONSTINIT;
+#else
 extern thread_local Isolate* g_current_isolate_ V8_CONSTINIT;
+#endif
 
 #undef FIELD_ACCESSOR
 #undef THREAD_LOCAL_TOP_ACCESSOR

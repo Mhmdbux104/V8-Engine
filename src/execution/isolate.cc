@@ -506,7 +506,13 @@ Isolate* Isolate::process_wide_shared_space_isolate_{nullptr};
 
 thread_local Isolate::PerIsolateThreadData* g_current_per_isolate_thread_data_
     V8_CONSTINIT = nullptr;
+#if V8_OS_AIX
+// `thread_local` does not link on AIX:
+// https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100641
+__thread Isolate* g_current_isolate_ V8_CONSTINIT = nullptr;
+#else
 thread_local Isolate* g_current_isolate_ V8_CONSTINIT = nullptr;
+#endif
 
 namespace {
 // A global counter for all generated Isolates, might overflow.
