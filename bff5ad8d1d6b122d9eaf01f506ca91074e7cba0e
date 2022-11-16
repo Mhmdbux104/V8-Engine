@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2baad798_9daeb48c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-16T16:09:04Z",
+      "side": 1,
+      "message": "lgtm with suggestions",
+      "revId": "bff5ad8d1d6b122d9eaf01f506ca91074e7cba0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb7e50c_aedea41e",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2841,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-16T16:09:04Z",
+      "side": 1,
+      "message": "I think you can modify this test to expect kMutable here if the expected_rep.IsDouble() and number of store_repetitions \u003e 1 instead of removing the cases below.",
+      "range": {
+        "startLine": 2841,
+        "startChar": 11,
+        "endLine": 2841,
+        "endChar": 36
+      },
+      "revId": "bff5ad8d1d6b122d9eaf01f506ca91074e7cba0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576a8083_6638233f",
+        "filename": "test/mjsunit/const-field-tracking.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-16T16:09:04Z",
+      "side": 1,
+      "message": "Maybe you could turn it into a test checking that a non-initializing store to a double field makes it mutable? There\u0027s a `%HasOwnConstDataProperty(obj, prop)` helper.",
+      "revId": "bff5ad8d1d6b122d9eaf01f506ca91074e7cba0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
