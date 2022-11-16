@@ -14,6 +14,7 @@ import collections
 import difflib
 import json
 import os
+import pickle
 import re
 import subprocess
 import sys
@@ -123,6 +124,7 @@ def make_clang_command_line(plugin, plugin_args, options):
       "-DV8_ENABLE_WEBASSEMBLY",
       "-DV8_GC_MOLE",
       "-DV8_INTL_SUPPORT",
+      "--sysroot=build/linux/debian_bullseye_i386-sysroot",
       "-I{}".format(options.v8_root_dir),
       "-I{}".format(options.v8_root_dir / 'include'),
       "-I{}".format(options.v8_build_dir / 'gen'),
@@ -310,18 +312,11 @@ IS_SPECIAL_WITH_ALLOW_LIST = merge_regexp({
 })
 
 
-class GCSuspectsCollector:
+class CallerCollector:
 
-  def __init__(self, options):
-    self.gc = {}
-    self.gc_caused = collections.defaultdict(lambda: set())
-    self.funcs = {}
+  def __init__(self):
+    self.funcs = collections.defaultdict(set)
     self.current_caller = None
-    self.allowlist = options.allowlist
-    self.is_special = IS_SPECIAL_WITH_ALLOW_LIST if self.allowlist else IS_SPECIAL_WITHOUT_ALLOW_LIST
-
-  def add_cause(self, name, cause):
-    self.gc_caused[name].add(cause)
 
   def parse(self, lines):
     for funcname in lines:
@@ -329,42 +324,95 @@ class GCSuspectsCollector:
         continue
 
       if funcname[0] != "\t":
-        self.resolve(funcname)
         self.current_caller = funcname
+        self.funcs[funcname]
       else:
-        name = funcname[1:]
-        callers_for_name = self.resolve(name)
-        callers_for_name.add(self.current_caller)
+        self.funcs[funcname[1:]].add(self.current_caller)
+
+
+class GCSuspectsCollector:
+
+  def __init__(self, options, funcs):
+    self.gc = set()
+    self.gc_caused = collections.defaultdict(set)
+    self.allowlist = options.allowlist
+    self.is_special = IS_SPECIAL_WITH_ALLOW_LIST if self.allowlist else IS_SPECIAL_WITHOUT_ALLOW_LIST
+    self.funcs = funcs
+
+  def add_cause(self, name, cause):
+    self.gc_caused[name].add(cause)
 
   def resolve(self, name):
-    if name not in self.funcs:
-      self.funcs[name] = set()
-      m = self.is_special.search(name)
-      if m:
-        if m.group("gc"):
-          self.gc[name] = True
-          self.add_cause(name, "<GC>")
-        elif m.group("safepoint"):
-          self.gc[name] = True
-          self.add_cause(name, "<Safepoint>")
-        elif m.group("allow"):
-          self.gc[name] = False
-
-    return self.funcs[name]
+    m = self.is_special.search(name)
+    if m:
+      if m.group("gc"):
+        self.gc.add(name)
+        self.add_cause(name, "<GC>")
+      elif m.group("safepoint"):
+        self.gc.add(name)
+        self.add_cause(name, "<Safepoint>")
 
   def propagate(self):
     log("Propagating GC information")
 
-    def mark(funcname, callers):
-      for caller in callers:
+    def mark(funcname):
+      for caller in self.funcs[funcname]:
         if caller not in self.gc:
-          self.gc[caller] = True
-          mark(caller, self.funcs[caller])
+          self.gc.add(caller)
+          mark(caller)
         self.add_cause(caller, funcname)
 
-    for funcname, callers in list(self.funcs.items()):
-      if self.gc.get(funcname, False):
-        mark(funcname, callers)
+    for funcname in self.funcs:
+      self.resolve(funcname)
+
+    for funcname in list(self.gc):
+      mark(funcname)
+
+
+def collect_gc_suspects(options):
+  files = build_file_list(options, False)
+
+  log("Building GC Suspects for {}", options.v8_target_cpu)
+  with open('callees.txt', 'w') as f:
+    for _, stdout, _ in invoke_clang_plugin_for_each_file(files, "dump-callees",
+                                                          [], options):
+      f.write(stdout)
+
+
+def process_gc_suspects(options):
+  collector = CallerCollector()
+  with open('callees.txt') as f:
+    collector.parse(f.read().splitlines())
+
+  with open('callees.bin', 'wb') as f:
+    pickle.dump(collector, f)
+
+  with open('callees.bin', 'rb') as f:
+    collector = pickle.load(f)
+
+  collector = GCSuspectsCollector(options, collector.funcs)
+  collector.propagate()
+
+  # TODO(cbruni): remove once gcmole.cc is migrated
+  write_gcmole_results(collector, options, options.v8_root_dir)
+  write_gcmole_results(collector, options, options.out_dir)
+
+
+def process_gc_suspects2(options):
+  collector = GCSuspectsCollector(options)
+  with open('callees.txt') as f:
+    collector.parse(f.read().splitlines())
+
+  with open('callees.bin', 'wb') as f:
+    pickle.dump(collector, f)
+
+  with open('callees.bin', 'rb') as f:
+    collector = pickle.load(f)
+  collector.propagate()
+
+  # TODO(cbruni): remove once gcmole.cc is migrated
+  write_gcmole_results(collector, options, options.v8_root_dir)
+  write_gcmole_results(collector, options, options.out_dir)
 
 
 def generate_gc_suspects(files, options):
@@ -390,9 +438,8 @@ def write_gcmole_results(collector, options, dst):
   # _ZN2v88internal4Heap17CreateInitialMapsEv,CreateInitialMaps
   # ...
   with open(dst / "gcsuspects", "w") as out:
-    for name, value in list(collector.gc.items()):
-      if value:
-        out.write(name + "\n")
+    for name in collector.gc:
+      out.write(name + "\n")
   # gccauses contains a map["mangled_full_name,name"] => list(inner gcsuspects)
   # Where the inner gcsuspects are functions directly called in the outer
   # function that can cause a gc. The format is encoded for simplified
@@ -616,6 +663,16 @@ def main(argv):
   add_common_args(subp)
   subp.set_defaults(func=full_run)
 
+  subp = subps.add_parser(
+      "collect", description="Collect suspects.")
+  add_common_args(subp)
+  subp.set_defaults(func=suspects_run)
+
+  subp = subps.add_parser(
+      "generate", description="Generate suspects.")
+  add_common_args(subp)
+  subp.set_defaults(func=creation_run)
+
   options = parser.parse_args(argv[1:])
 
   verify_and_convert_dirs(parser, options, default_gcmole_dir,
@@ -636,6 +693,14 @@ def full_run(options):
     any_errors_found = any_errors_found or errors_found
 
   sys.exit(1 if any_errors_found else 0)
+
+
+def suspects_run(options):
+  collect_gc_suspects(options)
+
+
+def creation_run(options):
+  process_gc_suspects(options)
 
 
 def verify_and_convert_dirs(parser, options, default_tools_gcmole_dir,
