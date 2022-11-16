@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76376262_89f800de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2022-11-16T09:03:20Z",
+      "side": 1,
+      "message": "LGTM with some suggestions.",
+      "revId": "b21c98b2f5ef9722b640a7c13cc77fa3d99a474d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d11ec26e_c40015e5",
+        "filename": "test/intl/regress-13494.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2022-11-16T09:03:20Z",
+      "side": 1,
+      "message": "Can we have an assertion that `new Date(\"garbage\") \u003d\u003d invalid`? This is currently required by the spec, but I don\u0027t think we have a test for this.\n\nOtherwise, if for example we localize the error message in the future, we may make part of this test useless.",
+      "range": {
+        "startLine": 11,
+        "startChar": 14,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "b21c98b2f5ef9722b640a7c13cc77fa3d99a474d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2d1bf6_b299852c",
+        "filename": "test/intl/regress-13494.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2022-11-16T09:03:20Z",
+      "side": 1,
+      "message": "Can we also have a test that takes a hardcoded string that includes U+202F? I believe that this test currently does not test the right thing until we upgrade to ICU 72.",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "b21c98b2f5ef9722b640a7c13cc77fa3d99a474d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
