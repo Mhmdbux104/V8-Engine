@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccdfa7dd_27110b71",
+        "filename": "test/intl/regress-13494.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-11-16T17:19:35Z",
+      "side": 1,
+      "message": "Will add one. Just FYI\n// https://tc39.es/ecma262/#sec-todatestring\n// 21.4.4.41.4 ToDateString ( tv )\n// 1. If tv is NaN, return \"Invalid Date\".",
+      "parentUuid": "d11ec26e_c40015e5",
+      "range": {
+        "startLine": 11,
+        "startChar": 14,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "b21c98b2f5ef9722b640a7c13cc77fa3d99a474d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e2d1bf6_b299852c",
         "filename": "test/intl/regress-13494.js",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-16T09:03:20Z",
       "side": 1,
       "message": "Can we also have a test that takes a hardcoded string that includes U+202F? I believe that this test currently does not test the right thing until we upgrade to ICU 72.",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "b21c98b2f5ef9722b640a7c13cc77fa3d99a474d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0da974d_0dbc7698",
+        "filename": "test/intl/regress-13494.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-11-16T17:19:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e2d1bf6_b299852c",
       "range": {
         "startLine": 13,
         "startChar": 18,
