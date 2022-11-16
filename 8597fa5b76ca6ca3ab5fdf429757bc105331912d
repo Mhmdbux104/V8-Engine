@@ -202,6 +202,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9dfa0d2_3525952d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-16T09:46:59Z",
+      "side": 1,
+      "message": "I would actually claim that we\u0027re generally using the implication wrong and that other flags need updating as well, but I\u0027d rather focus on new flags that we\u0027re adding rather than update all existing ones. We can talk about it offline.",
+      "parentUuid": "9009e063_16a1b4ab",
+      "range": {
+        "startLine": 1339,
+        "startChar": 0,
+        "endLine": 1339,
+        "endChar": 18
+      },
+      "revId": "8597fa5b76ca6ca3ab5fdf429757bc105331912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0914ec8_18725eb1",

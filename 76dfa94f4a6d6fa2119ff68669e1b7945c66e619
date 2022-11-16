@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc2be09d_35d89188",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-16T09:46:59Z",
+      "side": 1,
+      "message": "\u003e This one is needed for the same reason we had ShouldBailoutForMinorGC()\n\nI\u0027m not sure why we needed ShouldBailoutForMinorGC either :)\n\n\u003e Michi and I discussed it now and the conclusion was that we can\u0027t trust here ourselves, since this is not a public API and we never had an issue with messing up with the states.\n\nWhy can\u0027t we trust ourselves here? If we never had an issue then it seems we could trust ourselves.\n\nFor major GCs we didn\u0027t have any paths that could skip InitializeTracing before calling the other methods. Do we have such paths for minor GC? Why?",
+      "parentUuid": "1faf2359_8ba55e57",
+      "range": {
+        "startLine": 194,
+        "startChar": 7,
+        "endLine": 194,
+        "endChar": 25
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf3f4821_bd5186a1",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 5
@@ -173,6 +197,30 @@
       "side": 1,
       "message": "In heap.cc, similar to major-mc.",
       "parentUuid": "bf3f4821_bd5186a1",
+      "range": {
+        "startLine": 5822,
+        "startChar": 43,
+        "endLine": 5822,
+        "endChar": 56
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca1fc82_fd0d3eb8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5822,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-16T09:46:59Z",
+      "side": 1,
+      "message": "I think we should consider moving that call to the collectors so that it\u0027s part of MarkCompactCollector and MinorMarkCompactCollector instead of Heap::PerformGarbageCollection and matches the call to TracingPrologue.",
+      "parentUuid": "bb6389bc_e8d810bf",
       "range": {
         "startLine": 5822,
         "startChar": 43,
@@ -244,6 +292,30 @@
       "side": 1,
       "message": "We actually start parallel marking in `EnterFinalPause()` (few lines above), but don\u0027t join it there, so I believe the call is still needed, either here or later. I\u0027m fixing it in another CL.",
       "parentUuid": "13f1111c_5861b0c2",
+      "range": {
+        "startLine": 6305,
+        "startChar": 14,
+        "endLine": 6305,
+        "endChar": 45
+      },
+      "revId": "76dfa94f4a6d6fa2119ff68669e1b7945c66e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c518e0aa_fa89c826",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6305,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-16T09:46:59Z",
+      "side": 1,
+      "message": "I see now that it was changed since I implemented it. I think it should be part of MinorMarkCompactCollector::FinishConcurrentMarking (same as it is in MarkCompactCollector::FinishConcurrentMarking) instead of being called here directly.\n\nRegadless, concurrent marking for minor GCs is not yet ready (and FinishConcurrentMarking is not called from the place where it will eventually be), so I wouldn\u0027t waste time deal with that just yet.",
+      "parentUuid": "44fdd020_263ef8a3",
       "range": {
         "startLine": 6305,
         "startChar": 14,
