@@ -350,7 +350,7 @@ class JSONEncoder : public ParserHandler {
     out_->insert(out_->end(), str, str + strlen(str));
   }
   void Emit(const std::string& str) {
-    out_->insert(out_->end(), str.begin(), str.end());
+    out_->insert(out_->end(), str.front(), str.front() + str.length());
   }
 
   C* out_;
