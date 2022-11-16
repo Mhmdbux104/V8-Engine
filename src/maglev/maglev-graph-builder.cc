@@ -162,6 +162,25 @@ class CallArguments {
   bool has_spread_;
 };
 
+class MaglevGraphBuilder::CallSpeculationScope {
+ public:
+  CallSpeculationScope(MaglevGraphBuilder* builder,
+                       compiler::FeedbackSource feedback_source)
+      : builder_(builder) {
+    DCHECK(!builder_->current_speculation_feedback_.IsValid());
+    DCHECK_EQ(
+        FeedbackNexus(feedback_source.vector, feedback_source.slot).kind(),
+        FeedbackSlotKind::kCall);
+    builder_->current_speculation_feedback_ = feedback_source;
+  }
+  ~CallSpeculationScope() {
+    builder_->current_speculation_feedback_ = compiler::FeedbackSource();
+  }
+
+ private:
+  MaglevGraphBuilder* builder_;
+};
+
 MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
                                        MaglevCompilationUnit* compilation_unit,
                                        Graph* graph, MaglevGraphBuilder* parent)
@@ -2813,26 +2832,12 @@ void MaglevGraphBuilder::InlineCallFromRegisters(
 ValueNode* MaglevGraphBuilder::TryReduceStringFromCharCode(
     compiler::JSFunctionRef target, CallArguments& args) {
   if (args.count() != 1) return nullptr;
-  ValueNode* arg = args[0];
-  // Bail out of the inlining if the known type is not Number. This prevents
-  // GetTruncatedInt32FromNumber from deoptimizing.
-  // TODO(leszeks): Add support for call feedback speculation.
-  if (!CheckType(arg, NodeType::kNumber)) {
-    return nullptr;
-  }
   return AddNewNode<BuiltinStringFromCharCode>(
-      {GetTruncatedInt32FromNumber(arg)});
+      {GetTruncatedInt32FromNumber(args[0])});
 }
 
 ValueNode* MaglevGraphBuilder::TryReduceStringPrototypeCharCodeAt(
     compiler::JSFunctionRef target, CallArguments& args) {
-  // Bail out of the inlining if the known type is not Number or String. This
-  // prevents GetInt32ElementIndex from deoptimizing.
-  // TODO(leszeks): Add support for call feedback speculation.
-  if (args.count() != 0 && !CheckType(args[0], NodeType::kNumber) &&
-      !CheckType(args[0], NodeType::kString)) {
-    return nullptr;
-  }
   ValueNode* receiver = GetTaggedOrUndefined(args.receiver());
   ValueNode* index;
   if (args.count() == 0) {
@@ -2952,13 +2957,20 @@ ValueNode* MaglevGraphBuilder::TryReduceFunctionPrototypeCall(
   return BuildGenericCall(receiver, context, Call::TargetType::kAny, args);
 }
 
-ValueNode* MaglevGraphBuilder::TryReduceBuiltin(compiler::JSFunctionRef target,
-                                                CallArguments& args) {
+ValueNode* MaglevGraphBuilder::TryReduceBuiltin(
+    compiler::JSFunctionRef target, CallArguments& args,
+    const compiler::FeedbackSource& feedback_source,
+    SpeculationMode speculation_mode) {
   if (args.has_spread()) {
     // TODO(victorgomes): Some builtins might be able to be reducer with a
     // spread argument.
     return nullptr;
   }
+  if (speculation_mode == SpeculationMode::kDisallowSpeculation) {
+    // TODO(leszeks): Some builtins might be inlinable without speculation.
+    return nullptr;
+  }
+  CallSpeculationScope speculate(this, feedback_source);
   if (!target.shared().HasBuiltinId()) return nullptr;
   switch (target.shared().builtin_id()) {
 #define CASE(Name)       \
@@ -3057,8 +3069,10 @@ bool MaglevGraphBuilder::BuildCheckValue(ValueNode* node,
   return true;
 }
 
-ValueNode* MaglevGraphBuilder::ReduceCall(compiler::ObjectRef object,
-                                          CallArguments& args) {
+ValueNode* MaglevGraphBuilder::ReduceCall(
+    compiler::ObjectRef object, CallArguments& args,
+    const compiler::FeedbackSource& feedback_source,
+    SpeculationMode speculation_mode) {
   if (!object.IsJSFunction()) {
     return BuildGenericCall(GetConstant(object), GetContext(),
                             Call::TargetType::kAny, args);
@@ -3073,7 +3087,8 @@ ValueNode* MaglevGraphBuilder::ReduceCall(compiler::ObjectRef object,
     }
 
     DCHECK(target.object()->IsCallable());
-    if (ValueNode* result = TryReduceBuiltin(target, args)) {
+    if (ValueNode* result =
+            TryReduceBuiltin(target, args, feedback_source, speculation_mode)) {
       return result;
     }
     if (ValueNode* result = TryBuildCallKnownJSFunction(target, args)) {
@@ -3110,7 +3125,8 @@ void MaglevGraphBuilder::BuildCall(ValueNode* target_node, CallArguments& args,
 
       if (!BuildCheckValue(target_node, target)) return;
 
-      SetAccumulator(ReduceCall(function, args));
+      SetAccumulator(ReduceCall(function, args, feedback_source,
+                                call_feedback.speculation_mode()));
       return;
     }
 
@@ -3704,7 +3720,8 @@ bool MaglevGraphBuilder::TryBuildFastInstanceOf(
           BuiltinContinuationDeoptFrame(
               Builtin::kToBooleanLazyDeoptContinuation, {}, GetContext(),
               zone()->New<InterpretedDeoptFrame>(
-                  call->lazy_deopt_info()->top_frame().as_interpreted())));
+                  call->lazy_deopt_info()->top_frame().as_interpreted())),
+          call->lazy_deopt_info()->feedback_to_update());
     }
 
     // TODO(v8:7700): Do we need to call ToBoolean here? If we have reduce the
