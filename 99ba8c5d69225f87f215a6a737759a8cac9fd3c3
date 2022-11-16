@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "99ba8c5d69225f87f215a6a737759a8cac9fd3c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e72de8_b8faacae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-16T14:30:40Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "99ba8c5d69225f87f215a6a737759a8cac9fd3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3960e78_ca29afb2",
+        "filename": "builders/experiments.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-16T14:30:40Z",
+      "side": 1,
+      "message": "consistency-nit: For single values, we set the key directly\n\n```\nexperiments[\"luci.buildbucket.omit_python2\"] \u003d 100\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 62
+      },
+      "revId": "99ba8c5d69225f87f215a6a737759a8cac9fd3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
