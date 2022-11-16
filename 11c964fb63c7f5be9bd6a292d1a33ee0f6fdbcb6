@@ -34,6 +34,24 @@
       "parentUuid": "859dce6a_da01c4a6",
       "revId": "11c964fb63c7f5be9bd6a292d1a33ee0f6fdbcb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f825070_46c24837",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-16T12:37:20Z",
+      "side": 1,
+      "message": "I have no objections to merge this CL, but please comment on the bug why we merge this CL instead of the one where we got merge approval.",
+      "parentUuid": "f084b7f0_9fe66ceb",
+      "revId": "11c964fb63c7f5be9bd6a292d1a33ee0f6fdbcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
