@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59526f80_2d0716f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001191
+      },
+      "writtenOn": "2022-11-16T01:29:50Z",
+      "side": 1,
+      "message": "Hi owners, could one of you please lgtm this CL? Thank you!",
+      "revId": "2e26209be541c42b1a2fcd41f121f115b8f20b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
