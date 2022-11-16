@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2293a446_b27cf0b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-16T13:58:37Z",
+      "side": 1,
+      "message": "Uh, let\u0027s not add a 5.7MB binary file to the main V8 repository. How bad is it to generate this file using the wasm module builder?\nI just uploaded another test that generates a big module, and I just skip it in all slow builds, see https://crrev.com/c/4031206. Maybe we can do something similar?",
+      "parentUuid": "aae37a32_018c3ba2",
+      "revId": "6c22617c5a92b649c3c0d2ce1dd1805acbac6fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc2803c3_f87efcab",
         "filename": "src/wasm/wasm-engine.cc",
         "patchSetId": 1
