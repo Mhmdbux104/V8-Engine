@@ -290,7 +290,8 @@ SlotCallbackResult Scavenger::EvacuateThinString(Map map, THeapObjectSlot slot,
   static_assert(std::is_same<THeapObjectSlot, FullHeapObjectSlot>::value ||
                     std::is_same<THeapObjectSlot, HeapObjectSlot>::value,
                 "Only FullHeapObjectSlot and HeapObjectSlot are expected here");
-  if (!is_incremental_marking_) {
+  if (!is_incremental_marking_ &&
+      (!heap()->IsGCWithStack() || v8_flags.shortcut_strings_with_stack)) {
     // The ThinString should die after Scavenge, so avoid writing the proper
     // forwarding pointer and instead just signal the actual object as forwarded
     // reference.
@@ -317,8 +318,10 @@ SlotCallbackResult Scavenger::EvacuateShortcutCandidate(Map map,
                     std::is_same<THeapObjectSlot, HeapObjectSlot>::value,
                 "Only FullHeapObjectSlot and HeapObjectSlot are expected here");
   DCHECK(IsShortcutCandidate(map.instance_type()));
+
   if (!is_incremental_marking_ &&
-      object.unchecked_second() == ReadOnlyRoots(heap()).empty_string()) {
+      object.unchecked_second() == ReadOnlyRoots(heap()).empty_string() &&
+      (!heap()->IsGCWithStack() || v8_flags.shortcut_strings_with_stack)) {
     HeapObject first = HeapObject::cast(object.unchecked_first());
 
     HeapObjectReference::Update(slot, first);

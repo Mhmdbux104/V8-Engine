@@ -1830,6 +1830,10 @@ class EvacuateNewSpaceVisitor final : public EvacuateVisitorBase {
   inline bool TryEvacuateWithoutCopy(HeapObject object) {
     DCHECK(!is_incremental_marking_);
 
+    if (heap_->IsGCWithStack() && !v8_flags.shortcut_strings_with_stack) {
+      return false;
+    }
+
     Map map = object.map();
 
     // Some objects can be evacuated without creating a copy.
@@ -2934,7 +2938,9 @@ class StringForwardingTableCleaner final {
 void MarkCompactCollector::ClearNonLiveReferences() {
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_CLEAR);
 
-  if (isolate()->OwnsStringTables()) {
+  if (isolate()->OwnsStringTables() &&
+      (!heap()->IsGCWithStack() ||
+       v8_flags.transition_strings_during_gc_with_stack)) {
     TRACE_GC(heap()->tracer(),
              GCTracer::Scope::MC_CLEAR_STRING_FORWARDING_TABLE);
     // Clear string forwarding table. Live strings are transitioned to
