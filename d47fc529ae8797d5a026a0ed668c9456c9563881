@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc50e47_c95c3a76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-16T09:35:01Z",
+      "side": 1,
+      "message": "This has already been reverted (https://crrev.com/c/4028938) ;)",
+      "revId": "d47fc529ae8797d5a026a0ed668c9456c9563881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
