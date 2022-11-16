@@ -39,6 +39,53 @@
       },
       "revId": "256b24c361af859ef2cc6c240fbbc7d4f2a721be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b2dbf1_f63b8feb",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-16T12:24:08Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "4aa10d39_39eb0dab",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "256b24c361af859ef2cc6c240fbbc7d4f2a721be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05671f61_f7bebcc9",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-16T12:24:08Z",
+      "side": 1,
+      "message": "Could we omit this one? Scavenger won\u0027t run with unified heap so I think adding support here is redundant.",
+      "range": {
+        "startLine": 482,
+        "startChar": 16,
+        "endLine": 482,
+        "endChar": 32
+      },
+      "revId": "256b24c361af859ef2cc6c240fbbc7d4f2a721be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
