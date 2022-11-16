@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae37a32_018c3ba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-16T13:54:37Z",
+      "side": 1,
+      "message": "I added a test now. I created the wasm module, and in the test I just load the binary.",
+      "parentUuid": "28c64bf4_e8d802a7",
+      "revId": "6c22617c5a92b649c3c0d2ce1dd1805acbac6fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc2803c3_f87efcab",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-11-16T09:49:59Z",
       "side": 1,
       "message": "Why do we have this function, instead of using the flag value directly?",
+      "revId": "6c22617c5a92b649c3c0d2ce1dd1805acbac6fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e830869_f2fcc129",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1695,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-16T13:54:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc2803c3_f87efcab",
       "revId": "6c22617c5a92b649c3c0d2ce1dd1805acbac6fa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
