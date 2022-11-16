@@ -84,6 +84,24 @@
       "message": "Hmm... Doesn\u0027t str.front() return `char\u0026`?",
       "revId": "72e8d786ff78d9d496d1566c2ba064f31a10f14a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a56a01_4b468592",
+        "filename": "third_party/inspector_protocol/crdtp/json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-11-16T22:57:06Z",
+      "side": 1,
+      "message": "It does.  I\u0027m not sure why this worked in my testing, but it didn\u0027t make it through the upstream unit tests, thankfully.",
+      "parentUuid": "0f0b49d7_85111b6b",
+      "revId": "72e8d786ff78d9d496d1566c2ba064f31a10f14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
