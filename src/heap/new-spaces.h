@@ -172,7 +172,7 @@ class SemiSpace final : public Space {
 #endif
 
 #ifdef VERIFY_HEAP
-  virtual void Verify() const;
+  virtual void Verify(std::function<void(HeapObject)> object_visitor) const;
 #endif
 
   void AddRangeToActiveSystemPages(Address start, Address end);
@@ -282,7 +282,8 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
   virtual void MakeLinearAllocationAreaIterable() = 0;
 
 #ifdef VERIFY_HEAP
-  virtual void Verify(Isolate* isolate) const = 0;
+  virtual void Verify(Isolate* isolate,
+                      std::function<void(HeapObject)> object_visitor) const = 0;
   // VerifyImpl verifies objects on the space starting from |current_page| and
   // |current_address|. |current_address| should be a valid limit on
   // |current_page| (see BasicMemoryChunk::ContainsLimit).
@@ -468,7 +469,8 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
 
 #ifdef VERIFY_HEAP
   // Verify the active semispace.
-  void Verify(Isolate* isolate) const final;
+  void Verify(Isolate* isolate,
+              std::function<void(HeapObject)> object_visitor) const final;
 #endif
 
 #ifdef DEBUG
@@ -624,7 +626,8 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   }
 
 #ifdef VERIFY_HEAP
-  void Verify(Isolate* isolate, ObjectVisitor* visitor) const final;
+  void Verify(Isolate* isolate, std::function<void(HeapObject)> object_visitor,
+              ObjectVisitor* visitor) const final;
 #endif
 
   void MakeIterable() { free_list()->RepairLists(heap()); }
@@ -748,7 +751,8 @@ class V8_EXPORT_PRIVATE PagedNewSpace final : public NewSpace {
 
 #ifdef VERIFY_HEAP
   // Verify the active semispace.
-  void Verify(Isolate* isolate) const final;
+  void Verify(Isolate* isolate,
+              std::function<void(HeapObject)> object_visitor) const final;
 #endif
 
 #ifdef DEBUG

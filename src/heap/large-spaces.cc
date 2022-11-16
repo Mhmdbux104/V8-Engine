@@ -353,7 +353,8 @@ std::unique_ptr<ObjectIterator> LargeObjectSpace::GetObjectIterator(
 #ifdef VERIFY_HEAP
 // We do not assume that the large object iterator works, because it depends
 // on the invariants we are checking during verification.
-void LargeObjectSpace::Verify(Isolate* isolate) {
+void LargeObjectSpace::Verify(Isolate* isolate,
+                              std::function<void(HeapObject)> object_visitor) {
   size_t external_backing_store_bytes[kNumTypes];
 
   for (int i = 0; i < kNumTypes; i++) {
@@ -409,6 +410,9 @@ void LargeObjectSpace::Verify(Isolate* isolate) {
 
     // The object itself should look OK.
     object.ObjectVerify(isolate);
+
+    // Invoke visitor on each object.
+    object_visitor(object);
 
     if (!v8_flags.verify_heap_skip_remembered_set) {
       HeapVerifier::VerifyRememberedSetFor(heap(), object);

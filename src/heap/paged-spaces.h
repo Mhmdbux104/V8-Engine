@@ -184,7 +184,9 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
 
 #ifdef VERIFY_HEAP
   // Verify integrity of this space.
-  virtual void Verify(Isolate* isolate, ObjectVisitor* visitor) const;
+  virtual void Verify(Isolate* isolate,
+                      std::function<void(HeapObject)> object_visitor,
+                      ObjectVisitor* visitor) const;
 
   void VerifyLiveBytes() const;
 

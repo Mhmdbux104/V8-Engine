@@ -53,6 +53,7 @@ class HeapVerification final {
   void VerifySharedHeap(Isolate* initiator);
 
  private:
+  void VerifyObject(HeapObject object);
   void VerifyInvalidatedObjectSize();
 
   ReadOnlySpace* read_only_space() const { return heap_->read_only_space(); }
@@ -109,19 +110,27 @@ void HeapVerification::Verify() {
   VerifySmisVisitor smis_visitor;
   heap()->IterateSmiRoots(&smis_visitor);
 
-  if (new_space()) new_space()->Verify(isolate());
+  std::function<void(HeapObject)> object_verification =
+      [this](HeapObject object) { this->VerifyObject(object); };
 
-  old_space()->Verify(isolate(), &visitor);
+  if (new_space()) new_space()->Verify(isolate(), object_verification);
 
-  if (shared_space()) shared_space()->Verify(isolate(), &visitor);
+  old_space()->Verify(isolate(), object_verification, &visitor);
+
+  if (shared_space()) {
+    shared_space()->Verify(isolate(), object_verification, &visitor);
+  }
 
   VerifyPointersVisitor no_dirty_regions_visitor(heap());
-  code_space()->Verify(isolate(), &no_dirty_regions_visitor);
+  code_space()->Verify(isolate(), object_verification,
+                       &no_dirty_regions_visitor);
 
-  lo_space()->Verify(isolate());
-  if (shared_lo_space()) shared_lo_space()->Verify(isolate());
-  code_lo_space()->Verify(isolate());
-  if (new_lo_space()) new_lo_space()->Verify(isolate());
+  lo_space()->Verify(isolate(), object_verification);
+  if (shared_lo_space()) {
+    shared_lo_space()->Verify(isolate(), object_verification);
+  }
+  code_lo_space()->Verify(isolate(), object_verification);
+  if (new_lo_space()) new_lo_space()->Verify(isolate(), object_verification);
   isolate()->string_table()->VerifyIfOwnedBy(isolate());
 
   VerifyInvalidatedObjectSize();
@@ -130,6 +139,8 @@ void HeapVerification::Verify() {
   heap()->VerifyCommittedPhysicalMemory();
 #endif  // DEBUG
 }
+
+void HeapVerification::VerifyObject(HeapObject object) {}
 
 namespace {
 void VerifyInvalidatedSlots(InvalidatedSlots* invalidated_slots) {
