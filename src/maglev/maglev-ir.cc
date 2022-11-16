@@ -1872,23 +1872,23 @@ void StoreSignedIntDataViewElement::AllocateVreg(
     MaglevVregAllocationState* vreg_state) {
   UseRegister(object_input());
   UseRegister(index_input());
-  // TODO(victorgomes): We only clobber if we need to re-oroder its
-  // representation bytes.
-  UseAndClobberRegister(value_input());
+  UseRegister(value_input());
   if (is_little_endian_constant() ||
       type_ == ExternalArrayType::kExternalInt8Array) {
     UseAny(is_little_endian_input());
   } else {
     UseRegister(is_little_endian_input());
   }
-  set_temporaries_needed(1);
+  int element_size = ExternalArrayElementSize(type_);
+  set_temporaries_needed(element_size > 1 ? 2 : 1);
 }
 void StoreSignedIntDataViewElement::GenerateCode(MaglevAssembler* masm,
                                                  const ProcessingState& state) {
   Register object = ToRegister(object_input());
   Register index = ToRegister(index_input());
-  Register value = ToRegister(value_input());
+  Register original_value = ToRegister(value_input());
   Register data_pointer = general_temporaries().PopFirst();
+  Register value = original_value;
 
   __ AssertNotSmi(object);
   if (v8_flags.debug_code) {
@@ -1901,9 +1901,13 @@ void StoreSignedIntDataViewElement::GenerateCode(MaglevAssembler* masm,
       data_pointer, FieldOperand(object, JSDataView::kDataPointerOffset));
 
   int element_size = ExternalArrayElementSize(type_);
-
   // We ignore little endian argument if type is a byte size.
   if (element_size > 1) {
+    // We use a temporary register for {value}, since {index} can
+    // alias {original_value}.
+    value = general_temporaries().PopFirst();
+    __ Move(value, original_value);
+
     if (is_little_endian_constant()) {
       if (!FromConstantToBool(masm, is_little_endian_input().node())) {
         __ ReverseByteOrder(value, element_size);
