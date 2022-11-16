@@ -16,6 +16,108 @@
       "message": "PTAL!",
       "revId": "0cb0d0674f1c65f9baee2883174b04a104525590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83e3e4f_5eb7bf8f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-11-16T10:48:14Z",
+      "side": 1,
+      "message": "What about `if (IsTypedArrayElementsKind(...)) {...} else if (!IsFast...`",
+      "revId": "0cb0d0674f1c65f9baee2883174b04a104525590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb61076_ebc0d60e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2131,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-11-16T10:48:14Z",
+      "side": 1,
+      "message": "For typed arrays this should be a Uint32 I think to support 4gb arrays. I\u0027m ok with doing that later too though if it\u0027s too messy.",
+      "revId": "0cb0d0674f1c65f9baee2883174b04a104525590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aad503d_d2c60540",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-11-16T10:48:14Z",
+      "side": 1,
+      "message": "This should be cmpq given that byte_length can be q-word",
+      "revId": "0cb0d0674f1c65f9baee2883174b04a104525590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a48f51_aed86fca",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-11-16T10:48:14Z",
+      "side": 1,
+      "message": "Add a comment that above_equal does unsigned comparison to handle negative indices as well.",
+      "revId": "0cb0d0674f1c65f9baee2883174b04a104525590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba8af8c_f4ef573d",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2160,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-11-16T10:48:14Z",
+      "side": 1,
+      "message": "Why is this temp needed? You do use kScratchRegister below that shouldn\u0027t need it?",
+      "revId": "0cb0d0674f1c65f9baee2883174b04a104525590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8d416dc_2c30e4dc",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3779,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-11-16T10:48:14Z",
+      "side": 1,
+      "message": "?",
+      "revId": "0cb0d0674f1c65f9baee2883174b04a104525590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
