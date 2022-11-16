@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e246b62_e1680ddb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-16T14:22:30Z",
+      "side": 1,
+      "message": "Action on other comments is depending on the one comment I replied to, so delaying until we agree there.",
+      "revId": "5411e641daf75bb2fc6c3e174d0935337c638fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae548a5d_1041572f",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-11-16T13:46:00Z",
       "side": 1,
       "message": "Nit: I would personally have just a single flag (e.g. string_object_rewiring_in_gc_with_stack or so).",
+      "revId": "5411e641daf75bb2fc6c3e174d0935337c638fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3e12a8_65fe7790",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-16T14:22:30Z",
+      "side": 1,
+      "message": "I actually think having two flags is better here (for now).\nShortcutting is an old feature and if we encounter regressions we can easily enable shortcutting again via flag.\nString transitioning is new and a bigger problem for optimizing compilers, as flat strings can be turned into indirect strings (This doesn\u0027t happen with shortcutting; flat strings stay flat).",
+      "parentUuid": "ae548a5d_1041572f",
       "revId": "5411e641daf75bb2fc6c3e174d0935337c638fab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
