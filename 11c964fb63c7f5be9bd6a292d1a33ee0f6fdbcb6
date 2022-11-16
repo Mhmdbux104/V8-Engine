@@ -16,6 +16,24 @@
       "message": "Is this the correct CL to merge? The bug lists this one as the one that fixed the issue:\n49afdd9 [wasm] Do bounds check before BigInt allocation in atomic.wait by Andreas Haas · 13 days ago",
       "revId": "11c964fb63c7f5be9bd6a292d1a33ee0f6fdbcb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f084b7f0_9fe66ceb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-16T12:34:12Z",
+      "side": 1,
+      "message": "Hmm, the other CL is already in 109, so this CL is the part that is still missing. I can create another merge request for this CL if you think that\u0027s necessary.",
+      "parentUuid": "859dce6a_da01c4a6",
+      "revId": "11c964fb63c7f5be9bd6a292d1a33ee0f6fdbcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
