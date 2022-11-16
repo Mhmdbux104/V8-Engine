@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "5411e641daf75bb2fc6c3e174d0935337c638fab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae548a5d_1041572f",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-16T13:46:00Z",
+      "side": 1,
+      "message": "Nit: I would personally have just a single flag (e.g. string_object_rewiring_in_gc_with_stack or so).",
+      "revId": "5411e641daf75bb2fc6c3e174d0935337c638fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4d8008_b7dba1a0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-16T13:46:00Z",
+      "side": 1,
+      "message": "We could cache this condition as a field in EvacuteNewSpaceVisitor I think. See my comment to Scavenger.",
+      "revId": "5411e641daf75bb2fc6c3e174d0935337c638fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf421ec_ec03db1e",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-16T13:46:00Z",
+      "side": 1,
+      "message": "I think we could cache this logic as a field in the Scavenger class (e.g. string_modification_allowed_ or so). Should be a bit faster and easier to understand.",
+      "revId": "5411e641daf75bb2fc6c3e174d0935337c638fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56013f6e_0289d45b",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-16T13:46:00Z",
+      "side": 1,
+      "message": "This could use the field from above.",
+      "revId": "5411e641daf75bb2fc6c3e174d0935337c638fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
