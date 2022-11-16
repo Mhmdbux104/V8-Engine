@@ -148,15 +148,16 @@ class SetIsRunningMicrotasks {
 }  // namespace
 
 int MicrotaskQueue::RunMicrotasks(Isolate* isolate) {
+  // We should not enter V8 if it's marked for termination.
+  DCHECK(!isolate->is_execution_terminating());
+
   if (!size()) {
     OnCompleted(isolate);
     return 0;
   }
 
   intptr_t base_count = finished_microtask_count_;
-
   HandleScope handle_scope(isolate);
-
   MaybeHandle<Object> maybe_result;
 
   int processed_microtask_count;
