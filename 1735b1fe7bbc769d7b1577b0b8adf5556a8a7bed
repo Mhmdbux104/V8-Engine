@@ -16,6 +16,46 @@
       "message": "as promised",
       "revId": "1735b1fe7bbc769d7b1577b0b8adf5556a8a7bed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e972cd6e_db64da3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-16T12:50:21Z",
+      "side": 1,
+      "message": "LGTM! Thanks!",
+      "revId": "1735b1fe7bbc769d7b1577b0b8adf5556a8a7bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c3f72b_53739f00",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-16T12:50:21Z",
+      "side": 1,
+      "message": "Nit: it would be nicer if we could retrieve the feedback_source from CallFeedback. So we could pass only the CallFeedback to the reduce functions.",
+      "range": {
+        "startLine": 1162,
+        "startChar": 30,
+        "endLine": 1163,
+        "endChar": 62
+      },
+      "revId": "1735b1fe7bbc769d7b1577b0b8adf5556a8a7bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
