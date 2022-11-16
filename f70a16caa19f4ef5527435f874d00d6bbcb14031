@@ -16,6 +16,29 @@
       "message": "Changing the CL intention... PTAL!",
       "revId": "f70a16caa19f4ef5527435f874d00d6bbcb14031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cccd75d4_645caae0",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-16T12:55:44Z",
+      "side": 1,
+      "message": "maybe add a helper, along the lines of \"MightReverseValueBytes\", which also checks whether `is_little_endian_constant() \u0026\u0026 ConstToBool(little_endian()) \u003d\u003d false`?",
+      "range": {
+        "startLine": 1876,
+        "startChar": 6,
+        "endLine": 1876,
+        "endChar": 30
+      },
+      "revId": "f70a16caa19f4ef5527435f874d00d6bbcb14031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
