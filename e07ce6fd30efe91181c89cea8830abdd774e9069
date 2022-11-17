@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fca3745_d9dfd431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2022-11-17T18:17:06Z",
+      "side": 1,
+      "message": "Hi Samuel,\nWe are adding a bunch of new, third party code here. Could you or somebody from your team do a security review (please nominate somebody else if you are busy)?\nThanks,\nHannes",
+      "revId": "e07ce6fd30efe91181c89cea8830abdd774e9069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
