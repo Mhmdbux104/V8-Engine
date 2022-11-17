@@ -89,7 +89,8 @@
         'name': 'test262',
         'suffix': 'noavx',
         'variant': 'default',
-        'test_args': ['--extra-flags', '--noenable-avx']
+        'test_args': ['--extra-flags', '--noenable-avx'],
+        'shards': 2
       },
       {
         'name': 'v8testing',
@@ -1128,7 +1129,8 @@
         'name': 'test262',
         'suffix': 'nosse3',
         'variant': 'default',
-        'test_args': ['--extra-flags', '--noenable-sse3 --noenable-ssse3 --noenable-sse4-1 --noenable-avx']
+        'test_args': ['--extra-flags', '--noenable-sse3 --noenable-ssse3 --noenable-sse4-1 --noenable-avx'],
+        'shards': 1
       },
       {
         'name': 'v8testing',
@@ -1146,7 +1148,8 @@
         'name': 'test262',
         'suffix': 'nossse3',
         'variant': 'default',
-        'test_args': ['--extra-flags', '--noenable-ssse3 --noenable-sse4-1 --noenable-avx']
+        'test_args': ['--extra-flags', '--noenable-ssse3 --noenable-sse4-1 --noenable-avx'],
+        'shards': 2
       },
       {
         'name': 'v8testing',
@@ -1164,7 +1167,8 @@
         'name': 'test262',
         'suffix': 'nosse4',
         'variant': 'default',
-        'test_args': ['--extra-flags', '--noenable-sse4-1 --noenable-avx']
+        'test_args': ['--extra-flags', '--noenable-sse4-1 --noenable-avx'],
+        'shards': 2
       },
       {
         'name': 'v8testing',
@@ -1182,7 +1186,8 @@
         'name': 'test262',
         'suffix': 'noavx',
         'variant': 'default',
-        'test_args': ['--extra-flags', '--noenable-avx']
+        'test_args': ['--extra-flags', '--noenable-avx'],
+        'shards': 2
       },
       {
         'name': 'v8testing',
@@ -1224,7 +1229,7 @@
     },
     'tests': [
       {'name': 'mozilla', 'variant': 'default'},
-      {'name': 'test262', 'variant': 'default'},
+      {'name': 'test262', 'variant': 'default', 'shards': 2},
       {'name': 'v8testing', 'variant': 'default'},
     ],
   },
@@ -1370,7 +1375,8 @@
         'name': 'test262',
         'suffix': 'noavx',
         'variant': 'default',
-        'test_args': ['--extra-flags', '--noenable-avx']
+        'test_args': ['--extra-flags', '--noenable-avx'],
+        'shards': 2
       },
       {
         'name': 'v8testing',
@@ -1829,7 +1835,7 @@
     },
     'tests': [
       {'name': 'mozilla'},
-      {'name': 'test262', 'variant': 'default'},
+      {'name': 'test262', 'variant': 'default', 'shards': 2},
       {'name': 'v8testing', 'shards': 5},
     ],
   },
