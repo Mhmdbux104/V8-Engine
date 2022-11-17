@@ -441,7 +441,7 @@ void PagedSpaceBase::SetLinearAllocationArea(Address top, Address limit) {
   }
 }
 
-void PagedSpaceBase::DecreaseLimit(Address new_limit) {
+void PagedSpaceBase::DecreaseLimit(Address new_limit, bool take_mutex) {
   Address old_limit = limit();
   DCHECK_LE(top(), new_limit);
   DCHECK_GE(old_limit, new_limit);
@@ -453,7 +453,8 @@ void PagedSpaceBase::DecreaseLimit(Address new_limit) {
       optional_scope.emplace(chunk);
     }
 
-    ConcurrentAllocationMutex guard(this);
+    base::Optional<ConcurrentAllocationMutex> guard;
+    if (take_mutex) guard.emplace(this);
     SetTopAndLimit(top(), new_limit);
     Free(new_limit, old_limit - new_limit,
          SpaceAccountingMode::kSpaceAccounted);
@@ -643,8 +644,7 @@ bool PagedSpaceBase::TryAllocationFromFreeListMain(
   DCHECK_EQ(allocation_info_.start(), allocation_info_.top());
   Address start = new_node.address();
   Address end = new_node.address() + new_node_size;
-  bool was_black_allocating = heap()->incremental_marking()->black_allocation();
-  SetTopAndLimit(start, end);
+  SetLinearAllocationArea(start, end);
   InvokeAllocationObservers(
       start + Heap::GetFillToAlign(start, alignment), size_in_bytes,
       size_in_bytes + Heap::GetFillToAlign(start, alignment));
@@ -656,15 +656,8 @@ bool PagedSpaceBase::TryAllocationFromFreeListMain(
       heap()->UnprotectAndRegisterMemoryChunk(
           page, GetUnprotectMemoryOrigin(is_compaction_space()));
     }
-    if (!was_black_allocating &&
-        heap()->incremental_marking()->black_allocation() &&
-        identity() != NEW_SPACE) {
-      // Allocation observers triggered black allocation.
-      page->DestroyBlackArea(limit, end);
-    }
-    Free(limit, end - limit, SpaceAccountingMode::kSpaceAccounted);
+    DecreaseLimit(limit, false);
   }
-  SetLinearAllocationArea(start, limit);
   AddRangeToActiveSystemPages(page, start, limit);
 
   return true;
@@ -878,7 +871,7 @@ void PagedSpaceBase::UpdateInlineAllocationLimit(size_t min_size) {
   Address new_limit = ComputeLimit(top(), limit(), min_size);
   DCHECK_LE(top(), new_limit);
   DCHECK_LE(new_limit, limit());
-  DecreaseLimit(new_limit);
+  DecreaseLimit(new_limit, true);
 }
 
 // -----------------------------------------------------------------------------

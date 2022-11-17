@@ -296,7 +296,7 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
 
   // Set space linear allocation area.
   void SetTopAndLimit(Address top, Address limit);
-  void DecreaseLimit(Address new_limit);
+  void DecreaseLimit(Address new_limit, bool take_mutex);
   bool SupportsAllocationObserver() const override {
     return !is_compaction_space();
   }
