@@ -557,6 +557,35 @@ bool MarkCompactCollector::StartCompaction(StartCompactionMode mode) {
   return compacting_;
 }
 
+namespace {
+class V8ToCppGCRememberedSetVisitor final
+    : public YoungGenerationMarkingVisitorBase<V8ToCppGCRememberedSetVisitor,
+                                               MarkingState> {
+ public:
+  V8ToCppGCRememberedSetVisitor(Isolate* isolate, MarkingState* marking_state,
+                                MarkingWorklists::Local* worklists_local)
+      : YoungGenerationMarkingVisitorBase<V8ToCppGCRememberedSetVisitor,
+                                          MarkingState>(isolate,
+                                                        worklists_local),
+        marking_state_(marking_state) {}
+
+  bool ShouldVisit(HeapObject object) {
+    DCHECK(object.IsJSApiObject());
+    DCHECK(!Heap::InYoungGeneration(object));
+    // Revisit unconditionally already marked object.
+    return true;
+  }
+
+ private:
+  MarkingState* marking_state() { return marking_state_; }
+
+  MarkingState* const marking_state_;
+
+  friend class YoungGenerationMarkingVisitorBase<V8ToCppGCRememberedSetVisitor,
+                                                 MarkingState>;
+};
+}  // namespace
+
 void MarkCompactCollector::StartMarking() {
   std::vector<Address> contexts =
       heap()->memory_measurement()->StartProcessing();
@@ -6266,6 +6295,14 @@ void MinorMarkCompactCollector::MarkRootSetInParallel(
     isolate()->global_handles()->IterateYoungStrongAndDependentRoots(
         root_visitor);
     isolate()->traced_handles()->IterateYoungRoots(root_visitor);
+    if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap())) {
+      if (cpp_heap->generational_gc_supported()) {
+        V8ToCppGCRememberedSetVisitor visitor(
+            heap()->isolate(), marking_state(), local_marking_worklists());
+        cpp_heap->VisitCrossHeapRememberedSet(
+            [&visitor](JSObject obj) { visitor.Visit(HeapObject::cast(obj)); });
+      }
+    }
 
     if (!was_marked_incrementally) {
       // Create items for each page.
