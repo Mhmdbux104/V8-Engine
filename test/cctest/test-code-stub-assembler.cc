@@ -56,7 +56,7 @@ TEST(CallCFunction) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
   const int kNumParams = 0;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
 
   {
@@ -90,7 +90,7 @@ TEST(CallCFunctionWithCallerSavedRegisters) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
   const int kNumParams = 0;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
 
   {
@@ -202,11 +202,11 @@ TEST(ToUint32) {
   CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
 
-  const int kContextOffset = 3;
-  auto context = m.Parameter<Context>(kNumParams + kContextOffset);
-  auto input = m.Parameter<Object>(1);
-  m.Return(m.ToUint32(context, input));
-
+  {
+    auto context = m.GetJSContextParameter();
+    auto input = m.Parameter<Object>(1);
+    m.Return(m.ToUint32(context, input));
+  }
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
 
   // clang-format off
@@ -275,7 +275,7 @@ TEST(ToUint32) {
 namespace {
 void IsValidPositiveSmiCase(Isolate* isolate, intptr_t value) {
   const int kNumParams = 0;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
 
   CodeStubAssembler m(asm_tester.state());
   m.Return(
@@ -512,8 +512,7 @@ TEST(ToString) {
   const int kNumParams = 1;
   CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
-  m.Return(m.ToStringImpl(m.Parameter<Context>(kNumParams + 3),
-                          m.Parameter<Object>(1)));
+  m.Return(m.ToStringImpl(m.GetJSContextParameter(), m.Parameter<Object>(1)));
 
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
 
@@ -1392,7 +1391,7 @@ TEST(TryGetOwnProperty) {
   {
     auto object = m.Parameter<JSReceiver>(1);
     auto unique_name = m.Parameter<Name>(2);
-    auto context = m.Parameter<Context>(kNumParams + 3);
+    auto context = m.GetJSContextParameter();
 
     TVariable<Object> var_value(&m);
     Label if_found(&m), if_not_found(&m), if_bailout(&m);
@@ -2060,10 +2059,11 @@ TEST(PopAndReturnFromJSBuiltinWithStackParameters) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
   const int kNumStackParams = 1;
-  CodeAssemblerTester asm_tester(isolate, kNumStackParams);
+  CodeAssemblerTester asm_tester(isolate,
+                                 kNumStackParams + 1);  // Include receiver.
   {
     CodeStubAssembler m(asm_tester.state());
-    m.PopAndReturn(m.SmiUntag(m.Parameter<Smi>(0)),
+    m.PopAndReturn(m.SmiUntag(m.Parameter<Smi>(1)),
                    m.SmiConstant(Smi::FromInt(1234)));
   }
 
@@ -2545,14 +2545,13 @@ TEST(CallBuiltin) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
   const int kNumParams = 2;
-  CodeAssemblerTester asm_tester(isolate,
-                                 kNumParams + 1);  // Include receiver.
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   PromiseBuiltinsAssembler m(asm_tester.state());
 
   {
     auto receiver = m.Parameter<Object>(1);
     auto name = m.Parameter<Name>(2);
-    auto context = m.Parameter<Context>(kNumParams + 3);
+    auto context = m.GetJSContextParameter();
 
     auto value = m.CallBuiltin(Builtin::kGetProperty, context, receiver, name);
     m.Return(value);
@@ -2574,14 +2573,13 @@ TEST(TailCallBuiltin) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
   const int kNumParams = 2;
-  CodeAssemblerTester asm_tester(isolate,
-                                 kNumParams + 1);  // Include receiver.
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   PromiseBuiltinsAssembler m(asm_tester.state());
 
   {
     auto receiver = m.Parameter<Object>(1);
     auto name = m.Parameter<Name>(2);
-    auto context = m.Parameter<Context>(kNumParams + 3);
+    auto context = m.GetJSContextParameter();
 
     m.TailCallBuiltin(Builtin::kGetProperty, context, receiver, name);
   }
@@ -2651,7 +2649,8 @@ class AppendJSArrayCodeStubAssembler : public CodeStubAssembler {
   static void TestAppendJSArray(Isolate* isolate, ElementsKind kind, Object o1,
                                 Object o2, Object o3, Object o4,
                                 int initial_size, int result_size) {
-    CodeAssemblerTester asm_tester(isolate, kNumParams);
+    CodeAssemblerTester asm_tester(isolate,
+                                   kNumParams + 1);  // Include receiver.
     AppendJSArrayCodeStubAssembler m(asm_tester.state(), kind);
     m.TestAppendJSArrayImpl(
         isolate, &asm_tester, Handle<Object>(o1, isolate),
@@ -2745,7 +2744,7 @@ TEST(IsPromiseHookEnabled) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
   const int kNumParams = 1;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
 
   m.Return(
@@ -2770,10 +2769,10 @@ TEST(NewJSPromise) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
   const int kNumParams = 1;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   PromiseBuiltinsAssembler m(asm_tester.state());
 
-  auto context = m.Parameter<Context>(kNumParams + 2);
+  auto context = m.GetJSContextParameter();
   const TNode<JSPromise> promise = m.NewJSPromise(context);
   m.Return(promise);
 
@@ -2787,10 +2786,10 @@ TEST(NewJSPromise2) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
   const int kNumParams = 1;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   PromiseBuiltinsAssembler m(asm_tester.state());
 
-  auto context = m.Parameter<Context>(kNumParams + 2);
+  auto context = m.GetJSContextParameter();
   const TNode<JSPromise> promise =
       m.NewJSPromise(context, v8::Promise::kRejected, m.SmiConstant(1));
   m.Return(promise);
@@ -2850,10 +2849,10 @@ TEST(PromiseHasHandler) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
   const int kNumParams = 1;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   PromiseBuiltinsAssembler m(asm_tester.state());
 
-  auto context = m.Parameter<Context>(kNumParams + 2);
+  auto context = m.GetJSContextParameter();
   const TNode<JSPromise> promise =
       m.NewJSPromise(context, m.UndefinedConstant());
   m.Return(m.SelectBooleanConstant(m.PromiseHasHandler(promise)));
@@ -2871,7 +2870,7 @@ TEST(CreatePromiseResolvingFunctionsContext) {
   CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   PromiseBuiltinsAssembler m(asm_tester.state());
 
-  const auto context = m.Parameter<Context>(kNumParams + 3);
+  auto context = m.GetJSContextParameter();
   const TNode<NativeContext> native_context = m.LoadNativeContext(context);
   const TNode<JSPromise> promise =
       m.NewJSPromise(context, m.UndefinedConstant());
@@ -2895,10 +2894,10 @@ TEST(CreatePromiseResolvingFunctions) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
   const int kNumParams = 1;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   PromiseBuiltinsAssembler m(asm_tester.state());
 
-  auto context = m.Parameter<Context>(kNumParams + 2);
+  auto context = m.GetJSContextParameter();
   const TNode<NativeContext> native_context = m.LoadNativeContext(context);
   const TNode<JSPromise> promise =
       m.NewJSPromise(context, m.UndefinedConstant());
@@ -2924,12 +2923,13 @@ TEST(CreatePromiseResolvingFunctions) {
 
 TEST(NewElementsCapacity) {
   Isolate* isolate(CcTest::InitIsolateOnce());
-  CodeAssemblerTester asm_tester(isolate, 2);
+  const int kNumParams = 1;
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
   m.Return(m.SmiTag(
       m.CalculateNewElementsCapacity(m.SmiUntag(m.Parameter<Smi>(1)))));
 
-  FunctionTester ft(asm_tester.GenerateCode(), 1);
+  FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   Handle<Smi> test_value = Handle<Smi>(Smi::FromInt(1), isolate);
   Handle<Smi> result_obj = ft.CallChecked<Smi>(test_value);
   CHECK_EQ(
@@ -2954,11 +2954,12 @@ TEST(NewElementsCapacity) {
 
 TEST(NewElementsCapacitySmi) {
   Isolate* isolate(CcTest::InitIsolateOnce());
-  CodeAssemblerTester asm_tester(isolate, 2);
+  const int kNumParams = 1;
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
   m.Return(m.CalculateNewElementsCapacity(m.UncheckedParameter<Smi>(1)));
 
-  FunctionTester ft(asm_tester.GenerateCode(), 1);
+  FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   Handle<Smi> test_value = Handle<Smi>(Smi::FromInt(0), isolate);
   Handle<Smi> result_obj = ft.CallChecked<Smi>(test_value);
   CHECK_EQ(
@@ -2985,10 +2986,10 @@ TEST(AllocateFunctionWithMapAndContext) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
   const int kNumParams = 1;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   PromiseBuiltinsAssembler m(asm_tester.state());
 
-  const auto context = m.Parameter<Context>(kNumParams + 2);
+  const auto context = m.GetJSContextParameter();
   const TNode<NativeContext> native_context = m.LoadNativeContext(context);
   const TNode<JSPromise> promise =
       m.NewJSPromise(context, m.UndefinedConstant());
@@ -3024,10 +3025,10 @@ TEST(CreatePromiseGetCapabilitiesExecutorContext) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
   const int kNumParams = 1;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   PromiseBuiltinsAssembler m(asm_tester.state());
 
-  auto context = m.Parameter<Context>(kNumParams + 2);
+  auto context = m.GetJSContextParameter();
   TNode<NativeContext> native_context = m.LoadNativeContext(context);
 
   TNode<PromiseCapability> capability = m.CreatePromiseCapability(
@@ -3057,7 +3058,7 @@ TEST(NewPromiseCapability) {
                                    kNumParams + 1);  // Include receiver.
     PromiseBuiltinsAssembler m(asm_tester.state());
 
-    auto context = m.Parameter<Context>(kNumParams + 3);
+    auto context = m.GetJSContextParameter();
     const TNode<NativeContext> native_context = m.LoadNativeContext(context);
     const TNode<Object> promise_constructor =
         m.LoadContextElement(native_context, Context::PROMISE_FUNCTION_INDEX);
@@ -3108,7 +3109,7 @@ TEST(NewPromiseCapability) {
                                    kNumParams + 1);  // Include receiver.
     PromiseBuiltinsAssembler m(asm_tester.state());
 
-    auto context = m.Parameter<Context>(kNumParams + 3);
+    auto context = m.GetJSContextParameter();
 
     auto constructor = m.Parameter<Object>(1);
     const TNode<Oddball> debug_event = m.TrueConstant();
@@ -3170,7 +3171,7 @@ TEST(DirectMemoryTest8BitWord32Immediate) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
   const int kNumParams = 0;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
   int8_t buffer[] = {1, 2, 4, 8, 17, 33, 65, 127};
   const int element_count = 8;
@@ -3202,7 +3203,7 @@ TEST(DirectMemoryTest8BitWord32Immediate) {
 TEST(DirectMemoryTest16BitWord32Immediate) {
   Isolate* isolate(CcTest::InitIsolateOnce());
   const int kNumParams = 0;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
   int16_t buffer[] = {156, 2234, 4544, 8444, 1723, 3888, 658, 1278};
   const int element_count = 8;
@@ -3234,7 +3235,7 @@ TEST(DirectMemoryTest16BitWord32Immediate) {
 TEST(DirectMemoryTest8BitWord32) {
   Isolate* isolate(CcTest::InitIsolateOnce());
   const int kNumParams = 0;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
   int8_t buffer[] = {1, 2, 4, 8, 17, 33, 65, 127, 67, 38};
   const int element_count = 10;
@@ -3278,7 +3279,7 @@ TEST(DirectMemoryTest8BitWord32) {
 TEST(DirectMemoryTest16BitWord32) {
   Isolate* isolate(CcTest::InitIsolateOnce());
   const int kNumParams = 0;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
   int16_t buffer[] = {1, 2, 4, 8, 12345, 33, 65, 255, 67, 3823};
   const int element_count = 10;
@@ -3337,7 +3338,7 @@ TEST(LoadJSArrayElementsMap) {
   CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   {
     CodeStubAssembler m(asm_tester.state());
-    auto context = m.Parameter<Context>(kNumParams + 3);
+    auto context = m.GetJSContextParameter();
     TNode<NativeContext> native_context = m.LoadNativeContext(context);
     TNode<Int32T> kind = m.SmiToInt32(m.Parameter<Smi>(1));
     m.Return(m.LoadJSArrayElementsMap(kind, native_context));
@@ -3803,7 +3804,7 @@ TEST(ExtractFixedArraySimpleIntPtrParameters) {
 TEST(SingleInputPhiElimination) {
   Isolate* isolate(CcTest::InitIsolateOnce());
   const int kNumParams = 2;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   {
     CodeStubAssembler m(asm_tester.state());
     TVariable<Smi> temp1(&m);
@@ -3812,8 +3813,7 @@ TEST(SingleInputPhiElimination) {
     Label end_label(&m, {&temp1, &temp2});
     temp1 = m.Parameter<Smi>(1);
     temp2 = m.Parameter<Smi>(1);
-    m.Branch(m.TaggedEqual(m.UncheckedParameter<Object>(0),
-                           m.UncheckedParameter<Object>(1)),
+    m.Branch(m.TaggedEqual(m.Parameter<Object>(0), m.Parameter<Object>(1)),
              &end_label, &temp_label);
     m.BIND(&temp_label);
     temp1 = m.Parameter<Smi>(2);
@@ -4079,7 +4079,8 @@ TEST(WasmInt32ToHeapNumber) {
   const int kNumParams = 1;
   for (size_t i = 0; i < arraysize(test_values); ++i) {
     int32_t test_value = test_values[i];
-    CodeAssemblerTester asm_tester(isolate, kNumParams);
+    CodeAssemblerTester asm_tester(isolate,
+                                   kNumParams + 1);  // Include receiver.
     CodeStubAssembler m(asm_tester.state());
     const TNode<Int32T> arg = m.Int32Constant(test_value);
     const TNode<Object> call_result = m.CallBuiltin(
@@ -4125,7 +4126,7 @@ TEST(WasmTaggedNonSmiToInt32) {
   const int kNumParams = 2;
   CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
-  auto context = m.Parameter<Context>(kNumParams + 3);
+  auto context = m.GetJSContextParameter();
   const auto arg = m.Parameter<Object>(1);
   int32_t result = 0;
   Node* base = m.IntPtrConstant(reinterpret_cast<intptr_t>(&result));
@@ -4165,7 +4166,8 @@ TEST(WasmFloat32ToNumber) {
   const int kNumParams = 1;
   for (size_t i = 0; i < arraysize(test_values); ++i) {
     double test_value = test_values[i];
-    CodeAssemblerTester asm_tester(isolate, kNumParams);
+    CodeAssemblerTester asm_tester(isolate,
+                                   kNumParams + 1);  // Include receiver.
     CodeStubAssembler m(asm_tester.state());
     const TNode<Float32T> arg = m.Float32Constant(test_value);
     const TNode<Object> call_result = m.CallBuiltin(
@@ -4205,7 +4207,8 @@ TEST(WasmFloat64ToNumber) {
   const int kNumParams = 1;
   for (size_t i = 0; i < arraysize(test_values); ++i) {
     double test_value = test_values[i];
-    CodeAssemblerTester asm_tester(isolate, kNumParams);
+    CodeAssemblerTester asm_tester(isolate,
+                                   kNumParams + 1);  // Include receiver.
     CodeStubAssembler m(asm_tester.state());
     const TNode<Float64T> arg = m.Float64Constant(test_value);
     const TNode<Object> call_result = m.CallBuiltin(
@@ -4261,7 +4264,7 @@ TEST(WasmTaggedToFloat64) {
   const int kNumParams = 1;
   CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
-  auto context = m.Parameter<Context>(kNumParams + 3);
+  auto context = m.GetJSContextParameter();
   const auto arg = m.Parameter<Object>(1);
   double result = 0;
   Node* base = m.IntPtrConstant(reinterpret_cast<intptr_t>(&result));
@@ -4287,11 +4290,11 @@ TEST(WasmTaggedToFloat64) {
 TEST(SmiUntagLeftShiftOptimization) {
   Isolate* isolate(CcTest::InitIsolateOnce());
   const int kNumParams = 1;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
 
   {
-    TNode<TaggedIndex> param = m.UncheckedParameter<TaggedIndex>(0);
+    TNode<TaggedIndex> param = m.Parameter<TaggedIndex>(0);
     TNode<WordT> unoptimized =
         m.IntPtrMul(m.TaggedIndexToIntPtr(param), m.IntPtrConstant(8));
     TNode<WordT> optimized = m.WordShl(
@@ -4307,12 +4310,12 @@ TEST(SmiUntagLeftShiftOptimization) {
 TEST(SmiUntagComparisonOptimization) {
   Isolate* isolate(CcTest::InitIsolateOnce());
   const int kNumParams = 2;
-  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
   CodeStubAssembler m(asm_tester.state());
 
   {
-    TNode<Smi> a = m.UncheckedParameter<Smi>(0);
-    TNode<Smi> b = m.UncheckedParameter<Smi>(1);
+    TNode<Smi> a = m.Parameter<Smi>(0);
+    TNode<Smi> b = m.Parameter<Smi>(1);
     TNode<BoolT> unoptimized = m.UintPtrLessThan(m.SmiUntag(a), m.SmiUntag(b));
 #ifdef V8_COMPRESS_POINTERS
     TNode<BoolT> optimized = m.Uint32LessThan(
