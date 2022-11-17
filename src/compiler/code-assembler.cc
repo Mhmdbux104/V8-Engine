@@ -995,9 +995,11 @@ class NodeArray {
 Node* CodeAssembler::CallRuntimeImpl(
     Runtime::FunctionId function, TNode<Object> context,
     std::initializer_list<TNode<Object>> args) {
-  int result_size = Runtime::FunctionForId(function)->result_size;
-  TNode<CodeT> centry =
-      HeapConstant(CodeFactory::RuntimeCEntry(isolate(), result_size));
+  auto function_info = Runtime::FunctionForId(function);
+  int result_size = function_info->result_size;
+  bool do_stack_check = function_info->so_gap >= 0;
+  TNode<CodeT> centry = HeapConstant(
+      CodeFactory::RuntimeCEntry(isolate(), result_size, do_stack_check));
   constexpr size_t kMaxNumArgs = 6;
   DCHECK_GE(kMaxNumArgs, args.size());
   int argc = static_cast<int>(args.size());
@@ -1010,11 +1012,15 @@ Node* CodeAssembler::CallRuntimeImpl(
       ExternalConstant(ExternalReference::Create(function));
   TNode<Int32T> arity = Int32Constant(argc);
 
-  NodeArray<kMaxNumArgs + 4> inputs;
+  NodeArray<kMaxNumArgs + 5> inputs;
   inputs.Add(centry);
   for (auto arg : args) inputs.Add(arg);
   inputs.Add(ref);
   inputs.Add(arity);
+  if (do_stack_check) {
+    TNode<Int32T> stack_gap = Int32Constant(function_info->so_gap);
+    inputs.Add(stack_gap);
+  }
   inputs.Add(context);
 
   CallPrologue();

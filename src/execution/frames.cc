@@ -1307,8 +1307,12 @@ void WasmFrame::Iterate(RootVisitor* v) const {
                          tagged_parameter_limit);
   }
 
+  // we cannot use frame_header_base anymore, coz it includes
+  // a stack switch flag. Visitor can count it as a pointer
+  FullObjectSlot instance_in_frame(&Memory<Address>(fp()
+      - WasmFrameConstants::kWasmInstanceOffset));
   // Visit the instance object.
-  v->VisitRootPointers(Root::kStackRoots, nullptr, frame_header_base,
+  v->VisitRootPointers(Root::kStackRoots, nullptr, instance_in_frame,
                        frame_header_limit);
 }
 #endif  // V8_ENABLE_WEBASSEMBLY

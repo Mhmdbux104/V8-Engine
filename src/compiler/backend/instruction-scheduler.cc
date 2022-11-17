@@ -335,6 +335,9 @@ int InstructionScheduler::GetInstructionFlags(const Instruction* instr) const {
     case kArchAtomicStoreWithWriteBarrier:
       return kHasSideEffect;
 
+    case kArchUpdateStackPointer:
+      return kHasSideEffect;
+
     case kAtomicLoadInt8:
     case kAtomicLoadUint8:
     case kAtomicLoadInt16:

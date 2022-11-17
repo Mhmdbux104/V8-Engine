@@ -459,7 +459,7 @@ class LiftoffCompiler {
       return {
           {},                            // label
           {},                            // continuation
-          WasmCode::kWasmStackGuard,     // stub
+          WasmCode::kWasmStackGrow,      // stub
           pos,                           // position
           regs_to_save,                  // regs_to_save
           cached_instance,               // cached_instance
@@ -954,6 +954,8 @@ class LiftoffCompiler {
       debug_sidetable_builder_->SetNumLocals(__ num_locals());
     }
 
+    // zeroing old_sp slot
+    __ FillStackSlotsWithZero(liftoff::kOldFpOffset - 8, 8);
     // The function-prologue stack check is associated with position 0, which
     // is never a position of any instruction in the function.
     StackCheck(decoder, 0);
@@ -965,7 +967,7 @@ class LiftoffCompiler {
     CODE_COMMENT(
         (std::string("OOL: ") + GetRuntimeStubName(ool->stub)).c_str());
     __ bind(ool->label.get());
-    const bool is_stack_check = ool->stub == WasmCode::kWasmStackGuard;
+    const bool is_stack_check = ool->stub == WasmCode::kWasmStackGrow;
     const bool is_tierup = ool->stub == WasmCode::kWasmTriggerTierUp;
 
     // Only memory OOB traps need a {pc}, but not unconditionally. Static OOB
@@ -1007,6 +1009,28 @@ class LiftoffCompiler {
     source_position_table_builder_.AddPosition(
         __ pc_offset(), SourcePosition(ool->position), true);
     __ CallRuntimeStub(ool->stub);
+
+    // get register what won't be overwritten after restoring saved registers
+    auto new_sp = __ GetUnusedRegister(kGpReg, ool->regs_to_save);
+    if (is_stack_check) {
+      Label change_stack_segment, change_stack_segment_end;
+      __ LoadConstant(new_sp, WasmValue(0));
+      FREEZE_STATE(frozen);
+      __ emit_cond_jump(kNotEqualZero, &change_stack_segment, kI64,
+                        kReturnRegister0, no_reg, frozen);
+      // throw stack overflow here
+      __ CallRuntimeStub(WasmCode::kWasmStackOverflow);
+      __ emit_jump(&change_stack_segment_end);
+      __ bind(&change_stack_segment);
+      __ emit_i32_cond_jumpi(kEqual, &change_stack_segment_end,
+                             kReturnRegister0, 4/* Smi(2) */, frozen);
+      Register tmp = new_sp.gp();
+      __ LoadInstanceFromFrame(tmp);
+      int sp_ofst = WASM_INSTANCE_OBJECT_FIELD_OFFSET(NewStackSegmentAddress);
+      __ LoadFromInstance(tmp, tmp, sp_ofst, kSystemPointerSize);
+      __ LoadFullPointer(tmp, tmp, 0);
+      __ bind(&change_stack_segment_end);
+    }
     auto safepoint = safepoint_table_builder_.DefineSafepoint(&asm_);
 
     if (ool->safepoint_info) {
@@ -1037,6 +1061,15 @@ class LiftoffCompiler {
       MaybeOSR();
     }
     if (!ool->regs_to_save.is_empty()) __ PopRegisters(ool->regs_to_save);
+    if (is_stack_check) {
+      // update sp after popping saved registers from old stack
+      Label no_sp_update;
+      FREEZE_STATE(frozen);
+      __ emit_cond_jump(kEqualZero, &no_sp_update, kI64,
+                        new_sp.gp(), no_reg, frozen);
+      __ MigrateStack(new_sp.gp());
+      __ bind(&no_sp_update);
+    }
     if (is_stack_check || is_tierup) {
       if (V8_UNLIKELY(ool->spilled_registers != nullptr)) {
         DCHECK(for_debugging_);
@@ -1064,7 +1097,8 @@ class LiftoffCompiler {
     }
     DCHECK_EQ(frame_size, __ GetTotalFrameSize());
     __ PatchPrepareStackFrame(pc_offset_stack_frame_construction_,
-                              &safepoint_table_builder_);
+                              &safepoint_table_builder_,
+                              descriptor_->ParameterSlotCount());
     __ FinishCode();
     safepoint_table_builder_.Emit(&asm_, __ GetTotalFrameSlotCountForGC());
     // Emit the handler table.
@@ -2341,8 +2375,22 @@ class LiftoffCompiler {
     if (dynamic_tiering()) {
       TierupCheck(decoder, decoder->position(), __ pc_offset(), tmp1, tmp2);
     }
+    // switch back to previous segment if needed
+    auto tmp = __ GetUnusedRegister(kGpReg, LiftoffRegList{tmp1, tmp2});
+    Label no_stack_shrink;
+    __ Fill(tmp, liftoff::kOldFpOffset, kI64);
+    FREEZE_STATE(frozen);
+    __ emit_cond_jump(kEqualZero, &no_stack_shrink, kI64,
+                      tmp.gp(), no_reg, frozen);
+    __ PushRegisters(__ cache_state()->used_registers);
+    __ CallRuntimeStub(WasmCode::kWasmStackShrink);
+    __ PopRegisters(__ cache_state()->used_registers);
+    __ RestoreFP();
+    __ bind(&no_stack_shrink);
+
     size_t num_returns = decoder->sig_->return_count();
     if (num_returns > 0) __ MoveToReturnLocations(decoder->sig_, descriptor_);
+
     __ LeaveFrame(StackFrame::WASM);
     __ DropStackSlotsAndRet(
         static_cast<uint32_t>(descriptor_->ParameterSlotCount()));
