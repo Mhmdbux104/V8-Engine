@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f70ea9e_49a0252a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-17T14:01:18Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "2d4b84ead18e5dfc5c146ff19b7c71b67a83b974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a96bdcb_20ab693a",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-17T14:01:18Z",
+      "side": 1,
+      "message": "// V8_ENABLE_SANDBOX",
+      "revId": "2d4b84ead18e5dfc5c146ff19b7c71b67a83b974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
