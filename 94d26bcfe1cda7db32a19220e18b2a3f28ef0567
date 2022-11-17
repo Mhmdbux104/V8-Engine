@@ -33,6 +33,24 @@
       "message": "We were iterating objects twice here. I removed the first iteration and moved some checks in this verification round to VerifyObject. That should be good enough to get rid of this iteration.",
       "revId": "94d26bcfe1cda7db32a19220e18b2a3f28ef0567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91435cb5_2804f885",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-17T11:59:53Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "b1693a6d_eea32992",
+      "revId": "94d26bcfe1cda7db32a19220e18b2a3f28ef0567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

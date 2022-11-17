@@ -33,6 +33,24 @@
       "message": "Now that new space is iterable with the scavenger, the loop can be simplified.",
       "revId": "1015417d674ab43ef8509662416131ef6ee27769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7492de4b_86c724b3",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-17T11:59:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "39418b30_997d3c6e",
+      "revId": "1015417d674ab43ef8509662416131ef6ee27769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
