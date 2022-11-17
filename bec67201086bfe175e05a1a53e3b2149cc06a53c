@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c061665_a3e7e6a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-17T12:43:36Z",
+      "side": 1,
+      "message": "Please read the bug description more carefully. I phrased it \"single running test262 shards\", which maybe was not clear. Also by checking the links in what currently fails it seems like only steps where we run Test262 in one shard are affected.\n\nDoubling everything across the board is shooting over the goal IMO. I haven\u0027t looked at any of the other steps, so please look at those on the bots and check how fast they actually are before changing.",
+      "revId": "bec67201086bfe175e05a1a53e3b2149cc06a53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
