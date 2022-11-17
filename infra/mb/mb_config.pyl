@@ -560,7 +560,7 @@
     'release_x64_webassembly_disabled': [
       'release_bot', 'x64', 'webassembly_disabled'],
     'release_x64_asan_sandbox_testing': [
-      'release_bot', 'x64', 'asan', 'symbolized', 'v8_enable_sandbox_future',
+      'release_bot', 'x64', 'asan', 'symbolized', 'v8_enable_sandbox',
       'v8_expose_memory_corruption_api'],
 
     # Official configs for x64.
@@ -588,9 +588,9 @@
     'debug_x64_header_includes': [
       'debug_bot', 'x64', 'v8_check_header_includes'],
     'debug_x64_heap_sandbox': [
-      'debug_bot', 'x64', 'v8_enable_sandbox_future', 'v8_expose_memory_corruption_api'],
+      'debug_bot', 'x64', 'v8_enable_sandbox', 'v8_expose_memory_corruption_api'],
     'debug_x64_heap_sandbox_arm64_sim': [
-      'debug_bot', 'simulate_arm64', 'v8_enable_sandbox_future', 'v8_expose_memory_corruption_api'],
+      'debug_bot', 'simulate_arm64', 'v8_enable_sandbox', 'v8_expose_memory_corruption_api'],
     'debug_x64_minimal_symbols': [
       'debug_bot', 'x64', 'minimal_symbols'],
     'debug_x64_non_default_cppgc': [
@@ -946,8 +946,8 @@
       'gn_args': 'v8_enable_runtime_call_stats=false',
     },
 
-    'v8_enable_sandbox_future': {
-      'gn_args': 'v8_enable_sandbox_future=true',
+    'v8_enable_sandbox': {
+      'gn_args': 'v8_enable_sandbox=true',
     },
 
     'v8_expose_memory_corruption_api': {
