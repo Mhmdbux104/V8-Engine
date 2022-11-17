@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a5dbcb_ff7bb01e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-11-17T21:43:41Z",
+      "side": 1,
+      "message": "Hi Nikolaos,\n\nfyi this also seems to be a problem on other platforms if gcc is used, here is an example on x64 with gcc 12: https://godbolt.org/z/s19dP1vd3\n\nNote the last section defined above `.globl call` is `.section .rodata`. If you define \"void call(){}\" normally in C then the compiler adds \".text\" for you as expected. I brought this up with gcc folks and seems like it is by design: https://gcc.gnu.org/bugzilla/show_bug.cgi?id\u003d107736#add_comment\n\nclang seems to be fine tho by accident? adding the extra pseudo ops shouldn\u0027t hurt.",
+      "revId": "8ffc1b6706872cce99fb912c97687200aa1595fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
