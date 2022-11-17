@@ -148,6 +148,7 @@ inline RecordWriteMode WriteBarrierKindToRecordWriteMode(
   V(ArchTruncateDoubleToI)                                                 \
   V(ArchStackSlot)                                                         \
   V(ArchStackPointerGreaterThan)                                           \
+  V(ArchUpdateStackPointer)                                                \
   V(ArchStackCheckOffset)                                                  \
   V(Ieee754Float64Acos)                                                    \
   V(Ieee754Float64Acosh)                                                   \

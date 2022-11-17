@@ -685,6 +685,7 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
       CASE(SignExtendWord16ToInt64)
       CASE(SignExtendWord32ToInt64)
       CASE(StackPointerGreaterThan)
+      CASE(UpdateStackPointer)
       JS_SIMPLE_BINOP_LIST(CASE)
       JS_SIMPLE_UNOP_LIST(CASE)
       JS_OBJECT_OP_LIST(CASE)

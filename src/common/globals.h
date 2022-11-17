@@ -1976,6 +1976,7 @@ enum class AliasingKind {
   C(PendingHandlerSP, pending_handler_sp)                           \
   C(NumFramesAbovePendingHandler, num_frames_above_pending_handler) \
   C(ExternalCaughtException, external_caught_exception)             \
+  C(NewFrameBase, new_frame_base)                                   \
   C(JSEntrySP, js_entry_sp)
 
 enum IsolateAddressId {

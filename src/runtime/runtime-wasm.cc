@@ -172,6 +172,30 @@ RUNTIME_FUNCTION(Runtime_WasmMemoryGrow) {
   return Smi::FromInt(ret);
 }
 
+RUNTIME_FUNCTION(Runtime_WasmStackGrow) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+
+  auto gap = args.positive_smi_value_at(0);
+
+  // Check if this is a real stack overflow.
+  StackLimitCheck check(isolate);
+  if (check.JsHasOverflowed(gap)) {
+    return isolate->TryToGrowStack();
+  }
+
+  isolate->stack_guard()->HandleInterrupts();
+
+  return Smi::FromInt(2);
+}
+
+RUNTIME_FUNCTION(Runtime_WasmStackShrink) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+
+  return isolate->ShrinkStack();
+}
+
 RUNTIME_FUNCTION(Runtime_ThrowWasmError) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);

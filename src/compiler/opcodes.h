@@ -814,6 +814,7 @@
   V(SignExtendWord16ToInt64)             \
   V(SignExtendWord32ToInt64)             \
   V(StackPointerGreaterThan)             \
+  V(UpdateStackPointer)                  \
   V(TraceInstruction)
 
 #define MACHINE_SIMD_OP_LIST(V)  \

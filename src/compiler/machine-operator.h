@@ -1001,6 +1001,8 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   // applied for kFunctionEntry stack checks.
   const Operator* StackPointerGreaterThan(StackCheckKind kind);
 
+  const Operator* UpdateStackPointer();
+
   // Loads the offset that should be applied to the current stack
   // pointer before a stack check. Used as input to the
   // Runtime::kStackGuardWithGap call.

@@ -372,7 +372,7 @@ void WasmGraphBuilder::StackCheck(
     // A direct call to a wasm runtime stub defined in this module.
     // Just encode the stub index. This will be patched at relocation.
     stack_check_code_node_.set(mcgraph()->RelocatableIntPtrConstant(
-        wasm::WasmCode::kWasmStackGuard, RelocInfo::WASM_STUB_CALL));
+        wasm::WasmCode::kWasmStackGrow, RelocInfo::WASM_STUB_CALL));
 
     constexpr Operator::Properties properties =
         Operator::kNoThrow | Operator::kNoWrite;
@@ -399,6 +399,53 @@ void WasmGraphBuilder::StackCheck(
   DCHECK_EQ(call->op()->ControlOutputCount(), 0);
 
   SetEffectControl(call, if_false);
+
+  Node* is_overflow_check = graph()->NewNode(
+      mcgraph()->machine()->Word32Equal(),
+      call, Int32Constant(0));
+
+  Node* if_overflow;
+  Node* if_grow_or_interrupt;
+  BranchExpectTrue(is_overflow_check, &if_overflow, &if_grow_or_interrupt);
+
+  Node* stack_overflow_fn = mcgraph()->RelocatableIntPtrConstant(
+    wasm::WasmCode::kWasmStackOverflow, RelocInfo::WASM_STUB_CALL);
+
+  Node* overflow_call =
+      graph()->NewNode(stack_check_call_operator_.get(),
+                       stack_overflow_fn, call, if_overflow);
+
+  SetControl(if_grow_or_interrupt);
+  Node* is_grow_check = graph()->NewNode(
+    mcgraph()->machine()->Word32Equal(),
+    call, Int32Constant(2)/* Smi(1) */);
+
+  Node* if_grow;
+  Node* if_interruption_handled;
+  BranchExpectFalse(is_grow_check, &if_grow, &if_interruption_handled);
+
+  Node* new_stack_segment_address =
+      LOAD_INSTANCE_FIELD(NewStackSegmentAddress, MachineType::Pointer());
+  Node* new_stack_segment =
+    gasm_->LoadFromObject(MachineType::Pointer(), new_stack_segment_address, 0);
+
+  Node* switch_stack_segment = graph()->NewNode(
+      mcgraph()->machine()->UpdateStackPointer(),
+      new_stack_segment, effect(), if_grow);
+
+  SetEffectControl(switch_stack_segment, if_grow);
+
+  Node* grow_merge = Merge(control(), if_interruption_handled);
+  Node* grow_ephi_inputs[] = {effect(), call, grow_merge};
+  Node* grow_ephi = EffectPhi(2, grow_ephi_inputs);
+
+  SetEffectControl(grow_ephi, grow_merge);
+
+  Node* overflow_merge = Merge(if_overflow, control());
+  Node* overflow_ephi_inputs[] = {overflow_call, effect(), overflow_merge};
+  Node* overflow_ephi = EffectPhi(2, overflow_ephi_inputs);
+
+  SetEffectControl(overflow_ephi, overflow_merge);
 
   // We only need to refresh the size of a shared memory, as its start can never
   // change.
@@ -3232,8 +3279,11 @@ Node* WasmGraphBuilder::BuildCallToRuntimeWithContext(Runtime::FunctionId f,
   // Isolate independent. At the moment this is only done for CEntryStub(1).
   Node* isolate_root = BuildLoadIsolateRoot();
   DCHECK_EQ(1, fun->result_size);
-  auto centry_id =
-      Builtin::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit;
+  #define CENTRY_ID(SC) \
+    Builtin::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_##SC
+  auto centry_id = fun->so_gap >= 0
+    ? CENTRY_ID(StackCheck)
+    : CENTRY_ID(NoStackCheck);
   int builtin_slot_offset = IsolateData::BuiltinSlotOffset(centry_id);
   Node* centry_stub = gasm_->LoadFromObject(MachineType::Pointer(),
                                             isolate_root, builtin_slot_offset);
@@ -3242,7 +3292,7 @@ Node* WasmGraphBuilder::BuildCallToRuntimeWithContext(Runtime::FunctionId f,
   // increase this constant accordingly.
   static const int kMaxParams = 5;
   DCHECK_GE(kMaxParams, parameter_count);
-  Node* inputs[kMaxParams + 6];
+  Node* inputs[kMaxParams + 7];
   int count = 0;
   inputs[count++] = centry_stub;
   for (int i = 0; i < parameter_count; i++) {
@@ -3251,6 +3301,9 @@ Node* WasmGraphBuilder::BuildCallToRuntimeWithContext(Runtime::FunctionId f,
   inputs[count++] =
       mcgraph()->ExternalConstant(ExternalReference::Create(f));  // ref
   inputs[count++] = Int32Constant(fun->nargs);                    // arity
+  if (fun->so_gap >= 0) {
+    inputs[count++] = Int32Constant(fun->so_gap);  // stack gap
+  }
   inputs[count++] = js_context;                                   // js_context
   inputs[count++] = effect();
   inputs[count++] = control();
