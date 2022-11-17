@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b220472_9f3fd7fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-17T16:56:28Z",
+      "side": 1,
+      "message": "Very cool stuff! :)\nClemens already posted most of the comments I had, so I basically don\u0027t have anything else to say, except \"what he said, and then LGTM!\".",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43b57789_7a90d442",
@@ -264,6 +281,24 @@
       "writtenOn": "2022-11-17T16:37:02Z",
       "side": 1,
       "message": "In which cases is this ever non-zero? Shouldn\u0027t `Push` and `Pop` always be paired, because `MoveToTempLocation` and `MoveTempLocationTo` are also always paired?",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b477fb79_940d6093",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5138,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-17T16:56:28Z",
+      "side": 1,
+      "message": "From what I understand: the Gap Resolver doesn\u0027t Pop the things it moves to the stack. Its algorithm is basically \"if a move is blocking the cycle, push its input, and update the move to use the pushed input\". It then \"forgets\" that it did this push. At the end, it calls PopTempStackSlots to undo all of those pushes.\nAll the pushes that were done by MoveToTempLocation should be undone by MoveTempLocationTo though.",
+      "parentUuid": "7b657990_e504cd23",
       "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
