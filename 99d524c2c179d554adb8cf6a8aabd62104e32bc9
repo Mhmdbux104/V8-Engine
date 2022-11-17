@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2fe02e_c7380b01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-11-17T18:44:20Z",
+      "side": 1,
+      "message": "Thanks for the reviews! I answered the main question, I\u0027ll address the smaller comments later.",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43b57789_7a90d442",
@@ -299,6 +316,24 @@
       "side": 1,
       "message": "From what I understand: the Gap Resolver doesn\u0027t Pop the things it moves to the stack. Its algorithm is basically \"if a move is blocking the cycle, push its input, and update the move to use the pushed input\". It then \"forgets\" that it did this push. At the end, it calls PopTempStackSlots to undo all of those pushes.\nAll the pushes that were done by MoveToTempLocation should be undone by MoveTempLocationTo though.",
       "parentUuid": "7b657990_e504cd23",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a8d1c6_76ab57e6",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5138,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-11-17T18:44:20Z",
+      "side": 1,
+      "message": "There are two uses of Push:\n- As a Push/Pop pair in the single-cycle case (via MoveToTempLocation and MoveTempLocationTo)\n- As a way to resolve the more complex cases, which works exactly as Darius explained (see the call to Push in GapResolver::PerformMove).\n\nThe reason that they are different is a bit subtle. In the first case, it is safe to pop the slot after resolving the cycle. We know that no other move in the parallel move uses this operand, because any such move should have already been resolved as a dependency (see comment at gap-resolver.cc:147).\nBut for the more complex case, the operand belongs to multiple cycles. So it is much less clear where the \"scope\" ends, if it even makes sense. So instead I keep these slots alive until all the moves in the parallel move have been assembled, and pop them all in a single instruction at the end.\n\nGood catch with the missing increments of temp_slots_! I\u0027ll try to find out why this wasn\u0027t caught by the parallel move fuzzer. My guess is that the stack pointer is reset to the FP at the end of the function anyway, so it doesn\u0027t matter that we didn\u0027t pop the slots. But this would definitely be an issue in the real world.",
+      "parentUuid": "b477fb79_940d6093",
       "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
