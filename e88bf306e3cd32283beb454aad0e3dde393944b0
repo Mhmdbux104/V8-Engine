@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "868024df_05717a4a",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-17T15:02:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4869007_c78d9a64",
+      "range": {
+        "startLine": 117,
+        "startChar": 39,
+        "endLine": 117,
+        "endChar": 41
+      },
+      "revId": "e88bf306e3cd32283beb454aad0e3dde393944b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b1accf5_1552d316",
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "Makes sense, I missed the inspector-tests as well.",
       "parentUuid": "4b1accf5_1552d316",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 120,
+        "endChar": 19
+      },
+      "revId": "e88bf306e3cd32283beb454aad0e3dde393944b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e0f96ee_ed854277",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-17T15:02:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd7cda33_ba8e42be",
       "range": {
         "startLine": 120,
         "startChar": 11,
