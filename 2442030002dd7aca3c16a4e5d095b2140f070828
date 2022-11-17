@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eb96d84d_4d97fdeb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-11-17T12:07:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "004affa4_92aaf693",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 285
+      },
+      "revId": "2442030002dd7aca3c16a4e5d095b2140f070828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "75e37916_f5b1f4df",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-17T11:54:01Z",
       "side": 1,
       "message": "Why not this one? Are there more hidden?",
+      "range": {
+        "startLine": 900,
+        "startChar": 13,
+        "endLine": 900,
+        "endChar": 22
+      },
+      "revId": "2442030002dd7aca3c16a4e5d095b2140f070828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7032843f_67f5f556",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 7
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-11-17T12:07:04Z",
+      "side": 1,
+      "message": "Done, I have upgraded some other ones that were overlooked too.",
+      "parentUuid": "87b0c727_850fcd94",
       "range": {
         "startLine": 900,
         "startChar": 13,
