@@ -16,6 +16,7 @@
 #include "src/heap/base/active-system-pages.h"
 #include "src/heap/basic-memory-chunk.h"
 #include "src/heap/free-list.h"
+#include "src/heap/heap-verifier.h"
 #include "src/heap/heap.h"
 #include "src/heap/linear-allocation-area.h"
 #include "src/heap/list.h"
@@ -199,7 +200,7 @@ class V8_EXPORT_PRIVATE Space : public BaseSpace {
 
 #ifdef DEBUG
   virtual void Print() = 0;
-#endif
+#endif  // DEBUG
 
  protected:
   // The List manages the pages that belong to the given space.
