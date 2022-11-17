@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cdbbf16_3872bf8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-17T18:57:02Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e367eaf0b98106f943a63b1a681b300dd9db7a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c976577_762f7a8a",
+        "filename": "src/heap/cppgc-js/cross-heap-remembered-set.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-17T18:57:02Z",
+      "side": 1,
+      "message": "nit: Comment above saying that the assumption is that any valid in-cage/on-page address points to a valid object.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "e367eaf0b98106f943a63b1a681b300dd9db7a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23dc2367_6340f09a",
+        "filename": "src/heap/cppgc-js/cross-heap-remembered-set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-17T18:57:02Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to add that. None of the files in /cppgc-js/ are part of the stand alone build. We ensure that by adding them to the proper V8 targets in BUILD.gn.\n\nAlso, cppgc/ should not include anything outside other than base. We could probably adjust the DEPS file here as well: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/DEPS",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "e367eaf0b98106f943a63b1a681b300dd9db7a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b9db39_b567e7a3",
+        "filename": "src/heap/cppgc-js/cross-heap-remembered-set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-17T18:57:02Z",
+      "side": 1,
+      "message": "Please add a comment above that these are global handles.",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "e367eaf0b98106f943a63b1a681b300dd9db7a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d41f8c_913de13c",
+        "filename": "test/unittests/heap/cppgc-js/young-unified-heap-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-17T18:57:02Z",
+      "side": 1,
+      "message": "Test likely doesn\u0027t work with single generation.",
+      "revId": "e367eaf0b98106f943a63b1a681b300dd9db7a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbc43aa_2250bf6f",
+        "filename": "test/unittests/heap/cppgc-js/young-unified-heap-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-17T18:57:02Z",
+      "side": 1,
+      "message": "Not for this CL: We can try to make use of `v8::WrapperDescriptor` at some point to make the handling of the embedder fields more precise. However, there\u0027s also work planned for the V8 heap sandbox to improve the typing in this area, so maybe that\u0027s a better time to address this.",
+      "range": {
+        "startLine": 147,
+        "startChar": 38,
+        "endLine": 147,
+        "endChar": 55
+      },
+      "revId": "e367eaf0b98106f943a63b1a681b300dd9db7a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
