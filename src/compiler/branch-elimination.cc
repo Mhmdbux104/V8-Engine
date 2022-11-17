@@ -6,6 +6,7 @@
 
 #include "src/base/small-vector.h"
 #include "src/compiler/js-graph.h"
+#include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
 
 namespace v8 {
@@ -120,6 +121,63 @@ void BranchElimination::SimplifyBranchCondition(Node* branch) {
   NodeProperties::ReplaceValueInput(branch, new_phi, 0);
 }
 
+bool BranchElimination::TryEliminateBranchWithPhiCondition(Node* branch,
+                                                           Node* phi,
+                                                           Node* merge) {
+  DCHECK_EQ(branch->opcode(), IrOpcode::kBranch);
+  DCHECK_EQ(phi->opcode(), IrOpcode::kPhi);
+  DCHECK_EQ(merge->opcode(), IrOpcode::kMerge);
+  if (!phi->OwnedBy(branch)) return false;
+  if (phi->InputCount() != 3) return false;
+  if (phi->InputAt(2) != merge) return false;
+  if (merge->UseCount() != 2) return false;
+  Node::Inputs phi_inputs = phi->inputs();
+  Node* vtrue = phi_inputs[0];
+  Node* vfalse = phi_inputs[1];
+  if (vtrue->opcode() != IrOpcode::kInt32Constant ||
+      vfalse->opcode() != IrOpcode::kInt32Constant)
+    return false;
+  Node::Inputs merge_inputs = merge->inputs();
+  Node* if_true = merge_inputs[0];
+  Node* if_false = merge_inputs[1];
+  if (if_true->opcode() != IrOpcode::kIfTrue) {
+    std::swap(if_true, if_false);
+    std::swap(vtrue, vfalse);
+  }
+  if (if_true->opcode() != IrOpcode::kIfTrue ||
+      if_false->opcode() != IrOpcode::kIfFalse)
+    return false;
+  Node::Uses branch_uses = branch->uses();
+  Node* branch_true = *(branch_uses.begin());
+  Node* branch_false = *(++branch_uses.begin());
+  if (branch_true->opcode() != IrOpcode::kIfTrue) {
+    std::swap(branch_true, branch_false);
+  }
+  DCHECK_EQ(branch_true->opcode(), IrOpcode::kIfTrue);
+  DCHECK_EQ(branch_false->opcode(), IrOpcode::kIfFalse);
+  Int32Matcher mvtrue(vtrue);
+  Int32Matcher mvfalse(vfalse);
+  if (mvtrue.Is(1) && mvfalse.Is(0)) {
+    // fall through.
+  } else if (mvtrue.Is(0) && mvfalse.Is(1)) {
+    std::swap(branch_true, branch_false);
+  } else {
+    return false;
+  }
+  for (Edge edge : branch_true->use_edges()) {
+    edge.UpdateTo(if_true);
+  }
+  for (Edge edge : branch_false->use_edges()) {
+    edge.UpdateTo(if_false);
+  }
+  branch_true->Kill();
+  branch_false->Kill();
+  branch->Kill();
+  phi->Kill();
+  merge->Kill();
+  return true;
+}
+
 Reduction BranchElimination::ReduceBranch(Node* node) {
   Node* condition = node->InputAt(0);
   Node* control_input = NodeProperties::GetControlInput(node, 0);
@@ -144,6 +202,12 @@ Reduction BranchElimination::ReduceBranch(Node* node) {
     return Replace(dead());
   }
   SimplifyBranchCondition(node);
+  // Reduce the pattern that branch condition comes from phi with two constants.
+  if (condition->opcode() == IrOpcode::kPhi &&
+      control_input->opcode() == IrOpcode::kMerge) {
+    if (TryEliminateBranchWithPhiCondition(node, condition, control_input))
+      return Changed(dead());
+  }
   // Trigger revisits of the IfTrue/IfFalse projections, since they depend on
   // the branch condition.
   for (Node* const use : node->uses()) {
