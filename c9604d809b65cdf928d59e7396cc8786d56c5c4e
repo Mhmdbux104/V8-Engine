@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2460e0e0_158ee48f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-17T11:15:03Z",
+      "side": 1,
+      "message": "LGTM with a question.",
+      "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5973f9d1_0ab6670a",
@@ -31,6 +48,52 @@
       "writtenOn": "2022-11-15T17:44:15Z",
       "side": 1,
       "message": "Why the truncation is also propagated to the rhs: We know rhs is a heap constant where the propagation of truncation will stop. We don\u0027t care about rhs being changed because it will be discarded anyway. But it is better to only propagate truncation to the lhs.",
+      "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad82973_daec830c",
+        "filename": "test/mjsunit/compiler/bigint-shift-left.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-17T11:15:03Z",
+      "side": 1,
+      "message": "Is there a reason this is 62 and not 64?\n\n(Same in lines 51, 73, 92.)",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b5d80da_8f872e59",
+        "filename": "test/mjsunit/compiler/bigint-shift-right.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-17T11:15:03Z",
+      "side": 1,
+      "message": "Same question here: why not 64?",
+      "range": {
+        "startLine": 34,
+        "startChar": 25,
+        "endLine": 34,
+        "endChar": 27
+      },
       "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
