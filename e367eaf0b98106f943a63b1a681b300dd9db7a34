@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9e5bc7_6b039798",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-17T19:08:57Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "e367eaf0b98106f943a63b1a681b300dd9db7a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c976577_762f7a8a",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-11-17T18:57:02Z",
       "side": 1,
       "message": "nit: Comment above saying that the assumption is that any valid in-cage/on-page address points to a valid object.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "e367eaf0b98106f943a63b1a681b300dd9db7a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b809bd9e_bc0cb4bf",
+        "filename": "src/heap/cppgc-js/cross-heap-remembered-set.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-17T19:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c976577_762f7a8a",
       "range": {
         "startLine": 21,
         "startChar": 8,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b45931_357ae7a0",
+        "filename": "src/heap/cppgc-js/cross-heap-remembered-set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-17T19:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23dc2367_6340f09a",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "e367eaf0b98106f943a63b1a681b300dd9db7a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9b9db39_b567e7a3",
@@ -77,6 +142,30 @@
       "writtenOn": "2022-11-17T18:57:02Z",
       "side": 1,
       "message": "Please add a comment above that these are global handles.",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "e367eaf0b98106f943a63b1a681b300dd9db7a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ddd77e_8bd80da7",
+        "filename": "src/heap/cppgc-js/cross-heap-remembered-set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-17T19:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9b9db39_b567e7a3",
       "range": {
         "startLine": 45,
         "startChar": 7,
@@ -106,6 +195,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5cd4b756_fe0d72a2",
+        "filename": "test/unittests/heap/cppgc-js/young-unified-heap-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-17T19:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d41f8c_913de13c",
+      "revId": "e367eaf0b98106f943a63b1a681b300dd9db7a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bbbc43aa_2250bf6f",
         "filename": "test/unittests/heap/cppgc-js/young-unified-heap-unittest.cc",
         "patchSetId": 1
@@ -117,6 +224,30 @@
       "writtenOn": "2022-11-17T18:57:02Z",
       "side": 1,
       "message": "Not for this CL: We can try to make use of `v8::WrapperDescriptor` at some point to make the handling of the embedder fields more precise. However, there\u0027s also work planned for the V8 heap sandbox to improve the typing in this area, so maybe that\u0027s a better time to address this.",
+      "range": {
+        "startLine": 147,
+        "startChar": 38,
+        "endLine": 147,
+        "endChar": 55
+      },
+      "revId": "e367eaf0b98106f943a63b1a681b300dd9db7a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bfdd86_0cce707e",
+        "filename": "test/unittests/heap/cppgc-js/young-unified-heap-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-17T19:08:57Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "bbbc43aa_2250bf6f",
       "range": {
         "startLine": 147,
         "startChar": 38,
