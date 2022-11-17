@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb3ad8f_70e39aa4",
+        "filename": "src/compiler/turboshaft/snapshot-table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-17T11:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fecb82b8_f6572c7c",
+      "range": {
+        "startLine": 103,
+        "startChar": 63,
+        "endLine": 104,
+        "endChar": 24
+      },
+      "revId": "60f17479eb29bccff801d514a5b0769ecd160618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54912a26_5be843db",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-17T09:15:19Z",
       "side": 1,
       "message": "I think the comment should have a warning that the result is not accurate / equivalent to `Get` if the snapshot was not started with a merge function. As I said offline, ideally we would have a debug-mode check for this, for example with an `#ifdef DEBUG`-only member indicating if the current snapshot was created with a merge function.\nAlso, we should have a `DCHECK` here that the current snapshot is not sealed yet.\nAlso, I think we should warn in the comment about a somewhat surprising behavior (but which should be rather harmless, at least in all the cases I though about): If a key was not merged in the current snapshot and already assigned, then `GetPredecessorValue` will return the newly set value, even though this is very much not a value from a predecessor.",
+      "range": {
+        "startLine": 130,
+        "startChar": 15,
+        "endLine": 130,
+        "endChar": 34
+      },
+      "revId": "60f17479eb29bccff801d514a5b0769ecd160618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908ebc61_d333d820",
+        "filename": "src/compiler/turboshaft/snapshot-table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-17T11:04:50Z",
+      "side": 1,
+      "message": "I\u0027ve added a DCHECK that the current snapshot was started with a merge function (and a comment saying that the function shouldn\u0027t be used if the snapshot wasn\u0027t started with a merge function).\nAnd I added the Sealed DCHECK.\nAnd I added a comment about the case when {key} wasn\u0027t merged but was Set in the current snapshot.",
+      "parentUuid": "54912a26_5be843db",
       "range": {
         "startLine": 130,
         "startChar": 15,
