@@ -16,6 +16,256 @@
       "message": "This took a bit longer than expected, but I think this is ready now. PTAL.\nThis moves a lot of code around so the effective change is not as big as it looks.\n\nThe code-generator side is not well tested here. I made some changes to the move fuzzer in cctest/test-code-generator to address that, which I\u0027ll send separately.",
       "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f04c538_c4706aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T16:37:02Z",
+      "side": 1,
+      "message": "The overall algorithm is difficult to review; I guess we will have to rely on tests and fuzzers to ensure correctness. I left a few comments and questions, overall LGTM.",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b57789_7a90d442",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4056,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T16:37:02Z",
+      "side": 1,
+      "message": "?",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec052ac9_8ddfa5fe",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4099,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T16:37:02Z",
+      "side": 1,
+      "message": "I fail to find where we ever increase this on arm.",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "449df5a1_6e620d12",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3413,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T16:37:02Z",
+      "side": 1,
+      "message": "nit: just `temps`.",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff32fa1c_a5b7203e",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3436,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T16:37:02Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b163e71_0c42f72f",
+        "filename": "src/compiler/backend/gap-resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T16:37:02Z",
+      "side": 1,
+      "message": "This needs parenthesis, or you split the condition in two, with two separate `return false;`.",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6835f4e_81ebe718",
+        "filename": "src/compiler/backend/gap-resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T16:37:02Z",
+      "side": 1,
+      "message": "Should this just be a `DCHECK(dst2.IsAnyStackSlot())`?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9fa21c4_23df0cc0",
+        "filename": "src/compiler/backend/gap-resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T16:37:02Z",
+      "side": 1,
+      "message": "I believe this can (and should, according to the style guide) be a single line:\n\n   while (MoveOperands* blocking_move \u003d ...) {",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 79
+      },
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a508ae0_014691ad",
+        "filename": "src/compiler/backend/gap-resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T16:37:02Z",
+      "side": 1,
+      "message": "Either swap, or use move assignment to avoid a copy.",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d78bb0a_4d0dcffa",
+        "filename": "src/compiler/backend/gap-resolver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T16:37:02Z",
+      "side": 1,
+      "message": "Maybe also add a sentence about `PopTempStackSlots`.",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5fc640_bdb79f2d",
+        "filename": "src/compiler/backend/gap-resolver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T16:37:02Z",
+      "side": 1,
+      "message": "Is there a reason for passing a non-const reference? We do a `pop_back`, but it seems like this can be avoided by just skipping the last element instead.\nI think we should either pass\n1) a `base::Vector`,\n2) a const reference, or\n3) by value (i.e. `PerformCycle` \"consumes\" the vector).",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b95d59c_1e25d7dd",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4269,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T16:37:02Z",
+      "side": 1,
+      "message": "Again, I don\u0027t see where we ever increase `temp_slots_` on ia32.",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8720c8_4d46c08d",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5097,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T16:37:02Z",
+      "side": 1,
+      "message": "?",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b657990_e504cd23",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5138,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T16:37:02Z",
+      "side": 1,
+      "message": "In which cases is this ever non-zero? Shouldn\u0027t `Push` and `Pop` always be paired, because `MoveToTempLocation` and `MoveTempLocationTo` are also always paired?",
+      "revId": "99d524c2c179d554adb8cf6a8aabd62104e32bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
