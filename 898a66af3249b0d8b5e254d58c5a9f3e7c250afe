@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2468d57_1393c010",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-17T15:02:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcf060e0_1afadbe1",
+      "range": {
+        "startLine": 770,
+        "startChar": 6,
+        "endLine": 771,
+        "endChar": 74
+      },
+      "revId": "898a66af3249b0d8b5e254d58c5a9f3e7c250afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f42866d0_a27771fd",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-17T13:05:54Z",
       "side": 1,
       "message": "This is an O(n) operation. Maybe we should store the number of predecessors somewhere... in the block, in the `GraphVisitor`, in the assembler, or something like this.\nOr we could change the predecessor indices passed below to count the other way around...\nIt\u0027s just a bit unfortunate that we make all the graph visitation slower for a feature that\u0027s actually not used most of the time.",
+      "range": {
+        "startLine": 412,
+        "startChar": 28,
+        "endLine": 412,
+        "endChar": 76
+      },
+      "revId": "898a66af3249b0d8b5e254d58c5a9f3e7c250afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0876e487_c774e29d",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-17T15:02:00Z",
+      "side": 1,
+      "message": "Yes I agree. I\u0027ve added a TODO to take care of that later, and I\u0027ll land a fix in the next few days.",
+      "parentUuid": "f42866d0_a27771fd",
       "range": {
         "startLine": 412,
         "startChar": 28,
