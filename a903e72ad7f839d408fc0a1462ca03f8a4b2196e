@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86406c20_8f8eff73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-17T09:58:10Z",
+      "side": 1,
+      "message": "Still LGTM. Not sure if reading and writing the budget array as a byte vector helps, or if uint32_t would be nicer, but that\u0027s a minor detail.",
+      "revId": "a903e72ad7f839d408fc0a1462ca03f8a4b2196e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
