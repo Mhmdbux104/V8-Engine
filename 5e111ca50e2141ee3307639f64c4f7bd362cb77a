@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64388d0f_6b0988b9",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-17T22:32:24Z",
+      "side": 1,
+      "message": "Please add a comment somewhere that we can reset the remembered set on each minor GC because surviving Oilpan objects are immediately considered old (which is not the case in V8). This is also relevant to why it\u0027s enough to only have either the marking or generational barrier, and to why you don\u0027t need to record slots in promoted objects. I think this is non-trivial.",
+      "range": {
+        "startLine": 806,
+        "startChar": 2,
+        "endLine": 806,
+        "endChar": 29
+      },
+      "revId": "5e111ca50e2141ee3307639f64c4f7bd362cb77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319c9f09_dce835b6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-17T22:32:24Z",
+      "side": 1,
+      "message": "Why YoungGenerationMarkingVisitorBase and not MarkingVisitorBase?\nThe slots in the remembered set are in old space, so the young gen visitor might not suffice (for example, some types are always old and the young gen visitor doesn\u0027t handle them).",
+      "range": {
+        "startLine": 562,
+        "startChar": 13,
+        "endLine": 562,
+        "endChar": 46
+      },
+      "revId": "5e111ca50e2141ee3307639f64c4f7bd362cb77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
