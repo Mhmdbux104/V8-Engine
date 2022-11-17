@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "004affa4_92aaf693",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-17T11:54:01Z",
+      "side": 1,
+      "message": "Note, some of these might be unreliable because we haven\u0027t vetted the shard distros for a while. If just timeouts are the reason, feel free to drop them here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 285
+      },
+      "revId": "2442030002dd7aca3c16a4e5d095b2140f070828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "75e37916_f5b1f4df",
@@ -14,6 +37,29 @@
       "writtenOn": "2022-11-17T11:37:47Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "2442030002dd7aca3c16a4e5d095b2140f070828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b0c727_850fcd94",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 7
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-17T11:54:01Z",
+      "side": 1,
+      "message": "Why not this one? Are there more hidden?",
+      "range": {
+        "startLine": 900,
+        "startChar": 13,
+        "endLine": 900,
+        "endChar": 22
+      },
       "revId": "2442030002dd7aca3c16a4e5d095b2140f070828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
