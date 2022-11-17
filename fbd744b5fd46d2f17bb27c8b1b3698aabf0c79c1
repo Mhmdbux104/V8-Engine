@@ -16,6 +16,23 @@
       "message": "Michi, PTAL src/heap\nCamillo, PTAL src/profiler",
       "revId": "fbd744b5fd46d2f17bb27c8b1b3698aabf0c79c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0090a5db_8227b1d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-17T10:36:11Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "fbd744b5fd46d2f17bb27c8b1b3698aabf0c79c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
