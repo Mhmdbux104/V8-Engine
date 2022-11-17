@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d74581_324243b4",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 8
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-17T12:38:48Z",
+      "side": 1,
+      "message": "That was too much now... these are arm64 M1s, which is a different situation. If we need to upgrade those as well, let\u0027s do it separately.",
+      "range": {
+        "startLine": 920,
+        "startChar": 14,
+        "endLine": 920,
+        "endChar": 19
+      },
+      "revId": "44b63f61341b517983d55fdf1aafcfd1ee10bef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
