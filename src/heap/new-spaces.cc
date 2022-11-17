@@ -358,7 +358,7 @@ void SemiSpace::Print() {}
 #endif
 
 #ifdef VERIFY_HEAP
-void SemiSpace::Verify() const {
+void SemiSpace::VerifyPageMetadata() const {
   bool is_from_space = (id_ == kFromSpace);
   size_t external_backing_store_bytes[kNumTypes];
 
@@ -679,7 +679,7 @@ void SemiSpaceNewSpace::VerifyTop() const {
 // We do not use the SemiSpaceObjectIterator because verification doesn't assume
 // that it works (it depends on the invariants we are checking).
 void SemiSpaceNewSpace::Verify(Isolate* isolate,
-                               SpaceVerificationVisitor* visitor) const {
+                               SpaceVerificationVisitor* visitor) {
   // The allocation pointer should be in the space or at the very end.
   DCHECK_SEMISPACE_ALLOCATION_INFO(allocation_info_, to_space_);
 
@@ -688,22 +688,21 @@ void SemiSpaceNewSpace::Verify(Isolate* isolate,
   // Check semi-spaces.
   CHECK_EQ(from_space_.id(), kFromSpace);
   CHECK_EQ(to_space_.id(), kToSpace);
-  from_space_.Verify();
-  to_space_.Verify();
+  from_space_.VerifyPageMetadata();
+  to_space_.VerifyPageMetadata();
 }
 
 // We do not use the SemiSpaceObjectIterator because verification doesn't assume
 // that it works (it depends on the invariants we are checking).
 void SemiSpaceNewSpace::VerifyObjects(Isolate* isolate,
-                                      SpaceVerificationVisitor* visitor) const {
+                                      SpaceVerificationVisitor* visitor) {
   size_t external_space_bytes[kNumTypes];
   for (int i = 0; i < kNumTypes; i++) {
     external_space_bytes[static_cast<ExternalBackingStoreType>(i)] = 0;
   }
 
   PtrComprCageBase cage_base(isolate);
-  for (const Page* page = to_space_.first_page(); page;
-       page = page->next_page()) {
+  for (Page* page = to_space_.first_page(); page; page = page->next_page()) {
     visitor->VerifyPage(page);
 
     Address current_address = page->area_start();
@@ -1001,16 +1000,6 @@ void PagedSpaceForNewSpace::FreeLinearAllocationArea() {
   allocated_linear_areas_ -= remaining_allocation_area_size;
   PagedSpaceBase::FreeLinearAllocationArea();
 }
-
-#ifdef VERIFY_HEAP
-void PagedSpaceForNewSpace::Verify(Isolate* isolate,
-                                   SpaceVerificationVisitor* visitor) const {
-  PagedSpaceBase::Verify(isolate, visitor);
-
-  DCHECK_EQ(current_capacity_, target_capacity_);
-  DCHECK_EQ(current_capacity_, Page::kPageSize * CountTotalPages());
-}
-#endif  // VERIFY_HEAP
 
 bool PagedSpaceForNewSpace::ShouldReleasePage() const {
   return current_capacity_ > target_capacity_;
