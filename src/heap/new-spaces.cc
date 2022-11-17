@@ -357,7 +357,7 @@ void SemiSpace::Print() {}
 #endif
 
 #ifdef VERIFY_HEAP
-void SemiSpace::Verify() const {
+void SemiSpace::Verify(std::function<void(HeapObject)> object_visitor) const {
   bool is_from_space = (id_ == kFromSpace);
   size_t external_backing_store_bytes[kNumTypes];
 
@@ -386,6 +386,7 @@ void SemiSpace::Verify() const {
             !page->IsFlagSet(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING));
       }
     }
+
     for (int i = 0; i < kNumTypes; i++) {
       ExternalBackingStoreType t = static_cast<ExternalBackingStoreType>(i);
       external_backing_store_bytes[t] += page->ExternalBackingStoreBytes(t);
@@ -464,8 +465,9 @@ void NewSpace::VerifyTop() const {
 #ifdef VERIFY_HEAP
 // We do not use the SemiSpaceObjectIterator because verification doesn't assume
 // that it works (it depends on the invariants we are checking).
-void NewSpace::VerifyImpl(Isolate* isolate, const Page* current_page,
-                          Address current_address) const {
+void NewSpace::VerifyImpl(
+    Isolate* isolate, const Page* current_page, Address current_address,
+    std::function<void(HeapObject)> object_visitor) const {
   DCHECK(current_page->ContainsLimit(current_address));
 
   size_t external_space_bytes[kNumTypes];
@@ -486,6 +488,7 @@ void NewSpace::VerifyImpl(Isolate* isolate, const Page* current_page,
       // The first word should be a map, and we expect all map pointers to
       // be in map space or read-only space.
       Map map = object.map(cage_base);
+      int size = object.Size(cage_base);
       CHECK(map.IsMap(cage_base));
       CHECK(ReadOnlyHeap::Contains(map) ||
             isolate->heap()->old_space()->Contains(map));
@@ -494,12 +497,7 @@ void NewSpace::VerifyImpl(Isolate* isolate, const Page* current_page,
       CHECK(!object.IsMap(cage_base));
       CHECK(!object.IsAbstractCode(cage_base));
 
-      // The object itself should look OK.
-      object.ObjectVerify(isolate);
-
-      // All the interior pointers should be contained in the heap.
-      int size = object.Size(cage_base);
-      object.IterateBody(map, size, &visitor);
+      object_visitor(object);
 
       if (object.IsExternalString(cage_base)) {
         ExternalString external_string = ExternalString::cast(object);
@@ -753,7 +751,8 @@ void SemiSpaceNewSpace::VerifyTop() const {
 #ifdef VERIFY_HEAP
 // We do not use the SemiSpaceObjectIterator because verification doesn't assume
 // that it works (it depends on the invariants we are checking).
-void SemiSpaceNewSpace::Verify(Isolate* isolate) const {
+void SemiSpaceNewSpace::Verify(
+    Isolate* isolate, std::function<void(HeapObject)> object_visitor) const {
   // The allocation pointer should be in the space or at the very end.
   DCHECK_SEMISPACE_ALLOCATION_INFO(allocation_info_, to_space_);
 
@@ -762,13 +761,14 @@ void SemiSpaceNewSpace::Verify(Isolate* isolate) const {
   Address current = to_space_.first_page()->area_start();
   CHECK_EQ(current, to_space_.space_start());
 
-  VerifyImpl(isolate, Page::FromAllocationAreaAddress(current), current);
+  VerifyImpl(isolate, Page::FromAllocationAreaAddress(current), current,
+             object_visitor);
 
   // Check semi-spaces.
   CHECK_EQ(from_space_.id(), kFromSpace);
   CHECK_EQ(to_space_.id(), kToSpace);
-  from_space_.Verify();
-  to_space_.Verify();
+  from_space_.Verify(object_visitor);
+  to_space_.Verify(object_visitor);
 }
 #endif  // VERIFY_HEAP
 
@@ -1031,9 +1031,9 @@ void PagedSpaceForNewSpace::FreeLinearAllocationArea() {
 }
 
 #ifdef VERIFY_HEAP
-void PagedSpaceForNewSpace::Verify(Isolate* isolate,
-                                   ObjectVisitor* visitor) const {
-  PagedSpaceBase::Verify(isolate, visitor);
+void PagedSpaceForNewSpace::Verify(
+    Isolate* isolate, std::function<void(HeapObject)> object_visitor) const {
+  PagedSpaceBase::Verify(isolate, object_visitor);
 
   DCHECK_EQ(current_capacity_, target_capacity_);
   DCHECK_EQ(current_capacity_, Page::kPageSize * CountTotalPages());
@@ -1063,14 +1063,14 @@ PagedNewSpace::~PagedNewSpace() {
 }
 
 #ifdef VERIFY_HEAP
-void PagedNewSpace::Verify(Isolate* isolate) const {
+void PagedNewSpace::Verify(
+    Isolate* isolate, std::function<void(HeapObject)> object_visitor) const {
   const Page* first_page = paged_space_.first_page();
 
-  if (first_page) VerifyImpl(isolate, first_page, first_page->area_start());
+  if (first_page)
+    VerifyImpl(isolate, first_page, first_page->area_start(), object_visitor);
 
-  // Check paged-spaces.
-  VerifyPointersVisitor visitor(heap());
-  paged_space_.Verify(isolate, &visitor);
+  paged_space_.Verify(isolate, object_visitor);
 }
 #endif  // VERIFY_HEAP
 

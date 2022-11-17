@@ -353,7 +353,8 @@ std::unique_ptr<ObjectIterator> LargeObjectSpace::GetObjectIterator(
 #ifdef VERIFY_HEAP
 // We do not assume that the large object iterator works, because it depends
 // on the invariants we are checking during verification.
-void LargeObjectSpace::Verify(Isolate* isolate) {
+void LargeObjectSpace::Verify(Isolate* isolate,
+                              std::function<void(HeapObject)> object_visitor) {
   size_t external_backing_store_bytes[kNumTypes];
 
   for (int i = 0; i < kNumTypes; i++) {
@@ -407,38 +408,9 @@ void LargeObjectSpace::Verify(Isolate* isolate) {
             object.map(cage_base).instance_type());
     }
 
-    // The object itself should look OK.
-    object.ObjectVerify(isolate);
+    // Invoke visitor on each object.
+    object_visitor(object);
 
-    if (!v8_flags.verify_heap_skip_remembered_set) {
-      HeapVerifier::VerifyRememberedSetFor(heap(), object);
-    }
-
-    // Byte arrays and strings don't have interior pointers.
-    if (object.IsAbstractCode(cage_base)) {
-      VerifyPointersVisitor code_visitor(heap());
-      object.IterateBody(map, object.Size(cage_base), &code_visitor);
-    } else if (object.IsFixedArray(cage_base)) {
-      FixedArray array = FixedArray::cast(object);
-      for (int j = 0; j < array.length(); j++) {
-        Object element = array.get(j);
-        if (element.IsHeapObject()) {
-          HeapObject element_object = HeapObject::cast(element);
-          CHECK(IsValidHeapObject(heap(), element_object));
-          CHECK(element_object.map(cage_base).IsMap(cage_base));
-        }
-      }
-    } else if (object.IsPropertyArray(cage_base)) {
-      PropertyArray array = PropertyArray::cast(object);
-      for (int j = 0; j < array.length(); j++) {
-        Object property = array.get(j);
-        if (property.IsHeapObject()) {
-          HeapObject property_object = HeapObject::cast(property);
-          CHECK(heap()->Contains(property_object));
-          CHECK(property_object.map(cage_base).IsMap(cage_base));
-        }
-      }
-    }
     for (int i = 0; i < kNumTypes; i++) {
       ExternalBackingStoreType t = static_cast<ExternalBackingStoreType>(i);
       external_backing_store_bytes[t] += chunk->ExternalBackingStoreBytes(t);
