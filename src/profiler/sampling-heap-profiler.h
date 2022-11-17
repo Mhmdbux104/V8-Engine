@@ -148,7 +148,9 @@ class SamplingHeapProfiler {
       }
     }
 
-    intptr_t GetNextStepSize() override { return GetNextSampleInterval(rate_); }
+    intptr_t GetNextStepSize(intptr_t) override {
+      return GetNextSampleInterval(rate_);
+    }
 
    private:
     intptr_t GetNextSampleInterval(uint64_t rate);

@@ -17,8 +17,10 @@ namespace internal {
 // Observer for allocations that is aware of LAB-based allocation.
 class AllocationObserver {
  public:
+  static constexpr intptr_t kNotUsingFixedStepSize = -1;
   explicit AllocationObserver(intptr_t step_size) : step_size_(step_size) {
-    DCHECK_LE(kTaggedSize, step_size);
+    DCHECK_IMPLIES(step_size != kNotUsingFixedStepSize,
+                   kTaggedSize <= step_size);
   }
   virtual ~AllocationObserver() = default;
   AllocationObserver(const AllocationObserver&) = delete;
@@ -39,8 +41,14 @@ class AllocationObserver {
   //    may change the object size dynamically.
   virtual void Step(Address soon_object, size_t size) = 0;
 
-  // Subclasses can override this method to make step size dynamic.
-  virtual intptr_t GetNextStepSize() { return step_size_; }
+  // Subclasses can override this method to make step size dynamic. When this
+  // method is called during an allocation, `pending_allocation_size` holds the
+  // size of the currently allocated object so that observer can take it into
+  // account whne computing dynamic step sizes.
+  virtual intptr_t GetNextStepSize(intptr_t pending_allocation_size) {
+    DCHECK_NE(kNotUsingFixedStepSize, step_size_);
+    return step_size_;
+  }
 
  private:
   const intptr_t step_size_;
