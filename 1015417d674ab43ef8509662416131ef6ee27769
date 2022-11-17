@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2107b3f8_12bae14a",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-17T17:04:12Z",
+      "side": 1,
+      "message": "Good point. This requires a bit more work since there is no virtual method Verify defined in Space atm. Will update this in a follow up CL.",
+      "parentUuid": "910178c1_d22b49b5",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 1
+      },
+      "revId": "1015417d674ab43ef8509662416131ef6ee27769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2a9ac08_4cfb27ec",
@@ -105,6 +129,30 @@
       "writtenOn": "2022-11-17T14:21:11Z",
       "side": 1,
       "message": "nit: FinishVerifyPage? I expected this method to verify the page end address for some reason.",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "1015417d674ab43ef8509662416131ef6ee27769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ccbe91_74a6e298",
+        "filename": "src/heap/heap-verifier.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-17T17:04:12Z",
+      "side": 1,
+      "message": "Done, I\u0027ve renamed it to VerifyPageDone though to keep it more uniform with the other methods.",
+      "parentUuid": "c2a9ac08_4cfb27ec",
       "range": {
         "startLine": 33,
         "startChar": 15,
@@ -163,6 +211,30 @@
       "writtenOn": "2022-11-17T14:21:11Z",
       "side": 1,
       "message": "nit: Our other trivial delegations from PagedNewSpace to PagedSpaceForNewSpace are in new-spaces.h. Can we move this one there as well?",
+      "range": {
+        "startLine": 1040,
+        "startChar": 15,
+        "endLine": 1040,
+        "endChar": 21
+      },
+      "revId": "1015417d674ab43ef8509662416131ef6ee27769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "243be871_e981b36a",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-17T17:04:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75bc5f87_6bac1bf1",
       "range": {
         "startLine": 1040,
         "startChar": 15,
