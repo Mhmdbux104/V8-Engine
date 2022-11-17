@@ -16,6 +16,23 @@
       "message": "Add support to uint32_t as index. PTAL again!",
       "revId": "19e5c35d5a645b2346ed0cefd2ecb986b8828c63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe3bb6ed_fca2c539",
+        "filename": "src/maglev/maglev-graph-verifier.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-11-17T11:44:44Z",
+      "side": 1,
+      "message": "As discussed offline, I don\u0027t think considering the index a word32 is correct: we don\u0027t know if it\u0027s correctly extended, and a int32 might be interpreted as uint32 (zero-extended instead of sign-extended).",
+      "revId": "19e5c35d5a645b2346ed0cefd2ecb986b8828c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
