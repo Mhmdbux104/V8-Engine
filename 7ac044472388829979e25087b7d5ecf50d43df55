@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67409615_36d70de8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-17T22:14:37Z",
+      "side": 1,
+      "message": "PTAL.\nAlex/Liviu for Python readability/consistency.\nLeszek/Camillo as GCMole owners.",
+      "revId": "7ac044472388829979e25087b7d5ecf50d43df55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
