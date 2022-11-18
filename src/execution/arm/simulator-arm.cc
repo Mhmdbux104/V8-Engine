@@ -77,6 +77,10 @@ class ArmDebugger {
 };
 
 void Simulator::DebugAtNextPC() {
+  if (v8_flags.correctness_fuzzer_suppressions) {
+    PrintF("Debugger disabled for differential fuzzing.\n");
+    return;
+  }
   PrintF("Starting debugger on the next instruction:\n");
   set_pc(get_pc() + kInstrSize);
   ArmDebugger(this).Debug();
