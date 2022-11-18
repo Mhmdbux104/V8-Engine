@@ -62,6 +62,30 @@
       },
       "revId": "5e111ca50e2141ee3307639f64c4f7bd362cb77a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a373a1e3_575e9d6d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-18T11:03:38Z",
+      "side": 1,
+      "message": "As discussed offline, changed to direct pushing without going through visitor.",
+      "parentUuid": "319c9f09_dce835b6",
+      "range": {
+        "startLine": 562,
+        "startChar": 13,
+        "endLine": 562,
+        "endChar": 46
+      },
+      "revId": "5e111ca50e2141ee3307639f64c4f7bd362cb77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
