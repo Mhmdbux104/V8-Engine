@@ -87,10 +87,11 @@ UnoptimizedCompileFlags UnoptimizedCompileFlags::ForScriptCompile(
 // static
 UnoptimizedCompileFlags UnoptimizedCompileFlags::ForToplevelCompile(
     Isolate* isolate, bool is_user_javascript, LanguageMode language_mode,
-    REPLMode repl_mode, ScriptType type, bool lazy) {
+    REPLMode repl_mode, ScriptType type, bool lazy,
+    ParsingWhileDebugging parsing_while_debugging) {
   UnoptimizedCompileFlags flags(isolate, isolate->GetNextScriptId());
   flags.SetFlagsForToplevelCompile(is_user_javascript, language_mode, repl_mode,
-                                   type, lazy);
+                                   type, lazy, parsing_while_debugging);
 
   LOG(isolate, ScriptEvent(V8FileLogger::ScriptEventType::kReserveId,
                            flags.script_id()));
@@ -133,7 +134,7 @@ void UnoptimizedCompileFlags::SetFlagsFromFunction(T function) {
 
 void UnoptimizedCompileFlags::SetFlagsForToplevelCompile(
     bool is_user_javascript, LanguageMode language_mode, REPLMode repl_mode,
-    ScriptType type, bool lazy) {
+    ScriptType type, bool lazy, ParsingWhileDebugging parsing_while_debugging) {
   set_is_toplevel(true);
   set_allow_lazy_parsing(lazy);
   set_allow_lazy_compile(lazy);
@@ -142,6 +143,7 @@ void UnoptimizedCompileFlags::SetFlagsForToplevelCompile(
   set_is_repl_mode((repl_mode == REPLMode::kYes));
   set_is_module(type == ScriptType::kModule);
   DCHECK_IMPLIES(is_eval(), !is_module());
+  set_parsing_while_debugging(parsing_while_debugging);
 
   set_block_coverage_enabled(block_coverage_enabled() && is_user_javascript);
 }
