@@ -16,6 +16,29 @@
       "message": "Patch 6 adds some more tests that also cover allowlist",
       "revId": "292dcce15fd7dbe0165766af8bd2c766f58a98b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74287e6_d25af7aa",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-18T09:46:54Z",
+      "side": 1,
+      "message": "nit: this could be `repr(self.callee_list)`",
+      "range": {
+        "startLine": 104,
+        "startChar": 11,
+        "endLine": 104,
+        "endChar": 49
+      },
+      "revId": "292dcce15fd7dbe0165766af8bd2c766f58a98b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
