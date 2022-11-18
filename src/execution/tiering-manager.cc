@@ -300,18 +300,16 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
     // Continue below and do a normal optimized compile as well.
   }
 
+  if (SmallEnoughForOSR(isolate_, function, calling_code_kind)) {
+    TryIncrementOsrUrgency(isolate_, function);
+  }
+
   // Baseline OSR uses a separate mechanism and must not be considered here,
   // therefore we limit to kOptimizedJSFunctionCodeKindsMask.
   // TODO(v8:7700): Change the condition below for Maglev OSR once it is
   // implemented.
   if (IsRequestTurbofan(tiering_state) ||
       function.HasAvailableCodeKind(CodeKind::TURBOFAN)) {
-    // OSR kicks in only once we've previously decided to tier up, but we are
-    // still in a lower-tier frame (this implies a long-running loop).
-    if (SmallEnoughForOSR(isolate_, function, calling_code_kind)) {
-      TryIncrementOsrUrgency(isolate_, function);
-    }
-
     // Return unconditionally and don't run through the optimization decision
     // again; we've already decided to tier up previously.
     return;
@@ -350,6 +348,10 @@ OptimizationDecision TieringManager::ShouldOptimize(
 
   if (!v8_flags.turbofan ||
       !function.shared().PassesFilter(v8_flags.turbo_filter)) {
+    return OptimizationDecision::DoNotOptimize();
+  }
+
+  if (function.feedback_vector().invocation_count() <= 1) {
     return OptimizationDecision::DoNotOptimize();
   }
 
