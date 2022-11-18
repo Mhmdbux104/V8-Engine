@@ -307,20 +307,17 @@ WasmSectionIterator(Decoder*, T&) -> WasmSectionIterator<T>;
 template <class Tracer>
 class ModuleDecoderTemplate : public Decoder {
  public:
-  explicit ModuleDecoderTemplate(const WasmFeatures& enabled,
+  explicit ModuleDecoderTemplate(WasmFeatures enabled_features,
                                  ModuleOrigin origin, Tracer& tracer)
-      : Decoder(nullptr, nullptr),
-        enabled_features_(enabled),
-        tracer_(tracer),
-        origin_(origin) {}
+      : ModuleDecoderTemplate(enabled_features, {}, origin, tracer) {}
 
-  ModuleDecoderTemplate(const WasmFeatures& enabled, const byte* module_start,
-                        const byte* module_end, ModuleOrigin origin,
-                        Tracer& tracer)
-      : Decoder(module_start, module_end),
-        enabled_features_(enabled),
-        module_start_(module_start),
-        module_end_(module_end),
+  ModuleDecoderTemplate(WasmFeatures enabled_features,
+                        base::Vector<const uint8_t> wire_bytes,
+                        ModuleOrigin origin, Tracer& tracer)
+      : Decoder(wire_bytes),
+        enabled_features_(enabled_features),
+        module_start_(wire_bytes.begin()),
+        module_end_(wire_bytes.end()),
         tracer_(tracer),
         origin_(origin) {
     if (end_ < start_) {
@@ -2420,7 +2417,7 @@ class ModuleDecoderTemplate : public Decoder {
   // validation error in {this} decoder.
   class ValidateFunctionsTask : public JobTask {
    public:
-    ValidateFunctionsTask(ModuleDecoderTemplate* decoder)
+    explicit ValidateFunctionsTask(ModuleDecoderTemplate* decoder)
         : decoder_(decoder),
           next_function_(decoder->module_->num_imported_functions),
           after_last_function_(next_function_ +
