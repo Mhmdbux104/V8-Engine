@@ -54,6 +54,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02e127ef_9e1a44cf",
+        "filename": "src/builtins/builtins-bigint.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-18T09:16:35Z",
+      "side": 1,
+      "message": "Can we add a static assert here?",
+      "range": {
+        "startLine": 640,
+        "startChar": 6,
+        "endLine": 640,
+        "endChar": 17
+      },
+      "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0290b3c0_7cd68149",
+        "filename": "src/builtins/builtins-bigint.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-18T09:16:35Z",
+      "side": 1,
+      "message": "Can we add a static_assert here to make sure that this is always a max shift?",
+      "range": {
+        "startLine": 689,
+        "startChar": 6,
+        "endLine": 689,
+        "endChar": 17
+      },
+      "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5973f9d1_0ab6670a",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 3
@@ -65,6 +111,29 @@
       "writtenOn": "2022-11-15T17:44:15Z",
       "side": 1,
       "message": "Why the truncation is also propagated to the rhs: We know rhs is a heap constant where the propagation of truncation will stop. We don\u0027t care about rhs being changed because it will be discarded anyway. But it is better to only propagate truncation to the lhs.",
+      "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a099902b_f1a7d8c0",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-18T09:16:35Z",
+      "side": 1,
+      "message": "Are those used anywhere?",
+      "range": {
+        "startLine": 1111,
+        "startChar": 0,
+        "endLine": 1114,
+        "endChar": 38
+      },
       "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -134,6 +203,29 @@
         "startChar": 25,
         "endLine": 34,
         "endChar": 27
+      },
+      "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c3bebcd_0fa4f6b0",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-18T09:16:35Z",
+      "side": 1,
+      "message": "What was the reason we had to skip this for --assert-types? Maybe we should leave a comment here.",
+      "range": {
+        "startLine": 1348,
+        "startChar": 3,
+        "endLine": 1348,
+        "endChar": 39
       },
       "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
