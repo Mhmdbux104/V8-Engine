@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8adb4ade_16774dc3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 11929,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-18T10:56:44Z",
+      "side": 1,
+      "message": "While you are here, please rename it to `var_index`.",
+      "range": {
+        "startLine": 11929,
+        "startChar": 20,
+        "endLine": 11929,
+        "endChar": 23
+      },
+      "revId": "6290ec5721b18c0e8785551c033754480e672b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5edec24_19361974",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 11932,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-18T10:56:44Z",
+      "side": 1,
+      "message": "Could you please try to avoid adding the new variable? I\u0027m worried that it\u0027ll increase register pressure even for the loops which are not unrolled.\nYou can always calculate the next_index locally from the var value.",
+      "revId": "6290ec5721b18c0e8785551c033754480e672b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e61e71b_303a8009",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 11948,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-18T10:56:44Z",
+      "side": 1,
+      "message": "// The loops below are generated using the following trick.\nand please move the big comment here.",
+      "revId": "6290ec5721b18c0e8785551c033754480e672b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0baac97d_cfde3050",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 11956,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-18T10:56:44Z",
+      "side": 1,
+      "message": "This big comment.\n\nCould you please double check that the generated code for unrolled loops with trivial bodies look reasonable and this trick works there too?",
+      "revId": "6290ec5721b18c0e8785551c033754480e672b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52676df4_f8952ff4",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 11972,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-18T10:56:44Z",
+      "side": 1,
+      "message": "Just `} else {` and `DCHECK_EQ(unrolling_mode, LoopUnrollingMode::kYes);`.",
+      "revId": "6290ec5721b18c0e8785551c033754480e672b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd841b70_3662ca56",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 11974,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-18T10:56:44Z",
+      "side": 1,
+      "message": "In order to ensure that we are allowed to use signed comparisons below, please add a\nCSA_DCHECK that start_index \u003c\u003d or \u003e\u003d end_index depending on the increment sign.",
+      "revId": "6290ec5721b18c0e8785551c033754480e672b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ad75021_eb1599a8",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 12001,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-18T10:56:44Z",
+      "side": 1,
+      "message": "Here you can check the `var` value.",
+      "range": {
+        "startLine": 12001,
+        "startChar": 31,
+        "endLine": 12001,
+        "endChar": 41
+      },
+      "revId": "6290ec5721b18c0e8785551c033754480e672b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
