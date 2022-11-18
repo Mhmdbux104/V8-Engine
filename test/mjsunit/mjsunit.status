@@ -230,6 +230,7 @@
   'regress/regress-crbug-808192': [SKIP],
   'regress/regress-crbug-941743': [SKIP],
   'regress/regress-create-exception': [SKIP],
+  'wasm/max-wasm-functions': [SKIP],
 
   # These tests run out of stack space in debug mode.
   'big-array-literal': [SKIP],
@@ -609,6 +610,9 @@
   # Flaky due to huge string allocation.
   'regress/regress-748069': [SKIP],
 
+  # Slow tests.
+  'wasm/max-wasm-functions': [SKIP],
+
   # Tests that need to run sequentially (e.g. due to memory consumption).
   'wasm/asm-wasm': [PASS, HEAVY],
 }],  # 'asan == True'
@@ -630,6 +634,7 @@
   'wasm/embenchen/box2d': [SKIP],
   'wasm/embenchen/lua_binarytrees': [SKIP],
   'wasm/embenchen/zlib': [SKIP],
+  'wasm/max-wasm-functions': [SKIP],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=7102
   # Flaky due to huge string allocation.
@@ -668,6 +673,7 @@
   'regress/regress-500980': [PASS, SLOW],
   'regress/regress-crbug-941743': [PASS, SLOW],
   'wasm/shared-memory-worker-stress': [PASS, SLOW],
+  'wasm/max-wasm-functions': [SKIP],
   # https://crbug.com/v8/11780 - Flakily times out on TSAN.
   'wasm/memory_1gb_oob': [PASS, SLOW],
 
