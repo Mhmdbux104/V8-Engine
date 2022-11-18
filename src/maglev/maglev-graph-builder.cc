@@ -2749,6 +2749,9 @@ ValueNode* MaglevGraphBuilder::TryBuildInlinedCall(
   if (!function.feedback_vector(broker()->dependencies()).has_value()) {
     return nullptr;
   }
+  if (v8_flags.trace_maglev_inlining) {
+    std::cout << "  inlining " << function.shared() << std::endl;
+  }
   // The undefined constant node has to be created before the inner graph is
   // created.
   RootConstant* undefined_constant;
