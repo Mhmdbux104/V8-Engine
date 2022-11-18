@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe2480c_781f36aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T15:10:10Z",
+      "side": 1,
+      "message": "PTAL.\nPatch 3 just adds tests.\nPatch 4 simplifies the propagate code slightly",
+      "revId": "a4d7da98cd015f552ac19a28b38e099bcadc21cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
