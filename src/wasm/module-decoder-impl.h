@@ -2420,7 +2420,7 @@ class ModuleDecoderTemplate : public Decoder {
   // validation error in {this} decoder.
   class ValidateFunctionsTask : public JobTask {
    public:
-    ValidateFunctionsTask(ModuleDecoderTemplate* decoder)
+    explicit ValidateFunctionsTask(ModuleDecoderTemplate* decoder)
         : decoder_(decoder),
           next_function_(decoder->module_->num_imported_functions),
           after_last_function_(next_function_ +
