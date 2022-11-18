@@ -7,6 +7,9 @@ from pathlib import Path
 
 import collections
 import os
+import re
+import tempfile
+import textwrap
 import unittest
 
 import gcmole
@@ -59,6 +62,258 @@ class FilesTest(unittest.TestCase):
         gcmole.build_file_list(options, False),
         list(map(abs_test_file, expected)))
 
+
+GC = 'Foo,NowCollectAllTheGarbage'
+SP = 'Bar,SafepointSlowPath'
+WF = 'Baz,WriteField'
+
+CALLERS_RE = re.compile(r'([\w,]+)\s*->\s*(.*)')
+
+class OutputLines():
+
+  def __init__(self, *callee_list):
+    """Construct a test data placeholder for output lines of one invocation of
+    the GCMole plugin.
+
+    Args:
+        callee_list: Strings, each containing a caller/calle relationship
+            formatted as "A -> B C", meaning A calls B and C. For GC,
+            Safepoint and a allow-listed function use GC, SP and WP
+            constants above respectivly.
+            Methods not calling anything are formatted as "A ->".
+    """
+    self.callee_list = callee_list
+
+  def lines(self):
+    result = []
+    for str_rep in self.callee_list:
+      match = CALLERS_RE.match(str_rep)
+      assert match
+      result.append(match.group(1))
+      for callee in (match.group(2) or '').split():
+        result.append('\t' + callee)
+    return result
+
+  def __str__(self):
+    return '[' + ','.join(self.callee_list) + ']'
+
+
+class SuspectCollectorTest(unittest.TestCase):
+
+  def create_collector(self, outputs):
+    Options = collections.namedtuple('OptionsForCollector', ['allowlist'])
+    options = Options(True)
+    collector = gcmole.GCSuspectsCollector(options)
+    for output in outputs:
+      collector.parse(output.lines())
+    collector.propagate()
+    return collector
+
+  def check(self, expected_gc, expected_gc_caused, outputs):
+    """Verify the GCSuspectsCollector propagation and outputs against test
+    data.
+
+    Args:
+      expected_gc: Mapping as expected by GCSuspectsCollector.gc.
+      expected_gc_caused: Mapping as expected by GCSuspectsCollector.gc_caused.
+      outputs: List of OutputLines object simulating the lines returned by
+          the GCMole plugin in drop-callees mode.
+    """
+    collector = self.create_collector(outputs)
+    self.assertDictEqual(collector.gc, expected_gc)
+    self.assertDictEqual(collector.gc_caused, expected_gc_caused)
+
+  def run_test_batch(self, *data):
+    for expected_gc, expected_gc_caused, outputs in data:
+      with self.subTest(f'Testing {" ".join(map(str, outputs))}'):
+        collector = self.create_collector(outputs)
+        self.assertDictEqual(collector.gc, expected_gc)
+        self.assertDictEqual(collector.gc_caused, expected_gc_caused)
+
+  def testNoGC(self):
+    self.check(
+        expected_gc={},
+        expected_gc_caused={},
+        outputs=[OutputLines()],
+    )
+    self.check(
+        expected_gc={},
+        expected_gc_caused={},
+        outputs=[OutputLines('A ->')],
+    )
+    self.check(
+        expected_gc={},
+        expected_gc_caused={},
+        outputs=[OutputLines('A ->', 'B ->')],
+    )
+    self.check(
+        expected_gc={},
+        expected_gc_caused={},
+        outputs=[OutputLines('A -> B C')],
+    )
+    self.check(
+        expected_gc={},
+        expected_gc_caused={},
+        outputs=[OutputLines('A -> B', 'B -> C')],
+    )
+    self.check(
+        expected_gc={},
+        expected_gc_caused={},
+        outputs=[OutputLines('A -> B C', 'B -> D', 'D -> A', 'C ->')],
+    )
+    self.check(
+        expected_gc={},
+        expected_gc_caused={},
+        outputs=[OutputLines('A ->'), OutputLines('B ->')],
+    )
+    self.check(
+        expected_gc={},
+        expected_gc_caused={},
+        outputs=[OutputLines('A -> B'), OutputLines('B -> C')],
+    )
+    self.check(
+        expected_gc={},
+        expected_gc_caused={},
+        outputs=[OutputLines('A -> B C'),
+                 OutputLines('B -> D', 'D -> A'),
+                 OutputLines('C ->')],
+    )
+
+  def testGCOneFile(self):
+    self.check(
+        expected_gc={GC: True},
+        expected_gc_caused={GC: {'<GC>'}},
+        outputs=[OutputLines(f'{GC} ->')],
+    )
+    self.check(
+        expected_gc={GC: True, 'A': True},
+        expected_gc_caused={'A': {GC}, GC: {'<GC>'}},
+        outputs=[OutputLines(f'A -> {GC}')],
+    )
+    self.check(
+        expected_gc={GC: True, 'A': True, 'B': True},
+        expected_gc_caused={'B': {'A'}, 'A': {GC}, GC: {'<GC>'}},
+        outputs=[OutputLines(f'A -> {GC}', 'B -> A')],
+    )
+    self.check(
+        expected_gc={GC: True, 'A': True, 'B': True},
+        expected_gc_caused={'B': {'A'}, 'A': {GC}, GC: {'<GC>'}},
+        outputs=[OutputLines('B -> A', f'A -> {GC}')],
+    )
+    self.check(
+        expected_gc={GC: True, 'A': True, 'C': True},
+        expected_gc_caused={'C': {'A'}, 'A': {GC}, GC: {'<GC>'}},
+        outputs=[OutputLines(f'A -> B {GC}', 'B ->', 'C -> B A')],
+    )
+    self.check(
+        expected_gc={GC: True, 'A': True, 'B': True, 'C': True, 'D': True},
+        expected_gc_caused={'C': {'A'}, 'A': {GC}, 'B': {'A'}, 'D': {'B', 'C'},
+                            GC: {'<GC>'}},
+        outputs=[OutputLines(f'A -> {GC}', 'B -> A', 'C -> A', 'D -> B C')],
+    )
+
+  def testAllowListOneFile(self):
+    self.check(
+        expected_gc={WF: False},
+        expected_gc_caused={},
+        outputs=[OutputLines(f'{WF} ->')],
+    )
+    self.check(
+        expected_gc={GC: True, WF: False},
+        expected_gc_caused={WF: {GC}, GC: {'<GC>'}},
+        outputs=[OutputLines(f'{WF} -> {GC}')],
+    )
+    self.check(
+        expected_gc={GC: True, WF: False, 'A': True, 'D': True},
+        expected_gc_caused={'A': {GC}, WF: {'A'}, 'D': {'A'}, GC: {'<GC>'}},
+        outputs=[OutputLines(f'A -> {GC}', f'{WF} -> A B', 'D ->A B',
+                             f'E -> {WF}')],
+    )
+
+  def testSafepointOneFile(self):
+    self.check(
+        expected_gc={SP: True},
+        expected_gc_caused={SP: {'<Safepoint>'}},
+        outputs=[OutputLines(f'{SP} ->')],
+    )
+    self.check(
+        expected_gc={SP: True, 'A': True, 'B': True},
+        expected_gc_caused={'B': {'A'}, 'A': {SP}, SP: {'<Safepoint>'}},
+        outputs=[OutputLines('B -> A', f'A -> {SP}')],
+    )
+
+  def testCombinedOneFile(self):
+    self.check(
+        expected_gc={SP: True, GC: True},
+        expected_gc_caused={SP: {'<Safepoint>'}, GC: {'<GC>'}},
+        outputs=[OutputLines(f'{GC} ->', f'{SP} ->')],
+    )
+    self.check(
+        expected_gc={GC: True, SP: True, 'A': True, 'B': True},
+        expected_gc_caused={'B': {SP}, 'A': {GC}, SP: {'<Safepoint>'},
+                            GC: {'<GC>'}},
+        outputs=[OutputLines(f'A -> {GC}', f'B -> {SP}')],
+    )
+    self.check(
+        expected_gc={GC: True, SP: True, 'A': True, 'B': True, 'C': True},
+        expected_gc_caused={'B': {SP}, 'A': {GC}, 'C': {'A', 'B'},
+                            SP: {'<Safepoint>'}, GC: {'<GC>'}},
+        outputs=[OutputLines(f'A -> {GC}', f'B -> {SP}', 'C -> D A B')],
+    )
+
+  def testCombinedMoreFiles(self):
+    self.check(
+        expected_gc={GC: True, SP: True, 'A': True, 'B': True},
+        expected_gc_caused={'B': {SP}, 'A': {GC}, SP: {'<Safepoint>'},
+                            GC: {'<GC>'}},
+        outputs=[OutputLines(f'A -> {GC}'), OutputLines(f'B -> {SP}')],
+    )
+    self.check(
+        expected_gc={GC: True, SP: True, 'A': True, 'B': True, 'C': True},
+        expected_gc_caused={'B': {SP}, 'A': {GC}, 'C': {'A', 'B'},
+                            SP: {'<Safepoint>'}, GC: {'<GC>'}},
+        outputs=[OutputLines(f'A -> {GC}'), OutputLines(f'B -> {SP}'),
+                 OutputLines('C -> D A B')],
+    )
+
+  def testWriteGCMoleResults(self):
+    temp_dir = Path(tempfile.mkdtemp('gcmole_test'))
+    Options = collections.namedtuple('OptionsForWriting', ['v8_target_cpu'])
+    collector = self.create_collector(
+        [OutputLines(f'A -> {GC}'), OutputLines(f'B -> {SP}')])
+    gcmole.write_gcmole_results(collector, Options('x64'), temp_dir)
+
+    gcsuspects_expected = textwrap.dedent(f"""\
+      {GC}
+      {SP}
+      A
+      B
+    """)
+
+    with open(temp_dir / 'gcsuspects') as f:
+      self.assertEqual(f.read(), gcsuspects_expected)
+
+    gccauses_expected = textwrap.dedent(f"""
+      {GC}
+      start,nested
+      <GC>
+      end,nested
+      {SP}
+      start,nested
+      <Safepoint>
+      end,nested
+      A
+      start,nested
+      {GC}
+      end,nested
+      B
+      start,nested
+      {SP}
+      end,nested
+    """).strip()
+
+    with open(temp_dir / 'gccauses') as f:
+      self.assertEqual(f.read().strip(), gccauses_expected)
 
 if __name__ == '__main__':
   unittest.main()
