@@ -237,6 +237,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb8eb810_96a11e3b",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T13:52:01Z",
+      "side": 1,
+      "message": "Ahh, I don\u0027t have a strong opinion, but now I flipped it to Camillo\u0027s suggestion already... Let\u0027s keep it that way for now to make progress.",
+      "parentUuid": "14b0e57c_75b41f54",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 33
+      },
+      "revId": "7ae06d378a8d3bc04a47ffe4d82ceca6b572aa2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1542e106_ee2d8662",
@@ -298,6 +322,30 @@
       "side": 1,
       "message": "+1, it\u0027s a dependency in this file and temp_dir is already a path:\n\n```\nwith (temp_dir / \u0027gcsuspects`).open() as f:\n```\n\n?",
       "parentUuid": "1542e106_ee2d8662",
+      "range": {
+        "startLine": 254,
+        "startChar": 14,
+        "endLine": 254,
+        "endChar": 27
+      },
+      "revId": "7ae06d378a8d3bc04a47ffe4d82ceca6b572aa2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdfc11a4_d2fbec00",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T13:52:01Z",
+      "side": 1,
+      "message": "Already done.",
+      "parentUuid": "4066c0a4_8acb8df4",
       "range": {
         "startLine": 254,
         "startChar": 14,

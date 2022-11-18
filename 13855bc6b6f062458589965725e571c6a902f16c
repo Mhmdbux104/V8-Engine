@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e3a3a2b_4436197a",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T13:52:01Z",
+      "side": 1,
+      "message": "The comma is part of the encoding in production. There are several comments about it already in the gcmole.py file. Moved the RE into the class.",
+      "parentUuid": "69c4623d_c3f73499",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "revId": "13855bc6b6f062458589965725e571c6a902f16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "798ed7b6_3d09ed73",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T13:52:01Z",
+      "side": 1,
+      "message": "Giving it a try. No idea if there are any downsides...",
+      "parentUuid": "179821c0_0308cf45",
+      "range": {
+        "startLine": 70,
+        "startChar": 37,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "13855bc6b6f062458589965725e571c6a902f16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3bf2fa5_fd517643",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-11-18T13:29:15Z",
       "side": 1,
       "message": "nit: not needed",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 19
+      },
+      "revId": "13855bc6b6f062458589965725e571c6a902f16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0687dfdf_ced60c95",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T13:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3bf2fa5_fd517643",
       "range": {
         "startLine": 72,
         "startChar": 17,
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afb8a86_2d463bed",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T13:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "240b2e71_25f5da4e",
+      "range": {
+        "startLine": 81,
+        "startChar": 65,
+        "endLine": 81,
+        "endChar": 67
+      },
+      "revId": "13855bc6b6f062458589965725e571c6a902f16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af887b11_68cc0e42",
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "757bdb5f_991ae92f",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T13:52:01Z",
+      "side": 1,
+      "message": "Flipped it.",
+      "parentUuid": "af887b11_68cc0e42",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 49
+      },
+      "revId": "13855bc6b6f062458589965725e571c6a902f16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d31047b3_f2ce5c16",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-11-18T13:29:15Z",
       "side": 1,
       "message": "Just for my understanding: This line is doing the same as `({}, {}, [OutputLines(\u0027A -\u003e\u0027, \u0027B -\u003e\u0027)]),` because we do \n\n```\nfor output in outputs:\n  for line in lines:\n    process_line(line...)\n```\n\nSo the difference is only that we iterate over two outputs or over two lines, but everything else is identical?\n\nedit: Reading the other tests it becomes more clear that each `OutputLines()` represents the analysis output for one file, maybe this could be part of a comment?",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 61
+      },
+      "revId": "13855bc6b6f062458589965725e571c6a902f16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29838497_989603ce",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T13:52:01Z",
+      "side": 1,
+      "message": "Clarified in the comment of the check() method which defines the outputs param.",
+      "parentUuid": "d31047b3_f2ce5c16",
       "range": {
         "startLine": 137,
         "startChar": 0,

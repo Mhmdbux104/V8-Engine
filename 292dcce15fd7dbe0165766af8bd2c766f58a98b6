@@ -87,6 +87,30 @@
       },
       "revId": "292dcce15fd7dbe0165766af8bd2c766f58a98b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3716b0_62c09afd",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T13:52:01Z",
+      "side": 1,
+      "message": "Already obsolete. Removed this.",
+      "parentUuid": "f874860f_f537a811",
+      "range": {
+        "startLine": 104,
+        "startChar": 11,
+        "endLine": 104,
+        "endChar": 49
+      },
+      "revId": "292dcce15fd7dbe0165766af8bd2c766f58a98b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
