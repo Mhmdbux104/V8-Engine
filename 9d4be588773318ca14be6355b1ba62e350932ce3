@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aaab4d40_96208e4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-11-18T13:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0192e28b_9f50194f",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "9d4be588773318ca14be6355b1ba62e350932ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9fbcbb70_33b87cdf",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-18T09:34:11Z",
       "side": 1,
       "message": "LGTM with one minor suggestion.\n\nSo, IIUC, the section was missing even from the previous implementation but (coincidentally?) this was working.",
+      "revId": "9d4be588773318ca14be6355b1ba62e350932ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba78fc24_996b8683",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-11-18T13:44:00Z",
+      "side": 1,
+      "message": "That\u0027s right. Original implementation didn\u0027t have the header `stack.h` in the beginning hence inline-asm was being put right after the .text section by luck. Now the header is changing the previous section to .rodata and issues starting coming up.",
+      "parentUuid": "9fbcbb70_33b87cdf",
       "revId": "9d4be588773318ca14be6355b1ba62e350932ce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
