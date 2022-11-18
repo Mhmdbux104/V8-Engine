@@ -397,6 +397,13 @@ constexpr auto CEntry1ArgvOnStackDescriptor::registers() {
 }
 
 // static
+constexpr auto HandleStackOverflowDescriptor::registers() {
+  return RegisterArray(kStackCheckGapRegister,
+                       kStackCheckParamsRegister,
+                       kStackCheckFPRegister);
+}
+
+// static
 constexpr auto InterpreterCEntry1Descriptor::registers() {
   return RegisterArray(kRuntimeCallArgCountRegister, kRuntimeCallArgvRegister,
                        kRuntimeCallFunctionRegister);

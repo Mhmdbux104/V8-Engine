@@ -52,6 +52,7 @@ namespace internal {
   V(CallWithSpread_Baseline)                         \
   V(CallWithSpread_WithFeedback)                     \
   V(CEntry1ArgvOnStack)                              \
+  V(HandleStackOverflow)                             \
   V(CloneObjectBaseline)                             \
   V(CloneObjectWithVector)                           \
   V(Compare)                                         \
@@ -1644,6 +1645,20 @@ class CEntry1ArgvOnStackDescriptor
                          MachineType::AnyTagged(),  // kTargetCopy
                          MachineType::AnyTagged())  // kNewTargetCopy
   DECLARE_DESCRIPTOR(CEntry1ArgvOnStackDescriptor)
+
+  static constexpr auto registers();
+};
+
+class HandleStackOverflowDescriptor
+    : public StaticCallInterfaceDescriptor<HandleStackOverflowDescriptor> {
+ public:
+  DEFINE_PARAMETERS(kGap,           // register argument
+                    kParamsCount,   // register argument
+                    kOldFPAddress)  // register argument
+  DEFINE_PARAMETER_TYPES(MachineType::Int32(), // kGap
+                         MachineType::Int32(), // kParamsCount
+                         MachineType::Int32()) // kOldFPAddress
+  DECLARE_DESCRIPTOR(HandleStackOverflowDescriptor)
 
   static constexpr auto registers();
 };

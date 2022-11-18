@@ -572,9 +572,14 @@ constexpr Register kJavaScriptCallExtraArg1Register = x2;
 constexpr Register kOffHeapTrampolineRegister = ip0;
 constexpr Register kRuntimeCallFunctionRegister = x1;
 constexpr Register kRuntimeCallArgCountRegister = x0;
+constexpr Register kRuntimeCallStackGapRegister = x2;
 constexpr Register kRuntimeCallArgvRegister = x11;
 constexpr Register kWasmInstanceRegister = x7;
 constexpr Register kWasmCompileLazyFuncIndexRegister = x8;
+
+constexpr Register kStackCheckGapRegister = x0;
+constexpr Register kStackCheckParamsRegister = x1;
+constexpr Register kStackCheckFPRegister = x2;
 
 constexpr DoubleRegister kFPReturnRegister0 = d0;
 

@@ -1001,7 +1001,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // Generates an instruction sequence s.t. the return address points to the
   // instruction following the call.
   // The return address on the stack is used by frame iteration.
-  void StoreReturnAddressAndCall(Register target);
+  void StoreReturnAddressAndCall(Register target, Register sp_reg = sp);
 
   void CallForDeoptimization(Builtin target, int deopt_id, Label* exit,
                              DeoptimizeKind kind, Label* ret,

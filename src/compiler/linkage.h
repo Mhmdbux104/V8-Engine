@@ -518,7 +518,8 @@ class V8_EXPORT_PRIVATE Linkage : public NON_EXPORTED_BASE(ZoneObject) {
       Zone* zone, int return_count, int js_parameter_count,
       const char* debug_name, Operator::Properties properties,
       CallDescriptor::Flags flags,
-      StackArgumentOrder stack_order = StackArgumentOrder::kDefault);
+      StackArgumentOrder stack_order = StackArgumentOrder::kDefault,
+      bool do_stack_check = false);
 
   static CallDescriptor* GetStubCallDescriptor(
       Zone* zone, const CallInterfaceDescriptor& descriptor,
