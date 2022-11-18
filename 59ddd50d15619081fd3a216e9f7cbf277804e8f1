@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8844bfa_d0aca5a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-11-18T09:03:05Z",
+      "side": 1,
+      "message": "Here\u0027s the data on M1 and win10-perf, it looks like the +2% improvement in EmberJS-Debug-TodoMVC is stable.\nM1: https://pinpoint-dot-chromeperf.appspot.com/job/17249a555a0000\nwin10-perf: https://pinpoint-dot-chromeperf.appspot.com/job/12b5d0135a0000\n\nFor the loop that affects Speedometer2 the most, I think it might be `LookupLinear` (https://chromium-review.googlesource.com/c/v8/v8/+/4022363/10/src/codegen/code-stub-assembler.cc#9083) It is used to look up in the descriptor array (https://chromium-review.googlesource.com/c/v8/v8/+/4022363/10/src/ic/keyed-store-generic.cc#861) in KeyedLoadIC_Megemorphic/KeyedStoreIC_Megemorphic. According to our profiling result, this is one of the hottest builtin in Speedometer2\n\nI have removed the condition check in the middle in latest patchset. Microbench shows more improvement, let\u0027s wait for pinpoint result.",
+      "parentUuid": "313a8367_e0f43cff",
+      "revId": "59ddd50d15619081fd3a216e9f7cbf277804e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1b63bb9_13577044",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 5
@@ -66,6 +84,30 @@
       "writtenOn": "2022-11-16T17:27:21Z",
       "side": 1,
       "message": "If you introduce a lambda for generating one iteration\n```\n      if (advance_mode \u003d\u003d IndexAdvanceMode::kPre) {\n        Increment(\u0026var, increment);\n      }\n      body(var.value());\n      if (advance_mode \u003d\u003d IndexAdvanceMode::kPost) {\n        Increment(\u0026var, increment);\n      }\n      GotoIf(IntPtrOrSmiEqual(var.value(), end_index), \u0026after_loop);\n```\nthen you can use it both here and below and make code a bit nicer.",
+      "range": {
+        "startLine": 11953,
+        "startChar": 0,
+        "endLine": 11961,
+        "endChar": 0
+      },
+      "revId": "59ddd50d15619081fd3a216e9f7cbf277804e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39e4f86_ad35da35",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 11961,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-11-18T09:03:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1b63bb9_13577044",
       "range": {
         "startLine": 11953,
         "startChar": 0,
@@ -95,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5f0ab7e_2403041b",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 11993,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-11-18T09:03:05Z",
+      "side": 1,
+      "message": "`first_check` need to go to `done` rather than `after_loop`. This is because there might be uninitialized TVariable that is bound in `body()` (https://chromium-review.googlesource.com/c/v8/v8/+/4022363/5..10/src/codegen/code-stub-assembler.cc#9107). We need to merge such variable in `after_loop` because it doesn\u0027t have value alone the `first_check` path.",
+      "parentUuid": "73e68250_e198bc4f",
+      "revId": "59ddd50d15619081fd3a216e9f7cbf277804e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef211b77_833a0854",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 5
@@ -106,6 +166,30 @@
       "writtenOn": "2022-11-16T17:27:21Z",
       "side": 1,
       "message": "kDontUnroll or maybe just kNo/kYes to keep them shorter.",
+      "range": {
+        "startLine": 3599,
+        "startChar": 33,
+        "endLine": 3599,
+        "endChar": 43
+      },
+      "revId": "59ddd50d15619081fd3a216e9f7cbf277804e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf50a34_185c8d40",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3599,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-11-18T09:03:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef211b77_833a0854",
       "range": {
         "startLine": 3599,
         "startChar": 33,
