@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78f7cf1_c751c84b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-18T10:51:19Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "82099267af4716a6c7d1ddc408ad43f2c7af43e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8495440_865f826c",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-18T10:51:19Z",
+      "side": 1,
+      "message": "Can you comment why is this safe to do?\nShould `lazy_deopt_info()-\u003eresult_location()` be the same as `result_location`?\nShould we add a DCHECK?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 78
+      },
+      "revId": "82099267af4716a6c7d1ddc408ad43f2c7af43e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
