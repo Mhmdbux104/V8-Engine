@@ -16,6 +16,57 @@
       "message": "Hi Deepti,the latestp patchset is uploaded, PTAL, Thanks!",
       "revId": "f1fe3ad7b41c127dda6842281aaf5007b2d6e6d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b870e6_113391f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-11-18T23:44:12Z",
+      "side": 1,
+      "message": "Mostly looking good, last couple of comments.",
+      "revId": "f1fe3ad7b41c127dda6842281aaf5007b2d6e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf6795b_cd9bc3aa",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-11-18T23:44:12Z",
+      "side": 1,
+      "message": "Is the expectation in the future that we would check separately for AVX/AVX2 support and generate different instruction sequences based on that? If not, I think a better abstraction in the compiler is to indicate generic SIMD256 support, and move hardware specifics into the respective backends.",
+      "revId": "f1fe3ad7b41c127dda6842281aaf5007b2d6e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a79e35ed_0a85f3af",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3813,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-11-18T23:44:12Z",
+      "side": 1,
+      "message": "This is the bit that\u0027s still not clear to me, why record all stores instead of recording only when `mem_rep \u003d\u003d MachineRepresentation::kSimd128`? I expect some of the waterfall effects would be simplifying some of the chaining logic. If going that route I would also recommend renaming `RecordStore` to `RecordSimdStore`, as well as `stores_` to `simd_stores_`.",
+      "revId": "f1fe3ad7b41c127dda6842281aaf5007b2d6e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

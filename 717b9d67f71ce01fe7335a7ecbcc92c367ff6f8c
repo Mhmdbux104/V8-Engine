@@ -312,6 +312,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "661078c9_e2feac35",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-11-18T23:44:12Z",
+      "side": 1,
+      "message": "Follow up of this comment is in wasm-compiler.cc.",
+      "parentUuid": "697e2ec5_93352177",
+      "revId": "717b9d67f71ce01fe7335a7ecbcc92c367ff6f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0f3e38a_5a043335",
