@@ -100,9 +100,10 @@ class SuspectCollectorTest(unittest.TestCase):
   def create_collector(self, outputs):
     Options = collections.namedtuple('OptionsForCollector', ['allowlist'])
     options = Options(True)
-    collector = gcmole.GCSuspectsCollector(options)
+    call_graph = gcmole.CallGraph()
     for output in outputs:
-      collector.parse(output.lines())
+      call_graph.parse(output.lines())
+    collector = gcmole.GCSuspectsCollector(options, call_graph.funcs)
     collector.propagate()
     return collector
 
