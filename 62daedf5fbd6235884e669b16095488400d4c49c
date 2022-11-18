@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cde1eb0_8ccd9837",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-18T08:55:12Z",
+      "side": 1,
+      "message": "I need to get a \"fresh\" MemoryChunk here atm because the current_chunk_ is const but the RememberedSet iteration doesn\u0027t work on a const MemoryChunk right now. I will simplify slot collection in a follow-up CL.",
+      "revId": "62daedf5fbd6235884e669b16095488400d4c49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
