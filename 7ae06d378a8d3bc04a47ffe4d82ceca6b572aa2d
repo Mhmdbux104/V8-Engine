@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "824d6bf4_a6e818cf",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T13:24:19Z",
+      "side": 1,
+      "message": "Done, turned them into single-called check functions with named params, which has the same readability effect.",
+      "parentUuid": "f0cb166e_99719326",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "7ae06d378a8d3bc04a47ffe4d82ceca6b572aa2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2825471a_fca6b658",
@@ -165,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "232d4b21_4461e504",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T13:24:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2825471a_fca6b658",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 33
+      },
+      "revId": "7ae06d378a8d3bc04a47ffe4d82ceca6b572aa2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1542e106_ee2d8662",
@@ -178,6 +226,30 @@
       "writtenOn": "2022-11-18T09:39:26Z",
       "side": 1,
       "message": "nit: can\u0027t we use pathlib? (not sure which python version we\u0027re running 3.8 should be fine though [1])\n\n[1] https://docs.python.org/3.8/library/pathlib.html",
+      "range": {
+        "startLine": 254,
+        "startChar": 14,
+        "endLine": 254,
+        "endChar": 27
+      },
+      "revId": "7ae06d378a8d3bc04a47ffe4d82ceca6b572aa2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cf78b1_6b43f429",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T13:24:19Z",
+      "side": 1,
+      "message": "OH, forgot about that. It\u0027s already using pathlib. Changed now.",
+      "parentUuid": "1542e106_ee2d8662",
       "range": {
         "startLine": 254,
         "startChar": 14,
