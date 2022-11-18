@@ -772,6 +772,14 @@ static void VisitBinop(InstructionSelector* selector, Node* node,
   InstructionOperand outputs[1];
   size_t output_count = 0;
 
+  if (left->opcode() == IrOpcode::kTruncateInt64ToInt32) {
+    left = left->InputAt(0);
+  }
+
+  if (right->opcode() == IrOpcode::kTruncateInt64ToInt32) {
+    right = right->InputAt(0);
+  }
+
   // TODO(turbofan): match complex addressing modes.
   if (left == right) {
     // If both inputs refer to the same operand, enforce allocating a register
