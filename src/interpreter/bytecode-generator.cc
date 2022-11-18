@@ -2864,6 +2864,13 @@ void BytecodeGenerator::BuildClassProperty(ClassLiteral::Property* property) {
         property->key()->AsLiteral()->AsRawPropertyName(),
         feedback_index(slot));
   } else {
+    if (property->NeedsSetFunctionName()) {
+      RegisterList args = register_allocator()->NewRegisterList(2);
+      builder()
+          ->StoreAccumulatorInRegister(args[0])
+          .MoveRegister(key, args[1])
+          .CallRuntime(Runtime::kSetFunctionName, args);
+    }
     FeedbackSlot slot = feedback_spec()->AddDefineKeyedOwnICSlot();
     builder()->DefineKeyedOwnProperty(builder()->Receiver(), key,
                                       feedback_index(slot));
