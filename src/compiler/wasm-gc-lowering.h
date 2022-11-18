@@ -39,9 +39,14 @@ class WasmGCLowering final : public AdvancedReducer {
   Reduction ReduceTypeGuard(Node* node);
   Reduction ReduceWasmExternInternalize(Node* node);
   Reduction ReduceWasmExternExternalize(Node* node);
+  Reduction ReduceStringCanonicalizeToViewWtf16(Node* node);
+  Reduction ReducePrepareStringForGetCodeunit(Node* node);
+  Node* IsolateRoot();
   Node* RootNode(RootIndex index);
   Node* Null();
   Node* IsNull(Node* object);
+  Node* BuildLoadExternalPointerFromObject(Node* object, int offset,
+                                           ExternalPointerTag tag);
   WasmGraphAssembler gasm_;
   const wasm::WasmModule* module_;
   Node* dead_;

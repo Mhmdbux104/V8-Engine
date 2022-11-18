@@ -381,6 +381,16 @@ Node* WasmGraphAssembler::WasmExternExternalize(Node* object) {
                                   effect(), control()));
 }
 
+Node* WasmGraphAssembler::StringCanonicalizeToViewWtf16(Node* string) {
+  return AddNode(graph()->NewNode(simplified_.StringCanonicalizeToViewWtf16(),
+                                  string, effect(), control()));
+}
+
+Node* WasmGraphAssembler::PrepareStringForGetCodeunit(Node* string) {
+  return AddNode(graph()->NewNode(simplified_.PrepareStringForGetCodeunit(),
+                                  string, effect(), control()));
+}
+
 // Generic HeapObject helpers.
 
 Node* WasmGraphAssembler::HasInstanceType(Node* heap_object,

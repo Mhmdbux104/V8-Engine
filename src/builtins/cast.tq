@@ -578,6 +578,19 @@ Cast<FastJSArrayForReadWithNoCustomIteration>(implicit context: Context)(
 
 macro Cast<T: type>(o: String): T labels CastError;
 
+Cast<SeqString>(o: HeapObject): SeqString labels CastError {
+  return Cast<SeqString>(Cast<SeqString>(o) otherwise CastError)
+      otherwise CastError;
+}
+
+Cast<SeqString>(o: String): SeqString labels CastError {
+  const instanceType = o.StringInstanceType();
+  if (instanceType.representation != StringRepresentationTag::kSeqStringTag) {
+    goto CastError;
+  }
+  return %RawDownCast<SeqString>(o);
+}
+
 Cast<SeqOneByteString>(o: HeapObject): SeqOneByteString labels CastError {
   return Cast<SeqOneByteString>(Cast<String>(o) otherwise CastError)
       otherwise CastError;
@@ -646,6 +659,20 @@ Cast<SlicedString>(o: String): SlicedString labels CastError {
     goto CastError;
   }
   return %RawDownCast<SlicedString>(o);
+}
+
+Cast<ExternalString>(o: HeapObject): ExternalString labels CastError {
+  return Cast<ExternalString>(Cast<ExternalString>(o) otherwise CastError)
+      otherwise CastError;
+}
+
+Cast<ExternalString>(o: String): ExternalString labels CastError {
+  const instanceType = o.StringInstanceType();
+  if (instanceType.representation !=
+      StringRepresentationTag::kExternalStringTag) {
+    goto CastError;
+  }
+  return %RawDownCast<ExternalString>(o);
 }
 
 Cast<ExternalOneByteString>(o: HeapObject):

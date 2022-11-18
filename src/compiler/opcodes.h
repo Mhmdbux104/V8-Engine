@@ -544,7 +544,9 @@
   V(WasmTypeCast)                  \
   V(WasmTypeCheck)                 \
   V(WasmExternInternalize)         \
-  V(WasmExternExternalize)
+  V(WasmExternExternalize)         \
+  V(StringCanonicalizeToViewWtf16) \
+  V(PrepareStringForGetCodeunit)
 
 #define SIMPLIFIED_OP_LIST(V)                 \
   SIMPLIFIED_CHANGE_OP_LIST(V)                \

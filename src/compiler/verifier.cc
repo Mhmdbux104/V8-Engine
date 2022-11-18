@@ -1700,6 +1700,8 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kAssertNotNull:
     case IrOpcode::kWasmExternInternalize:
     case IrOpcode::kWasmExternExternalize:
+    case IrOpcode::kStringCanonicalizeToViewWtf16:
+    case IrOpcode::kPrepareStringForGetCodeunit:
       // TODO(manoskouk): What are the constraints here?
       break;
 #endif  // V8_ENABLE_WEBASSEMBLY

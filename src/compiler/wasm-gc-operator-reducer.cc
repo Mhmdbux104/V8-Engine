@@ -34,6 +34,8 @@ Reduction WasmGCOperatorReducer::Reduce(Node* node) {
       return ReduceWasmTypeCheck(node);
     case IrOpcode::kWasmTypeCast:
       return ReduceWasmTypeCast(node);
+    case IrOpcode::kStringCanonicalizeToViewWtf16:
+      return ReduceStringCanonicalizeToViewWtf16(node);
     case IrOpcode::kMerge:
       return ReduceMerge(node);
     case IrOpcode::kIfTrue:
@@ -42,6 +44,8 @@ Reduction WasmGCOperatorReducer::Reduce(Node* node) {
       return ReduceIf(node, false);
     case IrOpcode::kLoop:
       return TakeStatesFromFirstControl(node);
+    case IrOpcode::kDead:
+      return NoChange();
     default:
       if (node->op()->ControlOutputCount() > 0) {
         DCHECK_EQ(1, node->op()->ControlInputCount());
@@ -60,7 +64,7 @@ bool InDeadBranch(Node* node) {
 
 Node* GetAlias(Node* node) {
   switch (node->opcode()) {
-    case IrOpcode::kWasmTypeCheck:
+    case IrOpcode::kWasmTypeCast:
     case IrOpcode::kTypeGuard:
     case IrOpcode::kAssertNotNull:
       return NodeProperties::GetValueInput(node, 0);
@@ -358,6 +362,31 @@ Reduction WasmGCOperatorReducer::ReduceWasmTypeCheck(Node* node) {
                                      {object_type.type, current_config.to}));
 
   return TakeStatesFromFirstControl(node);
+}
+
+Reduction WasmGCOperatorReducer::ReduceStringCanonicalizeToViewWtf16(
+    Node* node) {
+  DCHECK_EQ(node->opcode(), IrOpcode::kStringCanonicalizeToViewWtf16);
+  Node* control = NodeProperties::GetControlInput(node);
+  Node* object = NodeProperties::GetValueInput(node, 0);
+
+  if (InDeadBranch(object)) return NoChange();
+  if (!IsReduced(control)) return NoChange();
+  DCHECK_EQ(NodeProperties::GetType(object).AsWasm().type,
+            wasm::kWasmStringRef.AsNonNull());
+  ControlPathTypes state = GetState(control);
+  NodeWithType type_from_state = state.LookupState(object);
+
+  if (type_from_state.type.type == wasm::kWasmStringViewWtf16.AsNonNull()) {
+    ReplaceWithValue(node, object);
+    node->Kill();
+    return Replace(object);
+  }
+
+  return UpdateNodeAndAliasesTypes(
+      node, GetState(control), object,
+      {wasm::kWasmStringViewWtf16.AsNonNull(), type_from_state.type.module},
+      false);
 }
 
 }  // namespace compiler

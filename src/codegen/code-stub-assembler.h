@@ -3116,6 +3116,13 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<RawPtr<Uint16T>> ExternalTwoByteStringGetChars(
       TNode<ExternalTwoByteString> string);
 
+  // Rewrites {sliced} into a flat ConsString(target, "").
+  // Used by Wasm string.as_wtf16 to avoid repeatedly creating sequential
+  // copies of the same SlicedString.
+  void RewriteSlicedStringToFlattenedCons(TNode<SlicedString> sliced,
+                                          TNode<SeqString> target,
+                                          bool one_byte);
+
   TNode<RawPtr<Uint8T>> IntlAsciiCollationWeightsL1();
   TNode<RawPtr<Uint8T>> IntlAsciiCollationWeightsL3();
 
