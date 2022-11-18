@@ -173,7 +173,10 @@ class SemiSpace final : public Space {
 #endif
 
 #ifdef VERIFY_HEAP
-  virtual void Verify() const;
+  void Verify(Isolate* isolate, SpaceVerificationVisitor* visitor) final {
+    UNREACHABLE();
+  }
+  void VerifyPageMetadata() const;
 #endif
 
   void AddRangeToActiveSystemPages(Address start, Address end);
@@ -281,11 +284,6 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
 
   // Creates a filler object in the linear allocation area.
   virtual void MakeLinearAllocationAreaIterable() = 0;
-
-#ifdef VERIFY_HEAP
-  virtual void Verify(Isolate* isolate,
-                      SpaceVerificationVisitor* visitor) const = 0;
-#endif
 
   virtual void MakeIterable() = 0;
 
@@ -465,10 +463,10 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
 
 #ifdef VERIFY_HEAP
   // Verify the active semispace.
-  void Verify(Isolate* isolate, SpaceVerificationVisitor* visitor) const final;
+  void Verify(Isolate* isolate, SpaceVerificationVisitor* visitor) final;
 
   // VerifyObjects verifies all objects in the active semi space.
-  void VerifyObjects(Isolate* isolate, SpaceVerificationVisitor* visitor) const;
+  void VerifyObjects(Isolate* isolate, SpaceVerificationVisitor* visitor);
 #endif
 
 #ifdef DEBUG
@@ -622,7 +620,12 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   }
 
 #ifdef VERIFY_HEAP
-  void Verify(Isolate* isolate, SpaceVerificationVisitor* visitor) const final;
+  void Verify(Isolate* isolate, SpaceVerificationVisitor* visitor) final {
+    PagedSpaceBase::Verify(isolate, visitor);
+
+    DCHECK_EQ(current_capacity_, target_capacity_);
+    DCHECK_EQ(current_capacity_, Page::kPageSize * CountTotalPages());
+  }
 #endif
 
   void MakeIterable() { free_list()->RepairLists(heap()); }
@@ -746,7 +749,7 @@ class V8_EXPORT_PRIVATE PagedNewSpace final : public NewSpace {
 
 #ifdef VERIFY_HEAP
   // Verify the active semispace.
-  void Verify(Isolate* isolate, SpaceVerificationVisitor* visitor) const final {
+  void Verify(Isolate* isolate, SpaceVerificationVisitor* visitor) final {
     paged_space_.Verify(isolate, visitor);
   }
 #endif

@@ -117,7 +117,7 @@ class V8_EXPORT_PRIVATE LargeObjectSpace : public Space {
   virtual bool is_off_thread() const { return false; }
 
 #ifdef VERIFY_HEAP
-  virtual void Verify(Isolate* isolate, SpaceVerificationVisitor* visitor);
+  void Verify(Isolate* isolate, SpaceVerificationVisitor* visitor) final;
 #endif
 
 #ifdef DEBUG

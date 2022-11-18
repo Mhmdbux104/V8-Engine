@@ -720,7 +720,7 @@ void PagedSpaceBase::Print() {}
 
 #ifdef VERIFY_HEAP
 void PagedSpaceBase::Verify(Isolate* isolate,
-                            SpaceVerificationVisitor* visitor) const {
+                            SpaceVerificationVisitor* visitor) {
   bool allocation_pointer_found_in_space =
       (allocation_info_.top() == allocation_info_.limit());
   size_t external_space_bytes[kNumTypes];
@@ -731,7 +731,7 @@ void PagedSpaceBase::Verify(Isolate* isolate,
   }
 
   PtrComprCageBase cage_base(isolate);
-  for (const Page* page : *this) {
+  for (Page* page : *this) {
     CHECK_EQ(page->owner(), this);
     CHECK_IMPLIES(identity() != NEW_SPACE, !page->WasUsedForAllocation());
     visitor->VerifyPage(page);
