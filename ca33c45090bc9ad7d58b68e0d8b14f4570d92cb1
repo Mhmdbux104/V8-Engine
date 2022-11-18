@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eed137a_0ef40076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-18T15:55:41Z",
+      "side": 1,
+      "message": "PTAL; this got a bit bigger than expected, sorry for that.",
+      "revId": "ca33c45090bc9ad7d58b68e0d8b14f4570d92cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
