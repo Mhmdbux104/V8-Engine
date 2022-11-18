@@ -246,6 +246,8 @@ void SetStickyEmbeddedBlob(const uint8_t* code, uint32_t code_size,
   sticky_embedded_blob_data_size_ = data_size;
 }
 
+SetupIsolateDelegate default_setup_isolate_delegate;
+
 }  // namespace
 
 void DisableEmbeddedBlobRefcounting() {
@@ -3402,6 +3404,7 @@ Isolate::Isolate(std::unique_ptr<i::IsolateAllocator> isolate_allocator,
       allocator_(new TracingAccountingAllocator(this)),
       traced_handles_(this),
       builtins_(this),
+      setup_delegate_(&default_setup_isolate_delegate),
 #if defined(DEBUG) || defined(VERIFY_HEAP)
       num_active_deserializers_(0),
 #endif
@@ -4002,6 +4005,11 @@ bool Isolate::InitWithoutSnapshot() {
   return Init(nullptr, nullptr, nullptr, false);
 }
 
+bool Isolate::InitWithReadOnlySnapshot(SnapshotData* read_only_snapshot_data) {
+  DCHECK_NOT_NULL(read_only_snapshot_data);
+  return Init(nullptr, read_only_snapshot_data, nullptr, false);
+}
+
 bool Isolate::InitWithSnapshot(SnapshotData* startup_snapshot_data,
                                SnapshotData* read_only_snapshot_data,
                                SnapshotData* shared_heap_snapshot_data,
@@ -4109,10 +4117,9 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
                    SnapshotData* read_only_snapshot_data,
                    SnapshotData* shared_heap_snapshot_data, bool can_rehash) {
   TRACE_ISOLATE(init);
-  const bool create_heap_objects = (read_only_snapshot_data == nullptr);
+  const bool create_heap_objects = (shared_heap_snapshot_data == nullptr);
   // We either have all or none.
   DCHECK_EQ(create_heap_objects, startup_snapshot_data == nullptr);
-  DCHECK_EQ(create_heap_objects, shared_heap_snapshot_data == nullptr);
 
   // Code space setup requires the permissions to be set to default state.
   RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
@@ -4258,6 +4265,25 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     string_forwarding_table_ = shared_heap_isolate()->string_forwarding_table_;
   }
 
+  if (read_only_snapshot_data != nullptr &&
+      shared_heap_snapshot_data == nullptr) {
+    HandleScope scope(this);
+    ReadOnlyHeapObjectIterator iterator(read_only_heap());
+    for (HeapObject object = iterator.Next(); !object.is_null();
+         object = iterator.Next()) {
+      if (object.IsString()) {
+        auto s = String::cast(object);
+        Handle<String> str(s, this);
+        StringTableInsertionKey key(
+            this, str, DeserializingUserCodeOption::kNotDeserializingUserCode);
+        string_table()->LookupKey(this, &key);
+      }
+      if (object.IsHeapNumber()) {
+        // heapnumbercac
+      }
+    }
+  }
+
   if (V8_SHORT_BUILTIN_CALLS_BOOL && v8_flags.short_builtin_calls) {
 #if defined(V8_OS_ANDROID)
     // On Android, the check is not operative to detect memory, and re-embedded
@@ -4323,13 +4349,9 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   }
 #endif  // defined(V8_OS_WIN)
 
-  if (setup_delegate_ == nullptr) {
-    setup_delegate_ = new SetupIsolateDelegate(create_heap_objects);
-  }
-
   if (!v8_flags.inline_new) heap_.DisableInlineAllocation();
 
-  if (!setup_delegate_->SetupHeap(&heap_)) {
+  if (create_heap_objects && !setup_delegate_->SetupHeap(&heap_)) {
     V8::FatalProcessOutOfMemory(this, "heap object creation");
   }
 
@@ -4358,7 +4380,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
     CreateAndSetEmbeddedBlob();
   } else {
-    setup_delegate_->SetupBuiltins(this);
+    setup_delegate_->SetupFromSnapshot(this);
     MaybeRemapEmbeddedBuiltinsIntoCodeRange();
   }
 
@@ -4386,7 +4408,9 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     CodePageCollectionMemoryModificationScope modification_scope(heap());
 
     if (create_heap_objects) {
-      read_only_heap_->OnCreateHeapObjectsComplete(this);
+      if (!read_only_heap_->init_complete()) {
+        read_only_heap_->OnCreateHeapObjectsComplete(this);
+      }
     } else {
       SharedHeapDeserializer shared_heap_deserializer(
           this, shared_heap_snapshot_data, can_rehash);
@@ -4407,9 +4431,6 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     HeapVerifier::VerifyReadOnlyHeap(&heap_);
   }
 #endif
-
-  delete setup_delegate_;
-  setup_delegate_ = nullptr;
 
   Builtins::InitializeIsolateDataTables(this);
 
