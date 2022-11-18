@@ -292,6 +292,7 @@ class MachineType {
   static MachineType TypeForCType(const CTypeInfo& type) {
     switch (type.GetType()) {
       case CTypeInfo::Type::kVoid:
+      case CTypeInfo::Type::kOneByteString:
         return MachineType::AnyTagged();
       case CTypeInfo::Type::kBool:
         return MachineType::Bool();
