@@ -231,9 +231,7 @@ DEFINE_BOOL(harmony_shipping, true, "enable all shipped harmony features")
 #endif
 
 // Features that are complete (but still behind the --harmony flag).
-#define HARMONY_STAGED_BASE(V)                                  \
-  V(harmony_rab_gsab,                                           \
-    "harmony ResizableArrayBuffer / GrowableSharedArrayBuffer") \
+#define HARMONY_STAGED_BASE(V) \
   V(harmony_array_grouping, "harmony array grouping")
 
 #ifdef V8_INTL_SUPPORT
@@ -250,7 +248,9 @@ DEFINE_BOOL(harmony_shipping, true, "enable all shipped harmony features")
   V(harmony_array_find_last, "harmony array find last helpers")       \
   V(harmony_import_assertions, "harmony import assertions")           \
   V(harmony_symbol_as_weakmap_key, "harmony symbols as weakmap keys") \
-  V(harmony_change_array_by_copy, "harmony change-Array-by-copy")
+  V(harmony_change_array_by_copy, "harmony change-Array-by-copy")     \
+  V(harmony_rab_gsab,                                                 \
+    "harmony ResizableArrayBuffer / GrowableSharedArrayBuffer")
 
 #ifdef V8_INTL_SUPPORT
 #define HARMONY_SHIPPING(V) \
