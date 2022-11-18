@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc0eef8_46793907",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-18T09:39:26Z",
+      "side": 1,
+      "message": "nit: map_short_name ?",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 19
+      },
+      "revId": "7ae06d378a8d3bc04a47ffe4d82ceca6b572aa2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af943f96_e65e4c12",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-18T09:39:26Z",
+      "side": 1,
+      "message": "How about using a global GC variable instead of mapping/remapping names?\n\nAlternatively, renaming \u0027G\u0027 \u003d\u003e \u0027GC\u0027 and \u0027S\u0027 \u003d\u003e \u0027SafePoint\u0027 should make this more readable and you\u0027d be able to drop some code-comments in return.",
+      "range": {
+        "startLine": 166,
+        "startChar": 26,
+        "endLine": 166,
+        "endChar": 27
+      },
+      "revId": "7ae06d378a8d3bc04a47ffe4d82ceca6b572aa2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6993e2a_67bb46d4",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-18T09:39:26Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer turning these into kwargs-dicts for better readability in the future:\n\n```\n  {\n    \"expected\":        {\u0027G\u0027: True, \u0027A\u0027: True, \u0027B\u0027: True},\n    \"suspects\": {\u0027B\u0027: [\u0027A\u0027], \u0027A\u0027: [\u0027G\u0027], \u0027G\u0027: [\u0027\u003cGC\u003e\u0027]},\n    \"output\": [OutputLines(\u0027A -\u003e G\u0027, \u0027B -\u003e A\u0027)],\n  }\n```",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "7ae06d378a8d3bc04a47ffe4d82ceca6b572aa2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2825471a_fca6b658",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-18T09:39:26Z",
+      "side": 1,
+      "message": "nit: would this make sense in a separate variable and use `f\"\"\"...\"\"\"` strings?",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 33
+      },
+      "revId": "7ae06d378a8d3bc04a47ffe4d82ceca6b572aa2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1542e106_ee2d8662",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-18T09:39:26Z",
+      "side": 1,
+      "message": "nit: can\u0027t we use pathlib? (not sure which python version we\u0027re running 3.8 should be fine though [1])\n\n[1] https://docs.python.org/3.8/library/pathlib.html",
+      "range": {
+        "startLine": 254,
+        "startChar": 14,
+        "endLine": 254,
+        "endChar": 27
+      },
+      "revId": "7ae06d378a8d3bc04a47ffe4d82ceca6b572aa2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
