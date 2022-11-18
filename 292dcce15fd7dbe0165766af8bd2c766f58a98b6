@@ -39,6 +39,30 @@
       },
       "revId": "292dcce15fd7dbe0165766af8bd2c766f58a98b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e11abad_941091c5",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T13:26:14Z",
+      "side": 1,
+      "message": "Removed. Was dead code now. Needed this only for the previous subTest use...",
+      "parentUuid": "b74287e6_d25af7aa",
+      "range": {
+        "startLine": 104,
+        "startChar": 11,
+        "endLine": 104,
+        "endChar": 49
+      },
+      "revId": "292dcce15fd7dbe0165766af8bd2c766f58a98b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
