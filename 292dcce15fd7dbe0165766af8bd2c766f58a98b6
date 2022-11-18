@@ -63,6 +63,30 @@
       },
       "revId": "292dcce15fd7dbe0165766af8bd2c766f58a98b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f874860f_f537a811",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-18T13:29:15Z",
+      "side": 1,
+      "message": "I think repr also adds an additional space after the comma (which might actually be preferred): `\u0027[\u0027 + \u0027, \u0027.join(self.callee_list) + \u0027]\u0027`. And Imo we shouldn\u0027t trust `repr` to never change its behaviour.",
+      "parentUuid": "b74287e6_d25af7aa",
+      "range": {
+        "startLine": 104,
+        "startChar": 11,
+        "endLine": 104,
+        "endChar": 49
+      },
+      "revId": "292dcce15fd7dbe0165766af8bd2c766f58a98b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14b0e57c_75b41f54",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-18T13:29:15Z",
+      "side": 1,
+      "message": "As this is the test expectation, I\u0027d have a slight preference of keeping the raw text.",
+      "parentUuid": "2825471a_fca6b658",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 33
+      },
+      "revId": "7ae06d378a8d3bc04a47ffe4d82ceca6b572aa2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1542e106_ee2d8662",
         "filename": "tools/gcmole/gcmole_test.py",
         "patchSetId": 5
@@ -249,6 +273,30 @@
       "writtenOn": "2022-11-18T13:24:19Z",
       "side": 1,
       "message": "OH, forgot about that. It\u0027s already using pathlib. Changed now.",
+      "parentUuid": "1542e106_ee2d8662",
+      "range": {
+        "startLine": 254,
+        "startChar": 14,
+        "endLine": 254,
+        "endChar": 27
+      },
+      "revId": "7ae06d378a8d3bc04a47ffe4d82ceca6b572aa2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4066c0a4_8acb8df4",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-18T13:29:15Z",
+      "side": 1,
+      "message": "+1, it\u0027s a dependency in this file and temp_dir is already a path:\n\n```\nwith (temp_dir / \u0027gcsuspects`).open() as f:\n```\n\n?",
       "parentUuid": "1542e106_ee2d8662",
       "range": {
         "startLine": 254,
