@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba79506_8b954a1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T15:30:35Z",
+      "side": 1,
+      "message": "This is fine, but note that we don\u0027t run a configuration to differential fuzz on ppc or s390. But maybe we might at some point...",
+      "revId": "0a2bad11999010f0bf05b3ea82877892725327c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
