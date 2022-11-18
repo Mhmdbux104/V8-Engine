@@ -2245,3 +2245,15 @@ TestKeyedSetterCreatingOwnPropertiesNonConfigurable(42, 43, 44);
   assertThrows(C.prototype.named, TypeError);
   assertThrows(C.prototype.keyed, TypeError);
 })();
+
+(function TestDeleteSuperPropertyEvaluationOrder() {
+  var i = 0;
+  class Base {}
+  class Derived extends Base {
+    constructor() {
+      delete super[i++];
+    }
+  }
+  assertThrows("new Derived", ReferenceError);
+  assertEquals(i, 1);
+})();
