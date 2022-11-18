@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b930ef_4db5b840",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-18T09:41:07Z",
+      "side": 1,
+      "message": "Please read the bug comment more carefully. It says infra/config. Now we want to upgrade the artifact builders. You\u0027ve already upgraded the testers, so we\u0027re done here.",
+      "revId": "01516f2e0778dfa8f6b09ba8431d9d1dfa750983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
