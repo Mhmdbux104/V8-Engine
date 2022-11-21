@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d31bb77_cb477414",
+        "filename": "builders/clusterfuzz.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-11-21T09:59:38Z",
+      "side": 1,
+      "message": "does this change too?",
+      "range": {
+        "startLine": 128,
+        "startChar": 92,
+        "endLine": 128,
+        "endChar": 117
+      },
+      "revId": "d2e7369fda1356383a9f3648b0e8f512154dff35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f9fd89_81645521",
+        "filename": "lib/lib.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-11-21T09:59:38Z",
+      "side": 1,
+      "message": "removing these builders since they seem not to be used anymore",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 1
+      },
+      "revId": "d2e7369fda1356383a9f3648b0e8f512154dff35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
