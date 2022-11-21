@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3763730a_c009446d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-11-21T23:21:50Z",
+      "side": 1,
+      "message": "Has the nodejs team agree to remove their requirement to ship a build w/o ICU?",
+      "revId": "e6da0bc7ab7862689065989097f4f40ff24a255d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
