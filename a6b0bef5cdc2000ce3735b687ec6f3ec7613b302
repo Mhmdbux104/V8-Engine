@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "575c31a2_65a3104c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-11-21T11:26:23Z",
+      "side": 1,
+      "message": "I see. Thanks.",
+      "parentUuid": "b7bf30cd_a087d27a",
+      "revId": "a6b0bef5cdc2000ce3735b687ec6f3ec7613b302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49b4746d_bd1a2ab0",
@@ -76,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6877ec0d_d77f362d",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 11996,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-11-21T11:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b4746d_bd1a2ab0",
+      "range": {
+        "startLine": 11996,
+        "startChar": 6,
+        "endLine": 11996,
+        "endChar": 16
+      },
+      "revId": "a6b0bef5cdc2000ce3735b687ec6f3ec7613b302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d08f63a3_ebaeede1",
@@ -89,6 +131,30 @@
       "writtenOn": "2022-11-21T10:02:33Z",
       "side": 1,
       "message": "Ditto: Please add a {} block around after_loop block body and `TNode\u003cTIndex\u003e next_index`.",
+      "range": {
+        "startLine": 12004,
+        "startChar": 4,
+        "endLine": 12004,
+        "endChar": 14
+      },
+      "revId": "a6b0bef5cdc2000ce3735b687ec6f3ec7613b302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d53243_c698a2a2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 12004,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-11-21T11:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d08f63a3_ebaeede1",
       "range": {
         "startLine": 12004,
         "startChar": 4,
