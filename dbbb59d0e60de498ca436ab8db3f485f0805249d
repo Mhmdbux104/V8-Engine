@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7323e1_0213fff7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-21T17:23:13Z",
+      "side": 0,
+      "message": "What\u0027s up with Code LO space?",
+      "range": {
+        "startLine": 1043,
+        "startChar": 43,
+        "endLine": 1043,
+        "endChar": 56
+      },
+      "revId": "dbbb59d0e60de498ca436ab8db3f485f0805249d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
