@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e398683f_5474e5dd",
+        "filename": "src/builtins/builtins-bigint.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-21T09:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02e127ef_9e1a44cf",
+      "range": {
+        "startLine": 640,
+        "startChar": 6,
+        "endLine": 640,
+        "endChar": 17
+      },
+      "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0290b3c0_7cd68149",
@@ -88,6 +112,30 @@
       "writtenOn": "2022-11-18T09:16:35Z",
       "side": 1,
       "message": "Can we add a static_assert here to make sure that this is always a max shift?",
+      "range": {
+        "startLine": 689,
+        "startChar": 6,
+        "endLine": 689,
+        "endChar": 17
+      },
+      "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c45e2f_19b5041f",
+        "filename": "src/builtins/builtins-bigint.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-21T09:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0290b3c0_7cd68149",
       "range": {
         "startLine": 689,
         "startChar": 6,
@@ -128,6 +176,30 @@
       "writtenOn": "2022-11-18T09:16:35Z",
       "side": 1,
       "message": "Are those used anywhere?",
+      "range": {
+        "startLine": 1111,
+        "startChar": 0,
+        "endLine": 1114,
+        "endChar": 38
+      },
+      "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf28750_3d54bda9",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-21T09:25:33Z",
+      "side": 1,
+      "message": "No. Good catch!",
+      "parentUuid": "a099902b_f1a7d8c0",
       "range": {
         "startLine": 1111,
         "startChar": 0,
@@ -221,6 +293,30 @@
       "writtenOn": "2022-11-18T09:16:35Z",
       "side": 1,
       "message": "What was the reason we had to skip this for --assert-types? Maybe we should leave a comment here.",
+      "range": {
+        "startLine": 1348,
+        "startChar": 3,
+        "endLine": 1348,
+        "endChar": 39
+      },
+      "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75579fe_0e9c2860",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-21T09:25:33Z",
+      "side": 1,
+      "message": "Type asserts block the propagation of truncation so the left shift by a large amount is not truncated and will throw a BigIntTooBig exception as we\u0027ve seen in multiplication. The root cause is the semantic difference between truncated and original operations.",
+      "parentUuid": "5c3bebcd_0fa4f6b0",
       "range": {
         "startLine": 1348,
         "startChar": 3,
