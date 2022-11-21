@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5221c693_2b669ba0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-21T05:13:32Z",
+      "side": 1,
+      "message": "I**n** a follow up we want to introduce **a** mode?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "ea5979f0e81893e8fc732219f16d3f53ca8dc8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611d47f6_a68ba932",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-21T05:13:32Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "ea5979f0e81893e8fc732219f16d3f53ca8dc8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d53c361_120adfac",
+        "filename": "tools/gcmole/run-gcmole.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-11-21T05:13:32Z",
+      "side": 1,
+      "message": "nit-alternative: `if \u0027--help\u0027 in args:`",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "ea5979f0e81893e8fc732219f16d3f53ca8dc8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
