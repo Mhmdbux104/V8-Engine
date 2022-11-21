@@ -1,6 +1,207 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cff80b5_03c2ef0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-11-21T17:54:23Z",
+      "side": 1,
+      "message": "LGTM overall, please fix a few comments and wait for approval from Toon, as he knows much more about strings than me and is an API owner.",
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d8eadf6_1f982b4f",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-11-21T17:54:23Z",
+      "side": 1,
+      "message": "nit: we could use kSeqOneByteString to mimic the internal type defined in v8/src/objects/string.h.",
+      "range": {
+        "startLine": 251,
+        "startChar": 5,
+        "endLine": 251,
+        "endChar": 18
+      },
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7903c41a_6fd72356",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-11-21T17:54:23Z",
+      "side": 1,
+      "message": "nit: please mention string here as well.",
+      "range": {
+        "startLine": 625,
+        "startChar": 18,
+        "endLine": 625,
+        "endChar": 21
+      },
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfbdb6f_574fe73c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-11-21T17:54:23Z",
+      "side": 1,
+      "message": "A future idea: if we want to support multiple string types, we might rename this to SeqOrStringType and choose from either of two enums - the existing SequenceType and introduce a StringType to enumerate other supported string representations.",
+      "range": {
+        "startLine": 753,
+        "startChar": 43,
+        "endLine": 753,
+        "endChar": 55
+      },
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54366cf_99b81795",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-11-21T17:54:23Z",
+      "side": 1,
+      "message": "nit: this better belongs with kV8Value.",
+      "range": {
+        "startLine": 295,
+        "startChar": 6,
+        "endLine": 295,
+        "endChar": 43
+      },
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0d9dc1_a7851cc0",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5246,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-11-21T17:54:23Z",
+      "side": 1,
+      "message": "This should probably be kSeqOneByteStringTag.",
+      "range": {
+        "startLine": 5246,
+        "startChar": 58,
+        "endLine": 5246,
+        "endChar": 75
+      },
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fcfe23f_85a31540",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5263,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-11-21T17:54:23Z",
+      "side": 1,
+      "message": "Looking at access-builder.cc, this should be MachineType::Uint32() I think.",
+      "range": {
+        "startLine": 5263,
+        "startChar": 41,
+        "endLine": 5263,
+        "endChar": 75
+      },
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771044d8_3c56b339",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5271,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-11-21T17:54:23Z",
+      "side": 1,
+      "message": "Okay, maybe I got this wrong, but it seems that it should fit in uint32_t? @verwaest@chromium.org could you answer this?",
+      "range": {
+        "startLine": 5271,
+        "startChar": 31,
+        "endLine": 5271,
+        "endChar": 56
+      },
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a3550e_9213a5a3",
+        "filename": "test/mjsunit/compiler/fast-api-calls-string.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-11-21T17:54:23Z",
+      "side": 1,
+      "message": "nit: 2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59e0d912_4f16d831",
@@ -14,6 +215,24 @@
       "writtenOn": "2022-11-18T09:05:18Z",
       "side": 1,
       "message": "Out of curiosity, what\u0027s the difficulty in also supporting 1-byte sliced strings?",
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1149110a_83d7e6c3",
+        "filename": "test/mjsunit/compiler/fast-api-calls-string.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-11-21T17:54:23Z",
+      "side": 1,
+      "message": "Naive answer: should be doable, as long as we pass the data pointer as an immutable one (as we currently do). We could still do it as a relatively small follow-up CL, if that\u0027s fine with you.",
+      "parentUuid": "59e0d912_4f16d831",
       "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
