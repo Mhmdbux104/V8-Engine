@@ -49,6 +49,8 @@ EXTRA_FLAGS = [
     (0.1, '--turbo-instruction-scheduling'),
     (0.1, '--turbo-stress-instruction-scheduling'),
     (0.1, '--turbo-force-mid-tier-regalloc'),
+    (0.1, '--shared-string-table'),
+    (0.1, '--struct-harmony'),
 ]
 
 MIN_DEOPT = 1
