@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee0c24f_3aa66c99",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2864,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-21T13:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c6c2125_cd897149",
+      "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7733de7a_36ee14c0",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-11-21T09:08:18Z",
       "side": 1,
       "message": "Nit: I would use singular here since this only operates on a single record and one forward object is marked here.",
+      "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a03c2022_e93f1bfd",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2872,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-21T13:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7733de7a_36ee14c0",
       "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f112439_9098ba48",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5302,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-21T13:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11bba77f_241526c6",
+      "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "053ee1d6_bb4da331",
@@ -99,6 +153,24 @@
       "writtenOn": "2022-11-21T09:08:18Z",
       "side": 1,
       "message": "Nit: Should we just split `UpdateAfterEvacuation` into `UpdateAfterEvacuationYoung` vs `UpdateAfterEvacuationFull`? The methods seem quite different (we could always continue to share code internally if needed - I suppose code duplication would be negligible). Not sure whether it is beneficial",
+      "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebbe7cb_383ad046",
+        "filename": "src/objects/string-forwarding-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-21T13:23:08Z",
+      "side": 1,
+      "message": "You are right. Splitting increases readability.",
+      "parentUuid": "053ee1d6_bb4da331",
       "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84811f71_e6c57362",
+        "filename": "src/objects/string-forwarding-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-21T13:23:08Z",
+      "side": 1,
+      "message": "Yes right, forwarded strings are always internalized strings and those are never in young gen.\nAdded a comment + DCHECK",
+      "parentUuid": "cab111dc_b777ed10",
+      "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "698acfc3_4090b31b",
@@ -133,6 +223,24 @@
       "writtenOn": "2022-11-21T09:08:18Z",
       "side": 1,
       "message": "That probably won\u0027t hold for minor MC. Should we just drop this DCHECK?",
+      "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50382e69_82734556",
+        "filename": "src/objects/string-forwarding-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-21T13:23:08Z",
+      "side": 1,
+      "message": "We never supported minor MC (for young gen this is only invoked for the flag we use for testing `--always-use-string-forwarding-table`. With the split into young/full methods I added the DCHECKs back to ensure minor mc is disabled and the flag is set.",
+      "parentUuid": "698acfc3_4090b31b",
       "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
