@@ -16,6 +16,23 @@
       "message": "Matthias, PTAL.",
       "revId": "6f1cdc9c7eb4b83b56c9670fd9c4a5375df77e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3aa178_5ddf9cc0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5053,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-21T09:43:40Z",
+      "side": 1,
+      "message": "Is it the spec which defines which operations are constant and which aren\u0027t? What does constant mean? So anything that can trap isn\u0027t const? If not, why is a cast non-const?",
+      "revId": "6f1cdc9c7eb4b83b56c9670fd9c4a5375df77e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
