@@ -123,7 +123,7 @@ in_category(
         gclient_vars = [GCLIENT_VARS.INSTRUMENTED_LIBRARIES],
     ),
     clusterfuzz_builder(
-        name = "V8 Clusterfuzz Linux64 ASAN sandbox testing - release builder",
+        name = "V8 Clusterfuzz Linux64 ASAN testing - release builder",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"clobber": True, "clusterfuzz_archive": {"bucket": "v8-asan", "name": "d8-asan-sandbox-testing"}},
     ),
