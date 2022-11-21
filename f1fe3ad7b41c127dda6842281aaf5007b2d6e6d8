@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c4916f_3add4c98",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-11-21T09:34:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf6795b_cd9bc3aa",
+      "revId": "f1fe3ad7b41c127dda6842281aaf5007b2d6e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a79e35ed_0a85f3af",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-11-18T23:44:12Z",
       "side": 1,
       "message": "This is the bit that\u0027s still not clear to me, why record all stores instead of recording only when `mem_rep \u003d\u003d MachineRepresentation::kSimd128`? I expect some of the waterfall effects would be simplifying some of the chaining logic. If going that route I would also recommend renaming `RecordStore` to `RecordSimdStore`, as well as `stores_` to `simd_stores_`.",
+      "revId": "f1fe3ad7b41c127dda6842281aaf5007b2d6e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47501381_d850d599",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3813,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-11-21T09:34:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a79e35ed_0a85f3af",
       "revId": "f1fe3ad7b41c127dda6842281aaf5007b2d6e6d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

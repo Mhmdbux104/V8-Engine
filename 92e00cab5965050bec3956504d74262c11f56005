@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1ca6d7_c93a25f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-11-21T09:34:03Z",
+      "side": 1,
+      "message": "Hi Deepti, new PatchSet is uploaded, Thanks!",
+      "revId": "92e00cab5965050bec3956504d74262c11f56005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
