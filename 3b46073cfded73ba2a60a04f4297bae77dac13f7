@@ -1,0 +1,340 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "babb8d28_9b9ae31f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "Please format the comment to have max 72 chars per line.",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b57a225_de37065a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "first round of comments",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4e16a4_48a3d613",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4279,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "`IsInternalizedString()` because the `string_table` contains only internalized strings.",
+      "range": {
+        "startLine": 4279,
+        "startChar": 17,
+        "endLine": 4279,
+        "endChar": 25
+      },
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74c673d_123a3677",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4284,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "Please add a comment and a DCHECK_EQ as in SharedHeapDeserializer::DeserializeStringTable(). The same applies here - there must be no duplicate internalized strings in RO roots snapshot.",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00edd650_0e64c5aa",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "CreateMutableApiObjects",
+      "range": {
+        "startLine": 673,
+        "startChar": 7,
+        "endLine": 673,
+        "endChar": 23
+      },
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0c5be3_fe194d6e",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "CreateMutableHeapObjects",
+      "range": {
+        "startLine": 817,
+        "startChar": 7,
+        "endLine": 817,
+        "endChar": 29
+      },
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b82d191f_4240fb79",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "Please name it `IsMutableMap` and add a \n```\nnamespace {\n}  // namespace\n```\naround this function.",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ccd2ac_0fd98b09",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "It would be less error-prone to not have a default value for this parameter. See the comments below.",
+      "range": {
+        "startLine": 148,
+        "startChar": 41,
+        "endLine": 148,
+        "endChar": 71
+      },
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed31e61_37e440e5",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "WDYT about adding an explicit (first) AllocationType parameter and adding a `DCHECK_EQ(.. \u003d\u003d AllocationType::kReadOnly, !IsMutable(instance_type, elements_kind));` instead?",
+      "range": {
+        "startLine": 172,
+        "startChar": 30,
+        "endLine": 172,
+        "endChar": 40
+      },
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39fec709_e2e0bdfd",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "You can probably move this DCHECK into AllocatePartialMap and remove default value for elements_kind parameter.",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8c7b4cb_60aa0ff2",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "Spurious change.",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f19fb1_b67b9b56",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "Did you actually have to reorder them?",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff4464e_670f708f",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "#undef ALLOCATE_MAP",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea75488_3805c1e5",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "This object is not a map... \nI think you can inline this whole method into `CreateInitialObjects` also because the two maps allocated above are not the \"initial\" maps (inlike meta_map or fixed_array_map, etc.).",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a1d5c96_86827364",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "Please return the } back.",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d39e7877_690dc384",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "While you are here, please make it a // comment to be uniform.",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f9889b_ebe0cdca",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "It would be nice to have a DCHECK at the end of this function that all RO roots are actually initialized.",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdceed99_95329327",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T15:42:06Z",
+      "side": 1,
+      "message": "These strings should be (and already are) created by `CreateInitialReadOnlyObjects()`.",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
