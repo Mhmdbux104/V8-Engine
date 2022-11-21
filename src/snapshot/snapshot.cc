@@ -448,6 +448,7 @@ v8::StartupData Snapshot::Create(
   v8::StartupData result = SnapshotImpl::CreateSnapshotBlob(
       &startup_snapshot, &read_only_snapshot, &shared_heap_snapshot,
       context_snapshots, can_be_rehashed);
+  isolate->read_only_heap()->NotifySnapshotCreated(&read_only_snapshot);
 
   for (const SnapshotData* ptr : context_snapshots) delete ptr;
 
