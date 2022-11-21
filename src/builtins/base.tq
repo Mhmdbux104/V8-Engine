@@ -450,6 +450,11 @@ extern enum MessageTemplate {
   kObjectGetterCallable,
   kObjectSetterCallable,
   kPropertyDescObject,
+  kProxyGetOwnPropertyDescriptorInvalid,
+  kProxyGetOwnPropertyDescriptorIncompatible,
+  kProxyGetOwnPropertyDescriptorNonExtensible,
+  kProxyGetOwnPropertyDescriptorNonConfigurable,
+  kProxyGetOwnPropertyDescriptorNonConfigurableWritable,
   ...
 }
 
@@ -523,6 +528,7 @@ type EmptyString extends String;
 type Boolean = True|False;
 
 type NumberOrUndefined = Number|Undefined;
+type PropertyDescriptorObjectOrUndefined = PropertyDescriptorObject|Undefined;
 
 extern macro DefaultStringConstant(): String;
 extern macro EmptyStringConstant(): EmptyString;
