@@ -325,6 +325,30 @@
       },
       "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f50dc97_c5645f6c",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-11-21T13:51:29Z",
+      "side": 1,
+      "message": "Ah, I see. We already have the comment. Thanks!",
+      "parentUuid": "a75579fe_0e9c2860",
+      "range": {
+        "startLine": 1348,
+        "startChar": 3,
+        "endLine": 1348,
+        "endChar": 39
+      },
+      "revId": "c9604d809b65cdf928d59e7396cc8786d56c5c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
