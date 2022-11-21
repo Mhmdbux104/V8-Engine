@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d9b3ee_2d53e623",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 11929,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-11-21T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8adb4ade_16774dc3",
+      "range": {
+        "startLine": 11929,
+        "startChar": 20,
+        "endLine": 11929,
+        "endChar": 23
+      },
+      "revId": "6290ec5721b18c0e8785551c033754480e672b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5edec24_19361974",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-18T10:56:44Z",
       "side": 1,
       "message": "Could you please try to avoid adding the new variable? I\u0027m worried that it\u0027ll increase register pressure even for the loops which are not unrolled.\nYou can always calculate the next_index locally from the var value.",
+      "revId": "6290ec5721b18c0e8785551c033754480e672b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33bb836_fe458425",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 11932,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-11-21T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5edec24_19361974",
       "revId": "6290ec5721b18c0e8785551c033754480e672b11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2825b828_18e80c85",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 11948,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-11-21T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e61e71b_303a8009",
+      "revId": "6290ec5721b18c0e8785551c033754480e672b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0baac97d_cfde3050",
@@ -71,6 +131,24 @@
       "writtenOn": "2022-11-18T10:56:44Z",
       "side": 1,
       "message": "This big comment.\n\nCould you please double check that the generated code for unrolled loops with trivial bodies look reasonable and this trick works there too?",
+      "revId": "6290ec5721b18c0e8785551c033754480e672b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33abe214_707aead9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 11956,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-11-21T09:10:45Z",
+      "side": 1,
+      "message": "Done. This trick works here too.",
+      "parentUuid": "0baac97d_cfde3050",
       "revId": "6290ec5721b18c0e8785551c033754480e672b11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04300bc0_18468a4c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 11972,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-11-21T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52676df4_f8952ff4",
+      "revId": "6290ec5721b18c0e8785551c033754480e672b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd841b70_3662ca56",
@@ -109,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "737ed184_8b73cc75",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 11974,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-11-21T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd841b70_3662ca56",
+      "revId": "6290ec5721b18c0e8785551c033754480e672b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ad75021_eb1599a8",
@@ -122,6 +236,30 @@
       "writtenOn": "2022-11-18T10:56:44Z",
       "side": 1,
       "message": "Here you can check the `var` value.",
+      "range": {
+        "startLine": 12001,
+        "startChar": 31,
+        "endLine": 12001,
+        "endChar": 41
+      },
+      "revId": "6290ec5721b18c0e8785551c033754480e672b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "306cf344_88bebf49",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 12001,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-11-21T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ad75021_eb1599a8",
       "range": {
         "startLine": 12001,
         "startChar": 31,
