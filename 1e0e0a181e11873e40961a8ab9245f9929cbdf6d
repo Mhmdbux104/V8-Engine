@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2c9ae2_f0c44157",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-11-21T08:05:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f29e432_56fa35c1",
+      "revId": "1e0e0a181e11873e40961a8ab9245f9929cbdf6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f49d4fe_78c4c8c9",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-18T13:53:00Z",
       "side": 1,
       "message": "This is not necessary.",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 47
+      },
+      "revId": "1e0e0a181e11873e40961a8ab9245f9929cbdf6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77da7915_e2bfe609",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-11-21T08:05:50Z",
+      "side": 1,
+      "message": "Thanks! I removed this check and found that this optimization can cover more cases such as the \u0027merge_inputs\u0027 are all \u0027IfTrue\u0027 nodes.",
+      "parentUuid": "8f49d4fe_78c4c8c9",
       "range": {
         "startLine": 143,
         "startChar": 2,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4b4995_e47ba91b",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-11-21T08:05:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a09cc930_dfa37052",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 149,
+        "endChar": 17
+      },
+      "revId": "1e0e0a181e11873e40961a8ab9245f9929cbdf6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd287eff_6ec6c713",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8469bea6_6589298d",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-11-21T08:05:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd287eff_6ec6c713",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 3
+      },
+      "revId": "1e0e0a181e11873e40961a8ab9245f9929cbdf6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daea3cd8_c774ae0c",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-11-18T13:53:00Z",
       "side": 1,
       "message": "nit: This should be `Replace(dead())` since it\u0027s not the same node. It doesn\u0027t make a difference regarding execution, but follows the convention.",
+      "range": {
+        "startLine": 209,
+        "startChar": 13,
+        "endLine": 209,
+        "endChar": 29
+      },
+      "revId": "1e0e0a181e11873e40961a8ab9245f9929cbdf6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a4d0f5_194fcfa1",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-11-21T08:05:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daea3cd8_c774ae0c",
       "range": {
         "startLine": 209,
         "startChar": 13,
