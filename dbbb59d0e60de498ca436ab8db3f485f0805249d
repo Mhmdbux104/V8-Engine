@@ -22,6 +22,30 @@
       },
       "revId": "dbbb59d0e60de498ca436ab8db3f485f0805249d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f3a02e_6cd3dabc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-21T17:42:26Z",
+      "side": 0,
+      "message": "We always bailed out and never shrunk code objects. So there should be no need to even iterate them.",
+      "parentUuid": "2e7323e1_0213fff7",
+      "range": {
+        "startLine": 1043,
+        "startChar": 43,
+        "endLine": 1043,
+        "endChar": 56
+      },
+      "revId": "dbbb59d0e60de498ca436ab8db3f485f0805249d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
