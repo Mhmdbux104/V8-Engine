@@ -4,6 +4,11 @@
 
 #include "test/cctest/setup-isolate-for-tests.h"
 
+<<<<<<< PATCH SET (2285dd [static-roots] Allow creating isolates from existing read on)
+#include "src/heap/heap.h"
+
+=======
+>>>>>>> BASE      (623e55 [static-roots] Refactor setup_isolate_delegate)
 // Almost identical to setup-isolate-full.cc
 
 namespace v8 {

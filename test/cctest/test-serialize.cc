@@ -122,6 +122,20 @@ class TestSerializer {
     i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
     isolate->InitWithSnapshot(&startup_snapshot, &read_only_snapshot,
                               &shared_space_snapshot, false);
+<<<<<<< PATCH SET (2285dd [static-roots] Allow creating isolates from existing read on)
+    return v8_isolate;
+  }
+
+  static v8::Isolate* NewIsolateFromReadOnlySnapshot(
+      SnapshotData* read_only_snapshot) {
+    const bool kEnableSerializer = false;
+    const bool kIsShared = false;
+    v8::Isolate* v8_isolate = NewIsolate(kEnableSerializer, kIsShared);
+    v8::Isolate::Scope isolate_scope(v8_isolate);
+    i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+    isolate->InitWithReadOnlySnapshot(read_only_snapshot);
+=======
+>>>>>>> BASE      (623e55 [static-roots] Refactor setup_isolate_delegate)
     return v8_isolate;
   }
 
@@ -226,6 +240,7 @@ static StartupBlobs Serialize(v8::Isolate* isolate) {
   SnapshotData startup_snapshot(&ser);
   SnapshotData read_only_snapshot(&read_only_serializer);
   SnapshotData shared_space_snapshot(&shared_space_serializer);
+  i_isolate->read_only_heap()->NotifySnapshotCreated(&read_only_snapshot);
   return {WritePayload(startup_snapshot.RawData()),
           WritePayload(read_only_snapshot.RawData()),
           WritePayload(shared_space_snapshot.RawData())};
@@ -5296,6 +5311,48 @@ UNINITIALIZED_TEST(BreakPointAccessorContextSnapshot) {
 
   isolate->Dispose();
   delete[] blob.data;
+  FreeCurrentEmbeddedBlob();
+}
+
+UNINITIALIZED_TEST(CreateIsolateFromReadOnlySnapshot) {
+  auto working_builtins = [](v8::Isolate* isolate) {
+    v8::Isolate::Scope i_scope(isolate);
+    v8::HandleScope h_scope(isolate);
+    v8::Local<v8::Context> context = v8::Context::New(isolate);
+    v8::Context::Scope c_scope(context);
+    v8::Maybe<int32_t> result = CompileRun("(function(x){return +x+40})(\"2\")")
+                                    ->Int32Value(isolate->GetCurrentContext());
+    CHECK_EQ(42, result.FromJust());
+  };
+
+  v8::Isolate* isolate1 = TestSerializer::NewIsolateInitialized();
+  working_builtins(isolate1);
+  StartupBlobs blobs1 = Serialize(isolate1);
+  auto ro1 = SnapshotData(blobs1.read_only);
+
+  v8::Isolate* isolate2 = TestSerializer::NewIsolateFromReadOnlySnapshot(&ro1);
+  working_builtins(isolate2);
+  auto blobs2 = Serialize(isolate2);
+  auto ro2 = SnapshotData(blobs2.read_only);
+
+  v8::Isolate* isolate3 = TestSerializer::NewIsolateFromReadOnlySnapshot(&ro2);
+  working_builtins(isolate3);
+  auto blobs3 = Serialize(isolate3);
+  auto ro3 = SnapshotData(blobs3.read_only);
+
+  // The first snapshot is not stable since the serializer does not preserve the
+  // order of objects in the read only heap.
+  CHECK(blobs2.startup == blobs3.startup);
+  CHECK(blobs2.shared_space == blobs3.shared_space);
+  CHECK(blobs2.read_only == blobs3.read_only);
+
+  isolate1->Dispose();
+  isolate2->Dispose();
+  isolate3->Dispose();
+
+  blobs1.Dispose();
+  blobs2.Dispose();
+  blobs3.Dispose();
   FreeCurrentEmbeddedBlob();
 }
 

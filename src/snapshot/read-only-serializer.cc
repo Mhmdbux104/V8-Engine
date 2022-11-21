@@ -99,7 +99,14 @@ void ReadOnlySerializer::FinalizeSerialization() {
     if (IsNotMappedSymbol(object)) {
       CHECK(did_serialize_not_mapped_symbol_);
     } else {
-      CHECK_NOT_NULL(serialized_objects_.Find(object));
+      CHECK(serialized_objects_.Find(object) != nullptr ||
+            (
+                // When compiling builtins using an existing r/o snapshot
+                // constants will be re-created. At the moment this only affects
+                // heap numbers, since internalized strings are re-used.
+                !isolate()->initialized_from_snapshot() &&
+                isolate()->read_only_heap()->initialized_from_snapshot() &&
+                object.IsHeapNumber()));
     }
   }
 #endif
