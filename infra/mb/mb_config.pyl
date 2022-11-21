@@ -166,8 +166,8 @@
       'V8 Clusterfuzz Linux64 TSAN - release builder': 'release_x64_tsan',
       'V8 Clusterfuzz Linux64 UBSan - release builder':
           'release_x64_ubsan_recover',
-      'V8 Clusterfuzz Linux64 ASAN sandbox testing - release builder':
-          'release_x64_asan_sandbox_testing',
+      'V8 Clusterfuzz Linux64 ASAN testing - release builder':
+          'release_x64_asan_testing',
     },
     'client.v8.perf' : {
       'V8 Arm - builder - perf': 'official_arm',
@@ -555,7 +555,7 @@
       'v8_enable_slow_dchecks', 'v8_verify_csa'],
     'release_x64_webassembly_disabled': [
       'release_bot', 'x64', 'webassembly_disabled'],
-    'release_x64_asan_sandbox_testing': [
+    'release_x64_asan_testing': [
       'release_bot', 'x64', 'asan', 'symbolized', 'v8_expose_memory_corruption_api'],
 
     # Official configs for x64.
@@ -666,7 +666,7 @@
     },
 
     'arm64': {
-      'gn_args': 'target_cpu="arm64" v8_enable_sandbox=true',
+      'gn_args': 'target_cpu="arm64"',
     },
 
     'arm64_no_sandbox': {
@@ -861,7 +861,7 @@
     },
 
     'simulate_arm64': {
-      'gn_args': 'target_cpu="x64" v8_target_cpu="arm64" v8_enable_sandbox=true',
+      'gn_args': 'target_cpu="x64" v8_target_cpu="arm64"',
     },
 
     'simulate_arm64_no_sandbox': {
@@ -1026,7 +1026,7 @@
     },
 
     'x64': {
-      'gn_args': 'target_cpu="x64" v8_enable_sandbox=true',
+      'gn_args': 'target_cpu="x64"',
     },
 
     'x64_no_sandbox': {
