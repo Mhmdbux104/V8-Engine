@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "847791fc_a62351c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2022-11-21T17:08:59Z",
+      "side": 1,
+      "message": "Some self review",
+      "revId": "3767e0d9bf118942ca24cd1e0c20783c49107d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075d4b71_ab36aafc",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2022-11-21T17:08:59Z",
+      "side": 1,
+      "message": "not used, delete",
+      "revId": "3767e0d9bf118942ca24cd1e0c20783c49107d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8d898b_6e1b499d",
+        "filename": "src/builtins/cast.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2022-11-21T17:08:59Z",
+      "side": 1,
+      "message": "seems unnecessary and can be removed",
+      "revId": "3767e0d9bf118942ca24cd1e0c20783c49107d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "642c98d3_da2668eb",
+        "filename": "src/builtins/internal.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2022-11-21T17:08:59Z",
+      "side": 1,
+      "message": "not currently used, can be deleted",
+      "revId": "3767e0d9bf118942ca24cd1e0c20783c49107d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b571be43_cd6109e6",
+        "filename": "src/builtins/proxy-get-own-property-descriptor.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2022-11-21T17:08:59Z",
+      "side": 1,
+      "message": "would be fewer lines if this were inlined, though might be a bit harder to read",
+      "revId": "3767e0d9bf118942ca24cd1e0c20783c49107d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
