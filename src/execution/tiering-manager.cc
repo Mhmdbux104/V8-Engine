@@ -300,26 +300,23 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
     // Continue below and do a normal optimized compile as well.
   }
 
+  OptimizationDecision d = ShouldOptimize(function, calling_code_kind);
+
   // Baseline OSR uses a separate mechanism and must not be considered here,
   // therefore we limit to kOptimizedJSFunctionCodeKindsMask.
   // TODO(v8:7700): Change the condition below for Maglev OSR once it is
   // implemented.
-  if (IsRequestTurbofan(tiering_state) ||
-      function.HasAvailableCodeKind(CodeKind::TURBOFAN)) {
-    // OSR kicks in only once we've previously decided to tier up, but we are
-    // still in a lower-tier frame (this implies a long-running loop).
-    if (SmallEnoughForOSR(isolate_, function, calling_code_kind)) {
-      TryIncrementOsrUrgency(isolate_, function);
-    }
-
-    // Return unconditionally and don't run through the optimization decision
-    // again; we've already decided to tier up previously.
-    return;
+  if (!v8_flags.predictable && d.should_optimize() &&
+      SmallEnoughForOSR(isolate_, function, calling_code_kind)) {
+    TryIncrementOsrUrgency(isolate_, function);
   }
 
-  DCHECK(!IsRequestTurbofan(tiering_state));
-  DCHECK(!function.HasAvailableCodeKind(CodeKind::TURBOFAN));
-  OptimizationDecision d = ShouldOptimize(function, calling_code_kind);
+  if (IsRequestTurbofan(tiering_state) ||
+      function.HasAvailableCodeKind(CodeKind::TURBOFAN) ||
+      (function.feedback_vector().lazy_allocate() &&
+       function.feedback_vector().invocation_count() <= 1)) {
+    return;
+  }
   // We might be stuck in a baseline frame that wants to tier up to Maglev, but
   // is in a loop, and can't OSR, because Maglev doesn't have OSR. Allow it to
   // skip over Maglev by re-checking ShouldOptimize as if we were in Maglev.
@@ -410,6 +407,7 @@ void TieringManager::OnInterruptTick(Handle<JSFunction> function,
     JSFunction::CreateAndAttachFeedbackVector(isolate_, function,
                                               &is_compiled_scope);
     DCHECK(is_compiled_scope.is_compiled());
+    function->feedback_vector().set_lazy_allocate(true);
     // Also initialize the invocation count here. This is only really needed for
     // OSR. When we OSR functions with lazy feedback allocation we want to have
     // a non zero invocation count so we can inline functions.
