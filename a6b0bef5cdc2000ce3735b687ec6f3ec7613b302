@@ -16,6 +16,87 @@
       "message": "Thanks for these comments!\n\nI think there are other loops in builtins that might be benefit from loop unrolling, some in my minds are:\n1. LoadIC\u0027s polymorphic case: Given that `max_valid_polymorphic_map_count` is by default 4, we are able to completely avoid the loop by unrolling the loop by 4.\n2. StringBuiltinsAssembler::StringEqual_Loop\n\nDo you think we should do them in this CL or let pinpoint to evaluate the performance of current change?",
       "revId": "a6b0bef5cdc2000ce3735b687ec6f3ec7613b302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7bf30cd_a087d27a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T10:02:33Z",
+      "side": 1,
+      "message": "Let\u0027s land this CL first and experiment with other loops in a follow-up CLs.",
+      "parentUuid": "487f4552_c63a05de",
+      "revId": "a6b0bef5cdc2000ce3735b687ec6f3ec7613b302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85fd8414_62f82ba3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T10:02:33Z",
+      "side": 1,
+      "message": "lgtm with two more nits",
+      "revId": "a6b0bef5cdc2000ce3735b687ec6f3ec7613b302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b4746d_bd1a2ab0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 11996,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T10:02:33Z",
+      "side": 1,
+      "message": "Nit: Please define this variable here `TNode\u003cTIndex\u003e next_index` instead of reusing the same Node variable from the outside block.",
+      "range": {
+        "startLine": 11996,
+        "startChar": 6,
+        "endLine": 11996,
+        "endChar": 16
+      },
+      "revId": "a6b0bef5cdc2000ce3735b687ec6f3ec7613b302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08f63a3_ebaeede1",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 12004,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-21T10:02:33Z",
+      "side": 1,
+      "message": "Ditto: Please add a {} block around after_loop block body and `TNode\u003cTIndex\u003e next_index`.",
+      "range": {
+        "startLine": 12004,
+        "startChar": 4,
+        "endLine": 12004,
+        "endChar": 14
+      },
+      "revId": "a6b0bef5cdc2000ce3735b687ec6f3ec7613b302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
