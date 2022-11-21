@@ -7,6 +7,7 @@ ALL_VARIANT_FLAGS = {
     "assert_types": [["--assert-types"]],
     "code_serializer": [["--cache=code"]],
     "default": [[]],
+    "future_no_env_live": [["--future", "--no-analyze-environment-liveness"]],
     "future": [["--future"]],
     "gc_stats": [["--gc-stats=1"]],
     # Alias of exhaustive variants, but triggering new test framework features.

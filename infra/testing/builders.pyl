@@ -386,6 +386,7 @@
     'tests': [
       {'name': 'benchmarks', 'shards': 2},
       {'name': 'benchmarks', 'variant': 'extra'},
+      {'name': 'benchmarks', 'variant': 'future_no_env_live'},
       {'name': 'mjsunit_sp_frame_access', 'shards': 2},
       {'name': 'mozilla'},
       {'name': 'mozilla', 'variant': 'extra'},
@@ -537,6 +538,7 @@
       {'name': 'benchmarks'},
       {'name': 'benchmarks', 'variant': 'assert_types'},
       {'name': 'benchmarks', 'variant': 'extra'},
+      {'name': 'benchmarks', 'variant': 'future_no_env_live'},
       {'name': 'check-bytecode-baseline'},
       {'name': 'mozilla'},
       {'name': 'mozilla', 'variant': 'assert_types'},
@@ -1260,6 +1262,7 @@
       {'name': 'benchmarks'},
       {'name': 'benchmarks', 'variant': 'assert_types'},
       {'name': 'benchmarks', 'variant': 'extra'},
+      {'name': 'benchmarks', 'variant': 'future_no_env_live'},
       {'name': 'check-bytecode-baseline'},
       {'name': 'mjsunit_sp_frame_access'},
       {'name': 'mozilla'},
@@ -1339,6 +1342,7 @@
     'tests': [
       {'name': 'benchmarks'},
       {'name': 'benchmarks', 'variant': 'extra'},
+      {'name': 'benchmarks', 'variant': 'future_no_env_live'},
       {'name': 'mjsunit_sp_frame_access'},
       {'name': 'mozilla'},
       {'name': 'mozilla', 'variant': 'extra'},
