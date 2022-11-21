@@ -46,6 +46,30 @@
       },
       "revId": "dbbb59d0e60de498ca436ab8db3f485f0805249d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88da4750_24de7369",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-21T18:17:29Z",
+      "side": 0,
+      "message": "(See the code above where free_start was always nullptr for code objects)",
+      "parentUuid": "03f3a02e_6cd3dabc",
+      "range": {
+        "startLine": 1043,
+        "startChar": 43,
+        "endLine": 1043,
+        "endChar": 56
+      },
+      "revId": "dbbb59d0e60de498ca436ab8db3f485f0805249d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
