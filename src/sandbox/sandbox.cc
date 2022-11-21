@@ -17,10 +17,10 @@
 #include "src/sandbox/sandboxed-pointer.h"
 #include "src/utils/allocation.h"
 
-#if defined(V8_OS_WIN)
+#if defined(V8_OS_LINUX)
+#include <sys/resource.h>
+#elif defined(V8_OS_WIN)
 #include <windows.h>
-// This has to come after windows.h.
-#include <versionhelpers.h>  // For IsWindows8Point1OrGreater().
 #endif
 
 namespace v8 {
@@ -65,16 +65,27 @@ static Address DetermineAddressSpaceLimit() {
 
   // Assume virtual address space is split 50/50 between userspace and kernel.
   Address userspace_virtual_address_bits = virtual_address_bits - 1;
-  Address address_space_limit = 1ULL << userspace_virtual_address_bits;
+  Address hardware_limit = 1ULL << userspace_virtual_address_bits;
 
-#if defined(V8_OS_WIN_X64)
-  if (!IsWindows8Point1OrGreater()) {
-    // On Windows pre 8.1 userspace is limited to 8TB on X64. See
-    // https://docs.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases
-    address_space_limit = 8ULL * TB;
+  // Check if there is a software-imposed limits on the size of the virtual
+  // address space, for example due to the use or rlimits or if we are running
+  // on an older Windows version where user space is limited to 8TB:
+  // https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases).
+  Address software_limit = std::numeric_limits<Address>::max();
+#if defined(V8_OS_LINUX)
+  struct rlimit rlim;
+  int result = getrlimit(RLIMIT_AS, &rlim);
+  if (result == 0 && rlim.rlim_cur != RLIM_INFINITY) {
+    software_limit = rlim.rlim_cur;
   }
-#endif  // V8_OS_WIN_X64
+#elif defined(V8_OS_WIN)
+  SYSTEM_INFO info;
+  GetSystemInfo(&info);
+  software_limit =
+      reinterpret_cast<Address>(info.lpMaximumApplicationAddress) + 1;
+#endif
 
+  Address address_space_limit = std::min(hardware_limit, software_limit);
   return address_space_limit;
 }
 
