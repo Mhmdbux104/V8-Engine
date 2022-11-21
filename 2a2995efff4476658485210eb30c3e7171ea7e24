@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "2a2995efff4476658485210eb30c3e7171ea7e24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0dbff0a_06dcc810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-21T12:19:47Z",
+      "side": 1,
+      "message": "LGTM with nit.",
+      "revId": "2a2995efff4476658485210eb30c3e7171ea7e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a7bbcc_f9ede750",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-21T12:19:47Z",
+      "side": 1,
+      "message": "Please add a newline before this.",
+      "revId": "2a2995efff4476658485210eb30c3e7171ea7e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
