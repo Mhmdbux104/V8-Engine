@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59196c13_0e7515c5",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-21T09:44:01Z",
+      "side": 1,
+      "message": "That\u0027s why I added that comment. I have no idea what happens internally. The difference is 18 vs. 16MB. Which isn\u0027t much, so I could also just drop this confusing line and we live with the slightly larger size...",
+      "parentUuid": "6f230429_39b1bb43",
+      "range": {
+        "startLine": 327,
+        "startChar": 8,
+        "endLine": 327,
+        "endChar": 28
+      },
+      "revId": "53cd524bf0ad7b0f5d799756830f2d3e5d7db1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bda4138_be0c0618",
         "filename": "tools/gcmole/gcmole.py",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-21T05:27:31Z",
       "side": 1,
       "message": "nit: We could use an early return here to reduce method complexity?",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 9
+      },
+      "revId": "53cd524bf0ad7b0f5d799756830f2d3e5d7db1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5404d1a_8592b238",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-21T09:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bda4138_be0c0618",
       "range": {
         "startLine": 349,
         "startChar": 0,
