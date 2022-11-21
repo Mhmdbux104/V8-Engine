@@ -70,6 +70,30 @@
       },
       "revId": "dbbb59d0e60de498ca436ab8db3f485f0805249d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25709442_b5f979e9",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-21T19:06:34Z",
+      "side": 0,
+      "message": "Indeed, this was never supported: https://codereview.chromium.org/2109943003/",
+      "parentUuid": "88da4750_24de7369",
+      "range": {
+        "startLine": 1043,
+        "startChar": 43,
+        "endLine": 1043,
+        "endChar": 56
+      },
+      "revId": "dbbb59d0e60de498ca436ab8db3f485f0805249d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
