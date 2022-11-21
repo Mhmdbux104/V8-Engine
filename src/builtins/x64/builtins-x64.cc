@@ -978,6 +978,25 @@ void ResetFeedbackVectorOsrUrgency(MacroAssembler* masm,
           scratch);
 }
 
+void RequestConcurrentTurbofanIfMaybeHasOptimizedOsrCode(
+    MacroAssembler* masm, Register feedback_vector, Register scratch) {
+  Label end;
+  __ testb(FieldOperand(feedback_vector, FeedbackVector::kOsrStateOffset),
+           Immediate(FeedbackVector::MaybeHasOptimizedOsrCodeBit::kMask));
+  __ j(zero, &end, Label::kNear);
+  __ movw(scratch, FieldOperand(feedback_vector, FeedbackVector::kFlagsOffset));
+  __ testl(scratch, Immediate(FeedbackVector::LazyAllocateBit::kMask));
+  __ j(zero, &end, Label::kNear);
+  __ testl(scratch, Immediate(FeedbackVector::TieringStateBits::kMask));
+  __ j(not_zero, &end, Label::kNear);
+  __ orl(
+      scratch,
+      Immediate(static_cast<uint16_t>(TieringState::kRequestTurbofan_Concurrent)
+                << FeedbackVector::TieringStateBits::kShift));
+  __ movw(FieldOperand(feedback_vector, FeedbackVector::kFlagsOffset), scratch);
+  __ bind(&end);
+}
+
 }  // namespace
 
 // Generate code for entering a JS function with the interpreter.
@@ -1043,6 +1062,8 @@ void Builtins::Generate_InterpreterEntryTrampoline(
       &flags_need_processing);
 
   ResetFeedbackVectorOsrUrgency(masm, feedback_vector, kScratchRegister);
+  RequestConcurrentTurbofanIfMaybeHasOptimizedOsrCode(masm, feedback_vector,
+                                                      kScratchRegister);
 
   // Increment invocation count for the function.
   __ incl(
@@ -1550,6 +1571,8 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
       flags, feedback_vector, CodeKind::BASELINE, &flags_need_processing);
 
   ResetFeedbackVectorOsrUrgency(masm, feedback_vector, kScratchRegister);
+  RequestConcurrentTurbofanIfMaybeHasOptimizedOsrCode(masm, feedback_vector,
+                                                      kScratchRegister);
 
   // Increment invocation count for the function.
   __ incl(
