@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e882f9_bf6f8f40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-11-21T17:43:33Z",
+      "side": 1,
+      "message": "Let me know what you think of this CL. This gets rid of the last call to IsWindows8Point1OrGreater in sandbox.cc. However, this will now cause a CHECK failure on Linux if someone sets the RLIMIT_AS to less than 1TB. I\u0027d hope that few people do that, and maybe in that case it\u0027s actually good to point out that this configuration is less secure, (but maybe a CHECK failure is a bit harsh...?).",
+      "revId": "82b5b3cae3f76511f6846a9ab5ee4e41b466fa04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
