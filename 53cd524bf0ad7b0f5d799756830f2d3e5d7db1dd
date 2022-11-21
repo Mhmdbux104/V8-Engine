@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f484c993_c03978c5",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-21T10:51:38Z",
+      "side": 1,
+      "message": "The serialization is not yet added in this CL. I\u0027ve experimented with it in a more hacky experiment CL. The code of the call graph is the same though.\n\nNot for review:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4031547/1/tools/gcmole/gcmole.py#388",
+      "parentUuid": "88c68695_9c49457b",
+      "range": {
+        "startLine": 327,
+        "startChar": 8,
+        "endLine": 327,
+        "endChar": 28
+      },
+      "revId": "53cd524bf0ad7b0f5d799756830f2d3e5d7db1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bda4138_be0c0618",
         "filename": "tools/gcmole/gcmole.py",
         "patchSetId": 6
