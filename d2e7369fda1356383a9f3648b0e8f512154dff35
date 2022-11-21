@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b490674a_92933c6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-21T10:41:48Z",
+      "side": 1,
+      "message": "Not sure about this name change. We could keep that a while longer....",
+      "revId": "d2e7369fda1356383a9f3648b0e8f512154dff35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d31bb77_cb477414",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-11-21T09:59:38Z",
       "side": 1,
       "message": "does this change too?",
+      "range": {
+        "startLine": 128,
+        "startChar": 92,
+        "endLine": 128,
+        "endChar": 117
+      },
+      "revId": "d2e7369fda1356383a9f3648b0e8f512154dff35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2cde10_747659f9",
+        "filename": "builders/clusterfuzz.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-21T10:41:48Z",
+      "side": 1,
+      "message": "I would not change this name and definitely not the bucket, as clusterfuzz then requires an update as well and can\u0027t bisect through the build history.",
+      "parentUuid": "3d31bb77_cb477414",
       "range": {
         "startLine": 128,
         "startChar": 92,
