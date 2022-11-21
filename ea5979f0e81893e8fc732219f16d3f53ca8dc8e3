@@ -62,6 +62,30 @@
       },
       "revId": "ea5979f0e81893e8fc732219f16d3f53ca8dc8e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5ba68c_dfc3ea52",
+        "filename": "tools/gcmole/run-gcmole.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-21T09:03:52Z",
+      "side": 1,
+      "message": "Done. In principle, this whole script should go away... the code here is not really state of the art... but I put that to backlog as there is this bot dependency.",
+      "parentUuid": "2d53c361_120adfac",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "ea5979f0e81893e8fc732219f16d3f53ca8dc8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
