@@ -16,6 +16,125 @@
       "message": "PTAL",
       "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f794ff33_3ca7b4e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-21T09:08:18Z",
+      "side": 1,
+      "message": "Thanks a lot for fixing! LGTM with nits",
+      "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c6c2125_cd897149",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2864,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-21T09:08:18Z",
+      "side": 1,
+      "message": "Nit: Maybe add a comment here that explains that we can\u0027t forward strings here and need to keep the forwarding table.",
+      "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7733de7a_36ee14c0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2872,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-21T09:08:18Z",
+      "side": 1,
+      "message": "Nit: I would use singular here since this only operates on a single record and one forward object is marked here.",
+      "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11bba77f_241526c6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5302,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-21T09:08:18Z",
+      "side": 1,
+      "message": "Nit: Maybe add something like \"in case forwarding table couldn\u0027t be cleared\" or so.",
+      "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053ee1d6_bb4da331",
+        "filename": "src/objects/string-forwarding-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-21T09:08:18Z",
+      "side": 1,
+      "message": "Nit: Should we just split `UpdateAfterEvacuation` into `UpdateAfterEvacuationYoung` vs `UpdateAfterEvacuationFull`? The methods seem quite different (we could always continue to share code internally if needed - I suppose code duplication would be negligible). Not sure whether it is beneficial",
+      "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cab111dc_b777ed10",
+        "filename": "src/objects/string-forwarding-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-21T09:08:18Z",
+      "side": 1,
+      "message": "I suppose we don\u0027t need to update the forwarding string in a young GC because those strings are never in the young gen? If so, should we add a DCHECK+comment for this as well?",
+      "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698acfc3_4090b31b",
+        "filename": "src/objects/string-forwarding-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-21T09:08:18Z",
+      "side": 1,
+      "message": "That probably won\u0027t hold for minor MC. Should we just drop this DCHECK?",
+      "revId": "7c53bbcd52c41139bdfa74b55a73931a4daea83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
