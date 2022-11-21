@@ -450,6 +450,11 @@ extern enum MessageTemplate {
   kObjectGetterCallable,
   kObjectSetterCallable,
   kPropertyDescObject,
+  kProxyGetOwnPropertyDescriptorInvalid,
+  kProxyGetOwnPropertyDescriptorIncompatible,
+  kProxyGetOwnPropertyDescriptorNonExtensible,
+  kProxyGetOwnPropertyDescriptorNonConfigurable,
+  kProxyGetOwnPropertyDescriptorNonConfigurableWritable,
   ...
 }
 
