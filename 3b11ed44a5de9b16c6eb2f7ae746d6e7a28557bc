@@ -97,6 +97,30 @@
       },
       "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43585100_705fd663",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-22T10:57:15Z",
+      "side": 1,
+      "message": "There\u0027s many type traits available already:\n  https://source.chromium.org/chromium/chromium/src/+/main:v8/include/cppgc/type-traits.h\n  \nCan\u0027t we just pick one here? There\u0027s also similar traits already available in WTF to check whether a type is GCed.",
+      "parentUuid": "bf388e0a_da7cac2f",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
