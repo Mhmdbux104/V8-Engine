@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4f0a99c_75863904",
+        "filename": "src/init/setup-isolate-full.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-22T13:52:50Z",
+      "side": 0,
+      "message": "I find it nicer to have the difference in the api, rather than passing it as args. I find it very confusing to have a method `SetupHeap` that does not set up the heap if you happen to pass false. So now I have: `SetupBuiltins,SetupHeap,SetupFromSnapshot`. When previously create_heap_objects was true, now we call `SetupBuiltins` and `SetupHeap`. In the other case we only call `SetupFromSnapshot`. The behavior is exactly the same as before, except with this refactoring we exclude two potential problems: (1) the \"create_heap_objects\" state is not duplicated anymore in Isolate::Init and the delegate. (2) previously they could potentially disagree, which would be nonsensical.",
+      "parentUuid": "f935f38a_302f67a6",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "7a8d00c38242dd809d82df83218c0390bb0048e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1281d84_1166f502",
         "filename": "src/init/setup-isolate-full.cc",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-10T12:04:44Z",
       "side": 0,
       "message": "As in the function above: `, bool create_heap_objects` and ...",
+      "range": {
+        "startLine": 25,
+        "startChar": 37,
+        "endLine": 25,
+        "endChar": 47
+      },
+      "revId": "7a8d00c38242dd809d82df83218c0390bb0048e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d81892_e46de6c4",
+        "filename": "src/init/setup-isolate-full.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-22T13:52:50Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "d1281d84_1166f502",
       "range": {
         "startLine": 25,
         "startChar": 37,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-10T12:04:44Z",
       "side": 0,
       "message": "`create_heap_objects`",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "7a8d00c38242dd809d82df83218c0390bb0048e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a14c76_9d4fd191",
+        "filename": "src/init/setup-isolate-full.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-22T13:52:50Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "453b11fa_fbaad4e5",
       "range": {
         "startLine": 26,
         "startChar": 6,

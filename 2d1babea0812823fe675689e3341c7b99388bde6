@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48b0402c_dcbef756",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4313,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-22T13:52:50Z",
+      "side": 1,
+      "message": "The verification was not removed but moved to the SetupBuiltinsInternal. It\u0027s better there, because e.g. we forgot to call it in the test delegate.\n\nre. state see #15.",
+      "parentUuid": "933e719d_95ac1087",
+      "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28ade9f9_660e0e23",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 5
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95032f42_e5d72041",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4334,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-22T13:52:50Z",
+      "side": 1,
+      "message": "removed this one for now.",
+      "parentUuid": "28ade9f9_660e0e23",
+      "range": {
+        "startLine": 4334,
+        "startChar": 41,
+        "endLine": 4334,
+        "endChar": 45
+      },
+      "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "499aeccf_d3e631f2",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 5
@@ -71,6 +113,24 @@
       "writtenOn": "2022-11-10T12:04:44Z",
       "side": 1,
       "message": "Same as above but \"false\".",
+      "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a654ac_6afcafd5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4341,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-22T13:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "499aeccf_d3e631f2",
       "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be688a2c_788628bf",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-22T13:52:50Z",
+      "side": 1,
+      "message": "removed again, since I don\u0027t need it after all.",
+      "parentUuid": "456f20c7_0d52b953",
+      "range": {
+        "startLine": 665,
+        "startChar": 7,
+        "endLine": 665,
+        "endChar": 21
+      },
+      "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24fc66bb_64633627",
         "filename": "test/cctest/setup-isolate-for-tests.cc",
         "patchSetId": 5
@@ -111,6 +195,30 @@
       "writtenOn": "2022-11-10T12:04:44Z",
       "side": 1,
       "message": "I think we can remove this class and make the SetupIsolateDelegate class just a collection of static methods.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c9d0b2_192593da",
+        "filename": "test/cctest/setup-isolate-for-tests.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-22T13:52:50Z",
+      "side": 1,
+      "message": "we need virtual methods, since we don\u0027t want to add this to actual v8, only to cctest and mksnapshot.",
+      "parentUuid": "24fc66bb_64633627",
       "range": {
         "startLine": 12,
         "startChar": 5,
