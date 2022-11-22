@@ -53,6 +53,8 @@ template <typename T>
 class GarbageCollected {
  public:
   using IsGarbageCollectedTypeMarker = void;
+  // Used by Chrome's callback system to ban potentially unsafe uses.
+  using DisallowBaseUnretainedMarker = void;
   using ParentMostGarbageCollectedType = T;
 
   // Must use MakeGarbageCollected.
