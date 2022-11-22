@@ -16,6 +16,29 @@
       "message": "PTAL\nThanks!",
       "revId": "6f82c794e3aed17a8e20816c4639fdec931d741c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1353884c_39561a4b",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-22T18:48:43Z",
+      "side": 1,
+      "message": "Could you not rather implement this in extract_tags? That function is only used in this file, but lives in the util file. IMO it should live here and contain any logic needed to extract tags. IIUC, the only two list tags are for flags and variant flags. Maybe both should get this order preservation? E.g. variant_flag tags and a variant_flags list as well?",
+      "range": {
+        "startLine": 56,
+        "startChar": 27,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "6f82c794e3aed17a8e20816c4639fdec931d741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
