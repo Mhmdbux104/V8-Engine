@@ -121,6 +121,30 @@
       },
       "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423f453d_8ca95f45",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-22T15:34:25Z",
+      "side": 1,
+      "message": "Specifically, I think the `IsGarbageCollectedOrMixinType` trait is the one to use here as it covers both GarbageCollected and GarbageCollectedMixin types (the marker in this CL is missing the mixin case).\n\nIf we have to use a marker, can we reuse the already existing marker at line 55? It\u0027s identical to the one you added, just with a different name.",
+      "parentUuid": "43585100_705fd663",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
