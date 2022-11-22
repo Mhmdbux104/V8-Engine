@@ -16,6 +16,24 @@
       "message": "Hi Andreas,\n\nThew newly added test crashes on PPC with this message:\n```\n# Fatal process OOM in Exceeding maximum wasm code space size\n```\nas PPC has a smaller code space size:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/common/globals.h;l\u003d395\n\nShould we just skip the test or do you recommend a different type of fix?",
       "revId": "4c3e4e1109489477079c70b112114234674aa91f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7d8beb_a5eed061",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-22T21:02:33Z",
+      "side": 1,
+      "message": "As PPC is not maintained by the V8 team, we are always fine with you skipping tests. It\u0027s your call if this is something you want to support or not.\n\nIn this case the crash happens because the \"overhead\" (computed from the jump table sizes) for the \u003e1M functions exceeds half of the maximum code space size (16MB on PPC).\nIn particular, the far jump table is pretty big on PPC (12 instructions per slot, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/jump-table-assembler.h;l\u003d211;drc\u003d7473aada23e43186bbbd4491f8f7f5630e34e109). That\u0027s a lot more than on other platforms. Maybe this is something you could optimize. You would have to find a shorter instruction sequence here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/jump-table-assembler.cc;l\u003d331;drc\u003d74175dfafd4218f63f64f46580cc9bf9dd843d91\n(or prove that the existing sequence can not actually generate 12 instructions, given e.g. the range of possible function indexes).\n\nIf this is not possible then skipping the test is the only thing you can do.",
+      "parentUuid": "6fef06ab_482ebdba",
+      "revId": "4c3e4e1109489477079c70b112114234674aa91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
