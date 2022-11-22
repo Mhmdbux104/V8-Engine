@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8933efe_849d2b04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T15:12:21Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "5c8a0387cdb5a0e289546a27c3849ef3a4551f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a5fbe2_ae194fec",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T15:12:21Z",
+      "side": 1,
+      "message": "You can save a couple of cycles by using `vas` variable from outside the lambda or by storing it in a field.",
+      "revId": "5c8a0387cdb5a0e289546a27c3849ef3a4551f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
