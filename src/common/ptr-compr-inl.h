@@ -110,15 +110,15 @@ void V8HeapCompressionScheme::ProcessIntermediatePointers(
 // static
 Address ExternalCodeCompressionScheme::PrepareCageBaseAddress(
     Address on_heap_addr) {
-  return RoundDown<kPtrComprCageBaseAlignment>(on_heap_addr);
+  return RoundDown<kMinExpectedOSPageSize>(on_heap_addr);
 }
 
 // static
 Address ExternalCodeCompressionScheme::GetPtrComprCageBaseAddress(
     PtrComprCageBase cage_base) {
   Address base = cage_base.address();
-  base = reinterpret_cast<Address>(V8_ASSUME_ALIGNED(
-      reinterpret_cast<void*>(base), kPtrComprCageBaseAlignment));
+  base = reinterpret_cast<Address>(
+      V8_ASSUME_ALIGNED(reinterpret_cast<void*>(base), kMinExpectedOSPageSize));
   return base;
 }
 
@@ -133,7 +133,7 @@ void ExternalCodeCompressionScheme::InitBase(Address base) {
 // static
 Address ExternalCodeCompressionScheme::base() {
   return reinterpret_cast<Address>(V8_ASSUME_ALIGNED(
-      reinterpret_cast<void*>(base_), kPtrComprCageBaseAlignment));
+      reinterpret_cast<void*>(base_), kMinExpectedOSPageSize));
 }
 #endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 
@@ -159,13 +159,23 @@ Address ExternalCodeCompressionScheme::DecompressTaggedPointer(
 #else
   Address cage_base = GetPtrComprCageBaseAddress(on_heap_addr);
 #endif
-  return cage_base + static_cast<Address>(raw_value);
+  Address diff = static_cast<Address>(static_cast<uint32_t>(raw_value)) -
+                 static_cast<Address>(static_cast<uint32_t>(cage_base));
+  // The cage base value was chosen such that it's less or equal than any
+  // pointer in the cage, thus if we got a negative diff then it means that
+  // the decompressed value is off by 4GB.
+  if (static_cast<intptr_t>(diff) < 0) {
+    diff += size_t{4} * GB;
+  }
+  DCHECK(is_uint32(diff));
+  return cage_base + diff;
 }
 
 // static
 template <typename TOnHeapAddress>
 Address ExternalCodeCompressionScheme::DecompressTaggedAny(
     TOnHeapAddress on_heap_addr, Tagged_t raw_value) {
+  if (HAS_SMI_TAG(raw_value)) return DecompressTaggedSigned(raw_value);
   return DecompressTaggedPointer(on_heap_addr, raw_value);
 }
 
