@@ -1777,17 +1777,34 @@ ParserBase<Impl>::ParsePropertyOrPrivatePropertyName() {
     //
     // Here, we check if this is a new private name reference in a top
     // level function and throw an error if so.
-    PrivateNameScopeIterator private_name_scope_iter(scope());
+    Scope* current_scope = scope();
+    PrivateNameScopeIterator private_name_scope_iter(current_scope);
     // Parse the identifier so that we can display it in the error message
     name = impl()->GetIdentifier();
-    if (private_name_scope_iter.Done()) {
+
+    // In debug-evaluate, we relax the private name resolution to enable
+    // evaluation of obj.#member outside the class bodies.
+    bool allows_extraordinary_private_name_access =
+        flags().allows_extraordinary_private_name_access();
+    if (private_name_scope_iter.Done() &&
+        !allows_extraordinary_private_name_access) {
       impl()->ReportMessageAt(Scanner::Location(pos, pos + 1),
                               MessageTemplate::kInvalidPrivateFieldResolution,
                               impl()->GetRawNameFromIdentifier(name));
       return impl()->FailureExpression();
     }
-    key =
-        impl()->ExpressionFromPrivateName(&private_name_scope_iter, name, pos);
+
+    VariableProxy* proxy = factory()->ast_node_factory()->NewVariableProxy(
+        impl()->GetRawNameFromIdentifier(name), NORMAL_VARIABLE, pos);
+    if (private_name_scope_iter.Done()) {
+      // In debug evaluate, resolve the proxy with dynamic lookup if there are
+      // no valid class scopes in the scope chain for the proxy.
+      DCHECK(allows_extraordinary_private_name_access);
+      current_scope->ForceDynamicLookup(proxy);
+    } else {
+      private_name_scope_iter.AddUnresolvedPrivateName(proxy);
+    }
+    key = impl()->ExpressionFromPrivateVariable(proxy);
   } else {
     ReportUnexpectedToken(next);
     return impl()->FailureExpression();
@@ -4805,8 +4822,16 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteral(
     class_info.instance_members_scope->set_end_position(end_pos);
   }
 
-  VariableProxy* unresolvable = class_scope->ResolvePrivateNamesPartially();
+  bool allows_extraordinary_private_name_access =
+      flags().allows_extraordinary_private_name_access();
+  VariableProxy* unresolvable = class_scope->ResolvePrivateNamesPartially(
+      allows_extraordinary_private_name_access);
+
   if (unresolvable != nullptr) {
+    // In debug-evaluate, we relax the private name resolution to enable
+    // evaluation of obj.#member outside the class bodies. The private name
+    // will be looked up at runtime.
+    DCHECK(!allows_extraordinary_private_name_access);
     impl()->ReportMessageAt(Scanner::Location(unresolvable->position(),
                                               unresolvable->position() + 1),
                             MessageTemplate::kInvalidPrivateFieldResolution,
