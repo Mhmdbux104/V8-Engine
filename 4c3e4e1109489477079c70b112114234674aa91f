@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fef06ab_482ebdba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-11-22T20:14:22Z",
+      "side": 1,
+      "message": "Hi Andreas,\n\nThew newly added test crashes on PPC with this message:\n```\n# Fatal process OOM in Exceeding maximum wasm code space size\n```\nas PPC has a smaller code space size:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/common/globals.h;l\u003d395\n\nShould we just skip the test or do you recommend a different type of fix?",
+      "revId": "4c3e4e1109489477079c70b112114234674aa91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
