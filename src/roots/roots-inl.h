@@ -120,6 +120,22 @@ Address ReadOnlyRoots::at(RootIndex root_index) const {
   return *GetLocation(root_index);
 }
 
+Handle<HeapNumber> ReadOnlyRoots::get_number(double value) {
+#define NUMBER_GETTER(val, name) \
+  if (value == val) return name##_handle();
+  STRONG_READ_ONLY_HEAP_NUMBER_VALUE_LIST(NUMBER_GETTER)
+#undef NUMBER_GETTER
+  UNREACHABLE();
+}
+
+bool ReadOnlyRoots::contains_number(double value) {
+#define NUMBER_GETTER(val, name) \
+  if (value == val) return true;
+  STRONG_READ_ONLY_HEAP_NUMBER_VALUE_LIST(NUMBER_GETTER)
+#undef NUMBER_GETTER
+  return false;
+}
+
 }  // namespace internal
 }  // namespace v8
 

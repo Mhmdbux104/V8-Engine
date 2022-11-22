@@ -20,6 +20,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/smi.h"
 #include "src/snapshot/read-only-deserializer.h"
+#include "src/snapshot/snapshot-data.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -111,6 +112,17 @@ void ReadOnlyHeap::SetUp(Isolate* isolate,
   }
 }
 
+void ReadOnlyHeap::NotifySnapshotCreated(SnapshotData* read_only_snapshot) {
+  if (IsReadOnlySpaceShared()) {
+    base::MutexGuard guard(read_only_heap_creation_mutex_.Pointer());
+    std::shared_ptr<ReadOnlyArtifacts> artifacts =
+        read_only_artifacts_.Get().lock();
+    if (artifacts) {
+      artifacts->InitializeChecksum(read_only_snapshot);
+    }
+  }
+}
+
 void ReadOnlyHeap::DeserializeIntoIsolate(Isolate* isolate,
                                           SnapshotData* read_only_snapshot_data,
                                           bool can_rehash) {
@@ -145,7 +157,8 @@ ReadOnlyHeap* ReadOnlyHeap::CreateInitalHeapForBootstrapping(
   } else {
     std::unique_ptr<SoleReadOnlyHeap> sole_ro_heap(
         new SoleReadOnlyHeap(ro_space));
-    // The global shared ReadOnlyHeap is only used without pointer compression.
+    // The global shared ReadOnlyHeap is used with shared cage and if pointer
+    // compression is disabled.
     SoleReadOnlyHeap::shared_ro_heap_ = sole_ro_heap.get();
     ro_heap = std::move(sole_ro_heap);
   }
