@@ -16,6 +16,23 @@
       "message": "Also see https://chromium-review.googlesource.com/c/chromium/src/+/4038606. Assuming this rolls in relatively soon, there should be no breakage. I will add a nocompile test on the Chrome side after v8 rolls.",
       "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5422e0_411c52c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115916
+      },
+      "writtenOn": "2022-11-22T08:35:42Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
