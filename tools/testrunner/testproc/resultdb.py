@@ -52,8 +52,21 @@ class ResultDBIndicator(ProgressIndicator):
       # Protobuf strings can have len == 2**32.
       rdb_result.update(summaryHtml=f'<pre>{sanitized}</pre>')
     record = base_test_record(test, result, run)
+    capture_flag_order(record)
     rdb_result.update(tags=extract_tags(record))
     self.rpc.send(rdb_result)
+
+
+def capture_flag_order(record):
+  # ResultDB does not guarantee order preservation in key/value pairs
+  # with repeaded key. To record the order we will concatenate the flags.
+  # We also want to keep exposing flags invidually for ease of querying.
+  # In test record:
+  #  - rename 'flags' key to 'flag'  and
+  #  - store the concatenated flags under the old key
+  flags = record.pop('flags')
+  record['flag'] = flags
+  record['flags'] = ' '.join(flags)
 
 
 def rdb_sink():
