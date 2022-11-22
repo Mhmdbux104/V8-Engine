@@ -65,6 +65,9 @@ export class CodeMap {
    */
   pages_ = new Set();
 
+  constructor(useBigInt=false) {
+    this.useBigInt = useBigInt;
+  }
 
   /**
    * Adds a code entry that might overlap with static code (e.g. for builtins).
@@ -73,7 +76,9 @@ export class CodeMap {
    * @param {CodeEntry} codeEntry Code entry object.
    */
   addAnyCode(start, codeEntry) {
-    const pageAddr = (start / kPageSize) | 0;
+    let pageAddr;
+    if (this.useBigInt) pageAddr = (start / BigInt(kPageSize)) | 0n;
+    else pageAddr = (start / kPageSize) | 0;
     if (!this.pages_.has(pageAddr)) return this.addCode(start, codeEntry);
     // We might have loaded static code (builtins, bytecode handlers)
     // and we get more information later in v8.log with code-creation events.
@@ -147,8 +152,10 @@ export class CodeMap {
    * @private
    */
   markPages_(start, end) {
-    for (let addr = start; addr <= end; addr += kPageSize) {
-      this.pages_.add((addr / kPageSize) | 0);
+    let page_size = this.useBigInt ? BigInt(kPageSize) : kPageSize;
+    for (let addr = start; addr <= end; addr += page_size) {
+      if (this.useBigInt) this.pages_.add((addr / page_size) | 0n);
+      else this.pages_.add((addr / page_size) | 0);
     }
   }
 
@@ -157,13 +164,16 @@ export class CodeMap {
    */
   deleteAllCoveredNodes_(tree, start, end) {
     const to_delete = [];
-    let addr = end - 1;
+    let addr;
+    if (this.useBigInt) addr = end - 1n;
+    else addr = end - 1;
     while (addr >= start) {
       const node = tree.findGreatestLessThan(addr);
       if (node === null) break;
       const start2 = node.key, end2 = start2 + node.value.size;
       if (start2 < end && start < end2) to_delete.push(start2);
-      addr = start2 - 1;
+      if (this.useBigInt) addr = start2 - 1n;
+      else addr = start2 - 1;
     }
     for (let i = 0, l = to_delete.length; i < l; ++i) tree.remove(to_delete[i]);
   }
@@ -191,7 +201,9 @@ export class CodeMap {
    * @param {number} addr Address.
    */
   findAddress(addr) {
-    const pageAddr = (addr / kPageSize) | 0;
+    let pageAddr;
+    if (this.useBigInt) pageAddr = (addr / BigInt(kPageSize)) | 0n;
+    else pageAddr = (addr / kPageSize) | 0;
     if (this.pages_.has(pageAddr)) {
       // Static code entries can contain "holes" of unnamed code.
       // In this case, the whole library is assigned to this address.
