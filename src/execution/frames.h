@@ -186,9 +186,10 @@ class StackFrame {
     intptr_t type = marker >> kSmiTagSize;
     // TODO(petermarshall): There is a bug in the arm simulators that causes
     // invalid frame markers.
-#if (defined(USE_SIMULATOR) &&                        \
-     (V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_ARM)) || \
-    (V8_TARGET_ARCH_RISCV32 || V8_TARGET_ARCH_RISCV64)
+#if (defined(USE_SIMULATOR) &&                           \
+     (V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_ARM)) ||    \
+    (V8_TARGET_ARCH_RISCV32 || V8_TARGET_ARCH_RISCV64 || \
+     V8_TARGET_ARCH_LOONG64 || V8_TARGET_ARCH_MIPS64)
     if (static_cast<uintptr_t>(type) >= Type::NUMBER_OF_TYPES) {
       // Appease UBSan.
       return Type::NUMBER_OF_TYPES;
