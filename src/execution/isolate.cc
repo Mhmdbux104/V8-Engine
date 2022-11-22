@@ -4313,11 +4313,15 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     using ComprScheme = ExternalCodeCompressionScheme;
     Address base = code_cage->base();
     Address last = base + code_cage->size() - 1;
+    Address upper_bound = base + kPtrComprCageReservationSize - 1;
     PtrComprCageBase code_cage_base{code_cage_base_};
     CHECK_EQ(base, ComprScheme::DecompressTaggedPointer(
                        code_cage_base, ComprScheme::CompressTagged(base)));
     CHECK_EQ(last, ComprScheme::DecompressTaggedPointer(
                        code_cage_base, ComprScheme::CompressTagged(last)));
+    CHECK_EQ(upper_bound,
+             ComprScheme::DecompressTaggedPointer(
+                 code_cage_base, ComprScheme::CompressTagged(upper_bound)));
   }
 #endif  // V8_EXTERNAL_CODE_SPACE
 
