@@ -16,6 +16,200 @@
       "message": "ptal",
       "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a05c9947_65c058a3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4293,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T17:30:15Z",
+      "side": 1,
+      "message": "You might need to add `USE(result);` to suppress the unused variable error in release mode.",
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab493ec1_2b0e935c",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T17:30:15Z",
+      "side": 1,
+      "message": "We can probably rely on a new DCHECK in `NewHeapNumberForCodeAssembler` to not forget adding the RO heap number to the roots and keep on using this method for allocating RO heap numbers.",
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3f2591_158c5a19",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T17:30:15Z",
+      "side": 1,
+      "message": "... and thus avoid adding these variants.",
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d21a61d9_7d6ab3bc",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T17:30:15Z",
+      "side": 1,
+      "message": "Please rename it to CreateInitialMutableObjects.",
+      "range": {
+        "startLine": 1811,
+        "startChar": 7,
+        "endLine": 1811,
+        "endChar": 27
+      },
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af50579_4d858936",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T17:30:15Z",
+      "side": 1,
+      "message": "Please add {} around the body.",
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de17c51_8b30d1db",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T17:30:15Z",
+      "side": 1,
+      "message": "Hmmm... actually, we are not supposed to modify this canonical object. Please allocate it in RO space too.",
+      "range": {
+        "startLine": 142,
+        "startChar": 54,
+        "endLine": 142,
+        "endChar": 74
+      },
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726a7b29_fce1b4ca",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T17:30:15Z",
+      "side": 1,
+      "message": "Since it doesn\u0027t fit one line anymore please add {} around the body.",
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "198d0f0f_de57601c",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T17:30:15Z",
+      "side": 1,
+      "message": "Since you added it to the roots list you can now use the respective setter: `set_empty_symbol_table(*empty_symbol_table);` (accessors are auto generated from the ROOTS_LIST macro).",
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e4df51_0c81cbb7",
+        "filename": "src/roots/roots-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T17:30:15Z",
+      "side": 1,
+      "message": "Please merge the two functions into one find_number and let it return empty handle if it didn\u0027t find the value (`return {};`). On the caller side you can check it via .is_null() function.",
+      "range": {
+        "startLine": 123,
+        "startChar": 34,
+        "endLine": 123,
+        "endChar": 44
+      },
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e15715_3343864b",
+        "filename": "src/roots/roots-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T17:30:15Z",
+      "side": 1,
+      "message": "Unfortunately this will not work for -0 and for NaNs.\nI think the bullet-proof way would be to go over the HeapNumber roots and check the value inside as a bit pattern (see IsMinusZero).\nSo, instead of creating a STRONG_READ_ONLY_HEAP_NUMBER_VALUE_LIST list you can just introduce RootIndex::kFirstHeapNumberRoot/kLastHeapNumberRoot and use the loop (assuming that are all grouped together).\nNot having the list might be simpler than maintaining two occurences (as the ROOTS_LIST also has them).",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 18
+      },
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

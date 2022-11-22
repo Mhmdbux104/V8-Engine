@@ -463,6 +463,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4560649_fc514a5c",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T17:30:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9149ca98_5079df2f",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ff4464e_670f708f",
@@ -686,6 +704,24 @@
       "writtenOn": "2022-11-22T13:57:21Z",
       "side": 1,
       "message": "move these heap nrs to the roots table and enforce their usage in allocate function",
+      "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c55d42a_ba7567c9",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T17:30:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b771b012_03added8",
       "revId": "3b46073cfded73ba2a60a04f4297bae77dac13f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
