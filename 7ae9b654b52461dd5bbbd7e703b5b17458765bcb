@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a41f7ae_c4e0a9c5",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1549608
+      },
+      "writtenOn": "2022-11-22T07:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d8eadf6_1f982b4f",
+      "range": {
+        "startLine": 251,
+        "startChar": 5,
+        "endLine": 251,
+        "endChar": 18
+      },
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7903c41a_6fd72356",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-21T17:54:23Z",
       "side": 1,
       "message": "nit: please mention string here as well.",
+      "range": {
+        "startLine": 625,
+        "startChar": 18,
+        "endLine": 625,
+        "endChar": 21
+      },
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "721a38f8_2ad9bc8c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1549608
+      },
+      "writtenOn": "2022-11-22T07:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7903c41a_6fd72356",
       "range": {
         "startLine": 625,
         "startChar": 18,
@@ -110,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2f7eec_21f05c1f",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1549608
+      },
+      "writtenOn": "2022-11-22T07:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d54366cf_99b81795",
+      "range": {
+        "startLine": 295,
+        "startChar": 6,
+        "endLine": 295,
+        "endChar": 43
+      },
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f0d9dc1_a7851cc0",
@@ -123,6 +195,30 @@
       "writtenOn": "2022-11-21T17:54:23Z",
       "side": 1,
       "message": "This should probably be kSeqOneByteStringTag.",
+      "range": {
+        "startLine": 5246,
+        "startChar": 58,
+        "endLine": 5246,
+        "endChar": 75
+      },
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f2015fc_1ff0eb24",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5246,
+      "author": {
+        "id": 1549608
+      },
+      "writtenOn": "2022-11-22T07:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0d9dc1_a7851cc0",
       "range": {
         "startLine": 5246,
         "startChar": 58,
@@ -216,6 +312,30 @@
       "writtenOn": "2022-11-21T17:54:23Z",
       "side": 1,
       "message": "nit: 2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c3552ec_8bda46f6",
+        "filename": "test/mjsunit/compiler/fast-api-calls-string.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1549608
+      },
+      "writtenOn": "2022-11-22T07:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68a3550e_9213a5a3",
       "range": {
         "startLine": 1,
         "startChar": 13,
