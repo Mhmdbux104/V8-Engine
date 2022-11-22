@@ -73,6 +73,30 @@
       },
       "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf388e0a_da7cac2f",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001168
+      },
+      "writtenOn": "2022-11-22T09:06:23Z",
+      "side": 1,
+      "message": "I did consider that originally, but:\n\n1. It makes all Chrome usage a bit harder (because Chrome can just use DISALLOW_UNRETAINED inline in the class decl instead of configuring a trait)\n\n2. It is possible to write traits to match class hierarchies (e.g. all classes derived from GarbageCollected\u003cT\u003e), but it\u0027s also easier to make mistakes when template stuff is involved. I felt that for something like this, it\u0027s better to have it be as simple and reliable as possible.\n\n3. We /could/ support both traits and the marker but... ugh :)\n\nI\u0027m guessing that if blink::GarbageCollected isn\u0027t just a type alias, that could lead to some annoying build issues when passing it back and forth between v8 code which only expects a cppgc::GarbageCollected...",
+      "parentUuid": "2f6af49d_dacd37e9",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
