@@ -1886,6 +1886,9 @@ void StraightForwardRegisterAllocator::MergeRegisterValues(ControlNode* control,
     if (node != nullptr && !node->is_loadable() && !node->has_register()) {
       // If we have a node already, but can't load it here, we must be in a
       // liveness hole for it, so nuke the merge state.
+      // If we jump backwards the value has to be loadable since we can't be in
+      // a liveness hole.
+      CHECK(!control->Is<JumpLoop>());
       // This can only happen for conversion nodes, as they can split and take
       // over the liveness of the node they are converting.
       // TODO(v8:7700): Overeager DCHECK.
