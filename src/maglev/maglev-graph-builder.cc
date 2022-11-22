@@ -396,6 +396,12 @@ constexpr bool BinaryOperationHasFloat64FastPath() {
     case Operation::kSubtract:
     case Operation::kMultiply:
     case Operation::kDivide:
+    case Operation::kEqual:
+    case Operation::kStrictEqual:
+    case Operation::kLessThan:
+    case Operation::kLessThanOrEqual:
+    case Operation::kGreaterThan:
+    case Operation::kGreaterThanOrEqual:
       return true;
     default:
       return false;
@@ -404,7 +410,7 @@ constexpr bool BinaryOperationHasFloat64FastPath() {
 
 }  // namespace
 
-// MAP_OPERATION_TO_NODES are tuples with the following format:
+// MAP_OPERATION_TO_NODES are tuplFloat64LessThanes with the following format:
 // - Operation name,
 // - Int32 operation node,
 // - Identity of int32 operation (e.g, 0 for add/sub and 1 for mul/div), if it
@@ -437,6 +443,14 @@ constexpr bool BinaryOperationHasFloat64FastPath() {
   V(Subtract, Float64Subtract)           \
   V(Multiply, Float64Multiply)           \
   V(Divide, Float64Divide)
+
+#define MAP_COMPARE_OPERATION_TO_FLOAT64_NODE(V) \
+  V(Equal, Float64Equal)                         \
+  V(StrictEqual, Float64StrictEqual)             \
+  V(LessThan, Float64LessThan)                   \
+  V(LessThanOrEqual, Float64LessThanOrEqual)     \
+  V(GreaterThan, Float64GreaterThan)             \
+  V(GreaterThanOrEqual, Float64GreaterThanOrEqual)
 
 template <Operation kOperation>
 static constexpr base::Optional<int> Int32Identity() {
@@ -474,6 +488,7 @@ struct Float64NodeForHelper;
     using type = OpNode;                          \
   };
 MAP_OPERATION_TO_FLOAT64_NODE(SPECIALIZATION)
+MAP_COMPARE_OPERATION_TO_FLOAT64_NODE(SPECIALIZATION)
 #undef SPECIALIZATION
 
 template <Operation kOperation>
