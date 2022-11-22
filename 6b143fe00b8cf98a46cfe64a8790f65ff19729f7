@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1aa4bad_406f592d",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-11-22T06:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d9baeff_8aae62ed",
+      "range": {
+        "startLine": 124,
+        "startChar": 24,
+        "endLine": 124,
+        "endChar": 58
+      },
+      "revId": "6b143fe00b8cf98a46cfe64a8790f65ff19729f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3986ada1_7e27e92d",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-21T11:58:11Z",
       "side": 1,
       "message": "I think a more neutral name for these inputs makes more sense, since they are not necessarily true or false at all. How about `value0` and `value1`.\nThen we could also rename `if_true` to `predecessor0` and `if_false` to `predecessor1`. And the final check could become\n```\n  Int32Matcher mvalue0(value0);\n  Int32Matcher mvalue1(value1);\n  Node* predecessor_true;\n  Node* predecessor_false;\n  if (mvalue0.Is(1) \u0026\u0026 mvalue1.Is(0)) {\n    predecessor_true \u003d predecessor0;\n    predecessor_false \u003d predecessor1;\n  } else if (mvtrue.Is(0) \u0026\u0026 mvfalse.Is(1)) {\n    predecessor_true \u003d predecessor1;\n    predecessor_false \u003d predecessor0;\n  } else {\n    return false;\n  }\n  for (Edge edge : branch_true-\u003euse_edges()) {\n    edge.UpdateTo(predecessor_true);\n  }\n  for (Edge edge : branch_false-\u003euse_edges()) {\n    edge.UpdateTo(predecessor_false);\n  }\n```\nI think this expresses the idea more clearly that we want to match a control projection with a fitting control predecessor.",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 13
+      },
+      "revId": "6b143fe00b8cf98a46cfe64a8790f65ff19729f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9baff2d0_28f9a72d",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-11-22T06:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3986ada1_7e27e92d",
       "range": {
         "startLine": 136,
         "startChar": 8,

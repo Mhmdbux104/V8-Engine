@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5018f9c_ab1ae13c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2022-11-22T06:20:35Z",
+      "side": 1,
+      "message": "Thanks Tobias! I have added the explanation about this CL and renamed the variables you meontioned.",
+      "revId": "5ae41f73a2e0e9fabd5b5f99466ccaec03b50fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
