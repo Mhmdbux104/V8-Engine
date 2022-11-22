@@ -145,6 +145,30 @@
       },
       "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7aa16b4_fde29158",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001168
+      },
+      "writtenOn": "2022-11-22T18:55:40Z",
+      "side": 1,
+      "message": "Re: traits\n\nWe need to be willing to expose Oilpan more broadly in Chrome, including outside the renderer. I have not really seen any support for that. Even if we did, we cannot just pick one of the pre-existing traits because, as I mentioned, we are specifically trying to block usage *with* Unretained. This does not really map to any of the existing v8 traits.\n\nRe: reusing the existing marker\n\nNo, because we are planning on using this with stuff like RenderFrameHost, which is decidely not garbage collected. We could make the //base traits check both I guess...\n\nIn the end, I\u0027ll admit it\u0027s a bit of an unusual situation.\n\nFrom the //base side, //base shouldn\u0027t know about v8.\n\nFrom the v8 side, v8 shouldn\u0027t really know about Chrome either.\n\nThe flip side of this I think v8 used to have some helper tags for fake C++03 move emulation support. So I don\u0027t think using Chrome type tags in v8 is wholly without precedent.\n\n(I haven\u0027t uploaded a new patchset to update the omission of GarbageCollectedMixin since there\u0027s still active discussion on the right approach. But I do think something here is needed)\n\nI guess there\u0027s the final alternative, which is to just not bother and enforce this wholly in the Blink GC plugin. That has the advantage of not introducing layering violations in either //base or v8, but has the disadvantage of (IMO) being harder to maintain. Changes to that logic take time to propagate into Chrome / goma, and said changes also need to be flag-guarded. So this is probably the option I\u0027d be least excited about.",
+      "parentUuid": "423f453d_8ca95f45",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
