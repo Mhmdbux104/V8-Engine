@@ -6951,7 +6951,8 @@ CodeLookupResult Heap::GcSafeFindCodeForInnerPointer(
   // Put useful info on the stack for debugging and crash the process.
 
   // TODO(1241665): Remove once the issue is solved.
-  std::shared_ptr<CodeRange> code_range = CodeRange::GetProcessWideCodeRange();
+  CodeRange* code_range =
+      COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL ? this->code_range() : nullptr;
   void* code_range_embedded_blob_code_copy =
       code_range ? code_range->embedded_blob_code_copy() : nullptr;
   Address flags = (isolate()->is_short_builtin_calls_enabled() ? 1 : 0) |

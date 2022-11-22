@@ -4272,8 +4272,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     // Additionally, enable if there is already a process-wide CodeRange that
     // has re-embedded builtins.
     if (COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL) {
-      std::shared_ptr<CodeRange> code_range =
-          CodeRange::GetProcessWideCodeRange();
+      CodeRange* code_range = heap()->code_range();
       if (code_range && code_range->embedded_blob_code_copy() != nullptr) {
         is_short_builtin_calls_enabled_ = true;
       }
@@ -4836,7 +4835,9 @@ int Isolate::GenerateIdentityHash(uint32_t mask) {
 }
 
 CodeLookupResult Isolate::FindCodeObject(Address a) {
-  return heap()->GcSafeFindCodeForInnerPointer(a);
+  InnerPointerToCodeCache::InnerPointerToCodeCacheEntry* entry =
+      inner_pointer_to_code_cache()->GetCacheEntry(a);
+  return entry->code;
 }
 
 #ifdef DEBUG
