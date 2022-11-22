@@ -50,6 +50,29 @@
       "message": "Ah I guess I will have to wait for v8 to roll in Chrome first too before I can land this. I\u0027ll check again tomorrow morning :)",
       "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6af49d_dacd37e9",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-22T08:56:46Z",
+      "side": 1,
+      "message": "Can you implement this via a trait so that we can override it in Blink without adding a marker here?",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
