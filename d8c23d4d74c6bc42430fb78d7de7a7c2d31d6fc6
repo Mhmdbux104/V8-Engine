@@ -16,6 +16,40 @@
       "message": "PTAL, wdyt about this approach?",
       "revId": "d8c23d4d74c6bc42430fb78d7de7a7c2d31d6fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd77a1c4_60153bf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T14:32:04Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "d8c23d4d74c6bc42430fb78d7de7a7c2d31d6fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a5e0e8_2d900485",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6955,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-22T14:32:04Z",
+      "side": 1,
+      "message": "Please keep the old logic here in case we\u0027ll accidentally perform a lookup of a builtin from the process-wide cage while this heap instance is not using it.\nThat shouldn\u0027t happen but this is a bit of info we\u0027d like to have if we ever ended up `PushParamsAndDie`ing here.\nLet me clean this up and address the TODO later.",
+      "revId": "d8c23d4d74c6bc42430fb78d7de7a7c2d31d6fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
