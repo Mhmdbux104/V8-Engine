@@ -22,6 +22,76 @@
       },
       "revId": "0322c754aaccd0f0e5c6827820d60ec09f796c18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9974934b_734112d2",
+        "filename": "tools/stacktraces/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-11-22T16:29:28Z",
+      "side": 1,
+      "message": "You do not need this file. Build an object on the spot in get_crash_info below.",
+      "parentUuid": "2ed797c8_94bde2b2",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 28
+      },
+      "revId": "0322c754aaccd0f0e5c6827820d60ec09f796c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bfc1641_82ccf46f",
+        "filename": "tools/testrunner/outproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-11-22T16:29:28Z",
+      "side": 1,
+      "message": "This import should be inside get_crash_info under a try block. See cq failures. You need to guard against those.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "0322c754aaccd0f0e5c6827820d60ec09f796c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d15ed6_aaee6887",
+        "filename": "tools/testrunner/outproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-11-22T16:29:28Z",
+      "side": 1,
+      "message": "We talked about a try/catch here, no?",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "0322c754aaccd0f0e5c6827820d60ec09f796c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
