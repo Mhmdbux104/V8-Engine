@@ -55,6 +55,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e863e26_d98b6331",
+        "filename": "test/mjsunit/tools/processor-bigint.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-23T17:42:09Z",
+      "side": 1,
+      "message": "just to make this a bit clearer, could you use the following snippet?\n```\nconst useBigInts \u003d true;\nconst processor \u003d new Processor(useBigInts);\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f80141f_00bb63f7",
         "filename": "tools/codemap.mjs",
         "patchSetId": 2
