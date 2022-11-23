@@ -234,6 +234,30 @@
       },
       "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5164defd_f1e65489",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-23T14:48:14Z",
+      "side": 1,
+      "message": "After looking at both CLs, crrev.com/c/4049894 is definitely preferable imo.",
+      "parentUuid": "21459e49_d6be31b8",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
