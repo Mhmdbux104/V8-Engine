@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec23a0e_8accdda0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-23T10:50:13Z",
+      "side": 1,
+      "message": "@Jakob: PTAL\n@Daniel: FYI",
+      "revId": "1ee94a26f509e3f0333a4ac30998f982091150ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c6edf6_057a1428",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-too-many-ends.wat.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-23T10:50:13Z",
+      "side": 1,
+      "message": "As comments are stripped, these are not asserted by test. Still, we cover that all other lines are printed as expected and that wami doesn\u0027t crash or hit any assertions.",
+      "revId": "1ee94a26f509e3f0333a4ac30998f982091150ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb61ee48_0c384080",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-23T10:50:13Z",
+      "side": 1,
+      "message": "As we already remove comments on one side, we also have to remove comments on the actual string as now the disassembler produces comments. (Right now we don\u0027t have a good way to report errors in wami as far as I can tell?",
+      "revId": "1ee94a26f509e3f0333a4ac30998f982091150ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
