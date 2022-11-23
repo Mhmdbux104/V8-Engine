@@ -16,6 +16,23 @@
       "message": "Please take a look",
       "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97ed2d1_23f2c6d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-23T16:00:14Z",
+      "side": 1,
+      "message": "Another issue:\n\nAdding --prof-cpp enables \"processSharedLibrary\" to be tested, but this results in the following error in existing code:\n```\nconsole.error: line 3: URL is not defined\nReferenceError: URL is not defined\n    at Processor._setupCppEntriesProvider (v8/tools/system-analyzer/processor.mjs:332:17)\n```\nTo my knowledge, URL object is not available here, based on code search and running\n```\nd8 -e \"console.log(new URL(\u0027https://www.wikipedia.org/\u0027))\"\n```",
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
