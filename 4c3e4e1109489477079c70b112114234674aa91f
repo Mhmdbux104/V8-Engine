@@ -51,6 +51,42 @@
       "message": "@Andreas: The new test runs into a timeout on the arm64 simulator bot, e.g. https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20-%20arm64%20-%20sim/35598/overview\n\nMaybe we need to generally skip in simulator builds as well.",
       "revId": "4c3e4e1109489477079c70b112114234674aa91f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6110cb8_94383596",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-23T07:38:03Z",
+      "side": 1,
+      "message": "I prepared a CL to skip the test on simulator builds and in predictable mode: https://chromium-review.googlesource.com/c/v8/v8/+/4048122",
+      "parentUuid": "054344d8_f8ab9e15",
+      "revId": "4c3e4e1109489477079c70b112114234674aa91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ee7bb6_8158db16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-23T07:38:03Z",
+      "side": 1,
+      "message": "Hi,\n\nYes, I think you should disable the test. The test creates a wasm module with a very high number of functions. If the PPC implementation does not support such a high number of functions, then the test makes no sense.\n\nDoes PPC even support the default limit of wasm::kV8MaxWasmFunctions? If not, maybe you want to reduce this constant for PPC?",
+      "parentUuid": "8e7d8beb_a5eed061",
+      "revId": "4c3e4e1109489477079c70b112114234674aa91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
