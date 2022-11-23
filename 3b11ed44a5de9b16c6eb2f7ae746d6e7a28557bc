@@ -193,6 +193,30 @@
       },
       "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21459e49_d6be31b8",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001168
+      },
+      "writtenOn": "2022-11-23T08:13:59Z",
+      "side": 1,
+      "message": "Not sure if you saw https://chromium-review.googlesource.com/c/chromium/src/+/4049894 but that\u0027s exactly what it does.\n\nThe reason I didn\u0027t go with this approach originally is because it still feels more fragile. Something that directly inherits cppgc::GarbageCollected\u003cT\u003e but somehow doesn\u0027t end up transitively including Blink\u0027s garbage_collected.h won\u0027t get the protection.\n\n(Do I expect this scenario to be common? No. But we don\u0027t exactly do anything to prevent it either, as far as I can tell)",
+      "parentUuid": "ec6fac69_e28220ca",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
