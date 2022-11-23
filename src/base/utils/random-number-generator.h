@@ -129,6 +129,12 @@ class V8_BASE_EXPORT RandomNumberGenerator final {
 
   static uint64_t MurmurHash3(uint64_t);
 
+  // Implement the UniformRandomBitGenerator interface.
+  using result_type = unsigned;
+  unsigned operator()() { return NextInt(); }
+  static constexpr unsigned min() { return 0; }
+  static constexpr unsigned max() { return std::numeric_limits<int>::max(); }
+
  private:
   static const int64_t kMultiplier = 0x5'deec'e66d;
   static const int64_t kAddend = 0xb;
