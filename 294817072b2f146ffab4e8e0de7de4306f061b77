@@ -34,6 +34,24 @@
       "parentUuid": "80c10219_a584c238",
       "revId": "294817072b2f146ffab4e8e0de7de4306f061b77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60404ba_d6f375d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-23T15:49:32Z",
+      "side": 1,
+      "message": "\u003e I am still not sure how to test the following events (not very familiar with logging features of V8):\n\u003e \n\u003e shared-library\n\u003e feedback-vector\n\u003e code-deopt\n\u003e code-move\n\u003e code-delete\n\u003e code-disassemble\n\u003e sfi-move\n\u003e tick\n\u003e timer-event-start\n\u003e timer-event-end\n\u003e \n\u003e I need to write a test similar to test/mjsunit/tools/processor.mjs to make sure those events are emitted, so that I can make the corresponding Processor methods (processSharedLibrary, processFeedbackVector etc) use bigints as well.\n\u003e \n\u003e (I have tried using %DeoptimizeFunction \u0026 %DeoptimizeNow in test/mjsunit/tools/processor.mjs, but those don\u0027t seem to produce code-deopt event.Also tried working with Dates to produce timer-event-start/timer-event-end, but that was unsuccessful either.)\n\u003e \n\u003e Any advice on what JS code would cause those events to be emitted?\n\n\n\nUpdate:\n\"shared-library\", \"tick\" are enabled by --prof-cpp.\n\"timer-event-start\" \u0026 \"timer-event-end\" don\u0027t take mem addresses, so no change required to processTimerEventStart \u0026 processTimerEventEnd respectively",
+      "parentUuid": "91efc1e9_815cbba9",
+      "revId": "294817072b2f146ffab4e8e0de7de4306f061b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
