@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4a360881_357220ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-23T11:48:44Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "1ee94a26f509e3f0333a4ac30998f982091150ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "73c6edf6_057a1428",
         "filename": "test/unittests/wasm/wasm-disassembler-unittest-too-many-ends.wat.inc",
         "patchSetId": 1
@@ -48,6 +65,24 @@
       "writtenOn": "2022-11-23T10:50:13Z",
       "side": 1,
       "message": "As we already remove comments on one side, we also have to remove comments on the actual string as now the disassembler produces comments. (Right now we don\u0027t have a good way to report errors in wami as far as I can tell?",
+      "revId": "1ee94a26f509e3f0333a4ac30998f982091150ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4c0692_51e61d04",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-23T11:48:44Z",
+      "side": 1,
+      "message": "Ack.\n\nRegarding error reporting, maybe we could sprinkle some more `if (failed())` checks across the disassembler, and print errors if so? We should have access to the same error messages as the regular pipeline. (Of course this would be a separate project.)",
+      "parentUuid": "fb61ee48_0c384080",
       "revId": "1ee94a26f509e3f0333a4ac30998f982091150ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
