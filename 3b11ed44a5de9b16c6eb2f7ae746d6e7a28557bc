@@ -169,6 +169,30 @@
       },
       "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6fac69_e28220ca",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-23T08:06:58Z",
+      "side": 1,
+      "message": "We did a lot of API design on traits and markers to avoid exactly this scenario of committing something \"that\u0027s needed by Chrome\" directly but rather have it go through Blink.\n\nThere\u0027s traits available that can be used to query whether a type is GCed in Blink. //base can expose a trait that gets overriden in Blink. That\u0027s exactly what happens with many other things, also other traits expose from //base.\n\nI really don\u0027t see why we should do this thing here differently.",
+      "parentUuid": "b7aa16b4_fde29158",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "3b11ed44a5de9b16c6eb2f7ae746d6e7a28557bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
