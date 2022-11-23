@@ -5,6 +5,7 @@
 import json
 import logging
 import pprint
+import re
 import os
 
 from . import base
@@ -12,11 +13,7 @@ from .indicators import (
     formatted_result_output,
     ProgressIndicator,
 )
-from .util import (
-    base_test_record,
-    extract_tags,
-    strip_ascii_control_characters,
-)
+from .util import base_test_record
 
 
 class ResultDBIndicator(ProgressIndicator):
@@ -54,6 +51,40 @@ class ResultDBIndicator(ProgressIndicator):
     record = base_test_record(test, result, run)
     rdb_result.update(tags=extract_tags(record))
     self.rpc.send(rdb_result)
+
+
+def extract_tags(record):
+  capture_order(record, 'flag')
+  capture_order(record, 'variant_flag')
+  tags = []
+  for k, v in record.items():
+    if type(v) == list:
+      tags += [sanitized_kv_dict(k, e) for e in v]
+    else:
+      tags.append(sanitized_kv_dict(k, v))
+  return tags
+
+
+def capture_order(record, field_name_singular):
+  # ResultDB does not guarantee order preservation in key/value pairs
+  # with repeaded key. To record the order we will concatenate those values.
+  # We also want to keep exposing inividulal values for ease of querying.
+  # In test record:
+  #  - rename key from plural form to singular and
+  #  - store the concatenated values under the old key
+  field_name_plural = f'{field_name_singular}s'
+  values = record.pop(field_name_plural)
+  if values:
+    record[field_name_singular] = values
+    record[field_name_plural] = ' '.join(values)
+
+
+def sanitized_kv_dict(k, v):
+  return dict(key=k, value=strip_ascii_control_characters(v))
+
+
+def strip_ascii_control_characters(unicode_string):
+  return re.sub(r'[^\x20-\x7E]', '?', str(unicode_string))
 
 
 def rdb_sink():
