@@ -258,6 +258,11 @@ class BaseTestRunner(object):
                       help="Path to a file for logging test completion in the "
                            "context of CI progress indicator. Ignored if "
                            "progress indicator is other than 'ci'.")
+    parser.add_option(
+        "--crash-info",
+        action="store_true",
+        default=False,
+        help="Whether to provide crash analysis in result")
 
     # Rerun
     parser.add_option("--rerun-failures-count", default=0, type=int,
