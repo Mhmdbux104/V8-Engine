@@ -16,6 +16,41 @@
       "message": "PTAL. Is there any way to write a test for this?",
       "revId": "ed5681a2aac001a5a24717b90ee98aaf9c6e9078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ea994e_8bf7791d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-23T17:19:55Z",
+      "side": 1,
+      "message": "Yes, the console-profile-wasm.js test tests if the cpu profiler knows about wasm functions. Maybe we can extend it by another test that sends the module to a worker and executes it there? Coordination between the two isolates would probably be a bit tricky though. I don\u0027t know if the test can just start CPU profiling on the worker, and how it would get the recorded profile...",
+      "parentUuid": "22469a65_ef73507f",
+      "revId": "ed5681a2aac001a5a24717b90ee98aaf9c6e9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c7db1e_9a844be9",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-23T17:19:55Z",
+      "side": 1,
+      "message": "I might be worth it to either check here if the isolate already knows about this module, or do that in the block below. We could skip both the {LogWasmCodes} and the {OnAfterCompile} calls then.",
+      "revId": "ed5681a2aac001a5a24717b90ee98aaf9c6e9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
