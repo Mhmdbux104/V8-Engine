@@ -87,6 +87,24 @@
       "parentUuid": "8e7d8beb_a5eed061",
       "revId": "4c3e4e1109489477079c70b112114234674aa91f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b82d72_4314c168",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-11-23T22:38:06Z",
+      "side": 1,
+      "message": "Thank you for your responses, it actually appears that the max PPC can currently support in this specific example is around 600K functions, so 2/3 of kV8MaxWasmFunctions. \n\nWhen adding a new far_jump_table_slot entry, PatchJumpTableSlot still uses EmitJumpSlot to branch to the new far_jump_table_slot.\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/jump-table-assembler.h;l\u003d161\nwhich means the value of kDefaultMaxWasmCodeSpaceSizeMb is always bound by how far EmitJumpSlot can jump, correct?\n\nI also wanted to ask why Arm64 has set kDefaultMaxWasmCodeSpaceSizeMb to 128 MB given it can only jump 2^26 \u003d 64 MB: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/jump-table-assembler.cc;l\u003d165;drc\u003d74175dfafd4218f63f64f46580cc9bf9dd843d91",
+      "parentUuid": "e6110cb8_94383596",
+      "revId": "4c3e4e1109489477079c70b112114234674aa91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
