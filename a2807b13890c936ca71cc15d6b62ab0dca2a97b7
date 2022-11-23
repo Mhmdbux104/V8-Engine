@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1a2c096e_6893524e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-11-23T11:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "393d6e3a_746c28d2",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "a2807b13890c936ca71cc15d6b62ab0dca2a97b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b7532bdc_450fa567",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-23T09:47:07Z",
       "side": 1,
       "message": "optional-nit: It\u0027s a bit less ideal that this function looks so functional, but it mutates the record. But at least now it does it all within this file, so it\u0027s pragmatically ok.",
+      "range": {
+        "startLine": 52,
+        "startChar": 27,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "a2807b13890c936ca71cc15d6b62ab0dca2a97b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74bf9211_68f3f8d5",
+        "filename": "tools/testrunner/testproc/resultdb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-11-23T11:02:12Z",
+      "side": 1,
+      "message": "I keep thinking I want to give record a class of it\u0027s own. Maybe next iteration.",
+      "parentUuid": "b924aa6a_b758e1e7",
       "range": {
         "startLine": 52,
         "startChar": 27,
