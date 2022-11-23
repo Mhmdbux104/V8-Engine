@@ -366,32 +366,7 @@ constexpr bool BinaryOperationIsBitwiseInt32() {
 // TODO(victorgomes): Remove this once all operations have fast paths.
 template <Operation kOperation>
 constexpr bool BinaryOperationHasInt32FastPath() {
-  switch (kOperation) {
-    case Operation::kAdd:
-    case Operation::kSubtract:
-    case Operation::kMultiply:
-    case Operation::kDivide:
-    case Operation::kModulus:
-    case Operation::kBitwiseAnd:
-    case Operation::kBitwiseOr:
-    case Operation::kBitwiseXor:
-    case Operation::kShiftLeft:
-    case Operation::kShiftRight:
-    case Operation::kShiftRightLogical:
-    case Operation::kEqual:
-    case Operation::kStrictEqual:
-    case Operation::kLessThan:
-    case Operation::kLessThanOrEqual:
-    case Operation::kGreaterThan:
-    case Operation::kGreaterThanOrEqual:
-    case Operation::kDecrement:
-    case Operation::kIncrement:
-    case Operation::kNegate:
-      return true;
-    case Operation::kExponentiate:
-    case Operation::kBitwiseNot:
-      return false;
-  }
+  return kOperation != Operation::kExponentiate;
 }
 template <Operation kOperation>
 constexpr bool BinaryOperationHasFloat64FastPath() {
@@ -427,6 +402,7 @@ constexpr bool BinaryOperationHasFloat64FastPath() {
   V(ShiftRightLogical, Int32ShiftRightLogical, {})
 
 #define MAP_UNARY_OPERATION_TO_INT32_NODE(V) \
+  V(BitwiseNot, Int32BitwiseNot)             \
   V(Increment, Int32IncrementWithOverflow)   \
   V(Decrement, Int32DecrementWithOverflow)   \
   V(Negate, Int32NegateWithOverflow)
@@ -519,9 +495,10 @@ void MaglevGraphBuilder::BuildGenericBinarySmiOperationNode() {
 
 template <Operation kOperation>
 void MaglevGraphBuilder::BuildInt32UnaryOperationNode() {
-  // TODO(victorgomes): Get the TruncatedInt32 version when we support
-  // BitwiseNot.
-  ValueNode* value = GetAccumulatorInt32();
+  static const bool input_is_truncated = kOperation == Operation::kBitwiseNot;
+  // TODO(v8:7700): Do constant folding.
+  ValueNode* value = input_is_truncated ? GetAccumulatorTruncatedInt32()
+                                        : GetAccumulatorInt32();
   using OpNodeT = Int32NodeFor<kOperation>;
   OpNodeT* result = AddNewNode<OpNodeT>({value});
   NodeInfo* node_info = known_node_aspects().GetOrCreateInfoFor(result);
@@ -719,10 +696,7 @@ void MaglevGraphBuilder::VisitUnaryOperation() {
       return EmitUnconditionalDeopt(
           DeoptimizeReason::kInsufficientTypeFeedbackForBinaryOperation);
     case BinaryOperationHint::kSignedSmall:
-      if constexpr (BinaryOperationHasInt32FastPath<kOperation>()) {
-        return BuildInt32UnaryOperationNode<kOperation>();
-      }
-      break;
+      return BuildInt32UnaryOperationNode<kOperation>();
     default:
       // Fallback to generic node.
       break;
