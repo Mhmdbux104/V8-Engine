@@ -52,6 +52,24 @@
       "parentUuid": "91efc1e9_815cbba9",
       "revId": "294817072b2f146ffab4e8e0de7de4306f061b77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917af1e4_7ca990d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-23T17:40:58Z",
+      "side": 1,
+      "message": "Sorry, I missed these comments before, you can use `--log-all` to get most of the non-profiling events. And `--prof` or ticks and code events.",
+      "parentUuid": "a60404ba_d6f375d2",
+      "revId": "294817072b2f146ffab4e8e0de7de4306f061b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

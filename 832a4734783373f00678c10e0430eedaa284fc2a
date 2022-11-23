@@ -33,6 +33,139 @@
       "message": "Another issue:\n\nAdding --prof-cpp enables \"processSharedLibrary\" to be tested, but this results in the following error in existing code:\n```\nconsole.error: line 3: URL is not defined\nReferenceError: URL is not defined\n    at Processor._setupCppEntriesProvider (v8/tools/system-analyzer/processor.mjs:332:17)\n```\nTo my knowledge, URL object is not available here, based on code search and running\n```\nd8 -e \"console.log(new URL(\u0027https://www.wikipedia.org/\u0027))\"\n```",
       "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c851dd35_487447bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-23T17:40:58Z",
+      "side": 1,
+      "message": "This is somewhat expected (though the code isn\u0027t very clear about it).\nThis feature is only available in the web-version of the tool: https://v8.github.io/tools/head/system-analyzer/index.html",
+      "parentUuid": "d97ed2d1_23f2c6d3",
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f80141f_00bb63f7",
+        "filename": "tools/codemap.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-23T17:40:58Z",
+      "side": 1,
+      "message": "nit: here and below, please use `{` and `}` for if-else statements",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 44
+      },
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80bb1ec0_b82af2be",
+        "filename": "tools/logreader.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-23T17:40:58Z",
+      "side": 1,
+      "message": "No need for the intermediate function, you can just return the BigInt constructor",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ffa7c5_edc6c0dc",
+        "filename": "tools/logreader.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-23T17:40:58Z",
+      "side": 1,
+      "message": "nit: instead of using a branch in the middle of a potentially hot loop, lets use `parseInt` instance var that is initialized in the constructor.",
+      "range": {
+        "startLine": 210,
+        "startChar": 23,
+        "endLine": 210,
+        "endChar": 75
+      },
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e8e62d_5e435991",
+        "filename": "tools/logreader.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-23T17:40:58Z",
+      "side": 1,
+      "message": "nit: let\u0027s rename this shownUnsafeIntsWarning \u003d\u003e hasSeenUnsafeIntegers",
+      "range": {
+        "startLine": 245,
+        "startChar": 13,
+        "endLine": 245,
+        "endChar": 35
+      },
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19eb4dc_7201c206",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-23T17:40:58Z",
+      "side": 1,
+      "message": "nit: \n- let\u0027s rename this to parseAddress\n- assign it once as an instance variable and reuse it:\n`this.parseLargeInt \u003d parseLargeInt(useBigInt)`",
+      "range": {
+        "startLine": 118,
+        "startChar": 10,
+        "endLine": 118,
+        "endChar": 33
+      },
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
