@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e193cc7_b78dc614",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-24T15:12:25Z",
+      "side": 1,
+      "message": "Please take a look at the small CL!\n\n@ishell@chromium.org: If there is a need to implement the function in base/bits.h with bitwise operations only, I can do so.",
+      "revId": "b867b1c6698cc14a0b8fc33bd5d2cf34f9c69033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
