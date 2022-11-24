@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecda5d30_0912cdb3",
+        "filename": "src/codegen/riscv/base-constants-riscv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-11-24T01:57:59Z",
+      "side": 1,
+      "message": "should be 1\u003c\u003c4",
+      "revId": "ae1c13521b1d82a71afbad178791b01e3a96ae04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1561d9d_0211b725",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3213,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-11-24T01:57:59Z",
+      "side": 1,
+      "message": "“Add --debug-sim when tracepoint instruction is used. ” seems better here.",
+      "revId": "ae1c13521b1d82a71afbad178791b01e3a96ae04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
