@@ -34,6 +34,40 @@
       "parentUuid": "bf1492e4_151673af",
       "revId": "1eba2e1a8943240d5139c31fc615aa5be95ba43f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84b9e76_69ac925f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-24T17:09:31Z",
+      "side": 1,
+      "message": "One question, otherwise still LGTM from my side.",
+      "revId": "1eba2e1a8943240d5139c31fc615aa5be95ba43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee7ad97e_698fc54e",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-24T17:09:31Z",
+      "side": 1,
+      "message": "Should this really depend on the host arch? I would prefer if simulators would execute exactly the same code as on actual hardware.\nAlso, why the restriction to linux?",
+      "revId": "1eba2e1a8943240d5139c31fc615aa5be95ba43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
