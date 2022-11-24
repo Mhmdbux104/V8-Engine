@@ -16,6 +16,23 @@
       "message": "PTAL, thanks",
       "revId": "e01446fb642cb89d81221a5eaecfa95ba1a1ac5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8be08ba_cc31dd93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-11-24T06:51:23Z",
+      "side": 1,
+      "message": "I defer to Simon for the DevTools side.",
+      "revId": "e01446fb642cb89d81221a5eaecfa95ba1a1ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
