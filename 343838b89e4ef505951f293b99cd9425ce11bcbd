@@ -116,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "633445b9_f8ebf491",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2090,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-24T15:21:15Z",
+      "side": 1,
+      "message": "Sounds good. And I agree with \"this is the wrong time to play it safe\" :)",
+      "parentUuid": "e3220ae7_b642df4b",
+      "range": {
+        "startLine": 2090,
+        "startChar": 20,
+        "endLine": 2090,
+        "endChar": 45
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8957f1c3_d15475db",
@@ -777,6 +801,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e788aba_bf23d193",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-24T15:21:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cd85fdb6_3c3bd3fe",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 4
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef075254_e4dae133",
@@ -814,6 +862,30 @@
       "side": 1,
       "message": "It is, `max_reserved_size` is a reference.",
       "parentUuid": "ef075254_e4dae133",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 21
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ad7a4f_49f628c4",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-24T15:21:15Z",
+      "side": 1,
+      "message": "Ah indeed, my bad!",
+      "parentUuid": "6ea01cd7_764dafbf",
       "range": {
         "startLine": 95,
         "startChar": 4,
@@ -1013,6 +1085,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b32bcfc_1599a25f",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-24T15:21:15Z",
+      "side": 1,
+      "message": "Yes the new name is better, thanks :)",
+      "parentUuid": "a9cd5bc6_09644268",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 55
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe624b2f_0ea46a22",
@@ -1062,6 +1158,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3073d05b_d848ef90",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-24T15:21:15Z",
+      "side": 1,
+      "message": "\"All predecessors need to have the same last allocation for us to continue folding into it.\"\nThis is only true when all the predecessors don\u0027t do any allocations and have the same ancestor that does an allocation (and there is no allocation on the path from the predecessors to their allocating common ancestor), right? If so, could you add a comment saying something like that? :)",
+      "parentUuid": "f3235ddf_b3a8a4a4",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 4
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03495d49_9d6a60b7",
         "filename": "src/compiler/turboshaft/memory-optimization.cc",
         "patchSetId": 8
@@ -1097,6 +1217,30 @@
       "side": 1,
       "message": "I added a comment, PTAL.",
       "parentUuid": "03495d49_9d6a60b7",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 126,
+        "endChar": 38
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f5c159_8914cad3",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-24T15:21:15Z",
+      "side": 1,
+      "message": "Looks good, thanks :)",
+      "parentUuid": "917c3467_5bf3ce61",
       "range": {
         "startLine": 125,
         "startChar": 6,
@@ -1201,6 +1345,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e528e71e_60502525",
+        "filename": "src/compiler/turboshaft/memory-optimization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-24T15:21:15Z",
+      "side": 1,
+      "message": "Yes sounds good :)",
+      "parentUuid": "c0b29b65_06bddde1",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85ffa993_2f059377",
@@ -1238,6 +1406,30 @@
       "side": 1,
       "message": "`GotoIfNot` returns if the following code is reachable. I changed the code slightly, renaming `bump_pointer_possible` to `reachable` and replacing `\u0026\u003d` with `\u003d`. Wdyt?\nI could also add something like `Asm().Reachable()`, but I think it\u0027s a good idea to force people using `GotoIf` and `GotoIfNot` to use the return value, to make sure that we don\u0027t get into problems with unreachable code.",
       "parentUuid": "85ffa993_2f059377",
+      "range": {
+        "startLine": 175,
+        "startChar": 6,
+        "endLine": 175,
+        "endChar": 30
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c9758b_62fdaf30",
+        "filename": "src/compiler/turboshaft/memory-optimization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-24T15:21:15Z",
+      "side": 1,
+      "message": "Ah right, my bad, I thought that `GotoIfNot(..., B)` would return whether `B` is reachable, but not.\nLooks good then :)",
+      "parentUuid": "fc951339_252e3965",
       "range": {
         "startLine": 175,
         "startChar": 6,

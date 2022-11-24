@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a516ab75_fdcf66ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-24T15:21:15Z",
+      "side": 1,
+      "message": "Thanks for the update and the additional comments. LGTM :)",
+      "revId": "a957d867ec993499cdeb339613ae775f62ee81cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9401c9_80ba0a8b",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-24T15:21:15Z",
+      "side": 1,
+      "message": "Is there ever a reason to use this rather than `block-\u003eIsBranchTarget()` directly?",
+      "range": {
+        "startLine": 822,
+        "startChar": 0,
+        "endLine": 824,
+        "endChar": 1
+      },
+      "revId": "a957d867ec993499cdeb339613ae775f62ee81cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
