@@ -16,6 +16,52 @@
       "message": "Please take a look at the small CL!\n\n@ishell@chromium.org: If there is a need to implement the function in base/bits.h with bitwise operations only, I can do so.",
       "revId": "b867b1c6698cc14a0b8fc33bd5d2cf34f9c69033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4dee786_f0a0ef60",
+        "filename": "src/base/bits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-24T15:26:42Z",
+      "side": 1,
+      "message": "If this overflows, this is already undefined behavior. I think we should perform the multiplication as unsigned and then cast to signed afterwards.",
+      "range": {
+        "startLine": 332,
+        "startChar": 20,
+        "endLine": 332,
+        "endChar": 21
+      },
+      "revId": "b867b1c6698cc14a0b8fc33bd5d2cf34f9c69033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d331613_e2e37a3e",
+        "filename": "src/base/bits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-24T15:26:42Z",
+      "side": 1,
+      "message": "There is no overflow if `lhs \u003d\u003d 0`, so it should be `return lhs \u003d\u003d 0 || ...`.",
+      "range": {
+        "startLine": 334,
+        "startChar": 9,
+        "endLine": 334,
+        "endChar": 20
+      },
+      "revId": "b867b1c6698cc14a0b8fc33bd5d2cf34f9c69033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
