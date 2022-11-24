@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "bf410e759282ef678acfe9a1d94eb05516821366",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72dfd0b1_1f0365b2",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2022-11-24T13:48:06Z",
+      "side": 1,
+      "message": "Is this comment accurate?\n\n```js\n// npm install @unicode/unicode-15.0.0\n\nimport { default as strings } from \u0027@unicode/unicode-15.0.0/Sequence_Property/RGI_Emoji/index.js\u0027;\n\nconst sorted \u003d Array.from(strings).sort((a, b) \u003d\u003e {\n  return [...b].length - [...a].length;\n});\nconst longest \u003d sorted[0];\nconsole.log(JSON.stringify(longest));\nconsole.log(\u0027String#length:\u0027, longest.length);\nconsole.log(\u0027Code point length:\u0027, [...longest].length);\n```\n\nThis script finds e.g. `\u0027\\u{1F468}\\u{1F3FB}\\u200D\\u2764\\uFE0F\\u200D\\u{1F48B}\\u200D\\u{1F468}\\u{1F3FB}\u0027`, a string of length 15 consisting of 10 code points:\n\n```\n$ node x.mjs\n\"👨🏻‍❤️‍💋‍👨🏻\"\nString#length: 15\nCode point length: 10\n```",
+      "range": {
+        "startLine": 392,
+        "startChar": 7,
+        "endLine": 392,
+        "endChar": 15
+      },
+      "revId": "bf410e759282ef678acfe9a1d94eb05516821366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2eef85_a27ff60d",
+        "filename": "test/mjsunit/harmony/regexp-unicode-sets.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2022-11-24T13:48:06Z",
+      "side": 1,
+      "message": "This passes an array to the RegExp constructor. You probably still want to pass a string (or template literal).",
+      "revId": "bf410e759282ef678acfe9a1d94eb05516821366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
