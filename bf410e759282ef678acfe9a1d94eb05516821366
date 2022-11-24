@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b8dbf3_c67e7d80",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-24T14:53:25Z",
+      "side": 1,
+      "message": "You are right.. `RGI_Emoji` and `RGI_Emoji_ZWJ_Sequence` both contain strings with up to 10 code points. No idea why I missed that. They appear with these values in my analysis.. Updated the comment.",
+      "parentUuid": "72dfd0b1_1f0365b2",
+      "range": {
+        "startLine": 392,
+        "startChar": 7,
+        "endLine": 392,
+        "endChar": 15
+      },
+      "revId": "bf410e759282ef678acfe9a1d94eb05516821366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c2eef85_a27ff60d",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-11-24T13:48:06Z",
       "side": 1,
       "message": "This passes an array to the RegExp constructor. You probably still want to pass a string (or template literal).",
+      "revId": "bf410e759282ef678acfe9a1d94eb05516821366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ab9ac8_34011ea0",
+        "filename": "test/mjsunit/harmony/regexp-unicode-sets.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-24T14:53:25Z",
+      "side": 1,
+      "message": "Oh nice catch!\nFixed and made sure we check for the right exception here.",
+      "parentUuid": "2c2eef85_a27ff60d",
       "revId": "bf410e759282ef678acfe9a1d94eb05516821366",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
