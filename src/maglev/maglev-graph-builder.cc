@@ -371,6 +371,7 @@ constexpr bool BinaryOperationHasFloat64FastPath() {
     case Operation::kSubtract:
     case Operation::kMultiply:
     case Operation::kDivide:
+    case Operation::kModulus:
     case Operation::kEqual:
     case Operation::kStrictEqual:
     case Operation::kLessThan:
@@ -423,7 +424,8 @@ constexpr bool BinaryOperationHasFloat64FastPath() {
   V(Add, Float64Add)                     \
   V(Subtract, Float64Subtract)           \
   V(Multiply, Float64Multiply)           \
-  V(Divide, Float64Divide)
+  V(Divide, Float64Divide)               \
+  V(Modulus, Float64Modulus)
 
 #define MAP_COMPARE_OPERATION_TO_FLOAT64_NODE(V) \
   V(Equal, Float64Equal)                         \
