@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caec1657_3948920e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-24T09:54:29Z",
+      "side": 1,
+      "message": "prefer modifying and calling `BinaryOperationIsBitwiseInt32` for consistency",
+      "range": {
+        "startLine": 494,
+        "startChar": 41,
+        "endLine": 494,
+        "endChar": 78
+      },
+      "revId": "26f55f524092ef651dabc9ab39bd405e4b3b05c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
