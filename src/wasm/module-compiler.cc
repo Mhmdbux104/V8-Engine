@@ -2097,11 +2097,93 @@ void AsyncCompileJob::Abort() {
   GetWasmEngine()->RemoveCompileJob(this);
 }
 
+struct ValidateFunctionsStreamingJobData {
+  struct Unit {
+    // {func_index == -1} represents an "invalid" unit.
+    int func_index = -1;
+    base::Vector<const uint8_t> code;
+
+    // Check whether the unit is valid.
+    operator bool() const {
+      DCHECK_LE(-1, func_index);
+      return func_index >= 0;
+    }
+  };
+
+  void Add(int func_index, base::Vector<const uint8_t> code) {
+    base::MutexGuard guard(&mutex);
+    units.push_back({func_index, code});
+  }
+
+  size_t NumUnits() const {
+    base::MutexGuard guard{&mutex};
+    return units.size();
+  }
+
+  Unit GetUnit() {
+    base::MutexGuard guard(&mutex);
+    if (units.empty()) return {};
+    Unit unit = units.back();
+    units.pop_back();
+    return unit;
+  }
+
+  // TODO(clemensb): Use a more scalable data structure for work distribution.
+  mutable base::Mutex mutex;
+  std::vector<Unit> units;
+  // Store both the error (initially empty), and the function index of the
+  // error. The index is used to add the function name to the error message
+  // after all wire bytes have been received.
+  WasmError error;
+  int error_func_index;
+};
+
+class ValidateFunctionsStreamingJob final : public JobTask {
+  using Unit = ValidateFunctionsStreamingJobData::Unit;
+
+ public:
+  ValidateFunctionsStreamingJob(const WasmModule* module,
+                                WasmFeatures enabled_features,
+                                ValidateFunctionsStreamingJobData* data)
+      : module_(module), enabled_features_(enabled_features), data_(data) {}
+
+  void Run(JobDelegate* delegate) override {
+    AccountingAllocator* allocator = module_->allocator();
+    while (Unit unit = data_->GetUnit()) {
+      DecodeResult result = ValidateSingleFunction(
+          module_, unit.func_index, unit.code, allocator, enabled_features_);
+
+      if (result.failed()) {
+        WasmError new_error = std::move(result).error();
+        base::MutexGuard guard{&data_->mutex};
+        if (!data_->error.has_error() ||
+            unit.func_index < data_->error_func_index) {
+          data_->error = std::move(new_error);
+          data_->error_func_index = unit.func_index;
+        }
+        // For simplicity we just continue validating other functions; invalid
+        // functions in streaming compilation are rare and we do not optimize
+        // for that.
+      }
+      // After validating one function, check if we should yield.
+      if (delegate->ShouldYield()) break;
+    }
+  }
+
+  size_t GetMaxConcurrency(size_t /* worker_count */) const override {
+    return data_->NumUnits();
+  }
+
+ private:
+  const WasmModule* const module_;
+  const WasmFeatures enabled_features_;
+  ValidateFunctionsStreamingJobData* data_;
+};
+
 class AsyncStreamingProcessor final : public StreamingProcessor {
  public:
   explicit AsyncStreamingProcessor(AsyncCompileJob* job,
-                                   std::shared_ptr<Counters> counters,
-                                   AccountingAllocator* allocator);
+                                   std::shared_ptr<Counters> counters);
 
   ~AsyncStreamingProcessor() override;
 
@@ -2133,10 +2215,7 @@ class AsyncStreamingProcessor final : public StreamingProcessor {
                    base::Vector<const uint8_t> module_bytes) override;
 
  private:
-  enum ErrorLocation { kErrorInFunction, kErrorInSection };
-  // Finishes the AsyncCompileJob with an error.
-  void FinishAsyncCompileJobWithError(
-      const WasmError&, ErrorLocation error_location = kErrorInSection);
+  void FinishAsyncCompileJobWithError(WasmError);
 
   void CommitCompilationUnits();
 
@@ -2147,7 +2226,8 @@ class AsyncStreamingProcessor final : public StreamingProcessor {
   bool prefix_cache_hit_ = false;
   bool before_code_section_ = true;
   std::shared_ptr<Counters> async_counters_;
-  AccountingAllocator* allocator_;
+  ValidateFunctionsStreamingJobData validate_functions_job_data_;
+  std::unique_ptr<JobHandle> validate_functions_job_handle_;
 
   // Running hash of the wire bytes up to code section size, but excluding the
   // code section itself. Used by the {NativeModuleCache} to detect potential
@@ -2158,8 +2238,8 @@ class AsyncStreamingProcessor final : public StreamingProcessor {
 std::shared_ptr<StreamingDecoder> AsyncCompileJob::CreateStreamingDecoder() {
   DCHECK_NULL(stream_);
   stream_ = StreamingDecoder::CreateAsyncStreamingDecoder(
-      std::make_unique<AsyncStreamingProcessor>(
-          this, isolate_->async_counters(), isolate_->allocator()));
+      std::make_unique<AsyncStreamingProcessor>(this,
+                                                isolate_->async_counters()));
   return stream_;
 }
 
@@ -2727,27 +2807,29 @@ void AsyncCompileJob::FinishModule() {
 }
 
 AsyncStreamingProcessor::AsyncStreamingProcessor(
-    AsyncCompileJob* job, std::shared_ptr<Counters> async_counters,
-    AccountingAllocator* allocator)
+    AsyncCompileJob* job, std::shared_ptr<Counters> async_counters)
     : decoder_(job->enabled_features_),
       job_(job),
       compilation_unit_builder_(nullptr),
-      async_counters_(async_counters),
-      allocator_(allocator) {}
+      async_counters_(async_counters) {}
 
 AsyncStreamingProcessor::~AsyncStreamingProcessor() {
   if (job_->native_module_ && job_->native_module_->wire_bytes().empty()) {
     // Clean up the temporary cache entry.
     GetWasmEngine()->StreamingCompilationFailed(prefix_hash_);
   }
+  if (validate_functions_job_handle_) validate_functions_job_handle_->Cancel();
 }
 
-void AsyncStreamingProcessor::FinishAsyncCompileJobWithError(
-    const WasmError& error, ErrorLocation error_location) {
+void AsyncStreamingProcessor::FinishAsyncCompileJobWithError(WasmError error) {
   DCHECK(error.has_error());
   // Make sure all background tasks stopped executing before we change the state
   // of the AsyncCompileJob to DecodeFail.
   job_->background_task_manager_.CancelAndWait();
+  if (validate_functions_job_handle_) {
+    validate_functions_job_handle_->Cancel();
+    validate_functions_job_handle_.reset();
+  }
 
   // Record event metrics.
   auto duration = base::TimeTicks::Now() - job_->start_time_;
@@ -2764,15 +2846,9 @@ void AsyncStreamingProcessor::FinishAsyncCompileJobWithError(
   if (job_->native_module_) {
     CompilationStateImpl* impl =
         Impl(job_->native_module_->compilation_state());
-
-    if (error_location == kErrorInFunction) {
-      impl->SetError();
-    }
-    impl->CancelCompilation(CompilationStateImpl::kCancelUnconditionally);
-    if (error_location == kErrorInSection) {
-      job_->DoSync<AsyncCompileJob::DecodeFail,
-                   AsyncCompileJob::kUseExistingForegroundTask>(error);
-    }
+    impl->SetError();
+    job_->DoSync<AsyncCompileJob::DecodeFail,
+                 AsyncCompileJob::kUseExistingForegroundTask>(error);
     // Clear the {compilation_unit_builder_} if it exists. This is needed
     // because there is a check in the destructor of the
     // {CompilationUnitBuilder} that it is empty.
@@ -2925,15 +3001,17 @@ void AsyncStreamingProcessor::ProcessFunctionBody(
       (strategy == CompileStrategy::kLazy ||
        strategy == CompileStrategy::kLazyBaselineEagerTopTier);
   if (validate_lazily_compiled_function) {
-    // The native module does not own the wire bytes until {SetWireBytes} is
-    // called in {OnFinishedStream}. Validation must use {bytes} parameter.
-    DecodeResult result = ValidateSingleFunction(module, func_index, bytes,
-                                                 allocator_, enabled_features);
-
-    if (result.failed()) {
-      FinishAsyncCompileJobWithError(result.error(), kErrorInFunction);
-      return;
+    // {bytes} is part of a section buffer owned by the streaming decoder. The
+    // streaming decoder is held alive by the {AsyncCompileJob}, so we can just
+    // use the {bytes} vector as long as the {AsyncCompileJob} is still running.
+    if (!validate_functions_job_handle_) {
+      validate_functions_job_handle_ = V8::GetCurrentPlatform()->CreateJob(
+          TaskPriority::kUserVisible,
+          std::make_unique<ValidateFunctionsStreamingJob>(
+              module, enabled_features, &validate_functions_job_data_));
     }
+    validate_functions_job_data_.Add(func_index, bytes);
+    validate_functions_job_handle_->NotifyConcurrencyIncrease();
   }
 
   auto* compilation_state = Impl(job_->native_module_->compilation_state());
@@ -2958,8 +3036,24 @@ void AsyncStreamingProcessor::OnFinishedStream(
   DCHECK_EQ(NativeModuleCache::PrefixHash(bytes.as_vector()), prefix_hash_);
   ModuleResult result = decoder_.FinishDecoding();
   if (result.failed()) {
-    FinishAsyncCompileJobWithError(result.error());
+    FinishAsyncCompileJobWithError(std::move(result).error());
     return;
+  }
+  std::shared_ptr<WasmModule> module = std::move(result).value();
+
+  if (validate_functions_job_handle_) {
+    // Wait for background validation to finish, then check if a validation
+    // error was found.
+    // TODO(13447): Do not block here; register validation as another finisher
+    // instead.
+    validate_functions_job_handle_->Join();
+    validate_functions_job_handle_.reset();
+    if (WasmError error = validate_functions_job_data_.error) {
+      FinishAsyncCompileJobWithError(GetWasmErrorWithName(
+          bytes.as_vector(), validate_functions_job_data_.error_func_index,
+          module.get(), std::move(error)));
+      return;
+    }
   }
 
   job_->wire_bytes_ = ModuleWireBytes(bytes.as_vector());
@@ -2981,9 +3075,9 @@ void AsyncStreamingProcessor::OnFinishedStream(
     const bool include_liftoff = v8_flags.liftoff;
     size_t code_size_estimate =
         wasm::WasmCodeManager::EstimateNativeModuleCodeSize(
-            result.value().get(), include_liftoff, job_->dynamic_tiering_);
+            module.get(), include_liftoff, job_->dynamic_tiering_);
     job_->DoSync<AsyncCompileJob::PrepareAndStartCompile>(
-        std::move(result).value(), true, code_size_estimate);
+        std::move(module), true, code_size_estimate);
     return;
   }
 
@@ -3005,8 +3099,8 @@ void AsyncStreamingProcessor::OnFinishedStream(
     // native module now (would otherwise happen in {PrepareAndStartCompile} or
     // {ProcessCodeSectionHeader}).
     constexpr size_t kCodeSizeEstimate = 0;
-    cache_hit = job_->GetOrCreateNativeModule(std::move(result).value(),
-                                              kCodeSizeEstimate);
+    cache_hit =
+        job_->GetOrCreateNativeModule(std::move(module), kCodeSizeEstimate);
   } else {
     job_->native_module_->SetWireBytes(
         {std::move(job_->bytes_copy_), job_->wire_bytes_.length()});
