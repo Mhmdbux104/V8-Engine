@@ -725,13 +725,6 @@ void MaglevGraphBuilder::VisitUnaryOperation() {
       return BuildInt32UnaryOperationNode<kOperation>();
     case BinaryOperationHint::kSignedSmallInputs:
     case BinaryOperationHint::kNumber:
-      if constexpr (BinaryOperationIsBitwiseInt32<kOperation>()) {
-        static_assert(kOperation == Operation::kBitwiseNot);
-        return BuildTruncatingInt32BitwiseNotForNumber();
-      }
-      break;
-    case BinaryOperationHint::kSignedSmallInputs:
-    case BinaryOperationHint::kNumber:
       if constexpr (BinaryOperationHasFloat64FastPath<kOperation>()) {
         return BuildFloat64UnaryOperationNode<kOperation>();
       }

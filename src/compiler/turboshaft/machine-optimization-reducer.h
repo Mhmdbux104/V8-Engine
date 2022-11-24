@@ -1567,6 +1567,7 @@ class MachineOptimizationReducer : public Next {
         return OpIndex::Invalid();
       } else {
         // Leave the assert, which will be lowered in a later phase.
+        // Note: We currently don't have the equivalent of LateOptimization.
         goto no_change;
       }
     }

@@ -57,11 +57,11 @@ Reduction CommonOperatorReducer::Reduce(Node* node) {
     case IrOpcode::kReturn:
       return ReduceReturn(node);  // TODO(mslekova):
       // Add to Branch Elimination.
-    case IrOpcode::kSelect:
+    case IrOpcode::kSelect:     // TODO(mslekova)
       return ReduceSelect(node);
     case IrOpcode::kSwitch:
       return ReduceSwitch(node);
-    case IrOpcode::kStaticAssert:  // TODO(mslekova)
+    case IrOpcode::kStaticAssert:
       return ReduceStaticAssert(node);
     case IrOpcode::kTrapIf:
     case IrOpcode::kTrapUnless:
