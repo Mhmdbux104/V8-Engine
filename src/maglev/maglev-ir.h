@@ -101,7 +101,7 @@ class CompactInterpreterFrameState;
   V(Float64Subtract)                    \
   V(Float64Multiply)                    \
   V(Float64Divide)                      \
-  /*V(Float64Modulus)*/                 \
+  V(Float64Modulus)                     \
   /*V(Float64Exponentiate)*/            \
   V(Float64Negate)                      \
   V(Float64Equal)                       \
@@ -1840,7 +1840,7 @@ DEF_FLOAT64_BINARY_NODE(Add)
 DEF_FLOAT64_BINARY_NODE(Subtract)
 DEF_FLOAT64_BINARY_NODE(Multiply)
 DEF_FLOAT64_BINARY_NODE(Divide)
-// DEF_FLOAT64_BINARY_NODE(Modulus)
+DEF_FLOAT64_BINARY_NODE(Modulus)
 // DEF_FLOAT64_BINARY_NODE(Exponentiate)
 #undef DEF_FLOAT64_BINARY_NODE
 
