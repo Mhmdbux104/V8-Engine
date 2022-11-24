@@ -123,6 +123,24 @@
       "parentUuid": "38b82d72_4314c168",
       "revId": "4c3e4e1109489477079c70b112114234674aa91f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4fad859_b5fba595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-11-24T20:09:47Z",
+      "side": 1,
+      "message": "Thanks for clarifying.\n\nWe are going to skip the test for now until far jump table is optimized and more importantly until we can support a longer branch and increase the size of kDefaultMaxWasmCodeSpaceSizeMb.",
+      "parentUuid": "f63334e9_48e198b5",
+      "revId": "4c3e4e1109489477079c70b112114234674aa91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
