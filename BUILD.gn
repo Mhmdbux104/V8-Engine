@@ -2165,6 +2165,8 @@ template("run_mksnapshot") {
         "--turbo-profiling-input",
         rebase_path(v8_builtins_profiling_log_file, root_build_dir),
       ]
+
+      args += [ "--abort-on-bad-builtin-profile-data" ]
     }
 
     # This is needed to distinguish between generating code for the simulator
@@ -2246,6 +2248,12 @@ template("run_mksnapshot") {
     if (v8_enable_verify_heap) {
       args += [ "--verify-heap" ]
     }
+
+    str = ""
+    foreach(i, args) {
+      str += i + " "
+    }
+    print("CMD: " + str)
   }
 }
 
