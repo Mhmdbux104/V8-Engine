@@ -50,6 +50,24 @@
       "message": "We have an entry above that says\n\n    \u0027built-ins/RegExp/property-escapes/*\u0027: [SKIP],\n    \nI wonder why these are different. Should these be just `[FAIL]` or even `[SKIP]`?",
       "revId": "cea374f12b278cf553e8cf618da0ae2e44b51837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c9cf05_12919331",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-25T09:27:22Z",
+      "side": 1,
+      "message": "Right, skipping all of them. No need to waste cpu cycles.",
+      "parentUuid": "1d2843c4_fba85a06",
+      "revId": "cea374f12b278cf553e8cf618da0ae2e44b51837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
