@@ -144,6 +144,30 @@
       },
       "revId": "8790ee3859a6a9826181c3af15e9302f68505818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb89b4b9_cf7ac9b2",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-25T11:37:06Z",
+      "side": 1,
+      "message": "I was going of your comment in the chat stating that not running on all variants is the desired behavior. If there\u0027s consensus that it\u0027s not, then I\u0027m happy to remove the VariantGenerator entirely.\n\nI only actually cared about running unittests for MinorMC so I limited this CL to that use case, but I\u0027m happy to enable unittests for all variants instead. I\u0027ll update the CL accordingly.\n\nBtw, we can also consider removing it from the other test configs (https://source.chromium.org/search?q\u003d%22def%20_get_variants(self,%20test):%22\u0026sq\u003d\u0026ss\u003dchromium) but I\u0027m not sure if it\u0027s there right thing to do.",
+      "parentUuid": "a42b01cf_2df031aa",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 28
+      },
+      "revId": "8790ee3859a6a9826181c3af15e9302f68505818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
