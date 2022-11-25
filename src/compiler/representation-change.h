@@ -106,6 +106,8 @@ class V8_EXPORT_PRIVATE RepresentationChanger final {
                                     const FeedbackSource& feedback,
                                     Node* use_node);
   Node* InsertConversion(Node* node, const Operator* op, Node* use_node);
+  Node* InsertChangeInt32ToInt64(Node* node);
+  Node* InsertChangeUint32ToUint64(Node* node);
   Node* InsertTruncateInt64ToInt32(Node* node);
   Node* InsertUnconditionalDeopt(Node* node, DeoptimizeReason reason,
                                  const FeedbackSource& feedback = {});

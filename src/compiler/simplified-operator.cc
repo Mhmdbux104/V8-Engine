@@ -737,6 +737,7 @@ bool operator==(CheckMinusZeroParameters const& lhs,
   V(NumberToString, Operator::kNoProperties, 1, 0)               \
   V(NumberToUint32, Operator::kNoProperties, 1, 0)               \
   V(NumberToUint8Clamped, Operator::kNoProperties, 1, 0)         \
+  V(Integral32ToBigInt, Operator::kNoProperties, 1, 0)           \
   V(NumberSilenceNaN, Operator::kNoProperties, 1, 0)             \
   V(BigIntNegate, Operator::kNoProperties, 1, 0)                 \
   V(StringConcat, Operator::kNoProperties, 3, 0)                 \

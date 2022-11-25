@@ -2272,6 +2272,12 @@ class RepresentationSelector {
         }
         return;
       }
+      case IrOpcode::kJSToBigInt:
+      case IrOpcode::kJSToBigIntConvertNumber: {
+        VisitInputs<T>(node);
+        SetOutput<T>(node, MachineRepresentation::kTaggedPointer);
+        return;
+      }
 
       //------------------------------------------------------------------
       // Simplified operators.
@@ -3196,6 +3202,39 @@ class RepresentationSelector {
           if (lower<T>()) lowering->DoNumberToUint8Clamped(node);
         }
         return;
+      }
+      case IrOpcode::kIntegral32ToBigInt: {
+        Node* const input = node->InputAt(0);
+        Type const input_type = TypeOf(input);
+        if (input_type.Is(Type::Signed31())) {
+          VisitUnop<T>(node, UseInfo::TaggedSigned(),
+                       MachineRepresentation::kWord64);
+          if (lower<T>()) {
+            ReplaceWithPureNode(
+                node, graph()->NewNode(
+                          simplified()->ChangeTaggedSignedToInt64(), input));
+          }
+          return;
+        } else if (input_type.Is(Type::Signed32())) {
+          VisitUnop<T>(node, UseInfo::TruncatingWord32(),
+                       MachineRepresentation::kWord64);
+          if (lower<T>()) {
+            ReplaceWithPureNode(
+                node, graph()->NewNode(
+                          lowering->machine()->ChangeInt32ToInt64(), input));
+          }
+          return;
+        } else if (input_type.Is(Type::Unsigned32())) {
+          VisitUnop<T>(node, UseInfo::TruncatingWord32(),
+                       MachineRepresentation::kWord64);
+          if (lower<T>()) {
+            ReplaceWithPureNode(
+                node, graph()->NewNode(
+                          lowering->machine()->ChangeUint32ToUint64(), input));
+          }
+          return;
+        }
+        UNREACHABLE();
       }
       case IrOpcode::kReferenceEqual: {
         VisitBinop<T>(node, UseInfo::AnyTagged(), MachineRepresentation::kBit);

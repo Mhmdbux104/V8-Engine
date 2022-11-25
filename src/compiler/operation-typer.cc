@@ -310,6 +310,35 @@ Type OperationTyper::ToNumberConvertBigInt(Type type) {
   return maybe_bigint ? Type::Union(type, cache_->kInteger, zone()) : type;
 }
 
+Type OperationTyper::ToBigInt(Type type) {
+  if (type.Is(Type::BigInt())) {
+    return type;
+  }
+
+  if (type.Maybe(Type::StringOrReceiver())) {
+    return Type::BigInt();
+  }
+
+  type = Type::Intersect(type, Type::PlainPrimitive(), zone());
+  if (type.Maybe(Type::Boolean())) {
+    return Type::Union(type, Type::UnsignedBigInt63(), zone());
+  }
+  return Type::Intersect(type, Type::BigInt(), zone());
+}
+
+Type OperationTyper::ToBigIntConvertNumber(Type type) {
+  if (type.Is(Type::Signed32OrMinusZero())) {
+    return Type::SignedBigInt64();
+  } else if (type.Is(Type::Unsigned32OrMinusZero())) {
+    return Type::UnsignedBigInt63();
+  }
+
+  bool maybe_number =
+      type.Maybe(Type::Number()) || type.Maybe(Type::Receiver());
+  type = ToBigInt(Type::Intersect(type, Type::NonNumber(), zone()));
+  return maybe_number ? Type::Union(type, Type::BigInt(), zone()) : type;
+}
+
 Type OperationTyper::ToNumeric(Type type) {
   // If the {type} includes any receivers, then the callbacks
   // might actually produce BigInt primitive values here.
@@ -564,6 +593,13 @@ Type OperationTyper::NumberToUint8Clamped(Type type) {
 
   if (type.Is(cache_->kUint8)) return type;
   return cache_->kUint8;
+}
+
+Type OperationTyper::Integral32ToBigInt(Type type) {
+  DCHECK(type.Is(Type::Integral32()));
+
+  if (type.Is(Type::BigInt())) return type;
+  return Type::BigInt();
 }
 
 Type OperationTyper::NumberSilenceNaN(Type type) {
