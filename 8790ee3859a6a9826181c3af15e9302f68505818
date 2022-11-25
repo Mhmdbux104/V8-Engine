@@ -33,6 +33,46 @@
       "message": "machenbach states: \"So, unittests does only run in the default variant. That\u0027s how V8 folks wanted it when unittests were created a few years back. The statement I got was that each unittest has its own unique setup to test what it needs to test and stress running it with other flags creates more harm than good.\"\n\nUnittests not running for variants is apparently intentional so I\u0027m only enabling it for the MinorMC variant.",
       "revId": "8790ee3859a6a9826181c3af15e9302f68505818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1820c18_bab55ed5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-25T08:07:40Z",
+      "side": 1,
+      "message": "This lg from my side. It\u0027s better reviewed by machenbach@ though?",
+      "revId": "8790ee3859a6a9826181c3af15e9302f68505818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35224c6_08f76874",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-25T08:07:40Z",
+      "side": 1,
+      "message": "Where does this come from?",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "8790ee3859a6a9826181c3af15e9302f68505818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
