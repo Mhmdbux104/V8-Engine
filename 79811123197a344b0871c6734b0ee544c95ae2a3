@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca77a08_8fa0b5de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-25T13:31:36Z",
+      "side": 1,
+      "message": "PTAL again! Removed the FastPath check, since we now implement everything.",
+      "revId": "79811123197a344b0871c6734b0ee544c95ae2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
