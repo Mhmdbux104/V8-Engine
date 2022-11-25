@@ -68,6 +68,24 @@
       "message": "Should this really depend on the host arch? I would prefer if simulators would execute exactly the same code as on actual hardware.\nAlso, why the restriction to linux?",
       "revId": "1eba2e1a8943240d5139c31fc615aa5be95ba43f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db856fa2_5d6a2b1f",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2022-11-25T11:01:31Z",
+      "side": 1,
+      "message": "Hmmm, yes, I think enabling this for simulators makes sense.\n\nI\u0027ve changed V8_OS_LINUX to !V8_OS_MACOS.",
+      "parentUuid": "ee7ad97e_698fc54e",
+      "revId": "1eba2e1a8943240d5139c31fc615aa5be95ba43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
