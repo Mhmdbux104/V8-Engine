@@ -2509,6 +2509,53 @@ void Shell::SerializerDeserialize(
   args.GetReturnValue().Set(result);
 }
 
+void Shell::ProfilerProfile(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  Isolate* isolate = args.GetIsolate();
+  HandleScope handle_scope(isolate);
+  CpuProfiler* profiler = CpuProfiler::New(isolate);
+  Local<Value> result = External::New(isolate, profiler);
+  args.GetReturnValue().Set(result);
+  profiler->StartProfiling(String::Empty(isolate), CpuProfilingOptions{});
+}
+
+namespace {
+class StringOutputStream : public v8::OutputStream {
+ public:
+  WriteResult WriteAsciiChunk(char* data, int size) override {
+    result_.append(data, size);
+    return kContinue;
+  }
+
+  void EndOfStream() override {}
+
+  std::string& result() { return result_; }
+
+ private:
+  std::string result_;
+};
+}  // namespace
+
+void Shell::ProfilerProfileEnd(
+    const v8::FunctionCallbackInfo<v8::Value>& args) {
+  Isolate* isolate = args.GetIsolate();
+  HandleScope handle_scope(isolate);
+  if (!args[0]->IsExternal()) {
+    isolate->ThrowError("{profileEnd} needs a profiler as the first parameter");
+    return;
+  }
+  CpuProfiler* profiler =
+      reinterpret_cast<CpuProfiler*>(args[0].As<External>()->Value());
+  CpuProfile* profile = profiler->StopProfiling(String::Empty(isolate));
+
+  StringOutputStream output;
+  profile->Serialize(&output);
+  profile->Delete();
+  profiler->Dispose();
+  Local<String> result =
+      String::NewFromUtf8(isolate, output.result().c_str()).ToLocalChecked();
+  args.GetReturnValue().Set(result);
+}
+
 void WriteToFile(FILE* file, const v8::FunctionCallbackInfo<v8::Value>& args) {
   for (int i = 0; i < args.Length(); i++) {
     HandleScope handle_scope(args.GetIsolate());
@@ -3534,6 +3581,14 @@ Local<ObjectTemplate> Shell::CreateD8Template(Isolate* isolate) {
         FunctionTemplate::New(isolate, SerializerDeserialize, Local<Value>(),
                               Local<Signature>(), 1));
     d8_template->Set(isolate, "serializer", serializer_template);
+  }
+  {
+    Local<ObjectTemplate> profiler_template = ObjectTemplate::New(isolate);
+    profiler_template->Set(isolate, "profile",
+                           FunctionTemplate::New(isolate, ProfilerProfile));
+    profiler_template->Set(isolate, "profileEnd",
+                           FunctionTemplate::New(isolate, ProfilerProfileEnd));
+    d8_template->Set(isolate, "profiler", profiler_template);
   }
   return d8_template;
 }
