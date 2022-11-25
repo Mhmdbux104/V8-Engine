@@ -4,6 +4,7 @@
 
 #include "src/heap/read-only-spaces.h"
 
+#include <fstream>
 #include <memory>
 
 #include "include/v8-internal.h"
@@ -752,6 +753,49 @@ SharedReadOnlySpace::SharedReadOnlySpace(Heap* heap,
   DCHECK(!COMPRESS_POINTERS_IN_ISOLATE_CAGE_BOOL);
   accounting_stats_ = artifacts->accounting_stats();
   pages_ = artifacts->pages();
+}
+
+void ReadOnlySpace::InitFromMemoryDump(Isolate* isolate,
+                                       const char* ro_mem_dump) {
+  std::ifstream in(ro_mem_dump, (std::ios::out | std::ios::binary));
+  CHECK(in);
+  CHECK(!in.eof());
+  size_t num_pages;
+  in.read(reinterpret_cast<char*>(&num_pages), sizeof(num_pages));
+  auto cage = isolate->GetPtrComprCage();
+
+  CHECK_LT(num_pages, 10);
+
+  Tagged_t first_page;
+  in.read(reinterpret_cast<char*>(&first_page), sizeof(first_page));
+
+  for (size_t i = 0; i < num_pages; ++i) {
+    uintptr_t size;
+    in.read(reinterpret_cast<char*>(&size), sizeof(size));
+    ReadOnlyPage* chunk = heap()->memory_allocator()->AllocateReadOnlyPage(
+        this, i == 0 ? cage->base() + first_page : kNullAddress);
+    if (i == 0)
+      DCHECK_IMPLIES(i == 0,
+                     V8HeapCompressionScheme::CompressTagged(
+                         reinterpret_cast<Address>(chunk)) == first_page);
+    capacity_ += AreaSize();
+
+    AccountCommitted(chunk->size());
+    CHECK_NOT_NULL(chunk);
+
+    CHECK(chunk->area_start() + size <= chunk->area_end());
+    in.read(reinterpret_cast<char*>(chunk->area_start()), size);
+    chunk->IncreaseAllocatedBytes(size);
+    chunk->high_water_mark_ = (chunk->area_start() - chunk->address()) + size;
+
+    DCHECK_NE(chunk->allocated_bytes(), 0);
+    accounting_stats_.IncreaseCapacity(chunk->area_size());
+    accounting_stats_.IncreaseAllocatedBytes(chunk->allocated_bytes(), chunk);
+    pages_.push_back(static_cast<ReadOnlyPage*>(chunk));
+
+    top_ = chunk->area_start() + size;
+    limit_ = chunk->area_end();
+  }
 }
 
 }  // namespace internal

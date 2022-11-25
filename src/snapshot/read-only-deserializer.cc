@@ -53,7 +53,7 @@ void ReadOnlyDeserializer::DeserializeIntoIsolate() {
 
   if (should_rehash()) {
     isolate()->heap()->InitializeHashSeed();
-    Rehash();
+    RehashReadOnly();
   }
 }
 

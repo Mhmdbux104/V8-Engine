@@ -117,8 +117,10 @@ namespace internal {
     (!defined(V8_COMPRESS_POINTERS) ||                \
      defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)) && \
     !defined(V8_DISABLE_WRITE_BARRIERS)
+#define V8_STATIC_ROOTS_BOOL true
 #define V8_CAN_CREATE_SHARED_HEAP_BOOL true
 #else
+#define V8_STATIC_ROOTS_BOOL false
 #define V8_CAN_CREATE_SHARED_HEAP_BOOL false
 #endif
 

@@ -391,6 +391,7 @@ class BasicMemoryChunk {
   friend class NonAtomicMarkingState;
   friend class MemoryAllocator;
   friend class PagedSpace;
+  friend class ReadOnlySpace;
 };
 
 DEFINE_OPERATORS_FOR_FLAGS(BasicMemoryChunk::MainThreadFlags)
