@@ -9,6 +9,7 @@ group("v8_gcmole_files") {
   data_deps = [
     "../../:v8_dump_build_config",
     "../../:v8_generated_cc_files",
+    ":v8_gcmole_args",
   ]
   data = [
     "gcmole.py",
@@ -43,4 +44,15 @@ group("v8_gcmole_files") {
     # into v8/tools/gcmole/gcmole_tools.
     data += [ "gcmole-tools/" ]
   }
+}
+
+
+action("v8_gcmole_args") {
+  script = "gcmole_args.py"
+  outputs = [ "$root_out_dir/v8_gcmole.args" ]
+  args = [
+    rebase_path("$root_out_dir", root_build_dir),
+    rebase_path("$root_out_dir/v8_gcmole.args", root_build_dir),
+  ]
+  deps = ["../../:v8_base_without_compiler"]
 }

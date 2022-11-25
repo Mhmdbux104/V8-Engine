@@ -97,6 +97,10 @@ def make_clang_command_line(plugin, plugin_args, options):
           arg,
       ]
   log("Using generated files in {}", options.v8_build_dir / 'gen')
+  with open(options.v8_build_dir / 'v8_gcmole.args') as f:
+    generated_args = f.read().strip().split()
+
+
   icu_src_dir = options.v8_root_dir / 'third_party/icu/source'
   return ([
       options.clang_bin_dir / "clang++",
@@ -117,17 +121,13 @@ def make_clang_command_line(plugin, plugin_args, options):
       arch_cfg.triple,
       "-fno-exceptions",
       "-Wno-everything",
-      "-D",
-      arch_cfg.arch_define,
-      "-DV8_ENABLE_WEBASSEMBLY",
       "-DV8_GC_MOLE",
-      "-DV8_INTL_SUPPORT",
       "-I{}".format(options.v8_root_dir),
       "-I{}".format(options.v8_root_dir / 'include'),
       "-I{}".format(options.v8_build_dir / 'gen'),
       "-I{}".format(icu_src_dir / 'common'),
       "-I{}".format(icu_src_dir / 'i18n'),
-  ] + arch_cfg.arch_options)
+  ] + generated_args + arch_cfg.arch_options)
 
 
 def invoke_clang_plugin_for_file(filename, cmd_line, verbose):
