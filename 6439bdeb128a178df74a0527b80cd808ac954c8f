@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "6439bdeb128a178df74a0527b80cd808ac954c8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a97eb10_a0954a85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-25T16:49:16Z",
+      "side": 1,
+      "message": "LGTM (with 2 minor comments).\nI\u0027ll be honest: I didn\u0027t understand all the details. But, if the original test was correct, then I think that yours should be as well :)",
+      "revId": "6439bdeb128a178df74a0527b80cd808ac954c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7657b17d_ae9ab676",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-25T16:49:16Z",
+      "side": 1,
+      "message": "I would put that before the loop to not give the impression that it could be true in an iteration and false later (since `layout_mode_` never changes (side-note: `layout_mode_` could maybe be declared `const`).",
+      "range": {
+        "startLine": 829,
+        "startChar": 6,
+        "endLine": 829,
+        "endChar": 47
+      },
+      "revId": "6439bdeb128a178df74a0527b80cd808ac954c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cfc0009_3e6c2e86",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-25T16:49:16Z",
+      "side": 1,
+      "message": "You don\u0027t use `moves` past this point. I think that you don\u0027t need to save \u0026 restore them. (this was needed in the original test because this ran in a loop)",
+      "range": {
+        "startLine": 1399,
+        "startChar": 2,
+        "endLine": 1399,
+        "endChar": 21
+      },
+      "revId": "6439bdeb128a178df74a0527b80cd808ac954c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
