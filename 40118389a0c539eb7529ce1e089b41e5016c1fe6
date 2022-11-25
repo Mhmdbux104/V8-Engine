@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3168c9_134f4158",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-25T09:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cce61843_66807a97",
+      "range": {
+        "startLine": 392,
+        "startChar": 7,
+        "endLine": 392,
+        "endChar": 13
+      },
+      "revId": "40118389a0c539eb7529ce1e089b41e5016c1fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cec4ad0b_7e402cf8",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-11-24T18:03:39Z",
       "side": 1,
       "message": "nit: this should be `const` per the Google JavaScript Style Guide",
+      "revId": "40118389a0c539eb7529ce1e089b41e5016c1fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b897eaf_0fe3249b",
+        "filename": "test/mjsunit/harmony/regexp-unicode-sets.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-25T09:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cec4ad0b_7e402cf8",
       "revId": "40118389a0c539eb7529ce1e089b41e5016c1fe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
