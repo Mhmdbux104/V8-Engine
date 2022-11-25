@@ -876,19 +876,25 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
     return AddNode(machine()->Float32RoundDown().op(), a);
   }
   Node* Float64RoundDown(Node* a) {
-    return AddNode(machine()->Float64RoundDown().op(), a);
+    // TODO(v8:10470): consider generating a call to C++ fallback
+    // for cross-arch PGO profile collection.
+    return AddNode(machine()->Float64RoundDown().placeholder(), a);
   }
   Node* Float32RoundUp(Node* a) {
     return AddNode(machine()->Float32RoundUp().op(), a);
   }
   Node* Float64RoundUp(Node* a) {
-    return AddNode(machine()->Float64RoundUp().op(), a);
+    // TODO(v8:10470): consider generating a call to C++ fallback
+    // for cross-arch PGO profile collection.
+    return AddNode(machine()->Float64RoundUp().placeholder(), a);
   }
   Node* Float32RoundTruncate(Node* a) {
     return AddNode(machine()->Float32RoundTruncate().op(), a);
   }
   Node* Float64RoundTruncate(Node* a) {
-    return AddNode(machine()->Float64RoundTruncate().op(), a);
+    // TODO(v8:10470): consider generating a call to C++ fallback
+    // for cross-arch PGO profile collection.
+    return AddNode(machine()->Float64RoundTruncate().placeholder(), a);
   }
   Node* Float64RoundTiesAway(Node* a) {
     return AddNode(machine()->Float64RoundTiesAway().op(), a);
@@ -897,7 +903,9 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
     return AddNode(machine()->Float32RoundTiesEven().op(), a);
   }
   Node* Float64RoundTiesEven(Node* a) {
-    return AddNode(machine()->Float64RoundTiesEven().op(), a);
+    // TODO(v8:10470): consider generating a call to C++ fallback
+    // for cross-arch PGO profile collection.
+    return AddNode(machine()->Float64RoundTiesEven().placeholder(), a);
   }
   Node* Word32ReverseBytes(Node* a) {
     return AddNode(machine()->Word32ReverseBytes(), a);
