@@ -121,6 +121,29 @@
       },
       "revId": "8790ee3859a6a9826181c3af15e9302f68505818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42b01cf_2df031aa",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-25T09:27:33Z",
+      "side": 1,
+      "message": "How about just removing this override and this whole VariantsGenerator class?\n\nThen we get default behavior (run all specified variants). On the bots that specify running minor_mc, e.g. for mjsunit, it will also run it for unittests.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 28
+      },
+      "revId": "8790ee3859a6a9826181c3af15e9302f68505818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
