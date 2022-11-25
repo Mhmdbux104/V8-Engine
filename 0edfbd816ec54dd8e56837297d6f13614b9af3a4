@@ -16,6 +16,29 @@
       "message": "Thank you for the patch! Could you also add a corresponding optimization to Turboshaft (`MachineOptimizationReducer::ReduceComparison`) to avoid losing this optimization once we make the switch? Let me know if you need help or explanations.",
       "revId": "0edfbd816ec54dd8e56837297d6f13614b9af3a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a7f52f_c7d1178d",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-25T11:07:07Z",
+      "side": 1,
+      "message": "Unfortunately, this optimization is not sound as long as overflows are not undefined behavior (which they are not in Turbofan). There could be an overflow in `x+k1` changing the result, which is no longer present in `x \u003c\u003d k2 - k1`.",
+      "range": {
+        "startLine": 1787,
+        "startChar": 0,
+        "endLine": 1801,
+        "endChar": 3
+      },
+      "revId": "0edfbd816ec54dd8e56837297d6f13614b9af3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
