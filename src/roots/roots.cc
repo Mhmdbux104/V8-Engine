@@ -56,5 +56,37 @@ READ_ONLY_ROOT_LIST(ROOT_TYPE_CHECK)
 #undef ROOT_TYPE_CHECK
 #endif
 
+Handle<HeapNumber> ReadOnlyRoots::GetNumber(double value) {
+  static constexpr RootIndex kFirstReadOnlyHeapNumberRoot = ([]() {
+#define FIRST_HEAP_NR(type, _, name)           \
+  if (std::is_same<HeapNumber, type>::value) { \
+    return RootIndex::k##name;                 \
+  }
+    READ_ONLY_ROOT_LIST(FIRST_HEAP_NR)
+#undef FIRST_HEAP_NR
+    UNREACHABLE();
+  })();
+  static constexpr RootIndex kLastReadOnlyHeapNumberRoot = ([]() {
+    RootIndex idx;
+#define LAST_HEAP_NR(type, _, name)            \
+  if (std::is_same<HeapNumber, type>::value) { \
+    idx = RootIndex::k##name;                  \
+  }
+    READ_ONLY_ROOT_LIST(LAST_HEAP_NR)
+#undef FIRST_HEAP_NR
+    return idx;
+  })();
+
+  auto bits = std::bit_cast<uint64_t>(value);
+  for (auto pos = kFirstReadOnlyHeapNumberRoot;
+       pos <= kLastReadOnlyHeapNumberRoot; ++pos) {
+    auto root = HeapNumber::cast(Object(at(pos)));
+    if (std::bit_cast<uint64_t>(root.value()) == bits) {
+      return Handle<HeapNumber>(GetLocation(pos));
+    }
+  }
+  return Handle<HeapNumber>();
+}
+
 }  // namespace internal
 }  // namespace v8
