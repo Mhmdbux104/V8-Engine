@@ -336,6 +336,8 @@ inline bool SignedSubOverflow64(int64_t lhs, int64_t rhs, int64_t* val) {
 // SignedMulOverflow64(lhs,rhs,val) performs a signed multiplication of |lhs|
 // and |rhs| and stores the result into the variable pointed to by |val| and
 // returns true if the signed multiplication resulted in an overflow.
+// We also need to check for multiplying -1 by INT64_MIN as it's undefined
+// behaviour and could cause hardware exceptions.
 inline bool SignedMulOverflow64(int64_t lhs, int64_t rhs, int64_t* val) {
 #if V8_HAS_BUILTIN_MUL_OVERFLOW
   return __builtin_mul_overflow(lhs, rhs, val);
@@ -343,6 +345,11 @@ inline bool SignedMulOverflow64(int64_t lhs, int64_t rhs, int64_t* val) {
   int64_t res = base::bit_cast<int64_t>(static_cast<uint64_t>(lhs) *
                                         static_cast<uint64_t>(rhs));
   *val = res;
+
+  if ((lhs == -1 && rhs == INT64_MIN) || (rhs == -1 && lhs == INT64_MIN)) {
+    return true;
+  }
+
   return lhs != 0 && (res / lhs) != rhs;
 #endif
 }
