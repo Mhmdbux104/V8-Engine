@@ -343,6 +343,11 @@ inline bool SignedMulOverflow64(int64_t lhs, int64_t rhs, int64_t* val) {
   int64_t res = base::bit_cast<int64_t>(static_cast<uint64_t>(lhs) *
                                         static_cast<uint64_t>(rhs));
   *val = res;
+
+  if ((lhs == -1 && rhs == INT64_MIN) || (rhs == -1 && lhs == INT64_MIN)) {
+    return true;
+  }
+
   return lhs != 0 && (res / lhs) != rhs;
 #endif
 }
