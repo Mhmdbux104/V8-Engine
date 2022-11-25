@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76c785c_0f2cffe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-25T13:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3ea994e_8bf7791d",
+      "revId": "ed5681a2aac001a5a24717b90ee98aaf9c6e9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45c7db1e_9a844be9",
@@ -49,6 +67,24 @@
       "writtenOn": "2022-11-23T17:19:55Z",
       "side": 1,
       "message": "I might be worth it to either check here if the isolate already knows about this module, or do that in the block below. We could skip both the {LogWasmCodes} and the {OnAfterCompile} calls then.",
+      "revId": "ed5681a2aac001a5a24717b90ee98aaf9c6e9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a95081a_390d8d43",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-25T13:34:12Z",
+      "side": 1,
+      "message": "We can do it, although I don\u0027t think it\u0027s worth it. We are talking about the scenario where a worker either received the module twice over postMessage, or the worker receiving the module over postMessage after it already compiled the module itself. It feels a bit like an optimization for the case where the webpage has a bug.",
+      "parentUuid": "45c7db1e_9a844be9",
       "revId": "ed5681a2aac001a5a24717b90ee98aaf9c6e9078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
