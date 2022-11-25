@@ -16,6 +16,24 @@
       "message": "You can use `__builtin_smulll_overflow` when it\u0027s available. See SignedMulOverflow32.",
       "revId": "3ef3bd94720486a520442e56851f2953fdc480a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52038d66_2d4fcaa0",
+        "filename": "src/base/bits.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-11-25T10:12:21Z",
+      "side": 1,
+      "message": "As discussed offline, `int64_t` is a compiler-dependent alias so we use `__builtin_mul_overflow` instead.",
+      "parentUuid": "46122d32_dcfa9b9a",
+      "revId": "3ef3bd94720486a520442e56851f2953fdc480a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
