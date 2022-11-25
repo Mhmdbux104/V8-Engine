@@ -97,6 +97,30 @@
       },
       "revId": "8790ee3859a6a9826181c3af15e9302f68505818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a1a8e43_7067ce9d",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-25T08:28:31Z",
+      "side": 1,
+      "message": "Ack, thanks",
+      "parentUuid": "cafbcec6_0b5b878d",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "8790ee3859a6a9826181c3af15e9302f68505818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
