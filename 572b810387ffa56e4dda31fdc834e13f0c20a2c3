@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcfe2ff0_b51086e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-25T08:32:06Z",
+      "side": 1,
+      "message": "PTAL. Assuming this is dead code based on code search:\nhttps://source.chromium.org/search?q\u003dENABLE_DEBUGGER_SUPPORT\u0026sq\u003d\n(hoping that it\u0027s not constructed with token concatenation - but since we\u0027re not enabling it in any BUILD.gn file...)",
+      "revId": "572b810387ffa56e4dda31fdc834e13f0c20a2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
