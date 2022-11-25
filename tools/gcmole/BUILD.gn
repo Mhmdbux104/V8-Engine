@@ -42,5 +42,24 @@ group("v8_gcmole_files") {
     # This assumes gcmole tools have been fetched by a hook
     # into v8/tools/gcmole/gcmole_tools.
     data += [ "gcmole-tools/" ]
+
+    data_deps += [ ":v8_gcmole_args" ]
+  }
+}
+
+if (v8_gcmole) {
+  # Only prepare gcmole args if gcmole is activated by a gn arg.
+  action("v8_gcmole_args") {
+    script = "gcmole_args.py"
+    outputs = [ "$root_out_dir/v8_gcmole.args" ]
+    args = [
+      rebase_path("$root_out_dir", root_build_dir),
+      rebase_path("$root_out_dir/v8_gcmole.args", root_build_dir),
+    ]
+
+    # We use an arbitrary v8 target as proxy for calculating globally used
+    # gcmole plugin arguments. Should be a target that's early in the chain
+    # that enables icu.
+    deps = [ "../../:v8_base_without_compiler" ]
   }
 }
