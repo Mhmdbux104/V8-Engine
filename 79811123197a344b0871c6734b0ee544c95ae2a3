@@ -16,6 +16,52 @@
       "message": "PTAL again! Removed the FastPath check, since we now implement everything.",
       "revId": "79811123197a344b0871c6734b0ee544c95ae2a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8317fa8f_76781409",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-25T13:46:29Z",
+      "side": 1,
+      "message": "I think we can delete this commented code too.",
+      "range": {
+        "startLine": 882,
+        "startChar": 0,
+        "endLine": 887,
+        "endChar": 18
+      },
+      "revId": "79811123197a344b0871c6734b0ee544c95ae2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23cb392b_92e9886e",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3253,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-25T13:46:29Z",
+      "side": 1,
+      "message": "I\u0027m going to assume that this is copied from TF and doesn\u0027t need in depth review!",
+      "range": {
+        "startLine": 3253,
+        "startChar": 5,
+        "endLine": 3253,
+        "endChar": 10
+      },
+      "revId": "79811123197a344b0871c6734b0ee544c95ae2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
