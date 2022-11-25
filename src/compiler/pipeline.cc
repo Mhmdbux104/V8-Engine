@@ -3084,7 +3084,7 @@ namespace {
 // version that was profiled. Hash collisions are not catastrophic; in the worst
 // case, we just defer some blocks that ideally shouldn't be deferred. The
 // result value is in the valid Smi range.
-int HashGraphForPGO(Graph* graph) {
+int HashGraphForPGO(Graph* graph, const char* name) {
   AccountingAllocator allocator;
   Zone local_zone(&allocator, ZONE_NAME);
 
@@ -3112,6 +3112,9 @@ int HashGraphForPGO(Graph* graph) {
   NodeId visited_count = 0;
   size_t hash = 0;
 
+  bool debug_hashes = PassesFilter(
+      base::CStrVector(name), base::CStrVector(v8_flags.trace_turbo_filter));
+
   stack.push(graph->end());
   state[graph->end()->id()] = kOnStack;
   traversal_numbers[graph->end()->id()] = visited_count++;
@@ -3132,9 +3135,18 @@ int HashGraphForPGO(Graph* graph) {
       stack.pop();
       hash = base::hash_combine(hash, traversal_numbers[n->id()], n->opcode(),
                                 n->InputCount());
+      if (debug_hashes) {
+        PrintF("hash node#%d, rpo:%d, opcode:%d: %#lx\n", n->id(),
+               traversal_numbers[n->id()], n->opcode(), hash);
+      }
+      int index = 0;
       for (Node* const i : n->inputs()) {
         DCHECK(traversal_numbers[i->id()] != kUnassigned);
         hash = base::hash_combine(hash, traversal_numbers[i->id()]);
+        if (debug_hashes) {
+          PrintF("hash p#%d node#%d, rpo:%d: %#lx\n", index++, i->id(),
+                 traversal_numbers[i->id()], hash);
+        }
       }
     }
   }
@@ -3191,6 +3203,11 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
     pipeline.Run<PrintGraphPhase>("V8.TFMachineCode");
   }
 
+  int graph_hash_before_scheduling = 0;
+  if (v8_flags.turbo_profiling || profile_data != nullptr) {
+    graph_hash_before_scheduling = HashGraphForPGO(data.graph(), debug_name);
+  }
+
   pipeline.Run<CsaEarlyOptimizationPhase>();
   pipeline.RunPrintAndVerify(CsaEarlyOptimizationPhase::phase_name(), true);
 
@@ -3211,17 +3228,29 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
 
   pipeline.Run<VerifyGraphPhase>(true);
 
-  int graph_hash_before_scheduling = 0;
-  if (v8_flags.turbo_profiling || profile_data != nullptr) {
-    graph_hash_before_scheduling = HashGraphForPGO(data.graph());
-  }
-
   if (profile_data != nullptr &&
       profile_data->hash() != graph_hash_before_scheduling) {
-    if (v8_flags.warn_about_builtin_profile_data) {
-      PrintF("Rejected profile data for %s due to function change\n",
-             debug_name);
-      PrintF("Please use tools/builtins-pgo/generate.py to refresh it.\n");
+    if (v8_flags.abort_on_bad_builtin_profile_data ||
+        v8_flags.warn_about_builtin_profile_data) {
+      base::EmbeddedVector<char, 256> msg;
+      SNPrintF(msg, "Rejected profile data for %s due to function change.",
+               debug_name);
+      if (v8_flags.abort_on_bad_builtin_profile_data) {
+        // mksnapshot might fail here because of the following reasons:
+        // * builtins were changed since the builtins profile generation,
+        // * current build options affect builtins code and they don't match
+        //   the options used for building the profile (for example, it might
+        //   be because of gn argument 'dcheck_always_on=true').
+        // To fix the issue one must either update the builtins PGO profiles
+        // (see tools/builtins-pgo/generate.py) or disable builtins PGO by
+        // setting gn argument v8_builtins_profiling_log_file="".
+        // One might also need to update the tools/builtins-pgo/generate.py if
+        // the set of default release arguments has changed.
+        FATAL("%s", msg.begin());
+      } else {
+        PrintF("%s\nPlease use tools/builtins-pgo/generate.py to refresh it.\n",
+               msg.begin());
+      }
     }
     profile_data = nullptr;
     data.set_profile_data(profile_data);
