@@ -10,6 +10,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/slots.h"
 #include "src/snapshot/serializer-inl.h"
+#include "src/snapshot/snapshot-data.h"
 
 namespace v8 {
 namespace internal {
@@ -103,6 +104,7 @@ void ReadOnlySerializer::FinalizeSerialization() {
     }
   }
 #endif
+  auto data = SnapshotData(this);
 }
 
 bool ReadOnlySerializer::MustBeDeferred(HeapObject object) {
