@@ -2221,7 +2221,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   bigint::Processor* bigint_processor_ = nullptr;
   RuntimeState runtime_state_;
   Builtins builtins_;
-  SetupIsolateDelegate* setup_delegate_ = nullptr;
+  SetupIsolateDelegate* setup_delegate_;
 #if defined(DEBUG) || defined(VERIFY_HEAP)
   std::atomic<int> num_active_deserializers_;
 #endif
