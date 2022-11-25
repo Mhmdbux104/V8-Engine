@@ -403,6 +403,24 @@
       "parentUuid": "59e0d912_4f16d831",
       "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6fc5675_6a25140f",
+        "filename": "test/mjsunit/compiler/fast-api-calls-string.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-11-25T15:21:58Z",
+      "side": 1,
+      "message": "It should be equally easy to handle one-byte external strings.\nI do also wonder whether it would make sense to flatten the string. It should already be easily possible to support \"flat cons strings\" and ThinStrings pointing to supported one-byte strings.",
+      "parentUuid": "1149110a_83d7e6c3",
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
