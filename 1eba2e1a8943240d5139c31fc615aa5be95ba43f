@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f573373a_a245325a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2022-11-25T18:07:41Z",
+      "side": 1,
+      "message": "No, I think this lack of coverage is not OK, unfortunately.  I don\u0027t think we should land this change at the moment.\n\nNote that the problem is not just the lack of CQ coverage.  There is no runtime coverage of the real trap handler at all, even on CI.\n\nI will talk with Clemens about how to proceed.",
+      "parentUuid": "3959041d_f84b994b",
+      "revId": "1eba2e1a8943240d5139c31fc615aa5be95ba43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee7ad97e_698fc54e",
         "filename": "src/wasm/compilation-environment.h",
         "patchSetId": 13
