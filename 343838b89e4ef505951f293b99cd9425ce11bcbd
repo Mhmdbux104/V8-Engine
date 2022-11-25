@@ -1180,6 +1180,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c16dc66_be2ef902",
+        "filename": "src/compiler/turboshaft/memory-optimization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-11-25T16:16:30Z",
+      "side": 1,
+      "message": "Right, I just copy-pasted your sentence into the comment 😊",
+      "parentUuid": "3073d05b_d848ef90",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 4
+      },
+      "revId": "343838b89e4ef505951f293b99cd9425ce11bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03495d49_9d6a60b7",
