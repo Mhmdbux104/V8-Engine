@@ -234,6 +234,10 @@ TNode<Int32T> CodeAssembler::Int32Constant(int32_t value) {
   return UncheckedCast<Int32T>(jsgraph()->Int32Constant(value));
 }
 
+TNode<Int32T> CodeAssembler::UniqueInt32Constant(int32_t value) {
+  return UncheckedCast<Int32T>(jsgraph()->UniqueInt32Constant(value));
+}
+
 TNode<Int64T> CodeAssembler::Int64Constant(int64_t value) {
   return UncheckedCast<Int64T>(jsgraph()->Int64Constant(value));
 }

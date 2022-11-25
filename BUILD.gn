@@ -466,10 +466,14 @@ if (v8_enable_maglev == "") {
 }
 if (v8_builtins_profiling_log_file == "default") {
   v8_builtins_profiling_log_file = ""
-  if (is_debug == false) {
-    if (v8_current_cpu == "x64") {
+  if (!is_debug && !dcheck_always_on) {
+    if (v8_current_cpu == "x64" && !v8_enable_external_code_space &&
+        !v8_enable_pointer_compression) {
       v8_builtins_profiling_log_file = "tools/builtins-pgo/x64.profile"
-    } else if (v8_current_cpu == "arm64") {
+    } else if (v8_current_cpu == "x86") {
+      v8_builtins_profiling_log_file = "tools/builtins-pgo/x86.profile"
+    } else if (v8_current_cpu == "arm64" && !v8_enable_external_code_space &&
+               !v8_enable_pointer_compression) {
       v8_builtins_profiling_log_file = "tools/builtins-pgo/arm64.profile"
     } else if (v8_current_cpu == "arm") {
       v8_builtins_profiling_log_file = "tools/builtins-pgo/arm.profile"
@@ -2164,7 +2168,12 @@ template("run_mksnapshot") {
       args += [
         "--turbo-profiling-input",
         rebase_path(v8_builtins_profiling_log_file, root_build_dir),
+        "--warn-about-builtin-profile-data",
       ]
+
+      # One can comment this line in order to see the full list of builtins
+      # with incompatible profiles.
+      args += [ "--abort-on-bad-builtin-profile-data" ]
     }
 
     # This is needed to distinguish between generating code for the simulator
