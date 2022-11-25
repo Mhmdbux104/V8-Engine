@@ -192,6 +192,30 @@
       },
       "revId": "8790ee3859a6a9826181c3af15e9302f68505818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b390fb_f10bd9e5",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-25T12:14:08Z",
+      "side": 1,
+      "message": "I reverted back to previous patchset. Seems some other variants crash in unittests.",
+      "parentUuid": "d60e660e_dff42967",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 28
+      },
+      "revId": "8790ee3859a6a9826181c3af15e9302f68505818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
