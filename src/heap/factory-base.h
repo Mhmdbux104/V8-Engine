@@ -84,8 +84,10 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
   inline Handle<Object> NewNumberFromInt64(int64_t value);
   template <AllocationType allocation = AllocationType::kYoung>
   inline Handle<HeapNumber> NewHeapNumber(double value);
+  Handle<HeapNumber> NewHeapNumberReadOnlyInit(double value);
   template <AllocationType allocation = AllocationType::kYoung>
   inline Handle<HeapNumber> NewHeapNumberFromBits(uint64_t bits);
+  Handle<HeapNumber> NewHeapNumberFromBitsReadOnlyInit(uint64_t bits);
   template <AllocationType allocation = AllocationType::kYoung>
   inline Handle<HeapNumber> NewHeapNumberWithHoleNaN();
 

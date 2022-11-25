@@ -4,6 +4,8 @@
 
 #include "test/cctest/setup-isolate-for-tests.h"
 
+#include "src/heap/heap.h"
+
 // Almost identical to setup-isolate-full.cc
 
 namespace v8 {

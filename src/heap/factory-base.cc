@@ -36,18 +36,36 @@ template <typename Impl>
 template <AllocationType allocation>
 Handle<HeapNumber> FactoryBase<Impl>::NewHeapNumber() {
   static_assert(HeapNumber::kSize <= kMaxRegularHeapObjectSize);
+  // Ensure HeapNumbers are added to roots in setup-heap-internal
+  static_assert(allocation != AllocationType::kReadOnly);
   Map map = read_only_roots().heap_number_map();
   HeapObject result = AllocateRawWithImmortalMap(HeapNumber::kSize, allocation,
                                                  map, kDoubleUnaligned);
   return handle(HeapNumber::cast(result), isolate());
 }
 
+template <typename Impl>
+Handle<HeapNumber> FactoryBase<Impl>::NewHeapNumberFromBitsReadOnlyInit(
+    uint64_t bits) {
+  Handle<HeapNumber> heap_number = NewHeapNumberReadOnlyInit(0);
+  heap_number->set_value_as_bits(bits, kRelaxedStore);
+  return heap_number;
+}
+
+template <typename Impl>
+Handle<HeapNumber> FactoryBase<Impl>::NewHeapNumberReadOnlyInit(double value) {
+  Map map = read_only_roots().heap_number_map();
+  HeapObject result = AllocateRawWithImmortalMap(
+      HeapNumber::kSize, AllocationType::kReadOnly, map, kDoubleUnaligned);
+  auto heap_number = handle(HeapNumber::cast(result), isolate());
+  heap_number->set_value(value, kRelaxedStore);
+  return heap_number;
+}
+
 template V8_EXPORT_PRIVATE Handle<HeapNumber>
 FactoryBase<Factory>::NewHeapNumber<AllocationType::kYoung>();
 template V8_EXPORT_PRIVATE Handle<HeapNumber>
 FactoryBase<Factory>::NewHeapNumber<AllocationType::kOld>();
-template V8_EXPORT_PRIVATE Handle<HeapNumber>
-FactoryBase<Factory>::NewHeapNumber<AllocationType::kReadOnly>();
 template V8_EXPORT_PRIVATE Handle<HeapNumber>
 FactoryBase<Factory>::NewHeapNumber<AllocationType::kSharedOld>();
 

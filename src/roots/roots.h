@@ -204,6 +204,10 @@ class Symbol;
   V(HeapNumber, infinity_value, InfinityValue)                                 \
   V(HeapNumber, minus_zero_value, MinusZeroValue)                              \
   V(HeapNumber, minus_infinity_value, MinusInfinityValue)                      \
+  V(HeapNumber, max_safe_integer, MaxSafeInteger)                              \
+  V(HeapNumber, max_uint_32, MaxUInt32)                                        \
+  V(HeapNumber, smi_min_value, SmiMinValue)                                    \
+  V(HeapNumber, smi_max_value_plus_one, SmiMaxValuePlusOne)                    \
   /* Table of strings of one-byte single characters */                         \
   V(FixedArray, single_character_string_table, SingleCharacterStringTable)     \
   /* Marker for self-references during code-generation */                      \
@@ -221,6 +225,7 @@ class Symbol;
   V(ScopeInfo, global_this_binding_scope_info, GlobalThisBindingScopeInfo)     \
   V(ScopeInfo, empty_function_scope_info, EmptyFunctionScopeInfo)              \
   V(ScopeInfo, native_scope_info, NativeScopeInfo)                             \
+  V(RegisteredSymbolTable, empty_symbol_table, EmptySymbolTable)               \
   /* Hash seed */                                                              \
   V(ByteArray, hash_seed, HashSeed)
 
@@ -516,6 +521,12 @@ class RootsTable {
            static_cast<unsigned>(RootIndex::kLastImmortalImmovableRoot);
   }
 
+  static constexpr bool IsReadOnly(RootIndex root_index) {
+    static_assert(static_cast<int>(RootIndex::kFirstReadOnlyRoot) == 0);
+    return static_cast<unsigned>(root_index) <=
+           static_cast<unsigned>(RootIndex::kLastReadOnlyRoot);
+  }
+
  private:
   FullObjectSlot begin() {
     return FullObjectSlot(&roots_[static_cast<size_t>(RootIndex::kFirstRoot)]);
@@ -613,6 +624,20 @@ class ReadOnlyRoots {
 #ifdef DEBUG
   void VerifyNameForProtectors();
 #endif
+
+  // The -0 value must be set before NewNumber works, thus it must be at the top
+  // of this list.
+#define STRONG_READ_ONLY_HEAP_NUMBER_VALUE_LIST(V) \
+  V(-0.0, minus_zero_value)                        \
+  V(V8_INFINITY, infinity_value)                   \
+  V(-V8_INFINITY, minus_infinity_value)            \
+  V(kMaxSafeInteger, max_safe_integer)             \
+  V(kMaxUInt32, max_uint_32)                       \
+  V(kSmiMinValue, smi_min_value)                   \
+  V(0.0 - kSmiMinValue, smi_max_value_plus_one)
+
+  V8_INLINE Handle<HeapNumber> get_number(double value);
+  V8_INLINE bool contains_number(double value);
 
   // Get the address of a given read-only root index, without type checks.
   V8_INLINE Address at(RootIndex root_index) const;
