@@ -16,6 +16,23 @@
       "message": "@verwaest@chromium.org: Please take a look at include/",
       "revId": "86652e7f53c96dacfee54285bf4df5b1ee4f0144",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "114e5443_66478072",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-25T11:26:56Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "86652e7f53c96dacfee54285bf4df5b1ee4f0144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
