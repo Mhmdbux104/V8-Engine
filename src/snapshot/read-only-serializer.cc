@@ -5,6 +5,7 @@
 #include "src/snapshot/read-only-serializer.h"
 
 #include "src/api/api.h"
+#include "src/common/globals.h"
 #include "src/execution/v8threads.h"
 #include "src/heap/read-only-heap.h"
 #include "src/objects/objects-inl.h"
@@ -51,9 +52,14 @@ void ReadOnlySerializer::SerializeObjectImpl(Handle<HeapObject> obj) {
     CheckRehashability(raw);
   }
 
-  // Object has not yet been serialized.  Serialize it here.
-  ObjectSerializer object_serializer(this, obj, &sink_);
-  object_serializer.Serialize();
+  if (V8_STATIC_ROOTS_BOOL) {
+    DCHECK(!obj->IsCodeT());
+    ReadOnlyHeapRef(isolate(), *obj, &sink_);
+  } else {
+    // Object has not yet been serialized.  Serialize it here.
+    ObjectSerializer object_serializer(this, obj, &sink_);
+    object_serializer.Serialize();
+  }
 #ifdef DEBUG
   if (IsNotMappedSymbol(*obj)) {
     CHECK(!did_serialize_not_mapped_symbol_);
@@ -92,6 +98,7 @@ void ReadOnlySerializer::FinalizeSerialization() {
   Pad();
 
 #ifdef DEBUG
+#if !V8_STATIC_ROOTS_BOOL
   // Check that every object on read-only heap is reachable (and was
   // serialized).
   ReadOnlyHeapObjectIterator iterator(isolate()->read_only_heap());
@@ -104,6 +111,8 @@ void ReadOnlySerializer::FinalizeSerialization() {
     }
   }
 #endif
+#endif
+
   auto data = SnapshotData(this);
 }
 
@@ -120,17 +129,41 @@ bool ReadOnlySerializer::MustBeDeferred(HeapObject object) {
   return HeapObject::RequiredAlignment(object.map()) != kTaggedAligned;
 }
 
+void ReadOnlySerializer::ReadOnlyHeapRef(Isolate* isolate, HeapObject obj,
+                                         SnapshotByteSink* sink) {
+  // For objects on the read-only heap, never serialize the object, but instead
+  // create a back reference that encodes the page number as the chunk_index and
+  // the offset within the page as the chunk_offset.
+  Address address = obj.address();
+  BasicMemoryChunk* chunk = BasicMemoryChunk::FromAddress(address);
+  uint32_t chunk_index = 0;
+  ReadOnlySpace* const read_only_space = isolate->heap()->read_only_space();
+  for (ReadOnlyPage* page : read_only_space->pages()) {
+    if (chunk == page) break;
+    ++chunk_index;
+  }
+  DCHECK(chunk_index < read_only_space->pages().size());
+  uint32_t chunk_offset = static_cast<uint32_t>(chunk->Offset(address));
+  sink->Put(kReadOnlyHeapRef, "ReadOnlyHeapRef");
+  sink->PutInt(chunk_index, "ReadOnlyHeapRefChunkIndex");
+  sink->PutInt(chunk_offset, "ReadOnlyHeapRefChunkOffset");
+}
+
 bool ReadOnlySerializer::SerializeUsingReadOnlyObjectCache(
-    SnapshotByteSink* sink, Handle<HeapObject> obj) {
-  if (!ReadOnlyHeap::Contains(*obj)) return false;
+    SnapshotByteSink* sink, Handle<HeapObject> objh) {
+  auto obj = *objh;
+  if (!ReadOnlyHeap::Contains(obj)) return false;
 
-  // Get the cache index and serialize it into the read-only snapshot if
-  // necessary.
-  int cache_index = SerializeInObjectCache(obj);
-
-  // Writing out the cache entry into the calling serializer's sink.
-  sink->Put(kReadOnlyObjectCache, "ReadOnlyObjectCache");
-  sink->PutInt(cache_index, "read_only_object_cache_index");
+  if (V8_STATIC_ROOTS_BOOL) {
+    ReadOnlyHeapRef(isolate(), obj, sink);
+  } else {
+    // Get the cache index and serialize it into the read-only snapshot if
+    // necessary.
+    int cache_index = SerializeInObjectCache(objh);
+    // Writing out the cache entry into the calling serializer's sink.
+    sink->Put(kReadOnlyObjectCache, "ReadOnlyObjectCache");
+    sink->PutInt(cache_index, "read_only_object_cache_index");
+  }
 
   return true;
 }

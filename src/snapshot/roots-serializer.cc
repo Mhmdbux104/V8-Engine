@@ -4,6 +4,7 @@
 
 #include "src/snapshot/roots-serializer.h"
 
+#include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/heap/heap.h"
 #include "src/objects/slots.h"

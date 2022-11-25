@@ -347,15 +347,16 @@ size_t MemoryAllocator::ComputeChunkSize(size_t area_size,
 base::Optional<MemoryAllocator::MemoryChunkAllocationResult>
 MemoryAllocator::AllocateUninitializedChunk(BaseSpace* space, size_t area_size,
                                             Executability executable,
-                                            PageSize page_size) {
+                                            PageSize page_size, Address hint) {
+  void* address_hint = reinterpret_cast<void*>(hint);
 #ifdef V8_COMPRESS_POINTERS
   // When pointer compression is enabled, spaces are expected to be at a
   // predictable address (see mkgrokdump) so we don't supply a hint and rely on
   // the deterministic behaviour of the BoundedPageAllocator.
-  void* address_hint = nullptr;
-#else
-  void* address_hint = AlignedAddress(isolate_->heap()->GetRandomMmapAddr(),
-                                      MemoryChunk::kAlignment);
+  if (!address_hint) {
+    address_hint = AlignedAddress(isolate_->heap()->GetRandomMmapAddr(),
+                                  MemoryChunk::kAlignment);
+  }
 #endif
 
   VirtualMemory reservation;
@@ -587,12 +588,13 @@ Page* MemoryAllocator::AllocatePage(MemoryAllocator::AllocationMode alloc_mode,
   return page;
 }
 
-ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(ReadOnlySpace* space) {
+ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(ReadOnlySpace* space,
+                                                    Address hint) {
   DCHECK_EQ(space->identity(), RO_SPACE);
   size_t size = MemoryChunkLayout::AllocatableMemoryInMemoryChunk(RO_SPACE);
   base::Optional<MemoryChunkAllocationResult> chunk_info =
       AllocateUninitializedChunk(space, size, NOT_EXECUTABLE,
-                                 PageSize::kRegular);
+                                 PageSize::kRegular, hint);
   if (!chunk_info) return nullptr;
   return new (chunk_info->start) ReadOnlyPage(
       isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
@@ -744,9 +746,10 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
                   code_page_allocator_, region,
                   PageAllocator::kReadWriteExecute,
                   RwxMemoryWriteScope::memory_protection_key());
-        } else
-#endif
+        } else {
+#else
         {
+#endif
           set_permission_successed = vm->SetPermissions(
               code_area, area_size,
               jitless ? PageAllocator::kReadWrite

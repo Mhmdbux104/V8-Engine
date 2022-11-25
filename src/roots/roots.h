@@ -601,6 +601,7 @@ class RootsTable {
   friend class ReadOnlyRoots;
   friend class RootsSerializer;
   friend class SoleReadOnlyHeap;
+  friend class ReadOnlySpace;
 };
 
 class ReadOnlyRoots {

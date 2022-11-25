@@ -2037,6 +2037,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   Object LocalsBlockListCacheGet(Handle<ScopeInfo> scope_info);
 
  private:
+  void VerifyStaticRoots();
+
+  void RepairReadOnlyHeap(bool can_rehash);
+
   explicit Isolate(std::unique_ptr<IsolateAllocator> isolate_allocator,
                    bool is_shared);
   ~Isolate();
@@ -2536,6 +2540,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   friend class GlobalSafepoint;
   friend class TestSerializer;
   friend class SharedHeapNoClientsTest;
+  friend class ReadOnlyHeapSnapshotWriter;
 };
 
 // The current entered Isolate and its thread data. Do not access these

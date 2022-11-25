@@ -144,6 +144,8 @@
 #include "src/execution/simulator-base.h"
 #endif
 
+#include "src/roots/static-roots.h"
+
 extern "C" const uint8_t v8_Default_embedded_blob_code_[];
 extern "C" uint32_t v8_Default_embedded_blob_code_size_;
 extern "C" const uint8_t v8_Default_embedded_blob_data_[];
@@ -4113,6 +4115,23 @@ VirtualMemoryCage* Isolate::GetPtrComprCodeCageForTesting() {
   return V8_EXTERNAL_CODE_SPACE_BOOL ? heap_.code_range() : GetPtrComprCage();
 }
 
+void Isolate::VerifyStaticRoots() {
+  auto& roots = roots_table();
+  for (auto pos = RootIndex::kFirstReadOnlyRoot;
+       pos <= RootIndex::kLastReadOnlyRoot; ++pos) {
+    auto the_root = roots[pos];
+    CHECK(the_root != kNullAddress);
+    auto ptr = V8HeapCompressionScheme::DecompressTaggedPointer(
+        cage_base(), StaticReadOnlyRootsPointerTable[static_cast<size_t>(pos)]);
+    CHECK_EQ(the_root, ptr);
+    // All roots must fit on first page, since only this page is guaranteed to
+    // have a stable offset from the cage base. If this ever changes we need to
+    // load more pages with predictable offset at
+    // ReadOnlySpace::InitFromMemoryDump.
+    DCHECK(read_only_heap()->read_only_space()->pages()[0]->Contains(the_root));
+  }
+}
+
 bool Isolate::Init(SnapshotData* startup_snapshot_data,
                    SnapshotData* read_only_snapshot_data,
                    SnapshotData* shared_heap_snapshot_data, bool can_rehash) {
@@ -4448,6 +4467,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
                                                can_rehash);
       startup_deserializer.DeserializeIntoIsolate();
     }
+    if (V8_STATIC_ROOTS_BOOL) VerifyStaticRoots();
     load_stub_cache_->Initialize();
     store_stub_cache_->Initialize();
     interpreter_->Initialize();

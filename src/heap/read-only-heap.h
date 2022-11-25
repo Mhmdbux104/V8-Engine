@@ -99,6 +99,7 @@ class ReadOnlyHeap {
   bool init_complete() { return init_complete_; }
 
  protected:
+  friend class ReadOnlySpace;
   friend class ReadOnlyArtifacts;
   friend class PointerCompressedReadOnlyArtifacts;
 
