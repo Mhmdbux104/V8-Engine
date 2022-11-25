@@ -6,6 +6,7 @@
 
 #include <cstddef>
 #include <cstring>
+#include <fstream>
 
 #include "src/base/lazy-instance.h"
 #include "src/base/platform/mutex.h"
@@ -21,6 +22,7 @@
 #include "src/objects/smi.h"
 #include "src/snapshot/read-only-deserializer.h"
 #include "src/snapshot/snapshot-data.h"
+#include "src/snapshot/snapshot.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -78,6 +80,10 @@ void ReadOnlyHeap::SetUp(Isolate* isolate,
         artifacts = InitializeSharedReadOnlyArtifacts();
         artifacts->InitializeChecksum(read_only_snapshot_data);
         ro_heap = CreateInitalHeapForBootstrapping(isolate, artifacts);
+        if (V8_STATIC_ROOTS_BOOL) {
+          ro_heap->read_only_space()->InitFromMemoryDump(
+              isolate, "/tmp/read_only_heap_mem.bin");
+        }
         ro_heap->DeserializeIntoIsolate(isolate, read_only_snapshot_data,
                                         can_rehash);
         read_only_heap_created = true;

@@ -235,6 +235,8 @@ class ReadOnlySpace : public BaseSpace {
 
   Address FirstPageAddress() const { return pages_.front()->address(); }
 
+  void InitFromMemoryDump(Isolate* isolate, const char* ro_mem_dump);
+
  protected:
   friend class SingleCopyReadOnlyArtifacts;
 
@@ -268,6 +270,8 @@ class ReadOnlySpace : public BaseSpace {
 
   size_t capacity_;
   const size_t area_size_;
+
+  friend class ReadOnlyHeapSnapshotWriter;
 };
 
 class SharedReadOnlySpace : public ReadOnlySpace {

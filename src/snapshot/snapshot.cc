@@ -6,12 +6,17 @@
 
 #include "src/snapshot/snapshot.h"
 
+#include <fstream>
+
 #include "src/common/assert-scope.h"
+#include "src/common/globals.h"
+#include "src/common/ptr-compr.h"
 #include "src/heap/parked-scope.h"
 #include "src/heap/safepoint.h"
 #include "src/init/bootstrapper.h"
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/objects/js-regexp-inl.h"
+#include "src/objects/object-list-macros.h"
 #include "src/snapshot/context-deserializer.h"
 #include "src/snapshot/context-serializer.h"
 #include "src/snapshot/read-only-serializer.h"
@@ -109,6 +114,59 @@ class SnapshotImpl : public AllStatic {
 
   static uint32_t ContextSnapshotOffsetOffset(int index) {
     return kFirstContextOffsetOffset + index * kInt32Size;
+  }
+};
+
+class ReadOnlyHeapSnapshotWriter {
+ public:
+  static void write(i::Isolate* isolate) {
+    {
+      std::ofstream out("/tmp/read_only_heap_mem.bin",
+                        (std::ios::out | std::ios::binary));
+      auto space = isolate->read_only_heap()->read_only_space();
+      size_t num_pages = space->pages().size();
+      out.write(reinterpret_cast<char*>(&num_pages), sizeof(num_pages));
+      Tagged_t pos = V8HeapCompressionScheme::CompressTagged(
+          reinterpret_cast<Address>(space->pages()[0]));
+      out.write(reinterpret_cast<char*>(&pos), sizeof(pos));
+      for (auto p : space->pages()) {
+        size_t page_size = p->area_size();
+        out.write(reinterpret_cast<char*>(&page_size), sizeof(page_size));
+        out.write(reinterpret_cast<char*>(p->area_start()), p->area_size());
+      }
+    }
+    {
+      std::ofstream out("gen/static-roots.h", (std::ios::out));
+      const auto roots = isolate->roots_table();
+
+      out << "// Copyright 2022 the V8 project authors. All rights reserved.\n"
+          << "// Use of this source code is governed by a BSD-style license "
+             "that can be\n"
+          << "// found in the LICENSE file.\n"
+          << "\n"
+          << "#ifndef V8_ROOTS_STATIC_ROOTS_H_\n"
+          << "#define V8_ROOTS_STATIC_ROOTS_H_\n"
+          << "\n"
+          << "#include \"src/common/globals.h\"\n"
+          << "\n"
+          << "namespace v8 {\n"
+          << "namespace internal {\n"
+          << "constexpr static std::array<Tagged_t, "
+          << (static_cast<int>(RootIndex::kLastReadOnlyRoot) -
+              static_cast<int>(RootIndex::kFirstReadOnlyRoot) + 1)
+          << "> StaticReadOnlyRootsPointerTable = {\n";
+      for (auto pos = RootIndex::kFirstReadOnlyRoot;
+           pos <= RootIndex::kLastReadOnlyRoot; ++pos) {
+        auto el = roots[pos];
+        auto n = roots.name(pos);
+        el = V8HeapCompressionScheme::CompressTagged(el);
+        out << "    " << reinterpret_cast<void*>(el) << ",  // " << n << "\n";
+      }
+      out << "};\n";
+      out << "}  // namespace internal\n";
+      out << "}  // namespace v8\n";
+      out << "#endif  // V8_ROOTS_STATIC_ROOTS_H_\n";
+    }
   }
 };
 
@@ -761,6 +819,11 @@ v8::StartupData CreateSnapshotDataBlobInternal(
     }
     snapshot_creator.SetDefaultContext(context);
   }
+
+  if (V8_STATIC_ROOTS_BOOL) {
+    ReadOnlyHeapSnapshotWriter::write(reinterpret_cast<i::Isolate*>(isolate));
+  }
+
   return snapshot_creator.CreateBlob(function_code_handling);
 }
 
