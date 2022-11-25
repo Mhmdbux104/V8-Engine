@@ -1286,6 +1286,38 @@ TestFill(ArrayFillHelper, false);
     assertThrows(
         () => { TypedArrayFillHelper(fixedLength, 3, 1, evil); }, TypeError);
   }
+  // Below: resizing a length tracking TA -> no OOB, but bounds recomputation
+  // needed.
+  for (let ctor of ctors) {
+    const rab = CreateResizableArrayBuffer(4 * ctor.BYTES_PER_ELEMENT,
+                                           8 * ctor.BYTES_PER_ELEMENT);
+    const lengthTracking = new ctor(rab);
+
+    const evil = { valueOf: () => {
+      rab.resize(2 * ctor.BYTES_PER_ELEMENT); return 1;
+    }};
+    TypedArrayFillHelper(lengthTracking, evil, 0, 4);
+  }
+  for (let ctor of ctors) {
+    const rab = CreateResizableArrayBuffer(4 * ctor.BYTES_PER_ELEMENT,
+                                           8 * ctor.BYTES_PER_ELEMENT);
+    const lengthTracking = new ctor(rab);
+
+    const evil = { valueOf: () => {
+      rab.resize(2 * ctor.BYTES_PER_ELEMENT); return 0;
+    }};
+    TypedArrayFillHelper(lengthTracking, 1, evil, 4);
+  }
+  for (let ctor of ctors) {
+    const rab = CreateResizableArrayBuffer(4 * ctor.BYTES_PER_ELEMENT,
+                                           8 * ctor.BYTES_PER_ELEMENT);
+    const lengthTracking = new ctor(rab);
+
+    const evil = { valueOf: () => {
+      rab.resize(2 * ctor.BYTES_PER_ELEMENT); return 4;
+    }};
+    TypedArrayFillHelper(lengthTracking, 1, 0, evil);
+  }
 })();
 
 (function ArrayFillParameterConversionResizes() {
@@ -1298,6 +1330,8 @@ TestFill(ArrayFillHelper, false);
       rab.resize(2 * ctor.BYTES_PER_ELEMENT); return 3;
     }};
     ArrayFillHelper(fixedLength, evil, 1, 2);
+    // The underlying data doesn't change: all writes fail because 'fixedLength'
+    // is OOB.
     assertEquals([0, 0], ReadDataFromBuffer(rab, ctor));
   }
   for (let ctor of ctors) {
@@ -1321,6 +1355,41 @@ TestFill(ArrayFillHelper, false);
     }};
     ArrayFillHelper(fixedLength, 3, 1, evil);
     assertEquals([0, 0], ReadDataFromBuffer(rab, ctor));
+  }
+  // Below: resizing a length tracking TA -> no OOB, but bounds recomputation
+  // needed.
+  for (let ctor of ctors) {
+    const rab = CreateResizableArrayBuffer(4 * ctor.BYTES_PER_ELEMENT,
+                                           8 * ctor.BYTES_PER_ELEMENT);
+    const lengthTracking = new ctor(rab);
+
+    const evil = { valueOf: () => {
+      rab.resize(2 * ctor.BYTES_PER_ELEMENT); return 3;
+    }};
+    ArrayFillHelper(lengthTracking, evil, 0, 4);
+    assertEquals([3, 3], ReadDataFromBuffer(rab, ctor));
+  }
+  for (let ctor of ctors) {
+    const rab = CreateResizableArrayBuffer(4 * ctor.BYTES_PER_ELEMENT,
+                                           8 * ctor.BYTES_PER_ELEMENT);
+    const lengthTracking = new ctor(rab);
+
+    const evil = { valueOf: () => {
+      rab.resize(2 * ctor.BYTES_PER_ELEMENT); return 0;
+    }};
+    ArrayFillHelper(lengthTracking, 3, evil, 4);
+    assertEquals([3, 3], ReadDataFromBuffer(rab, ctor));
+  }
+  for (let ctor of ctors) {
+    const rab = CreateResizableArrayBuffer(4 * ctor.BYTES_PER_ELEMENT,
+                                           8 * ctor.BYTES_PER_ELEMENT);
+    const lengthTracking = new ctor(rab);
+
+    const evil = { valueOf: () => {
+      rab.resize(2 * ctor.BYTES_PER_ELEMENT); return 4;
+    }};
+    ArrayFillHelper(lengthTracking, 3, 0, evil);
+    assertEquals([3, 3], ReadDataFromBuffer(rab, ctor));
   }
 })();
 
