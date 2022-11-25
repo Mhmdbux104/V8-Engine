@@ -597,6 +597,9 @@ class Shell : public i::AllStatic {
       const v8::FunctionCallbackInfo<v8::Value>& args);
   static void SerializerDeserialize(
       const v8::FunctionCallbackInfo<v8::Value>& args);
+  static void ProfilerProfile(const v8::FunctionCallbackInfo<v8::Value>& args);
+  static void ProfilerProfileEnd(
+      const v8::FunctionCallbackInfo<v8::Value>& args);
 
   static void Print(const v8::FunctionCallbackInfo<v8::Value>& args);
   static void PrintErr(const v8::FunctionCallbackInfo<v8::Value>& args);
