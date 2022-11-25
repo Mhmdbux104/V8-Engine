@@ -1783,6 +1783,23 @@ Reduction MachineOperatorReducer::ReduceWord64Comparisons(Node* node) {
     }
   }
 
+  // Simplifying (x+k1)<=k2 into x<=k2-k1, when k2-k1 won't cause overflow.
+  if ((node->opcode() == IrOpcode::kUint64LessThan ||
+       node->opcode() == IrOpcode::kUint64LessThanOrEqual) &&
+      m.left().IsInt64Add() && m.right().IsInt64Constant()) {
+    Int64AddMatcher m_add(m.left().node());
+    if (m_add.right().IsInt64Constant()) {
+      uint64_t lte_right = m.right().ResolvedValue();
+      uint64_t add_right = m_add.right().ResolvedValue();
+      // Make sure not overflow
+      if (lte_right >= add_right) {
+        node->ReplaceInput(0, m_add.left().node());
+        node->ReplaceInput(1, Uint64Constant(lte_right - add_right));
+        return Changed(node);
+      }
+    }
+  }
+
   /*
     If Int64Constant(c) can be casted from an Int32Constant:
     -------------------------------------------------
@@ -2574,6 +2591,19 @@ Reduction MachineOperatorReducer::ReduceWord64Equal(Node* node) {
       node->ReplaceInput(0, replacements->first);
       node->ReplaceInput(1, Uint64Constant(replacements->second));
       return Changed(node);
+    }
+
+    // Simplifying (x+k1)==k2 into x==k2-k1.
+    if (m.left().IsInt64Add() && m.right().IsInt64Constant()) {
+      Int64AddMatcher m_add(m.left().node());
+      if (m_add.right().IsInt64Constant()) {
+        int64_t lte_right = m.right().ResolvedValue();
+        int64_t add_right = m_add.right().ResolvedValue();
+        // No need to consider overflow in this condition (==).
+        node->ReplaceInput(0, m_add.left().node());
+        node->ReplaceInput(1, Int64Constant(lte_right - add_right));
+        return Changed(node);
+      }
     }
 
     /*
