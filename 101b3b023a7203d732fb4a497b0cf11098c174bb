@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c99f9e_a119a87d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-11-25T20:56:44Z",
+      "side": 1,
+      "message": "Hello,\n\ncrrev.com/c/4055684 is is crashing on s390x platforms as a test is running `INT64_MIN / -1` in place of `(res / lhs)` which overflows int64 and is undefined behaviour, some details on this: https://stackoverflow.com/a/46378352",
+      "revId": "101b3b023a7203d732fb4a497b0cf11098c174bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
