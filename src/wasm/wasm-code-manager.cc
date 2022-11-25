@@ -1176,7 +1176,7 @@ void NativeModule::UseLazyStub(uint32_t func_index) {
 
   // Add jump table entry for jump to the lazy compile stub.
   uint32_t slot_index = declared_function_index(module(), func_index);
-  DCHECK_NULL(code_table_[slot_index]);
+  code_table_[slot_index] = nullptr;
   Address lazy_compile_target =
       lazy_compile_table_->instruction_start() +
       JumpTableAssembler::LazyCompileSlotIndexToOffset(slot_index);
@@ -2422,6 +2422,16 @@ void NativeModule::SetTieringState(TieringState new_tiering_state) {
 bool NativeModule::IsTieredDown() {
   base::RecursiveMutexGuard lock(&allocation_mutex_);
   return tiering_state_ == kTieredDown;
+}
+
+void NativeModule::RemoveAllCompiledCode() {
+  const uint32_t num_imports = module_->num_imported_functions;
+  uint32_t num_functions = module_->num_declared_functions;
+  CodeSpaceWriteScope scope(this);
+  for (uint32_t i = 0; i < num_functions; i++) {
+    uint32_t func_index = i + num_imports;
+    UseLazyStub(func_index);
+  }
 }
 
 void NativeModule::RecompileForTiering() {
