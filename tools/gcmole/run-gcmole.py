@@ -42,7 +42,7 @@ if not args:
   exit(1)
 
 
-if not os.path.isfile("out/build/gen/torque-generated/builtin-definitions.h"):
+if not os.path.isfile("out/x64/gen/torque-generated/builtin-definitions.h"):
   print("Expected generated headers in out/build/gen.")
   print("Either build v8 in out/build or change the 'out/build/gen' location in gcmole.py")
   sys.exit(-1)
@@ -53,7 +53,7 @@ proc = subprocess.Popen(
         sys.executable,
         GCMOLE_PY,
         mode,
-        "--v8-build-dir=%s" % os.path.join(V8_ROOT_DIR, 'out', 'build'),
+        "--v8-build-dir=%s" % os.path.join(V8_ROOT_DIR, 'out', 'x64'),
         "--v8-target-cpu=%s" % args[0],
         "--clang-plugins-dir=%s" % CLANG_PLUGINS,
         "--clang-bin-dir=%s" % CLANG_BIN,
