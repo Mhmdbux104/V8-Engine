@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e6118cc_6bc2b2e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2022-11-26T05:21:35Z",
+      "side": 1,
+      "message": "I don\u0027t think the sanitizer folder is required anymore.",
+      "revId": "c18fb557abaa613eb2905023d0cc2dba43e7bab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
