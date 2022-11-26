@@ -569,7 +569,7 @@ def main(argv):
     group.add_argument(
         "--verbose",
         action="store_true",
-        default=False,
+        default=True,
         help="Print commands to console before executing them.")
     group.add_argument(
         "--no-dead-vars",
@@ -580,7 +580,7 @@ def main(argv):
     group.add_argument(
         "--verbose-trace",
         action="store_true",
-        default=False,
+        default=True,
         help="Enable verbose tracing from the plugin itself."
         "This can be useful to debug finding dead variable.")
     group.add_argument(
