@@ -421,6 +421,24 @@
       "parentUuid": "1149110a_83d7e6c3",
       "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b4f4c3_0e237670",
+        "filename": "test/mjsunit/compiler/fast-api-calls-string.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1316851
+      },
+      "writtenOn": "2022-11-26T16:34:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c6fc5675_6a25140f",
+      "revId": "7ae9b654b52461dd5bbbd7e703b5b17458765bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
