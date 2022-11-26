@@ -1149,8 +1149,8 @@ MaybeHandle<String> Factory::NewExternalStringFromOneByte(
 
 MaybeHandle<String> Factory::NewExternalStringFromTwoByte(
     const ExternalTwoByteString::Resource* resource) {
-  size_t length = resource->length();
-  if (length > static_cast<size_t>(String::kMaxLength)) {
+  int length = static_cast<int>(resource->length());
+  if (length > static_cast<int>(String::kMaxLength)) {
     THROW_NEW_ERROR(isolate(), NewInvalidStringLengthError(), String);
   }
   if (length == 0) return empty_string();
@@ -1161,7 +1161,7 @@ MaybeHandle<String> Factory::NewExternalStringFromTwoByte(
       ExternalTwoByteString::cast(New(map, AllocationType::kOld));
   DisallowGarbageCollection no_gc;
   string.InitExternalPointerFields(isolate());
-  string.set_length(static_cast<int>(length));
+  string.set_length(length);
   string.set_raw_hash_field(String::kEmptyHashField);
   string.SetResource(isolate(), resource);
 
