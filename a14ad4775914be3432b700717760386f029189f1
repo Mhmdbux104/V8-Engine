@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1459c7f5_5ef34d92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-26T13:43:33Z",
+      "side": 1,
+      "message": "Bug: chromium:1392928, v8:9407",
+      "revId": "a14ad4775914be3432b700717760386f029189f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
