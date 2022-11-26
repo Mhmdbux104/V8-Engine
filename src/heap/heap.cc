@@ -3889,7 +3889,7 @@ void Heap::NotifyObjectSizeChange(
     DCHECK_EQ(update_invalidated_object_size, UpdateInvalidatedObjectSize::kNo);
 
 #if DEBUG
-    if (is_main_thread) {
+    if (is_main_thread && !object.InSharedWritableHeap()) {
       // When running on the main thread we can actually DCHECK that this object
       // wasn't recorded in the invalidated_slots map yet.
       MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
