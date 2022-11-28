@@ -93,6 +93,18 @@ TEST_F(RootsTest, TestHeapRootsNotReadOnly) {
   MUTABLE_ROOT_LIST(CHECK_NOT_IN_RO_SPACE)
 }
 
+TEST_F(RootsTest, TestHeapNumberList) {
+  ReadOnlyRoots roots(isolate());
+  for (auto pos = RootIndex::kFirstReadOnlyRoot;
+       pos <= RootIndex::kLastReadOnlyRoot; ++pos) {
+    auto obj = Object(roots.at(pos));
+    if (obj.IsHeapNumber()) {
+      DCHECK_GE(pos, RootIndex::kFirstHeapNumberRoot);
+      DCHECK_LE(pos, RootIndex::kLastHeapNumberRoot);
+    }
+  }
+}
+
 #undef CHECK_NOT_IN_RO_SPACE
 
 }  // namespace internal
