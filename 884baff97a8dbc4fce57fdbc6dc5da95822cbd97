@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f8c999_4fbf4513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-11-28T13:28:27Z",
+      "side": 1,
+      "message": "Will submit as is, adding ClusterFuzz dependency will be a separate CL.",
+      "parentUuid": "87616294_d0950747",
+      "revId": "884baff97a8dbc4fce57fdbc6dc5da95822cbd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "779a0e23_85739ec8",
@@ -89,6 +107,30 @@
       "side": 1,
       "message": "To clarify an earlier comment. I was referring to having the feature behind some (maybe existing) flag. A new flag is not required.\n\nIdeal would be to get the following behavior for now:\n\nLocal developers: feature off (e.g. json results are off for local development)\nBots: feature on by default, iff the wheel is available",
       "parentUuid": "779a0e23_85739ec8",
+      "range": {
+        "startLine": 409,
+        "startChar": 6,
+        "endLine": 409,
+        "endChar": 33
+      },
+      "revId": "884baff97a8dbc4fce57fdbc6dc5da95822cbd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f0fd307_13f6adfa",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-11-28T13:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daa9e133_486fc9b6",
       "range": {
         "startLine": 409,
         "startChar": 6,
