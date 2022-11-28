@@ -16,6 +16,24 @@
       "message": "More details, e.g. indicating how this will be used in follow ups.\n\nPlease add bug.",
       "revId": "bfb5475090bbfe66b0dfcdfc9a8827588ab66cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "701b7a2d_43263c3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-11-28T13:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45b69f1d_9bbb72df",
+      "revId": "bfb5475090bbfe66b0dfcdfc9a8827588ab66cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
