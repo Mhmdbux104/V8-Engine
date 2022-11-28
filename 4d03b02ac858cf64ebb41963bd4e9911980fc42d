@@ -16,6 +16,80 @@
       "message": "ptal",
       "revId": "4d03b02ac858cf64ebb41963bd4e9911980fc42d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0bae14_18ec661c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-28T12:08:30Z",
+      "side": 1,
+      "message": "looks good! final nits",
+      "revId": "4d03b02ac858cf64ebb41963bd4e9911980fc42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8063ec24_0e2717d8",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-28T12:08:30Z",
+      "side": 1,
+      "message": "Nit: reproducible (or just deterministic).",
+      "range": {
+        "startLine": 2354,
+        "startChar": 25,
+        "endLine": 2354,
+        "endChar": 37
+      },
+      "revId": "4d03b02ac858cf64ebb41963bd4e9911980fc42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b21ea2bc_b20bb4d4",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-28T12:08:30Z",
+      "side": 1,
+      "message": "Please add a test that all RO roots that are HeapNumbers are in this region (see roots-unittests.cc).",
+      "revId": "4d03b02ac858cf64ebb41963bd4e9911980fc42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9590f7_eaa30802",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-28T12:08:30Z",
+      "side": 1,
+      "message": "Please add a comment. Also, FindHeapNumber might be a better name for this.",
+      "revId": "4d03b02ac858cf64ebb41963bd4e9911980fc42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
