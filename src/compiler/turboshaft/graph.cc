@@ -102,4 +102,49 @@ std::ostream& operator<<(std::ostream& os, const Block::Kind& kind) {
   return os;
 }
 
+int Block::GetSuccessors(const Graph& graph, Block** successors,
+                         size_t max_successors_count) {
+  const Operation& last_op = LastOperation(graph);
+  switch (last_op.opcode) {
+    case Opcode::kGoto: {
+      if (max_successors_count == 0) return -1;
+      const GotoOp& goto_op = last_op.Cast<GotoOp>();
+      successors[0] = goto_op.destination;
+      return 1;
+    }
+    case Opcode::kBranch: {
+      if (max_successors_count < 2) return -1;
+      const BranchOp& branch_op = last_op.Cast<BranchOp>();
+      successors[0] = branch_op.if_true;
+      successors[1] = branch_op.if_false;
+      return 2;
+    }
+    case Opcode::kCallAndCatchException: {
+      if (max_successors_count < 2) return -1;
+      const CallAndCatchExceptionOp& call_op =
+          last_op.Cast<CallAndCatchExceptionOp>();
+      successors[0] = call_op.if_success;
+      successors[1] = call_op.if_exception;
+      return 2;
+    }
+    case Opcode::kSwitch: {
+      const SwitchOp& switch_op = last_op.Cast<SwitchOp>();
+      size_t successors_count = switch_op.cases.size() + 1;
+      if (max_successors_count < successors_count) return -1;
+      for (size_t idx = 0; idx < successors_count - 1; idx++) {
+        successors[idx] = switch_op.cases[idx].destination;
+      }
+      successors[successors_count - 1] = switch_op.default_case;
+      return static_cast<int>(successors_count);
+    }
+    case Opcode::kDeoptimize:
+    case Opcode::kUnreachable:
+    case Opcode::kReturn:
+    case Opcode::kTailCall:
+      return 0;
+    default:
+      UNREACHABLE();
+  }
+}
+
 }  // namespace v8::internal::compiler::turboshaft

@@ -375,6 +375,12 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     }
   }
 
+  // Fills {successors} with the successors of the current block. If it has more
+  // than {max_successors_count}, then returns -1. Otherwhise, returns the
+  // number of successors.
+  int GetSuccessors(const Graph& graph, Block** successors,
+                    size_t max_successors_count);
+
   // Computes the dominators of the this block, assuming that the dominators of
   // its predecessors are already computed. Returns the depth of the current
   // block in the dominator tree.
