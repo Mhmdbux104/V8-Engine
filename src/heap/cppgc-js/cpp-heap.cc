@@ -761,7 +761,6 @@ bool CppHeap::FinishConcurrentMarkingIfNeeded() {
 
 void CppHeap::TraceEpilogue() {
   CHECK(in_atomic_pause_);
-  CHECK(marking_done_);
 
 #if defined(CPPGC_YOUNG_GENERATION)
   // Check if the young generation was enabled via flag. We must enable young
@@ -776,6 +775,8 @@ void CppHeap::TraceEpilogue() {
     in_atomic_pause_ = false;
     return;
   }
+
+  CHECK(marking_done_);
 
   {
     cppgc::subtle::DisallowGarbageCollectionScope disallow_gc_scope(*this);
