@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "6e69c29b286923c8e942befec93cff4ba0d602f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "220caa04_74f475ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-28T17:21:13Z",
+      "side": 1,
+      "message": "lgtm with last nit\n\nDominik, PTAL @ heap",
+      "revId": "6e69c29b286923c8e942befec93cff4ba0d602f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96063855_ca8706ed",
+        "filename": "src/init/setup-isolate-deserialize.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-28T17:21:13Z",
+      "side": 1,
+      "message": "heap",
+      "range": {
+        "startLine": 14,
+        "startChar": 32,
+        "endLine": 14,
+        "endChar": 40
+      },
+      "revId": "6e69c29b286923c8e942befec93cff4ba0d602f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
