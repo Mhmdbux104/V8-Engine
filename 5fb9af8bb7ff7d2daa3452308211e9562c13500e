@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d828f46_284585aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-11-28T21:15:57Z",
+      "side": 1,
+      "message": "lgtm, thank you for fixing!",
+      "revId": "5fb9af8bb7ff7d2daa3452308211e9562c13500e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a400df_a6d60585",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-11-28T21:15:57Z",
+      "side": 1,
+      "message": "Could you add `DCHECK_IMPLIES(!constructor-\u003eIsJSFunction(), map-\u003eInSharedHeap())` here, since outside of shared objects, initial maps for constructor need to point back to the constructor for spec compliance.",
+      "revId": "5fb9af8bb7ff7d2daa3452308211e9562c13500e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
