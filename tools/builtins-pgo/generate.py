@@ -84,6 +84,7 @@ if args.use_qemu:
 
 GN_ARGS_TEMPLATE = f"""\
 is_debug = false
+is_clang = true
 target_cpu = "{args.target_cpu}"
 v8_target_cpu = "{args.v8_target_cpu}"
 use_goma = {has_goma_str}
