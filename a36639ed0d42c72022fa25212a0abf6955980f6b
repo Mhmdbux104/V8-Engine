@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b6e434_b9e8e234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-28T13:42:18Z",
+      "side": 1,
+      "message": "I adjusted now the implementation of the profiler interface in d8. It uses the default `console.profile()` and `console.profileEnd()` calls. To allow access to the profiling data, d8 allows to set a special callback.",
+      "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
