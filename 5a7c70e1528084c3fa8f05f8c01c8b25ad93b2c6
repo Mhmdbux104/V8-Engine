@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bf9a30_9e7d6a17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-28T12:33:19Z",
+      "side": 1,
+      "message": "That\u0027s really nice! LGTM! The best incarnation of this CL so far... 😊\nI wonder (follow up at best), if we can check these inputs arrays on Node construction. Basically type-checking on the go.",
+      "revId": "5a7c70e1528084c3fa8f05f8c01c8b25ad93b2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
