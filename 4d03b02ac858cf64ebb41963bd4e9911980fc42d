@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5b9cb5_2ffbbf2d",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T17:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8063ec24_0e2717d8",
+      "range": {
+        "startLine": 2354,
+        "startChar": 25,
+        "endLine": 2354,
+        "endChar": 37
+      },
+      "revId": "4d03b02ac858cf64ebb41963bd4e9911980fc42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b21ea2bc_b20bb4d4",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f21bb8c7_39a40a92",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T17:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b21ea2bc_b20bb4d4",
+      "revId": "4d03b02ac858cf64ebb41963bd4e9911980fc42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c9590f7_eaa30802",
@@ -88,6 +130,24 @@
       "writtenOn": "2022-11-28T12:08:30Z",
       "side": 1,
       "message": "Please add a comment. Also, FindHeapNumber might be a better name for this.",
+      "revId": "4d03b02ac858cf64ebb41963bd4e9911980fc42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71846487_120a6a5e",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T17:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c9590f7_eaa30802",
       "revId": "4d03b02ac858cf64ebb41963bd4e9911980fc42d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
