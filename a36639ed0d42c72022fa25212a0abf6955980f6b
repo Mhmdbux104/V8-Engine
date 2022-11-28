@@ -16,6 +16,91 @@
       "message": "I adjusted now the implementation of the profiler interface in d8. It uses the default `console.profile()` and `console.profileEnd()` calls. To allow access to the profiling data, d8 allows to set a special callback.",
       "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f119c941_9ef33ec8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-28T15:32:10Z",
+      "side": 1,
+      "message": "The general approach LGTM, thanks for taking the time to make this testable.\nSome minor comments.",
+      "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290060d1_57f490dc",
+        "filename": "src/d8/d8-console.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-28T15:32:10Z",
+      "side": 1,
+      "message": "This destructor does the same as the implicitly define one, so we can skip the explicit definition.",
+      "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae07168_459ba012",
+        "filename": "src/d8/d8-console.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-28T15:32:10Z",
+      "side": 1,
+      "message": "Appending to a string is expensive. We should use std::ostringstream instead.",
+      "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94738c88_496e710f",
+        "filename": "test/mjsunit/wasm/log-code-after-post-message.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-28T15:32:10Z",
+      "side": 1,
+      "message": "Instead of composing a string, you can also write a function, see e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/wasm/worker-running-empty-loop-interruptible.js;l\u003d26;drc\u003d43232bf0242bdd794b915db14c96734d1e14bf11\n\nIn the worker constructor, pass `type: \u0027function\u0027` instead then.",
+      "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22fc8f10_667cb53c",
+        "filename": "test/mjsunit/wasm/log-code-after-post-message.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-28T15:32:10Z",
+      "side": 1,
+      "message": "Did you measure how long `fib(30)` takes on e.g. arm64 debug (in a simulator)? I could imagine that this executes for way too long.\nIt should be possible to run this in a loop with increasing input, until \u0027fib\u0027 shows up on the profile.",
+      "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
