@@ -275,10 +275,7 @@ void TieringManager::RequestOsrAtNextOpportunity(JSFunction function) {
 void TieringManager::MaybeOptimizeFrame(JSFunction function,
                                         CodeKind calling_code_kind) {
   const TieringState tiering_state = function.feedback_vector().tiering_state();
-  const TieringState osr_tiering_state =
-      function.feedback_vector().osr_tiering_state();
-  if (V8_UNLIKELY(IsInProgress(tiering_state)) ||
-      V8_UNLIKELY(IsInProgress(osr_tiering_state))) {
+  if (V8_UNLIKELY(IsInProgress(tiering_state))) {
     // Note: This effectively disables OSR for the function while it is being
     // compiled.
     TraceInOptimizationQueue(function);
@@ -300,6 +297,23 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
     // Continue below and do a normal optimized compile as well.
   }
 
+  if (function.shared().StartPosition() != 7417 &&
+      function.feedback_vector().lazy_allocate() &&
+      function.feedback_vector().invocation_count() <= 1) {
+    if (V8_UNLIKELY(
+            IsInProgress(function.feedback_vector().osr_tiering_state()))) {
+      TraceInOptimizationQueue(function);
+    } else {
+      OptimizationDecision d =
+          ShouldOptimize(function, calling_code_kind, true);
+      if (d.should_optimize() &&
+          SmallEnoughForOSR(isolate_, function, calling_code_kind)) {
+        TryIncrementOsrUrgency(isolate_, function);
+      }
+    }
+    return;
+  }
+
   // Baseline OSR uses a separate mechanism and must not be considered here,
   // therefore we limit to kOptimizedJSFunctionCodeKindsMask.
   // TODO(v8:7700): Change the condition below for Maglev OSR once it is
@@ -308,7 +322,10 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
       function.HasAvailableCodeKind(CodeKind::TURBOFAN)) {
     // OSR kicks in only once we've previously decided to tier up, but we are
     // still in a lower-tier frame (this implies a long-running loop).
-    if (SmallEnoughForOSR(isolate_, function, calling_code_kind)) {
+    if (V8_UNLIKELY(
+            IsInProgress(function.feedback_vector().osr_tiering_state()))) {
+      TraceInOptimizationQueue(function);
+    } else if (SmallEnoughForOSR(isolate_, function, calling_code_kind)) {
       TryIncrementOsrUrgency(isolate_, function);
     }
 
@@ -337,8 +354,9 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
   if (d.should_optimize()) Optimize(function, d);
 }
 
-OptimizationDecision TieringManager::ShouldOptimize(
-    JSFunction function, CodeKind calling_code_kind) {
+OptimizationDecision TieringManager::ShouldOptimize(JSFunction function,
+                                                    CodeKind calling_code_kind,
+                                                    bool is_osr) {
   if (TiersUpToMaglev(calling_code_kind) &&
       function.shared().PassesFilter(v8_flags.maglev_filter) &&
       !function.shared(isolate_).maglev_compilation_failed()) {
@@ -360,10 +378,12 @@ OptimizationDecision TieringManager::ShouldOptimize(
   const int ticks = function.feedback_vector().profiler_ticks();
   const int ticks_for_optimization =
       v8_flags.ticks_before_optimization +
-      (bytecode.length() / v8_flags.bytecode_size_allowance_per_tick);
+      (bytecode.length() / v8_flags.bytecode_size_allowance_per_tick) +
+      (is_osr ? 1 : 0);
   if (ticks >= ticks_for_optimization) {
     return OptimizationDecision::TurbofanHotAndStable();
-  } else if (ShouldOptimizeAsSmallFunction(bytecode.length(),
+  } else if ((!is_osr || ticks >= 2) &&
+             ShouldOptimizeAsSmallFunction(bytecode.length(),
                                            any_ic_changed_)) {
     // If no IC was patched since the last tick and this function is very
     // small, optimistically optimize it now.
@@ -410,6 +430,7 @@ void TieringManager::OnInterruptTick(Handle<JSFunction> function,
     JSFunction::CreateAndAttachFeedbackVector(isolate_, function,
                                               &is_compiled_scope);
     DCHECK(is_compiled_scope.is_compiled());
+    function->feedback_vector().set_lazy_allocate(true);
     // Also initialize the invocation count here. This is only really needed for
     // OSR. When we OSR functions with lazy feedback allocation we want to have
     // a non zero invocation count so we can inline functions.

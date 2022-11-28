@@ -286,6 +286,9 @@ class FeedbackVector
   TieringState osr_tiering_state();
   void set_osr_tiering_state(TieringState marker);
 
+  inline bool lazy_allocate() const;
+  inline void set_lazy_allocate(bool value);
+
   void reset_flags();
 
   // Conversion from a slot to an integer index to the underlying array.
