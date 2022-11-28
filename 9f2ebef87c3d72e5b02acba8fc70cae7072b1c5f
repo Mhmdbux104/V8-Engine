@@ -16,6 +16,29 @@
       "message": "I still think the test should be made more robust, but I don\u0027t want to block the fix on that. Your call if you work on that now, or later when we (most likely) get flake reports.",
       "revId": "9f2ebef87c3d72e5b02acba8fc70cae7072b1c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae70a8a_5f2d2e1a",
+        "filename": "src/d8/d8-console.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-28T17:19:27Z",
+      "side": 1,
+      "message": "Sorry, wanted to comment on this before, but forgot:\nInstead of removing the file here, it would be safer to replace the `std::ios_base::app` by `std::ios_base::trunc` in the `FileOutputStream` constructor.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 38
+      },
+      "revId": "9f2ebef87c3d72e5b02acba8fc70cae7072b1c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
