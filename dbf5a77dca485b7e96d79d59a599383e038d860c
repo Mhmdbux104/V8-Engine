@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "571544fb_64a13d0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-11-28T13:00:01Z",
+      "side": 1,
+      "message": "Let\u0027s see if this already works. If not, I\u0027ll try to add a \"schedule-but-not-finalize-gc\" API instead.",
+      "revId": "dbf5a77dca485b7e96d79d59a599383e038d860c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
