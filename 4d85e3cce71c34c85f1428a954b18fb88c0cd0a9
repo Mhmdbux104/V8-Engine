@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e06cc3_0340d2e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-28T19:11:10Z",
+      "side": 1,
+      "message": "It\u0027s a bit unintuitive (considering the previous state machine) but lgtm as we already settled on the calls for now",
+      "revId": "4d85e3cce71c34c85f1428a954b18fb88c0cd0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
