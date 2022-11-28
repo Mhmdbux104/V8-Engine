@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a1ee2f_ab4adac4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4293,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T09:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a05c9947_65c058a3",
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab493ec1_2b0e935c",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a9a1f71_3360884d",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T09:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab493ec1_2b0e935c",
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e3f2591_158c5a19",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-11-22T17:30:15Z",
       "side": 1,
       "message": "... and thus avoid adding these variants.",
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "426256d2_42414fd7",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T09:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e3f2591_158c5a19",
       "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +146,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9c824b_07c9773c",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T09:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d21a61d9_7d6ab3bc",
+      "range": {
+        "startLine": 1811,
+        "startChar": 7,
+        "endLine": 1811,
+        "endChar": 27
+      },
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b7153b_97d6770a",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T09:02:31Z",
+      "side": 1,
+      "message": "get rid of this",
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7af50579_4d858936",
@@ -105,6 +200,24 @@
       "writtenOn": "2022-11-22T17:30:15Z",
       "side": 1,
       "message": "Please add {} around the body.",
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c024727_5c331493",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T09:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7af50579_4d858936",
       "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +245,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea3db75_2f7145b6",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T09:02:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6de17c51_8b30d1db",
+      "range": {
+        "startLine": 142,
+        "startChar": 54,
+        "endLine": 142,
+        "endChar": 74
+      },
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "726a7b29_fce1b4ca",
@@ -149,6 +286,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26028aff_4f42f4f5",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T09:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "726a7b29_fce1b4ca",
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "198d0f0f_de57601c",
@@ -162,6 +317,24 @@
       "writtenOn": "2022-11-22T17:30:15Z",
       "side": 1,
       "message": "Since you added it to the roots list you can now use the respective setter: `set_empty_symbol_table(*empty_symbol_table);` (accessors are auto generated from the ROOTS_LIST macro).",
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1efe0c4_05bc42c0",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T09:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "198d0f0f_de57601c",
       "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +362,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23cc60fd_a3ee8c35",
+        "filename": "src/roots/roots-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T09:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64e4df51_0c81cbb7",
+      "range": {
+        "startLine": 123,
+        "startChar": 34,
+        "endLine": 123,
+        "endChar": 44
+      },
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3e15715_3343864b",
@@ -202,6 +399,30 @@
       "writtenOn": "2022-11-22T17:30:15Z",
       "side": 1,
       "message": "Unfortunately this will not work for -0 and for NaNs.\nI think the bullet-proof way would be to go over the HeapNumber roots and check the value inside as a bit pattern (see IsMinusZero).\nSo, instead of creating a STRONG_READ_ONLY_HEAP_NUMBER_VALUE_LIST list you can just introduce RootIndex::kFirstHeapNumberRoot/kLastHeapNumberRoot and use the loop (assuming that are all grouped together).\nNot having the list might be simpler than maintaining two occurences (as the ROOTS_LIST also has them).",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 18
+      },
+      "revId": "484cb20a445f6a20454f3ce52efb6e536d961b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cad6bb6_cf1c7d63",
+        "filename": "src/roots/roots-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T09:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3e15715_3343864b",
       "range": {
         "startLine": 125,
         "startChar": 6,
