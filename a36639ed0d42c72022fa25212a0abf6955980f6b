@@ -173,6 +173,24 @@
       "parentUuid": "22fc8f10_667cb53c",
       "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e553f42_97fd0ba3",
+        "filename": "test/mjsunit/wasm/log-code-after-post-message.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-28T17:10:42Z",
+      "side": 1,
+      "message": "This still looks a bit brittle to me. If the workload is chosen too small, you might miss the function in the profile, if it\u0027s too large you might get timeouts (and we waste resources on developer machines and bots).\n\nWe could make the whole test a big loop, which generates slightly different modules in each iteration (changing some constant) and also increases the input to `fib`. Otherwise you should be prepared for flake reports and follow-up work.\n\nIn a local test, I only see 5ms between \u0027start\u0027 and \u0027finished\u0027 in a release build. Maybe add a little comment how that constant `30` was chosen, if you don\u0027t want to make the test a loop.",
+      "parentUuid": "65b536fa_b4f462fb",
+      "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
