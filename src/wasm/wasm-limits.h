@@ -99,7 +99,7 @@ inline uint64_t max_mem64_bytes() {
 }
 
 V8_EXPORT_PRIVATE uint32_t max_table_init_entries();
-size_t max_module_size();
+V8_EXPORT_PRIVATE size_t max_module_size();
 
 }  // namespace wasm
 }  // namespace internal
