@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2796f9a2_8fd05adb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-28T13:14:46Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "bbc4fd1393656e8f14ed62d55eddaef3e431a4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2e0c5f_326a7cd1",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-28T13:14:46Z",
+      "side": 1,
+      "message": "I guess we can add a `v8_flags` bailout early on here as well?",
+      "revId": "bbc4fd1393656e8f14ed62d55eddaef3e431a4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d347c6_1c1b23c7",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-28T13:14:46Z",
+      "side": 1,
+      "message": "I think we should explain here that this is the OLD-\u003eYOUNG C++-\u003eJS remembered set in case we are running with youn gen C++ GCs.",
+      "revId": "bbc4fd1393656e8f14ed62d55eddaef3e431a4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "337e23e0_e8b69983",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-28T13:14:46Z",
+      "side": 1,
+      "message": "DCHECK_EQ",
+      "range": {
+        "startLine": 736,
+        "startChar": 6,
+        "endLine": 736,
+        "endChar": 12
+      },
+      "revId": "bbc4fd1393656e8f14ed62d55eddaef3e431a4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
