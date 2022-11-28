@@ -269,7 +269,9 @@ class GraphVisitor {
     if constexpr (trace_reduction) {
       std::cout << PrintAsBlockHeader{*input_block} << "\n";
     }
-    if (!assembler().Bind(MapToNewGraph(input_block->index()), input_block)) {
+    Block* new_block = MapToNewGraph(input_block->index());
+    new_block->SetDeferred(input_block->IsDeferred());
+    if (!assembler().Bind(new_block, input_block)) {
       if constexpr (trace_reduction) TraceBlockUnreachable();
       // If we eliminate a loop backedge, we need to turn the loop into a
       // single-predecessor merge block.
@@ -286,7 +288,6 @@ class GraphVisitor {
       }
       return;
     }
-    assembler().current_block()->SetDeferred(input_block->IsDeferred());
     for (OpIndex index : input_graph().OperationIndices(*input_block)) {
       if (!VisitOp<trace_reduction>(index, input_block)) break;
     }

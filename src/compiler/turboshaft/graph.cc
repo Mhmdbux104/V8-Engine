@@ -102,4 +102,30 @@ std::ostream& operator<<(std::ostream& os, const Block::Kind& kind) {
   return os;
 }
 
+void Block::InferDeferredFromPredecessors(const Graph& graph, bool hint) {
+  if (V8_UNLIKELY(LastPredecessor() == nullptr)) {
+    SetDeferred(hint);
+    return;
+  }
+
+  for (Block* pred = LastPredecessor(); pred != nullptr;
+       pred = pred->NeighboringPredecessor()) {
+    if (pred->EndsWithBranchingOp(graph) && !pred->IsDeferred()) {
+      // {pred} ends with a Branch and is not deferred. We thus rely solely on
+      // the {hint}.
+      SetDeferred(hint);
+      return;
+    }
+    if (!pred->IsDeferred()) {
+      // At least one of the predecessors isn't deferred; the current block
+      // should not be deferred.
+      SetDeferred(false);
+      return;
+    }
+  }
+
+  // All of the predecessors are deferred; deferring the current block as well.
+  SetDeferred(true);
+}
+
 }  // namespace v8::internal::compiler::turboshaft
