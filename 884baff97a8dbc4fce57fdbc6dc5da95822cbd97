@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87616294_d0950747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-11-28T12:36:38Z",
+      "side": 1,
+      "message": "You can submit as is or you can already try to import clusterfuzz lib. This CL made it available https://chromium-review.googlesource.com/c/infra/infra/+/4059750 .",
+      "revId": "884baff97a8dbc4fce57fdbc6dc5da95822cbd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "779a0e23_85739ec8",
