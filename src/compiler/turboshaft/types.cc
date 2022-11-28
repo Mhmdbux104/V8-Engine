@@ -5,10 +5,9 @@
 #include "src/compiler/turboshaft/types.h"
 
 #include <sstream>
+#include <string_view>
 
 #include "src/base/logging.h"
-#include "src/compiler/access-builder.h"
-#include "src/compiler/representation-change.h"
 #include "src/heap/factory.h"
 #include "src/objects/turboshaft-types-inl.h"
 
@@ -26,6 +25,170 @@ bool float_equal(T lhs, T rhs) {
   // TODO(nicohartmann@): Replace by something proper.
   return lhs == rhs;
 }
+
+class TypeParser {
+ public:
+  explicit TypeParser(const std::string_view& str, Zone* zone)
+      : str_(str), zone_(zone) {}
+
+  base::Optional<Type> Parse() {
+    base::Optional<Type> type = ParseType();
+    while (pos_ < str_.length() && str_[pos_] == ' ') ++pos_;
+    if (pos_ < str_.length()) return base::nullopt;
+    return type;
+  }
+
+ private:
+  base::Optional<Type> ParseType() {
+    if (ConsumeIf("Word32")) {
+      if (ConsumeIf("{")) {
+        auto elements = ParseSetElements<Word32Type::word_t>();
+        if (!elements) return base::nullopt;
+        if (!ConsumeIf("}")) return base::nullopt;
+        CHECK_LT(0, elements->size());
+        CHECK_LE(elements->size(), Word32Type::kMaxSetSize);
+        return Word32Type::Set(*elements, zone_);
+      } else if (ConsumeIf("[")) {
+        auto from = ReadValue<Word32Type::word_t>();
+        if (!from) return base::nullopt;
+        if (!ConsumeIf(",")) return base::nullopt;
+        auto to = ReadValue<Word32Type::word_t>();
+        if (!to) return base::nullopt;
+        if (!ConsumeIf("]")) return base::nullopt;
+        return Word32Type::Range(*from, *to);
+      } else {
+        return Word32Type::Complete();
+      }
+    } else if (ConsumeIf("Word64")) {
+      if (ConsumeIf("{")) {
+        auto elements = ParseSetElements<Word64Type::word_t>();
+        if (!elements) return base::nullopt;
+        if (!ConsumeIf("}")) return base::nullopt;
+        CHECK_LT(0, elements->size());
+        CHECK_LE(elements->size(), Word64Type::kMaxSetSize);
+        return Word64Type::Set(*elements, zone_);
+      } else if (ConsumeIf("[")) {
+        auto from = ReadValue<Word64Type::word_t>();
+        if (!from) return base::nullopt;
+        if (!ConsumeIf(",")) return base::nullopt;
+        auto to = ReadValue<Word64Type::word_t>();
+        if (!to) return base::nullopt;
+        if (!ConsumeIf("]")) return base::nullopt;
+        return Word64Type::Range(*from, *to);
+      } else {
+        return Word64Type::Complete();
+      }
+    } else if (ConsumeIf("Float32")) {
+      if (ConsumeIf("{")) {
+        auto elements = ParseSetElements<Float32Type::float_t>();
+        if (!elements) return base::nullopt;
+        if (!ConsumeIf("}")) return base::nullopt;
+        // TODO(nicohartmann@): Handle NaN.
+        CHECK_LT(0, elements->size());
+        CHECK_LE(elements->size(), Float32Type::kMaxSetSize);
+        return Float32Type::Set(*elements, 0, zone_);
+      } else if (ConsumeIf("[")) {
+        auto from = ReadValue<Float32Type::float_t>();
+        if (!from) return base::nullopt;
+        if (!ConsumeIf(",")) return base::nullopt;
+        auto to = ReadValue<Float32Type::float_t>();
+        if (!to) return base::nullopt;
+        if (!ConsumeIf("]")) return base::nullopt;
+        // TODO(nicohartmann@): Handle NaN.
+        CHECK_LE(*from, *to);
+        return Float32Type::Range(*from, *to);
+      } else {
+        // TODO(nicohartmann@): Handle NaN.
+        return Float64Type::Complete();
+      }
+    } else if (ConsumeIf("Float64")) {
+      if (ConsumeIf("{")) {
+        auto elements = ParseSetElements<Float64Type::float_t>();
+        if (!elements) return base::nullopt;
+        if (!ConsumeIf("}")) return base::nullopt;
+        // TODO(nicohartmann@): Handle NaN.
+        CHECK_LT(0, elements->size());
+        CHECK_LE(elements->size(), Float64Type::kMaxSetSize);
+        return Float64Type::Set(*elements, 0, zone_);
+      } else if (ConsumeIf("[")) {
+        auto from = ReadValue<Float64Type::float_t>();
+        if (!from) return base::nullopt;
+        if (!ConsumeIf(",")) return base::nullopt;
+        auto to = ReadValue<Float64Type::float_t>();
+        if (!to) return base::nullopt;
+        if (!ConsumeIf("]")) return base::nullopt;
+        // TODO(nicohartmann@): Handle NaN.
+        CHECK_LE(*from, *to);
+        return Float64Type::Range(*from, *to);
+      } else {
+        // TODO(nicohartmann@): Handle NaN.
+        return Float64Type::Complete();
+      }
+    } else {
+      UNIMPLEMENTED();
+    }
+  }
+
+  template <typename T>
+  base::Optional<std::vector<T>> ParseSetElements() {
+    std::vector<T> elements;
+    if (IsNext("}")) return elements;
+    while (true) {
+      auto element_opt = ReadValue<T>();
+      if (!element_opt) return base::nullopt;
+      elements.push_back(*element_opt);
+
+      if (IsNext("}")) break;
+      if (!ConsumeIf(",")) return base::nullopt;
+    }
+    base::sort(elements);
+    elements.erase(std::unique(elements.begin(), elements.end()),
+                   elements.end());
+    return elements;
+  }
+
+  bool ConsumeIf(const std::string_view& prefix) {
+    if (IsNext(prefix)) {
+      pos_ += prefix.length();
+      return true;
+    }
+    return false;
+  }
+
+  bool IsNext(const std::string_view& prefix) {
+    while (pos_ < str_.length() && str_[pos_] == ' ') ++pos_;
+    if (pos_ >= str_.length()) return false;
+    size_t remaining_length = str_.length() - pos_;
+    if (prefix.length() > remaining_length) return false;
+    return std::strncmp(str_.cbegin() + pos_, prefix.cbegin(),
+                        prefix.length()) == 0;
+  }
+
+  template <typename T>
+  base::Optional<T> ReadValue() {
+    T result;
+    size_t read = 0;
+    // TODO(nicohartmann@): Ideally we want to avoid this string construction
+    // (e.g. using std::from_chars (e.g. using std::from_chars)
+    std::string s(str_.cbegin() + pos_, str_.cend());
+    if constexpr (std::is_same_v<T, uint32_t>) {
+      result = static_cast<uint32_t>(std::stoul(s, &read));
+    } else if constexpr (std::is_same_v<T, uint64_t>) {
+      result = std::stoull(s, &read);
+    } else if constexpr (std::is_same_v<T, float>) {
+      result = std::stof(s, &read);
+    } else if constexpr (std::is_same_v<T, double>) {
+      result = std::stod(s, &read);
+    }
+    if (read == 0) return base::nullopt;
+    pos_ += read;
+    return result;
+  }
+
+  std::string_view str_;
+  Zone* zone_;
+  size_t pos_ = 0;
+};
 
 }  // namespace
 
@@ -49,6 +212,30 @@ bool Type::Equals(const Type& other) const {
       return AsFloat64().Equals(other.AsFloat64());
     case Kind::kAny:
       return true;
+  }
+}
+
+bool Type::IsSubtypeOf(const Type& other) const {
+  DCHECK(!IsInvalid());
+  DCHECK(!other.IsInvalid());
+
+  if (other.IsAny() || IsNone()) return true;
+  if (kind_ != other.kind_) return false;
+
+  switch (kind_) {
+    case Kind::kInvalid:
+    case Kind::kNone:
+      UNREACHABLE();
+    case Kind::kWord32:
+      return AsWord32().IsSubtypeOf(other.AsWord32());
+    case Kind::kWord64:
+      return AsWord64().IsSubtypeOf(other.AsWord64());
+    case Kind::kFloat32:
+      return AsFloat32().IsSubtypeOf(other.AsFloat32());
+    case Kind::kFloat64:
+      return AsFloat64().IsSubtypeOf(other.AsFloat64());
+    case Kind::kAny:
+      UNREACHABLE();
   }
 }
 
@@ -86,6 +273,12 @@ void Type::Print() const {
   StdoutStream os;
   PrintTo(os);
   os << std::endl;
+}
+
+base::Optional<Type> Type::ParseFromString(const std::string_view& str,
+                                           Zone* zone) {
+  TypeParser parser(str, zone);
+  return parser.Parse();
 }
 
 Handle<TurboshaftType> Type::AllocateOnHeap(Factory* factory) const {
@@ -138,6 +331,59 @@ bool WordType<Bits>::Equals(const WordType<Bits>& other) const {
         if (set_element(i) != other.set_element(i)) return false;
       }
       return true;
+    }
+  }
+}
+
+template <size_t Bits>
+bool WordType<Bits>::IsSubtypeOf(const WordType<Bits>& other) const {
+  if (other.is_complete()) return true;
+  // TODO(nicohartmann@): This function might be optimized significantly if
+  // sets/ranges are normalized.
+  switch (sub_kind()) {
+    case SubKind::kRange:
+      if (other.is_range()) {
+        if (is_wrapping() == other.is_wrapping()) {
+          return range_from() >= other.range_from() &&
+                 range_to() <= other.range_to();
+        }
+        return !is_wrapping() && (range_to() <= other.range_to() ||
+                                  range_from() >= other.range_from());
+      } else {
+        DCHECK(other.is_set());
+        if (is_wrapping()) {
+          for (int i = 0; i < other.set_size(); ++i) {
+            if (!Contains(other.set_element(i))) return false;
+          }
+          return true;
+        } else {
+          if (other.unsigned_max() - other.unsigned_min() + 1 >
+              static_cast<word_t>(other.set_size()))
+            return false;
+          // other is a complete range from unsigned_min() to unsigned_max()
+          return range_from() >= other.unsigned_min() &&
+                 range_to() <= other.unsigned_max();
+        }
+      }
+      break;
+    case SubKind::kSet: {
+      if (other.is_range()) {
+        if (other.is_wrapping()) {
+          return other.range_from() <= unsigned_min() ||
+                 unsigned_max() <= other.range_to();
+        } else {
+          return other.range_from() <= unsigned_min() &&
+                 unsigned_max() <= other.range_to();
+        }
+      } else {
+        DCHECK(other.is_set());
+        if (set_size() > other.set_size()) return false;
+        for (int i = 0; i < set_size(); ++i) {
+          if (!other.Contains(set_element(i))) return false;
+        }
+        return true;
+      }
+      break;
     }
   }
 }
@@ -391,6 +637,37 @@ bool FloatType<Bits>::Equals(const FloatType<Bits>& other) const {
         if (set_element(i) != other.set_element(i)) return false;
       }
       return true;
+    }
+  }
+}
+
+template <size_t Bits>
+bool FloatType<Bits>::IsSubtypeOf(const FloatType<Bits>& other) const {
+  if (has_nan() && !other.has_nan()) return false;
+  switch (sub_kind()) {
+    case SubKind::kOnlyNan:
+      DCHECK(other.has_nan());
+      return true;
+    case SubKind::kRange:
+      if (!other.is_range()) {
+        // This relies on the fact that we don't have singelton ranges.
+        DCHECK_NE(range_min(), range_max());
+        return false;
+      }
+      return other.range_min() <= range_min() &&
+             range_max() <= other.range_max();
+    case SubKind::kSet: {
+      switch (other.sub_kind()) {
+        case SubKind::kOnlyNan:
+          return false;
+        case SubKind::kRange:
+          return other.range_min() <= min() && max() <= other.range_max();
+        case SubKind::kSet:
+          for (int i = 0; i < set_size(); ++i) {
+            if (!other.Contains(set_element(i))) return false;
+          }
+          return true;
+      }
     }
   }
 }

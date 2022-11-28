@@ -653,6 +653,10 @@ class GraphVisitor {
   OpIndex VisitStaticAssert(const StaticAssertOp& op) {
     return assembler().ReduceStaticAssert(op.input(), op.source);
   }
+  OpIndex VisitCheckTypeOf(const CheckTypeOfOp& op) {
+    return assembler().ReduceCheckTypeOf(MapToNewGraph(op.input()), op.rep,
+                                         op.type, op.successful);
+  }
 
   void CreateOldToNewMapping(OpIndex old_index, OpIndex new_index) {
     if (visiting_cloned_block_ || current_block_needs_variables_) {
