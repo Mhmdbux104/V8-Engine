@@ -12,6 +12,7 @@
 #include <type_traits>
 
 #include "src/base/iterator.h"
+#include "src/base/logging.h"
 #include "src/base/small-vector.h"
 #include "src/base/vector.h"
 #include "src/codegen/source-position.h"
@@ -375,6 +376,11 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     }
   }
 
+  // Infers whether the block should be deferred, based on whether its
+  // predecessors are deferred or not. If one of the predecessors is a
+  // non-deferred branch, then {is_deferred} is set to {hint}.
+  void InferDeferredFromPredecessors(const Graph& graph, bool hint);
+
   // Computes the dominators of the this block, assuming that the dominators of
   // its predecessors are already computed. Returns the depth of the current
   // block in the dominator tree.
@@ -526,17 +532,8 @@ class Graph {
   V8_INLINE bool Add(Block* block) {
     DCHECK_EQ(block->graph_generation_, generation_);
     if (!bound_blocks_.empty() && !block->HasPredecessors()) return false;
-    if (!block->IsDeferred()) {
-      bool deferred = true;
-      for (Block* pred = block->last_predecessor_; pred != nullptr;
-           pred = pred->neighboring_predecessor_) {
-        if (!pred->IsDeferred()) {
-          deferred = false;
-          break;
-        }
-      }
-      block->SetDeferred(deferred);
-    }
+
+    block->InferDeferredFromPredecessors(*this, block->IsDeferred());
     DCHECK(!block->begin_.valid());
     block->begin_ = next_operation_index();
     DCHECK_EQ(block->index_, BlockIndex::Invalid());
@@ -544,6 +541,7 @@ class Graph {
     bound_blocks_.push_back(block);
     uint32_t depth = block->ComputeDominator();
     dominator_tree_depth_ = std::max<uint32_t>(dominator_tree_depth_, depth);
+
     return true;
   }
 
