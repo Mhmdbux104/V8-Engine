@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "205ecab7_ca03d537",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3532ad5_cf28a866",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "d54f45575a80a2747b380419a6b2fde4e5d56270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "237a81a1_1c0dc883",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-28T11:42:57Z",
       "side": 1,
       "message": "Please add comments about which method is supposed to do what and consider reordering of the methods according to the expected call order.",
+      "revId": "d54f45575a80a2747b380419a6b2fde4e5d56270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52fcc66_ba0bf1d5",
+        "filename": "src/init/setup-isolate.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "237a81a1_1c0dc883",
       "revId": "d54f45575a80a2747b380419a6b2fde4e5d56270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

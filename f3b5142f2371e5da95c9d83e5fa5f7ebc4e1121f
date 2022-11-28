@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c76c55a_4b038a60",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4382,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cad1e9f4_7c289df4",
+      "revId": "f3b5142f2371e5da95c9d83e5fa5f7ebc4e1121f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ff36db4_0d863fc9",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-11-28T11:42:57Z",
       "side": 1,
       "message": "CHECK as in the old code.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 8
+      },
+      "revId": "f3b5142f2371e5da95c9d83e5fa5f7ebc4e1121f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec3d2f6_aca42b49",
+        "filename": "src/init/setup-isolate-deserialize.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-28T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ff36db4_0d863fc9",
       "range": {
         "startLine": 21,
         "startChar": 2,
