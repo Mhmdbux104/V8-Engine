@@ -16,6 +16,46 @@
       "message": "+Clemens, PTAL at the change in src/base/utils.",
       "revId": "ffedadbf52b946f3870a103f6dc0650e13d9145e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc8cc55_d34a3189",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-28T11:58:31Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "ffedadbf52b946f3870a103f6dc0650e13d9145e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4d3c95_16334eb0",
+        "filename": "src/base/utils/random-number-generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-28T11:58:31Z",
+      "side": 1,
+      "message": "This should be the maximum `unsigned`, not maximum `int`, no?",
+      "range": {
+        "startLine": 136,
+        "startChar": 43,
+        "endLine": 136,
+        "endChar": 75
+      },
+      "revId": "ffedadbf52b946f3870a103f6dc0650e13d9145e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
