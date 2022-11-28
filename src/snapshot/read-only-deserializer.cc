@@ -8,7 +8,7 @@
 #include "src/execution/v8threads.h"
 #include "src/heap/heap-inl.h"  // crbug.com/v8/8499
 #include "src/heap/read-only-heap.h"
-#include "src/objects/slots.h"
+#include "src/roots/static-roots.h"
 
 namespace v8 {
 namespace internal {
@@ -31,9 +31,28 @@ void ReadOnlyDeserializer::DeserializeIntoIsolate() {
 
   {
     ReadOnlyRoots roots(isolate());
+#if V8_STATIC_ROOTS_BOOL
+    ro_heap->read_only_space()->InitFromMemoryDump(isolate(), source());
 
+    class Initializer : public RootVisitor {
+     public:
+      explicit Initializer(Isolate* isolate) : isolate_(isolate) {}
+      void VisitRootPointers(Root root, const char* description,
+                             FullObjectSlot start, FullObjectSlot end) final {
+        for (auto slot = start; slot != end; slot++) {
+          auto pos = slot - start;
+          auto ptr = V8HeapCompressionScheme::DecompressTaggedPointer(
+              isolate_->cage_base(), StaticReadOnlyRootsPointerTable[pos]);
+          slot.store(Object(ptr));
+        }
+      }
+
+     private:
+      Isolate* isolate_;
+    } initializer(isolate());
+    roots.Iterate(&initializer);
+#else
     roots.Iterate(this);
-    ro_heap->read_only_space()->RepairFreeSpacesAfterDeserialization();
 
     // Deserialize the Read-only Object Cache.
     for (;;) {
@@ -45,6 +64,10 @@ void ReadOnlyDeserializer::DeserializeIntoIsolate() {
       if (object->IsUndefined(roots)) break;
     }
     DeserializeDeferredObjects();
+#endif
+
+    ro_heap->read_only_space()->RepairFreeSpacesAfterDeserialization();
+
 #ifdef DEBUG
     roots.VerifyNameForProtectors();
 #endif
@@ -53,7 +76,7 @@ void ReadOnlyDeserializer::DeserializeIntoIsolate() {
 
   if (should_rehash()) {
     isolate()->heap()->InitializeHashSeed();
-    Rehash();
+    RehashReadOnly();
   }
 }
 

@@ -149,6 +149,11 @@ V8_EXPORT_PRIVATE void* GetRandomMmapAddr();
 // specified size and alignment, or nullptr on failure.
 V8_EXPORT_PRIVATE
 V8_WARN_UNUSED_RESULT void* AllocatePages(v8::PageAllocator* page_allocator,
+                                          void* address, bool enforce_hint,
+                                          size_t size, size_t alignment,
+                                          PageAllocator::Permission access);
+V8_EXPORT_PRIVATE
+V8_WARN_UNUSED_RESULT void* AllocatePages(v8::PageAllocator* page_allocator,
                                           void* address, size_t size,
                                           size_t alignment,
                                           PageAllocator::Permission access);
@@ -199,7 +204,8 @@ class VirtualMemory final {
   // size. The |size| must be aligned with |page_allocator|'s commit page size.
   // This may not be at the position returned by address().
   V8_EXPORT_PRIVATE VirtualMemory(v8::PageAllocator* page_allocator,
-                                  size_t size, void* hint, size_t alignment = 1,
+                                  size_t size, void* hint, bool enforce_hint,
+                                  size_t alignment = 1,
                                   JitPermission jit = JitPermission::kNoJit);
 
   // Construct a virtual memory by assigning it some already mapped address

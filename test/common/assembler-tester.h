@@ -23,7 +23,7 @@ class TestingAssemblerBuffer : public AssemblerBuffer {
     size_t alloc_size = RoundUp(requested, page_size);
     CHECK_GE(kMaxInt, alloc_size);
     reservation_ = VirtualMemory(GetPlatformPageAllocator(), alloc_size,
-                                 address, page_size, jit_permission);
+                                 address, false, page_size, jit_permission);
     CHECK(reservation_.IsReserved());
     MakeWritable();
   }

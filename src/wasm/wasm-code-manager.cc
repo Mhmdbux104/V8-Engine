@@ -2017,7 +2017,7 @@ VirtualMemory WasmCodeManager::TryAllocate(size_t size, void* hint) {
   // When we start exposing Wasm in jitless mode, then the jitless flag
   // will have to determine whether we set kMapAsJittable or not.
   DCHECK(!v8_flags.jitless);
-  VirtualMemory mem(page_allocator, size, hint, allocate_page_size,
+  VirtualMemory mem(page_allocator, size, hint, false, allocate_page_size,
                     JitPermission::kMapAsJittable);
   if (!mem.IsReserved()) return {};
   TRACE_HEAP("VMem alloc: 0x%" PRIxPTR ":0x%" PRIxPTR " (%zu)\n", mem.address(),

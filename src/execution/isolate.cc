@@ -144,6 +144,8 @@
 #include "src/execution/simulator-base.h"
 #endif
 
+#include "src/roots/static-roots.h"
+
 extern "C" const uint8_t v8_Default_embedded_blob_code_[];
 extern "C" uint32_t v8_Default_embedded_blob_code_size_;
 extern "C" const uint8_t v8_Default_embedded_blob_data_[];
@@ -245,6 +247,44 @@ void SetStickyEmbeddedBlob(const uint8_t* code, uint32_t code_size,
   sticky_embedded_blob_data_ = data;
   sticky_embedded_blob_data_size_ = data_size;
 }
+
+class StaticRootsTableGen {
+ public:
+  static void write(i::Isolate* isolate) {
+    std::ofstream out("gen/static-roots.h", (std::ios::out));
+    const auto roots = isolate->roots_table();
+
+    out << "// Copyright 2022 the V8 project authors. All rights reserved.\n"
+        << "// Use of this source code is governed by a BSD-style license "
+           "that can be\n"
+        << "// found in the LICENSE file.\n"
+        << "\n"
+        << "#ifndef V8_ROOTS_STATIC_ROOTS_H_\n"
+        << "#define V8_ROOTS_STATIC_ROOTS_H_\n"
+        << "\n"
+        << "#include \"src/common/globals.h\"\n"
+        << "#if V8_STATIC_ROOTS_BOOL\n"
+        << "\n"
+        << "namespace v8 {\n"
+        << "namespace internal {\n"
+        << "constexpr static std::array<Tagged_t, "
+        << (static_cast<int>(RootIndex::kLastReadOnlyRoot) -
+            static_cast<int>(RootIndex::kFirstReadOnlyRoot) + 1)
+        << "> StaticReadOnlyRootsPointerTable = {\n";
+    for (auto pos = RootIndex::kFirstReadOnlyRoot;
+         pos <= RootIndex::kLastReadOnlyRoot; ++pos) {
+      auto el = roots[pos];
+      auto n = roots.name(pos);
+      el = V8HeapCompressionScheme::CompressTagged(el);
+      out << "    " << reinterpret_cast<void*>(el) << ",  // " << n << "\n";
+    }
+    out << "};\n"
+        << "}  // namespace internal\n"
+        << "}  // namespace v8\n"
+        << "#endif  // V8_STATIC_ROOTS_BOOL\n"
+        << "#endif  // V8_ROOTS_STATIC_ROOTS_H_\n";
+  }
+};
 
 }  // namespace
 
@@ -490,6 +530,13 @@ size_t Isolate::HashIsolateForEmbeddedBlob() {
       }
     }
   }
+
+  hash = base::hash_combine(hash, V8_STATIC_ROOTS_BOOL);
+#if V8_STATIC_ROOTS_BOOL
+  for (auto ptr : StaticReadOnlyRootsPointerTable) {
+    hash = base::hash_combine(ptr, hash);
+  }
+#endif
 
   // The builtins constants table is also tightly tied to embedded builtins.
   hash = base::hash_combine(
@@ -4110,6 +4157,30 @@ VirtualMemoryCage* Isolate::GetPtrComprCodeCageForTesting() {
   return V8_EXTERNAL_CODE_SPACE_BOOL ? heap_.code_range() : GetPtrComprCage();
 }
 
+void Isolate::VerifyStaticRoots() {
+#if V8_STATIC_ROOTS_BOOL
+  auto& roots = roots_table();
+  for (auto pos = RootIndex::kFirstReadOnlyRoot;
+       pos <= RootIndex::kLastReadOnlyRoot; ++pos) {
+    auto the_root = roots[pos];
+    CHECK(the_root != kNullAddress);
+    auto ptr = V8HeapCompressionScheme::DecompressTaggedPointer(
+        cage_base(), StaticReadOnlyRootsPointerTable[static_cast<size_t>(pos)]);
+    if (the_root != ptr) {
+      StaticRootsTableGen::write(this);
+      FATAL(
+          "Read only roots have changed. Override src/roots/static-roots.h "
+          "with gen/static-roots.h and recompile.");
+    }
+    // All roots must fit on first page, since only this page is guaranteed to
+    // have a stable offset from the cage base. If this ever changes we need to
+    // load more pages with predictable offset at
+    // ReadOnlySpace::InitFromMemoryDump.
+    DCHECK(read_only_heap()->read_only_space()->pages()[0]->Contains(the_root));
+  }
+#endif
+}
+
 bool Isolate::Init(SnapshotData* startup_snapshot_data,
                    SnapshotData* read_only_snapshot_data,
                    SnapshotData* shared_heap_snapshot_data, bool can_rehash) {
@@ -4449,6 +4520,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
                                                can_rehash);
       startup_deserializer.DeserializeIntoIsolate();
     }
+    VerifyStaticRoots();
     load_stub_cache_->Initialize();
     store_stub_cache_->Initialize();
     interpreter_->Initialize();

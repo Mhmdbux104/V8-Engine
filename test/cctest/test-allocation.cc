@@ -160,7 +160,7 @@ TEST_WITH_PLATFORM(AlignedAllocOOM, AllocationPlatform) {
 TEST_WITH_PLATFORM(AllocVirtualMemoryOOM, AllocationPlatform) {
   CHECK(!platform.oom_callback_called);
   v8::internal::VirtualMemory result(v8::internal::GetPlatformPageAllocator(),
-                                     GetHugeMemoryAmount(), nullptr);
+                                     GetHugeMemoryAmount(), nullptr, false);
   // On a few systems, allocation somehow succeeds.
   CHECK_IMPLIES(!result.IsReserved(), platform.oom_callback_called);
 }

@@ -5330,6 +5330,10 @@ UNINITIALIZED_TEST(CreateIsolateFromReadOnlySnapshot) {
   auto ro2 = SnapshotData(blobs2.read_only);
   isolate2->Dispose();
 
+#if V8_STATIC_ROOTS_BOOL
+  CHECK(blobs1.shared_space == blobs2.shared_space);
+  CHECK(blobs1.read_only == blobs2.read_only);
+#else
   v8::Isolate* isolate3 = TestSerializer::NewIsolateFromReadOnlySnapshot(&ro2);
   working_builtins(isolate3);
   auto blobs3 = Serialize(isolate3);
@@ -5341,10 +5345,11 @@ UNINITIALIZED_TEST(CreateIsolateFromReadOnlySnapshot) {
   CHECK(blobs2.startup == blobs3.startup);
   CHECK(blobs2.shared_space == blobs3.shared_space);
   CHECK(blobs2.read_only == blobs3.read_only);
+  blobs3.Dispose();
+#endif
 
   blobs1.Dispose();
   blobs2.Dispose();
-  blobs3.Dispose();
   FreeCurrentEmbeddedBlob();
 }
 

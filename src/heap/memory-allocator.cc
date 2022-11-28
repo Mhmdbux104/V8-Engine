@@ -245,9 +245,12 @@ void MemoryAllocator::FreeMemoryRegion(v8::PageAllocator* page_allocator,
   FreePages(page_allocator, reinterpret_cast<void*>(base), size);
 }
 
-Address MemoryAllocator::AllocateAlignedMemory(
-    size_t chunk_size, size_t area_size, size_t alignment,
-    Executability executable, void* hint, VirtualMemory* controller) {
+Address MemoryAllocator::AllocateAlignedMemory(size_t chunk_size,
+                                               size_t area_size,
+                                               size_t alignment,
+                                               Executability executable,
+                                               void* hint, bool enforce_hint,
+                                               VirtualMemory* controller) {
   v8::PageAllocator* page_allocator = this->page_allocator(executable);
   DCHECK_LT(area_size, chunk_size);
 
@@ -347,15 +350,17 @@ size_t MemoryAllocator::ComputeChunkSize(size_t area_size,
 base::Optional<MemoryAllocator::MemoryChunkAllocationResult>
 MemoryAllocator::AllocateUninitializedChunk(BaseSpace* space, size_t area_size,
                                             Executability executable,
-                                            PageSize page_size) {
+                                            PageSize page_size, Address hint,
+                                            bool enforce_hint) {
+  void* address_hint = reinterpret_cast<void*>(hint);
 #ifdef V8_COMPRESS_POINTERS
   // When pointer compression is enabled, spaces are expected to be at a
   // predictable address (see mkgrokdump) so we don't supply a hint and rely on
   // the deterministic behaviour of the BoundedPageAllocator.
-  void* address_hint = nullptr;
-#else
-  void* address_hint = AlignedAddress(isolate_->heap()->GetRandomMmapAddr(),
-                                      MemoryChunk::kAlignment);
+  if (!address_hint) {
+    address_hint = AlignedAddress(isolate_->heap()->GetRandomMmapAddr(),
+                                  MemoryChunk::kAlignment);
+  }
 #endif
 
   VirtualMemory reservation;
@@ -364,7 +369,7 @@ MemoryAllocator::AllocateUninitializedChunk(BaseSpace* space, size_t area_size,
 
   Address base =
       AllocateAlignedMemory(chunk_size, area_size, MemoryChunk::kAlignment,
-                            executable, address_hint, &reservation);
+                            executable, address_hint, false, &reservation);
   if (base == kNullAddress) return {};
 
   size_ += reservation.size();
@@ -587,12 +592,13 @@ Page* MemoryAllocator::AllocatePage(MemoryAllocator::AllocationMode alloc_mode,
   return page;
 }
 
-ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(ReadOnlySpace* space) {
+ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(ReadOnlySpace* space,
+                                                    Address hint) {
   DCHECK_EQ(space->identity(), RO_SPACE);
   size_t size = MemoryChunkLayout::AllocatableMemoryInMemoryChunk(RO_SPACE);
   base::Optional<MemoryChunkAllocationResult> chunk_info =
       AllocateUninitializedChunk(space, size, NOT_EXECUTABLE,
-                                 PageSize::kRegular);
+                                 PageSize::kRegular, hint);
   if (!chunk_info) return nullptr;
   return new (chunk_info->start) ReadOnlyPage(
       isolate_->heap(), space, chunk_info->size, chunk_info->area_start,

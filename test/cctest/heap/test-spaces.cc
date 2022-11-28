@@ -175,7 +175,8 @@ TEST(MemoryChunk) {
     // With CodeRange.
     const size_t code_range_size = 32 * MB;
     VirtualMemory code_range_reservation(
-        page_allocator, code_range_size, nullptr, MemoryChunk::kAlignment,
+        page_allocator, code_range_size, nullptr, false,
+        MemoryChunk::kAlignment,
         jitless ? JitPermission::kNoJit : JitPermission::kMapAsJittable);
 
     base::PageFreeingMode page_freeing_mode =

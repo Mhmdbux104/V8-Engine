@@ -163,10 +163,16 @@ void* GetRandomMmapAddr() {
 
 void* AllocatePages(v8::PageAllocator* page_allocator, void* hint, size_t size,
                     size_t alignment, PageAllocator::Permission access) {
+  return AllocatePages(page_allocator, hint, false, size, alignment, access);
+}
+
+void* AllocatePages(v8::PageAllocator* page_allocator, void* hint,
+                    bool enforce_hint, size_t size, size_t alignment,
+                    PageAllocator::Permission access) {
   DCHECK_NOT_NULL(page_allocator);
   DCHECK_EQ(hint, AlignedAddress(hint, alignment));
   DCHECK(IsAligned(size, page_allocator->AllocatePageSize()));
-  if (v8_flags.randomize_all_allocations) {
+  if (v8_flags.randomize_all_allocations && !enforce_hint) {
     hint = AlignedAddress(page_allocator->GetRandomMmapAddr(), alignment);
   }
   void* result = nullptr;
@@ -206,7 +212,8 @@ void OnCriticalMemoryPressure() {
 VirtualMemory::VirtualMemory() = default;
 
 VirtualMemory::VirtualMemory(v8::PageAllocator* page_allocator, size_t size,
-                             void* hint, size_t alignment, JitPermission jit)
+                             void* hint, bool enforce_hint, size_t alignment,
+                             JitPermission jit)
     : page_allocator_(page_allocator) {
   DCHECK_NOT_NULL(page_allocator);
   DCHECK(IsAligned(size, page_allocator_->CommitPageSize()));
@@ -216,8 +223,9 @@ VirtualMemory::VirtualMemory(v8::PageAllocator* page_allocator, size_t size,
       jit == JitPermission::kMapAsJittable
           ? PageAllocator::kNoAccessWillJitLater
           : PageAllocator::kNoAccess;
-  Address address = reinterpret_cast<Address>(AllocatePages(
-      page_allocator_, hint, RoundUp(size, page_size), alignment, permissions));
+  Address address = reinterpret_cast<Address>(
+      AllocatePages(page_allocator_, hint, enforce_hint,
+                    RoundUp(size, page_size), alignment, permissions));
   if (address != kNullAddress) {
     DCHECK(IsAligned(address, alignment));
     region_ = base::AddressRegion(address, size);
@@ -355,7 +363,7 @@ bool VirtualMemoryCage::InitReservation(
         RoundDown(params.requested_start_hint,
                   RoundUp(params.base_alignment, allocate_page_size));
     VirtualMemory reservation(params.page_allocator, params.reservation_size,
-                              reinterpret_cast<void*>(hint),
+                              reinterpret_cast<void*>(hint), false,
                               params.base_alignment, params.jit);
     if (!reservation.IsReserved()) return false;
 
@@ -380,7 +388,7 @@ bool VirtualMemoryCage::InitReservation(
       // within it that's usable as the cage base.
       VirtualMemory padded_reservation(
           params.page_allocator, params.reservation_size * 2,
-          reinterpret_cast<void*>(hint), 1, params.jit);
+          reinterpret_cast<void*>(hint), false, 1, params.jit);
       if (!padded_reservation.IsReserved()) return false;
 
       // Find properly aligned sub-region inside the reservation.
@@ -416,7 +424,7 @@ bool VirtualMemoryCage::InitReservation(
 
         VirtualMemory reservation(
             params.page_allocator, params.reservation_size,
-            reinterpret_cast<void*>(address), 1, params.jit);
+            reinterpret_cast<void*>(address), false, 1, params.jit);
         if (!reservation.IsReserved()) return false;
 
         // The reservation could still be somewhere else but we can accept it
