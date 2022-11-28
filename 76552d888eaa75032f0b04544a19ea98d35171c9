@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "76552d888eaa75032f0b04544a19ea98d35171c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db093e07_a3cad5fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-28T14:04:20Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "76552d888eaa75032f0b04544a19ea98d35171c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce150b5_b72779ef",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 4246,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-11-28T14:04:20Z",
+      "side": 1,
+      "message": "This doesn\u0027t match the comment claiming that we\u0027re resizing to 0.",
+      "range": {
+        "startLine": 4246,
+        "startChar": 4,
+        "endLine": 4246,
+        "endChar": 42
+      },
+      "revId": "76552d888eaa75032f0b04544a19ea98d35171c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
