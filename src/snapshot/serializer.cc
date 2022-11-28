@@ -547,10 +547,10 @@ void Serializer::ObjectSerializer::SerializeJSTypedArray() {
 }
 
 void Serializer::ObjectSerializer::SerializeJSArrayBuffer() {
-  ArrayBufferExtension* extension;
+  ExternalPointerSlot::RawContent extension;
+  DisallowGarbageCollection no_gc;
   void* backing_store;
   {
-    DisallowGarbageCollection no_gc;
     JSArrayBuffer buffer = JSArrayBuffer::cast(*object_);
     backing_store = buffer.backing_store();
     // We cannot store byte_length or max_byte_length larger than int32 range in
@@ -562,7 +562,6 @@ void Serializer::ObjectSerializer::SerializeJSArrayBuffer() {
       CHECK_LE(buffer.max_byte_length(), std::numeric_limits<int32_t>::max());
       max_byte_length = Just(static_cast<int32_t>(buffer.max_byte_length()));
     }
-    extension = buffer.extension();
 
     // Only serialize non-empty backing stores.
     if (buffer.IsEmpty()) {
@@ -571,17 +570,19 @@ void Serializer::ObjectSerializer::SerializeJSArrayBuffer() {
       uint32_t ref =
           SerializeBackingStore(backing_store, byte_length, max_byte_length);
       buffer.SetBackingStoreRefForSerialization(ref);
-
-      // Ensure deterministic output by setting extension to null during
-      // serialization.
-      buffer.set_extension(nullptr);
     }
+
+    // Ensure deterministic output by setting extension to null during
+    // serialization.
+    extension = buffer.RawExternalPointerField(JSArrayBuffer::kExtensionOffset)
+                    .GetAndClearContentForSerialization(no_gc);
   }
   SerializeObject();
   {
     JSArrayBuffer buffer = JSArrayBuffer::cast(*object_);
     buffer.set_backing_store(isolate(), backing_store);
-    buffer.set_extension(extension);
+    buffer.RawExternalPointerField(JSArrayBuffer::kExtensionOffset)
+        .RestoreContentAfterSerialization(extension, no_gc);
   }
 }
 
