@@ -44,7 +44,8 @@ class TieringManager {
   // This function is also responsible for bumping the OSR urgency.
   void MaybeOptimizeFrame(JSFunction function, CodeKind code_kind);
 
-  OptimizationDecision ShouldOptimize(JSFunction function, CodeKind code_kind);
+  OptimizationDecision ShouldOptimize(JSFunction function, CodeKind code_kind,
+                                      bool is_osr = false);
   void Optimize(JSFunction function, OptimizationDecision decision);
   void Baseline(JSFunction function, OptimizationReason reason);
 
