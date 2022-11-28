@@ -142,6 +142,7 @@ class StandardRunnerTest(TestRunnerTest):
 
   def testFailWithRerunAndJSON(self):
     """Test re-running a failing test and output to json."""
+    self.maxDiff = None
     result = self.run_tests(
         '--progress=verbose',
         '--variants=default',
@@ -165,6 +166,7 @@ class StandardRunnerTest(TestRunnerTest):
 
   def testFlakeWithRerunAndJSON(self):
     """Test re-running a failing test and output to json."""
+    self.maxDiff = None
     result = self.run_tests(
         '--progress=verbose',
         '--variants=default',
