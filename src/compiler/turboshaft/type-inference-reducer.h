@@ -17,8 +17,8 @@
 #include "src/compiler/turboshaft/snapshot-table.h"
 #include "src/compiler/turboshaft/types.h"
 
-// #define TRACE_TYPING(...) PrintF(__VA_ARGS__)
-#define TRACE_TYPING(...) ((void)0)
+#define TRACE_TYPING(...) PrintF(__VA_ARGS__)
+// #define TRACE_TYPING(...) ((void)0)
 
 namespace v8::internal::compiler::turboshaft {
 
@@ -786,6 +786,36 @@ class TypeInferenceReducer : public Next {
     }
 
     SetType(index, result_type);
+    return index;
+  }
+
+  OpIndex ReduceCheckTypeOf(OpIndex input, RegisterRepresentation rep,
+                            Type type, bool successful) {
+    Type input_type = GetType(input);
+    if (input_type.IsSubtypeOf(type)) {
+      OpIndex index = Next::ReduceCheckTypeOf(input, rep, type, true);
+      TRACE_TYPING(
+          "\033[32mCTOF %3d:%-40s\n  P: %3d:%-40s ~~> %s\033[0m\n", index.id(),
+          Asm().output_graph().Get(index).ToString().substr(0, 40).c_str(),
+          input.id(),
+          Asm().output_graph().Get(input).ToString().substr(0, 40).c_str(),
+          input_type.ToString().c_str());
+      return index;
+    }
+    if (successful) {
+      FATAL(
+          "Checking type %s of operation %d:%s failed after it passed in a "
+          "previous phase",
+          type.ToString().c_str(), input.id(),
+          Asm().output_graph().Get(input).ToString().c_str());
+    }
+    OpIndex index = Next::ReduceCheckTypeOf(input, rep, type, successful);
+    TRACE_TYPING(
+        "\033[31mCTOF %3d:%-40s\n  F: %3d:%-40s ~~> %s\033[0m\n", index.id(),
+        Asm().output_graph().Get(index).ToString().substr(0, 40).c_str(),
+        input.id(),
+        Asm().output_graph().Get(input).ToString().substr(0, 40).c_str(),
+        input_type.ToString().c_str());
     return index;
   }
 
