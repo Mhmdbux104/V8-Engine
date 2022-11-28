@@ -68,6 +68,24 @@
       "parentUuid": "4204862f_98e95fee",
       "revId": "e5054b32682c49f58c1c0cf3558f9349f6271090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d469e7eb_42fe53d1",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-11-28T10:40:24Z",
+      "side": 1,
+      "message": "Ok, done!",
+      "parentUuid": "bdc7e88e_c0a77101",
+      "revId": "e5054b32682c49f58c1c0cf3558f9349f6271090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
