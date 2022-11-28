@@ -16,6 +16,23 @@
       "message": "I don\u0027t think the sanitizer folder is required anymore.",
       "revId": "c18fb557abaa613eb2905023d0cc2dba43e7bab4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "967143a9_9524d65b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-28T16:07:29Z",
+      "side": 1,
+      "message": "Good catch. Let\u0027s remove that folder.",
+      "revId": "c18fb557abaa613eb2905023d0cc2dba43e7bab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
