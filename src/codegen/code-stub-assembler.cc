@@ -3122,11 +3122,9 @@ void CodeStubAssembler::StoreSharedObjectField(TNode<HeapObject> object,
   // using Unsafe.
   int const_offset;
   if (TryToInt32Constant(offset, &const_offset)) {
-    UnsafeStoreObjectFieldNoWriteBarrier(object, const_offset, value);
+    StoreObjectField(object, const_offset, value);
   } else {
-    UnsafeStoreNoWriteBarrier(MachineRepresentation::kTagged, object,
-                              IntPtrSub(offset, IntPtrConstant(kHeapObjectTag)),
-                              value);
+    Store(object, IntPtrSub(offset, IntPtrConstant(kHeapObjectTag)), value);
   }
 }
 
