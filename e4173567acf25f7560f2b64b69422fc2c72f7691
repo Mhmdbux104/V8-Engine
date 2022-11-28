@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2dffda4_791e8121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-28T11:29:56Z",
+      "side": 1,
+      "message": "Thanks Dominik!\nLGTM with comment.\n\n+Leszek as owner of src/strings/",
+      "revId": "e4173567acf25f7560f2b64b69422fc2c72f7691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb884a6_9728a377",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-11-28T11:29:56Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to update invalidated object size here, as a result is a freshly allocated string.",
+      "range": {
+        "startLine": 282,
+        "startChar": 57,
+        "endLine": 282,
+        "endChar": 59
+      },
+      "revId": "e4173567acf25f7560f2b64b69422fc2c72f7691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
