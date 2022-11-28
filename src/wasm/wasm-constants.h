@@ -174,7 +174,11 @@ constexpr int kAnonymousFuncIndex = -1;
 // the tier-up only wastes resources, but triggers compilation of specific
 // wrappers early on for those functions that have the potential to be called
 // often enough.
+#if V8_TARGET_ARCH_ARM64
+constexpr uint32_t kGenericWrapperBudget = 100;
+#else
 constexpr uint32_t kGenericWrapperBudget = 1000;
+#endif
 
 // The minimum length of supertype arrays for wasm-gc types. Having a size > 0
 // gives up some module size for faster access to the supertypes.
