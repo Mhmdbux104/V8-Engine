@@ -56,6 +56,30 @@
       },
       "revId": "76552d888eaa75032f0b04544a19ea98d35171c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f72990_41c8c89e",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 4246,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-11-28T14:38:18Z",
+      "side": 1,
+      "message": "Oops!",
+      "parentUuid": "bce150b5_b72779ef",
+      "range": {
+        "startLine": 4246,
+        "startChar": 4,
+        "endLine": 4246,
+        "endChar": 42
+      },
+      "revId": "76552d888eaa75032f0b04544a19ea98d35171c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
