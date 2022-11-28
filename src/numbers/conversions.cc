@@ -331,17 +331,9 @@ class StringToIntHelper {
   }
 
   base::Vector<const uint8_t> GetOneByteVector(
-      const DisallowGarbageCollection& no_gc) {
-    if (raw_one_byte_subject_ != nullptr) {
-      return base::Vector<const uint8_t>(raw_one_byte_subject_, length_);
-    }
-    return subject_->GetFlatContent(no_gc).ToOneByteVector();
-  }
-
+      const DisallowGarbageCollection& no_gc);
   base::Vector<const base::uc16> GetTwoByteVector(
-      const DisallowGarbageCollection& no_gc) {
-    return subject_->GetFlatContent(no_gc).ToUC16Vector();
-  }
+      const DisallowGarbageCollection& no_gc);
 
   IsolateT* isolate() { return isolate_; }
   int radix() { return radix_; }
@@ -465,20 +457,67 @@ void StringToIntHelper<IsolateT>::DetectRadixInternal(Char current,
   cursor_ = static_cast<int>(current - start);
 }
 
-class NumberParseIntHelper : public StringToIntHelper<Isolate> {
+template <>
+base::Vector<const uint8_t> StringToIntHelper<Isolate>::GetOneByteVector(
+    const DisallowGarbageCollection& no_gc) {
+  if (raw_one_byte_subject_ != nullptr) {
+    return base::Vector<const uint8_t>(raw_one_byte_subject_, length_);
+  }
+  return subject_->GetFlatContent(no_gc).ToOneByteVector();
+}
+
+template <>
+base::Vector<const uint8_t> StringToIntHelper<LocalIsolate>::GetOneByteVector(
+    const DisallowGarbageCollection& no_gc) {
+  if (raw_one_byte_subject_ != nullptr) {
+    return base::Vector<const uint8_t>(raw_one_byte_subject_, length_);
+  }
+
+  int length = subject_->length();
+  CHECK_LE(length, kMaxLengthForBackgroundStringToIntConversion);
+  auto buffer =
+      std::make_shared<uint8_t[]>(kMaxLengthForBackgroundStringToIntConversion);
+  SharedStringAccessGuardIfNeeded access_guard(isolate());
+  String::WriteToFlat(*subject_, buffer.get(), 0, length, isolate(),
+                      access_guard);
+  return base::Vector<const uint8_t>(buffer.get(), length);
+}
+
+template <>
+base::Vector<const base::uc16> StringToIntHelper<Isolate>::GetTwoByteVector(
+    const DisallowGarbageCollection& no_gc) {
+  return subject_->GetFlatContent(no_gc).ToUC16Vector();
+}
+
+template <>
+base::Vector<const base::uc16>
+StringToIntHelper<LocalIsolate>::GetTwoByteVector(
+    const DisallowGarbageCollection& no_gc) {
+  int length = subject_->length();
+  CHECK_LE(length, kMaxLengthForBackgroundStringToIntConversion);
+  auto buffer = std::make_shared<base::uc16[]>(
+      kMaxLengthForBackgroundStringToIntConversion);
+  SharedStringAccessGuardIfNeeded access_guard(isolate());
+  String::WriteToFlat(*subject_, buffer.get(), 0, length, isolate(),
+                      access_guard);
+  return base::Vector<const base::uc16>(buffer.get(), length);
+}
+
+template <typename IsolateT>
+class NumberParseIntHelper : public StringToIntHelper<IsolateT> {
  public:
-  NumberParseIntHelper(Isolate* isolate, Handle<String> string, int radix)
-      : StringToIntHelper(isolate, string, radix) {}
+  NumberParseIntHelper(IsolateT* isolate, Handle<String> string, int radix)
+      : StringToIntHelper<IsolateT>(isolate, string, radix) {}
 
   template <class Char>
   void ParseInternal(Char start) {
-    Char current = start + cursor();
-    Char end = start + length();
+    Char current = start + this->cursor();
+    Char end = start + this->length();
 
-    if (radix() == 10) return HandleBaseTenCase(current, end);
-    if (base::bits::IsPowerOfTwo(radix())) {
+    if (this->radix() == 10) return HandleBaseTenCase(current, end);
+    if (base::bits::IsPowerOfTwo(this->radix())) {
       result_ = HandlePowerOfTwoCase(current, end);
-      set_state(State::kDone);
+      this->set_state(State::kDone);
       return;
     }
     return HandleGenericCase(current, end);
@@ -489,15 +528,15 @@ class NumberParseIntHelper : public StringToIntHelper<Isolate> {
   }
 
   double GetResult() {
-    ParseInt();
-    switch (state()) {
+    this->ParseInt();
+    switch (this->state()) {
       case State::kJunk:
       case State::kEmpty:
         return JunkStringValue();
       case State::kZero:
-        return SignedZero(negative());
+        return SignedZero(this->negative());
       case State::kDone:
-        return negative() ? -result_ : result_;
+        return this->negative() ? -result_ : result_;
       case State::kError:
       case State::kRunning:
         break;
@@ -514,7 +553,7 @@ class NumberParseIntHelper : public StringToIntHelper<Isolate> {
     const bool allow_trailing_junk = true;
     // GetResult() will take care of the sign bit, so ignore it for now.
     const bool negative = false;
-    switch (radix()) {
+    switch (this->radix()) {
       case 2:
         return InternalStringToIntDouble<1>(current, end, negative,
                                             allow_trailing_junk);
@@ -561,22 +600,23 @@ class NumberParseIntHelper : public StringToIntHelper<Isolate> {
     buffer[buffer_pos] = '\0';
     base::Vector<const char> buffer_vector(buffer, buffer_pos);
     result_ = Strtod(buffer_vector, 0);
-    set_state(State::kDone);
+    this->set_state(State::kDone);
   }
 
   double result_ = 0;
 };
 
+template <typename IsolateT>
 template <class Char>
-void NumberParseIntHelper::HandleGenericCase(Char current, Char end) {
+void NumberParseIntHelper<IsolateT>::HandleGenericCase(Char current, Char end) {
   // The following code causes accumulating rounding error for numbers greater
   // than ~2^56. It's explicitly allowed in the spec: "if R is not 2, 4, 8, 10,
   // 16, or 32, then mathInt may be an implementation-dependent approximation to
   // the mathematical integer value" (15.1.2.2).
 
-  int lim_0 = '0' + (radix() < 10 ? radix() : 10);
-  int lim_a = 'a' + (radix() - 10);
-  int lim_A = 'A' + (radix() - 10);
+  int lim_0 = '0' + (this->radix() < 10 ? this->radix() : 10);
+  int lim_a = 'a' + (this->radix() - 10);
+  int lim_A = 'A' + (this->radix() - 10);
 
   // NOTE: The code for computing the value may seem a bit complex at
   // first glance. It is structured to use 32-bit multiply-and-add
@@ -606,9 +646,9 @@ void NumberParseIntHelper::HandleGenericCase(Char current, Char end) {
       // will not overflow the multiplier, we stop parsing the part
       // by leaving the loop.
       const uint32_t kMaximumMultiplier = 0xFFFFFFFFU / 36;
-      uint32_t m = multiplier * static_cast<uint32_t>(radix());
+      uint32_t m = multiplier * static_cast<uint32_t>(this->radix());
       if (m > kMaximumMultiplier) break;
-      part = part * radix() + d;
+      part = part * this->radix() + d;
       multiplier = m;
       DCHECK(multiplier > part);
 
@@ -621,10 +661,10 @@ void NumberParseIntHelper::HandleGenericCase(Char current, Char end) {
     result_ = result_ * multiplier + part;
   } while (!done);
 
-  if (!allow_trailing_junk() && AdvanceToNonspace(&current, end)) {
-    return set_state(State::kJunk);
+  if (!this->allow_trailing_junk() && AdvanceToNonspace(&current, end)) {
+    return this->set_state(State::kJunk);
   }
-  return set_state(State::kDone);
+  return this->set_state(State::kDone);
 }
 
 // Converts a string to a double value. Assumes the Iterator supports
@@ -911,7 +951,7 @@ double StringToDouble(base::Vector<const base::uc16> str, int flags,
 }
 
 double StringToInt(Isolate* isolate, Handle<String> string, int radix) {
-  NumberParseIntHelper helper(isolate, string, radix);
+  NumberParseIntHelper<Isolate> helper(isolate, string, radix);
   return helper.GetResult();
 }
 
@@ -1457,6 +1497,19 @@ base::Optional<double> TryStringToDouble(LocalIsolate* isolate,
   String::WriteToFlat(*object, buffer.get(), 0, length, isolate, access_guard);
   base::Vector<const base::uc16> v(buffer.get(), length);
   return StringToDouble(v, flags);
+}
+
+base::Optional<double> TryStringToInt(LocalIsolate* isolate,
+                                      Handle<String> object, int radix,
+                                      int max_length_for_conversion) {
+  DisallowGarbageCollection no_gc;
+  int length = object->length();
+  if (length > max_length_for_conversion) {
+    return base::nullopt;
+  }
+
+  NumberParseIntHelper<LocalIsolate> helper(isolate, object, radix);
+  return helper.GetResult();
 }
 
 bool IsSpecialIndex(String string) {
