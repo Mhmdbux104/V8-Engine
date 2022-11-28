@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d5d598_c21f57f6",
+        "filename": "src/d8/d8-console.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-28T16:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "290060d1_57f490dc",
+      "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ae07168_459ba012",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-11-28T15:32:10Z",
       "side": 1,
       "message": "Appending to a string is expensive. We should use std::ostringstream instead.",
+      "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2a64d9_7e827ca4",
+        "filename": "src/d8/d8-console.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-28T16:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae07168_459ba012",
       "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99fb70c6_11d3bab5",
+        "filename": "test/mjsunit/wasm/log-code-after-post-message.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-28T16:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94738c88_496e710f",
+      "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22fc8f10_667cb53c",
@@ -99,6 +153,24 @@
       "writtenOn": "2022-11-28T15:32:10Z",
       "side": 1,
       "message": "Did you measure how long `fib(30)` takes on e.g. arm64 debug (in a simulator)? I could imagine that this executes for way too long.\nIt should be possible to run this in a loop with increasing input, until \u0027fib\u0027 shows up on the profile.",
+      "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b536fa_b4f462fb",
+        "filename": "test/mjsunit/wasm/log-code-after-post-message.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-28T16:38:52Z",
+      "side": 1,
+      "message": "I disabled the test for simulator runs. Here are my reasons:\nLogWasmCode is called differently depending on when the profiler is started. So if I start the profiler repeatedly, I cannot be sure if LogWasmCode got called in the correct way to trigger the problem that I fixed with this CL (see the comment in line 11 for details).",
+      "parentUuid": "22fc8f10_667cb53c",
       "revId": "a36639ed0d42c72022fa25212a0abf6955980f6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
