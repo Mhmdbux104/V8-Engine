@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ee195d_92ac1894",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-11-28T09:48:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7657b17d_ae9ab676",
+      "range": {
+        "startLine": 829,
+        "startChar": 6,
+        "endLine": 829,
+        "endChar": 47
+      },
+      "revId": "6439bdeb128a178df74a0527b80cd808ac954c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cfc0009_3e6c2e86",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-25T16:49:16Z",
       "side": 1,
       "message": "You don\u0027t use `moves` past this point. I think that you don\u0027t need to save \u0026 restore them. (this was needed in the original test because this ran in a loop)",
+      "range": {
+        "startLine": 1399,
+        "startChar": 2,
+        "endLine": 1399,
+        "endChar": 21
+      },
+      "revId": "6439bdeb128a178df74a0527b80cd808ac954c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191a6877_d9dfb6e0",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-11-28T09:48:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cfc0009_3e6c2e86",
       "range": {
         "startLine": 1399,
         "startChar": 2,

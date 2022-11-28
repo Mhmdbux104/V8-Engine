@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "892fbfbd_8d6e1072",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-11-28T09:48:48Z",
+      "side": 1,
+      "message": "+Clemens, PTAL at the change in src/base/utils.",
+      "revId": "ffedadbf52b946f3870a103f6dc0650e13d9145e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
