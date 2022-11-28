@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36390001_a78f909a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4348,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-28T11:42:57Z",
+      "side": 0,
+      "message": "Removing the `create_heap_objects` parameter from constructor SGTM, however `SetupIsolateDelegateForTests` might still want to create heap objects/builtins differently depending on the test (it might want to deserialize RO objects, but create the mutable ones manually, and so one), so allowing the test delegate to have state makes it more flexible. Let\u0027s keep using the new/delete approach for the `setup_delegate_` field.",
+      "revId": "7b33cc5d802186c20476ccbef358cf3552b792f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

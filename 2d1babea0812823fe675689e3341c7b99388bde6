@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acc1ef59_ffb6fd81",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4313,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-28T11:42:57Z",
+      "side": 1,
+      "message": "I guess we can skip the SetupHeap call only if it\u0027s guaranteed that the read only roots that we use at line 4359 are initialized at this point.\nI looks like there should be a counter-part like `SetupHeapFromSnapshot(\u0026heap_)` although I think passing `create_heap_objects` to SetupHeap is fine too.",
+      "parentUuid": "48b0402c_dcbef756",
+      "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28ade9f9_660e0e23",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 5
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "removed this one for now.",
       "parentUuid": "28ade9f9_660e0e23",
+      "range": {
+        "startLine": 4334,
+        "startChar": 41,
+        "endLine": 4334,
+        "endChar": 45
+      },
+      "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8263e2_7379cdf7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4334,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-28T11:42:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95032f42_e5d72041",
       "range": {
         "startLine": 4334,
         "startChar": 41,
@@ -182,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58fbf415_d4804ec3",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-28T11:42:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be688a2c_788628bf",
+      "range": {
+        "startLine": 665,
+        "startChar": 7,
+        "endLine": 665,
+        "endChar": 21
+      },
+      "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24fc66bb_64633627",
@@ -219,6 +285,30 @@
       "side": 1,
       "message": "we need virtual methods, since we don\u0027t want to add this to actual v8, only to cctest and mksnapshot.",
       "parentUuid": "24fc66bb_64633627",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "2d1babea0812823fe675689e3341c7b99388bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0efb72c_bfa0cff7",
+        "filename": "test/cctest/setup-isolate-for-tests.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-28T11:42:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "22c9d0b2_192593da",
       "range": {
         "startLine": 12,
         "startChar": 5,
