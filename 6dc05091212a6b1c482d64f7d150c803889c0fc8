@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e3b7c8_2105455f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2022-11-28T17:21:16Z",
+      "side": 1,
+      "message": "Due to https://bugs.chromium.org/p/chromium/issues/detail?id\u003d983223, there are still three uses in chromium that currently aren\u0027t flagged:\n\n../../content/web_test/renderer/gc_controller.cc:95:31: warning: \u0027EmbedderHeapTracer\u0027 is deprecated: Use CppHeap when working with v8::TracedReference. [-Wdeprecated-declarations]\n../../third_party/blink/renderer/bindings/core/v8/v8_binding_for_testing.h:86:29: warning: \u0027EmbedderHeapTracer\u0027 is deprecated: Use CppHeap when working with v8::TracedReference. [-Wdeprecated-declarations]\n../../third_party/blink/renderer/bindings/core/v8/v8_binding_for_testing.h:87:33: warning: \u0027EmbedderHeapTracer\u0027 is deprecated: Use CppHeap when working with v8::TracedReference. [-Wdeprecated-declarations]",
+      "revId": "6dc05091212a6b1c482d64f7d150c803889c0fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
