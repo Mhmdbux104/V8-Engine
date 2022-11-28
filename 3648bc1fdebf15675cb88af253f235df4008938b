@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa7f9d4_c763130d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-11-28T08:20:21Z",
+      "side": 1,
+      "message": "I initially thought I needed this function to fix a bug, but it turned out that I didn\u0027t. Still, I think that this could be useful in the future.\nAt the same time, I\u0027m not sure if we really want to land something that we don\u0027t need, as it would needlessly increase binary size...\nLet me know what you think! :)",
+      "revId": "3648bc1fdebf15675cb88af253f235df4008938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
