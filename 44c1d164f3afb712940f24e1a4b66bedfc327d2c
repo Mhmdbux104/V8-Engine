@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af904eb2_05dcbdb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-11-29T10:19:30Z",
+      "side": 1,
+      "message": "Hey Leszek and Toon,\n\nthis is a tentative fix for some crashes / source position issues around for-of loops. Are we allowed to simply enlarge the desugared scope here or does that cause other issues? I\u0027m only sending the CL as no test blew up (modulo a shifted source position for a direct eval) xD.",
+      "revId": "44c1d164f3afb712940f24e1a4b66bedfc327d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
