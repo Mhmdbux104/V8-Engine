@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8013ce58_a59ea989",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-29T09:28:03Z",
+      "side": 1,
+      "message": "I added another d8 function to trigger a profiler sample explicitly. PTAL",
+      "revId": "9f2ebef87c3d72e5b02acba8fc70cae7072b1c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ae70a8a_5f2d2e1a",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-11-28T17:19:27Z",
       "side": 1,
       "message": "Sorry, wanted to comment on this before, but forgot:\nInstead of removing the file here, it would be safer to replace the `std::ios_base::app` by `std::ios_base::trunc` in the `FileOutputStream` constructor.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 38
+      },
+      "revId": "9f2ebef87c3d72e5b02acba8fc70cae7072b1c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead0e42f_f6b3f8b9",
+        "filename": "src/d8/d8-console.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-11-29T09:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae70a8a_5f2d2e1a",
       "range": {
         "startLine": 120,
         "startChar": 0,
