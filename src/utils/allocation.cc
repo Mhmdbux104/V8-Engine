@@ -162,11 +162,12 @@ void* GetRandomMmapAddr() {
 }
 
 void* AllocatePages(v8::PageAllocator* page_allocator, void* hint, size_t size,
-                    size_t alignment, PageAllocator::Permission access) {
+                    size_t alignment, PageAllocator::Permission access,
+                    bool enforce_hint) {
   DCHECK_NOT_NULL(page_allocator);
   DCHECK_EQ(hint, AlignedAddress(hint, alignment));
   DCHECK(IsAligned(size, page_allocator->AllocatePageSize()));
-  if (v8_flags.randomize_all_allocations) {
+  if (!enforce_hint && v8_flags.randomize_all_allocations) {
     hint = AlignedAddress(page_allocator->GetRandomMmapAddr(), alignment);
   }
   void* result = nullptr;
@@ -174,6 +175,9 @@ void* AllocatePages(v8::PageAllocator* page_allocator, void* hint, size_t size,
     result = page_allocator->AllocatePages(hint, size, alignment, access);
     if (V8_LIKELY(result != nullptr)) break;
     OnCriticalMemoryPressure();
+  }
+  if (hint && enforce_hint) {
+    CHECK_EQ(result, hint);
   }
   return result;
 }
@@ -206,7 +210,8 @@ void OnCriticalMemoryPressure() {
 VirtualMemory::VirtualMemory() = default;
 
 VirtualMemory::VirtualMemory(v8::PageAllocator* page_allocator, size_t size,
-                             void* hint, size_t alignment, JitPermission jit)
+                             void* hint, size_t alignment, JitPermission jit,
+                             bool enforce_hint)
     : page_allocator_(page_allocator) {
   DCHECK_NOT_NULL(page_allocator);
   DCHECK(IsAligned(size, page_allocator_->CommitPageSize()));
@@ -216,8 +221,9 @@ VirtualMemory::VirtualMemory(v8::PageAllocator* page_allocator, size_t size,
       jit == JitPermission::kMapAsJittable
           ? PageAllocator::kNoAccessWillJitLater
           : PageAllocator::kNoAccess;
-  Address address = reinterpret_cast<Address>(AllocatePages(
-      page_allocator_, hint, RoundUp(size, page_size), alignment, permissions));
+  Address address = reinterpret_cast<Address>(
+      AllocatePages(page_allocator_, hint, RoundUp(size, page_size), alignment,
+                    permissions, enforce_hint));
   if (address != kNullAddress) {
     DCHECK(IsAligned(address, alignment));
     region_ = base::AddressRegion(address, size);
