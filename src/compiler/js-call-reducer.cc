@@ -5307,20 +5307,23 @@ Reduction JSCallReducer::ReduceStringPrototypeIndexOfIncludes(
 
     NodeProperties::ReplaceEffectInput(node, effect);
     RelaxEffectsAndControls(node);
-    node->ReplaceInput(0, new_receiver);
-    node->ReplaceInput(1, new_search_string);
-    node->ReplaceInput(2, new_position);
-    node->TrimInputCount(3);
-    NodeProperties::ChangeOp(node, simplified()->StringIndexOf());
 
     if (variant == StringIndexOfIncludesVariant::kIndexOf) {
+      node->ReplaceInput(0, new_receiver);
+      node->ReplaceInput(1, new_search_string);
+      node->ReplaceInput(2, new_position);
+      node->TrimInputCount(3);
+      NodeProperties::ChangeOp(node, simplified()->StringIndexOf());
       return Changed(node);
     } else {
       DCHECK(variant == StringIndexOfIncludesVariant::kIncludes);
-      Node* result =
-          graph()->NewNode(simplified()->BooleanNot(),
-                           graph()->NewNode(simplified()->NumberEqual(), node,
-                                            jsgraph()->SmiConstant(-1)));
+      Node* result = graph()->NewNode(
+          simplified()->BooleanNot(),
+          graph()->NewNode(
+              simplified()->NumberEqual(),
+              graph()->NewNode(simplified()->StringIndexOf(), new_receiver,
+                               new_search_string, new_position),
+              jsgraph()->SmiConstant(-1)));
       return Replace(result);
     }
   }
