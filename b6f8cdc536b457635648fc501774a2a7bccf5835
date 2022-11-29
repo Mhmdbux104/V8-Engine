@@ -16,6 +16,40 @@
       "message": "Matthias, PTAL.",
       "revId": "b6f8cdc536b457635648fc501774a2a7bccf5835",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b73a9444_8ebd13f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-29T11:37:10Z",
+      "side": 1,
+      "message": "LGTM, just one clarification question.",
+      "revId": "b6f8cdc536b457635648fc501774a2a7bccf5835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed404d2_9018d3b2",
+        "filename": "test/mjsunit/wasm/gc-casts-subtypes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-29T11:37:10Z",
+      "side": 1,
+      "message": "This is just for having more cases covered using recursive groups (same for the single recursive group in `gc-casts-from-any.js `)?",
+      "revId": "b6f8cdc536b457635648fc501774a2a7bccf5835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
