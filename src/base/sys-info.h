@@ -24,6 +24,12 @@ class V8_BASE_EXPORT SysInfo final {
   // Returns the number of bytes of virtual memory of this process. A return
   // value of zero means that there is no limit on the available virtual memory.
   static int64_t AmountOfVirtualMemory();
+
+  // Returns the size of the virtual address space available to this process.
+  // Memory at or above this limit cannot be addressed by this process, so all
+  // pointer values will be below this value.
+  // If there is no limit on the virtual address space, this returns -1.
+  static uintptr_t AddressSpaceLimit();
 };
 
 }  // namespace base
