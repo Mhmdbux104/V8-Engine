@@ -34,6 +34,24 @@
       "parentUuid": "45e3b7c8_2105455f",
       "revId": "6dc05091212a6b1c482d64f7d150c803889c0fc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "278b4173_9c7a5ea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2022-11-29T16:12:40Z",
+      "side": 1,
+      "message": "It\u0027s supposed to work, but crbug.com/983223 turned off deprecation warnings for a bunch of files in the chromium build. I\u0027m trying to turn them back on, which is why I\u0027m trying all regressions that have since crept in. Here\u0027s a status update on that: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d983223#c35 (summary: Will hopefully work again real soon now.)",
+      "parentUuid": "fcae3658_84f2da58",
+      "revId": "6dc05091212a6b1c482d64f7d150c803889c0fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
