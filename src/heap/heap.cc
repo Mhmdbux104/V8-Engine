@@ -2165,6 +2165,8 @@ size_t Heap::PerformGarbageCollection(GarbageCollector collector,
                            GCTracer::MarkingType::kAtomic);
     }
   }
+  DCHECK_IMPLIES(!v8_flags.minor_mc,
+                 !pretenuring_handler_.HasPretenuringFeedback());
   if (v8_flags.minor_mc) pretenuring_handler_.ProcessPretenuringFeedback();
 
   tracer()->StartAtomicPause();
@@ -2223,7 +2225,9 @@ size_t Heap::PerformGarbageCollection(GarbageCollector collector,
     Scavenge();
   }
 
-  pretenuring_handler_.ProcessPretenuringFeedback();
+  DCHECK_IMPLIES(v8_flags.minor_mc,
+                 !pretenuring_handler_.HasPretenuringFeedback());
+  if (!v8_flags.minor_mc) pretenuring_handler_.ProcessPretenuringFeedback();
 
   UpdateSurvivalStatistics(static_cast<int>(start_young_generation_size));
   ConfigureInitialOldGenerationSize();
