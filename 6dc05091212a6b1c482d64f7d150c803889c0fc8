@@ -52,6 +52,24 @@
       "parentUuid": "fcae3658_84f2da58",
       "revId": "6dc05091212a6b1c482d64f7d150c803889c0fc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26462ce_533d075b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-11-29T16:19:16Z",
+      "side": 1,
+      "message": "Thanks for the clarification and the status... and ultimately for getting it back again :)",
+      "parentUuid": "278b4173_9c7a5ea8",
+      "revId": "6dc05091212a6b1c482d64f7d150c803889c0fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
