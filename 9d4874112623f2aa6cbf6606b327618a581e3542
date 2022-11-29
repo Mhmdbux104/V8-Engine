@@ -18,6 +18,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "202453d3_1daedd14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-11-29T19:12:35Z",
+      "side": 1,
+      "message": "No problem. My assumption was that",
+      "parentUuid": "d8425c9a_b4675955",
+      "revId": "9d4874112623f2aa6cbf6606b327618a581e3542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af530e7_fb786087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-11-29T19:12:35Z",
+      "side": 1,
+      "message": "No problem. It\u0027s always good to double check.\nMy assumption was that the result array is not accessible from users if c \u003d\u003d GetArrayFunction(), and it iterates the array for the given length and calls CreateDataProperty (DefineOwnProperty) for each index. So, I thought every value is defined and Array prototype (and their elements setters) will not be accessed.",
+      "parentUuid": "d8425c9a_b4675955",
+      "revId": "9d4874112623f2aa6cbf6606b327618a581e3542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "708c9b24_d3b973e0",
@@ -31,6 +67,30 @@
       "writtenOn": "2022-11-29T17:34:33Z",
       "side": 1,
       "message": "why ArrayCreate here, but not in Array.of?",
+      "range": {
+        "startLine": 159,
+        "startChar": 16,
+        "endLine": 159,
+        "endChar": 27
+      },
+      "revId": "9d4874112623f2aa6cbf6606b327618a581e3542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f3012b5_229bc7eb",
+        "filename": "src/builtins/array-from.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-11-29T19:12:35Z",
+      "side": 1,
+      "message": "oh, I thought I deleted these lines. It was for some experiments.\nThanks for catching this!",
+      "parentUuid": "708c9b24_d3b973e0",
       "range": {
         "startLine": 159,
         "startChar": 16,
