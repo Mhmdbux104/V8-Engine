@@ -54,6 +54,7 @@ namespace internal {
 //             unknown tags)
 // Version 14: flags for JSArrayBufferViews
 // Version 15: support for shared objects with an explicit tag
+// Version 16: flags and max byte length for array buffers
 //
 // WARNING: Increasing this value is a change which cannot safely be rolled
 // back without breaking compatibility with data stored on disk. It is
@@ -933,14 +934,16 @@ Maybe<bool> ValueSerializer::WriteJSArrayBuffer(
     return ThrowDataCloneError(
         MessageTemplate::kDataCloneErrorDetachedArrayBuffer);
   }
-  double byte_length = array_buffer->byte_length();
-  if (byte_length > std::numeric_limits<uint32_t>::max()) {
+  size_t byte_length = array_buffer->byte_length();
+  size_t max_byte_length = array_buffer->max_byte_length();
+  if (byte_length > std::numeric_limits<uint32_t>::max() ||
+      max_byte_length > std::numeric_limits<uint32_t>::max()) {
     return ThrowDataCloneError(MessageTemplate::kDataCloneError, array_buffer);
   }
-  // TODO(v8:11111): Support RAB / GSAB. The wire version will need to be
-  // bumped.
   WriteTag(SerializationTag::kArrayBuffer);
-  WriteVarint<uint32_t>(byte_length);
+  WriteVarint<uint32_t>(array_buffer->is_resizable_by_js());
+  WriteVarint<uint32_t>(static_cast<uint32_t>(byte_length));
+  WriteVarint<uint32_t>(static_cast<uint32_t>(max_byte_length));
   WriteRawBytes(array_buffer->backing_store(), byte_length);
   return ThrowIfOutOfMemory();
 }
@@ -1999,14 +2002,40 @@ MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
     AddObjectWithID(id, array_buffer);
     return array_buffer;
   }
+  uint32_t is_resizable_by_js = 0;
+  if (version_ >= 16) {
+    if (!ReadVarint<uint32_t>().To(&is_resizable_by_js)) {
+      return MaybeHandle<JSArrayBuffer>();
+    }
+    if (is_resizable_by_js != 0 && is_resizable_by_js != 1) {
+      return MaybeHandle<JSArrayBuffer>();
+    }
+  }
   uint32_t byte_length;
   if (!ReadVarint<uint32_t>().To(&byte_length) ||
       byte_length > static_cast<size_t>(end_ - position_)) {
     return MaybeHandle<JSArrayBuffer>();
   }
+  uint32_t max_byte_length = byte_length;
+  if (version_ >= 16) {
+    if (!ReadVarint<uint32_t>().To(&max_byte_length)) {
+      return MaybeHandle<JSArrayBuffer>();
+    }
+  }
+  if (byte_length > max_byte_length ||
+      (!is_resizable_by_js && byte_length != max_byte_length)) {
+    return MaybeHandle<JSArrayBuffer>();
+  }
+  if (!v8_flags.harmony_rab_gsab) {
+    // Disable resizability.
+    is_resizable_by_js = 0;
+    max_byte_length = byte_length;
+  }
   MaybeHandle<JSArrayBuffer> result =
       isolate_->factory()->NewJSArrayBufferAndBackingStore(
-          byte_length, InitializedFlag::kUninitialized);
+          byte_length, max_byte_length, InitializedFlag::kUninitialized,
+          is_resizable_by_js ? ResizableFlag::kResizable
+                             : ResizableFlag::kNotResizable);
   Handle<JSArrayBuffer> array_buffer;
   if (!result.ToHandle(&array_buffer)) return result;
 
@@ -2098,6 +2127,7 @@ bool ValueDeserializer::ValidateAndSetJSArrayBufferViewFlags(
 
   // TODO(marja): When the version number is bumped the next time, check that
   // serialized_flags doesn't contain spurious 1-bits.
+  // FIXME: here
 
   if (is_backed_by_rab || is_length_tracking) {
     if (!v8_flags.harmony_rab_gsab) {
