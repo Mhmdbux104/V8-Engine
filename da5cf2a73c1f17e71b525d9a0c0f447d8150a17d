@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a3add6_c62990ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386160
+      },
+      "writtenOn": "2022-11-29T21:22:57Z",
+      "side": 1,
+      "message": "Approved for third party owners. I don\u0027t have formal permissions to vote on this repo, but I think this comment will suffice. Thanks!",
+      "revId": "da5cf2a73c1f17e71b525d9a0c0f447d8150a17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
