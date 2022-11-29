@@ -33,6 +33,23 @@
       "message": "mechanical +1 for src/ic, but Dominik will have to review whether this is actually safe",
       "revId": "e7f07fb459f601dfebe3b2be3127f8ef56078b3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4501ef73_8cfcd170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-29T17:44:28Z",
+      "side": 1,
+      "message": "Thanks, LGTM!",
+      "revId": "e7f07fb459f601dfebe3b2be3127f8ef56078b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
