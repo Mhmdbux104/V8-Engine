@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f73c14f9_d21b6fdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-29T14:15:35Z",
+      "side": 1,
+      "message": "I think I need some help testing `processSharedLibrary()` method in the web-version of the tool to make sure Numbers and and BigInts are not mixed anywhere with this patch. I don\u0027t have experience using the web interface \u0026 not sure how to test my change in that context.",
+      "parentUuid": "c851dd35_487447bf",
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e863e26_d98b6331",
         "filename": "test/mjsunit/tools/processor-bigint.mjs",
         "patchSetId": 2
@@ -83,6 +101,30 @@
       "writtenOn": "2022-11-23T17:42:09Z",
       "side": 1,
       "message": "just to make this a bit clearer, could you use the following snippet?\n```\nconst useBigInts \u003d true;\nconst processor \u003d new Processor(useBigInts);\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf00f2a_a97d4bb8",
+        "filename": "test/mjsunit/tools/processor-bigint.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-29T14:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e863e26_d98b6331",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -140,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56fe418_a1ebae0b",
+        "filename": "tools/codemap.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-29T14:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f75d8e2_603b22c5",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 44
+      },
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80bb1ec0_b82af2be",
@@ -153,6 +219,30 @@
       "writtenOn": "2022-11-23T17:40:58Z",
       "side": 1,
       "message": "No need for the intermediate function, you can just return the BigInt constructor",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2047dbd8_14ac5402",
+        "filename": "tools/logreader.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-29T14:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80bb1ec0_b82af2be",
       "range": {
         "startLine": 39,
         "startChar": 0,
@@ -186,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbcabe2_f4c34842",
+        "filename": "tools/logreader.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-29T14:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6ffa7c5_edc6c0dc",
+      "range": {
+        "startLine": 210,
+        "startChar": 23,
+        "endLine": 210,
+        "endChar": 75
+      },
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5e8e62d_5e435991",
@@ -199,6 +313,30 @@
       "writtenOn": "2022-11-23T17:40:58Z",
       "side": 1,
       "message": "nit: let\u0027s rename this shownUnsafeIntsWarning \u003d\u003e hasSeenUnsafeIntegers",
+      "range": {
+        "startLine": 245,
+        "startChar": 13,
+        "endLine": 245,
+        "endChar": 35
+      },
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b146b05_22a84592",
+        "filename": "tools/logreader.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-29T14:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5e8e62d_5e435991",
       "range": {
         "startLine": 245,
         "startChar": 13,
@@ -232,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5eeb7a_eb9e3e88",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-29T14:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b19eb4dc_7201c206",
+      "range": {
+        "startLine": 118,
+        "startChar": 10,
+        "endLine": 118,
+        "endChar": 33
+      },
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08615348_28784f65",
@@ -245,6 +407,30 @@
       "writtenOn": "2022-11-23T17:49:00Z",
       "side": 1,
       "message": "In the constructor  `this.kZero \u003d this.useBigInt ? 0n : 0;` and here `tos_or_external_callback \u003d this.kZero` to avoid some additional branches.",
+      "range": {
+        "startLine": 452,
+        "startChar": 8,
+        "endLine": 452,
+        "endChar": 59
+      },
+      "revId": "832a4734783373f00678c10e0430eedaa284fc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9142522a_69f345a1",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-29T14:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08615348_28784f65",
       "range": {
         "startLine": 452,
         "startChar": 8,

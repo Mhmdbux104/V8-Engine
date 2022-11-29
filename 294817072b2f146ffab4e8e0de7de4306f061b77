@@ -70,6 +70,24 @@
       "parentUuid": "a60404ba_d6f375d2",
       "revId": "294817072b2f146ffab4e8e0de7de4306f061b77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b72a6f5b_dc2b0c04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2022-11-29T14:15:35Z",
+      "side": 1,
+      "message": "Thanks! I am including the flags you have suggested, so I have `--log-all --prof-cpp --prof --log-feedback-vector`.\n\nI am experimenting with JS constructs between \"log code start\" and \"log code end\", for example working with Dates, Sets, Objects, functions, assigning and\nreassigning variables with the above flags. Despite that, I was not able to emit `code-{deopt,move,delete,disassemble}`, `sfi-move`,\nand `feedback-vector` events.\n\nI need to find a way to test those to make sure there is no run-time errors associated with mixing Numbers and BigInts in computation in the related code.\n\nAny guidance on what JS code could potentially produce those?",
+      "parentUuid": "917af1e4_7ca990d5",
+      "revId": "294817072b2f146ffab4e8e0de7de4306f061b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
