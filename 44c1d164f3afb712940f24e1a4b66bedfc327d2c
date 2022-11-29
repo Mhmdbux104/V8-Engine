@@ -16,6 +16,24 @@
       "message": "Hey Leszek and Toon,\n\nthis is a tentative fix for some crashes / source position issues around for-of loops. Are we allowed to simply enlarge the desugared scope here or does that cause other issues? I\u0027m only sending the CL as no test blew up (modulo a shifted source position for a direct eval) xD.",
       "revId": "44c1d164f3afb712940f24e1a4b66bedfc327d2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ced5d3_76ed73ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-11-29T11:26:14Z",
+      "side": 1,
+      "message": "Seems like this is not the right fix. This CL in turn breaks:\n\n```\nfor (const [x] of [eval(\u0027debugger; [0]\u0027)]) {\n```\n\nLooks like we indeed need split source ranges for some scopes as Adam prototyped 😞",
+      "parentUuid": "af904eb2_05dcbdb4",
+      "revId": "44c1d164f3afb712940f24e1a4b66bedfc327d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
