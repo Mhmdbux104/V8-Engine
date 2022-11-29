@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a7cbb2_e048d09b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-29T13:51:52Z",
+      "side": 1,
+      "message": "lgtm with a question",
+      "revId": "97e61fe22f01b157e14fa829b17d1e981a81f25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43cf52aa_b7707bb4",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-29T13:51:52Z",
+      "side": 1,
+      "message": "Did you mean V8_COMPRESS_POINTERS?",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 37
+      },
+      "revId": "97e61fe22f01b157e14fa829b17d1e981a81f25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
