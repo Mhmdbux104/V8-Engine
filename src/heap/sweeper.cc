@@ -11,6 +11,7 @@
 #include "src/common/globals.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/flags/flags.h"
+#include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/base/active-system-pages.h"
 #include "src/heap/code-object-registry.h"
 #include "src/heap/free-list-inl.h"
@@ -18,11 +19,14 @@
 #include "src/heap/gc-tracer.h"
 #include "src/heap/invalidated-slots-inl.h"
 #include "src/heap/mark-compact-inl.h"
+#include "src/heap/marking-state.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/new-spaces.h"
 #include "src/heap/paged-spaces.h"
 #include "src/heap/pretenuring-handler-inl.h"
 #include "src/heap/pretenuring-handler.h"
 #include "src/heap/remembered-set.h"
+#include "src/heap/slot-set.h"
 #include "src/objects/objects-inl.h"
 
 namespace v8 {
@@ -46,13 +50,29 @@ class Sweeper::ConcurrentSweeper final {
     return false;
   }
 
+  bool ConcurrentSweepForRememberedSet(JobDelegate* delegate) {
+    while (!delegate->ShouldYield()) {
+      MemoryChunk* chunk = sweeper_->GetPromotedPageForIterationSafe();
+      if (chunk == nullptr) return true;
+      sweeper_->ParallelIteratePromotedPageForRememberedSets(
+          chunk, SweepingMode::kLazyOrConcurrent, &local_pretenuring_feedback_,
+          &cached_old_to_new_remembered_sets_);
+    }
+    return false;
+  }
+
   PretenturingHandler::PretenuringFeedbackMap* local_pretenuring_feedback() {
     return &local_pretenuring_feedback_;
+  }
+
+  CachedOldToNewRememberedSets* cached_old_to_new_remembered_sets() {
+    return &cached_old_to_new_remembered_sets_;
   }
 
  private:
   Sweeper* const sweeper_;
   PretenturingHandler::PretenuringFeedbackMap local_pretenuring_feedback_;
+  CachedOldToNewRememberedSets cached_old_to_new_remembered_sets_;
 };
 
 class Sweeper::SweeperJob final : public JobTask {
@@ -99,6 +119,7 @@ class Sweeper::SweeperJob final : public JobTask {
           tracer_, sweeper_->GetTracingScope(NEW_SPACE, is_joining_thread),
           is_joining_thread ? ThreadKind::kMain : ThreadKind::kBackground);
       if (!concurrent_sweeper.ConcurrentSweepSpace(NEW_SPACE, delegate)) return;
+      if (!concurrent_sweeper.ConcurrentSweepForRememberedSet(delegate)) return;
     }
     if (!SweepNonNewSpaces(concurrent_sweeper, delegate, is_joining_thread, 1,
                            offset == 0 ? kNumberOfSweepingSpaces : offset))
@@ -242,6 +263,30 @@ Page* Sweeper::GetSweptPageSafe(PagedSpaceBase* space) {
   return nullptr;
 }
 
+void Sweeper::MergePretenuringFeedbackAndRememberedSets() {
+  DCHECK_EQ(promoted_pages_for_iteration_count_,
+            iterated_promoted_pages_count_);
+  pretenuring_handler_->MergeAllocationSitePretenuringFeedback(
+      local_pretenuring_feedback_);
+  local_pretenuring_feedback_.clear();
+  for (auto it : cached_old_to_new_remembered_sets_) {
+    MemoryChunk* chunk = it.first;
+    RememberedSet<OLD_TO_NEW>::MergeAndDelete(chunk, it.second);
+  }
+  cached_old_to_new_remembered_sets_.clear();
+
+  for (ConcurrentSweeper& concurrent_sweeper : concurrent_sweepers_) {
+    pretenuring_handler_->MergeAllocationSitePretenuringFeedback(
+        *concurrent_sweeper.local_pretenuring_feedback());
+    concurrent_sweeper.local_pretenuring_feedback()->clear();
+    for (auto it : *concurrent_sweeper.cached_old_to_new_remembered_sets()) {
+      MemoryChunk* chunk = it.first;
+      RememberedSet<OLD_TO_NEW>::MergeAndDelete(chunk, it.second);
+    }
+    concurrent_sweeper.cached_old_to_new_remembered_sets()->clear();
+  }
+}
+
 void Sweeper::EnsureCompleted() {
   if (!sweeping_in_progress_) return;
 
@@ -258,6 +303,8 @@ void Sweeper::EnsureCompleted() {
   TRACE_GC_EPOCH(heap_->tracer(), GetTracingScopeForCompleteYoungSweep(),
                  ThreadKind::kMain);
   ParallelSweepSpace(NEW_SPACE, SweepingMode::kLazyOrConcurrent, 0);
+  ParallelIteratePromotedPagesForRememberedSets(
+      SweepingMode::kLazyOrConcurrent);
 
   if (job_handle_ && job_handle_->IsValid()) job_handle_->Join();
 
@@ -265,19 +312,13 @@ void Sweeper::EnsureCompleted() {
     CHECK(sweeping_list_[GetSweepSpaceIndex(space)].empty());
   });
 
-  pretenuring_handler_->MergeAllocationSitePretenuringFeedback(
-      local_pretenuring_feedback_);
-  local_pretenuring_feedback_.clear();
-  for (ConcurrentSweeper& concurrent_sweeper : concurrent_sweepers_) {
-    pretenuring_handler_->MergeAllocationSitePretenuringFeedback(
-        *concurrent_sweeper.local_pretenuring_feedback());
-    // No need to clear the concurrent feedback map since the concurrent sweeper
-    // goes away.
-  }
+  MergePretenuringFeedbackAndRememberedSets();
   concurrent_sweepers_.clear();
 
   current_new_space_collector_.reset();
   should_sweep_non_new_spaces_ = false;
+  promoted_pages_for_iteration_count_ = 0;
+  iterated_promoted_pages_count_ = 0;
   sweeping_in_progress_ = false;
 }
 
@@ -285,19 +326,15 @@ void Sweeper::PauseAndEnsureNewSpaceCompleted() {
   if (!sweeping_in_progress_) return;
 
   ParallelSweepSpace(NEW_SPACE, SweepingMode::kLazyOrConcurrent, 0);
+  ParallelIteratePromotedPagesForRememberedSets(
+      SweepingMode::kLazyOrConcurrent);
 
   if (job_handle_ && job_handle_->IsValid()) job_handle_->Cancel();
 
   CHECK(sweeping_list_[GetSweepSpaceIndex(NEW_SPACE)].empty());
+  CHECK(sweeping_list_for_promoted_page_iteration_.empty());
 
-  pretenuring_handler_->MergeAllocationSitePretenuringFeedback(
-      local_pretenuring_feedback_);
-  local_pretenuring_feedback_.clear();
-  for (ConcurrentSweeper& concurrent_sweeper : concurrent_sweepers_) {
-    pretenuring_handler_->MergeAllocationSitePretenuringFeedback(
-        *concurrent_sweeper.local_pretenuring_feedback());
-    concurrent_sweeper.local_pretenuring_feedback()->clear();
-  }
+  MergePretenuringFeedbackAndRememberedSets();
 
   current_new_space_collector_.reset();
 }
@@ -537,6 +574,213 @@ int Sweeper::RawSweep(
       p->owner()->free_list()->GuaranteedAllocatable(max_freed_bytes));
 }
 
+namespace {
+
+class PromotedPageRecordMigratedSlotVisitor
+    : public ObjectVisitorWithCageBases {
+ public:
+  explicit PromotedPageRecordMigratedSlotVisitor(
+      Heap* heap,
+      Sweeper::CachedOldToNewRememberedSets* cached_old_to_new_remembered_sets)
+      : ObjectVisitorWithCageBases(heap->isolate()),
+        heap_(heap),
+        cached_old_to_new_remembered_sets_(cached_old_to_new_remembered_sets) {}
+
+  inline void VisitPointer(HeapObject host, ObjectSlot p) final {
+    DCHECK(!HasWeakHeapObjectTag(p.load(cage_base())));
+    RecordMigratedSlot(host, MaybeObject::FromObject(p.load(cage_base())),
+                       p.address());
+  }
+
+  inline void VisitMapPointer(HeapObject host) final {
+    VisitPointer(host, host.map_slot());
+  }
+
+  inline void VisitPointer(HeapObject host, MaybeObjectSlot p) final {
+    DCHECK(!MapWord::IsPacked(p.Relaxed_Load(cage_base()).ptr()));
+    RecordMigratedSlot(host, p.load(cage_base()), p.address());
+  }
+
+  inline void VisitPointers(HeapObject host, ObjectSlot start,
+                            ObjectSlot end) final {
+    while (start < end) {
+      VisitPointer(host, start);
+      ++start;
+    }
+  }
+
+  inline void VisitPointers(HeapObject host, MaybeObjectSlot start,
+                            MaybeObjectSlot end) final {
+    while (start < end) {
+      VisitPointer(host, start);
+      ++start;
+    }
+  }
+
+  inline void VisitCodePointer(HeapObject host, CodeObjectSlot slot) final {
+    CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+    // This code is similar to the implementation of VisitPointer() modulo
+    // new kind of slot.
+    DCHECK(!HasWeakHeapObjectTag(slot.load(code_cage_base())));
+    Object code = slot.load(code_cage_base());
+    RecordMigratedSlot(host, MaybeObject::FromObject(code), slot.address());
+  }
+
+  inline void VisitEphemeron(HeapObject host, int index, ObjectSlot key,
+                             ObjectSlot value) override {
+    DCHECK(host.IsEphemeronHashTable());
+    DCHECK(!Heap::InYoungGeneration(host));
+
+    VisitPointer(host, value);
+    VisitPointer(host, key);
+  }
+
+  void VisitCodeTarget(Code host, RelocInfo* rinfo) final { UNREACHABLE(); }
+  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final {
+    // TODO: Bailout instead of crash?
+    UNREACHABLE();
+  }
+
+  // Entries that are skipped for recording.
+  inline void VisitExternalReference(Code host, RelocInfo* rinfo) final {}
+  inline void VisitInternalReference(Code host, RelocInfo* rinfo) final {}
+  inline void VisitExternalPointer(HeapObject host, ExternalPointerSlot slot,
+                                   ExternalPointerTag tag) final {}
+
+  inline void MarkArrayBufferExtensionPromoted(HeapObject object) {
+    if (!object.IsJSArrayBuffer()) return;
+    JSArrayBuffer::cast(object).YoungMarkExtensionPromoted();
+  }
+
+ protected:
+  inline void RecordMigratedSlot(HeapObject host, MaybeObject value,
+                                 Address slot) {
+    DCHECK(!host.InSharedWritableHeap());
+    DCHECK(!Heap::InYoungGeneration(host));
+    DCHECK(!MemoryChunk::FromHeapObject(host)->SweepingDone());
+    if (value->IsStrongOrWeak()) {
+      const MemoryChunk* value_chunk =
+          heap_->memory_allocator()->LookupChunkContainingAddress(value.ptr());
+      if (!value_chunk) return;
+      if (value_chunk->InYoungGeneration()) {
+        MemoryChunk* host_chunk = MemoryChunk::FromHeapObject(host);
+        if (!cached_old_to_new_remembered_sets_->contains(host_chunk)) {
+          cached_old_to_new_remembered_sets_->emplace(
+              host_chunk, SlotSet::Allocate(host_chunk->buckets()));
+        }
+        RememberedSetOperations::Insert<AccessMode::NON_ATOMIC>(
+            (*cached_old_to_new_remembered_sets_)[host_chunk], host_chunk,
+            slot);
+      } else if (value_chunk->InSharedHeap()) {
+        RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
+            MemoryChunk::FromHeapObject(host), slot);
+      }
+    }
+  }
+
+  Heap* const heap_;
+  Sweeper::CachedOldToNewRememberedSets* cached_old_to_new_remembered_sets_;
+};
+
+inline void HandlePromotedObject(
+    HeapObject object, NonAtomicMarkingState* marking_state,
+    PretenturingHandler* pretenuring_handler, PtrComprCageBase cage_base,
+    PretenturingHandler::PretenuringFeedbackMap* local_pretenuring_feedback,
+    PromotedPageRecordMigratedSlotVisitor* record_visitor) {
+  DCHECK(marking_state->IsBlack(object));
+  pretenuring_handler->UpdateAllocationSite(object.map(), object,
+                                            local_pretenuring_feedback);
+  DCHECK(!IsCodeSpaceObject(object));
+  object.IterateFast(cage_base, record_visitor);
+  if (object.IsJSArrayBuffer()) {
+    JSArrayBuffer::cast(object).YoungMarkExtensionPromoted();
+  }
+}
+
+}  // namespace
+
+void Sweeper::RawIteratePromotedPageForRememberedSets(
+    MemoryChunk* chunk, SweepingMode sweeping_mode,
+    const base::MutexGuard& page_guard,
+    PretenturingHandler::PretenuringFeedbackMap* local_pretenuring_feedback,
+    CachedOldToNewRememberedSets* cached_old_to_new_remembered_sets) {
+  DCHECK(chunk->owner_identity() == OLD_SPACE ||
+         chunk->owner_identity() == LO_SPACE);
+  DCHECK(!chunk->SweepingDone());
+  DCHECK(!chunk->IsEvacuationCandidate());
+  DCHECK(chunk->IsFlagSet(Page::PAGE_NEW_OLD_PROMOTION));
+
+  // Iterate over the page using the live objects and free the memory before
+  // the given live object.
+  PtrComprCageBase cage_base(heap_->isolate());
+  PromotedPageRecordMigratedSlotVisitor record_visitor(
+      heap_, cached_old_to_new_remembered_sets);
+  DCHECK(!heap_->incremental_marking()->IsMarking());
+  if (chunk->IsLargePage()) {
+    HandlePromotedObject(static_cast<LargePage*>(chunk)->GetObject(),
+                         marking_state_, pretenuring_handler_, cage_base,
+                         local_pretenuring_feedback, &record_visitor);
+  } else {
+    bool should_make_iterable = heap_->ShouldZapGarbage();
+    PtrComprCageBase cage_base(chunk->heap()->isolate());
+    Address free_start = chunk->area_start();
+    for (auto object_and_size :
+         LiveObjectRange<kBlackObjects>(chunk, marking_state_->bitmap(chunk))) {
+      HeapObject object = object_and_size.first;
+      HandlePromotedObject(object, marking_state_, pretenuring_handler_,
+                           cage_base, local_pretenuring_feedback,
+                           &record_visitor);
+      Address free_end = object.address();
+      if (should_make_iterable && (free_end != free_start)) {
+        CHECK_GT(free_end, free_start);
+        size_t size = static_cast<size_t>(free_end - free_start);
+        DCHECK(
+            heap_->non_atomic_marking_state()
+                ->bitmap(chunk)
+                ->AllBitsClearInRange(chunk->AddressToMarkbitIndex(free_start),
+                                      chunk->AddressToMarkbitIndex(free_end)));
+        ZapCode(free_start, size);
+        heap_->CreateFillerObjectAt(free_start, static_cast<int>(size));
+      }
+      Map map = object.map(cage_base, kAcquireLoad);
+      int size = object.SizeFromMap(map);
+      free_start = free_end + size;
+    }
+    if (should_make_iterable && (free_start != chunk->area_end())) {
+      CHECK_GT(chunk->area_end(), free_start);
+      size_t size = static_cast<size_t>(chunk->area_end() - free_start);
+      DCHECK(
+          heap_->non_atomic_marking_state()->bitmap(chunk)->AllBitsClearInRange(
+              chunk->AddressToMarkbitIndex(free_start),
+              chunk->AddressToMarkbitIndex(chunk->area_end())));
+      ZapCode(free_start, size);
+      heap_->CreateFillerObjectAt(free_start, static_cast<int>(size));
+    }
+  }
+  marking_state_->ClearLiveness(chunk);
+  chunk->ClearFlag(Page::PAGE_NEW_OLD_PROMOTION);
+  chunk->set_concurrent_sweeping_state(Page::ConcurrentSweepingState::kDone);
+  if (++iterated_promoted_pages_count_ == promoted_pages_for_iteration_count_) {
+    NotifyPromotedPagesIterationFinished();
+  }
+}
+
+void Sweeper::WaitForPromotedPagesIteration() {
+  if (!sweeping_in_progress()) return;
+  if (iterated_promoted_pages_count_ == promoted_pages_for_iteration_count_)
+    return;
+  base::MutexGuard guard(&promoted_pages_iteration_notification_mutex_);
+  promoted_pages_iteration_notification_variable_.Wait(
+      &promoted_pages_iteration_notification_mutex_);
+}
+
+void Sweeper::NotifyPromotedPagesIterationFinished() {
+  DCHECK_EQ(iterated_promoted_pages_count_,
+            promoted_pages_for_iteration_count_);
+  base::MutexGuard guard(&promoted_pages_iteration_notification_mutex_);
+  promoted_pages_iteration_notification_variable_.NotifyAll();
+}
+
 size_t Sweeper::ConcurrentSweepingPageCount() {
   base::MutexGuard guard(&mutex_);
   size_t count = 0;
@@ -606,6 +850,32 @@ int Sweeper::ParallelSweepPage(
   return max_freed;
 }
 
+void Sweeper::ParallelIteratePromotedPagesForRememberedSets(
+    SweepingMode sweeping_mode) {
+  MemoryChunk* chunk = nullptr;
+  while ((chunk = GetPromotedPageForIterationSafe()) != nullptr) {
+    ParallelIteratePromotedPageForRememberedSets(
+        chunk, sweeping_mode, &local_pretenuring_feedback_,
+        &cached_old_to_new_remembered_sets_);
+  }
+}
+
+void Sweeper::ParallelIteratePromotedPageForRememberedSets(
+    MemoryChunk* chunk, SweepingMode sweeping_mode,
+    PretenturingHandler::PretenuringFeedbackMap* local_pretenuring_feedback,
+    CachedOldToNewRememberedSets* cached_old_to_new_remembered_sets) {
+  base::MutexGuard guard(chunk->mutex());
+  DCHECK(!chunk->SweepingDone());
+  DCHECK_EQ(Page::ConcurrentSweepingState::kPending,
+            chunk->concurrent_sweeping_state());
+  chunk->set_concurrent_sweeping_state(
+      Page::ConcurrentSweepingState::kInProgress);
+  RawIteratePromotedPageForRememberedSets(chunk, sweeping_mode, guard,
+                                          local_pretenuring_feedback,
+                                          cached_old_to_new_remembered_sets);
+  DCHECK(chunk->SweepingDone());
+}
+
 void Sweeper::EnsurePageIsSwept(Page* page) {
   if (!sweeping_in_progress() || page->SweepingDone()) return;
   AllocationSpace space = page->owner_identity();
@@ -657,6 +927,29 @@ void Sweeper::AddNewSpacePage(Page* page) {
   AddPageImpl(NEW_SPACE, page, AddPageMode::REGULAR);
 }
 
+void Sweeper::AddPromotedPageForIteration(MemoryChunk* chunk) {
+  DCHECK(chunk->owner_identity() == OLD_SPACE ||
+         chunk->owner_identity() == LO_SPACE);
+  base::MutexGuard guard(&mutex_);
+  DCHECK_IMPLIES(v8_flags.concurrent_sweeping,
+                 !job_handle_ || !job_handle_->IsValid());
+  DCHECK_GE(chunk->area_size(),
+            static_cast<size_t>(marking_state_->live_bytes(chunk)));
+#if DEBUG
+  if (!chunk->IsLargePage()) {
+    static_cast<Page*>(chunk)->ForAllFreeListCategories(
+        [chunk](FreeListCategory* category) {
+          DCHECK(!category->is_linked(chunk->owner()->free_list()));
+        });
+  }
+#endif  // DEBUG
+  DCHECK_EQ(Page::ConcurrentSweepingState::kDone,
+            chunk->concurrent_sweeping_state());
+  chunk->set_concurrent_sweeping_state(Page::ConcurrentSweepingState::kPending);
+  sweeping_list_for_promoted_page_iteration_.push_back(chunk);
+  promoted_pages_for_iteration_count_++;
+}
+
 void Sweeper::AddPageImpl(AllocationSpace space, Page* page,
                           Sweeper::AddPageMode mode) {
   base::MutexGuard guard(&mutex_);
@@ -706,6 +999,16 @@ Page* Sweeper::GetSweepingPageSafe(AllocationSpace space) {
     sweeping_list_[space_index].pop_back();
   }
   return page;
+}
+
+MemoryChunk* Sweeper::GetPromotedPageForIterationSafe() {
+  base::MutexGuard guard(&mutex_);
+  MemoryChunk* chunk = nullptr;
+  if (!sweeping_list_for_promoted_page_iteration_.empty()) {
+    chunk = sweeping_list_for_promoted_page_iteration_.back();
+    sweeping_list_for_promoted_page_iteration_.pop_back();
+  }
+  return chunk;
 }
 
 GCTracer::Scope::ScopeId Sweeper::GetTracingScope(AllocationSpace space,
