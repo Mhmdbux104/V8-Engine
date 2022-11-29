@@ -241,6 +241,15 @@ class MemoryChunk : public BasicMemoryChunk {
   static void ValidateOffsets(MemoryChunk* chunk);
 #endif
 
+  template <RememberedSetType type, AccessMode access_mode = AccessMode::ATOMIC>
+  void set_slot_set(SlotSet* slot_set) {
+    if (access_mode == AccessMode::ATOMIC) {
+      base::AsAtomicPointer::Release_Store(&slot_set_[type], slot_set);
+      return;
+    }
+    slot_set_[type] = slot_set;
+  }
+
   // A single slot set for small pages (of size kPageSize) or an array of slot
   // set for large pages. In the latter case the number of entries in the array
   // is ceil(size() / kPageSize).
@@ -306,6 +315,8 @@ class MemoryChunk : public BasicMemoryChunk {
   friend class MemoryAllocator;
   friend class MemoryChunkValidator;
   friend class PagedSpace;
+  template <RememberedSetType>
+  friend class RememberedSet;
 };
 
 }  // namespace internal
