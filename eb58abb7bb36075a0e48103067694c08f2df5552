@@ -85,6 +85,23 @@
       "message": "soon2849",
       "revId": "eb58abb7bb36075a0e48103067694c08f2df5552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e775341_46e6d4ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-11-29T09:37:25Z",
+      "side": 1,
+      "message": "Still LGTM, thanks! I think the CL is ready to be submitted, do you have permissions for that or should I do it?",
+      "revId": "eb58abb7bb36075a0e48103067694c08f2df5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
