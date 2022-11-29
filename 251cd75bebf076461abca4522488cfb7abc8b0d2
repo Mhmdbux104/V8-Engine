@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad7404f_97b7bbc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2022-11-29T22:24:03Z",
+      "side": 1,
+      "message": "The diff between patch set 1 (original land in trunk and latest patch) represents the delta.",
+      "revId": "251cd75bebf076461abca4522488cfb7abc8b0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
