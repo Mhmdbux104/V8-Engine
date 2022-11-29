@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca1f1c4_d53d8b93",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-11-29T14:05:21Z",
+      "side": 0,
+      "message": "Given that we inline helper macros into multiple places this warning doesn\u0027t seem to be actional.",
+      "revId": "307c4dd9d17cdfdc5cdc58f66c817bfff9f88399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
