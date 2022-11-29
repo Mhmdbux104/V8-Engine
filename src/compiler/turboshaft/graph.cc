@@ -64,7 +64,6 @@ void Block::PrintDominatorTree(std::vector<const char*> tree_symbols,
 std::ostream& operator<<(std::ostream& os, PrintAsBlockHeader block_header) {
   const Block& block = block_header.block;
   os << "\n" << block.kind() << " " << block.index();
-  if (block.IsDeferred()) os << " (deferred)";
   if (!block.Predecessors().empty()) {
     os << " <- ";
     bool first = true;
