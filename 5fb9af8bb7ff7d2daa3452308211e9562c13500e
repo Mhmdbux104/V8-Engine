@@ -33,6 +33,24 @@
       "message": "Could you add `DCHECK_IMPLIES(!constructor-\u003eIsJSFunction(), map-\u003eInSharedHeap())` here, since outside of shared objects, initial maps for constructor need to point back to the constructor for spec compliance.",
       "revId": "5fb9af8bb7ff7d2daa3452308211e9562c13500e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923ebab0_5eb9e6a1",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-29T09:05:57Z",
+      "side": 1,
+      "message": "Good point, done!",
+      "parentUuid": "d0a400df_a6d60585",
+      "revId": "5fb9af8bb7ff7d2daa3452308211e9562c13500e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
