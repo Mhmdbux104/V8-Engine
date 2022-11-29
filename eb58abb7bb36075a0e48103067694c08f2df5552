@@ -102,6 +102,24 @@
       "message": "Still LGTM, thanks! I think the CL is ready to be submitted, do you have permissions for that or should I do it?",
       "revId": "eb58abb7bb36075a0e48103067694c08f2df5552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c2abc30_3ce8b238",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549608
+      },
+      "writtenOn": "2022-11-29T10:34:33Z",
+      "side": 1,
+      "message": "I don\u0027t think I have the permissions. Can you please do it?",
+      "parentUuid": "1e775341_46e6d4ce",
+      "revId": "eb58abb7bb36075a0e48103067694c08f2df5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
