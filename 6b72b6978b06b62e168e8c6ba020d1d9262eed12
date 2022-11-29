@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c532d15b_7258a3d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-29T14:53:35Z",
+      "side": 1,
+      "message": "I will need an API to guarantee allocation at a fixed address. WDYT?",
+      "revId": "6b72b6978b06b62e168e8c6ba020d1d9262eed12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
