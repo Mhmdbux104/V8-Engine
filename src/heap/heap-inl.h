@@ -389,6 +389,8 @@ bool Heap::IsPendingAllocationInternal(HeapObject object) {
 
     case SHARED_SPACE:
     case SHARED_LO_SPACE:
+      return false;
+
     case RO_SPACE:
       UNREACHABLE();
   }
