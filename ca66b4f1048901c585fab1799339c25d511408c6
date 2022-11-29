@@ -16,6 +16,40 @@
       "message": "ptal,\n\ndominik @ heap\nishell @ rebase invalidated the vote",
       "revId": "ca66b4f1048901c585fab1799339c25d511408c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd6e134_5c17c655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-29T13:36:18Z",
+      "side": 1,
+      "message": "LGTM with one nit",
+      "revId": "ca66b4f1048901c585fab1799339c25d511408c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91262a06_15e9c1b3",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 5341,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-29T13:36:18Z",
+      "side": 1,
+      "message": "Nit: CHECK_EQ",
+      "revId": "ca66b4f1048901c585fab1799339c25d511408c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
