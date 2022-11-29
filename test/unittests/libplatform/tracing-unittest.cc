@@ -391,6 +391,20 @@ TEST_F(PlatformTracingTest, TestTracingControllerMultipleArgsAndCopy) {
 
 namespace {
 
+#if defined(V8_USE_PERFETTO)
+class TraceStateObserverImpl : public perfetto::TrackEventSessionObserver {
+ public:
+  void OnStart(const perfetto::DataSourceBase::StartArgs&) override {
+    ++enabled_count;
+  }
+  void OnStop(const perfetto::DataSourceBase::StopArgs&) override {
+    ++disabled_count;
+  }
+
+  int enabled_count = 0;
+  int disabled_count = 0;
+};
+#else   // !defined(V8_USE_PERFETTO)
 class TraceStateObserverImpl : public TracingController::TraceStateObserver {
  public:
   void OnTraceEnabled() override { ++enabled_count; }
@@ -399,6 +413,7 @@ class TraceStateObserverImpl : public TracingController::TraceStateObserver {
   int enabled_count = 0;
   int disabled_count = 0;
 };
+#endif  // !defined(V8_USE_PERFETTO)
 
 }  // namespace
 
@@ -412,7 +427,7 @@ TEST_F(PlatformTracingTest, TracingObservers) {
   v8::platform::tracing::TracingController* tracing_controller = tracing.get();
   static_cast<v8::platform::DefaultPlatform*>(default_platform.get())
       ->SetTracingController(std::move(tracing));
-#ifdef V8_USE_PERFETTO
+#if defined(V8_USE_PERFETTO)
   std::ostringstream sstream;
   tracing_controller->InitializeForPerfetto(&sstream);
 #else
@@ -427,7 +442,11 @@ TEST_F(PlatformTracingTest, TracingObservers) {
   trace_config->AddIncludedCategory("v8");
 
   TraceStateObserverImpl observer;
+#if defined(V8_USE_PERFETTO)
+  TrackEvent::AddSessionObserver(&observer);
+#else
   tracing_controller->AddTraceStateObserver(&observer);
+#endif
 
   CHECK_EQ(0, observer.enabled_count);
   CHECK_EQ(0, observer.disabled_count);
@@ -438,12 +457,20 @@ TEST_F(PlatformTracingTest, TracingObservers) {
   CHECK_EQ(0, observer.disabled_count);
 
   TraceStateObserverImpl observer2;
+#if defined(V8_USE_PERFETTO)
+  TrackEvent::AddSessionObserver(&observer2);
+#else
   tracing_controller->AddTraceStateObserver(&observer2);
+#endif
 
   CHECK_EQ(1, observer2.enabled_count);
   CHECK_EQ(0, observer2.disabled_count);
 
+#if defined(V8_USE_PERFETTO)
+  TrackEvent::RemoveSessionObserver(&observer2);
+#else
   tracing_controller->RemoveTraceStateObserver(&observer2);
+#endif
 
   CHECK_EQ(1, observer2.enabled_count);
   CHECK_EQ(0, observer2.disabled_count);
@@ -455,7 +482,11 @@ TEST_F(PlatformTracingTest, TracingObservers) {
   CHECK_EQ(1, observer2.enabled_count);
   CHECK_EQ(0, observer2.disabled_count);
 
+#if defined(V8_USE_PERFETTO)
+  TrackEvent::RemoveSessionObserver(&observer);
+#else
   tracing_controller->RemoveTraceStateObserver(&observer);
+#endif
 
   CHECK_EQ(1, observer.enabled_count);
   CHECK_EQ(1, observer.disabled_count);
