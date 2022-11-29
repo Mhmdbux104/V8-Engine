@@ -6177,7 +6177,7 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
   Expect(Token::RPAREN);
 
   if (IsLexicalVariableMode(for_info->parsing_result.descriptor.mode)) {
-    inner_block_scope->set_start_position(position());
+    inner_block_scope->set_start_position(scope()->start_position());
   }
 
   ExpressionT each_variable = impl()->NullExpression();

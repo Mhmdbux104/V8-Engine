@@ -148,7 +148,7 @@ bytecodes: [
                 B(Star12),
                 B(LdaZero),
                 B(Star), R(16),
-                B(LdaSmi), I8(37),
+                B(LdaSmi), I8(24),
                 B(Star), R(17),
                 B(LdaSmi), I8(41),
                 B(Star), R(18),
