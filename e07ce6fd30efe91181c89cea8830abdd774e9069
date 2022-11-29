@@ -84,6 +84,24 @@
       "message": "where is the METADATA file? it is required",
       "revId": "e07ce6fd30efe91181c89cea8830abdd774e9069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7797087_f0f99e2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000763
+      },
+      "writtenOn": "2022-11-29T21:16:47Z",
+      "side": 1,
+      "message": "Oh. I didn\u0027t know that. It seems the chromium third party page doesn\u0027t mention the METADATA file. I\u0027ll update that shortly. I added the file.",
+      "parentUuid": "8ddc0356_3cc5948c",
+      "revId": "e07ce6fd30efe91181c89cea8830abdd774e9069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
