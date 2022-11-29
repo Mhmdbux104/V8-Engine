@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "613aa1f8_898c0624",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-11-29T08:27:32Z",
+      "side": 1,
+      "message": "Would it make sense to initialize to |true| and DCHECK it also in `StartTracing`?",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "4d85e3cce71c34c85f1428a954b18fb88c0cd0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "91e06cc3_0340d2e0",
