@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6556a1f_b577db68",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-29T13:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "399eddaf_3cea53d5",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 24
+      },
+      "revId": "5a5cdcda6a4652cf1283ed4e2538d4a80636896b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "310b773a_556b976e",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d8441e_0534b21e",
+        "filename": "test/unittests/objects/roots-unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-29T13:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "310b773a_556b976e",
+      "revId": "5a5cdcda6a4652cf1283ed4e2538d4a80636896b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4aba49c_7f41486b",
@@ -88,6 +130,30 @@
       "writtenOn": "2022-11-28T17:35:07Z",
       "side": 1,
       "message": "It\u0027s better to use CHECKs instead of DCHECKs in tests because that way they will be generated in release builds too.",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 15
+      },
+      "revId": "5a5cdcda6a4652cf1283ed4e2538d4a80636896b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dddf178_f9eae5a2",
+        "filename": "test/unittests/objects/roots-unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-29T13:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4aba49c_7f41486b",
       "range": {
         "startLine": 102,
         "startChar": 6,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f6e3c7_ab1f3738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-11-29T13:10:04Z",
+      "side": 1,
+      "message": "ptal,\n\ndominik @ heap\nishell @ rebase invalidated the vote",
+      "revId": "ca66b4f1048901c585fab1799339c25d511408c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
