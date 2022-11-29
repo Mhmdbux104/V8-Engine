@@ -127,5 +127,25 @@ int64_t SysInfo::AmountOfVirtualMemory() {
 #endif
 }
 
+// static
+uintptr_t SysInfo::AddressSpaceLimit() {
+#if V8_OS_WIN
+  SYSTEM_INFO info;
+  GetSystemInfo(&info);
+  uintptr_t max_address =
+      reinterpret_cast<uintptr_t>(info.lpMaximumApplicationAddress);
+  // We expect to see either 2GB (32-bit), 128TB (Windows >= 8.1), or 8TB
+  // (otherwise). However, the API will return slightly smaller values.
+  DCHECK(max_address == 0x7ffeffffULL || max_address == 0x7ffffffeffffULL ||
+         max_address == 0x7ffffeffffULL);
+  return max_address + 1;
+#else
+  // We don't query POSIX rlimits here (e.g. RLIMIT_AS) as they limit the the
+  // size of memory mappings, but not the address space (e.g. even with a small
+  // RLIMIT_AS, a process can still map pages at high addresses).
+  return std::numeric_limits<uintptr_t>::max();
+#endif
+}
+
 }  // namespace base
 }  // namespace v8
