@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "63ded10d_c3fb2a89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-11-29T09:56:04Z",
+      "side": 1,
+      "message": "We could do it as well, I suppose",
+      "parentUuid": "613aa1f8_898c0624",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "4d85e3cce71c34c85f1428a954b18fb88c0cd0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "91e06cc3_0340d2e0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
