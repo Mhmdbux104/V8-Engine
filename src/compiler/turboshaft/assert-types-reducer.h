@@ -51,6 +51,7 @@ class AssertTypesReducer : public Next {
     Type type = TypeOf(index);
     if (type.IsInvalid()) return index;
     // For now allow Type::Any().
+    // TODO(nicohartmann@): Remove this once all operations are supported.
     if (type.IsAny()) return index;
 
     DetectReentranceScope reentrance_scope(&emitting_asserts_);
@@ -198,9 +199,10 @@ class AssertTypesReducer : public Next {
     Asm().Call(callee, OpIndex::Invalid(),
                {actual_value_indices.data(), actual_value_indices.size()},
                ts_call_descriptor);
-    PrintF("Inserted assert for %3d:%-40s (%s)\n", op_id,
-           output_graph_.Get(original_value).ToString().c_str(),
-           type.ToString().c_str());
+    // Used for debugging and development.
+    // PrintF("Inserted assert for %3d:%-40s (%s)\n", op_id,
+    //        output_graph_.Get(original_value).ToString().c_str(),
+    //        type.ToString().c_str());
   }
 
   Type TypeOf(const OpIndex index) const {
@@ -210,7 +212,6 @@ class AssertTypesReducer : public Next {
  private:
   Factory* factory() { return Asm().isolate()->factory(); }
   Graph& output_graph_;
-  //  const GrowingSidetable<Type>& types_;
   bool emitting_asserts_ = false;
 };
 
