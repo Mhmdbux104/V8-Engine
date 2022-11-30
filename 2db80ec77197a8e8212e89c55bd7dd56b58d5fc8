@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "018f2094_ee6afc61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-11-30T15:45:37Z",
+      "side": 1,
+      "message": "Hi Tobias, I\u0027m not sure this is 100% ready, but can you take an initial look? Thanks!",
+      "revId": "2db80ec77197a8e8212e89c55bd7dd56b58d5fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
