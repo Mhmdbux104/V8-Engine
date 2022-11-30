@@ -207,6 +207,13 @@ void StringBuiltinsAssembler::StringEqual_Core(
   int const kOneTwoByteStringTag = kOneByteStringTag | (kTwoByteStringTag << 8);
   Label if_oneonebytestring(this), if_twotwobytestring(this),
       if_onetwobytestring(this), if_twoonebytestring(this);
+  CSA_DCHECK(this, WordEqual(LoadStringLengthAsWord(lhs), length));
+  CSA_DCHECK(this, WordEqual(LoadStringLengthAsWord(rhs), length));
+
+  // Compute the effective offset of the first character.
+  TNode<RawPtrT> lhs_data = DirectStringData(lhs, lhs_instance_type);
+  TNode<RawPtrT> rhs_data = DirectStringData(rhs, rhs_instance_type);
+
   TNode<Word32T> masked_instance_types =
       Word32And(both_instance_types, Int32Constant(kBothStringEncodingMask));
   GotoIf(
@@ -220,63 +227,116 @@ void StringBuiltinsAssembler::StringEqual_Core(
       &if_onetwobytestring, &if_twoonebytestring);
 
   BIND(&if_oneonebytestring);
-  StringEqual_Loop(lhs, lhs_instance_type, MachineType::Uint8(), rhs,
+  StringEqual_Loop(lhs_data, lhs_instance_type, MachineType::Uint8(), rhs_data,
                    rhs_instance_type, MachineType::Uint8(), length, if_equal,
                    if_not_equal);
 
   BIND(&if_twotwobytestring);
-  StringEqual_Loop(lhs, lhs_instance_type, MachineType::Uint16(), rhs,
+  StringEqual_Loop(lhs_data, lhs_instance_type, MachineType::Uint16(), rhs_data,
                    rhs_instance_type, MachineType::Uint16(), length, if_equal,
                    if_not_equal);
 
   BIND(&if_onetwobytestring);
-  StringEqual_Loop(lhs, lhs_instance_type, MachineType::Uint8(), rhs,
+  StringEqual_Loop(lhs_data, lhs_instance_type, MachineType::Uint8(), rhs_data,
                    rhs_instance_type, MachineType::Uint16(), length, if_equal,
                    if_not_equal);
 
   BIND(&if_twoonebytestring);
-  StringEqual_Loop(lhs, lhs_instance_type, MachineType::Uint16(), rhs,
+  StringEqual_Loop(lhs_data, lhs_instance_type, MachineType::Uint16(), rhs_data,
                    rhs_instance_type, MachineType::Uint8(), length, if_equal,
                    if_not_equal);
 }
 
 void StringBuiltinsAssembler::StringEqual_Loop(
-    TNode<String> lhs, TNode<Word32T> lhs_instance_type, MachineType lhs_type,
-    TNode<String> rhs, TNode<Word32T> rhs_instance_type, MachineType rhs_type,
+    TNode<RawPtrT> lhs_data, TNode<Word32T> lhs_instance_type,
+    MachineType lhs_type, TNode<RawPtrT> rhs_data,
+    TNode<Word32T> rhs_instance_type, MachineType rhs_type,
     TNode<IntPtrT> length, Label* if_equal, Label* if_not_equal) {
-  CSA_DCHECK(this, WordEqual(LoadStringLengthAsWord(lhs), length));
-  CSA_DCHECK(this, WordEqual(LoadStringLengthAsWord(rhs), length));
-
-  // Compute the effective offset of the first character.
-  TNode<RawPtrT> lhs_data = DirectStringData(lhs, lhs_instance_type);
-  TNode<RawPtrT> rhs_data = DirectStringData(rhs, rhs_instance_type);
-
-  // Loop over the {lhs} and {rhs} strings to see if they are equal.
+  Comment("StringEqual_Loop");
+  CSA_DCHECK(this, IntPtrGreaterThanOrEqual(length, IntPtrConstant(1)));
+  // Loop over the {lhs_data} and {rhs_data} strings to see if they are equal.
   TVARIABLE(IntPtrT, var_offset, IntPtrConstant(0));
   Label loop(this, &var_offset);
-  Goto(&loop);
+  Label after_loop(this);
+
+  // Check if there are at least two characters.
+  TNode<IntPtrT> last_index = IntPtrSub(length, IntPtrConstant(1));
+  Branch(IntPtrEqual(var_offset.value(), last_index), &after_loop, &loop);
+
   BIND(&loop);
   {
-    // If {offset} equals {end}, no difference was found, so the
-    // strings are equal.
-    GotoIf(WordEqual(var_offset.value(), length), if_equal);
+    // Load two consecutive characters.
+    auto load_two_characters = [&](TNode<RawPtrT> data, MachineType type) {
+      DCHECK(type == MachineType::Uint8() || type == MachineType::Uint16());
+      MachineType load_type = type == MachineType::Uint8()
+                                  ? MachineType::Uint16()
+                                  : MachineType::Uint32();
+      return UncheckedCast<Word32T>(
+          Load(load_type, data,
+               WordShl(var_offset.value(),
+                       ElementSizeLog2Of(type.representation()))));
+    };
 
-    // Load the next characters from {lhs} and {rhs}.
-    TNode<Word32T> lhs_value = UncheckedCast<Word32T>(
-        Load(lhs_type, lhs_data,
-             WordShl(var_offset.value(),
-                     ElementSizeLog2Of(lhs_type.representation()))));
-    TNode<Word32T> rhs_value = UncheckedCast<Word32T>(
-        Load(rhs_type, rhs_data,
-             WordShl(var_offset.value(),
-                     ElementSizeLog2Of(rhs_type.representation()))));
+    // Check the next two characters from {lhs_data} and {rhs_data}.
+    if (lhs_type == MachineType::Uint8()) {
+      if (rhs_type == MachineType::Uint8()) {
+        TNode<Word32T> lhs_value = load_two_characters(lhs_data, lhs_type);
+        TNode<Word32T> rhs_value = load_two_characters(rhs_data, rhs_type);
+        // Check if the characters match.
+        GotoIf(Word32NotEqual(lhs_value, rhs_value), if_not_equal);
+      } else {
+        DCHECK(rhs_type == MachineType::Uint16());
+        // Convert one-byte characters to two-byte characters
+        // |one-byte|one-byte| -> |0x00|one-byte|0x00|one-byte|
+        TNode<Word32T> lhs_raw = load_two_characters(lhs_data, lhs_type);
+        TNode<Word32T> lhs_value =
+            Word32And(Word32Or(Word32Shl(lhs_raw, Int32Constant(8)), lhs_raw),
+                      Int32Constant(0xff00ff));
+        TNode<Word32T> rhs_value = load_two_characters(rhs_data, rhs_type);
+        // Check if the characters match.
+        GotoIf(Word32NotEqual(lhs_value, rhs_value), if_not_equal);
+      }
+    } else {
+      DCHECK(lhs_type == MachineType::Uint16());
+      if (rhs_type == MachineType::Uint8()) {
+        TNode<Word32T> lhs_value = load_two_characters(lhs_data, lhs_type);
+        // Convert one-byte characters to two-byte characters
+        // |one-byte|one-byte| -> |0x00|one-byte|0x00|one-byte|
+        TNode<Word32T> rhs_raw = load_two_characters(rhs_data, rhs_type);
+        TNode<Word32T> rhs_value =
+            Word32And(Word32Or(Word32Shl(rhs_raw, Int32Constant(8)), rhs_raw),
+                      Int32Constant(0xff00ff));
+        // Check if the characters match.
+        GotoIf(Word32NotEqual(lhs_value, rhs_value), if_not_equal);
+      } else {
+        DCHECK(rhs_type == MachineType::Uint16());
+        TNode<Word32T> lhs_value = load_two_characters(lhs_data, lhs_type);
+        TNode<Word32T> rhs_value = load_two_characters(rhs_data, rhs_type);
+        // Check if the characters match.
+        GotoIf(Word32NotEqual(lhs_value, rhs_value), if_not_equal);
+      }
+    }
+    // Advance to next characters.
+    var_offset = IntPtrAdd(var_offset.value(), IntPtrConstant(2));
 
-    // Check if the characters match.
+    GotoIf(IntPtrLessThan(var_offset.value(), last_index), &loop);
+    // If {offset} is equal to {length-1}, still need to check the last
+    // character. Otherwise all characters are checked and no difference was
+    // found, so the strings are equal.
+    Branch(IntPtrEqual(var_offset.value(), last_index), &after_loop, if_equal);
+  }
+
+  BIND(&after_loop);
+  {
+    // Check the last character.
+    TNode<Word32T> lhs_value = UncheckedCast<Word32T>(Load(
+        lhs_type, lhs_data,
+        WordShl(last_index, ElementSizeLog2Of(lhs_type.representation()))));
+    TNode<Word32T> rhs_value = UncheckedCast<Word32T>(Load(
+        rhs_type, rhs_data,
+        WordShl(last_index, ElementSizeLog2Of(rhs_type.representation()))));
     GotoIf(Word32NotEqual(lhs_value, rhs_value), if_not_equal);
-
-    // Advance to next character.
-    var_offset = IntPtrAdd(var_offset.value(), IntPtrConstant(1));
-    Goto(&loop);
+    Goto(if_equal);
   }
 }
 
