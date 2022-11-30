@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd5fd05_1c8624a9",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-30T10:04:30Z",
+      "side": 1,
+      "message": "Added a TODO for a follow up.",
+      "parentUuid": "08852174_1f01fd5a",
+      "range": {
+        "startLine": 360,
+        "startChar": 9,
+        "endLine": 360,
+        "endChar": 29
+      },
+      "revId": "215230a5b1199acd7a30afe3478929b826b15909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8cc26e9_ab92b3d8",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-30T09:18:04Z",
       "side": 1,
       "message": "this is more `__ AssertStackSizeCorrect()`, because this is checking that we kept pushes/pops balanced rather than a \"stack check\" which usually means overflow.",
+      "range": {
+        "startLine": 635,
+        "startChar": 7,
+        "endLine": 635,
+        "endChar": 17
+      },
+      "revId": "215230a5b1199acd7a30afe3478929b826b15909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1eccaa_eca9b08b",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-30T10:04:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8cc26e9_ab92b3d8",
       "range": {
         "startLine": 635,
         "startChar": 7,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e660446c_2f9a1bc5",
+        "filename": "src/maglev/x64/maglev-assembler-x64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-30T10:04:30Z",
+      "side": 1,
+      "message": "I was torn between the two options. But when trying to compile for arm64, I kept adding new Moves. I think (at least for now :)) being explicit is a good idea.",
+      "parentUuid": "ffb7c43d_c1c06eeb",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 0
+      },
+      "revId": "215230a5b1199acd7a30afe3478929b826b15909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e984912_f5bb9be4",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "145f420a_008fce8f",
+        "filename": "src/maglev/x64/maglev-assembler-x64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-30T10:04:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e984912_f5bb9be4",
+      "range": {
+        "startLine": 240,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 30
+      },
+      "revId": "215230a5b1199acd7a30afe3478929b826b15909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64916b12_37c7dfdc",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-11-30T09:18:04Z",
       "side": 1,
       "message": "I was actually wondering if we should change this to use the normal deferred code mechanism (which migrated to the MaglevAssembler only after I wrote this deferred prologue)",
+      "range": {
+        "startLine": 493,
+        "startChar": 22,
+        "endLine": 493,
+        "endChar": 38
+      },
+      "revId": "215230a5b1199acd7a30afe3478929b826b15909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f043f70b_95859a40",
+        "filename": "src/maglev/x64/maglev-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-30T10:04:30Z",
+      "side": 1,
+      "message": "Yeah... I guess it would be a nicer idea! I also added a TODO for that.",
+      "parentUuid": "64916b12_37c7dfdc",
       "range": {
         "startLine": 493,
         "startChar": 22,
