@@ -85,8 +85,9 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
       const TNode<RawPtrT> search_ptr, const TNode<IntPtrT> start_position);
 
  protected:
-  void StringEqual_Loop(TNode<String> lhs, TNode<Word32T> lhs_instance_type,
-                        MachineType lhs_type, TNode<String> rhs,
+  void StringEqual_Loop(TNode<RawPtrT> lhs_data,
+                        TNode<Word32T> lhs_instance_type, MachineType lhs_type,
+                        TNode<RawPtrT> rhs_data,
                         TNode<Word32T> rhs_instance_type, MachineType rhs_type,
                         TNode<IntPtrT> length, Label* if_equal,
                         Label* if_not_equal);
