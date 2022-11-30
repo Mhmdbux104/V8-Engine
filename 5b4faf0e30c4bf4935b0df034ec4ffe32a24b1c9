@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "5b4faf0e30c4bf4935b0df034ec4ffe32a24b1c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63b6023_93c4f1e5",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-11-30T21:21:00Z",
+      "side": 1,
+      "message": "Not sure if we have to check for other embeddders (namely nodejs)?",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 80
+      },
+      "revId": "5b4faf0e30c4bf4935b0df034ec4ffe32a24b1c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
