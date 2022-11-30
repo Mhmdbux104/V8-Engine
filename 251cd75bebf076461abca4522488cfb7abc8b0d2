@@ -56,6 +56,30 @@
       },
       "revId": "251cd75bebf076461abca4522488cfb7abc8b0d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e88355_1f4d8e48",
+        "filename": "test/inspector/runtime/terminate-execution.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2022-11-30T15:23:54Z",
+      "side": 1,
+      "message": "I knew that... just forgot....",
+      "parentUuid": "7d1bc360_7c74c40e",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 69
+      },
+      "revId": "251cd75bebf076461abca4522488cfb7abc8b0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a5fe09_1aacbc08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2022-11-30T15:23:54Z",
+      "side": 1,
+      "message": "PTAL again as code review has been reset due to newly added file.",
+      "revId": "e8176a11bc855246a2ff2d4d62fa8a5583ca02ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
