@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf764a9_7a3e6593",
+        "filename": "tools/gen-postmortem-metadata.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-11-30T10:34:53Z",
+      "side": 1,
+      "message": "nit: name could be updated; `emit_constants`?",
+      "range": {
+        "startLine": 716,
+        "startChar": 4,
+        "endLine": 716,
+        "endChar": 12
+      },
+      "revId": "b29f89b51b46077dc0f38a906aab9aedd6bd9c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
