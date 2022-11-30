@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a1d1f8_e38bd0d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-30T10:38:02Z",
+      "side": 1,
+      "message": "PTAL. Patch 1 is original reland. Fix/workaround is in patch 2. Ran ubsan bot on both patchsets to confirm.",
+      "revId": "4eee656f8c07dee76496fe26ddf83e13ed2ce9fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
