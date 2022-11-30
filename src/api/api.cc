@@ -5500,6 +5500,32 @@ bool String::IsOneByte() const {
   return str->IsOneByteRepresentation();
 }
 
+bool String::IsSlicedString() const {
+  i::Handle<i::String> str = Utils::OpenHandle(this);
+  return str->IsSlicedString();
+}
+
+String::Content String::GetContent(Isolate* isolate) {
+  i::Handle<i::String> str = Utils::OpenHandle(this);
+  str = i::String::Flatten(reinterpret_cast<i::Isolate*>(isolate), str);
+  i::DisallowGarbageCollection no_gc;
+  i::PtrComprCageBase cage_base(reinterpret_cast<i::Isolate*>(isolate));
+  // TODO: casts are wrong here, need to deal with external.
+  if (str->IsOneByteRepresentation()) {
+    return String::Content{.is_one_byte = true,
+          .length = str->length(),
+          .one_byte_start = i::SeqString::cast(*str).GetChars<uint8_t>(cage_base, no_gc)};
+  }
+  return String::Content{.is_one_byte = false,
+        .length = str->length(),
+        .two_byte_start = i::SeqString::cast(*str).GetChars<uint16_t>(cage_base, no_gc)};
+}
+
+Local<String> String::Flatten(Isolate* isolate) const {
+  i::Handle<i::String> str = Utils::OpenHandle(this);
+  return Utils::ToLocal(internal::String::Flatten(reinterpret_cast<i::Isolate*>(isolate), str));
+}
+
 // Helpers for ContainsOnlyOneByteHelper
 template <size_t size>
 struct OneByteMask;

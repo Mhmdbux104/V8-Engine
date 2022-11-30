@@ -136,6 +136,20 @@ class V8_EXPORT String : public Name {
    */
   int Length() const;
 
+  struct V8_EXPORT Content {
+    bool is_one_byte = false;
+    int length = 0;
+    union {
+      const uint8_t* one_byte_start = nullptr;
+      const uint16_t* two_byte_start;
+    };
+  };
+
+  Content GetContent(Isolate* isolate);
+
+  bool IsSlicedString() const;
+  Local<String> Flatten(Isolate* isolate) const;
+
   /**
    * Returns the number of bytes in the UTF-8 encoded
    * representation of this string.
