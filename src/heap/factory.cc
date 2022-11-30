@@ -3003,9 +3003,13 @@ Handle<JSArrayBuffer> Factory::NewJSArrayBuffer(
     std::shared_ptr<BackingStore> backing_store, AllocationType allocation) {
   Handle<Map> map(isolate()->native_context()->array_buffer_fun().initial_map(),
                   isolate());
+  ResizableFlag resizable_by_js = ResizableFlag::kNotResizable;
+  if (v8_flags.harmony_rab_gsab && backing_store->is_resizable_by_js()) {
+    resizable_by_js = ResizableFlag::kResizable;
+  }
   auto result =
       Handle<JSArrayBuffer>::cast(NewJSObjectFromMap(map, allocation));
-  result->Setup(SharedFlag::kNotShared, ResizableFlag::kNotResizable,
+  result->Setup(SharedFlag::kNotShared, resizable_by_js,
                 std::move(backing_store), isolate());
   return result;
 }
