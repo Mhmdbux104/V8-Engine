@@ -16,6 +16,24 @@
       "message": "OK, patch 4 repairs things... checking the ubsan bot again, since the run on patch 2 was useless...",
       "revId": "92581cc8599090a5dcba2936c38413c6372645f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f374006_2c4a781c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-30T10:53:07Z",
+      "side": 1,
+      "message": "Let\u0027s hope for the best, I wasn\u0027t able to remove the ubsan errors with a similar change locally but maybe there was some other mistake on my side.",
+      "parentUuid": "944c34f4_5a190dd0",
+      "revId": "92581cc8599090a5dcba2936c38413c6372645f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
