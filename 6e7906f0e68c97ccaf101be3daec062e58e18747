@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b65903_22aae7ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-30T08:52:48Z",
+      "side": 1,
+      "message": "Nit: Can you please describe the issue here a bit more for posterity.",
+      "revId": "6e7906f0e68c97ccaf101be3daec062e58e18747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2927897b_5351330a",
@@ -14,6 +31,40 @@
       "writtenOn": "2022-11-29T17:59:24Z",
       "side": 1,
       "message": "I\u0027ve added you two as reviewers, because it looks like you both looked at the bug. Please let me know what you think of my fix :)\n(and if you\u0027re not familiar with the code I\u0027ve changed, but you know who is, please add them to the reviewers!)",
+      "revId": "6e7906f0e68c97ccaf101be3daec062e58e18747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc9f066_fd7332e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-30T08:52:48Z",
+      "side": 1,
+      "message": "Thanks for fixing this! LGTM but I don\u0027t know that code well enough. Maybe add someone else from the runtime team for their opinion? E.g. Igor, Camillo, etc.?",
+      "revId": "6e7906f0e68c97ccaf101be3daec062e58e18747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63eccff_5977043c",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-11-30T08:52:48Z",
+      "side": 1,
+      "message": "Nit: Would it make sense here right in the beginning to mention that we are not using proper MutexGuards on purpose?",
       "revId": "6e7906f0e68c97ccaf101be3daec062e58e18747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
