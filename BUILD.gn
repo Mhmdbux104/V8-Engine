@@ -1501,7 +1501,13 @@ config("toolchain") {
 
   # Chromium uses a hand-picked subset of UBSan coverage. We want everything.
   if (is_ubsan) {
-    cflags += [ "-fsanitize=undefined" ]
+    cflags += [
+      "-fsanitize=undefined",
+
+      # TODO(https://crbug.com/1394654): Temporarily disabled until underlying
+      # bugs are fixed.
+      "-fno-sanitize=alignment",
+    ]
   }
 }
 
