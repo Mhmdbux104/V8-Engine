@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "f4649228d149f0b22c8c132dff3bc7458ca9dd51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804ab05d_6dad9db0",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-30T11:41:25Z",
+      "side": 1,
+      "message": "should we also check `DCHECK_EQ(args_.size(), 1);`? Perhaps we should even share the code with the loop before and set `new_receiver_mode \u003d ConvertReceiverMode::kNullOrUndefined` here, since we want to pop_back in both cases?",
+      "range": {
+        "startLine": 172,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 20
+      },
+      "revId": "f4649228d149f0b22c8c132dff3bc7458ca9dd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
