@@ -724,7 +724,7 @@ def emit_set(out, consts):
     value = ws.sub('', str(const['value']))  # Can be a number.
     lines.add('V8_EXPORT int v8dbg_%s = %s;\n' % (name, value))
 
-  for line in lines:
+  for line in sorted(lines):
     out.write(line);
   out.write('\n');
 
