@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5c810f_9d35abb3",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-11-30T13:35:23Z",
+      "side": 1,
+      "message": "do we need more tests or shards?",
+      "range": {
+        "startLine": 389,
+        "startChar": 6,
+        "endLine": 389,
+        "endChar": 27
+      },
+      "revId": "ac5b62c26c8f4be08b0a6519b75ba14b75d8ca25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
