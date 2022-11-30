@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "85d49e19fd153aed0e46b59497a8dbd04a11701c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2f53dc_09d672df",
+        "filename": "src/maglev/x64/maglev-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-30T11:52:33Z",
+      "side": 1,
+      "message": "you can pass these in as arguments now",
+      "range": {
+        "startLine": 418,
+        "startChar": 12,
+        "endLine": 420,
+        "endChar": 42
+      },
+      "revId": "85d49e19fd153aed0e46b59497a8dbd04a11701c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e496a2f_7830be2a",
+        "filename": "src/maglev/x64/maglev-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-11-30T11:52:33Z",
+      "side": 1,
+      "message": "no need to trap anymore, the deferred code emission adds traps",
+      "range": {
+        "startLine": 425,
+        "startChar": 12,
+        "endLine": 425,
+        "endChar": 22
+      },
+      "revId": "85d49e19fd153aed0e46b59497a8dbd04a11701c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
