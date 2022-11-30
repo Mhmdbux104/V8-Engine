@@ -288,6 +288,13 @@ trybot_pair(
 )
 
 trybot_pair(
+    name = "v8_linux64_tsan_debug",
+    cq_properties = CQ.OPTIONAL,
+    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+    use_goma = GOMA.DEFAULT,
+)
+
+trybot_pair(
     name = "v8_linux64_tsan_rel",
     cq_properties = CQ.BLOCK,
     dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
