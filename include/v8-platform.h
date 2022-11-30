@@ -285,6 +285,9 @@ class ConvertableToTraceFormat {
  * V8 Tracing controller.
  *
  * Can be implemented by an embedder to record trace events from V8.
+ *
+ * Will become obsolete in Perfetto SDK build (v8_use_perfetto = true).
+ * TODO(chromium:1006766): Remove this class after migration to SDK is complete.
  */
 class TracingController {
  public:
@@ -339,7 +342,6 @@ class TracingController {
    **/
   virtual void UpdateTraceEventDuration(const uint8_t* category_enabled_flag,
                                         const char* name, uint64_t handle) {}
-#endif  // !defined(V8_USE_PERFETTO)
 
   class TraceStateObserver {
    public:
@@ -353,6 +355,7 @@ class TracingController {
 
   /** Removes tracing state change observer. */
   virtual void RemoveTraceStateObserver(TraceStateObserver*) {}
+#endif  // !defined(V8_USE_PERFETTO)
 };
 
 /**
