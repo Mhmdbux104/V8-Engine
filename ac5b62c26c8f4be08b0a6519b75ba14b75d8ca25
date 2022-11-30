@@ -22,6 +22,30 @@
       },
       "revId": "ac5b62c26c8f4be08b0a6519b75ba14b75d8ca25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44023e74_b83f79a1",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-30T14:52:36Z",
+      "side": 1,
+      "message": "I\u0027d add at least as many shards as in the normal debug bot. E.g. 5. Then we see how fast it is in CI and maybe add even more.\n\nOther tests not for now.",
+      "parentUuid": "da5c810f_9d35abb3",
+      "range": {
+        "startLine": 389,
+        "startChar": 6,
+        "endLine": 389,
+        "endChar": 27
+      },
+      "revId": "ac5b62c26c8f4be08b0a6519b75ba14b75d8ca25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
