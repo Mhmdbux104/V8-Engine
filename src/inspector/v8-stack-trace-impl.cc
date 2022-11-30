@@ -2,12 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <memory>
+#include <vector>
 #if defined(V8_OS_STARBOARD)
 #include "starboard/system.h"
 #define __builtin_abort SbSystemBreakIntoDebugger
 #endif
-
-#include "src/inspector/v8-stack-trace-impl.h"
 
 #include <algorithm>
 
@@ -15,6 +15,7 @@
 #include "src/debug/debug-interface.h"
 #include "src/inspector/v8-debugger.h"
 #include "src/inspector/v8-inspector-impl.h"
+#include "src/inspector/v8-stack-trace-impl.h"
 #include "src/tracing/trace-event.h"
 
 using v8_crdtp::SpanFrom;
@@ -313,6 +314,20 @@ StringView V8StackTraceImpl::topFunctionName() const {
   return toStringView(m_frames[0]->functionName());
 }
 
+std::vector<std::unique_ptr<V8StackFrame>> V8StackTraceImpl::frames() const {
+  std::vector<std::unique_ptr<V8StackFrame>> ret;
+  ret.reserve(m_frames.size());
+
+  for (size_t i = 0; i < m_frames.size(); ++i) {
+    if (m_frames[i]) {
+      ret.emplace_back(std::unique_ptr<V8StackFrame>(new V8StackFrameImpl(
+          m_frames[i], i == 0 /*first frame is top level frame*/)));
+    }
+  }
+
+  return ret;
+}
+
 std::unique_ptr<protocol::Runtime::StackTrace>
 V8StackTraceImpl::buildInspectorObjectImpl(V8Debugger* debugger) const {
   return buildInspectorObjectImpl(debugger, m_maxAsyncDepth);
@@ -468,5 +483,42 @@ std::weak_ptr<AsyncStackTrace> AsyncStackTrace::parent() const {
 }
 
 bool AsyncStackTrace::isEmpty() const { return m_frames.empty(); }
+
+StringView V8StackFrameImpl::sourceURL() const {
+  return toStringView(m_stackFrame->sourceURL());
+}
+int64_t V8StackFrameImpl::lineNumber() const {
+  return m_stackFrame->lineNumber() + 1;
+}
+int64_t V8StackFrameImpl::columnNumber() const {
+  return m_stackFrame->columnNumber() + 1;
+}
+
+StringView V8StackFrameImpl::functionName() const {
+  if (m_stackFrame->functionName().length() == 0) {
+    return toStringView(String16("anonymous function"));
+  }
+  return toStringView(m_stackFrame->functionName());
+}
+StringView V8StackFrameImpl::methodName() const {
+  // TODO(hempjudith) how to get this value?
+  return toStringView("");
+}
+StringView V8StackFrameImpl::thisTypeName() const {
+  // TODO(hempjudith) how to get this value?
+  return toStringView("");
+}
+
+bool V8StackFrameImpl::isTopLevel() const { return m_isTopLevel; }
+bool V8StackFrameImpl::isEval() const {
+  return m_stackFrame->functionName() == "eval";
+}
+bool V8StackFrameImpl::isNative() const { return m_isNative; }
+bool V8StackFrameImpl::isConstructor() const { return m_isConstructor; }
+bool V8StackFrameImpl::isAsync() const { return m_isAsync; }
+
+V8StackFrameImpl::V8StackFrameImpl(std::shared_ptr<StackFrame> stackFrame,
+                                   bool isTopLevel)
+    : m_stackFrame(stackFrame), m_isTopLevel(isTopLevel) {}
 
 }  // namespace v8_inspector
