@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25178416_7876ad31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-30T14:00:41Z",
+      "side": 1,
+      "message": "PTAL. It passed and then I added a comment and now I can\u0027t find the check anymore in the gerrit UI...\nWill rerun it on the newest patchset but should be fine.\nCertainly this removes all UBSAN for icu, so it should be a shortlived workaround.",
+      "revId": "3a0c287d59a07ccb51dc64a3d4c89abf6b7ae103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
