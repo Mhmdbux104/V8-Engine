@@ -163,11 +163,13 @@ class CallArguments {
   void PopReceiver(ConvertReceiverMode new_receiver_mode) {
     DCHECK_NE(receiver_mode_, ConvertReceiverMode::kNullOrUndefined);
     DCHECK_NE(new_receiver_mode, ConvertReceiverMode::kNullOrUndefined);
+    DCHECK_GT(args_.size(), 0);  // We have at least a receiver to pop!
 
     if (count() == 0) {
       // If there is no non-receiver argument to become the new receiver,
       // consider the new receiver to be known undefined.
       receiver_mode_ = ConvertReceiverMode::kNullOrUndefined;
+      args_.clear();
     } else {
       // TODO(victorgomes): Do this better!
       for (size_t i = 0; i < args_.size() - 1; i++) {
