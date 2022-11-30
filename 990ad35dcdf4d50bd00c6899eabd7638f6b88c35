@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74573873_0a9e8b51",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1541502
+      },
+      "writtenOn": "2022-11-30T13:45:18Z",
+      "side": 1,
+      "message": "this topColumnNumber is what we save in source location and what we now also have in the frames array we receive.",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 1
+      },
+      "revId": "990ad35dcdf4d50bd00c6899eabd7638f6b88c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c45b29f_1cabfde5",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1541502
+      },
+      "writtenOn": "2022-11-30T13:45:18Z",
+      "side": 1,
+      "message": "not sure about this - we can also check this in crawler and submit less information here. But i did not find any way to get this and similar info.\nIts provided by v8/src/objects/call-site-info.h but I have no idea how to access it here,",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 515,
+        "endChar": 48
+      },
+      "revId": "990ad35dcdf4d50bd00c6899eabd7638f6b88c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c4312f_2ac93401",
+        "filename": "src/inspector/v8-stack-trace-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1541502
+      },
+      "writtenOn": "2022-11-30T13:45:18Z",
+      "side": 1,
+      "message": "Not too sure how to get this information.\nm_isEval is probably not needed because this is basically the check: functionName() \u003d\u003d \"eval\"",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "990ad35dcdf4d50bd00c6899eabd7638f6b88c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
