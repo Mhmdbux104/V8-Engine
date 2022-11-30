@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "d321109b38c6526abff4349145912b1a6e59aa2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eae4070_b432a2fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-30T12:36:23Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "d321109b38c6526abff4349145912b1a6e59aa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b97971db_eaf1cae7",
+        "filename": "src/d8/d8-console.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-11-30T12:36:23Z",
+      "side": 1,
+      "message": "nit: `profiler_running_` or `profiler_active_` seems to describe the state better than `profiler_started_`.",
+      "revId": "d321109b38c6526abff4349145912b1a6e59aa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
