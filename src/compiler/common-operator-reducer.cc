@@ -44,7 +44,10 @@ Reduction CommonOperatorReducer::Reduce(Node* node) {
     case IrOpcode::kDeoptimizeIf:
     case IrOpcode::kDeoptimizeUnless:
       return ReduceDeoptimizeConditional(node);
-    case IrOpcode::kMerge:
+    case IrOpcode::kMerge:  // TODO(mslekova):
+      // Check if the 2 merged branches (blocks) are empty,
+      // and the merge block doesn't have a Phi (which is the first operation)
+      // we can remove the Merge and instead Goto the block from the new graph.
       return ReduceMerge(node);
     case IrOpcode::kEffectPhi:
       return ReduceEffectPhi(node);
@@ -54,10 +57,10 @@ Reduction CommonOperatorReducer::Reduce(Node* node) {
       // it with its input;
       // 2. Reduce a Loop Phi which points to itself, replace it
       // with it's 0'th input.
+      // 3. Reduce `(f > 0) ? f : -f` to `fabs(f)`
     case IrOpcode::kReturn:
-      return ReduceReturn(node);  // TODO(mslekova):
-      // Add to Branch Elimination.
-    case IrOpcode::kSelect:
+      return ReduceReturn(node);
+    case IrOpcode::kSelect:  // TODO(mslekova)
       return ReduceSelect(node);
     case IrOpcode::kSwitch:
       return ReduceSwitch(node);
@@ -310,6 +313,7 @@ Reduction CommonOperatorReducer::ReducePhi(Node* node) {
 Reduction CommonOperatorReducer::ReduceReturn(Node* node) {
   DCHECK_EQ(IrOpcode::kReturn, node->opcode());
   Node* effect = NodeProperties::GetEffectInput(node);
+  // TODO(mslekova): Port this to Turboshaft.
   if (effect->opcode() == IrOpcode::kCheckpoint) {
     // Any {Return} node can never be used to insert a deoptimization point,
     // hence checkpoints can be cut out of the effect chain flowing into it.

@@ -18,7 +18,7 @@ template <class Next>
 class BranchEliminationReducer : public Next {
   // # General overview
   //
-  // BranchEliminationAssembler optimizes branches in two ways:
+  // BranchEliminationAssembler optimizes branches in three ways:
   //
   //   1- When a branch is nested in another branch and uses the same condition,
   //     then we can get rid of this branch and keep only the correct target.
@@ -112,6 +112,25 @@ class BranchEliminationReducer : public Next {
   //              merge2
   //
   //
+  //   3- Optimizing {Return} nodes through merges. It checks that
+  //   the return value is actually a {Phi} and the return control dependency
+  //   is the {Merge} to which the {Phi} belongs.
+  //
+  //     Value1 ... ValueN Control1 ... ControlN
+  //       ^          ^       ^            ^
+  //       |          |       |            |
+  //       +----+-----+       +------+-----+
+  //            |                    |
+  //           Phi --------------> Merge
+  //            ^                    ^
+  //            |                    |
+  //            |  +-----------------+
+  //            |  |
+  //           Return
+  //             ^
+  //             |
+  //            End
+  //
   // # Technical overview of the implementation
   //
   // We iterate the graph in dominator order, and maintain a hash map of
@@ -190,6 +209,23 @@ class BranchEliminationReducer : public Next {
     goto no_change;
   }
 
+  OpIndex ReduceSelect(OpIndex cond, OpIndex vtrue, OpIndex vfalse,
+                       RegisterRepresentation rep, BranchHint hint,
+                       SelectOp::Implementation implem) {
+    LABEL_BLOCK(no_change) {
+      return Next::ReduceSelect(cond, vtrue, vfalse, rep, hint, implem);
+    }
+    if (auto cond_value = known_conditions_.Get(cond)) {
+      if (*cond_value) {
+        return vtrue;
+      } else {
+        return vfalse;
+      }
+    }
+    // TODO(mslekova): Reduce `(f > 0) ? f : -f` to `fabs(f)`.
+    goto no_change;
+  }
+
   OpIndex ReduceGoto(Block* new_dst) {
     LABEL_BLOCK(no_change) { return Next::ReduceGoto(new_dst); }
     if (ShouldSkipOptimizationStep()) goto no_change;
@@ -212,28 +248,33 @@ class BranchEliminationReducer : public Next {
       goto no_change;
     }
 
-    const BranchOp* branch = old_dst->LastOperation(Asm().input_graph())
-                                 .template TryCast<BranchOp>();
-    if (!branch) goto no_change;
+    const Operation& last_op = old_dst->LastOperation(Asm().input_graph());
+    if (const BranchOp* branch = last_op.template TryCast<BranchOp>()) {
+      OpIndex condition =
+          Asm().template MapToNewGraph<true>(branch->condition());
+      if (!condition.valid()) {
+        // The condition of the subsequent block's Branch hasn't been visited
+        // before, so we definitely don't know its value.
+        goto no_change;
+      }
+      base::Optional<bool> condition_value = known_conditions_.Get(condition);
+      if (!condition_value.has_value()) {
+        // We've already visited the subsequent block's Branch condition, but we
+        // don't know its value right now.
+        goto no_change;
+      }
 
-    OpIndex condition = Asm().template MapToNewGraph<true>(branch->condition());
-    if (!condition.valid()) {
-      // The condition of the subsequent block's Branch hasn't been visited
-      // before, so we definitely don't know its value.
+      // The next block {new_dst} is a Merge, and ends with a Branch whose
+      // condition is already known. As per the 2nd optimization, we'll process
+      // {new_dst} right away, and we'll end it with a Goto instead of its
+      // current Branch.
+      Asm().CloneAndInlineBlock(old_dst);
+    } else if (const ReturnOp* return_op =
+                   last_op.template TryCast<ReturnOp>()) {
+      Asm().CloneAndInlineBlock(old_dst);
+    } else {
       goto no_change;
     }
-    base::Optional<bool> condition_value = known_conditions_.Get(condition);
-    if (!condition_value.has_value()) {
-      // We've already visited the subsequent block's Branch condition, but we
-      // don't know its value right now.
-      goto no_change;
-    }
-
-    // The next block {new_dst} is a Merge, and ends with a Branch whose
-    // condition is already known. As per the 2nd optimization, we'll process
-    // {new_dst} right away, and we'll end it with a Goto instead of its
-    // current Branch.
-    Asm().CloneAndInlineBlock(old_dst);
 
     return OpIndex::Invalid();
   }
