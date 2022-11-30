@@ -714,7 +714,7 @@ def load_fields_from_file(filename):
 # Emit a block of constants.
 #
 def emit_set(out, consts):
-  lines = set()  # To remove duplicates.
+  lines = []
 
   # Fix up overzealous parses.  This could be done inside the
   # parsers but as there are several, it's easiest to do it here.
@@ -722,10 +722,10 @@ def emit_set(out, consts):
   for const in consts:
     name = ws.sub('', const['name'])
     value = ws.sub('', str(const['value']))  # Can be a number.
-    lines.add('V8_EXPORT int v8dbg_%s = %s;\n' % (name, value))
+    lines.append('V8_EXPORT int v8dbg_%s = %s;' % (name, value))
 
-  for line in lines:
-    out.write(line);
+  # Generate without duplicates and with preserved order.
+  out.write('\n'.join(dict.fromkeys(lines)))
   out.write('\n');
 
 #
