@@ -43,6 +43,7 @@ AllocationResult HeapAllocator::AllocateRawLargeInternal(
     case AllocationType::kCode:
       return code_lo_space()->AllocateRaw(size_in_bytes);
     case AllocationType::kSharedOld:
+      DCHECK(!AllowSharedHeapAllocation::IsAllowed());
       return shared_lo_space()->AllocateRawBackground(
           heap_->main_thread_local_heap(), size_in_bytes);
     case AllocationType::kMap:

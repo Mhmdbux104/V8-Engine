@@ -1027,6 +1027,21 @@ class V8_NODISCARD SharedObjectSafePublishGuard final {
     // published shared object, like fields of the shared object.
     std::atomic_thread_fence(std::memory_order_release);
   }
+
+ private:
+  AllowSharedHeapAllocation allow_scope_;
+};
+
+class V8_NODISCARD SharedObjectSafePublishGuardIf final {
+ public:
+  explicit SharedObjectSafePublishGuardIf(bool condition = true) {
+    if (condition) {
+      publish_guard_.emplace();
+    }
+  }
+
+ private:
+  base::Optional<SharedObjectSafePublishGuard> publish_guard_;
 };
 
 }  // namespace internal

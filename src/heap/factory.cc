@@ -421,6 +421,7 @@ Handle<EnumCache> Factory::NewEnumCache(Handle<FixedArray> keys,
          allocation == AllocationType::kSharedOld);
   DCHECK_EQ(allocation == AllocationType::kSharedOld,
             keys->InSharedHeap() && indices->InSharedHeap());
+  SharedObjectSafePublishGuardIf publish(IsSharedAllocationType(allocation));
   auto result = NewStructInternal<EnumCache>(ENUM_CACHE_TYPE, allocation);
   DisallowGarbageCollection no_gc;
   result.set_keys(*keys);
@@ -2013,6 +2014,8 @@ Handle<Map> Factory::NewMap(InstanceType type, int instance_size,
                      IsSharedArrayElementsKind(elements_kind));
   DCHECK(allocation_type == AllocationType::kMap ||
          allocation_type == AllocationType::kSharedMap);
+  SharedObjectSafePublishGuardIf publish_scope(
+      IsSharedAllocationType(allocation_type));
   HeapObject result = allocator()->AllocateRawWith<HeapAllocator::kRetryOrFail>(
       Map::kSize, allocation_type);
   DisallowGarbageCollection no_gc;

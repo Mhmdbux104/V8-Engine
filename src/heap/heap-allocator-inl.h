@@ -122,6 +122,10 @@ V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult HeapAllocator::AllocateRaw(
           break;
         case AllocationType::kSharedMap:
         case AllocationType::kSharedOld:
+          DCHECK((!heap_->deserialization_complete() &&
+                  (!v8_flags.shared_space ||
+                   heap_->isolate()->is_shared_space_isolate())) ||
+                 !AllowSharedHeapAllocation::IsAllowed());
           allocation = shared_old_allocator_->AllocateRaw(size_in_bytes,
                                                           alignment, origin);
           break;

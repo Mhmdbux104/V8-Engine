@@ -131,6 +131,7 @@ template <typename Impl>
 Handle<FixedArray> FactoryBase<Impl>::NewFixedArrayWithFiller(
     Handle<Map> map, int length, Handle<Oddball> filler,
     AllocationType allocation) {
+  SharedObjectSafePublishGuardIf publish(IsSharedAllocationType(allocation));
   HeapObject result = AllocateRawFixedArray(length, allocation);
   DisallowGarbageCollection no_gc;
   DCHECK(ReadOnlyHeap::Contains(*map));
@@ -686,23 +687,26 @@ template <typename Impl>
 MaybeHandle<SeqOneByteString> FactoryBase<Impl>::NewRawOneByteString(
     int length, AllocationType allocation) {
   Map map = read_only_roots().one_byte_string_map();
-  return NewRawStringWithMap<SeqOneByteString>(
-      length, map,
-      RefineAllocationTypeForInPlaceInternalizableString(allocation, map));
+  AllocationType type =
+      RefineAllocationTypeForInPlaceInternalizableString(allocation, map);
+  SharedObjectSafePublishGuardIf guard_scope(IsSharedAllocationType(type));
+  return NewRawStringWithMap<SeqOneByteString>(length, map, type);
 }
 
 template <typename Impl>
 MaybeHandle<SeqTwoByteString> FactoryBase<Impl>::NewRawTwoByteString(
     int length, AllocationType allocation) {
   Map map = read_only_roots().string_map();
-  return NewRawStringWithMap<SeqTwoByteString>(
-      length, map,
-      RefineAllocationTypeForInPlaceInternalizableString(allocation, map));
+  AllocationType type =
+      RefineAllocationTypeForInPlaceInternalizableString(allocation, map);
+  SharedObjectSafePublishGuardIf guard_scope(IsSharedAllocationType(type));
+  return NewRawStringWithMap<SeqTwoByteString>(length, map, type);
 }
 
 template <typename Impl>
 MaybeHandle<SeqOneByteString> FactoryBase<Impl>::NewRawSharedOneByteString(
     int length) {
+  SharedObjectSafePublishGuard publish;
   return NewRawStringWithMap<SeqOneByteString>(
       length, read_only_roots().shared_one_byte_string_map(),
       AllocationType::kSharedOld);
@@ -711,6 +715,7 @@ MaybeHandle<SeqOneByteString> FactoryBase<Impl>::NewRawSharedOneByteString(
 template <typename Impl>
 MaybeHandle<SeqTwoByteString> FactoryBase<Impl>::NewRawSharedTwoByteString(
     int length) {
+  SharedObjectSafePublishGuard publish;
   return NewRawStringWithMap<SeqTwoByteString>(
       length, read_only_roots().shared_string_map(),
       AllocationType::kSharedOld);
@@ -1017,6 +1022,7 @@ Handle<DescriptorArray> FactoryBase<Impl>::NewDescriptorArray(
   int number_of_all_descriptors = number_of_descriptors + slack;
   // Zero-length case must be handled outside.
   DCHECK_LT(0, number_of_all_descriptors);
+  SharedObjectSafePublishGuardIf publish(IsSharedAllocationType(allocation));
   int size = DescriptorArray::SizeFor(number_of_all_descriptors);
   HeapObject obj = AllocateRawWithImmortalMap(
       size, allocation, read_only_roots().descriptor_array_map());
@@ -1044,16 +1050,17 @@ FactoryBase<Impl>::AllocateRawOneByteInternalizedString(
   CHECK_GE(String::kMaxLength, length);
   // The canonical empty_string is the only zero-length string we allow.
   DCHECK_IMPLIES(length == 0, !impl()->EmptyStringRootIsInitialized());
-
   Map map = read_only_roots().one_byte_internalized_string_map();
-  int size = SeqOneByteString::SizeFor(length);
-  HeapObject result = AllocateRawWithImmortalMap(
-      size,
+  AllocationType allocation_type =
       RefineAllocationTypeForInPlaceInternalizableString(
           impl()->CanAllocateInReadOnlySpace() ? AllocationType::kReadOnly
                                                : AllocationType::kOld,
-          map),
-      map);
+          map);
+  SharedObjectSafePublishGuardIf publish(
+      IsSharedAllocationType(allocation_type));
+
+  int size = SeqOneByteString::SizeFor(length);
+  HeapObject result = AllocateRawWithImmortalMap(size, allocation_type, map);
   SeqOneByteString answer = SeqOneByteString::cast(result);
   DisallowGarbageCollection no_gc;
   answer.set_length(length);
@@ -1070,12 +1077,14 @@ FactoryBase<Impl>::AllocateRawTwoByteInternalizedString(
   DCHECK_NE(0, length);  // Use Heap::empty_string() instead.
 
   Map map = read_only_roots().internalized_string_map();
-  int size = SeqTwoByteString::SizeFor(length);
-  SeqTwoByteString answer = SeqTwoByteString::cast(AllocateRawWithImmortalMap(
-      size,
+  AllocationType allocation_type =
       RefineAllocationTypeForInPlaceInternalizableString(AllocationType::kOld,
-                                                         map),
-      map));
+                                                         map);
+  SharedObjectSafePublishGuardIf publish_guard(
+      IsSharedAllocationType(allocation_type));
+  int size = SeqTwoByteString::SizeFor(length);
+  SeqTwoByteString answer = SeqTwoByteString::cast(
+      AllocateRawWithImmortalMap(size, allocation_type, map));
   DisallowGarbageCollection no_gc;
   answer.set_length(length);
   answer.set_raw_hash_field(raw_hash_field);

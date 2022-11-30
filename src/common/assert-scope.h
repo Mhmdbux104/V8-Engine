@@ -27,6 +27,7 @@ enum PerThreadAssertType {
   HANDLE_DEREFERENCE_ASSERT,
   CODE_DEPENDENCY_CHANGE_ASSERT,
   CODE_ALLOCATION_ASSERT,
+  DISALLOW_SHARED_ALLOCATION_ASSERT,
   // Dummy type for disabling GC mole.
   GC_MOLE,
 };
@@ -214,6 +215,10 @@ using DisallowSafepoints =
 
 // Scope to introduce an exception to DisallowSafepoints.
 using AllowSafepoints = PerThreadAssertScopeDebugOnly<SAFEPOINTS_ASSERT, true>;
+
+// Scope to introduce an exception to DisallowSafepoints.
+using AllowSharedHeapAllocation =
+    PerThreadAssertScopeDebugOnly<DISALLOW_SHARED_ALLOCATION_ASSERT, false>;
 
 // Scope to document where we do not expect any allocation.
 using DisallowHeapAllocation =
