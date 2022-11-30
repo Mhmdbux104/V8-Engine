@@ -51,6 +51,24 @@
       "message": "Doesn\u0027t really work yet. Probably doesn\u0027t take effect on the icu files. Need to think more...",
       "revId": "92581cc8599090a5dcba2936c38413c6372645f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d111a2_0bdfde90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-11-30T13:27:26Z",
+      "side": 1,
+      "message": "Can we use tools/ubsan/ignorelist.txt for it?\nSee https://source.chromium.org/chromium/chromium/src/+/main:build/config/sanitizers/BUILD.gn;l\u003d431\n\nIn chromium it already contains multiple icu files:\n```\nsrc:*/third_party/icu/source/common/rbbi.cpp\nsrc:*/third_party/icu/source/common/rbbitblb.cpp\nsrc:*/third_party/icu/source/common/ucmndata.c\n```\n\nEdit: I added this to v8\u0027s ignorelist and it seemed to work: `src:*/third_party/icu/*`",
+      "parentUuid": "9300ec07_3fd11f42",
+      "revId": "92581cc8599090a5dcba2936c38413c6372645f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
