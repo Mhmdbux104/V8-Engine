@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e1ce5f_e47896c7",
+        "filename": "src/maglev/x64/maglev-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-30T12:01:37Z",
+      "side": 1,
+      "message": "You\u0027re right! Thanks! I missed that!",
+      "parentUuid": "be2f53dc_09d672df",
+      "range": {
+        "startLine": 418,
+        "startChar": 12,
+        "endLine": 420,
+        "endChar": 42
+      },
+      "revId": "85d49e19fd153aed0e46b59497a8dbd04a11701c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e496a2f_7830be2a",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-30T11:52:33Z",
       "side": 1,
       "message": "no need to trap anymore, the deferred code emission adds traps",
+      "range": {
+        "startLine": 425,
+        "startChar": 12,
+        "endLine": 425,
+        "endChar": 22
+      },
+      "revId": "85d49e19fd153aed0e46b59497a8dbd04a11701c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bebebdb_d4572308",
+        "filename": "src/maglev/x64/maglev-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-30T12:01:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e496a2f_7830be2a",
       "range": {
         "startLine": 425,
         "startChar": 12,
