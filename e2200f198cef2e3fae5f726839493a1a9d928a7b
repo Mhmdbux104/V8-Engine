@@ -16,6 +16,23 @@
       "message": "LGTM.",
       "revId": "e2200f198cef2e3fae5f726839493a1a9d928a7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91174e9_1d3c090a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-30T10:44:04Z",
+      "side": 1,
+      "message": "Hmm, there\u0027s something odd that happened on update. The last patchsets lost the first one, where the DEPS change was still there... trying again.",
+      "revId": "e2200f198cef2e3fae5f726839493a1a9d928a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
