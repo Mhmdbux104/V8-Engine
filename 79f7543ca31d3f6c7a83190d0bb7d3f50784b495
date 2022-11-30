@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "79f7543ca31d3f6c7a83190d0bb7d3f50784b495",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "399c17c9_93e9f69b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-11-30T08:35:23Z",
+      "side": 1,
+      "message": "Hmm, this doesn\u0027t really roll yet. There\u0027s an entry from:\nhttps://codereview.chromium.org/1283133002/diff/20001/BUILD.gn\n\nNo clue what this does. I\u0027d just attempt to remove it TBH. If we want this to get executed, we should add an explicit target and test.",
+      "revId": "79f7543ca31d3f6c7a83190d0bb7d3f50784b495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
