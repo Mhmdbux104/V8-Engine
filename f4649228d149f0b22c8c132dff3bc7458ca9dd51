@@ -39,6 +39,30 @@
       },
       "revId": "f4649228d149f0b22c8c132dff3bc7458ca9dd51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759d5e19_915f2526",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-11-30T11:56:06Z",
+      "side": 1,
+      "message": "This DCHECK is actually not needed, since it is a corollary from\n```\n    DCHECK_NE(receiver_mode_, ConvertReceiverMode::kNullOrUndefined);\n    DCHECK_GT(args_.size(), 0);\n    and count() \u003d\u003d 0\n```\n\nBut you are right. We can share code here. What we want is to *always* pop the receiver. And if the vector size goes to zero, we should change the receiver mode to ConvertReceiverMode::kNullOrUndefined.",
+      "parentUuid": "804ab05d_6dad9db0",
+      "range": {
+        "startLine": 172,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 20
+      },
+      "revId": "f4649228d149f0b22c8c132dff3bc7458ca9dd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
