@@ -16,6 +16,23 @@
       "message": "Please take a look!",
       "revId": "4546f61a5d135093e31a78910f5734ba69b3944b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc6087d_bd6a54d7",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-01T14:33:51Z",
+      "side": 1,
+      "message": "Please take extra care here. The typer has to conform to the specification (https://tc39.es/proposal-bigint/#sec-to-bigint).",
+      "revId": "4546f61a5d135093e31a78910f5734ba69b3944b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
