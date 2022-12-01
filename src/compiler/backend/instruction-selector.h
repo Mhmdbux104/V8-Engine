@@ -621,6 +621,8 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   void VisitStaticAssert(Node* node);
   void VisitDeadValue(Node* node);
 
+  void TryPrepareScheduleFirstProjection(Node* maybe_projection);
+
   void VisitStackPointerGreaterThan(Node* node, FlagsContinuation* cont);
 
   void VisitWordCompareZero(Node* user, Node* value, FlagsContinuation* cont);
@@ -749,6 +751,7 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   ZoneUnorderedMap<FrameStateInput, CachedStateValues*, FrameStateInput::Hash,
                    FrameStateInput::Equal>
       state_values_cache_;
+  int instruction_end_before_current_ = 0;
 
   Frame* frame_;
   bool instruction_selection_failed_;
