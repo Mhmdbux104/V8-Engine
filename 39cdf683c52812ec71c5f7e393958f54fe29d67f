@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c54827c_39f54dbc",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1415097
+      },
+      "writtenOn": "2022-12-01T08:36:00Z",
+      "side": 1,
+      "message": "These should probably be moved down, close to line 12.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 17
+      },
+      "revId": "39cdf683c52812ec71c5f7e393958f54fe29d67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1533cae_d7e27834",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1415097
+      },
+      "writtenOn": "2022-12-01T08:36:00Z",
+      "side": 1,
+      "message": "revert",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "39cdf683c52812ec71c5f7e393958f54fe29d67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
