@@ -5617,6 +5617,83 @@ bool String::IsOneByte() const {
   return str->IsOneByteRepresentation();
 }
 
+bool String::IsSlicedString() const {
+  i::Handle<i::String> str = Utils::OpenHandle(this);
+  return str->IsSlicedString();
+}
+
+void UpdateStringContentsPointersCallback(
+    i::LocalIsolate*,
+    GCType,
+    GCCallbackFlags,
+    void* c) {
+  String::Content* content = reinterpret_cast<String::Content*>(c);
+  i::DisallowGarbageCollection no_gc;
+  i::PtrComprCageBase cage_base(reinterpret_cast<i::Isolate*>(content->isolate_));
+  i::Handle<i::String> str = Utils::OpenHandle(*content->string_);
+  if (content->is_one_byte) {
+    const uint8_t* new_address =
+        i::SeqString::cast(*str).GetChars<uint8_t>(cage_base, no_gc);
+    if (new_address != content->one_byte_start) {
+      content->one_byte_start = new_address;
+      content->callback_(*content);
+    }
+    return;
+  }
+  const uint16_t* new_address =
+      i::SeqString::cast(*str).GetChars<uint16_t>(cage_base, no_gc);
+  if (new_address != content->two_byte_start) {
+    content->two_byte_start = new_address;
+    content->callback_(*content);
+  }
+  /*
+    const Char* chars = Handle<SeqString>::cast(source_)->GetChars(no_gc);
+  if (chars_ != chars) {
+    size_t position = cursor_ - chars_;
+    size_t length = end_ - chars_;
+    chars_ = chars;
+    cursor_ = chars_ + position;
+    end_ = chars_ + length;
+    }*/
+}
+
+String::Content::~Content() {
+  if (isolate_) {
+  reinterpret_cast<i::Isolate*>(isolate_)->main_thread_local_heap()->RemoveGCEpilogueCallback(
+      UpdateStringContentsPointersCallback, this);
+  }
+}
+
+void String::GetContent(Isolate* isolate, Content& content) {
+  i::Handle<i::String> str = Utils::OpenHandle(this);
+  content.length = str->length();
+  if (content.length == 0)
+    return;
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  str = i::String::Flatten(i_isolate, str);
+  content.string_ = Utils::ToLocal(str);
+  content.isolate_ = isolate;
+  i::DisallowGarbageCollection no_gc;
+  i::PtrComprCageBase cage_base(i_isolate);
+  i_isolate->main_thread_local_heap()->AddGCEpilogueCallback(
+      UpdateStringContentsPointersCallback, &content);
+
+  // TODO: casts are wrong here, need to deal with external.
+  if (str->IsOneByteRepresentation()) {
+    content.is_one_byte = true;
+    content.one_byte_start =
+        i::SeqString::cast(*str).GetChars<uint8_t>(cage_base, no_gc);
+    return;
+  }
+  content.is_one_byte = false;
+  content.two_byte_start = i::SeqString::cast(*str).GetChars<uint16_t>(cage_base, no_gc);
+}
+
+Local<String> String::Flatten(Isolate* isolate) const {
+  i::Handle<i::String> str = Utils::OpenHandle(this);
+  return Utils::ToLocal(internal::String::Flatten(reinterpret_cast<i::Isolate*>(isolate), str));
+}
+
 // Helpers for ContainsOnlyOneByteHelper
 template <size_t size>
 struct OneByteMask;
