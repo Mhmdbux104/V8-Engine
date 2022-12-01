@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdade980_c82f9057",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-01T11:42:14Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL.\n@jkummerow@chromium.org: FYI.",
+      "revId": "09f413f76b880c6adcf83a5d61761b4da33dac09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c85111d4_66373cce",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5154,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-01T11:42:14Z",
+      "side": 1,
+      "message": "There is quite some copy-paste involved here. We certainly don\u0027t want to refactor this with the deprecated variant that we can hopefully remove soon.\nStill, once it\u0027s gone we might want to reiterate the decoding o fall the cast, test  and br instructions given their similarities.\nI\u0027d delay it for now though.",
+      "revId": "09f413f76b880c6adcf83a5d61761b4da33dac09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "810b7b37_7dfad569",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-01T11:42:14Z",
+      "side": 1,
+      "message": "Just to mix the existing pattern. Once these aren\u0027t called directly for the legacy casts, we could move them into the switch case above I\u0027d say as they don\u0027t really add value as a separate function.",
+      "range": {
+        "startLine": 1332,
+        "startChar": 1,
+        "endLine": 1333,
+        "endChar": 34
+      },
+      "revId": "09f413f76b880c6adcf83a5d61761b4da33dac09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0f2305_216daee5",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-01T11:42:14Z",
+      "side": 1,
+      "message": "These casts between different type hierarchies are allowed on the old cast instructions but not the new ones, so migrating these test cases doesn\u0027t make sense. (The type failures on the new instructions are covered in `function-body-decoder-unittest.cc`.)",
+      "revId": "09f413f76b880c6adcf83a5d61761b4da33dac09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
