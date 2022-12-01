@@ -7,9 +7,9 @@
 #define __builtin_abort SbSystemBreakIntoDebugger
 #endif
 
-#include "src/inspector/v8-stack-trace-impl.h"
-
 #include <algorithm>
+#include <memory>
+#include <vector>
 
 #include "../../third_party/inspector_protocol/crdtp/json.h"
 #include "src/debug/debug-interface.h"
@@ -313,6 +313,20 @@ StringView V8StackTraceImpl::topFunctionName() const {
   return toStringView(m_frames[0]->functionName());
 }
 
+std::vector<std::unique_ptr<V8StackFrame>> V8StackTraceImpl::frames() const {
+  std::vector<std::unique_ptr<V8StackFrame>> ret;
+  ret.reserve(m_frames.size());
+
+  for (size_t i = 0; i < m_frames.size(); ++i) {
+    if (m_frames[i]) {
+      ret.emplace_back(std::unique_ptr<V8StackFrame>(new V8StackFrameImpl(
+          m_frames[i], i == 0 /*first frame is top level frame*/)));
+    }
+  }
+
+  return ret;
+}
+
 std::unique_ptr<protocol::Runtime::StackTrace>
 V8StackTraceImpl::buildInspectorObjectImpl(V8Debugger* debugger) const {
   return buildInspectorObjectImpl(debugger, m_maxAsyncDepth);
@@ -468,5 +482,52 @@ std::weak_ptr<AsyncStackTrace> AsyncStackTrace::parent() const {
 }
 
 bool AsyncStackTrace::isEmpty() const { return m_frames.empty(); }
+
+StringView V8StackFrameImpl::sourceURL() const {
+  return toStringView(m_stackFrame->sourceURL());
+}
+int64_t V8StackFrameImpl::lineNumber() const {
+  return m_stackFrame->lineNumber() + 1;
+}
+int64_t V8StackFrameImpl::columnNumber() const {
+  return m_stackFrame->columnNumber() + 1;
+}
+int32_t V8StackFrameImpl::promiseIndex() const {
+  if (isPromiseAll()) {
+    // TODO(hempjudith) how to get this value?
+  }
+  return -1;
+}
+
+StringView V8StackFrameImpl::functionName() const {
+  if (m_stackFrame->functionName().length() == 0) {
+    return toStringView(String16("anonymous function"));
+  }
+  return toStringView(m_stackFrame->functionName());
+}
+StringView V8StackFrameImpl::methodName() const {
+  // TODO(hempjudith) how to get this value?
+  return toStringView("");
+}
+StringView V8StackFrameImpl::thisTypeName() const {
+  // TODO(hempjudith) how to get this value?
+  return toStringView("");
+}
+StringView V8StackFrameImpl::evalOrigin() const {
+  // TODO(hempjudith) how to get this value?
+  return toStringView("");
+}
+
+bool V8StackFrameImpl::isTopLevel() const { return m_isTopLevel; }
+bool V8StackFrameImpl::isEval() const { return m_isEval; }
+bool V8StackFrameImpl::isNative() const { return m_isNative; }
+bool V8StackFrameImpl::isConstructor() const { return m_isConstructor; }
+bool V8StackFrameImpl::isAsync() const { return m_isAsync; }
+bool V8StackFrameImpl::isPromiseAll() const { return m_isPromiseAll; }
+bool V8StackFrameImpl::isPromiseAny() const { return m_isPromiseAny; }
+
+V8StackFrameImpl::V8StackFrameImpl(std::shared_ptr<StackFrame> stackFrame,
+                                   bool isTopLevel)
+    : m_stackFrame(stackFrame), m_isTopLevel(isTopLevel) {}
 
 }  // namespace v8_inspector

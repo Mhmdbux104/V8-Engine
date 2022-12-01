@@ -32,19 +32,19 @@ namespace Debugger {
 namespace API {
 class SearchMatch;
 }
-}
+}  // namespace Debugger
 namespace Runtime {
 namespace API {
 class RemoteObject;
 class StackTrace;
 class StackTraceId;
-}
-}
+}  // namespace API
+}  // namespace Runtime
 namespace Schema {
 namespace API {
 class Domain;
 }
-}
+}  // namespace Schema
 }  // namespace protocol
 
 class V8_EXPORT StringView {
@@ -134,6 +134,29 @@ class V8_EXPORT V8DebuggerId {
   int64_t m_second = 0;
 };
 
+class V8_EXPORT V8StackFrame {
+ public:
+  virtual ~V8StackFrame() = default;
+
+  virtual StringView sourceURL() const = 0;
+  virtual int64_t lineNumber() const = 0;
+  virtual int64_t columnNumber() const = 0;
+  virtual int32_t promiseIndex() const = 0;
+
+  virtual StringView functionName() const = 0;
+  virtual StringView methodName() const = 0;
+  virtual StringView thisTypeName() const = 0;
+  virtual StringView evalOrigin() const = 0;
+
+  virtual bool isTopLevel() const = 0;
+  virtual bool isEval() const = 0;
+  virtual bool isNative() const = 0;
+  virtual bool isConstructor() const = 0;
+  virtual bool isAsync() const = 0;
+  virtual bool isPromiseAll() const = 0;
+  virtual bool isPromiseAny() const = 0;
+};
+
 class V8_EXPORT V8StackTrace {
  public:
   virtual StringView firstNonEmptySourceURL() const = 0;
@@ -151,6 +174,8 @@ class V8_EXPORT V8StackTrace {
 
   // Safe to pass between threads, drops async chain.
   virtual std::unique_ptr<V8StackTrace> clone() = 0;
+
+  virtual std::vector<std::unique_ptr<V8StackFrame>> frames() const = 0;
 };
 
 class V8_EXPORT V8InspectorSession {

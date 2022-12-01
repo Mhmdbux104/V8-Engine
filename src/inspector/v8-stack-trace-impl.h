@@ -49,6 +49,38 @@ class StackFrame {
   bool m_hasSourceURLComment;
 };
 
+class V8StackFrameImpl : public V8StackFrame {
+ public:
+  V8StackFrameImpl(std::shared_ptr<StackFrame> stackFrame, bool isTopLevel);
+  StringView sourceURL() const override;
+  int64_t lineNumber() const override;
+  int64_t columnNumber() const override;
+  int32_t promiseIndex() const override;
+
+  StringView functionName() const override;
+  StringView methodName() const override;
+  StringView thisTypeName() const override;
+  StringView evalOrigin() const override;
+
+  bool isTopLevel() const override;
+  bool isEval() const override;
+  bool isNative() const override;
+  bool isConstructor() const override;
+  bool isAsync() const override;
+  bool isPromiseAll() const override;
+  bool isPromiseAny() const override;
+
+ private:
+  std::shared_ptr<StackFrame> m_stackFrame;
+  bool m_isTopLevel;
+  bool m_isEval;
+  bool m_isNative;
+  bool m_isConstructor;
+  bool m_isAsync;
+  bool m_isPromiseAll;
+  bool m_isPromiseAny;
+};
+
 class V8StackTraceImpl : public V8StackTrace {
  public:
   static constexpr int kDefaultMaxCallStackSizeToCapture = 200;
@@ -83,6 +115,8 @@ class V8StackTraceImpl : public V8StackTrace {
   std::unique_ptr<StringBuffer> toString() const override;
 
   bool isEqualIgnoringTopFrame(V8StackTraceImpl* stackTrace) const;
+
+  std::vector<std::unique_ptr<V8StackFrame>> frames() const override;
 
  private:
   V8StackTraceImpl(std::vector<std::shared_ptr<StackFrame>> frames,
