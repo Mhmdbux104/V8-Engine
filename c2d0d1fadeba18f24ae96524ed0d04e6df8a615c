@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c40e5d6d_3f251de5",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1541502
+      },
+      "writtenOn": "2022-12-01T10:29:14Z",
+      "side": 1,
+      "message": "ok, not sure what part of my toolchain added these - should I remove them?",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 10
+      },
+      "revId": "c2d0d1fadeba18f24ae96524ed0d04e6df8a615c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
