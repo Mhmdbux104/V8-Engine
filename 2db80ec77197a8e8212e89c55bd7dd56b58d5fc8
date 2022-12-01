@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e830ef56_60fde237",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-01T16:48:19Z",
+      "side": 1,
+      "message": "I gave it another try, ptal again.",
+      "parentUuid": "1590d99a_e1a54701",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "2db80ec77197a8e8212e89c55bd7dd56b58d5fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c897bcda_3a6dec75",
         "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
         "patchSetId": 8
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-01T11:01:21Z",
       "side": 1,
       "message": "I think this belongs in a more common reducer, for example `MachineOptimizationReducer`.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 31
+      },
+      "revId": "2db80ec77197a8e8212e89c55bd7dd56b58d5fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a9384c_c84d8b3f",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-01T16:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c897bcda_3a6dec75",
       "range": {
         "startLine": 138,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5c729c_cbb2fd52",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-01T16:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0820fad_885b12c1",
+      "range": {
+        "startLine": 203,
+        "startChar": 6,
+        "endLine": 217,
+        "endChar": 5
+      },
+      "revId": "2db80ec77197a8e8212e89c55bd7dd56b58d5fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2252fbc0_12f96a28",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-12-01T11:01:21Z",
       "side": 1,
       "message": "Maybe it\u0027s better to put this reduction into `MachineOptimizationReducer`?",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 62
+      },
+      "revId": "2db80ec77197a8e8212e89c55bd7dd56b58d5fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6511c8f1_34a72ee2",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-01T16:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2252fbc0_12f96a28",
       "range": {
         "startLine": 249,
         "startChar": 4,
@@ -129,6 +225,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86b9f565_fa7f61ee",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-01T16:48:19Z",
+      "side": 1,
+      "message": "Also gave it a try, ptal again.",
+      "parentUuid": "fd8f35c2_49c7114c",
+      "revId": "2db80ec77197a8e8212e89c55bd7dd56b58d5fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a25016a0_516f442d",
         "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
         "patchSetId": 8
@@ -140,6 +254,30 @@
       "writtenOn": "2022-12-01T11:01:21Z",
       "side": 1,
       "message": "nit: I find the code easier to read if we duplicate and move this return into the two if-else cases after the `CloneAndInlineBlock`.",
+      "range": {
+        "startLine": 303,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 30
+      },
+      "revId": "2db80ec77197a8e8212e89c55bd7dd56b58d5fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf0205c_9170b80a",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-01T16:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a25016a0_516f442d",
       "range": {
         "startLine": 303,
         "startChar": 4,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9eaf41_0a9c19bd",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-01T16:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c32db0b1_df9e1417",
+      "range": {
+        "startLine": 306,
+        "startChar": 10,
+        "endLine": 306,
+        "endChar": 19
+      },
+      "revId": "2db80ec77197a8e8212e89c55bd7dd56b58d5fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc7dfd78_c1d2b339",
@@ -186,6 +348,30 @@
       "writtenOn": "2022-12-01T11:01:21Z",
       "side": 1,
       "message": "This is correct, but I think it makes more sense to move this optimization to `GraphVisitor::VisitOp` where we emit the `PendingLoopPhi` in the first place.",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 3
+      },
+      "revId": "2db80ec77197a8e8212e89c55bd7dd56b58d5fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0559a373_48b78ce4",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-01T16:48:19Z",
+      "side": 1,
+      "message": "I\u0027m pretty much sure the new code is not ideal, given all complications it introduced, so ptal in `Graph::TurnLoopIntoMerge`.",
+      "parentUuid": "dc7dfd78_c1d2b339",
       "range": {
         "startLine": 317,
         "startChar": 0,
