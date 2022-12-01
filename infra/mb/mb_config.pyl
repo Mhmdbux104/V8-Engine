@@ -256,7 +256,7 @@
       'v8_linux64_msan_compile_rel': 'release_simulate_arm64_msan_minimal_symbols',
       'v8_linux_riscv32_compile_rel': 'release_simulate_riscv32',
       'v8_linux64_riscv64_compile_rel': 'release_simulate_riscv64',
-      'v8_linux64_tsan_compile_rel': 'release_x64_tsan_minimal_symbols',
+      'v8_linux64_tsan_compile_rel': 'debug_x64_tsan_minimal_symbols',
       'v8_linux64_tsan_no_cm_compile_rel': 'release_x64_tsan_no_cm',
       'v8_linux64_tsan_isolates_compile_rel':
           'release_x64_tsan_minimal_symbols',
@@ -599,6 +599,9 @@
       'debug_trybot', 'x64', 'v8_enable_dict_property_const_tracking'],
     'debug_x64_trybot_custom': [
       'debug_trybot', 'x64', 'v8_snapshot_custom'],
+    'debug_x64_tsan_minimal_symbols': [
+      'debug_trybot', 'x64', 'dcheck_always_on', 'tsan', 'v8_disable_verify_heap',
+      'v8_fast_mksnapshot'],
     'full_debug_x64': [
       'debug_bot', 'x64', 'v8_full_debug'],
 
@@ -934,6 +937,10 @@
       'gn_args': 'v8_enable_runtime_call_stats=false',
     },
 
+    'v8_disable_verify_heap': {
+      'gn_args': 'v8_enable_verify_heap=false',
+    },
+
     'v8_expose_memory_corruption_api': {
       'gn_args': 'v8_expose_memory_corruption_api=true',
     },
@@ -979,6 +986,10 @@
 
     'v8_enable_vtunejit': {
       'gn_args': 'v8_enable_vtunejit=true v8_enable_vtunetracemark=true',
+    },
+
+    'v8_fast_mksnapshot': {
+      'gn_args': 'v8_enable_fast_mksnapshot=true',
     },
 
     'v8_full_debug': {
