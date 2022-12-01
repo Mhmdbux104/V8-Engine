@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6f0cc9_a1083aaf",
+        "filename": "src/base/sys-info.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-12-01T09:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75a434fa_6fb39f5f",
+      "range": {
+        "startLine": 139,
+        "startChar": 70,
+        "endLine": 139,
+        "endChar": 77
+      },
+      "revId": "9dab86fcb8d14383dfa3b3cec5673c40d89a4e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f03aa76_f036d246",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-30T17:00:23Z",
       "side": 1,
       "message": "This is a bit confusing size vs upper bound. What if we name the function [Available]AddressSpaceRange (or somehow else) that it can\u0027t be confused with the function returning the amount?",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "9dab86fcb8d14383dfa3b3cec5673c40d89a4e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e0d2f4_b44b19c6",
+        "filename": "src/base/sys-info.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-12-01T09:22:26Z",
+      "side": 1,
+      "message": "WDYT about `AddressSpaceEnd`? That is basically the value returned by this function right now.",
+      "parentUuid": "0f03aa76_f036d246",
       "range": {
         "startLine": 28,
         "startChar": 17,
