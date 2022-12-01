@@ -39,6 +39,30 @@
       },
       "revId": "5b4faf0e30c4bf4935b0df034ec4ffe32a24b1c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa804517_7dd77fdd",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1328067
+      },
+      "writtenOn": "2022-12-01T10:23:01Z",
+      "side": 1,
+      "message": "Hm, a good question. I guess we have to keep the interface, otherwise we won\u0027t be able to switch to Perfetto (i.e. turn v8_use_perfetto on by default) without breaking embedders.\n\nI returned the *TraceStateObserver methods, but added a comment that they should do nothing in Perfetto build.",
+      "parentUuid": "a63b6023_93c4f1e5",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 80
+      },
+      "revId": "5b4faf0e30c4bf4935b0df034ec4ffe32a24b1c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
