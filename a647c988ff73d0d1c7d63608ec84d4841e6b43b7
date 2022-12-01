@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb20371_5d389f6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-01T08:51:03Z",
+      "side": 1,
+      "message": "ptal\n\n(Shu, Jakob, I\u0027m adding you both as reviewers since ValueSerializer is particularly hairy!)",
+      "revId": "a647c988ff73d0d1c7d63608ec84d4841e6b43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
