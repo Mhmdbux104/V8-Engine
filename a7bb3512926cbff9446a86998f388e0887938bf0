@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b002b49_a8af28fa",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-01T14:16:32Z",
+      "side": 1,
+      "message": "We can\u0027t import this here. We discussed that we need a dynamic import as one of the requirements is that this also works with python3 not vpython3. A normal python3 run should just keep the feature off and not import or just try-catch around the import. Ideally in a different file, not scattered here.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "a7bb3512926cbff9446a86998f388e0887938bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
