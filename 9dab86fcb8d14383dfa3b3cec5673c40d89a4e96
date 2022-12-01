@@ -127,6 +127,30 @@
       },
       "revId": "9dab86fcb8d14383dfa3b3cec5673c40d89a4e96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0737c270_2347b738",
+        "filename": "src/base/sys-info.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-01T09:24:32Z",
+      "side": 1,
+      "message": "SG!",
+      "parentUuid": "a9e0d2f4_b44b19c6",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "9dab86fcb8d14383dfa3b3cec5673c40d89a4e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
