@@ -1646,6 +1646,14 @@ Node* RepresentationChanger::InsertChangeUint32ToFloat64(Node* node) {
   return jsgraph()->graph()->NewNode(machine()->ChangeUint32ToFloat64(), node);
 }
 
+Node* RepresentationChanger::InsertChangeInt32ToInt64(Node* node) {
+  return jsgraph()->graph()->NewNode(machine()->ChangeInt32ToInt64(), node);
+}
+
+Node* RepresentationChanger::InsertChangeUint32ToUint64(Node* node) {
+  return jsgraph()->graph()->NewNode(machine()->ChangeUint32ToUint64(), node);
+}
+
 Node* RepresentationChanger::InsertTruncateInt64ToInt32(Node* node) {
   return jsgraph()->graph()->NewNode(machine()->TruncateInt64ToInt32(), node);
 }
