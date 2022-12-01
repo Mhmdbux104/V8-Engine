@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "07d7314b_854d75a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-01T13:40:07Z",
+      "side": 1,
+      "message": "Great, thanks! I have one comment.",
+      "revId": "09f413f76b880c6adcf83a5d61761b4da33dac09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c85111d4_66373cce",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 1
@@ -71,6 +88,29 @@
       "writtenOn": "2022-12-01T11:42:14Z",
       "side": 1,
       "message": "These casts between different type hierarchies are allowed on the old cast instructions but not the new ones, so migrating these test cases doesn\u0027t make sense. (The type failures on the new instructions are covered in `function-body-decoder-unittest.cc`.)",
+      "revId": "09f413f76b880c6adcf83a5d61761b4da33dac09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f15af9f3_2f1b6520",
+        "filename": "test/mjsunit/wasm/gc-casts-subtypes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-01T13:40:07Z",
+      "side": 1,
+      "message": "I don\u0027t think these instructions make sense for extern right? Essentially, we can use br_on_(non_)null and obtain the same result.",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 31
+      },
       "revId": "09f413f76b880c6adcf83a5d61761b4da33dac09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
