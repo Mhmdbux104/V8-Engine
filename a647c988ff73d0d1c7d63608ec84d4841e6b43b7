@@ -16,6 +16,69 @@
       "message": "ptal\n\n(Shu, Jakob, I\u0027m adding you both as reviewers since ValueSerializer is particularly hairy!)",
       "revId": "a647c988ff73d0d1c7d63608ec84d4841e6b43b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b68469_708d6d0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-01T11:52:13Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "a647c988ff73d0d1c7d63608ec84d4841e6b43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf9cd9c0_9fbcf9eb",
+        "filename": "test/mjsunit/rab-gsab-transfer-to-worker.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-01T11:52:13Z",
+      "side": 1,
+      "message": "nit: fits on one line. (Again several times below.)",
+      "range": {
+        "startLine": 14,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 45
+      },
+      "revId": "a647c988ff73d0d1c7d63608ec84d4841e6b43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4924e358_1b83492c",
+        "filename": "test/mjsunit/rab-gsab-transfer-to-worker.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-01T11:52:13Z",
+      "side": 1,
+      "message": "nit: this function has the same name as the next two. Maybe add `1`/`2`/`3` suffixes (like above) to avoid possible confusion e.g. when looking at stack traces of test failures?",
+      "range": {
+        "startLine": 193,
+        "startChar": 10,
+        "endLine": 193,
+        "endChar": 36
+      },
+      "revId": "a647c988ff73d0d1c7d63608ec84d4841e6b43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
