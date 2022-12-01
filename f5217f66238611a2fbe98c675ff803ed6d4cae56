@@ -16,6 +16,142 @@
       "message": "Matthias, PTAL.\nJakob, FYI.",
       "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fca3e19_0cb20be7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-01T14:26:24Z",
+      "side": 1,
+      "message": "Mainly clarification questions. The proposals are all optional and non-blocking, feel free to resolve them as \"won\u0027t do\".",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3cdc30_c8a0df0f",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-01T14:26:24Z",
+      "side": 1,
+      "message": "Are globals with concrete ref types invalid or why can\u0027t it be an index?",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdeb3698_2342e6bb",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-01T14:26:24Z",
+      "side": 1,
+      "message": "So `kWasmVoid` isn\u0027t only used for the void type but also as the separator between return type list and parameter type list?",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6102227d_fe60169e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2389,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-01T14:26:24Z",
+      "side": 1,
+      "message": "So does it copy the signature over to a different memory location or why is it OK to allocate into a zone on the stack?",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9253a66f_69c73c27",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-01T14:26:24Z",
+      "side": 1,
+      "message": "I\u0027m unsure if we\u0027d like to share this with the block above and make the `WasmCapiFunction` / `WasmJSFunction` a template parameter for the `GetSignature` call?",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6050c8b2_a67635e0",
+        "filename": "test/mjsunit/regress/wasm/export-wrapper-canonical-types.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-01T14:26:24Z",
+      "side": 1,
+      "message": "Maybe add a comment `// Force different type indices in both modules`?",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8a8d66_3b0cc0c5",
+        "filename": "test/mjsunit/regress/wasm/export-wrapper-canonical-types.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-01T14:26:24Z",
+      "side": 1,
+      "message": "What does `hof` stand for? Can we rename it?",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192e1f2b_09ae8859",
+        "filename": "test/mjsunit/regress/wasm/export-wrapper-canonical-types.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-01T14:26:24Z",
+      "side": 1,
+      "message": "Should we check that the intermodule combinations `wasm.refFunc()(wasm2.createStruct)` and `wasm2.refFunc()(wasm.createStruct)` work as well?\nDo they work or would we need to store the types excluding dummy in a recursive type group for that?",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
