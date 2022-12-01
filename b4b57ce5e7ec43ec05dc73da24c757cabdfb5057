@@ -33,6 +33,23 @@
       "message": "Hi Toon,\n\nThe modified file tiering-manager.cc and ic.cc have not been reviewed. Could you please help to review this patch?",
       "revId": "b4b57ce5e7ec43ec05dc73da24c757cabdfb5057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "070e70a4_2c7a72f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-01T14:54:54Z",
+      "side": 1,
+      "message": "Hey Tao, I prefer to not land this CL at this moment. We\u0027re currently working on a faster compiler that will more aggressively tier up (Maglev) that will also cover the first run. This is taking some of that space in certain conditions, but requiring longer compiles to get there.\n\nI\u0027m happy to see that there is positive impact from tiering up earlier though!\n\nAnother reason why I don\u0027t really want to go with this approach right now is that it\u0027s unclear to me why this would work well in all scenarios. We do inline, and we don\u0027t take this info transitively into account. We may still deopt. One reason why we might not currently deopt is that we only inline functions with a high enough frequency; and possibly earlier tier up causes us to inline less. I\u0027m not certain that this is what we want though.\n\nThat said, if we don\u0027t manage to find an alternative way of getting this value within a few months, we can reconsider landing it.\n\nI\u0027ll mark it as -1 for now to make it clear we shouldn\u0027t land it right now.",
+      "revId": "b4b57ce5e7ec43ec05dc73da24c757cabdfb5057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
