@@ -6,6 +6,8 @@
 #define V8_COMPILER_TURBOSHAFT_GRAPH_H_
 
 #include <algorithm>
+#include <cstdint>
+#include <cstring>
 #include <iterator>
 #include <limits>
 #include <memory>
@@ -64,6 +66,37 @@ class OperationBuffer {
     OperationBuffer* buffer_;
     OpIndex replaced_;
     OperationStorageSlot* old_end_;
+    uint16_t old_slot_count_;
+  };
+
+  // Copy an already emitted operation over an existing one.
+  class OverwriteScope {
+   public:
+    OverwriteScope(OperationBuffer* buffer, OpIndex replaced)
+        : buffer_(buffer),
+          replaced_(replaced),
+          old_slot_count_(buffer->SlotCount(replaced)) {
+      buffer_->end_ = buffer_->Get(replaced);
+    }
+    void Overwrite(const Operation* with, OpIndex from_id) {
+      uint16_t new_slot_count = buffer_->SlotCount(from_id);
+      DCHECK_LE(new_slot_count, old_slot_count_);
+      OperationStorageSlot* old_slot = buffer_->Get(replaced_);
+      memcpy(old_slot, with, new_slot_count * sizeof(OperationStorageSlot));
+    }
+    ~OverwriteScope() {
+      // Preserve the original operation size in case it has become smaller.
+      buffer_->operation_sizes_[replaced_.id()] = old_slot_count_;
+      buffer_->operation_sizes_[OpIndex(replaced_.offset() +
+                                        static_cast<uint32_t>(old_slot_count_) *
+                                            sizeof(OperationStorageSlot))
+                                    .id() -
+                                1] = old_slot_count_;
+    }
+
+   private:
+    OperationBuffer* buffer_;
+    OpIndex replaced_;
     uint16_t old_slot_count_;
   };
 
@@ -362,6 +395,8 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     return end_;
   }
 
+  // Might return nullptr if the first operation is invalid.
+  const Operation* FirstOperation(const Graph& graph) const;
   const Operation& LastOperation(const Graph& graph) const;
 
   bool EndsWithBranchingOp(const Graph& graph) const {
@@ -518,6 +553,19 @@ class Graph {
     IncrementInputUses(*new_op);
   }
 
+  void ReplaceWithEmitted(OpIndex old_idx, const Operation* replacement) {
+    const Operation& old_op = Get(old_idx);
+    DecrementInputUses(old_op);
+    // auto old_uses = old_op.saturated_use_count;
+    OpIndex from_id = Index(*replacement);
+    {
+      OperationBuffer::OverwriteScope overwrite_scope(&operations_, old_idx);
+      overwrite_scope.Overwrite(replacement, from_id);
+    }
+    // replacement->saturated_use_count = old_uses;
+    IncrementInputUses(*replacement);
+  }
+
   V8_INLINE Block* NewLoopHeader() {
     return NewBlock(Block::Kind::kLoopHeader);
   }
@@ -558,9 +606,16 @@ class Graph {
     loop->kind_ = Block::Kind::kMerge;
     for (Operation& op : operations(*loop)) {
       if (auto* pending_phi = op.TryCast<PendingLoopPhiOp>()) {
-        Replace<PhiOp>(Index(*pending_phi),
-                       base::VectorOf({pending_phi->first()}),
-                       pending_phi->rep);
+        // Reduce a Loop Phi which points to itself, replace it
+        // with it's 0'th input.
+        if (pending_phi->old_backedge_index == Index(op)) {
+          const Operation& phi_input = Get(pending_phi->first());
+          ReplaceWithEmitted(Index(*pending_phi), &phi_input);
+        } else {
+          Replace<PhiOp>(Index(*pending_phi),
+                         base::VectorOf({pending_phi->first()}),
+                         pending_phi->rep);
+        }
       }
     }
   }
@@ -822,6 +877,13 @@ V8_INLINE OperationStorageSlot* AllocateOpStorage(Graph* graph,
 
 V8_INLINE const Operation& Block::LastOperation(const Graph& graph) const {
   return graph.Get(graph.PreviousIndex(end()));
+}
+
+V8_INLINE const Operation* Block::FirstOperation(const Graph& graph) const {
+  if (!begin_.valid()) {
+    return nullptr;
+  }
+  return &graph.Get(begin_);
 }
 
 struct PrintAsBlockHeader {

@@ -6,6 +6,7 @@
 #define V8_COMPILER_TURBOSHAFT_BRANCH_ELIMINATION_REDUCER_H_
 
 #include "src/base/bits.h"
+#include "src/base/logging.h"
 #include "src/base/optional.h"
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/layered-hash-map.h"
@@ -18,7 +19,7 @@ template <class Next>
 class BranchEliminationReducer : public Next {
   // # General overview
   //
-  // BranchEliminationAssembler optimizes branches in two ways:
+  // BranchEliminationAssembler optimizes branches in a few ways:
   //
   //   1- When a branch is nested in another branch and uses the same condition,
   //     then we can get rid of this branch and keep only the correct target.
@@ -112,6 +113,29 @@ class BranchEliminationReducer : public Next {
   //              merge2
   //
   //
+  //   3- Optimizing {Return} nodes through merges. It checks that
+  //   the return value is actually a {Phi} and the Return is dominated
+  //   only by the Phi.
+  //
+  //     Value1 ... ValueN
+  //       ^          ^
+  //       |          |
+  //       +----+-----+
+  //            |
+  //           Phi
+  //            ^
+  //            |
+  //            |
+  //            |
+  //           Return
+  //             ^
+  //             |
+  //            End
+  //
+  //    4- Eliminating merges: if the 2 merged branches are empty,
+  //    and the merge block doesn't have a Phi (which is the first operation),
+  //    we can remove the merge and instead Goto the block from the new graph.
+  //
   // # Technical overview of the implementation
   //
   // We iterate the graph in dominator order, and maintain a hash map of
@@ -180,6 +204,27 @@ class BranchEliminationReducer : public Next {
     }
     if (ShouldSkipOptimizationStep()) goto no_change;
 
+    const Operation* first_op_true =
+        if_true->FirstOperation(Asm().output_graph());
+    const Operation* first_op_false =
+        if_false->FirstOperation(Asm().output_graph());
+    bool branches_empty =
+        first_op_true && first_op_true->template Is<GotoOp>() &&
+        first_op_false && first_op_false->template Is<GotoOp>();
+
+    // TODO(mslekova): Is it possible that the true and false branches
+    // goto a different block?
+    if (branches_empty) {
+      const GotoOp& goto_op = first_op_true->template Cast<GotoOp>();
+      Block* merge_block = goto_op.destination;
+      DCHECK_NOT_NULL(merge_block);
+      const Operation& new_block_start =
+          Asm().output_graph().Get(merge_block->begin());
+      if (new_block_start.opcode != Opcode::kPhi) {
+        return Asm().ReduceGoto(merge_block);
+      }
+    }
+
     if (auto cond_value = known_conditions_.Get(cond)) {
       // We already know the value of {cond}. We thus remove the branch (this is
       // the "first" optimization in the documentation at the top of this
@@ -187,6 +232,22 @@ class BranchEliminationReducer : public Next {
       return Asm().ReduceGoto(*cond_value ? if_true : if_false);
     }
     // We can't optimize this branch.
+    goto no_change;
+  }
+
+  OpIndex ReduceSelect(OpIndex cond, OpIndex vtrue, OpIndex vfalse,
+                       RegisterRepresentation rep, BranchHint hint,
+                       SelectOp::Implementation implem) {
+    LABEL_BLOCK(no_change) {
+      return Next::ReduceSelect(cond, vtrue, vfalse, rep, hint, implem);
+    }
+    if (auto cond_value = known_conditions_.Get(cond)) {
+      if (*cond_value) {
+        return vtrue;
+      } else {
+        return vfalse;
+      }
+    }
     goto no_change;
   }
 
@@ -212,30 +273,38 @@ class BranchEliminationReducer : public Next {
       goto no_change;
     }
 
-    const BranchOp* branch = old_dst->LastOperation(Asm().input_graph())
-                                 .template TryCast<BranchOp>();
-    if (!branch) goto no_change;
+    const Operation& last_op = old_dst->LastOperation(Asm().input_graph());
+    if (const BranchOp* branch = last_op.template TryCast<BranchOp>()) {
+      OpIndex condition =
+          Asm().template MapToNewGraph<true>(branch->condition());
+      if (!condition.valid()) {
+        // The condition of the subsequent block's Branch hasn't been visited
+        // before, so we definitely don't know its value.
+        goto no_change;
+      }
+      base::Optional<bool> condition_value = known_conditions_.Get(condition);
+      if (!condition_value.has_value()) {
+        // We've already visited the subsequent block's Branch condition, but we
+        // don't know its value right now.
+        goto no_change;
+      }
 
-    OpIndex condition = Asm().template MapToNewGraph<true>(branch->condition());
-    if (!condition.valid()) {
-      // The condition of the subsequent block's Branch hasn't been visited
-      // before, so we definitely don't know its value.
-      goto no_change;
+      // The next block {new_dst} is a Merge, and ends with a Branch whose
+      // condition is already known. As per the 2nd optimization, we'll process
+      // {new_dst} right away, and we'll end it with a Goto instead of its
+      // current Branch.
+      Asm().CloneAndInlineBlock(old_dst);
+      return OpIndex::Invalid();
+    } else if (const ReturnOp* return_op =
+                   last_op.template TryCast<ReturnOp>()) {
+      // The destination block in the old graph ends with a Return
+      // and the old destination is a merge block, so we can directly
+      // inline the destination block in place of the Goto.
+      Asm().CloneAndInlineBlock(old_dst);
+      return OpIndex::Invalid();
     }
-    base::Optional<bool> condition_value = known_conditions_.Get(condition);
-    if (!condition_value.has_value()) {
-      // We've already visited the subsequent block's Branch condition, but we
-      // don't know its value right now.
-      goto no_change;
-    }
 
-    // The next block {new_dst} is a Merge, and ends with a Branch whose
-    // condition is already known. As per the 2nd optimization, we'll process
-    // {new_dst} right away, and we'll end it with a Goto instead of its
-    // current Branch.
-    Asm().CloneAndInlineBlock(old_dst);
-
-    return OpIndex::Invalid();
+    goto no_change;
   }
 
   OpIndex ReduceDeoptimizeIf(OpIndex condition, OpIndex frame_state,
