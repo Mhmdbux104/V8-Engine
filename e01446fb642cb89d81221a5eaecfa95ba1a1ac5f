@@ -50,6 +50,74 @@
       "message": "thanks for the extensive inspector tests! Those lgtm. I\u0027ll leave the rest up to Leszek/Toon.",
       "revId": "e01446fb642cb89d81221a5eaecfa95ba1a1ac5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10351b02_c8eaaeb3",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2971,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-01T16:45:36Z",
+      "side": 1,
+      "message": "there are no unresolved private names",
+      "revId": "e01446fb642cb89d81221a5eaecfa95ba1a1ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25113b6b_754f55d1",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2983,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-01T16:45:36Z",
+      "side": 1,
+      "message": "I find these semantics pretty weird. Afaiu Leszek suggested just doing this for repl-mode; where (at top-level) you can\u0027t have private names, so LookupPrivateName would always fail.\n\nI think we should make sure that if the flag is set we can\u0027t find conflicting private names. That implies we can\u0027t inherit the flag into inner scopes that might actually have private name declarations; but that\u0027s actually good: it fixes the recompilation issue I mentioned in the other comment.",
+      "revId": "e01446fb642cb89d81221a5eaecfa95ba1a1ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0754dbb_ee6f6ab4",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3011,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-01T16:45:36Z",
+      "side": 1,
+      "message": "Addressing the comment above would remove the need to modify this code.",
+      "revId": "e01446fb642cb89d81221a5eaecfa95ba1a1ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75360dca_28965c64",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-01T16:45:36Z",
+      "side": 1,
+      "message": "What about (lazy) recompilation (possibly after code ageing) of functions coming out of debugged code?",
+      "revId": "e01446fb642cb89d81221a5eaecfa95ba1a1ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
