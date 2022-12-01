@@ -113,6 +113,30 @@
       },
       "revId": "09f413f76b880c6adcf83a5d61761b4da33dac09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3777c35b_21369c8b",
+        "filename": "test/mjsunit/wasm/gc-casts-subtypes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-01T13:53:41Z",
+      "side": 1,
+      "message": "Correct, they don\u0027t make sense. They are there for convenience (we do the same for `ref.cast [null]` and `ref.cast [null]`). This aligns with the current documentation (https://github.com/WebAssembly/gc/blob/main/proposals/gc/MVP.md#casts) that these instructions are valid for all type combinations that are in the same type hierarchy.\nSimple code generators could end up generating them possibly.(?)",
+      "parentUuid": "f15af9f3_2f1b6520",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 31
+      },
+      "revId": "09f413f76b880c6adcf83a5d61761b4da33dac09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
