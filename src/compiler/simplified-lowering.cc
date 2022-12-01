@@ -2272,6 +2272,12 @@ class RepresentationSelector {
         }
         return;
       }
+      case IrOpcode::kJSToBigInt:
+      case IrOpcode::kJSToBigIntConvertNumber: {
+        VisitInputs<T>(node);
+        SetOutput<T>(node, MachineRepresentation::kTaggedPointer);
+        return;
+      }
 
       //------------------------------------------------------------------
       // Simplified operators.
@@ -3196,6 +3202,51 @@ class RepresentationSelector {
           if (lower<T>()) lowering->DoNumberToUint8Clamped(node);
         }
         return;
+      }
+      case IrOpcode::kIntegral32OrMinusZeroToBigInt: {
+        Type const input_type = TypeOf(node->InputAt(0));
+        // BigInts are only represented as TaggedPointer and Word64.
+        if (input_type.Is(Type::Signed31())) {
+          VisitUnop<T>(node, UseInfo::TaggedSigned(),
+                       MachineRepresentation::kWord64);
+          DCHECK_EQ(Type::SignedBigInt64(), NodeProperties::GetType(node));
+          if (lower<T>()) {
+            DeferReplacement(
+                node,
+                InsertTypeOverrideForVerifier(
+                    NodeProperties::GetType(node),
+                    graph()->NewNode(simplified()->ChangeTaggedSignedToInt64(),
+                                     node->InputAt(0))));
+          }
+          return;
+        } else if (input_type.Is(Type::Signed32OrMinusZero())) {
+          VisitUnop<T>(node, UseInfo::TruncatingWord32(),
+                       MachineRepresentation::kWord64);
+          DCHECK_EQ(Type::SignedBigInt64(), NodeProperties::GetType(node));
+          if (lower<T>()) {
+            DeferReplacement(
+                node,
+                InsertTypeOverrideForVerifier(
+                    NodeProperties::GetType(node),
+                    graph()->NewNode(lowering->machine()->ChangeInt32ToInt64(),
+                                     node->InputAt(0))));
+          }
+          return;
+        } else if (input_type.Is(Type::Unsigned32OrMinusZero())) {
+          VisitUnop<T>(node, UseInfo::TruncatingWord32(),
+                       MachineRepresentation::kWord64);
+          DCHECK_EQ(Type::UnsignedBigInt63(), NodeProperties::GetType(node));
+          if (lower<T>()) {
+            DeferReplacement(
+                node, InsertTypeOverrideForVerifier(
+                          NodeProperties::GetType(node),
+                          graph()->NewNode(
+                              lowering->machine()->ChangeUint32ToUint64(),
+                              node->InputAt(0))));
+          }
+          return;
+        }
+        UNREACHABLE();
       }
       case IrOpcode::kReferenceEqual: {
         VisitBinop<T>(node, UseInfo::AnyTagged(), MachineRepresentation::kBit);
