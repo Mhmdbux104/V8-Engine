@@ -5,6 +5,7 @@
 #include "src/objects/simd.h"
 
 #include "src/base/cpu.h"
+#include "src/codegen/cpu-features.h"
 #include "src/objects/compressed-slots.h"
 #include "src/objects/fixed-array-inl.h"
 #include "src/objects/heap-number-inl.h"
@@ -39,8 +40,7 @@ enum class SimdKinds { kSSE, kNeon, kAVX2, kNone };
 
 inline SimdKinds get_vectorization_kind() {
 #ifdef __SSE3__
-  static base::CPU cpu;
-  if (cpu.has_avx2()) {
+  if (CpuFeatures::IsSupported(AVX2)) {
     return SimdKinds::kAVX2;
   } else {
     // No need for a runtime check since we do not support x86/x64 CPUs without
