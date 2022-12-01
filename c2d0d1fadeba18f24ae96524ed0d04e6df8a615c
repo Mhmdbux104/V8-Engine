@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3494d803_f3204040",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541502
+      },
+      "writtenOn": "2022-12-01T10:44:06Z",
+      "side": 1,
+      "message": "Hi Benedikt,\n\nafter talking to you about this change I hope you can help us a little.\n\nIt seems like all the information we need is more in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/call-site-info.h;l\u003d23;drc\u003d2df668b7cbf6c1d0766b6ee0ae8147adc8830f2e\nBut I did not find any way to reach it from this position of the code (also not from the part of blink Code that we want to support with this change).\n\nI would appreciate your opinion on this!",
+      "revId": "c2d0d1fadeba18f24ae96524ed0d04e6df8a615c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c40e5d6d_3f251de5",
