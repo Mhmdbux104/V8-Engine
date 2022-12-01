@@ -12,6 +12,9 @@ import time
 from . import base
 from . import util
 
+from clusterfuzz.stacktraces import CrashInfo
+from clusterfuzz.stacktraces import StackParser
+
 
 def print_failure_header(test, is_flaky=False):
   text = [test.full_name]
@@ -342,26 +345,6 @@ class MonochromeProgressIndicator(CompactProgressIndicator):
 
   def _clear_line(self, last_length):
     print(("\r" + (" " * last_length) + "\r"), end='')
-
-
-class CrashInfo:
-  """Parsed crash information."""
-
-  def __init__(self):
-    self.crash_stacktrace = ''
-    self.crash_type = 'Dummy Type'
-    self.crash_state = 'Dummy State'
-
-
-class StackParser:
-  """Stack parser."""
-
-  def parse(self, stacktrace: str) -> CrashInfo:
-    """Parse a stacktrace."""
-    state = CrashInfo()
-    state.crash_stacktrace = stacktrace
-
-    return state
 
 
 class JsonTestProgressIndicator(ProgressIndicator):
