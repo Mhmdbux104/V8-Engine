@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "c70b474240c2af8f8fb62e46417b62525476941c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045b42c2_0c59b559",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-02T13:36:48Z",
+      "side": 1,
+      "message": "LGTM, one minor issue with the test case but I don\u0027t see an easy solution.",
+      "revId": "c70b474240c2af8f8fb62e46417b62525476941c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef51d6b_5e59b23d",
+        "filename": "test/mjsunit/wasm/gc-js-interop-async.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-02T13:36:48Z",
+      "side": 1,
+      "message": "Only parts of the test will be executed with debugger enabled:\nEverything in a `then` / `catch` / `finally` will only be executed after the `d8.debugger.disable()` is called, e.g.:\n```\nnew Promise(resolve \u003d\u003e {\n  console.log(1);\n  return resolve(2);\n}).then((val) \u003d\u003e console.log(val));\nconsole.log(3);\n```\nprints `1`, `3`, `2`.\n\nThis should however already reproduce the given issue as we resolve a wasm object synchronously, e.g. in line 25.\nJust checking if that\u0027s enough for our testing.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 3
+      },
+      "revId": "c70b474240c2af8f8fb62e46417b62525476941c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
