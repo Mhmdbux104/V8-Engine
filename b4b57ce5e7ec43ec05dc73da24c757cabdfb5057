@@ -68,6 +68,24 @@
       "parentUuid": "070e70a4_2c7a72f8",
       "revId": "b4b57ce5e7ec43ec05dc73da24c757cabdfb5057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "130c8fc5_98dd72a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-02T09:51:39Z",
+      "side": 1,
+      "message": "Part of what I mean with inlining is that while the outer function could be stable for optimization early, the inner function could not be stable for optimization at all. This then raises the number of deopts we\u0027ll create. It\u0027s pretty unclear whether optimizing early and not inlining would be good or bad; same for optimizing late and inlining.",
+      "parentUuid": "c917d569_149ed920",
+      "revId": "b4b57ce5e7ec43ec05dc73da24c757cabdfb5057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
