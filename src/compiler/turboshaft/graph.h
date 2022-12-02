@@ -454,6 +454,8 @@ class Graph {
     return *ptr;
   }
 
+  void MarkAsUnused(OpIndex i) { Get(i).saturated_use_count = 0; }
+
   const Block& StartBlock() const { return Get(BlockIndex(0)); }
 
   Block& Get(BlockIndex i) {

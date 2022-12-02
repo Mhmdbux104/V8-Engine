@@ -66,6 +66,10 @@ class Graph;
 // - `OperatorProperties` as either a static constexpr member `properties` or a
 //   non-static method `Properties()` if the properties depend on the particular
 //   operation and not just the opcode.
+// - If `Foo` has non-static Properties and is `required_when_unused`, then set
+//   its `saturated_use_count` to 1 in its constructor. See LoadOp for an
+//   example, and the comment before Operation::SetInitialUseCount for an
+//   explanation.
 
 #define TURBOSHAFT_OPERATION_LIST(V) \
   V(WordBinop)                       \
@@ -264,7 +268,10 @@ struct alignas(OpIndex) Operation {
       : opcode(opcode), input_count(input_count) {
     DCHECK_LE(input_count,
               std::numeric_limits<decltype(this->input_count)>::max());
+    SetInitialUseCount();
   }
+
+  void SetInitialUseCount();
 
   Operation(const Operation&) = delete;
   Operation& operator=(const Operation&) = delete;
@@ -1468,6 +1475,10 @@ struct LoadOp : OperationT<LoadOp> {
     DCHECK_IMPLIES(element_size_log2 > 0, index.valid());
     input(0) = base;
     if (index.valid()) input(1) = index;
+    // If this Load is {required_when_unused}, we set its
+    // {saturated_use_count} to 1 so that they appear alive even without actual
+    // uses.
+    saturated_use_count = Properties().is_required_when_unused;
   }
   static LoadOp& New(Graph* graph, OpIndex base, OpIndex index, Kind kind,
                      MemoryRepresentation loaded_rep,
@@ -1525,6 +1536,9 @@ struct StoreOp : OperationT<StoreOp> {
     input(0) = base;
     input(1) = value;
     if (index.valid()) input(2) = index;
+    // StoreOps are required_when_unused, so we set their {saturated_use_count}
+    // to 1 so that they appear alive even without actual uses.
+    saturated_use_count = 1;
   }
   static StoreOp& New(Graph* graph, OpIndex base, OpIndex index, OpIndex value,
                       Kind kind, MemoryRepresentation stored_rep,
@@ -2117,6 +2131,20 @@ constexpr size_t kOperationSizeDividedBySizeofOpIndexTable[kNumberOfOpcodes] = {
     TURBOSHAFT_OPERATION_LIST(OPERATION_SIZE)
 #undef OPERATION_SIZE
 };
+
+// Once the graph is built, an operation with a `saturated_use_count` of 0 is
+// guaranteed to be unused and can be removed. Thus, to avoid removing
+// operations that never have uses (such as Goto or Branch), we set the
+// `saturated_use_count` of Operations that are `required_when_unused` to 1. If
+// the properties are not static, then the Operations themselves should set
+// their saturared_use_count to 1 if needed (in their constructor).
+inline void Operation::SetInitialUseCount() {
+  if (auto prop = kOperationPropertiesTable[OpcodeIndex(opcode)]) {
+    if (prop->is_required_when_unused) {
+      saturated_use_count = 1;
+    }
+  }
+}
 
 inline base::Vector<const OpIndex> Operation::inputs() const {
   // This is actually undefined behavior, since we use the `this` pointer to
