@@ -50,6 +50,24 @@
       "message": "Hey Tao, I prefer to not land this CL at this moment. We\u0027re currently working on a faster compiler that will more aggressively tier up (Maglev) that will also cover the first run. This is taking some of that space in certain conditions, but requiring longer compiles to get there.\n\nI\u0027m happy to see that there is positive impact from tiering up earlier though!\n\nAnother reason why I don\u0027t really want to go with this approach right now is that it\u0027s unclear to me why this would work well in all scenarios. We do inline, and we don\u0027t take this info transitively into account. We may still deopt. One reason why we might not currently deopt is that we only inline functions with a high enough frequency; and possibly earlier tier up causes us to inline less. I\u0027m not certain that this is what we want though.\n\nThat said, if we don\u0027t manage to find an alternative way of getting this value within a few months, we can reconsider landing it.\n\nI\u0027ll mark it as -1 for now to make it clear we shouldn\u0027t land it right now.",
       "revId": "b4b57ce5e7ec43ec05dc73da24c757cabdfb5057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c917d569_149ed920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-12-02T06:56:29Z",
+      "side": 1,
+      "message": "Thanks for your detail comments!\nI’m ok postpone reconsider this patch to after a few months.\nAbout impaction to function inline, let me share some my considerations.\n1. This patch can limit condition that profiling turbofan compiled JS function without function inline.\n2. Yes, function inline depends on call ***frequency***, the formal is call_frequency \u003d call_count / caller_invocation_count, the min_inlining_frequency threshold is 0.15, so if the function call is linearly occurring, 7 caller invocations (7*0.15 \u003e 1) is enough for inline heuristic making correct decision, we can change the default invocation count threshold to 7. Of course, more caller invocations more precise for judging inline or not and increasing the possibility of callee allocating (because of lazy feedback allocation) and collecting sufficient feedback. It’s a tradeoff, so I suggest let performance number to decide.",
+      "parentUuid": "070e70a4_2c7a72f8",
+      "revId": "b4b57ce5e7ec43ec05dc73da24c757cabdfb5057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
