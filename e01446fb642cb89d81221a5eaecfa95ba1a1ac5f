@@ -118,6 +118,24 @@
       "message": "What about (lazy) recompilation (possibly after code ageing) of functions coming out of debugged code?",
       "revId": "e01446fb642cb89d81221a5eaecfa95ba1a1ac5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a50e24_7adc27b9",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-12-02T10:23:35Z",
+      "side": 1,
+      "message": "This flag is only supposed to be true for code snippets specifically evaluated from the console, so typically that should be eagerly evaluated and not aged. Are you suggesting that instead of only relaxing the lookup of code snippets specifically evaluated by the console, we relax the lookup of both the original code (after recompilation) as well as the code evaluated from the console? Wouldn\u0027t that result in a bytecode mismatch of the original code? Would the debugger still work in that case?",
+      "parentUuid": "75360dca_28965c64",
+      "revId": "e01446fb642cb89d81221a5eaecfa95ba1a1ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
