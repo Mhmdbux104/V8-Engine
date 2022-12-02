@@ -317,10 +317,12 @@ V8_INLINE size_t Sweeper::FreeAndProcessFreedMemory(
   CHECK_GT(free_end, free_start);
   size_t freed_bytes = 0;
   size_t size = static_cast<size_t>(free_end - free_start);
-  if (free_space_treatment_mode == FreeSpaceTreatmentMode::kZapFreeSpace) {
-    ZapCode(free_start, size);
-  }
-  page->heap()->CreateFillerObjectAtSweeper(free_start, static_cast<int>(size));
+  const ClearFreedMemoryMode clear_memory_mode =
+      free_space_treatment_mode == FreeSpaceTreatmentMode::kZapFreeSpace
+          ? ClearFreedMemoryMode::kClearFreedMemory
+          : ClearFreedMemoryMode::kDontClearFreedMemory;
+  page->heap()->CreateFillerObjectAtSweeper(free_start, static_cast<int>(size),
+                                            clear_memory_mode);
   freed_bytes = reinterpret_cast<PagedSpaceBase*>(space)->UnaccountedFree(
       free_start, size);
   if (should_reduce_memory_) page->DiscardUnusedMemory(free_start, size);
