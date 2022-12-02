@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16f7b7d_4a415268",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-02T07:31:43Z",
+      "side": 1,
+      "message": "See https://crbug.com/v8/13548#c17 no how to solve this. The name here is now misleading, since this is the config that keeps it on below.",
+      "range": {
+        "startLine": 603,
+        "startChar": 7,
+        "endLine": 603,
+        "endChar": 32
+      },
+      "revId": "0acd4c462edf2f02abcdad901e322a51efd618e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
