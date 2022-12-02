@@ -16,6 +16,29 @@
       "message": "PTALA",
       "revId": "c5ad8f4f2351c19016d6cd4bc249ddb29280dabc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50aea1d6_eba71f01",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-02T14:59:02Z",
+      "side": 1,
+      "message": "Are you sure this one is atomic? From what I can tell from looking at the code, it\u0027s not atomic.\n(If you\u0027re still not able to repro, I can test this patch later)",
+      "range": {
+        "startLine": 321,
+        "startChar": 31,
+        "endLine": 321,
+        "endChar": 39
+      },
+      "revId": "c5ad8f4f2351c19016d6cd4bc249ddb29280dabc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
