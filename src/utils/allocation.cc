@@ -346,20 +346,40 @@ bool VirtualMemoryCage::InitReservation(
     base_ = reservation_.address() + params.base_bias_size;
   } else if (params.base_alignment == ReservationParams::kAnyBaseAlignment ||
              params.base_bias_size == 0) {
-    // When the base doesn't need to be aligned or when the requested
-    // base_bias_size is zero, the virtual memory reservation fails only
-    // due to OOM.
-    Address hint =
-        RoundDown(params.requested_start_hint,
-                  RoundUp(params.base_alignment, allocate_page_size));
-    VirtualMemory reservation(params.page_allocator, params.reservation_size,
-                              reinterpret_cast<void*>(hint),
-                              params.base_alignment, params.jit);
-    if (!reservation.IsReserved()) return false;
+    if (V8_EXTERNAL_CODE_SPACE_BOOL &&
+        params.jit == JitPermission::kMapAsJittable) {
+#ifdef V8_EXTERNAL_CODE_SPACE
+      VirtualMemory reservation(params.page_allocator, size_t{8} * GB, nullptr,
+                                params.base_alignment, params.jit);
+      if (!reservation.IsReserved()) return false;
+      // Allocate region at the end of the 4GB size 4GB-aligned region.
+      Address address = RoundUp(reservation.address(), size_t{4} * GB) -
+                        (intptr_t{1} << kPageSizeBits) * 2;
+      if (address < reservation.address()) {
+        address += size_t{4} * GB;
+      }
+      CHECK(reservation.InVM(address, params.reservation_size));
+      reservation_ = std::move(reservation);
+      base_ = address + params.base_bias_size;
+#else
+      UNREACHABLE();
+#endif
+    } else {
+      // When the base doesn't need to be aligned or when the requested
+      // base_bias_size is zero, the virtual memory reservation fails only
+      // due to OOM.
+      Address hint =
+          RoundDown(params.requested_start_hint,
+                    RoundUp(params.base_alignment, allocate_page_size));
+      VirtualMemory reservation(params.page_allocator, params.reservation_size,
+                                reinterpret_cast<void*>(hint),
+                                params.base_alignment, params.jit);
+      if (!reservation.IsReserved()) return false;
 
-    reservation_ = std::move(reservation);
-    base_ = reservation_.address() + params.base_bias_size;
-    CHECK_EQ(reservation_.size(), params.reservation_size);
+      reservation_ = std::move(reservation);
+      base_ = reservation_.address() + params.base_bias_size;
+      CHECK_EQ(reservation_.size(), params.reservation_size);
+    }
   } else {
     // Otherwise, we need to try harder by first overreserving in hopes of
     // finding a correctly aligned address within the larger reservation.
