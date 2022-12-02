@@ -63,6 +63,30 @@
       },
       "revId": "c5ad8f4f2351c19016d6cd4bc249ddb29280dabc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eab9a74_08f58b1e",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-12-02T15:12:05Z",
+      "side": 1,
+      "message": "* TSAN doesn\u0027t see those.",
+      "parentUuid": "77c6ec43_e7b8529a",
+      "range": {
+        "startLine": 321,
+        "startChar": 31,
+        "endLine": 321,
+        "endChar": 39
+      },
+      "revId": "c5ad8f4f2351c19016d6cd4bc249ddb29280dabc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
