@@ -435,7 +435,9 @@ bool String::MakeExternal(v8::String::ExternalStringResource* resource) {
   // Read-only strings cannot be made external, since that would mutate the
   // string.
   if (IsReadOnlyHeapObject(*this)) return false;
-  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  Isolate* isolate = Isolate::Current();
+  DCHECK_IMPLIES(!InSharedWritableHeap(),
+                 GetIsolateFromWritableObject(*this) == isolate);
   if (IsShared(isolate)) {
     return MarkForExternalizationDuringGC(isolate, resource);
   }
