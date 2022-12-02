@@ -58,12 +58,12 @@ class V8_EXPORT_PRIVATE AsyncStreamingDecoder : public StreamingDecoder {
           bytes_(base::OwnedVector<uint8_t>::NewForOverwrite(
               1 + length_bytes.length() + payload_length)),
           payload_offset_(1 + length_bytes.length()) {
-      bytes_.start()[0] = id;
-      memcpy(bytes_.start() + 1, &length_bytes.first(), length_bytes.length());
+      bytes_.begin()[0] = id;
+      memcpy(bytes_.begin() + 1, &length_bytes.first(), length_bytes.length());
     }
 
     SectionCode section_code() const {
-      return static_cast<SectionCode>(bytes_.start()[0]);
+      return static_cast<SectionCode>(bytes_.begin()[0]);
     }
 
     base::Vector<const uint8_t> GetCode(WireBytesRef ref) const final {
@@ -286,7 +286,7 @@ void AsyncStreamingDecoder::Finish(bool can_use_compiled_module) {
 
   base::OwnedVector<uint8_t> bytes =
       base::OwnedVector<uint8_t>::NewForOverwrite(total_size_);
-  uint8_t* cursor = bytes.start();
+  uint8_t* cursor = bytes.begin();
   {
 #define BYTES(x) (x & 0xFF), (x >> 8) & 0xFF, (x >> 16) & 0xFF, (x >> 24) & 0xFF
     uint8_t module_header[]{BYTES(kWasmMagic), BYTES(kWasmVersion)};
@@ -295,7 +295,7 @@ void AsyncStreamingDecoder::Finish(bool can_use_compiled_module) {
     cursor += arraysize(module_header);
   }
   for (const auto& buffer : section_buffers_) {
-    DCHECK_LE(cursor - bytes.start() + buffer->length(), total_size_);
+    DCHECK_LE(cursor - bytes.begin() + buffer->length(), total_size_);
     memcpy(cursor, buffer->bytes().begin(), buffer->length());
     cursor += buffer->length();
   }
