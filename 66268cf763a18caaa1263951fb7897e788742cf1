@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a9956e_91068c0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-02T19:51:24Z",
+      "side": 1,
+      "message": "Looks mostly good to me, but there are some details that I don\u0027t understand. Not sure if it would make sense for someone else to review or if my not-100%-confident LGTM is enough.",
+      "revId": "66268cf763a18caaa1263951fb7897e788742cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a64ac2f_6680714f",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1808,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-02T19:51:24Z",
+      "side": 1,
+      "message": "Why do you need this? Would it make sense to add a comment?",
+      "range": {
+        "startLine": 1805,
+        "startChar": 4,
+        "endLine": 1808,
+        "endChar": 5
+      },
+      "revId": "66268cf763a18caaa1263951fb7897e788742cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
