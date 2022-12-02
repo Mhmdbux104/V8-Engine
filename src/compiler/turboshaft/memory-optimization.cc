@@ -7,7 +7,7 @@
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/compiler/linkage.h"
 
-namespace v8 ::internal::compiler::turboshaft {
+namespace v8::internal::compiler::turboshaft {
 
 const TSCallDescriptor* CreateAllocateBuiltinDescriptor(Zone* zone) {
   return TSCallDescriptor::Create(
@@ -19,7 +19,7 @@ const TSCallDescriptor* CreateAllocateBuiltinDescriptor(Zone* zone) {
       zone);
 }
 
-void MemoryAnalyzer::Run() {
+inline void MemoryAnalyzer::Run() {
   block_states[current_block] = BlockState{};
   BlockIndex end = BlockIndex(input_graph.block_count());
   while (current_block < end) {
@@ -35,7 +35,11 @@ void MemoryAnalyzer::Run() {
   }
 }
 
-void MemoryAnalyzer::Process(const Operation& op) {
+inline void MemoryAnalyzer::Process(const Operation& op) {
+  if (assembler->ShouldSkipOperation(op, input_graph.Index(op))) {
+    return;
+  }
+
   if (auto* alloc = op.TryCast<AllocateOp>()) {
     ProcessAllocation(*alloc);
     return;
@@ -56,7 +60,7 @@ void MemoryAnalyzer::Process(const Operation& op) {
 // Update the successor block states based on the state of the current block.
 // For loop backedges, we need to re-start the analysis from the loop header
 // unless the backedge state is unchanged.
-void MemoryAnalyzer::ProcessBlockTerminator(const Operation& op) {
+inline void MemoryAnalyzer::ProcessBlockTerminator(const Operation& op) {
   if (auto* goto_op = op.TryCast<GotoOp>()) {
     if (input_graph.IsLoopBackedge(*goto_op)) {
       base::Optional<BlockState>& target_state =
@@ -78,7 +82,8 @@ void MemoryAnalyzer::ProcessBlockTerminator(const Operation& op) {
       // speculation resulting in processing the loop twice.
       for (const Operation& op :
            input_graph.operations(*goto_op->destination)) {
-        if (op.Properties().can_allocate) {
+        if (op.Properties().can_allocate &&
+            !assembler->ShouldSkipOperation(op, input_graph.Index(op))) {
           state = BlockState();
           break;
         }
@@ -93,10 +98,11 @@ void MemoryAnalyzer::ProcessBlockTerminator(const Operation& op) {
 // We try to merge the new allocation into a previous dominating allocation.
 // We also allow folding allocations across blocks, as long as there is a
 // dominating relationship.
-void MemoryAnalyzer::ProcessAllocation(const AllocateOp& alloc) {
+inline void MemoryAnalyzer::ProcessAllocation(const AllocateOp& alloc) {
   if (ShouldSkipOptimizationStep()) return;
   base::Optional<uint64_t> new_size;
-  if (auto* size = input_graph.Get(alloc.size()).TryCast<ConstantOp>()) {
+  if (auto* size =
+          input_graph.Get(alloc.size()).template TryCast<ConstantOp>()) {
     new_size = size->integral();
   }
   // If the new allocation has a static size and is of the same type, then we
@@ -124,7 +130,7 @@ void MemoryAnalyzer::ProcessAllocation(const AllocateOp& alloc) {
   folded_into.erase(&alloc);
 }
 
-void MemoryAnalyzer::ProcessStore(OpIndex store, OpIndex object) {
+inline void MemoryAnalyzer::ProcessStore(OpIndex store, OpIndex object) {
   if (SkipWriteBarrier(input_graph.Get(object))) {
     skipped_write_barriers.insert(store);
   } else {
@@ -134,17 +140,15 @@ void MemoryAnalyzer::ProcessStore(OpIndex store, OpIndex object) {
   }
 }
 
-void MemoryAnalyzer::MergeCurrentStateIntoSuccessor(const Block* successor) {
+inline void MemoryAnalyzer::MergeCurrentStateIntoSuccessor(
+    const Block* successor) {
   base::Optional<BlockState>& target_state = block_states[successor->index()];
   if (!target_state.has_value()) {
     target_state = state;
     return;
   }
   // All predecessors need to have the same last allocation for us to continue
-  // folding into it. This is only true when all the predecessors don't do any
-  // allocations and have the same ancestor that does an allocation (and there
-  // is no allocation on the path from the predecessors to their allocating
-  // common ancestor).
+  // folding into it.
   if (target_state->last_allocation != state.last_allocation) {
     target_state = BlockState();
     return;
