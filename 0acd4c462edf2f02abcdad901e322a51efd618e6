@@ -22,6 +22,30 @@
       },
       "revId": "0acd4c462edf2f02abcdad901e322a51efd618e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e27521_e21f1c00",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-02T07:32:10Z",
+      "side": 1,
+      "message": "* on how to solve this",
+      "parentUuid": "b16f7b7d_4a415268",
+      "range": {
+        "startLine": 603,
+        "startChar": 7,
+        "endLine": 603,
+        "endChar": 32
+      },
+      "revId": "0acd4c462edf2f02abcdad901e322a51efd618e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
