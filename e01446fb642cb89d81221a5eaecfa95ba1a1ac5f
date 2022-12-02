@@ -106,6 +106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "304dca70_41600b43",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2983,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-12-02T10:38:19Z",
+      "side": 1,
+      "message": "Oh, I think I misunderstood, do you mean that we should always do dynamic lookups for code evaluated from the console?\n\n```\nclass A {\n  #a \u003d \u0027test\u0027;\n} \n\nclass B {\n  #a \u003d \u0027test\u0027;\n  constructor(obj) {\n    // Evaluating obj.#a from the console here should throw if obj already has\n    // another #a, which means we should not bind obj.#a immediately to the #a\n    // in the outer scope and need to defer to a check at runtime.\n  }\n}\n\nnew B(new A);\n```",
+      "parentUuid": "ad7b9345_3fb0267a",
+      "revId": "e01446fb642cb89d81221a5eaecfa95ba1a1ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0754dbb_ee6f6ab4",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 21
