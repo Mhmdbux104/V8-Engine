@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96801b2b_d4fe1154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-02T14:16:32Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "2346be4705a2e3691fdaa7d7fe7799199524ca7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073015c9_3c2dbd96",
+        "filename": "src/maglev/maglev-ir-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-02T14:16:32Z",
+      "side": 1,
+      "message": "Nit: rename the comment \"Value location constraints helpers\"?",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 27
+      },
+      "revId": "2346be4705a2e3691fdaa7d7fe7799199524ca7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
