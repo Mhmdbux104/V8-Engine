@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61df0bf_94026656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-02T09:48:16Z",
+      "side": 1,
+      "message": "thanks!\n\n(oops, accidentally removed reviewers, adding them back, in case you want to have a look)",
+      "revId": "6e8c9074dcd40841f6bfccca01ddf7823d634982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
