@@ -39,6 +39,30 @@
       },
       "revId": "c5ad8f4f2351c19016d6cd4bc249ddb29280dabc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c6ec43_e7b8529a",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-12-02T15:11:28Z",
+      "side": 1,
+      "message": "AFAICT this should fix the TSAN race since the stores happen through inline assembly on x86/x64 and TSAN see those. And those are the platforms we use TSAN on.",
+      "parentUuid": "50aea1d6_eba71f01",
+      "range": {
+        "startLine": 321,
+        "startChar": 31,
+        "endLine": 321,
+        "endChar": 39
+      },
+      "revId": "c5ad8f4f2351c19016d6cd4bc249ddb29280dabc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
