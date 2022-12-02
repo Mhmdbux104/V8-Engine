@@ -5703,6 +5703,7 @@ void WasmGraphBuilder::BrOnEq(Node* object, Node* /*rtt*/,
   BrOnCastAbs(match_control, match_effect, no_match_control, no_match_effect,
               [=](Callbacks callbacks) -> void {
                 if (config.from.is_nullable()) {
+                  // FIXME(mliedtke): Handle null_succeeds!
                   callbacks.fail_if(gasm_->IsNull(object), BranchHint::kFalse);
                 }
                 callbacks.succeed_if(gasm_->IsI31(object), BranchHint::kFalse);
@@ -5747,6 +5748,7 @@ void WasmGraphBuilder::BrOnStruct(Node* object, Node* /*rtt*/,
                                   Node** match_control, Node** match_effect,
                                   Node** no_match_control,
                                   Node** no_match_effect) {
+  // FIXME(mliedtke): Handle null_succeeds!
   bool null_succeeds = false;
   BrOnCastAbs(match_control, match_effect, no_match_control, no_match_effect,
               [=](Callbacks callbacks) -> void {
@@ -5787,6 +5789,7 @@ void WasmGraphBuilder::BrOnArray(Node* object, Node* /*rtt*/,
                                  Node** match_control, Node** match_effect,
                                  Node** no_match_control,
                                  Node** no_match_effect) {
+  // FIXME(mliedtke): Handle null_succeeds!
   bool null_succeeds = false;
   BrOnCastAbs(match_control, match_effect, no_match_control, no_match_effect,
               [=](Callbacks callbacks) -> void {
@@ -5827,6 +5830,7 @@ void WasmGraphBuilder::BrOnI31(Node* object, Node* /* rtt */,
                                Node** match_control, Node** match_effect,
                                Node** no_match_control,
                                Node** no_match_effect) {
+  // FIXME(mliedtke): Handle null_succeeds!
   gasm_->Branch(gasm_->IsI31(object), match_control, no_match_control,
                 BranchHint::kTrue);
   SetControl(*no_match_control);
