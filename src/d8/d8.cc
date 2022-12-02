@@ -465,8 +465,9 @@ CounterCollection* Shell::counters_ = &local_counters_;
 base::LazyMutex Shell::context_mutex_;
 const base::TimeTicks Shell::kInitialTicks = base::TimeTicks::Now();
 Global<Function> Shell::stringify_function_;
-Global<Function> Shell::profile_end_callback_;
-Global<Context> Shell::profile_end_callback_context_;
+std::unordered_map<Isolate*, Global<Function>> Shell::profile_end_callback_;
+std::unordered_map<Isolate*, Global<Context>>
+    Shell::profile_end_callback_context_;
 base::LazyMutex Shell::workers_mutex_;
 bool Shell::allow_new_workers_ = true;
 std::unordered_set<std::shared_ptr<Worker>> Shell::running_workers_;
@@ -2519,14 +2520,20 @@ void Shell::ProfilerSetOnProfileEndListener(
     isolate->ThrowError("The OnProfileEnd listener has to be a function");
     return;
   }
-  profile_end_callback_.Reset(isolate, args[0].As<Function>());
-  profile_end_callback_context_.Reset(isolate, isolate->GetCurrentContext());
+  profile_end_callback_[isolate].Reset(isolate, args[0].As<Function>());
+  profile_end_callback_context_[isolate].Reset(isolate,
+                                               isolate->GetCurrentContext());
 }
 
-bool Shell::HasOnProfileEndListener() {
-  CHECK_EQ(profile_end_callback_.IsEmpty(),
-           profile_end_callback_context_.IsEmpty());
-  return !profile_end_callback_.IsEmpty();
+bool Shell::HasOnProfileEndListener(Isolate* isolate) {
+  CHECK_EQ(profile_end_callback_[isolate].IsEmpty(),
+           profile_end_callback_context_[isolate].IsEmpty());
+  return !profile_end_callback_[isolate].IsEmpty();
+}
+
+void Shell::ResetOnProfileEndListener(Isolate* isolate) {
+  profile_end_callback_[isolate].Reset();
+  profile_end_callback_context_[isolate].Reset();
 }
 
 void Shell::ProfilerTriggerSample(
@@ -2539,19 +2546,18 @@ void Shell::ProfilerTriggerSample(
 }
 
 void Shell::TriggerOnProfileEndListener(Isolate* isolate, std::string profile) {
-  CHECK(HasOnProfileEndListener());
+  CHECK(HasOnProfileEndListener(isolate));
   Local<Value> argv[1] = {
       String::NewFromUtf8(isolate, profile.c_str()).ToLocalChecked()};
-  Local<Context> context = profile_end_callback_context_.Get(isolate);
+  Local<Context> context = profile_end_callback_context_[isolate].Get(isolate);
   TryCatch try_catch(isolate);
   try_catch.SetVerbose(true);
-  USE(profile_end_callback_.Get(isolate)->Call(context, Undefined(isolate), 1,
-                                               argv));
+  USE(profile_end_callback_[isolate].Get(isolate)->Call(
+      context, Undefined(isolate), 1, argv));
   // The profiler callback may have been set up on a worker. We reset the
   // callbacks now to avoid problems in the shutdown sequence of the worker and
   // the main thread.
-  profile_end_callback_.Reset();
-  profile_end_callback_context_.Reset();
+  ResetOnProfileEndListener(isolate);
 }
 
 void WriteToFile(FILE* file, const v8::FunctionCallbackInfo<v8::Value>& args) {
@@ -4482,6 +4488,7 @@ void SourceGroup::ExecuteInThread() {
     done_semaphore_.Signal();
   }
 
+  Shell::ResetOnProfileEndListener(isolate);
   isolate->Dispose();
 }
 
@@ -5926,6 +5933,7 @@ int Shell::Main(int argc, char* argv[]) {
 
             result = RunMain(isolate2, false);
           }
+          ResetOnProfileEndListener(isolate2);
           isolate2->Dispose();
         }
 
@@ -5974,8 +5982,7 @@ int Shell::Main(int argc, char* argv[]) {
       cached_code_map_.clear();
       evaluation_context_.Reset();
       stringify_function_.Reset();
-      profile_end_callback_.Reset();
-      profile_end_callback_context_.Reset();
+      ResetOnProfileEndListener(isolate);
       CollectGarbage(isolate);
 #ifdef V8_FUZZILLI
       // Send result to parent (fuzzilli) and reset edge guards.
