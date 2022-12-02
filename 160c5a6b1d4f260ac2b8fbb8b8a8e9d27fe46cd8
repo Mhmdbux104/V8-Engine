@@ -16,6 +16,24 @@
       "message": "Can you PTAL. I couldn\u0027t reproduce the TSAN failure yet so can\u0027t check if it fixes it as well.",
       "revId": "160c5a6b1d4f260ac2b8fbb8b8a8e9d27fe46cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "405e1b4d_b44f5a61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-02T11:58:28Z",
+      "side": 1,
+      "message": "I just realized I also enabled MinorMC everywhere locally, so it wasn\u0027t part of the command line. Maybe that\u0027s required for the repro.\nThat would mean that it\u0027s likely specific to new space sweeping.",
+      "parentUuid": "06c4b5ec_9fe6583f",
+      "revId": "160c5a6b1d4f260ac2b8fbb8b8a8e9d27fe46cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
