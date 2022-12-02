@@ -16,6 +16,75 @@
       "message": "Hi Tobias, thanks for your comments! The PendingLoopPhis look bad now, imo, so ptal. Surprisingly, nothing crashes.",
       "revId": "cc0378e6597fb8cd94db79d01180133fa6bb32bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a674da57_bcd48de9",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-02T16:06:29Z",
+      "side": 1,
+      "message": "This will never work, since the blocks in the `output_graph` are in the future and therefore not filled yet. Instead, we should look at the corresponding blocks in the input graph. We do something similar in `ReduceGoto`.",
+      "range": {
+        "startLine": 208,
+        "startChar": 7,
+        "endLine": 208,
+        "endChar": 54
+      },
+      "revId": "cc0378e6597fb8cd94db79d01180133fa6bb32bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ffe5ef_c334fa15",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-02T16:06:29Z",
+      "side": 1,
+      "message": "Yes, that\u0027s certainly possible and we should check for that.",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 30
+      },
+      "revId": "cc0378e6597fb8cd94db79d01180133fa6bb32bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c055d52_45ac4e9f",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-02T16:06:29Z",
+      "side": 1,
+      "message": "This is the wrong place and not necessary. Instead, we should avoid emitting a `PendingLoopPhi` in the first place if it refers to itself in the input graph.",
+      "range": {
+        "startLine": 609,
+        "startChar": 8,
+        "endLine": 614,
+        "endChar": 16
+      },
+      "revId": "cc0378e6597fb8cd94db79d01180133fa6bb32bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
