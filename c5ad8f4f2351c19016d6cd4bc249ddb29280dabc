@@ -87,6 +87,30 @@
       },
       "revId": "c5ad8f4f2351c19016d6cd4bc249ddb29280dabc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48680857_5c8d6da4",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-02T17:58:31Z",
+      "side": 1,
+      "message": "I agree that it resolves the race from TSan\u0027s perspective, but I\u0027m concerned that it\u0027s just hiding the writes from TSan rather than actually fixing the race by making the writes atomic. If I understand correctly, the current patchset is equivalent to annotating `ZapCode` with `__attribute__((no_sanitize_thread))`.\nDo you think this is more preferable than replacing std::memset with a variant that uses std::atomic (that we will need to introduce obviously)?",
+      "parentUuid": "9eab9a74_08f58b1e",
+      "range": {
+        "startLine": 321,
+        "startChar": 31,
+        "endLine": 321,
+        "endChar": 39
+      },
+      "revId": "c5ad8f4f2351c19016d6cd4bc249ddb29280dabc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
