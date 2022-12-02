@@ -1884,11 +1884,20 @@ TEST_F(ValueSerializerTest, RoundTripArrayBuffer) {
   ASSERT_TRUE(value->IsArrayBuffer());
   EXPECT_EQ(0u, ArrayBuffer::Cast(*value)->ByteLength());
   ExpectScriptTrue("Object.getPrototypeOf(result) === ArrayBuffer.prototype");
+  // TODO(v8:11111): Use API functions for testing max_byte_length and resizable
+  // once they're exposed via the API.
+  i::Handle<i::JSArrayBuffer> array_buffer =
+      Utils::OpenHandle(ArrayBuffer::Cast(*value));
+  EXPECT_EQ(0u, array_buffer->max_byte_length());
+  EXPECT_EQ(false, array_buffer->is_resizable_by_js());
 
   value = RoundTripTest("new Uint8Array([0, 128, 255]).buffer");
   ASSERT_TRUE(value->IsArrayBuffer());
   EXPECT_EQ(3u, ArrayBuffer::Cast(*value)->ByteLength());
   ExpectScriptTrue("new Uint8Array(result).toString() === '0,128,255'");
+  array_buffer = Utils::OpenHandle(ArrayBuffer::Cast(*value));
+  EXPECT_EQ(3u, array_buffer->max_byte_length());
+  EXPECT_EQ(false, array_buffer->is_resizable_by_js());
 
   value =
       RoundTripTest("({ a: new ArrayBuffer(), get b() { return this.a; }})");
@@ -1896,31 +1905,50 @@ TEST_F(ValueSerializerTest, RoundTripArrayBuffer) {
   ExpectScriptTrue("result.a === result.b");
 }
 
+TEST_F(ValueSerializerTest, RoundTripResizableArrayBuffer) {
+  bool old_harmony_rab_gsab = i::v8_flags.harmony_rab_gsab;
+  i::v8_flags.harmony_rab_gsab = true;
+
+  Local<Value> value =
+      RoundTripTest("new ArrayBuffer(100, {maxByteLength: 200})");
+  ASSERT_TRUE(value->IsArrayBuffer());
+  EXPECT_EQ(100u, ArrayBuffer::Cast(*value)->ByteLength());
+
+  // TODO(v8:11111): Use API functions for testing max_byte_length and resizable
+  // once they're exposed via the API.
+  i::Handle<i::JSArrayBuffer> array_buffer =
+      Utils::OpenHandle(ArrayBuffer::Cast(*value));
+  EXPECT_EQ(200u, array_buffer->max_byte_length());
+  EXPECT_EQ(true, array_buffer->is_resizable_by_js());
+
+  i::v8_flags.harmony_rab_gsab = old_harmony_rab_gsab;
+}
+
 TEST_F(ValueSerializerTest, DecodeArrayBuffer) {
-  DecodeTestFutureVersions(
-      {0xFF, 0x09, 0x3F, 0x00, 0x42, 0x00}, [this](Local<Value> value) {
+  DecodeTestUpToVersion(
+      15, {0xFF, 0x09, 0x3F, 0x00, 0x42, 0x00}, [this](Local<Value> value) {
         ASSERT_TRUE(value->IsArrayBuffer());
         EXPECT_EQ(0u, ArrayBuffer::Cast(*value)->ByteLength());
         ExpectScriptTrue(
             "Object.getPrototypeOf(result) === ArrayBuffer.prototype");
       });
 
-  DecodeTestFutureVersions(
-      {0xFF, 0x09, 0x3F, 0x00, 0x42, 0x03, 0x00, 0x80, 0xFF, 0x00},
+  DecodeTestUpToVersion(
+      15, {0xFF, 0x09, 0x3F, 0x00, 0x42, 0x03, 0x00, 0x80, 0xFF, 0x00},
       [this](Local<Value> value) {
         ASSERT_TRUE(value->IsArrayBuffer());
         EXPECT_EQ(3u, ArrayBuffer::Cast(*value)->ByteLength());
         ExpectScriptTrue("new Uint8Array(result).toString() === '0,128,255'");
       });
 
-  DecodeTestFutureVersions(
-      {0xFF, 0x09, 0x3F, 0x00, 0x6F, 0x3F, 0x01, 0x53, 0x01,
-       0x61, 0x3F, 0x01, 0x42, 0x00, 0x3F, 0x02, 0x53, 0x01,
-       0x62, 0x3F, 0x02, 0x5E, 0x01, 0x7B, 0x02, 0x00},
-      [this](Local<Value> value) {
-        ExpectScriptTrue("result.a instanceof ArrayBuffer");
-        ExpectScriptTrue("result.a === result.b");
-      });
+  DecodeTestUpToVersion(15,
+                        {0xFF, 0x09, 0x3F, 0x00, 0x6F, 0x3F, 0x01, 0x53, 0x01,
+                         0x61, 0x3F, 0x01, 0x42, 0x00, 0x3F, 0x02, 0x53, 0x01,
+                         0x62, 0x3F, 0x02, 0x5E, 0x01, 0x7B, 0x02, 0x00},
+                        [this](Local<Value> value) {
+                          ExpectScriptTrue("result.a instanceof ArrayBuffer");
+                          ExpectScriptTrue("result.a === result.b");
+                        });
 }
 
 TEST_F(ValueSerializerTest, DecodeInvalidArrayBuffer) {
@@ -2026,14 +2054,20 @@ TEST_F(ValueSerializerTestWithArrayBufferTransfer,
 TEST_F(ValueSerializerTest, RoundTripTypedArray) {
   // Check that the right type comes out the other side for every kind of typed
   // array.
+  // TODO(v8:11111): Use API functions for testing is_length_tracking and
+  // is_backed_by_rab, once they're exposed via the API.
   Local<Value> value;
+  i::Handle<i::JSTypedArray> i_ta;
 #define TYPED_ARRAY_ROUND_TRIP_TEST(Type, type, TYPE, ctype)             \
   value = RoundTripTest("new " #Type "Array(2)");                        \
   ASSERT_TRUE(value->Is##Type##Array());                                 \
   EXPECT_EQ(2u * sizeof(ctype), TypedArray::Cast(*value)->ByteLength()); \
   EXPECT_EQ(2u, TypedArray::Cast(*value)->Length());                     \
   ExpectScriptTrue("Object.getPrototypeOf(result) === " #Type            \
-                   "Array.prototype");
+                   "Array.prototype");                                   \
+  i_ta = v8::Utils::OpenHandle(TypedArray::Cast(*value));                \
+  EXPECT_EQ(false, i_ta->is_length_tracking());                          \
+  EXPECT_EQ(false, i_ta->is_backed_by_rab());
 
   TYPED_ARRAYS(TYPED_ARRAY_ROUND_TRIP_TEST)
 #undef TYPED_ARRAY_ROUND_TRIP_TEST
@@ -2066,10 +2100,39 @@ TEST_F(ValueSerializerTest, RoundTripTypedArray) {
   ExpectScriptTrue("result.f32.length === 5");
 }
 
+TEST_F(ValueSerializerTest, RoundTripRabBackedTypedArray) {
+  bool old_harmony_rab_gsab = i::v8_flags.harmony_rab_gsab;
+  i::v8_flags.harmony_rab_gsab = true;
+  // Check that the right type comes out the other side for every kind of typed
+  // array.
+  // TODO(v8:11111): Use API functions for testing is_length_tracking and
+  // is_backed_by_rab, once they're exposed via the API.
+  Local<Value> value;
+  i::Handle<i::JSTypedArray> i_ta;
+#define TYPED_ARRAY_ROUND_TRIP_TEST(Type, type, TYPE, ctype)          \
+  value = RoundTripTest("new " #Type                                  \
+                        "Array(new ArrayBuffer(80, "                  \
+                        "{maxByteLength: 160}))");                    \
+  ASSERT_TRUE(value->Is##Type##Array());                              \
+  EXPECT_EQ(80u, TypedArray::Cast(*value)->ByteLength());             \
+  EXPECT_EQ(80u / sizeof(ctype), TypedArray::Cast(*value)->Length()); \
+  ExpectScriptTrue("Object.getPrototypeOf(result) === " #Type         \
+                   "Array.prototype");                                \
+  i_ta = v8::Utils::OpenHandle(TypedArray::Cast(*value));             \
+  EXPECT_EQ(true, i_ta->is_length_tracking());                        \
+  EXPECT_EQ(true, i_ta->is_backed_by_rab());
+
+  TYPED_ARRAYS(TYPED_ARRAY_ROUND_TRIP_TEST)
+#undef TYPED_ARRAY_ROUND_TRIP_TEST
+
+  i::v8_flags.harmony_rab_gsab = old_harmony_rab_gsab;
+}
+
 TEST_F(ValueSerializerTest, DecodeTypedArray) {
   // Check that the right type comes out the other side for every kind of typed
-  // array (version 14 and above).
-  DecodeTestFutureVersions(
+  // array (version 14 - 15).
+  DecodeTestUpToVersion(
+      15,
       {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x02, 0x00, 0x00, 0x56, 0x42,
        0x00, 0x02, 0x00},
       [this](Local<Value> value) {
@@ -2080,7 +2143,8 @@ TEST_F(ValueSerializerTest, DecodeTypedArray) {
             "Object.getPrototypeOf(result) === Uint8Array.prototype");
       });
 
-  DecodeTestFutureVersions(
+  DecodeTestUpToVersion(
+      15,
       {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x02, 0x00, 0x00, 0x56, 0x62,
        0x00, 0x02, 0x00},
       [this](Local<Value> value) {
@@ -2092,7 +2156,8 @@ TEST_F(ValueSerializerTest, DecodeTypedArray) {
       });
 
 #if defined(V8_TARGET_LITTLE_ENDIAN)
-  DecodeTestFutureVersions(
+  DecodeTestUpToVersion(
+      15,
       {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x04, 0x00, 0x00, 0x00, 0x00,
        0x56, 0x57, 0x00, 0x04, 0x00},
       [this](Local<Value> value) {
@@ -2103,7 +2168,8 @@ TEST_F(ValueSerializerTest, DecodeTypedArray) {
             "Object.getPrototypeOf(result) === Uint16Array.prototype");
       });
 
-  DecodeTestFutureVersions(
+  DecodeTestUpToVersion(
+      15,
       {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x04, 0x00, 0x00, 0x00, 0x00,
        0x56, 0x77, 0x00, 0x04, 0x00},
       [this](Local<Value> value) {
@@ -2114,9 +2180,9 @@ TEST_F(ValueSerializerTest, DecodeTypedArray) {
             "Object.getPrototypeOf(result) === Int16Array.prototype");
       });
 
-  DecodeTestFutureVersions(
-      {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x08, 0x00, 0x00, 0x00,
-       0x00, 0x00, 0x00, 0x00, 0x00, 0x56, 0x44, 0x00, 0x08, 0x00},
+  DecodeTestUpToVersion(
+      15, {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x08, 0x00, 0x00, 0x00,
+           0x00, 0x00, 0x00, 0x00, 0x00, 0x56, 0x44, 0x00, 0x08, 0x00},
       [this](Local<Value> value) {
         ASSERT_TRUE(value->IsUint32Array());
         EXPECT_EQ(8u, TypedArray::Cast(*value)->ByteLength());
@@ -2125,9 +2191,9 @@ TEST_F(ValueSerializerTest, DecodeTypedArray) {
             "Object.getPrototypeOf(result) === Uint32Array.prototype");
       });
 
-  DecodeTestFutureVersions(
-      {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x08, 0x00, 0x00, 0x00,
-       0x00, 0x00, 0x00, 0x00, 0x00, 0x56, 0x64, 0x00, 0x08, 0x00},
+  DecodeTestUpToVersion(
+      15, {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x08, 0x00, 0x00, 0x00,
+           0x00, 0x00, 0x00, 0x00, 0x00, 0x56, 0x64, 0x00, 0x08, 0x00},
       [this](Local<Value> value) {
         ASSERT_TRUE(value->IsInt32Array());
         EXPECT_EQ(8u, TypedArray::Cast(*value)->ByteLength());
@@ -2136,9 +2202,9 @@ TEST_F(ValueSerializerTest, DecodeTypedArray) {
             "Object.getPrototypeOf(result) === Int32Array.prototype");
       });
 
-  DecodeTestFutureVersions(
-      {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x08, 0x00, 0x00, 0x00,
-       0x00, 0x00, 0x00, 0x00, 0x00, 0x56, 0x66, 0x00, 0x08, 0x00},
+  DecodeTestUpToVersion(
+      15, {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x08, 0x00, 0x00, 0x00,
+           0x00, 0x00, 0x00, 0x00, 0x00, 0x56, 0x66, 0x00, 0x08, 0x00},
       [this](Local<Value> value) {
         ASSERT_TRUE(value->IsFloat32Array());
         EXPECT_EQ(8u, TypedArray::Cast(*value)->ByteLength());
@@ -2147,10 +2213,10 @@ TEST_F(ValueSerializerTest, DecodeTypedArray) {
             "Object.getPrototypeOf(result) === Float32Array.prototype");
       });
 
-  DecodeTestFutureVersions(
-      {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x10, 0x00, 0x00,
-       0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-       0x00, 0x00, 0x00, 0x00, 0x56, 0x46, 0x00, 0x10, 0x00},
+  DecodeTestUpToVersion(
+      15, {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x10, 0x00, 0x00,
+           0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+           0x00, 0x00, 0x00, 0x00, 0x56, 0x46, 0x00, 0x10, 0x00},
       [this](Local<Value> value) {
         ASSERT_TRUE(value->IsFloat64Array());
         EXPECT_EQ(16u, TypedArray::Cast(*value)->ByteLength());
@@ -2162,24 +2228,25 @@ TEST_F(ValueSerializerTest, DecodeTypedArray) {
 #endif  // V8_TARGET_LITTLE_ENDIAN
 
   // Check that values of various kinds are suitably preserved.
-  DecodeTestFutureVersions(
-      {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x03, 0x01, 0x80, 0xFF, 0x56,
-       0x42, 0x00, 0x03, 0x00, 0x00},
-      [this](Local<Value> value) {
-        ExpectScriptTrue("result.toString() === '1,128,255'");
-      });
+  DecodeTestUpToVersion(15,
+                        {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x03, 0x01,
+                         0x80, 0xFF, 0x56, 0x42, 0x00, 0x03, 0x00, 0x00},
+                        [this](Local<Value> value) {
+                          ExpectScriptTrue("result.toString() === '1,128,255'");
+                        });
 #if defined(V8_TARGET_LITTLE_ENDIAN)
-  DecodeTestFutureVersions(
+  DecodeTestUpToVersion(
+      15,
       {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x06, 0x00, 0x00, 0x00, 0x01,
        0x00, 0x80, 0x56, 0x77, 0x00, 0x06, 0x00},
       [this](Local<Value> value) {
         ExpectScriptTrue("result.toString() === '0,256,-32768'");
       });
 
-  DecodeTestFutureVersions(
-      {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x10, 0x00, 0x00,
-       0x00, 0x00, 0x00, 0x00, 0x00, 0xBF, 0x00, 0x00, 0xC0, 0x7F,
-       0x00, 0x00, 0x80, 0x7F, 0x56, 0x66, 0x00, 0x10, 0x00},
+  DecodeTestUpToVersion(
+      15, {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x10, 0x00, 0x00,
+           0x00, 0x00, 0x00, 0x00, 0x00, 0xBF, 0x00, 0x00, 0xC0, 0x7F,
+           0x00, 0x00, 0x80, 0x7F, 0x56, 0x66, 0x00, 0x10, 0x00},
       [this](Local<Value> value) {
         ExpectScriptTrue("result.toString() === '0,-0.5,NaN,Infinity'");
       });
@@ -2188,7 +2255,8 @@ TEST_F(ValueSerializerTest, DecodeTypedArray) {
 
   // Array buffer views sharing a buffer should do so on the other side.
   // Similarly, multiple references to the same typed array should be resolved.
-  DecodeTestFutureVersions(
+  DecodeTestUpToVersion(
+      15,
       {0xFF, 0x0E, 0x3F, 0x00, 0x6F, 0x3F, 0x01, 0x53, 0x02, 0x75, 0x38, 0x3F,
        0x01, 0x3F, 0x01, 0x42, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -2395,15 +2463,55 @@ TEST_F(ValueSerializerTest, RoundTripDataView) {
   EXPECT_EQ(4u, DataView::Cast(*value)->Buffer()->ByteLength());
   ExpectScriptTrue("Object.getPrototypeOf(result) === DataView.prototype");
   // TODO(v8:11111): Use API functions for testing is_length_tracking and
-  // is_backed_by_rab, once they're exposed
-  // via the API.
+  // is_backed_by_rab, once they're exposed via the API.
   i::Handle<i::JSDataView> i_dv = v8::Utils::OpenHandle(DataView::Cast(*value));
   EXPECT_EQ(false, i_dv->is_length_tracking());
   EXPECT_EQ(false, i_dv->is_backed_by_rab());
 }
 
+TEST_F(ValueSerializerTest, RoundTripRabBackedDataView) {
+  bool old_harmony_rab_gsab = i::v8_flags.harmony_rab_gsab;
+  i::v8_flags.harmony_rab_gsab = true;
+
+  Local<Value> value = RoundTripTest(
+      "new DataView(new ArrayBuffer(4, {maxByteLength: 8}), 1, 2)");
+  ASSERT_TRUE(value->IsDataView());
+  EXPECT_EQ(1u, DataView::Cast(*value)->ByteOffset());
+  EXPECT_EQ(2u, DataView::Cast(*value)->ByteLength());
+  EXPECT_EQ(4u, DataView::Cast(*value)->Buffer()->ByteLength());
+  ExpectScriptTrue("Object.getPrototypeOf(result) === DataView.prototype");
+  // TODO(v8:11111): Use API functions for testing is_length_tracking and
+  // is_backed_by_rab, once they're exposed via the API.
+  i::Handle<i::JSDataView> i_dv = v8::Utils::OpenHandle(DataView::Cast(*value));
+  EXPECT_EQ(false, i_dv->is_length_tracking());
+  EXPECT_EQ(true, i_dv->is_backed_by_rab());
+
+  i::v8_flags.harmony_rab_gsab = old_harmony_rab_gsab;
+}
+
+TEST_F(ValueSerializerTest, RoundTripRabBackedLengthTrackingDataView) {
+  bool old_harmony_rab_gsab = i::v8_flags.harmony_rab_gsab;
+  i::v8_flags.harmony_rab_gsab = true;
+
+  Local<Value> value =
+      RoundTripTest("new DataView(new ArrayBuffer(4, {maxByteLength: 8}), 1)");
+  ASSERT_TRUE(value->IsDataView());
+  EXPECT_EQ(1u, DataView::Cast(*value)->ByteOffset());
+  EXPECT_EQ(3u, DataView::Cast(*value)->ByteLength());
+  EXPECT_EQ(4u, DataView::Cast(*value)->Buffer()->ByteLength());
+  ExpectScriptTrue("Object.getPrototypeOf(result) === DataView.prototype");
+  // TODO(v8:11111): Use API functions for testing is_length_tracking and
+  // is_backed_by_rab, once they're exposed via the API.
+  i::Handle<i::JSDataView> i_dv = v8::Utils::OpenHandle(DataView::Cast(*value));
+  EXPECT_EQ(true, i_dv->is_length_tracking());
+  EXPECT_EQ(true, i_dv->is_backed_by_rab());
+
+  i::v8_flags.harmony_rab_gsab = old_harmony_rab_gsab;
+}
+
 TEST_F(ValueSerializerTest, DecodeDataView) {
-  DecodeTestFutureVersions(
+  DecodeTestUpToVersion(
+      15,
       {0xFF, 0x0E, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x04, 0x00, 0x00, 0x00, 0x00,
        0x56, 0x3F, 0x01, 0x02, 0x00},
       [this](Local<Value> value) {
