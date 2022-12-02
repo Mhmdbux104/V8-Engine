@@ -54,8 +54,8 @@ TranslationArrayIterator::TranslationArrayIterator(TranslationArray buffer,
   DCHECK(index >= 0 && index < buffer.length());
   // Starting at a location other than a BEGIN would make
   // MATCH_PREVIOUS_TRANSLATION instructions not work.
-  DCHECK_EQ(buffer_.GetDataStartAddress()[index],
-            static_cast<byte>(TranslationOpcode::BEGIN));
+  DCHECK(TranslationOpcodeIsBegin(
+      static_cast<TranslationOpcode>(buffer_.GetDataStartAddress()[index])));
 }
 
 int32_t TranslationArrayIterator::NextOperand() {
@@ -96,7 +96,7 @@ TranslationOpcode TranslationArrayIterator::NextOpcode() {
   TranslationOpcode opcode =
       static_cast<TranslationOpcode>(NextOperandUnsigned());
   DCHECK_LT(static_cast<uint32_t>(opcode), kNumTranslationOpcodes);
-  if (opcode == TranslationOpcode::BEGIN) {
+  if (TranslationOpcodeIsBegin(opcode)) {
     int temp_index = index_;
     // The first argument for BEGIN is the distance, in bytes, since the
     // previous BEGIN, or zero to indicate that MATCH_PREVIOUS_TRANSLATION will
@@ -110,8 +110,14 @@ TranslationOpcode TranslationArrayIterator::NextOpcode() {
       previous_translation_ = nullptr;
     }
     ops_since_previous_iterator_was_updated_ = 1;
-  } else if (opcode == TranslationOpcode::MATCH_PREVIOUS_TRANSLATION) {
-    remaining_ops_to_use_from_previous_translation_ = NextOperandUnsigned();
+  } else if (TranslationOpcodeIsMatchPrevious(opcode)) {
+    if (opcode == TranslationOpcode::MATCH_PREVIOUS_TRANSLATION) {
+      remaining_ops_to_use_from_previous_translation_ = NextOperandUnsigned();
+    } else {
+      remaining_ops_to_use_from_previous_translation_ =
+          static_cast<int>(opcode) -
+          static_cast<int>(TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_1) + 1;
+    }
     for (int i = 0; i < ops_since_previous_iterator_was_updated_; ++i) {
       previous_translation_->SkipOpcodeAndItsOperands();
     }
@@ -137,12 +143,52 @@ void TranslationArrayIterator::SkipOpcodeAndItsOperands() {
   SkipOperands(TranslationOpcodeOperandCount(opcode));
 }
 
+TranslationArrayIterator::BeginOperands TranslationArrayIterator::ReadBegin() {
+  TranslationOpcode opcode = NextOpcode();
+  CHECK(TranslationOpcodeIsBegin(opcode));
+  NextOperandUnsigned();  // Skip the lookback distance.
+  BeginOperands result;
+  result.opcode = opcode;
+  uint32_t opcode_int = static_cast<uint32_t>(opcode);
+
+  // Opcodes alternate between with and without feedback, so the last bit
+  // determines whether update_feedback should be set.
+  const uint32_t kFeedbackMask = 1;
+  result.update_feedback =
+      (opcode_int & kFeedbackMask) ==
+      (static_cast<uint32_t>(TranslationOpcode::BEGIN_WITH_FEEDBACK) &
+       kFeedbackMask);
+
+  const uint32_t kFirstBeginOpcodeIncludingFrameCount =
+      static_cast<uint32_t>(TranslationOpcode::BEGIN_WITHOUT_FEEDBACK_1_FRAME);
+  if (opcode_int >= kFirstBeginOpcodeIncludingFrameCount) {
+    result.frame_count =
+        (opcode_int - kFirstBeginOpcodeIncludingFrameCount) / 2 + 1;
+    result.jsframe_count = result.frame_count;
+  } else {
+    result.frame_count = NextOperand();
+    result.jsframe_count = NextOperand();
+  }
+  return result;
+}
+
 int TranslationArrayBuilder::BeginTranslation(int frame_count,
                                               int jsframe_count,
-                                              int update_feedback_count) {
+                                              bool update_feedback) {
   FinishPendingInstructionIfNeeded();
   int start_index = Size();
-  auto opcode = TranslationOpcode::BEGIN;
+  bool short_form = frame_count == jsframe_count && frame_count <= 4;
+  uint32_t opcode_int =
+      static_cast<uint32_t>(TranslationOpcode::BEGIN_WITHOUT_FEEDBACK);
+  if (short_form) {
+    const uint32_t kFirstBeginOpcodeIncludingFrameCount = static_cast<uint32_t>(
+        TranslationOpcode::BEGIN_WITHOUT_FEEDBACK_1_FRAME);
+    opcode_int = kFirstBeginOpcodeIncludingFrameCount + 2 * frame_count - 2;
+  }
+  if (update_feedback) {
+    ++opcode_int;
+  }
+  TranslationOpcode opcode = static_cast<TranslationOpcode>(opcode_int);
   int distance_from_last_start = 0;
 
   if (translations_til_reset_ == 0) {
@@ -160,10 +206,13 @@ int TranslationArrayBuilder::BeginTranslation(int frame_count,
   // write the data directly rather than calling Add().
   AddRawUnsigned(static_cast<uint32_t>(opcode));
   AddRawUnsigned(distance_from_last_start);
-  AddRawSigned(frame_count);
-  AddRawSigned(jsframe_count);
-  AddRawSigned(update_feedback_count);
-  DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 4);
+  if (short_form) {
+    DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 1);
+  } else {
+    AddRawSigned(frame_count);
+    AddRawSigned(jsframe_count);
+    DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 3);
+  }
   return start_index;
 }
 
@@ -185,10 +234,16 @@ void TranslationArrayBuilder::AddRawUnsigned(uint32_t value) {
 
 void TranslationArrayBuilder::FinishPendingInstructionIfNeeded() {
   if (matching_instructions_count_) {
-    contents_.push_back(
-        static_cast<byte>(TranslationOpcode::MATCH_PREVIOUS_TRANSLATION));
-    base::VLQEncodeUnsigned(
-        &contents_, static_cast<uint32_t>(matching_instructions_count_));
+    if (matching_instructions_count_ <= 9) {
+      contents_.push_back(
+          static_cast<byte>(TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_1) +
+          matching_instructions_count_ - 1);
+    } else {
+      contents_.push_back(
+          static_cast<byte>(TranslationOpcode::MATCH_PREVIOUS_TRANSLATION));
+      base::VLQEncodeUnsigned(
+          &contents_, static_cast<uint32_t>(matching_instructions_count_));
+    }
     matching_instructions_count_ = 0;
   }
 }
@@ -311,8 +366,9 @@ Handle<TranslationArray> TranslationArrayBuilder::ToTranslationArray(
     // Check that the last translation has the stuff we intended.
     recent_instructions_.resize(instruction_index_within_translation_);
     TranslationArrayIterator it(*result, index_of_last_translation_start_);
-    CHECK_EQ(it.NextOpcode(), TranslationOpcode::BEGIN);
-    it.SkipOperands(4);
+    TranslationOpcode begin = it.NextOpcode();
+    CHECK(TranslationOpcodeIsBegin(begin));
+    it.SkipOperands(TranslationOpcodeOperandCount(begin));
     for (size_t i = 0; i < recent_instructions_.size(); ++i) {
       CHECK(it.HasNextOpcode());
       const Instruction& instruction = recent_instructions_[i];
@@ -371,9 +427,15 @@ void TranslationArrayBuilder::BeginInlinedExtraArguments(int literal_id,
 void TranslationArrayBuilder::BeginInterpretedFrame(
     BytecodeOffset bytecode_offset, int literal_id, unsigned height,
     int return_value_offset, int return_value_count) {
-  auto opcode = TranslationOpcode::INTERPRETED_FRAME;
-  AddWithSignedOperands(5, opcode, bytecode_offset.ToInt(), literal_id, height,
-                        return_value_offset, return_value_count);
+  if (return_value_offset == 0 && return_value_count == 0) {
+    auto opcode = TranslationOpcode::INTERPRETED_FRAME_WITHOUT_RETURN;
+    AddWithSignedOperands(3, opcode, bytecode_offset.ToInt(), literal_id,
+                          height);
+  } else {
+    auto opcode = TranslationOpcode::INTERPRETED_FRAME_WITH_RETURN;
+    AddWithSignedOperands(5, opcode, bytecode_offset.ToInt(), literal_id,
+                          height, return_value_offset, return_value_count);
+  }
 }
 
 void TranslationArrayBuilder::ArgumentsElements(CreateArgumentsType type) {

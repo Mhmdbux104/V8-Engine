@@ -42,6 +42,14 @@ class TranslationArrayIterator {
     for (int i = 0; i < n; i++) NextOperand();
   }
 
+  struct BeginOperands {
+    TranslationOpcode opcode;
+    int frame_count;
+    int jsframe_count;
+    bool update_feedback;
+  };
+  BeginOperands ReadBegin();
+
  private:
   void SkipOpcodeAndItsOperands();
 
@@ -73,7 +81,7 @@ class TranslationArrayBuilder {
   Handle<TranslationArray> ToTranslationArray(Factory* factory);
 
   int BeginTranslation(int frame_count, int jsframe_count,
-                       int update_feedback_count);
+                       bool update_feedback);
 
   void BeginInterpretedFrame(BytecodeOffset bytecode_offset, int literal_id,
                              unsigned height, int return_value_offset,
