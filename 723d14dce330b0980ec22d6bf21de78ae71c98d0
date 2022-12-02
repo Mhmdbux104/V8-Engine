@@ -22,6 +22,30 @@
       },
       "revId": "723d14dce330b0980ec22d6bf21de78ae71c98d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00772a51_e00d2a3e",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-12-02T12:42:35Z",
+      "side": 0,
+      "message": "Ah indeed. That\u0027s not ideal. I\u0027ve updated this CL to zap with kZapValue instead of clearing.",
+      "parentUuid": "7f111f40_2447ec43",
+      "range": {
+        "startLine": 321,
+        "startChar": 4,
+        "endLine": 321,
+        "endChar": 11
+      },
+      "revId": "723d14dce330b0980ec22d6bf21de78ae71c98d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
