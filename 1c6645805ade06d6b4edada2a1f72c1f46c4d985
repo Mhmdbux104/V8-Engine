@@ -16,6 +16,91 @@
       "message": "another valueserializer thing, hopefully the last one! ptal\n\n{pwnall, ayui, mek}: also added you in case you\u0027d like to have a look",
       "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3f0fef_d30cf0ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-03T00:27:57Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing!",
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1114acd_a483cf12",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-03T00:27:57Z",
+      "side": 1,
+      "message": "Style nit: instead of an overload can you give `resizable` the `kNotResizable` default value? Is there a lot of code that explicitly pass an `allocation` that you don\u0027t want to refactor? If so, fine to keep the overload.",
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1e841c_dbce7eec",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-03T00:27:57Z",
+      "side": 1,
+      "message": "Can this be a `uint8_t`?",
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d3772ef_0b67021a",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-03T00:27:57Z",
+      "side": 1,
+      "message": "This field only needs to be written if the buffer is actually resizable.",
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236619ba_587e8d73",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-03T00:27:57Z",
+      "side": 1,
+      "message": "`RoundTripRabBackedLengthTrackingTypedArray` would be a more accurate name.",
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
