@@ -29,7 +29,7 @@ group("v8_gcmole_files") {
     "../../test/common/",
     "../../testing/gtest/include/gtest/gtest_prod.h",
     "../../third_party/googletest/src/googletest/include/gtest/gtest_prod.h",
-    "../../third_party/icu/source/",
+    #"../../third_party/icu/source/",
     "../../third_party/wasm-api/wasm.h",
     "../../third_party/wasm-api/wasm.hh",
     "../../third_party/zlib/",
