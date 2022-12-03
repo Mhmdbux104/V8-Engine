@@ -627,7 +627,19 @@ bool IncrementalMarking::Stop() {
   heap_->isolate()->stack_guard()->ClearGC();
 
   is_marking_ = false;
-  heap_->SetIsMarkingFlag(false);
+
+  if (v8_flags.shared_space && heap_->isolate()->has_shared_heap() &&
+      !heap_->isolate()->is_shared_space_isolate()) {
+    const bool is_marking = heap_->isolate()
+                                ->shared_space_isolate()
+                                ->heap()
+                                ->incremental_marking()
+                                ->IsMarking();
+    heap_->SetIsMarkingFlag(is_marking);
+  } else {
+    heap_->SetIsMarkingFlag(false);
+  }
+
   heap_->SetIsMinorMarkingFlag(false);
   is_compacting_ = false;
   FinishBlackAllocation();
