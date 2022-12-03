@@ -136,6 +136,46 @@ class V8_EXPORT String : public Name {
    */
   int Length() const;
 
+  struct V8_EXPORT Content {
+    using ContentUpdatedCallback = void (*)(Content& content);
+
+    explicit Content(ContentUpdatedCallback callback)
+    : callback_(callback) {}
+    Content(const Content&) = delete;
+    void operator=(const Content&) = delete;
+    ~Content();
+
+    bool is_one_byte = false;
+    int length = 0;
+    union {
+      const uint8_t* one_byte_start = nullptr;
+      const uint16_t* two_byte_start;
+    };
+
+    // Had to make private for callback function.
+ Local<String> string_;
+ Isolate* isolate_ = nullptr;
+ ContentUpdatedCallback callback_ = nullptr;
+ private:
+ friend class String;
+  };
+
+  void GetContent(Isolate* isolate, Content& content);
+
+  struct V8_EXPORT Content2 {
+    bool is_one_byte = false;
+    int length = 0;
+    union {
+      const uint8_t* one_byte_start = nullptr;
+      const uint16_t* two_byte_start;
+    };
+  };
+
+  void GetContent2(Isolate* isolate, Content2& content);
+
+  bool IsSlicedString() const;
+  Local<String> Flatten(Isolate* isolate) const;
+
   /**
    * Returns the number of bytes in the UTF-8 encoded
    * representation of this string.
