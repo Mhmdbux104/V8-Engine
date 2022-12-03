@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf29dcb_6be9db32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-03T04:40:53Z",
+      "side": 1,
+      "message": "Thanks Darius! Maybe Leszek can have a go! 😊",
+      "revId": "66268cf763a18caaa1263951fb7897e788742cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a64ac2f_6680714f",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-12-02T19:51:24Z",
       "side": 1,
       "message": "Why do you need this? Would it make sense to add a comment?",
+      "range": {
+        "startLine": 1805,
+        "startChar": 4,
+        "endLine": 1808,
+        "endChar": 5
+      },
+      "revId": "66268cf763a18caaa1263951fb7897e788742cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba0b7cc1_b8a599f6",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1808,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-03T04:40:53Z",
+      "side": 1,
+      "message": "This is due to arm64 alignment constraints, the stack needs to be aligned to a 16 byte boundary. So we always need to push 2 registers at the time. If the count is odd, we add the register xzr (which always contains the number zero).\n\nI can add a comment, but this assumption is everywhere in arm64 assembler code.\nThere are comments here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm64/macro-assembler-arm64.h;drc\u003d4b8ccef6a863703e62b157a5a4a1cad5619ef8a2;l\u003d803\n\nAnd DCHECK here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm64/macro-assembler-arm64.cc;drc\u003d4b8ccef6a863703e62b157a5a4a1cad5619ef8a2;l\u003d1125",
+      "parentUuid": "6a64ac2f_6680714f",
       "range": {
         "startLine": 1805,
         "startChar": 4,
