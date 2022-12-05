@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e8ae8e_84228bd3",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2536,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-05T11:54:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f6902f5_75474b12",
+      "range": {
+        "startLine": 2535,
+        "startChar": 0,
+        "endLine": 2536,
+        "endChar": 49
+      },
+      "revId": "76dd5f77969f514d0d467a1238ef4f850e620cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ac049e2_5fd7a4ea",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f65558_9662f0a0",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-05T11:54:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ac049e2_5fd7a4ea",
+      "range": {
+        "startLine": 2557,
+        "startChar": 0,
+        "endLine": 2559,
+        "endChar": 21
+      },
+      "revId": "76dd5f77969f514d0d467a1238ef4f850e620cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5812308b_9fdea573",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-12-05T09:53:11Z",
       "side": 1,
       "message": "I think these are fields where defaulting to `std::map` makes sense. We do not expect these maps to grow huge, and lookup performance is not critical.\nSee https://chromium.googlesource.com/chromium/src/+/HEAD/base/containers/README.md#map-and-set-selection-usage-advice for background.\n\nIt might also make sense to store this in a single map (`std::map\u003cIsolate*, std::pair\u003cGlobal\u003cFunction\u003e, Global\u003cContext\u003e\u003e\u003e`).",
+      "range": {
+        "startLine": 750,
+        "startChar": 0,
+        "endLine": 752,
+        "endChar": 36
+      },
+      "revId": "76dd5f77969f514d0d467a1238ef4f850e620cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc23abb2_98b5a54d",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-05T11:54:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5812308b_9fdea573",
       "range": {
         "startLine": 750,
         "startChar": 0,
