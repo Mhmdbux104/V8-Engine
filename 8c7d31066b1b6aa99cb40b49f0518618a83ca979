@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab1ea7c_92a254c6",
+        "filename": "generated/commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-05T22:40:08Z",
+      "side": 0,
+      "message": "Note that if there are only removed lines, and the generated location_filters lines stay the same, then that implies no change in behavior.",
+      "revId": "8c7d31066b1b6aa99cb40b49f0518618a83ca979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7172f0f_3e8c2e17",
+        "filename": "generated/luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-05T22:40:08Z",
+      "side": 0,
+      "message": "These acl line changes are unrelated to location_regexp and are removed after lucicfg version is updated. These acl lines should be redundant/unused because of realms acls.",
+      "revId": "8c7d31066b1b6aa99cb40b49f0518618a83ca979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
