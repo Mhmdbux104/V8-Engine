@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5c2daa_f294a9b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-05T19:45:29Z",
+      "side": 1,
+      "message": "Wow, I just looked at the string_message_codec unittest failure, and it looks like string_message_code has its _own_ decoder with its own versioning that is expected to be byte-compatible with V8 value serializer output, including using the same tags?? That seems... bad and brittle?",
+      "revId": "68beeb08c8c560ee4a56daa39cb974a0796a9a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
