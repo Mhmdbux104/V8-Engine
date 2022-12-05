@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd6e79ea_661028d7",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-05T11:57:45Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also remove this comment and the following line then?",
+      "parentUuid": "b9f65558_9662f0a0",
+      "range": {
+        "startLine": 2557,
+        "startChar": 0,
+        "endLine": 2559,
+        "endChar": 21
+      },
+      "revId": "76dd5f77969f514d0d467a1238ef4f850e620cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5812308b_9fdea573",
         "filename": "src/d8/d8.h",
         "patchSetId": 1
