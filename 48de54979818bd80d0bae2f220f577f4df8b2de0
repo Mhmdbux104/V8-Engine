@@ -16,6 +16,46 @@
       "message": "PTAL!",
       "revId": "48de54979818bd80d0bae2f220f577f4df8b2de0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6c8fc0_5258d2c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-05T17:06:25Z",
+      "side": 1,
+      "message": "LGTM with one small comment.",
+      "revId": "48de54979818bd80d0bae2f220f577f4df8b2de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c0d10f_72bfeb2a",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-05T17:06:25Z",
+      "side": 1,
+      "message": "You could maybe make that a `static_assert` rather than a `DCHECK` (so that as soon as this check doesn\u0027t hold V8 won\u0027t compile anymore, rather than delaying the failure to whenever this DCHECK is executed).",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 8
+      },
+      "revId": "48de54979818bd80d0bae2f220f577f4df8b2de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
