@@ -46,6 +46,30 @@
       },
       "revId": "ef9b4b8839fa8b43cef35df217e6773f0e9de364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e43fd6d6_94119f3c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5994,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-05T12:48:44Z",
+      "side": 1,
+      "message": "I\u0027ve been following `ArrayBufferSweeper::RequestSweep()`-\u003e`WaitForPromotedPagesIteration()` which should also wait for the main thread, independent of memory reducing GCs.\n\n(I am seeing a massive regression on Typescript and really only checked for where waiting happens, so I may be off.)",
+      "parentUuid": "b39c717f_3d361a09",
+      "range": {
+        "startLine": 5994,
+        "startChar": 2,
+        "endLine": 5994,
+        "endChar": 28
+      },
+      "revId": "ef9b4b8839fa8b43cef35df217e6773f0e9de364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
