@@ -157,6 +157,24 @@
       "parentUuid": "f5e425e5_6d61526c",
       "revId": "bbed89f251483291b7ff25dcc6cd056ad20e07dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81218a2_bc756b56",
+        "filename": "test/mjsunit/regress/regress-crbug-1395117.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-05T14:06:52Z",
+      "side": 1,
+      "message": "I would like to keep it linked directly to this regression bug (and not move it to shared-memory), as it doesn\u0027t reliably test shared gc-callbacks.",
+      "parentUuid": "20f2b749_b0e75484",
+      "revId": "bbed89f251483291b7ff25dcc6cd056ad20e07dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
