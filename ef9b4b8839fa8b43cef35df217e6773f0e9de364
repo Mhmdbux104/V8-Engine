@@ -22,6 +22,30 @@
       },
       "revId": "ef9b4b8839fa8b43cef35df217e6773f0e9de364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39c717f_3d361a09",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5994,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-05T12:07:17Z",
+      "side": 1,
+      "message": "Generally it should only be the worker thread that waits.\nI realize now that on memory reducing GCs, the main thread will wait.\nWe can either integrate into allocation slow paths or iterate promoted pages immediately for memory reducing GCs. I\u0027ll look into the allocation slow path option tomorrow.\nThanks for pointing this out!",
+      "parentUuid": "b68af7f3_b98ca35e",
+      "range": {
+        "startLine": 5994,
+        "startChar": 2,
+        "endLine": 5994,
+        "endChar": 28
+      },
+      "revId": "ef9b4b8839fa8b43cef35df217e6773f0e9de364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
