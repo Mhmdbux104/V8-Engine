@@ -160,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "972d29af_37f83bc7",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-05T13:19:16Z",
+      "side": 1,
+      "message": "I just realized (or the test realized) that there was a missing call to `ResetOnProfileEndListener` when a worker terminates. So what happened was that initially I removed these lines, and I changed the the callback to a pair, and suddenly I ran into a crash. Then I undid all my changes, so no pair anymore, but also not this line, and it worked. Then I added the pair again, very carefully, and the code still worked. I was very proud, I made the pair work.\n\nNaturally the test failed again once I removed these lines again. The fix is now actually to call `ResetOnProfileEndListener` when the worker terminates, and not here.",
+      "parentUuid": "060c54c9_d186cc37",
+      "range": {
+        "startLine": 2557,
+        "startChar": 0,
+        "endLine": 2559,
+        "endChar": 21
+      },
+      "revId": "76dd5f77969f514d0d467a1238ef4f850e620cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5812308b_9fdea573",
