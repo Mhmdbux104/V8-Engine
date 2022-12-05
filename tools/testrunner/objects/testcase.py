@@ -83,6 +83,7 @@ class TestCase(object):
 
     self.path = path          # string, e.g. 'div-mod', 'test-api/foo'
     self.name = name          # string that identifies test in the status file
+    self.subtest_id = None    # string that identifies subtests
 
     self.variant = None       # name of the used testing variant
     self.variant_flags = []   # list of strings, flags specific to this test
@@ -111,7 +112,8 @@ class TestCase(object):
     subtest = copy.copy(self)
     subtest.origin = self
     subtest.processor = processor
-    subtest.procid += '.%s' % subtest_id
+    subtest.subtest_id = subtest_id
+    subtest.procid += f'.{subtest.processor.name}-{subtest_id}'
     subtest.keep_output |= keep_output
     if random_seed:
       subtest._random_seed = random_seed
@@ -453,6 +455,19 @@ class TestCase(object):
 
   def __str__(self):
     return self.full_name
+
+  @property
+  def rdb_test_id(self):
+    suffix = ''
+    if self.processor:
+      suffix = self.processor.test_suffix(self)
+    return self.full_name + suffix
+
+  @property
+  def processor_name(self):
+    if self.processor:
+      return self.processor.name
+    return None
 
 
 class D8TestCase(TestCase):

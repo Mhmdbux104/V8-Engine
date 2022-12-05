@@ -57,6 +57,7 @@ EXTRA_FLAGS = [
 
 MIN_DEOPT = 1
 MAX_DEOPT = 10**9
+ANALYSIS_SUFIX = 'analysis'
 
 
 def random_extra_flags(rng):
@@ -171,6 +172,9 @@ class FuzzerProc(base.TestProcProducer):
     self._disable_analysis = disable_analysis
     self._gens = {}
 
+  def test_suffix(self, test):
+    return '/' + ANALYSIS_SUFIX if test.subtest_id == ANALYSIS_SUFIX else ''
+
   def _next_test(self, test):
     if self.is_stopped:
       return False
@@ -193,12 +197,13 @@ class FuzzerProc(base.TestProcProducer):
 
     if analysis_flags:
       analysis_flags = list(set(analysis_flags))
-      return self._create_subtest(test, 'analysis', flags=analysis_flags,
-                                  keep_output=True)
+      return self._create_subtest(
+          test, ANALYSIS_SUFIX, flags=analysis_flags, keep_output=True)
 
   def _result_for(self, test, subtest, result):
     if not self._disable_analysis:
-      if result is not None and subtest.procid.endswith('Fuzzer-analysis'):
+      if result is not None and subtest.procid.endswith(
+          f'{self.name}-{ANALYSIS_SUFIX}'):
         # Analysis phase, for fuzzing we drop the result.
         if result.has_unexpected_output:
           self._send_result(test, None)
