@@ -247,11 +247,13 @@ void MemoryAllocator::FreeMemoryRegion(v8::PageAllocator* page_allocator,
 
 Address MemoryAllocator::AllocateAlignedMemory(
     size_t chunk_size, size_t area_size, size_t alignment,
-    Executability executable, void* hint, VirtualMemory* controller) {
+    Executability executable, void* hint, VirtualMemory* controller,
+    bool enforce_hint) {
   v8::PageAllocator* page_allocator = this->page_allocator(executable);
   DCHECK_LT(area_size, chunk_size);
 
-  VirtualMemory reservation(page_allocator, chunk_size, hint, alignment);
+  VirtualMemory reservation(page_allocator, chunk_size, hint, alignment,
+                            enforce_hint);
   if (!reservation.IsReserved()) return HandleAllocationFailure(executable);
 
   // We cannot use the last chunk in the address space because we would
@@ -263,7 +265,8 @@ Address MemoryAllocator::AllocateAlignedMemory(
     CHECK(reserved_chunk_at_virtual_memory_limit_);
 
     // Retry reserve virtual memory.
-    reservation = VirtualMemory(page_allocator, chunk_size, hint, alignment);
+    reservation = VirtualMemory(page_allocator, chunk_size, hint, alignment,
+                                enforce_hint);
     if (!reservation.IsReserved()) return HandleAllocationFailure(executable);
   }
 
@@ -345,17 +348,19 @@ size_t MemoryAllocator::ComputeChunkSize(size_t area_size,
 }
 
 base::Optional<MemoryAllocator::MemoryChunkAllocationResult>
-MemoryAllocator::AllocateUninitializedChunk(BaseSpace* space, size_t area_size,
-                                            Executability executable,
-                                            PageSize page_size) {
-#ifdef V8_COMPRESS_POINTERS
+MemoryAllocator::AllocateUninitializedChunkAt(BaseSpace* space,
+                                              size_t area_size,
+                                              Executability executable,
+                                              void* hint, PageSize page_size,
+                                              bool enforce_hint) {
+#ifndef V8_COMPRESS_POINTERS
   // When pointer compression is enabled, spaces are expected to be at a
   // predictable address (see mkgrokdump) so we don't supply a hint and rely on
   // the deterministic behaviour of the BoundedPageAllocator.
-  void* address_hint = nullptr;
-#else
-  void* address_hint = AlignedAddress(isolate_->heap()->GetRandomMmapAddr(),
-                                      MemoryChunk::kAlignment);
+  if (!hint) {
+    hint = AlignedAddress(isolate_->heap()->GetRandomMmapAddr(),
+                          MemoryChunk::kAlignment);
+  }
 #endif
 
   VirtualMemory reservation;
@@ -364,7 +369,7 @@ MemoryAllocator::AllocateUninitializedChunk(BaseSpace* space, size_t area_size,
 
   Address base =
       AllocateAlignedMemory(chunk_size, area_size, MemoryChunk::kAlignment,
-                            executable, address_hint, &reservation);
+                            executable, hint, &reservation, enforce_hint);
   if (base == kNullAddress) return {};
 
   size_ += reservation.size();
@@ -587,12 +592,13 @@ Page* MemoryAllocator::AllocatePage(MemoryAllocator::AllocationMode alloc_mode,
   return page;
 }
 
-ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(ReadOnlySpace* space) {
+ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(ReadOnlySpace* space,
+                                                    void* location) {
   DCHECK_EQ(space->identity(), RO_SPACE);
   size_t size = MemoryChunkLayout::AllocatableMemoryInMemoryChunk(RO_SPACE);
   base::Optional<MemoryChunkAllocationResult> chunk_info =
-      AllocateUninitializedChunk(space, size, NOT_EXECUTABLE,
-                                 PageSize::kRegular);
+      AllocateUninitializedChunkAt(space, size, NOT_EXECUTABLE, location,
+                                   PageSize::kRegular, true);
   if (!chunk_info) return nullptr;
   return new (chunk_info->start) ReadOnlyPage(
       isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
