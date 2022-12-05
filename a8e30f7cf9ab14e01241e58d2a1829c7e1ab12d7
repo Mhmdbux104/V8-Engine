@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "337751e0_d49c836c",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1541502
+      },
+      "writtenOn": "2022-12-05T15:20:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6334ff84_202aec01",
+      "revId": "a8e30f7cf9ab14e01241e58d2a1829c7e1ab12d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7349e8e_3154bf18",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-12-05T14:48:11Z",
       "side": 1,
       "message": "This has to stay on top I think.",
+      "revId": "a8e30f7cf9ab14e01241e58d2a1829c7e1ab12d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf522888_f9da68cd",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1541502
+      },
+      "writtenOn": "2022-12-05T15:20:20Z",
+      "side": 1,
+      "message": "git cl format and  my vim codefmt plugin really want this include elsewhere.\nNeeded to convince both to let it rest in peace.",
+      "parentUuid": "b7349e8e_3154bf18",
       "revId": "a8e30f7cf9ab14e01241e58d2a1829c7e1ab12d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
