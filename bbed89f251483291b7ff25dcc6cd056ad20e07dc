@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9806d61b_6b3978a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-12-05T13:53:32Z",
+      "side": 1,
+      "message": "Nit: safepoint.",
+      "revId": "bbed89f251483291b7ff25dcc6cd056ad20e07dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ce0da534_b7badecf",
@@ -66,6 +83,24 @@
       "side": 1,
       "message": "The issue is unfortunately not reproducible without a bunch of flags that alter layouts and gc-timings. I mainly added this test to guide the fuzzer.",
       "parentUuid": "81222aa3_9d082d47",
+      "revId": "bbed89f251483291b7ff25dcc6cd056ad20e07dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e888ce_1f5d7fc7",
+        "filename": "test/mjsunit/regress/regress-crbug-1395117.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-12-05T13:53:32Z",
+      "side": 1,
+      "message": "Sure but this would wo",
+      "parentUuid": "3516d758_0bae001a",
       "revId": "bbed89f251483291b7ff25dcc6cd056ad20e07dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
