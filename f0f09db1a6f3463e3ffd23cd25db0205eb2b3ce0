@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "604305f6_3081c03a",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-12-05T06:41:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdac1928_52bb3747",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 28
+      },
+      "revId": "f0f09db1a6f3463e3ffd23cd25db0205eb2b3ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1709829_9b387f36",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83b7114_3d76335b",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-12-05T06:41:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1709829_9b387f36",
+      "range": {
+        "startLine": 1502,
+        "startChar": 4,
+        "endLine": 1502,
+        "endChar": 73
+      },
+      "revId": "f0f09db1a6f3463e3ffd23cd25db0205eb2b3ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "743f77fd_b5f8bbba",
@@ -111,6 +159,30 @@
       "writtenOn": "2022-12-02T11:34:00Z",
       "side": 1,
       "message": "Rather than having a default parameter here that no caller changes, please move this to a constant in the implementation. (We can always parameterize it in the future if a need arises.)",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 38
+      },
+      "revId": "f0f09db1a6f3463e3ffd23cd25db0205eb2b3ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae368f1_87cbf252",
+        "filename": "src/numbers/conversions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-12-05T06:41:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "743f77fd_b5f8bbba",
       "range": {
         "startLine": 185,
         "startChar": 4,
