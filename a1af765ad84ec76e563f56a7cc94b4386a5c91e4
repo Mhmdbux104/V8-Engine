@@ -16,6 +16,29 @@
       "message": "Now that v8 no longer uses triggered_by and has been migrated to fully use LUCI CV instead of the legacy CQ, the deprecated field location_regexp can be replaced with location_filters. After this change (and the devtools-internal change), there are no more uses of this deprecated field.",
       "revId": "a1af765ad84ec76e563f56a7cc94b4386a5c91e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee7e0aed_cf1da9e6",
+        "filename": "lib/lib.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-05T22:56:11Z",
+      "side": 1,
+      "message": "I think it\u0027d be better to take a list of location filters to keep in sync with the existing API. Right now, this method bakes in an assumption that element in the provided in the list is path regexp which is not very obvious from the API point of view.",
+      "range": {
+        "startLine": 105,
+        "startChar": 17,
+        "endLine": 105,
+        "endChar": 28
+      },
+      "revId": "a1af765ad84ec76e563f56a7cc94b4386a5c91e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
