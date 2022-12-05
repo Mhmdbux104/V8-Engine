@@ -39,6 +39,30 @@
       },
       "revId": "ed8e2c82efafd8e58caddaa09d295512855b31fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd0201d_33064046",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-05T13:49:33Z",
+      "side": 1,
+      "message": "I turned the old test_run now into a postprocessing called has_unexpected_errors. Maybe it\u0027s even simpler now.\n\nTo make it work, we now always print the stderr when checking also in a test-run. That just makes it chatty, which isn\u0027t bad, but the logic is simpler.",
+      "parentUuid": "779ff930_bb978f34",
+      "range": {
+        "startLine": 642,
+        "startChar": 2,
+        "endLine": 642,
+        "endChar": 55
+      },
+      "revId": "ed8e2c82efafd8e58caddaa09d295512855b31fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
