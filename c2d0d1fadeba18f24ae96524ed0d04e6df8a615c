@@ -39,6 +39,81 @@
       },
       "revId": "c2d0d1fadeba18f24ae96524ed0d04e6df8a615c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6024bee6_79fa193c",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-12-05T06:53:34Z",
+      "side": 1,
+      "message": "I don\u0027t care 😄",
+      "parentUuid": "c40e5d6d_3f251de5",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 10
+      },
+      "revId": "c2d0d1fadeba18f24ae96524ed0d04e6df8a615c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cad91c0_bd3cca38",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-12-05T06:53:34Z",
+      "side": 1,
+      "message": "I\u0027d suggest to make this into a trivially copyable type. There\u0027s not benefit IMHO in using an interface with pure virtual methods here and handing out a `unique_ptr`. \n\nAlso limit it to only exactly those fields that you need for your use case. We can always grow the set of fields later when needed.",
+      "revId": "c2d0d1fadeba18f24ae96524ed0d04e6df8a615c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83bc4e5f_78ca4ae5",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-12-05T06:53:34Z",
+      "side": 1,
+      "message": "I\u0027d suggest to not expose the `promiseIndex` and `isPromiseAll()` / `isPromiseAny()` below. These are likely not relevant to your use case.",
+      "revId": "c2d0d1fadeba18f24ae96524ed0d04e6df8a615c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa63c47_351346ca",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-12-05T06:53:34Z",
+      "side": 1,
+      "message": "Same for `methodName`, `thisType` and `evalOrigin`. Do you really need those?",
+      "revId": "c2d0d1fadeba18f24ae96524ed0d04e6df8a615c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
