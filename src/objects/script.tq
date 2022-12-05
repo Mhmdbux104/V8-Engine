@@ -68,4 +68,6 @@ extern class Script extends Struct {
   // [source_hash]: Calculated once per file if the source text is available,
   // represents the SHA-256 of the content
   source_hash: String|Undefined;
+
+  resource_keep_alive: Object;
 }
