@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b68af7f3_b98ca35e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5994,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-05T11:43:12Z",
+      "side": 1,
+      "message": "This will wait for the promoted pages iteration at the end of the atomic pause undoing all your changes if there\u0027s a single ArrayBuffer present, right?\n\nBenchmarked this locally on Typescript where we regress _a lot_ and observe 50ms pauses where minor_mc only takes up ~3ms. (Score almost halves, so this may be why your total score is not improving)\n\nWdyt about integrating this somehow in the allocation slow path to allow some time for iterating promotes pages?",
+      "range": {
+        "startLine": 5994,
+        "startChar": 2,
+        "endLine": 5994,
+        "endChar": 28
+      },
+      "revId": "ef9b4b8839fa8b43cef35df217e6773f0e9de364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
