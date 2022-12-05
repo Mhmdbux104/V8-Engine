@@ -7,14 +7,15 @@
 #define __builtin_abort SbSystemBreakIntoDebugger
 #endif
 
-#include "src/inspector/v8-stack-trace-impl.h"
-
 #include <algorithm>
+#include <memory>
+#include <vector>
 
 #include "../../third_party/inspector_protocol/crdtp/json.h"
 #include "src/debug/debug-interface.h"
 #include "src/inspector/v8-debugger.h"
 #include "src/inspector/v8-inspector-impl.h"
+#include "src/inspector/v8-stack-trace-impl.h"
 #include "src/tracing/trace-event.h"
 
 using v8_crdtp::SpanFrom;
@@ -311,6 +312,23 @@ int V8StackTraceImpl::topScriptId() const { return m_frames[0]->scriptId(); }
 
 StringView V8StackTraceImpl::topFunctionName() const {
   return toStringView(m_frames[0]->functionName());
+}
+
+std::vector<V8StackFrame> V8StackTraceImpl::frames() const {
+  std::vector<V8StackFrame> ret;
+  ret.reserve(m_frames.size());
+
+  for (const auto& frame : m_frames) {
+    if (frame) {
+      ret.emplace_back(
+          V8StackFrame{.sourceURL = toStringView(frame->sourceURL()),
+                       .functionName = toStringView(frame->functionName()),
+                       .lineNumber = frame->lineNumber() + 1,
+                       .columnNumber = frame->columnNumber() + 1});
+    }
+  }
+
+  return ret;
 }
 
 std::unique_ptr<protocol::Runtime::StackTrace>
