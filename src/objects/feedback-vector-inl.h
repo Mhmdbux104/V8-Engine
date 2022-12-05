@@ -202,6 +202,14 @@ void FeedbackVector::set_log_next_execution(bool value) {
   set_flags(LogNextExecutionBit::update(flags(), value));
 }
 
+bool FeedbackVector::was_lazy_allocated() const {
+  return WasLazyAllocatedBit::decode(flags());
+}
+
+void FeedbackVector::set_was_lazy_allocated(bool value) {
+  set_flags(WasLazyAllocatedBit::update(flags(), value));
+}
+
 base::Optional<CodeT> FeedbackVector::GetOptimizedOsrCode(Isolate* isolate,
                                                           FeedbackSlot slot) {
   MaybeObject maybe_code = Get(isolate, slot);
