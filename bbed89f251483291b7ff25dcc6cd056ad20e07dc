@@ -139,6 +139,24 @@
       "parentUuid": "74e888ce_1f5d7fc7",
       "revId": "bbed89f251483291b7ff25dcc6cd056ad20e07dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f2b749_b0e75484",
+        "filename": "test/mjsunit/regress/regress-crbug-1395117.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-12-05T14:03:22Z",
+      "side": 1,
+      "message": "Oops, sorry. I am fine with leaving this file here as well. Just wanted to ask whether it can\u0027t be in that directory irregardless of whether it\u0027s reproducible without any additional flags or not.",
+      "parentUuid": "f5e425e5_6d61526c",
+      "revId": "bbed89f251483291b7ff25dcc6cd056ad20e07dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
