@@ -87,6 +87,30 @@
       },
       "revId": "ed8e2c82efafd8e58caddaa09d295512855b31fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ccac933_17d36501",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-05T14:04:47Z",
+      "side": 1,
+      "message": "Another option would be to redirect `stdout` to a string for test_run (e.g. using `from contextlib import redirect_stdout`), and drop `output` entirely.",
+      "parentUuid": "ebd0201d_33064046",
+      "range": {
+        "startLine": 642,
+        "startChar": 2,
+        "endLine": 642,
+        "endChar": 55
+      },
+      "revId": "ed8e2c82efafd8e58caddaa09d295512855b31fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
