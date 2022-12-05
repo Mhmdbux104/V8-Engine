@@ -86,6 +86,24 @@
       "parentUuid": "c917d569_149ed920",
       "revId": "b4b57ce5e7ec43ec05dc73da24c757cabdfb5057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df4dd3c_0d848b95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-12-05T03:54:16Z",
+      "side": 1,
+      "message": "The following comments do not affect \"I\u0027m ok postpone reconsider this patch to after a few months\".\nIt\u0027s great to discuss inline further. I\u0027m also interesting at inline related optimizations.\nCurrent inline heuristic uses call frequency as unique condition of inline decision. Uncertain inner function stable or not is root course of unclearness of good or bad. This is an existing defect. Early optimize with inline may increase the incidence of bad.\nI guess the reason of inline heuristic doesn\u0027t add inner function stable as condition of inline decision is the existing stable judgement method (function size related enough no feedback change profiler ticks) is not lightweight enough.\nThe added to feedback vector member last_update_invocation_count in the first version of this patch can make stable judgement lightweight via take no feedback change invocation count as condition of stable.",
+      "parentUuid": "130c8fc5_98dd72a9",
+      "revId": "b4b57ce5e7ec43ec05dc73da24c757cabdfb5057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
