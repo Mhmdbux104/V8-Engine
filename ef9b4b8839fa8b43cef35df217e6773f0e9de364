@@ -94,6 +94,30 @@
       },
       "revId": "ef9b4b8839fa8b43cef35df217e6773f0e9de364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a66350_95a285de",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5994,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-05T15:04:58Z",
+      "side": 1,
+      "message": "\u003e For non memory reducing GCs, `WaitForPromotedPagesIteration` is part of the task body that is called on a worker thread. Unless the task is executed on the main thread, I don\u0027t think the main thread should be waiting here (other than for memory reducing GCs). If the main thread was always waiting, I\u0027d expect to see a regression in overall MinorMC GC time, but locally I\u0027m seeing an improvement. I think that matches only some of the GC waiting.\n\nMissed the lambda for regular GCs. I am not sure where it\u0027s called.\n\nI see a huge regression for just running typescript.\n\n\u003e \n\u003e Do you know why we don\u0027t use a task for memory reducing GCs?\n\nMemory reducing GCs are always supposed to reduce as much memory as possible. They often run when we are close to otherwise giving up with OOM, so there\u0027s no room for waiting for tasks.",
+      "parentUuid": "b4b5ced6_0541a6f5",
+      "range": {
+        "startLine": 5994,
+        "startChar": 2,
+        "endLine": 5994,
+        "endChar": 28
+      },
+      "revId": "ef9b4b8839fa8b43cef35df217e6773f0e9de364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
