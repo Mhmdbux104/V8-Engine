@@ -63,6 +63,30 @@
       },
       "revId": "ed8e2c82efafd8e58caddaa09d295512855b31fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae83bf3_3e0a188c",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-05T14:03:47Z",
+      "side": 1,
+      "message": "Ah, and in the non-test-run we now keep also buffering the output, which is also negligible, since these are just ~1400 lines...",
+      "parentUuid": "ebd0201d_33064046",
+      "range": {
+        "startLine": 642,
+        "startChar": 2,
+        "endLine": 642,
+        "endChar": 55
+      },
+      "revId": "ed8e2c82efafd8e58caddaa09d295512855b31fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
