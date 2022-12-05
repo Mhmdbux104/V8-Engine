@@ -16,6 +16,23 @@
       "message": "Improved the test, which reset the CR+1, so PTAL\u0026CQ.\n\nMeanwhile, it\u0027s looking like we\u0027ll indeed have to change [[Get]] to never throw, so updated the TODO comments to reflect that.",
       "revId": "ec1baef21e134dc706486ed19ae3b19597500f43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5f593c_9a637750",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-05T14:34:57Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "ec1baef21e134dc706486ed19ae3b19597500f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
