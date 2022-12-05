@@ -138,7 +138,7 @@ class TestProcProducer(TestProc):
 
   def __init__(self, name):
     super(TestProcProducer, self).__init__()
-    self._name = name
+    self.name = name
 
   def next_test(self, test):
     return self._next_test(test)
@@ -164,8 +164,10 @@ class TestProcProducer(TestProc):
   ### Managing subtests
   def _create_subtest(self, test, subtest_id, **kwargs):
     """Creates subtest with subtest id <processor name>-`subtest_id`."""
-    return test.create_subtest(self, '%s-%s' % (self._name, subtest_id),
-                               **kwargs)
+    return test.create_subtest(self, subtest_id, **kwargs)
+
+  def test_suffix(self, test):
+    return ''
 
 
 class TestProcFilter(TestProc):
