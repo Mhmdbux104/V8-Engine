@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5716445_97c50adc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8390,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-05T13:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a0e539_69d78559",
+      "range": {
+        "startLine": 8390,
+        "startChar": 6,
+        "endLine": 8390,
+        "endChar": 9
+      },
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da242b57_f793264c",
@@ -115,6 +139,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "617f4057_a0399daf",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8401,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-05T13:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da242b57_f793264c",
+      "range": {
+        "startLine": 8400,
+        "startChar": 1,
+        "endLine": 8401,
+        "endChar": 51
+      },
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1114acd_a483cf12",
@@ -128,6 +176,24 @@
       "writtenOn": "2022-12-03T00:27:57Z",
       "side": 1,
       "message": "Style nit: instead of an overload can you give `resizable` the `kNotResizable` default value? Is there a lot of code that explicitly pass an `allocation` that you don\u0027t want to refactor? If so, fine to keep the overload.",
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fdb47bf_dcaea45a",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-05T13:20:45Z",
+      "side": 1,
+      "message": "Yea, it\u0027s annoyingly many occurrences. Some of them are in files where I\u0027d need to get more OWNERS reviews. So I don\u0027t want to right now :/",
+      "parentUuid": "b1114acd_a483cf12",
       "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +233,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a6f804c_d2a552da",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-05T13:20:45Z",
+      "side": 1,
+      "message": "Yep, like Jakob says, it won\u0027t change the actual output. But why not.",
+      "parentUuid": "55422987_1e0f7f6a",
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d3772ef_0b67021a",
@@ -184,6 +268,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e68fb8_309f45fe",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-05T13:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d3772ef_0b67021a",
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d7a0143_931aa107",
@@ -197,6 +299,30 @@
       "writtenOn": "2022-12-05T09:59:46Z",
       "side": 1,
       "message": "nit: `FLAG_SCOPE(harmony_rab_gsab);`",
+      "range": {
+        "startLine": 1909,
+        "startChar": 2,
+        "endLine": 1910,
+        "endChar": 38
+      },
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5361f0e7_1613f071",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-05T13:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d7a0143_931aa107",
       "range": {
         "startLine": 1909,
         "startChar": 2,
@@ -247,6 +373,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "905447fe_2834e660",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2105,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-05T13:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec2db88_837178f2",
+      "range": {
+        "startLine": 2104,
+        "startChar": 2,
+        "endLine": 2105,
+        "endChar": 38
+      },
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24efd10d_12111c72",
@@ -270,6 +420,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf2b4814_9b975ec5",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-05T13:20:45Z",
+      "side": 1,
+      "message": "These particular ones should stay like this forever to test the backwards compatibility.\n\nBut I added a TODO for adding raw-data tests here, I\u0027ll do that as a follow up.",
+      "parentUuid": "24efd10d_12111c72",
+      "range": {
+        "startLine": 2135,
+        "startChar": 6,
+        "endLine": 2135,
+        "endChar": 8
+      },
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46d475da_3785936e",
@@ -283,6 +457,30 @@
       "writtenOn": "2022-12-05T09:59:46Z",
       "side": 1,
       "message": "again",
+      "range": {
+        "startLine": 2473,
+        "startChar": 2,
+        "endLine": 2474,
+        "endChar": 38
+      },
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ee05ba_a49e8a82",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2474,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-05T13:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46d475da_3785936e",
       "range": {
         "startLine": 2473,
         "startChar": 2,
