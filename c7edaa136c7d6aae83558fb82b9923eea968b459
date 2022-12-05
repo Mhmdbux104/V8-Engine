@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61431f80_e1e48ba0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-12-05T15:46:13Z",
+      "side": 1,
+      "message": "Shu, as side-effect-free error.message has reached consensus in the last TC39 meeting, would you mind taking a look at this CL again? Thank you!",
+      "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
