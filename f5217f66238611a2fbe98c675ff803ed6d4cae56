@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6206da20_9d193fe2",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-05T08:54:20Z",
+      "side": 1,
+      "message": "Added clarifying comment.",
+      "parentUuid": "ba3cdc30_c8a0df0f",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdeb3698_2342e6bb",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-12-01T14:26:24Z",
       "side": 1,
       "message": "So `kWasmVoid` isn\u0027t only used for the void type but also as the separator between return type list and parameter type list?",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "007df0f4_d55889da",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-05T08:54:20Z",
+      "side": 1,
+      "message": "The void type is represented as the empty parameter/returns list.",
+      "parentUuid": "cdeb3698_2342e6bb",
       "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa8d499_aafe7de6",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2389,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-05T08:54:20Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "6102227d_fe60169e",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9253a66f_69c73c27",
@@ -99,6 +153,24 @@
       "writtenOn": "2022-12-01T14:26:24Z",
       "side": 1,
       "message": "I\u0027m unsure if we\u0027d like to share this with the block above and make the `WasmCapiFunction` / `WasmJSFunction` a template parameter for the `GetSignature` call?",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3754eb71_11c91597",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-05T08:54:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9253a66f_69c73c27",
       "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93df708f_a0688504",
+        "filename": "test/mjsunit/regress/wasm/export-wrapper-canonical-types.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-05T08:54:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6050c8b2_a67635e0",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac8a8d66_3b0cc0c5",
@@ -137,6 +227,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2435a7b4_0f031126",
+        "filename": "test/mjsunit/regress/wasm/export-wrapper-canonical-types.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-05T08:54:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac8a8d66_3b0cc0c5",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "192e1f2b_09ae8859",
@@ -150,6 +258,24 @@
       "writtenOn": "2022-12-01T14:26:24Z",
       "side": 1,
       "message": "Should we check that the intermodule combinations `wasm.refFunc()(wasm2.createStruct)` and `wasm2.refFunc()(wasm.createStruct)` work as well?\nDo they work or would we need to store the types excluding dummy in a recursive type group for that?",
+      "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d4120a_d2b09f75",
+        "filename": "test/mjsunit/regress/wasm/export-wrapper-canonical-types.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-05T08:54:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "192e1f2b_09ae8859",
       "revId": "f5217f66238611a2fbe98c675ff803ed6d4cae56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
