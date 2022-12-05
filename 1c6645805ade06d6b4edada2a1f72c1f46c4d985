@@ -71,6 +71,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30a0e539_69d78559",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8390,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-12-05T12:23:41Z",
+      "side": 1,
+      "message": "perf nit (also for later): \n\n```\ni::DisallowGarbageCollection no_gc;\ni::JSArrayBufferView obj \u003d *Utils::OpenHandle(this);\n```",
+      "range": {
+        "startLine": 8390,
+        "startChar": 6,
+        "endLine": 8390,
+        "endChar": 9
+      },
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da242b57_f793264c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8401,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-12-05T12:23:41Z",
+      "side": 1,
+      "message": "perf nit (also for later): same here",
+      "range": {
+        "startLine": 8400,
+        "startChar": 1,
+        "endLine": 8401,
+        "endChar": 51
+      },
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1114acd_a483cf12",
         "filename": "src/heap/factory.h",
         "patchSetId": 5
