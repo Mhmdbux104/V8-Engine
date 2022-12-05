@@ -36,34 +36,55 @@ void TranslationArrayPrintSingleFrame(
   TranslationArrayIterator iterator(translation_array, translation_index);
   disasm::NameConverter converter;
 
-  TranslationOpcode opcode = iterator.NextOpcode();
-  DCHECK_EQ(TranslationOpcode::BEGIN, opcode);
-  iterator.NextOperand();  // Skip the lookback distance.
-  int frame_count = iterator.NextOperand();
-  int jsframe_count = iterator.NextOperand();
-  int update_feedback_count = iterator.NextOperand();
-  os << "  " << TranslationOpcodeToString(opcode)
-     << " {frame count=" << frame_count << ", js frame count=" << jsframe_count
-     << ", update_feedback_count=" << update_feedback_count << "}\n";
+  TranslationArrayIterator::BeginOperands begin = iterator.ReadBegin();
+  os << "  " << TranslationOpcodeToString(begin.opcode)
+     << " {frame count=" << begin.frame_count
+     << ", js frame count=" << begin.jsframe_count
+     << ", update_feedback=" << begin.update_feedback << "}\n";
 
   while (iterator.HasNextOpcode()) {
-    opcode = iterator.NextOpcode();
-    if (opcode == TranslationOpcode::BEGIN) break;
+    TranslationOpcode opcode = iterator.NextOpcode();
+    if (TranslationOpcodeIsBegin(opcode)) break;
 
     os << std::setw(31) << "    " << TranslationOpcodeToString(opcode) << " ";
 
     switch (opcode) {
-      case TranslationOpcode::BEGIN:
+      case TranslationOpcode::BEGIN_WITH_FEEDBACK:
+      case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK:
+      case TranslationOpcode::BEGIN_WITH_FEEDBACK_1_FRAME:
+      case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK_1_FRAME:
+      case TranslationOpcode::BEGIN_WITH_FEEDBACK_2_FRAMES:
+      case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK_2_FRAMES:
+      case TranslationOpcode::BEGIN_WITH_FEEDBACK_3_FRAMES:
+      case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK_3_FRAMES:
+      case TranslationOpcode::BEGIN_WITH_FEEDBACK_4_FRAMES:
+      case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK_4_FRAMES:
       case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION:
+      case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_1:
+      case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_2:
+      case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_3:
+      case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_4:
+      case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_5:
+      case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_6:
+      case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_7:
+      case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_8:
+      case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_9:
         UNREACHABLE();
 
-      case TranslationOpcode::INTERPRETED_FRAME: {
-        DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 5);
+      case TranslationOpcode::INTERPRETED_FRAME_WITH_RETURN:
+      case TranslationOpcode::INTERPRETED_FRAME_WITHOUT_RETURN: {
         int bytecode_offset = iterator.NextOperand();
         int shared_info_id = iterator.NextOperand();
         unsigned height = iterator.NextOperand();
-        int return_value_offset = iterator.NextOperand();
-        int return_value_count = iterator.NextOperand();
+        int return_value_offset = 0;
+        int return_value_count = 0;
+        if (opcode == TranslationOpcode::INTERPRETED_FRAME_WITH_RETURN) {
+          DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 5);
+          return_value_offset = iterator.NextOperand();
+          return_value_count = iterator.NextOperand();
+        } else {
+          DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 3);
+        }
         Object shared_info = literal_array.get(shared_info_id);
         os << "{bytecode_offset=" << bytecode_offset << ", function="
            << SharedFunctionInfo::cast(shared_info).DebugNameCStr().get()
@@ -785,13 +806,18 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     DeoptimizationLiteralArray literal_array, Address fp, FILE* trace_file) {
   TranslationOpcode opcode = iterator->NextOpcode();
   switch (opcode) {
-    case TranslationOpcode::INTERPRETED_FRAME: {
+    case TranslationOpcode::INTERPRETED_FRAME_WITH_RETURN:
+    case TranslationOpcode::INTERPRETED_FRAME_WITHOUT_RETURN: {
       BytecodeOffset bytecode_offset = BytecodeOffset(iterator->NextOperand());
       SharedFunctionInfo shared_info =
           SharedFunctionInfo::cast(literal_array.get(iterator->NextOperand()));
       int height = iterator->NextOperand();
-      int return_value_offset = iterator->NextOperand();
-      int return_value_count = iterator->NextOperand();
+      int return_value_offset = 0;
+      int return_value_count = 0;
+      if (opcode == TranslationOpcode::INTERPRETED_FRAME_WITH_RETURN) {
+        return_value_offset = iterator->NextOperand();
+        return_value_count = iterator->NextOperand();
+      }
       if (trace_file != nullptr) {
         std::unique_ptr<char[]> name = shared_info.DebugNameCStr();
         PrintF(trace_file, "  reading input frame %s", name.get());
@@ -909,7 +935,16 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
           bytecode_offset, shared_info, height);
     }
     case TranslationOpcode::UPDATE_FEEDBACK:
-    case TranslationOpcode::BEGIN:
+    case TranslationOpcode::BEGIN_WITH_FEEDBACK:
+    case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK:
+    case TranslationOpcode::BEGIN_WITH_FEEDBACK_1_FRAME:
+    case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK_1_FRAME:
+    case TranslationOpcode::BEGIN_WITH_FEEDBACK_2_FRAMES:
+    case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK_2_FRAMES:
+    case TranslationOpcode::BEGIN_WITH_FEEDBACK_3_FRAMES:
+    case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK_3_FRAMES:
+    case TranslationOpcode::BEGIN_WITH_FEEDBACK_4_FRAMES:
+    case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK_4_FRAMES:
     case TranslationOpcode::DUPLICATED_OBJECT:
     case TranslationOpcode::ARGUMENTS_ELEMENTS:
     case TranslationOpcode::ARGUMENTS_LENGTH:
@@ -935,6 +970,15 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     case TranslationOpcode::LITERAL:
     case TranslationOpcode::OPTIMIZED_OUT:
     case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_1:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_2:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_3:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_4:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_5:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_6:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_7:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_8:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_9:
       break;
   }
   UNREACHABLE();
@@ -1030,8 +1074,18 @@ int TranslatedState::CreateNextTranslatedValue(
 
   TranslationOpcode opcode = iterator->NextOpcode();
   switch (opcode) {
-    case TranslationOpcode::BEGIN:
-    case TranslationOpcode::INTERPRETED_FRAME:
+    case TranslationOpcode::BEGIN_WITH_FEEDBACK:
+    case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK:
+    case TranslationOpcode::BEGIN_WITH_FEEDBACK_1_FRAME:
+    case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK_1_FRAME:
+    case TranslationOpcode::BEGIN_WITH_FEEDBACK_2_FRAMES:
+    case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK_2_FRAMES:
+    case TranslationOpcode::BEGIN_WITH_FEEDBACK_3_FRAMES:
+    case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK_3_FRAMES:
+    case TranslationOpcode::BEGIN_WITH_FEEDBACK_4_FRAMES:
+    case TranslationOpcode::BEGIN_WITHOUT_FEEDBACK_4_FRAMES:
+    case TranslationOpcode::INTERPRETED_FRAME_WITH_RETURN:
+    case TranslationOpcode::INTERPRETED_FRAME_WITHOUT_RETURN:
     case TranslationOpcode::INLINED_EXTRA_ARGUMENTS:
     case TranslationOpcode::CONSTRUCT_STUB_FRAME:
     case TranslationOpcode::JAVA_SCRIPT_BUILTIN_CONTINUATION_FRAME:
@@ -1042,6 +1096,15 @@ int TranslatedState::CreateNextTranslatedValue(
 #endif  // V8_ENABLE_WEBASSEMBLY
     case TranslationOpcode::UPDATE_FEEDBACK:
     case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_1:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_2:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_3:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_4:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_5:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_6:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_7:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_8:
+    case TranslationOpcode::MATCH_PREVIOUS_TRANSLATION_9:
       // Peeled off before getting here.
       break;
 
@@ -1452,24 +1515,17 @@ void TranslatedState::Init(Isolate* isolate, Address input_frame_pointer,
   isolate_ = isolate;
 
   // Read out the 'header' translation.
-  TranslationOpcode opcode = iterator->NextOpcode();
-  CHECK_EQ(opcode, TranslationOpcode::BEGIN);
-  iterator->NextOperand();  // Skip the lookback distance.
-  int count = iterator->NextOperand();
-  frames_.reserve(count);
-  iterator->NextOperand();  // Drop JS frames count.
-  int update_feedback_count = iterator->NextOperand();
-  CHECK_GE(update_feedback_count, 0);
-  CHECK_LE(update_feedback_count, 1);
+  TranslationArrayIterator::BeginOperands begin = iterator->ReadBegin();
+  frames_.reserve(begin.frame_count);
 
-  if (update_feedback_count == 1) {
+  if (begin.update_feedback) {
     ReadUpdateFeedback(iterator, literal_array, trace_file);
   }
 
   std::stack<int> nested_counts;
 
   // Read the frames
-  for (int frame_index = 0; frame_index < count; frame_index++) {
+  for (int frame_index = 0; frame_index < begin.frame_count; frame_index++) {
     // Read the frame descriptor.
     frames_.push_back(CreateNextTranslatedFrame(
         iterator, literal_array, input_frame_pointer, trace_file));
@@ -1515,7 +1571,7 @@ void TranslatedState::Init(Isolate* isolate, Address input_frame_pointer,
   }
 
   CHECK(!iterator->HasNextOpcode() ||
-        iterator->NextOpcode() == TranslationOpcode::BEGIN);
+        TranslationOpcodeIsBegin(iterator->NextOpcode()));
 }
 
 void TranslatedState::Prepare(Address stack_frame_pointer) {
