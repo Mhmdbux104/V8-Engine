@@ -52,6 +52,24 @@
       "parentUuid": "3598a49a_09a9d7d6",
       "revId": "74c23454ffd0ff43ee944eb9a08473cb2b454a8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbfbae7_0aa313a6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-12-05T08:36:14Z",
+      "side": 1,
+      "message": "With intrinsics we are still going to have bytecode sizes linear to the number of private members whereas merging them into runtime calls make that either constant or makes the a in the ax + b smaller. I will do some experiments and see the difference",
+      "parentUuid": "a87b61f9_7c780498",
+      "revId": "74c23454ffd0ff43ee944eb9a08473cb2b454a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
