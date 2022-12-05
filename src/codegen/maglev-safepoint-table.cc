@@ -38,7 +38,13 @@ MaglevSafepointTable::MaglevSafepointTable(Address instruction_start,
       num_tagged_slots_(base::Memory<uint32_t>(safepoint_table_address +
                                                kNumTaggedSlotsOffset)),
       num_untagged_slots_(base::Memory<uint32_t>(safepoint_table_address +
-                                                 kNumUntaggedSlotsOffset)) {}
+                                                 kNumUntaggedSlotsOffset)) {
+#ifdef V8_TARGET_ARCH_ARM64
+  if ((num_tagged_slots_ + num_untagged_slots_) % 2 == 0) {
+    num_untagged_slots_++;
+  }
+#endif
+}
 
 int MaglevSafepointTable::find_return_pc(int pc_offset) {
   for (int i = 0; i < length(); i++) {

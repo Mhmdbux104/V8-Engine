@@ -170,8 +170,8 @@ class MaglevSafepointTable {
   const Address safepoint_table_address_;
   const int length_;
   const uint32_t entry_configuration_;
-  const uint32_t num_tagged_slots_;
-  const uint32_t num_untagged_slots_;
+  uint32_t num_tagged_slots_;
+  uint32_t num_untagged_slots_;
 
   friend class MaglevSafepointTableBuilder;
   friend class MaglevSafepointEntry;

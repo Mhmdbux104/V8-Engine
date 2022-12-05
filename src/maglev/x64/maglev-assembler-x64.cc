@@ -378,6 +378,9 @@ void MaglevAssembler::TruncateDoubleToInt32(Register dst, DoubleRegister src) {
 }
 
 void MaglevAssembler::Prologue(Graph* graph) {
+  code_gen_state()->set_untagged_slots(graph->untagged_stack_slots());
+  code_gen_state()->set_tagged_slots(graph->tagged_stack_slots());
+
   if (v8_flags.maglev_ool_prologue) {
     // Call the out-of-line prologue (with parameters passed on the stack).
     Push(Immediate(code_gen_state()->stack_slots() * kSystemPointerSize));
