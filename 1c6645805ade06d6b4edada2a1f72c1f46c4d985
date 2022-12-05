@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bbf5c2_45255c26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T09:59:46Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1114acd_a483cf12",
@@ -88,6 +105,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55422987_1e0f7f6a",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T09:59:46Z",
+      "side": 1,
+      "message": "For \"varint\" encoding, that doesn\u0027t make a practical difference.",
+      "parentUuid": "fe1e841c_dbce7eec",
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d3772ef_0b67021a",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 5
@@ -105,6 +140,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d7a0143_931aa107",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T09:59:46Z",
+      "side": 1,
+      "message": "nit: `FLAG_SCOPE(harmony_rab_gsab);`",
+      "range": {
+        "startLine": 1909,
+        "startChar": 2,
+        "endLine": 1910,
+        "endChar": 38
+      },
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "236619ba_587e8d73",
         "filename": "test/unittests/objects/value-serializer-unittest.cc",
         "patchSetId": 5
@@ -116,6 +174,75 @@
       "writtenOn": "2022-12-03T00:27:57Z",
       "side": 1,
       "message": "`RoundTripRabBackedLengthTrackingTypedArray` would be a more accurate name.",
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec2db88_837178f2",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2105,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T09:59:46Z",
+      "side": 1,
+      "message": "`FLAG_SCOPE`",
+      "range": {
+        "startLine": 2104,
+        "startChar": 2,
+        "endLine": 2105,
+        "endChar": 38
+      },
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24efd10d_12111c72",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T09:59:46Z",
+      "side": 1,
+      "message": "Are you planning to upgrade all these version 15 tests to version 16+ eventually?",
+      "range": {
+        "startLine": 2135,
+        "startChar": 6,
+        "endLine": 2135,
+        "endChar": 8
+      },
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d475da_3785936e",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2474,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T09:59:46Z",
+      "side": 1,
+      "message": "again",
+      "range": {
+        "startLine": 2473,
+        "startChar": 2,
+        "endLine": 2474,
+        "endChar": 38
+      },
       "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
