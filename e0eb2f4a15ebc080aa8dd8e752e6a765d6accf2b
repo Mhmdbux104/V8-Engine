@@ -22,6 +22,30 @@
       },
       "revId": "e0eb2f4a15ebc080aa8dd8e752e6a765d6accf2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4b0804_5dd27e50",
+        "filename": "test/fuzzer/wasm-fuzzer-common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-05T11:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adac6a1b_6ffb1515",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "e0eb2f4a15ebc080aa8dd8e752e6a765d6accf2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
