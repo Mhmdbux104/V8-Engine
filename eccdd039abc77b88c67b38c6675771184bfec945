@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e491c2_76c9fbd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2022-12-05T11:52:14Z",
+      "side": 1,
+      "message": "I fixed the crash which was caused by not properly checking if the parameters received by `ComparePointersSlowCallback` were indeed `JSExternalObject`s before using them as such.\n\nSo essentially the Clusterfuzz crash was caused by faulty test code, not by a faulty feature implementation.\n\nI fixed the oversight and added an extra test step to verify that calling the `compare_pointers` JS side API with non-JSExternalObject parameters will now properly throw an error instead of crashing V8.",
+      "revId": "eccdd039abc77b88c67b38c6675771184bfec945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
