@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f6902f5_75474b12",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2536,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-05T10:00:07Z",
+      "side": 1,
+      "message": "Actually, this is a leak. We should erase from the map instead.",
+      "range": {
+        "startLine": 2535,
+        "startChar": 0,
+        "endLine": 2536,
+        "endChar": 49
+      },
+      "revId": "76dd5f77969f514d0d467a1238ef4f850e620cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ac049e2_5fd7a4ea",
         "filename": "src/d8/d8.cc",
         "patchSetId": 1
