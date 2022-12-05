@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4265c51_89fd78b1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-12-05T15:03:56Z",
+      "side": 1,
+      "message": "It\u0027s a bit unfortunate that we need to bring the notion of `cppgc` into the case when `local_embedder` is in use but `cpp_heap` is not attached. However, since the API is going to be removed, I guess should be fine.",
+      "revId": "2952f670206724bdfaf40d016e0a269db847103d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
