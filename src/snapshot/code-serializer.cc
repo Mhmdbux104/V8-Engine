@@ -153,6 +153,7 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj) {
   if (InstanceTypeChecker::IsScript(instance_type)) {
     Handle<FixedArray> host_options;
     Handle<Object> context_data;
+    Handle<Object> resource_keep_alive;
     {
       DisallowGarbageCollection no_gc;
       Script script_obj = Script::cast(*obj);
@@ -167,10 +168,12 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj) {
         script_obj.set_context_data(roots.undefined_value());
       }
       context_data = handle(raw_context_data, isolate());
-      // We don't want to serialize host options to avoid serializing
-      // unnecessary object graph.
+      // We don't want to serialize host options and resource_keep_alive to
+      // avoid serializing unnecessary object graph.
       host_options = handle(script_obj.host_defined_options(), isolate());
       script_obj.set_host_defined_options(roots.empty_fixed_array());
+      resource_keep_alive = handle(script_obj.resource_keep_alive(), isolate());
+      script_obj.set_resource_keep_alive(roots.undefined_value());
     }
     SerializeGeneric(obj);
     {
@@ -178,6 +181,7 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj) {
       Script script_obj = Script::cast(*obj);
       script_obj.set_host_defined_options(*host_options);
       script_obj.set_context_data(*context_data);
+      script_obj.set_resource_keep_alive(*resource_keep_alive);
     }
     return;
   } else if (InstanceTypeChecker::IsSharedFunctionInfo(instance_type)) {
