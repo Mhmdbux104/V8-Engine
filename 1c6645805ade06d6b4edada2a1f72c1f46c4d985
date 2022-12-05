@@ -350,6 +350,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ee8a4c_6cdc182e",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-05T13:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "236619ba_587e8d73",
+      "revId": "1c6645805ade06d6b4edada2a1f72c1f46c4d985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fec2db88_837178f2",
