@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df138f8_4c673347",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-05T11:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3738199_6f5f8f02",
+      "range": {
+        "startLine": 2116,
+        "startChar": 7,
+        "endLine": 2116,
+        "endChar": 10
+      },
+      "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d36ebd05_ffe49d19",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-12-05T07:27:59Z",
       "side": 1,
       "message": "The function indices should be consecutive. Isn\u0027t it enough to store the index of the last function that got added? And a second index for the next function to get scheduled?\n\nYou would still need the lock, so that the `next` index never surpasses the `last` index.",
+      "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51765fcd_e2926cfc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-05T11:51:36Z",
+      "side": 1,
+      "message": "We currently support configurations where this property does not hold (via compilation hints, and soon probably via PGO).\nComing up with a cheaper solution is part of the TODO above.",
+      "parentUuid": "d36ebd05_ffe49d19",
       "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed5a169_3e723676",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-05T11:51:36Z",
+      "side": 1,
+      "message": "Oh yes, that makes a lot of sense. Done.",
+      "parentUuid": "5f23ef84_2c30bee9",
+      "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ef30142_80f05733",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-05T11:51:36Z",
+      "side": 1,
+      "message": "Right, that should be refactored. The allocator is still stored as part of the module\u0027s signature zone (which is where the accessor gets it from), but I agree that that accessor should be removed and the wasm engine\u0027s allocator should be used instead. I fixed it here, and will upload another CL to remove that accessor.",
+      "parentUuid": "c3f8c705_e8f22c4f",
+      "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11f6b583_225bd1bf",
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2fd7872_bba67a6c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2161,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-05T11:51:36Z",
+      "side": 1,
+      "message": "Yeah, why not. Done.",
+      "parentUuid": "11f6b583_225bd1bf",
+      "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42c849c3_ab31fc83",
@@ -122,6 +218,24 @@
       "writtenOn": "2022-12-05T07:27:59Z",
       "side": 1,
       "message": "Did you check if the scheduling overhead we introduce here is worth it? I mean, starting a new thread just to validate a single function and then yield again may not be worth it, as the scheduling overhead may be higher than validation itself.\n\nShould we introduce a minimum number of functions that a task should validate to get spawned? E.g. when new functions get added, we calculate `max_concurrency` as `available_functions / 128`, and `GetMaxConcurrency` then returns `min(max_concurrency, num_units)`.",
+      "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4279a67_8e9acf71",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2168,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-05T11:51:36Z",
+      "side": 1,
+      "message": "The overhead should not be too bad, as we never spawn new tasks, we just tell the scheduler that there is work to be executed by existing background threads. But optimizing this can still be done later, if we see that we generate too small chunks of work.",
+      "parentUuid": "42c849c3_ab31fc83",
       "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
