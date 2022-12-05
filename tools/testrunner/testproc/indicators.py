@@ -434,7 +434,6 @@ class JsonTestProgressIndicator(ProgressIndicator):
   def _test_record(self, test, result, run):
     record = util.base_test_record(test, result, run)
     record.update(
-        framework_name=self.framework_name,
         command=result.cmd.to_string(relative=True),
     )
     return record
