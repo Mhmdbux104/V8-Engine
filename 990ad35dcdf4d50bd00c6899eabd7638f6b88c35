@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e25bc66_e3245afe",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1541502
+      },
+      "writtenOn": "2022-12-05T12:39:21Z",
+      "side": 1,
+      "message": "(is ok, we have this information twice then)",
+      "parentUuid": "74573873_0a9e8b51",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 1
+      },
+      "revId": "990ad35dcdf4d50bd00c6899eabd7638f6b88c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c45b29f_1cabfde5",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-30T13:45:18Z",
       "side": 1,
       "message": "not sure about this - we can also check this in crawler and submit less information here. But i did not find any way to get this and similar info.\nIts provided by v8/src/objects/call-site-info.h but I have no idea how to access it here,",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 515,
+        "endChar": 48
+      },
+      "revId": "990ad35dcdf4d50bd00c6899eabd7638f6b88c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0ae969_d8a99b5a",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1541502
+      },
+      "writtenOn": "2022-12-05T12:39:21Z",
+      "side": 1,
+      "message": "(Not required at the moment)",
+      "parentUuid": "9c45b29f_1cabfde5",
       "range": {
         "startLine": 515,
         "startChar": 0,
@@ -108,6 +156,30 @@
       "side": 1,
       "message": "yes, I saw this as well. I\u0027ll ask about this - did not find any way to get to this information.",
       "parentUuid": "7af8dbe5_3a121244",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "990ad35dcdf4d50bd00c6899eabd7638f6b88c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85e9b44_439ce5c6",
+        "filename": "src/inspector/v8-stack-trace-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1541502
+      },
+      "writtenOn": "2022-12-05T12:39:21Z",
+      "side": 1,
+      "message": "the consensus is that we only collect what we get for free right now, looking for the rest if it is really required.",
+      "parentUuid": "eacab9ea_3cd6f49a",
       "range": {
         "startLine": 71,
         "startChar": 0,

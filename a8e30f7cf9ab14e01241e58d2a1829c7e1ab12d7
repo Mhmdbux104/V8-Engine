@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb8e4e1_8745cd40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541502
+      },
+      "writtenOn": "2022-12-05T12:39:21Z",
+      "side": 1,
+      "message": "Thanks for your comments!\nReduced the amount of information that is collected and made the virtual class a struct.",
+      "revId": "a8e30f7cf9ab14e01241e58d2a1829c7e1ab12d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
