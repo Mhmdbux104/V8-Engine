@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a239ea4b_ebc2c1ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-05T13:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9806d61b_6b3978a1",
+      "revId": "bbed89f251483291b7ff25dcc6cd056ad20e07dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ce0da534_b7badecf",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Sure but this would wo",
       "parentUuid": "3516d758_0bae001a",
+      "revId": "bbed89f251483291b7ff25dcc6cd056ad20e07dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e425e5_6d61526c",
+        "filename": "test/mjsunit/regress/regress-crbug-1395117.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-05T13:59:24Z",
+      "side": 1,
+      "message": "Can\u0027t infer what is missing in this sentence ;)\nThe problem is that we need ONLY a shared gc between initalizing the JSONParser and running it.\nOtherwise any other gc callback will fixup the pointers.",
+      "parentUuid": "74e888ce_1f5d7fc7",
       "revId": "bbed89f251483291b7ff25dcc6cd056ad20e07dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
