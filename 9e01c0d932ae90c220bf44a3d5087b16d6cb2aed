@@ -16,6 +16,23 @@
       "message": "Let\u0027s see if this passes CQ, then I\u0027ll just land it on your behalf.",
       "revId": "9e01c0d932ae90c220bf44a3d5087b16d6cb2aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec2bea0_8ffe25fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-05T11:22:58Z",
+      "side": 1,
+      "message": "Hi Camillo, could you ptal at a test fixing a Clusterfuzz crash? Related to new fastcall functionality that landed last week.",
+      "revId": "9e01c0d932ae90c220bf44a3d5087b16d6cb2aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
