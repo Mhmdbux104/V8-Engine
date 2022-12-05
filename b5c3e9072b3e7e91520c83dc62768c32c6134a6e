@@ -16,6 +16,114 @@
       "message": "And finally, the actual parallelization of streaming validation. PTAL.",
       "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3738199_6f5f8f02",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-05T07:27:59Z",
+      "side": 1,
+      "message": "`AddUnit`, consistent with `GetUnit`?",
+      "range": {
+        "startLine": 2116,
+        "startChar": 7,
+        "endLine": 2116,
+        "endChar": 10
+      },
+      "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d36ebd05_ffe49d19",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-05T07:27:59Z",
+      "side": 1,
+      "message": "The function indices should be consecutive. Isn\u0027t it enough to store the index of the last function that got added? And a second index for the next function to get scheduled?\n\nYou would still need the lock, so that the `next` index never surpasses the `last` index.",
+      "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f8c705_e8f22c4f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-05T07:27:59Z",
+      "side": 1,
+      "message": "Why does the WasmModule still have an AccountingAllocator? Isn\u0027t that also always the engine allocator by now?",
+      "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f23ef84_2c30bee9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-05T07:27:59Z",
+      "side": 1,
+      "message": "Can you add trace events?",
+      "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f6b583_225bd1bf",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2161,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-05T07:27:59Z",
+      "side": 1,
+      "message": "`break` here?",
+      "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c849c3_ab31fc83",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2168,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-05T07:27:59Z",
+      "side": 1,
+      "message": "Did you check if the scheduling overhead we introduce here is worth it? I mean, starting a new thread just to validate a single function and then yield again may not be worth it, as the scheduling overhead may be higher than validation itself.\n\nShould we introduce a minimum number of functions that a task should validate to get spawned? E.g. when new functions get added, we calculate `max_concurrency` as `available_functions / 128`, and `GetMaxConcurrency` then returns `min(max_concurrency, num_units)`.",
+      "revId": "b5c3e9072b3e7e91520c83dc62768c32c6134a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
