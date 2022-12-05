@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1ca742_3b7d9889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-05T11:09:14Z",
+      "side": 1,
+      "message": "Just a small comment about a drawing, because I like drawings :D",
+      "revId": "cc0378e6597fb8cd94db79d01180133fa6bb32bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485c18bf_df058871",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-05T11:09:14Z",
+      "side": 1,
+      "message": "Unlike Turbofan, Turboshaft doesn\u0027t have a End node. Also, Turboshaft is more block-oriented than Turbofan. What do you think about this drawing?\n```\n+----B1----+                          +----B1----+\n| p1 \u003d ... |    \u003cSome other           | p1 \u003d ... |\n| \u003c...\u003e    |     block(s)\u003e            | \u003c...\u003e    |\n+----------+       /                  +----------+\n      \\           /          \u003d\u003d\u003d\u003d\u003d\u003e        |\n       \\         /                         |\n        \\       |                          |\n    +--------B2-------+               +----B2\u0027----+\n    | p \u003d Phi(p1,...) |               | \u003c...\u003e     |\n    | \u003c...\u003e           |               | return p1 |\n    | return p        |               +-----------+\n    +-----------------+\n```\nAnd, if, like for the first 2 optimizations, we want to illustrate with a bit of code, you could add:\n```\nif (c) {                         if (c) {\n   v \u003d 42;            \u003d\u003d\u003d\u003d\u003e         v \u003d 42;\n} else {                            return v;\n   v \u003d 5;                        } else {\n}                                   v \u003d 5;\nreturn v;                           return v;\n                                 }\n```",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 19
+      },
+      "revId": "cc0378e6597fb8cd94db79d01180133fa6bb32bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a674da57_bcd48de9",
