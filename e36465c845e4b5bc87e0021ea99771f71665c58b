@@ -16,6 +16,23 @@
       "message": "Thanks Nico, Toon and Jakob for reviewing this change!\n\nHi Jakob, this change is updated in the latest patchset based on the comments. PTAL, thanks!",
       "revId": "e36465c845e4b5bc87e0021ea99771f71665c58b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53282f2_903c3929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T11:56:29Z",
+      "side": 1,
+      "message": "Thanks, LGTM.",
+      "revId": "e36465c845e4b5bc87e0021ea99771f71665c58b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
