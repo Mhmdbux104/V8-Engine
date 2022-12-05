@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78fc5a5_2d436bb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T19:40:38Z",
+      "side": 1,
+      "message": "LGTM with a bunch of nits.",
+      "revId": "ffb0aa3501e5e41e862c8f8bf9ebd79568798758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e1a52f_65eb5153",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3059,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T19:40:38Z",
+      "side": 1,
+      "message": "Please spell out the type.",
+      "range": {
+        "startLine": 3059,
+        "startChar": 2,
+        "endLine": 3059,
+        "endChar": 6
+      },
+      "revId": "ffb0aa3501e5e41e862c8f8bf9ebd79568798758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca5e429_b5663468",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T19:40:38Z",
+      "side": 1,
+      "message": "I\u0027d swap the order of these two so that \"from\" and \"to\" limits are passed in that order.",
+      "range": {
+        "startLine": 115,
+        "startChar": 51,
+        "endLine": 116,
+        "endChar": 50
+      },
+      "revId": "ffb0aa3501e5e41e862c8f8bf9ebd79568798758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "342bdcd7_f26a24a5",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T19:40:38Z",
+      "side": 1,
+      "message": "See how confusing it is that this iteration starts at end/top and ends at start?\n\nAlso, I\u0027d be happier if this pointer arithmetic happened on `Address` values, to ensure that we\u0027re not running a risk of additional UB there (beyond walking the raw stack, which is of course also UB). But seeing how pervasive `void*` (and even `byte*`) usage is in stack handling code, I suppose that would have to be a separate cleanup.",
+      "range": {
+        "startLine": 118,
+        "startChar": 41,
+        "endLine": 118,
+        "endChar": 56
+      },
+      "revId": "ffb0aa3501e5e41e862c8f8bf9ebd79568798758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba7da7a_511bdaf4",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T19:40:38Z",
+      "side": 1,
+      "message": "This will need an `#elif` with null initialization.",
+      "range": {
+        "startLine": 148,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 6
+      },
+      "revId": "ffb0aa3501e5e41e862c8f8bf9ebd79568798758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c3ac478_525b0f0a",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T19:40:38Z",
+      "side": 1,
+      "message": "Please document which end is which, and the invariant (IIUC) that `start \u003e\u003d end`. Better yet, use `base` and `top` instead of `start` and `end` (and still document that `base \u003e\u003d top`).",
+      "range": {
+        "startLine": 57,
+        "startChar": 24,
+        "endLine": 57,
+        "endChar": 65
+      },
+      "revId": "ffb0aa3501e5e41e862c8f8bf9ebd79568798758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d93691b_386fea9e",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T19:40:38Z",
+      "side": 1,
+      "message": "Here too please. I don\u0027t find it intuitive whether \"start\" is the point where the empty stack started growing from, or the first thing \"pop()\" would retrieve.",
+      "range": {
+        "startLine": 115,
+        "startChar": 46,
+        "endLine": 116,
+        "endChar": 47
+      },
+      "revId": "ffb0aa3501e5e41e862c8f8bf9ebd79568798758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f0c021_0cf5302b",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-05T19:40:38Z",
+      "side": 1,
+      "message": "`base` for clarity?",
+      "range": {
+        "startLine": 125,
+        "startChar": 16,
+        "endLine": 125,
+        "endChar": 21
+      },
+      "revId": "ffb0aa3501e5e41e862c8f8bf9ebd79568798758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
