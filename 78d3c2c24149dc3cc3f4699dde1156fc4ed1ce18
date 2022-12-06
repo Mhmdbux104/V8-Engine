@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7891e98_e6f9d461",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-06T11:57:01Z",
+      "side": 1,
+      "message": "LGTM with one small comment ;)",
+      "revId": "78d3c2c24149dc3cc3f4699dde1156fc4ed1ce18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f2e5d7_16e877a9",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-06T11:57:01Z",
+      "side": 1,
+      "message": "I think that you could use `sizeof...(Args)` for this case.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 2
+      },
+      "revId": "78d3c2c24149dc3cc3f4699dde1156fc4ed1ce18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
