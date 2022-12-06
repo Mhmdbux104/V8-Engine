@@ -16,6 +16,23 @@
       "message": "I have addressed all the comments. Please take another look!",
       "revId": "cc5171eb15322a914430f63bf77afa1dfc4f8a4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23364694_633a0300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-12-06T12:22:44Z",
+      "side": 1,
+      "message": "Looks good so far. Can you please add a test that messes with the global BigInt object?\n\nI think it would also be good if you get a review from one of the runtime folks on this CL as it touches some runtime functionality as well.",
+      "revId": "cc5171eb15322a914430f63bf77afa1dfc4f8a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
