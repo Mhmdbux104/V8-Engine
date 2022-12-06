@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "838b7c66_a78610ea",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2880,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-06T11:55:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3a5f735_c69093c3",
+      "range": {
+        "startLine": 2879,
+        "startChar": 2,
+        "endLine": 2880,
+        "endChar": 59
+      },
+      "revId": "4546f61a5d135093e31a78910f5734ba69b3944b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ee8fcfd_0b256013",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-12-05T16:31:05Z",
       "side": 1,
       "message": "Why not `ReduceJSToBigIntConvertNumber`?",
+      "range": {
+        "startLine": 2432,
+        "startChar": 13,
+        "endLine": 2432,
+        "endChar": 39
+      },
+      "revId": "4546f61a5d135093e31a78910f5734ba69b3944b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfac27c7_8ce1d109",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-06T11:55:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7ee8fcfd_0b256013",
       "range": {
         "startLine": 2432,
         "startChar": 13,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76b86bb3_c68a83dd",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-06T11:55:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dc6087d_bd6a54d7",
+      "revId": "4546f61a5d135093e31a78910f5734ba69b3944b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "815c84d0_ca278e69",
@@ -111,6 +177,30 @@
       "writtenOn": "2022-12-05T16:31:05Z",
       "side": 1,
       "message": "I don\u0027t think this logic is correct. From my understanding, we only need to provide the TurboFan type to the value that is produced by this operation, so for all the cases where we get an error (`TypeError`, `SyntaxError`), we deopt (or throw?) anyway, right? I think `Type::BigInt` should be safe for all cases. If we want to provide more precise types (e.g. `UnsignedBigInt63`) in cases we can infer a stricter type, we can do that.\n\nI think the above code will return `Type::None()` in most cases, because in\n```\ntype \u003d Type::Intersect(type, Type::PlainPrimitive(), zone());\ntype \u003d Type::Intersect(type, Type::BigInt(), zone());\n```\nthe intersection of `PlainPrimitive` and `BigInt` will always be empty.",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 55
+      },
+      "revId": "4546f61a5d135093e31a78910f5734ba69b3944b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39112c99_2bc8ee75",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-06T11:55:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "815c84d0_ca278e69",
       "range": {
         "startLine": 318,
         "startChar": 0,
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0efdd380_1a3b5e28",
+        "filename": "src/compiler/representation-change.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-06T11:55:50Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "c4b840c0_43c67542",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 47
+      },
+      "revId": "4546f61a5d135093e31a78910f5734ba69b3944b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "192a7e6d_a5f488c2",
@@ -157,6 +271,30 @@
       "writtenOn": "2022-12-05T16:31:05Z",
       "side": 1,
       "message": "What happens with these operators? We don\u0027t lower them here, but where do they get lowered after SL in the pipeline?",
+      "range": {
+        "startLine": 2277,
+        "startChar": 6,
+        "endLine": 2279,
+        "endChar": 15
+      },
+      "revId": "4546f61a5d135093e31a78910f5734ba69b3944b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce8ac289_c4212a00",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2279,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-06T11:55:50Z",
+      "side": 1,
+      "message": "In generic lowering where they are replaced with builtin calls.",
+      "parentUuid": "192a7e6d_a5f488c2",
       "range": {
         "startLine": 2277,
         "startChar": 6,
@@ -190,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ec2145_7991cab8",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3206,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-06T11:55:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f84e685d_1f7ea22b",
+      "range": {
+        "startLine": 3206,
+        "startChar": 6,
+        "endLine": 3206,
+        "endChar": 54
+      },
+      "revId": "4546f61a5d135093e31a78910f5734ba69b3944b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d072b67_6b6c1087",
@@ -213,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c41af2f_8740d99c",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-06T11:55:50Z",
+      "side": 1,
+      "message": "Good catch. Thanks.",
+      "parentUuid": "9d072b67_6b6c1087",
+      "range": {
+        "startLine": 3214,
+        "startChar": 11,
+        "endLine": 3219,
+        "endChar": 57
+      },
+      "revId": "4546f61a5d135093e31a78910f5734ba69b3944b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2087561_7681e95d",
@@ -226,6 +412,30 @@
       "writtenOn": "2022-12-05T16:31:05Z",
       "side": 1,
       "message": "Can you add a comment why it is important that we deoptimize here?",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 33
+      },
+      "revId": "4546f61a5d135093e31a78910f5734ba69b3944b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e4cde8_fb8c12d5",
+        "filename": "test/mjsunit/compiler/bigint-constructor.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-06T11:55:50Z",
+      "side": 1,
+      "message": "It has to deopt because the map has changed. We have to deopt here to ensure the correctness although the input is still in the range of Unsigned32. From what I have observed, even if we do not trigger the deopt, the type of a load from an array with element kind PACKED_DOUBLE_ELEMENTS is always Number, so we cannot optimize for such a case.",
+      "parentUuid": "c2087561_7681e95d",
       "range": {
         "startLine": 85,
         "startChar": 2,
