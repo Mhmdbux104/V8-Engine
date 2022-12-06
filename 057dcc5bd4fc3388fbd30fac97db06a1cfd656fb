@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb934e26_37683848",
+        "filename": "src/common/globals.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-06T23:39:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa84f5ad_75a61896",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 13
+      },
+      "revId": "057dcc5bd4fc3388fbd30fac97db06a1cfd656fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "097dbef8_16abf6bb",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-12-06T17:11:18Z",
       "side": 1,
       "message": "Let\u0027s move those to e.g. memory-allocator.h and depend on that from Sweeper to avoid pulling in the headers above.",
+      "range": {
+        "startLine": 2159,
+        "startChar": 6,
+        "endLine": 2159,
+        "endChar": 20
+      },
+      "revId": "057dcc5bd4fc3388fbd30fac97db06a1cfd656fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cedc3318_b26bfe6d",
+        "filename": "src/common/globals.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2159,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-06T23:39:56Z",
+      "side": 1,
+      "message": "I managed to break the include cycle by moving ExternalBackingStoreType to globals.h. Unfortunately it\u0027s not a tiny change and requires touching multiple files. ptal.",
+      "parentUuid": "097dbef8_16abf6bb",
       "range": {
         "startLine": 2159,
         "startChar": 6,
