@@ -92,6 +92,9 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                         Label* if_not_equal);
   TNode<RawPtrT> DirectStringData(TNode<String> string,
                                   TNode<Word32T> string_instance_type);
+  TNode<RawPtrT> DirectStringData(TNode<String> string,
+                                  TNode<Word32T> string_instance_type,
+                                  TVariable<Int32T>* is_external);
 
   template <typename SubjectChar, typename PatternChar>
   TNode<IntPtrT> CallSearchStringRaw(const TNode<RawPtrT> subject_ptr,

@@ -47,6 +47,36 @@ TNode<RawPtrT> StringBuiltinsAssembler::DirectStringData(
   return var_data.value();
 }
 
+TNode<RawPtrT> StringBuiltinsAssembler::DirectStringData(
+    TNode<String> string, TNode<Word32T> string_instance_type,
+    TVariable<Int32T>* is_external) {
+  // Compute the effective offset of the first character.
+  TVARIABLE(RawPtrT, var_data);
+  Label if_sequential(this), if_external(this), if_join(this);
+  Branch(Word32Equal(Word32And(string_instance_type,
+                               Int32Constant(kStringRepresentationMask)),
+                     Int32Constant(kSeqStringTag)),
+         &if_sequential, &if_external);
+
+  BIND(&if_sequential);
+  {
+    var_data = RawPtrAdd(
+        ReinterpretCast<RawPtrT>(BitcastTaggedToWord(string)),
+        IntPtrConstant(SeqOneByteString::kHeaderSize - kHeapObjectTag));
+    Goto(&if_join);
+  }
+
+  BIND(&if_external);
+  {
+    var_data = LoadExternalStringResourceDataPtr(CAST(string));
+    *is_external = Int32Constant(1);
+    Goto(&if_join);
+  }
+
+  BIND(&if_join);
+  return var_data.value();
+}
+
 template <typename SubjectChar, typename PatternChar>
 TNode<IntPtrT> StringBuiltinsAssembler::CallSearchStringRaw(
     const TNode<RawPtrT> subject_ptr, const TNode<IntPtrT> subject_length,
@@ -207,6 +237,7 @@ void StringBuiltinsAssembler::StringEqual_Core(
   int const kOneTwoByteStringTag = kOneByteStringTag | (kTwoByteStringTag << 8);
   Label if_oneonebytestring(this), if_twotwobytestring(this),
       if_onetwobytestring(this), if_twoonebytestring(this);
+
   TNode<Word32T> masked_instance_types =
       Word32And(both_instance_types, Int32Constant(kBothStringEncodingMask));
   GotoIf(
@@ -244,39 +275,96 @@ void StringBuiltinsAssembler::StringEqual_Loop(
     TNode<String> lhs, TNode<Word32T> lhs_instance_type, MachineType lhs_type,
     TNode<String> rhs, TNode<Word32T> rhs_instance_type, MachineType rhs_type,
     TNode<IntPtrT> length, Label* if_equal, Label* if_not_equal) {
+  Comment("StringEqual_Loop");
   CSA_DCHECK(this, WordEqual(LoadStringLengthAsWord(lhs), length));
   CSA_DCHECK(this, WordEqual(LoadStringLengthAsWord(rhs), length));
+  CSA_DCHECK(this, IntPtrGreaterThanOrEqual(length, IntPtrConstant(1)));
 
   // Compute the effective offset of the first character.
-  TNode<RawPtrT> lhs_data = DirectStringData(lhs, lhs_instance_type);
-  TNode<RawPtrT> rhs_data = DirectStringData(rhs, rhs_instance_type);
-
-  // Loop over the {lhs} and {rhs} strings to see if they are equal.
-  TVARIABLE(IntPtrT, var_offset, IntPtrConstant(0));
-  Label loop(this, &var_offset);
-  Goto(&loop);
-  BIND(&loop);
-  {
-    // If {offset} equals {end}, no difference was found, so the
-    // strings are equal.
-    GotoIf(WordEqual(var_offset.value(), length), if_equal);
-
-    // Load the next characters from {lhs} and {rhs}.
-    TNode<Word32T> lhs_value = UncheckedCast<Word32T>(
-        Load(lhs_type, lhs_data,
-             WordShl(var_offset.value(),
-                     ElementSizeLog2Of(lhs_type.representation()))));
-    TNode<Word32T> rhs_value = UncheckedCast<Word32T>(
-        Load(rhs_type, rhs_data,
-             WordShl(var_offset.value(),
-                     ElementSizeLog2Of(rhs_type.representation()))));
-
+  TVARIABLE(Int32T, is_external, Int32Constant(0));
+  TNode<RawPtrT> lhs_data =
+      DirectStringData(lhs, lhs_instance_type, &is_external);
+  TNode<RawPtrT> rhs_data =
+      DirectStringData(rhs, rhs_instance_type, &is_external);
+  TNode<RawPtrT> end_ptr =
+      RawPtrAdd(lhs_data, WordShl(length, IntPtrConstant(ElementSizeLog2Of(
+                                              lhs_type.representation()))));
+  TVARIABLE(RawPtrT, rhs_ptr, rhs_data);
+  VariableList vars({&rhs_ptr}, zone());
+  auto compare_ptr = [&](TNode<RawPtrT> lhs, MachineType lhs_type,
+                         TNode<RawPtrT> rhs, MachineType rhs_type) {
+    TNode<Word32T> lhs_value = UncheckedCast<Word32T>(Load(lhs_type, lhs));
+    TNode<Word32T> rhs_value = UncheckedCast<Word32T>(Load(rhs_type, rhs));
     // Check if the characters match.
     GotoIf(Word32NotEqual(lhs_value, rhs_value), if_not_equal);
 
-    // Advance to next character.
-    var_offset = IntPtrAdd(var_offset.value(), IntPtrConstant(1));
-    Goto(&loop);
+    // Advance {rhs_ptr} to next characters. {lhs_ptr} will be
+    // advanced along loop's {var_index}.
+    rhs_ptr = RawPtrAdd(
+        rhs, IntPtrConstant(ElementSizeInBytes(rhs_type.representation())));
+  };
+
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
+#define UNALIGNED_ACCESS_BOOL true
+#else
+#define UNALIGNED_ACCESS_BOOL false
+#endif
+
+  // Loop over the {lhs_data} and {rhs_data} strings to see if they are equal.
+  if (UNALIGNED_ACCESS_BOOL && lhs_type == MachineType::Uint8() &&
+      rhs_type == MachineType::Uint8()) {
+    // If both strings are on-heap, they are aligned at kTaggedSize so we can
+    // compare them in Word32T/Word64T chunks. Otherwise we unroll the loop to
+    // compare two characters at a time.
+    Label if_on_heap(this), if_external(this);
+    Branch(Word32Equal(is_external.value(), Int32Constant(0)), &if_on_heap,
+           &if_external);
+
+    BIND(&if_on_heap);
+    {
+      BuildFastLoop<RawPtrT>(
+          vars, lhs_data, end_ptr,
+          [&](TNode<RawPtrT> lhs_ptr) {
+            compare_ptr(lhs_ptr, MachineType::AnyTagged(), rhs_ptr.value(),
+                        MachineType::AnyTagged());
+          },
+          ElementSizeInBytes(MachineType::AnyTagged().representation()),
+          LoopUnrollingMode::kNo, IndexAdvanceMode::kPost);
+      // All characters are checked and no difference was found, so the strings
+      // are equal.
+      Goto(if_equal);
+    }
+
+    BIND(&if_external);
+    {
+      BuildFastLoop<RawPtrT>(
+          vars, lhs_data, end_ptr,
+          [&](TNode<RawPtrT> lhs_ptr) {
+            compare_ptr(lhs_ptr, MachineType::Uint16(), rhs_ptr.value(),
+                        MachineType::Uint16());
+          },
+          [&](TNode<RawPtrT> lhs_ptr) {
+            compare_ptr(lhs_ptr, MachineType::Uint8(), rhs_ptr.value(),
+                        MachineType::Uint8());
+          },
+          ElementSizeInBytes(MachineType::Uint8().representation()),
+          LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+      // All characters are checked and no difference was found, so the strings
+      // are equal.
+      Goto(if_equal);
+    }
+
+  } else {
+    BuildFastLoop<RawPtrT>(
+        vars, lhs_data, end_ptr,
+        [&](TNode<RawPtrT> lhs_ptr) {
+          compare_ptr(lhs_ptr, lhs_type, rhs_ptr.value(), rhs_type);
+        },
+        ElementSizeInBytes(lhs_type.representation()), LoopUnrollingMode::kNo,
+        IndexAdvanceMode::kPost);
+    // All characters are checked and no difference was found, so the strings
+    // are equal.
+    Goto(if_equal);
   }
 }
 

@@ -12169,7 +12169,8 @@ TNode<Int32T> CodeStubAssembler::LoadElementsKind(
 template <typename TIndex>
 TNode<TIndex> CodeStubAssembler::BuildFastLoop(
     const VariableList& vars, TNode<TIndex> start_index,
-    TNode<TIndex> end_index, const FastLoopBody<TIndex>& body, int increment,
+    TNode<TIndex> end_index, const FastLoopBody<TIndex>& double_body,
+    const FastLoopBody<TIndex>& body, int increment,
     LoopUnrollingMode unrolling_mode, IndexAdvanceMode advance_mode) {
   TVARIABLE(TIndex, var_index, start_index);
   VariableList vars_copy(vars.begin(), vars.end(), zone());
@@ -12177,7 +12178,7 @@ TNode<TIndex> CodeStubAssembler::BuildFastLoop(
   Label loop(this, vars_copy);
   Label after_loop(this), done(this);
 
-  auto loop_body = [&]() {
+  auto loop_body = [&](const FastLoopBody<TIndex>& body, int increment) {
     if (advance_mode == IndexAdvanceMode::kPre) {
       Increment(&var_index, increment);
     }
@@ -12206,8 +12207,11 @@ TNode<TIndex> CodeStubAssembler::BuildFastLoop(
 
     BIND(&loop);
     {
-      loop_body();
-      Branch(IntPtrOrSmiNotEqual(var_index.value(), end_index), &loop, &done);
+      loop_body(body, increment);
+      TNode<BoolT> loop_check =
+          increment > 0 ? IntPtrOrSmiLessThan(var_index.value(), end_index)
+                        : IntPtrOrSmiGreaterThan(var_index.value(), end_index);
+      Branch(loop_check, &loop, &done);
     }
     BIND(&done);
   } else {
@@ -12217,11 +12221,11 @@ TNode<TIndex> CodeStubAssembler::BuildFastLoop(
     CSA_DCHECK(this, increment > 0
                          ? IntPtrOrSmiLessThanOrEqual(start_index, end_index)
                          : IntPtrOrSmiLessThanOrEqual(end_index, start_index));
-    TNode<TIndex> next_index =
-        IntPtrOrSmiAdd(start_index, IntPtrOrSmiConstant<TIndex>(increment));
+    TNode<TIndex> last_index =
+        IntPtrOrSmiSub(end_index, IntPtrOrSmiConstant<TIndex>(increment));
     TNode<BoolT> first_check =
-        increment > 0 ? IntPtrOrSmiLessThan(next_index, end_index)
-                      : IntPtrOrSmiGreaterThan(next_index, end_index);
+        increment > 0 ? IntPtrOrSmiLessThan(start_index, last_index)
+                      : IntPtrOrSmiGreaterThan(start_index, last_index);
     int32_t first_check_val;
     if (TryToInt32Constant(first_check, &first_check_val)) {
       if (first_check_val) {
@@ -12236,22 +12240,22 @@ TNode<TIndex> CodeStubAssembler::BuildFastLoop(
     BIND(&loop);
     {
       Comment("Unrolled Loop");
-      loop_body();
-      loop_body();
-      TNode<TIndex> next_index = IntPtrOrSmiAdd(
-          var_index.value(), IntPtrOrSmiConstant<TIndex>(increment));
+      if (double_body) {
+        loop_body(double_body, increment * 2);
+      } else {
+        loop_body(body, increment);
+        loop_body(body, increment);
+      }
       TNode<BoolT> loop_check =
-          increment > 0 ? IntPtrOrSmiLessThan(next_index, end_index)
-                        : IntPtrOrSmiGreaterThan(next_index, end_index);
+          increment > 0 ? IntPtrOrSmiLessThan(var_index.value(), last_index)
+                        : IntPtrOrSmiGreaterThan(var_index.value(), last_index);
       Branch(loop_check, &loop, &after_loop);
     }
     BIND(&after_loop);
     {
-      TNode<TIndex> next_index = IntPtrOrSmiAdd(
-          var_index.value(), IntPtrOrSmiConstant<TIndex>(increment));
-      GotoIfNot(IntPtrOrSmiEqual(next_index, end_index), &done);
+      GotoIfNot(IntPtrOrSmiEqual(var_index.value(), last_index), &done);
       // Iteration count is odd.
-      loop_body();
+      loop_body(body, increment);
       Goto(&done);
     }
     BIND(&done);
