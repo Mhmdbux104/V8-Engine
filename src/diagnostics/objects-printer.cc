@@ -1281,7 +1281,11 @@ void FeedbackNexus::Print(std::ostream& os) {
         if (GetFeedback().GetHeapObjectOrSmi().IsPropertyCell()) {
           os << Brief(GetFeedback());
         } else {
-          LoadHandler::PrintHandler(GetFeedback().GetHeapObjectOrSmi(), os);
+          int handler = GetFeedback().GetHeapObjectOrSmi().ToSmi().value();
+          os << "LoadHandler(Smi)(context ix = "
+             << FeedbackNexus::ContextIndexBits::decode(handler)
+             << ", slot ix = " << FeedbackNexus::SlotIndexBits::decode(handler)
+             << ")";
         }
       }
       break;
