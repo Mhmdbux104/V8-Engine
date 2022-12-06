@@ -16,6 +16,46 @@
       "message": "New attempt, ptal",
       "revId": "ed4d960481ae4e562a90e62c0c16a1d9c82d3bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4f6588_59320a4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-06T14:23:51Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "ed4d960481ae4e562a90e62c0c16a1d9c82d3bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cec7731_3b968ba6",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-06T14:23:51Z",
+      "side": 1,
+      "message": "nit: `false`",
+      "range": {
+        "startLine": 2050,
+        "startChar": 21,
+        "endLine": 2050,
+        "endChar": 22
+      },
+      "revId": "ed4d960481ae4e562a90e62c0c16a1d9c82d3bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
