@@ -146,21 +146,25 @@ void ArrayBufferSweeper::FinishIfDone() {
   }
 }
 
-void ArrayBufferSweeper::RequestSweep(SweepingType type) {
+void ArrayBufferSweeper::RequestSweep(SweepingType type,
+                                      GCTracer::Scope::ScopeId scope_id) {
   DCHECK(!sweeping_in_progress());
 
   if (young_.IsEmpty() && (old_.IsEmpty() || type == SweepingType::kYoung))
     return;
 
-  Prepare(type);
   if (!heap_->IsTearingDown() && !heap_->ShouldReduceMemory() &&
       v8_flags.concurrent_array_buffer_sweeping) {
+    DCHECK(v8_flags.concurrent_sweeping);
+    TRACE_GC(heap_->tracer(), scope_id);
+    Prepare(type);
     auto task = MakeCancelableTask(heap_->isolate(), [this, type] {
       GCTracer::Scope::ScopeId scope_id =
           type == SweepingType::kYoung
               ? GCTracer::Scope::BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP
               : GCTracer::Scope::BACKGROUND_FULL_ARRAY_BUFFER_SWEEP;
       TRACE_GC_EPOCH(heap_->tracer(), scope_id, ThreadKind::kBackground);
+      heap_->sweeper()->WaitForPromotedPagesIteration();
       base::MutexGuard guard(&sweeping_mutex_);
       job_->Sweep();
       job_finished_.NotifyAll();
@@ -168,6 +172,14 @@ void ArrayBufferSweeper::RequestSweep(SweepingType type) {
     job_->id_ = task->id();
     V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
   } else {
+    if (v8_flags.minor_mc && (type == SweepingType::kYoung)) {
+      TRACE_GC(heap_->tracer(), GCTracer::Scope::ScopeId::MINOR_MC_SWEEP);
+      // Array buffer sweeping is blocked by iteration of promoted pages.
+      heap_->sweeper()->ParallelIteratePromotedPagesForRememberedSets();
+    }
+    TRACE_GC(heap_->tracer(), scope_id);
+    Prepare(type);
+    heap_->sweeper()->WaitForPromotedPagesIteration();
     job_->Sweep();
     Finalize();
   }

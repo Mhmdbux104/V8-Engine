@@ -358,7 +358,9 @@ TEST(ArrayBuffer_PagePromotion) {
 }
 
 UNINITIALIZED_TEST(ArrayBuffer_SemiSpaceCopyMultipleTasks) {
-  if (v8_flags.optimize_for_size || v8_flags.single_generation) return;
+  if (v8_flags.optimize_for_size || v8_flags.single_generation ||
+      v8_flags.minor_mc)
+    return;
   ManualGCScope manual_gc_scope;
   // Test allocates JSArrayBuffer on different pages before triggering a
   // full GC that performs the semispace copy. If parallelized, this test

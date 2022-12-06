@@ -497,10 +497,7 @@ void ScavengerCollector::CollectGarbage() {
 #endif
   }
 
-  {
-    TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SWEEP_ARRAY_BUFFERS);
-    SweepArrayBufferExtensions();
-  }
+  SweepArrayBufferExtensions();
 
   isolate_->global_handles()->UpdateListOfYoungNodes();
   isolate_->traced_handles()->UpdateListOfYoungNodes();
@@ -544,7 +541,8 @@ void ScavengerCollector::IterateStackAndScavenge(
 
 void ScavengerCollector::SweepArrayBufferExtensions() {
   heap_->array_buffer_sweeper()->RequestSweep(
-      ArrayBufferSweeper::SweepingType::kYoung);
+      ArrayBufferSweeper::SweepingType::kYoung,
+      GCTracer::Scope::SCAVENGER_SWEEP_ARRAY_BUFFERS);
 }
 
 void ScavengerCollector::HandleSurvivingNewLargeObjects() {
