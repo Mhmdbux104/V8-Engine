@@ -34,24 +34,24 @@ assertEquals("toReversed", Array.prototype.toReversed.name);
 (function TestSmiHoley() {
   let a = [1,,3,4];
   let r = a.toReversed();
-  assertEquals([1,,3,4], a);
-  assertEquals([4,3,,1], r);
+  assertEquals([1,undefined,3,4], a);
+  assertEquals([4,3,undefined,1], r);
   assertFalse(a === r);
 })();
 
 (function TestDoubleHoley() {
   let a = [1.1,,3.3,4.4];
   let r = a.toReversed();
-  assertEquals([1.1,,3.3,4.4], a);
-  assertEquals([4.4,3.3,,1.1], r);
+  assertEquals([1.1,undefined,3.3,4.4], a);
+  assertEquals([4.4,3.3,undefined,1.1], r);
   assertFalse(a === r);
 })();
 
 (function TestHoley() {
   let a = [true,false,,1,42.42];
   let r = a.toReversed();
-  assertEquals([true,false,,1,42.42], a);
-  assertEquals([42.42,1,,false,true], r);
+  assertEquals([true,false,undefined,1,42.42], a);
+  assertEquals([42.42,1,undefined,false,true], r);
   assertFalse(a === r);
 })();
 
