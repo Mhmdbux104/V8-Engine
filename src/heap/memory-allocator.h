@@ -265,6 +265,9 @@ class MemoryAllocator {
 
   // Return the normal or large page that contains this address, if it is owned
   // by this heap, otherwise a nullptr.
+  V8_EXPORT_PRIVATE static const MemoryChunk* LookupChunkContainingAddress(
+      const std::unordered_set<const Page*>& normal_pages,
+      const std::set<const LargePage*>& large_page, Address addr);
   V8_EXPORT_PRIVATE const MemoryChunk* LookupChunkContainingAddress(
       Address addr) const;
 
@@ -273,6 +276,13 @@ class MemoryAllocator {
   void RecordNormalPageDestroyed(const Page& page);
   void RecordLargePageCreated(const LargePage& page);
   void RecordLargePageDestroyed(const LargePage& page);
+
+  void CachePageSets(std::unordered_set<const Page*>& cached_normal_pages,
+                     std::set<const LargePage*>& cached_large_pages) const {
+    base::MutexGuard guard(&pages_mutex_);
+    cached_normal_pages = normal_pages_;
+    cached_large_pages = large_pages_;
+  }
 
  private:
   // Used to store all data about MemoryChunk allocation, e.g. in
