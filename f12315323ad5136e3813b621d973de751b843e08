@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1510a70_c3af4137",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-06T13:37:40Z",
+      "side": 1,
+      "message": "wdyt of this approach? if the cl is too big I could split the StaticReadOnlyRootsTable generation to a follow up...",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
