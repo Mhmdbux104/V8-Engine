@@ -45,6 +45,30 @@
       },
       "revId": "6b90999ba6368e4df0bfeded230de9737b7cf6f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f1579ac_e141491b",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-06T15:24:42Z",
+      "side": 1,
+      "message": "You\u0027re completely right about line 75, I missed that (and somehow my test still passed, I guess I was lucky).\n\n`Ldr(scratch, ExternalReferenceAsOperand(limit, scratch));` is the issue: there we need 1 scratch register for `new_top`, 1 scratch register for `scratch` and one `Ldr` also tries to get a scratch register (and fails).\n\nI\u0027ve fixed the issue by using the same register for `new_top` and `object`, and at the end I subtract `size_in_bytes` from `object`. What do you think?",
+      "parentUuid": "7f0109cf_b0583497",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 64
+      },
+      "revId": "6b90999ba6368e4df0bfeded230de9737b7cf6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
