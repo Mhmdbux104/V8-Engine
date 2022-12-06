@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9fbe948_024906fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-06T14:41:19Z",
+      "side": 1,
+      "message": "It is not good to do such a drive-by change (moving code) as part of changing-code CL. It is hard for me as a reviewer see if you just moved the code, or if the moved code also contains some changes. I mean, some of the moved code also changed, as part of\nthe main change of the CL.",
+      "revId": "8cf1bb69142bc509e0716d579c3cc2fd463c06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "281a0030_936d73dd",
@@ -14,6 +31,23 @@
       "writtenOn": "2022-12-06T14:30:44Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "8cf1bb69142bc509e0716d579c3cc2fd463c06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff8325f_d322d024",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-06T14:41:19Z",
+      "side": 1,
+      "message": "LGTM",
       "revId": "8cf1bb69142bc509e0716d579c3cc2fd463c06f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
