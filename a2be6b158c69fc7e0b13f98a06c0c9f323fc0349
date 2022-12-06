@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5e378c_5360215a",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-06T09:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6181b4cd_1a672c1b",
+      "range": {
+        "startLine": 116,
+        "startChar": 34,
+        "endLine": 116,
+        "endChar": 48
+      },
+      "revId": "a2be6b158c69fc7e0b13f98a06c0c9f323fc0349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65876575_d7ab3341",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "696b6ef5_5af3e9ed",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-06T09:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65876575_d7ab3341",
+      "range": {
+        "startLine": 468,
+        "startChar": 12,
+        "endLine": 468,
+        "endChar": 21
+      },
+      "revId": "a2be6b158c69fc7e0b13f98a06c0c9f323fc0349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53e6cc0e_a720563c",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-12-06T08:08:15Z",
       "side": 1,
       "message": "nit: This comment got stale now. It is still what happens underneath, but it is confusing here now.",
+      "range": {
+        "startLine": 166,
+        "startChar": 39,
+        "endLine": 166,
+        "endChar": 56
+      },
+      "revId": "a2be6b158c69fc7e0b13f98a06c0c9f323fc0349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e0a2d7_eb8ae8b8",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-06T09:38:11Z",
+      "side": 1,
+      "message": "The method became unnecessary and I removed it.",
+      "parentUuid": "53e6cc0e_a720563c",
       "range": {
         "startLine": 166,
         "startChar": 39,
@@ -123,6 +195,54 @@
       "writtenOn": "2022-12-06T08:08:15Z",
       "side": 1,
       "message": "Why \u0027\u0027 in the other cases? To really fix the dupe problems we also needed to differentiate the many none-analysis cases.\n\nAs discussed offline: We probably need a test name on resultdb side that includes variant name, fuzzer test index, but not rerun index.",
+      "range": {
+        "startLine": 176,
+        "startChar": 74,
+        "endLine": 176,
+        "endChar": 76
+      },
+      "revId": "a2be6b158c69fc7e0b13f98a06c0c9f323fc0349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd0c83cc_17b87362",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-06T09:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcf42d0f_30fa08aa",
+      "range": {
+        "startLine": 176,
+        "startChar": 17,
+        "endLine": 176,
+        "endChar": 31
+      },
+      "revId": "a2be6b158c69fc7e0b13f98a06c0c9f323fc0349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d10be8ee_a62aa3ff",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-06T09:38:11Z",
+      "side": 1,
+      "message": "Done. Variant processor now also generate suffixes.",
+      "parentUuid": "144d3384_0b610c8c",
       "range": {
         "startLine": 176,
         "startChar": 74,
