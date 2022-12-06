@@ -644,6 +644,11 @@ class ReadOnlyRoots {
   friend class DeserializerAllocator;
 };
 
+class StaticRootsTableGen {
+ public:
+  static void write(i::Isolate* isolate);
+};
+
 }  // namespace internal
 }  // namespace v8
 
