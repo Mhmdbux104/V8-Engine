@@ -82,6 +82,8 @@ def clean_json_output(json_path, basedir):
   # Extract relevant properties of the json output.
   if not json_path:
     return None
+  if not os.path.exists(json_path):
+    return ''
   with open(json_path) as f:
     json_output = json.load(f)
 
