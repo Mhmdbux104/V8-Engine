@@ -16,6 +16,23 @@
       "message": "PTAL, Andreas for the wasm-side change, Michael for the deprecation dance (which is even more involved that usual in this case...).",
       "revId": "9e6fa28c351dd479ca4fccc04cbc9056dea61cec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da5e2db_4acdcdd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-06T16:10:14Z",
+      "side": 1,
+      "message": "Ha, the CPU durations are actually not read at all in chrome: https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/bindings/core/v8/v8_metrics.cc",
+      "revId": "9e6fa28c351dd479ca4fccc04cbc9056dea61cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
