@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "473a483b_b457438f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-06T15:14:41Z",
+      "side": 1,
+      "message": "tests added in patch #4",
+      "parentUuid": "28e58304_168bcc73",
+      "revId": "a7bb3512926cbff9446a86998f388e0887938bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b002b49_a8af28fa",
