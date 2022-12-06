@@ -336,6 +336,11 @@ OpIndex GraphBuilder::Process(
               PhiRepresentationOf(op));
       if (assembler.current_block()->IsLoop()) {
         DCHECK_EQ(input_count, 2);
+        if (node == node->InputAt(1)) {
+          // Avoid emitting a Loop Phi which points to itself, instead
+          // emit it's 0'th input.
+          return Map(node->InputAt(0));
+        }
         return assembler.PendingLoopPhi(Map(node->InputAt(0)), rep,
                                         node->InputAt(1));
       } else {
