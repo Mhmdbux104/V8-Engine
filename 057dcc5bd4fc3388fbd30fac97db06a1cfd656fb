@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd705fb1_f804151e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-06T17:11:18Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "057dcc5bd4fc3388fbd30fac97db06a1cfd656fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa84f5ad_75a61896",
+        "filename": "src/common/globals.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-06T17:11:18Z",
+      "side": 1,
+      "message": "See below.",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 13
+      },
+      "revId": "057dcc5bd4fc3388fbd30fac97db06a1cfd656fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097dbef8_16abf6bb",
+        "filename": "src/common/globals.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2159,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-06T17:11:18Z",
+      "side": 1,
+      "message": "Let\u0027s move those to e.g. memory-allocator.h and depend on that from Sweeper to avoid pulling in the headers above.",
+      "range": {
+        "startLine": 2159,
+        "startChar": 6,
+        "endLine": 2159,
+        "endChar": 20
+      },
+      "revId": "057dcc5bd4fc3388fbd30fac97db06a1cfd656fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
