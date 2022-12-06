@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ac961c_7fcc88f2",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-06T16:07:16Z",
+      "side": 1,
+      "message": "We actually inline the block, so maybe we should merge them in the picture too?",
+      "range": {
+        "startLine": 137,
+        "startChar": 46,
+        "endLine": 137,
+        "endChar": 59
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00893d2f_41de0366",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-06T16:07:16Z",
+      "side": 1,
+      "message": "These can never be null.",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 74
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf6cb62_5478bfa3",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-06T16:07:16Z",
+      "side": 1,
+      "message": "Blocks can never be empty (once the graph is complete), so I think we could return a reference and DCHECK in `FirstOperation` that the block is not empty.",
+      "range": {
+        "startLine": 222,
+        "startChar": 17,
+        "endLine": 222,
+        "endChar": 31
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe839166_cf0ccf00",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-06T16:07:16Z",
+      "side": 1,
+      "message": "How about using `FirstOperation` here too?",
+      "range": {
+        "startLine": 242,
+        "startChar": 12,
+        "endLine": 242,
+        "endChar": 58
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f89dbf7_54e7aff0",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-06T16:07:16Z",
+      "side": 1,
+      "message": "I think it would be better to have a method `Block::HasPhis(const Graph\u0026)` where we check the first operation and DCHECK that there are no phi nodes anywhere in the block. wdyt?",
+      "range": {
+        "startLine": 243,
+        "startChar": 12,
+        "endLine": 243,
+        "endChar": 50
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fddea7f8_f60c31da",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-06T16:07:16Z",
+      "side": 1,
+      "message": "The Turbofan graph already shouldn\u0027t contain such phi nodes. Instead, we should do it in `OptimizationPhase::VisitPhi`: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/optimization-phase.h;l\u003d336?q\u003doptimization-ph\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 9
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c9fa73_5774cb9d",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-06T16:07:16Z",
+      "side": 1,
+      "message": "How about:\n```\nV8_INLINE const Operation\u0026 Block::FirstOperation(const Graph\u0026 graph) const {\n  DCHECK(begin_.valid() \u0026\u0026 end_.valid());\n  return graph.Get(begin_);\n}\n```",
+      "range": {
+        "startLine": 828,
+        "startChar": 0,
+        "endLine": 833,
+        "endChar": 1
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
