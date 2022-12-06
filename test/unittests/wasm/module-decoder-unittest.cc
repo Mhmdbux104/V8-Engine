@@ -2178,7 +2178,7 @@ class WasmSignatureDecodeTest : public TestWithZone {
 
   const FunctionSig* DecodeSig(base::Vector<const uint8_t> bytes) {
     Result<const FunctionSig*> res =
-        DecodeWasmSignatureForTesting(enabled_features_, zone(), bytes);
+        DecodeWasmSignatureForTesting(enabled_features_, bytes);
     EXPECT_TRUE(res.ok()) << res.error().message() << " at offset "
                           << res.error().offset();
     return res.ok() ? res.value() : nullptr;
@@ -2187,7 +2187,7 @@ class WasmSignatureDecodeTest : public TestWithZone {
   V8_NODISCARD testing::AssertionResult DecodeSigError(
       base::Vector<const uint8_t> bytes) {
     Result<const FunctionSig*> res =
-        DecodeWasmSignatureForTesting(enabled_features_, zone(), bytes);
+        DecodeWasmSignatureForTesting(enabled_features_, bytes);
     if (res.ok()) {
       return testing::AssertionFailure() << "unexpected valid signature";
     }

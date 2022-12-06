@@ -104,8 +104,7 @@ DecodeWasmModuleForDisassembler(base::Vector<const uint8_t> wire_bytes);
 // Exposed for testing. Decodes a single function signature, allocating it
 // in the given zone.
 V8_EXPORT_PRIVATE Result<const FunctionSig*> DecodeWasmSignatureForTesting(
-    WasmFeatures enabled_features, Zone* zone,
-    base::Vector<const uint8_t> bytes);
+    WasmFeatures enabled_features, base::Vector<const uint8_t> bytes);
 
 // Decodes the bytes of a wasm function in {function_bytes} (part of
 // {wire_bytes}).

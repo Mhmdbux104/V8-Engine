@@ -314,8 +314,6 @@ class ModuleDecoderTemplate : public Decoder {
                         ModuleOrigin origin, Tracer& tracer)
       : Decoder(wire_bytes),
         enabled_features_(enabled_features),
-        module_(std::make_shared<WasmModule>(std::make_unique<Zone>(
-            GetWasmEngine()->allocator(), "signatures"))),
         module_start_(wire_bytes.begin()),
         module_end_(wire_bytes.end()),
         tracer_(tracer) {
@@ -583,15 +581,15 @@ class ModuleDecoderTemplate : public Decoder {
     tracer_.Description(TypeKindName(kind));
     switch (kind) {
       case kWasmFunctionTypeCode: {
-        const FunctionSig* sig = consume_sig(module_->signature_zone.get());
+        const FunctionSig* sig = consume_sig();
         return {sig, kNoSuperType};
       }
       case kWasmStructTypeCode: {
-        const StructType* type = consume_struct(module_->signature_zone.get());
+        const StructType* type = consume_struct();
         return {type, kNoSuperType};
       }
       case kWasmArrayTypeCode: {
-        const ArrayType* type = consume_array(module_->signature_zone.get());
+        const ArrayType* type = consume_array();
         return {type, kNoSuperType};
       }
       default:
@@ -645,7 +643,7 @@ class ModuleDecoderTemplate : public Decoder {
         switch (opcode) {
           case kWasmFunctionTypeCode: {
             consume_bytes(1, "function");
-            const FunctionSig* sig = consume_sig(module_->signature_zone.get());
+            const FunctionSig* sig = consume_sig();
             if (!ok()) break;
             module_->types[i] = {sig, kNoSuperType};
             type_canon->AddRecursiveGroup(module_.get(), 1, i);
@@ -1656,7 +1654,7 @@ class ModuleDecoderTemplate : public Decoder {
     pc_ = start_;
     expect_u8("type form", kWasmFunctionTypeCode);
     WasmFunction function;
-    function.sig = consume_sig(zone);
+    function.sig = consume_sig();
     function.code = {off(pc_), static_cast<uint32_t>(end_ - pc_)};
 
     if (!ok()) return FunctionResult{std::move(error_)};
@@ -1675,10 +1673,10 @@ class ModuleDecoderTemplate : public Decoder {
   }
 
   // Decodes a single function signature at {start}.
-  const FunctionSig* DecodeFunctionSignature(Zone* zone, const byte* start) {
+  const FunctionSig* DecodeFunctionSignature(const byte* start) {
     pc_ = start;
     if (!expect_u8("type form", kWasmFunctionTypeCode)) return nullptr;
-    const FunctionSig* result = consume_sig(zone);
+    const FunctionSig* result = consume_sig();
     return ok() ? result : nullptr;
   }
 
@@ -1690,7 +1688,7 @@ class ModuleDecoderTemplate : public Decoder {
 
  private:
   const WasmFeatures enabled_features_;
-  std::shared_ptr<WasmModule> module_;
+  const std::shared_ptr<WasmModule> module_ = std::make_shared<WasmModule>();
   const byte* module_start_ = nullptr;
   const byte* module_end_ = nullptr;
   Tracer& tracer_;
@@ -2108,7 +2106,7 @@ class ModuleDecoderTemplate : public Decoder {
     }
   }
 
-  const FunctionSig* consume_sig(Zone* zone) {
+  const FunctionSig* consume_sig() {
     tracer_.NextLine();
     // Parse parameter types.
     uint32_t param_count =
@@ -2134,6 +2132,7 @@ class ModuleDecoderTemplate : public Decoder {
     tracer_.NextLineIfNonEmpty();
     if (failed()) return nullptr;
 
+    Zone* zone = &module_->signature_zone;
     // FunctionSig stores the return types first.
     ValueType* buffer = zone->NewArray<ValueType>(param_count + return_count);
     uint32_t b = 0;
@@ -2143,10 +2142,11 @@ class ModuleDecoderTemplate : public Decoder {
     return zone->New<FunctionSig>(return_count, param_count, buffer);
   }
 
-  const StructType* consume_struct(Zone* zone) {
+  const StructType* consume_struct() {
     uint32_t field_count =
         consume_count(", field count", kV8MaxWasmStructFields);
     if (failed()) return nullptr;
+    Zone* zone = &module_->signature_zone;
     ValueType* fields = zone->NewArray<ValueType>(field_count);
     bool* mutabilities = zone->NewArray<bool>(field_count);
     for (uint32_t i = 0; ok() && i < field_count; ++i) {
@@ -2159,11 +2159,12 @@ class ModuleDecoderTemplate : public Decoder {
     return zone->New<StructType>(field_count, offsets, fields, mutabilities);
   }
 
-  const ArrayType* consume_array(Zone* zone) {
+  const ArrayType* consume_array() {
     ValueType element_type = consume_storage_type();
     bool mutability = consume_mutability();
     tracer_.NextLine();
     if (failed()) return nullptr;
+    Zone* zone = &module_->signature_zone;
     return zone->New<ArrayType>(element_type, mutability);
   }
 

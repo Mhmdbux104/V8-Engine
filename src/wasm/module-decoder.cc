@@ -202,10 +202,9 @@ size_t ModuleDecoder::IdentifyUnknownSection(ModuleDecoder* decoder,
 bool ModuleDecoder::ok() { return impl_->ok(); }
 
 Result<const FunctionSig*> DecodeWasmSignatureForTesting(
-    WasmFeatures enabled_features, Zone* zone,
-    base::Vector<const uint8_t> bytes) {
+    WasmFeatures enabled_features, base::Vector<const uint8_t> bytes) {
   ModuleDecoderImpl decoder{enabled_features, bytes, kWasmOrigin};
-  return decoder.toResult(decoder.DecodeFunctionSignature(zone, bytes.begin()));
+  return decoder.toResult(decoder.DecodeFunctionSignature(bytes.begin()));
 }
 
 ConstantExpression DecodeWasmInitExprForTesting(
