@@ -124,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac26e093_40eae471",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2983,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-12-06T14:44:12Z",
+      "side": 1,
+      "message": "I gave it some thought and I think it still makes more sense to not to throw for conflicts in valid class scopes, so for example:\n\n```\nclass A {\n  #a \u003d \u0027test\u0027;\n} \n\nclass B {\n  #a \u003d \u0027test\u0027;\n  constructor(obj) {\n    // Evaluating obj.#a does not throw even if obj has a different #a,\n    // and will bind to B\u0027s #a.\n  }\n}\n\nnew B(new A);\n```\n\nBecause in the class scopes, the semantics of how to bind private names (when there is a match) is specified and not ambiguous, so binding the names according to the specified resolution rules make sense. Throwing there just because there is a conflict would be a regression, as previously the binding worked even in the presence of conflicts (since there\u0027s no ambiguity if we follow the spec).\n\nOn the other hand, falling back to a runtime lookup if no matching private names can be found from the scope is not ambiguous either when the runtime lookup does find conflicts. The ambiguity only arises when a) we fail to bind the private names found from the scope chain because there\u0027s no match b) when the runtime lookup finds multiple matches. And that\u0027s where we should throw until we have some way to disambiguate.",
+      "parentUuid": "304dca70_41600b43",
+      "revId": "e01446fb642cb89d81221a5eaecfa95ba1a1ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0754dbb_ee6f6ab4",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 21
