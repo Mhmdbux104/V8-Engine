@@ -69,6 +69,30 @@
       },
       "revId": "6b90999ba6368e4df0bfeded230de9737b7cf6f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "068c8104_a927591c",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-06T15:34:32Z",
+      "side": 1,
+      "message": "It sounds clever! I like it.",
+      "parentUuid": "1f1579ac_e141491b",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 64
+      },
+      "revId": "6b90999ba6368e4df0bfeded230de9737b7cf6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
