@@ -37,6 +37,9 @@ class V8_EXPORT_PRIVATE ReadOnlySerializer : public RootsSerializer {
                                          Handle<HeapObject> obj);
 
  private:
+  static void ReadOnlyHeapRef(Isolate* isolate, HeapObject obj,
+                              SnapshotByteSink* sink);
+
   void ReconstructReadOnlyObjectCacheForTesting();
 
   void SerializeObjectImpl(Handle<HeapObject> o) override;
