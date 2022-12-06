@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a895ffa6_d676e457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2022-12-06T12:07:36Z",
+      "side": 1,
+      "message": "Hi there!\n\nTaking a brief look at the new Arm64 maglev port, I noticed the use of scratches could be dangerous. You\u0027re probably already aware, but just in case I thought I\u0027d add a comment.\n\nDon\u0027t hesitate to put v8-arm-ports@googlegroups.com on CC if you need feedback on any CL :-)\n\nThanks,\nPierre",
+      "revId": "2900117db91375d561e72794a5662f07e22ddf98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2117981b_4f05ddd9",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2022-12-06T12:07:36Z",
+      "side": 1,
+      "message": "Referring to these scratch registers directly on Arm64 can be dangerous, as the macro-assembler already reserves itself the right to clobber them if it needs to (such as index going out of range). The default scratch registers are x16/x17/d30/d31 https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm64/macro-assembler-arm64.cc;l\u003d42;drc\u003d151ef3189d7ca0d3ff27f58bb9aeb1c62bd59825\n\nSo you\u0027ll either need to:\n  - Use `UseScratchRegisterScope` to allocate them as needed in the opcode, it tells the assembler not to use them, that\u0027s usually the preferred solution.\n  - Allocate the scratches statically, however then they need to be taken away from the assembler\u0027s scratch list. In which case if there\u0027s no way to encode an instruction it\u0027ll abort.",
+      "revId": "2900117db91375d561e72794a5662f07e22ddf98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
