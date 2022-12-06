@@ -16,6 +16,121 @@
       "message": "PTAL",
       "revId": "a2be6b158c69fc7e0b13f98a06c0c9f323fc0349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6181b4cd_1a672c1b",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-06T08:08:15Z",
+      "side": 1,
+      "message": "nit: Maybe processor_name",
+      "range": {
+        "startLine": 116,
+        "startChar": 34,
+        "endLine": 116,
+        "endChar": 48
+      },
+      "revId": "a2be6b158c69fc7e0b13f98a06c0c9f323fc0349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65876575_d7ab3341",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-06T08:08:15Z",
+      "side": 1,
+      "message": "Fly-by optional nit: Maybe we can experiment with ensuring there\u0027s always a processor? E.g. per default there should be the loader and the field and processor name would never be None.",
+      "range": {
+        "startLine": 468,
+        "startChar": 12,
+        "endLine": 468,
+        "endChar": 21
+      },
+      "revId": "a2be6b158c69fc7e0b13f98a06c0c9f323fc0349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e6cc0e_a720563c",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-06T08:08:15Z",
+      "side": 1,
+      "message": "nit: This comment got stale now. It is still what happens underneath, but it is confusing here now.",
+      "range": {
+        "startLine": 166,
+        "startChar": 39,
+        "endLine": 166,
+        "endChar": 56
+      },
+      "revId": "a2be6b158c69fc7e0b13f98a06c0c9f323fc0349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf42d0f_30fa08aa",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-06T08:08:15Z",
+      "side": 1,
+      "message": "nit: FF",
+      "range": {
+        "startLine": 176,
+        "startChar": 17,
+        "endLine": 176,
+        "endChar": 31
+      },
+      "revId": "a2be6b158c69fc7e0b13f98a06c0c9f323fc0349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144d3384_0b610c8c",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-06T08:08:15Z",
+      "side": 1,
+      "message": "Why \u0027\u0027 in the other cases? To really fix the dupe problems we also needed to differentiate the many none-analysis cases.\n\nAs discussed offline: We probably need a test name on resultdb side that includes variant name, fuzzer test index, but not rerun index.",
+      "range": {
+        "startLine": 176,
+        "startChar": 74,
+        "endLine": 176,
+        "endChar": 76
+      },
+      "revId": "a2be6b158c69fc7e0b13f98a06c0c9f323fc0349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
