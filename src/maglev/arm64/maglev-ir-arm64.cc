@@ -65,9 +65,55 @@ UNIMPLEMENTED_NODE(Int32SubtractWithOverflow)
 UNIMPLEMENTED_NODE(Int32MultiplyWithOverflow)
 UNIMPLEMENTED_NODE(Int32DivideWithOverflow)
 UNIMPLEMENTED_NODE(Int32ModulusWithOverflow)
-UNIMPLEMENTED_NODE(Int32NegateWithOverflow)
-UNIMPLEMENTED_NODE(Int32IncrementWithOverflow)
-UNIMPLEMENTED_NODE(Int32DecrementWithOverflow)
+
+void Int32NegateWithOverflow::SetValueLocationConstraints() {
+  UseRegister(value_input());
+  DefineAsRegister(this);
+}
+
+void Int32NegateWithOverflow::GenerateCode(MaglevAssembler* masm,
+                                           const ProcessingState& state) {
+  Register value = ToRegister(value_input()).W();
+  Register out = ToRegister(result()).W();
+  __ negs(out, value);
+  // Output register must not be a register input into the eager deopt info.
+  DCHECK_REGLIST_EMPTY(RegList{out} &
+                       GetGeneralRegistersUsedAsInputs(eager_deopt_info()));
+  __ EmitEagerDeoptIf(vs, DeoptimizeReason::kOverflow, this);
+}
+
+void Int32IncrementWithOverflow::SetValueLocationConstraints() {
+  UseRegister(value_input());
+  DefineAsRegister(this);
+}
+
+void Int32IncrementWithOverflow::GenerateCode(MaglevAssembler* masm,
+                                              const ProcessingState& state) {
+  Register value = ToRegister(value_input()).W();
+  Register out = ToRegister(result()).W();
+  __ Add(out, value, Immediate(1));
+  // Output register must not be a register input into the eager deopt info.
+  DCHECK_REGLIST_EMPTY(RegList{out} &
+                       GetGeneralRegistersUsedAsInputs(eager_deopt_info()));
+  __ EmitEagerDeoptIf(vs, DeoptimizeReason::kOverflow, this);
+}
+
+void Int32DecrementWithOverflow::SetValueLocationConstraints() {
+  UseRegister(value_input());
+  DefineAsRegister(this);
+}
+
+void Int32DecrementWithOverflow::GenerateCode(MaglevAssembler* masm,
+                                              const ProcessingState& state) {
+  Register value = ToRegister(value_input());
+  Register out = ToRegister(result()).W();
+  __ Sub(out, value, Immediate(1));
+  // Output register must not be a register input into the eager deopt info.
+  DCHECK_REGLIST_EMPTY(RegList{out} &
+                       GetGeneralRegistersUsedAsInputs(eager_deopt_info()));
+  __ EmitEagerDeoptIf(vs, DeoptimizeReason::kOverflow, this);
+}
+
 UNIMPLEMENTED_NODE(Int32Equal)
 UNIMPLEMENTED_NODE(Int32StrictEqual)
 UNIMPLEMENTED_NODE(Int32LessThan)
