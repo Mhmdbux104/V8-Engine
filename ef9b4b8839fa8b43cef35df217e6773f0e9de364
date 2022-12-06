@@ -118,6 +118,30 @@
       },
       "revId": "ef9b4b8839fa8b43cef35df217e6773f0e9de364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a56458a_76ffcd54",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5994,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-06T13:35:04Z",
+      "side": 1,
+      "message": "The regression was caused by getting a lock every time we conservatively try to find a page from an address (using LookupChunkContainingAddress), which is done for each slot in each promoted object we find.\nAlso, promoted pages were accounted for in number of concurrent sweeping threads.\nBoth issues are fixed now. Local runs show the regression is gone (https://docs.google.com/spreadsheets/d/152TY0rCtW3l8k6UiecAwrwZ25tW-CFGEn098IY-g0Js/edit?usp\u003dsharing).",
+      "parentUuid": "b9a66350_95a285de",
+      "range": {
+        "startLine": 5994,
+        "startChar": 2,
+        "endLine": 5994,
+        "endChar": 28
+      },
+      "revId": "ef9b4b8839fa8b43cef35df217e6773f0e9de364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
