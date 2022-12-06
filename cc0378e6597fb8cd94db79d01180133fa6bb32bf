@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c9107e_747e538d",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-06T12:58:55Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll happily use your drawings, they look really clean and understandable!",
+      "parentUuid": "485c18bf_df058871",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 19
+      },
+      "revId": "cc0378e6597fb8cd94db79d01180133fa6bb32bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a674da57_bcd48de9",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-12-02T16:06:29Z",
       "side": 1,
       "message": "This will never work, since the blocks in the `output_graph` are in the future and therefore not filled yet. Instead, we should look at the corresponding blocks in the input graph. We do something similar in `ReduceGoto`.",
+      "range": {
+        "startLine": 208,
+        "startChar": 7,
+        "endLine": 208,
+        "endChar": 54
+      },
+      "revId": "cc0378e6597fb8cd94db79d01180133fa6bb32bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b89aa54_8f732ea9",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-06T12:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a674da57_bcd48de9",
       "range": {
         "startLine": 208,
         "startChar": 7,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "813c8f0f_3639ef14",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-06T12:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46ffe5ef_c334fa15",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 30
+      },
+      "revId": "cc0378e6597fb8cd94db79d01180133fa6bb32bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c055d52_45ac4e9f",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-12-02T16:06:29Z",
       "side": 1,
       "message": "This is the wrong place and not necessary. Instead, we should avoid emitting a `PendingLoopPhi` in the first place if it refers to itself in the input graph.",
+      "range": {
+        "startLine": 609,
+        "startChar": 8,
+        "endLine": 614,
+        "endChar": 16
+      },
+      "revId": "cc0378e6597fb8cd94db79d01180133fa6bb32bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9336bbb9_6b261b8e",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-06T12:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c055d52_45ac4e9f",
       "range": {
         "startLine": 609,
         "startChar": 8,
