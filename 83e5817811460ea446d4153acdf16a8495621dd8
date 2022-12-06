@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "277a5c6f_1b79f1b8",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-06T17:07:00Z",
+      "side": 1,
+      "message": "Done (declared in global.h to avoid include cycles)",
+      "parentUuid": "37e97227_1d7bf331",
+      "range": {
+        "startLine": 776,
+        "startChar": 10,
+        "endLine": 776,
+        "endChar": 41
+      },
+      "revId": "83e5817811460ea446d4153acdf16a8495621dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d205aa17_474b67b2",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-06T15:32:36Z",
       "side": 1,
       "message": "`LargePagesSet`?",
+      "range": {
+        "startLine": 777,
+        "startChar": 10,
+        "endLine": 777,
+        "endChar": 36
+      },
+      "revId": "83e5817811460ea446d4153acdf16a8495621dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8bd4d1_82992253",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-06T17:07:00Z",
+      "side": 1,
+      "message": "Done (declared in global.h to avoid include cycles)",
+      "parentUuid": "d205aa17_474b67b2",
       "range": {
         "startLine": 777,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6d4226_abd2675a",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-06T17:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0f3c858_193660e5",
+      "range": {
+        "startLine": 280,
+        "startChar": 2,
+        "endLine": 280,
+        "endChar": 6
+      },
+      "revId": "83e5817811460ea446d4153acdf16a8495621dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55569a36_7f634ba9",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-12-06T15:32:36Z",
       "side": 1,
       "message": "Why do we need the mutex when this operaton runs?",
+      "range": {
+        "startLine": 282,
+        "startChar": 10,
+        "endLine": 282,
+        "endChar": 20
+      },
+      "revId": "83e5817811460ea446d4153acdf16a8495621dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9030ce79_cc049bdd",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-06T17:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55569a36_7f634ba9",
       "range": {
         "startLine": 282,
         "startChar": 10,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ccedf8_0f46a482",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-06T17:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4283800_87304eee",
+      "range": {
+        "startLine": 597,
+        "startChar": 2,
+        "endLine": 597,
+        "endChar": 10
+      },
+      "revId": "83e5817811460ea446d4153acdf16a8495621dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33ad3690_0829c3f7",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-12-06T15:32:36Z",
       "side": 1,
       "message": "The name \u0027cache_` doesn\u0027t work for me, sorry.\n\nCan we use snapshot?",
+      "range": {
+        "startLine": 604,
+        "startChar": 8,
+        "endLine": 604,
+        "endChar": 14
+      },
+      "revId": "83e5817811460ea446d4153acdf16a8495621dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec8553e_dc42b926",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-06T17:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33ad3690_0829c3f7",
       "range": {
         "startLine": 604,
         "startChar": 8,
