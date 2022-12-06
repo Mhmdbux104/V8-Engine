@@ -16,6 +16,23 @@
       "message": "Could you take a look?",
       "revId": "a0f074598c54949028a05a2f99754b23d44fd5af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b768a33e_b7144720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-06T00:14:21Z",
+      "side": 1,
+      "message": "If anything I\u0027d prefer reverting https://chromium-review.googlesource.com/c/v8/v8/+/4062673\n\nThe original implementation only implemented fast paths for PACKED precisely because holes are not preserved for the \"change Array by copy\" methods.\n\nWhy is it important complicate the implementation of toReversed to optimize holey arrays? Aren\u0027t holey arrays both considered bad practice and rare?",
+      "revId": "a0f074598c54949028a05a2f99754b23d44fd5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
