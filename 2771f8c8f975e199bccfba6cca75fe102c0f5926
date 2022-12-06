@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb0b0a8_9fb5ad3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-06T08:25:02Z",
+      "side": 1,
+      "message": "ptal; this is just splitting the API changes out from https://chromium-review.googlesource.com/c/v8/v8/+/4061078 which you already reviewed. Stuff is more complicated than thought.",
+      "revId": "2771f8c8f975e199bccfba6cca75fe102c0f5926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
