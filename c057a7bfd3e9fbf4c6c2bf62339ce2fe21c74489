@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca879a4f_faf79be1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-06T17:04:44Z",
+      "side": 1,
+      "message": "Thanks for adding the tests!",
+      "revId": "c057a7bfd3e9fbf4c6c2bf62339ce2fe21c74489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab7f445c_40cb03d0",
+        "filename": "tools/testrunner/objects/testcase_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-06T17:04:44Z",
+      "side": 1,
+      "message": "nit: 2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "c057a7bfd3e9fbf4c6c2bf62339ce2fe21c74489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18681b07_5c642234",
+        "filename": "tools/testrunner/objects/testcase_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-06T17:04:44Z",
+      "side": 1,
+      "message": "Can be removed.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 8
+      },
+      "revId": "c057a7bfd3e9fbf4c6c2bf62339ce2fe21c74489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ebd560_54e1aa7f",
+        "filename": "tools/testrunner/objects/testcase_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-06T17:04:44Z",
+      "side": 1,
+      "message": "presubmit complains about:\nTypeError: __init__() missing 1 required positional argument: \u0027framework_name\u0027",
+      "revId": "c057a7bfd3e9fbf4c6c2bf62339ce2fe21c74489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd6085d_7b9a3f67",
+        "filename": "tools/testrunner/objects/testcase_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-06T17:04:44Z",
+      "side": 1,
+      "message": "nit: provided - also below\nmaybe fits in one line and move comment above?",
+      "range": {
+        "startLine": 34,
+        "startChar": 43,
+        "endLine": 34,
+        "endChar": 50
+      },
+      "revId": "c057a7bfd3e9fbf4c6c2bf62339ce2fe21c74489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
