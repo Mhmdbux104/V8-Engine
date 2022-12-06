@@ -51,6 +51,16 @@ class MarkingWorklists {
   using MarkingItem = cppgc::TraceDescriptor;
 
   struct WeakCallbackItem {
+    enum class Type : uint8_t {
+      kCollection,
+      kCustom,
+    };
+    cppgc::WeakCallback callback;
+    const void* parameter;
+    Type type;
+  };
+
+  struct ParallelWeakCallbackItem {
     cppgc::WeakCallback callback;
     const void* parameter;
   };
@@ -76,6 +86,8 @@ class MarkingWorklists {
       heap::base::Worklist<HeapObjectHeader*, 16 /* local entries */>;
   using WeakCallbackWorklist =
       heap::base::Worklist<WeakCallbackItem, 64 /* local entries */>;
+  using ParallelWeakCallbackWorklist =
+      heap::base::Worklist<ParallelWeakCallbackItem, 64 /* local entries */>;
   using WriteBarrierWorklist =
       heap::base::Worklist<HeapObjectHeader*, 64 /*local entries */>;
   using ConcurrentMarkingBailoutWorklist =
@@ -101,7 +113,7 @@ class MarkingWorklists {
   WeakCallbackWorklist* weak_callback_worklist() {
     return &weak_callback_worklist_;
   }
-  WeakCallbackWorklist* parallel_weak_callback_worklist() {
+  ParallelWeakCallbackWorklist* parallel_weak_callback_worklist() {
     return &parallel_weak_callback_worklist_;
   }
   ConcurrentMarkingBailoutWorklist* concurrent_marking_bailout_worklist() {
@@ -131,7 +143,7 @@ class MarkingWorklists {
   // Hold weak callbacks which can only invoke on main thread.
   WeakCallbackWorklist weak_callback_worklist_;
   // Hold weak callbacks which can invoke on main or worker thread.
-  WeakCallbackWorklist parallel_weak_callback_worklist_;
+  ParallelWeakCallbackWorklist parallel_weak_callback_worklist_;
   ConcurrentMarkingBailoutWorklist concurrent_marking_bailout_worklist_;
   EphemeronPairsWorklist discovered_ephemeron_pairs_worklist_;
   EphemeronPairsWorklist ephemeron_pairs_for_processing_worklist_;

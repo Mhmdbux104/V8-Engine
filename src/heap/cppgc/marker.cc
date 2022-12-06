@@ -323,9 +323,10 @@ void MarkerBase::FinishMarking(StackState stack_state) {
 
 class WeakCallbackJobTask final : public cppgc::JobTask {
  public:
-  WeakCallbackJobTask(MarkerBase* marker,
-                      MarkingWorklists::WeakCallbackWorklist* callback_worklist,
-                      LivenessBroker& broker)
+  WeakCallbackJobTask(
+      MarkerBase* marker,
+      MarkingWorklists::ParallelWeakCallbackWorklist* callback_worklist,
+      LivenessBroker& broker)
       : marker_(marker),
         callback_worklist_(callback_worklist),
         broker_(broker) {}
@@ -334,8 +335,9 @@ class WeakCallbackJobTask final : public cppgc::JobTask {
     StatsCollector::EnabledConcurrentScope stats_scope(
         marker_->heap().stats_collector(),
         StatsCollector::kConcurrentWeakCallback);
-    MarkingWorklists::WeakCallbackWorklist::Local local(*callback_worklist_);
-    MarkingWorklists::WeakCallbackItem item;
+    MarkingWorklists::ParallelWeakCallbackWorklist::Local local(
+        *callback_worklist_);
+    MarkingWorklists::ParallelWeakCallbackItem item;
     while (local.Pop(&item)) {
       item.callback(broker_, item.parameter);
     }
@@ -347,7 +349,7 @@ class WeakCallbackJobTask final : public cppgc::JobTask {
 
  private:
   MarkerBase* marker_;
-  MarkingWorklists::WeakCallbackWorklist* callback_worklist_;
+  MarkingWorklists::ParallelWeakCallbackWorklist* callback_worklist_;
   LivenessBroker& broker_;
 };
 
@@ -396,12 +398,13 @@ void MarkerBase::ProcessWeakness() {
 #endif  // defined(CPPGC_YOUNG_GENERATION)
 
   MarkingWorklists::WeakCallbackItem item;
-  MarkingWorklists::WeakCallbackWorklist::Local& local =
+  MarkingWorklists::WeakCallbackWorklist::Local& collections_local =
       mutator_marking_state_.weak_callback_worklist();
-  while (local.Pop(&item)) {
+  while (collections_local.Pop(&item)) {
     item.callback(broker, item.parameter);
 #if defined(CPPGC_YOUNG_GENERATION)
-    if (heap().generational_gc_supported())
+    if (heap().generational_gc_supported() &&
+        (item.type == MarkingWorklists::WeakCallbackItem::Type::kCustom))
       heap().remembered_set().AddWeakCallback(item);
 #endif  // defined(CPPGC_YOUNG_GENERATION)
   }
@@ -409,8 +412,8 @@ void MarkerBase::ProcessWeakness() {
   if (job_handle) {
     job_handle->Join();
   } else {
-    MarkingWorklists::WeakCallbackItem item;
-    MarkingWorklists::WeakCallbackWorklist::Local& local =
+    MarkingWorklists::ParallelWeakCallbackItem item;
+    MarkingWorklists::ParallelWeakCallbackWorklist::Local& local =
         mutator_marking_state_.parallel_weak_callback_worklist();
     while (local.Pop(&item)) {
       item.callback(broker, item.parameter);
