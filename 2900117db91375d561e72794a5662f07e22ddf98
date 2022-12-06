@@ -33,6 +33,24 @@
       "message": "Referring to these scratch registers directly on Arm64 can be dangerous, as the macro-assembler already reserves itself the right to clobber them if it needs to (such as index going out of range). The default scratch registers are x16/x17/d30/d31 https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm64/macro-assembler-arm64.cc;l\u003d42;drc\u003d151ef3189d7ca0d3ff27f58bb9aeb1c62bd59825\n\nSo you\u0027ll either need to:\n  - Use `UseScratchRegisterScope` to allocate them as needed in the opcode, it tells the assembler not to use them, that\u0027s usually the preferred solution.\n  - Allocate the scratches statically, however then they need to be taken away from the assembler\u0027s scratch list. In which case if there\u0027s no way to encode an instruction it\u0027ll abort.",
       "revId": "2900117db91375d561e72794a5662f07e22ddf98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802761c8_1c7aa03d",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-06T12:13:05Z",
+      "side": 1,
+      "message": "Thanks Pierre! Yeah, I am aware of that. This was just to take things out of the ground and share code with the x64 port. I plan to revisit that at some point. 😊",
+      "parentUuid": "2117981b_4f05ddd9",
+      "revId": "2900117db91375d561e72794a5662f07e22ddf98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
