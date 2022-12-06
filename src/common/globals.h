@@ -10,6 +10,8 @@
 
 #include <limits>
 #include <ostream>
+#include <set>
+#include <unordered_set>
 
 #include "include/v8-internal.h"
 #include "src/base/atomic-utils.h"
@@ -942,6 +944,8 @@ class StringStream;
 class Struct;
 class Symbol;
 class Variable;
+class Page;
+class LargePage;
 
 // Slots are either full-pointer slots or compressed slots depending on whether
 // pointer compression is enabled or not.
@@ -2151,6 +2155,9 @@ enum class StringTransitionStrategy {
   // The string is already transitioned to the desired representation.
   kAlreadyTransitioned
 };
+
+using NormalPagesSet = std::unordered_set<const Page*>;
+using LargePagesSet = std::set<const LargePage*>;
 
 }  // namespace internal
 
