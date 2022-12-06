@@ -35,6 +35,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "655aebbb_1863cefb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-06T18:30:25Z",
+      "side": 1,
+      "message": "Note, I don\u0027t have permissions to submit here, so feel free to submit when ready.",
+      "revId": "a1af765ad84ec76e563f56a7cc94b4386a5c91e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca37cf1_dc3325d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-06T18:30:25Z",
+      "side": 1,
+      "message": "Makes sense.",
+      "parentUuid": "8b5babf2_ec5e080c",
+      "revId": "a1af765ad84ec76e563f56a7cc94b4386a5c91e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee7e0aed_cf1da9e6",
@@ -72,6 +107,30 @@
       "side": 1,
       "message": "I have no strong opinion here...",
       "parentUuid": "ee7e0aed_cf1da9e6",
+      "range": {
+        "startLine": 105,
+        "startChar": 17,
+        "endLine": 105,
+        "endChar": 28
+      },
+      "revId": "a1af765ad84ec76e563f56a7cc94b4386a5c91e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d21e5a_c13cea1e",
+        "filename": "lib/lib.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-06T18:30:25Z",
+      "side": 1,
+      "message": "IMO, it\u0027s about as clear as before, since it wasn\u0027t necessarily clear before that it takes strings like \".+/[+]/\u003cpath\u003e\". In practice in v8 all of the patterns are path patterns. Also this function name has \"_on_files\" so it vaguely suggests paths now.",
+      "parentUuid": "6100e1f8_dc12edff",
       "range": {
         "startLine": 105,
         "startChar": 17,
