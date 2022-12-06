@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38bf7673_1133c4bc",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-06T15:55:25Z",
+      "side": 1,
+      "message": "Added some tests.",
+      "parentUuid": "5e677ee4_a06009ba",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 35
+      },
+      "revId": "2846815cf4cf37835f8e2e3bfc328f95329b0421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "608d3704_a015217e",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "030c2074_ebc5bf4f",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-06T15:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "608d3704_a015217e",
+      "range": {
+        "startLine": 473,
+        "startChar": 2,
+        "endLine": 473,
+        "endChar": 13
+      },
+      "revId": "2846815cf4cf37835f8e2e3bfc328f95329b0421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d88e0d3_f18971e6",
@@ -101,6 +149,30 @@
       "writtenOn": "2022-12-06T12:11:47Z",
       "side": 1,
       "message": "nit: I think this part is redundant. We already output the variant into logs and other places, and don\u0027t qualify it with variant.",
+      "range": {
+        "startLine": 32,
+        "startChar": 13,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "2846815cf4cf37835f8e2e3bfc328f95329b0421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a9bab1_0528077a",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-06T15:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d88e0d3_f18971e6",
       "range": {
         "startLine": 32,
         "startChar": 13,
