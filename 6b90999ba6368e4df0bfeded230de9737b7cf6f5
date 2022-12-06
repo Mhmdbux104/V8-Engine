@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d696c9_35d32c39",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-06T14:02:26Z",
+      "side": 1,
+      "message": "Why do you need this change? Not related to this CL?",
+      "range": {
+        "startLine": 1111,
+        "startChar": 0,
+        "endLine": 1111,
+        "endChar": 61
+      },
+      "revId": "6b90999ba6368e4df0bfeded230de9737b7cf6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f0109cf_b0583497",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-06T14:02:26Z",
+      "side": 1,
+      "message": "Are you sure this is correct? What about line 75? We want the object that we allocate in 45.\n\nWhy can we not get the second scratch register here? Which other operation is using it?\n\nHave you tried to reduce the space of UseScratchRegister to just between lines 40 and 49?\nOtherwise we can ask the register allocator for another scratch register in SetValueLocationConstraints and pass it to Allocate.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 64
+      },
+      "revId": "6b90999ba6368e4df0bfeded230de9737b7cf6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
