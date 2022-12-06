@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e677ee4_a06009ba",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-06T12:15:00Z",
+      "side": 1,
+      "message": "OK, I see that the recursion is hidden in the rdb method and using origin. So maybe it works. Still, it is hard to reason about those things with no tests. Maybe Almothanna could help with a test strategy here?",
+      "parentUuid": "5e4d1082_fdd5bbd7",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 35
+      },
+      "revId": "2846815cf4cf37835f8e2e3bfc328f95329b0421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "608d3704_a015217e",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 10
