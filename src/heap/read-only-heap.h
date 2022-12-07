@@ -14,6 +14,7 @@
 #include "src/objects/heap-object.h"
 #include "src/objects/objects.h"
 #include "src/roots/roots.h"
+#include "v8-internal.h"
 
 namespace v8 {
 
@@ -73,7 +74,7 @@ class ReadOnlyHeap {
   // list if the shared read-only heap has been initialized or the isolate
   // specific roots table.
   V8_EXPORT_PRIVATE inline static ReadOnlyRoots GetReadOnlyRoots(
-      HeapObject object);
+      HeapObject object, Address cage_base = kNullAddress);
 
   // Extends the read-only object cache with new zero smi and returns a
   // reference to it.

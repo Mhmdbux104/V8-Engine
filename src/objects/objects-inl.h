@@ -98,17 +98,25 @@ IS_TYPE_FUNCTION_DEF(CodeT)
 #undef IS_TYPE_FUNCTION_DEF
 
 #define IS_TYPE_FUNCTION_DEF(Type, Value)                        \
+  bool Object::CodeIs##Type(Isolate* isolate) const {            \
+    return CodeIs##Type(ReadOnlyRoots(isolate));                 \
+  }                                                              \
+  bool Object::CodeIs##Type(ReadOnlyRoots roots) const {         \
+    return SafeEquals(roots.Value());                            \
+  }                                                              \
   bool Object::Is##Type(Isolate* isolate) const {                \
     return Is##Type(ReadOnlyRoots(isolate));                     \
   }                                                              \
   bool Object::Is##Type(LocalIsolate* isolate) const {           \
     return Is##Type(ReadOnlyRoots(isolate));                     \
   }                                                              \
-  bool Object::Is##Type(ReadOnlyRoots roots) const {             \
-    return SafeEquals(roots.Value());                            \
-  }                                                              \
   bool Object::Is##Type() const {                                \
     return IsHeapObject() && HeapObject::cast(*this).Is##Type(); \
+  }                                                              \
+  bool Object::Is##Type(ReadOnlyRoots roots) const {             \
+    DCHECK(!roots.Value().IsCodeT());                            \
+    DCHECK(!IsCodeT());                                          \
+    return (*this) == roots.Value();                             \
   }                                                              \
   bool HeapObject::Is##Type(Isolate* isolate) const {            \
     return Object::Is##Type(isolate);                            \
@@ -785,15 +793,17 @@ void HeapObject::VerifySmiField(int offset) {
 #endif
 
 ReadOnlyRoots HeapObject::GetReadOnlyRoots() const {
+  DCHECK(!IsCodeT());
   return ReadOnlyHeap::GetReadOnlyRoots(*this);
 }
 
 ReadOnlyRoots HeapObject::GetReadOnlyRoots(PtrComprCageBase cage_base) const {
 #ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
   DCHECK_NE(cage_base.address(), 0);
-  return ReadOnlyRoots(Isolate::FromRootAddress(cage_base.address()));
+  return ReadOnlyRoots(Isolate::FromRootAddress(cage_base.address()),
+                       cage_base.address());
 #else
-  return GetReadOnlyRoots();
+  return ReadOnlyHeap::GetReadOnlyRoots(*this, cage_base.address());
 #endif
 }
 

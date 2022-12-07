@@ -6,14 +6,17 @@
 #define V8_HEAP_READ_ONLY_HEAP_INL_H_
 
 #include "src/execution/isolate-utils-inl.h"
+#include "src/execution/isolate-utils.h"
 #include "src/heap/read-only-heap.h"
 #include "src/roots/roots-inl.h"
+#include "v8-internal.h"
 
 namespace v8 {
 namespace internal {
 
 // static
-ReadOnlyRoots ReadOnlyHeap::GetReadOnlyRoots(HeapObject object) {
+ReadOnlyRoots ReadOnlyHeap::GetReadOnlyRoots(HeapObject object,
+                                             Address cage_base) {
 #ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
   return ReadOnlyRoots(
       Isolate::FromRootAddress(GetIsolateRootAddress(object.ptr())));
@@ -23,7 +26,11 @@ ReadOnlyRoots ReadOnlyHeap::GetReadOnlyRoots(HeapObject object) {
   // copied into the read-only heap.
   auto* shared_ro_heap = SoleReadOnlyHeap::shared_ro_heap_;
   if (shared_ro_heap != nullptr && shared_ro_heap->init_complete_) {
-    return ReadOnlyRoots(shared_ro_heap->read_only_roots_);
+    if (cage_base == kNullAddress) {
+      DCHECK(!object.IsCodeT());
+      cage_base = GetPtrComprCageBase(object).address();
+    }
+    return ReadOnlyRoots(shared_ro_heap->read_only_roots_, cage_base);
   }
 #endif  // V8_SHARED_RO_HEAP
   return ReadOnlyRoots(GetHeapFromWritableObject(object));
