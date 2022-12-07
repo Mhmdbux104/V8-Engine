@@ -158,29 +158,21 @@ int TranslationArrayBuilder::BeginTranslation(int frame_count,
 
   // BEGIN instructions can't be replaced by MATCH_PREVIOUS_TRANSLATION, so
   // write the data directly rather than calling Add().
-  AddRawUnsigned(static_cast<uint32_t>(opcode));
-  AddRawUnsigned(distance_from_last_start);
-  AddRawSigned(frame_count);
-  AddRawSigned(jsframe_count);
-  AddRawSigned(update_feedback_count);
+  if (V8_UNLIKELY(v8_flags.turbo_compress_translation_arrays)) {
+    contents_for_compression_.push_back(static_cast<byte>(opcode));
+    contents_for_compression_.push_back(distance_from_last_start);
+    contents_for_compression_.push_back(frame_count);
+    contents_for_compression_.push_back(jsframe_count);
+    contents_for_compression_.push_back(update_feedback_count);
+  } else {
+    contents_.push_back(static_cast<byte>(opcode));
+    base::VLQEncodeUnsigned(&contents_, distance_from_last_start);
+    base::VLQEncode(&contents_, frame_count);
+    base::VLQEncode(&contents_, jsframe_count);
+    base::VLQEncode(&contents_, update_feedback_count);
+  }
   DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 4);
   return start_index;
-}
-
-void TranslationArrayBuilder::AddRawSigned(int32_t value) {
-  if (V8_UNLIKELY(v8_flags.turbo_compress_translation_arrays)) {
-    contents_for_compression_.push_back(value);
-  } else {
-    base::VLQEncode(&contents_, value);
-  }
-}
-
-void TranslationArrayBuilder::AddRawUnsigned(uint32_t value) {
-  if (V8_UNLIKELY(v8_flags.turbo_compress_translation_arrays)) {
-    contents_for_compression_.push_back(value);
-  } else {
-    base::VLQEncodeUnsigned(&contents_, value);
-  }
 }
 
 void TranslationArrayBuilder::FinishPendingInstructionIfNeeded() {
@@ -193,84 +185,73 @@ void TranslationArrayBuilder::FinishPendingInstructionIfNeeded() {
   }
 }
 
-void TranslationArrayBuilder::Add(
-    const TranslationArrayBuilder::Instruction& instruction, int value_count) {
-  DCHECK_EQ(value_count, TranslationOpcodeOperandCount(instruction.opcode));
+void TranslationArrayBuilder::SmallUnsignedOperand::WriteVLQ(
+    ZoneVector<uint8_t>* buffer) {
+  DCHECK_LE(value(), base::kDataMask);
+  buffer->push_back(value());;
+}
+
+void TranslationArrayBuilder::UnsignedOperand::WriteVLQ(
+    ZoneVector<uint8_t>* buffer) {
+  base::VLQEncodeUnsigned(buffer, value());
+}
+
+void TranslationArrayBuilder::SignedOperand::WriteVLQ(
+    ZoneVector<uint8_t>* buffer) {
+  base::VLQEncode(buffer, value());
+}
+
+namespace {
+
+inline bool OperandsEqual(uint32_t* expected_operands) { return true; }
+
+template <typename TFirst, typename... TRest>
+inline bool OperandsEqual(uint32_t* expected_operands, TFirst first_operand,
+                          TRest... rest_operands) {
+  return *expected_operands == first_operand.value() &&
+         OperandsEqual(expected_operands + 1, rest_operands...);
+}
+
+}  // namespace
+
+template <typename... T>
+void TranslationArrayBuilder::Add(TranslationOpcode opcode, T... operands) {
+  DCHECK_EQ(sizeof...(T), TranslationOpcodeOperandCount(opcode));
   if (V8_UNLIKELY(v8_flags.turbo_compress_translation_arrays)) {
-    AddRawUnsigned(static_cast<byte>(instruction.opcode));
-    for (int i = 0; i < value_count; ++i) {
-      AddRawUnsigned(instruction.operands[i]);
-    }
+    contents_for_compression_.push_back(static_cast<byte>(opcode));
+    int dummy[sizeof...(T)] = {
+        (contents_for_compression_.push_back(operands.value()), 0)...};
+    USE(dummy);
     return;
   }
   bool within_array =
       instruction_index_within_translation_ < recent_instructions_.size();
   if (within_array &&
-      instruction ==
-          recent_instructions_[instruction_index_within_translation_]) {
+      opcode ==
+          recent_instructions_[instruction_index_within_translation_].opcode &&
+      OperandsEqual(
+          recent_instructions_[instruction_index_within_translation_].operands,
+          operands...)) {
     ++matching_instructions_count_;
   } else {
     FinishPendingInstructionIfNeeded();
-    AddRawUnsigned(static_cast<byte>(instruction.opcode));
-    for (int i = 0; i < value_count; ++i) {
-      AddRawUnsigned(instruction.operands[i]);
+    contents_.push_back(static_cast<byte>(opcode));
+    int dummy_1[sizeof...(T)] = {(operands.WriteVLQ(&contents_), 0)...};
+    USE(dummy_1);
+    if (!within_array) {
+      DCHECK_EQ(static_cast<size_t>(instruction_index_within_translation_),
+                recent_instructions_.size());
+      recent_instructions_.push_back(Instruction());
     }
-    if (within_array) {
-      recent_instructions_[instruction_index_within_translation_] = instruction;
-    } else {
-      recent_instructions_.push_back(instruction);
-    }
+    Instruction& instruction =
+        recent_instructions_[instruction_index_within_translation_];
+    instruction.opcode = opcode;
+    int i = 0;
+    int dummy_2[sizeof...(T)] = {
+        (instruction.operands[i++] = operands.value(), 0)...};
+    USE(dummy_2);
   }
   ++instruction_index_within_translation_;
-}
-
-void TranslationArrayBuilder::AddWithNoOperands(TranslationOpcode opcode) {
-  AddWithUnsignedOperands(0, opcode);
-}
-
-void TranslationArrayBuilder::AddWithSignedOperand(TranslationOpcode opcode,
-                                                   int32_t operand) {
-  if (V8_UNLIKELY(v8_flags.turbo_compress_translation_arrays)) {
-    AddWithUnsignedOperand(opcode, operand);
-  } else {
-    AddWithUnsignedOperand(opcode, base::VLQConvertToUnsigned(operand));
-  }
-}
-
-void TranslationArrayBuilder::AddWithSignedOperands(
-    int operand_count, TranslationOpcode opcode, int32_t operand_1,
-    int32_t operand_2, int32_t operand_3, int32_t operand_4,
-    int32_t operand_5) {
-  if (V8_UNLIKELY(v8_flags.turbo_compress_translation_arrays)) {
-    AddWithUnsignedOperands(operand_count, opcode, operand_1, operand_2,
-                            operand_3, operand_4, operand_5);
-  } else {
-    AddWithUnsignedOperands(operand_count, opcode,
-                            base::VLQConvertToUnsigned(operand_1),
-                            base::VLQConvertToUnsigned(operand_2),
-                            base::VLQConvertToUnsigned(operand_3),
-                            base::VLQConvertToUnsigned(operand_4),
-                            base::VLQConvertToUnsigned(operand_5));
-  }
-}
-
-void TranslationArrayBuilder::AddWithUnsignedOperand(TranslationOpcode opcode,
-                                                     uint32_t operand) {
-  AddWithUnsignedOperands(1, opcode, operand);
-}
-
-void TranslationArrayBuilder::AddWithUnsignedOperands(
-    int operand_count, TranslationOpcode opcode, uint32_t operand_1,
-    uint32_t operand_2, uint32_t operand_3, uint32_t operand_4,
-    uint32_t operand_5) {
-  Instruction instruction;
-  instruction.opcode = opcode;
-  instruction.operands[0] = operand_1;
-  instruction.operands[1] = operand_2;
-  instruction.operands[2] = operand_3;
-  instruction.operands[3] = operand_4;
-  instruction.operands[4] = operand_5;
-  Add(instruction, operand_count);
 }
 
 Handle<TranslationArray> TranslationArrayBuilder::ToTranslationArray(
@@ -329,7 +310,8 @@ Handle<TranslationArray> TranslationArrayBuilder::ToTranslationArray(
 void TranslationArrayBuilder::BeginBuiltinContinuationFrame(
     BytecodeOffset bytecode_offset, int literal_id, unsigned height) {
   auto opcode = TranslationOpcode::BUILTIN_CONTINUATION_FRAME;
-  AddWithSignedOperands(3, opcode, bytecode_offset.ToInt(), literal_id, height);
+  Add(opcode, SignedOperand(bytecode_offset.ToInt()), SignedOperand(literal_id),
+      SignedOperand(height));
 }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -337,175 +319,182 @@ void TranslationArrayBuilder::BeginJSToWasmBuiltinContinuationFrame(
     BytecodeOffset bytecode_offset, int literal_id, unsigned height,
     base::Optional<wasm::ValueKind> return_kind) {
   auto opcode = TranslationOpcode::JS_TO_WASM_BUILTIN_CONTINUATION_FRAME;
-  AddWithSignedOperands(
-      4, opcode, bytecode_offset.ToInt(), literal_id, height,
-      return_kind ? static_cast<int>(return_kind.value()) : kNoWasmReturnKind);
+  Add(opcode, SignedOperand(bytecode_offset.ToInt()), SignedOperand(literal_id),
+      SignedOperand(height),
+      SignedOperand(return_kind ? static_cast<int>(return_kind.value())
+                                : kNoWasmReturnKind));
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 void TranslationArrayBuilder::BeginJavaScriptBuiltinContinuationFrame(
     BytecodeOffset bytecode_offset, int literal_id, unsigned height) {
   auto opcode = TranslationOpcode::JAVA_SCRIPT_BUILTIN_CONTINUATION_FRAME;
-  AddWithSignedOperands(3, opcode, bytecode_offset.ToInt(), literal_id, height);
+  Add(opcode, SignedOperand(bytecode_offset.ToInt()), SignedOperand(literal_id),
+      SignedOperand(height));
 }
 
 void TranslationArrayBuilder::BeginJavaScriptBuiltinContinuationWithCatchFrame(
     BytecodeOffset bytecode_offset, int literal_id, unsigned height) {
   auto opcode =
       TranslationOpcode::JAVA_SCRIPT_BUILTIN_CONTINUATION_WITH_CATCH_FRAME;
-  AddWithSignedOperands(3, opcode, bytecode_offset.ToInt(), literal_id, height);
+  Add(opcode, SignedOperand(bytecode_offset.ToInt()), SignedOperand(literal_id),
+      SignedOperand(height));
 }
 
 void TranslationArrayBuilder::BeginConstructStubFrame(
     BytecodeOffset bytecode_offset, int literal_id, unsigned height) {
   auto opcode = TranslationOpcode::CONSTRUCT_STUB_FRAME;
-  AddWithSignedOperands(3, opcode, bytecode_offset.ToInt(), literal_id, height);
+  Add(opcode, SignedOperand(bytecode_offset.ToInt()), SignedOperand(literal_id),
+      SignedOperand(height));
 }
 
 void TranslationArrayBuilder::BeginInlinedExtraArguments(int literal_id,
                                                          unsigned height) {
   auto opcode = TranslationOpcode::INLINED_EXTRA_ARGUMENTS;
-  AddWithSignedOperands(2, opcode, literal_id, height);
+  Add(opcode, SignedOperand(literal_id), SignedOperand(height));
 }
 
 void TranslationArrayBuilder::BeginInterpretedFrame(
     BytecodeOffset bytecode_offset, int literal_id, unsigned height,
     int return_value_offset, int return_value_count) {
   auto opcode = TranslationOpcode::INTERPRETED_FRAME;
-  AddWithSignedOperands(5, opcode, bytecode_offset.ToInt(), literal_id, height,
-                        return_value_offset, return_value_count);
+  Add(opcode, SignedOperand(bytecode_offset.ToInt()), SignedOperand(literal_id),
+      SignedOperand(height), SignedOperand(return_value_offset),
+      SignedOperand(return_value_count));
 }
 
 void TranslationArrayBuilder::ArgumentsElements(CreateArgumentsType type) {
   auto opcode = TranslationOpcode::ARGUMENTS_ELEMENTS;
-  AddWithSignedOperand(opcode, static_cast<uint8_t>(type));
+  Add(opcode, SignedOperand(static_cast<uint8_t>(type)));
 }
 
 void TranslationArrayBuilder::ArgumentsLength() {
   auto opcode = TranslationOpcode::ARGUMENTS_LENGTH;
-  AddWithNoOperands(opcode);
+  Add(opcode);
 }
 
 void TranslationArrayBuilder::BeginCapturedObject(int length) {
   auto opcode = TranslationOpcode::CAPTURED_OBJECT;
-  AddWithSignedOperand(opcode, length);
+  Add(opcode, SignedOperand(length));
 }
 
 void TranslationArrayBuilder::DuplicateObject(int object_index) {
   auto opcode = TranslationOpcode::DUPLICATED_OBJECT;
-  AddWithSignedOperand(opcode, object_index);
+  Add(opcode, SignedOperand(object_index));
 }
 
-static uint32_t RegisterToUint32(Register reg) {
+void TranslationArrayBuilder::StoreRegister(TranslationOpcode opcode,
+                                            Register reg) {
   static_assert(Register::kNumRegisters - 1 <= base::kDataMask);
-  return static_cast<byte>(reg.code());
+  Add(opcode, SmallUnsignedOperand(static_cast<byte>(reg.code())));
 }
 
 void TranslationArrayBuilder::StoreRegister(Register reg) {
   auto opcode = TranslationOpcode::REGISTER;
-  AddWithUnsignedOperand(opcode, RegisterToUint32(reg));
+  StoreRegister(opcode, reg);
 }
 
 void TranslationArrayBuilder::StoreInt32Register(Register reg) {
   auto opcode = TranslationOpcode::INT32_REGISTER;
-  AddWithUnsignedOperand(opcode, RegisterToUint32(reg));
+  StoreRegister(opcode, reg);
 }
 
 void TranslationArrayBuilder::StoreInt64Register(Register reg) {
   auto opcode = TranslationOpcode::INT64_REGISTER;
-  AddWithUnsignedOperand(opcode, RegisterToUint32(reg));
+  StoreRegister(opcode, reg);
 }
 
 void TranslationArrayBuilder::StoreSignedBigInt64Register(Register reg) {
   auto opcode = TranslationOpcode::SIGNED_BIGINT64_REGISTER;
-  AddWithUnsignedOperand(opcode, RegisterToUint32(reg));
+  StoreRegister(opcode, reg);
 }
 
 void TranslationArrayBuilder::StoreUnsignedBigInt64Register(Register reg) {
   auto opcode = TranslationOpcode::UNSIGNED_BIGINT64_REGISTER;
-  AddWithUnsignedOperand(opcode, RegisterToUint32(reg));
+  StoreRegister(opcode, reg);
 }
 
 void TranslationArrayBuilder::StoreUint32Register(Register reg) {
   auto opcode = TranslationOpcode::UINT32_REGISTER;
-  AddWithUnsignedOperand(opcode, RegisterToUint32(reg));
+  StoreRegister(opcode, reg);
 }
 
 void TranslationArrayBuilder::StoreBoolRegister(Register reg) {
   auto opcode = TranslationOpcode::BOOL_REGISTER;
-  AddWithUnsignedOperand(opcode, RegisterToUint32(reg));
+  StoreRegister(opcode, reg);
 }
 
 void TranslationArrayBuilder::StoreFloatRegister(FloatRegister reg) {
   static_assert(FloatRegister::kNumRegisters - 1 <= base::kDataMask);
   auto opcode = TranslationOpcode::FLOAT_REGISTER;
-  AddWithUnsignedOperand(opcode, static_cast<byte>(reg.code()));
+  Add(opcode, SmallUnsignedOperand(static_cast<byte>(reg.code())));
 }
 
 void TranslationArrayBuilder::StoreDoubleRegister(DoubleRegister reg) {
   static_assert(DoubleRegister::kNumRegisters - 1 <= base::kDataMask);
   auto opcode = TranslationOpcode::DOUBLE_REGISTER;
-  AddWithUnsignedOperand(opcode, static_cast<byte>(reg.code()));
+  Add(opcode, SmallUnsignedOperand(static_cast<byte>(reg.code())));
 }
 
 void TranslationArrayBuilder::StoreStackSlot(int index) {
   auto opcode = TranslationOpcode::STACK_SLOT;
-  AddWithSignedOperand(opcode, index);
+  Add(opcode, SignedOperand(index));
 }
 
 void TranslationArrayBuilder::StoreInt32StackSlot(int index) {
   auto opcode = TranslationOpcode::INT32_STACK_SLOT;
-  AddWithSignedOperand(opcode, index);
+  Add(opcode, SignedOperand(index));
 }
 
 void TranslationArrayBuilder::StoreInt64StackSlot(int index) {
   auto opcode = TranslationOpcode::INT64_STACK_SLOT;
-  AddWithSignedOperand(opcode, index);
+  Add(opcode, SignedOperand(index));
 }
 
 void TranslationArrayBuilder::StoreSignedBigInt64StackSlot(int index) {
   auto opcode = TranslationOpcode::SIGNED_BIGINT64_STACK_SLOT;
-  AddWithSignedOperand(opcode, index);
+  Add(opcode, SignedOperand(index));
 }
 
 void TranslationArrayBuilder::StoreUnsignedBigInt64StackSlot(int index) {
   auto opcode = TranslationOpcode::UNSIGNED_BIGINT64_STACK_SLOT;
-  AddWithSignedOperand(opcode, index);
+  Add(opcode, SignedOperand(index));
 }
 
 void TranslationArrayBuilder::StoreUint32StackSlot(int index) {
   auto opcode = TranslationOpcode::UINT32_STACK_SLOT;
-  AddWithSignedOperand(opcode, index);
+  Add(opcode, SignedOperand(index));
 }
 
 void TranslationArrayBuilder::StoreBoolStackSlot(int index) {
   auto opcode = TranslationOpcode::BOOL_STACK_SLOT;
-  AddWithSignedOperand(opcode, index);
+  Add(opcode, SignedOperand(index));
 }
 
 void TranslationArrayBuilder::StoreFloatStackSlot(int index) {
   auto opcode = TranslationOpcode::FLOAT_STACK_SLOT;
-  AddWithSignedOperand(opcode, index);
+  Add(opcode, SignedOperand(index));
 }
 
 void TranslationArrayBuilder::StoreDoubleStackSlot(int index) {
   auto opcode = TranslationOpcode::DOUBLE_STACK_SLOT;
-  AddWithSignedOperand(opcode, index);
+  Add(opcode, SignedOperand(index));
 }
 
 void TranslationArrayBuilder::StoreLiteral(int literal_id) {
   auto opcode = TranslationOpcode::LITERAL;
-  AddWithSignedOperand(opcode, literal_id);
+  DCHECK_GE(literal_id, 0);
+  Add(opcode, SignedOperand(literal_id));
 }
 
 void TranslationArrayBuilder::StoreOptimizedOut() {
   auto opcode = TranslationOpcode::OPTIMIZED_OUT;
-  AddWithNoOperands(opcode);
+  Add(opcode);
 }
 
 void TranslationArrayBuilder::AddUpdateFeedback(int vector_literal, int slot) {
   auto opcode = TranslationOpcode::UPDATE_FEEDBACK;
-  AddWithSignedOperands(2, opcode, vector_literal, slot);
+  Add(opcode, SignedOperand(vector_literal), SignedOperand(slot));
 }
 
 void TranslationArrayBuilder::StoreJSFrameFunction() {
