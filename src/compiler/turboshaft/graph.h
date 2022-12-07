@@ -359,6 +359,8 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     return end_;
   }
 
+  // Might return nullptr if the first operation is invalid.
+  const Operation* FirstOperation(const Graph& graph) const;
   const Operation& LastOperation(const Graph& graph) const;
 
   bool EndsWithBranchingOp(const Graph& graph) const {
@@ -821,6 +823,13 @@ V8_INLINE OperationStorageSlot* AllocateOpStorage(Graph* graph,
 
 V8_INLINE const Operation& Block::LastOperation(const Graph& graph) const {
   return graph.Get(graph.PreviousIndex(end()));
+}
+
+V8_INLINE const Operation* Block::FirstOperation(const Graph& graph) const {
+  if (!begin_.valid()) {
+    return nullptr;
+  }
+  return &graph.Get(begin_);
 }
 
 struct PrintAsBlockHeader {
