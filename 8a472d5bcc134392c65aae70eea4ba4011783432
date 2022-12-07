@@ -16,6 +16,23 @@
       "message": "PTAL. We need to expose this to implement the [AllowResizable] WebIDL attribute in blink. Right now no API has that attribute, so we need to check and throw on resizable buffers in all APIs.",
       "revId": "8a472d5bcc134392c65aae70eea4ba4011783432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a28e20_979b9878",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-07T10:27:17Z",
+      "side": 1,
+      "message": "lgtm, thanks for adding these missing pieces!",
+      "revId": "8a472d5bcc134392c65aae70eea4ba4011783432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
