@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cdb32e5_0ddca2af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-07T22:30:36Z",
+      "side": 1,
+      "message": "Please take a look. This change fixes the performance regression of Array.of.",
+      "revId": "5f9314831da479b983bdc8c46d6f8385e910b6ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
