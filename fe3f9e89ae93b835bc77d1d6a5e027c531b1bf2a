@@ -16,6 +16,75 @@
       "message": "LGTM with a lot of comments.\nI\u0027m adding Michael to the reviewers\u0027 list.",
       "revId": "fe3f9e89ae93b835bc77d1d6a5e027c531b1bf2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df038ffe_de128f1a",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-07T15:38:59Z",
+      "side": 1,
+      "message": "Can we name this `AddStackSegment()` and `ClearStackSegments()`.\n\n`heap/base/` is (so far) V8 independent, much like `src/base/` and we should keep it that way.\n\nThis is also the reason we use `void*` and friends in here.",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "fe3f9e89ae93b835bc77d1d6a5e027c531b1bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf529dc_87401ed0",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-07T15:38:59Z",
+      "side": 1,
+      "message": "No \"wasm\" terminology inside here.",
+      "range": {
+        "startLine": 122,
+        "startChar": 5,
+        "endLine": 123,
+        "endChar": 13
+      },
+      "revId": "fe3f9e89ae93b835bc77d1d6a5e027c531b1bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8464ea_1cee90d7",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-07T15:38:59Z",
+      "side": 1,
+      "message": "Just `StackSegment`?",
+      "range": {
+        "startLine": 124,
+        "startChar": 9,
+        "endLine": 124,
+        "endChar": 22
+      },
+      "revId": "fe3f9e89ae93b835bc77d1d6a5e027c531b1bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
