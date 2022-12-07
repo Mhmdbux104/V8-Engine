@@ -288,6 +288,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3971d90a_4226ee9b",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-07T13:36:30Z",
+      "side": 1,
+      "message": "You can only access `if_true`\u0027s operations through `output_graph` and `old_if_true` through `input_graph`. What should write is `first_op_true \u003d old_if_true-\u003eFirstOperation(Asm().input_graph());`\n\nWe should maybe add some DCHECKs in Block::LastOperation and Block::FirstOperation so that this kind of mistakes are easier to spot (something like `DCHECK_EQ(graph_generation_, graph-\u003egeneration_)`).",
+      "parentUuid": "2806b4d1_7785433e",
+      "range": {
+        "startLine": 222,
+        "startChar": 17,
+        "endLine": 222,
+        "endChar": 31
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe839166_cf0ccf00",
         "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
         "patchSetId": 12
