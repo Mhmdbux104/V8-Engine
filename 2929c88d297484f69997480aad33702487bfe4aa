@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd640a61_0a6a4d0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-07T09:06:32Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2929c88d297484f69997480aad33702487bfe4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "603059ee_6e868a0d",
+        "filename": "src/common/globals.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-07T09:06:32Z",
+      "side": 1,
+      "message": "Not for this CL: Maybe it\u0027s worth introducins a heap/globals.h?\n\nThe type is really only used in heap and we should aim at less globals rather than more. (Even though this one is trivial to parse and independent in itself.)",
+      "range": {
+        "startLine": 1150,
+        "startChar": 5,
+        "endLine": 1150,
+        "endChar": 29
+      },
+      "revId": "2929c88d297484f69997480aad33702487bfe4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
