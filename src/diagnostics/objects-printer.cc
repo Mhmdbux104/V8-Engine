@@ -1280,12 +1280,15 @@ void FeedbackNexus::Print(std::ostream& os) {
         os << "\n   ";
         if (GetFeedback().GetHeapObjectOrSmi().IsPropertyCell()) {
           os << Brief(GetFeedback());
-        } else {
+        } else if (GetFeedback().GetHeapObjectOrSmi().IsSmi()) {
           int handler = GetFeedback().GetHeapObjectOrSmi().ToSmi().value();
           os << "LoadHandler(Smi)(context ix = "
              << FeedbackNexus::ContextIndexBits::decode(handler)
              << ", slot ix = " << FeedbackNexus::SlotIndexBits::decode(handler)
              << ")";
+        } else {
+          os << "LoadHandler(GlobalConstTrackingLet)";  // FIXME: print ctxt +
+                                                        // ix
         }
       }
       break;

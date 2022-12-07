@@ -3363,6 +3363,7 @@ void AccessorAssembler::LoadGlobalIC_TryPropertyCellCase(
   TNode<MaybeObject> maybe_weak_ref = LoadFeedbackVectorSlot(vector, slot);
   Branch(TaggedIsSmi(maybe_weak_ref), &if_lexical_var, &if_property_cell);
 
+  // FIXME: here it's not necessarily a property cell any more!
   BIND(&if_property_cell);
   {
     // Load value or try handler case if the weak reference is cleared.
