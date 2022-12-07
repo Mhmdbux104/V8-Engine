@@ -16,6 +16,23 @@
       "message": "Partially resolved the comments, ptal at the question that Darius raised.",
       "revId": "c1eb2b9b00f2842fceca52c5ff0cd8f4aad7e6d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660452a8_82e93f92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-07T12:25:15Z",
+      "side": 1,
+      "message": "@Tobias actually there are 2 questions, one about having the `Origin` set to the new blocks (what Darius talked about) and about the new blocks being non-empty (the long comment I posted with the call stack). Let\u0027s try to clarify both.",
+      "revId": "c1eb2b9b00f2842fceca52c5ff0cd8f4aad7e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
