@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5630e75_238437f4",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-07T12:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3ac961c_7fcc88f2",
+      "range": {
+        "startLine": 137,
+        "startChar": 46,
+        "endLine": 137,
+        "endChar": 59
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00893d2f_41de0366",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f32a082_08a7f478",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-07T12:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00893d2f_41de0366",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 74
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaf6cb62_5478bfa3",
@@ -96,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "926cc990_b0138455",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-07T12:22:38Z",
+      "side": 1,
+      "message": "Running the mjsunit suite seems that\u0027s not always the case. E.g. when running a test like test/mjsunit/sealed-array-reduce.js (and many others, too), I get nullptr with the following call stack (abbreviated):\n\n    #0  ts::Block::FirstOperation (this\u003d0x7fa1d406a7a8, graph\u003d...) at ../../src/compiler/turboshaft/graph.h:831\n    #1  0x00007fa22aa80a88 in ts::BranchEliminationReducer\u003cts::ReducerStack\u003cts::Assembler\u003cts::VariableReducer, ts::BranchEliminationReducer, ts::SelectLoweringReducer, ts::MachineOptimizationReducerSignallingNanImpossible, ts::ValueNumberingReducer\u003e, ts::SelectLoweringReducer, ts::MachineOptimizationReducerSignallingNanImpossible, ts::ValueNumberingReducer, ts::ReducerBase\u003e \u003e::ReduceBranch (this\u003d0x7fa223def0d8, cond\u003d..., if_true\u003d0x7fa1d406a7a8, if_false\u003d0x7fa1d406a750, \n    hint\u003dts) at ../../src/compiler/turboshaft/branch-elimination-reducer.h:222\n    #2  0x00007fa22aa60166 in ts::GraphVisitor\u003cts::Assembler\u003cts::VariableReducer, ts::BranchEliminationReducer, ts::SelectLoweringReducer, ts::MachineOptimizationReducerSignallingNanImpossible, ts::ValueNumberingReducer\u003e \u003e::VisitBranch (this\u003d0x7fa223def020, op\u003d...)\n    at ../../src/compiler/turboshaft/optimization-phase.h:417\n    #3  0x00007fa22aa85b71 in ts::GraphVisitor\u003cts::Assembler\u003cts::VariableReducer, ts::BranchEliminationReducer, ts::SelectLoweringReducer, ts::MachineOptimizationReducerSignallingNanImpossible, ts::ValueNumberingReducer\u003e \u003e::VisitOp\u003cfalse\u003e (this\u003d0x7fa223def020, index\u003d..., \n    input_block\u003d0x7fa1d4056ec8) at ../../src/compiler/turboshaft/optimization-phase.h:351\n    #4  0x00007fa22aabeb94 in ts::GraphVisitor\u003cts::Assembler\u003cts::VariableReducer, ts::BranchEliminationReducer, ts::SelectLoweringReducer, ts::MachineOptimizationReducerSignallingNanImpossible, ts::ValueNumberingReducer\u003e \u003e::VisitBlock\u003cfalse\u003e (this\u003d0x7fa223def020, input_block\u003d0x7fa1d4056ec8)\n    at ../../src/compiler/turboshaft/optimization-phase.h:314\n    #5  0x00007fa22aabe78b in ts::GraphVisitor\u003cts::Assembler\u003cts::VariableReducer, ts::BranchEliminationReducer, ts::SelectLoweringReducer, ts::MachineOptimizationReducerSignallingNanImpossible, ts::ValueNumberingReducer\u003e \u003e::VisitAllBlocks\u003cfalse\u003e (this\u003d0x7fa223def020)\n    at ../../src/compiler/turboshaft/optimization-phase.h:272\n    #6  0x00007fa22aa327e5 in ts::GraphVisitor\u003cts::Assembler\u003cts::VariableReducer, ts::BranchEliminationReducer, ts::SelectLoweringReducer, ts::MachineOptimizationReducerSignallingNanImpossible, ts::ValueNumberingReducer\u003e \u003e::VisitGraph\u003cfalse\u003e (this\u003d0x7fa223def020)\n    at ../../src/compiler/turboshaft/optimization-phase.h:179\n    #7  0x00007fa22aa31aec in ts::OptimizationPhase\u003cts::VariableReducer, ts::BranchEliminationReducer, ts::SelectLoweringReducer, ts::MachineOptimizationReducerSignallingNanImpossible, ts::ValueNumberingReducer\u003e::Run\u003c\u003e(ts::Graph*, *,tsts*, std::Cr::tuple\u003c\u003e const\u0026) (input\u003d0x7fa1d4006fc0, phase_zone\u003d0x7fa1d4000d10, origins\u003d0x0, reducer_args\u003d...) at ../../src/compiler/turboshaft/optimization-phase.h:131\n    #8  0x00007fa22aa313d0 in ts::Run (this\u003d0x7fa223def890, data\u003d0x562886dfb770, temp_zone\u003d0x7fa1d4000d10)\n    at ../../src/compiler/pipeline.cc:1969\n    #9  0x00007fa22aa24ace in ts::Run\u003cts\u003e (this\u003d0x562886dfb9a0)\n    at ../../src/compiler/pipeline.cc:1325\n    #10 0x00007fa22aa17973 in ts::OptimizeGraph (this\u003d0x562886dfb9a0, linkage\u003d0x562886e0de48) at ../../src/compiler/pipeline.cc:3053\n    #11 0x00007fa22aa17173 in ts::ExecuteJobImpl (this\u003d0x562886dfb5e0, stats\u003d0x0, local_isolate\u003d0x7fa223defbd0)\n    at ../../src/compiler/pipeline.cc:1258",
+      "parentUuid": "eaf6cb62_5478bfa3",
+      "range": {
+        "startLine": 222,
+        "startChar": 17,
+        "endLine": 222,
+        "endChar": 31
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe839166_cf0ccf00",
         "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
         "patchSetId": 12
@@ -107,6 +179,30 @@
       "writtenOn": "2022-12-06T16:07:16Z",
       "side": 1,
       "message": "How about using `FirstOperation` here too?",
+      "range": {
+        "startLine": 242,
+        "startChar": 12,
+        "endLine": 242,
+        "endChar": 58
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "423f7c34_f01408c1",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-07T12:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe839166_cf0ccf00",
       "range": {
         "startLine": 242,
         "startChar": 12,
@@ -142,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d90df18_dfd83c5a",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-07T12:22:38Z",
+      "side": 1,
+      "message": "I\u0027ll do, thanks!",
+      "parentUuid": "9f89dbf7_54e7aff0",
+      "range": {
+        "startLine": 243,
+        "startChar": 12,
+        "endLine": 243,
+        "endChar": 50
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fddea7f8_f60c31da",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 12
@@ -153,6 +273,30 @@
       "writtenOn": "2022-12-06T16:07:16Z",
       "side": 1,
       "message": "The Turbofan graph already shouldn\u0027t contain such phi nodes. Instead, we should do it in `OptimizationPhase::VisitPhi`: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/optimization-phase.h;l\u003d336?q\u003doptimization-ph\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 9
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca67939_50fdcba9",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-07T12:22:38Z",
+      "side": 1,
+      "message": "Done. It\u0027s really helpful that you pointed me precisely to the correct place, from my understanding I couldn\u0027t really tell why we have the different handling in graph-builder and in opimization-phase.",
+      "parentUuid": "fddea7f8_f60c31da",
       "range": {
         "startLine": 339,
         "startChar": 0,
@@ -176,6 +320,30 @@
       "writtenOn": "2022-12-06T16:07:16Z",
       "side": 1,
       "message": "How about:\n```\nV8_INLINE const Operation\u0026 Block::FirstOperation(const Graph\u0026 graph) const {\n  DCHECK(begin_.valid() \u0026\u0026 end_.valid());\n  return graph.Get(begin_);\n}\n```",
+      "range": {
+        "startLine": 828,
+        "startChar": 0,
+        "endLine": 833,
+        "endChar": 1
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b48676_cd9863a1",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-07T12:22:38Z",
+      "side": 1,
+      "message": "As mentioned (also by Darius) see the call stack above.",
+      "parentUuid": "95c9fa73_5774cb9d",
       "range": {
         "startLine": 828,
         "startChar": 0,
