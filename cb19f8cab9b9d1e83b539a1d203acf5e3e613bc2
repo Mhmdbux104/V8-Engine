@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61b1a270_845aabf9",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-07T12:07:48Z",
+      "side": 1,
+      "message": "Actually I think they case be null: both MachineOptimizationReducer and SelectLoweringReducer introduce new blocks (with `Asm().NewBranch()`, which doesn\u0027t set the origin; the origin of those blocks will only be set on `Bind`), and then `Branch`es to them, which would eventually end up here.",
+      "parentUuid": "00893d2f_41de0366",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 74
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eaf6cb62_5478bfa3",
         "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
         "patchSetId": 12
