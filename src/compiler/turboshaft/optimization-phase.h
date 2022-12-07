@@ -208,12 +208,15 @@ class GraphVisitor {
   Graph& modifiable_input_graph() const { return input_graph_; }
 
   // Visits and emits {input_block} right now (ie, in the current block).
-  void CloneAndInlineBlock(const Block* input_block) {
-    // Computing which input of Phi operations to use when visiting
-    // {input_block} (since {input_block} doesn't really have predecessors
-    // anymore).
-    added_block_phi_input_ =
-        input_block->GetPredecessorIndex(assembler().current_block()->Origin());
+  void CloneAndInlineBlock(const Block* input_block,
+                           bool might_contain_phis = true) {
+    if (might_contain_phis) {
+      // Computing which input of Phi operations to use when visiting
+      // {input_block} (since {input_block} doesn't really have predecessors
+      // anymore).
+      added_block_phi_input_ = input_block->GetPredecessorIndex(
+          assembler().current_block()->Origin());
+    }
 
     // There is no guarantees that {input_block} will be entirely removed just
     // because it's cloned/inlined, since it's possible that it has predecessors
@@ -333,8 +336,15 @@ class GraphVisitor {
     OpIndex new_index;
     if (input_block->IsLoop() && op.Is<PhiOp>()) {
       const PhiOp& phi = op.Cast<PhiOp>();
-      new_index = assembler().PendingLoopPhi(MapToNewGraph(phi.inputs()[0]),
-                                             phi.rep, phi.inputs()[1]);
+      if (index == phi.inputs()[PhiOp::kLoopPhiBackEdgeIndex]) {
+        // Avoid emitting a Loop Phi which points to itself, instead
+        // emit it's 0'th input.
+        new_index = MapToNewGraph(phi.inputs()[0]);
+      } else {
+        new_index = assembler().PendingLoopPhi(
+            MapToNewGraph(phi.inputs()[0]), phi.rep,
+            phi.inputs()[PhiOp::kLoopPhiBackEdgeIndex]);
+      }
       CreateOldToNewMapping(index, new_index);
       if constexpr (trace_reduction) {
         TraceReductionResult(current_block, first_output_index, new_index);
@@ -430,6 +440,7 @@ class GraphVisitor {
   }
   OpIndex VisitPhi(const PhiOp& op) {
     if (visiting_cloned_block_) {
+      DCHECK_GT(added_block_phi_input_, -1);
       // This Phi has been cloned/inlined, and has thus now a single
       // predecessor, and shouldn't be a Phi anymore.
       return MapToNewGraph(op.input(added_block_phi_input_));
