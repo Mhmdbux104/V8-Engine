@@ -14,59 +14,40 @@ namespace v8 {
 namespace internal {
 
 // static
-Handle<CodeT> CodeFactory::RuntimeCEntry(Isolate* isolate, int result_size) {
-  return CodeFactory::CEntry(isolate, result_size);
+Handle<CodeT> CodeFactory::RuntimeCEntry(Isolate* isolate, int result_size,
+                                         bool do_stack_check) {
+  return CodeFactory::CEntry(isolate, result_size, SaveFPRegsMode::kIgnore,
+                             ArgvMode::kStack, false, do_stack_check);
 }
 
-#define CENTRY_CODE(RS, SD, AM, BE) \
-  BUILTIN_CODE(isolate, CEntry_##RS##_##SD##_##AM##_##BE)
+#define CENTRY_CODE(RS, SD, AM, BE, SC) \
+  BUILTIN_CODE(isolate, CEntry_##RS##_##SD##_##AM##_##BE##_##SC)
 
 // static
 Handle<CodeT> CodeFactory::CEntry(Isolate* isolate, int result_size,
                                   SaveFPRegsMode save_doubles,
-                                  ArgvMode argv_mode, bool builtin_exit_frame) {
+                                  ArgvMode argv_mode, bool builtin_exit_frame,
+                                  bool do_stack_check) {
   // Aliases for readability below.
   const int rs = result_size;
   const SaveFPRegsMode sd = save_doubles;
   const ArgvMode am = argv_mode;
   const bool be = builtin_exit_frame;
 
-  if (rs == 1 && sd == SaveFPRegsMode::kIgnore && am == ArgvMode::kStack &&
-      !be) {
-    return CENTRY_CODE(Return1, DontSaveFPRegs, ArgvOnStack, NoBuiltinExit);
-  } else if (rs == 1 && sd == SaveFPRegsMode::kIgnore &&
-             am == ArgvMode::kStack && be) {
-    return CENTRY_CODE(Return1, DontSaveFPRegs, ArgvOnStack, BuiltinExit);
-  } else if (rs == 1 && sd == SaveFPRegsMode::kIgnore &&
-             am == ArgvMode::kRegister && !be) {
-    return CENTRY_CODE(Return1, DontSaveFPRegs, ArgvInRegister, NoBuiltinExit);
-  } else if (rs == 1 && sd == SaveFPRegsMode::kSave && am == ArgvMode::kStack &&
-             !be) {
-    return CENTRY_CODE(Return1, SaveFPRegs, ArgvOnStack, NoBuiltinExit);
-  } else if (rs == 1 && sd == SaveFPRegsMode::kSave && am == ArgvMode::kStack &&
-             be) {
-    return CENTRY_CODE(Return1, SaveFPRegs, ArgvOnStack, BuiltinExit);
-  } else if (rs == 2 && sd == SaveFPRegsMode::kIgnore &&
-             am == ArgvMode::kStack && !be) {
-    return CENTRY_CODE(Return2, DontSaveFPRegs, ArgvOnStack, NoBuiltinExit);
-  } else if (rs == 2 && sd == SaveFPRegsMode::kIgnore &&
-             am == ArgvMode::kStack && be) {
-    return CENTRY_CODE(Return2, DontSaveFPRegs, ArgvOnStack, BuiltinExit);
-  } else if (rs == 2 && sd == SaveFPRegsMode::kIgnore &&
-             am == ArgvMode::kRegister && !be) {
-    return CENTRY_CODE(Return2, DontSaveFPRegs, ArgvInRegister, NoBuiltinExit);
-  } else if (rs == 2 && sd == SaveFPRegsMode::kSave && am == ArgvMode::kStack &&
-             !be) {
-    return CENTRY_CODE(Return2, SaveFPRegs, ArgvOnStack, NoBuiltinExit);
-  } else if (rs == 2 && sd == SaveFPRegsMode::kSave && am == ArgvMode::kStack &&
-             be) {
-    return CENTRY_CODE(Return2, SaveFPRegs, ArgvOnStack, BuiltinExit);
+#define F(RS, RS_arg, SD, SD_arg, AM, AM_arg, BE, BE_arg, SC, SC_arg)      \
+  if (rs == RS_arg && sd == SD_arg && am == AM_arg &&                      \
+      be == BE_arg && do_stack_check == SC_arg) {                          \
+    return BUILTIN_CODE(isolate, CEntry_##RS##_##SD##_##AM##_##BE##_##SC); \
   }
+#define ELSE_SEP else
+
+BUILTIN_CENTRY_WITH_SEP(F, ELSE_SEP)
+
+#undef F
+#undef ELSE_SEP
 
   UNREACHABLE();
 }
-
-#undef CENTRY_CODE
 
 // static
 Callable CodeFactory::ApiGetter(Isolate* isolate) {

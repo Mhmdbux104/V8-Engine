@@ -77,6 +77,8 @@ struct WasmModule;
   V(WasmTableGetFuncRef)                 \
   V(WasmTableSetFuncRef)                 \
   V(WasmStackGuard)                      \
+  V(WasmStackGrow)                       \
+  V(WasmStackShrink)                     \
   V(WasmStackOverflow)                   \
   V(WasmAllocateFixedArray)              \
   V(WasmThrow)                           \

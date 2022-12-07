@@ -367,34 +367,15 @@ void WasmGraphBuilder::StackCheck(
   Node* if_false;
   BranchExpectTrue(check, &if_true, &if_false);
 
-  if (stack_check_call_operator_ == nullptr) {
-    // Build and cache the stack check call operator and the constant
-    // representing the stack check code.
+  auto context =
+      LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer());
+  int param_slots = static_cast<int>(
+    std::max(sig_->return_count(), sig_->parameter_count()));
+  Node* call = gasm_->CallBuiltin(Builtin::kHandleStackOverflow,
+                            Operator::kNoDeopt | Operator::kNoThrow,
+                            Int32Constant(0), Int32Constant(param_slots),
+                            Int32Constant(-3), context);
 
-    // A direct call to a wasm runtime stub defined in this module.
-    // Just encode the stub index. This will be patched at relocation.
-    stack_check_code_node_.set(mcgraph()->RelocatableIntPtrConstant(
-        wasm::WasmCode::kWasmStackGuard, RelocInfo::WASM_STUB_CALL));
-
-    constexpr Operator::Properties properties =
-        Operator::kNoThrow | Operator::kNoWrite;
-    // If we ever want to mark this call as kNoDeopt, we'll have to make it
-    // non-eliminatable some other way.
-    static_assert((properties & Operator::kEliminatable) !=
-                  Operator::kEliminatable);
-    auto call_descriptor = Linkage::GetStubCallDescriptor(
-        mcgraph()->zone(),                    // zone
-        NoContextDescriptor{},                // descriptor
-        0,                                    // stack parameter count
-        CallDescriptor::kNoFlags,             // flags
-        properties,                           // properties
-        StubCallMode::kCallWasmRuntimeStub);  // stub call mode
-    stack_check_call_operator_ = mcgraph()->common()->Call(call_descriptor);
-  }
-
-  Node* call =
-      graph()->NewNode(stack_check_call_operator_.get(),
-                       stack_check_code_node_.get(), effect(), if_false);
   SetSourcePosition(call, position);
 
   DCHECK_GT(call->op()->EffectOutputCount(), 0);
@@ -3235,8 +3216,11 @@ Node* WasmGraphBuilder::BuildCallToRuntimeWithContext(Runtime::FunctionId f,
   // Isolate independent. At the moment this is only done for CEntryStub(1).
   Node* isolate_root = BuildLoadIsolateRoot();
   DCHECK_EQ(1, fun->result_size);
-  auto centry_id =
-      Builtin::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit;
+  #define CENTRY_ID(SC) \
+    Builtin::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit_##SC
+  auto centry_id = fun->so_gap >= 0
+    ? CENTRY_ID(StackCheck)
+    : CENTRY_ID(NoStackCheck);
   int builtin_slot_offset = IsolateData::BuiltinSlotOffset(centry_id);
   Node* centry_stub = gasm_->LoadFromObject(MachineType::Pointer(),
                                             isolate_root, builtin_slot_offset);
@@ -3245,7 +3229,7 @@ Node* WasmGraphBuilder::BuildCallToRuntimeWithContext(Runtime::FunctionId f,
   // increase this constant accordingly.
   static const int kMaxParams = 5;
   DCHECK_GE(kMaxParams, parameter_count);
-  Node* inputs[kMaxParams + 6];
+  Node* inputs[kMaxParams + 7];
   int count = 0;
   inputs[count++] = centry_stub;
   for (int i = 0; i < parameter_count; i++) {
@@ -3254,6 +3238,9 @@ Node* WasmGraphBuilder::BuildCallToRuntimeWithContext(Runtime::FunctionId f,
   inputs[count++] =
       mcgraph()->ExternalConstant(ExternalReference::Create(f));  // ref
   inputs[count++] = Int32Constant(fun->nargs);                    // arity
+  if (fun->so_gap >= 0) {
+    inputs[count++] = Int32Constant(fun->so_gap);  // stack gap
+  }
   inputs[count++] = js_context;                                   // js_context
   inputs[count++] = effect();
   inputs[count++] = control();

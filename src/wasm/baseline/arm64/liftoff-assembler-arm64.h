@@ -9,6 +9,7 @@
 #include "src/heap/memory-chunk.h"
 #include "src/wasm/baseline/liftoff-assembler.h"
 #include "src/wasm/wasm-objects.h"
+#include "src/wasm/object-access.h"
 
 namespace v8 {
 namespace internal {
@@ -57,10 +58,11 @@ inline constexpr Condition ToCondition(LiftoffCondition liftoff_cond) {
 //  -----+--------------------+  <-- frame ptr (fp)
 //  -1   | StackFrame::WASM   |
 //  -2   |     instance       |
-//  -3   |     feedback vector|
+//  -3   |     old fp         |
+//  -4   |     feedback vector|
 //  -----+--------------------+---------------------------
-//  -4   |     slot 0         |   ^
-//  -5   |     slot 1         |   |
+//  -5   |     slot 0         |   ^
+//  -6   |     slot 1         |   |
 //       |                    | Frame slots
 //       |                    |   |
 //       |                    |   v
@@ -69,7 +71,8 @@ inline constexpr Condition ToCondition(LiftoffCondition liftoff_cond) {
 //
 
 constexpr int kInstanceOffset = 2 * kSystemPointerSize;
-constexpr int kFeedbackVectorOffset = 3 * kSystemPointerSize;
+constexpr int kOldFpOffset = 3 * kSystemPointerSize;
+constexpr int kFeedbackVectorOffset = 4 * kSystemPointerSize;
 
 inline MemOperand GetStackSlot(int offset) { return MemOperand(fp, -offset); }
 
@@ -314,7 +317,8 @@ void LiftoffAssembler::AlignFrameSize() {
 }
 
 void LiftoffAssembler::PatchPrepareStackFrame(
-    int offset, SafepointTableBuilder* safepoint_table_builder) {
+    int offset, SafepointTableBuilder* safepoint_table_builder,
+    size_t stack_param_slots) {
   // The frame_size includes the frame marker and the instance slot. Both are
   // pushed as part of frame construction, so we don't need to allocate memory
   // for them anymore.
@@ -367,14 +371,26 @@ void LiftoffAssembler::PatchPrepareStackFrame(
     Register stack_limit = temps.AcquireX();
     Ldr(stack_limit,
         FieldMemOperand(kWasmInstanceRegister,
-                        WasmInstanceObject::kRealStackLimitAddressOffset));
+                        WasmInstanceObject::kStackLimitAddressOffset));
     Ldr(stack_limit, MemOperand(stack_limit));
     Add(stack_limit, stack_limit, Operand(frame_size));
     Cmp(sp, stack_limit);
     B(hs /* higher or same */, &continuation);
+
+    LiftoffRegList regs_to_save = cache_state()->used_registers;
+    PushRegisters(regs_to_save);
+
+    HandleStackOverflow(frame_size, stack_param_slots);
+
+    LoadInstanceFromFrame(kWasmInstanceRegister);
+    PopRegisters(regs_to_save);
+
+    jmp(&continuation);
+  } else {
+    Call(wasm::WasmCode::kWasmStackOverflow, RelocInfo::WASM_STUB_CALL);
   }
 
-  Call(wasm::WasmCode::kWasmStackOverflow, RelocInfo::WASM_STUB_CALL);
+  // Call(wasm::WasmCode::kWasmStackOverflow, RelocInfo::WASM_STUB_CALL);
   // The call will not return; just define an empty safepoint.
   safepoint_table_builder->DefineSafepoint(this);
   if (v8_flags.debug_code) Brk(0);
@@ -3271,6 +3287,21 @@ void LiftoffAssembler::StackCheck(Label* ool_code, Register limit_address) {
   Ldr(limit_address, MemOperand(limit_address));
   Cmp(sp, limit_address);
   B(ool_code, ls);
+}
+
+void LiftoffAssembler::HandleStackOverflow(int gap, size_t stack_param_slots) {
+  int builtin_slot_offset =
+      IsolateData::BuiltinEntrySlotOffset(Builtin::kHandleStackOverflow);
+  Register builtin_addr = x3;
+  Ldr(builtin_addr, MemOperand(kRootRegister, builtin_slot_offset));
+  Mov(kStackCheckGapRegister, gap);
+  Mov(kStackCheckParamsRegister, stack_param_slots);
+  Mov(kStackCheckFPRegister, -3);
+  Call(builtin_addr);
+}
+
+void LiftoffAssembler::RestoreFP() {
+  Ldr(fp, liftoff::GetStackSlot(liftoff::kOldFpOffset));
 }
 
 void LiftoffAssembler::CallTrapCallbackForTesting() {

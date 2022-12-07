@@ -458,7 +458,7 @@ class LiftoffCompiler {
       return {
           {},                            // label
           {},                            // continuation
-          WasmCode::kWasmStackGuard,     // stub
+          WasmCode::kWasmStackGrow,      // stub
           pos,                           // position
           regs_to_save,                  // regs_to_save
           cached_instance,               // cached_instance
@@ -953,6 +953,8 @@ class LiftoffCompiler {
       debug_sidetable_builder_->SetNumLocals(__ num_locals());
     }
 
+    // zeroing old_sp slot
+    __ FillStackSlotsWithZero(liftoff::kOldFpOffset - 8, 8);
     // The function-prologue stack check is associated with position 0, which
     // is never a position of any instruction in the function.
     StackCheck(decoder, 0);
@@ -964,7 +966,7 @@ class LiftoffCompiler {
     CODE_COMMENT(
         (std::string("OOL: ") + GetRuntimeStubName(ool->stub)).c_str());
     __ bind(ool->label.get());
-    const bool is_stack_check = ool->stub == WasmCode::kWasmStackGuard;
+    const bool is_stack_check = ool->stub == WasmCode::kWasmStackGrow;
     const bool is_tierup = ool->stub == WasmCode::kWasmTriggerTierUp;
 
     // Only memory OOB traps need a {pc}, but not unconditionally. Static OOB
@@ -1005,7 +1007,12 @@ class LiftoffCompiler {
 
     source_position_table_builder_.AddPosition(
         __ pc_offset(), SourcePosition(ool->position), true);
-    __ CallRuntimeStub(ool->stub);
+    if (is_stack_check) {
+      __ HandleStackOverflow(0, descriptor_->ParameterSlotCount());
+    } else {
+      __ CallRuntimeStub(ool->stub);
+    }
+
     auto safepoint = safepoint_table_builder_.DefineSafepoint(&asm_);
 
     if (ool->safepoint_info) {
@@ -1063,7 +1070,8 @@ class LiftoffCompiler {
     }
     DCHECK_EQ(frame_size, __ GetTotalFrameSize());
     __ PatchPrepareStackFrame(pc_offset_stack_frame_construction_,
-                              &safepoint_table_builder_);
+                              &safepoint_table_builder_,
+                              descriptor_->ParameterSlotCount());
     __ FinishCode();
     safepoint_table_builder_.Emit(&asm_, __ GetTotalFrameSlotCountForGC());
     // Emit the handler table.
@@ -2354,8 +2362,22 @@ class LiftoffCompiler {
     if (dynamic_tiering()) {
       TierupCheck(decoder, decoder->position(), __ pc_offset(), tmp1, tmp2);
     }
+    // switch back to previous segment if needed
+    auto tmp = __ GetUnusedRegister(kGpReg, LiftoffRegList{tmp1, tmp2});
+    Label no_stack_shrink;
+    __ Fill(tmp, liftoff::kOldFpOffset, kI64);
+    FREEZE_STATE(frozen);
+    __ emit_cond_jump(kEqualZero, &no_stack_shrink, kI64,
+                      tmp.gp(), no_reg, frozen);
+    __ PushRegisters(__ cache_state()->used_registers);
+    __ CallRuntimeStub(WasmCode::kWasmStackShrink);
+    __ PopRegisters(__ cache_state()->used_registers);
+    __ RestoreFP();
+    __ bind(&no_stack_shrink);
+
     size_t num_returns = decoder->sig_->return_count();
     if (num_returns > 0) __ MoveToReturnLocations(decoder->sig_, descriptor_);
+
     __ LeaveFrame(StackFrame::WASM);
     __ DropStackSlotsAndRet(
         static_cast<uint32_t>(descriptor_->ParameterSlotCount()));
