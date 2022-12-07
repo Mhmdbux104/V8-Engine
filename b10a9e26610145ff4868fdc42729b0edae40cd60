@@ -16,6 +16,138 @@
       "message": "Jakob, PTAL.",
       "revId": "b10a9e26610145ff4868fdc42729b0edae40cd60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7b9a3a_39ffb73b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-07T13:57:49Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "b10a9e26610145ff4868fdc42729b0edae40cd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f24617b_4b6ab65c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-07T13:57:49Z",
+      "side": 1,
+      "message": "Thanks!",
+      "range": {
+        "startLine": 1628,
+        "startChar": 2,
+        "endLine": 1628,
+        "endChar": 27
+      },
+      "revId": "b10a9e26610145ff4868fdc42729b0edae40cd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b31f0db8_5f2e1404",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-07T13:57:49Z",
+      "side": 1,
+      "message": "I think this is outdated now? Just drop it.",
+      "range": {
+        "startLine": 1650,
+        "startChar": 2,
+        "endLine": 1650,
+        "endChar": 63
+      },
+      "revId": "b10a9e26610145ff4868fdc42729b0edae40cd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "686d735b_dcd9e5fd",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-07T13:57:49Z",
+      "side": 1,
+      "message": "I wonder if we could store the canonical sig index instead of the serialized signature on the object... separate project though, if it\u0027s possible at all.",
+      "range": {
+        "startLine": 1653,
+        "startChar": 33,
+        "endLine": 1653,
+        "endChar": 52
+      },
+      "revId": "b10a9e26610145ff4868fdc42729b0edae40cd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b117d24_c5c03d28",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-07T13:57:49Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this (eventually) do a subtype check? Maybe leave a TODO to that effect?",
+      "range": {
+        "startLine": 1658,
+        "startChar": 77,
+        "endLine": 1658,
+        "endChar": 79
+      },
+      "revId": "b10a9e26610145ff4868fdc42729b0edae40cd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39269c0_f9bc096e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2154,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-07T13:57:49Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 2154,
+        "startChar": 77,
+        "endLine": 2154,
+        "endChar": 79
+      },
+      "revId": "b10a9e26610145ff4868fdc42729b0edae40cd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c2a449_0d81e498",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-07T13:57:49Z",
+      "side": 0,
+      "message": "Huh. The type of bug that makes you wonder how _anything_ worked. Good catch!",
+      "range": {
+        "startLine": 1637,
+        "startChar": 22,
+        "endLine": 1637,
+        "endChar": 26
+      },
+      "revId": "7a631a73e19e5f55999947359436b2ffde9b83a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
