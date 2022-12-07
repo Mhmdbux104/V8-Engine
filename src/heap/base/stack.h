@@ -54,6 +54,10 @@ class V8_EXPORT_PRIVATE Stack final {
   void SaveContext(bool check_invariant = true);
   void ClearContext(bool check_invariant = true);
 
+  // Stack grows down, so {base} >= {top}.
+  void AddInactiveStack(const void* base, const void* const* top);
+  void ClearInactiveStacks();
+
  private:
   struct Context {
     // The following constant is architecture-specific.
@@ -109,8 +113,19 @@ class V8_EXPORT_PRIVATE Stack final {
         std::array<intptr_t, kNumberOfCalleeSavedRegisters> registers;
   };
 
+  void IteratePointers(StackVisitor* visitor, const void* const* base,
+                       const void* top, const void* asan_fake_stack) const;
+
   const void* stack_start_;
   std::unique_ptr<Context> context_;
+
+  // Sealed wasm stack segments that may also contain pointers and should be
+  // scanned.
+  struct InactiveStack {
+    const void* base;
+    const void* const* top;
+  };
+  std::vector<InactiveStack> inactive_stacks_;
 };
 
 }  // namespace heap::base
