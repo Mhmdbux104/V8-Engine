@@ -167,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "803d8f47_8a39b913",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-07T13:28:59Z",
+      "side": 1,
+      "message": "Okay, the bots agree with this. I\u0027ll add back the if statement.",
+      "parentUuid": "0a0d6980_aa86ca7a",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 74
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaf6cb62_5478bfa3",
@@ -228,6 +252,30 @@
       "side": 1,
       "message": "That\u0027s because you use `old_if_true-\u003eFirstOperation(...)` instead of `if_true-\u003eFirstOperation(...)`. The latter can never work because we did not yet create the block in the new graph.",
       "parentUuid": "926cc990_b0138455",
+      "range": {
+        "startLine": 222,
+        "startChar": 17,
+        "endLine": 222,
+        "endChar": 31
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2806b4d1_7785433e",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-07T13:28:59Z",
+      "side": 1,
+      "message": "Okay, good point. I thought the new blocks are not filled in with the operations yet, that\u0027s why I\u0027m looking in the input graph. I\u0027d appreciate some more discussion on this at our 1:1, thanks!\n\nEDIT: I\u0027m super confused already, I\u0027m now using the output_graph (please see the newest PS) and I keep getting a crash for begin_ not being valid.",
+      "parentUuid": "5772ea02_4051f705",
       "range": {
         "startLine": 222,
         "startChar": 17,
@@ -332,6 +380,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0177fade_0907428d",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-07T13:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d90df18_dfd83c5a",
+      "range": {
+        "startLine": 243,
+        "startChar": 12,
+        "endLine": 243,
+        "endChar": 50
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fddea7f8_f60c31da",
@@ -416,6 +488,30 @@
       "side": 1,
       "message": "As mentioned (also by Darius) see the call stack above.",
       "parentUuid": "95c9fa73_5774cb9d",
+      "range": {
+        "startLine": 828,
+        "startChar": 0,
+        "endLine": 833,
+        "endChar": 1
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4addf5_c820cb56",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-07T13:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1b48676_cd9863a1",
       "range": {
         "startLine": 828,
         "startChar": 0,
