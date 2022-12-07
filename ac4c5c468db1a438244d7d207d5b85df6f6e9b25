@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03118263_c791c302",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5358,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-07T10:50:36Z",
+      "side": 0,
+      "message": "This comment isn\u0027t true for `br_on_cast_fail` (or not true anymore).",
+      "revId": "ac4c5c468db1a438244d7d207d5b85df6f6e9b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
