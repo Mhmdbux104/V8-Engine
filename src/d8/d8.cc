@@ -2530,6 +2530,10 @@ bool Shell::HasOnProfileEndListener(Isolate* isolate) {
 
 void Shell::ResetOnProfileEndListener(Isolate* isolate) {
   profiler_end_callback_.erase(isolate);
+
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  reinterpret_cast<D8Console*>(i_isolate->console_delegate())
+      ->DisposeProfiler();
 }
 
 void Shell::ProfilerTriggerSample(
