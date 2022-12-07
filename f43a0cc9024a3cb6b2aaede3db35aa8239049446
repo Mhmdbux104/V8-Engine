@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62cc3e73_5132cae9",
+        "filename": ".vpython3",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-07T11:16:42Z",
+      "side": 1,
+      "message": "Do we need this here on toplevel? would it also work to have it in the tools/testrunner directory, to not require this wheel on all python executions?",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 49
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f137d9_34b29a9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-07T11:16:42Z",
+      "side": 1,
+      "message": "Can you add some more details to the CL description. All test-framework related CLs can be prefixed with [test]",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b371f14_db4c74bb",
         "filename": "tools/testrunner/testproc/clusterfuzz_fakes.py",
         "patchSetId": 6
@@ -49,6 +95,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb47c977_58848306",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-07T11:16:42Z",
+      "side": 1,
+      "message": "I\u0027d like to reduce using the name \u0027clusterfuzz\u0027 as this is not clusterfuzz nor does it really interact with clusterfuzz. We are merely using a tiny component of it, which I\u0027d like to treat as an implementation detail.\n\nHow about calling this here stack_analyzer_util - tests and other names similar. Only use the name clusterfuzz where you have to, e.g. when importing the module and the wheel.\n\nCan all files belonging to this (including test stuff) also move one directory deeper, e.g. into a stack_utils directory? It\u0027d be nice if in this folder we only have test processors with few exceptions.",
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a89b659_8e441335",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-07T11:16:42Z",
+      "side": 1,
+      "message": "nit: empty line after copyright.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 28
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "565f7ccf_f148b949",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-07T11:16:42Z",
+      "side": 1,
+      "message": "nit: Please check all imports always for alpha sort.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 10
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a61e49dd_5ae5ecb1",
         "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
         "patchSetId": 6
@@ -65,6 +174,121 @@
         "startChar": 1,
         "endLine": 24,
         "endChar": 6
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4295f42a_e0e13273",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-07T11:16:42Z",
+      "side": 1,
+      "message": "Could we only import once and then reuse the imports? E.g. turn this into a class that sets up the imports on construction or on-demand, but cached.\n\nCould also be solved by subclassing. E.g. on import error have a subclass with an implementation of \u0027analyze\u0027 that always returns {}, while on successful import have a version with the stack_parser code.",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b02b7a_f02d19ea",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-07T11:16:42Z",
+      "side": 1,
+      "message": "alpha",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f0e955_9ade3ca7",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-07T11:16:42Z",
+      "side": 1,
+      "message": "Can you add a comment here why these are skipped? What\u0027s the plan with those?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef33ace1_601aeae2",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-07T11:16:42Z",
+      "side": 1,
+      "message": "Is this ever used?\n\nCould that just directly be test_all?",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f970117_c9e383ed",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-07T11:16:42Z",
+      "side": 1,
+      "message": "Since you don\u0027t need recursion, how about os.listdir()?",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 38
       },
       "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -95,6 +319,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "080d99e6_8d6732d4",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-07T11:16:42Z",
+      "side": 1,
+      "message": "Can we start using pathlib everywhere on new path manipulations?",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9476310_11e80aec",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-07T11:16:42Z",
+      "side": 1,
+      "message": "Instead of nesting deeper and deeper, the following pattern is also fine (and preferred):\n\n    with open(foo) as f:\n      data1 \u003d f.read()\n    with open(bar) as f:\n      data2 \u003d f.read()\n    do stuff with data1 and data2 on lower indentation level",
+      "range": {
+        "startLine": 49,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32a7a9b0_13291706",
         "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
         "patchSetId": 6
@@ -112,6 +382,46 @@
         "endLine": 51,
         "endChar": 55
       },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d5d6a9e_e3c8b536",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-07T11:16:42Z",
+      "side": 1,
+      "message": "Is this the right place so that we can reuse it for resultdb? I think for that it should already be part of either the base record or be part of the result? Are there other ideas how we can avoid calling this twice to get it also into resultdb?",
+      "range": {
+        "startLine": 389,
+        "startChar": 6,
+        "endLine": 389,
+        "endChar": 66
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a926d40c_5485d240",
+        "filename": "tools/testrunner/testproc/testdata/example_logs/code_kind.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-07T11:16:42Z",
+      "side": 1,
+      "message": "Could you sort all test files and their respective expectations closer together? Otherwise they are hard to review and put side-by-side.\n\nE.g.\ntestdata/example_logs/code_kind.txt \ntestdata/example_logs/code_kind.expected.json",
       "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
