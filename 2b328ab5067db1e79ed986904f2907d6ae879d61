@@ -62,6 +62,23 @@
       },
       "revId": "2b328ab5067db1e79ed986904f2907d6ae879d61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec955d2_ea5256c6",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-12-07T15:59:00Z",
+      "side": 1,
+      "message": "Why use 0xCC for zapping? I would prefer e.g. kZapValue since we use that for other zapping operations as well. 0xCC is used in that other method for zapping code memory since this is int3 on x86. It was already a bit weird that we used ZapCode from the sweeper for clearing memory since most of our memory is just regular data and not code (+0xCC is x86 specific).\n\nI would also name the method AtomicZapTagged or so since we require kTaggedSize alignment here while ZapCode doesn\u0027t.",
+      "revId": "2b328ab5067db1e79ed986904f2907d6ae879d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
