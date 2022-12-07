@@ -419,7 +419,12 @@ class MaglevGraphBuilder {
 
   template <typename NodeT, typename... Args>
   NodeT* CreateNewNodeHelper(Args&&... args) {
-    if constexpr (NodeT::kProperties.can_eager_deopt()) {
+    if constexpr (NodeT::kProperties.can_eager_deopt() &&
+                  NodeT::kProperties.can_lazy_deopt()) {
+      return NodeBase::New<NodeT>(
+          zone(), GetLatestCheckpointedFrame(), GetDeoptFrameForLazyDeopt(),
+          current_speculation_feedback_, std::forward<Args>(args)...);
+    } else if constexpr (NodeT::kProperties.can_eager_deopt()) {
       return NodeBase::New<NodeT>(zone(), GetLatestCheckpointedFrame(),
                                   current_speculation_feedback_,
                                   std::forward<Args>(args)...);

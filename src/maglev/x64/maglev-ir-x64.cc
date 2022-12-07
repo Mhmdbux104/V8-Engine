@@ -3825,7 +3825,7 @@ void AttemptOnStackReplacement(MaglevAssembler* masm,
       __ Move(kContextRegister, masm->native_context().object());
       __ Push(Smi::FromInt(osr_offset.ToInt()));
       __ CallRuntime(Runtime::kCompileOptimizedOSRFromMaglev, 1);
-      save_register_state.DefineSafepoint();
+      save_register_state.DefineSafepointWithLazyDeopt(node->lazy_deopt_info());
       __ Move(maybe_target_code, kReturnRegister0);
     }
 

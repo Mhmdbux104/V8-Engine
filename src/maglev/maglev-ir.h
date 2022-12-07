@@ -1010,6 +1010,21 @@ class NodeBase : public ZoneObject {
     return node;
   }
 
+  template <class Derived, typename... Args>
+  static Derived* New(Zone* zone, DeoptFrame&& eager_frame,
+                      DeoptFrame&& lazy_frame,
+                      compiler::FeedbackSource feedback_to_update,
+                      Args&&... args) {
+    static_assert(Derived::kProperties.can_eager_deopt());
+    static_assert(Derived::kProperties.can_lazy_deopt());
+    Derived* node = New<Derived>(zone, std::forward<Args>(args)...);
+    new (node->eager_deopt_info())
+        EagerDeoptInfo(zone, std::move(eager_frame), feedback_to_update);
+    new (node->lazy_deopt_info())
+        LazyDeoptInfo(zone, std::move(lazy_frame), feedback_to_update);
+    return node;
+  }
+
   // Inputs must be initialized manually.
   template <class Derived, typename... Args>
   static Derived* New(Zone* zone, size_t input_count, Args&&... args) {
@@ -1117,14 +1132,12 @@ class NodeBase : public ZoneObject {
 
   EagerDeoptInfo* eager_deopt_info() {
     DCHECK(properties().can_eager_deopt());
-    DCHECK(!properties().can_lazy_deopt());
-    return reinterpret_cast<EagerDeoptInfo*>(deopt_info_address());
+    return reinterpret_cast<EagerDeoptInfo*>(eager_deopt_info_address());
   }
 
   LazyDeoptInfo* lazy_deopt_info() {
     DCHECK(properties().can_lazy_deopt());
-    DCHECK(!properties().can_eager_deopt());
-    return reinterpret_cast<LazyDeoptInfo*>(deopt_info_address());
+    return reinterpret_cast<LazyDeoptInfo*>(lazy_deopt_info_address());
   }
 
   const RegisterSnapshot& register_snapshot() const {
@@ -1198,20 +1211,18 @@ class NodeBase : public ZoneObject {
  private:
   template <class Derived, typename... Args>
   static Derived* Allocate(Zone* zone, size_t input_count, Args&&... args) {
-    static_assert(
-        !Derived::kProperties.can_eager_deopt() ||
-            !Derived::kProperties.can_lazy_deopt(),
-        "The current deopt info representation, at the end of inputs, requires "
-        "that we cannot have both lazy and eager deopts on a node. If we ever "
-        "need this, we have to update accessors to check node->properties() "
-        "for which deopts are active.");
-    constexpr size_t size_before_inputs = RoundUp<alignof(Input)>(
-        (Derived::kProperties.can_throw() ? sizeof(ExceptionHandlerInfo) : 0) +
-        (Derived::kProperties.needs_register_snapshot()
-             ? sizeof(RegisterSnapshot)
-             : 0) +
-        (Derived::kProperties.can_eager_deopt() ? sizeof(EagerDeoptInfo) : 0) +
-        (Derived::kProperties.can_lazy_deopt() ? sizeof(LazyDeoptInfo) : 0));
+    constexpr size_t size_before_inputs =
+        RoundUp<alignof(Input)>((Derived::kProperties.can_throw()
+                                     ? sizeof(ExceptionHandlerInfo)
+                                     : 0)) +
+        RoundUp<alignof(Input)>((Derived::kProperties.needs_register_snapshot()
+                                     ? sizeof(RegisterSnapshot)
+                                     : 0)) +
+        RoundUp<alignof(Input)>((Derived::kProperties.can_eager_deopt()
+                                     ? sizeof(EagerDeoptInfo)
+                                     : 0)) +
+        RoundUp<alignof(Input)>((
+            Derived::kProperties.can_lazy_deopt() ? sizeof(LazyDeoptInfo) : 0));
 
     static_assert(IsAligned(size_before_inputs, alignof(Input)));
     const size_t size_before_node =
@@ -1232,12 +1243,18 @@ class NodeBase : public ZoneObject {
 
   // Returns the position of deopt info if it exists, otherwise returns
   // its position as if DeoptInfo size were zero.
-  Address deopt_info_address() const {
-    DCHECK(!properties().can_eager_deopt() || !properties().can_lazy_deopt());
+  Address lazy_deopt_info_address() const {
     size_t extra = RoundUp<alignof(Input)>(
-        (properties().can_eager_deopt() ? sizeof(EagerDeoptInfo) : 0) +
-        (properties().can_lazy_deopt() ? sizeof(LazyDeoptInfo) : 0));
+        properties().can_lazy_deopt() ? sizeof(LazyDeoptInfo) : 0);
     return last_input_address() - extra;
+  }
+
+  // Returns the position of deopt info if it exists, otherwise returns
+  // its position as if DeoptInfo size were zero.
+  Address eager_deopt_info_address() const {
+    size_t extra = RoundUp<alignof(Input)>(
+        properties().can_eager_deopt() ? sizeof(EagerDeoptInfo) : 0);
+    return lazy_deopt_info_address() - extra;
   }
 
   // Returns the position of register snapshot if it exists, otherwise returns
@@ -1245,7 +1262,7 @@ class NodeBase : public ZoneObject {
   Address register_snapshot_address() const {
     size_t extra = RoundUp<alignof(Input)>((
         properties().needs_register_snapshot() ? sizeof(RegisterSnapshot) : 0));
-    return deopt_info_address() - extra;
+    return eager_deopt_info_address() - extra;
   }
 
   // Returns the position of exception handler info if it exists, otherwise
@@ -2750,8 +2767,9 @@ class JumpLoopPrologue : public FixedInputNodeT<0, JumpLoopPrologue> {
         osr_offset_(osr_offset),
         unit_(unit) {}
 
-  static constexpr OpProperties kProperties =
-      OpProperties::DeferredCall() | OpProperties::EagerDeopt();
+  static constexpr OpProperties kProperties = OpProperties::DeferredCall() |
+                                              OpProperties::EagerDeopt() |
+                                              OpProperties::LazyDeopt();
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
