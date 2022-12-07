@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cdbe0a_fa5de907",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T15:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4485793_3b9ebb09",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d58afa4_8d9078c2",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-12-07T14:33:43Z",
       "side": 1,
       "message": "Again, \"unified V8/C++ heap GC\".",
+      "range": {
+        "startLine": 9,
+        "startChar": 52,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "755d6613_1c8c029e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T15:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d58afa4_8d9078c2",
       "range": {
         "startLine": 9,
         "startChar": 52,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c62bea2_0e245bf1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3064,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T15:44:01Z",
+      "side": 1,
+      "message": "Actually it should never be undefined. This is from my previous attempt where this function was called by the GC. Now that this is called during stack-switching, this should imply that there is an active stack object which we set up during initialization.",
+      "parentUuid": "40d80214_1f614b4f",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0011252b_3732dec6",
@@ -71,6 +131,24 @@
       "writtenOn": "2022-12-07T14:33:43Z",
       "side": 1,
       "message": "This is changing the stack start and, as we\u0027ll be starting doing this quite frequently with stack switching, I suggest adding a `DCHECK(!context_);` in `Stack::SetStackStart` to make sure that we haven\u0027t saved the context and then change the stack start. From what I saw locally, this holds.",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd3f44c_011fbfa4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3071,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T15:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0011252b_3732dec6",
       "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebef85d_6d4650ef",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T15:44:01Z",
+      "side": 1,
+      "message": "Yes, it\u0027s a bit confusing because there are three relevant states a stack can be in, so active/inactive is ambiguous.\n\nThere is only one active stack segment (the one that contains the current SP). But this segment is the head of a linked list of other segments, which together compose the full logical stack. Besides that there are suspended stacks, which we don\u0027t need to scan because they only contain wasm frames, and no explicit filtering is needed because they are not part of this linked list.\nSo the segments that are in the linked list are inactive in the sense that they are sealed until we explicitly resume them (either by suspending the upper part of the stack, or by returning normally), but active in the sense that they are part of the active logical stack (e.g. they should appear in a stack trace).",
+      "parentUuid": "d0a4d623_5d5d5463",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1d574ef_bb953ce6",
@@ -105,6 +201,24 @@
       "writtenOn": "2022-12-07T14:33:43Z",
       "side": 1,
       "message": "Should the last comma on the line above this be a semicolon?",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae920fe7_d712209d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3080,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T15:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1d574ef_bb953ce6",
       "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae7708a6_94b12426",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T15:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "359ca2cc_d75e4d65",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d02b9452_a9c0057e",
@@ -139,6 +271,24 @@
       "writtenOn": "2022-12-07T14:33:43Z",
       "side": 1,
       "message": "nit: `const auto\u0026`.",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96573e02_765eef10",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T15:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d02b9452_a9c0057e",
       "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +310,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bdaa7aa_b3c6aa62",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T15:44:01Z",
+      "side": 1,
+      "message": "This is in contradiction with Jakob\u0027s comment which suggested \"base\" and \"top\" as a less ambiguous terminology.\nI\u0027ll add my vote for \"base\" and \"top\", which makes us a majority. But I\u0027m open to discussing it more if you still disagree.",
+      "parentUuid": "eaf1d314_5af567f3",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "815967a9_688313fb",
@@ -177,6 +345,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79bd649_6cd38e97",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T15:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "815967a9_688313fb",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d3204fd_7c6dbe94",
@@ -190,6 +376,24 @@
       "writtenOn": "2022-12-07T14:33:43Z",
       "side": 1,
       "message": "IIUC, this will be called whenever wasm switches the stack [1]. Do we have to walk through all stack segments there, clearing and building the list in the stack object from scratch? Isn\u0027t there just an incremental change to record?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime-wasm.cc;drc\u003d9445f434ac5f24b27d1dc842c564d8aab8890590;l\u003d860",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec58ac7a_ffd33d0a",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T15:44:01Z",
+      "side": 1,
+      "message": "In this part of the code, we don\u0027t know if we are suspending (popping/capturing the top stack(s)) or entering a prompt (pushing a new stack).\nWe could pass this information from the builtin that calls this, but I don\u0027t think it\u0027s worth it. We expect very few stacks in this list for now.",
+      "parentUuid": "4d3204fd_7c6dbe94",
       "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
