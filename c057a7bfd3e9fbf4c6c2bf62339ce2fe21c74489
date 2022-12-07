@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8bc1e42_3e2d0dab",
+        "filename": "tools/testrunner/objects/testcase_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-07T09:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab7f445c_40cb03d0",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "c057a7bfd3e9fbf4c6c2bf62339ce2fe21c74489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18681b07_5c642234",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-06T17:04:44Z",
       "side": 1,
       "message": "Can be removed.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 8
+      },
+      "revId": "c057a7bfd3e9fbf4c6c2bf62339ce2fe21c74489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "068a8a75_fe6480e4",
+        "filename": "tools/testrunner/objects/testcase_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-07T09:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18681b07_5c642234",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ea3c75_e42ed527",
+        "filename": "tools/testrunner/objects/testcase_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-07T09:27:34Z",
+      "side": 1,
+      "message": "Needed a rebase to show up locally.",
+      "parentUuid": "e5ebd560_54e1aa7f",
+      "revId": "c057a7bfd3e9fbf4c6c2bf62339ce2fe21c74489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fd6085d_7b9a3f67",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-12-06T17:04:44Z",
       "side": 1,
       "message": "nit: provided - also below\nmaybe fits in one line and move comment above?",
+      "range": {
+        "startLine": 34,
+        "startChar": 43,
+        "endLine": 34,
+        "endChar": 50
+      },
+      "revId": "c057a7bfd3e9fbf4c6c2bf62339ce2fe21c74489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a048351_5f99beed",
+        "filename": "tools/testrunner/objects/testcase_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-07T09:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fd6085d_7b9a3f67",
       "range": {
         "startLine": 34,
         "startChar": 43,
