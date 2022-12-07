@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfe9d97_963ed628",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-07T13:33:50Z",
+      "side": 1,
+      "message": "Just resolving the comment.",
+      "revId": "c80394dd3c9e651574359afc2db61293aa1ad2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd8af2ef_b210682a",
@@ -14,6 +31,24 @@
       "writtenOn": "2022-11-10T20:48:40Z",
       "side": 1,
       "message": "Hm, this comment does not make a lot of sense here now (after PS2)...",
+      "revId": "c80394dd3c9e651574359afc2db61293aa1ad2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2b835c_8006de09",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-07T13:33:50Z",
+      "side": 1,
+      "message": "Addressing it in https://chromium-review.googlesource.com/c/v8/v8/+/4085008.",
+      "parentUuid": "dd8af2ef_b210682a",
       "revId": "c80394dd3c9e651574359afc2db61293aa1ad2a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
