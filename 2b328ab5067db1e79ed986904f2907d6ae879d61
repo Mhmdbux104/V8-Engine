@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "914874f1_5ca0acf9",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-07T22:39:27Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "13238951_ef48c7b0",
+      "range": {
+        "startLine": 376,
+        "startChar": 4,
+        "endLine": 376,
+        "endChar": 17
+      },
+      "revId": "2b328ab5067db1e79ed986904f2907d6ae879d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc6f0564_585a5921",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd7a684_aa4af242",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-07T22:39:27Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "dc6f0564_585a5921",
+      "range": {
+        "startLine": 663,
+        "startChar": 15,
+        "endLine": 663,
+        "endChar": 28
+      },
+      "revId": "2b328ab5067db1e79ed986904f2907d6ae879d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cec955d2_ea5256c6",
@@ -77,6 +125,24 @@
       "writtenOn": "2022-12-07T15:59:00Z",
       "side": 1,
       "message": "Why use 0xCC for zapping? I would prefer e.g. kZapValue since we use that for other zapping operations as well. 0xCC is used in that other method for zapping code memory since this is int3 on x86. It was already a bit weird that we used ZapCode from the sweeper for clearing memory since most of our memory is just regular data and not code (+0xCC is x86 specific).\n\nI would also name the method AtomicZapTagged or so since we require kTaggedSize alignment here while ZapCode doesn\u0027t.",
+      "revId": "2b328ab5067db1e79ed986904f2907d6ae879d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "922e94b1_73d14e12",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-07T22:39:27Z",
+      "side": 1,
+      "message": "Replaced 0xCC with kZapValue, Moved method to sweeper.cc, and renamed to AtomicZapBlock (since we\u0027re zapping more than a single Tagged).",
+      "parentUuid": "cec955d2_ea5256c6",
       "revId": "2b328ab5067db1e79ed986904f2907d6ae879d61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
