@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b371f14_db4c74bb",
+        "filename": "tools/testrunner/testproc/clusterfuzz_fakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-07T10:35:48Z",
+      "side": 1,
+      "message": "Leave a file level comment about the function of this file.",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "107e6ed9_c3a72ea8",
+        "filename": "tools/testrunner/testproc/clusterfuzz_fakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-07T10:35:48Z",
+      "side": 1,
+      "message": "nit: maybe return None and leave a comment about coming back with empty config properties when Clusterfuzz tries to find a project config.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 8
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61e49dd_5ae5ecb1",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-07T10:35:48Z",
+      "side": 1,
+      "message": "nit: extract one more method here (`pre_clusterfuzz_import`?) to make it more evident that we have to do some work before we can import.\n\n---\n\nAlso use a module level var to remember that the import failed so we do not attempt it every time (will happen on any new result).",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd0cb13b_12cf8e8c",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-07T10:35:48Z",
+      "side": 1,
+      "message": "Do you really need to recursively go in this dir? Why not `os.listdir`?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a7a9b0_13291706",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-07T10:35:48Z",
+      "side": 1,
+      "message": "Code indentation is too deep here. Extract method.",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 55
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1b9564_7140902d",
+        "filename": "tools/testrunner/utils/test_utils.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-07T10:35:48Z",
+      "side": 1,
+      "message": "fyi @machenbach@chromium.org: problem detected while testing, so this is a drive by improvement.",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 34
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
