@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3697503d_4d2410ab",
+        "filename": "tools/testrunner/testproc/clusterfuzz_fakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-07T09:21:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c142d6e_3e81f319",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 6
+      },
+      "revId": "d3e0ff33603a9aa2b9867d540b82f01dfcad5e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c45f7d4_6f83a301",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaab13be_e59f43d7",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-07T09:21:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c45f7d4_6f83a301",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "d3e0ff33603a9aa2b9867d540b82f01dfcad5e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55b6474f_bca4bf63",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-06T15:44:36Z",
       "side": 1,
       "message": "We better distinguish between import errors and other kinds of errors (like hitting an empty function from the fake imports. In the case of import errors just return an empty dict.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "d3e0ff33603a9aa2b9867d540b82f01dfcad5e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e8ebcc_4d6b87d4",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-07T09:21:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55b6474f_bca4bf63",
       "range": {
         "startLine": 30,
         "startChar": 8,
@@ -117,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "595ba0de_6c6662b9",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-07T09:21:20Z",
+      "side": 1,
+      "message": "Ack, I will try to figure out what is the reason behind it (maybe in a separate CL)",
+      "parentUuid": "f15da422_312f2b13",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "d3e0ff33603a9aa2b9867d540b82f01dfcad5e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e69e1e2_e9107e1b",
@@ -130,6 +226,30 @@
       "writtenOn": "2022-12-06T15:44:36Z",
       "side": 1,
       "message": "It is better return something that will make it clear to anybody breaking a test here what really happened.  `--file-does-not-exists--` ?",
+      "range": {
+        "startLine": 86,
+        "startChar": 11,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "d3e0ff33603a9aa2b9867d540b82f01dfcad5e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb690911_21c20826",
+        "filename": "tools/testrunner/utils/test_utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-07T09:21:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e69e1e2_e9107e1b",
       "range": {
         "startLine": 86,
         "startChar": 11,
