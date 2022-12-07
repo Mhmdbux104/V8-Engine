@@ -328,6 +328,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "597c9525_20266f9f",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T16:19:33Z",
+      "side": 1,
+      "message": "In the end I reverted to \"start\" and \"top\" so I can apply Michael\u0027s suggestion to add a top-level comment about it.",
+      "parentUuid": "0bdaa7aa_b3c6aa62",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "815967a9_688313fb",

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ccde0cf_a937e832",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T16:19:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df038ffe_de128f1a",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "fe3f9e89ae93b835bc77d1d6a5e027c531b1bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daf529dc_87401ed0",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61bd94db_38384362",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T16:19:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daf529dc_87401ed0",
+      "range": {
+        "startLine": 122,
+        "startChar": 5,
+        "endLine": 123,
+        "endChar": 13
+      },
+      "revId": "fe3f9e89ae93b835bc77d1d6a5e027c531b1bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df8464ea_1cee90d7",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-12-07T15:38:59Z",
       "side": 1,
       "message": "Just `StackSegment`?",
+      "range": {
+        "startLine": 124,
+        "startChar": 9,
+        "endLine": 124,
+        "endChar": 22
+      },
+      "revId": "fe3f9e89ae93b835bc77d1d6a5e027c531b1bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40cf82c9_84ad16d5",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-07T16:19:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df8464ea_1cee90d7",
       "range": {
         "startLine": 124,
         "startChar": 9,
