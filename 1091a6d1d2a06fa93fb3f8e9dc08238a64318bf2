@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ca22da_0f72f81d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-07T17:24:16Z",
+      "side": 1,
+      "message": "I\u0027m still getting a failure in some tests, hitting this DCHECK:\n\n```\n#\n# Fatal error in ../../src/compiler/turboshaft/optimization-phase.h, line 263\n# Debug check failed: result.valid().\n```\n\nfrom `VisitGoto`-\u003e`MapToNewGraph\u003ctrue\u003e`. I haven\u0027t managed to track it down yet, continuing with debugging tomorrow, unless someone spots an obvious mistake. E.g. I noticed that `CloneAndInlineBlock` is called 2-3 times for the same merge block, which doesn\u0027t seem so logical to me (unless really multiple branches with the same merge target have empty if_true/if_false blocks).",
+      "revId": "1091a6d1d2a06fa93fb3f8e9dc08238a64318bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

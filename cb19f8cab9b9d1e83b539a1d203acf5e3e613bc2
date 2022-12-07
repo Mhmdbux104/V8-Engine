@@ -310,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "228cb132_9d702b07",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-07T17:24:16Z",
+      "side": 1,
+      "message": "Yeah, thanks! Tobias pinged me offline and we clarified he meant I *should* use the old block. So my mistake initially was attempting to read operations from an old block, looking into the new graph (tbh \"input\" and \"output\" make sense when you think of it, but I don\u0027t find them so intuitive as simply \"old\"/\"original\" and \"new\"/\"constructed\").\n+100 to the DCHECK idea, added it to a few places.",
+      "parentUuid": "3971d90a_4226ee9b",
+      "range": {
+        "startLine": 222,
+        "startChar": 17,
+        "endLine": 222,
+        "endChar": 31
+      },
+      "revId": "cb19f8cab9b9d1e83b539a1d203acf5e3e613bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe839166_cf0ccf00",
