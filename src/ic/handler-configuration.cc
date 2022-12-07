@@ -138,6 +138,17 @@ Handle<Object> LoadHandler::LoadFromPrototype(
   return handler;
 }
 
+Handle<Object> LoadHandler::LoadGlobalConstTrackedLet(Isolate* isolate,
+                                                      Smi smi_handler) {
+  int data_size = 1;  // FIXME: 0 should be enough
+  Handle<LoadHandler> handler = isolate->factory()->NewLoadHandler(data_size);
+
+  handler->set_smi_handler(smi_handler);
+  handler->set_validity_cell(
+      DependentCode::empty_dependent_code(ReadOnlyRoots(isolate)));
+  return handler;
+}
+
 // static
 Handle<Object> LoadHandler::LoadFullChain(Isolate* isolate,
                                           Handle<Map> lookup_start_object_map,

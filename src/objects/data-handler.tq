@@ -14,7 +14,8 @@ extern class DataHandler extends Struct {
   @ifnot(V8_EXTERNAL_CODE_SPACE) smi_handler: Smi|Code;
 
   // [validity_cell]: A validity Cell that guards prototype chain modifications.
-  validity_cell: Smi|Cell;
+  validity_cell: Smi|Cell|DependentCode;
+  // FIXME: Rename
 
   // Space for the following fields may or may not be allocated.
   data1: MaybeObject;

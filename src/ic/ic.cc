@@ -548,10 +548,33 @@ MaybeHandle<Object> LoadGlobalIC::Load(Handle<Name> name,
       if (use_ic) {
         // 'const' Variables are mutable if REPL mode is enabled. This disables
         // compiler inlining for all 'const' variables declared in REPL mode.
-        if (nexus()->ConfigureLexicalVarMode(
-                lookup_result.context_index, lookup_result.slot_index,
-                (lookup_result.mode == VariableMode::kConst &&
-                 !lookup_result.is_repl_mode))) {
+        const bool is_const = lookup_result.mode == VariableMode::kConst &&
+                              !lookup_result.is_repl_mode;
+        Smi config = Smi::zero();
+        if (v8_flags.const_track_let_script_context &&
+            lookup_result.mode == VariableMode::kLet &&
+            nexus()->CanConfigureConstTrackedLet(lookup_result.context_index,
+                                                 lookup_result.slot_index,
+                                                 config)) {
+          TRACE_HANDLER_STATS(isolate(),
+                              LoadGlobalIC_LoadScriptContextConstTrackedLet);
+          Handle<Object> handler =
+              LoadHandler::LoadGlobalConstTrackedLet(isolate(), config);
+          nexus()->SetFeedback(
+              *handler,
+              UPDATE_WRITE_BARRIER,  // FIXME: ok to skip write barrier?
+              *FeedbackVector::UninitializedSentinel(isolate()),
+              SKIP_WRITE_BARRIER);
+          // FIXME: create handler here or push everything to FeedbackVector?
+
+          // FIXME: generate optimized code, check immutable bit, add dependent
+          // code
+          // FIXME: clear the immutable bit (is it set now?) and deoptimize when
+          // stuff changes
+          // FIXME: what should maglev & sparkplug do?
+        } else if (nexus()->ConfigureLexicalVarMode(lookup_result.context_index,
+                                                    lookup_result.slot_index,
+                                                    is_const)) {
           TRACE_HANDLER_STATS(isolate(), LoadGlobalIC_LoadScriptContextField);
         } else {
           // Given combination of indices can't be encoded, so use slow stub.
