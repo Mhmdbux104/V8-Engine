@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "456d2647_378a5005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-07T13:21:49Z",
+      "side": 1,
+      "message": "fixed the gcmole issue. +1s reset. ptal again 😞",
+      "revId": "3b476f52cf719e57c1dacfc9e467e98dd0943bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
