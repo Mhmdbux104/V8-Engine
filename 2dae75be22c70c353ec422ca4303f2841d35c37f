@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab825d7_0add529e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-12-07T20:06:09Z",
+      "side": 1,
+      "message": "Looking good, few last comments.",
+      "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1729fde3_d9c83283",
+        "filename": "src/compiler/node-properties.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-12-07T20:06:09Z",
+      "side": 1,
+      "message": "This is a little confusing as we use IsSimd128, to check for machine representation as well, can we disambiguate by using IsSimd128Operation?",
+      "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a584ef_879c75ff",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-12-07T20:06:09Z",
+      "side": 1,
+      "message": "Why does this not include kLoadLane?",
+      "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb443661_10e6545a",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-12-07T20:06:09Z",
+      "side": 1,
+      "message": "Should it be possible for a kLoadFromObject opcode to get to this point?",
+      "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141713e5_aa776887",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-12-07T20:06:09Z",
+      "side": 1,
+      "message": "I\u0027m trying to figure out exactly what this function is evaluating, it looks like it would be if you can build a tree out of the node group, but I don\u0027t understand the last if statement in this function. Could you explain why the other SIMD load operations aren\u0027t included? Is it because we don\u0027t have an equivalent 256-operation? I\u0027d recommend renaming this function, and adding some comments as well.",
+      "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4c6b80_e328ca6f",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-12-07T20:06:09Z",
+      "side": 1,
+      "message": "Could you add some high level comments for both these files to outline the purpose + description of key methods? There a couple of different ways that you can pick between, some descriptive comments in the header file (see frame.h) or interspersed through both the files (see escape-analysys{.h/.cc}, or loop-analysis{.h/.cc} or other files that do this in the compiler directory). The intent is to make this easier to maintain/debug in the future.",
+      "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda77360_f20543d7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 8501,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-12-07T20:06:09Z",
+      "side": 1,
+      "message": "Gate this with the revectorize flag too as we don\u0027t use this variable for anything else.",
+      "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
