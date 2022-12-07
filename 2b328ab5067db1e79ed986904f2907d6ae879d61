@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b10d153_ddf7d275",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-07T15:34:04Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "2b328ab5067db1e79ed986904f2907d6ae879d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13238951_ef48c7b0",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-07T15:34:04Z",
+      "side": 1,
+      "message": "We can optimize by propagating whether or not we are sweeping on the main thread and only using the atomic version on concurrent threads, but I doubt this will be needed since sweeping is generally fast enough.",
+      "range": {
+        "startLine": 376,
+        "startChar": 4,
+        "endLine": 376,
+        "endChar": 17
+      },
+      "revId": "2b328ab5067db1e79ed986904f2907d6ae879d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6f0564_585a5921",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-07T15:34:04Z",
+      "side": 1,
+      "message": "I initially of doing something similar to AtomicMemzero we have in Blink [1] but, seeing as this use case guarantees everything is aligned to kTaggedSize, I don\u0027t think we need the added complexity here.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/wtf/atomic_operations.h;bpv\u003d1;bpt\u003d1;l\u003d154?q\u003dAtomicMemzero\u0026ss\u003dchromium\u0026gsn\u003dAtomicMemzero\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dthird_party%2Fblink%2Frenderer%2Fplatform%2Fwtf%2Fatomic_operations.h%23bu5g_wJqr8r9OFmh6uLIdZKewPp0mloR3wlJfvsDg-A",
+      "range": {
+        "startLine": 663,
+        "startChar": 15,
+        "endLine": 663,
+        "endChar": 28
+      },
+      "revId": "2b328ab5067db1e79ed986904f2907d6ae879d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
