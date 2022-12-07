@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78cd7555_753d914d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3059,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-07T14:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e1a52f_65eb5153",
+      "range": {
+        "startLine": 3059,
+        "startChar": 2,
+        "endLine": 3059,
+        "endChar": 6
+      },
+      "revId": "ffb0aa3501e5e41e862c8f8bf9ebd79568798758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dca5e429_b5663468",

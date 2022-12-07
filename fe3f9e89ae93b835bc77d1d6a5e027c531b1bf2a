@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db04db0a_fa90f282",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-07T14:33:43Z",
+      "side": 1,
+      "message": "LGTM with a lot of comments.\nI\u0027m adding Michael to the reviewers\u0027 list.",
+      "revId": "fe3f9e89ae93b835bc77d1d6a5e027c531b1bf2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

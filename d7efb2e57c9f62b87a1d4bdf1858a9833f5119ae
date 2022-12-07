@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4485793_3b9ebb09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-07T14:33:43Z",
+      "side": 1,
+      "message": "I suggest [heap] instead of [cppgc], as this is related to the unified V8/C++ heap.",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d58afa4_8d9078c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-07T14:33:43Z",
+      "side": 1,
+      "message": "Again, \"unified V8/C++ heap GC\".",
+      "range": {
+        "startLine": 9,
+        "startChar": 52,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d80214_1f614b4f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3064,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-07T14:33:43Z",
+      "side": 1,
+      "message": "Should this be above line 3060?",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0011252b_3732dec6",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3071,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-07T14:33:43Z",
+      "side": 1,
+      "message": "This is changing the stack start and, as we\u0027ll be starting doing this quite frequently with stack switching, I suggest adding a `DCHECK(!context_);` in `Stack::SetStackStart` to make sure that we haven\u0027t saved the context and then change the stack start. From what I saw locally, this holds.",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a4d623_5d5d5463",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-07T14:33:43Z",
+      "side": 1,
+      "message": "Not knowing the WASM terminology here, I find this comment a bit confusing. The loop below is \"adding inactive stacks\" (according to the method\u0027s name). I can understand that we may not need all of them, although I don\u0027t see any filtering in the code. But I don\u0027t understand the \"active chain\". Does it consist of \"inactive\" stacks?",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d574ef_bb953ce6",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3080,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-07T14:33:43Z",
+      "side": 1,
+      "message": "Should the last comma on the line above this be a semicolon?",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359ca2cc_d75e4d65",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-07T14:33:43Z",
+      "side": 1,
+      "message": "This needs not be a method of `Stack`. It can be defined in the anonymous namespace above, e.g. `IteratePointersInStack`. All the attributes in lines 132-140 (with the comments) need to be moved to this one, for the sanitizers to work properly. I think they are no longer required in `Stack::IteratePointers`.",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02b9452_a9c0057e",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-07T14:33:43Z",
+      "side": 1,
+      "message": "nit: `const auto\u0026`.",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf1d314_5af567f3",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-07T14:33:43Z",
+      "side": 1,
+      "message": "This assumption is made throughout all of the stack object. I don\u0027t think it\u0027s necessary here, especially as there is a `DCHECK` in place. Also, the terminology of the existing stack object uses \"start\" and \"top\". I suggest that we keep it consistent.",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815967a9_688313fb",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-07T14:33:43Z",
+      "side": 1,
+      "message": "Why are the types different? I suggest `const void*` for both.",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3204fd_7c6dbe94",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-07T14:33:43Z",
+      "side": 1,
+      "message": "IIUC, this will be called whenever wasm switches the stack [1]. Do we have to walk through all stack segments there, clearing and building the list in the stack object from scratch? Isn\u0027t there just an incremental change to record?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime-wasm.cc;drc\u003d9445f434ac5f24b27d1dc842c564d8aab8890590;l\u003d860",
+      "revId": "d7efb2e57c9f62b87a1d4bdf1858a9833f5119ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
