@@ -359,6 +359,8 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     return end_;
   }
 
+  // Might return nullptr if the first operation is invalid.
+  const Operation& FirstOperation(const Graph& graph) const;
   const Operation& LastOperation(const Graph& graph) const;
 
   bool EndsWithBranchingOp(const Graph& graph) const {
@@ -371,6 +373,8 @@ class Block : public RandomAccessStackDominatorNode<Block> {
         return false;
     }
   }
+
+  bool HasPhis(const Graph& graph) const;
 
   // Computes the dominators of the this block, assuming that the dominators of
   // its predecessors are already computed. Returns the depth of the current
@@ -819,8 +823,25 @@ V8_INLINE OperationStorageSlot* AllocateOpStorage(Graph* graph,
   return graph->Allocate(slot_count);
 }
 
+V8_INLINE const Operation& Block::FirstOperation(const Graph& graph) const {
+  DCHECK(begin_.valid());
+  DCHECK(end_.valid());
+  return graph.Get(begin_);
+}
+
 V8_INLINE const Operation& Block::LastOperation(const Graph& graph) const {
   return graph.Get(graph.PreviousIndex(end()));
+}
+
+V8_INLINE bool Block::HasPhis(const Graph& graph) const {
+  bool starts_with_phi = FirstOperation(graph).Is<PhiOp>();
+  if (!starts_with_phi) return false;
+#ifdef DEBUG
+  for (const auto& op : graph.AllOperations()) {
+    DCHECK(!op.Is<PhiOp>());
+  }
+#endif  // DEBUG
+  return true;
 }
 
 struct PrintAsBlockHeader {
