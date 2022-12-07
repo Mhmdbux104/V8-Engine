@@ -97,6 +97,7 @@ class TranslationArrayBuilder {
   void BeginCapturedObject(int length);
   void AddUpdateFeedback(int vector_literal, int slot);
   void DuplicateObject(int object_index);
+  void StoreRegister(TranslationOpcode opcode, Register reg);
   void StoreRegister(Register reg);
   void StoreInt32Register(Register reg);
   void StoreInt64Register(Register reg);
@@ -126,44 +127,45 @@ class TranslationArrayBuilder {
   static constexpr int kMaxLookback = 10;
 
   struct Instruction {
-    Instruction() = default;
-    bool operator==(const Instruction& other) const {
-      static_assert(kMaxTranslationOperandCount == 5);
-      return opcode == other.opcode && operands[0] == other.operands[0] &&
-             operands[1] == other.operands[1] &&
-             operands[2] == other.operands[2] &&
-             operands[3] == other.operands[3] &&
-             operands[4] == other.operands[4];
-    }
     TranslationOpcode opcode;
-    // The operands for the instruction. If turbo_compress_translation_arrays is
-    // set, then signed values were static_casted to unsigned. Otherwise, signed
-    // values have been encoded by base::VLQConvertToUnsigned. Operands not used
-    // by this instruction are zero.
+    // The operands for the instruction. Signed values were static_casted to
+    // unsigned. Operands not used by this instruction might be uninitialized.
     uint32_t operands[kMaxTranslationOperandCount];
+  };
+
+  class OperandBase {
+   public:
+    explicit OperandBase(uint32_t value) : value_(value) {}
+    uint32_t value() const { return value_; }
+
+   private:
+    uint32_t value_;
+  };
+
+  class SmallUnsignedOperand : public OperandBase {
+   public:
+    explicit SmallUnsignedOperand(uint32_t value) : OperandBase(value) {}
+    void WriteVLQ(ZoneVector<uint8_t>* buffer);
+  };
+
+  class UnsignedOperand : public OperandBase {
+   public:
+    explicit UnsignedOperand(uint32_t value) : OperandBase(value) {}
+    void WriteVLQ(ZoneVector<uint8_t>* buffer);
+  };
+
+  class SignedOperand : public OperandBase {
+   public:
+    explicit SignedOperand(int32_t value) : OperandBase(value) {}
+    void WriteVLQ(ZoneVector<uint8_t>* buffer);
   };
 
   // Either adds the instruction or increments matching_instructions_count_,
   // depending on whether the instruction matches the corresponding instruction
-  // from the previous translation.
-  void Add(const Instruction& instruction, int value_count);
-
-  void AddRawSigned(int32_t value);
-  void AddRawUnsigned(uint32_t value);
-
-  // Convenience methods which wrap calls to Add(). Unsigned versions are
-  // generally preferable if the data is known to be unsigned.
-  void AddWithNoOperands(TranslationOpcode opcode);
-  void AddWithSignedOperand(TranslationOpcode opcode, int32_t operand);
-  void AddWithSignedOperands(int operand_count, TranslationOpcode opcode,
-                             int32_t operand_1, int32_t operand_2,
-                             int32_t operand_3 = 0, int32_t operand_4 = 0,
-                             int32_t operand_5 = 0);
-  void AddWithUnsignedOperand(TranslationOpcode opcode, uint32_t operand);
-  void AddWithUnsignedOperands(int operand_count, TranslationOpcode opcode,
-                               uint32_t operand_1 = 0, uint32_t operand_2 = 0,
-                               uint32_t operand_3 = 0, uint32_t operand_4 = 0,
-                               uint32_t operand_5 = 0);
+  // from the previous translation. Each operand type is expected to be either
+  // SmallUnsignedOperand, UnsignedOperand, or SignedOperand.
+  template <typename... T>
+  void Add(TranslationOpcode opcode, T... operands);
 
   int Size() const {
     return V8_UNLIKELY(v8_flags.turbo_compress_translation_arrays)
