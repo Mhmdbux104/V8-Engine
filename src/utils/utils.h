@@ -9,10 +9,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <atomic>
 #include <cmath>
 #include <string>
 #include <type_traits>
 
+#include "src/base/atomic-utils.h"
 #include "src/base/compiler-specific.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
@@ -653,6 +655,23 @@ V8_EXPORT_PRIVATE bool PassesFilter(base::Vector<const char> name,
 V8_INLINE void ZapCode(Address addr, size_t size_in_bytes) {
   static constexpr int kZapByte = 0xCC;
   std::memset(reinterpret_cast<void*>(addr), kZapByte, size_in_bytes);
+}
+
+// Atomically zap the specified area with a specific byte pattern. This
+// currently defaults to int3 on x64 and ia32. On other architectures this will
+// produce unspecified instruction sequences.
+V8_INLINE void AtomicZapCode(Address addr, size_t size_in_bytes) {
+  static_assert(sizeof(Tagged_t) == kTaggedSize);
+  static constexpr Tagged_t kZapTagged =
+      static_cast<Tagged_t>(0xCCCCCCCCCCCCCCCC);
+  DCHECK(IsAligned(addr, kTaggedSize));
+  DCHECK(IsAligned(size_in_bytes, kTaggedSize));
+  const size_t size_in_tagged = size_in_bytes / kTaggedSize;
+  Tagged_t* current_addr = reinterpret_cast<Tagged_t*>(addr);
+  for (size_t i = 0; i < size_in_tagged; ++i) {
+    base::AsAtomicPtr(current_addr++)
+        ->store(kZapTagged, std::memory_order_relaxed);
+  }
 }
 
 inline bool RoundUpToPageSize(size_t byte_length, size_t page_size,

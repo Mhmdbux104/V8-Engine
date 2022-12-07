@@ -373,7 +373,7 @@ V8_INLINE size_t Sweeper::FreeAndProcessFreedMemory(
   size_t freed_bytes = 0;
   size_t size = static_cast<size_t>(free_end - free_start);
   if (free_space_treatment_mode == FreeSpaceTreatmentMode::kZapFreeSpace) {
-    ZapCode(free_start, size);
+    AtomicZapCode(free_start, size);
   }
   page->heap()->CreateFillerObjectAtSweeper(free_start, static_cast<int>(size));
   freed_bytes = reinterpret_cast<PagedSpaceBase*>(space)->UnaccountedFree(
@@ -770,7 +770,7 @@ void Sweeper::RawIteratePromotedPageForRememberedSets(
                 ->bitmap(chunk)
                 ->AllBitsClearInRange(chunk->AddressToMarkbitIndex(free_start),
                                       chunk->AddressToMarkbitIndex(free_end)));
-        ZapCode(free_start, size);
+        AtomicZapCode(free_start, size);
         heap_->CreateFillerObjectAtSweeper(free_start, static_cast<int>(size));
       }
       Map map = object.map(cage_base, kAcquireLoad);
@@ -784,7 +784,7 @@ void Sweeper::RawIteratePromotedPageForRememberedSets(
           heap_->non_atomic_marking_state()->bitmap(chunk)->AllBitsClearInRange(
               chunk->AddressToMarkbitIndex(free_start),
               chunk->AddressToMarkbitIndex(chunk->area_end())));
-      ZapCode(free_start, size);
+      AtomicZapCode(free_start, size);
       heap_->CreateFillerObjectAtSweeper(free_start, static_cast<int>(size));
     }
   }
