@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66705efb_dde9e492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-12-07T17:04:55Z",
+      "side": 1,
+      "message": "Could you take a look, please? This in preparation for relanding the instrumentation pause CL, where we have be able to handle session disconnect on a V8 interrupt.",
+      "revId": "084dff63fdc471ed625441d07774f96dc1f857c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4931e8_87d602d3",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-12-07T17:04:55Z",
+      "side": 1,
+      "message": "Presumably, all both early exits could return kContinue because we cannot here.\n\nThis patch just maintains the original behavior where we still check breakpoints.",
+      "range": {
+        "startLine": 552,
+        "startChar": 53,
+        "endLine": 552,
+        "endChar": 70
+      },
+      "revId": "084dff63fdc471ed625441d07774f96dc1f857c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
