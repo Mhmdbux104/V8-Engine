@@ -15,6 +15,7 @@ namespace heap::base {
 Stack::Stack(const void* stack_start) : stack_start_(stack_start) {}
 
 void Stack::SetStackStart(const void* stack_start) {
+  DCHECK(!context_);
   stack_start_ = stack_start;
 }
 
@@ -110,8 +111,6 @@ void IterateUnsafeStackIfNecessary(StackVisitor* visitor) {
 #endif  // defined(__has_feature)
 }
 
-}  // namespace
-
 // This method should never be inlined to ensure that a possible redzone cannot
 // contain any data that needs to be scanned.
 V8_NOINLINE
@@ -121,6 +120,25 @@ DISABLE_ASAN
 // thread, e.g., for interrupt handling. Atomic reads are not enough as the
 // other thread may use a lock to synchronize the access.
 DISABLE_TSAN
+void IteratePointersInStack(StackVisitor* visitor, const void* top,
+                            const void* base, const void* asan_fake_stack) {
+  for (const void* const* current = reinterpret_cast<const void* const*>(top);
+       current < base; ++current) {
+    // MSAN: Instead of unpoisoning the whole stack, the slot's value is copied
+    // into a local which is unpoisoned.
+    const void* address = *current;
+    MSAN_MEMORY_IS_INITIALIZED(&address, sizeof(address));
+    if (address == nullptr) continue;
+    visitor->VisitPointer(address);
+#ifdef V8_USE_ADDRESS_SANITIZER
+    IterateAsanFakeFrameIfNecessary(visitor, asan_fake_stack, base, top,
+                                    address);
+#endif  // V8_USE_ADDRESS_SANITIZER
+  }
+}
+
+}  // namespace
+
 void Stack::IteratePointers(StackVisitor* visitor) const {
   DCHECK_NOT_NULL(stack_start_);
   DCHECK(context_);
@@ -128,6 +146,8 @@ void Stack::IteratePointers(StackVisitor* visitor) const {
 
 #ifdef V8_USE_ADDRESS_SANITIZER
   const void* asan_fake_stack = __asan_get_current_fake_stack();
+#else
+  const void* asan_fake_stack = nullptr;
 #endif  // V8_USE_ADDRESS_SANITIZER
 
   // Iterate through the registers.
@@ -148,19 +168,12 @@ void Stack::IteratePointers(StackVisitor* visitor) const {
   constexpr size_t kMinStackAlignment = sizeof(void*);
   CHECK_EQ(0u, reinterpret_cast<uintptr_t>(context_->stack_marker) &
                    (kMinStackAlignment - 1));
-  for (const void* const* current =
-           reinterpret_cast<const void* const*>(context_->stack_marker);
-       current < stack_start_; ++current) {
-    // MSAN: Instead of unpoisoning the whole stack, the slot's value is copied
-    // into a local which is unpoisoned.
-    const void* address = *current;
-    MSAN_MEMORY_IS_INITIALIZED(&address, sizeof(address));
-    if (address == nullptr) continue;
-    visitor->VisitPointer(address);
-#ifdef V8_USE_ADDRESS_SANITIZER
-    IterateAsanFakeFrameIfNecessary(visitor, asan_fake_stack, stack_start_,
-                                    context_->stack_marker, address);
-#endif  // V8_USE_ADDRESS_SANITIZER
+  IteratePointersInStack(
+      visitor, reinterpret_cast<const void* const*>(context_->stack_marker),
+      stack_start_, asan_fake_stack);
+
+  for (const auto& stack : inactive_stacks_) {
+    IteratePointersInStack(visitor, stack.top, stack.base, asan_fake_stack);
   }
 
   IterateUnsafeStackIfNecessary(visitor);
@@ -218,5 +231,12 @@ void Stack::ClearContext(bool check_invariant) {
   }
   context_.reset();
 }
+
+void Stack::AddInactiveStack(const void* base, const void* top) {
+  DCHECK_LE(top, base);
+  inactive_stacks_.push_back({base, top});
+}
+
+void Stack::ClearInactiveStacks() { inactive_stacks_.clear(); }
 
 }  // namespace heap::base

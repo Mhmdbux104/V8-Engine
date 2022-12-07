@@ -44,7 +44,7 @@ class V8_EXPORT_PRIVATE Stack final {
 
   // Word-aligned iteration of the stack and the saved registers.
   // Slot values are passed on to `visitor`.
-  V8_NOINLINE void IteratePointers(StackVisitor* visitor) const;
+  void IteratePointers(StackVisitor* visitor) const;
 
   // Saves and clears the stack context, i.e., it sets the stack marker and
   // saves the registers.
@@ -53,6 +53,10 @@ class V8_EXPORT_PRIVATE Stack final {
   // saving becomes compatible with stack switching.
   void SaveContext(bool check_invariant = true);
   void ClearContext(bool check_invariant = true);
+
+  // Stack grows down, so {base} >= {top}.
+  void AddInactiveStack(const void* base, const void* top);
+  void ClearInactiveStacks();
 
  private:
   struct Context {
@@ -111,6 +115,14 @@ class V8_EXPORT_PRIVATE Stack final {
 
   const void* stack_start_;
   std::unique_ptr<Context> context_;
+
+  // Sealed wasm stack segments that may also contain pointers and should be
+  // scanned.
+  struct InactiveStack {
+    const void* base;
+    const void* top;
+  };
+  std::vector<InactiveStack> inactive_stacks_;
 };
 
 }  // namespace heap::base
