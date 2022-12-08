@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1923109c_654244b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-08T13:53:47Z",
+      "side": 1,
+      "message": "nit: Please mention what happens on null.",
+      "range": {
+        "startLine": 11,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "4304bbdc66afbae4e7a318175cd14670fb22374b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fe039ac0_6e66d136",
@@ -14,6 +37,23 @@
       "writtenOn": "2022-12-07T16:12:23Z",
       "side": 1,
       "message": "@manoskouk@chromium.org: PTAL. This isn\u0027t on the critical path, so the review isn\u0027t urgent.",
+      "revId": "4304bbdc66afbae4e7a318175cd14670fb22374b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3316b2c3_a66fdfbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-08T13:53:47Z",
+      "side": 1,
+      "message": "Thanks! LGTM with nits.",
       "revId": "4304bbdc66afbae4e7a318175cd14670fb22374b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -36,6 +76,29 @@
         "startChar": 8,
         "endLine": 5376,
         "endChar": 56
+      },
+      "revId": "4304bbdc66afbae4e7a318175cd14670fb22374b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6779ee1_3df54319",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5384,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-08T13:53:47Z",
+      "side": 1,
+      "message": "nit: Update this comment.",
+      "range": {
+        "startLine": 5384,
+        "startChar": 14,
+        "endLine": 5384,
+        "endChar": 64
       },
       "revId": "4304bbdc66afbae4e7a318175cd14670fb22374b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
