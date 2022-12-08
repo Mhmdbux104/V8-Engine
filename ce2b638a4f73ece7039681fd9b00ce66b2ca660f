@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93479b0_792c1799",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-12-08T15:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c52864_ba075a34",
+      "revId": "ce2b638a4f73ece7039681fd9b00ce66b2ca660f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38e77b83_818d1b44",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-12-08T10:43:51Z",
       "side": 1,
       "message": "nit: Maybe we can rename this now to `actionAfterInstrumentation` or `action` or so?",
+      "revId": "ce2b638a4f73ece7039681fd9b00ce66b2ca660f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ae6769_234d2f1d",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-12-08T15:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38e77b83_818d1b44",
       "revId": "ce2b638a4f73ece7039681fd9b00ce66b2ca660f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
