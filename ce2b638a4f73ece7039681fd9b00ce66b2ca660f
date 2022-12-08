@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "755f2ce1_21a8df82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-12-08T10:43:51Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "ce2b638a4f73ece7039681fd9b00ce66b2ca660f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c52864_ba075a34",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-12-08T10:43:51Z",
+      "side": 1,
+      "message": "nit: `kPause` is also going to check the breakpoints if I\u0027m not mistaken.\n\nWhat do you think about renaming this?\n\n`kPause`\n`kPauseIfBreakpointsHit`\n`kContinue`\n\nOr something else that may make it more clear?",
+      "revId": "ce2b638a4f73ece7039681fd9b00ce66b2ca660f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e77b83_818d1b44",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-12-08T10:43:51Z",
+      "side": 1,
+      "message": "nit: Maybe we can rename this now to `actionAfterInstrumentation` or `action` or so?",
+      "revId": "ce2b638a4f73ece7039681fd9b00ce66b2ca660f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
