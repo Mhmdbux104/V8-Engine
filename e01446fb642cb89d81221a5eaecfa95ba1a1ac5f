@@ -142,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ce04860_92a2f1b3",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2983,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-08T12:48:49Z",
+      "side": 1,
+      "message": "I don\u0027t think we should do this. I think folks use the DevTools console to learn how the language works. If we completely change the semantics people will get confused. That\u0027s why I\u0027m suggesting only allowing weird access to private names in contexts where there cannot be private names already. Possibly even only in code evaluated in the native/script context.",
+      "parentUuid": "ac26e093_40eae471",
+      "revId": "e01446fb642cb89d81221a5eaecfa95ba1a1ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0754dbb_ee6f6ab4",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 21
