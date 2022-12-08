@@ -207,19 +207,37 @@ TF_BUILTIN(DatePrototypeToPrimitive, CodeStubAssembler) {
   // Slow-case with actual string comparisons.
   GotoIf(TaggedIsSmi(hint), &hint_is_invalid);
   GotoIfNot(IsString(CAST(hint)), &hint_is_invalid);
-  GotoIf(TaggedEqual(
-             CallBuiltin(Builtin::kStringEqual, context, hint, number_string),
-             TrueConstant()),
+  TNode<IntPtrT> hint_length = LoadStringLengthAsWord(CAST(hint));
+  TNode<IntPtrT> number_string_length = LoadStringLengthAsWord(number_string);
+  Label not_number(this), not_default_string(this);
+  GotoIfNot(IntPtrEqual(hint_length, number_string_length), &not_number);
+  GotoIf(TaggedEqual(CallBuiltin(Builtin::kStringEqual, context, hint,
+                                 number_string, hint_length),
+                     TrueConstant()),
          &hint_is_number);
-  GotoIf(TaggedEqual(
-             CallBuiltin(Builtin::kStringEqual, context, hint, default_string),
-             TrueConstant()),
-         &hint_is_string);
-  GotoIf(TaggedEqual(
-             CallBuiltin(Builtin::kStringEqual, context, hint, string_string),
-             TrueConstant()),
-         &hint_is_string);
-  Goto(&hint_is_invalid);
+  Goto(&not_number);
+  BIND(&not_number);
+  {
+    TNode<IntPtrT> default_string_length =
+        LoadStringLengthAsWord(default_string);
+    GotoIfNot(IntPtrEqual(hint_length, default_string_length),
+              &not_default_string);
+    GotoIf(TaggedEqual(CallBuiltin(Builtin::kStringEqual, context, hint,
+                                   default_string, hint_length),
+                       TrueConstant()),
+           &hint_is_string);
+    Goto(&not_default_string);
+  }
+  BIND(&not_default_string);
+  {
+    TNode<IntPtrT> string_string_length = LoadStringLengthAsWord(string_string);
+    GotoIfNot(IntPtrEqual(hint_length, string_string_length), &hint_is_invalid);
+    GotoIf(TaggedEqual(CallBuiltin(Builtin::kStringEqual, context, hint,
+                                   string_string, hint_length),
+                       TrueConstant()),
+           &hint_is_string);
+    Goto(&hint_is_invalid);
+  }
 
   // Use the OrdinaryToPrimitive builtin to convert to a Number.
   BIND(&hint_is_number);

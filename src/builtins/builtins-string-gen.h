@@ -92,6 +92,9 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                         Label* if_not_equal);
   TNode<RawPtrT> DirectStringData(TNode<String> string,
                                   TNode<Word32T> string_instance_type);
+  TNode<RawPtrT> DirectStringData(TNode<String> string,
+                                  TNode<Word32T> string_instance_type,
+                                  TVariable<Int32T>* is_external);
 
   template <typename SubjectChar, typename PatternChar>
   TNode<IntPtrT> CallSearchStringRaw(const TNode<RawPtrT> subject_ptr,
@@ -100,7 +103,8 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                                      const TNode<IntPtrT> search_length,
                                      const TNode<IntPtrT> start_position);
 
-  void GenerateStringEqual(TNode<String> left, TNode<String> right);
+  void GenerateStringEqual(TNode<String> left, TNode<String> right,
+                           TNode<IntPtrT> length);
   void GenerateStringRelationalComparison(TNode<String> left,
                                           TNode<String> right, Operation op);
 

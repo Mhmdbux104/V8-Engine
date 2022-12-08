@@ -1292,9 +1292,13 @@ void CollectionsBuiltinsAssembler::SameValueZeroString(
   // If the candidate is not a string, the keys are not equal.
   GotoIf(TaggedIsSmi(candidate_key), if_not_same);
   GotoIfNot(IsString(CAST(candidate_key)), if_not_same);
+  TNode<IntPtrT> key_string_length = LoadStringLengthAsWord(key_string);
+  TNode<IntPtrT> candidate_key_length =
+      LoadStringLengthAsWord(CAST(candidate_key));
+  GotoIfNot(IntPtrEqual(key_string_length, candidate_key_length), if_not_same);
 
   Branch(TaggedEqual(CallBuiltin(Builtin::kStringEqual, NoContextConstant(),
-                                 key_string, candidate_key),
+                                 key_string, candidate_key, key_string_length),
                      TrueConstant()),
          if_same, if_not_same);
 }
