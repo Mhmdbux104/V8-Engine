@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a58a17_40d59da1",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-08T14:50:42Z",
+      "side": 1,
+      "message": "optional: \n\u0027//\u0027.join(filter(bool, [self.full_name, suffixes]))",
+      "range": {
+        "startLine": 474,
+        "startChar": 11,
+        "endLine": 474,
+        "endChar": 39
+      },
+      "revId": "47269947f6c1689b6c46d84cfd9112979c2d5633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2804a1ff_737f82e2",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-08T14:50:42Z",
+      "side": 1,
+      "message": "Optionally you could also return suffixes as a list. Then the default empty val is [] and it\u0027s easier to uniformly extend existing lists without checking for emptiness.",
+      "range": {
+        "startLine": 485,
+        "startChar": 11,
+        "endLine": 485,
+        "endChar": 15
+      },
+      "revId": "47269947f6c1689b6c46d84cfd9112979c2d5633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
