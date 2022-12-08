@@ -16,6 +16,29 @@
       "message": "ptal.\nThis solution works for now. If we ever want to implement filtering the remembered set during marking we will need a different solution.",
       "revId": "dc8bf5725f481cb2815eeaeeb701b29046465e2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2fafa3_fed2e240",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-08T11:18:55Z",
+      "side": 1,
+      "message": "What\u0027s the expected time delta between `StartSweeping()` and `StartSweeperTasks()` for minor mc here?\n\nWe don\u0027t allocate in between anymore, so why do we need to take 2 snapshots at all?",
+      "range": {
+        "startLine": 210,
+        "startChar": 14,
+        "endLine": 210,
+        "endChar": 27
+      },
+      "revId": "dc8bf5725f481cb2815eeaeeb701b29046465e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
