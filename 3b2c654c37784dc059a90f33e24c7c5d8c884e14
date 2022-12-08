@@ -33,6 +33,23 @@
       "message": "Oops, adding myself back as OWNER for interpreter.",
       "revId": "3b2c654c37784dc059a90f33e24c7c5d8c884e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fcb1fae_8ed5aba7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-08T07:14:47Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing this!",
+      "revId": "3b2c654c37784dc059a90f33e24c7c5d8c884e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
