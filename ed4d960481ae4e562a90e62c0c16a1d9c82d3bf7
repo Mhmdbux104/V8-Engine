@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e1da08_abf9e691",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-08T01:27:38Z",
+      "side": 1,
+      "message": "lgtm, thanks!\n\nUsing a new tag should get around crashes in StringMessageCodec. Reading SMC code, it looks like resizability won\u0027t be preserved for ArrayBuffer *transfers* because it\u0027s actually a copy right now, and isn\u0027t saving the resizability bit anywhere. I can\u0027t say I care very much though. That\u0027s SMC\u0027s problem, and I don\u0027t understand how that thing hopes to work in the future at all.",
+      "revId": "ed4d960481ae4e562a90e62c0c16a1d9c82d3bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cec7731_3b968ba6",
