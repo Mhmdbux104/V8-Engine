@@ -39,6 +39,30 @@
       },
       "revId": "dc8bf5725f481cb2815eeaeeb701b29046465e2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0547dbf_c7b58f86",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-08T12:33:06Z",
+      "side": 1,
+      "message": "Both happen during the atomic pause. StartSweeping before evacuation and StartSweeperTasks after evacuation during Finish. We may allocate new pages during evacuation to fill back the capacity after promoting pages, but allocating new pages won\u0027t cause crashes. The issue is that we sweep new large object space after evacuation (between StartSweeping and StartSweeperTasks) which means we free large pages. We need to sweep the new lo space after evacuation because filtering the old -to-new rememebered set assumes all pages are still accessible (otherwise, for each slot we need to check the pages sets again, which would make sense if we make filtering concurrent but not when it\u0027s part of the atomic pause). Moving sweeping of new lo space to after StartSweeperTasks also wouldn\u0027t help because the pages would still be freed and we would just make the crashes flaky.",
+      "parentUuid": "eb2fafa3_fed2e240",
+      "range": {
+        "startLine": 210,
+        "startChar": 14,
+        "endLine": 210,
+        "endChar": 27
+      },
+      "revId": "dc8bf5725f481cb2815eeaeeb701b29046465e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
