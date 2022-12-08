@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d5349d_6e189324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-08T10:28:49Z",
+      "side": 1,
+      "message": "ptal.\nThis solution works for now. If we ever want to implement filtering the remembered set during marking we will need a different solution.",
+      "revId": "dc8bf5725f481cb2815eeaeeb701b29046465e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
