@@ -16,6 +16,23 @@
       "message": "PTAL. Sorry I need to bug you again. I had to fix some issues since you lgtm\u0027d:\n\n1. The new setup mode is not compatible with non external code space builds. I disabled the new test in this build mode.\n2. Running code in an isolate that is also being serialized is apparently not supported, thus I had to change the test to run code in a freshly deserialized one.\n3. Forgot to update grokdump\n4. std::bit_cast vs. base::bit_cast and some rebasing re. gcmole",
       "revId": "33a8d33fd8776ec179a223c358f0423f02702a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862d05b7_c4e2b568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-12-08T10:18:02Z",
+      "side": 1,
+      "message": "src/heap LGTM",
+      "revId": "33a8d33fd8776ec179a223c358f0423f02702a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
