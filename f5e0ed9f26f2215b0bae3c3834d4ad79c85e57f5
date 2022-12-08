@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e9b1fc0_20c8c6c3",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-08T11:30:27Z",
+      "side": 1,
+      "message": "Note that multiple suffixes would now be added with multiple // - is that the behavior we want? I think we don\u0027t have this in practice, but at least in theory.\n\nMore general would be to return test suffix string only and later when the overall test id is created do something like:\n\n    prefixes \u003d list, can be empty\n    suffixes \u003d list, can be empty\n    prefix \u003d \u0027/\u0027.join(prefixes)\n    suffix \u003d \u0027/\u0027.join(suffixes)\n    test_id \u003d \u0027//\u0027.join([prefix, test_name, suffix])",
+      "range": {
+        "startLine": 32,
+        "startChar": 13,
+        "endLine": 32,
+        "endChar": 15
+      },
+      "revId": "f5e0ed9f26f2215b0bae3c3834d4ad79c85e57f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
