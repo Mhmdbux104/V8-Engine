@@ -33,6 +33,46 @@
       "message": "Ha, the CPU durations are actually not read at all in chrome: https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/bindings/core/v8/v8_metrics.cc",
       "revId": "9e6fa28c351dd479ca4fccc04cbc9056dea61cec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4887784_e9ec2c7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-08T09:39:23Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9e6fa28c351dd479ca4fccc04cbc9056dea61cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46b1f7d_c06c3c48",
+        "filename": "include/v8-metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-08T09:39:23Z",
+      "side": 1,
+      "message": "super-nit: include v8config.h for `START_ALLOW_USE_DEPRECATED()` used below.",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "9e6fa28c351dd479ca4fccc04cbc9056dea61cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
