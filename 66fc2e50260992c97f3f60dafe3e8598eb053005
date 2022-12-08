@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d5b64d_9d6a26d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-08T11:17:29Z",
+      "side": 1,
+      "message": "ptal.\n\nUnfortunately, pretenuring with MinorMC is still delayed by 2 GCs because we do it after sweeping (1 GC to go from undecided to mayne_tenure and another GC to go from maybe_tenure to tenure). With the same heuristics, the delay seems inherent to MinorMC 😞.",
+      "revId": "66fc2e50260992c97f3f60dafe3e8598eb053005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
