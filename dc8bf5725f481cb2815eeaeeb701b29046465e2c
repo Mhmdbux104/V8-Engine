@@ -87,6 +87,30 @@
       },
       "revId": "dc8bf5725f481cb2815eeaeeb701b29046465e2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9e31b5_acfb6891",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-08T12:56:24Z",
+      "side": 1,
+      "message": "Generally speaking, evacuation needs sweeping to have started if it moves objects.\nAs long as MinorMC doesn\u0027t move objects, I believe we should be able to call StartSweeping after Evacuate. This won\u0027t work if we end up needing to compact in MinorMC as well.",
+      "parentUuid": "a3937342_dc4f7cb6",
+      "range": {
+        "startLine": 210,
+        "startChar": 14,
+        "endLine": 210,
+        "endChar": 27
+      },
+      "revId": "dc8bf5725f481cb2815eeaeeb701b29046465e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
