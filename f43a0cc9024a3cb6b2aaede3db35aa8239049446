@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ab0427_991e2824",
+        "filename": "tools/testrunner/testproc/clusterfuzz_fakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-08T14:48:08Z",
+      "side": 1,
+      "message": "The comment is fine.",
+      "parentUuid": "dbbd9e73_5d02096d",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 8
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb47c977_58848306",
