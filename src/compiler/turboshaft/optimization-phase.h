@@ -333,8 +333,15 @@ class GraphVisitor {
     OpIndex new_index;
     if (input_block->IsLoop() && op.Is<PhiOp>()) {
       const PhiOp& phi = op.Cast<PhiOp>();
-      new_index = assembler().PendingLoopPhi(MapToNewGraph(phi.inputs()[0]),
-                                             phi.rep, phi.inputs()[1]);
+      if (index == phi.inputs()[PhiOp::kLoopPhiBackEdgeIndex]) {
+        // Avoid emitting a Loop Phi which points to itself, instead
+        // emit it's 0'th input.
+        new_index = MapToNewGraph(phi.inputs()[0]);
+      } else {
+        new_index = assembler().PendingLoopPhi(
+            MapToNewGraph(phi.inputs()[0]), phi.rep,
+            phi.inputs()[PhiOp::kLoopPhiBackEdgeIndex]);
+      }
       CreateOldToNewMapping(index, new_index);
       if constexpr (trace_reduction) {
         TraceReductionResult(current_block, first_output_index, new_index);
