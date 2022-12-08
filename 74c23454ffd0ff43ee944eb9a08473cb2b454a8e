@@ -70,6 +70,24 @@
       "parentUuid": "a87b61f9_7c780498",
       "revId": "74c23454ffd0ff43ee944eb9a08473cb2b454a8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda6f1ac_abcb878f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-08T12:55:17Z",
+      "side": 1,
+      "message": "I thought the point was to replace O(M) bytecode including N runtime calls with O(M) bytecode including 1 runtime call. I\u0027m just saying you can replace those N runtime calls with N intrinsic calls; which is probably the majority of the benefit?",
+      "parentUuid": "bbbfbae7_0aa313a6",
+      "revId": "74c23454ffd0ff43ee944eb9a08473cb2b454a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
