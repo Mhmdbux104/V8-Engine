@@ -16,6 +16,75 @@
       "message": "This should be ready for another review already, ptal!",
       "revId": "0cdbaf972be5847e78263d39ba9e6afb7f06c9db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "567acfa3_b50836ef",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-08T14:02:51Z",
+      "side": 1,
+      "message": "Those 2 blocks shouldn\u0027t be connected I think.",
+      "range": {
+        "startLine": 136,
+        "startChar": 51,
+        "endLine": 136,
+        "endChar": 52
+      },
+      "revId": "0cdbaf972be5847e78263d39ba9e6afb7f06c9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c584aee4_83323ef5",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-08T14:02:51Z",
+      "side": 1,
+      "message": "I think that in theory, the 1st operation could be a FrameState and it could be followed by a Phi (if we clone a block that has a FrameState but for which all of the inputs are defined in a previous block, then we\u0027ll add a FrameState when merging, which won\u0027t have any Phi inputs defined in the current block). I think that you need to iterate until the 1st non-{phi,framestate} node to know if there are Phis or not.",
+      "range": {
+        "startLine": 844,
+        "startChar": 2,
+        "endLine": 844,
+        "endChar": 59
+      },
+      "revId": "0cdbaf972be5847e78263d39ba9e6afb7f06c9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c53bd27_faf45440",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-08T14:02:51Z",
+      "side": 1,
+      "message": "This should be `!(op.Is\u003cPhiOp\u003e || op.Is\u003cFrameStateOp\u003e)` no?",
+      "range": {
+        "startLine": 858,
+        "startChar": 10,
+        "endLine": 858,
+        "endChar": 25
+      },
+      "revId": "0cdbaf972be5847e78263d39ba9e6afb7f06c9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
