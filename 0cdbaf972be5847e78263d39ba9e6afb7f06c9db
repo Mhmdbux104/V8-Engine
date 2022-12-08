@@ -43,6 +43,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fde67c63_520f30a7",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-08T14:28:05Z",
+      "side": 1,
+      "message": "not actually",
+      "range": {
+        "startLine": 146,
+        "startChar": 47,
+        "endLine": 146,
+        "endChar": 77
+      },
+      "revId": "0cdbaf972be5847e78263d39ba9e6afb7f06c9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c3a0c0_557d0e4d",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-08T14:28:05Z",
+      "side": 1,
+      "message": "first_op_false",
+      "range": {
+        "startLine": 239,
+        "startChar": 10,
+        "endLine": 239,
+        "endChar": 23
+      },
+      "revId": "0cdbaf972be5847e78263d39ba9e6afb7f06c9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3fb1a7_c5c296c6",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-08T14:28:05Z",
+      "side": 1,
+      "message": "These don\u0027t exist yet. We should map `merge_block` to the new graph.",
+      "range": {
+        "startLine": 242,
+        "startChar": 8,
+        "endLine": 243,
+        "endChar": 78
+      },
+      "revId": "0cdbaf972be5847e78263d39ba9e6afb7f06c9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a779bb4_91069f8a",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-08T14:28:05Z",
+      "side": 1,
+      "message": "Goto",
+      "range": {
+        "startLine": 247,
+        "startChar": 23,
+        "endLine": 247,
+        "endChar": 33
+      },
+      "revId": "0cdbaf972be5847e78263d39ba9e6afb7f06c9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c584aee4_83323ef5",
         "filename": "src/compiler/turboshaft/graph.h",
         "patchSetId": 18
@@ -66,6 +158,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c109cd6a_c8069d41",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-08T14:28:05Z",
+      "side": 1,
+      "message": "We don\u0027t need this.",
+      "range": {
+        "startLine": 848,
+        "startChar": 2,
+        "endLine": 848,
+        "endChar": 27
+      },
+      "revId": "0cdbaf972be5847e78263d39ba9e6afb7f06c9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c53bd27_faf45440",
         "filename": "src/compiler/turboshaft/graph.h",
         "patchSetId": 18
@@ -82,6 +197,29 @@
         "startChar": 10,
         "endLine": 858,
         "endChar": 25
+      },
+      "revId": "0cdbaf972be5847e78263d39ba9e6afb7f06c9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6192af_926f3aa1",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-12-08T14:28:05Z",
+      "side": 1,
+      "message": "nit: `input(PhiOp::kLoopPhiBackEdgeIndex)`",
+      "range": {
+        "startLine": 343,
+        "startChar": 16,
+        "endLine": 343,
+        "endChar": 55
       },
       "revId": "0cdbaf972be5847e78263d39ba9e6afb7f06c9db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
