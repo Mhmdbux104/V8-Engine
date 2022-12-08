@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ef5f0d_fcd5806f",
+        "filename": ".vpython3",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62cc3e73_5132cae9",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 49
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24f137d9_34b29a9a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c21f634_88eaad55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24f137d9_34b29a9a",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b371f14_db4c74bb",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-07T10:35:48Z",
       "side": 1,
       "message": "Leave a file level comment about the function of this file.",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d0008f_e8fa70fd",
+        "filename": "tools/testrunner/testproc/clusterfuzz_fakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b371f14_db4c74bb",
       "range": {
         "startLine": 7,
         "startChar": 4,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbbd9e73_5d02096d",
+        "filename": "tools/testrunner/testproc/clusterfuzz_fakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done, but do you mean a TODO comment to implement this or a comment that says the `None` represents the empty config?",
+      "parentUuid": "107e6ed9_c3a72ea8",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 8
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb47c977_58848306",
         "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
         "patchSetId": 6
@@ -106,6 +202,24 @@
       "writtenOn": "2022-12-07T11:16:42Z",
       "side": 1,
       "message": "I\u0027d like to reduce using the name \u0027clusterfuzz\u0027 as this is not clusterfuzz nor does it really interact with clusterfuzz. We are merely using a tiny component of it, which I\u0027d like to treat as an implementation detail.\n\nHow about calling this here stack_analyzer_util - tests and other names similar. Only use the name clusterfuzz where you have to, e.g. when importing the module and the wheel.\n\nCan all files belonging to this (including test stuff) also move one directory deeper, e.g. into a stack_utils directory? It\u0027d be nice if in this folder we only have test processors with few exceptions.",
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd258d7_2bbaf463",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb47c977_58848306",
       "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +237,30 @@
       "writtenOn": "2022-12-07T11:16:42Z",
       "side": 1,
       "message": "nit: empty line after copyright.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 28
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9ed785_84a9296b",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a89b659_8e441335",
       "range": {
         "startLine": 4,
         "startChar": 0,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ad129c_c3c82974",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "565f7ccf_f148b949",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 10
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a61e49dd_5ae5ecb1",
@@ -169,6 +331,30 @@
       "writtenOn": "2022-12-07T10:35:48Z",
       "side": 1,
       "message": "nit: extract one more method here (`pre_clusterfuzz_import`?) to make it more evident that we have to do some work before we can import.\n\n---\n\nAlso use a module level var to remember that the import failed so we do not attempt it every time (will happen on any new result).",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b205487c_e57e0631",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done, now we have a class that imports upon initialization.",
+      "parentUuid": "a61e49dd_5ae5ecb1",
       "range": {
         "startLine": 17,
         "startChar": 1,
@@ -202,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "127b4aa3_16849b36",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done, created a wrapper class that imports and initializes `StackParser` upon instantiation.",
+      "parentUuid": "4295f42a_e0e13273",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4b02b7a_f02d19ea",
@@ -225,6 +435,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba1139b_9dde3f0f",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4b02b7a_f02d19ea",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54f0e955_9ade3ca7",
@@ -238,6 +472,30 @@
       "writtenOn": "2022-12-07T11:16:42Z",
       "side": 1,
       "message": "Can you add a comment here why these are skipped? What\u0027s the plan with those?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee00486d_0e63a0e0",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54f0e955_9ade3ca7",
       "range": {
         "startLine": 25,
         "startChar": 2,
@@ -273,6 +531,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efcb31ec_68768c8b",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "this is used for debugging (when we want to run one test case). Is it okay to keep it?",
+      "parentUuid": "ef33ace1_601aeae2",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f970117_c9e383ed",
         "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
         "patchSetId": 6
@@ -284,6 +566,30 @@
       "writtenOn": "2022-12-07T11:16:42Z",
       "side": 1,
       "message": "Since you don\u0027t need recursion, how about os.listdir()?",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d72f34_0c3bb3cd",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f970117_c9e383ed",
       "range": {
         "startLine": 36,
         "startChar": 34,
@@ -317,6 +623,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51651339_a84435ac",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "no, using `os.listdir()` instead.",
+      "parentUuid": "cd0cb13b_12cf8e8c",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "080d99e6_8d6732d4",
@@ -330,6 +660,30 @@
       "writtenOn": "2022-12-07T11:16:42Z",
       "side": 1,
       "message": "Can we start using pathlib everywhere on new path manipulations?",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed033a1_35d2b0d6",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "080d99e6_8d6732d4",
       "range": {
         "startLine": 42,
         "startChar": 27,
@@ -363,6 +717,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd6d19d_6e206ece",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9476310_11e80aec",
+      "range": {
+        "startLine": 49,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32a7a9b0_13291706",
@@ -376,6 +754,30 @@
       "writtenOn": "2022-12-07T10:35:48Z",
       "side": 1,
       "message": "Code indentation is too deep here. Extract method.",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 55
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5e0e9c_20be64de",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done, separated file reading instead.",
+      "parentUuid": "32a7a9b0_13291706",
       "range": {
         "startLine": 46,
         "startChar": 10,
@@ -411,6 +813,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03e393d6_21e8c59f",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "@liviurau@chromium.org can you advise on this?",
+      "parentUuid": "3d5d6a9e_e3c8b536",
+      "range": {
+        "startLine": 389,
+        "startChar": 6,
+        "endLine": 389,
+        "endChar": 66
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a926d40c_5485d240",
         "filename": "tools/testrunner/testproc/testdata/example_logs/code_kind.txt",
         "patchSetId": 6
@@ -422,6 +848,24 @@
       "writtenOn": "2022-12-07T11:16:42Z",
       "side": 1,
       "message": "Could you sort all test files and their respective expectations closer together? Otherwise they are hard to review and put side-by-side.\n\nE.g.\ntestdata/example_logs/code_kind.txt \ntestdata/example_logs/code_kind.expected.json",
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba8396c_55398a89",
+        "filename": "tools/testrunner/testproc/testdata/example_logs/code_kind.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Done, now all the test files are under `testdata`",
+      "parentUuid": "a926d40c_5485d240",
       "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -439,6 +883,30 @@
       "writtenOn": "2022-12-07T10:35:48Z",
       "side": 1,
       "message": "fyi @machenbach@chromium.org: problem detected while testing, so this is a drive by improvement.",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 34
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5cc06ea_bedaddeb",
+        "filename": "tools/testrunner/utils/test_utils.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T11:27:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ad1b9564_7140902d",
       "range": {
         "startLine": 85,
         "startChar": 5,
