@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcbb61b4_b6d478f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-08T14:59:01Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "47269947f6c1689b6c46d84cfd9112979c2d5633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27a58a17_40d59da1",
@@ -24,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8a72e0_7c2e79b5",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-08T14:59:01Z",
+      "side": 1,
+      "message": "Ack. Seems marginally harder to parse because Python does not offer left to right readable functional constructs (`[...].filter(bool).join(\u0027\\\\\u0027)`). I hope current implementation looks good for you too.",
+      "parentUuid": "27a58a17_40d59da1",
+      "range": {
+        "startLine": 474,
+        "startChar": 11,
+        "endLine": 474,
+        "endChar": 39
+      },
+      "revId": "47269947f6c1689b6c46d84cfd9112979c2d5633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2804a1ff_737f82e2",
@@ -37,6 +78,30 @@
       "writtenOn": "2022-12-08T14:50:42Z",
       "side": 1,
       "message": "Optionally you could also return suffixes as a list. Then the default empty val is [] and it\u0027s easier to uniformly extend existing lists without checking for emptiness.",
+      "range": {
+        "startLine": 485,
+        "startChar": 11,
+        "endLine": 485,
+        "endChar": 15
+      },
+      "revId": "47269947f6c1689b6c46d84cfd9112979c2d5633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d4781a9_afde7d21",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-08T14:59:01Z",
+      "side": 1,
+      "message": "That was my first implementation try. It seemed over-engineered to me.",
+      "parentUuid": "2804a1ff_737f82e2",
       "range": {
         "startLine": 485,
         "startChar": 11,
