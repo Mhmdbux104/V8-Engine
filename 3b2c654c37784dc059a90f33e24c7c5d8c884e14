@@ -16,6 +16,23 @@
       "message": "Redirecting review to marja@ who has more recent exposure to the intricacies of super property semantics.",
       "revId": "3b2c654c37784dc059a90f33e24c7c5d8c884e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0caf003_06756c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-08T01:37:15Z",
+      "side": 1,
+      "message": "Oops, adding myself back as OWNER for interpreter.",
+      "revId": "3b2c654c37784dc059a90f33e24c7c5d8c884e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
