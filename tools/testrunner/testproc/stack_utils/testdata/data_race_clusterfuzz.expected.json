@@ -1,0 +1,4 @@
+{
+  "crash_type": "Data race",
+  "crash_state": "READ 8\n\nv8::internal::compiler::JSObjectRef::GetOwnConstantElementFromHeap\n\nv8::internal::compiler::JSObjectRef::GetOwnConstantElement\n\nv8::internal::compiler::JSNativeContextSpecialization::ReduceElementLoadFromHeap"
+}

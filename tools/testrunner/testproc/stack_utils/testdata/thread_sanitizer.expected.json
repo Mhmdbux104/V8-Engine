@@ -1,0 +1,4 @@
+{
+  "crash_type": "Data race",
+  "crash_state": "WRITE 8\n\nNULL"
+}

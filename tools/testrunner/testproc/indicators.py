@@ -11,6 +11,7 @@ import time
 
 from . import base
 from . import util
+from .stack_utils import stack_analyzer_util
 
 
 def print_failure_header(test, is_flaky=False):
@@ -344,26 +345,6 @@ class MonochromeProgressIndicator(CompactProgressIndicator):
     print(("\r" + (" " * last_length) + "\r"), end='')
 
 
-class CrashInfo:
-  """Parsed crash information."""
-
-  def __init__(self):
-    self.crash_stacktrace = ''
-    self.crash_type = 'Dummy Type'
-    self.crash_state = 'Dummy State'
-
-
-class StackParser:
-  """Stack parser."""
-
-  def parse(self, stacktrace: str) -> CrashInfo:
-    """Parse a stacktrace."""
-    state = CrashInfo()
-    state.crash_stacktrace = stacktrace
-
-    return state
-
-
 class JsonTestProgressIndicator(ProgressIndicator):
 
   def __init__(self, context, options, test_count):
@@ -405,12 +386,7 @@ class JsonTestProgressIndicator(ProgressIndicator):
           "error_details": result.error_details,
       })
 
-      stack_parser = StackParser()
-      stderr_analysis = stack_parser.parse(output.stderr)
-      record.update({
-          "crash_state": stderr_analysis.crash_state,
-          "crash_type": stderr_analysis.crash_type,
-      })
+      record.update(stack_analyzer_util.analyze_crash(output.stderr))
 
       self.results.append(record)
 
