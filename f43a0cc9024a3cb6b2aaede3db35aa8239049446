@@ -835,6 +835,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93ca75b_6e575f37",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2022-12-08T11:29:53Z",
+      "side": 1,
+      "message": "I think it is fine to have it here for this CL. I will make sure we reuse these values in ResultDB records in another CL.",
+      "parentUuid": "03e393d6_21e8c59f",
+      "range": {
+        "startLine": 389,
+        "startChar": 6,
+        "endLine": 389,
+        "endChar": 66
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a926d40c_5485d240",
