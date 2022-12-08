@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4594e02_c3ffee1b",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-08T13:39:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79de78b1_8c986de1",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "212d9d7ed7e8840373d28ec7ec6eeb6f62360955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb916d5c_d2bbcd91",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-08T12:59:49Z",
       "side": 1,
       "message": "Since we now anyways pass around a nullptr fake stack, how about adding an empty `IterateAsanFakeFrameIfNecessary()` for the non ASAN config and dropping the `#ifdef` guard here and below.",
+      "range": {
+        "startLine": 133,
+        "startChar": 7,
+        "endLine": 133,
+        "endChar": 31
+      },
+      "revId": "212d9d7ed7e8840373d28ec7ec6eeb6f62360955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ab85c5_f7fe8c66",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-12-08T13:39:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb916d5c_d2bbcd91",
       "range": {
         "startLine": 133,
         "startChar": 7,
