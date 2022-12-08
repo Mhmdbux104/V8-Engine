@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c90ba4a_766c7014",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-12-08T08:18:30Z",
+      "side": 1,
+      "message": "There is still the second part of the bug that I have to verify: Do we skip the pause when \"Pause on caught exceptions\" is disabled an we catch the exception.",
+      "parentUuid": "8d70f720_1ab37761",
+      "revId": "3926ba221ad73cde62ab3a2bc7f1f97c383aa062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "96bf3ffb_2b08ec40",
