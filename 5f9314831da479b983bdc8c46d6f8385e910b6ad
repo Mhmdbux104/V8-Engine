@@ -16,6 +16,46 @@
       "message": "Please take a look. This change fixes the performance regression of Array.of.",
       "revId": "5f9314831da479b983bdc8c46d6f8385e910b6ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e94b5e_4eff5b5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-08T02:27:30Z",
+      "side": 1,
+      "message": "great idea, thanks for looking into it.",
+      "revId": "5f9314831da479b983bdc8c46d6f8385e910b6ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fddfad43_0652f862",
+        "filename": "src/objects/js-array.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-08T02:27:30Z",
+      "side": 1,
+      "message": "please add a TODO to use AllocateUninitializedJSArrayWithElements (I don\u0027t know if it\u0027s possible with Torque at the moment because it returns a pair, \n but we do something similar in ArrayCreate and have the same TODO there.)",
+      "range": {
+        "startLine": 96,
+        "startChar": 35,
+        "endLine": 96,
+        "endChar": 53
+      },
+      "revId": "5f9314831da479b983bdc8c46d6f8385e910b6ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
