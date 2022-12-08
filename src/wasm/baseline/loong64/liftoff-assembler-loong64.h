@@ -379,8 +379,7 @@ void LiftoffAssembler::LoadFromInstance(Register dst, Register instance,
 void LiftoffAssembler::LoadTaggedPointerFromInstance(Register dst,
                                                      Register instance,
                                                      int32_t offset) {
-  static_assert(kTaggedSize == kSystemPointerSize);
-  Ld_d(dst, MemOperand(instance, offset));
+  LoadTaggedPointerField(dst, MemOperand(instance, offset));
 }
 
 void LiftoffAssembler::SpillInstance(Register instance) {
@@ -392,11 +391,10 @@ void LiftoffAssembler::ResetOSRTarget() {}
 void LiftoffAssembler::LoadTaggedPointer(Register dst, Register src_addr,
                                          Register offset_reg,
                                          int32_t offset_imm, bool needs_shift) {
-  static_assert(kTaggedSize == kInt64Size);
-  unsigned shift_amount = !needs_shift ? 0 : 3;
+  unsigned shift_amount = !needs_shift ? 0 : COMPRESS_POINTERS_BOOL ? 2 : 3;
   MemOperand src_op = liftoff::GetMemOp(this, src_addr, offset_reg, offset_imm,
                                         false, shift_amount);
-  Ld_d(dst, src_op);
+  LoadTaggedPointerField(dst, src_op);
 }
 
 void LiftoffAssembler::LoadFullPointer(Register dst, Register src_addr,
@@ -423,9 +421,9 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
     offset_op = Operand(effective_offset);
   }
   if (offset_op.is_reg()) {
-    St_d(src.gp(), MemOperand(dst_addr, offset_op.rm()));
+    StoreTaggedField(src.gp(), MemOperand(dst_addr, offset_op.rm()));
   } else {
-    St_d(src.gp(), MemOperand(dst_addr, offset_imm));
+    StoreTaggedField(src.gp(), MemOperand(dst_addr, offset_imm));
   }
 
   if (skip_write_barrier || v8_flags.disable_write_barriers) return;
@@ -437,6 +435,9 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
   b(&exit);
   bind(&write_barrier);
   JumpIfSmi(src.gp(), &exit);
+  if (COMPRESS_POINTERS_BOOL) {
+    DecompressTaggedPointer(src.gp(), src.gp());
+  }
   CheckPageFlag(src.gp(),
                 MemoryChunk::kPointersToHereAreInterestingOrInSharedHeapMask,
                 eq, &exit);
@@ -1054,10 +1055,17 @@ bool LiftoffAssembler::emit_i64_popcnt(LiftoffRegister dst,
 void LiftoffAssembler::IncrementSmi(LiftoffRegister dst, int offset) {
   UseScratchRegisterScope temps(this);
   Register scratch = temps.Acquire();
-  SmiUntag(scratch, MemOperand(dst.gp(), offset));
-  Add_d(scratch, scratch, Operand(1));
-  SmiTag(scratch);
-  St_d(scratch, MemOperand(dst.gp(), offset));
+  if (COMPRESS_POINTERS_BOOL) {
+    DCHECK(SmiValuesAre31Bits());
+    Ld_w(scratch, MemOperand(dst.gp(), offset));
+    Add_w(scratch, scratch, Operand(Smi::FromInt(1)));
+    St_w(scratch, MemOperand(dst.gp(), offset));
+  } else {
+    SmiUntag(scratch, MemOperand(dst.gp(), offset));
+    Add_d(scratch, scratch, Operand(1));
+    SmiTag(scratch);
+    St_d(scratch, MemOperand(dst.gp(), offset));
+  }
 }
 
 void LiftoffAssembler::emit_i32_mul(Register dst, Register lhs, Register rhs) {
@@ -1654,13 +1662,23 @@ void LiftoffAssembler::emit_cond_jump(LiftoffCondition liftoff_cond,
                                       const FreezeCacheState& frozen) {
   Condition cond = liftoff::ToCondition(liftoff_cond);
   if (rhs == no_reg) {
-    DCHECK(kind == kI32 || kind == kI64);
-    TurboAssembler::Branch(label, cond, lhs, Operand(zero_reg));
+    if (kind == kI32) {
+      UseScratchRegisterScope temps(this);
+      Register scratch0 = temps.Acquire();
+      slli_w(scratch0, lhs, 0);
+      TurboAssembler::Branch(label, cond, scratch0, Operand(zero_reg));
+    } else {
+      DCHECK(kind == kI64);
+      TurboAssembler::Branch(label, cond, lhs, Operand(zero_reg));
+    }
   } else {
-    DCHECK((kind == kI32 || kind == kI64) ||
-           (is_reference(kind) &&
-            (liftoff_cond == kEqual || liftoff_cond == kUnequal)));
-    TurboAssembler::Branch(label, cond, lhs, Operand(rhs));
+    if (kind == kI64) {
+      TurboAssembler::Branch(label, cond, lhs, Operand(rhs));
+    } else {
+      DCHECK((kind == kI32) || (kind == kRtt) || (kind == kRef) ||
+             (kind == kRefNull));
+      TurboAssembler::CompareTaggedAndBranch(label, cond, lhs, Operand(rhs));
+    }
   }
 }
 
@@ -1669,18 +1687,19 @@ void LiftoffAssembler::emit_i32_cond_jumpi(LiftoffCondition liftoff_cond,
                                            int32_t imm,
                                            const FreezeCacheState& frozen) {
   Condition cond = liftoff::ToCondition(liftoff_cond);
-  TurboAssembler::Branch(label, cond, lhs, Operand(imm));
+  TurboAssembler::CompareTaggedAndBranch(label, cond, lhs, Operand(imm));
 }
 
 void LiftoffAssembler::emit_i32_subi_jump_negative(
     Register value, int subtrahend, Label* result_negative,
     const FreezeCacheState& frozen) {
-  TurboAssembler::Sub_d(value, value, Operand(subtrahend));
+  TurboAssembler::Sub_w(value, value, Operand(subtrahend));
   TurboAssembler::Branch(result_negative, less, value, Operand(zero_reg));
 }
 
 void LiftoffAssembler::emit_i32_eqz(Register dst, Register src) {
-  sltui(dst, src, 1);
+  slli_w(dst, src, 0);
+  sltui(dst, dst, 1);
 }
 
 void LiftoffAssembler::emit_i32_set_cond(LiftoffCondition liftoff_cond,
@@ -1696,10 +1715,16 @@ void LiftoffAssembler::emit_i32_set_cond(LiftoffCondition liftoff_cond,
 
   // If negative condition is true, write 0 as result.
   Condition neg_cond = NegateCondition(cond);
-  TurboAssembler::LoadZeroOnCondition(tmp, lhs, Operand(rhs), neg_cond);
+  UseScratchRegisterScope temps(this);
+  Register scratch0 = temps.Acquire();
+  Register scratch1 = kScratchReg;
 
-  // If tmp != dst, result will be moved.
-  TurboAssembler::Move(dst, tmp);
+  slli_w(scratch0, lhs, 0);
+  slli_w(scratch1, rhs, 0);
+  // Write 1 as result.
+  TurboAssembler::li(dst, 1);
+  TurboAssembler::LoadZeroOnCondition(dst, scratch0, Operand(scratch1),
+                                      neg_cond);
 }
 
 void LiftoffAssembler::emit_i64_eqz(Register dst, LiftoffRegister src) {
