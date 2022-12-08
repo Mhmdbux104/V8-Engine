@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf8ae0c_49acee15",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-08T12:34:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4076e3e5_aefd6541",
+      "range": {
+        "startLine": 1955,
+        "startChar": 27,
+        "endLine": 1955,
+        "endChar": 28
+      },
+      "revId": "66fc2e50260992c97f3f60dafe3e8598eb053005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f7fb493_3d7a7d26",
@@ -72,6 +96,30 @@
       "writtenOn": "2022-12-08T11:22:12Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 1956,
+        "startChar": 35,
+        "endLine": 1956,
+        "endChar": 36
+      },
+      "revId": "66fc2e50260992c97f3f60dafe3e8598eb053005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3056193c_473f936e",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-08T12:34:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f7fb493_3d7a7d26",
       "range": {
         "startLine": 1956,
         "startChar": 35,
