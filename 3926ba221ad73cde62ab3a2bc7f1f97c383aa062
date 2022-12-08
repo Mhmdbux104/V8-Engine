@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d70f720_1ab37761",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-12-08T08:06:58Z",
+      "side": 1,
+      "message": "So we can use `Fixed:` here?",
+      "revId": "3926ba221ad73cde62ab3a2bc7f1f97c383aa062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96bf3ffb_2b08ec40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-12-08T08:06:58Z",
+      "side": 1,
+      "message": "Nice! LGTM",
+      "revId": "3926ba221ad73cde62ab3a2bc7f1f97c383aa062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
