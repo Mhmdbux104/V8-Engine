@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3575c19b_922e79cd",
+        "filename": ".gitignore",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T16:15:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "598fd253_95fb7f7c",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "2b813eec86437edbc56857ac9aa50de937d418f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "754ca867_01fb3350",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8259487_fc33d58c",
+        "filename": "tools/testrunner/.vpython3",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T16:15:11Z",
+      "side": 1,
+      "message": "When I remove the rest of the wheels the import of the wheel is not successful. Are we sure that vpython3 inherits from root direcotries or does it start from scratch with each config file? Also moving it to `tools` also works.",
+      "parentUuid": "5e61f1b0_ea1c55c8",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "2b813eec86437edbc56857ac9aa50de937d418f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab5475e9_b7b8dbdf",
         "filename": "tools/testrunner/testproc/stack_utils/testdata/data_race.expected.json",
         "patchSetId": 9
@@ -77,6 +125,30 @@
       "writtenOn": "2022-12-08T14:14:17Z",
       "side": 1,
       "message": "Would that be the current output if the test was running? This looks like something that should get fixed indeed for this to be really useful.\n\nCan you have a look at actual clusterfuzz tsan bugs and how the crash state looks there? Can it be that it\u0027s not in tsan mode or something?",
+      "range": {
+        "startLine": 3,
+        "startChar": 18,
+        "endLine": 3,
+        "endChar": 33
+      },
+      "revId": "2b813eec86437edbc56857ac9aa50de937d418f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e129337_455fbbce",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/data_race.expected.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T16:15:11Z",
+      "side": 1,
+      "message": "It seems there were some mistakes while migrating the tests to use JSON; some of the tests have incorrectly overlapped the type and state.",
+      "parentUuid": "ab5475e9_b7b8dbdf",
       "range": {
         "startLine": 3,
         "startChar": 18,
@@ -100,6 +172,30 @@
       "writtenOn": "2022-12-08T14:14:17Z",
       "side": 1,
       "message": "That looks better. Is there anything wrong with this trace?",
+      "range": {
+        "startLine": 3,
+        "startChar": 18,
+        "endLine": 3,
+        "endChar": 240
+      },
+      "revId": "2b813eec86437edbc56857ac9aa50de937d418f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54dca3e_c69d4fa5",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/data_race_clusterfuzz.expected.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T16:15:11Z",
+      "side": 1,
+      "message": "I have fixed it, it seems that it was failing because of the double newline characters",
+      "parentUuid": "94be54b3_b697125a",
       "range": {
         "startLine": 3,
         "startChar": 18,

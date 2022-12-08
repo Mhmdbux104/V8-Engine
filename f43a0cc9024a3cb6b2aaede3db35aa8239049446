@@ -389,6 +389,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "515d9376_762ee7c4",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T16:15:11Z",
+      "side": 1,
+      "message": "Extracted to separate function",
+      "parentUuid": "b205487c_e57e0631",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4295f42a_e0e13273",
@@ -450,6 +474,30 @@
       "side": 1,
       "message": "Well, you still create a new wrapper on each call to analyze_crash. Has that improved anything? Also the try-except and the logging should be where the import can fail and then use an implementation later that on each call of analyze_crash just returns {}.\n\nI.e. have a builder method that creates the analyzer. Call that from the indicator and store a reference to the analyzer there. In case the imports fail, create a fake analyzer that just returns {}. Calls to analyze should just execute stack_parser.parse each time.\n\nThe only reason to not do it upfront would be IMO if it has a significant performance cost \u003e500ms. Does it?\n\nAnother reason to run less code on demand is to know faster if it breaks.",
       "parentUuid": "127b4aa3_16849b36",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029b4611_9ee76346",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T16:15:11Z",
+      "side": 1,
+      "message": "Done, we now only import once and use the function connected to the `CustomStackParser`.",
+      "parentUuid": "955877a3_2f144aa9",
       "range": {
         "startLine": 28,
         "startChar": 4,
@@ -615,6 +663,30 @@
       "side": 1,
       "message": "Does unittest subtest feature maybe offer a way to execute the unittests and just run only a specific test filtered by name?",
       "parentUuid": "efcb31ec_68768c8b",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a76529b_e5b1618a",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-08T16:15:11Z",
+      "side": 1,
+      "message": "I think this is possible so I will remove it.",
+      "parentUuid": "2501ed5f_1d65fd48",
       "range": {
         "startLine": 35,
         "startChar": 22,
