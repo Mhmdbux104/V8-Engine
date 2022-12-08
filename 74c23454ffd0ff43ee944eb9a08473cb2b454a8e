@@ -88,6 +88,24 @@
       "parentUuid": "bbbfbae7_0aa313a6",
       "revId": "74c23454ffd0ff43ee944eb9a08473cb2b454a8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "789fa04f_fc7b06ad",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-12-08T15:10:32Z",
+      "side": 1,
+      "message": "\u003e I thought the point was to replace O(M) bytecode including N runtime calls with O(M) bytecode including 1 runtime call.\n\nFor private accessors and methods, yes. For private fields, in this patch it\u0027s currently O(1) bytecodes because the strings are stored into the templates during class boilerplate generation and extracted to generate the symbols inside one runtime call, so the number of the bytecodes stays constant no matter how many private fields there are  (it\u0027d still be O(1) if we just have one big intrinsic call). If we generate individual CreatePrivateNameSymbol bytecodes for private fields, that will be O(M) again.",
+      "parentUuid": "cda6f1ac_abcb878f",
+      "revId": "74c23454ffd0ff43ee944eb9a08473cb2b454a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
