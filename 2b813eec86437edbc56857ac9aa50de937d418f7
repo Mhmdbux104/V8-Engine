@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "598fd253_95fb7f7c",
+        "filename": ".gitignore",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-08T14:14:17Z",
+      "side": 1,
+      "message": "Why is this needed? You shouldn\u0027t switch coverage on in the CL that lands. Whatever you do in local experiments, should just not be checked in.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "2b813eec86437edbc56857ac9aa50de937d418f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "754ca867_01fb3350",
@@ -14,6 +37,75 @@
       "writtenOn": "2022-12-08T13:01:56Z",
       "side": 1,
       "message": "@liviurau@chromium.org do you know why the fake imports are failing on the bot? https://ci.chromium.org/ui/p/v8/builders/try/v8_full_presubmit/b8795348134921127569/overview\nthey are working locally",
+      "revId": "2b813eec86437edbc56857ac9aa50de937d418f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e61f1b0_ea1c55c8",
+        "filename": "tools/testrunner/.vpython3",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-08T14:14:17Z",
+      "side": 1,
+      "message": "Do you need all other wheels but this? Is this .vpython file overriding the toplevel one? I was hoping that the top-level wheels are preserved and this one would be added. Does that not work?\n\nAlso all the comments above and verify_pep425_tag... I\u0027d like to drop as much as possible.\n\nAnother thing:\nThe run-tests.py file is in tools and not tools/testrunner. Does that work?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "2b813eec86437edbc56857ac9aa50de937d418f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5475e9_b7b8dbdf",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/data_race.expected.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-08T14:14:17Z",
+      "side": 1,
+      "message": "Would that be the current output if the test was running? This looks like something that should get fixed indeed for this to be really useful.\n\nCan you have a look at actual clusterfuzz tsan bugs and how the crash state looks there? Can it be that it\u0027s not in tsan mode or something?",
+      "range": {
+        "startLine": 3,
+        "startChar": 18,
+        "endLine": 3,
+        "endChar": 33
+      },
+      "revId": "2b813eec86437edbc56857ac9aa50de937d418f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94be54b3_b697125a",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/data_race_clusterfuzz.expected.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-08T14:14:17Z",
+      "side": 1,
+      "message": "That looks better. Is there anything wrong with this trace?",
+      "range": {
+        "startLine": 3,
+        "startChar": 18,
+        "endLine": 3,
+        "endChar": 240
+      },
       "revId": "2b813eec86437edbc56857ac9aa50de937d418f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

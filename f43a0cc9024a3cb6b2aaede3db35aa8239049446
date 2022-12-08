@@ -414,6 +414,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "955877a3_2f144aa9",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-08T14:14:17Z",
+      "side": 1,
+      "message": "Well, you still create a new wrapper on each call to analyze_crash. Has that improved anything? Also the try-except and the logging should be where the import can fail and then use an implementation later that on each call of analyze_crash just returns {}.\n\nI.e. have a builder method that creates the analyzer. Call that from the indicator and store a reference to the analyzer there. In case the imports fail, create a fake analyzer that just returns {}. Calls to analyze should just execute stack_parser.parse each time.\n\nThe only reason to not do it upfront would be IMO if it has a significant performance cost \u003e500ms. Does it?\n\nAnother reason to run less code on demand is to know faster if it breaks.",
+      "parentUuid": "127b4aa3_16849b36",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4b02b7a_f02d19ea",
         "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
         "patchSetId": 6
@@ -543,6 +567,30 @@
       "side": 1,
       "message": "this is used for debugging (when we want to run one test case). Is it okay to keep it?",
       "parentUuid": "ef33ace1_601aeae2",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "f43a0cc9024a3cb6b2aaede3db35aa8239049446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2501ed5f_1d65fd48",
+        "filename": "tools/testrunner/testproc/clusterfuzz_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-08T14:14:17Z",
+      "side": 1,
+      "message": "Does unittest subtest feature maybe offer a way to execute the unittests and just run only a specific test filtered by name?",
+      "parentUuid": "efcb31ec_68768c8b",
       "range": {
         "startLine": 35,
         "startChar": 22,
