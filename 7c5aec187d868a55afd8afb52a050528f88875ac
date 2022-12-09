@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "7c5aec187d868a55afd8afb52a050528f88875ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba9f326d_8c152bd6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3089,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-09T00:27:47Z",
+      "side": 1,
+      "message": "would the same logic apply to the other, unary math builtins?",
+      "range": {
+        "startLine": 3088,
+        "startChar": 36,
+        "endLine": 3089,
+        "endChar": 36
+      },
+      "revId": "7c5aec187d868a55afd8afb52a050528f88875ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54944e85_1148b152",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3092,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-09T00:27:47Z",
+      "side": 1,
+      "message": "optional: I guess if you wanted to be explicit and avoid needing to justify this with a comment, you could emit a call to the builtin here directly, rather than relying on implicit behaviour.",
+      "range": {
+        "startLine": 3091,
+        "startChar": 4,
+        "endLine": 3092,
+        "endChar": 19
+      },
+      "revId": "7c5aec187d868a55afd8afb52a050528f88875ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
