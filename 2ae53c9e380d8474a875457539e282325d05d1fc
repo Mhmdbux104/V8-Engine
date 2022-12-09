@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d472fa59_5cba652a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8372,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-09T22:43:30Z",
+      "side": 1,
+      "message": "Good question, perhaps marja@ knows?",
+      "parentUuid": "bf95dd78_6486e39b",
+      "revId": "2ae53c9e380d8474a875457539e282325d05d1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40a21b12_e25c69ff",
         "filename": "src/api/api.cc",
         "patchSetId": 1
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e82643b_8c51ca4d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8382,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-09T22:43:30Z",
+      "side": 1,
+      "message": "AFAICT that\u0027s just the contract of these APIs. E.g. `v8::ArrayBuffer::NewBackingStore` calls `BackingStore::Allocate`, which hardcodes `false` for `is_wasm_memory`. We shouldn\u0027t be inconsistent with the existing API.",
+      "parentUuid": "40a21b12_e25c69ff",
+      "range": {
+        "startLine": 8382,
+        "startChar": 40,
+        "endLine": 8382,
+        "endChar": 48
+      },
+      "revId": "2ae53c9e380d8474a875457539e282325d05d1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64de8e82_4bdd4088",
         "filename": "src/api/api.cc",
         "patchSetId": 1
@@ -54,6 +96,24 @@
       "writtenOn": "2022-12-09T22:05:25Z",
       "side": 1,
       "message": "Does it even make sense to support SharedArrayBuffer for the cross-process case? I thought it was an error to transfer them across agent clusters (i.e. processes).",
+      "revId": "2ae53c9e380d8474a875457539e282325d05d1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890313f0_36b9d368",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8597,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-09T22:43:30Z",
+      "side": 1,
+      "message": "Good point. I just rounded out the API, but it\u0027s also reasonable to add the minimal API surface needed. I\u0027m happy to remove the SAB API.",
+      "parentUuid": "64de8e82_4bdd4088",
       "revId": "2ae53c9e380d8474a875457539e282325d05d1fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
