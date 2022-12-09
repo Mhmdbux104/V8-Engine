@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65f8af7b_95fd4745",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-09T16:48:19Z",
+      "side": 1,
+      "message": "That\u0027s not what I meant. Tests always execute with vpython. But developers locally use python3. There we should not do logging. Or use only logging info level? That\u0027s off by default locally, but on on the bots.\n\nE.g. just:\nlogging.info(e)",
+      "parentUuid": "22c38850_598085bc",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "070035ad81ab3758c0fd2e38b3b7c9c19fcc4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35a6e6f5_90d3c486",
         "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
         "patchSetId": 11
