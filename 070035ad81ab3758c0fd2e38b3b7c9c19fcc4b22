@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc604f74_020aa532",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-09T16:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8242f5e_fc39ee09",
+      "range": {
+        "startLine": 389,
+        "startChar": 6,
+        "endLine": 389,
+        "endChar": 60
+      },
+      "revId": "070035ad81ab3758c0fd2e38b3b7c9c19fcc4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a2b7598_c4c8a9ef",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-09T10:51:13Z",
       "side": 1,
       "message": "Did you test this by running it with python3 locally? Note this isn\u0027t getting tested on the bots, but it should keep working for developers.\n\nI wouldn\u0027t add this warning, since this is normal behavior. Another way might be to check if we\u0027re running with vpython3 and in this case keep logging?",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "070035ad81ab3758c0fd2e38b3b7c9c19fcc4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c38850_598085bc",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-09T16:10:58Z",
+      "side": 1,
+      "message": "I have instead put an if statement to run the test only if we are running vpython3 (since the tests would fail otherwise). Would that be okay?",
+      "parentUuid": "8a2b7598_c4c8a9ef",
       "range": {
         "startLine": 36,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "116d8b60_18ecfea6",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-09T16:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35a6e6f5_90d3c486",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "070035ad81ab3758c0fd2e38b3b7c9c19fcc4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88c613d7_e53c347d",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-12-09T10:51:13Z",
       "side": 1,
       "message": "Why is this test called thread_sanitizer? The other two above are also using tsan. All find data races. What is the difference? Can you clarify what\u0027s the actual difference in the data and then give the tests better names?\n\nAlso above data_race_clusterfuzz. Clusterfuzz has nothing to do with data races. The stack trace comes from our software... it might just be different to the other one in some way.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 35
+      },
+      "revId": "070035ad81ab3758c0fd2e38b3b7c9c19fcc4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82abacc_7cafabf8",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/thread_sanitizer.expected.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-09T16:10:58Z",
+      "side": 1,
+      "message": "The `_clusterfuzz` postfix is to indicate that we took this example from ClusterFuzz. For the thread sanitizer the naming had no specific logic, so I will just rename it to `data_race_2`.",
+      "parentUuid": "88c613d7_e53c347d",
       "range": {
         "startLine": 2,
         "startChar": 17,
