@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf95dd78_6486e39b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8372,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-12-09T22:05:25Z",
+      "side": 1,
+      "message": "Not having seen the code for this before, what\u0027s the design goal behind having two calls here rather than a single call that gets the configuration and does the allocation? From a naive perspective it feels like this setup makes it easy to add subtle bugs by passing slightly different things.",
+      "revId": "2ae53c9e380d8474a875457539e282325d05d1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a21b12_e25c69ff",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8382,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-12-09T22:05:25Z",
+      "side": 1,
+      "message": "Is this known to be not Wasm because of who you expect to call this API or is there a deeper reason? (Same question below).",
+      "range": {
+        "startLine": 8382,
+        "startChar": 40,
+        "endLine": 8382,
+        "endChar": 48
+      },
+      "revId": "2ae53c9e380d8474a875457539e282325d05d1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64de8e82_4bdd4088",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8597,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-12-09T22:05:25Z",
+      "side": 1,
+      "message": "Does it even make sense to support SharedArrayBuffer for the cross-process case? I thought it was an error to transfer them across agent clusters (i.e. processes).",
+      "revId": "2ae53c9e380d8474a875457539e282325d05d1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
