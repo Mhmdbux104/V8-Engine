@@ -689,7 +689,8 @@ InlineCacheState FeedbackNexus::ic_state() const {
     case FeedbackSlotKind::kJumpLoop: {
       if (feedback->IsSmi()) return InlineCacheState::MONOMORPHIC;
 
-      DCHECK(feedback->IsWeakOrCleared());
+      DCHECK(feedback->IsWeakOrCleared() ||
+             feedback->GetHeapObjectAssumeStrong().IsLoadHandler());
       if (!feedback->IsCleared() || extra != UninitializedSentinel()) {
         return InlineCacheState::MONOMORPHIC;
       }
@@ -850,6 +851,23 @@ bool FeedbackNexus::ConfigureLexicalVarMode(int script_context_index,
 
   SetFeedback(Smi::From31BitPattern(config), SKIP_WRITE_BARRIER,
               UninitializedSentinel(), SKIP_WRITE_BARRIER);
+  return true;
+}
+
+bool FeedbackNexus::CanConfigureConstTrackedLet(int script_context_index,
+                                                int context_slot_index,
+                                                Smi& config) {
+  DCHECK(IsGlobalICKind(kind()));
+  DCHECK_LE(0, script_context_index);
+  DCHECK_LE(0, context_slot_index);
+  if (!ContextIndexBits::is_valid(script_context_index) ||
+      !SlotIndexBits::is_valid(context_slot_index)) {
+    return false;
+  }
+  config =
+      Smi::From31BitPattern(ContextIndexBits::encode(script_context_index) |
+                            SlotIndexBits::encode(context_slot_index));
+
   return true;
 }
 

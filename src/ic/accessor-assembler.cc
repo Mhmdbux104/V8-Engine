@@ -3325,9 +3325,16 @@ void AccessorAssembler::LoadGlobalIC_TryPropertyCellCase(
     Label* try_handler, Label* miss) {
   Comment("LoadGlobalIC_TryPropertyCellCase");
 
-  Label if_lexical_var(this), if_property_cell(this);
+  Label if_lexical_var(this), if_not_lexical_var(this), if_property_cell(this),
+      if_const_tracking_global_let(this);
   TNode<MaybeObject> maybe_weak_ref = LoadFeedbackVectorSlot(vector, slot);
-  Branch(TaggedIsSmi(maybe_weak_ref), &if_lexical_var, &if_property_cell);
+  Branch(TaggedIsSmi(maybe_weak_ref), &if_lexical_var, &if_not_lexical_var);
+
+  BIND(&if_not_lexical_var);
+  {
+    Branch(IsWeakOrCleared(maybe_weak_ref), &if_property_cell,
+           &if_const_tracking_global_let);
+  }
 
   BIND(&if_property_cell);
   {
@@ -3350,6 +3357,21 @@ void AccessorAssembler::LoadGlobalIC_TryPropertyCellCase(
     // FeedbackNexus::ConfigureLexicalVarMode.)
     Comment("Load lexical variable");
     TNode<IntPtrT> lexical_handler = SmiUntag(CAST(maybe_weak_ref));
+    TNode<IntPtrT> context_index =
+        Signed(DecodeWord<FeedbackNexus::ContextIndexBits>(lexical_handler));
+    TNode<IntPtrT> slot_index =
+        Signed(DecodeWord<FeedbackNexus::SlotIndexBits>(lexical_handler));
+    TNode<Context> context = lazy_context();
+    TNode<Context> script_context = LoadScriptContext(context, context_index);
+    TNode<Object> result = LoadContextElement(script_context, slot_index);
+    exit_point->Return(result);
+  }
+
+  BIND(&if_const_tracking_global_let);
+  {
+    Comment("Const tracking global let");
+    TNode<IntPtrT> lexical_handler = SmiUntag(CAST(
+        LoadObjectField(CAST(maybe_weak_ref), LoadHandler::kSmiHandlerOffset)));
     TNode<IntPtrT> context_index =
         Signed(DecodeWord<FeedbackNexus::ContextIndexBits>(lexical_handler));
     TNode<IntPtrT> slot_index =

@@ -156,6 +156,9 @@ class LoadHandler final : public DataHandler {
   // Creates a Smi-handler for loading a property from a global object.
   static inline Handle<Smi> LoadGlobal(Isolate* isolate);
 
+  static Handle<Object> LoadGlobalConstTrackedLet(Isolate* isolate,
+                                                  Smi smi_handler);
+
   // Creates a Smi-handler for loading a property from an object with an
   // interceptor.
   static inline Handle<Smi> LoadInterceptor(Isolate* isolate);

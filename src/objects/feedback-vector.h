@@ -724,6 +724,8 @@ class V8_EXPORT_PRIVATE NexusConfig {
 
   inline MaybeObject GetFeedback(FeedbackVector vector,
                                  FeedbackSlot slot) const;
+
+ public:  // FIXME
   inline void SetFeedback(FeedbackVector vector, FeedbackSlot slot,
                           MaybeObject object,
                           WriteBarrierMode mode = UPDATE_WRITE_BARRIER) const;
@@ -866,6 +868,9 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   // Returns false if given combination of indices is not allowed.
   bool ConfigureLexicalVarMode(int script_context_index, int context_slot_index,
                                bool immutable);
+  bool CanConfigureConstTrackedLet(int script_context_index,
+                                   int context_slot_index, Smi& config);
+
   void ConfigureHandlerMode(const MaybeObjectHandle& handler);
 
   // For CloneObject ICs
@@ -884,7 +889,7 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   // Make sure we don't overflow the smi.
   static_assert(LEXICAL_MODE_BIT_FIELDS_Ranges::kBitsCount <= kSmiValueSize);
 
- private:
+  // private: // FIXME
   template <typename FeedbackType>
   inline void SetFeedback(FeedbackType feedback,
                           WriteBarrierMode mode = UPDATE_WRITE_BARRIER);

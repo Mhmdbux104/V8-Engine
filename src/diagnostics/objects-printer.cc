@@ -1290,14 +1290,16 @@ void FeedbackNexus::Print(std::ostream& os) {
           }
         } else if (GetFeedback().GetHeapObjectOrSmi().IsPropertyCell()) {
           os << Brief(GetFeedback());
-        } else {
-          // Lexical variable mode: the variable location is encoded in the SMI.
+        } else if (GetFeedback().GetHeapObjectOrSmi().IsSmi()) {
           int handler = GetFeedback().GetHeapObjectOrSmi().ToSmi().value();
           os << (IsLoadGlobalICKind(slot_kind) ? "Load" : "Store");
           os << "Handler(Lexical variable mode)(context ix = "
              << FeedbackNexus::ContextIndexBits::decode(handler)
              << ", slot ix = " << FeedbackNexus::SlotIndexBits::decode(handler)
              << ")";
+        } else {
+          os << "LoadHandler(GlobalConstTrackingLet)";  // FIXME: print ctxt +
+                                                        // ix
         }
       }
       break;
