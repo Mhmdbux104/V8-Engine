@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef491a4e_839d98c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-12-09T09:41:47Z",
+      "side": 1,
+      "message": "Hi Deepti, Thanks for the comments. We\u0027ve updated the patch. PTAL, Thanks!",
+      "revId": "a33b36db58dad8fb215fc427883a20894d4a9c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

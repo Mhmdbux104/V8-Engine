@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa31ad3c_efbed7c2",
+        "filename": "src/compiler/node-properties.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-12-09T09:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1729fde3_d9c83283",
+      "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2a584ef_879c75ff",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-12-07T20:06:09Z",
       "side": 1,
       "message": "Why does this not include kLoadLane?",
+      "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98239ebf_62ac0d14",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-12-09T09:41:47Z",
+      "side": 1,
+      "message": "Currently, only Load/ProtectedLoad/LoadTransfrom are supported. We\u0027ve changed the function name with additional comments to reflect this.",
+      "parentUuid": "f2a584ef_879c75ff",
       "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc68dc6e_8ca2c877",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-12-09T09:41:47Z",
+      "side": 1,
+      "message": "Yes. Here kLoadFromObject normally refers to memory_start, which may add a constant offset as base address at Input0. In this version, we only support memory offset from input0 as described in the design doc. We are also working on a more general solution to identify offsets from both address and index and will submit as a follow up.",
+      "parentUuid": "eb443661_10e6545a",
+      "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "141713e5_aa776887",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-12-07T20:06:09Z",
       "side": 1,
       "message": "I\u0027m trying to figure out exactly what this function is evaluating, it looks like it would be if you can build a tree out of the node group, but I don\u0027t understand the last if statement in this function. Could you explain why the other SIMD load operations aren\u0027t included? Is it because we don\u0027t have an equivalent 256-operation? I\u0027d recommend renaming this function, and adding some comments as well.",
+      "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4908c4a8_ea6cb86d",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-12-09T09:41:47Z",
+      "side": 1,
+      "message": "Some common operators, like loads and stores cannot be directly verified through the opcode and need to examine its simd128 MachineRepresentation. For stores, we already verified it in store collection. For loads, they will be checked as leaf nodes later. Other loads, like LoadTransform is a valid simd128 opcode and will be tested by IsSimd128Operation. We\u0027ve changed the function name and add more comments to explain this.",
+      "parentUuid": "141713e5_aa776887",
       "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c64196a_9bdaff89",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-12-09T09:41:47Z",
+      "side": 1,
+      "message": "Yes, sure. We have updated the highlevel comments in the header file.",
+      "parentUuid": "bf4c6b80_e328ca6f",
+      "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bda77360_f20543d7",
@@ -116,6 +206,24 @@
       "writtenOn": "2022-12-07T20:06:09Z",
       "side": 1,
       "message": "Gate this with the revectorize flag too as we don\u0027t use this variable for anything else.",
+      "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f68f0e9_0257fad3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 8501,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2022-12-09T09:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bda77360_f20543d7",
       "revId": "2dae75be22c70c353ec422ca4303f2841d35c37f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
