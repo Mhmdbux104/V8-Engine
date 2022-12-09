@@ -16,6 +16,46 @@
       "message": "Hi Nico, would you please take a look? Sorry to request reviews of multiple conflicting changes, but I think this one is likely more impactful than the other one I sent yesterday ( https://crrev.com/c/4086125 ), so this should probably go first unless you\u0027ve already started reviewing the other. The two changes don\u0027t have conflicting goals, but they have a lot of conflicting text.",
       "revId": "7621939fe3686c060ecc9c872120fa07439b1840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c2e9fcb_5ef5a063",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-12-09T14:02:27Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "7621939fe3686c060ecc9c872120fa07439b1840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537295cb_35c32945",
+        "filename": "src/deoptimizer/translation-array.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-12-09T14:02:27Z",
+      "side": 1,
+      "message": "nit: This might be a bit imprecise now",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "7621939fe3686c060ecc9c872120fa07439b1840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
