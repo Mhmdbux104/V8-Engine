@@ -97,6 +97,30 @@
       },
       "revId": "5f9314831da479b983bdc8c46d6f8385e910b6ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "608b9edf_69d47452",
+        "filename": "src/objects/js-array.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-09T00:36:55Z",
+      "side": 1,
+      "message": "You\u0027re right, it doesn\u0027t (how confusing, the C++ version does). This is fine then.",
+      "parentUuid": "428767ef_e85dc47c",
+      "range": {
+        "startLine": 96,
+        "startChar": 35,
+        "endLine": 96,
+        "endChar": 53
+      },
+      "revId": "5f9314831da479b983bdc8c46d6f8385e910b6ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
