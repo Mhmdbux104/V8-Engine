@@ -5,7 +5,9 @@
 #ifndef V8_EXECUTION_ISOLATE_UTILS_INL_H_
 #define V8_EXECUTION_ISOLATE_UTILS_INL_H_
 
+#include "src/common/globals.h"
 #include "src/common/ptr-compr-inl.h"
+#include "src/common/ptr-compr.h"
 #include "src/execution/isolate-utils.h"
 #include "src/execution/isolate.h"
 #include "src/heap/heap-write-barrier-inl.h"
@@ -70,6 +72,8 @@ V8_INLINE Isolate* GetIsolateFromWritableObject(HeapObject object) {
 }
 
 V8_INLINE bool GetIsolateFromHeapObject(HeapObject object, Isolate** isolate) {
+  std::cout << object.ptr()
+            << heap_internals::MemoryChunk::FromHeapObject(object) << "\n";
 #ifdef V8_ENABLE_THIRD_PARTY_HEAP
   *isolate = Heap::GetIsolateFromWritableObject(object);
   return true;

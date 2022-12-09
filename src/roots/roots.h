@@ -633,12 +633,21 @@ class ReadOnlyRoots {
 #undef ROOT_TYPE_CHECK
 #endif
 
-  V8_INLINE explicit ReadOnlyRoots(Address* ro_roots)
-      : read_only_roots_(ro_roots) {}
+  V8_INLINE ReadOnlyRoots(Address* ro_roots, PtrComprCageBase cage_base)
+      : read_only_roots_(ro_roots)
+#if V8_STATIC_ROOTS_BOOL
+        ,
+        cage_base_(cage_base)
+#endif
+  {
+  }
 
   V8_INLINE Address* GetLocation(RootIndex root_index) const;
 
   Address* read_only_roots_;
+#if V8_STATIC_ROOTS_BOOL
+  PtrComprCageBase cage_base_;
+#endif
 
   friend class ReadOnlyHeap;
   friend class DeserializerAllocator;

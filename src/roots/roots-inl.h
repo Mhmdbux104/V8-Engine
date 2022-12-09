@@ -24,6 +24,7 @@
 #include "src/objects/string.h"
 #include "src/objects/swiss-name-dictionary.h"
 #include "src/roots/roots.h"
+#include "src/roots/static-roots.h"
 
 namespace v8 {
 namespace internal {
@@ -64,7 +65,8 @@ ReadOnlyRoots::ReadOnlyRoots(Heap* heap)
 
 ReadOnlyRoots::ReadOnlyRoots(Isolate* isolate)
     : read_only_roots_(reinterpret_cast<Address*>(
-          isolate->roots_table().read_only_roots_begin().address())) {}
+          isolate->roots_table().read_only_roots_begin().address())),
+      cage_base_(isolate->cage_base()) {}
 
 ReadOnlyRoots::ReadOnlyRoots(LocalIsolate* isolate)
     : ReadOnlyRoots(isolate->factory()->read_only_roots()) {}
@@ -73,19 +75,18 @@ ReadOnlyRoots::ReadOnlyRoots(LocalIsolate* isolate)
 // have the right type, and to avoid the heavy #includes that would be
 // required for checked casts.
 
-#define ROOT_ACCESSOR(Type, name, CamelName)                  \
-  Type ReadOnlyRoots::name() const {                          \
-    DCHECK(CheckType_##name());                               \
-    return unchecked_##name();                                \
-  }                                                           \
-  Type ReadOnlyRoots::unchecked_##name() const {              \
-    return Type::unchecked_cast(                              \
-        Object(*GetLocation(RootIndex::k##CamelName)));       \
-  }                                                           \
-  Handle<Type> ReadOnlyRoots::name##_handle() const {         \
-    DCHECK(CheckType_##name());                               \
-    Address* location = GetLocation(RootIndex::k##CamelName); \
-    return Handle<Type>(location);                            \
+#define ROOT_ACCESSOR(Type, name, CamelName)                          \
+  Type ReadOnlyRoots::name() const {                                  \
+    DCHECK(CheckType_##name());                                       \
+    return unchecked_##name();                                        \
+  }                                                                   \
+  Type ReadOnlyRoots::unchecked_##name() const {                      \
+    return Type::unchecked_cast(Object(at(RootIndex::k##CamelName))); \
+  }                                                                   \
+  Handle<Type> ReadOnlyRoots::name##_handle() const {                 \
+    DCHECK(CheckType_##name());                                       \
+    Address* location = GetLocation(RootIndex::k##CamelName);         \
+    return Handle<Type>(location);                                    \
   }
 
 READ_ONLY_ROOT_LIST(ROOT_ACCESSOR)
@@ -118,7 +119,12 @@ void ReadOnlyRoots::VerifyNameForProtectorsPages() const {
 }
 
 Address ReadOnlyRoots::at(RootIndex root_index) const {
+#if V8_STATIC_ROOTS_BOOL
+  return cage_base_.address() +
+         StaticReadOnlyRootsPointerTable[static_cast<int>(root_index)];
+#else
   return *GetLocation(root_index);
+#endif
 }
 
 }  // namespace internal

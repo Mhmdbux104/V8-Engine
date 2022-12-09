@@ -70,7 +70,7 @@ ByteArray AbstractCode::SourcePositionTableInternal(
              InstanceTypeChecker::IsCodeDataContainer(instance_type)) {
     CodeT codet = GetCodeT();
     if (codet.is_off_heap_trampoline()) {
-      return GetReadOnlyRoots().empty_byte_array();
+      return GetReadOnlyRoots(cage_base).empty_byte_array();
     }
     return codet.source_position_table(cage_base);
   } else {
@@ -88,7 +88,7 @@ ByteArray AbstractCode::SourcePositionTable(PtrComprCageBase cage_base,
              InstanceTypeChecker::IsCodeDataContainer(instance_type)) {
     CodeT codet = GetCodeT();
     if (codet.is_off_heap_trampoline()) {
-      return GetReadOnlyRoots().empty_byte_array();
+      return GetReadOnlyRoots(cage_base).empty_byte_array();
     }
     return FromCodeT(codet).SourcePositionTable(cage_base, sfi);
   } else {
@@ -1646,7 +1646,7 @@ inline bool CodeDataContainer::is_baseline_leave_frame_builtin() const {
 #define DEF_FORWARDING_CDC_GETTER(name, type, result_if_off_heap) \
   DEF_GETTER(CodeDataContainer, name, type) {                     \
     if (is_off_heap_trampoline()) {                               \
-      return GetReadOnlyRoots().result_if_off_heap();             \
+      return GetReadOnlyRoots(cage_base).result_if_off_heap();    \
     }                                                             \
     return FromCodeT(*this).name(cage_base);                      \
   }
@@ -1762,7 +1762,7 @@ DEF_GETTER(BytecodeArray, SourcePositionTable, ByteArray) {
   // changes to how it accesses the heap can easily lead to bugs.
   Object maybe_table = source_position_table(cage_base, kAcquireLoad);
   if (maybe_table.IsByteArray(cage_base)) return ByteArray::cast(maybe_table);
-  ReadOnlyRoots roots = GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(cage_base);
   DCHECK(maybe_table.IsUndefined(roots) || maybe_table.IsException(roots));
   return roots.empty_byte_array();
 }
