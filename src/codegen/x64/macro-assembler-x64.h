@@ -204,6 +204,10 @@ class V8_EXPORT_PRIVATE TurboAssembler
   void Cmp(Operand dst, Smi src);
   void Cmp(Register dst, int32_t src);
 
+  void CmpTagged(const Register& src1, const Register& src2) {
+    cmp_tagged(src1, src2);
+  }
+
   // ---------------------------------------------------------------------------
   // Conversions between tagged smi values and non-tagged integer values.
 
@@ -646,8 +650,18 @@ class V8_EXPORT_PRIVATE TurboAssembler
                                 IsolateRootLocation isolateRootLocation =
                                     IsolateRootLocation::kInRootRegister);
 
+  bool TakeScratch() {
+    DCHECK(scratch_is_available_);
+    scratch_is_available_ = false;
+  }
+  bool ReleaseScratch() {
+    DCHECK(!scratch_is_available_);
+    scratch_is_available_ = true;
+  }
+
  protected:
   static const int kSmiShift = kSmiTagSize + kSmiShiftSize;
+  bool scratch_is_available_ = true;
 
   // Returns a register holding the smi value. The register MUST NOT be
   // modified. It may be the "smi 1 constant" register.
@@ -958,6 +972,42 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   void LeaveExitFrameEpilogue();
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(MacroAssembler);
+};
+
+// UseScratchRegisterScope is used by architectures with multiple scratch
+// registers to manage the scratch registers. x64 only has 1 scratch register,
+// but we still define UseScratchRegisterScope so that arch-agnostic code
+// compatible with x64 and arm64 can be written.
+// This UseScratchRegisterScope is not fully compatible with arm64's; feel free
+// to extend it if it's missing functions that you require.
+// Also, note that this UseScratchRegisterScope only manages kScratchRegister,
+// and does not support giving additional scratch registers to the turbo
+// assembler (unlike the arm64 version).
+// Still, this UseScratchRegisterScope will prevent you from acquiring the
+// scratch register from within a scope that already has the scratch register.
+class V8_NODISCARD UseScratchRegisterScope {
+ public:
+  explicit UseScratchRegisterScope(TurboAssembler* tasm) tasm_(tasm),
+      has_scratch_(false) {}
+
+  ~UseScratchRegisterScope() {
+    if (has_scratch_) {
+      tasm_->ReleaseScratch();
+    }
+  }
+
+  Register Acquire() {
+    tasm_->TakeScratch();
+    has_scratch_ = true;
+    return kScratchRegister;
+  }
+
+  Register AcquireX() { return Acquire(); }
+  Register AcquireW() { return Acquire(); }
+
+ private:
+  TurboAssembler* tasm_;
+  bool has_scratch_;
 };
 
 // -----------------------------------------------------------------------------
