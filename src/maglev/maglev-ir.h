@@ -28,6 +28,16 @@
 #include "src/zone/zone-handle-set.h"
 #include "src/zone/zone.h"
 
+#ifdef V8_TARGET_ARCH_ARM64
+#include "src/codegen/arm64/assembler-arm64.h"
+#include "src/codegen/arm64/constants-arm64.h"
+#elif V8_TARGET_ARCH_X64
+#include "src/codegen/x64/assembler-x64.h"
+#include "src/codegen/x64/constants-x64.h"
+#else
+#error "Maglev does not supported this architecture."
+#endif
+
 namespace v8 {
 namespace internal {
 namespace maglev {
@@ -386,6 +396,9 @@ class TerminalControlNode;
 class ValueNode;
 
 enum class ValueRepresentation : uint8_t { kTagged, kInt32, kUint32, kFloat64 };
+
+constexpr Condition ConditionFor(Operation cond);
+constexpr Condition ConditionForNotEqual();
 
 inline std::ostream& operator<<(std::ostream& os,
                                 const ValueRepresentation& repr) {
