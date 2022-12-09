@@ -3189,8 +3189,7 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
 
   // At this point, we may be deserializing the heap from a snapshot, and
   // none of the maps have been created yet and are nullptr.
-  DCHECK((filler.map_slot().contains_map_value(kNullAddress) &&
-          !heap->deserialization_complete()) ||
+  DCHECK(!heap->deserialization_complete() ||
          filler.map(heap->isolate()).IsMap());
 }
 

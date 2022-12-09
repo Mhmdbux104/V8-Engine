@@ -334,7 +334,7 @@ void Deoptimizer::DeoptimizeMarkedCodeForContext(NativeContext native_context) {
   // code objects in this native context.
   CodeT prev;
   Object element = native_context.OptimizedCodeListHead();
-  while (!element.IsUndefined(isolate)) {
+  while (!element.CodeIsUndefined(isolate)) {
     CodeT code = CodeT::cast(element);
     CHECK(CodeKindCanDeoptimize(code.kind()));
     Object next = code.next_code_link();
@@ -412,7 +412,7 @@ void Deoptimizer::DeoptimizeMarkedCode(Isolate* isolate) {
 void Deoptimizer::MarkAllCodeForContext(NativeContext native_context) {
   Object element = native_context.OptimizedCodeListHead();
   Isolate* isolate = native_context.GetIsolate();
-  while (!element.IsUndefined(isolate)) {
+  while (!element.CodeIsUndefined(isolate)) {
     CodeT code = CodeT::cast(element);
     CHECK(CodeKindCanDeoptimize(code.kind()));
     code.set_marked_for_deoptimization(true);
