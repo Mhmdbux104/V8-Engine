@@ -16,6 +16,52 @@
       "message": "leszeks@ friendly ping.",
       "revId": "69863ef3924cecc0cdc996b9a1dc953068bdbe98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076cb4a2_a7844a0c",
+        "filename": "src/builtins/array-to-reversed.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-09T06:52:14Z",
+      "side": 1,
+      "message": "why not `FromElements`?",
+      "range": {
+        "startLine": 43,
+        "startChar": 48,
+        "endLine": 43,
+        "endChar": 62
+      },
+      "revId": "69863ef3924cecc0cdc996b9a1dc953068bdbe98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf05019_3112fb5e",
+        "filename": "test/mjsunit/harmony/array-to-reversed.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-09T06:52:14Z",
+      "side": 1,
+      "message": "I don\u0027t think our assertEquals actually differentiates between holes and undefineds -- maybe this is something to add (using hasOwnProperty)?",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "69863ef3924cecc0cdc996b9a1dc953068bdbe98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
