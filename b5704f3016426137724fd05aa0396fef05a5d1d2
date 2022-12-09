@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fcae4fd_0ac23b5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-09T16:58:18Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "b5704f3016426137724fd05aa0396fef05a5d1d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24cd1246_b997c899",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-09T16:58:18Z",
+      "side": 1,
+      "message": "FYI: I accidentally sneeked in a little `V8_UNLIKELY` here (just seeing this in Gerrit, but I think it\u0027s ok).",
+      "revId": "b5704f3016426137724fd05aa0396fef05a5d1d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
