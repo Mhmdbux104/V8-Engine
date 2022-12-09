@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "81de20bd2a8a3f895ba8af31f99d579957e01f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d43807_b2ae9c9e",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-09T00:35:04Z",
+      "side": 1,
+      "message": "I feel like we shouldn\u0027t have this check at all -- it doesn\u0027t make sense even with just Ignition+TF, since having non-OSR optimized code available is distinct from needing to OSR a loop during unoptimized execution.",
+      "range": {
+        "startLine": 627,
+        "startChar": 6,
+        "endLine": 628,
+        "endChar": 38
+      },
+      "revId": "81de20bd2a8a3f895ba8af31f99d579957e01f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
