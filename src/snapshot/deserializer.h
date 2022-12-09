@@ -109,6 +109,7 @@ class Deserializer : public SerializerDeserializer {
   bool should_rehash() const { return should_rehash_; }
 
   void Rehash();
+  void RehashReadOnly();
 
   Handle<HeapObject> ReadObject();
 

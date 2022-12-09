@@ -33,6 +33,7 @@ ReadOnlySerializer::~ReadOnlySerializer() {
 void ReadOnlySerializer::SerializeObjectImpl(Handle<HeapObject> obj) {
   CHECK(ReadOnlyHeap::Contains(*obj));
   CHECK_IMPLIES(obj->IsString(), obj->IsInternalizedString());
+  DCHECK(!V8_STATIC_ROOTS_BOOL);
 
   // There should be no references to the not_mapped_symbol except for the entry
   // in the root table, so don't try to serialize a reference and rely on the
@@ -73,14 +74,33 @@ void ReadOnlySerializer::SerializeReadOnlyRoots() {
   CHECK_IMPLIES(!allow_active_isolate_for_testing(),
                 isolate()->handle_scope_implementer()->blocks()->empty());
 
+#if !V8_STATIC_ROOTS_BOOL
   ReadOnlyRoots(isolate()).Iterate(this);
-
   if (reconstruct_read_only_and_shared_object_caches_for_testing()) {
     ReconstructReadOnlyObjectCacheForTesting();
   }
+#endif
 }
 
 void ReadOnlySerializer::FinalizeSerialization() {
+#if V8_STATIC_ROOTS_BOOL
+  DCHECK(object_cache_empty());
+  DCHECK(deferred_objects_empty());
+  DCHECK_EQ(sink_.Position(), 0);
+
+  auto space = isolate()->read_only_heap()->read_only_space();
+  size_t num_pages = space->pages().size();
+  sink_.PutInt(num_pages, "num pages");
+  Tagged_t pos = V8HeapCompressionScheme::CompressTagged(
+      reinterpret_cast<Address>(space->pages()[0]));
+  sink_.PutInt(pos, "first page offset");
+  for (auto p : space->pages()) {
+    size_t page_size = p->area_size();
+    sink_.PutInt(page_size, "page size");
+    sink_.PutRaw(reinterpret_cast<const byte*>(p->area_start()),
+                 static_cast<int>(p->area_size()), "page");
+  }
+#else
   // This comes right after serialization of the other snapshots, where we
   // add entries to the read-only object cache. Add one entry with 'undefined'
   // to terminate the read-only object cache.
@@ -103,6 +123,7 @@ void ReadOnlySerializer::FinalizeSerialization() {
     }
   }
 #endif
+#endif
 }
 
 bool ReadOnlySerializer::MustBeDeferred(HeapObject object) {
@@ -122,13 +143,16 @@ bool ReadOnlySerializer::SerializeUsingReadOnlyObjectCache(
     SnapshotByteSink* sink, Handle<HeapObject> obj) {
   if (!ReadOnlyHeap::Contains(*obj)) return false;
 
+#if V8_STATIC_ROOTS_BOOL
+  SerializeReadOnlyObjectReference(*obj, sink);
+#else
   // Get the cache index and serialize it into the read-only snapshot if
   // necessary.
   int cache_index = SerializeInObjectCache(obj);
-
   // Writing out the cache entry into the calling serializer's sink.
   sink->Put(kReadOnlyObjectCache, "ReadOnlyObjectCache");
   sink->PutInt(cache_index, "read_only_object_cache_index");
+#endif
 
   return true;
 }
