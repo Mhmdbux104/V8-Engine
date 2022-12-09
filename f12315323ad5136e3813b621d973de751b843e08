@@ -16,6 +16,376 @@
       "message": "wdyt of this approach? if the cl is too big I could split the StaticReadOnlyRootsTable generation to a follow up...",
       "revId": "f12315323ad5136e3813b621d973de751b843e08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c2293b_3f258ca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "overall looks good",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8b4fff_8a109f13",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "Please put this before the builtins loop, \"logically\" is should be there.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1fc4a6c_bd1e4981",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4130,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "I think it would be better if mksnapshot always generated this file and then we could check if the auto-generated one still matches the one in the `src` and then either complain or autoupdate it.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa50266d_7a8fb5de",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4142,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "Here and below, please add \"closing\" comment: `#endif  // V8_STATIC_ROOTS_BOOL`.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "881f146e_fba6b0dd",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "Please wrap then/else bodies in blocks.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06b07de_3201d0e6",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "CHECK_LE",
+      "range": {
+        "startLine": 784,
+        "startChar": 4,
+        "endLine": 784,
+        "endChar": 9
+      },
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea847b71_1d304e8c",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "The cast doesn\u0027t seem necessary.",
+      "range": {
+        "startLine": 792,
+        "startChar": 21,
+        "endLine": 792,
+        "endChar": 47
+      },
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea2d1586_5ebd1ff4",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "You might need to create a filler object for the free area to make RO space iterable and thus GC happy:\n```\n  heap()-\u003eCreateFillerObjectAt(chunk-\u003earea_start() + size,\n                               static_cast\u003cint\u003e(chunk-\u003earea_size()));\n```",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f7e3119_5e176610",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "Please add a sanity `CHECK_LT(obj.Size(), required);`.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c713b21a_728b4cbd",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "Here and below, please consider defining this size as `N * kTaggedSize`.",
+      "range": {
+        "startLine": 939,
+        "startChar": 67,
+        "endLine": 939,
+        "endChar": 69
+      },
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210edebd_f5303332",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "I think we should have this implementation in a separate `roots-gen.cc` file which is included into mksnapshot but not into the main build (see `v8_initializers` in BUILD.gn).",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5083ba2b_c5ac8727",
+        "filename": "src/roots/static-roots.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "Please add empty lines before and after the table.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50817469_97ee8ece",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "Incomplete comment.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66a38c6_43873930",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "Please add `PtrComprCageBase cage_base(isolate());` before the loop and use `cage_base` here.",
+      "range": {
+        "startLine": 228,
+        "startChar": 48,
+        "endLine": 228,
+        "endChar": 56
+      },
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "757c029d_a5ebf2a1",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "Please update the comment re RO roots mode.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11cfb55e_be58dd52",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "Please consider adding `ReadOnlyRoots::InitFromStaticRootsTable` or something instead of using Initializer visitor approach.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4956b12f_8ec845f0",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure it\u0027s ok to move this call here when static roots mode is disabled. Is it?",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00392e6a_27dba7b7",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "IIUC we should still call `Rehash()` even if your mode is on. The snapshot might contain other objects requiring rehasing (see to_rehash_).\nI\u0027d suggest to \n```\n  // respective comment.\n  if (V8_STATIC_ROOTS_BOOL) RehashReadOnly();\n  Rehash();\n```",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e7b177d_d8f7529c",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "We shouldn\u0027t be using raw pointers in handlified code unless it\u0027s really critical for performance, and especially when `auto` type hides the fact that we are using raw pointers. FYI, when we use raw pointers we also add `DisallowGarbageCollection no_gc;` scopes around that place.\n\nPlease keep using `*obj` as in the old code.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68182e1_f8657413",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "Hmm... I wonder why did this happen?",
+      "range": {
+        "startLine": 585,
+        "startChar": 2,
+        "endLine": 585,
+        "endChar": 12
+      },
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

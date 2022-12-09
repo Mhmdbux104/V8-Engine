@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21fb2f4a_5441ac65",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4119,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T14:16:29Z",
+      "side": 1,
+      "message": "Please also check the StaticReadOnlyRootsPointerTable size. There might be RO roots accidentally added only for a specific build configuration.",
+      "revId": "0234450bd31755ff8aefa954218d991f900e8ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
