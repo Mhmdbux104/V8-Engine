@@ -50,6 +50,24 @@
       "message": "Nit: CHECK_EQ",
       "revId": "ca66b4f1048901c585fab1799339c25d511408c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48659437_5758a642",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 5341,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T10:28:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "91262a06_15e9c1b3",
+      "revId": "ca66b4f1048901c585fab1799339c25d511408c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

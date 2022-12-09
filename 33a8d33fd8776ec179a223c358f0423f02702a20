@@ -33,6 +33,40 @@
       "message": "src/heap LGTM",
       "revId": "33a8d33fd8776ec179a223c358f0423f02702a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894e8b70_763c4977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T10:28:05Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "33a8d33fd8776ec179a223c358f0423f02702a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a7be94_7fc25a2c",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 5355,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-09T10:28:05Z",
+      "side": 1,
+      "message": "#endif  // V8_EXTERNAL_CODE_SPACE_BOOL",
+      "revId": "33a8d33fd8776ec179a223c358f0423f02702a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
