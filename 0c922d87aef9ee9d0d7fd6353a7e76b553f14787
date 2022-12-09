@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcffbbc3_c0525137",
+        "filename": "src/objects/oddball.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-09T07:20:05Z",
+      "side": 1,
+      "message": "I think it would make more sense to add the size of a field to the field declaration, rather than computing it in the next field, similar to what we do for BitFields. We could do. this by adding a kHeaderOffset + kHeaderSize and doing\n\n```DECL_FIELD_OFFSET_TQ(ToNumberRaw, HeapObject::kHeader, kDoubleSize, \"float64\");```\n\nwhich will then generate its offset as `HeapObject::kHeaderOffset + HeapObject::kHeaderSize` (which is, granted, a little weird), but at least the next field can then as offset specify `kToNumberRaw` which will turn into the computation `kToNumberRawOffset + kToNumberRawSize`",
+      "revId": "0c922d87aef9ee9d0d7fd6353a7e76b553f14787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c065116_577ce98a",
+        "filename": "src/objects/oddball.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-09T07:20:05Z",
+      "side": 1,
+      "message": "And then here we can simply specify what the last field is, e.g., `DECL_LAST_FIELD(kKind)`, which turns into `kSize \u003d kKindOffset + kKindSize`.",
+      "revId": "0c922d87aef9ee9d0d7fd6353a7e76b553f14787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
