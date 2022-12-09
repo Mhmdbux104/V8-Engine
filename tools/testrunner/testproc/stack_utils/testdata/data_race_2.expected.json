@@ -1,0 +1,4 @@
+{
+  "crash_type": "Data race\nWRITE 8",
+  "crash_state": "NULLlearCellRangeRelaxed src/heap/marking.h:205:16\nlear src/heap/marking.h:228:3\nlearMarkBitsAndHandleLivenessStatistics src/heap/sweeper.cc:303:33"
+}

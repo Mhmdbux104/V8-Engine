@@ -1,0 +1,4 @@
+{
+  "crash_type": "Data race\nWRITE 8",
+  "crash_state": "NULLSetFlag src/heap/basic-memory-chunk.h:198:48\nMarkWasUsedForAllocation src/heap/memory-chunk.h:223:37\nv8::internal::PagedSpaceBase::SetLinearAllocationArea"
+}
