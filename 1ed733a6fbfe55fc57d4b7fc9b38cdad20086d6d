@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce617ffa_a0d20e19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-09T12:46:35Z",
+      "side": 1,
+      "message": "I only had access to 2 of the issues below, but the regression ranges for those 2 didn\u0027t include this CL. Why do you think this is the cause?",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "1ed733a6fbfe55fc57d4b7fc9b38cdad20086d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
