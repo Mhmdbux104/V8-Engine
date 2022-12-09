@@ -39,6 +39,30 @@
       },
       "revId": "0edfbd816ec54dd8e56837297d6f13614b9af3a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd83c8e_1fb9d895",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-12-09T02:45:01Z",
+      "side": 1,
+      "message": "Thank you for pointing that out. So let\u0027s just leave \n`(x+k1)\u003d\u003dk2 -\u003e x\u003d\u003d(k2-k1)`\n\nBy the way, the current test didn\u0027t figure this mistake out, do we need to add any test case for this?",
+      "parentUuid": "e4a7f52f_c7d1178d",
+      "range": {
+        "startLine": 1787,
+        "startChar": 0,
+        "endLine": 1801,
+        "endChar": 3
+      },
+      "revId": "0edfbd816ec54dd8e56837297d6f13614b9af3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
