@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6c21af1_02d8a51f",
+        "filename": "tools/testrunner/.vpython3",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-09T10:51:13Z",
+      "side": 1,
+      "message": "ok, let\u0027s go with this for now. Can you read about it and document how vpython3 works in the design doc?",
+      "parentUuid": "c8259487_fc33d58c",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "2b813eec86437edbc56857ac9aa50de937d418f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab5475e9_b7b8dbdf",
         "filename": "tools/testrunner/testproc/stack_utils/testdata/data_race.expected.json",
         "patchSetId": 9
@@ -161,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52465271_3f779887",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/data_race.expected.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-09T10:51:13Z",
+      "side": 1,
+      "message": "Still not clear here why is crash_state NULL. Could you try to debug this? I.e. try to understand where the clusterfuzz stack parser goes wrong.\n\nActually for debugging, it might be easier to use your old experimental CL with the copied files...",
+      "parentUuid": "4e129337_455fbbce",
+      "range": {
+        "startLine": 3,
+        "startChar": 18,
+        "endLine": 3,
+        "endChar": 33
+      },
+      "revId": "2b813eec86437edbc56857ac9aa50de937d418f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94be54b3_b697125a",
         "filename": "tools/testrunner/testproc/stack_utils/testdata/data_race_clusterfuzz.expected.json",
         "patchSetId": 9
@@ -196,6 +244,30 @@
       "side": 1,
       "message": "I have fixed it, it seems that it was failing because of the double newline characters",
       "parentUuid": "94be54b3_b697125a",
+      "range": {
+        "startLine": 3,
+        "startChar": 18,
+        "endLine": 3,
+        "endChar": 240
+      },
+      "revId": "2b813eec86437edbc56857ac9aa50de937d418f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84be527_93936ed6",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/data_race_clusterfuzz.expected.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-09T10:51:13Z",
+      "side": 1,
+      "message": "So, the READ 8 is part of the type? Do you have a case on clusterfuzz that shows this as well?",
+      "parentUuid": "a54dca3e_c69d4fa5",
       "range": {
         "startLine": 3,
         "startChar": 18,

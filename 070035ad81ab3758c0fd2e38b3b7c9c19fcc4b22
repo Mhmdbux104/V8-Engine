@@ -16,6 +16,121 @@
       "message": "PTAL",
       "revId": "070035ad81ab3758c0fd2e38b3b7c9c19fcc4b22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8242f5e_fc39ee09",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-09T10:51:13Z",
+      "side": 1,
+      "message": "Again, this is still creating and reimporting a new stack parser for every test failure. Why not creating in the __init__ above and using it here only for calling analyze_crash?",
+      "range": {
+        "startLine": 389,
+        "startChar": 6,
+        "endLine": 389,
+        "endChar": 60
+      },
+      "revId": "070035ad81ab3758c0fd2e38b3b7c9c19fcc4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2b7598_c4c8a9ef",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-09T10:51:13Z",
+      "side": 1,
+      "message": "Did you test this by running it with python3 locally? Note this isn\u0027t getting tested on the bots, but it should keep working for developers.\n\nI wouldn\u0027t add this warning, since this is normal behavior. Another way might be to check if we\u0027re running with vpython3 and in this case keep logging?",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "070035ad81ab3758c0fd2e38b3b7c9c19fcc4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a6e6f5_90d3c486",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-09T10:51:13Z",
+      "side": 1,
+      "message": "Replacing methods is slightly hacky. Subclassing could do this for you. E.g.\n\nCustomStackParser with real analyze_crash method.\nEmptyStackParser with dummy analyze_crash method.\n\n    def create_stack_parser():\n      try:\n        return CustomStackParser()\n      except on import error:\n        return EmptyStackParser()\n    \nA client would use \nstack_parser \u003d create_stack_parser()\n\nand later in the code just\nstack_parser.analyze_crash()",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "070035ad81ab3758c0fd2e38b3b7c9c19fcc4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c613d7_e53c347d",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/thread_sanitizer.expected.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-09T10:51:13Z",
+      "side": 1,
+      "message": "Why is this test called thread_sanitizer? The other two above are also using tsan. All find data races. What is the difference? Can you clarify what\u0027s the actual difference in the data and then give the tests better names?\n\nAlso above data_race_clusterfuzz. Clusterfuzz has nothing to do with data races. The stack trace comes from our software... it might just be different to the other one in some way.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 35
+      },
+      "revId": "070035ad81ab3758c0fd2e38b3b7c9c19fcc4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06be0db8_b9ff402b",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-09T10:51:13Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t know if this is portable. Though, I assume who has depot_tools on the PATH to execute presubmit, will have it on path to use vpython3.",
+      "range": {
+        "startLine": 793,
+        "startChar": 32,
+        "endLine": 793,
+        "endChar": 40
+      },
+      "revId": "070035ad81ab3758c0fd2e38b3b7c9c19fcc4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
