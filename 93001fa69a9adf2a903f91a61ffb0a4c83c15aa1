@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38edb50c_25b72a42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-09T16:12:19Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "93001fa69a9adf2a903f91a61ffb0a4c83c15aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bedce8e3_726e64d5",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/data_race_2.expected.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-09T16:12:19Z",
+      "side": 1,
+      "message": "I have not figured out a way to get rid of this yet, should I do it here or in a separate CL?",
+      "range": {
+        "startLine": 3,
+        "startChar": 18,
+        "endLine": 3,
+        "endChar": 22
+      },
+      "revId": "93001fa69a9adf2a903f91a61ffb0a4c83c15aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
