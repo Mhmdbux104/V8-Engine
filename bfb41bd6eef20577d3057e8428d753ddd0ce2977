@@ -16,6 +16,24 @@
       "message": "To make sure I understand, this was throwing because of the length-tracking TAs showing as 0-lengthed with the wrong getter?",
       "revId": "bfb41bd6eef20577d3057e8428d753ddd0ce2977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a11fa62a_d23dc470",
+        "filename": "test/mjsunit/regress-crbug-1359991.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-12T07:52:19Z",
+      "side": 0,
+      "message": "Yes, exactly. The previous \"fix\" made this throw for all length-tracking TAs. Oops.",
+      "parentUuid": "3aa4db17_3b56cba5",
+      "revId": "bfb41bd6eef20577d3057e8428d753ddd0ce2977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
