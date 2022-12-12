@@ -232,12 +232,21 @@ Node* WasmGraphAssembler::LoadFixedArrayElement(Node* fixed_array,
   return LoadFromObject(type, fixed_array, offset);
 }
 
+Node* WasmGraphAssembler::LoadWeakArrayListElement(Node* fixed_array,
+                                                   Node* index_intptr,
+                                                   MachineType type) {
+  Node* offset = IntAdd(
+      IntMul(index_intptr, IntPtrConstant(kTaggedSize)),
+      IntPtrConstant(wasm::ObjectAccess::ToTagged(WeakArrayList::kHeaderSize)));
+  return LoadFromObject(type, fixed_array, offset);
+}
+
 Node* WasmGraphAssembler::LoadImmutableFixedArrayElement(Node* fixed_array,
                                                          Node* index_intptr,
                                                          MachineType type) {
   Node* offset = IntAdd(
       IntMul(index_intptr, IntPtrConstant(kTaggedSize)),
-      IntPtrConstant(wasm::ObjectAccess::ToTagged(FixedArray::kHeaderSize)));
+      IntPtrConstant(wasm::ObjectAccess::ToTagged(FixedArray::kObjectsOffset)));
   return LoadImmutableFromObject(type, fixed_array, offset);
 }
 
