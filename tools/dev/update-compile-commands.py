@@ -11,6 +11,7 @@ Torque Language Server, for a complete code indexing experience.
 
 import json
 import os
+import platform
 import subprocess
 import sys
 
@@ -57,6 +58,12 @@ def PrepareBuildDir(arch, mode):
     _Call("ninja -C %s build.ninja" % build_dir)
   return build_dir
 
+
+PLATFORM = "x64"
+if platform.machine() == "arm64":
+  PLATFORM = "arm64"
+
+
 def AddTargetsForArch(arch, combined):
   build_dir = PrepareBuildDir(arch, "debug")
   commands = compile_db.ProcessCompileDatabase(
@@ -73,18 +80,22 @@ def UpdateCompileCommands():
   print(">>> Updating compile_commands.json...")
   combined = {}
   AddTargetsForArch("x64", combined)
-  AddTargetsForArch("ia32", combined)
-  AddTargetsForArch("arm", combined)
+  if PLATFORM != "arm64":
+    AddTargetsForArch("ia32", combined)
+  if PLATFORM != "arm64":
+    AddTargetsForArch("arm", combined)
   AddTargetsForArch("arm64", combined)
   commands = []
   for key in combined:
     commands.append(combined[key])
   _Write("compile_commands.json", json.dumps(commands, indent=2))
 
+
 def CompileLanguageServer():
   print(">>> Compiling Torque Language Server...")
-  PrepareBuildDir("x64", "release")
-  _Call("autoninja -C out/x64.release torque-language-server")
+  PrepareBuildDir(PLATFORM, "release")
+  _Call(f"autoninja -C out/{PLATFORM}.release torque-language-server")
+
 
 def GenerateCCFiles():
   print(">>> Generating generated C++ source files...")
