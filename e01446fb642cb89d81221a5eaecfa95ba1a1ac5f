@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ca21af1_d35a03d9",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2983,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-12T16:46:44Z",
+      "side": 1,
+      "message": "The former 2: yes. The latter, unsure. I don\u0027t think we need to support those magic names in other scopes than script/native contexts. That vasty simplifies everything, and leads to less confusion.\n\nIf possible I\u0027d really just support.\n\n`\u003creference\u003e.#private` and essentially nothing else. But it might be useful to do `\u003creference\u003e.#private.\u003csomething else\u003e` so I\u0027m fine to support it as part of a top-level expression without descending into subscopes (classes, functions, arrow functions).",
+      "parentUuid": "e4bb62a8_2523e3ab",
+      "revId": "e01446fb642cb89d81221a5eaecfa95ba1a1ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0754dbb_ee6f6ab4",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 21
