@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f93f21_ed6d708d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T15:43:42Z",
+      "side": 1,
+      "message": "PTAL,\n\nmichael at serializer/* and heap/*\nishell, since I moved RehashReadOnly to ReadOnlyDeserializer, serializer.h dropped from the CL",
+      "revId": "802c7906feba3c0095339a9581f93eeb16133474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

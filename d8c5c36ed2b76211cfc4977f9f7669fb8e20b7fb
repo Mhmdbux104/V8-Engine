@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a1bd23_7bbaa38e",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T15:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29b06246_d2e7e6b1",
+      "revId": "d8c5c36ed2b76211cfc4977f9f7669fb8e20b7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0ec5bb3_7e9902f8",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-12-12T11:53:37Z",
       "side": 1,
       "message": "I think this parameter is not necessary.",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "d8c5c36ed2b76211cfc4977f9f7669fb8e20b7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fae5352_854feef2",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T15:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0ec5bb3_7e9902f8",
       "range": {
         "startLine": 21,
         "startChar": 26,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db8f034_e0eb355d",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T15:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c7663b_dc224ee7",
+      "range": {
+        "startLine": 23,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 71
+      },
+      "revId": "d8c5c36ed2b76211cfc4977f9f7669fb8e20b7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac27fcc7_64628a6a",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-12-12T11:53:37Z",
       "side": 1,
       "message": "CHECK_EQ",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "d8c5c36ed2b76211cfc4977f9f7669fb8e20b7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711d6ad7_d711f65a",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T15:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac27fcc7_64628a6a",
       "range": {
         "startLine": 49,
         "startChar": 2,
