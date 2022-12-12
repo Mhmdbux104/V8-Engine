@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39caad1d_f9c1db9d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8372,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-12T07:59:48Z",
+      "side": 1,
+      "message": "Uh, I guess, there\u0027s no real reason but the code organically evolved to be like this. Let\u0027s fix this as a follow up.",
+      "parentUuid": "d472fa59_5cba652a",
+      "revId": "2ae53c9e380d8474a875457539e282325d05d1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40a21b12_e25c69ff",
         "filename": "src/api/api.cc",
         "patchSetId": 1
