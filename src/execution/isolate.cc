@@ -4156,16 +4156,19 @@ VirtualMemoryCage* Isolate::GetPtrComprCodeCageForTesting() {
 // then called with --static-roots to re-regenerate the static-roots.h file.
 void Isolate::VerifyStaticRoots() {
 #if V8_STATIC_ROOTS_BOOL
+  static const char* err_msg =
+      "Run `gm x64.static_roots` to update static-roots.h.";
   auto& roots = roots_table();
-  CHECK_EQ(static_cast<int>(RootIndex::kReadOnlyRootsCount),
-           StaticReadOnlyRootsPointerTable.size());
+  CHECK_WITH_MSG(static_cast<int>(RootIndex::kReadOnlyRootsCount) ==
+                     StaticReadOnlyRootsPointerTable.size(),
+                 err_msg);
   RootIndex idx = RootIndex::kFirstReadOnlyRoot;
   ReadOnlyPage* first_page = read_only_heap()->read_only_space()->pages()[0];
   for (Tagged_t cmp_ptr : StaticReadOnlyRootsPointerTable) {
     Address the_root = roots[idx];
     Address ptr =
         V8HeapCompressionScheme::DecompressTaggedPointer(cage_base(), cmp_ptr);
-    CHECK_EQ(the_root, ptr);
+    CHECK_WITH_MSG(the_root == ptr, err_msg);
     // All roots must fit on first page, since only this page is guaranteed to
     // have a stable offset from the cage base. If this ever changes we need
     // to load more pages with predictable offset at
@@ -4522,7 +4525,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
                                                can_rehash);
       startup_deserializer.DeserializeIntoIsolate();
     }
-    if (DEBUG_BOOL) VerifyStaticRoots();
+    if (DEBUG_BOOL || create_heap_objects) VerifyStaticRoots();
     load_stub_cache_->Initialize();
     store_stub_cache_->Initialize();
     interpreter_->Initialize();

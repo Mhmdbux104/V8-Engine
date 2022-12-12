@@ -84,5 +84,14 @@ void ReadOnlyRoots::InitFromStaticRootsTable(Address cage_base) {
 #endif  // V8_STATIC_ROOTS_BOOL
 }
 
+#if V8_STATIC_ROOTS_BOOL
+// Disabling WASM or INTL invalidates the contents of static-roots.h
+static_assert(V8_ENABLE_WEBASSEMBLY);
+static_assert(V8_INTL_SUPPORT);
+static_assert(static_cast<int>(RootIndex::kReadOnlyRootsCount) ==
+                  StaticReadOnlyRootsPointerTable.size(),
+              "Run `gm x64.static_roots` to update static-roots.h.");
+#endif
+
 }  // namespace internal
 }  // namespace v8

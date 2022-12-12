@@ -54,7 +54,8 @@ MODES = {
     "debug": "debug",
     "dbg": "debug",
     "optdebug": "optdebug",
-    "opt": "optdebug"
+    "opt": "optdebug",
+    "static_roots": "static_roots"
 }
 # Modes that get built/run when you don't specify any.
 DEFAULT_MODES = ["release", "debug"]
@@ -196,10 +197,15 @@ v8_enable_verify_heap = true
 v8_optimized_debug = true
 """.replace("{GOMA}", USE_GOMA)
 
+GEN_STATIC_ROOTS_ARGS_TEMPLATE = RELEASE_ARGS_TEMPLATE + """\
+v8_generate_static_roots = true
+"""
+
 ARGS_TEMPLATES = {
-  "release": RELEASE_ARGS_TEMPLATE,
-  "debug": DEBUG_ARGS_TEMPLATE,
-  "optdebug": OPTDEBUG_ARGS_TEMPLATE
+    "release": RELEASE_ARGS_TEMPLATE,
+    "debug": DEBUG_ARGS_TEMPLATE,
+    "optdebug": OPTDEBUG_ARGS_TEMPLATE,
+    "static_roots": GEN_STATIC_ROOTS_ARGS_TEMPLATE
 }
 
 def PrintHelpAndExit():
