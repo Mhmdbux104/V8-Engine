@@ -16,6 +16,23 @@
       "message": "Hi Nico, please take a look at the fix.",
       "revId": "499d8e2cd1bd4da0ecd76ab9b8bc39963a07d77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f23b14_c6cd587b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-12-12T16:26:24Z",
+      "side": 1,
+      "message": "LGTM, good job!",
+      "revId": "499d8e2cd1bd4da0ecd76ab9b8bc39963a07d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
