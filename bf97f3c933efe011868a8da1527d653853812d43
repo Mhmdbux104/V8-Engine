@@ -33,6 +33,121 @@
       "message": "Whups, I forgot to add you as reviewer. PTAL :)",
       "revId": "bf97f3c933efe011868a8da1527d653853812d43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c37f812_1bcad3be",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-12T13:20:20Z",
+      "side": 1,
+      "message": "I think by now the kScratchRegister is pretty stablished in x64 code. I would rather add this to MaglevAssembler instead.",
+      "range": {
+        "startLine": 988,
+        "startChar": 19,
+        "endLine": 988,
+        "endChar": 42
+      },
+      "revId": "bf97f3c933efe011868a8da1527d653853812d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17cabdde_684c34bc",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-12T13:20:20Z",
+      "side": 1,
+      "message": "X and W are arm64 terminology, I don\u0027t think it is a good idea here.",
+      "range": {
+        "startLine": 1005,
+        "startChar": 0,
+        "endLine": 1006,
+        "endChar": 43
+      },
+      "revId": "bf97f3c933efe011868a8da1527d653853812d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e14a9bb_8d7432b0",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-12T13:20:20Z",
+      "side": 1,
+      "message": "AcquireX -\u003e arm64 terminology\nUnfortunately this does not work as nicely as in arm64, because we cannot guarantee that CmpObjectType does not use scratch (only by checking the implementation).\nIn arm64, all the macros do use the scope, and we get a nice check.",
+      "range": {
+        "startLine": 1222,
+        "startChar": 0,
+        "endLine": 1224,
+        "endChar": 49
+      },
+      "revId": "bf97f3c933efe011868a8da1527d653853812d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9874972_35d6a59d",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-12T13:20:20Z",
+      "side": 1,
+      "message": "This seems to be to Condition, right?\nCan we just declare it `enum Condition;` instead?\nSince there is no use of it.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "bf97f3c933efe011868a8da1527d653853812d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87af1ecd_4a49a7f3",
+        "filename": "src/maglev/x64/maglev-assembler-x64-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-12T13:20:20Z",
+      "side": 1,
+      "message": "`L` is a x64 terminology. Why not CompareInt32?",
+      "range": {
+        "startLine": 260,
+        "startChar": 29,
+        "endLine": 260,
+        "endChar": 33
+      },
+      "revId": "bf97f3c933efe011868a8da1527d653853812d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
