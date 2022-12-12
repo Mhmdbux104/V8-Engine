@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e3eb8f_1461f5da",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3089,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-12T14:25:08Z",
+      "side": 1,
+      "message": "Yeah... I was actually surprise by it tbh.\nLet\u0027s land this to see if it fixes the regressions, then I will try to investigate if the same is true for the other IEEE functions (it sounds likely).",
+      "parentUuid": "ba9f326d_8c152bd6",
+      "range": {
+        "startLine": 3088,
+        "startChar": 36,
+        "endLine": 3089,
+        "endChar": 36
+      },
+      "revId": "7c5aec187d868a55afd8afb52a050528f88875ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54944e85_1148b152",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-09T00:27:47Z",
       "side": 1,
       "message": "optional: I guess if you wanted to be explicit and avoid needing to justify this with a comment, you could emit a call to the builtin here directly, rather than relying on implicit behaviour.",
+      "range": {
+        "startLine": 3091,
+        "startChar": 4,
+        "endLine": 3092,
+        "endChar": 19
+      },
+      "revId": "7c5aec187d868a55afd8afb52a050528f88875ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9267126d_b037c0bf",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3092,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-12T14:25:08Z",
+      "side": 1,
+      "message": "Will do that in a combined CL if it makes sense for all IEEE code.",
+      "parentUuid": "54944e85_1148b152",
       "range": {
         "startLine": 3091,
         "startChar": 4,
