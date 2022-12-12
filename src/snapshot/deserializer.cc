@@ -214,6 +214,30 @@ Deserializer<IsolateT>::Deserializer(IsolateT* isolate,
 }
 
 template <typename IsolateT>
+void Deserializer<IsolateT>::RehashReadOnly() {
+  DCHECK(should_rehash());
+  if (V8_STATIC_ROOTS_BOOL) {
+    DCHECK(to_rehash_.empty());
+    // Since we are not deserializing individual objects we need to scan the
+    // heap and search for the ones that need rehashing.
+    ReadOnlyHeapObjectIterator iterator(isolate_->read_only_heap());
+    PtrComprCageBase cage_base(isolate());
+    for (HeapObject object = iterator.Next(); !object.is_null();
+         object = iterator.Next()) {
+      if (object.IsInternalizedString()) {
+        auto str = String::cast(object);
+        str.set_raw_hash_field(Name::kEmptyHashField);
+        str.EnsureHash();
+      } else if (object.NeedsRehashing(object.map(cage_base).instance_type())) {
+        object.RehashBasedOnMap(isolate());
+      }
+    }
+  } else {
+    Rehash();
+  }
+}
+
+template <typename IsolateT>
 void Deserializer<IsolateT>::Rehash() {
   DCHECK(should_rehash());
   for (Handle<HeapObject> item : to_rehash_) {
@@ -911,6 +935,8 @@ int Deserializer<IsolateT>::ReadSingleBytecodeData(byte data,
     // object.
     case CASE_RANGE_ALL_SPACES(kNewObject): {
       SnapshotSpace space = NewObject::Decode(data);
+      DCHECK_IMPLIES(V8_STATIC_ROOTS_BOOL,
+                     space != SnapshotSpace::kReadOnlyHeap);
       // Save the reference type before recursing down into reading the object.
       HeapObjectReferenceType ref_type = GetAndResetNextReferenceType();
       Handle<HeapObject> heap_object = ReadObject(space);
@@ -925,9 +951,12 @@ int Deserializer<IsolateT>::ReadSingleBytecodeData(byte data,
     }
 
     // Reference an object in the read-only heap. This should be used when an
-    // object is read-only, but is not a root.
+    // object is read-only, but is not a root. Except with static roots we
+    // always use this reference to refer to read only objects since they are
+    // created by loading a memory dump of r/o space.
     case kReadOnlyHeapRef: {
-      DCHECK(isolate()->heap()->deserialization_complete());
+      DCHECK(isolate()->heap()->deserialization_complete() ||
+             V8_STATIC_ROOTS_BOOL);
       uint32_t chunk_index = source_.GetInt();
       uint32_t chunk_offset = source_.GetInt();
 
@@ -964,6 +993,7 @@ int Deserializer<IsolateT>::ReadSingleBytecodeData(byte data,
     // Find an object in the read-only object cache and write a pointer to it
     // to the current object.
     case kReadOnlyObjectCache: {
+      DCHECK(!V8_STATIC_ROOTS_BOOL);
       int cache_index = source_.GetInt();
       // TODO(leszeks): Could we use the address of the cached_read_only_object
       // entry as a Handle backing?
