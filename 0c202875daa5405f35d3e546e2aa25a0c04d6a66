@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ab5d33_5b5a90f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-12T11:04:13Z",
+      "side": 1,
+      "message": "Hi Nico, please take a look!",
+      "revId": "0c202875daa5405f35d3e546e2aa25a0c04d6a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac106b16_9d8b252c",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-12T11:04:13Z",
+      "side": 1,
+      "message": "Is it beneficial to have a branch for the case where both inputs are typed as SignedBigInt64 or UnsignedBigInt64? I think not because type feedback is collected for strict equal so the case is included in our handling. Besides, redundant checks are avoided even though the operator is `SpeculativeBigIntEqual`. I think adding the special case will only introduce extra code in simplified lowering for `BigIntEqual` but will not bring any benefits. Is there anything I ignored?",
+      "revId": "0c202875daa5405f35d3e546e2aa25a0c04d6a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bbf02d_1ad7dc6f",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-12T11:04:13Z",
+      "side": 1,
+      "message": "Is there a reason why we did not do so?",
+      "revId": "0c202875daa5405f35d3e546e2aa25a0c04d6a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df0a2253_c6f6e778",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2143,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-12T11:04:13Z",
+      "side": 1,
+      "message": "Is it correct to type `BigIntEqual` as `Boolean` when the operands are not bigints? In the case of `NumberEqual`, if both operands are strings, the result type is Number. But if both operands are bigints, the result type is None due to `ToNumber`. Do we need to consider these cases or can we assume the inputs are bigints because of the verifier?",
+      "revId": "0c202875daa5405f35d3e546e2aa25a0c04d6a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
