@@ -3675,7 +3675,8 @@ void AttemptOnStackReplacement(MaglevAssembler* masm,
   //
   // 1) Presence of cached OSR Turbofan code.
   // 2) The OSR urgency exceeds the current loop depth - in that case, trigger
-  //    a Turbofan OSR compilation.
+  //    a Turbofan OSR compilation if in concurrent mode.
+  //    Otherwise trigger an eager deopt and delegate OSR to Ignition.
   //
   // See also: InterpreterAssembler::OnStackReplacement.
 
@@ -3691,7 +3692,8 @@ void AttemptOnStackReplacement(MaglevAssembler* masm,
   }
 
   // Case 2).
-  {
+  if (masm->isolate()->concurrent_recompilation_enabled() &&
+      v8_flags.concurrent_osr) {
     __ movb(scratch0, FieldOperand(scratch0, FeedbackVector::kOsrStateOffset));
     __ DecodeField<FeedbackVector::OsrUrgencyBits>(scratch0);
     basm.JumpIfByte(baseline::Condition::kUnsignedLessThanEqual, scratch0,
