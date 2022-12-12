@@ -16,6 +16,46 @@
       "message": "Maglev for arm64 doesn\u0027t compile on ToT since https://chromium-review.googlesource.com/c/v8/v8/+/4091244. The issue is that arm64\u0027s MacroAssembler doesn\u0027t define Move for ExternalReference. This patch fixes this issue.",
       "revId": "8c0b98a6b9423a2459f4ab27d3a70c5e8fa9138c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e25bcd_95dfe6b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-12T13:04:41Z",
+      "side": 1,
+      "message": "Thanks for fixing that.",
+      "revId": "8c0b98a6b9423a2459f4ab27d3a70c5e8fa9138c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "816864ff_fd610875",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-12T13:04:41Z",
+      "side": 1,
+      "message": "macro-assembler-arm64 has an unfortunate implicit conversion to Immediate, that\u0027s why we did not fail statically. 😞\n\nbuiltins-arm64 seems to use `__ Mov` (without an \u0027e\u0027) for loading an external reference.\nWe should probably do the same.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 62
+      },
+      "revId": "8c0b98a6b9423a2459f4ab27d3a70c5e8fa9138c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
