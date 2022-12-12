@@ -16,6 +16,24 @@
       "message": "Hello,\n\nThis is causing a unittest failure on all platforms given a unique seed:\n\n```\nunittests --random-seed\u003d2080678281 --nohard-abort --testing-d8-test-runner --gtest_filter\u003dTyperTest.Monotonicity_Operation_Integral32OrMinusZeroToBigInt --gtest_random_seed\u003d2080678281 --gtest_print_time\u003d\n```",
       "revId": "753584c74bf7740cf5107a6d276759a9e57c660b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c58781_7be0a7f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-12T12:05:23Z",
+      "side": 1,
+      "message": "Thank you for the report! There is indeed a bug with the operation typer.",
+      "parentUuid": "71529b5e_8e41ac03",
+      "revId": "753584c74bf7740cf5107a6d276759a9e57c660b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
