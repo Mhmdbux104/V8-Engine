@@ -16,6 +16,29 @@
       "message": "PTAL\n\nI still see rare crashers with --shared-space and I was hoping for Clusterfuzz to get myself a better repro.",
       "revId": "3189974e661737c08746b3c45db58044db2dde5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636b0078_c40ad3b6",
+        "filename": "tools/clusterfuzz/foozzie/v8_fuzz_flags.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-12T20:27:10Z",
+      "side": 1,
+      "message": "This one, please only add if you think this flag won\u0027t lead to any intended observable difference. E.g. no global object change and nothing else chatty...",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "3189974e661737c08746b3c45db58044db2dde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
