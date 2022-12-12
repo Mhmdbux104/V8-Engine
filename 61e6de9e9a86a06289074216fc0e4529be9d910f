@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0678b6d_28a49457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-12-12T17:24:49Z",
+      "side": 1,
+      "message": "The problem here is that empty ranges (during refinement at branches) were not quite correct (or rather not as precise as possible) and they triggered the `DCHECK`s in `next_larger` and `next_smaller` that I added because I didn\u0027t intend those to be called if we are already at the largest/smallest value.\n\nThe change checks for those cases beforehand by setting the `l_restrict` and `r_restrict` to `Type::None()` such that the refined types will also be `Type::None()` accordingly and we properly detect unreachable branches in cases like `max \u003c x` (where `max` is the maximal value of `x`\u0027s type). I extracted (and again restructed) the code for the range computation into separate functions that can also be used for the other (not yet implemented) cases of float32 and word64.",
+      "revId": "61e6de9e9a86a06289074216fc0e4529be9d910f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
