@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8f72c7_1e36da7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-12T15:35:23Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: Any idea how we could get a failing unit-test?\nIn the case of the wrong `TypeGuard`, it is still only an effect dependency to the user (the call node in the example). It is not used as an argument to that call but instead the original correctly typed node is used as input.\n\nIf not, that isn\u0027t too bad as we\u0027ll get better coverage for the new `br_on_cast[_fail] [null]` instructions as they require further changes to this code.",
+      "revId": "9270e0426aee747d084418d246a7c9eed7e88758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
