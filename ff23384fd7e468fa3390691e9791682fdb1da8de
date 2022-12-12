@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ae5467_9ff03a3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-12T14:43:03Z",
+      "side": 1,
+      "message": "Thanks for the review. \nI\u0027ve cleaned up this scratch register mess :D\nPlease take another look :)",
+      "revId": "ff23384fd7e468fa3390691e9791682fdb1da8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

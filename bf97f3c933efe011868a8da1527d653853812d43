@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99baf066_4ff3f703",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-12T14:43:03Z",
+      "side": 1,
+      "message": "As discussed offline, I ended up removing this altogether.",
+      "parentUuid": "9c37f812_1bcad3be",
+      "range": {
+        "startLine": 988,
+        "startChar": 19,
+        "endLine": 988,
+        "endChar": 42
+      },
+      "revId": "bf97f3c933efe011868a8da1527d653853812d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17cabdde_684c34bc",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-12-12T13:20:20Z",
       "side": 1,
       "message": "X and W are arm64 terminology, I don\u0027t think it is a good idea here.",
+      "range": {
+        "startLine": 1005,
+        "startChar": 0,
+        "endLine": 1006,
+        "endChar": 43
+      },
+      "revId": "bf97f3c933efe011868a8da1527d653853812d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b14304_26be743f",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-12T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17cabdde_684c34bc",
       "range": {
         "startLine": 1005,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e48d9f_ca1a8255",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-12T14:43:03Z",
+      "side": 1,
+      "message": "I\u0027ve moved back this function into architecture-specific code to avoid having to hack something for the scratch register.",
+      "parentUuid": "6e14a9bb_8d7432b0",
+      "range": {
+        "startLine": 1222,
+        "startChar": 0,
+        "endLine": 1224,
+        "endChar": 49
+      },
+      "revId": "bf97f3c933efe011868a8da1527d653853812d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9874972_35d6a59d",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27f7720a_c84e7166",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-12T14:43:03Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "f9874972_35d6a59d",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "bf97f3c933efe011868a8da1527d653853812d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87af1ecd_4a49a7f3",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-12-12T13:20:20Z",
       "side": 1,
       "message": "`L` is a x64 terminology. Why not CompareInt32?",
+      "range": {
+        "startLine": 260,
+        "startChar": 29,
+        "endLine": 260,
+        "endChar": 33
+      },
+      "revId": "bf97f3c933efe011868a8da1527d653853812d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06ebe28_986219a1",
+        "filename": "src/maglev/x64/maglev-assembler-x64-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-12T14:43:03Z",
+      "side": 1,
+      "message": "Yeah, much better name indeed, thanks :)",
+      "parentUuid": "87af1ecd_4a49a7f3",
       "range": {
         "startLine": 260,
         "startChar": 29,
