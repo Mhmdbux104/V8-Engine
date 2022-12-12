@@ -5,10 +5,12 @@
 #include "src/snapshot/read-only-deserializer.h"
 
 #include "src/api/api.h"
+#include "src/common/globals.h"
 #include "src/execution/v8threads.h"
 #include "src/heap/heap-inl.h"  // crbug.com/v8/8499
 #include "src/heap/read-only-heap.h"
 #include "src/objects/slots.h"
+#include "src/roots/static-roots.h"
 
 namespace v8 {
 namespace internal {
@@ -31,20 +33,28 @@ void ReadOnlyDeserializer::DeserializeIntoIsolate() {
 
   {
     ReadOnlyRoots roots(isolate());
+    if (V8_STATIC_ROOTS_BOOL) {
+      ro_heap->read_only_space()->InitFromMemoryDump(isolate(), source());
+      roots.InitFromStaticRootsTable(isolate()->cage_base());
+    } else {
+      roots.Iterate(this);
+    }
 
-    roots.Iterate(this);
     ro_heap->read_only_space()->RepairFreeSpacesAfterDeserialization();
 
-    // Deserialize the Read-only Object Cache.
-    for (;;) {
-      Object* object = ro_heap->ExtendReadOnlyObjectCache();
-      // During deserialization, the visitor populates the read-only object
-      // cache and eventually terminates the cache with undefined.
-      VisitRootPointer(Root::kReadOnlyObjectCache, nullptr,
-                       FullObjectSlot(object));
-      if (object->IsUndefined(roots)) break;
+    if (!V8_STATIC_ROOTS_BOOL) {
+      // Deserialize the Read-only Object Cache.
+      for (;;) {
+        Object* object = ro_heap->ExtendReadOnlyObjectCache();
+        // During deserialization, the visitor populates the read-only object
+        // cache and eventually terminates the cache with undefined.
+        VisitRootPointer(Root::kReadOnlyObjectCache, nullptr,
+                         FullObjectSlot(object));
+        if (object->IsUndefined(roots)) break;
+      }
+      DeserializeDeferredObjects();
     }
-    DeserializeDeferredObjects();
+
 #ifdef DEBUG
     roots.VerifyNameForProtectors();
 #endif
@@ -53,7 +63,7 @@ void ReadOnlyDeserializer::DeserializeIntoIsolate() {
 
   if (should_rehash()) {
     isolate()->heap()->InitializeHashSeed();
-    Rehash();
+    RehashReadOnly();
   }
 }
 
