@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50db464c_cf6fa434",
+        "filename": "tools/testrunner/testproc/stack_utils/custom_constants.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-12T09:15:49Z",
+      "side": 1,
+      "message": "This is copied but modified, would it make more since to make a PR on ClusterFuzz to allow it to accommodate our test case? (maybe we can do that to add logic for future cases also) What do you think?",
+      "parentUuid": "8496fcfc_1d4cf511",
+      "revId": "93001fa69a9adf2a903f91a61ffb0a4c83c15aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a63001e2_dcac78a4",
         "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
         "patchSetId": 12
@@ -48,6 +66,30 @@
       "writtenOn": "2022-12-09T16:48:19Z",
       "side": 1,
       "message": "nit: Let\u0027s just import SAN_STACK_FRAME_REGEX",
+      "range": {
+        "startLine": 10,
+        "startChar": 30,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "93001fa69a9adf2a903f91a61ffb0a4c83c15aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951553f9_357bd296",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-12T09:15:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a63001e2_dcac78a4",
       "range": {
         "startLine": 10,
         "startChar": 30,
@@ -71,6 +113,30 @@
       "writtenOn": "2022-12-09T16:48:19Z",
       "side": 1,
       "message": "I\u0027d remove this again. Tests are always executed with vpython3. If this string changes because the version changes, we\u0027d silently stop running tests.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "93001fa69a9adf2a903f91a61ffb0a4c83c15aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900e5073_268641b0",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-12T09:15:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e3df75d_79e01953",
       "range": {
         "startLine": 47,
         "startChar": 4,
@@ -118,6 +184,30 @@
       "side": 1,
       "message": "This looks like something is off with one of the regexpes. In the original code the function is called:\nClearCellRangeRelaxed",
       "parentUuid": "bedce8e3_726e64d5",
+      "range": {
+        "startLine": 3,
+        "startChar": 18,
+        "endLine": 3,
+        "endChar": 22
+      },
+      "revId": "93001fa69a9adf2a903f91a61ffb0a4c83c15aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d04f60_19b5040b",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/data_race_2.expected.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-12T09:15:49Z",
+      "side": 1,
+      "message": "I can fix that, but do you want the fix here or on ClusterFuzz repo? (see also comment on `tools/testrunner/testproc/stack_utils/custom_constants.py#7`)",
+      "parentUuid": "11fdf1d2_a124e51e",
       "range": {
         "startLine": 3,
         "startChar": 18,
