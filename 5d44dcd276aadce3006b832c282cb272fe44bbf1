@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b28438_60ad81b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-12-12T10:20:39Z",
+      "side": 1,
+      "message": "Morning Leszek, PTAL. This broke with https://chromium.googlesource.com/v8/v8/+/8ca9f77d0f7c2d5ec5ef8255b9689f5ac1c547a3 and would cause this DCHECK to fail: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-array-buffer-inl.h;l\u003d113;drc\u003d4b565358d6f4da5425813d8720cf077d40d33f56",
+      "revId": "5d44dcd276aadce3006b832c282cb272fe44bbf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
