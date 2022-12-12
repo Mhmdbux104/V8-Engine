@@ -580,6 +580,100 @@ class TypeInferenceReducer : public Next {
     current_block_ = new_block;
   }
 
+  template <size_t Bits, typename type_t = WordType<Bits>>
+  std::pair<Type, Type> ComputeRestrictionForWordTypes(const type_t& l,
+                                                       const type_t& r,
+                                                       bool then_branch,
+                                                       bool is_less_than,
+                                                       Zone* zone) {
+    using word_t = type_t::word_t;
+    Type l_restrict, r_restrict;
+    word_t l_min, l_max, r_min, r_max;
+
+    if (then_branch) {
+      l_min = 0;
+      l_max = r.unsigned_max();
+      r_min = l.unsigned_min();
+      r_max = std::numeric_limits<word_t>::max();
+      if (is_less_than) {
+        l_restrict = l_max == 0
+                         ? Type::None()
+                         : type_t::Range(l_min, next_smaller(l_max), zone);
+        r_restrict = r_min == std::numeric_limits<word_t>::max()
+                         ? Type::None()
+                         : type_t::Range(next_larger(r_min), r_max, zone);
+      } else {
+        l_restrict = type_t::Range(l_min, l_max, zone);
+        r_restrict = type_t::Range(r_min, r_max, zone);
+      }
+      return {l_restrict, r_restrict};
+    } else {
+      l_min = r.unsigned_min();
+      l_max = std::numeric_limits<word_t>::max();
+      r_min = 0;
+      r_max = l.unsigned_max();
+      if (is_less_than) {
+        l_restrict = type_t::Range(l_min, l_max, zone);
+        r_restrict = type_t::Range(r_min, r_max, zone);
+      } else {
+        l_restrict = l_min == std::numeric_limits<word_t>::max()
+                         ? Type::None()
+                         : type_t::Range(next_larger(l_min), l_max, zone);
+        r_restrict = r_max == 0 ? Type::None()
+                                : type_t::Range(0, next_smaller(r_max), zone);
+      }
+      return {l_restrict, r_restrict};
+    }
+  }
+
+  template <size_t Bits, typename type_t = FloatType<Bits>>
+  std::pair<Type, Type> ComputeRestrictionForFloatTypes(const type_t& l,
+                                                        const type_t& r,
+                                                        bool then_branch,
+                                                        bool is_less_than,
+                                                        Zone* zone) {
+    using float_t = type_t::float_t;
+    constexpr float_t inf = std::numeric_limits<float_t>::infinity();
+
+    Type l_restrict;
+    Type r_restrict;
+    float_t l_min, l_max, r_min, r_max;
+    if (then_branch) {
+      l_min = -inf;
+      l_max = r.max();
+      r_min = l.min();
+      r_max = inf;
+      if (is_less_than) {
+        l_restrict = l_max == -inf
+                         ? Type::None()
+                         : type_t::Range(l_min, next_smaller(l_max), zone);
+        r_restrict = r_min == inf
+                         ? Type::None()
+                         : type_t::Range(next_larger(r_min), r_max, zone);
+      } else {
+        l_restrict = type_t::Range(l_min, l_max, zone);
+        r_restrict = type_t::Range(r_min, r_max, zone);
+      }
+    } else {
+      l_min = r.min();
+      l_max = inf;
+      r_min = -inf;
+      r_max = l.max();
+      if (is_less_than) {
+        l_restrict = type_t::Range(l_min, l_max, type_t::kNaN, zone);
+        r_restrict = type_t::Range(r_min, r_max, type_t::kNaN, zone);
+      } else {
+        l_restrict = l_min == inf ? type_t::NaN()
+                                  : type_t::Range(next_larger(l_min), l_max,
+                                                  type_t::kNaN, zone);
+        r_restrict = r_max == -inf ? type_t::NaN()
+                                   : type_t::Range(r_min, next_smaller(r_max),
+                                                   type_t::kNaN, zone);
+      }
+    }
+    return {l_restrict, r_restrict};
+  }
+
   void RefineTypesAfterBranch(const BranchOp* branch, bool then_branch) {
     Zone* zone = Asm().graph_zone();
     // Inspect branch condition.
@@ -609,80 +703,49 @@ class TypeInferenceReducer : public Next {
           }
           Word32Type l = Typer::TruncateWord32Input(lhs, true, zone).AsWord32();
           Word32Type r = Typer::TruncateWord32Input(rhs, true, zone).AsWord32();
-          uint32_t l_min, l_max, r_min, r_max;
-          if (then_branch) {
-            l_min = 0;
-            l_max = r.unsigned_max();
-            r_min = l.unsigned_min();
-            r_max = std::numeric_limits<uint32_t>::max();
-            if (is_less_than) {
-              l_max = next_smaller(l_max);
-              r_min = next_larger(r_min);
-            }
-          } else {
-            l_min = r.unsigned_min();
-            l_max = std::numeric_limits<uint32_t>::max();
-            r_min = 0;
-            r_max = l.unsigned_max();
-            if (!is_less_than) {
-              l_min = next_larger(l_min);
-              r_max = next_smaller(r_max);
-            }
-          }
-          auto l_restrict = Word32Type::Range(l_min, l_max, zone);
-          auto r_restrict = Word32Type::Range(r_min, r_max, zone);
-          if (l_restrict.IsWord32() && lhs.IsWord64()) {
+          auto [l_restrict, r_restrict] = ComputeRestrictionForWordTypes<32>(
+              l, r, then_branch, is_less_than, zone);
+
+          if (l_restrict.IsNone()) {
+            l_refined = Type::None();
+          } else if (lhs.IsWord64()) {
             l_refined = Word64Type::Intersect(
                 lhs.AsWord64(),
                 Typer::ExtendWord32ToWord64(l_restrict.AsWord32(), zone),
                 Type::ResolutionMode::kOverApproximate, zone);
           } else {
             l_refined = Word32Type::Intersect(
-                l, l_restrict, Type::ResolutionMode::kOverApproximate, zone);
+                l, l_restrict.AsWord32(),
+                Type::ResolutionMode::kOverApproximate, zone);
           }
-          if (r_restrict.IsWord32() && rhs.IsWord64()) {
+
+          if (r_restrict.IsNone()) {
+            r_refined = Type::None();
+          } else if (rhs.IsWord64()) {
             r_refined = Word64Type::Intersect(
                 rhs.AsWord64(),
                 Typer::ExtendWord32ToWord64(r_restrict.AsWord32(), zone),
                 Type::ResolutionMode::kOverApproximate, zone);
           } else {
             r_refined = Word32Type::Intersect(
-                r, r_restrict, Type::ResolutionMode::kOverApproximate, zone);
+                r, r_restrict.AsWord32(),
+                Type::ResolutionMode::kOverApproximate, zone);
           }
           break;
         }
         case RegisterRepresentation::Float64(): {
-          constexpr double infty = std::numeric_limits<double>::infinity();
           Float64Type l = lhs.AsFloat64();
           Float64Type r = rhs.AsFloat64();
-          double l_min, l_max, r_min, r_max;
-          uint32_t special_values = Float64Type::kNoSpecialValues;
-          if (then_branch) {
-            l_min = -infty;
-            l_max = r.max();
-            r_min = l.min();
-            r_max = infty;
-            if (is_less_than) {
-              l_max = next_smaller(l_max);
-              r_min = next_larger(r_min);
-            }
-          } else {
-            l_min = r.min();
-            l_max = infty;
-            r_min = -infty;
-            r_max = l.max();
-            special_values = Float64Type::kNaN;
-            if (!is_less_than) {
-              l_min = next_larger(l_min);
-              r_max = next_smaller(r_max);
-            }
-          }
-          auto l_restrict =
-              Float64Type::Range(l_min, l_max, special_values, zone);
-          auto r_restrict =
-              Float64Type::Range(r_min, r_max, special_values, zone);
-          l_refined = Float64Type::Intersect(l, l_restrict, zone);
-          r_refined = Float64Type::Intersect(r, r_restrict, zone);
+          auto [l_restrict, r_restrict] = ComputeRestrictionForFloatTypes<64>(
+              l, r, then_branch, is_less_than, zone);
+          l_refined =
+              l_restrict.IsNone()
+                  ? Type::None()
+                  : Float64Type::Intersect(l, l_restrict.AsFloat64(), zone);
+          r_refined =
+              l_restrict.IsNone()
+                  ? Type::None()
+                  : Float64Type::Intersect(r, r_restrict.AsFloat64(), zone);
           break;
         }
         default:
