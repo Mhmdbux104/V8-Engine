@@ -128,7 +128,7 @@ namespace internal {
     defined(V8_INTL_SUPPORT)
 // TODO(olivf, v8:13466): Add build infra to conveniently re-regenerate the
 // static roots table and then enable it.
-#define V8_STATIC_ROOTS_BOOL false
+#define V8_STATIC_ROOTS_BOOL true
 #else
 #define V8_STATIC_ROOTS_BOOL false
 #endif
