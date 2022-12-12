@@ -30,6 +30,9 @@
 
 namespace v8 {
 namespace internal {
+
+enum Condition : uint8_t;
+
 namespace maglev {
 
 class BasicBlock;
@@ -386,6 +389,8 @@ class TerminalControlNode;
 class ValueNode;
 
 enum class ValueRepresentation : uint8_t { kTagged, kInt32, kUint32, kFloat64 };
+
+constexpr Condition ConditionFor(Operation cond);
 
 inline std::ostream& operator<<(std::ostream& os,
                                 const ValueRepresentation& repr) {
