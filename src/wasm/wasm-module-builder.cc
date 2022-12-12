@@ -304,11 +304,12 @@ void WasmModuleBuilder::AddDataSegment(const byte* data, uint32_t size,
   }
 }
 
+// TODO(7748): Allow final types here, in AddStructType and AddArrayType.
 uint32_t WasmModuleBuilder::ForceAddSignature(const FunctionSig* sig,
                                               uint32_t supertype) {
   uint32_t index = static_cast<uint32_t>(types_.size());
   signature_map_.emplace(*sig, index);
-  types_.emplace_back(sig, supertype);
+  types_.emplace_back(sig, supertype, v8_flags.wasm_final_types);
   return index;
 }
 
@@ -330,13 +331,13 @@ uint32_t WasmModuleBuilder::AddException(const FunctionSig* type) {
 uint32_t WasmModuleBuilder::AddStructType(StructType* type,
                                           uint32_t supertype) {
   uint32_t index = static_cast<uint32_t>(types_.size());
-  types_.emplace_back(type, supertype);
+  types_.emplace_back(type, supertype, v8_flags.wasm_final_types);
   return index;
 }
 
 uint32_t WasmModuleBuilder::AddArrayType(ArrayType* type, uint32_t supertype) {
   uint32_t index = static_cast<uint32_t>(types_.size());
-  types_.emplace_back(type, supertype);
+  types_.emplace_back(type, supertype, v8_flags.wasm_final_types);
   return index;
 }
 

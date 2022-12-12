@@ -582,15 +582,15 @@ class ModuleDecoderTemplate : public Decoder {
     switch (kind) {
       case kWasmFunctionTypeCode: {
         const FunctionSig* sig = consume_sig(&module_->signature_zone);
-        return {sig, kNoSuperType};
+        return {sig, kNoSuperType, v8_flags.wasm_final_types};
       }
       case kWasmStructTypeCode: {
         const StructType* type = consume_struct(&module_->signature_zone);
-        return {type, kNoSuperType};
+        return {type, kNoSuperType, v8_flags.wasm_final_types};
       }
       case kWasmArrayTypeCode: {
         const ArrayType* type = consume_array(&module_->signature_zone);
-        return {type, kNoSuperType};
+        return {type, kNoSuperType, v8_flags.wasm_final_types};
       }
       default:
         tracer_.NextLine();
@@ -602,8 +602,12 @@ class ModuleDecoderTemplate : public Decoder {
   TypeDefinition consume_subtype_definition() {
     DCHECK(enabled_features_.has_gc());
     uint8_t kind = read_u8<Decoder::FullValidationTag>(pc(), "type kind");
-    if (kind == kWasmSubtypeCode) {
-      consume_bytes(1, " subtype, ", tracer_);
+    if (kind == kWasmSubtypeCode ||
+        (v8_flags.wasm_final_types && kind == kWasmSubtypeFinalCode)) {
+      consume_bytes(1,
+                    kind == kWasmSubtypeCode ? " subtype extensible, "
+                                             : " subtype final, ",
+                    tracer_);
       constexpr uint32_t kMaximumSupertypes = 1;
       uint32_t supertype_count =
           consume_count("supertype count", kMaximumSupertypes);
@@ -616,6 +620,7 @@ class ModuleDecoderTemplate : public Decoder {
       }
       TypeDefinition type = consume_base_type_definition();
       type.supertype = supertype;
+      type.is_final = kind == kWasmSubtypeFinalCode;
       return type;
     } else {
       return consume_base_type_definition();
@@ -645,7 +650,7 @@ class ModuleDecoderTemplate : public Decoder {
             consume_bytes(1, "function");
             const FunctionSig* sig = consume_sig(&module_->signature_zone);
             if (!ok()) break;
-            module_->types[i] = {sig, kNoSuperType};
+            module_->types[i] = {sig, kNoSuperType, v8_flags.wasm_final_types};
             type_canon->AddRecursiveGroup(module_.get(), 1, i);
             break;
           }

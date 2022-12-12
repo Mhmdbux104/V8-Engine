@@ -32,7 +32,8 @@ void DefineStruct(WasmModule* module, std::initializer_list<FieldInit> fields,
   for (FieldInit field : fields) {
     builder.AddField(field.first, field.second);
   }
-  module->add_struct_type(builder.Build(), supertype);
+  module->add_struct_type(builder.Build(), supertype,
+                          v8_flags.wasm_final_types);
   if (in_singleton_rec_group) {
     GetTypeCanonicalizer()->AddRecursiveGroup(module, 1);
   }
@@ -43,7 +44,7 @@ void DefineArray(WasmModule* module, FieldInit element_type,
                  bool in_singleton_rec_group = true) {
   module->add_array_type(module->signature_zone.New<ArrayType>(
                              element_type.first, element_type.second),
-                         supertype);
+                         supertype, v8_flags.wasm_final_types);
   if (in_singleton_rec_group) {
     GetTypeCanonicalizer()->AddRecursiveGroup(module, 1);
   }
@@ -55,7 +56,8 @@ void DefineSignature(WasmModule* module,
                      uint32_t supertype = kNoSuperType,
                      bool in_singleton_rec_group = true) {
   module->add_signature(
-      FunctionSig::Build(&module->signature_zone, returns, params), supertype);
+      FunctionSig::Build(&module->signature_zone, returns, params), supertype,
+      v8_flags.wasm_final_types);
   if (in_singleton_rec_group) {
     GetTypeCanonicalizer()->AddRecursiveGroup(module, 1);
   }
