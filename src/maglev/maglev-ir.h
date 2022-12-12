@@ -28,6 +28,8 @@
 #include "src/zone/zone-handle-set.h"
 #include "src/zone/zone.h"
 
+enum Condition : unsigned int;
+
 namespace v8 {
 namespace internal {
 namespace maglev {
@@ -386,6 +388,8 @@ class TerminalControlNode;
 class ValueNode;
 
 enum class ValueRepresentation : uint8_t { kTagged, kInt32, kUint32, kFloat64 };
+
+constexpr Condition ConditionFor(Operation cond);
 
 inline std::ostream& operator<<(std::ostream& os,
                                 const ValueRepresentation& repr) {
