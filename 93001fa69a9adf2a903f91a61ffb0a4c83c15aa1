@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81efbc0e_41f78447",
+        "filename": "tools/testrunner/testproc/stack_utils/custom_constants.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-12T10:18:29Z",
+      "side": 1,
+      "message": "I have removed this logic and we will check how to address it in a future CL.",
+      "parentUuid": "50db464c_cf6fa434",
+      "revId": "93001fa69a9adf2a903f91a61ffb0a4c83c15aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a63001e2_dcac78a4",
@@ -208,6 +226,30 @@
       "side": 1,
       "message": "I can fix that, but do you want the fix here or on ClusterFuzz repo? (see also comment on `tools/testrunner/testproc/stack_utils/custom_constants.py#7`)",
       "parentUuid": "11fdf1d2_a124e51e",
+      "range": {
+        "startLine": 3,
+        "startChar": 18,
+        "endLine": 3,
+        "endChar": 22
+      },
+      "revId": "93001fa69a9adf2a903f91a61ffb0a4c83c15aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98edd461_448d7f98",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/data_race_2.expected.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-12T10:18:29Z",
+      "side": 1,
+      "message": "I have removed the logic that processes this to be added in a future CL.",
+      "parentUuid": "24d04f60_19b5040b",
       "range": {
         "startLine": 3,
         "startChar": 18,

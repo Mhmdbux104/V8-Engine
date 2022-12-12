@@ -255,6 +255,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "627b298c_3f19d5f4",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/data_race.expected.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-12T10:18:29Z",
+      "side": 1,
+      "message": "I have removed the logic that processes this case in order for it to be added in a future CL.",
+      "parentUuid": "e5f88d33_620c732c",
+      "range": {
+        "startLine": 3,
+        "startChar": 18,
+        "endLine": 3,
+        "endChar": 33
+      },
+      "revId": "2b813eec86437edbc56857ac9aa50de937d418f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94be54b3_b697125a",

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf11c807_67837b32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-12T10:18:29Z",
+      "side": 1,
+      "message": "PTAL, remvoed the logic that processes the cases that have issues to be added in a separate CL. If the structure analyses, import and testing is good I suggest we merge this CL and then we can add logic in future CLs",
+      "revId": "6aad655ffe68f5dfaec1e05b4e9346fb4ed4240b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
