@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f32c642_9a220b00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-12T15:49:41Z",
+      "side": 1,
+      "message": "We mark the function for optimization before deopting in synchronous mode. Otherwise it is clear that it will opt in Ignition.\nPTAL!",
+      "revId": "902b4447615283a20054385489939f3091090cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
