@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f489ff_95d705cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-12-12T19:27:23Z",
+      "side": 1,
+      "message": "The Linux64 debug fyi bot started seeing check failures in ArrayBuffer code starting at this CL:\n\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20fyi/25370/overview\n\nFailures seem to be related to a snapshots. Please take a look!",
+      "revId": "3f17de8d3aa447cbedd8047efb90086b936f8d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
