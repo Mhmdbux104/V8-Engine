@@ -16,6 +16,92 @@
       "message": "Thanks for the review. \nI\u0027ve cleaned up this scratch register mess :D\nPlease take another look :)",
       "revId": "ff23384fd7e468fa3390691e9791682fdb1da8de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "421e473d_a6c43d2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-12T14:53:50Z",
+      "side": 1,
+      "message": "Nice! Still some little issues...",
+      "revId": "ff23384fd7e468fa3390691e9791682fdb1da8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40661807_6cc80154",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-12T14:53:50Z",
+      "side": 1,
+      "message": "I think this is 32bits. You should use AcquireW then.",
+      "range": {
+        "startLine": 130,
+        "startChar": 14,
+        "endLine": 130,
+        "endChar": 55
+      },
+      "revId": "ff23384fd7e468fa3390691e9791682fdb1da8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0efb5bf9_bdf6bd03",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-12T14:53:50Z",
+      "side": 1,
+      "message": "The same here, I think this is 32bits. You should use AcquireW then.",
+      "range": {
+        "startLine": 159,
+        "startChar": 8,
+        "endLine": 159,
+        "endChar": 67
+      },
+      "revId": "ff23384fd7e468fa3390691e9791682fdb1da8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a299d5c_4e20b5ef",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-12T14:53:50Z",
+      "side": 1,
+      "message": "Nit: do we need that?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 29
+      },
+      "revId": "ff23384fd7e468fa3390691e9791682fdb1da8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
