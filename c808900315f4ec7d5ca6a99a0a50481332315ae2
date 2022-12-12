@@ -70,6 +70,30 @@
       },
       "revId": "c808900315f4ec7d5ca6a99a0a50481332315ae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1001e05_f92f9ffd",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 7
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-12T13:00:11Z",
+      "side": 1,
+      "message": "After adding `benchmarks` and `test262` now the run took `47:11` (https://ci.chromium.org/ui/p/v8/builders/try/v8_linux64_tsan_rel/b8795445266658486753/overview) is this an acceptable time? If yes we can start adding this as a new builder.",
+      "parentUuid": "94004e58_0351b69e",
+      "range": {
+        "startLine": 640,
+        "startChar": 5,
+        "endLine": 640,
+        "endChar": 10
+      },
+      "revId": "c808900315f4ec7d5ca6a99a0a50481332315ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
