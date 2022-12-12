@@ -778,6 +778,26 @@ builtin BigIntShiftRight(implicit context: Context)(
   }
 }
 
+builtin BigIntEqual(implicit context: Context)(x: BigInt, y: BigInt): int32 {
+  if (ReadBigIntSign(x) != ReadBigIntSign(y)) {
+    return 0;
+  }
+
+  const xlength = ReadBigIntLength(x);
+  const ylength = ReadBigIntLength(y);
+  if (xlength != ylength) {
+    return 0;
+  }
+
+  for (let i: intptr = 0; i < xlength; ++i) {
+    if (LoadBigIntDigit(x, i) != LoadBigIntDigit(y, i)) {
+      return 0;
+    }
+  }
+
+  return 1;
+}
+
 builtin BigIntUnaryMinus(implicit context: Context)(bigint: BigInt): BigInt {
   const length = ReadBigIntLength(bigint);
 
