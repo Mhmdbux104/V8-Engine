@@ -16,6 +16,40 @@
       "message": "PTAL,\n\nmichael at serializer/* and heap/*\nishell, since I moved RehashReadOnly to ReadOnlyDeserializer, serializer.h dropped from the CL",
       "revId": "802c7906feba3c0095339a9581f93eeb16133474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89f9677_bb4fb225",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-12T16:00:21Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "802c7906feba3c0095339a9581f93eeb16133474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "814d28bf_f6f7b7d5",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-12T16:00:21Z",
+      "side": 1,
+      "message": "Please turn it to regular if as you do in all the other places.",
+      "revId": "802c7906feba3c0095339a9581f93eeb16133474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
