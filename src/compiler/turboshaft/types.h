@@ -12,6 +12,7 @@
 #include "src/base/logging.h"
 #include "src/base/small-vector.h"
 #include "src/common/globals.h"
+#include "src/compiler/turboshaft/fast-hash.h"
 #include "src/objects/turboshaft-types.h"
 #include "src/utils/ostreams.h"
 #include "src/zone/zone-containers.h"
@@ -179,6 +180,7 @@ class V8_EXPORT_PRIVATE Type {
 
   // Comparison
   bool Equals(const Type& other) const;
+  bool IsSubtypeOf(const Type& other) const;
 
   // Printing
   void PrintTo(std::ostream& stream) const;
@@ -190,6 +192,8 @@ class V8_EXPORT_PRIVATE Type {
   }
 
   // Other functions
+  static base::Optional<Type> ParseFromString(const std::string_view& str,
+                                              Zone* zone);
   Handle<TurboshaftType> AllocateOnHeap(Factory* factory) const;
 
  protected:
@@ -215,16 +219,22 @@ class V8_EXPORT_PRIVATE Type {
     return *reinterpret_cast<const Payload*>(&payload_[0]);
   }
 
-  Kind kind_;
-  uint8_t sub_kind_;
-  uint8_t set_size_;
-  uint8_t reserved_;
-  uint32_t bitfield_;
+  union {
+    struct {
+      Kind kind_;
+      uint8_t sub_kind_;
+      uint8_t set_size_;
+      uint8_t reserved_;
+      uint32_t bitfield_;
+    };
+    uint64_t header_;
+  };
 
  private:
   // Access through payload<>().
   uint64_t payload_[2];  // Type specific data
 
+  friend struct fast_hash<Type>;
   explicit Type(Kind kind) : Type(kind, 0, 0, 0, 0, detail::Payload_Empty{}) {
     DCHECK(kind == Kind::kInvalid || kind == Kind::kNone || kind == Kind::kAny);
   }
@@ -387,7 +397,8 @@ class WordType : public Type {
 
   // Misc
   bool Contains(word_t value) const;
-  bool Equals(const WordType<Bits>& other) const;
+  bool Equals(const WordType& other) const;
+  bool IsSubtypeOf(const WordType& other) const;
   static WordType LeastUpperBound(const WordType& lhs, const WordType& rhs,
                                   Zone* zone);
   static Type Intersect(const WordType& lhs, const WordType& rhs,
@@ -588,6 +599,7 @@ class FloatType : public Type {
   // Misc
   bool Contains(float_t value) const;
   bool Equals(const FloatType& other) const;
+  bool IsSubtypeOf(const FloatType& other) const;
   static FloatType LeastUpperBound(const FloatType& lhs, const FloatType& rhs,
                                    Zone* zone);
   static Type Intersect(const FloatType& lhs, const FloatType& rhs, Zone* zone);
@@ -638,6 +650,13 @@ inline std::ostream& operator<<(std::ostream& stream, const Type& type) {
 inline bool operator==(const Type& lhs, const Type& rhs) {
   return lhs.Equals(rhs);
 }
+
+template <>
+struct fast_hash<Type> {
+  size_t operator()(const Type& v) const {
+    return fast_hash_combine(v.header_, v.payload_[0], v.payload_[1]);
+  }
+};
 
 }  // namespace v8::internal::compiler::turboshaft
 
