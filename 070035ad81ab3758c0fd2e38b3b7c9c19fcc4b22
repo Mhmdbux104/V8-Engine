@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7e518f4_d685081d",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-12T13:36:48Z",
+      "side": 1,
+      "message": "You didn\u0027t answer yet if you have tested this using python3 locally. Please do a local test run with this CL before landing to ensure it doesn\u0027t break for developers.\n\nI also wonder if we should have a bot only testing with python3, since now code paths can be different?",
+      "parentUuid": "6df130a4_ed202f43",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "070035ad81ab3758c0fd2e38b3b7c9c19fcc4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35a6e6f5_90d3c486",
         "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
         "patchSetId": 11
