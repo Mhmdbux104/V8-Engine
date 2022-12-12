@@ -4,3 +4,7 @@
 
 // Original: mjsunit/mjsunit.js
 var fakeMjsunit = 'fake';
+
+// Original: mjsunit/test_load_self.js
+
+// Original: mjsunit/test_load_self.js

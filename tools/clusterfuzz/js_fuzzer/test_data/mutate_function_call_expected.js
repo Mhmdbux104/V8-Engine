@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// Original: mutate_function_call.js
+
 %PrepareFunctionForOptimization(__f_0);
 
 __f_0(1);
@@ -9,8 +11,6 @@ __f_0(1);
 __f_0(1);
 
 %OptimizeFunctionOnNextCall(__f_0);
-
-// Original: mutate_function_call.js
 
 /* FunctionCallMutator: Optimizing __f_0 */
 __f_0(1);

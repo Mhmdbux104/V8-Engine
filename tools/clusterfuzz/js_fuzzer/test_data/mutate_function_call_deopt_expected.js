@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-var _temp, _temp2;
-
 // Original: mutate_function_call.js
+
+var _temp, _temp2;
 
 /* FunctionCallMutator: Deoptimizing __f_0 */
 __f_0(1);

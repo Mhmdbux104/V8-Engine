@@ -2,10 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// Original: mutate_function_call.js
+
 /* FunctionCallMutator: Compiling baseline __f_0 */
 %CompileBaseline(__f_0);
 
-// Original: mutate_function_call.js
 __f_0(1);
 
 a = (

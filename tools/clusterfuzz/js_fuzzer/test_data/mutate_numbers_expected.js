@@ -5,6 +5,7 @@
 'use strict';
 
 // Original: mutate_numbers.js
+
 function foo() {
   let a =
   /* NumberMutator: Replaced 123 with -5 */

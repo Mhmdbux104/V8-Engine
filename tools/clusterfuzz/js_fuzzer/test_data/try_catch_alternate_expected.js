@@ -3,8 +3,8 @@
 // found in the LICENSE file.
 
 /* AddTryCatchMutator: Target skip probability 0.9 and toplevel probability 0.9 */
-
 // Original: try_catch.js
+
 function blah() {
   try {
     var a = 10;

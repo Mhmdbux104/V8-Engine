@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 // Original: try_catch.js
+
 function blah() {
   try {
     try {

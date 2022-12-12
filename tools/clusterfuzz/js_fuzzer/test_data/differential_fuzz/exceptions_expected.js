@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 // Original: differential_fuzz/exceptions.js
+
 try {
   let __v_0 = boom;
 } catch (e) {

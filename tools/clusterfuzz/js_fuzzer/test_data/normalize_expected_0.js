@@ -5,6 +5,7 @@
 'use strict';
 
 // Original: normalize.js
+
 class __c_0 {
   constructor() {
     this.abc = 789;

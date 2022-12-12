@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 // Original: mutate_variables.js
+
 function __f_0(__v_10, __v_11) {
   let __v_4 = 4;
   let __v_5 = 5;
