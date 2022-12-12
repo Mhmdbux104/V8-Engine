@@ -115,7 +115,8 @@ inline void MaglevAssembler::Move(Register dst, Smi src) {
   MacroAssembler::Move(dst, src);
 }
 inline void MaglevAssembler::Move(Register dst, ExternalReference src) {
-  MacroAssembler::Move(dst, src);
+  UseScratchRegisterScope temps(this);
+  Ldr(dst, ExternalReferenceAsOperand(src, temps.AcquireX()));
 }
 inline void MaglevAssembler::Move(Register dst, Register src) {
   MacroAssembler::Move(dst, src);
