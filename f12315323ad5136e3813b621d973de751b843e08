@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d03a28f_8f193de4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4130,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-12T11:53:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0715b334_4195caf2",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa50266d_7a8fb5de",
@@ -300,6 +318,24 @@
       "side": 1,
       "message": "This is actually what RepairFreeSpacesAfterDeserialization takes care of.",
       "parentUuid": "ea2d1586_5ebd1ff4",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6956b5_81282bd9",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-12T11:53:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "97810b3c_de4e1820",
       "revId": "f12315323ad5136e3813b621d973de751b843e08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -680,6 +716,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70990fd2_ac36ed14",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-12T11:53:37Z",
+      "side": 1,
+      "message": "Ah, ok. Then please move the `RehashReadOnly` from the base class to `ReadOnlyDeserializer`.",
+      "parentUuid": "96550928_02d6e5ed",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e7b177d_d8f7529c",
         "filename": "src/snapshot/read-only-serializer.cc",
         "patchSetId": 12
@@ -750,6 +804,30 @@
       "side": 1,
       "message": "For context, the line was:\n\nv8heapconstants.py:\n```\n- 0x00000000: \"read_only_space\",\n+ 0x00080000: \"read_only_space\",\n```\n\nThe change disappears from the CL for now since I am gonna land first with the mode disabled.\n\nBut the reason it happens is here:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/isolate.cc;l\u003d4276?q\u003disolate.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F\n\nOn initial isolate creation from scratch we allocate the semi-spaces first and then start creating read-only objects. Thus the r/o page is not the first one allocated.\n\nHowever, when we initialize an isolate from a snapshot then `ReadOnlyHeap::SetUp` deserializes it, creates all read-only pages. Therefore they land before the semi-spaces.",
       "parentUuid": "f68182e1_f8657413",
+      "range": {
+        "startLine": 585,
+        "startChar": 2,
+        "endLine": 585,
+        "endChar": 12
+      },
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce42ba87_d8a99c33",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-12T11:53:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d23b4a8a_8d972b7a",
       "range": {
         "startLine": 585,
         "startChar": 2,

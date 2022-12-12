@@ -16,6 +16,46 @@
       "message": "PTAL,\n\nas discussed offline, I changed this CL to keep the static roots mode disabled for now. I added an argument to mksnapshot that specifies where to write the static roots table. Also, converted some `#if V8_STATIC_ROOTS_BOOL` to `if (...)` to prevent bitrot of the disabled code.",
       "revId": "f5c33425f79969a181f52330b74e37cc864108b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fbee8de_68f0a703",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-12T11:53:37Z",
+      "side": 1,
+      "message": "If you hoist loading instance_type from the next if to here then you can use `InstanceTypeChecker::IsInternalizedString(instance_type)`.",
+      "range": {
+        "startLine": 227,
+        "startChar": 10,
+        "endLine": 227,
+        "endChar": 39
+      },
+      "revId": "f5c33425f79969a181f52330b74e37cc864108b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ca104cd_75338c6e",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-12T11:53:37Z",
+      "side": 1,
+      "message": "While you are here: // DEBUG",
+      "revId": "f5c33425f79969a181f52330b74e37cc864108b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

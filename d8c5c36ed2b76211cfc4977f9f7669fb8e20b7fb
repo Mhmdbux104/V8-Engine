@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "298a30f6_52f7d971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-12T11:53:37Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "d8c5c36ed2b76211cfc4977f9f7669fb8e20b7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b06246_d2e7e6b1",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-12T11:53:37Z",
+      "side": 1,
+      "message": "Please consider duplicating this line in the above then/else blocks and combining the below block with the else.",
+      "revId": "d8c5c36ed2b76211cfc4977f9f7669fb8e20b7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ec5bb3_7e9902f8",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-12T11:53:37Z",
+      "side": 1,
+      "message": "I think this parameter is not necessary.",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "d8c5c36ed2b76211cfc4977f9f7669fb8e20b7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c7663b_dc224ee7",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-12T11:53:37Z",
+      "side": 1,
+      "message": "Just `RootIndex::kReadOnlyRootsCount`.",
+      "range": {
+        "startLine": 23,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 71
+      },
+      "revId": "d8c5c36ed2b76211cfc4977f9f7669fb8e20b7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac27fcc7_64628a6a",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-12T11:53:37Z",
+      "side": 1,
+      "message": "CHECK_EQ",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "d8c5c36ed2b76211cfc4977f9f7669fb8e20b7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
