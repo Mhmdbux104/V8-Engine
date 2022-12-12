@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a229446_a3288e33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-12T08:11:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the rule for putting things in macro-assembler vs maglev-assembler, so please let me know if some things I\u0027ve put in one should be in the other.\nAlso, in order to have the same x64 and arm64 implementation of BranchIfInt32Compare, I\u0027ve introduced a CmpL function for arm64, which might sound a bit dubious. Let me know if you have issues with that :D",
+      "revId": "bf97f3c933efe011868a8da1527d653853812d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
