@@ -33,6 +33,46 @@
       "message": "+Maya, as compiler owner",
       "revId": "af3383084e5f94768adfbadd903759346efbd04b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bdd62dd_83fe7850",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-12T15:58:12Z",
+      "side": 1,
+      "message": "LGTM with a nit. Thanks for picking this up!",
+      "revId": "af3383084e5f94768adfbadd903759346efbd04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7608ac8_1738f817",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5343,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-12-12T15:58:12Z",
+      "side": 1,
+      "message": "nit: the name by a `TODO` is supposed to be the person who knows more. It doesn\u0027t constitute assignment of a task. So feel free to put yourself :)",
+      "range": {
+        "startLine": 5343,
+        "startChar": 16,
+        "endLine": 5343,
+        "endChar": 24
+      },
+      "revId": "af3383084e5f94768adfbadd903759346efbd04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
