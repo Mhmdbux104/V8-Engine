@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ed87d0_0c03d89b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-12T14:37:46Z",
+      "side": 1,
+      "message": "PTAL. Carl, you work on general fuzzer improvements right? Maybe you could have a look here, too.\n\nLiviu, Al, you\u0027ve reviewed some js-fuzzer patches 2 years ago... that\u0027s when we worked on this last...",
+      "revId": "477cfa98215162badd1d5478cdd41371a1951cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef35e26_ff48a8d3",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_mutation_order.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-12T14:37:46Z",
+      "side": 1,
+      "message": "This mutator is buggy and very chatty and off in most test cases.",
+      "range": {
+        "startLine": 33,
+        "startChar": 31,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "477cfa98215162badd1d5478cdd41371a1951cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6b44c2_f227ac12",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutation_order/output_expected.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-12T14:37:46Z",
+      "side": 1,
+      "message": "Here is an example for another mutation impacting the V8 optimization pattern that was inserted before.",
+      "range": {
+        "startLine": 434,
+        "startChar": 4,
+        "endLine": 434,
+        "endChar": 9
+      },
+      "revId": "477cfa98215162badd1d5478cdd41371a1951cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32bf45a3_3a23b66b",
+        "filename": "tools/clusterfuzz/js_fuzzer/tools/run_one.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-12T14:37:46Z",
+      "side": 1,
+      "message": "Fly by fix. This din\u0027t work with Python3.",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "477cfa98215162badd1d5478cdd41371a1951cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

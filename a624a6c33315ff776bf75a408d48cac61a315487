@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "666a2a4d_878241ac",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-12T14:37:46Z",
+      "side": 1,
+      "message": "Keeping try-catch separately, since it always needs to run in the end once.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 53
+      },
+      "revId": "a624a6c33315ff776bf75a408d48cac61a315487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547bf133_967b52e7",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutation_order/input.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-12T14:37:46Z",
+      "side": 1,
+      "message": "This file just aims at having enough code, so that the pseudo random execution of mutation runs into a few interesting cases. E.g. manipulating arguments in the \n\n%Prep(foo);foo(N);foo(N);%Opt(foo);foo(N);\n\npattern.",
+      "revId": "a624a6c33315ff776bf75a408d48cac61a315487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8561df2_4f6dd1bc",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutation_order/output_expected.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-12T14:37:46Z",
+      "side": 1,
+      "message": "The exact content of this file doesn\u0027t really matter. It has a few interesting case and a ton of not-interesting ones. It is however hard to deterministically test only a particular route in the fuzzer.",
+      "revId": "a624a6c33315ff776bf75a408d48cac61a315487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
