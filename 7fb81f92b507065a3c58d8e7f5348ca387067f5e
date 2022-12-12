@@ -16,6 +16,23 @@
       "message": "Andreas, PTAL.\nDaniel FYI, since we discussed this yesterday.",
       "revId": "7fb81f92b507065a3c58d8e7f5348ca387067f5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "249d002a_66766f0f",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-12T16:19:55Z",
+      "side": 1,
+      "message": "We would consider it a bug at the moment if we actually ever reach this point, would we not? Should we not add a CHECK here instead to detect this unwanted behavior?\n\nIf we reach this point e.g. for eager compilation, would it not be more efficient if we validate the whole module upfront?\n\nIf this code here is just for lazy validation, could we then add a CHECK that the validation here is only called with --wasm-lazy-validation?",
+      "revId": "7fb81f92b507065a3c58d8e7f5348ca387067f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
