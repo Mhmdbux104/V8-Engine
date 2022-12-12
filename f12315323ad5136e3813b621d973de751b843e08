@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d092cb9_89fccb3f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb8b4fff_8a109f13",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1fc4a6c_bd1e4981",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-12-09T14:16:29Z",
       "side": 1,
       "message": "I think it would be better if mksnapshot always generated this file and then we could check if the auto-generated one still matches the one in the `src` and then either complain or autoupdate it.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0715b334_4195caf2",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4130,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "New strategy (partialy tbd in follow up cl): keep verify here. but instead of generating the table, suggest the user to recompile without static roots and regenerate the table. (there will be a special compile target for this). Generating the table from an inconsistent isolate seems dangerous anyway.",
+      "parentUuid": "a1fc4a6c_bd1e4981",
       "revId": "f12315323ad5136e3813b621d973de751b843e08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43cc658_e52ac37a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4142,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa50266d_7a8fb5de",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "881f146e_fba6b0dd",
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0206ef92_47747ea7",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "881f146e_fba6b0dd",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c06b07de_3201d0e6",
@@ -116,6 +188,30 @@
       "writtenOn": "2022-12-09T14:16:29Z",
       "side": 1,
       "message": "CHECK_LE",
+      "range": {
+        "startLine": 784,
+        "startChar": 4,
+        "endLine": 784,
+        "endChar": 9
+      },
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6581ccd_8efe8a13",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c06b07de_3201d0e6",
       "range": {
         "startLine": 784,
         "startChar": 4,
@@ -149,6 +245,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd7aa0e_902c5df9",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea847b71_1d304e8c",
+      "range": {
+        "startLine": 792,
+        "startChar": 21,
+        "endLine": 792,
+        "endChar": 47
+      },
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea2d1586_5ebd1ff4",
@@ -168,6 +288,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97810b3c_de4e1820",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "This is actually what RepairFreeSpacesAfterDeserialization takes care of.",
+      "parentUuid": "ea2d1586_5ebd1ff4",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f7e3119_5e176610",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 12
@@ -179,6 +317,24 @@
       "writtenOn": "2022-12-09T14:16:29Z",
       "side": 1,
       "message": "Please add a sanity `CHECK_LT(obj.Size(), required);`.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e2221e2_b9177bf3",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f7e3119_5e176610",
       "revId": "f12315323ad5136e3813b621d973de751b843e08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +362,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "336ab86d_b096f82f",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c713b21a_728b4cbd",
+      "range": {
+        "startLine": 939,
+        "startChar": 67,
+        "endLine": 939,
+        "endChar": 69
+      },
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "210edebd_f5303332",
@@ -219,6 +399,24 @@
       "writtenOn": "2022-12-09T14:16:29Z",
       "side": 1,
       "message": "I think we should have this implementation in a separate `roots-gen.cc` file which is included into mksnapshot but not into the main build (see `v8_initializers` in BUILD.gn).",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4b3e9c_b0579fa8",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "210edebd_f5303332",
       "revId": "f12315323ad5136e3813b621d973de751b843e08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -240,6 +438,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1056f676_74edbb7d",
+        "filename": "src/roots/static-roots.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5083ba2b_c5ac8727",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50817469_97ee8ece",
@@ -253,6 +469,24 @@
       "writtenOn": "2022-12-09T14:16:29Z",
       "side": 1,
       "message": "Incomplete comment.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9317c1f_7b032c9c",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50817469_97ee8ece",
       "revId": "f12315323ad5136e3813b621d973de751b843e08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -280,6 +514,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccfc440b_cc4d46a4",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66a38c6_43873930",
+      "range": {
+        "startLine": 228,
+        "startChar": 48,
+        "endLine": 228,
+        "endChar": 56
+      },
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "757c029d_a5ebf2a1",
@@ -293,6 +551,24 @@
       "writtenOn": "2022-12-09T14:16:29Z",
       "side": 1,
       "message": "Please update the comment re RO roots mode.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26262851_76494689",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "757c029d_a5ebf2a1",
       "revId": "f12315323ad5136e3813b621d973de751b843e08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -314,6 +590,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "966b35af_4b5bf78d",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11cfb55e_be58dd52",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4956b12f_8ec845f0",
@@ -327,6 +621,24 @@
       "writtenOn": "2022-12-09T14:16:29Z",
       "side": 1,
       "message": "I\u0027m not sure it\u0027s ok to move this call here when static roots mode is disabled. Is it?",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98aa530d_9f833b96",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4956b12f_8ec845f0",
       "revId": "f12315323ad5136e3813b621d973de751b843e08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -350,6 +662,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96550928_02d6e5ed",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "yes, but afaik this is only in the read-only-deserializer. The other deserializers will call their own Rehash function. I added a DCHECK.",
+      "parentUuid": "00392e6a_27dba7b7",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e7b177d_d8f7529c",
         "filename": "src/snapshot/read-only-serializer.cc",
         "patchSetId": 12
@@ -361,6 +691,24 @@
       "writtenOn": "2022-12-09T14:16:29Z",
       "side": 1,
       "message": "We shouldn\u0027t be using raw pointers in handlified code unless it\u0027s really critical for performance, and especially when `auto` type hides the fact that we are using raw pointers. FYI, when we use raw pointers we also add `DisallowGarbageCollection no_gc;` scopes around that place.\n\nPlease keep using `*obj` as in the old code.",
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6d3a8e_fcce8db9",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e7b177d_d8f7529c",
       "revId": "f12315323ad5136e3813b621d973de751b843e08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -378,6 +726,30 @@
       "writtenOn": "2022-12-09T14:16:29Z",
       "side": 1,
       "message": "Hmm... I wonder why did this happen?",
+      "range": {
+        "startLine": 585,
+        "startChar": 2,
+        "endLine": 585,
+        "endChar": 12
+      },
+      "revId": "f12315323ad5136e3813b621d973de751b843e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d23b4a8a_8d972b7a",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-12T10:04:45Z",
+      "side": 1,
+      "message": "For context, the line was:\n\nv8heapconstants.py:\n```\n- 0x00000000: \"read_only_space\",\n+ 0x00080000: \"read_only_space\",\n```\n\nThe change disappears from the CL for now since I am gonna land first with the mode disabled.\n\nBut the reason it happens is here:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/isolate.cc;l\u003d4276?q\u003disolate.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F\n\nOn initial isolate creation from scratch we allocate the semi-spaces first and then start creating read-only objects. Thus the r/o page is not the first one allocated.\n\nHowever, when we initialize an isolate from a snapshot then `ReadOnlyHeap::SetUp` deserializes it, creates all read-only pages. Therefore they land before the semi-spaces.",
+      "parentUuid": "f68182e1_f8657413",
       "range": {
         "startLine": 585,
         "startChar": 2,
