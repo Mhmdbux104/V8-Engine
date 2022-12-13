@@ -79,6 +79,23 @@
       },
       "revId": "8a7b0fe7dfc1b9f922aac1ef8c85616d4165a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "090e7373_89f27484",
+        "filename": "tools/gen-static-roots.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T16:09:39Z",
+      "side": 1,
+      "message": "Another option would be to set/pass the file name via gn_args and thus avoid the need to run mksnapshot once again separately.",
+      "revId": "8a7b0fe7dfc1b9f922aac1ef8c85616d4165a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
