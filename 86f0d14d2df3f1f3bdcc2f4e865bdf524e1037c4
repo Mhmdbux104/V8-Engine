@@ -16,6 +16,24 @@
       "message": "This file needs to be added to the data deps of the test runner, otherwise it won\u0027t have any effect on swarming bots:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/BUILD.gn;l\u003d57?q\u003dtools%2FBUILD.",
       "revId": "86f0d14d2df3f1f3bdcc2f4e865bdf524e1037c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70299f60_84053b3b",
+        "filename": "tools/.vpython3",
+        "patchSetId": 15
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-13T09:30:30Z",
+      "side": 1,
+      "message": "Done here https://chromium-review.googlesource.com/c/v8/v8/+/4100467?forceReload\u003dtrue",
+      "parentUuid": "3d19c933_78284468",
+      "revId": "86f0d14d2df3f1f3bdcc2f4e865bdf524e1037c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
