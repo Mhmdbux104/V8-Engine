@@ -16,6 +16,24 @@
       "message": "Code sort of works, but doesn\u0027t. I\u0027m getting BigInts from the fast path, but for the mixed path I\u0027m getting them regardless of the actual return value and the value that JS code gets is garbage.\n\nEg. I returned 9007199254742245 but the fast path returned 94595544656640 which is not even an unsafe integer. I\u0027m probably just missing something really simple but figured I\u0027d open the CL already to get early feedback.",
       "revId": "22c7738a2c7cf88a819021ed2da7ddbf82c6f395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9007819f_68f86912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2022-12-13T20:12:50Z",
+      "side": 1,
+      "message": "Well, I already realized my error: I\u0027m using the `LowerChange` functions but I need to use `Change` functions, which do not unfortunately exist in ECL. I\u0027ll just have to manually add functions.",
+      "parentUuid": "4214a65e_528ec176",
+      "revId": "22c7738a2c7cf88a819021ed2da7ddbf82c6f395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
