@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd1f21fc_0f85dbbc",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-13T16:57:41Z",
+      "side": 1,
+      "message": "Good idea :)",
+      "parentUuid": "bcb63863_bfcc8fe1",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 41
+      },
+      "revId": "3184fb8c42174ff5ce5ff9648a4987e98b23fb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36e63c9c_f489a888",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5b7656_a674ec83",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-13T16:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36e63c9c_f489a888",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 20
+      },
+      "revId": "3184fb8c42174ff5ce5ff9648a4987e98b23fb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "995f17d8_5caa63cc",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-12-13T16:27:27Z",
       "side": 1,
       "message": "Same trick!",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 33
+      },
+      "revId": "3184fb8c42174ff5ce5ff9648a4987e98b23fb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61efe77_73ec156c",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-13T16:57:41Z",
+      "side": 1,
+      "message": "In this case, we have the temporary already allocated anyways, and we don\u0027t do any unnecessary Mov, so I\u0027d prefer to leave the code like this rather than adding 5 lines to check if out and inputs alias...",
+      "parentUuid": "995f17d8_5caa63cc",
       "range": {
         "startLine": 468,
         "startChar": 0,
