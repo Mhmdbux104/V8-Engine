@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2903b49b_e1984246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-13T11:33:27Z",
+      "side": 1,
+      "message": "Thanks for looking, ptal as I needed to implement a new helper function!",
+      "revId": "52ddba27e60f3cd24ceff67ca36764b84d187131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
