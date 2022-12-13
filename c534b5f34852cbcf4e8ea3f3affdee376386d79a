@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77cda1a_5a06ac0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T15:12:25Z",
+      "side": 1,
+      "message": "duh, now I got what you meant 😊",
+      "revId": "c534b5f34852cbcf4e8ea3f3affdee376386d79a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "380f3089_0ba89500",
@@ -24,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88cde6e_711c339e",
+        "filename": "src/roots/static-roots.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T15:12:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "380f3089_0ba89500",
+      "range": {
+        "startLine": 12,
+        "startChar": 13,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "c534b5f34852cbcf4e8ea3f3affdee376386d79a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "720962d7_abb662d4",
@@ -37,6 +78,30 @@
       "writtenOn": "2022-12-13T15:01:46Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "c534b5f34852cbcf4e8ea3f3affdee376386d79a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d33e25_6216186b",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T15:12:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "720962d7_abb662d4",
       "range": {
         "startLine": 40,
         "startChar": 23,
