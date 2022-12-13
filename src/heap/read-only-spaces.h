@@ -237,6 +237,8 @@ class ReadOnlySpace : public BaseSpace {
 
   void InitFromMemoryDump(Isolate* isolate, SnapshotByteSource* source);
 
+  void EnsurePage();
+
  protected:
   friend class SingleCopyReadOnlyArtifacts;
 
