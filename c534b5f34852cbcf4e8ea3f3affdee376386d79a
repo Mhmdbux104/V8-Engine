@@ -110,6 +110,29 @@
       },
       "revId": "c534b5f34852cbcf4e8ea3f3affdee376386d79a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73062d5a_fa46c5ac",
+        "filename": "tools/gen-static-roots.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T16:03:14Z",
+      "side": 1,
+      "message": "intl",
+      "range": {
+        "startLine": 52,
+        "startChar": 19,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "c534b5f34852cbcf4e8ea3f3affdee376386d79a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
