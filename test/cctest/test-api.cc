@@ -13010,6 +13010,7 @@ bool ApiTestFuzzer::NextThread() {
 
 void ApiTestFuzzer::Run() {
   // When it is our turn...
+  v8::internal::RwxMemoryWriteScope::set_is_main_thread(true);
   gate_.Wait();
   {
     // ... get the V8 lock

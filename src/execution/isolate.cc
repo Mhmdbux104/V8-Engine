@@ -4155,6 +4155,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
   // Code space setup requires the permissions to be set to default state.
   RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
+  RwxMemoryWriteScope::set_is_main_thread(true);
   base::ElapsedTimer timer;
   if (create_heap_objects && v8_flags.profile_deserialization) timer.Start();
 
