@@ -34,6 +34,24 @@
       "parentUuid": "84f489ff_95d705cf",
       "revId": "3f17de8d3aa447cbedd8047efb90086b936f8d63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc33cee2_1a7bf1e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-12-13T17:02:10Z",
+      "side": 1,
+      "message": "Ah, thanks for digging deeper, I was confused by the sheer amount of red at earlier CLs. Apologies for the incorrect blame!",
+      "parentUuid": "c000aaa8_dddc25a6",
+      "revId": "3f17de8d3aa447cbedd8047efb90086b936f8d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
