@@ -16,6 +16,69 @@
       "message": "The problem here is that empty ranges (during refinement at branches) were not quite correct (or rather not as precise as possible) and they triggered the `DCHECK`s in `next_larger` and `next_smaller` that I added because I didn\u0027t intend those to be called if we are already at the largest/smallest value.\n\nThe change checks for those cases beforehand by setting the `l_restrict` and `r_restrict` to `Type::None()` such that the refined types will also be `Type::None()` accordingly and we properly detect unreachable branches in cases like `max \u003c x` (where `max` is the maximal value of `x`\u0027s type). I extracted (and again restructed) the code for the range computation into separate functions that can also be used for the other (not yet implemented) cases of float32 and word64.",
       "revId": "61e6de9e9a86a06289074216fc0e4529be9d910f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe0b82a_4be26d71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-13T08:29:10Z",
+      "side": 1,
+      "message": "Could you add a few comments before I finish reviewing? I feel like 1) this will make my review easier to do and 2) it will be useful if anyone other than you ever needs to work on this code :)",
+      "revId": "61e6de9e9a86a06289074216fc0e4529be9d910f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c940a29_06b07288",
+        "filename": "src/compiler/turboshaft/type-inference-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-13T08:29:10Z",
+      "side": 1,
+      "message": "Every time I come back to this code and try to understand it, my brain hurts a little bit. Could you please add a comment explaining how this works, maybe with some example? :)",
+      "range": {
+        "startLine": 589,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 5
+      },
+      "revId": "61e6de9e9a86a06289074216fc0e4529be9d910f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ffdf97_6198d849",
+        "filename": "src/compiler/turboshaft/type-inference-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-13T08:29:10Z",
+      "side": 1,
+      "message": "Could you add a comment at the beginning of each if/else block explaining what this case means and what this means for the refined type?\n(for instance, when is `l_restrict` none?)",
+      "range": {
+        "startLine": 709,
+        "startChar": 10,
+        "endLine": 720,
+        "endChar": 11
+      },
+      "revId": "61e6de9e9a86a06289074216fc0e4529be9d910f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
