@@ -14,7 +14,6 @@
 #include "src/debug/debug.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/combined-heap.h"
-#include "src/heap/heap.h"
 #include "src/heap/safepoint.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/allocation-site-inl.h"
@@ -2056,7 +2055,7 @@ bool V8HeapExplorer::IterateAndExtractReferences(
   RootsReferencesExtractor extractor(this);
   ReadOnlyRoots(heap_).Iterate(&extractor);
   {
-    SaveStackContextScope scope(&heap_->stack());
+    ::heap::base::SaveStackContextScope scope(&heap_->stack());
     heap_->IterateRoots(&extractor, base::EnumSet<SkipRoot>{SkipRoot::kWeak});
     // TODO(v8:11800): The heap snapshot generator incorrectly considers the
     // weak string tables as strong retainers. Move IterateWeakRoots after
