@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bd8b53_2b2a9fbc",
+        "filename": "src/common/globals.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T16:45:04Z",
+      "side": 1,
+      "message": "Are you sure? ))",
+      "range": {
+        "startLine": 129,
+        "startChar": 29,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "1e7223f69b71a2481929025e69ac558fbd4d745e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

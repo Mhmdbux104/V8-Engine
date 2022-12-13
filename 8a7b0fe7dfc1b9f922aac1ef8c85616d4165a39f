@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e512ce_e2f5f946",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T16:45:04Z",
+      "side": 1,
+      "message": "Please mark resolved comments as \"resolved\".",
+      "parentUuid": "926c9d30_f6f62592",
+      "revId": "8a7b0fe7dfc1b9f922aac1ef8c85616d4165a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dd96c4d0_f0f96f05",
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "shared_ro_heap",
       "parentUuid": "837d7718_a348d44e",
+      "range": {
+        "startLine": 543,
+        "startChar": 11,
+        "endLine": 543,
+        "endChar": 15
+      },
+      "revId": "8a7b0fe7dfc1b9f922aac1ef8c85616d4165a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8765f243_75ee2408",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T16:45:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7c5aa747_8f4c4705",
       "range": {
         "startLine": 543,
         "startChar": 11,
