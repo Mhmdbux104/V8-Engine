@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc3c5b8_30b8d6b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-12-13T08:06:10Z",
+      "side": 1,
+      "message": "PTAL, this reduce ~4KB code size for builtins.",
+      "revId": "4e0cc258dd2d0d8f2e11d3a6b9903a64dba23466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8037fd_09dcf0f7",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-12-13T08:06:10Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "revId": "4e0cc258dd2d0d8f2e11d3a6b9903a64dba23466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
