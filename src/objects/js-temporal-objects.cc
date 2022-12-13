@@ -3172,7 +3172,7 @@ Handle<String> FormatTimeZoneOffsetString(Isolate* isolate,
 }
 
 double RoundNumberToIncrement(Isolate* isolate, double x, double increment,
-                              RoundingMode rounding_mode);
+                              RoundingMode rounding_mode, bool is_integer);
 
 // #sec-temporal-formatisotimezoneoffsetstring
 Handle<String> FormatISOTimeZoneOffsetString(Isolate* isolate,
@@ -3181,8 +3181,9 @@ Handle<String> FormatISOTimeZoneOffsetString(Isolate* isolate,
   // 1. Assert: offsetNanoseconds is an integer.
   // 2. Set offsetNanoseconds to ! RoundNumberToIncrement(offsetNanoseconds, 60
   // × 10^9, "halfExpand").
-  offset_nanoseconds = RoundNumberToIncrement(
-      isolate, offset_nanoseconds, 60000000000, RoundingMode::kHalfExpand);
+  offset_nanoseconds =
+      RoundNumberToIncrement(isolate, offset_nanoseconds, 60000000000,
+                             RoundingMode::kHalfExpand, true);
   // 3. If offsetNanoseconds ≥ 0, let sign be "+"; otherwise, let sign be "-".
   builder.AppendCharacter((offset_nanoseconds >= 0) ? '+' : '-');
   // 4. Set offsetNanoseconds to abs(offsetNanoseconds).
@@ -8900,8 +8901,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
     // result.[[DayLength]].
     result.record.time_duration.days +=
         to_days_result.days +
-        // https://github.com/tc39/proposal-temporal/issues/2366
-        std::round(to_days_result.nanoseconds / to_days_result.day_length);
+        (to_days_result.nanoseconds / to_days_result.day_length);
 
     // f. Set hours, minutes, seconds, milliseconds, microseconds, and
     // nanoseconds to 0.
@@ -8980,12 +8980,19 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
 
       // i. Let daysDuration be ? CreateTemporalDuration(0, 0, 0, days, 0, 0, 0,
       // 0, 0, 0).
+      // Note: We have issue of
+      // https://github.com/tc39/proposal-temporal/issues/2366 here. The days is
+      // not integer sometime but CreateTemporalDuration expect only integer.
+      // For now, floor the days before calling CreateTemporalDuration()
       Handle<JSTemporalDuration> days_duration;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, days_duration,
           CreateTemporalDuration(
-              isolate,
-              {0, 0, 0, {result.record.time_duration.days, 0, 0, 0, 0, 0, 0}}),
+              isolate, {0,
+                        0,
+                        0,
+                        {std::floor(result.record.time_duration.days), 0, 0, 0,
+                         0, 0, 0}}),
           Nothing<DurationRecordWithRemainder>());
 
       // j. Let daysLater be ? CalendarDateAdd(calendar, relativeTo,
@@ -9076,10 +9083,18 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       double fractional_years =
           result.record.years +
           result.record.time_duration.days / std::abs(one_year_days);
+      // The precision of double may cause numeric error while the years is very
+      // large. Figure out the value is an integer by looking at the division
+      // since we know the years and days are all integer already. Then we pass
+      // in this information into RoundNumberToIncrement.
+      bool is_integer =
+          (result.record.time_duration.days / std::abs(one_year_days)) ==
+          std::floor(result.record.time_duration.days /
+                     std::abs(one_year_days));
       // z. Set years to RoundNumberToIncrement(fractionalYears, increment,
       // roundingMode).
-      result.record.years = RoundNumberToIncrement(isolate, fractional_years,
-                                                   increment, rounding_mode);
+      result.record.years = RoundNumberToIncrement(
+          isolate, fractional_years, increment, rounding_mode, is_integer);
       // aa. Set remainder to fractionalYears - years.
       result.remainder = fractional_years - result.record.years;
       // ab. Set months, weeks, and days to 0.
@@ -9192,10 +9207,18 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       double fractional_months =
           result.record.months +
           result.record.time_duration.days / std::abs(one_month_days);
+      // The precision of double may cause numeric error while the months is
+      // very large. Figure out the value is an integer by looking at the
+      // division since we know the months and days are all integer already.
+      // Then we pass in this information into RoundNumberToIncrement.
+      bool is_integer =
+          (result.record.time_duration.days / std::abs(one_month_days)) ==
+          std::floor(result.record.time_duration.days /
+                     std::abs(one_month_days));
       // p. Set months to RoundNumberToIncrement(fractionalMonths, increment,
       // roundingMode).
-      result.record.months = RoundNumberToIncrement(isolate, fractional_months,
-                                                    increment, rounding_mode);
+      result.record.months = RoundNumberToIncrement(
+          isolate, fractional_months, increment, rounding_mode, is_integer);
       // q. Set remainder to fractionalMonths - months.
       result.remainder = fractional_months - result.record.months;
       // r. Set weeks and days to 0.
@@ -9253,10 +9276,18 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       double fractional_weeks =
           result.record.weeks +
           result.record.time_duration.days / std::abs(one_week_days);
+      // The precision of double may cause numeric error while the weeks is very
+      // large. Figure out the value is an integer by looking at the division
+      // since we know the weeks and days are all integer already. Then we pass
+      // in this information into RoundNumberToIncrement.
+      bool is_integer =
+          (result.record.time_duration.days / std::abs(one_week_days)) ==
+          std::floor(result.record.time_duration.days /
+                     std::abs(one_week_days));
       // h. Set weeks to RoundNumberToIncrement(fractionalWeeks, increment,
       // roundingMode).
-      result.record.weeks = RoundNumberToIncrement(isolate, fractional_weeks,
-                                                   increment, rounding_mode);
+      result.record.weeks = RoundNumberToIncrement(
+          isolate, fractional_weeks, increment, rounding_mode, is_integer);
       // i. Set remainder to fractionalWeeks - weeks.
       result.remainder = fractional_weeks - result.record.weeks;
       // j. Set days to 0.
@@ -9267,9 +9298,11 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       // a. Let fractionalDays be days.
       double fractional_days = result.record.time_duration.days;
 
+      bool is_integer = (fractional_days) == std::floor(fractional_days);
       // b. Set days to ! RoundNumberToIncrement(days, increment, roundingMode).
-      result.record.time_duration.days = RoundNumberToIncrement(
-          isolate, result.record.time_duration.days, increment, rounding_mode);
+      result.record.time_duration.days =
+          RoundNumberToIncrement(isolate, result.record.time_duration.days,
+                                 increment, rounding_mode, is_integer);
 
       // c. Set remainder to fractionalDays - days.
       result.remainder = fractional_days - result.record.time_duration.days;
@@ -9281,11 +9314,20 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       double fractional_hours =
           (fractional_seconds / 60.0 + duration.time_duration.minutes) / 60.0 +
           duration.time_duration.hours;
+      // The precision of double may cause numeric error while the hours is very
+      // large. Figure out the value is an integer by looking at the division
+      // since we know the hours is integer already. Then we pass
+      // in this information into RoundNumberToIncrement.
+      bool is_integer =
+          ((fractional_seconds / 60.0 + duration.time_duration.minutes) /
+           60.0) == std::floor((fractional_seconds / 60.0 +
+                                duration.time_duration.minutes) /
+                               60.0);
 
       // b. Set hours to ! RoundNumberToIncrement(fractionalHours, increment,
       // roundingMode).
       result.record.time_duration.hours = RoundNumberToIncrement(
-          isolate, fractional_hours, increment, rounding_mode);
+          isolate, fractional_hours, increment, rounding_mode, is_integer);
 
       // c. Set remainder to fractionalHours - hours.
       result.remainder = fractional_hours - result.record.time_duration.hours;
@@ -9303,11 +9345,17 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       // a. Let fractionalMinutes be fractionalSeconds / 60 + minutes.
       double fractional_minutes =
           fractional_seconds / 60.0 + duration.time_duration.minutes;
+      // The precision of double may cause numeric error while the minutes is
+      // very large. Figure out the value is an integer by looking at the
+      // division since we know the minutes is integer already. Then we pass in
+      // this information into RoundNumberToIncrement.
+      bool is_integer =
+          (fractional_seconds / 60.0) == std::floor(fractional_seconds / 60.0);
 
       // b. Set minutes to ! RoundNumberToIncrement(fractionalMinutes,
       // increment, roundingMode).
       result.record.time_duration.minutes = RoundNumberToIncrement(
-          isolate, fractional_minutes, increment, rounding_mode);
+          isolate, fractional_minutes, increment, rounding_mode, is_integer);
 
       // c. Set remainder to fractionalMinutes - minutes.
       result.remainder =
@@ -9323,8 +9371,9 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
     case Unit::kSecond: {
       // a. Set seconds to ! RoundNumberToIncrement(fractionalSeconds,
       // increment, roundingMode).
+      bool is_integer = (fractional_seconds) == std::floor(fractional_seconds);
       result.record.time_duration.seconds = RoundNumberToIncrement(
-          isolate, fractional_seconds, increment, rounding_mode);
+          isolate, fractional_seconds, increment, rounding_mode, is_integer);
 
       // b. Set remainder to fractionalSeconds - seconds.
       result.remainder =
@@ -9343,11 +9392,20 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
           duration.time_duration.nanoseconds * 1e-6 +
           duration.time_duration.microseconds * 1e-3 +
           duration.time_duration.milliseconds;
+      // The precision of double may cause numeric error while the milliseconds
+      // is very large. Figure out the value is an integer by looking at the
+      // division since we know the milliseconds is integer already. Then we
+      // pass in this information into RoundNumberToIncrement.
+      bool is_integer = (duration.time_duration.nanoseconds * 1e-6 +
+                         duration.time_duration.microseconds * 1e-3) ==
+                        std::floor(duration.time_duration.nanoseconds * 1e-6 +
+                                   duration.time_duration.microseconds * 1e-3);
 
       // b. Set milliseconds to ! RoundNumberToIncrement(fractionalMilliseconds,
       // increment, roundingMode).
-      result.record.time_duration.milliseconds = RoundNumberToIncrement(
-          isolate, fractional_milliseconds, increment, rounding_mode);
+      result.record.time_duration.milliseconds =
+          RoundNumberToIncrement(isolate, fractional_milliseconds, increment,
+                                 rounding_mode, is_integer);
 
       // c. Set remainder to fractionalMilliseconds - milliseconds.
       result.remainder =
@@ -9364,10 +9422,17 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
           duration.time_duration.nanoseconds * 1e-3 +
           duration.time_duration.microseconds;
 
+      // The precision of double may cause numeric error while the microseconds
+      // is very large. Figure out the value is an integer by looking at the
+      // division since we know the microseconds is integer already. Then we
+      // pass in this information into RoundNumberToIncrement.
+      bool is_integer = (duration.time_duration.nanoseconds * 1e-3) ==
+                        std::floor(duration.time_duration.nanoseconds * 1e-3);
       // b. Set microseconds to ! RoundNumberToIncrement(fractionalMicroseconds,
       // increment, roundingMode).
-      result.record.time_duration.microseconds = RoundNumberToIncrement(
-          isolate, fractional_microseconds, increment, rounding_mode);
+      result.record.time_duration.microseconds =
+          RoundNumberToIncrement(isolate, fractional_microseconds, increment,
+                                 rounding_mode, is_integer);
 
       // c. Set remainder to fractionalMicroseconds - microseconds.
       result.remainder =
@@ -9387,12 +9452,19 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       // roundingMode).
       result.record.time_duration.nanoseconds = RoundNumberToIncrement(
           isolate, result.record.time_duration.nanoseconds, increment,
-          rounding_mode);
+          rounding_mode, true);
 
       // d. Set remainder to remainder − nanoseconds.
       result.remainder -= result.record.time_duration.nanoseconds;
     } break;
   }
+
+  // Note: We have issue of
+  // https://github.com/tc39/proposal-temporal/issues/2366 here. The days is not
+  // integer sometime but CreateTemporalDuration expect only integer. For now,
+  // floor the days before calling CreateTemporalDuration()
+  result.record.time_duration.days =
+      std::floor(result.record.time_duration.days);
   // 19. Let duration be ? CreateDurationRecord(years, months, weeks, days,
   // hours, minutes, seconds, milliseconds, microseconds, nanoseconds).
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
@@ -15270,11 +15342,12 @@ UnsignedRoundingMode GetUnsignedRoundingMode(RoundingMode rounding_mode,
 
 // #sec-temporal-applyunsignedroundingmode
 double ApplyUnsignedRoundingMode(double x, double r1, double r2,
-                                 UnsignedRoundingMode unsigned_rounding_mode) {
+                                 UnsignedRoundingMode unsigned_rounding_mode,
+                                 bool is_integer) {
   // 1. If x is equal to r1, return r1.
-  if (x == r1) return r1;
+  if (x == r1 && is_integer) return r1;
   // 2. Assert: r1 < x < r2.
-  DCHECK_LT(r1, x);
+  DCHECK(r1 < x || (r1 == x && !is_integer));
   DCHECK_LT(x, r2);
   // 3. Assert: unsignedRoundingMode is not undefined.
   // 4. If unsignedRoundingMode is zero, return r1.
@@ -15357,7 +15430,7 @@ Handle<BigInt> ApplyUnsignedRoundingMode(
 // #sec-temporal-roundnumbertoincrement
 // For the case that x is double.
 double RoundNumberToIncrement(Isolate* isolate, double x, double increment,
-                              RoundingMode rounding_mode) {
+                              RoundingMode rounding_mode, bool is_integer) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Let quotient be x / increment.
@@ -15385,8 +15458,8 @@ double RoundNumberToIncrement(Isolate* isolate, double x, double increment,
   double r2 = std::floor(quotient + 1);
   // 7. Let rounded be ApplyUnsignedRoundingMode(quotient, r1, r2,
   // unsignedRoundingMode).
-  double rounded =
-      ApplyUnsignedRoundingMode(quotient, r1, r2, unsigned_rounding_mode);
+  double rounded = ApplyUnsignedRoundingMode(
+      quotient, r1, r2, unsigned_rounding_mode, is_integer);
   // 8. If isNegative is true, set rounded to -rounded.
   if (is_negative) {
     rounded = -rounded;
@@ -15438,6 +15511,11 @@ DateTimeRecord RoundTime(Isolate* isolate, const TimeRecord& time,
                          double increment, Unit unit,
                          RoundingMode rounding_mode, double day_length_ns) {
   TEMPORAL_ENTER_FUNC();
+  // The precision of double may cause numeric error while the larger unit is
+  // very large. Figure out the value is an integer by looking at the division
+  // since we know the field values are integer already. Then we pass
+  // in this information into RoundNumberToIncrement.
+  bool is_integer;
 
   // 1. Assert: hour, minute, second, millisecond, microsecond, nanosecond, and
   // increment are integers.
@@ -15461,23 +15539,30 @@ DateTimeRecord RoundTime(Isolate* isolate, const TimeRecord& time,
                 1000.0 +
             time.microsecond) *
                1000.0 +
-           time.nanosecond) /
-          day_length_ns;
+           time.nanosecond);
+      is_integer =
+          quantity == std::floor(quantity / day_length_ns) * day_length_ns;
+      quantity /= day_length_ns;
       break;
     // 4. Else if unit is "hour", then
     case Unit::kHour:
       // a. Let quantity be (fractionalSecond / 60 + minute) / 60 + hour.
       quantity = (fractional_second / 60.0 + time.minute) / 60.0 + time.hour;
+      is_integer = ((fractional_second / 60.0 + time.minute) / 60.0) ==
+                   std::floor((fractional_second / 60.0 + time.minute) / 60.0);
       break;
     // 5. Else if unit is "minute", then
     case Unit::kMinute:
       // a. Let quantity be fractionalSecond / 60 + minute.
       quantity = fractional_second / 60.0 + time.minute;
+      is_integer =
+          (fractional_second / 60.0) == std::floor(fractional_second / 60.0);
       break;
     // 6. Else if unit is "second", then
     case Unit::kSecond:
       // a. Let quantity be fractionalSecond.
       quantity = fractional_second;
+      is_integer = fractional_second == std::floor(fractional_second);
       break;
     // 7. Else if unit is "millisecond", then
     case Unit::kMillisecond:
@@ -15485,11 +15570,16 @@ DateTimeRecord RoundTime(Isolate* isolate, const TimeRecord& time,
       // millisecond.
       quantity = time.nanosecond / 1000000.0 + time.microsecond / 1000.0 +
                  time.millisecond;
+      is_integer =
+          (time.nanosecond / 1000000.0 + time.microsecond / 1000.0) ==
+          std::floor(time.nanosecond / 1000000.0 + time.microsecond / 1000.0);
       break;
     // 8. Else if unit is "microsecond", then
     case Unit::kMicrosecond:
       // a. Let quantity be nanosecond × 10^−3 + microsecond.
       quantity = time.nanosecond / 1000.0 + time.microsecond;
+      is_integer =
+          (time.nanosecond / 1000.0) == std::floor(time.nanosecond / 1000.0);
       break;
     // 9. Else,
     default:
@@ -15497,12 +15587,13 @@ DateTimeRecord RoundTime(Isolate* isolate, const TimeRecord& time,
       DCHECK_EQ(unit, Unit::kNanosecond);
       // b. Let quantity be nanosecond.
       quantity = time.nanosecond;
+      is_integer = true;
       break;
   }
   // 10. Let result be ! RoundNumberToIncrement(quantity, increment,
   // roundingMode).
-  int32_t result =
-      RoundNumberToIncrement(isolate, quantity, increment, rounding_mode);
+  int32_t result = RoundNumberToIncrement(isolate, quantity, increment,
+                                          rounding_mode, is_integer);
 
   switch (unit) {
     // 11. If unit is "day", then
@@ -16347,8 +16438,9 @@ MaybeHandle<BigInt> InterpretISODateTimeOffset(
     if (match_behaviour == MatchBehaviour::kMatchMinutes) {
       // i. Let roundedCandidateNanoseconds be !
       // RoundNumberToIncrement(candidateNanoseconds, 60 × 10^9, "halfExpand").
-      double rounded_candidate_nanoseconds = RoundNumberToIncrement(
-          isolate, candidate_nanoseconds, 6e10, RoundingMode::kHalfExpand);
+      double rounded_candidate_nanoseconds =
+          RoundNumberToIncrement(isolate, candidate_nanoseconds, 6e10,
+                                 RoundingMode::kHalfExpand, true);
       // ii. If roundedCandidateNanoseconds = offsetNanoseconds, then
       if (rounded_candidate_nanoseconds == offset_nanoseconds) {
         // 1. Return candidate.[[Nanoseconds]].
