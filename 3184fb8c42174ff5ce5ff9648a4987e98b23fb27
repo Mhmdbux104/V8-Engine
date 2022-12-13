@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6fcd14d_65768b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-13T16:15:50Z",
+      "side": 1,
+      "message": "I\u0027ve addressed your comments, and I\u0027ve modified a bit the code so that we don\u0027t run into trouble if the register allocator selects the same register for `out` and `left` (or `right`). Could you please have another look? :)",
+      "revId": "3184fb8c42174ff5ce5ff9648a4987e98b23fb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
