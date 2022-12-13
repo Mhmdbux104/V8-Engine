@@ -106,6 +106,24 @@
       "parentUuid": "cda6f1ac_abcb878f",
       "revId": "74c23454ffd0ff43ee944eb9a08473cb2b454a8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd1f143f_45e6e9c7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-13T13:01:43Z",
+      "side": 1,
+      "message": "That doesn\u0027t seem too problematic to me. It\u0027s probably still faster to execute the bytecode than to interpret the array in C++? With the intrinsics you wouldn\u0027t need a runtime call at all for those cases right?\n\nCreating a bigger intrinsic call sgtm too though.",
+      "parentUuid": "789fa04f_fc7b06ad",
+      "revId": "74c23454ffd0ff43ee944eb9a08473cb2b454a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
