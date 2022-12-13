@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c5aa747_8f4c4705",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T16:39:21Z",
+      "side": 1,
+      "message": "shared_ro_heap",
+      "parentUuid": "837d7718_a348d44e",
+      "range": {
+        "startLine": 543,
+        "startChar": 11,
+        "endLine": 543,
+        "endChar": 15
+      },
+      "revId": "8a7b0fe7dfc1b9f922aac1ef8c85616d4165a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a9792ea_c9676ab1",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 10
@@ -71,6 +95,30 @@
       "writtenOn": "2022-12-13T16:03:14Z",
       "side": 1,
       "message": "Please move it to tools/dev/ dir.",
+      "range": {
+        "startLine": 4160,
+        "startChar": 8,
+        "endLine": 4160,
+        "endChar": 33
+      },
+      "revId": "8a7b0fe7dfc1b9f922aac1ef8c85616d4165a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c948a38_239f8bcd",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4160,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T16:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a9792ea_c9676ab1",
       "range": {
         "startLine": 4160,
         "startChar": 8,
@@ -94,6 +142,24 @@
       "writtenOn": "2022-12-13T16:09:39Z",
       "side": 1,
       "message": "Another option would be to set/pass the file name via gn_args and thus avoid the need to run mksnapshot once again separately.",
+      "revId": "8a7b0fe7dfc1b9f922aac1ef8c85616d4165a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1319527e_90041735",
+        "filename": "tools/gen-static-roots.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T16:39:21Z",
+      "side": 1,
+      "message": "The target only builds mksnapshot but does not actually run it.",
+      "parentUuid": "090e7373_89f27484",
       "revId": "8a7b0fe7dfc1b9f922aac1ef8c85616d4165a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
