@@ -13,7 +13,7 @@ InspectorTest.runAsyncTestSuite([
     Protocol.Debugger.enable();
     await Protocol.Debugger.pause();
     const result = Protocol.Runtime.evaluate({expression: '42'});
-    contextGroup.stop();
+    session.stop();
     InspectorTest.log(
         `Evaluation returned: ${(await result).result.result.value}`);
   },
@@ -28,7 +28,7 @@ InspectorTest.runAsyncTestSuite([
     const paused = Protocol.Debugger.oncePaused();
     const result = Protocol.Runtime.evaluate({expression: '42'});
     InspectorTest.log(`Paused: ${(await paused).params.reason}`);
-    contextGroup.stop();
+    session.stop();
     InspectorTest.log(
         `Evaluation returned: ${(await result).result.result.value}`);
   },
@@ -38,7 +38,7 @@ InspectorTest.runAsyncTestSuite([
     let Protocol = session.Protocol;
 
     await Protocol.Debugger.enable();
-    contextGroup.stop();
+    session.stop();
     const pauseResult = await Protocol.Debugger.pause();
     InspectorTest.log(`Pause error(?): ${pauseResult?.error?.message}`);
   },
@@ -48,7 +48,7 @@ InspectorTest.runAsyncTestSuite([
     let Protocol = session.Protocol;
 
     await Protocol.Debugger.enable();
-    contextGroup.stop();
+    session.stop();
     const pauseResultAfterStop = await Protocol.Debugger.pause();
     InspectorTest.log(
         `Pause error(?) after stop: ${pauseResultAfterStop?.error?.message}`);
