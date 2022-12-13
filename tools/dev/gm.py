@@ -54,7 +54,8 @@ MODES = {
     "debug": "debug",
     "dbg": "debug",
     "optdebug": "optdebug",
-    "opt": "optdebug"
+    "opt": "optdebug",
+    "static_roots": "static_roots"
 }
 # Modes that get built/run when you don't specify any.
 DEFAULT_MODES = ["release", "debug"]
@@ -196,10 +197,15 @@ v8_enable_verify_heap = true
 v8_optimized_debug = true
 """.replace("{GOMA}", USE_GOMA)
 
+GEN_STATIC_ROOTS_ARGS_TEMPLATE = RELEASE_ARGS_TEMPLATE + """\
+v8_generate_static_roots = true
+"""
+
 ARGS_TEMPLATES = {
-  "release": RELEASE_ARGS_TEMPLATE,
-  "debug": DEBUG_ARGS_TEMPLATE,
-  "optdebug": OPTDEBUG_ARGS_TEMPLATE
+    "release": RELEASE_ARGS_TEMPLATE,
+    "debug": DEBUG_ARGS_TEMPLATE,
+    "optdebug": OPTDEBUG_ARGS_TEMPLATE,
+    "static_roots": GEN_STATIC_ROOTS_ARGS_TEMPLATE
 }
 
 def PrintHelpAndExit():
@@ -387,6 +393,13 @@ class Config(object):
       csa_trap = re.compile("Specify option( --csa-trap-on-node=[^ ]*)")
       match = csa_trap.search(output)
       extra_opt = match.group(1) if match else ""
+      if "gm x64.static_roots" in output:
+        _Notify("V8 build requires your attention",
+                "Detected mksnapshot failure, re-generating static roots...")
+        _Call("python3 tools/dev/gm.py x64.static_roots")
+        _Notify("Finished generating static roots",
+                "Please try to build again now")
+        return return_code
       cmdline = re.compile("python3 ../../tools/run.py ./mksnapshot (.*)")
       orig_cmdline = cmdline.search(output).group(1).strip()
       cmdline = PrepareMksnapshotCmdline(orig_cmdline, path) + extra_opt
