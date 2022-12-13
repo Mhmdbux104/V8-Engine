@@ -127,6 +127,30 @@
       },
       "revId": "61e6de9e9a86a06289074216fc0e4529be9d910f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23cfdf7e_05289ee1",
+        "filename": "src/compiler/turboshaft/type-inference-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-13T14:10:03Z",
+      "side": 1,
+      "message": "It does, thanks!",
+      "parentUuid": "abce72f9_33ce5c38",
+      "range": {
+        "startLine": 709,
+        "startChar": 10,
+        "endLine": 720,
+        "endChar": 11
+      },
+      "revId": "61e6de9e9a86a06289074216fc0e4529be9d910f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

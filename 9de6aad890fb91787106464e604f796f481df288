@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c824dccd_0e23a1f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-13T14:10:03Z",
+      "side": 1,
+      "message": "LGTM, thanks for the additional comments! :)",
+      "revId": "9de6aad890fb91787106464e604f796f481df288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc155ba_043a4197",
+        "filename": "src/compiler/turboshaft/type-inference-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-13T14:10:03Z",
+      "side": 1,
+      "message": "I\u0027m surprised that the linter didn\u0027t complain about this space... Well, guess I\u0027m stricter that our linter 🔥",
+      "range": {
+        "startLine": 780,
+        "startChar": 29,
+        "endLine": 780,
+        "endChar": 30
+      },
+      "revId": "9de6aad890fb91787106464e604f796f481df288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
