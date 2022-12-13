@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aeffb94_b69f6548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T08:22:27Z",
+      "side": 1,
+      "message": "PTAL, I have an open question here re. BUILD.bazel. I built some logic in BUILD.gn to detect the build modes compatible with static roots. However, I noticed that many of this build flag detections seem to be missing in BUILD.bazel. So, I was wondering if I should really add it there or not.\n\nAlso, let me know if you don\u0027t have time today, I\u0027ll send it to somebody else.",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
