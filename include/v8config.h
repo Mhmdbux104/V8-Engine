@@ -345,6 +345,7 @@ path. Add it with -I<path> to the command line
 # define V8_HAS_ATTRIBUTE_CONST (__has_attribute(const))
 # define V8_HAS_ATTRIBUTE_NONNULL (__has_attribute(nonnull))
 # define V8_HAS_ATTRIBUTE_NOINLINE (__has_attribute(noinline))
+# define V8_HAS_ATTRIBUTE_COLD (__has_attribute(cold))
 # define V8_HAS_ATTRIBUTE_UNUSED (__has_attribute(unused))
 # define V8_HAS_ATTRIBUTE_VISIBILITY (__has_attribute(visibility))
 # define V8_HAS_ATTRIBUTE_WARN_UNUSED_RESULT \
@@ -449,7 +450,7 @@ path. Add it with -I<path> to the command line
 # define V8_ASSUME(condition) __builtin_assume(condition)
 #elif V8_HAS_BUILTIN_UNREACHABLE
 # define V8_ASSUME(condition) \
-  do { if (!(condition)) __builtin_unreachable(); } while (false)
+  do { if (!(condition)) { __builtin_unreachable(); } } while (false)
 #else
 # define V8_ASSUME(condition)
 #endif
@@ -495,7 +496,9 @@ path. Add it with -I<path> to the command line
 // A macro used to tell the compiler to never inline a particular function.
 // Use like:
 //   V8_NOINLINE int GetMinusOne() { return -1; }
-#if V8_HAS_ATTRIBUTE_NOINLINE
+#if V8_HAS_ATTRIBUTE_NOINLINE && V8_HAS_ATTRIBUTE_COLD
+# define V8_NOINLINE __attribute__((noinline, cold))
+#elif V8_HAS_ATTRIBUTE_NOINLINE
 # define V8_NOINLINE __attribute__((noinline))
 #elif V8_HAS_DECLSPEC_NOINLINE
 # define V8_NOINLINE __declspec(noinline)
