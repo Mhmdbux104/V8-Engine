@@ -928,9 +928,24 @@ DEFINE_BOOL(turbo_use_mid_tier_regalloc_for_huge_functions, false,
 DEFINE_BOOL(turbo_force_mid_tier_regalloc, false,
             "always use the mid-tier register allocator (for testing)")
 
+<<<<<<< PATCH SET (54634c Revert "[compiler] Enable feedback collection in generic low)
+// Native context independent (NCI) code.
+DEFINE_BOOL(turbo_nci, false,
+            "enable experimental native context independent code.")
+// TODO(v8:8888): Temporary until NCI caching is implemented or
+// feedback collection is made unconditional.
+DEFINE_IMPLICATION(turbo_nci, turbo_collect_feedback_in_generic_lowering)
+DEFINE_BOOL(turbo_nci_as_highest_tier, false,
+            "replace default TF with NCI code as the highest tier for testing "
+            "purposes.")
+DEFINE_BOOL(print_nci_code, false, "print native context independent code.")
+DEFINE_BOOL(trace_turbo_nci, false, "trace native context independent code.")
+DEFINE_BOOL(turbo_collect_feedback_in_generic_lowering, false,
+=======
 DEFINE_BOOL(turbo_optimize_apply, true, "optimize Function.prototype.apply")
 
 DEFINE_BOOL(turbo_collect_feedback_in_generic_lowering, true,
+>>>>>>> BASE      (5fe0aa cppgc: Make ObjectSizeTrait::GetSize atomic)
             "enable experimental feedback collection in generic lowering.")
 DEFINE_BOOL(isolate_script_cache_ageing, true,
             "enable ageing of the isolate script cache.")
