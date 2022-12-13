@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff98263_fc6eb374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-13T17:06:29Z",
+      "side": 1,
+      "message": "LGTM, I\u0027m okay with adding the check in a separate CL.",
+      "revId": "40da53b73f8a31e5a78aa438934ce95e95c94111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

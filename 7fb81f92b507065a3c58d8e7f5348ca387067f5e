@@ -51,6 +51,24 @@
       "parentUuid": "249d002a_66766f0f",
       "revId": "7fb81f92b507065a3c58d8e7f5348ca387067f5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ad2584_043877f5",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-13T17:06:29Z",
+      "side": 1,
+      "message": "I\u0027m a bit worried that if we have the backup validation here, then we will not notice bugs in the validation tracking.",
+      "parentUuid": "e5689ea7_643d4a06",
+      "revId": "7fb81f92b507065a3c58d8e7f5348ca387067f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
