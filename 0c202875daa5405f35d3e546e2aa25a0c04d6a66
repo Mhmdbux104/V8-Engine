@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "014278ae_e6563d27",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13313,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-13T16:08:56Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "53622d35_61c4488d",
+      "range": {
+        "startLine": 13312,
+        "startChar": 11,
+        "endLine": 13313,
+        "endChar": 71
+      },
+      "revId": "0c202875daa5405f35d3e546e2aa25a0c04d6a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fa24fec_854e45ae",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-12-13T14:21:04Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 13756,
+        "startChar": 16,
+        "endLine": 13757,
+        "endChar": 74
+      },
+      "revId": "0c202875daa5405f35d3e546e2aa25a0c04d6a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89adc88f_0a5790a8",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13757,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-13T16:08:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fa24fec_854e45ae",
       "range": {
         "startLine": 13756,
         "startChar": 16,
@@ -151,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "302a9ac0_be518ae6",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-13T16:08:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a4592e14_f91b7a34",
+      "revId": "0c202875daa5405f35d3e546e2aa25a0c04d6a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df0a2253_c6f6e778",
@@ -182,6 +248,24 @@
       "side": 1,
       "message": "I think the result should always be `Boolean` or (`singleton_true_` or `singleton_false_` in cases where we can determine statically). Forwarding `None` is useful because if the operation is unreachable anyway then all its uses are, too.",
       "parentUuid": "df0a2253_c6f6e778",
+      "revId": "0c202875daa5405f35d3e546e2aa25a0c04d6a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2259ede_0bb21b4a",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2143,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-13T16:08:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a4623b5d_a37c1548",
       "revId": "0c202875daa5405f35d3e546e2aa25a0c04d6a66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

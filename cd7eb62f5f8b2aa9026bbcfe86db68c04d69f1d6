@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30bca993_15d269c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-13T16:08:56Z",
+      "side": 1,
+      "message": "Thanks for the answers! I have changed the output type of the builtin. Do you want to take another look before submission?",
+      "revId": "cd7eb62f5f8b2aa9026bbcfe86db68c04d69f1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
