@@ -147,7 +147,7 @@ ReadOnlyHeap* ReadOnlyHeap::CreateInitalHeapForBootstrapping(
     ro_heap.reset(new ReadOnlyHeap(ro_space));
   } else {
     std::unique_ptr<SoleReadOnlyHeap> sole_ro_heap(
-        new SoleReadOnlyHeap(ro_space));
+        new SoleReadOnlyHeap(ro_space, isolate->cage_base()));
     // The global shared ReadOnlyHeap is used with shared cage and if pointer
     // compression is disabled.
     SoleReadOnlyHeap::shared_ro_heap_ = sole_ro_heap.get();

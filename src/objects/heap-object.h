@@ -86,6 +86,7 @@ class HeapObject : public Object {
   // This version is intended to be used for the isolate values produced by
   // i::GetPtrComprCageBase(HeapObject) function which may return nullptr.
   inline ReadOnlyRoots GetReadOnlyRoots(PtrComprCageBase cage_base) const;
+  inline ReadOnlyRoots CodeGetReadOnlyRoots() const;
 
   // Whether the object is in the RO heap and the RO heap is shared, or in the
   // writable shared heap.
@@ -104,10 +105,13 @@ class HeapObject : public Object {
 
 // Oddball checks are faster when they are raw pointer comparisons, so the
 // isolate/read-only roots overloads should be preferred where possible.
-#define IS_TYPE_FUNCTION_DECL(Type, Value)              \
-  V8_INLINE bool Is##Type(Isolate* isolate) const;      \
-  V8_INLINE bool Is##Type(LocalIsolate* isolate) const; \
-  V8_INLINE bool Is##Type(ReadOnlyRoots roots) const;   \
+#define IS_TYPE_FUNCTION_DECL(Type, Value)                \
+  V8_INLINE bool CodeIs##Type(Isolate* isolate) const;    \
+  V8_INLINE bool CodeIs##Type(ReadOnlyRoots roots) const; \
+  V8_INLINE bool CodeIs##Type() const;                    \
+  V8_INLINE bool Is##Type(Isolate* isolate) const;        \
+  V8_INLINE bool Is##Type(LocalIsolate* isolate) const;   \
+  V8_INLINE bool Is##Type(ReadOnlyRoots roots) const;     \
   V8_INLINE bool Is##Type() const;
   ODDBALL_LIST(IS_TYPE_FUNCTION_DECL)
   IS_TYPE_FUNCTION_DECL(NullOrUndefined, /* unused */)

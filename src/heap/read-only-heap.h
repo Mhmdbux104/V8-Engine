@@ -11,9 +11,11 @@
 
 #include "src/base/macros.h"
 #include "src/base/optional.h"
+#include "src/common/globals.h"
 #include "src/objects/heap-object.h"
 #include "src/objects/objects.h"
 #include "src/roots/roots.h"
+#include "v8-internal.h"
 
 namespace v8 {
 
@@ -74,6 +76,8 @@ class ReadOnlyHeap {
   // specific roots table.
   V8_EXPORT_PRIVATE inline static ReadOnlyRoots GetReadOnlyRoots(
       HeapObject object);
+  V8_EXPORT_PRIVATE inline static ReadOnlyRoots GetReadOnlyRoots(
+      HeapObject object, PtrComprCageBase cage_base);
 
   // Extends the read-only object cache with new zero smi and returns a
   // reference to it.
@@ -141,7 +145,9 @@ class SoleReadOnlyHeap : public ReadOnlyHeap {
  private:
   friend class ReadOnlyHeap;
 
-  explicit SoleReadOnlyHeap(ReadOnlySpace* ro_space) : ReadOnlyHeap(ro_space) {}
+  explicit SoleReadOnlyHeap(ReadOnlySpace* ro_space, Address cage_base)
+      : ReadOnlyHeap(ro_space), cage_base_(cage_base) {}
+  PtrComprCageBase cage_base_;
   Address read_only_roots_[kEntriesCount];
   V8_EXPORT_PRIVATE static SoleReadOnlyHeap* shared_ro_heap_;
 };
