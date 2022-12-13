@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4214a65e_528ec176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2022-12-13T19:24:28Z",
+      "side": 1,
+      "message": "Code sort of works, but doesn\u0027t. I\u0027m getting BigInts from the fast path, but for the mixed path I\u0027m getting them regardless of the actual return value and the value that JS code gets is garbage.\n\nEg. I returned 9007199254742245 but the fast path returned 94595544656640 which is not even an unsafe integer. I\u0027m probably just missing something really simple but figured I\u0027d open the CL already to get early feedback.",
+      "revId": "22c7738a2c7cf88a819021ed2da7ddbf82c6f395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
