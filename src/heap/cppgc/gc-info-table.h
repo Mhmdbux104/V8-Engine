@@ -26,6 +26,7 @@ struct GCInfo final {
   TraceCallback trace;
   NameCallback name;
   bool has_v_table;
+  FinalizationType finalization_type;
 };
 
 class V8_EXPORT GCInfoTable final {
