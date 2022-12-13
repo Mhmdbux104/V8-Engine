@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "6efad74b81b0cfd3ee8e73fa7b7312b861d28ced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b80f144_0f2a25a7",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-13T13:01:44Z",
+      "side": 1,
+      "message": "optional: I\u0027m wondering if we should lower the order of magnitude here, to be smaller than TurboFan\u0027s, so that we get higher resolution in the histogram for the smaller values.",
+      "range": {
+        "startLine": 172,
+        "startChar": 56,
+        "endLine": 172,
+        "endChar": 63
+      },
+      "revId": "6efad74b81b0cfd3ee8e73fa7b7312b861d28ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
