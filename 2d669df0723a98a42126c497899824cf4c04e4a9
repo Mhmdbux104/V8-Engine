@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65144ed1_51f2c72b",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-13T13:20:47Z",
+      "side": 1,
+      "message": "Let\u0027s not change that! Why don\u0027t you use eq and ne in the maglev-arm64?",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 15
+      },
+      "revId": "2d669df0723a98a42126c497899824cf4c04e4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36654c9d_c48550e5",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-13T13:20:47Z",
+      "side": 1,
+      "message": "Actually, this is my bad! I copied and paste from x64. We can delete the entire comment and the DCHECK below.\nThis test only makes sense if we\u0027re mutating an input.",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 10
+      },
+      "revId": "2d669df0723a98a42126c497899824cf4c04e4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c6bc3f0_fb00bad0",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-13T13:20:47Z",
+      "side": 1,
+      "message": "Same here!",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 76
+      },
+      "revId": "2d669df0723a98a42126c497899824cf4c04e4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65bbfa1_a5c0d48e",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-13T13:20:47Z",
+      "side": 1,
+      "message": "Does `mul` set the flags? Don\u0027t we have a \u0027S\u0027 version?\nMuls?",
+      "range": {
+        "startLine": 283,
+        "startChar": 5,
+        "endLine": 283,
+        "endChar": 8
+      },
+      "revId": "2d669df0723a98a42126c497899824cf4c04e4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd255165_f6454fac",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-13T13:20:47Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 76
+      },
+      "revId": "2d669df0723a98a42126c497899824cf4c04e4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5315faea_5be5066d",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-13T13:20:47Z",
+      "side": 1,
+      "message": "I don\u0027t quite follow here: why multiplying a negative number yields a zero value?",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 51
+      },
+      "revId": "2d669df0723a98a42126c497899824cf4c04e4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a07764e_4ea217d9",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-13T13:20:47Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 76
+      },
+      "revId": "2d669df0723a98a42126c497899824cf4c04e4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665ed1e5_2a7a6b12",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-13T13:20:47Z",
+      "side": 1,
+      "message": "Nit: use the arm64 conditions",
+      "range": {
+        "startLine": 414,
+        "startChar": 28,
+        "endLine": 414,
+        "endChar": 32
+      },
+      "revId": "2d669df0723a98a42126c497899824cf4c04e4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "756bdc58_3f1ddb3f",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-13T13:20:47Z",
+      "side": 1,
+      "message": "Nice! 😊",
+      "range": {
+        "startLine": 1740,
+        "startChar": 32,
+        "endLine": 1740,
+        "endChar": 33
+      },
+      "revId": "2d669df0723a98a42126c497899824cf4c04e4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
