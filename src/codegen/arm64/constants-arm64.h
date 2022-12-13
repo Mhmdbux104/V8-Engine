@@ -318,7 +318,11 @@ enum Condition {
   gt = 12,  // Signed greater than
   le = 13,  // Signed less than or equal
   al = 14,  // Always executed
-  nv = 15   // Behaves as always/al.
+  nv = 15,  // Behaves as always/al.
+
+  // aliases
+  zero = eq,
+  not_zero = ne
 };
 
 inline Condition NegateCondition(Condition cond) {
