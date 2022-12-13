@@ -144,6 +144,15 @@
 }
 
 {
+  let x = 'c';
+  class C {
+    static [x] = function() { return 1 };
+  }
+
+  assertEquals('c', C.c.name);
+}
+
+{
   let d = function() { return new.target; }
   class C {
     static c = d;

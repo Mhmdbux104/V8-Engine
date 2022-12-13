@@ -2864,9 +2864,18 @@ void BytecodeGenerator::BuildClassProperty(ClassLiteral::Property* property) {
         property->key()->AsLiteral()->AsRawPropertyName(),
         feedback_index(slot));
   } else {
-    FeedbackSlot slot = feedback_spec()->AddDefineKeyedOwnICSlot();
-    builder()->DefineKeyedOwnProperty(builder()->Receiver(), key,
-                                      feedback_index(slot));
+    if (property->NeedsSetFunctionName()) {
+      FeedbackSlot slot =
+          feedback_spec()->AddDefineKeyedOwnPropertyInLiteralICSlot();
+      builder()->DefineKeyedOwnPropertyInLiteral(
+          builder()->Receiver(), key,
+          DefineKeyedOwnPropertyInLiteralFlag::kSetFunctionName,
+          feedback_index(slot));
+    } else {
+      FeedbackSlot slot = feedback_spec()->AddDefineKeyedOwnICSlot();
+      builder()->DefineKeyedOwnProperty(builder()->Receiver(), key,
+                                        feedback_index(slot));
+    }
   }
 }
 
