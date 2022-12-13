@@ -16,6 +16,24 @@
       "message": "PTAL again. To see how it\u0027s used, see https://chromium-review.googlesource.com/c/chromium/src/+/4086949/3, in particular, third_party/blink/renderer/core/typed_arrays/array_buffer/array_buffer_contents.cc and third_party/blink/renderer/core/messaging/blink_transferable_message_mojom_traits.cc",
       "revId": "e3af5d8841b81cd1add80435e2858faadb0e2331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2f1c04_c63e89c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-12-13T21:29:13Z",
+      "side": 1,
+      "message": "Thanks. Please link to the Chromium CL in the description.",
+      "parentUuid": "0cefea62_c8bc5505",
+      "revId": "e3af5d8841b81cd1add80435e2858faadb0e2331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
