@@ -44,6 +44,25 @@ bool IsCompressed(Node* const node) {
   return false;
 }
 
+bool OwnedByWord32Op(Node* const node) {
+  for (Node* const use : node->uses()) {
+    switch (use->opcode()) {
+      case IrOpcode::kWord32Equal:
+      case IrOpcode::kInt32LessThan:
+      case IrOpcode::kInt32LessThanOrEqual:
+      case IrOpcode::kUint32LessThan:
+      case IrOpcode::kUint32LessThanOrEqual:
+#define Word32Op(Name) case IrOpcode::k##Name:
+        MACHINE_BINOP_32_LIST(Word32Op)
+#undef Word32Op
+        break;
+      default:
+        return false;
+    }
+  }
+  return true;
+}
+
 }  // namespace
 
 // Adds X64-specific methods for generating operands.
@@ -1988,7 +2007,11 @@ void InstructionSelector::VisitTruncateInt64ToInt32(Node* node) {
         break;
     }
   }
-  Emit(kX64Movl, g.DefineAsRegister(node), g.Use(value));
+  if (OwnedByWord32Op(node)) {
+    EmitIdentity(node);
+  } else {
+    Emit(kX64Movl, g.DefineAsRegister(node), g.Use(value));
+  }
 }
 
 void InstructionSelector::VisitFloat32Add(Node* node) {
