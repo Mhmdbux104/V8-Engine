@@ -16,6 +16,24 @@
       "message": "The Linux64 debug fyi bot started seeing check failures in ArrayBuffer code starting at this CL:\n\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20fyi/25370/overview\n\nFailures seem to be related to a snapshots. Please take a look!",
       "revId": "3f17de8d3aa447cbedd8047efb90086b936f8d63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c000aaa8_dddc25a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-13T10:58:17Z",
+      "side": 1,
+      "message": "It\u0027s not this CL:\n\nhttps://bugs.chromium.org/p/v8/issues/detail?id\u003d13586\n\nThe failures start earlier. Also the snapshotter doesn\u0027t use ValueSerializer. But you got me very confused for a moment 😊",
+      "parentUuid": "84f489ff_95d705cf",
+      "revId": "3f17de8d3aa447cbedd8047efb90086b936f8d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
