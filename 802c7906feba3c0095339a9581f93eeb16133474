@@ -52,6 +52,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f0cf9a_42dec85b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-13T13:01:52Z",
+      "side": 1,
+      "message": "heap/ lgtm",
+      "revId": "802c7906feba3c0095339a9581f93eeb16133474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7274a67_c118da27",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-12-13T13:01:52Z",
+      "side": 1,
+      "message": "Here and below: `hint` instead of `location`.",
+      "range": {
+        "startLine": 198,
+        "startChar": 45,
+        "endLine": 198,
+        "endChar": 53
+      },
+      "revId": "802c7906feba3c0095339a9581f93eeb16133474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "814d28bf_f6f7b7d5",
