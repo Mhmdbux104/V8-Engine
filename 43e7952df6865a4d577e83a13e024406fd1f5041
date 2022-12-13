@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ba7cfe_dafa5866",
+        "filename": "test/inspector/debugger/instrumentation-multiple-sessions.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-12-13T10:53:56Z",
+      "side": 1,
+      "message": "nit: `Evaluation`",
+      "revId": "43e7952df6865a4d577e83a13e024406fd1f5041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
