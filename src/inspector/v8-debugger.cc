@@ -110,14 +110,24 @@ void V8Debugger::disable() {
   if (isPaused()) {
     bool scheduledOOMBreak = m_scheduledOOMBreak;
     bool hasAgentAcceptsPause = false;
-    m_inspector->forEachSession(
-        m_pausedContextGroupId, [&scheduledOOMBreak, &hasAgentAcceptsPause](
-                                    V8InspectorSessionImpl* session) {
-          if (session->debuggerAgent()->acceptsPause(scheduledOOMBreak)) {
-            hasAgentAcceptsPause = true;
-          }
-        });
-    if (!hasAgentAcceptsPause) m_inspector->client()->quitMessageLoopOnPause();
+
+    if (m_instrumentationPause) {
+      // On instrumentation resume, we only quit the message loop if
+      // no session expects instrumentation resumption.
+      if (allAgentsResumedInstrumentationPause()) {
+        m_inspector->client()->quitMessageLoopOnPause();
+      }
+    } else {
+      m_inspector->forEachSession(
+          m_pausedContextGroupId, [&scheduledOOMBreak, &hasAgentAcceptsPause](
+                                      V8InspectorSessionImpl* session) {
+            if (session->debuggerAgent()->acceptsPause(scheduledOOMBreak)) {
+              hasAgentAcceptsPause = true;
+            }
+          });
+      if (!hasAgentAcceptsPause)
+        m_inspector->client()->quitMessageLoopOnPause();
+    }
   }
   if (--m_enableCount) return;
   clearContinueToLocation();
@@ -239,14 +249,33 @@ void V8Debugger::requestPauseAfterInstrumentation() {
   m_requestedPauseAfterInstrumentation = true;
 }
 
+bool V8Debugger::allAgentsResumedInstrumentationPause() {
+  bool allAgentsResumedInstrumentation = true;
+  m_inspector->forEachSession(
+      m_pausedContextGroupId,
+      [&allAgentsResumedInstrumentation](V8InspectorSessionImpl* session) {
+        if (!session->debuggerAgent()->instrumentationResumed()) {
+          allAgentsResumedInstrumentation = false;
+        }
+      });
+  return allAgentsResumedInstrumentation;
+}
+
 void V8Debugger::continueProgram(int targetContextGroupId,
                                  bool terminateOnResume) {
   if (m_pausedContextGroupId != targetContextGroupId) return;
   if (isPaused()) {
-    if (terminateOnResume) {
+    if (m_instrumentationPause) {
+      // On instrumentation resume, we only quit the message loop if
+      // no session expects instrumentation resumption.
+      if (allAgentsResumedInstrumentationPause()) {
+        m_inspector->client()->quitMessageLoopOnPause();
+      }
+    } else if (terminateOnResume) {
       v8::debug::SetTerminateOnResume(m_isolate);
+    } else {
+      m_inspector->client()->quitMessageLoopOnPause();
     }
-    m_inspector->client()->quitMessageLoopOnPause();
   }
 }
 
