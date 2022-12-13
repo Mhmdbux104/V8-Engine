@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3cd44a4_9b538a54",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-13T13:14:56Z",
+      "side": 0,
+      "message": "The deleted tests do not make sense any more: We never expect validation failure in asm.js, and would even run into the new DCHECK when trying to validate any asm.js function.",
+      "revId": "760d9e287dcf98652be38bdee9142fd1d95cfeb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
