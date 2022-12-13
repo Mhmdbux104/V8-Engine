@@ -178,6 +178,7 @@ class ConcurrentBaselineCompiler {
         outgoing_queue_->Enqueue(std::move(job));
       }
       isolate_->stack_guard()->RequestInstallBaselineCode();
+      RwxMemoryWriteScope::ResetPermissionsForThread();
     }
 
     size_t GetMaxConcurrency(size_t worker_count) const override {

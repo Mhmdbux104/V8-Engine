@@ -65,6 +65,8 @@ class V8_NODISCARD RwxMemoryWriteScope {
   // access.
   V8_EXPORT_PRIVATE static void SetDefaultPermissionsForNewThread();
 
+  V8_EXPORT_PRIVATE static void ResetPermissionsForThread();
+
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   static int memory_protection_key() { return memory_protection_key_; }
 
