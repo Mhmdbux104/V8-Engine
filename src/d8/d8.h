@@ -432,6 +432,7 @@ class ShellOptions {
       "multi-mapped-mock-allocator", false};
 #endif
   DisallowReassignment<bool> enable_inspector = {"enable-inspector", false};
+  DisallowReassignment<bool> debugger_step_all = {"debugger-step-all", false};
   int num_isolates = 1;
   DisallowReassignment<v8::ScriptCompiler::CompileOptions, true>
       compile_options = {"cache", v8::ScriptCompiler::kNoCompileOptions};

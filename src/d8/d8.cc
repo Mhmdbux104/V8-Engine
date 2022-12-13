@@ -42,6 +42,7 @@
 #include "src/base/sys-info.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/d8/d8-console.h"
+#include "src/d8/d8-debug.h"
 #include "src/d8/d8-platforms.h"
 #include "src/d8/d8.h"
 #include "src/debug/debug-interface.h"
@@ -4963,6 +4964,9 @@ bool Shell::SetOptions(int argc, char* argv[]) {
     } else if (strcmp(argv[i], "--enable-inspector") == 0) {
       options.enable_inspector = true;
       argv[i] = nullptr;
+    } else if (strcmp(argv[i], "--debugger-step-all") == 0) {
+      options.debugger_step_all = true;
+      argv[i] = nullptr;
     } else if (strncmp(argv[i], "--lcov=", 7) == 0) {
       options.lcov_file = argv[i] + 7;
       argv[i] = nullptr;
@@ -5106,6 +5110,11 @@ bool Shell::SetOptions(int argc, char* argv[]) {
     FATAL("Flag --expose-fast-api is incompatible with --stress-snapshot.");
   }
 
+  if (options.enable_inspector && options.debugger_step_all &&
+      check_d8_flag_contradictions) {
+    FATAL("Flag --enable-inspector is incompatible with --debugger-step-all.");
+  }
+
   // Set up isolated source groups.
   options.isolate_sources = new SourceGroup[options.num_isolates];
   SourceGroup* current = options.isolate_sources;
@@ -5161,6 +5170,8 @@ int Shell::RunMain(Isolate* isolate, bool last_run) {
     {
       Context::Scope cscope(context);
       InspectorClient inspector_client(context, options.enable_inspector);
+      DebuggerSteppingScope step_scope(isolate, context,
+                                       options.debugger_step_all);
       PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
       if (!options.isolate_sources[0].Execute(isolate)) success = false;
       if (!CompleteMessageLoop(isolate)) success = false;
