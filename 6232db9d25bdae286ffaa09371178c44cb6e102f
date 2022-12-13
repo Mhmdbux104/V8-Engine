@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49f3bb2_6580fc0c",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T14:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8b0360f_be30f5af",
+      "range": {
+        "startLine": 554,
+        "startChar": 6,
+        "endLine": 554,
+        "endChar": 31
+      },
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ea17b22_7e965248",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-12-13T11:24:55Z",
       "side": 1,
       "message": "I guess you\u0027ll also need to disable/enable using the constants when `v8_generate_static_roots` is enabled. \nOtherwise the separate build step is not necessary at all and regeneration of constants could have been just another target for gn like `mkgrokdump`.",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6634cd6_358dddd9",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T14:18:07Z",
+      "side": 1,
+      "message": "let\u0027s just put a CHECK in the static roots table generator and let our new generate python script make the right choice.",
+      "parentUuid": "5ea17b22_7e965248",
       "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da042df1_2cca76f9",
+        "filename": "src/common/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T14:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "267ec2a0_d388d72d",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bb67748_f2a59864",
@@ -88,6 +148,30 @@
       "writtenOn": "2022-12-13T11:24:55Z",
       "side": 1,
       "message": "tools/dev/gm.py",
+      "range": {
+        "startLine": 4160,
+        "startChar": 12,
+        "endLine": 4160,
+        "endChar": 31
+      },
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45789c56_b0348424",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4160,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T14:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bb67748_f2a59864",
       "range": {
         "startLine": 4160,
         "startChar": 12,
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e457b9_93e061a3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4162,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T14:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aee16c98_1535ce6b",
+      "range": {
+        "startLine": 4162,
+        "startChar": 2,
+        "endLine": 4162,
+        "endChar": 16
+      },
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56c67cd2_0600ca10",
@@ -138,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db8f2c8_c1a6e43d",
+        "filename": "src/heap/read-only-spaces.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T14:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56c67cd2_0600ca10",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2c36a89_4a7e7bf3",
@@ -151,6 +277,30 @@
       "writtenOn": "2022-12-13T11:24:55Z",
       "side": 1,
       "message": "Wasm or Intl\nPlease also add a hint about what to do in case one hits this failure.",
+      "range": {
+        "startLine": 88,
+        "startChar": 13,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ac74a6_a9724434",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T14:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c36a89_4a7e7bf3",
       "range": {
         "startLine": 88,
         "startChar": 13,
@@ -186,6 +336,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7de3295c_47f816df",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T14:18:07Z",
+      "side": 1,
+      "message": "afaik they are bools unfortunately and used in `#if`\u0027s already in roots.h",
+      "parentUuid": "73bfeddc_9bff2d26",
+      "range": {
+        "startLine": 89,
+        "startChar": 14,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3270e021_26a5f39a",
         "filename": "src/roots/roots.cc",
         "patchSetId": 6
@@ -203,6 +377,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58ac0c9c_38f6a4b0",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T14:18:07Z",
+      "side": 1,
+      "message": "moved it to `Isolate::VerifyStaticRoots` to have everything in one place. But I should probably move this method to `ReadOnlyRoots` in a follow up. Not doing it here since the base CL is still under review.",
+      "parentUuid": "3270e021_26a5f39a",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1bb6734_964d28dd",
         "filename": "src/roots/roots.cc",
         "patchSetId": 6
@@ -214,6 +406,24 @@
       "writtenOn": "2022-12-13T11:24:55Z",
       "side": 1,
       "message": "// V8_STATIC_ROOTS_BOOL",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea27956_3c9eebdf",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T14:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1bb6734_964d28dd",
       "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -237,6 +447,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9143ffcd_4d1cb6d1",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T14:18:07Z",
+      "side": 1,
+      "message": "awesome idea",
+      "parentUuid": "d6a747ea_a68ba833",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "141feaf5_b5120867",
         "filename": "tools/dev/gm.py",
         "patchSetId": 6
@@ -248,6 +476,24 @@
       "writtenOn": "2022-12-13T11:24:55Z",
       "side": 1,
       "message": "Probably it\u0027s better to let users do this step manually in case \"deopt loop\" happens.",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0659be29_79e79946",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T14:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "141feaf5_b5120867",
       "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
