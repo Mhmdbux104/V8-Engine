@@ -3945,7 +3945,7 @@ void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module) {
     auto existing_wrapper =
         isolate->heap()->js_to_wasm_wrappers().Get(wrapper_index);
     if (existing_wrapper.IsStrongOrWeak() &&
-        !existing_wrapper.GetHeapObject().IsUndefined()) {
+        !existing_wrapper.GetHeapObject().CodeIsUndefined(isolate)) {
       continue;
     }
 

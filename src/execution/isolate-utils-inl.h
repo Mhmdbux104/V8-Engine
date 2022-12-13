@@ -5,7 +5,9 @@
 #ifndef V8_EXECUTION_ISOLATE_UTILS_INL_H_
 #define V8_EXECUTION_ISOLATE_UTILS_INL_H_
 
+#include "src/common/globals.h"
 #include "src/common/ptr-compr-inl.h"
+#include "src/common/ptr-compr.h"
 #include "src/execution/isolate-utils.h"
 #include "src/execution/isolate.h"
 #include "src/heap/heap-write-barrier-inl.h"
@@ -79,6 +81,8 @@ V8_INLINE bool GetIsolateFromHeapObject(HeapObject object, Isolate** isolate) {
 #else
   heap_internals::MemoryChunk* chunk =
       heap_internals::MemoryChunk::FromHeapObject(object);
+  // TODO: this currently fails, because it is called during heap setup with
+  // pointers from the static roots before the page is even there.
   if (chunk->InReadOnlySpace()) {
     *isolate = nullptr;
     return false;
