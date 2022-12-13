@@ -16,6 +16,240 @@
       "message": "PTAL, I have an open question here re. BUILD.bazel. I built some logic in BUILD.gn to detect the build modes compatible with static roots. However, I noticed that many of this build flag detections seem to be missing in BUILD.bazel. So, I was wondering if I should really add it there or not.\n\nAlso, let me know if you don\u0027t have time today, I\u0027ll send it to somebody else.",
       "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b0360f_be30f5af",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T11:24:55Z",
+      "side": 1,
+      "message": "There should be an assert below about this in case `v8_enable_static_roots` is defined in args.gn.",
+      "range": {
+        "startLine": 554,
+        "startChar": 6,
+        "endLine": 554,
+        "endChar": 31
+      },
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea17b22_7e965248",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T11:24:55Z",
+      "side": 1,
+      "message": "I guess you\u0027ll also need to disable/enable using the constants when `v8_generate_static_roots` is enabled. \nOtherwise the separate build step is not necessary at all and regeneration of constants could have been just another target for gn like `mkgrokdump`.",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267ec2a0_d388d72d",
+        "filename": "src/common/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T11:24:55Z",
+      "side": 1,
+      "message": "Please add a comment/error message about what to do if this assert fails.",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb67748_f2a59864",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4160,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T11:24:55Z",
+      "side": 1,
+      "message": "tools/dev/gm.py",
+      "range": {
+        "startLine": 4160,
+        "startChar": 12,
+        "endLine": 4160,
+        "endChar": 31
+      },
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee16c98_1535ce6b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4162,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T11:24:55Z",
+      "side": 1,
+      "message": "If you turn this into a static assert then you can remove respective static assert from `roots.cc` and thus have just one place where error message is defined.",
+      "range": {
+        "startLine": 4162,
+        "startChar": 2,
+        "endLine": 4162,
+        "endChar": 16
+      },
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c67cd2_0600ca10",
+        "filename": "src/heap/read-only-spaces.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T11:24:55Z",
+      "side": 1,
+      "message": "Please add a comment.",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c36a89_4a7e7bf3",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T11:24:55Z",
+      "side": 1,
+      "message": "Wasm or Intl\nPlease also add a hint about what to do in case one hits this failure.",
+      "range": {
+        "startLine": 88,
+        "startChar": 13,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73bfeddc_9bff2d26",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T11:24:55Z",
+      "side": 1,
+      "message": "These macros are not boolean values, does it compile?\nBTW, I think these asserts should be generated in the static-roots.h file depending on their values at generation time. In the future we might want to have different header files for other supported configurations which could also benefit from static RO roots.",
+      "range": {
+        "startLine": 89,
+        "startChar": 14,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3270e021_26a5f39a",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T11:24:55Z",
+      "side": 1,
+      "message": "Please consider moving these asserts inside `InitFromStaticRootsTable`.",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1bb6734_964d28dd",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T11:24:55Z",
+      "side": 1,
+      "message": "// V8_STATIC_ROOTS_BOOL",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a747ea_a68ba833",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T11:24:55Z",
+      "side": 1,
+      "message": "I think this approach wouldn\u0027t scale if we wanted to generate headers for multiple default configurations (say, \"ptr-compr + Wasm + Intl\" and just \"ptr-compr\" for Fuchsia).\nWDYT about adding a standalone script instead (see tools/builtins-pgo/generate.py)?",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141feaf5_b5120867",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-13T11:24:55Z",
+      "side": 1,
+      "message": "Probably it\u0027s better to let users do this step manually in case \"deopt loop\" happens.",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
