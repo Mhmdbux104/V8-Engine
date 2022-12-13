@@ -5765,9 +5765,53 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
             return ChangeInt32ToTagged(c_call_result);
           case CTypeInfo::Type::kUint32:
             return ChangeUint32ToTagged(c_call_result);
-          case CTypeInfo::Type::kInt64:
-          case CTypeInfo::Type::kUint64:
-            UNREACHABLE();
+          case CTypeInfo::Type::kInt64: {
+            CTypeInfo::Flags flags = c_signature->ReturnInfo().GetFlags();
+            if (static_cast<uint8_t>(flags) &
+                static_cast<uint8_t>(CTypeInfo::Flags::kPureBigInt)) {
+              return LowerChangeInt64ToBigInt(c_call_result);
+            } else if (static_cast<uint8_t>(flags) &
+                       static_cast<uint8_t>(CTypeInfo::Flags::kMixedBigInt)) {
+              auto done = __ MakeLabel(MachineRepresentation::kBit);
+              // We use (value XOR (value >> 63)) - (value >> 63) to compute the
+              // absolute value, in a branchless fashion.
+              Node* sign_mask =
+                  __ Word64Sar(c_call_result, __ Int64Constant(63));
+              Node* absolute_value = __ Int64Sub(
+                  __ Word64Xor(c_call_result, sign_mask), sign_mask);
+              Node* in_range = __ Uint64LessThanOrEqual(
+                  absolute_value, __ Uint64Constant(kMaxSafeIntegerUint64));
+              __ GotoIf(in_range, &done,
+                        LowerChangeInt64ToTagged(c_call_result));
+              __ GotoIfNot(in_range, &done,
+                           LowerChangeInt64ToBigInt(c_call_result));
+
+              __ Bind(&done);
+              return done.PhiAt(0);
+            } else {
+              return LowerChangeInt64ToTagged(c_call_result);
+            }
+          }
+          case CTypeInfo::Type::kUint64: {
+            CTypeInfo::Flags flags = c_signature->ReturnInfo().GetFlags();
+            if (static_cast<uint8_t>(flags) &
+                static_cast<uint8_t>(CTypeInfo::Flags::kPureBigInt)) {
+              return LowerChangeInt64ToBigInt(c_call_result);
+            } else if (static_cast<uint8_t>(flags) &
+                       static_cast<uint8_t>(CTypeInfo::Flags::kMixedBigInt)) {
+              auto done = __ MakeLabel(MachineRepresentation::kBit);
+              Node* in_range = __ Uint64LessThanOrEqual(
+                  c_call_result, __ Uint64Constant(kMaxSafeIntegerUint64));
+              __ GotoIf(in_range, &done,
+                        LowerChangeInt64ToTagged(c_call_result));
+              __ Goto(&done, LowerChangeInt64ToBigInt(c_call_result));
+
+              __ Bind(&done);
+              return done.PhiAt(0);
+            } else {
+              return LowerChangeInt64ToTagged(c_call_result);
+            }
+          }
           case CTypeInfo::Type::kFloat32:
             return ChangeFloat64ToTagged(
                 __ ChangeFloat32ToFloat64(c_call_result),
