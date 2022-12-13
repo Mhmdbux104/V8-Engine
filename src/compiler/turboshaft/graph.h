@@ -326,6 +326,36 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     return pred_count - pred_reverse_index - 1;
   }
 
+  // Returns the index of {target} in the predecessors of the current Block
+  // and if target is not in the list of predecessors, recursively traverses
+  // the predecessor graph up.
+  int GetAnyPredecessorIndex(const Block* target) const {
+    int pred_count = 0;
+    int pred_reverse_index = -1;
+    for (Block* pred = last_predecessor_; pred != nullptr;
+         pred = pred->neighboring_predecessor_) {
+      if (pred == target) {
+        DCHECK_EQ(pred_reverse_index, -1);
+        pred_reverse_index = pred_count;
+      }
+      pred_count++;
+    }
+    if (pred_reverse_index != -1) {
+      // The target was found in the predecessors list.
+      return pred_count - pred_reverse_index - 1;
+    }
+
+    // The target is not a direct predecessor of the current block.
+    for (Block* pred = last_predecessor_; pred != nullptr;
+         pred = pred->neighboring_predecessor_) {
+      int previous_index = GetAnyPredecessorIndex(pred);
+      if (previous_index != -1) {
+        return previous_index;
+      }
+    }
+    return -1;
+  }
+
   // HasExactlyNPredecessors(n) returns the same result as
   // `PredecessorCount() == n`, but stops early and iterates at most the first
   // {n} predecessors.
