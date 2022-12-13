@@ -16,6 +16,92 @@
       "message": "I\u0027ve addressed your comments, and I\u0027ve modified a bit the code so that we don\u0027t run into trouble if the register allocator selects the same register for `out` and `left` (or `right`). Could you please have another look? :)",
       "revId": "3184fb8c42174ff5ce5ff9648a4987e98b23fb27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84c19d7_1b6ef6bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-13T16:27:27Z",
+      "side": 1,
+      "message": "LGTM % avoiding last move in every IR",
+      "revId": "3184fb8c42174ff5ce5ff9648a4987e98b23fb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb63863_bfcc8fe1",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-13T16:27:27Z",
+      "side": 1,
+      "message": "You can do something like:\n```\nbool out_alias_input \u003d left \u003d\u003d out || right \u003d\u003d out\nRegister res \u003d out;\nif (out_alias_input) {\n  res \u003d temps.AcquireX();\n}\n```\nUse `res` everywhere and then later...\n```\nif (out_alias_input) {\n  __ Move(out, res);\n}\n```",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 41
+      },
+      "revId": "3184fb8c42174ff5ce5ff9648a4987e98b23fb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e63c9c_f489a888",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-13T16:27:27Z",
+      "side": 1,
+      "message": "Apply the same trick as before!",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 20
+      },
+      "revId": "3184fb8c42174ff5ce5ff9648a4987e98b23fb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995f17d8_5caa63cc",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-13T16:27:27Z",
+      "side": 1,
+      "message": "Same trick!",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 33
+      },
+      "revId": "3184fb8c42174ff5ce5ff9648a4987e98b23fb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
