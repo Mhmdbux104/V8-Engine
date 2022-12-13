@@ -134,6 +134,7 @@ class RuntimeCallTimer final {
   V(ArrayBuffer_Detach)                                    \
   V(ArrayBuffer_New)                                       \
   V(ArrayBuffer_NewBackingStore)                           \
+  V(ArrayBuffer_NewResizableBackingStore)                  \
   V(ArrayBuffer_BackingStore_Reallocate)                   \
   V(Array_CloneElementAt)                                  \
   V(Array_New)                                             \
@@ -256,6 +257,7 @@ class RuntimeCallTimer final {
   V(Set_New)                                               \
   V(SharedArrayBuffer_New)                                 \
   V(SharedArrayBuffer_NewBackingStore)                     \
+  V(SharedArrayBuffer_NewGrowableBackingStore)             \
   V(String_Concat)                                         \
   V(String_NewExternalOneByte)                             \
   V(String_NewExternalTwoByte)                             \
