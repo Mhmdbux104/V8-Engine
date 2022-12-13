@@ -72,6 +72,7 @@ class Sweeper::SweeperJob final : public JobTask {
     RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
     DCHECK(sweeper_->current_new_space_collector_.has_value());
     RunImpl(delegate, delegate->IsJoiningThread());
+    RwxMemoryWriteScope::ResetPermissionsForThread();
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
