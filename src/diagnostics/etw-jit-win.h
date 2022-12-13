@@ -29,6 +29,7 @@ V8_INLINE void MaybeSetHandlerNow(Isolate* isolate) {
     EnableETWLog(isolate);
   }
 }
+V8_INLINE bool IsETWTracingEnabled() { return is_etw_enabled; }
 }  // namespace ETWJITInterface
 }  // namespace internal
 }  // namespace v8

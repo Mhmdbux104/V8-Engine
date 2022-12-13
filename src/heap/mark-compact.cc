@@ -81,6 +81,10 @@
 #include "src/tracing/tracing-category-observer.h"
 #include "src/utils/utils-inl.h"
 
+#ifdef V8_TARGET_OS_WIN
+#include "src/diagnostics/etw-jit-win.h"
+#endif  // V8_TARGET_OS_WIN
+
 namespace v8 {
 namespace internal {
 
@@ -527,6 +531,17 @@ static void TraceFragmentation(PagedSpace* space) {
          static_cast<int>(free), static_cast<double>(free) * 100 / reserved);
 }
 
+// static
+bool MarkCompactCollector::CanCompactCodeSpace() {
+  bool can_compact_code_space = v8_flags.compact_code_space;
+#ifdef V8_TARGET_OS_WIN
+  if (ETWJITInterface::IsETWTracingEnabled()) {
+    can_compact_code_space = false;
+  }
+#endif  // V8_TARGET_OS_WIN
+  return can_compact_code_space;
+}
+
 bool MarkCompactCollector::StartCompaction(StartCompactionMode mode) {
   DCHECK(!compacting_);
   DCHECK(evacuation_candidates_.empty());
@@ -546,7 +561,7 @@ bool MarkCompactCollector::StartCompaction(StartCompactionMode mode) {
     CollectEvacuationCandidates(heap()->shared_space());
   }
 
-  if (v8_flags.compact_code_space &&
+  if (CanCompactCodeSpace() &&
       (!heap()->IsGCWithStack() || v8_flags.compact_code_space_with_stack)) {
     CollectEvacuationCandidates(heap()->code_space());
   } else if (v8_flags.trace_fragmentation) {

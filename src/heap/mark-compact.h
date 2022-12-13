@@ -613,6 +613,8 @@ class MarkCompactCollector final : public CollectorBase {
 
   V8_INLINE bool ShouldMarkObject(HeapObject) const;
 
+  static bool CanCompactCodeSpace();
+
   base::Mutex mutex_;
   base::Semaphore page_parallel_job_semaphore_{0};
 
