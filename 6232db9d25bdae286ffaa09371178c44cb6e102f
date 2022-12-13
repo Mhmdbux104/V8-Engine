@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6bb6098_966f48bf",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T16:54:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6634cd6_358dddd9",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "267ec2a0_d388d72d",
@@ -358,6 +376,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef90d126_a22e0919",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T16:54:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7de3295c_47f816df",
+      "range": {
+        "startLine": 89,
+        "startChar": 14,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3270e021_26a5f39a",
@@ -389,6 +431,24 @@
       "side": 1,
       "message": "moved it to `Isolate::VerifyStaticRoots` to have everything in one place. But I should probably move this method to `ReadOnlyRoots` in a follow up. Not doing it here since the base CL is still under review.",
       "parentUuid": "3270e021_26a5f39a",
+      "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94949016_8bb2c9e3",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-13T16:54:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58ac0c9c_38f6a4b0",
       "revId": "6232db9d25bdae286ffaa09371178c44cb6e102f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
