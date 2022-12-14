@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bcbdfa8_b48908f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2022-12-14T18:56:22Z",
+      "side": 1,
+      "message": "How would this enum relate to `CType` and `Flags`? Definitely an enum would be the right way to go, though.",
+      "parentUuid": "47b3685b_3ee3cd3b",
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f681d88e_a0e618f3",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 9
@@ -192,6 +210,30 @@
       "side": 1,
       "message": "I agree with Maya. I think it is possible to deal with the conversions at an earlier phase to avoid unnecessary heap allocation. It should be quite similar to what we did to JS-Wasm call return values.",
       "parentUuid": "9b2ad80a_ca0f0ec5",
+      "range": {
+        "startLine": 5814,
+        "startChar": 8,
+        "endLine": 5814,
+        "endChar": 56
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8063f9a9_7fe75a85",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2022-12-14T18:56:22Z",
+      "side": 1,
+      "message": "I took a look at SL and implementing a similar return type function as Wasm has but unsurprisingly just willy-nilly setting MachineRepresentations to the fast call node\u0027s output didn\u0027t suddenly work 😄\n\nI\u0027ll be quite happy to work on a followup with some guidance; at least from the front the SL code does not look too imposing, although the error message I\u0027m getting from a relatively \"simple\" change to fast call boolean returns is already telling me that this won\u0027t be quite as simple as I hoped for:\n`RepresentationChangeerror: node #50:FastApiCall of kRepBit (Any) cannot be changed to kRepTagged`",
+      "parentUuid": "1fba9581_cee02454",
       "range": {
         "startLine": 5814,
         "startChar": 8,
