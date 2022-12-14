@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "947dc64b_3f77e39b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-14T11:02:14Z",
+      "side": 1,
+      "message": "PTAL, walking up the graph should now be cheap in most cases. If we see this BFS hurting the performance, we could as well introduce a max_level, which in the most common case will be 2.",
+      "revId": "b9214dc2347a9c2f62d55de0af5c33c9466414a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
