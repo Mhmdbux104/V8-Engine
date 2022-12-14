@@ -485,6 +485,11 @@ void MemoryAllocator::TakeOverLargePage(LargePage* page,
 
   size_ += page->size();
   RecordLargePageCreated(*page);
+
+  const size_t commit_size = ::RoundUp(
+      MemoryChunkLayout::ObjectStartOffsetInDataPage() + page->area_size(),
+      GetCommitPageSize());
+  UpdateAllocatedSpaceLimits(page->address(), page->address() + commit_size);
 }
 
 void MemoryAllocator::FreeReadOnlyPage(ReadOnlyPage* chunk) {
