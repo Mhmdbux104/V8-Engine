@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "fec7dba41d47dc67ac382920eb640b6fed364ab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b35376_7eb91200",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-14T19:07:41Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "fec7dba41d47dc67ac382920eb640b6fed364ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9012a1a_fcc46807",
+        "filename": "src/api/api-arguments-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-14T19:07:41Z",
+      "side": 1,
+      "message": "Nit: extra ().",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "fec7dba41d47dc67ac382920eb640b6fed364ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
