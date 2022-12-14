@@ -215,6 +215,7 @@ void ScavengerCollector::JobTask::Run(JobDelegate* delegate) {
                    ThreadKind::kBackground);
     ProcessItems(delegate, scavenger);
   }
+  RwxMemoryWriteScope::ResetPermissionsForThread();
 }
 
 size_t ScavengerCollector::JobTask::GetMaxConcurrency(
