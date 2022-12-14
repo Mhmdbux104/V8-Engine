@@ -16,7 +16,7 @@
 namespace v8 {
 namespace internal {
 
-void Object::VerifyApiCallResultType() {
+void Object::VerifyApiCallResultType() const {
 #if DEBUG
   if (IsSmi()) return;
   DCHECK(IsHeapObject());
@@ -37,25 +37,25 @@ CustomArguments<T>::~CustomArguments() {
 
 template <typename T>
 template <typename V>
-Handle<V> CustomArguments<T>::GetReturnValue(Isolate* isolate) {
+Handle<V> CustomArguments<T>::GetReturnValue(Isolate* isolate) const {
   // Check the ReturnValue.
   FullObjectSlot slot = slot_at(kReturnValueOffset);
   // Nothing was set, return empty handle as per previous behaviour.
-  if ((*slot).IsTheHole(isolate)) return Handle<V>();
-  Handle<V> result = Handle<V>::cast(Handle<Object>(slot.location()));
-  result->VerifyApiCallResultType();
-  return result;
+  Object raw_object = *slot;
+  if ((raw_object).IsTheHole(isolate)) return Handle<V>();
+  raw_object.VerifyApiCallResultType();
+  return Handle<V>::cast(Handle<Object>(slot.location()));
 }
 
-inline JSObject PropertyCallbackArguments::holder() {
+inline JSObject PropertyCallbackArguments::holder() const {
   return JSObject::cast(*slot_at(T::kHolderIndex));
 }
 
-inline Object PropertyCallbackArguments::receiver() {
+inline Object PropertyCallbackArguments::receiver() const {
   return *slot_at(T::kThisIndex);
 }
 
-inline JSReceiver FunctionCallbackArguments::holder() {
+inline JSReceiver FunctionCallbackArguments::holder() const {
   return JSReceiver::cast(*slot_at(T::kHolderIndex));
 }
 

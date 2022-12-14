@@ -653,7 +653,7 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   static void VerifyAnyTagged(Isolate* isolate, Object p);
 #endif
 
-  inline void VerifyApiCallResultType();
+  inline void VerifyApiCallResultType() const;
 
   // Prints this object without details.
   V8_EXPORT_PRIVATE void ShortPrint(FILE* out = stdout) const;
