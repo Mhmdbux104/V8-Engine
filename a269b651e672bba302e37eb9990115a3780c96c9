@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f175a696_5604b060",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-12-14T15:40:43Z",
+      "side": 1,
+      "message": "This way, after every fast api call that returns an int64, you construct a BigInt object in the heap, but we have ways in the compiler to eliminate those \"small BigInts\" completely and instead hold everything in 64bit machine registers. I think this would be very valuable.\n\nIt might require some restructuring, though. I am okay with landing this like that and working on a solution in a follow up CL. Maybe we can do this.",
+      "parentUuid": "692b2413_8b77c075",
+      "range": {
+        "startLine": 5814,
+        "startChar": 8,
+        "endLine": 5814,
+        "endChar": 56
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5df12c53_ce688c1c",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 9
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I was partially being lazy, partially wanted to avoid having to use casts for at least some of the comparisons since the max value is used for both int and uint comparisons.\n\nI\u0027ll setup a constant if I can\u0027t find one from V8\u0027s public API.",
       "parentUuid": "5df12c53_ce688c1c",
+      "range": {
+        "startLine": 1282,
+        "startChar": 17,
+        "endLine": 1282,
+        "endChar": 55
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2069c882_1eac6b59",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-12-14T15:40:43Z",
+      "side": 1,
+      "message": "Ohterwise at least leave a comment and maybe write it with an exponent. Thanks",
+      "parentUuid": "82ac2a58_14cade02",
       "range": {
         "startLine": 1282,
         "startChar": 17,
