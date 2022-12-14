@@ -376,6 +376,7 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   }
 
   bool HasPhis(const Graph& graph) const;
+  bool ContainsOnlyPureOps(const Graph& graph) const;
 
   // Computes the dominators of the this block, assuming that the dominators of
   // its predecessors are already computed. Returns the depth of the current
@@ -877,6 +878,17 @@ V8_INLINE bool Block::HasPhis(const Graph& graph) const {
   }
   return false;
 #endif  // DEBUG
+}
+
+V8_INLINE bool Block::ContainsOnlyPureOps(const Graph& graph) const {
+  for (const auto& op : graph.operations(*this)) {
+    OpProperties props = op.Properties();
+    // TODO(mslekova): Should we allow allocations?
+    if (!props.is_pure_no_allocation) {
+      return false;
+    }
+  }
+  return true;
 }
 
 struct PrintAsBlockHeader {

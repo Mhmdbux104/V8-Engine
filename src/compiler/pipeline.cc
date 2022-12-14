@@ -93,6 +93,7 @@
 #include "src/compiler/turboshaft/recreate-schedule.h"
 #include "src/compiler/turboshaft/select-lowering-reducer.h"
 #include "src/compiler/turboshaft/simplify-tf-loops.h"
+#include "src/compiler/turboshaft/structural-optimization-reducer.h"
 #include "src/compiler/turboshaft/type-inference-reducer.h"
 #include "src/compiler/turboshaft/types.h"
 #include "src/compiler/turboshaft/value-numbering-reducer.h"
@@ -1809,10 +1810,15 @@ struct ControlFlowOptimizationPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(ControlFlowOptimization)
 
   void Run(PipelineData* data, Zone* temp_zone) {
-    ControlFlowOptimizer optimizer(data->graph(), data->common(),
-                                   data->machine(),
-                                   &data->info()->tick_counter(), temp_zone);
-    optimizer.Optimize();
+    if (data->HasTurboshaftGraph()) {
+      turboshaft::OptimizationPhase<turboshaft::StructuralOptimizationReducer>::
+          Run(&data->turboshaft_graph(), temp_zone, data->node_origins());
+    } else {
+      ControlFlowOptimizer optimizer(data->graph(), data->common(),
+                                     data->machine(),
+                                     &data->info()->tick_counter(), temp_zone);
+      optimizer.Optimize();
+    }
   }
 };
 
@@ -3083,6 +3089,14 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
     }
 
     Run<PrintTurboshaftGraphPhase>(BuildTurboshaftPhase::phase_name());
+
+    // Run various optimizations that reorder or remove operations without
+    // making use of particular known values or types.
+    if (v8_flags.turbo_cf_optimization) {
+      Run<ControlFlowOptimizationPhase>();
+      Run<PrintTurboshaftGraphPhase>(
+          ControlFlowOptimizationPhase::phase_name());
+    }
 
     Run<LateOptimizationPhase>();
     Run<PrintTurboshaftGraphPhase>(LateOptimizationPhase::phase_name());
