@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "66780bd3c2442cf67b6071d76b7c60f52d0fe06d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac54ff6_fa92014d",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-14T15:08:17Z",
+      "side": 1,
+      "message": "I\u0027m slightly scared about scoped scratch registers making their way into deferred code (where the scope is no longer active and they could be clobbered) -- maybe we can add a DCHECK to CopyForDeferred that we\u0027re not passing in registers that are in the macro assembler\u0027s TmpList?",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 25
+      },
+      "revId": "66780bd3c2442cf67b6071d76b7c60f52d0fe06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
