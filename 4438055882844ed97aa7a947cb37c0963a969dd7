@@ -16,6 +16,23 @@
       "message": "@jarin@chromium.org: Can you take a look at the one-line change of debug?",
       "revId": "4438055882844ed97aa7a947cb37c0963a969dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7c6563_75c9cbb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-12-14T07:18:29Z",
+      "side": 1,
+      "message": "Removing myself from the reviewers (I do not work on v8 anymore).",
+      "revId": "4438055882844ed97aa7a947cb37c0963a969dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
