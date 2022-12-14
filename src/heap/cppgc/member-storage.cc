@@ -13,7 +13,9 @@ namespace cppgc {
 namespace internal {
 
 #if defined(CPPGC_POINTER_COMPRESSION)
-uintptr_t CageBaseGlobal::g_base_ = CageBaseGlobal::kLowerHalfWordMask;
+// We keep the useful part in |g_base_| as 1s to speed up decompression.
+alignas(CPPGC_DEFAULT_CACHELINE_SIZE) CageBaseGlobal::Base
+    CageBaseGlobal::g_base_ = {.base = CageBaseGlobal::kLowerHalfWordMask};
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 
 // Debugging helpers.
