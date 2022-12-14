@@ -22,67 +22,77 @@ HeapObjectName GetHiddenName(const void*, HeapObjectNameForUnnamedObject) {
 // static
 GCInfoIndex EnsureGCInfoIndexTrait::EnsureGCInfoIndexPolymorphic(
     std::atomic<GCInfoIndex>& registered_index, TraceCallback trace_callback,
-    FinalizationCallback finalization_callback, NameCallback name_callback) {
+    FinalizationCallback finalization_callback, NameCallback name_callback,
+    FinalizationType finalization_type) {
   return GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
-      registered_index,
-      {finalization_callback, trace_callback, name_callback, true});
+      registered_index, {finalization_callback, trace_callback, name_callback,
+                         true, finalization_type});
 }
 
 // static
 GCInfoIndex EnsureGCInfoIndexTrait::EnsureGCInfoIndexPolymorphic(
     std::atomic<GCInfoIndex>& registered_index, TraceCallback trace_callback,
-    FinalizationCallback finalization_callback) {
+    FinalizationCallback finalization_callback,
+    FinalizationType finalization_type) {
   return GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
-      registered_index,
-      {finalization_callback, trace_callback, GetHiddenName, true});
+      registered_index, {finalization_callback, trace_callback, GetHiddenName,
+                         true, finalization_type});
 }
 
 // static
 GCInfoIndex EnsureGCInfoIndexTrait::EnsureGCInfoIndexPolymorphic(
     std::atomic<GCInfoIndex>& registered_index, TraceCallback trace_callback,
-    NameCallback name_callback) {
+    NameCallback name_callback, FinalizationType finalization_type) {
   return GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
-      registered_index, {nullptr, trace_callback, name_callback, true});
+      registered_index,
+      {nullptr, trace_callback, name_callback, true, finalization_type});
 }
 
 // static
 GCInfoIndex EnsureGCInfoIndexTrait::EnsureGCInfoIndexPolymorphic(
-    std::atomic<GCInfoIndex>& registered_index, TraceCallback trace_callback) {
-  return GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
-      registered_index, {nullptr, trace_callback, GetHiddenName, true});
-}
-
-// static
-GCInfoIndex EnsureGCInfoIndexTrait::EnsureGCInfoIndexNonPolymorphic(
     std::atomic<GCInfoIndex>& registered_index, TraceCallback trace_callback,
-    FinalizationCallback finalization_callback, NameCallback name_callback) {
+    FinalizationType finalization_type) {
   return GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
       registered_index,
-      {finalization_callback, trace_callback, name_callback, false});
+      {nullptr, trace_callback, GetHiddenName, true, finalization_type});
 }
 
 // static
 GCInfoIndex EnsureGCInfoIndexTrait::EnsureGCInfoIndexNonPolymorphic(
     std::atomic<GCInfoIndex>& registered_index, TraceCallback trace_callback,
-    FinalizationCallback finalization_callback) {
+    FinalizationCallback finalization_callback, NameCallback name_callback,
+    FinalizationType finalization_type) {
+  return GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
+      registered_index, {finalization_callback, trace_callback, name_callback,
+                         false, finalization_type});
+}
+
+// static
+GCInfoIndex EnsureGCInfoIndexTrait::EnsureGCInfoIndexNonPolymorphic(
+    std::atomic<GCInfoIndex>& registered_index, TraceCallback trace_callback,
+    FinalizationCallback finalization_callback,
+    FinalizationType finalization_type) {
+  return GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
+      registered_index, {finalization_callback, trace_callback, GetHiddenName,
+                         false, finalization_type});
+}
+
+// static
+GCInfoIndex EnsureGCInfoIndexTrait::EnsureGCInfoIndexNonPolymorphic(
+    std::atomic<GCInfoIndex>& registered_index, TraceCallback trace_callback,
+    NameCallback name_callback, FinalizationType finalization_type) {
   return GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
       registered_index,
-      {finalization_callback, trace_callback, GetHiddenName, false});
+      {nullptr, trace_callback, name_callback, false, finalization_type});
 }
 
 // static
 GCInfoIndex EnsureGCInfoIndexTrait::EnsureGCInfoIndexNonPolymorphic(
     std::atomic<GCInfoIndex>& registered_index, TraceCallback trace_callback,
-    NameCallback name_callback) {
+    FinalizationType finalization_type) {
   return GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
-      registered_index, {nullptr, trace_callback, name_callback, false});
-}
-
-// static
-GCInfoIndex EnsureGCInfoIndexTrait::EnsureGCInfoIndexNonPolymorphic(
-    std::atomic<GCInfoIndex>& registered_index, TraceCallback trace_callback) {
-  return GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
-      registered_index, {nullptr, trace_callback, GetHiddenName, false});
+      registered_index,
+      {nullptr, trace_callback, GetHiddenName, false, finalization_type});
 }
 
 }  // namespace internal

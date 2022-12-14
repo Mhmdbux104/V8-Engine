@@ -30,16 +30,18 @@ namespace internal {
 #define CPPGC_REQUIRE_CONSTANT_INIT
 #endif  // defined(__clang__)
 
+#define CPPGC_DEFAULT_CACHELINE_SIZE 64
+
 class CageBaseGlobal final {
  public:
   V8_INLINE CPPGC_CONST static uintptr_t Get() {
     CPPGC_DCHECK(IsBaseConsistent());
-    return g_base_;
+    return g_base_.base;
   }
 
   V8_INLINE CPPGC_CONST static bool IsSet() {
     CPPGC_DCHECK(IsBaseConsistent());
-    return (g_base_ & ~kLowerHalfWordMask) != 0;
+    return (g_base_.base & ~kLowerHalfWordMask) != 0;
   }
 
  private:
@@ -47,12 +49,15 @@ class CageBaseGlobal final {
   static constexpr uintptr_t kLowerHalfWordMask =
       (api_constants::kCagedHeapReservationAlignment - 1);
 
-  static V8_EXPORT uintptr_t g_base_ CPPGC_REQUIRE_CONSTANT_INIT;
+  static union alignas(CPPGC_DEFAULT_CACHELINE_SIZE) V8_EXPORT Base {
+    uintptr_t base;
+    char cache_line[CPPGC_DEFAULT_CACHELINE_SIZE];
+  } g_base_ CPPGC_REQUIRE_CONSTANT_INIT;
 
   CageBaseGlobal() = delete;
 
   V8_INLINE static bool IsBaseConsistent() {
-    return kLowerHalfWordMask == (g_base_ & kLowerHalfWordMask);
+    return kLowerHalfWordMask == (g_base_.base & kLowerHalfWordMask);
   }
 
   friend class CageBaseGlobalUpdater;

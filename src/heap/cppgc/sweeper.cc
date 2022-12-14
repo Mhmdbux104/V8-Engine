@@ -292,6 +292,13 @@ class DeferredFinalizationBuilder final : public FreeHandler {
   }
 
   void AddFinalizer(HeapObjectHeader* header, size_t size) {
+    const GCInfo& gc_info = GlobalGCInfoTable::GCInfoFromIndex(
+        header->GetGCInfoIndex<AccessMode::kAtomic>());
+    if (gc_info.finalization_type == FinalizationType::kConcurrent) {
+      header->Finalize();
+      SetMemoryInaccessible(header, size);
+      return;
+    }
     if (header->IsFinalizable()) {
 #if defined(CPPGC_CAGED_HEAP)
       if (!current_unfinalized_) {
