@@ -66,6 +66,14 @@ in_category(
         execution_timeout = 19800,
         properties = {"builder_group": "client.v8"},
     ),
+    main_multibranch_builder_pair(
+        name = "V8 Linux64 TSAN - dcheck - debug",
+        dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+        use_goma = GOMA.NO,
+        use_remoteexec = RECLIENT.DEFAULT,
+        notifies = ["TSAN DCHECK Failures"],
+        close_tree = False,
+    ),
 )
 
 in_category(
