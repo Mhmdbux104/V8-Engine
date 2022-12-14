@@ -289,11 +289,20 @@ struct CopyForDeferredHelper<MaglevCompilationInfo*>
     : public CopyForDeferredByValue<MaglevCompilationInfo*> {};
 // Machine registers are copied by value.
 template <>
-struct CopyForDeferredHelper<Register>
-    : public CopyForDeferredByValue<Register> {};
+struct CopyForDeferredHelper<Register> {
+  static Register Copy(MaglevCompilationInfo* compilation_info, Register reg) {
+    DCHECK(!kTemporaryGeneralRegisters.has(reg));
+    return reg;
+  }
+};
 template <>
-struct CopyForDeferredHelper<DoubleRegister>
-    : public CopyForDeferredByValue<DoubleRegister> {};
+struct CopyForDeferredHelper<DoubleRegister> {
+  static DoubleRegister Copy(MaglevCompilationInfo* compilation_info,
+                             DoubleRegister reg) {
+    DCHECK(!kTemporaryDoubleRegisters.has(reg));
+    return reg;
+  }
+};
 // Bytecode offsets are copied by value.
 template <>
 struct CopyForDeferredHelper<BytecodeOffset>

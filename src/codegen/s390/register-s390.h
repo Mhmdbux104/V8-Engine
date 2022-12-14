@@ -19,6 +19,9 @@ namespace internal {
   V(r2)  V(r3)  V(r4)  V(r5)  V(r6)  V(r7)                \
   V(r8)  V(r9)  V(r13)
 
+#define TEMPORARY_GENERAL_REGISTERS(R)                    \
+  R(ip)
+
 #define DOUBLE_REGISTERS(V)                               \
   V(d0)  V(d1)  V(d2)  V(d3)  V(d4)  V(d5)  V(d6)  V(d7)  \
   V(d8)  V(d9)  V(d10) V(d11) V(d12) V(d13) V(d14) V(d15)
@@ -29,6 +32,8 @@ namespace internal {
 #define ALLOCATABLE_DOUBLE_REGISTERS(V)                   \
   V(d1)  V(d2)  V(d3)  V(d4)  V(d5)  V(d6)  V(d7)         \
   V(d8)  V(d9)  V(d10) V(d11) V(d12) V(d15) V(d0)
+
+#define TEMPORARY_DOUBLE_REGISTERS(R)
 
 #define C_REGISTERS(V)                                            \
   V(cr0)  V(cr1)  V(cr2)  V(cr3)  V(cr4)  V(cr5)  V(cr6)  V(cr7)  \

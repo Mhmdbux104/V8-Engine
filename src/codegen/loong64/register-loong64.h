@@ -24,6 +24,9 @@ namespace internal {
   V(t0)  V(t1)  V(t2)  V(t3)  V(t4)  V(t5)               \
   V(s0)  V(s1)  V(s2)  V(s3)  V(s4)  V(s5)  V(s7)  V(s8)
 
+#define TEMPORARY_GENERAL_REGISTERS(R)                    \
+  R(t6) R(t7)
+
 #define DOUBLE_REGISTERS(V)                               \
   V(f0)  V(f1)  V(f2)  V(f3)  V(f4)  V(f5)  V(f6)  V(f7)  \
   V(f8)  V(f9)  V(f10) V(f11) V(f12) V(f13) V(f14) V(f15) \
@@ -41,6 +44,9 @@ namespace internal {
   V(f0)  V(f1)  V(f2)  V(f3)  V(f4)  V(f5) V(f6) V(f7) \
   V(f8) V(f9) V(f10) V(f11) V(f12) V(f13) V(f14) V(f15) V(f16) \
   V(f17) V(f18) V(f19) V(f20) V(f21) V(f22) V(f23)
+
+#define TEMPORARY_DOUBLE_REGISTERS(R)                     \
+  R(f31)
 // clang-format on
 
 // Note that the bit values must match those used in actual instruction
