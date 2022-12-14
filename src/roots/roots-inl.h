@@ -94,7 +94,9 @@ READ_ONLY_ROOT_LIST(ROOT_ACCESSOR)
 Address* ReadOnlyRoots::GetLocation(RootIndex root_index) const {
   size_t index = static_cast<size_t>(root_index);
   DCHECK_LT(index, kEntriesCount);
-  return &read_only_roots_[index];
+  auto location = &read_only_roots_[index];
+  DCHECK(*location);
+  return location;
 }
 
 Address ReadOnlyRoots::first_name_for_protector() const {
@@ -119,6 +121,12 @@ void ReadOnlyRoots::VerifyNameForProtectorsPages() const {
 
 Address ReadOnlyRoots::at(RootIndex root_index) const {
   return *GetLocation(root_index);
+}
+
+bool ReadOnlyRoots::is_initialized(RootIndex root_index) const {
+  size_t index = static_cast<size_t>(root_index);
+  DCHECK_LT(index, kEntriesCount);
+  return read_only_roots_[index] != kNullAddress;
 }
 
 }  // namespace internal

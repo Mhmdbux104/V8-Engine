@@ -3171,20 +3171,27 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
   // should be avoided in this mode.
   HeapObject filler = HeapObject::FromAddress(addr);
   ReadOnlyRoots roots(heap);
+  auto uninitialized_map = Map::unchecked_cast(Object(kNullAddress));
   if (size == kTaggedSize) {
-    filler.set_map_after_allocation(roots.unchecked_one_pointer_filler_map(),
-                                    SKIP_WRITE_BARRIER);
+    Map map = roots.is_initialized(RootIndex::kOnePointerFillerMap)
+                  ? roots.one_pointer_filler_map()
+                  : uninitialized_map;
+    filler.set_map_after_allocation(map, SKIP_WRITE_BARRIER);
   } else if (size == 2 * kTaggedSize) {
-    filler.set_map_after_allocation(roots.unchecked_two_pointer_filler_map(),
-                                    SKIP_WRITE_BARRIER);
+    Map map = roots.is_initialized(RootIndex::kTwoPointerFillerMap)
+                  ? roots.two_pointer_filler_map()
+                  : uninitialized_map;
+    filler.set_map_after_allocation(map, SKIP_WRITE_BARRIER);
     if (clear_memory_mode == ClearFreedMemoryMode::kClearFreedMemory) {
       AtomicSlot slot(ObjectSlot(addr) + 1);
       *slot = static_cast<Tagged_t>(kClearedFreeMemoryValue);
     }
   } else {
     DCHECK_GT(size, 2 * kTaggedSize);
-    filler.set_map_after_allocation(roots.unchecked_free_space_map(),
-                                    SKIP_WRITE_BARRIER);
+    Map map = roots.is_initialized(RootIndex::kFreeSpaceMap)
+                  ? roots.free_space_map()
+                  : uninitialized_map;
+    filler.set_map_after_allocation(map, SKIP_WRITE_BARRIER);
     FreeSpace::cast(filler).set_size(size, kRelaxedStore);
     if (clear_memory_mode == ClearFreedMemoryMode::kClearFreedMemory) {
       MemsetTagged(ObjectSlot(addr) + 2, Object(kClearedFreeMemoryValue),
