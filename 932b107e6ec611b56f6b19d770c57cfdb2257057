@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b2b133_db0f88bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-14T19:02:54Z",
+      "side": 1,
+      "message": "overall looks good modulo redness requiring to update code handlers that might be called from vectorless LoadIC",
+      "revId": "932b107e6ec611b56f6b19d770c57cfdb2257057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad54c15_273f965f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4199,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-12-14T19:02:54Z",
+      "side": 1,
+      "message": "// vector",
+      "revId": "932b107e6ec611b56f6b19d770c57cfdb2257057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
