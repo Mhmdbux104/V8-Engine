@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00db889c_b267ca57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-14T10:35:17Z",
+      "side": 1,
+      "message": "PTAL\nPS1 is the original CL, later PS show the changes.",
+      "revId": "91f21e1e3c77d99a7d1a3180932198b1e2c36b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
