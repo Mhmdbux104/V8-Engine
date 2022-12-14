@@ -40,6 +40,9 @@ namespace internal {
   MAYBE_ALLOCATEABLE_CONSTANT_POOL_REGISTER(V) \
   MAYBE_ALLOCATABLE_CAGE_REGISTERS(V)
 
+#define TEMPORARY_GENERAL_REGISTERS(R)                    \
+  R(ip)
+
 #define LOW_DOUBLE_REGISTERS(V)                           \
   V(d0)  V(d1)  V(d2)  V(d3)  V(d4)  V(d5)  V(d6)  V(d7)  \
   V(d8)  V(d9)  V(d10) V(d11) V(d12) V(d13) V(d14) V(d15)
@@ -56,6 +59,8 @@ namespace internal {
   V(d8)  V(d9)  V(d10) V(d11) V(d12) V(d15)               \
   V(d16) V(d17) V(d18) V(d19) V(d20) V(d21) V(d22) V(d23) \
   V(d24) V(d25) V(d26) V(d27) V(d28) V(d29) V(d30) V(d31)
+
+#define TEMPORARY_DOUBLE_REGISTERS(R)
 
 #define FLOAT_REGISTERS DOUBLE_REGISTERS
 #define SIMD128_REGISTERS(V)                              \

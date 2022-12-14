@@ -385,7 +385,6 @@ void Int32ModulusWithOverflow::SetValueLocationConstraints() {
   UseRegister(left_input());
   UseRegister(right_input());
   DefineAsRegister(this);
-  set_temporaries_needed(1);
 }
 void Int32ModulusWithOverflow::GenerateCode(MaglevAssembler* masm,
                                             const ProcessingState& state) {
@@ -430,15 +429,13 @@ void Int32ModulusWithOverflow::GenerateCode(MaglevAssembler* masm,
 
   __ Cmp(left, Immediate(0));
   {
-    UseScratchRegisterScope temps(masm);
-    Register scratch = temps.AcquireW();
     __ JumpToDeferredIf(
         lt,
         [](MaglevAssembler* masm, ZoneLabelRef done, Register left_neg,
-           Register right, Register out, Register scratch,
-           Int32ModulusWithOverflow* node) {
-          Register left = scratch;
-          Register res = node->general_temporaries().first().W();
+           Register right, Register out, Int32ModulusWithOverflow* node) {
+          UseScratchRegisterScope temps(masm);
+          Register left = temps.AcquireW();
+          Register res = temps.AcquireW();
           __ neg(left, left_neg);
           __ udiv(res, left, right);
           __ msub(out, res, right, left);
@@ -449,7 +446,7 @@ void Int32ModulusWithOverflow::GenerateCode(MaglevAssembler* masm,
           __ neg(out, out);
           __ b(*done);
         },
-        done, left, right, out, scratch, this);
+        done, left, right, out, this);
   }
 
   Label right_not_power_of_2;
@@ -702,6 +699,7 @@ void CheckInt32IsSmi::GenerateCode(MaglevAssembler* masm,
 void CheckedSmiTagInt32::SetValueLocationConstraints() {
   UseRegister(input());
   DefineAsRegister(this);
+  set_temporaries_needed(1);
 }
 void CheckedSmiTagInt32::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
@@ -718,11 +716,11 @@ void CheckedSmiTagInt32::GenerateCode(MaglevAssembler* masm,
 void CheckedInternalizedString::SetValueLocationConstraints() {
   UseRegister(object_input());
   DefineSameAsFirst(this);
+  set_temporaries_needed(1);
 }
 void CheckedInternalizedString::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
-  UseScratchRegisterScope temps(masm);
-  Register scratch = temps.AcquireX();
+  Register scratch = general_temporaries().PopFirst();
   Register object = ToRegister(object_input());
 
   if (check_type_ == CheckType::kOmitHeapObjectCheck) {
@@ -735,7 +733,7 @@ void CheckedInternalizedString::GenerateCode(MaglevAssembler* masm,
   __ LoadMap(scratch, object);
   __ RecordComment("Test IsInternalizedString");
   // Go to the slow path if this is a non-string, or a non-internalised string.
-  __ Ldrh(scratch, FieldMemOperand(scratch, Map::kInstanceTypeOffset));
+  __ Ldr(scratch, FieldMemOperand(scratch, Map::kInstanceTypeOffset));
   __ Tst(scratch, Immediate(kIsNotStringMask | kIsNotInternalizedMask));
   static_assert((kStringTag | kInternalizedTag) == 0);
   ZoneLabelRef done(masm);
