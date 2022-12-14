@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9ed1d8_c3118329",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-14T16:16:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7274a67_c118da27",
+      "range": {
+        "startLine": 198,
+        "startChar": 45,
+        "endLine": 198,
+        "endChar": 53
+      },
+      "revId": "802c7906feba3c0095339a9581f93eeb16133474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "814d28bf_f6f7b7d5",
@@ -105,6 +129,24 @@
       "writtenOn": "2022-12-12T16:00:21Z",
       "side": 1,
       "message": "Please turn it to regular if as you do in all the other places.",
+      "revId": "802c7906feba3c0095339a9581f93eeb16133474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b2772fc_67a7b6f1",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-14T16:16:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "814d28bf_f6f7b7d5",
       "revId": "802c7906feba3c0095339a9581f93eeb16133474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
