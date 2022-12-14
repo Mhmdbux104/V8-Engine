@@ -406,6 +406,9 @@ class IsolateLockingThreadWithLocalContext : public JoinableThread {
   }
 
   void Run() override {
+#if V8_HAS_PKU_JIT_WRITE_PROTECT && DEBUG
+    v8::internal::RwxMemoryWriteScope::set_is_main_thread(true);
+#endif
     v8::Locker locker(isolate_);
     v8::Isolate::Scope isolate_scope(isolate_);
     v8::HandleScope handle_scope(isolate_);
@@ -457,6 +460,9 @@ class IsolateNestedLockingThread : public JoinableThread {
     : JoinableThread("IsolateNestedLocking"), isolate_(isolate) {
   }
   void Run() override {
+#if V8_HAS_PKU_JIT_WRITE_PROTECT && DEBUG
+    v8::internal::RwxMemoryWriteScope::set_is_main_thread(true);
+#endif
     v8::Locker lock(isolate_);
     v8::Isolate::Scope isolate_scope(isolate_);
     v8::HandleScope handle_scope(isolate_);
@@ -505,6 +511,9 @@ class SeparateIsolatesLocksNonexclusiveThread : public JoinableThread {
   }
 
   void Run() override {
+#if V8_HAS_PKU_JIT_WRITE_PROTECT && DEBUG
+    v8::internal::RwxMemoryWriteScope::set_is_main_thread(true);
+#endif
     v8::Locker lock(isolate1_);
     v8::Isolate::Scope isolate_scope(isolate1_);
     v8::HandleScope handle_scope(isolate1_);
@@ -574,6 +583,9 @@ class LockerUnlockerThread : public JoinableThread {
   }
 
   void Run() override {
+#if V8_HAS_PKU_JIT_WRITE_PROTECT && DEBUG
+    v8::internal::RwxMemoryWriteScope::set_is_main_thread(true);
+#endif
     isolate_->DiscardThreadSpecificMetadata();  // No-op
     {
       v8::Locker lock(isolate_);
@@ -634,6 +646,9 @@ class LockTwiceAndUnlockThread : public JoinableThread {
   }
 
   void Run() override {
+#if V8_HAS_PKU_JIT_WRITE_PROTECT && DEBUG
+    v8::internal::RwxMemoryWriteScope::set_is_main_thread(true);
+#endif
     v8::Locker lock(isolate_);
     v8::Isolate::Scope isolate_scope(isolate_);
     v8::HandleScope handle_scope(isolate_);

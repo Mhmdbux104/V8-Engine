@@ -13010,6 +13010,11 @@ bool ApiTestFuzzer::NextThread() {
 
 void ApiTestFuzzer::Run() {
   // When it is our turn...
+#if V8_HAS_PKU_JIT_WRITE_PROTECT && DEBUG
+  // It looks like some threads, which invoke this function works like many
+  // thread, which means it's not always enter with a job's run function.
+  v8::internal::RwxMemoryWriteScope::set_is_main_thread(true);
+#endif
   gate_.Wait();
   {
     // ... get the V8 lock

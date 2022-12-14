@@ -20,6 +20,8 @@
 #include "src/base/small-vector.h"
 #include "src/flags/flags.h"
 #include "src/utils/utils.h"
+// For including "src/common/code-memory-access.h", it violate checkdeps rules.
+#include "test/common/assembler-tester.h"
 #include "test/inspector/frontend-channel.h"
 #include "test/inspector/isolate-data.h"
 #include "test/inspector/task-runner.h"
@@ -839,6 +841,10 @@ int InspectorTestMain(int argc, char* argv[]) {
   v8::V8::SetFlagsFromCommandLine(&argc, argv, true);
   v8::V8::InitializeExternalStartupData(argv[0]);
   v8::V8::Initialize();
+#if V8_HAS_PKU_JIT_WRITE_PROTECT && DEBUG
+  i::RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
+  i::RwxMemoryWriteScope::set_is_main_thread(true);
+#endif
   i::DisableEmbeddedBlobRefcounting();
 
   base::Semaphore ready_semaphore(0);

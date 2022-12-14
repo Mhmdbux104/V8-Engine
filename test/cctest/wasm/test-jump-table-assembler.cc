@@ -224,6 +224,7 @@ class JumpTablePatcher : public v8::base::Thread {
           kNullAddress, thunks_[i % 2]);
     }
     TRACE("Patcher %p is stopping ...\n", this);
+    RwxMemoryWriteScope::ResetPermissionsForThread();
   }
 
  private:

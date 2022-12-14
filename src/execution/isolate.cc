@@ -4155,6 +4155,9 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
   // Code space setup requires the permissions to be set to default state.
   RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
+#if V8_HAS_PKU_JIT_WRITE_PROTECT && DEBUG
+  RwxMemoryWriteScope::set_is_main_thread(true);
+#endif
   base::ElapsedTimer timer;
   if (create_heap_objects && v8_flags.profile_deserialization) timer.Start();
 
