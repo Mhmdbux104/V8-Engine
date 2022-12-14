@@ -1163,6 +1163,25 @@ class FastCApiObject {
     args.GetReturnValue().Set(pointer_a == pointer_b);
   }
 
+  static int64_t getSmallInt64FastCallback(Local<Object> receiver,
+                                           FastApiCallbackOptions& options) {
+    FastCApiObject* self = UnwrapObject(receiver);
+    CHECK_SELF_OR_FALLBACK(0);
+    self->fast_call_count_++;
+
+    return 135;
+  }
+
+  static void getSmallInt64SlowCallback(
+      const FunctionCallbackInfo<Value>& args) {
+    Isolate* isolate = args.GetIsolate();
+    FastCApiObject* self = UnwrapObject(args.This());
+    CHECK_SELF_OR_THROW();
+    self->slow_call_count_++;
+
+    args.GetReturnValue().Set(Integer::New(isolate, 135));
+  }
+
   static void FastCallCount(const FunctionCallbackInfo<Value>& args) {
     FastCApiObject* self = UnwrapObject(args.This());
     CHECK_SELF_OR_THROW();
@@ -1637,6 +1656,17 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
             isolate, FastCApiObject::ComparePointersSlowCallback,
             Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &compare_pointers_c_func));
+    CFunction get_small_int64_c_func =
+        CFunctionBuilder()
+            .Fn(FastCApiObject::getSmallInt64FastCallback)
+            .Ret<v8::CTypeInfo::Flags::kPureBigInt>()
+            .Build();
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "get_small_int64",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::getSmallInt64SlowCallback, Local<Value>(),
+            signature, 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &get_small_int64_c_func));
 
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "fast_call_count",
