@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d958b76_ccec3242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-12-14T16:43:50Z",
+      "side": 1,
+      "message": "CC Qifan. He is our expert on BigInt optimizations and might take a look at optimizing this in SL in a follow up CL.",
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f681d88e_a0e618f3",
