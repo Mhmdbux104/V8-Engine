@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "22932c75_0141c4c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-14T11:49:02Z",
+      "side": 1,
+      "message": "Better add Tsan bots explicitly:\nCq-Include-Trybots: luci.v8.try:v8_linux64_tsan_rel\nCq-Include-Trybots: luci.v8.try:v8_linux64_tsan_isolates_rel",
+      "revId": "91f21e1e3c77d99a7d1a3180932198b1e2c36b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "00db889c_b267ca57",
@@ -31,6 +48,86 @@
       "writtenOn": "2022-12-14T10:41:07Z",
       "side": 1,
       "message": "LGTM inspector/debug",
+      "revId": "91f21e1e3c77d99a7d1a3180932198b1e2c36b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2d2ac5_963ade37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-14T11:49:02Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "91f21e1e3c77d99a7d1a3180932198b1e2c36b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22bbc8a_c5d8a455",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-14T11:49:02Z",
+      "side": 1,
+      "message": "nit: the parentheses around the function call look weird.",
+      "revId": "91f21e1e3c77d99a7d1a3180932198b1e2c36b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4fadbfd_d17b896f",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-14T11:49:02Z",
+      "side": 1,
+      "message": "I personally find it harder to follow code where the *last* update is authorative, instead of the *first* condition that hits. Maybe refactor this into a helper function with early returns instead of the variable updates?",
+      "range": {
+        "startLine": 1349,
+        "startChar": 0,
+        "endLine": 1370,
+        "endChar": 3
+      },
+      "revId": "91f21e1e3c77d99a7d1a3180932198b1e2c36b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfee0ea5_b28e83d2",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-14T11:49:02Z",
+      "side": 1,
+      "message": "Did you check if there is still a reason to do this in two separate steps? Maybe we can just call `RemoveAllCompiledCode` while holding the `mutex_`, which would make the code a lot simpler.\nIf this can\u0027t be done, maybe add a little comment to say why (can be hand-wavy).",
+      "range": {
+        "startLine": 718,
+        "startChar": 0,
+        "endLine": 719,
+        "endChar": 21
+      },
       "revId": "91f21e1e3c77d99a7d1a3180932198b1e2c36b18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
