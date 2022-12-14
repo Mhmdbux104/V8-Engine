@@ -5046,17 +5046,18 @@ void Isolate::RemoveCallCompletedCallback(CallCompletedCallback callback) {
 void Isolate::FireCallCompletedCallbackInternal(
     MicrotaskQueue* microtask_queue) {
   DCHECK(thread_local_top()->CallDepthIsZero());
+  if (is_execution_terminating()) return;
 
   bool perform_checkpoint =
       microtask_queue &&
       microtask_queue->microtasks_policy() == v8::MicrotasksPolicy::kAuto;
 
-  v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(this);
-  if (perform_checkpoint) microtask_queue->PerformCheckpoint(isolate);
+  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(this);
+  if (perform_checkpoint) microtask_queue->PerformCheckpoint(v8_isolate);
 
   if (call_completed_callbacks_.empty()) return;
   // Fire callbacks.  Increase call depth to prevent recursive callbacks.
-  v8::Isolate::SuppressMicrotaskExecutionScope suppress(isolate);
+  v8::Isolate::SuppressMicrotaskExecutionScope suppress(v8_isolate);
   std::vector<CallCompletedCallback> callbacks(call_completed_callbacks_);
   for (auto& callback : callbacks) {
     callback(reinterpret_cast<v8::Isolate*>(this));
