@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44959838_2f4fb879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-14T16:31:23Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL.",
+      "revId": "904c8c592a72fb336b875d110d329154506535d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3fe2ad_28f058b5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7531,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-14T16:31:23Z",
+      "side": 1,
+      "message": "This is non-ideal. `emit_cond_jump` wants a `ValueKind` which is a wasm type while \"external pointer\" isn\u0027t a concept that exists in wasm.\nThe just-as-ugly alternative would be to call `emit_i32_cond...` or the 64 bit variant depending on `kSystemPointerSize`.",
+      "revId": "904c8c592a72fb336b875d110d329154506535d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
