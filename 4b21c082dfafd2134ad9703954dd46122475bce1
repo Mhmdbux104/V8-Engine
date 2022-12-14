@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3111b801_f8fbf2ce",
+        "filename": "builders/multibranch/memory.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-14T14:15:30Z",
+      "side": 1,
+      "message": "is this necessary? or do you want me to remove it?",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 44
+      },
+      "revId": "4b21c082dfafd2134ad9703954dd46122475bce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
