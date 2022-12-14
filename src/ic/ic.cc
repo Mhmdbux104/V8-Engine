@@ -2657,6 +2657,25 @@ RUNTIME_FUNCTION(Runtime_LoadIC_Miss) {
   }
 }
 
+RUNTIME_FUNCTION(Runtime_LoadIC_Megamorphic_Miss) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  // Runtime functions don't follow the IC's calling convention.
+  Handle<Object> receiver = args.at(0);
+  Handle<Name> key = args.at<Name>(1);
+
+  // Megamorphic misses don't need to update the feedback vector (the feedback
+  // will stay megamorphic anyway), so we don't need to pass one in.
+  Handle<FeedbackVector> vector = Handle<FeedbackVector>();
+  FeedbackSlot vector_slot = FeedbackSlot::Invalid();
+  LoadIC ic(isolate, vector, vector_slot, FeedbackSlotKind::kLoadProperty);
+  // We do need to make sure that the ic knows that this is a megamorphic load
+  // though, so that it updates the stub cache.
+  ic.MarkMegamorphicWithoutVector();
+  ic.UpdateState(receiver, key);
+  RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
+}
+
 RUNTIME_FUNCTION(Runtime_LoadNoFeedbackIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());

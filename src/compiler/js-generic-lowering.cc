@@ -303,23 +303,24 @@ void JSGenericLowering::LowerJSLoadNamed(Node* node) {
     n->RemoveInput(n.FeedbackVectorIndex());
     node->InsertInput(zone(), 1, jsgraph()->Constant(p.name(broker())));
     ReplaceWithBuiltinCall(node, Builtin::kGetProperty);
+  } else if (ShouldUseMegamorphicLoadBuiltin(p.feedback(), p.name(broker()),
+                                             broker())) {
+    // Megamorphic LoadICs don't need the feedback vector, and so never need a
+    // trampoline.
+    n->RemoveInput(n.FeedbackVectorIndex());
+    node->InsertInput(zone(), 1, jsgraph()->Constant(p.name(broker())));
+    ReplaceWithBuiltinCall(node, Builtin::kLoadIC_Megamorphic);
   } else if (outer_state->opcode() != IrOpcode::kFrameState) {
     n->RemoveInput(n.FeedbackVectorIndex());
     node->InsertInput(zone(), 1, jsgraph()->Constant(p.name(broker())));
     node->InsertInput(zone(), 2,
                       jsgraph()->TaggedIndexConstant(p.feedback().index()));
-    ReplaceWithBuiltinCall(node, ShouldUseMegamorphicLoadBuiltin(
-                                     p.feedback(), p.name(broker()), broker())
-                                     ? Builtin::kLoadICTrampoline_Megamorphic
-                                     : Builtin::kLoadICTrampoline);
+    ReplaceWithBuiltinCall(node, Builtin::kLoadICTrampoline);
   } else {
     node->InsertInput(zone(), 1, jsgraph()->Constant(p.name(broker())));
     node->InsertInput(zone(), 2,
                       jsgraph()->TaggedIndexConstant(p.feedback().index()));
-    ReplaceWithBuiltinCall(node, ShouldUseMegamorphicLoadBuiltin(
-                                     p.feedback(), p.name(broker()), broker())
-                                     ? Builtin::kLoadIC_Megamorphic
-                                     : Builtin::kLoadIC);
+    ReplaceWithBuiltinCall(node, Builtin::kLoadIC);
   }
 }
 
