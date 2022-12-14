@@ -16,6 +16,24 @@
       "message": "Nice. The mix of flags gets a little confusing; so --generate-static-roots instead of --static-roots is probably a bit less so. Perhaps also a different name for the macro; but up to you.",
       "revId": "8cd806aaa92c8f0b8a66a37fca797d59303913f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "730b5b30_3bee8c62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-14T14:37:01Z",
+      "side": 1,
+      "message": "thanks, will follow up with renaming of the flag.",
+      "parentUuid": "f893749c_60d0577e",
+      "revId": "8cd806aaa92c8f0b8a66a37fca797d59303913f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
