@@ -178,17 +178,20 @@ class OldLargeObjectSpace : public LargeObjectSpace {
   explicit OldLargeObjectSpace(Heap* heap);
 
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT AllocationResult
-  AllocateRaw(int object_size);
+  AllocateRaw(int object_size, AllocationOrigin origin);
 
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT AllocationResult
-  AllocateRawBackground(LocalHeap* local_heap, int object_size);
+  AllocateRawBackground(LocalHeap* local_heap, int object_size,
+                        AllocationOrigin origin);
 
  protected:
   explicit OldLargeObjectSpace(Heap* heap, AllocationSpace id);
   V8_WARN_UNUSED_RESULT AllocationResult AllocateRaw(int object_size,
-                                                     Executability executable);
-  V8_WARN_UNUSED_RESULT AllocationResult AllocateRawBackground(
-      LocalHeap* local_heap, int object_size, Executability executable);
+                                                     Executability executable,
+                                                     AllocationOrigin origin);
+  V8_WARN_UNUSED_RESULT AllocationResult
+  AllocateRawBackground(LocalHeap* local_heap, int object_size,
+                        Executability executable, AllocationOrigin origin);
 };
 
 class SharedLargeObjectSpace : public OldLargeObjectSpace {
@@ -196,7 +199,8 @@ class SharedLargeObjectSpace : public OldLargeObjectSpace {
   explicit SharedLargeObjectSpace(Heap* heap);
 
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT AllocationResult
-  AllocateRawBackground(LocalHeap* local_heap, int object_size);
+  AllocateRawBackground(LocalHeap* local_heap, int object_size,
+                        AllocationOrigin origin);
 };
 
 class NewLargeObjectSpace : public LargeObjectSpace {
@@ -204,7 +208,7 @@ class NewLargeObjectSpace : public LargeObjectSpace {
   NewLargeObjectSpace(Heap* heap, size_t capacity);
 
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT AllocationResult
-  AllocateRaw(int object_size);
+  AllocateRaw(int object_size, AllocationOrigin origin);
 
   // Available bytes for objects in this space.
   size_t Available() const override;
@@ -224,10 +228,11 @@ class CodeLargeObjectSpace : public OldLargeObjectSpace {
   explicit CodeLargeObjectSpace(Heap* heap);
 
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT AllocationResult
-  AllocateRaw(int object_size);
+  AllocateRaw(int object_size, AllocationOrigin origin);
 
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT AllocationResult
-  AllocateRawBackground(LocalHeap* local_heap, int object_size);
+  AllocateRawBackground(LocalHeap* local_heap, int object_size,
+                        AllocationOrigin origin);
 
   // Finds a large object page containing the given address, returns nullptr if
   // such a page doesn't exist.

@@ -8,6 +8,7 @@
 #include "src/base/sanitizer/msan.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
+#include "src/heap/allocation-result.h"
 #include "src/heap/combined-heap.h"
 #include "src/heap/heap-verifier.h"
 #include "src/heap/incremental-marking.h"
@@ -137,19 +138,21 @@ void LargeObjectSpace::AdvanceAndInvokeAllocationObservers(Address soon_object,
   allocation_counter_.AdvanceAllocationObservers(object_size);
 }
 
-AllocationResult OldLargeObjectSpace::AllocateRaw(int object_size) {
-  return AllocateRaw(object_size, NOT_EXECUTABLE);
+AllocationResult OldLargeObjectSpace::AllocateRaw(int object_size,
+                                                  AllocationOrigin origin) {
+  return AllocateRaw(object_size, NOT_EXECUTABLE, origin);
 }
 
 AllocationResult OldLargeObjectSpace::AllocateRaw(int object_size,
-                                                  Executability executable) {
+                                                  Executability executable,
+                                                  AllocationOrigin origin) {
   object_size = ALIGN_TO_ALLOCATION_ALIGNMENT(object_size);
   DCHECK(!v8_flags.enable_third_party_heap);
   // Check if we want to force a GC before growing the old space further.
   // If so, fail the allocation.
   if (!heap()->CanExpandOldGeneration(object_size) ||
       !heap()->ShouldExpandOldGenerationOnSlowAllocation(
-          heap()->main_thread_local_heap())) {
+          heap()->main_thread_local_heap(), origin)) {
     return AllocationResult::Failure();
   }
 
@@ -174,18 +177,19 @@ AllocationResult OldLargeObjectSpace::AllocateRaw(int object_size,
 }
 
 AllocationResult OldLargeObjectSpace::AllocateRawBackground(
-    LocalHeap* local_heap, int object_size) {
-  return AllocateRawBackground(local_heap, object_size, NOT_EXECUTABLE);
+    LocalHeap* local_heap, int object_size, AllocationOrigin origin) {
+  return AllocateRawBackground(local_heap, object_size, NOT_EXECUTABLE, origin);
 }
 
 AllocationResult OldLargeObjectSpace::AllocateRawBackground(
-    LocalHeap* local_heap, int object_size, Executability executable) {
+    LocalHeap* local_heap, int object_size, Executability executable,
+    AllocationOrigin origin) {
   object_size = ALIGN_TO_ALLOCATION_ALIGNMENT(object_size);
   DCHECK(!v8_flags.enable_third_party_heap);
   // Check if we want to force a GC before growing the old space further.
   // If so, fail the allocation.
   if (!heap()->CanExpandOldGenerationBackground(local_heap, object_size) ||
-      !heap()->ShouldExpandOldGenerationOnSlowAllocation(local_heap)) {
+      !heap()->ShouldExpandOldGenerationOnSlowAllocation(local_heap, origin)) {
     return AllocationResult::Failure();
   }
 
@@ -465,7 +469,8 @@ NewLargeObjectSpace::NewLargeObjectSpace(Heap* heap, size_t capacity)
     : LargeObjectSpace(heap, NEW_LO_SPACE),
       capacity_(capacity) {}
 
-AllocationResult NewLargeObjectSpace::AllocateRaw(int object_size) {
+AllocationResult NewLargeObjectSpace::AllocateRaw(int object_size,
+                                                  AllocationOrigin origin) {
   object_size = ALIGN_TO_ALLOCATION_ALIGNMENT(object_size);
   DCHECK(!v8_flags.enable_third_party_heap);
   // Do not allocate more objects if promoting the existing object would exceed
@@ -545,16 +550,17 @@ CodeLargeObjectSpace::CodeLargeObjectSpace(Heap* heap)
     : OldLargeObjectSpace(heap, CODE_LO_SPACE),
       chunk_map_(kInitialChunkMapCapacity) {}
 
-AllocationResult CodeLargeObjectSpace::AllocateRaw(int object_size) {
+AllocationResult CodeLargeObjectSpace::AllocateRaw(int object_size,
+                                                   AllocationOrigin origin) {
   DCHECK(!v8_flags.enable_third_party_heap);
-  return OldLargeObjectSpace::AllocateRaw(object_size, EXECUTABLE);
+  return OldLargeObjectSpace::AllocateRaw(object_size, EXECUTABLE, origin);
 }
 
 AllocationResult CodeLargeObjectSpace::AllocateRawBackground(
-    LocalHeap* local_heap, int object_size) {
+    LocalHeap* local_heap, int object_size, AllocationOrigin origin) {
   DCHECK(!v8_flags.enable_third_party_heap);
   return OldLargeObjectSpace::AllocateRawBackground(local_heap, object_size,
-                                                    EXECUTABLE);
+                                                    EXECUTABLE, origin);
 }
 
 void CodeLargeObjectSpace::AddPage(LargePage* page, size_t object_size) {
@@ -572,10 +578,10 @@ SharedLargeObjectSpace::SharedLargeObjectSpace(Heap* heap)
     : OldLargeObjectSpace(heap, SHARED_LO_SPACE) {}
 
 AllocationResult SharedLargeObjectSpace::AllocateRawBackground(
-    LocalHeap* local_heap, int object_size) {
+    LocalHeap* local_heap, int object_size, AllocationOrigin origin) {
   DCHECK(!v8_flags.enable_third_party_heap);
   return OldLargeObjectSpace::AllocateRawBackground(local_heap, object_size,
-                                                    NOT_EXECUTABLE);
+                                                    NOT_EXECUTABLE, origin);
 }
 
 }  // namespace internal

@@ -5196,13 +5196,14 @@ bool Heap::ShouldOptimizeForLoadTime() {
 // major GC. It happens when the old generation allocation limit is reached and
 // - either we need to optimize for memory usage,
 // - or the incremental marking is not in progress and we cannot start it.
-bool Heap::ShouldExpandOldGenerationOnSlowAllocation(LocalHeap* local_heap) {
+bool Heap::ShouldExpandOldGenerationOnSlowAllocation(LocalHeap* local_heap,
+                                                     AllocationOrigin origin) {
   if (always_allocate() || OldGenerationSpaceAvailable() > 0) return true;
   // We reached the old generation allocation limit.
 
   // Background threads need to be allowed to allocate without GC after teardown
   // was initiated.
-  if (gc_state() == TEAR_DOWN) return true;
+  if (gc_state() == TEAR_DOWN || origin == AllocationOrigin::kGC) return true;
 
   // If main thread is parked, it can't perform the GC. Fix the deadlock by
   // allowing the allocation.
