@@ -39,6 +39,30 @@
       },
       "revId": "b9214dc2347a9c2f62d55de0af5c33c9466414a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992e271c_ce6379f5",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-14T14:56:41Z",
+      "side": 1,
+      "message": "Very good point, thanks! I guess in the tests we have we\u0027re not traversing more than 2 levels up, so this issue wasn\u0027t surfaced.",
+      "parentUuid": "545e6c2d_707af81a",
+      "range": {
+        "startLine": 371,
+        "startChar": 6,
+        "endLine": 371,
+        "endChar": 21
+      },
+      "revId": "b9214dc2347a9c2f62d55de0af5c33c9466414a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
