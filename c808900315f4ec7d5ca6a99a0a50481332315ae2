@@ -94,6 +94,30 @@
       },
       "revId": "c808900315f4ec7d5ca6a99a0a50481332315ae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939d26b8_d3d30582",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 7
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-14T14:15:38Z",
+      "side": 1,
+      "message": "Since the builders will not block CLs or close the tree, we will add the builders now with the last configurations we used while opening bugs for each failure in the future.",
+      "parentUuid": "b1001e05_f92f9ffd",
+      "range": {
+        "startLine": 640,
+        "startChar": 5,
+        "endLine": 640,
+        "endChar": 10
+      },
+      "revId": "c808900315f4ec7d5ca6a99a0a50481332315ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
