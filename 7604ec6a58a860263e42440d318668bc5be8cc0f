@@ -51,6 +51,24 @@
       "parentUuid": "b750a3b2_3e64bd22",
       "revId": "7604ec6a58a860263e42440d318668bc5be8cc0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51a0f757_07f7bcfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-14T11:54:54Z",
+      "side": 1,
+      "message": "I guess you can\u0027t really revert the previous CL though, because of the lazy deopt issue...\n\nMaybe just add a TODO and we figure this out eventually.",
+      "parentUuid": "c88ccb6d_c128e797",
+      "revId": "7604ec6a58a860263e42440d318668bc5be8cc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
