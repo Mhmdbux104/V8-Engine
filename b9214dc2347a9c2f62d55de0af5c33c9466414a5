@@ -16,6 +16,29 @@
       "message": "PTAL, walking up the graph should now be cheap in most cases. If we see this BFS hurting the performance, we could as well introduce a max_level, which in the most common case will be 2.",
       "revId": "b9214dc2347a9c2f62d55de0af5c33c9466414a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "545e6c2d_707af81a",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-12-14T13:06:50Z",
+      "side": 1,
+      "message": "I think this is too late here, no? If you go into the else branch it will pop one of the blocks you just pushed. I think it should go after the `to_visit.front()`.",
+      "range": {
+        "startLine": 371,
+        "startChar": 6,
+        "endLine": 371,
+        "endChar": 21
+      },
+      "revId": "b9214dc2347a9c2f62d55de0af5c33c9466414a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
