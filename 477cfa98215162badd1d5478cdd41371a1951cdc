@@ -35,6 +35,75 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3f264d_d4b93408",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-12-14T11:56:32Z",
+      "side": 1,
+      "message": "Are you sure you want to do a shuffle here? I cannot follow if `mutate(sourece)` is called multiple times per `ScriptMutator` instance, but if that is the case you get a reshuffle every time. Is this your intention? Why not have the shuffle in the constructor?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 5
+      },
+      "revId": "477cfa98215162badd1d5478cdd41371a1951cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ce44e8_e4bd2464",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-12-14T11:56:32Z",
+      "side": 1,
+      "message": "Or add trycatch to mutators before mutating loop.",
+      "range": {
+        "startLine": 155,
+        "startChar": 9,
+        "endLine": 155,
+        "endChar": 17
+      },
+      "revId": "477cfa98215162badd1d5478cdd41371a1951cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0d0ae88_d9063845",
+        "filename": "tools/clusterfuzz/js_fuzzer/source_helpers.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-12-14T11:56:32Z",
+      "side": 1,
+      "message": "nit: `if (ast.program?.body?.length \u003e 0 )` since `(undefined \u003e 0) \u003d\u003d\u003d false`",
+      "range": {
+        "startLine": 381,
+        "startChar": 2,
+        "endLine": 381,
+        "endChar": 69
+      },
+      "revId": "477cfa98215162badd1d5478cdd41371a1951cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9ef35e26_ff48a8d3",
