@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f681d88e_a0e618f3",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-12-14T14:15:05Z",
+      "side": 1,
+      "message": "I am not very familiar with fast API calls framework, but why do we do these kinds of conversions explicitly and so late in the pipeline?\n\nIn SimplifiedLowering we have mechanisms to generate those kinds of conversions automatically and only if they are actually necessary. In particular, the BigInt case can be significantly optimized by SL if we know that BigInts are in 64 bit range.",
+      "range": {
+        "startLine": 5814,
+        "startChar": 8,
+        "endLine": 5814,
+        "endChar": 56
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df12c53_ce688c1c",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-12-14T14:15:05Z",
+      "side": 1,
+      "message": "Should replace those by a constant? I assume this is SafeIntegerRange?",
+      "range": {
+        "startLine": 1282,
+        "startChar": 17,
+        "endLine": 1282,
+        "endChar": 55
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e3f8b29_e099c05c",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-12-14T14:15:05Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 1406,
+        "startChar": 8,
+        "endLine": 1406,
+        "endChar": 23
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
