@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1731c2_8a7cee1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-12-14T13:03:03Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "166430a454fb51869be4109d575dd2737d717d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b49d0b36_4c020a7d",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a62161d_3179cd18",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-12-14T13:03:03Z",
+      "side": 1,
+      "message": "Good point, done",
+      "parentUuid": "b49d0b36_4c020a7d",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "166430a454fb51869be4109d575dd2737d717d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60b70288_1d48dc7d",
@@ -54,6 +95,30 @@
       "writtenOn": "2022-12-14T09:13:59Z",
       "side": 1,
       "message": "nit: Same here, you can compute on construction.",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "166430a454fb51869be4109d575dd2737d717d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84260ba7_52fb6011",
+        "filename": "src/heap/traced-handles-marking-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-12-14T13:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60b70288_1d48dc7d",
       "range": {
         "startLine": 33,
         "startChar": 15,
