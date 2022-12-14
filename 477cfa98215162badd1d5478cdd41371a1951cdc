@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "139b4179_56afd8cb",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-14T19:20:35Z",
+      "side": 1,
+      "message": "I\u0027d like to increase the diversity. The shuffle will be called once for each output test case (there are between 1000 and 10000 cases per script invocation - and from that we shuffle in 20% of the cases with the current setting). Compared to everything else, its performance costs is next to nothing. Were you concerned about that?\n\nThe interactions between these mutations are very complex and there might be some that are less beneficial as well (hard to predict). By staying divers, the likelihood for that is better evened out across runs.",
+      "parentUuid": "3c3f264d_d4b93408",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 5
+      },
+      "revId": "477cfa98215162badd1d5478cdd41371a1951cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34ce44e8_e4bd2464",
         "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
         "patchSetId": 9
@@ -71,6 +95,30 @@
       "writtenOn": "2022-12-14T11:56:32Z",
       "side": 1,
       "message": "Or add trycatch to mutators before mutating loop.",
+      "range": {
+        "startLine": 155,
+        "startChar": 9,
+        "endLine": 155,
+        "endChar": 17
+      },
+      "revId": "477cfa98215162badd1d5478cdd41371a1951cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c10d94_0dc83cae",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-14T19:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ce44e8_e4bd2464",
       "range": {
         "startLine": 155,
         "startChar": 9,
@@ -94,6 +142,30 @@
       "writtenOn": "2022-12-14T11:56:32Z",
       "side": 1,
       "message": "nit: `if (ast.program?.body?.length \u003e 0 )` since `(undefined \u003e 0) \u003d\u003d\u003d false`",
+      "range": {
+        "startLine": 381,
+        "startChar": 2,
+        "endLine": 381,
+        "endChar": 69
+      },
+      "revId": "477cfa98215162badd1d5478cdd41371a1951cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6e5b33_6de9e841",
+        "filename": "tools/clusterfuzz/js_fuzzer/source_helpers.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-14T19:20:35Z",
+      "side": 1,
+      "message": "Would be nice, but this feature is not supported yet in the used node version:\nhttps://stackoverflow.com/questions/59574047/how-to-use-optional-chaining-in-node-js-12",
+      "parentUuid": "f0d0ae88_d9063845",
       "range": {
         "startLine": 381,
         "startChar": 2,
@@ -140,6 +212,30 @@
       "writtenOn": "2022-12-14T14:50:53Z",
       "side": 1,
       "message": "does this assertion check for shuffling? or does it check other stuff that are not related? (e.g. how the mutations is displayed) if it does check extra stuff maybe the test should be renamed or the assertion changed?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 51
+      },
+      "revId": "477cfa98215162badd1d5478cdd41371a1951cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78195182_be1f0d1c",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_mutation_order.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-14T19:20:35Z",
+      "side": 1,
+      "message": "Well, it does it indirectly. The deterministic pseudo-random generator shuffles the mutators and the resulting expectations are rich enough that the shuffling has an impact (e.g. I marked it as a review comment). As indicated in those comments, the expectations also contain a ton of uninteresting things. I didn\u0027t find a way to just test for this behavior without adding a ton of boilerplate and recreating half the logic within the test.\n\nThe alternative is to not test it at all (like several of the fuzzer\u0027s features). It\u0027s just hard to test these complex random paths with typical testing best practices...\n\nThe biggest downside of this kind of test here is probably that we\u0027ll see expectation updates on unrelated changes to the other mutators. Maybe I should rather switch off as many of them as possible, while still showing the mutation order. E.g. the ADD_VAR_OR_OBJ_MUTATIONS are very chatty and unnecessary.",
+      "parentUuid": "07529e4c_aaad5441",
       "range": {
         "startLine": 48,
         "startChar": 4,
