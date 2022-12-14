@@ -61,9 +61,6 @@ std::shared_ptr<NativeModule> CompileToNativeModule(
     int compilation_id, v8::metrics::Recorder::ContextId context_id,
     ProfileInformation* pgo_info);
 
-void RecompileNativeModule(NativeModule* native_module,
-                           TieringState new_tiering_state);
-
 V8_EXPORT_PRIVATE
 void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module);
 
@@ -288,6 +285,7 @@ class AsyncCompileJob {
 
   Handle<WasmModuleObject> module_object_;
   std::shared_ptr<NativeModule> native_module_;
+  DebugState debug_state_at_start_;
 
   std::unique_ptr<CompileStep> step_;
   CancelableTaskManager background_task_manager_;
