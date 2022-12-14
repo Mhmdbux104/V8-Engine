@@ -7528,8 +7528,9 @@ class LiftoffCompiler {
 
       LiftoffRegister null_address = temp;
       __ LoadConstant(null_address, WasmValue::ForUintPtr(0));
-      __ emit_cond_jump(kUnequal, &perform_call, kRef, target.gp(),
-                        null_address.gp(), frozen);
+      ValueKind external_pointer_kind = kSystemPointerSize == 4 ? kI32 : kI64;
+      __ emit_cond_jump(kUnequal, &perform_call, external_pointer_kind,
+                        target.gp(), null_address.gp(), frozen);
       // The cached target can only be null for WasmJSFunctions.
       __ LoadTaggedPointer(
           target.gp(), func_ref.gp(), no_reg,
