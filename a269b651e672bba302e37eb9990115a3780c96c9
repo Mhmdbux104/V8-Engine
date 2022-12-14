@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "692b2413_8b77c075",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2022-12-14T15:01:33Z",
+      "side": 1,
+      "message": "I can\u0027t answer for the \"why are these functions available here\" but from the fast call point of view we need to do these conversions very explicitly since we\u0027re receiving actual C API values, not V8\u0027s Smi\u0027s and heap numbers or such. Due to the fast call nodes being creates here the adaptation is then also done here, since here we know the fast call parameters\u0027 and return type.\n\nAlso note that the functions used here are are explicitly working in the 64 bit range, there is no need to check for that.",
+      "parentUuid": "f681d88e_a0e618f3",
+      "range": {
+        "startLine": 5814,
+        "startChar": 8,
+        "endLine": 5814,
+        "endChar": 56
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5df12c53_ce688c1c",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 9
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-14T14:15:05Z",
       "side": 1,
       "message": "Should replace those by a constant? I assume this is SafeIntegerRange?",
+      "range": {
+        "startLine": 1282,
+        "startChar": 17,
+        "endLine": 1282,
+        "endChar": 55
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ac2a58_14cade02",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2022-12-14T15:01:33Z",
+      "side": 1,
+      "message": "I was partially being lazy, partially wanted to avoid having to use casts for at least some of the comparisons since the max value is used for both int and uint comparisons.\n\nI\u0027ll setup a constant if I can\u0027t find one from V8\u0027s public API.",
+      "parentUuid": "5df12c53_ce688c1c",
       "range": {
         "startLine": 1282,
         "startChar": 17,
