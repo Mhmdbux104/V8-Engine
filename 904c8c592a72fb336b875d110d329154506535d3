@@ -33,6 +33,24 @@
       "message": "This is non-ideal. `emit_cond_jump` wants a `ValueKind` which is a wasm type while \"external pointer\" isn\u0027t a concept that exists in wasm.\nThe just-as-ugly alternative would be to call `emit_i32_cond...` or the 64 bit variant depending on `kSystemPointerSize`.",
       "revId": "904c8c592a72fb336b875d110d329154506535d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4eaa27d_35175af5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7531,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-14T16:47:19Z",
+      "side": 1,
+      "message": "Please ignore my comment, I wasn\u0027t aware that we \"extend\" the enum outside of its original definition in liftoff-compiler.cc with new values:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/baseline/liftoff-compiler.cc;l\u003d100?q\u003dkIntPtrKind\u0026sq\u003d\u0026ss\u003dchromium%2Fchromium%2Fsrc\n(Also used in other occasions in this file.)",
+      "parentUuid": "9d3fe2ad_28f058b5",
+      "revId": "904c8c592a72fb336b875d110d329154506535d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
