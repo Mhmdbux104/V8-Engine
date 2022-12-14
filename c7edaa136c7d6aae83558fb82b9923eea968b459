@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe1f7be_d5347363",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-14T01:55:15Z",
+      "side": 1,
+      "message": "Please add a link to the https://github.com/tc39/proposal-shadowrealm/pull/382",
+      "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "61431f80_e1e48ba0",
@@ -14,6 +31,126 @@
       "writtenOn": "2022-12-05T15:46:13Z",
       "side": 1,
       "message": "Shu, as side-effect-free error.message has reached consensus in the last TC39 meeting, would you mind taking a look at this CL again? Thank you!",
+      "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c994d6_59f2e90d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-14T01:55:15Z",
+      "side": 1,
+      "message": "Thanks for updating this CL after the upstream normative change got consensus! Mostly lgtm, all nits around error message formatting.",
+      "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c2cebc_a416e539",
+        "filename": "src/builtins/builtins-shadow-realm-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-14T01:55:15Z",
+      "side": 1,
+      "message": "Something more descriptive than `value` would be good, maybe `inner_exception`?",
+      "range": {
+        "startLine": 42,
+        "startChar": 72,
+        "endLine": 42,
+        "endChar": 77
+      },
+      "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d8b96b_38e6d06a",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-14T01:55:15Z",
+      "side": 1,
+      "message": "Looking below, all of these end up having 2 `:`s like `ShadowRealm evaluate throws: Error: foo`, which might be confusing to eyeball. How about changing the formatting of all of these to `ShadowRealm evaluate threw (%)` so the original error message is in parentheses?",
+      "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ccca046_c1954ad4",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-14T01:55:15Z",
+      "side": 1,
+      "message": "I think \u0027threw\u0027 would sound more natural than \u0027throws\u0027. \n\nSimilarly, the identifier is probably better as `ShadowRealmEvaluateThrew`.",
+      "range": {
+        "startLine": 64,
+        "startChar": 57,
+        "endLine": 64,
+        "endChar": 63
+      },
+      "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4feb1ec5_92305986",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-14T01:55:15Z",
+      "side": 1,
+      "message": "Ditto on \u0027threw\u0027 and `WrappedFunctionThrew`.",
+      "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a5ee54_64f21c84",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-14T01:55:15Z",
+      "side": 1,
+      "message": "English nit: drop \u0027the\u0027, since there might be \u003e1 ShadowRealms in the app.",
+      "range": {
+        "startLine": 114,
+        "startChar": 49,
+        "endLine": 114,
+        "endChar": 52
+      },
       "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

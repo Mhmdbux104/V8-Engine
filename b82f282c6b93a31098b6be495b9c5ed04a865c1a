@@ -157,6 +157,24 @@
       "parentUuid": "08faf2e7_2c2a476c",
       "revId": "b82f282c6b93a31098b6be495b9c5ed04a865c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58509a14_681ac2fb",
+        "filename": "src/builtins/builtins-shadow-realm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-14T01:55:15Z",
+      "side": 1,
+      "message": "Resolving this now that the normative question has been settled in TC39.",
+      "parentUuid": "5230141b_e9e3f544",
+      "revId": "b82f282c6b93a31098b6be495b9c5ed04a865c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
