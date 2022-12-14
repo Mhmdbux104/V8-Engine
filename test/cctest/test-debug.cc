@@ -4073,6 +4073,9 @@ class ArchiveRestoreThread : public v8::base::Thread,
 
   void Run() override {
     {
+#if V8_HAS_PKU_JIT_WRITE_PROTECT && DEBUG
+      v8::internal::RwxMemoryWriteScope::set_is_main_thread(true);
+#endif
       v8::Locker locker(isolate_);
       v8::Isolate::Scope i_scope(isolate_);
 
