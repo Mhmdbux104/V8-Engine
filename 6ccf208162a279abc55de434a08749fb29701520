@@ -39,6 +39,30 @@
       },
       "revId": "6ccf208162a279abc55de434a08749fb29701520",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f9b6f9_f6a35e28",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutation_order/output_expected.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-15T07:36:54Z",
+      "side": 1,
+      "message": "Done first suggestion. The seed I don\u0027t have. I\u0027d see that as an orthogonal feature, not sure if needed for anything.",
+      "parentUuid": "064f65b7_df459bba",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 41
+      },
+      "revId": "6ccf208162a279abc55de434a08749fb29701520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
