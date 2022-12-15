@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "c8c0f39881e548ff5951eb665dcbf87d4dc0f836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01318bfb_060be505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-15T08:11:51Z",
+      "side": 1,
+      "message": "@Liviu, could you take a look at the changes in base_runner.py ?",
+      "revId": "c8c0f39881e548ff5951eb665dcbf87d4dc0f836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8820d853_6878d1df",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-15T08:11:51Z",
+      "side": 1,
+      "message": "Having \"dcheck\" in the name is redundant. Debug implies this. Can you remove that, also on the other bot?",
+      "range": {
+        "startLine": 105,
+        "startChar": 22,
+        "endLine": 105,
+        "endChar": 31
+      },
+      "revId": "c8c0f39881e548ff5951eb665dcbf87d4dc0f836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624a126b_4d699e2d",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 10
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-15T08:11:51Z",
+      "side": 1,
+      "message": "I think dcheck_always_on is redundant, since this already is a debug bot. Can you double check and remove?",
+      "range": {
+        "startLine": 605,
+        "startChar": 61,
+        "endLine": 605,
+        "endChar": 80
+      },
+      "revId": "c8c0f39881e548ff5951eb665dcbf87d4dc0f836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09306646_1a969eec",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 10
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-15T08:11:51Z",
+      "side": 1,
+      "message": "nit: I like simple language in configs where possible. Is debug_bot_fast_dchecks clear enough, WDYT?",
+      "range": {
+        "startLine": 720,
+        "startChar": 5,
+        "endLine": 720,
+        "endChar": 30
+      },
+      "revId": "c8c0f39881e548ff5951eb665dcbf87d4dc0f836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
