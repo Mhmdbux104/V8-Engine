@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "642b906556471a6a2000ea14b59f6658fe1e05ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1516de2_3d442b48",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-12-15T15:19:01Z",
+      "side": 1,
+      "message": "I am kinda lying here for large pages but we currently do not have the AllocationOrigin for large pages here atm. We would need to pass that through from all callers which would require a few additional changes. So I\u0027ve avoided to do that for now. The difference anyways doesn\u0027t matter. We could also decide to do this after we agree on the general solution for this issue.",
+      "revId": "642b906556471a6a2000ea14b59f6658fe1e05ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
