@@ -154,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c0faa8b_544f865e",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-15T10:35:24Z",
+      "side": 1,
+      "message": "Thansk for clarifying!",
+      "parentUuid": "1e99f8e7_2bdc479d",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 5
+      },
+      "revId": "477cfa98215162badd1d5478cdd41371a1951cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34ce44e8_e4bd2464",
