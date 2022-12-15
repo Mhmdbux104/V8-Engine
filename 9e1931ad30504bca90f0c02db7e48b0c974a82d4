@@ -33,6 +33,24 @@
       "message": "Ah, this needs new approvals because of the BUILD.bazel changes.",
       "revId": "9e1931ad30504bca90f0c02db7e48b0c974a82d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3dd952_db0eae8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-15T18:30:34Z",
+      "side": 1,
+      "message": "I think I stepped over Andreas, but I hope that should be fine. Happy landing and holidays! 🎉",
+      "parentUuid": "a77ae7fe_066230d2",
+      "revId": "9e1931ad30504bca90f0c02db7e48b0c974a82d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
