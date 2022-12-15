@@ -231,6 +231,7 @@ namespace internal {
   F(BytecodeBudgetInterrupt_Sparkplug, 1, 1)               \
   F(BytecodeBudgetInterruptWithStackCheck_Sparkplug, 1, 1) \
   F(BytecodeBudgetInterruptWithStackCheck_Maglev, 1, 1)    \
+  F(InvalidateDependentCode, 1, 1)                         \
   F(NewError, 2, 1)                                        \
   F(NewForeign, 0, 1)                                      \
   F(NewReferenceError, 2, 1)                               \

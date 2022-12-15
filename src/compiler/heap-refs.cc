@@ -946,6 +946,22 @@ base::Optional<ObjectRef> ContextRef::get(int index) const {
   return TryMakeRef(broker(), object()->get(index));
 }
 
+base::Optional<ObjectRef> ContextRef::TryGetSideData(int index) const {
+  CHECK_GE(index, Context::CONST_TRACKING_LET_SIDE_DATA_INDEX);
+
+  printf("TryGetSideData\n");
+  object()->Print();
+  // FIXME: is TryMakeRef needed here or should it be a FixedArray?
+  base::Optional<ObjectRef> maybe_side_data = TryMakeRef(
+      broker(), object()->get(Context::CONST_TRACKING_LET_SIDE_DATA_INDEX));
+  if (!maybe_side_data.has_value()) return {};
+  FixedArrayRef side_data_fixed_array = maybe_side_data.value().AsFixedArray();
+  side_data_fixed_array.object()->Print();
+
+  return side_data_fixed_array.TryGet(
+      index - (Context::CONST_TRACKING_LET_SIDE_DATA_INDEX + 1));
+}
+
 void JSHeapBroker::InitializeAndStartSerializing() {
   TraceScope tracer(this, "JSHeapBroker::InitializeAndStartSerializing");
 
