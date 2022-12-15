@@ -16,6 +16,23 @@
       "message": "src/compiler LGTM",
       "revId": "1eeb0d1fed68ea8d5c8c1aa8373c312ce8097931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3acee5_4da8dfe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-15T12:18:12Z",
+      "side": 1,
+      "message": "I thought LoadIC_Miss guarded against no feedback vector but seems it doesn\u0027t.",
+      "revId": "1eeb0d1fed68ea8d5c8c1aa8373c312ce8097931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
