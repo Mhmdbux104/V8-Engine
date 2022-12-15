@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e99f8e7_2bdc479d",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-12-15T09:14:35Z",
+      "side": 1,
+      "message": "Indeed I missed the annotation collection and I am not a big fan of returning 2 things here. The code would become clearer in my opinion with some sort of construct highlighting the construction of the random mutator stack separating it from the mutation (\u0026annotation) loop(s). However this requires a bit more refactorings to become possible: maybe ScriptMutator.mutators becomes a collection of factories, then mutators can be created at shuffle time with additional info about their role (extra mutation?) and made responsible for annotating the source in the end (in reverse order off-course). Maybe there are some more impediments in the way and more refactorings needed. My +1 stands for the code as it is though.",
+      "parentUuid": "75c8c91a_2a18376c",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 5
+      },
+      "revId": "477cfa98215162badd1d5478cdd41371a1951cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34ce44e8_e4bd2464",
