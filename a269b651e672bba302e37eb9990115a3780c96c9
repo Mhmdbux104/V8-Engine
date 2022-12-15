@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2128d6bd_9035e99f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-15T14:23:45Z",
+      "side": 1,
+      "message": "Not sure that\u0027s the best solution, but you could just have the above mentioned enum class with values like `1 \u003c\u003c 4` to `1 \u003c\u003c 6`, and a note in `Flags` that those are reserved. In the end of the day the `flags_` value is just a bitset of those constants. Two alternatives:\n - Maybe to make it slightly cleaner, we could rename the `Flags` enum to `Annotations`, though some values like `kAllowSharedBit` doesn\u0027t fit in this.\n - We could have all the values in the same enum for easier construction internally, and just define a few constants (or another enum) for the possible int64 conversion modes only. This might make it even more messy though.\n\nWhich actually points to a cleaner solution, where you could use the `BitField` class (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/bit-field.h;l\u003d23;drc\u003db3ffda44f2fe4c1be445c7c2676b6e90eacf3ea8) as the type of `flags_`, and then the former `Flags` enum will be just one of the sections of the bit field. Unfortunately, this class is defined in src/base/, so I believe it can\u0027t be used by the public API in include/.\n\nOverall, I\u0027m fine with having the `Flags` enum extended, as you\u0027re currently doing.",
+      "parentUuid": "5bcbdfa8_b48908f2",
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f681d88e_a0e618f3",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 9
