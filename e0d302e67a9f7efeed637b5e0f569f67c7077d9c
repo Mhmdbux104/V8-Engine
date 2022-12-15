@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f90d8cd_173013e6",
+        "filename": "src/codegen/x64/register-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-15T09:58:20Z",
+      "side": 1,
+      "message": "In principle, however, `kScratchRegister` fulfils the same role as `x16`/`x17`, the only difference is that there isn\u0027t a scoped helper which ensures that it is used correctly. There\u0027s no uses of `TEMPORARY_GENERAL_REGISTERS` in the macro assembler, so I\u0027m not sure what would need to be reworked?",
+      "parentUuid": "3e494384_09ca2903",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "e0d302e67a9f7efeed637b5e0f569f67c7077d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8faddca_6dc2fb3c",
         "filename": "src/maglev/maglev-assembler.h",
         "patchSetId": 3
