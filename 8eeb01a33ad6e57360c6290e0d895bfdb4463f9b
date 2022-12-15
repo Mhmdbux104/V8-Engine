@@ -16,6 +16,24 @@
       "message": "Did local runs show any improvement from disabling this? The idea back then was to eventually remove the non-FB-collecting builtins to simplify the code base.",
       "revId": "8eeb01a33ad6e57360c6290e0d895bfdb4463f9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba02d0f_325dfaa1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-15T09:32:26Z",
+      "side": 1,
+      "message": "Local runs showed these builtins being hot, hence the speculative revert to see the effect on bots. The majority of FB-collecting builtins called from TF are actually in a terminal FB state, so if there\u0027s any code we want to remove, we should rather remove the FB-collecting builtins (once we can)",
+      "parentUuid": "cabda750_5891a9ed",
+      "revId": "8eeb01a33ad6e57360c6290e0d895bfdb4463f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
