@@ -24,54 +24,18 @@ void FunctionInStaticBinaryForAddressHint() {}
 
 }  // anonymous namespace
 
-Address CodeRangeAddressHint::GetAddressHint(size_t code_range_size,
-                                             size_t alignment) {
+Address CodeRangeAddressHint::GetAddressHint(size_t code_range_size) {
   base::MutexGuard guard(&mutex_);
-
-  // Try to allocate code range in the preferred region where we can use
-  // short instructions for calling/jumping to embedded builtins.
-  base::AddressRegion preferred_region = Isolate::GetShortBuiltinsCallRegion();
 
   Address result = 0;
   auto it = recently_freed_.find(code_range_size);
   // No recently freed region has been found, try to provide a hint for placing
   // a code region.
   if (it == recently_freed_.end() || it->second.empty()) {
-    if (V8_ENABLE_NEAR_CODE_RANGE_BOOL && !preferred_region.is_empty()) {
-      auto memory_ranges = base::OS::GetFreeMemoryRangesWithin(
-          preferred_region.begin(), preferred_region.end(), code_range_size,
-          alignment);
-      if (!memory_ranges.empty()) {
-        result = memory_ranges.front().start;
-        CHECK(IsAligned(result, alignment));
-        return result;
-      }
-      // The empty memory_ranges means that GetFreeMemoryRangesWithin() API
-      // is not supported, so use the lowest address from the preferred region
-      // as a hint because it'll be at least as good as the fallback hint but
-      // with a higher chances to point to the free address space range.
-      return RoundUp(preferred_region.begin(), alignment);
-    }
-    return RoundUp(FUNCTION_ADDR(&FunctionInStaticBinaryForAddressHint),
-                   alignment);
-  }
-
-  // Try to reuse near code range first.
-  if (V8_ENABLE_NEAR_CODE_RANGE_BOOL && !preferred_region.is_empty()) {
-    auto freed_regions_for_size = it->second;
-    for (auto it_freed = freed_regions_for_size.rbegin();
-         it_freed != freed_regions_for_size.rend(); ++it_freed) {
-      Address code_range_start = *it_freed;
-      if (preferred_region.contains(code_range_start, code_range_size)) {
-        CHECK(IsAligned(code_range_start, alignment));
-        freed_regions_for_size.erase((it_freed + 1).base());
-        return code_range_start;
-      }
-    }
+    return FUNCTION_ADDR(&FunctionInStaticBinaryForAddressHint);
   }
 
   result = it->second.back();
-  CHECK(IsAligned(result, alignment));
   it->second.pop_back();
   return result;
 }
@@ -100,21 +64,6 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
     requested = kMinimumCodeRangeSize;
   }
 
-  // When V8_EXTERNAL_CODE_SPACE_BOOL is enabled the allocatable region must
-  // not cross the 4Gb boundary and thus the default compression scheme of
-  // truncating the Code pointers to 32-bits still works. It's achieved by
-  // specifying base_alignment parameter.
-  // Note that the alignment is calculated before adjusting the requested size
-  // for GetWritableReservedAreaSize(). The reasons are:
-  //  - this extra page is used by breakpad on Windows and it's allowed to cross
-  //    the 4Gb boundary,
-  //  - rounding up the adjusted size would result in requresting unnecessarily
-  //    big aligment.
-  const size_t base_alignment =
-      V8_EXTERNAL_CODE_SPACE_BOOL
-          ? base::bits::RoundUpToPowerOfTwo(requested)
-          : VirtualMemoryCage::ReservationParams::kAnyBaseAlignment;
-
   const size_t reserved_area = GetWritableReservedAreaSize();
   if (requested < (kMaximalCodeRangeSize - reserved_area)) {
     requested += RoundUp(reserved_area, MemoryChunk::kPageSize);
@@ -129,15 +78,92 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
   params.page_allocator = page_allocator;
   params.reservation_size = requested;
   const size_t allocate_page_size = page_allocator->AllocatePageSize();
-  params.base_alignment = base_alignment;
+  params.base_alignment =
+      VirtualMemoryCage::ReservationParams::kAnyBaseAlignment;
   params.base_bias_size = RoundUp(reserved_area, allocate_page_size);
   params.page_size = MemoryChunk::kPageSize;
-  params.requested_start_hint =
-      GetCodeRangeAddressHint()->GetAddressHint(requested, allocate_page_size);
   params.jit =
       v8_flags.jitless ? JitPermission::kNoJit : JitPermission::kMapAsJittable;
 
+#ifdef V8_TARGET_ARCH_64_BIT
+  {
+    // Preferred region for the code range is either a max range reachable
+    // via PC-relative jump/call instructions from embedded builtins blob (if
+    // the distance is big enough) or just +/- 4GB range around embedded
+    // builtins blob.
+    constexpr size_t kRadiusInMB =
+        kMaxPCRelativeCodeRangeInMB > 1024 ? kMaxPCRelativeCodeRangeInMB : 4096;
+    base::AddressRegion preferred_region =
+        GetPreferredRegion(kRadiusInMB, allocate_page_size);
+
+    // PrintF("=== Preferred region: [%p, %p)\n",
+    //        reinterpret_cast<void*>(preferred_region.begin()),
+    //        reinterpret_cast<void*>(preferred_region.end()));
+
+    // TODO(v8:11880): consider using base::OS::GetFreeMemoryRangesWithin()
+    // to avoid attempts that's going to fail anyway.
+
+    VirtualMemoryCage tmp_code_range;
+    // Most of the times using existing function as a hint might give us the
+    // best region from the first attempt.
+    params.requested_start_hint =
+        GetCodeRangeAddressHint()->GetAddressHint(requested);
+    if (tmp_code_range.InitReservation(params)) {
+      // PrintF("=== First attempt, hint=%p: [%p, %p)\n",
+      //        reinterpret_cast<void*>(params.requested_start_hint),
+      //        reinterpret_cast<void*>(tmp_code_range.region().begin()),
+      //        reinterpret_cast<void*>(tmp_code_range.region().end()));
+      if (!preferred_region.contains(tmp_code_range.region())) {
+        // Keep trying.
+        tmp_code_range.Free();
+      }
+    }
+    if (!tmp_code_range.IsReserved()) {
+      // Try to allocate code range at the end of preferred region, by going
+      // to the start in steps.
+      const int kAllocationTries = 16;
+      params.requested_start_hint =
+          RoundDown(preferred_region.end() - requested, allocate_page_size);
+      Address step = RoundDown(preferred_region.size() / kAllocationTries,
+                               allocate_page_size);
+      for (int i = 0; i < kAllocationTries; i++) {
+        // PrintF("=== Attempt #%d, hint=%p\n", i,
+        //        reinterpret_cast<void*>(params.requested_start_hint));
+        if (tmp_code_range.InitReservation(params)) {
+          // PrintF("=== Attempt #%d (%p): [%p, %p)\n", i,
+          //        reinterpret_cast<void*>(params.requested_start_hint),
+          //        reinterpret_cast<void*>(tmp_code_range.region().begin()),
+          //        reinterpret_cast<void*>(tmp_code_range.region().end()));
+          // Allocation succeeded, check if it's in the preferred range.
+          if (preferred_region.contains(tmp_code_range.region())) break;
+          // This allocation is not the one we are searhing for.
+          tmp_code_range.Free();
+        }
+        if (step == 0) break;
+        params.requested_start_hint -= step;
+      }
+    }
+    if (!tmp_code_range.IsReserved()) {
+      // Last resort, use whatever region we get.
+      params.requested_start_hint =
+          FUNCTION_ADDR(&FunctionInStaticBinaryForAddressHint);
+      if (!tmp_code_range.InitReservation(params)) return false;
+      // PrintF("=== Last attempt, hint=%p: [%p, %p)\n",
+      //        reinterpret_cast<void*>(params.requested_start_hint),
+      //        reinterpret_cast<void*>(tmp_code_range.region().begin()),
+      //        reinterpret_cast<void*>(tmp_code_range.region().end()));
+    }
+
+    if (v8_flags.abort_on_far_code_range &&
+        !preferred_region.contains(tmp_code_range.region())) {
+      // We didn't manage to allocate the code range close enough.
+      FATAL("Failed to allocate code range close to the .text section");
+    }
+    *static_cast<VirtualMemoryCage*>(this) = std::move(tmp_code_range);
+  }
+#else
   if (!VirtualMemoryCage::InitReservation(params)) return false;
+#endif  // V8_TARGET_ARCH_64_BIT
 
   // On some platforms, specifically Win64, we need to reserve some pages at
   // the beginning of an executable space. See
@@ -159,6 +185,57 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
     CHECK(params.page_allocator->DiscardSystemPages(base, size));
   }
   return true;
+}
+
+// static
+base::AddressRegion CodeRange::GetPreferredRegion(size_t radius_in_megabytes,
+                                                  size_t allocate_page_size) {
+  Address embedded_blob_code_start =
+      reinterpret_cast<Address>(Isolate::CurrentEmbeddedBlobCode());
+  Address embedded_blob_code_end;
+  if (embedded_blob_code_start == kNullAddress) {
+    // When there's no embedded blob use address of a function from the binary
+    // as an approximation.
+    embedded_blob_code_start =
+        FUNCTION_ADDR(&FunctionInStaticBinaryForAddressHint);
+    embedded_blob_code_end = embedded_blob_code_start + 1;
+  } else {
+    embedded_blob_code_end =
+        embedded_blob_code_start + Isolate::CurrentEmbeddedBlobCodeSize();
+  }
+
+  constexpr size_t max_size = std::numeric_limits<size_t>::max();
+  size_t radius = radius_in_megabytes * MB;
+
+  Address region_start =
+      RoundUp(embedded_blob_code_end - radius, allocate_page_size);
+  if (region_start > embedded_blob_code_end) {
+    // |region_start| underflowed.
+    region_start = 0;
+  }
+  Address region_end =
+      RoundDown(embedded_blob_code_start + radius, allocate_page_size);
+  if (region_end < embedded_blob_code_start) {
+    // |region_end| overflowed.
+    region_end = RoundDown(max_size, allocate_page_size);
+  }
+
+#ifdef V8_EXTERNAL_CODE_SPACE
+  {
+    // When V8_EXTERNAL_CODE_SPACE_BOOL is enabled the allocatable region must
+    // not cross the 4GB boundary and thus the default compression scheme of
+    // truncating the Code pointers to 32-bits still works.
+    Address code_cage_start =
+        ExternalCodeCompressionScheme::PrepareCageBaseAddress(
+            embedded_blob_code_start);
+    Address code_cage_end = code_cage_start + kPtrComprCageReservationSize;
+
+    region_start = std::max(region_start, code_cage_start);
+    region_end = std::min(region_end, code_cage_end);
+  }
+#endif  // V8_EXTERNAL_CODE_SPACE
+
+  return base::AddressRegion(region_start, region_end - region_start);
 }
 
 void CodeRange::Free() {
