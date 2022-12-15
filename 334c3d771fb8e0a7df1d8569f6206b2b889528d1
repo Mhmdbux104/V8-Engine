@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef542687_87c051ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-15T14:25:12Z",
+      "side": 1,
+      "message": "PTAL,\n\nFor reference, this surfaced after I re-arranged the layout of read only roots and in the new layout there seems to be a particular root that lies at a offset that also appears as code object ptr (https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8794781307860048593/+/u/Check__flakes_/WeakReference).\n\nThere are also few samples of this happening in the wild...",
+      "revId": "334c3d771fb8e0a7df1d8569f6206b2b889528d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
