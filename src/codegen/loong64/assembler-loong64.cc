@@ -10,6 +10,7 @@
 #include "src/codegen/flush-instruction-cache.h"
 #include "src/codegen/loong64/assembler-loong64-inl.h"
 #include "src/codegen/machine-type.h"
+#include "src/codegen/reglist.h"
 #include "src/codegen/safepoint-table.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/objects/heap-number-inl.h"
@@ -151,8 +152,8 @@ void Assembler::AllocateAndInstallRequestedHeapNumbers(Isolate* isolate) {
 Assembler::Assembler(const AssemblerOptions& options,
                      std::unique_ptr<AssemblerBuffer> buffer)
     : AssemblerBase(options, std::move(buffer)),
-      scratch_register_list_({t7, t6}),
-      scratch_fpregister_list_({f31}) {
+      scratch_register_list_(kTemporaryGeneralRegisters),
+      scratch_fpregister_list_(kTemporaryDoubleRegisters) {
   reloc_info_writer.Reposition(buffer_start_ + buffer_->size(), pc_);
 
   last_trampoline_pool_end_ = 0;

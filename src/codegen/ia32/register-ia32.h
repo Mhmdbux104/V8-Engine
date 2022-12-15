@@ -27,6 +27,8 @@ namespace internal {
   V(esi)                                 \
   V(edi)
 
+#define TEMPORARY_GENERAL_REGISTERS(R)
+
 #define DOUBLE_REGISTERS(V) \
   V(xmm0)                   \
   V(xmm1)                   \
@@ -48,6 +50,8 @@ namespace internal {
   V(xmm5)                               \
   V(xmm6)                               \
   V(xmm7)
+
+#define TEMPORARY_DOUBLE_REGISTERS(R)
 
 enum RegisterCode {
 #define REGISTER_CODE(R) kRegCode_##R,

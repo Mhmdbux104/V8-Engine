@@ -46,6 +46,7 @@
 #include "src/base/cpu.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/codegen/ppc/assembler-ppc-inl.h"
+#include "src/codegen/reglist.h"
 #include "src/deoptimizer/deoptimizer.h"
 
 namespace v8 {
@@ -226,7 +227,7 @@ void Assembler::AllocateAndInstallRequestedHeapNumbers(Isolate* isolate) {
 Assembler::Assembler(const AssemblerOptions& options,
                      std::unique_ptr<AssemblerBuffer> buffer)
     : AssemblerBase(options, std::move(buffer)),
-      scratch_register_list_({ip}),
+      scratch_register_list_(kTemporaryGeneralRegisters),
       constant_pool_builder_(kLoadPtrMaxReachBits, kLoadDoubleMaxReachBits) {
   reloc_info_writer.Reposition(buffer_start_ + buffer_->size(), pc_);
 

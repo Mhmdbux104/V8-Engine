@@ -20,6 +20,20 @@ ASSERT_TRIVIALLY_COPYABLE(DoubleRegList);
 
 constexpr int kRegListSizeInBits = sizeof(RegList) * kBitsPerByte;
 
+#ifdef DEBUG
+
+template <typename RegT>
+bool CheckSizeInBits(int size_in_bits, RegListBase<RegT> list) {
+  for (RegT reg : list) {
+    if (reg.SizeInBits() != size_in_bits) {
+      return false;
+    }
+  }
+  return true;
+}
+
+#endif  // DEBUG
+
 // -----------------------------------------------------------------------------
 // Lists of registers.
 class V8_EXPORT_PRIVATE CPURegList {
@@ -39,9 +53,19 @@ class V8_EXPORT_PRIVATE CPURegList {
     DCHECK(is_valid());
   }
 
+  explicit CPURegList(RegList listOfXRegisters)
+      : CPURegList(kXRegSizeInBits, listOfXRegisters) {
+    DCHECK(CheckSizeInBits(kXRegSizeInBits, listOfXRegisters));
+  }
+
   CPURegList(int size, DoubleRegList list)
       : list_(list.bits()), size_(size), type_(CPURegister::kVRegister) {
     DCHECK(is_valid());
+  }
+
+  explicit CPURegList(DoubleRegList listOfDRegisters)
+      : CPURegList(kDRegSizeInBits, listOfDRegisters) {
+    DCHECK(CheckSizeInBits(kDRegSizeInBits, listOfDRegisters));
   }
 
   CPURegList(CPURegister::RegisterType type, int size, int first_reg,

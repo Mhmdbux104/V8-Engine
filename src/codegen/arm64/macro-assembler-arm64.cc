@@ -13,6 +13,7 @@
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/codegen/macro-assembler-inl.h"
 #include "src/codegen/register-configuration.h"
+#include "src/codegen/reglist.h"
 #include "src/codegen/reloc-info.h"
 #include "src/debug/debug.h"
 #include "src/deoptimizer/deoptimizer.h"
@@ -39,10 +40,12 @@
 namespace v8 {
 namespace internal {
 
-CPURegList TurboAssembler::DefaultTmpList() { return CPURegList(ip0, ip1); }
+CPURegList TurboAssembler::DefaultTmpList() {
+  return CPURegList(kTemporaryGeneralRegisters);
+}
 
 CPURegList TurboAssembler::DefaultFPTmpList() {
-  return CPURegList(fp_scratch1, fp_scratch2);
+  return CPURegList(kTemporaryDoubleRegisters);
 }
 
 namespace {

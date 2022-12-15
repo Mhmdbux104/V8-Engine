@@ -35,6 +35,8 @@ static constexpr RegList kEmptyRegList = {};
 #define LIST_REG(V) V,
 static constexpr RegList kAllocatableGeneralRegisters = {
     ALLOCATABLE_GENERAL_REGISTERS(LIST_REG) Register::no_reg()};
+static constexpr RegList kTemporaryGeneralRegisters = {
+    TEMPORARY_GENERAL_REGISTERS(LIST_REG) Register::no_reg()};
 #undef LIST_REG
 
 static constexpr DoubleRegList kEmptyDoubleRegList = {};
@@ -42,6 +44,8 @@ static constexpr DoubleRegList kEmptyDoubleRegList = {};
 #define LIST_REG(V) V,
 static constexpr DoubleRegList kAllocatableDoubleRegisters = {
     ALLOCATABLE_DOUBLE_REGISTERS(LIST_REG) DoubleRegister::no_reg()};
+static constexpr DoubleRegList kTemporaryDoubleRegisters = {
+    TEMPORARY_DOUBLE_REGISTERS(LIST_REG) DoubleRegister::no_reg()};
 #undef LIST_REG
 
 }  // namespace internal
