@@ -27,8 +27,7 @@ class CodeRangeAddressHint {
   // When near code range is disabled, returns the most recently freed code
   // range start address for the given size. If there is no such entry, then a
   // random address is returned.
-  V8_EXPORT_PRIVATE Address GetAddressHint(size_t code_range_size,
-                                           size_t alignment);
+  V8_EXPORT_PRIVATE Address GetAddressHint(size_t code_range_size);
 
   V8_EXPORT_PRIVATE void NotifyFreedCodeRange(Address code_range_start,
                                               size_t code_range_size);
@@ -138,6 +137,9 @@ class CodeRange final : public VirtualMemoryCage {
   V8_EXPORT_PRIVATE static CodeRange* GetProcessWideCodeRange();
 
  private:
+  static base::AddressRegion GetPreferredRegion(size_t radius_in_megabytes,
+                                                size_t allocate_page_size);
+
   // Used when short builtin calls are enabled, where embedded builtins are
   // copied into the CodeRange so calls can be nearer.
   std::atomic<uint8_t*> embedded_blob_code_copy_{nullptr};
