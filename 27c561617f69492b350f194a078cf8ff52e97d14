@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694128e7_791eb45c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1152444
+      },
+      "writtenOn": "2022-12-15T08:46:34Z",
+      "side": 1,
+      "message": "Seems like this CL makes some Wasm benchmarks (in particular Unity) fail, see http://go/perf-waterfall",
+      "revId": "27c561617f69492b350f194a078cf8ff52e97d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
