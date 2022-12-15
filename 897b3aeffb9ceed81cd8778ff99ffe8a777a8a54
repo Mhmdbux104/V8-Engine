@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d65f4a9c_1786753e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-12-15T19:13:47Z",
+      "side": 1,
+      "message": "This placement is awkward as it breaks up a section devoted specifically to future JS features. See below for an alternative placement suggestion.",
+      "revId": "897b3aeffb9ceed81cd8778ff99ffe8a777a8a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad791685_7b21d989",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-12-15T19:13:47Z",
+      "side": 1,
+      "message": "Moving up just to here should work fine.",
+      "revId": "897b3aeffb9ceed81cd8778ff99ffe8a777a8a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
