@@ -256,7 +256,8 @@ SlotCallbackResult Scavenger::EvacuateObjectDefault(
   CopyAndForwardResult result;
 
   if (HandleLargeObject(map, object, object_size, object_fields)) {
-    return KEEP_SLOT;
+    // Large objects are always promoted, so OLD_TO_NEW slot is never required.
+    return REMOVE_SLOT;
   }
 
   SLOW_DCHECK(static_cast<size_t>(object_size) <=
