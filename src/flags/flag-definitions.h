@@ -2395,7 +2395,7 @@ DEFINE_INT(dump_allocations_digest_at_alloc, -1,
            "dump allocations digest each n-th allocation")
 
 #if defined(V8_USE_LIBM_TRIG_FUNCTIONS)
-DEFINE_BOOL(use_libm_trig_functions, true, "use libm trig functions")
+DEFINE_BOOL(use_libm_trig_functions, false, "use libm trig functions")
 #endif
 
 // Cleanup...
