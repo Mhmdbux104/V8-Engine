@@ -531,6 +531,9 @@ class ContextRef : public HeapObjectRef {
   // Only returns a value if the index is valid for this ContextRef.
   base::Optional<ObjectRef> get(int index) const;
 
+  // Only returns a value if the index is valid for this ContextRef.
+  base::Optional<ObjectRef> TryGetSideData(int index) const;
+
   ScopeInfoRef scope_info() const;
 };
 

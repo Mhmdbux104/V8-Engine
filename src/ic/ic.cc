@@ -1620,7 +1620,12 @@ bool StoreIC::LookupForWrite(LookupIterator* it, Handle<Object> value,
 
 MaybeHandle<Object> StoreGlobalIC::Store(Handle<Name> name,
                                          Handle<Object> value) {
+  printf("StoreGlobalIC::Store\n");
+  name->Print();
   DCHECK(name->IsString());
+  // FIXME: also this must invalidate; this is called when storing to another
+  // script's variable
+  // FIXME: also the handler-using part must invalidate
 
   // Look up in script context table.
   Handle<String> str_name = Handle<String>::cast(name);

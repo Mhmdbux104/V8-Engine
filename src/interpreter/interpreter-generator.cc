@@ -305,6 +305,8 @@ IGNITION_HANDLER(StaContextSlot, InterpreterAssembler) {
   TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(1));
   TNode<Uint32T> depth = BytecodeOperandUImm(2);
   TNode<Context> slot_context = GetContextAtDepth(context, depth);
+  // FIXME: here too
+  Print("StaContextSlot");
   StoreContextElement(slot_context, slot_index, value);
   Dispatch();
 }
@@ -317,6 +319,9 @@ IGNITION_HANDLER(StaCurrentContextSlot, InterpreterAssembler) {
   TNode<Object> value = GetAccumulator();
   TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(0));
   TNode<Context> slot_context = GetContext();
+  // FIXME: here we'll need to update the side data
+  Print("StaCurrentContextSlot");
+  Print(slot_context);
   StoreContextElement(slot_context, slot_index, value);
   Dispatch();
 }

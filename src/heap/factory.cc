@@ -1278,6 +1278,8 @@ Context Factory::NewContextInternal(Handle<Map> map, int size,
     size_t slot_count = end - start;
     MemsetTagged(start, *undefined_value(), slot_count);
   }
+  printf("NewContextInternal");
+  context.Print();
   return context;
 }
 
@@ -1305,6 +1307,10 @@ Handle<Context> Factory::NewScriptContext(Handle<NativeContext> outer,
                                           Handle<ScopeInfo> scope_info) {
   DCHECK_EQ(scope_info->scope_type(), SCRIPT_SCOPE);
   int variadic_part_length = scope_info->ContextLength();
+  Handle<FixedArray> side_data = empty_fixed_array();
+  if (v8_flags.let_const_tracking) {
+    side_data = NewFixedArray(scope_info->ContextLocalCount());
+  }
   Context context =
       NewContextInternal(handle(outer->script_context_map(), isolate()),
                          Context::SizeFor(variadic_part_length),
@@ -1312,6 +1318,12 @@ Handle<Context> Factory::NewScriptContext(Handle<NativeContext> outer,
   DisallowGarbageCollection no_gc;
   context.set_scope_info(*scope_info);
   context.set_previous(*outer);
+  context.set(Context::CONST_TRACKING_LET_SIDE_DATA_INDEX, *side_data);
+  // FIXME: why no skip write barrier?
+
+  printf("NewScriptContext\n");
+  context.Print();
+
   DCHECK(context.IsScriptContext());
   return handle(context, isolate());
 }
@@ -1329,6 +1341,7 @@ Handle<ScriptContextTable> Factory::NewScriptContextTable() {
 Handle<Context> Factory::NewModuleContext(Handle<SourceTextModule> module,
                                           Handle<NativeContext> outer,
                                           Handle<ScopeInfo> scope_info) {
+  // FIXME: const tracking let in module contexts
   DCHECK_EQ(scope_info->scope_type(), MODULE_SCOPE);
   int variadic_part_length = scope_info->ContextLength();
   Context context = NewContextInternal(
