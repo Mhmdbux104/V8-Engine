@@ -2040,7 +2040,7 @@ bool MaglevGraphBuilder::TryBuildNamedAccess(
     if (receiver != lookup_start_object) return false;
 
     SetAccumulator(BuildCallBuiltin<Builtin::kLoadIC_Megamorphic>(
-        {receiver, GetConstant(feedback.name())}, feedback_source));
+        {receiver, GetConstant(feedback.name())}));
     return true;
   }
 

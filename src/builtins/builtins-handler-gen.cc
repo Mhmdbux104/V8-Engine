@@ -337,7 +337,7 @@ TF_BUILTIN(LoadIC_FunctionPrototype, CodeStubAssembler) {
   auto receiver = Parameter<JSFunction>(Descriptor::kReceiver);
   auto name = Parameter<Name>(Descriptor::kName);
   auto slot = Parameter<Smi>(Descriptor::kSlot);
-  auto vector = Parameter<FeedbackVector>(Descriptor::kVector);
+  auto vector = Parameter<HeapObject>(Descriptor::kVector);
   auto context = Parameter<Context>(Descriptor::kContext);
 
   Label miss(this, Label::kDeferred);

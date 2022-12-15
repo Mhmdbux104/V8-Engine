@@ -48,6 +48,12 @@ class IC {
     state_ = InlineCacheState::RECOMPUTE_HANDLER;
   }
 
+  void MarkMegamorphicWithoutVector() {
+    DCHECK_EQ(state_, InlineCacheState::NO_FEEDBACK);
+    DCHECK(IsLoadIC());
+    state_ = InlineCacheState::MEGAMORPHIC;
+  }
+
   bool IsAnyHas() const { return IsKeyedHasIC(); }
   bool IsAnyLoad() const {
     return IsLoadIC() || IsLoadGlobalIC() || IsKeyedLoadIC();
