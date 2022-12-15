@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02da5c6a_3126bfae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2022-12-15T12:29:21Z",
+      "side": 1,
+      "message": "PTAL! This doesn\u0027t show on the bots AFAIK because we usually build with backtrace enabled, which changes symbol visibility.",
+      "revId": "86cc36f8eb5581def64a75f1ea23be58d3a096cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
