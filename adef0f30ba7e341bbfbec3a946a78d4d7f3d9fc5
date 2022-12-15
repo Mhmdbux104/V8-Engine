@@ -16,6 +16,23 @@
       "message": "Minor improvement to code comments in Liftoff. PTAL.",
       "revId": "adef0f30ba7e341bbfbec3a946a78d4d7f3d9fc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "679eed9a_dd2d3815",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-15T13:38:56Z",
+      "side": 1,
+      "message": "I forgot that Thibaud is OOO for the rest of the year. Andreas, can you PTAL?",
+      "revId": "adef0f30ba7e341bbfbec3a946a78d4d7f3d9fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
