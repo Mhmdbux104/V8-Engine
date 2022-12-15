@@ -4175,20 +4175,15 @@ void AccessorAssembler::GenerateLoadIC() {
 }
 
 void AccessorAssembler::GenerateLoadIC_Megamorphic() {
-  using Descriptor = LoadWithVectorDescriptor;
+  using Descriptor = LoadMegamorphicDescriptor;
 
   auto receiver = Parameter<Object>(Descriptor::kReceiver);
   auto name = Parameter<Object>(Descriptor::kName);
-  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
-  auto vector = Parameter<HeapObject>(Descriptor::kVector);
   auto context = Parameter<Context>(Descriptor::kContext);
 
   ExitPoint direct_exit(this);
   TVARIABLE(MaybeObject, var_handler);
   Label if_handler(this, &var_handler), miss(this, Label::kDeferred);
-
-  CSA_DCHECK(this, TaggedEqual(LoadFeedbackVectorSlot(CAST(vector), slot),
-                               MegamorphicSymbolConstant()));
 
   TryProbeStubCache(isolate()->load_stub_cache(), receiver, CAST(name),
                     &if_handler, &var_handler, &miss);
@@ -4200,12 +4195,14 @@ void AccessorAssembler::GenerateLoadIC_Megamorphic() {
       // lazy_name
       [=] { return name; },
       // lazy_slot
-      [=] { return slot; }, vector);
+      [=] { return TaggedIndexConstant(FeedbackSlot::Invalid().ToInt()); },
+      // vector
+      UndefinedConstant());
   HandleLoadICHandlerCase(&p, var_handler.value(), &miss, &direct_exit);
 
   BIND(&miss);
-  direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss, context, receiver, name,
-                                slot, vector);
+  direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Megamorphic_Miss, context,
+                                receiver, name);
 }
 
 void AccessorAssembler::GenerateLoadIC_Noninlined() {
@@ -4276,19 +4273,6 @@ void AccessorAssembler::GenerateLoadICBaseline() {
   TNode<Context> context = LoadContextFromBaseline();
 
   TailCallBuiltin(Builtin::kLoadIC, context, receiver, name, slot, vector);
-}
-
-void AccessorAssembler::GenerateLoadICTrampoline_Megamorphic() {
-  using Descriptor = LoadDescriptor;
-
-  auto receiver = Parameter<Object>(Descriptor::kReceiver);
-  auto name = Parameter<Object>(Descriptor::kName);
-  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
-  auto context = Parameter<Context>(Descriptor::kContext);
-  TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
-
-  TailCallBuiltin(Builtin::kLoadIC_Megamorphic, context, receiver, name, slot,
-                  vector);
 }
 
 void AccessorAssembler::GenerateLoadSuperIC() {

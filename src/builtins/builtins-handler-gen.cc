@@ -335,16 +335,13 @@ TF_BUILTIN(StoreFastElementIC_NoTransitionHandleCOW, HandlerBuiltinsAssembler) {
 
 TF_BUILTIN(LoadIC_FunctionPrototype, CodeStubAssembler) {
   auto receiver = Parameter<JSFunction>(Descriptor::kReceiver);
-  auto name = Parameter<Name>(Descriptor::kName);
-  auto slot = Parameter<Smi>(Descriptor::kSlot);
-  auto vector = Parameter<FeedbackVector>(Descriptor::kVector);
   auto context = Parameter<Context>(Descriptor::kContext);
 
   Label miss(this, Label::kDeferred);
   Return(LoadJSFunctionPrototype(receiver, &miss));
 
   BIND(&miss);
-  TailCallRuntime(Runtime::kLoadIC_Miss, context, receiver, name, slot, vector);
+  TailCallRuntime(Runtime::kLoadIC_FunctionPrototype_Miss, context, receiver);
 }
 
 TF_BUILTIN(StoreGlobalIC_Slow, CodeStubAssembler) {

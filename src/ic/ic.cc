@@ -2657,6 +2657,44 @@ RUNTIME_FUNCTION(Runtime_LoadIC_Miss) {
   }
 }
 
+RUNTIME_FUNCTION(Runtime_LoadIC_FunctionPrototype_Miss) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  // Runtime functions don't follow the IC's calling convention.
+  Handle<JSFunction> function = args.at<JSFunction>(0);
+  CHECK(!function->has_prototype());
+  {
+    // We lazily allocate .prototype for functions, which confuses debug
+    // evaluate which assumes we can write to temporary objects we allocated
+    // during evaluation. We err on the side of caution here and prevent the
+    // newly allocated prototype from going into the temporary objects set,
+    // which means writes to it will be considered a side effect.
+    DisableTemporaryObjectTracking no_temp_tracking(isolate->debug());
+    Handle<JSObject> proto = isolate->factory()->NewFunctionPrototype(function);
+    JSFunction::SetPrototype(function, proto);
+  }
+  return function->prototype();
+}
+
+RUNTIME_FUNCTION(Runtime_LoadIC_Megamorphic_Miss) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  // Runtime functions don't follow the IC's calling convention.
+  Handle<Object> receiver = args.at(0);
+  Handle<Name> key = args.at<Name>(1);
+
+  // Megamorphic misses don't need to update the feedback vector (the feedback
+  // will stay megamorphic anyway), so we don't need to pass one in.
+  Handle<FeedbackVector> vector = Handle<FeedbackVector>();
+  FeedbackSlot vector_slot = FeedbackSlot::Invalid();
+  LoadIC ic(isolate, vector, vector_slot, FeedbackSlotKind::kLoadProperty);
+  // We do need to make sure that the ic knows that this is a megamorphic load
+  // though, so that it updates the stub cache.
+  ic.MarkMegamorphicWithoutVector();
+  ic.UpdateState(receiver, key);
+  RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
+}
+
 RUNTIME_FUNCTION(Runtime_LoadNoFeedbackIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
