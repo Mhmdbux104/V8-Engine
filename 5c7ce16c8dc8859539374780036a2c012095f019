@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b0989a2_7f6780df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-15T08:51:24Z",
+      "side": 1,
+      "message": "Please wrap these lines at 72 characters (see https://chromium.googlesource.com/chromium/src/+/master/docs/contributing.md#uploading-a-change-for-review)",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 259
+      },
+      "revId": "5c7ce16c8dc8859539374780036a2c012095f019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "002e144c_46372ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-15T08:51:24Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "5c7ce16c8dc8859539374780036a2c012095f019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
