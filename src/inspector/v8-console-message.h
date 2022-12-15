@@ -70,6 +70,7 @@ class V8ConsoleMessage {
                         bool generatePreview) const;
   ConsoleAPIType type() const;
   void contextDestroyed(int contextId);
+  void removePotentiallyLeakyData(V8InspectorImpl* inspector);
 
   int estimatedSize() const {
     return m_v8Size + static_cast<int>(m_message.length() * sizeof(UChar));
@@ -87,7 +88,7 @@ class V8ConsoleMessage {
                    unsigned columnNumber, std::unique_ptr<V8StackTraceImpl>,
                    int scriptId);
   std::unique_ptr<protocol::DictionaryValue> getAssociatedExceptionData(
-      V8InspectorImpl* inspector, V8InspectorSessionImpl* session) const;
+      V8InspectorImpl* inspector) const;
 
   V8MessageOrigin m_origin;
   double m_timestamp;
@@ -105,6 +106,7 @@ class V8ConsoleMessage {
   Arguments m_arguments;
   String16 m_detailedMessage;
   String16 m_consoleContext;
+  std::unique_ptr<protocol::DictionaryValue> m_associatedExceptionData;
 };
 
 class V8ConsoleMessageStorage {

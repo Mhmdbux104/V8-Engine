@@ -334,7 +334,7 @@ void V8ConsoleMessage::reportToFrontend(protocol::Runtime::Frontend* frontend,
     if (m_contextId) exceptionDetails->setExecutionContextId(m_contextId);
     if (exception) exceptionDetails->setException(std::move(exception));
     std::unique_ptr<protocol::DictionaryValue> data =
-        getAssociatedExceptionData(inspector, session);
+        getAssociatedExceptionData(inspector);
     if (data) exceptionDetails->setExceptionMetaData(std::move(data));
     frontend->exceptionThrown(m_timestamp, std::move(exceptionDetails));
     return;
@@ -386,8 +386,9 @@ void V8ConsoleMessage::reportToFrontend(protocol::Runtime::Frontend* frontend,
 }
 
 std::unique_ptr<protocol::DictionaryValue>
-V8ConsoleMessage::getAssociatedExceptionData(
-    V8InspectorImpl* inspector, V8InspectorSessionImpl* session) const {
+V8ConsoleMessage::getAssociatedExceptionData(V8InspectorImpl* inspector) const {
+  if (m_associatedExceptionData)
+    return protocol::DictionaryValue::cast(m_associatedExceptionData->clone());
   if (!m_arguments.size() || !m_contextId) return nullptr;
   DCHECK_EQ(1u, m_arguments.size());
 
@@ -521,6 +522,20 @@ void V8ConsoleMessage::contextDestroyed(int contextId) {
   Arguments empty;
   m_arguments.swap(empty);
   m_v8Size = 0;
+}
+
+void V8ConsoleMessage::removePotentiallyLeakyData(V8InspectorImpl* inspector) {
+  // Not implemented for all types of messages.
+  CHECK_EQ(origin(), V8MessageOrigin::kException);
+
+  // The thrown exception object can retain an arbitrarily large object graph
+  // including the context in which it was created. When a debugging session is
+  // not active, it's safer to remove that object. Instead, we can precompute
+  // the associated exception data, which has a limited size.
+  if (!m_associatedExceptionData) {
+    m_associatedExceptionData = getAssociatedExceptionData(inspector);
+  }
+  m_arguments.clear();
 }
 
 // ------------------------ V8ConsoleMessageStorage
