@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa72cf5_865d19a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-12-15T11:48:27Z",
+      "side": 1,
+      "message": "v8 presubmit is currently failing. That\u0027s a global issue and we can retry (crbug.com/1401294) after this is fixed.",
+      "revId": "db57e6ccbc206aa2424a3dfb1e6009fd56794259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
