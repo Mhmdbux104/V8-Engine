@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09873fa8_08d27d06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2022-12-15T14:38:50Z",
+      "side": 1,
+      "message": "Hmm... Since I\u0027m thinking of using the same Flags for parameters as well, an enum with `1 \u003c\u003c 5` and `1 \u003c\u003c 6` wouldn\u0027t help too much: The check from the flags to enum would still (for parameters) require bitwise ANDing. For return values it would definitely make sense, though.\n\nAn enum with individual options + some expected combinations would work, though indeed if more flags added then it might get messy indeed...\n\nFrom a pure laziness perspective the current solution is preferable, but in the long run an enum of bits + combinations would likely be neater.",
+      "parentUuid": "2128d6bd_9035e99f",
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f681d88e_a0e618f3",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 9
