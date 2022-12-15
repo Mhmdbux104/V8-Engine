@@ -16,6 +16,23 @@
       "message": "Andreas: PTAL.\n\nMaya: please approve js-inlining.cc (trivial change, just simplifying a function call that didn\u0027t actually need the flexibility it offered).",
       "revId": "9a3111ec69126e5ca78a522b5ab12f9f8819da32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4ceea8_044931c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-12-15T12:40:58Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "9a3111ec69126e5ca78a522b5ab12f9f8819da32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
