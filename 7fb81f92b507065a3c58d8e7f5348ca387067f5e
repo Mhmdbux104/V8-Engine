@@ -69,6 +69,24 @@
       "parentUuid": "e5689ea7_643d4a06",
       "revId": "7fb81f92b507065a3c58d8e7f5348ca387067f5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43629c57_b86290e4",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-15T11:48:58Z",
+      "side": 1,
+      "message": "Ack, that could currently happen, but would not be the end of the world. I\u0027ll keep working on the CHECK to resolve the added TODO.",
+      "parentUuid": "48ad2584_043877f5",
+      "revId": "7fb81f92b507065a3c58d8e7f5348ca387067f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
