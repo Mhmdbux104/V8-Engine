@@ -1736,7 +1736,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Returns a region from which it's possible to make pc-relative (short)
   // calls/jumps to embedded builtins or empty region if there's no embedded
   // blob or if pc-relative calls are not supported.
-  static base::AddressRegion GetShortBuiltinsCallRegion();
+  static base::AddressRegion GetShortBuiltinsCallRegion(
+      size_t radius_in_megabytes);
 
   void set_array_buffer_allocator(v8::ArrayBuffer::Allocator* allocator) {
     array_buffer_allocator_ = allocator;

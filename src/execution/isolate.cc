@@ -384,19 +384,20 @@ uint32_t Isolate::CurrentEmbeddedBlobDataSize() {
 }
 
 // static
-base::AddressRegion Isolate::GetShortBuiltinsCallRegion() {
+base::AddressRegion Isolate::GetShortBuiltinsCallRegion(
+    size_t radius_in_megabytes) {
   // Update calculations below if the assert fails.
-  static_assert(kMaxPCRelativeCodeRangeInMB <= 4096);
-  if (kMaxPCRelativeCodeRangeInMB == 0) {
+  DCHECK_LE(radius_in_megabytes, 4096);
+  if (radius_in_megabytes == 0) {
     // Return empty region if pc-relative calls/jumps are not supported.
     return base::AddressRegion(kNullAddress, 0);
   }
   constexpr size_t max_size = std::numeric_limits<size_t>::max();
-  if (uint64_t{kMaxPCRelativeCodeRangeInMB} * MB > max_size) {
+  if (uint64_t{radius_in_megabytes} * MB > max_size) {
     // The whole addressable space is reachable with pc-relative calls/jumps.
     return base::AddressRegion(kNullAddress, max_size);
   }
-  constexpr size_t radius = kMaxPCRelativeCodeRangeInMB * MB;
+  size_t radius = radius_in_megabytes * MB;
 
   DCHECK_LT(CurrentEmbeddedBlobCodeSize(), radius);
   Address embedded_blob_code_start =
@@ -3997,7 +3998,8 @@ void Isolate::MaybeRemapEmbeddedBuiltinsIntoCodeRange() {
     return;
   }
   if (V8_ENABLE_NEAR_CODE_RANGE_BOOL &&
-      GetShortBuiltinsCallRegion().contains(heap_.code_region())) {
+      GetShortBuiltinsCallRegion(kMaxPCRelativeCodeRangeInMB)
+          .contains(heap_.code_region())) {
     // The embedded builtins are within the pc-relative reach from the code
     // range, so there's no need to remap embedded builtins.
     return;
@@ -4390,7 +4392,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
       // is close enough to embedded builtins so that the latter could be
       // reached using pc-relative (short) calls/jumps.
       is_short_builtin_calls_enabled_ |=
-          GetShortBuiltinsCallRegion().contains(heap_.code_region());
+          GetShortBuiltinsCallRegion(kMaxPCRelativeCodeRangeInMB)
+              .contains(heap_.code_region());
     }
   }
 #ifdef V8_EXTERNAL_CODE_SPACE
