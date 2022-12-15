@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cabda750_5891a9ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-12-15T06:27:52Z",
+      "side": 1,
+      "message": "Did local runs show any improvement from disabling this? The idea back then was to eventually remove the non-FB-collecting builtins to simplify the code base.",
+      "revId": "8eeb01a33ad6e57360c6290e0d895bfdb4463f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
