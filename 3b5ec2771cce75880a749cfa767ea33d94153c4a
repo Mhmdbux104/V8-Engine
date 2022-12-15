@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a07fc87_b6661b67",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-15T07:38:50Z",
+      "side": 1,
+      "message": "FYI, when looping over the annotations, each get\u0027s inserted in a \u0027leading\u0027 fashion, which reverses the order. Hence I reverse here to preserve the order.",
+      "range": {
+        "startLine": 160,
+        "startChar": 40,
+        "endLine": 160,
+        "endChar": 50
+      },
+      "revId": "3b5ec2771cce75880a749cfa767ea33d94153c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
