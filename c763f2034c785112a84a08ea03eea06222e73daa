@@ -33,6 +33,23 @@
       "message": "Thanks! Carl, could you also take a quick look? Thanks!",
       "revId": "c763f2034c785112a84a08ea03eea06222e73daa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24cca8bc_42d65bfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2022-12-15T14:33:17Z",
+      "side": 1,
+      "message": "Looks good!",
+      "revId": "c763f2034c785112a84a08ea03eea06222e73daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
