@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1afb7d7a_96003e62",
+        "filename": "src/codegen/arm64/register-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-15T09:46:41Z",
+      "side": 1,
+      "message": "arm64 is the only one that has a DefaultTmpList. Instead we use this macro to define the DefaultTmpList.",
+      "parentUuid": "9490a6ac_38577d31",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "e0d302e67a9f7efeed637b5e0f569f67c7077d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b29702b_b1dde02b",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e494384_09ca2903",
+        "filename": "src/codegen/x64/register-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-15T09:46:41Z",
+      "side": 1,
+      "message": "I don\u0027t think so. It would naturally break Maglev and I don\u0027t see the benefit, since we don\u0027t have a UseScratchScope in x64.\nAdding one could be interesting... but it would require rework most functions in the macro assembler (to make sense).",
+      "parentUuid": "8b29702b_b1dde02b",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "e0d302e67a9f7efeed637b5e0f569f67c7077d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8faddca_6dc2fb3c",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-12-14T17:07:35Z",
       "side": 1,
       "message": "would there be a way of instead getting the tmplist from the macroassembler? that\u0027s what the scope will actually use.",
+      "range": {
+        "startLine": 294,
+        "startChar": 12,
+        "endLine": 294,
+        "endChar": 38
+      },
+      "revId": "e0d302e67a9f7efeed637b5e0f569f67c7077d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "264aa4fd_7762632b",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-15T09:46:41Z",
+      "side": 1,
+      "message": "Discussed this offline. We could do that, but there is no clear benefit.",
+      "parentUuid": "c8faddca_6dc2fb3c",
       "range": {
         "startLine": 294,
         "startChar": 12,
