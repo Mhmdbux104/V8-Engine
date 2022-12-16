@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98fb0e9a_e58f3090",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-16T21:49:37Z",
+      "side": 1,
+      "message": "Hi. Could you take a look?\nThis CL is an attempt to reduce the memory usage of WasmGraphBuildingInterface by actively deallocating the locals vector in SsaEnv.",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
