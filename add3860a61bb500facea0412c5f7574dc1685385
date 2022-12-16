@@ -16,6 +16,75 @@
       "message": "PTAL!",
       "revId": "add3860a61bb500facea0412c5f7574dc1685385",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2df9534_5562b930",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-16T11:28:11Z",
+      "side": 1,
+      "message": "`LoadMap(scratch, value);`",
+      "range": {
+        "startLine": 283,
+        "startChar": 2,
+        "endLine": 283,
+        "endChar": 70
+      },
+      "revId": "add3860a61bb500facea0412c5f7574dc1685385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "331faf8c_7bbdf731",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-16T11:28:11Z",
+      "side": 1,
+      "message": "Can be removed as the map is still in scratch.",
+      "range": {
+        "startLine": 289,
+        "startChar": 4,
+        "endLine": 289,
+        "endChar": 31
+      },
+      "revId": "add3860a61bb500facea0412c5f7574dc1685385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea995a02_5fe4e29a",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-16T11:28:11Z",
+      "side": 1,
+      "message": "`scratch`",
+      "range": {
+        "startLine": 291,
+        "startChar": 28,
+        "endLine": 291,
+        "endChar": 44
+      },
+      "revId": "add3860a61bb500facea0412c5f7574dc1685385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
