@@ -833,9 +833,14 @@ class V8_EXPORT_PRIVATE NativeModule final {
     return debug_state_;
   }
 
+  enum class RemoveFilter {
+    kRemoveDebugCode,
+    kRemoveNonDebugCode,
+    kRemoveAllCode,
+  };
   // Remove all compiled code from the {NativeModule} and replace it with
   // {CompileLazy} builtins.
-  void RemoveAllCompiledCode();
+  void RemoveCompiledCode(RemoveFilter filter);
 
   // Free a set of functions of this module. Uncommits whole pages if possible.
   // The given vector must be ordered by the instruction start address, and all
