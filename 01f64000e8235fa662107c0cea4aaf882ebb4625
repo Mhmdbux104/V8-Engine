@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c678c85_9e3de5b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2022-12-16T07:18:49Z",
+      "side": 1,
+      "message": "Hi Igor,\n\nIn the previous CL we support PKU for v8 heap, this CL would like to verify whether there is any omit in some job that will require PKU permission initialization in worker thread.\n\nIn this CL, we reset each PKU permission after we finish each job, which initialized PKU permission in worker thread, which could help us verify is there any omit job.\n\nBecause there are some test cases will create their own threads and the main thread will also execute some jobs which will reset permission, hence I try to mark these threads to avoid checking.\n\nIt looks like there is no omit jobs from our previous CL, PTAL, thanks!",
+      "revId": "01f64000e8235fa662107c0cea4aaf882ebb4625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
