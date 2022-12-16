@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7215822_d859747c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2022-12-16T14:58:53Z",
+      "side": 1,
+      "message": "I changed the names around but in the end a separate enum didn\u0027t seem to serve any purpose: Since the aim is to reuse the flags bitset a separate enum cannot be assigned to the Flags enum even if they have the same values.\n\nThe current code contains the proposed separate enum but as can be seen from the d8-test.cc, it cannot be used from the outside in any reasonable way so the code just uses the Flags enum values still.",
+      "parentUuid": "09873fa8_08d27d06",
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f681d88e_a0e618f3",
