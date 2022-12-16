@@ -2426,15 +2426,33 @@ void NativeModule::SetDebugState(DebugState new_debug_state) {
   debug_state_ = new_debug_state;
 }
 
-void NativeModule::RemoveAllCompiledCode() {
+namespace {
+bool ShouldRemoveCode(WasmCode* code, NativeModule::RemoveFilter filter) {
+  if (!code) return false;
+  if (filter == NativeModule::RemoveFilter::kRemoveDebugCode &&
+      !code->for_debugging()) {
+    return false;
+  }
+  if (filter == NativeModule::RemoveFilter::kRemoveNonDebugCode &&
+      code->for_debugging()) {
+    return false;
+  }
+  return true;
+}
+}  // namespace
+
+void NativeModule::RemoveCompiledCode(RemoveFilter filter) {
   const uint32_t num_imports = module_->num_imported_functions;
   const uint32_t num_functions = module_->num_declared_functions;
   WasmCodeRefScope ref_scope;
   CodeSpaceWriteScope write_scope(this);
   for (uint32_t i = 0; i < num_functions; i++) {
     uint32_t func_index = i + num_imports;
-    ResetCode(func_index);
-    UseLazyStub(func_index);
+    WasmCode* code = GetCode(func_index);
+    if (ShouldRemoveCode(code, filter)) {
+      ResetCode(func_index);
+      UseLazyStub(func_index);
+    }
   }
 }
 
