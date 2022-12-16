@@ -7,6 +7,7 @@
 #include "include/v8-fast-api-calls.h"
 #include "include/v8-template.h"
 #include "src/api/api-inl.h"
+#include "src/common/globals.h"
 
 // This file exposes a d8.test.fast_c_api object, which adds testing facility
 // for writing mjsunit tests that exercise fast API calls. The fast_c_api object
@@ -24,6 +25,11 @@
 
 namespace v8 {
 namespace {
+constexpr uint64_t kMaxSafeIntegerUint64 = internal::kMaxSafeIntegerUint64;
+constexpr int64_t kMaxSafeInteger =
+    static_cast<int64_t>(internal::kMaxSafeIntegerUint64);
+constexpr int64_t kMinSafeInteger =
+    static_cast<int64_t>(internal::kMinSafeInteger);
 
 #define CHECK_SELF_OR_FALLBACK(return_value) \
   if (!self) {                               \
@@ -1163,6 +1169,254 @@ class FastCApiObject {
     args.GetReturnValue().Set(pointer_a == pointer_b);
   }
 
+  static int64_t sumInt64FastCallback(Local<Object> receiver, int64_t a,
+                                      int64_t b,
+                                      FastApiCallbackOptions& options) {
+    FastCApiObject* self = UnwrapObject(receiver);
+    CHECK_SELF_OR_FALLBACK(0);
+    self->fast_call_count_++;
+
+    return a + b;
+  }
+
+  static void sumInt64AsNumberSlowCallback(
+      const FunctionCallbackInfo<Value>& args) {
+    Isolate* isolate = args.GetIsolate();
+    FastCApiObject* self = UnwrapObject(args.This());
+    CHECK_SELF_OR_THROW();
+    self->slow_call_count_++;
+
+    if (args.Length() != 2) {
+      args.GetIsolate()->ThrowError(
+          "Invalid number of arguments, expected two.");
+      return;
+    }
+
+    Local<Value> value_a = args[0];
+    Local<Value> value_b = args[1];
+
+    int64_t a;
+    if (value_a->IsNumber()) {
+      a = static_cast<int64_t>(value_a.As<Number>()->Value());
+    } else {
+      args.GetIsolate()->ThrowError("Did not get a number as first parameter.");
+      return;
+    }
+
+    int64_t b;
+    if (value_b->IsNumber()) {
+      b = static_cast<int64_t>(value_b.As<Number>()->Value());
+    } else {
+      args.GetIsolate()->ThrowError(
+          "Did not get a number as second parameter.");
+      return;
+    }
+
+    args.GetReturnValue().Set(Number::New(isolate, static_cast<double>(a + b)));
+  }
+
+  static void sumInt64AsBigIntSlowCallback(
+      const FunctionCallbackInfo<Value>& args) {
+    Isolate* isolate = args.GetIsolate();
+    FastCApiObject* self = UnwrapObject(args.This());
+    CHECK_SELF_OR_THROW();
+    self->slow_call_count_++;
+
+    if (args.Length() != 2) {
+      args.GetIsolate()->ThrowError(
+          "Invalid number of arguments, expected two.");
+      return;
+    }
+
+    Local<Value> value_a = args[0];
+    Local<Value> value_b = args[1];
+
+    int64_t a;
+    if (value_a->IsNumber()) {
+      a = static_cast<int64_t>(value_a.As<Number>()->Value());
+    } else {
+      args.GetIsolate()->ThrowError("Did not get a number as first parameter.");
+      return;
+    }
+
+    int64_t b;
+    if (value_b->IsNumber()) {
+      b = static_cast<int64_t>(value_b.As<Number>()->Value());
+    } else {
+      args.GetIsolate()->ThrowError(
+          "Did not get a number as second parameter.");
+      return;
+    }
+
+    args.GetReturnValue().Set(BigInt::New(isolate, a + b));
+  }
+
+  static void sumInt64AsMixedSlowCallback(
+      const FunctionCallbackInfo<Value>& args) {
+    Isolate* isolate = args.GetIsolate();
+    FastCApiObject* self = UnwrapObject(args.This());
+    CHECK_SELF_OR_THROW();
+    self->slow_call_count_++;
+
+    if (args.Length() != 2) {
+      args.GetIsolate()->ThrowError(
+          "Invalid number of arguments, expected two.");
+      return;
+    }
+
+    Local<Value> value_a = args[0];
+    Local<Value> value_b = args[1];
+
+    int64_t a;
+    if (value_a->IsNumber()) {
+      a = static_cast<int64_t>(value_a.As<Number>()->Value());
+    } else {
+      args.GetIsolate()->ThrowError("Did not get a number as first parameter.");
+      return;
+    }
+
+    int64_t b;
+    if (value_b->IsNumber()) {
+      b = static_cast<int64_t>(value_b.As<Number>()->Value());
+    } else {
+      args.GetIsolate()->ThrowError(
+          "Did not get a number as second parameter.");
+      return;
+    }
+
+    int64_t result = a + b;
+    if (result < kMinSafeInteger || kMaxSafeInteger < result) {
+      args.GetReturnValue().Set(BigInt::New(isolate, result));
+    } else {
+      args.GetReturnValue().Set(
+          Number::New(isolate, static_cast<double>(result)));
+    }
+  }
+
+  static uint64_t sumUint64FastCallback(Local<Object> receiver, uint64_t a,
+                                        uint64_t b,
+                                        FastApiCallbackOptions& options) {
+    FastCApiObject* self = UnwrapObject(receiver);
+    CHECK_SELF_OR_FALLBACK(0);
+    self->fast_call_count_++;
+
+    return a + b;
+  }
+
+  static void sumUint64AsNumberSlowCallback(
+      const FunctionCallbackInfo<Value>& args) {
+    Isolate* isolate = args.GetIsolate();
+    FastCApiObject* self = UnwrapObject(args.This());
+    CHECK_SELF_OR_THROW();
+    self->slow_call_count_++;
+
+    if (args.Length() != 2) {
+      args.GetIsolate()->ThrowError(
+          "Invalid number of arguments, expected two.");
+      return;
+    }
+
+    Local<Value> value_a = args[0];
+    Local<Value> value_b = args[1];
+
+    uint64_t a;
+    if (value_a->IsNumber()) {
+      a = static_cast<uint64_t>(value_a.As<Number>()->Value());
+    } else {
+      args.GetIsolate()->ThrowError("Did not get a number as first parameter.");
+      return;
+    }
+
+    uint64_t b;
+    if (value_b->IsNumber()) {
+      b = static_cast<uint64_t>(value_b.As<Number>()->Value());
+    } else {
+      args.GetIsolate()->ThrowError(
+          "Did not get a number as second parameter.");
+      return;
+    }
+
+    args.GetReturnValue().Set(Number::New(isolate, static_cast<double>(a + b)));
+  }
+
+  static void sumUint64AsBigIntSlowCallback(
+      const FunctionCallbackInfo<Value>& args) {
+    Isolate* isolate = args.GetIsolate();
+    FastCApiObject* self = UnwrapObject(args.This());
+    CHECK_SELF_OR_THROW();
+    self->slow_call_count_++;
+
+    if (args.Length() != 2) {
+      args.GetIsolate()->ThrowError(
+          "Invalid number of arguments, expected two.");
+      return;
+    }
+
+    Local<Value> value_a = args[0];
+    Local<Value> value_b = args[1];
+
+    uint64_t a;
+    if (value_a->IsNumber()) {
+      a = static_cast<uint64_t>(value_a.As<Number>()->Value());
+    } else {
+      args.GetIsolate()->ThrowError("Did not get a number as first parameter.");
+      return;
+    }
+
+    uint64_t b;
+    if (value_b->IsNumber()) {
+      b = static_cast<uint64_t>(value_b.As<Number>()->Value());
+    } else {
+      args.GetIsolate()->ThrowError(
+          "Did not get a number as second parameter.");
+      return;
+    }
+
+    args.GetReturnValue().Set(BigInt::NewFromUnsigned(isolate, a + b));
+  }
+
+  static void sumUint64AsMixedSlowCallback(
+      const FunctionCallbackInfo<Value>& args) {
+    Isolate* isolate = args.GetIsolate();
+    FastCApiObject* self = UnwrapObject(args.This());
+    CHECK_SELF_OR_THROW();
+    self->slow_call_count_++;
+
+    if (args.Length() != 2) {
+      args.GetIsolate()->ThrowError(
+          "Invalid number of arguments, expected two.");
+      return;
+    }
+
+    Local<Value> value_a = args[0];
+    Local<Value> value_b = args[1];
+
+    uint64_t a;
+    if (value_a->IsNumber()) {
+      a = static_cast<uint64_t>(value_a.As<Number>()->Value());
+    } else {
+      args.GetIsolate()->ThrowError("Did not get a number as first parameter.");
+      return;
+    }
+
+    uint64_t b;
+    if (value_b->IsNumber()) {
+      b = static_cast<uint64_t>(value_b.As<Number>()->Value());
+    } else {
+      args.GetIsolate()->ThrowError(
+          "Did not get a number as second parameter.");
+      return;
+    }
+
+    uint64_t result = a + b;
+    if (kMaxSafeIntegerUint64 < result) {
+      args.GetReturnValue().Set(BigInt::NewFromUnsigned(isolate, result));
+    } else {
+      args.GetReturnValue().Set(
+          Number::New(isolate, static_cast<double>(result)));
+    }
+  }
+
   static void FastCallCount(const FunctionCallbackInfo<Value>& args) {
     FastCApiObject* self = UnwrapObject(args.This());
     CHECK_SELF_OR_THROW();
@@ -1637,6 +1891,66 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
             isolate, FastCApiObject::ComparePointersSlowCallback,
             Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &compare_pointers_c_func));
+    CFunction sum_int64_as_number_c_func =
+        CFunctionBuilder().Fn(FastCApiObject::sumInt64FastCallback).Build();
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "sum_int64_as_number",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::sumInt64AsNumberSlowCallback,
+            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &sum_int64_as_number_c_func));
+    CFunction sum_int64_as_bigint_c_func =
+        CFunctionBuilder()
+            .Fn(FastCApiObject::sumInt64FastCallback)
+            .Ret<v8::CTypeInfo::Flags::kI64RepBigInt>()
+            .Build();
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "sum_int64_as_bigint",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::sumInt64AsBigIntSlowCallback,
+            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &sum_int64_as_bigint_c_func));
+    CFunction sum_int64_as_mixed_c_func =
+        CFunctionBuilder()
+            .Fn(FastCApiObject::sumInt64FastCallback)
+            .Ret<v8::CTypeInfo::Flags::kI64RepNumberOrBigInt>()
+            .Build();
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "sum_int64_as_mixed",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::sumInt64AsMixedSlowCallback,
+            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &sum_int64_as_mixed_c_func));
+    CFunction sum_uint64_as_number_c_func =
+        CFunctionBuilder().Fn(FastCApiObject::sumUint64FastCallback).Build();
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "sum_uint64_as_number",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::sumUint64AsNumberSlowCallback,
+            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &sum_uint64_as_number_c_func));
+    CFunction sum_uint64_as_bigint_c_func =
+        CFunctionBuilder()
+            .Fn(FastCApiObject::sumUint64FastCallback)
+            .Ret<v8::CTypeInfo::Flags::kI64RepBigInt>()
+            .Build();
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "sum_uint64_as_bigint",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::sumUint64AsBigIntSlowCallback,
+            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &sum_uint64_as_bigint_c_func));
+    CFunction sum_uint64_as_mixed_c_func =
+        CFunctionBuilder()
+            .Fn(FastCApiObject::sumUint64FastCallback)
+            .Ret<v8::CTypeInfo::Flags::kI64RepNumberOrBigInt>()
+            .Build();
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "sum_uint64_as_mixed",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::sumUint64AsMixedSlowCallback,
+            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &sum_uint64_as_mixed_c_func));
 
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "fast_call_count",
