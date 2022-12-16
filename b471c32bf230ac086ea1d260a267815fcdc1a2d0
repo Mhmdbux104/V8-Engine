@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afcc0da5_d80a499f",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-16T16:24:10Z",
+      "side": 1,
+      "message": "I like it.",
+      "parentUuid": "b1477e7d_346a0f3d",
+      "revId": "b471c32bf230ac086ea1d260a267815fcdc1a2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6066cc86_39aa0f21",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cff263d_0e15452b",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-16T16:24:10Z",
+      "side": 1,
+      "message": "Nice, done.",
+      "parentUuid": "6066cc86_39aa0f21",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 43
+      },
+      "revId": "b471c32bf230ac086ea1d260a267815fcdc1a2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f13f6175_01ab5d5d",
@@ -88,6 +130,24 @@
       "writtenOn": "2022-12-16T15:53:27Z",
       "side": 1,
       "message": "nit: `while (++iter !\u003d entries_.end())` (and remove the line above)",
+      "revId": "b471c32bf230ac086ea1d260a267815fcdc1a2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95316dcf_81c70146",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-16T16:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f13f6175_01ab5d5d",
       "revId": "b471c32bf230ac086ea1d260a267815fcdc1a2d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
