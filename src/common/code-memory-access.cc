@@ -21,6 +21,14 @@ thread_local bool
         false;
 bool RwxMemoryWriteScope::pkey_initialized = false;
 
+thread_local bool RwxMemoryWriteScope::is_main_thread_ = false;
+
+bool RwxMemoryWriteScope::is_main_thread() { return is_main_thread_; }
+
+void RwxMemoryWriteScope::set_is_main_thread(bool is_main_thread) {
+  is_main_thread_ = is_main_thread;
+}
+
 bool RwxMemoryWriteScope::is_key_permissions_initialized_for_current_thread() {
   return is_key_permissions_initialized_for_current_thread_;
 }
@@ -76,9 +84,18 @@ void RwxMemoryWriteScope::SetDefaultPermissionsForNewThread() {
 #endif
 }
 
+void RwxMemoryWriteScope::ResetPermissionsForThread() {
+#if DEBUG
+  if (!is_main_thread())
+    is_key_permissions_initialized_for_current_thread_ = false;
+#endif
+}
+
 void RwxMemoryWriteScope::SetDefaultPermissionsForSignalHandler() {
   DCHECK(pkey_initialized);
-  DCHECK(is_key_permissions_initialized_for_current_thread_);
+  // A signal handler may not need to check whether PKU for this thread was
+  // intialized, because it have to reset PKU permission
+  // DCHECK(is_key_permissions_initialized_for_current_thread_);
   if (!RwxMemoryWriteScope::IsSupported()) return;
   base::MemoryProtectionKey::SetPermissionsForKey(
       memory_protection_key_, base::MemoryProtectionKey::kDisableWrite);
@@ -86,6 +103,8 @@ void RwxMemoryWriteScope::SetDefaultPermissionsForSignalHandler() {
 #else  // !V8_HAS_PKU_JIT_WRITE_PROTECT
 
 void RwxMemoryWriteScope::SetDefaultPermissionsForNewThread() {}
+
+void RwxMemoryWriteScope::ResetPermissionsForThread() {}
 
 #if DEBUG
 bool RwxMemoryWriteScope::is_key_permissions_initialized_for_current_thread() {

@@ -267,6 +267,12 @@ class V8_NODISCARD ShouldBeZeroOnReturnScope final {
 Object StackGuard::HandleInterrupts() {
   TRACE_EVENT0("v8.execute", "V8.HandleInterrupts");
 
+#if V8_HAS_PKU_JIT_WRITE_PROTECT && DEBUG
+  // For some tests, which may call some thread(not worker thread) to invoke
+  // this function instead of executing a job.
+  RwxMemoryWriteScope::set_is_main_thread(true);
+#endif
+
 #if DEBUG
   isolate_->heap()->VerifyNewSpaceTop();
 #endif

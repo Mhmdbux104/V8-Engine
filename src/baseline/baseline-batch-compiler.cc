@@ -161,23 +161,28 @@ class ConcurrentBaselineCompiler {
           outgoing_queue_(outcoming_queue) {}
 
     void Run(JobDelegate* delegate) override {
-      RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
-      LocalIsolate local_isolate(isolate_, ThreadKind::kBackground);
-      UnparkedScope unparked_scope(&local_isolate);
-      LocalHandleScope handle_scope(&local_isolate);
+      {
+        // Add brackets to avoid invoke the destructor of LocalIsolate after
+        // ResetPermissionsForThread(), which may change permission for PKU.
+        RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
+        LocalIsolate local_isolate(isolate_, ThreadKind::kBackground);
+        UnparkedScope unparked_scope(&local_isolate);
+        LocalHandleScope handle_scope(&local_isolate);
 
-      // Since we're going to compile an entire batch, this guarantees that
-      // we only switch back the memory chunks to RX at the end.
-      CodePageCollectionMemoryModificationScope batch_alloc(isolate_->heap());
+        // Since we're going to compile an entire batch, this guarantees that
+        // we only switch back the memory chunks to RX at the end.
+        CodePageCollectionMemoryModificationScope batch_alloc(isolate_->heap());
 
-      while (!incoming_queue_->IsEmpty() && !delegate->ShouldYield()) {
-        std::unique_ptr<BaselineBatchCompilerJob> job;
-        if (!incoming_queue_->Dequeue(&job)) break;
-        DCHECK_NOT_NULL(job);
-        job->Compile(&local_isolate);
-        outgoing_queue_->Enqueue(std::move(job));
+        while (!incoming_queue_->IsEmpty() && !delegate->ShouldYield()) {
+          std::unique_ptr<BaselineBatchCompilerJob> job;
+          if (!incoming_queue_->Dequeue(&job)) break;
+          DCHECK_NOT_NULL(job);
+          job->Compile(&local_isolate);
+          outgoing_queue_->Enqueue(std::move(job));
+        }
+        isolate_->stack_guard()->RequestInstallBaselineCode();
       }
-      isolate_->stack_guard()->RequestInstallBaselineCode();
+      RwxMemoryWriteScope::ResetPermissionsForThread();
     }
 
     size_t GetMaxConcurrency(size_t worker_count) const override {

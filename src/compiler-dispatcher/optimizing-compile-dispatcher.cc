@@ -65,6 +65,7 @@ class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
       // code. See SharedFunctionInfo::GetActiveBytecodeArray() for details.
       RwxMemoryWriteScope::SetDefaultPermissionsForNewThread();
       dispatcher_->CompileNext(job, &local_isolate);
+      RwxMemoryWriteScope::ResetPermissionsForThread();
     }
     {
       base::MutexGuard lock_guard(&dispatcher_->ref_count_mutex_);

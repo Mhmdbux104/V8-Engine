@@ -65,6 +65,8 @@ class V8_NODISCARD RwxMemoryWriteScope {
   // access.
   V8_EXPORT_PRIVATE static void SetDefaultPermissionsForNewThread();
 
+  V8_EXPORT_PRIVATE static void ResetPermissionsForThread();
+
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   static int memory_protection_key() { return memory_protection_key_; }
 
@@ -76,6 +78,13 @@ class V8_NODISCARD RwxMemoryWriteScope {
   // handlers. If the handler requires access to code page bodies it should take
   // care of changing permissions to the default state (kDisableWrite).
   static void SetDefaultPermissionsForSignalHandler();
+
+#if DEBUG
+  // In the main thread, we may call some jobs which may set the initialized
+  // status of main thread as false, so we have to not reset permission in main
+  // thread when finish a Job.
+  V8_EXPORT_PRIVATE static void set_is_main_thread(bool is_main_thread);
+#endif  // DEBUG
 #endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
 
  private:
@@ -103,6 +112,7 @@ class V8_NODISCARD RwxMemoryWriteScope {
 #if DEBUG
   V8_EXPORT_PRIVATE static bool
   is_key_permissions_initialized_for_current_thread();
+  V8_EXPORT_PRIVATE static bool is_main_thread();
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   // The state of the PKU key permissions are inherited from the parent
   // thread when a new thread is created. Since we don't always control
@@ -111,6 +121,7 @@ class V8_NODISCARD RwxMemoryWriteScope {
   // This flag is used for checking that threads have initialized the
   // permissions.
   static thread_local bool is_key_permissions_initialized_for_current_thread_;
+  static thread_local bool is_main_thread_;
   static bool pkey_initialized;
 #endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
 #endif  // DEBUG

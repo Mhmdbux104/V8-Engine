@@ -1,6 +1,7 @@
 include_rules = [
   "-src",
   "+src/base",
+  "+src/common",
   "+src/flags/flags.h",
   "+src/heap/read-only-heap.h",
   "+src/inspector/test-interface.h",

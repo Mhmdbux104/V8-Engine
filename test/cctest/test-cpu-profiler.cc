@@ -3397,6 +3397,9 @@ class UnlockingThread : public v8::base::Thread {
         threadNumber_(threadNumber) {}
 
   void Run() override {
+#if V8_HAS_PKU_JIT_WRITE_PROTECT && DEBUG
+    v8::internal::RwxMemoryWriteScope::set_is_main_thread(true);
+#endif
     v8::Isolate* isolate = CcTest::isolate();
     v8::Locker locker(isolate);
     v8::Isolate::Scope isolate_scope(isolate);
