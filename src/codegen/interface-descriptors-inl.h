@@ -420,6 +420,12 @@ constexpr auto LoadNoFeedbackDescriptor::registers() {
 }
 
 // static
+constexpr auto LoadMegamorphicDescriptor::registers() {
+  return RegisterArray(LoadDescriptor::ReceiverRegister(),
+                       LoadDescriptor::NameRegister());
+}
+
+// static
 constexpr auto LoadGlobalNoFeedbackDescriptor::registers() {
   return RegisterArray(LoadDescriptor::NameRegister(), ICKindRegister());
 }

@@ -97,6 +97,7 @@ namespace internal {
   V(LoadGlobalNoFeedback)                            \
   V(LoadGlobalWithVector)                            \
   V(LoadNoFeedback)                                  \
+  V(LoadMegamorphic)                                 \
   V(LoadWithReceiverAndVector)                       \
   V(LoadWithReceiverBaseline)                        \
   V(LoadWithVector)                                  \
@@ -819,6 +820,17 @@ class LoadNoFeedbackDescriptor
   DECLARE_DESCRIPTOR(LoadNoFeedbackDescriptor)
 
   static constexpr inline Register ICKindRegister();
+
+  static constexpr auto registers();
+};
+
+class LoadMegamorphicDescriptor
+    : public StaticCallInterfaceDescriptor<LoadMegamorphicDescriptor> {
+ public:
+  DEFINE_PARAMETERS(kReceiver, kName)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),  // kReceiver
+                         MachineType::AnyTagged())  // kName
+  DECLARE_DESCRIPTOR(LoadMegamorphicDescriptor)
 
   static constexpr auto registers();
 };
