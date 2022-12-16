@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc35255_71b7b603",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-16T14:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06df28da_b02d74a3",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 40
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d18fc579_ced4486a",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-16T11:51:48Z",
       "side": 1,
       "message": "nit: use `.W()` here and omit it below.",
+      "range": {
+        "startLine": 285,
+        "startChar": 43,
+        "endLine": 285,
+        "endChar": 44
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26cb29ec_47826fc1",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-16T14:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d18fc579_ced4486a",
       "range": {
         "startLine": 285,
         "startChar": 43,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ccc0a3e_a27b6565",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-16T14:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d64dbfe_f0b4fa4e",
+      "range": {
+        "startLine": 299,
+        "startChar": 5,
+        "endLine": 299,
+        "endChar": 35
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02ca3536_57df1006",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-12-16T11:51:48Z",
       "side": 1,
       "message": "`wzr`",
+      "range": {
+        "startLine": 306,
+        "startChar": 31,
+        "endLine": 306,
+        "endChar": 43
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2a0b1b_149a96e3",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-16T14:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02ca3536_57df1006",
       "range": {
         "startLine": 306,
         "startChar": 31,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b4927ff_26c7d468",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-16T14:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44096798_7025f652",
+      "range": {
+        "startLine": 319,
+        "startChar": 42,
+        "endLine": 319,
+        "endChar": 43
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2579b40d_554766c1",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-12-16T11:51:48Z",
       "side": 1,
       "message": "`xzr`/`wzr`",
+      "range": {
+        "startLine": 333,
+        "startChar": 21,
+        "endLine": 333,
+        "endChar": 33
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aaf2107_27dda790",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-16T14:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2579b40d_554766c1",
       "range": {
         "startLine": 333,
         "startChar": 21,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec487949_159cf457",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-16T14:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c1a2d67_7f6765fe",
+      "range": {
+        "startLine": 340,
+        "startChar": 31,
+        "endLine": 340,
+        "endChar": 43
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7414f108_10872874",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-12-16T11:51:48Z",
       "side": 1,
       "message": "nit: Declare variable `Register result` at beginning of function.",
+      "range": {
+        "startLine": 1081,
+        "startChar": 10,
+        "endLine": 1081,
+        "endChar": 34
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d0f431_70587014",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-16T14:56:44Z",
+      "side": 1,
+      "message": "You mean result_reg? result already exist! Done!",
+      "parentUuid": "7414f108_10872874",
       "range": {
         "startLine": 1081,
         "startChar": 10,
