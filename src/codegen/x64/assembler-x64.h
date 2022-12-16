@@ -383,7 +383,7 @@ class ConstPool {
   Assembler* assm_;
 
   // Values, pc offsets of entries.
-  using EntryMap = std::multimap<uint64_t, int>;
+  using EntryMap = std::unordered_multimap<uint64_t, int>;
   EntryMap entries_;
 
   // Number of bytes taken up by the displacement of rip-relative addressing.
