@@ -16,6 +16,190 @@
       "message": "PTAL as well!",
       "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06df28da_b02d74a3",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-16T11:51:48Z",
+      "side": 1,
+      "message": "Using `tbz` should be more efficient on arm.",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 40
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18fc579_ced4486a",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-16T11:51:48Z",
+      "side": 1,
+      "message": "nit: use `.W()` here and omit it below.",
+      "range": {
+        "startLine": 285,
+        "startChar": 43,
+        "endLine": 285,
+        "endChar": 44
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d64dbfe_f0b4fa4e",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-16T11:51:48Z",
+      "side": 1,
+      "message": "`Cmp(result_reg, xzr)` should be more efficient (or `wzr` if you change result reg to 32 bit as suggested above)",
+      "range": {
+        "startLine": 299,
+        "startChar": 5,
+        "endLine": 299,
+        "endChar": 35
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02ca3536_57df1006",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-16T11:51:48Z",
+      "side": 1,
+      "message": "`wzr`",
+      "range": {
+        "startLine": 306,
+        "startChar": 31,
+        "endLine": 306,
+        "endChar": 43
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44096798_7025f652",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-16T11:51:48Z",
+      "side": 1,
+      "message": "nit: `.W()` here",
+      "range": {
+        "startLine": 319,
+        "startChar": 42,
+        "endLine": 319,
+        "endChar": 43
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2579b40d_554766c1",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-16T11:51:48Z",
+      "side": 1,
+      "message": "`xzr`/`wzr`",
+      "range": {
+        "startLine": 333,
+        "startChar": 21,
+        "endLine": 333,
+        "endChar": 33
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c1a2d67_7f6765fe",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-16T11:51:48Z",
+      "side": 1,
+      "message": "`wzr`",
+      "range": {
+        "startLine": 340,
+        "startChar": 31,
+        "endLine": 340,
+        "endChar": 43
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7414f108_10872874",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-16T11:51:48Z",
+      "side": 1,
+      "message": "nit: Declare variable `Register result` at beginning of function.",
+      "range": {
+        "startLine": 1081,
+        "startChar": 10,
+        "endLine": 1081,
+        "endChar": 34
+      },
+      "revId": "6acdf14cf83f2a802fb4a7c21e37f26282d4575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
