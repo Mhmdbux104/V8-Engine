@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "5755c8a96866a6de924ee47e5ccb4ea93c895be8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1f5ae8_0a14811b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-16T15:12:35Z",
+      "side": 1,
+      "message": "Thanks, looking good, but one change worries me. But maybe we can remove that line?",
+      "revId": "5755c8a96866a6de924ee47e5ccb4ea93c895be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6866e2c8_dc3cc3d2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-16T15:12:35Z",
+      "side": 1,
+      "message": "Why is this needed? Shouldn\u0027t this be handled by {RemoveCompiledCode} already?\nDoing this in a separate step is again prone to timing problems. If we first remove code, and then later install the lazy stub, other threads might observe an inconsistent state in-between.",
+      "revId": "5755c8a96866a6de924ee47e5ccb4ea93c895be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
