@@ -34,9 +34,9 @@ class MaglevCodeGenerator final {
   void EmitDeopts();
   void EmitExceptionHandlerTrampolines();
   void EmitMetadata();
+  void GenerateDeoptimizationData();
 
   MaybeHandle<Code> BuildCodeObject(Isolate* isolate);
-  Handle<DeoptimizationData> GenerateDeoptimizationData(Isolate* isolate);
 
   int stack_slot_count() const { return code_gen_state_.stack_slots(); }
   int stack_slot_count_with_fixed_frame() const {
@@ -55,6 +55,8 @@ class MaglevCodeGenerator final {
   IdentityMap<int, base::DefaultAllocationPolicy> deopt_literals_;
   int deopt_exit_start_offset_ = -1;
   int handler_table_offset_ = 0;
+
+  Handle<DeoptimizationData> deopt_data_;
 };
 
 }  // namespace maglev

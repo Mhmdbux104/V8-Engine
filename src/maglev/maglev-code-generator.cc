@@ -1193,6 +1193,7 @@ MaglevCodeGenerator::MaglevCodeGenerator(
 void MaglevCodeGenerator::Assemble() {
   EmitCode();
   EmitMetadata();
+  GenerateDeoptimizationData();
 }
 
 MaybeHandle<Code> MaglevCodeGenerator::Generate(Isolate* isolate) {
@@ -1317,24 +1318,25 @@ MaybeHandle<Code> MaglevCodeGenerator::BuildCodeObject(Isolate* isolate) {
                   handler_table_offset_);
   return Factory::CodeBuilder{isolate, desc, CodeKind::MAGLEV}
       .set_stack_slots(stack_slot_count_with_fixed_frame())
-      .set_deoptimization_data(GenerateDeoptimizationData(isolate))
+      .set_deoptimization_data(deopt_data_)
       .TryBuild();
 }
 
-Handle<DeoptimizationData> MaglevCodeGenerator::GenerateDeoptimizationData(
-    Isolate* isolate) {
+void MaglevCodeGenerator::GenerateDeoptimizationData() {
   int eager_deopt_count =
       static_cast<int>(code_gen_state_.eager_deopts().size());
   int lazy_deopt_count = static_cast<int>(code_gen_state_.lazy_deopts().size());
   int deopt_count = lazy_deopt_count + eager_deopt_count;
   if (deopt_count == 0) {
-    return DeoptimizationData::Empty(isolate);
+    deopt_data_ = local_isolate_->heap()->NewPersistentHandle(
+        DeoptimizationData::Empty(local_isolate_));
+    return;
   }
-  Handle<DeoptimizationData> data =
-      DeoptimizationData::New(isolate, deopt_count, AllocationType::kOld);
+  Handle<DeoptimizationData> data = DeoptimizationData::New(
+      local_isolate_, deopt_count, AllocationType::kOld);
 
   Handle<TranslationArray> translation_array =
-      translation_array_builder_.ToTranslationArray(isolate->factory());
+      translation_array_builder_.ToTranslationArray(local_isolate_->factory());
   {
     DisallowGarbageCollection no_gc;
     auto raw_data = *data;
@@ -1357,11 +1359,11 @@ Handle<DeoptimizationData> MaglevCodeGenerator::GenerateDeoptimizationData(
   }
 
   Handle<DeoptimizationLiteralArray> literals =
-      isolate->factory()->NewDeoptimizationLiteralArray(deopt_literals_.size() +
-                                                        1);
+      local_isolate_->factory()->NewDeoptimizationLiteralArray(
+          deopt_literals_.size() + 1);
   // TODO(leszeks): Fix with the real inlining positions.
   Handle<PodArray<InliningPosition>> inlining_positions =
-      PodArray<InliningPosition>::New(isolate, 0);
+      PodArray<InliningPosition>::New(local_isolate_, 0);
   DisallowGarbageCollection no_gc;
 
   auto raw_literals = *literals;
@@ -1412,7 +1414,7 @@ Handle<DeoptimizationData> MaglevCodeGenerator::GenerateDeoptimizationData(
     i++;
   }
 
-  return data;
+  deopt_data_ = local_isolate_->heap()->NewPersistentHandle(data);
 }
 
 }  // namespace maglev
