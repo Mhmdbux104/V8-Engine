@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b395d74_e5267b56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1529757
+      },
+      "writtenOn": "2022-12-16T10:03:58Z",
+      "side": 1,
+      "message": "Yes and no! :-) It will show up, but probably be so small that you can\u0027t measure it. dtoa takes ~1% of CPU time in at least Suits, and something similar for the others. Improving it by 20% means ~0.2% speedup across the board, which is typically too small for MM measurement. On Intel, there _might_ be a hope that we could hit something like 1%, and that is measurable. I\u0027m just struggling a bit with Pinpoint.",
+      "parentUuid": "ff7e19d8_eecfa6f8",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "3a8325d5417efa250a4251449f81faf5e126b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6b9f087d_9c1dca8b",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-16T08:03:27Z",
       "side": 1,
       "message": "It does and you can add a benchmark here: v8/test/benchmarks/cpp/\n\n(Not really required and the benchmarks are generally not tracked anywhere but if you want to experiment more it can be useful.)",
+      "range": {
+        "startLine": 1318,
+        "startChar": 3,
+        "endLine": 1318,
+        "endChar": 44
+      },
+      "revId": "3a8325d5417efa250a4251449f81faf5e126b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7e10ffc_b9576f4c",
+        "filename": "test/unittests/base/fast-dtoa-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1529757
+      },
+      "writtenOn": "2022-12-16T10:03:58Z",
+      "side": 1,
+      "message": "Ooh, shiny!\n\nI rewrote it to using the microbenchmark framework. In the process, I discovered that Zen 3 is actually an odd one out here (its divider is so fast that fast_divmod() actually isn\u0027t a win), so I added a comment about that.",
+      "parentUuid": "5d17a570_12fa421e",
       "range": {
         "startLine": 1318,
         "startChar": 3,
