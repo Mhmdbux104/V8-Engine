@@ -16,6 +16,29 @@
       "message": "As discussed, I\u0027ve simplified this to just arm64 and maglev. PTAL!",
       "revId": "f968c56b749d6dd8de49de44b21cd6dd21f71e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f34733_a0b56375",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-16T09:34:58Z",
+      "side": 1,
+      "message": "won\u0027t this eager deopt break now, because it might see a negated value?",
+      "range": {
+        "startLine": 419,
+        "startChar": 11,
+        "endLine": 419,
+        "endChar": 27
+      },
+      "revId": "f968c56b749d6dd8de49de44b21cd6dd21f71e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
