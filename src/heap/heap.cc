@@ -3174,6 +3174,7 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
   if (size == kTaggedSize) {
     filler.set_map_after_allocation(roots.unchecked_one_pointer_filler_map(),
                                     SKIP_WRITE_BARRIER);
+    DCHECK(filler.map(heap->isolate()).IsMap());
   } else if (size == 2 * kTaggedSize) {
     filler.set_map_after_allocation(roots.unchecked_two_pointer_filler_map(),
                                     SKIP_WRITE_BARRIER);
@@ -3181,6 +3182,7 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
       AtomicSlot slot(ObjectSlot(addr) + 1);
       *slot = static_cast<Tagged_t>(kClearedFreeMemoryValue);
     }
+    DCHECK(filler.map(heap->isolate()).IsMap());
   } else {
     DCHECK_GT(size, 2 * kTaggedSize);
     filler.set_map_after_allocation(roots.unchecked_free_space_map(),
@@ -3190,13 +3192,12 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
       MemsetTagged(ObjectSlot(addr) + 2, Object(kClearedFreeMemoryValue),
                    (size / kTaggedSize) - 2);
     }
-  }
 
-  // At this point, we may be deserializing the heap from a snapshot, and
-  // none of the maps have been created yet and are nullptr.
-  DCHECK((filler.map_slot().contains_map_value(kNullAddress) &&
-          !heap->deserialization_complete()) ||
-         filler.map(heap->isolate()).IsMap());
+    // At this point, we may be deserializing the heap from a snapshot, and
+    // none of the maps have been created yet.
+    DCHECK_IMPLIES(roots.is_initialized(RootIndex::kFreeSpaceMap),
+                   filler.map(heap->isolate()).IsMap());
+  }
 }
 
 #ifdef DEBUG
