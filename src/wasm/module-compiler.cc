@@ -1663,7 +1663,13 @@ int AddImportWrapperUnits(NativeModule* native_module,
   return static_cast<int>(keys.size());
 }
 
-void InitializeLazyCompilation(NativeModule* native_module) {
+enum IgnoreCompilationStrategy : bool {
+  kIgnoreCompilationStrategy = true,
+  kConsiderCompilationStrategy = false
+};
+
+void InitializeLazyCompilation(NativeModule* native_module,
+                               IgnoreCompilationStrategy ignore_strategy) {
   const bool lazy_module = IsLazyModule(native_module->module());
   auto* module = native_module->module();
 
@@ -1673,7 +1679,7 @@ void InitializeLazyCompilation(NativeModule* native_module) {
   for (uint32_t func_index = start; func_index < end; func_index++) {
     CompileStrategy strategy = GetCompileStrategy(
         module, native_module->enabled_features(), func_index, lazy_module);
-    if (strategy == CompileStrategy::kLazy ||
+    if (ignore_strategy || strategy == CompileStrategy::kLazy ||
         strategy == CompileStrategy::kLazyBaselineEagerTopTier) {
       // Open a single scope for all following calls to {UseLazyStub()}, instead
       // of flipping page permissions for each {func_index} individually.
@@ -1688,7 +1694,7 @@ void InitializeLazyCompilation(NativeModule* native_module) {
 std::unique_ptr<CompilationUnitBuilder> InitializeCompilation(
     Isolate* isolate, NativeModule* native_module,
     ProfileInformation* pgo_info) {
-  InitializeLazyCompilation(native_module);
+  InitializeLazyCompilation(native_module, kConsiderCompilationStrategy);
   CompilationStateImpl* compilation_state =
       Impl(native_module->compilation_state());
   auto builder = std::make_unique<CompilationUnitBuilder>(native_module);
@@ -2280,7 +2286,9 @@ void AsyncCompileJob::FinishCompile(bool is_after_cache_hit) {
   // streaming is tricky, we just remove all code which may have been generated,
   // and compile debug code lazily.
   if (native_module_->IsInDebugState()) {
-    native_module_->RemoveAllCompiledCode();
+    native_module_->RemoveCompiledCode(
+        NativeModule::RemoveFilter::kRemoveNonDebugCode);
+    InitializeLazyCompilation(native_module_.get(), kIgnoreCompilationStrategy);
   }
 
   // Finally, log all generated code (it does not matter if this happens
