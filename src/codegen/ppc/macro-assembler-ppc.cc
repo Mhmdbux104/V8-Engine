@@ -4517,33 +4517,37 @@ void TurboAssembler::I16x8Q15MulRSatS(Simd128Register dst, Simd128Register src1,
 void TurboAssembler::F64x2Qfma(Simd128Register dst, Simd128Register src1,
                                Simd128Register src2, Simd128Register src3,
                                Simd128Register scratch) {
-  vor(scratch, src2, src2);
-  xvmaddmdp(scratch, src3, src1);
-  vor(dst, scratch, scratch);
+  if (dst != src1) {
+    vor(dst, src1, src1);
+  }
+  xvmaddmdp(dst, src2, src3);
 }
 
 void TurboAssembler::F64x2Qfms(Simd128Register dst, Simd128Register src1,
                                Simd128Register src2, Simd128Register src3,
                                Simd128Register scratch) {
-  vor(scratch, src2, src2);
-  xvnmsubmdp(scratch, src3, src1);
-  vor(dst, scratch, scratch);
+  if (dst != src1) {
+    vor(dst, src1, src1);
+  }
+  xvnmsubmdp(dst, src2, src3);
 }
 
 void TurboAssembler::F32x4Qfma(Simd128Register dst, Simd128Register src1,
                                Simd128Register src2, Simd128Register src3,
                                Simd128Register scratch) {
-  vor(scratch, src2, src2);
-  xvmaddmsp(scratch, src3, src1);
-  vor(dst, scratch, scratch);
+  if (dst != src1) {
+    vor(dst, src1, src1);
+  }
+  xvmaddmsp(src1, src2, src3);
 }
 
 void TurboAssembler::F32x4Qfms(Simd128Register dst, Simd128Register src1,
                                Simd128Register src2, Simd128Register src3,
                                Simd128Register scratch) {
-  vor(scratch, src2, src2);
-  xvnmsubmsp(scratch, src3, src1);
-  vor(dst, scratch, scratch);
+  if (dst != src1) {
+    vor(dst, src1, src1);
+  }
+  xvnmsubmsp(dst, src2, src3);
 }
 
 void TurboAssembler::I8x16Swizzle(Simd128Register dst, Simd128Register src1,
