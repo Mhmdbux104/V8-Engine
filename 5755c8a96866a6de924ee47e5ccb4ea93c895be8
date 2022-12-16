@@ -50,6 +50,24 @@
       "message": "Why is this needed? Shouldn\u0027t this be handled by {RemoveCompiledCode} already?\nDoing this in a separate step is again prone to timing problems. If we first remove code, and then later install the lazy stub, other threads might observe an inconsistent state in-between.",
       "revId": "5755c8a96866a6de924ee47e5ccb4ea93c895be8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b359f6_68e8edb5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-16T16:58:27Z",
+      "side": 1,
+      "message": "I did the changes as discussed offline:\n\nInitialize the jump table with compile-lazy stubs;\nTake the lock outside of `UseLazyStub`;\nTake the lock in `RemoveCompiledCode`;\n\nAdditionally I deleted code that is not needed anymore now that we initialize the jump table with compile-lazy stubs.",
+      "parentUuid": "6866e2c8_dc3cc3d2",
+      "revId": "5755c8a96866a6de924ee47e5ccb4ea93c895be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
