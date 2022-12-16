@@ -16,6 +16,80 @@
       "message": "PTAL, since you\u0027re also looking at assembler performance.",
       "revId": "b471c32bf230ac086ea1d260a267815fcdc1a2d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c5aa61_3f447677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-16T15:53:27Z",
+      "side": 1,
+      "message": "Bots are unhappy, but I don\u0027t spot the bug. Left some nits instead. Otherwise LGTM :)",
+      "revId": "b471c32bf230ac086ea1d260a267815fcdc1a2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1477e7d_346a0f3d",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-16T15:53:27Z",
+      "side": 1,
+      "message": "nit (optional): if you use `auto` here, you can drop the `EntryMap` type alias (this is the only use apart from the field definition).",
+      "revId": "b471c32bf230ac086ea1d260a267815fcdc1a2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6066cc86_39aa0f21",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-16T15:53:27Z",
+      "side": 1,
+      "message": "nit (super optional): you could make this a pair, and save a line here and below. Also the relation to `iter-\u003efirst` and `iter-\u003esecond` becomes a bit more clear in the code below then.\n(`std::pair\u003cuint64_t, int\u003e constant_entry \u003d *iter;`)",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 43
+      },
+      "revId": "b471c32bf230ac086ea1d260a267815fcdc1a2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13f6175_01ab5d5d",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-16T15:53:27Z",
+      "side": 1,
+      "message": "nit: `while (++iter !\u003d entries_.end())` (and remove the line above)",
+      "revId": "b471c32bf230ac086ea1d260a267815fcdc1a2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
