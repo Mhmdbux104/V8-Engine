@@ -139,6 +139,8 @@ class V8InspectorImpl : public V8Inspector {
       v8::Local<v8::Value> exception);
   std::unique_ptr<protocol::DictionaryValue>
   getAssociatedExceptionDataForProtocol(v8::Local<v8::Value> exception);
+  bool isAnyRuntimeAgentEnabled(int contextGroupId) const;
+  void runtimeAgentDisabled(int contextGroupId);
 
   class EvaluateScope {
    public:

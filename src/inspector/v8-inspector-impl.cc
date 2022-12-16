@@ -295,6 +295,9 @@ unsigned V8InspectorImpl::exceptionThrown(
           toString16(url), lineNumber, columnNumber, std::move(stackTraceImpl),
           scriptId, m_isolate, toString16(message),
           InspectedContext::contextId(context), exception, exceptionId);
+  if (!isAnyRuntimeAgentEnabled(groupId)) {
+    consoleMessage->removePotentiallyLeakyData(this);
+  }
   ensureConsoleMessageStorage(groupId)->addMessage(std::move(consoleMessage));
   return exceptionId;
 }
@@ -558,6 +561,28 @@ V8InspectorImpl::getAssociatedExceptionDataForProtocol(
   std::unique_ptr<protocol::DictionaryValue> jsonObject;
   objectToProtocolValue(context, data, 2, &jsonObject);
   return jsonObject;
+}
+
+bool V8InspectorImpl::isAnyRuntimeAgentEnabled(int contextGroupId) const {
+  auto sessionIt = m_sessions.find(contextGroupId);
+  if (sessionIt == m_sessions.end()) return false;
+  for (const auto& sessionPair : sessionIt->second) {
+    if (sessionPair.second->runtimeAgent()->enabled()) return true;
+  }
+  return false;
+}
+
+void V8InspectorImpl::runtimeAgentDisabled(int contextGroupId) {
+  // If all runtime agents are now disabled, iterate the console message storage
+  // for the context group and remove pointers to exception objects.
+  if (isAnyRuntimeAgentEnabled(contextGroupId)) return;
+  auto consoleStorageIt = m_consoleStorageMap.find(contextGroupId);
+  if (consoleStorageIt == m_consoleStorageMap.end()) return;
+  for (const auto& message : consoleStorageIt->second->messages()) {
+    if (message->origin() == V8MessageOrigin::kException) {
+      message->removePotentiallyLeakyData(this);
+    }
+  }
 }
 
 }  // namespace v8_inspector

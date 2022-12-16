@@ -302,10 +302,10 @@ int InspectorIsolateData::HandleMessage(v8::Local<v8::Message> message,
   if (message->GetStartColumn(context).IsJust())
     column_number = message->GetStartColumn(context).FromJust() + 1;
 
-  v8_inspector::StringView detailed_message;
   std::vector<uint16_t> message_text_string = ToVector(isolate, message->Get());
   v8_inspector::StringView message_text(message_text_string.data(),
                                         message_text_string.size());
+  v8_inspector::StringView detailed_message = message_text;
   std::vector<uint16_t> url_string;
   if (message->GetScriptOrigin().ResourceName()->IsString()) {
     url_string = ToVector(

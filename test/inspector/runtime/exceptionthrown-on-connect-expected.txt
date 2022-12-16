@@ -5,13 +5,6 @@ Enabling Runtime Domain.
     params : {
         exceptionDetails : {
             columnNumber : 12
-            exception : {
-                className : SyntaxError
-                description : SyntaxError: Unexpected token ';'
-                objectId : <objectId>
-                subtype : error
-                type : object
-            }
             exceptionId : <exceptionId>
             executionContextId : <executionContextId>
             lineNumber : 1
@@ -27,13 +20,6 @@ Enabling Runtime Domain.
     params : {
         exceptionDetails : {
             columnNumber : 12
-            exception : {
-                className : ReferenceError
-                description : ReferenceError: y is not defined     at referenceError.js:2:13
-                objectId : <objectId>
-                subtype : error
-                type : object
-            }
             exceptionId : <exceptionId>
             executionContextId : <executionContextId>
             lineNumber : 1

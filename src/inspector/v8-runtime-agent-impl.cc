@@ -950,6 +950,7 @@ Response V8RuntimeAgentImpl::disable() {
   if (m_session->debuggerAgent() && !m_session->debuggerAgent()->enabled()) {
     m_session->debuggerAgent()->setAsyncCallStackDepth(0);
   }
+  m_inspector->runtimeAgentDisabled(m_session->contextGroupId());
   return Response::Success();
 }
 
