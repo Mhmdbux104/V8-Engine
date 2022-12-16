@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2127660_4905198e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-16T09:31:08Z",
+      "side": 1,
+      "message": "As discussed, I\u0027ve simplified this to just arm64 and maglev. PTAL!",
+      "revId": "f968c56b749d6dd8de49de44b21cd6dd21f71e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
