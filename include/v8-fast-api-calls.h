@@ -221,7 +221,9 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <sys/types.h>
 
+#include <cstdint>
 #include <tuple>
 #include <type_traits>
 
@@ -282,6 +284,8 @@ class CTypeInfo {
     kEnforceRangeBit = 1 << 1,  // T must be integral
     kClampBit = 1 << 2,         // T must be integral
     kIsRestrictedBit = 1 << 3,  // T must be float or double
+    kBigInt = 1 << 4,           // T must be 64-bit integer
+    kNumberOrBigInt = 1 << 5,   // T must be 64-bit integer
   };
 
   explicit constexpr CTypeInfo(
@@ -620,11 +624,13 @@ class CFunctionInfoImpl : public CFunctionInfo {
                       kReturnType == CTypeInfo::Type::kBool ||
                       kReturnType == CTypeInfo::Type::kInt32 ||
                       kReturnType == CTypeInfo::Type::kUint32 ||
+                      kReturnType == CTypeInfo::Type::kInt64 ||
+                      kReturnType == CTypeInfo::Type::kUint64 ||
                       kReturnType == CTypeInfo::Type::kFloat32 ||
                       kReturnType == CTypeInfo::Type::kFloat64 ||
                       kReturnType == CTypeInfo::Type::kPointer ||
                       kReturnType == CTypeInfo::Type::kAny,
-                  "64-bit int, string and api object values are not currently "
+                  "String and api object values are not currently "
                   "supported return types.");
   }
 
@@ -799,6 +805,25 @@ class V8_EXPORT CTypeInfoBuilder {
         kSequenceType == CTypeInfo::SequenceType::kIsTypedArray,
         CTypeInfo::IsPrimitive(kType) || kType == CTypeInfo::Type::kVoid,
         "TypedArrays are only supported from primitive types or void.");
+    STATIC_ASSERT_IMPLIES(
+        uint8_t(kFlags) & uint8_t(CTypeInfo::Flags::kBigInt),
+        (kType == CTypeInfo::Type::kInt64 || kType == CTypeInfo::Type::kUint64),
+        "BigInt representation is only supported for 64-bit integers.");
+    STATIC_ASSERT_IMPLIES(
+        uint8_t(kFlags) & uint8_t(CTypeInfo::Flags::kBigInt),
+        uint8_t(kFlags) == uint8_t(CTypeInfo::Flags::kBigInt),
+        "64-bit integers' BigInt representation flag cannot be mixed with "
+        "other flags.");
+    STATIC_ASSERT_IMPLIES(
+        uint8_t(kFlags) & uint8_t(CTypeInfo::Flags::kNumberOrBigInt),
+        (kType == CTypeInfo::Type::kInt64 || kType == CTypeInfo::Type::kUint64),
+        "Number or BigInt representation is only supported for 64-bit "
+        "integers.");
+    STATIC_ASSERT_IMPLIES(
+        uint8_t(kFlags) & uint8_t(CTypeInfo::Flags::kNumberOrBigInt),
+        uint8_t(kFlags) == uint8_t(CTypeInfo::Flags::kNumberOrBigInt),
+        "64-bit integers' Number or BigInt representation flag cannot be mixed "
+        "with other flags.");
 
     // Return the same type with the merged flags.
     return CTypeInfo(internal::TypeInfoHelper<T>::Type(),
