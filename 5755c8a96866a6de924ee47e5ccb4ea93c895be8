@@ -86,6 +86,24 @@
       "parentUuid": "e5b359f6_68e8edb5",
       "revId": "5755c8a96866a6de924ee47e5ccb4ea93c895be8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "122e0119_88580cf0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-12-17T06:31:42Z",
+      "side": 1,
+      "message": "I uploaded the new code now, and it passes all the tests.",
+      "parentUuid": "7cbab4ff_293bc6d7",
+      "revId": "5755c8a96866a6de924ee47e5ccb4ea93c895be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
