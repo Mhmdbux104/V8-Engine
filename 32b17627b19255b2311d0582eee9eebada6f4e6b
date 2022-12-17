@@ -50,6 +50,24 @@
       "message": "Mmh, shared objects already have a fixed layout right? The tracking is there because shapes might change. \"Cannot optimize as prototype\" is perhaps the wrong way to look at it? Rather they don\u0027t need to be tracked and optimized for faster setup etc since they already have a fixed layout.",
       "revId": "32b17627b19255b2311d0582eee9eebada6f4e6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87291039_fc51a036",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4919,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-17T00:22:11Z",
+      "side": 1,
+      "message": "Good point. I\u0027ve renamed `CanBeOptimized` to `CanBeTracked`.",
+      "parentUuid": "d0f40654_2495a934",
+      "revId": "32b17627b19255b2311d0582eee9eebada6f4e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
