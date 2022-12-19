@@ -690,13 +690,12 @@ TEST_F(UnifiedHeapTest, TracedReferenceHandlesDoNotLeak) {
   // This test checks that unmarked handles do not leak.
   ManualGCScope manual_gc(i_isolate());
   v8::HandleScope scope(v8_isolate());
-  auto ref = std::make_unique<v8::TracedReference<v8::Value>>();
-  ref->Reset(v8_isolate(), v8::Undefined(v8_isolate()));
+  v8::TracedReference<v8::Value> ref;
+  ref.Reset(v8_isolate(), v8::Undefined(v8_isolate()));
   auto* traced_handles = i_isolate()->traced_handles();
   const size_t initial_count = traced_handles->used_node_count();
-  // We need two GCs because handles are black allocated.
-  FullGC();
-  FullGC();
+  CollectGarbageWithoutEmbedderStack(cppgc::Heap::SweepingType::kAtomic);
+  CollectGarbageWithoutEmbedderStack(cppgc::Heap::SweepingType::kAtomic);
   const size_t final_count = traced_handles->used_node_count();
   EXPECT_EQ(initial_count, final_count + 1);
 }
