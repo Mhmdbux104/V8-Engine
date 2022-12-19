@@ -16,6 +16,41 @@
       "message": "After a lot of debugging, I can\u0027t find something wrong with this CL.\n\nThe test that is failing with a timeout on TSAN is `HeadlessProtocolBrowserTestWithDataPath.FileInputDirectoryUpload`, which is also known to fail recently for MSAN and has been disabled there (crbug.com/1396402). I presume it\u0027s probably flaky with sanitizers and the failure has nothing to do with this CL.\n\nI haven\u0027t been able to reproduce the timeout that blocked the V8 roll [1].\n\nSo I\u0027m thinking of re-landing this to see what happens.\nNothing has changed since https://crrev.com/c/4027210 other than rebases.\nIf you agree, please stamp this again.\n\n[1] https://ci.chromium.org/ui/p/chromium/builders/try/linux-rel/b8795265603447014817/test-results?q\u003dExactID%3Aninja%3A%2F%2Fchrome%2Ftest%2Fchromedriver%3Achromedriver_py_tests%2F__main__.ChromeDriverTest.testPermissionsSameOriginDoesNotAffectOthers+VHash%3A5b471b538caeff0d\u0026clean\u003d\u0026sortby\u003d\u0026groupby\u003d",
       "revId": "084d9075d2c71cb88a8061e20e27e1013a0bb49d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a05b5c04_2a5d790c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-19T11:56:36Z",
+      "side": 1,
+      "message": "I see that the failing test was added recently (Dec 1st, crrev.com/c/4066986) so it\u0027s possible the problem is actually in the test.",
+      "parentUuid": "af26ab20_6e49df33",
+      "revId": "084d9075d2c71cb88a8061e20e27e1013a0bb49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41eaa571_baddc640",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-12-19T11:56:36Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "084d9075d2c71cb88a8061e20e27e1013a0bb49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
