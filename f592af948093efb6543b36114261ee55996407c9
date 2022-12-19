@@ -50,6 +50,24 @@
       "message": "Nit: I guess we don\u0027t need this branch anymore?",
       "revId": "f592af948093efb6543b36114261ee55996407c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a57f49dd_78b1bd48",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-19T15:40:18Z",
+      "side": 1,
+      "message": "True, removed.",
+      "parentUuid": "28cd45c5_5f3852c3",
+      "revId": "f592af948093efb6543b36114261ee55996407c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
