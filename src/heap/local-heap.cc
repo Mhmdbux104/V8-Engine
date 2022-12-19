@@ -219,8 +219,10 @@ bool LocalHeap::IsRunning() {
 void LocalHeap::ParkSlowPath() {
   while (true) {
     ThreadState current_state = ThreadState::Running();
-    if (state_.CompareExchangeStrong(current_state, ThreadState::Parked()))
+    if (state_.CompareExchangeStrong(current_state, ThreadState::Parked())) {
+      SaveStackContextIfMainThread();
       return;
+    }
 
     // CAS above failed, so state is Running with some additional flag.
     DCHECK(current_state.IsRunning());
@@ -231,6 +233,7 @@ void LocalHeap::ParkSlowPath() {
 
       if (current_state.IsSafepointRequested()) {
         ThreadState old_state = state_.SetParked();
+        SaveStackContext();
         heap_->safepoint()->NotifyPark();
         if (old_state.IsCollectionRequested())
           heap_->collection_barrier_->CancelCollectionAndResumeThreads();
@@ -247,6 +250,7 @@ void LocalHeap::ParkSlowPath() {
 
         if (state_.CompareExchangeStrong(current_state,
                                          current_state.SetParked())) {
+          SaveStackContext();
           heap_->collection_barrier_->CancelCollectionAndResumeThreads();
           return;
         } else {
@@ -271,8 +275,10 @@ void LocalHeap::ParkSlowPath() {
 void LocalHeap::UnparkSlowPath() {
   while (true) {
     ThreadState current_state = ThreadState::Parked();
-    if (state_.CompareExchangeStrong(current_state, ThreadState::Running()))
+    if (state_.CompareExchangeStrong(current_state, ThreadState::Running())) {
+      ClearStackContextIfMainThread();
       return;
+    }
 
     // CAS above failed, so state is Parked with some additional flag.
     DCHECK(current_state.IsParked());
@@ -293,6 +299,7 @@ void LocalHeap::UnparkSlowPath() {
                                           current_state.SetRunning()))
           continue;
 
+        ClearStackContext();
         if (!heap()->ignore_local_gc_requests()) {
           heap_->CollectGarbageForBackground(this);
         }
@@ -365,14 +372,19 @@ void LocalHeap::SleepInSafepoint() {
 
   TRACE_GC1(heap_->tracer(), scope_id, thread_kind);
 
-  // Parking the running thread here is an optimization. We do not need to
-  // wake this thread up to reach the next safepoint.
-  ThreadState old_state = state_.SetParked();
-  CHECK(old_state.IsRunning());
-  CHECK(old_state.IsSafepointRequested());
-  CHECK_IMPLIES(old_state.IsCollectionRequested(), is_main_thread());
+  {
+    base::Optional<SaveStackContextScope> stack_context_scope;
+    if (is_main_thread()) stack_context_scope.emplace(&heap_->stack());
 
-  heap_->safepoint()->WaitInSafepoint();
+    // Parking the running thread here is an optimization. We do not need to
+    // wake this thread up to reach the next safepoint.
+    ThreadState old_state = state_.SetParked();
+    CHECK(old_state.IsRunning());
+    CHECK(old_state.IsSafepointRequested());
+    CHECK_IMPLIES(old_state.IsCollectionRequested(), is_main_thread());
+
+    heap_->safepoint()->WaitInSafepoint();
+  }
 
   base::Optional<IgnoreLocalGCRequests> ignore_gc_requests;
   if (is_main_thread()) ignore_gc_requests.emplace(heap());
