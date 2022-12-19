@@ -653,4 +653,52 @@ TEST_F(UnifiedHeapTest, TracedReferenceCopy) {
                    TargetHandling::kInitializedOldGen);
 }
 
+TEST_F(UnifiedHeapTest, TracingInEphemerons) {
+  // Tests that wrappers that are part of ephemerons are traced.
+  ManualGCScope manual_gc(i_isolate());
+  v8::HandleScope scope(v8_isolate());
+  v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
+  v8::Context::Scope context_scope(context);
+
+  uint16_t wrappable_type = WrapperHelper::kTracedEmbedderId;
+  Wrappable::destructor_callcount = 0;
+
+  v8::Local<v8::Object> key =
+      v8::Local<v8::Object>::New(v8_isolate(), v8::Object::New(v8_isolate()));
+  Handle<JSWeakMap> weak_map = i_isolate()->factory()->NewJSWeakMap();
+  {
+    v8::HandleScope inner_scope(v8_isolate());
+    // C++ object that should be traced through ephemeron value.
+    auto* wrappable_object =
+        cppgc::MakeGarbageCollected<Wrappable>(allocation_handle());
+    v8::Local<v8::Object> value = WrapperHelper::CreateWrapper(
+        v8_isolate()->GetCurrentContext(), &wrappable_type, wrappable_object);
+    EXPECT_FALSE(value.IsEmpty());
+    Handle<JSObject> js_key =
+        handle(JSObject::cast(*v8::Utils::OpenHandle(*key)), i_isolate());
+    Handle<JSReceiver> js_value = v8::Utils::OpenHandle(*value);
+    int32_t hash = js_key->GetOrCreateHash(i_isolate()).value();
+    JSWeakCollection::Set(weak_map, js_key, js_value, hash);
+  }
+  CollectGarbageWithoutEmbedderStack(cppgc::Heap::SweepingType::kAtomic);
+  EXPECT_EQ(Wrappable::destructor_callcount, 0u);
+}
+
+TEST_F(UnifiedHeapTest, TracedReferenceHandlesDoNotLeak) {
+  // TracedReference handles are not cleared by the destructor of the embedder
+  // object. To avoid leaks we need to mark these handles during GC.
+  // This test checks that unmarked handles do not leak.
+  ManualGCScope manual_gc(i_isolate());
+  v8::HandleScope scope(v8_isolate());
+  auto ref = std::make_unique<v8::TracedReference<v8::Value>>();
+  ref->Reset(v8_isolate(), v8::Undefined(v8_isolate()));
+  auto* traced_handles = i_isolate()->traced_handles();
+  const size_t initial_count = traced_handles->used_node_count();
+  // We need two GCs because handles are black allocated.
+  FullGC();
+  FullGC();
+  const size_t final_count = traced_handles->used_node_count();
+  EXPECT_EQ(initial_count, final_count + 1);
+}
+
 }  // namespace v8::internal
