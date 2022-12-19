@@ -1043,6 +1043,10 @@ StringTransitionStrategy Factory::ComputeSharingStrategyForString(
   if (Heap::InYoungGeneration(*string)) {
     return StringTransitionStrategy::kCopy;
   }
+  // TODO(pthier): Avoid copying LO-space strings. Update page flags instead.
+  if (!string->InSharedHeap()) {
+    return StringTransitionStrategy::kCopy;
+  }
   DCHECK_NOT_NULL(shared_map);
   DisallowGarbageCollection no_gc;
   InstanceType instance_type = string->map().instance_type();
