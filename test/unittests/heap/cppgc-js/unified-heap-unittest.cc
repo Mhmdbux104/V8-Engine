@@ -28,8 +28,7 @@
 #include "test/unittests/heap/cppgc-js/unified-heap-utils.h"
 #include "test/unittests/heap/heap-utils.h"
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 namespace {
 
@@ -211,8 +210,7 @@ TEST_F(UnifiedHeapDetachedTest, StandaloneTestingHeap) {
   heap.FinalizeGarbageCollection(cppgc::EmbedderStackState::kNoHeapPointers);
 }
 
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal
 
 namespace cppgc {
 
@@ -225,8 +223,7 @@ constexpr size_t CustomSpaceForTest::kSpaceIndex;
 
 }  // namespace cppgc
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 namespace {
 
@@ -267,8 +264,7 @@ class GCed final : public cppgc::GarbageCollected<GCed> {
 };
 
 }  // namespace
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal
 
 namespace cppgc {
 template <>
@@ -278,8 +274,7 @@ struct SpaceTrait<v8::internal::GCed> {
 
 }  // namespace cppgc
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 namespace {
 
@@ -420,5 +415,242 @@ TEST_F(UnifiedHeapTest, ResetReferenceInDestructor) {
   CollectGarbageWithoutEmbedderStack(cppgc::Heap::SweepingType::kAtomic);
 }
 
-}  // namespace internal
-}  // namespace v8
+TEST_F(UnifiedHeapTest, OnStackReferencesAreTemporary) {
+  ManualGCScope manual_gc(i_isolate());
+  v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
+  v8::Context::Scope context_scope(context);
+  v8::Global<v8::Object> observer;
+  {
+    v8::TracedReference<v8::Value> stack_ref;
+    v8::HandleScope scope(v8_isolate());
+    v8::Local<v8::Object> api_object = WrapperHelper::CreateWrapper(
+        v8_isolate()->GetCurrentContext(), nullptr, nullptr);
+    stack_ref.Reset(v8_isolate(), api_object);
+    observer.Reset(v8_isolate(), api_object);
+    observer.SetWeak();
+  }
+  EXPECT_FALSE(observer.IsEmpty());
+  {
+    // Conservative scanning may find stale pointers to on-stack handles.
+    // Disable scanning, assuming the slots are overwritten.
+    DisableConservativeStackScanningScopeForTesting no_stack_scanning(
+        reinterpret_cast<Isolate*>(v8_isolate())->heap());
+    CollectGarbageWithoutEmbedderStack(cppgc::Heap::SweepingType::kAtomic);
+  }
+  EXPECT_TRUE(observer.IsEmpty());
+}
+
+namespace {
+
+enum class Operation {
+  kCopy,
+  kMove,
+};
+
+template <typename T>
+V8_NOINLINE void PerformOperation(Operation op, T* target, T* source) {
+  switch (op) {
+    case Operation::kMove:
+      *target = std::move(*source);
+      break;
+    case Operation::kCopy:
+      *target = *source;
+      source->Reset();
+      break;
+  }
+}
+
+enum class TargetHandling {
+  kNonInitialized,
+  kInitializedYoungGen,
+  kInitializedOldGen
+};
+
+class GCedWithHeapRef final : public cppgc::GarbageCollected<GCedWithHeapRef> {
+ public:
+  v8::TracedReference<v8::Value> heap_handle;
+
+  void Trace(cppgc::Visitor* visitor) const { visitor->Trace(heap_handle); }
+};
+
+V8_NOINLINE void StackToHeapTest(v8::Isolate* v8_isolate, Operation op,
+                                 TargetHandling target_handling) {
+  v8::Global<v8::Object> observer;
+  v8::TracedReference<v8::Value> stack_handle;
+  v8::CppHeap* cpp_heap = v8_isolate->GetCppHeap();
+  cppgc::Persistent<GCedWithHeapRef> cpp_heap_obj =
+      MakeGarbageCollected<GCedWithHeapRef>(cpp_heap->GetAllocationHandle());
+  if (target_handling != TargetHandling::kNonInitialized) {
+    v8::HandleScope scope(v8_isolate);
+    v8::Local<v8::Object> to_object = WrapperHelper::CreateWrapper(
+        v8_isolate->GetCurrentContext(), nullptr, nullptr);
+    EXPECT_TRUE(
+        IsNewObjectInCorrectGeneration(*v8::Utils::OpenHandle(*to_object)));
+    if (!v8_flags.single_generation &&
+        target_handling == TargetHandling::kInitializedOldGen) {
+      FullGC(v8_isolate);
+      EXPECT_FALSE(
+          i::Heap::InYoungGeneration(*v8::Utils::OpenHandle(*to_object)));
+    }
+    cpp_heap_obj->heap_handle.Reset(v8_isolate, to_object);
+  }
+  {
+    v8::HandleScope scope(v8_isolate);
+    v8::Local<v8::Object> object = WrapperHelper::CreateWrapper(
+        v8_isolate->GetCurrentContext(), nullptr, nullptr);
+    stack_handle.Reset(v8_isolate, object);
+    observer.Reset(v8_isolate, object);
+    observer.SetWeak();
+  }
+  EXPECT_FALSE(observer.IsEmpty());
+  FullGC(v8_isolate);
+  EXPECT_FALSE(observer.IsEmpty());
+  PerformOperation(op, &cpp_heap_obj->heap_handle, &stack_handle);
+  FullGC(v8_isolate);
+  EXPECT_FALSE(observer.IsEmpty());
+  cpp_heap_obj.Clear();
+  {
+    // Conservative scanning may find stale pointers to on-stack handles.
+    // Disable scanning, assuming the slots are overwritten.
+    DisableConservativeStackScanningScopeForTesting no_stack_scanning(
+        reinterpret_cast<i::Isolate*>(v8_isolate)->heap());
+    EmbedderStackStateScope scope =
+        EmbedderStackStateScope::ExplicitScopeForTesting(
+            reinterpret_cast<i::Isolate*>(v8_isolate)
+                ->heap()
+                ->local_embedder_heap_tracer(),
+            cppgc::EmbedderStackState::kNoHeapPointers);
+    FullGC(v8_isolate);
+  }
+  ASSERT_TRUE(observer.IsEmpty());
+}
+
+V8_NOINLINE void HeapToStackTest(v8::Isolate* v8_isolate, Operation op,
+                                 TargetHandling target_handling) {
+  v8::Global<v8::Object> observer;
+  v8::TracedReference<v8::Value> stack_handle;
+  v8::CppHeap* cpp_heap = v8_isolate->GetCppHeap();
+  cppgc::Persistent<GCedWithHeapRef> cpp_heap_obj =
+      MakeGarbageCollected<GCedWithHeapRef>(cpp_heap->GetAllocationHandle());
+  if (target_handling != TargetHandling::kNonInitialized) {
+    v8::HandleScope scope(v8_isolate);
+    v8::Local<v8::Object> to_object = WrapperHelper::CreateWrapper(
+        v8_isolate->GetCurrentContext(), nullptr, nullptr);
+    EXPECT_TRUE(
+        IsNewObjectInCorrectGeneration(*v8::Utils::OpenHandle(*to_object)));
+    if (!v8_flags.single_generation &&
+        target_handling == TargetHandling::kInitializedOldGen) {
+      FullGC(v8_isolate);
+      EXPECT_FALSE(
+          i::Heap::InYoungGeneration(*v8::Utils::OpenHandle(*to_object)));
+    }
+    stack_handle.Reset(v8_isolate, to_object);
+  }
+  {
+    v8::HandleScope scope(v8_isolate);
+    v8::Local<v8::Object> object = WrapperHelper::CreateWrapper(
+        v8_isolate->GetCurrentContext(), nullptr, nullptr);
+    cpp_heap_obj->heap_handle.Reset(v8_isolate, object);
+    observer.Reset(v8_isolate, object);
+    observer.SetWeak();
+  }
+  EXPECT_FALSE(observer.IsEmpty());
+  FullGC(v8_isolate);
+  EXPECT_FALSE(observer.IsEmpty());
+  PerformOperation(op, &stack_handle, &cpp_heap_obj->heap_handle);
+  FullGC(v8_isolate);
+  EXPECT_FALSE(observer.IsEmpty());
+  stack_handle.Reset();
+  FullGC(v8_isolate);
+  EXPECT_TRUE(observer.IsEmpty());
+}
+
+V8_NOINLINE void StackToStackTest(v8::Isolate* v8_isolate, Operation op,
+                                  TargetHandling target_handling) {
+  v8::Global<v8::Object> observer;
+  v8::TracedReference<v8::Value> stack_handle1;
+  v8::TracedReference<v8::Value> stack_handle2;
+  if (target_handling != TargetHandling::kNonInitialized) {
+    v8::HandleScope scope(v8_isolate);
+    v8::Local<v8::Object> to_object = WrapperHelper::CreateWrapper(
+        v8_isolate->GetCurrentContext(), nullptr, nullptr);
+    EXPECT_TRUE(
+        IsNewObjectInCorrectGeneration(*v8::Utils::OpenHandle(*to_object)));
+    if (!v8_flags.single_generation &&
+        target_handling == TargetHandling::kInitializedOldGen) {
+      FullGC(v8_isolate);
+      EXPECT_FALSE(
+          i::Heap::InYoungGeneration(*v8::Utils::OpenHandle(*to_object)));
+    }
+    stack_handle2.Reset(v8_isolate, to_object);
+  }
+  {
+    v8::HandleScope scope(v8_isolate);
+    v8::Local<v8::Object> object = WrapperHelper::CreateWrapper(
+        v8_isolate->GetCurrentContext(), nullptr, nullptr);
+    stack_handle1.Reset(v8_isolate, object);
+    observer.Reset(v8_isolate, object);
+    observer.SetWeak();
+  }
+  EXPECT_FALSE(observer.IsEmpty());
+  FullGC(v8_isolate);
+  EXPECT_FALSE(observer.IsEmpty());
+  PerformOperation(op, &stack_handle2, &stack_handle1);
+  FullGC(v8_isolate);
+  EXPECT_FALSE(observer.IsEmpty());
+  stack_handle2.Reset();
+  FullGC(v8_isolate);
+  EXPECT_TRUE(observer.IsEmpty());
+}
+
+}  // namespace
+
+TEST_F(UnifiedHeapTest, TracedReferenceMove) {
+  ManualGCScope manual_gc(i_isolate());
+  v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
+  v8::Context::Scope context_scope(context);
+  StackToHeapTest(v8_isolate(), Operation::kMove,
+                  TargetHandling::kNonInitialized);
+  StackToHeapTest(v8_isolate(), Operation::kMove,
+                  TargetHandling::kInitializedYoungGen);
+  StackToHeapTest(v8_isolate(), Operation::kMove,
+                  TargetHandling::kInitializedOldGen);
+  HeapToStackTest(v8_isolate(), Operation::kMove,
+                  TargetHandling::kNonInitialized);
+  HeapToStackTest(v8_isolate(), Operation::kMove,
+                  TargetHandling::kInitializedYoungGen);
+  HeapToStackTest(v8_isolate(), Operation::kMove,
+                  TargetHandling::kInitializedOldGen);
+  StackToStackTest(v8_isolate(), Operation::kMove,
+                   TargetHandling::kNonInitialized);
+  StackToStackTest(v8_isolate(), Operation::kMove,
+                   TargetHandling::kInitializedYoungGen);
+  StackToStackTest(v8_isolate(), Operation::kMove,
+                   TargetHandling::kInitializedOldGen);
+}
+
+TEST_F(UnifiedHeapTest, TracedReferenceCopy) {
+  ManualGCScope manual_gc(i_isolate());
+  v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
+  v8::Context::Scope context_scope(context);
+  StackToHeapTest(v8_isolate(), Operation::kCopy,
+                  TargetHandling::kNonInitialized);
+  StackToHeapTest(v8_isolate(), Operation::kCopy,
+                  TargetHandling::kInitializedYoungGen);
+  StackToHeapTest(v8_isolate(), Operation::kCopy,
+                  TargetHandling::kInitializedOldGen);
+  HeapToStackTest(v8_isolate(), Operation::kCopy,
+                  TargetHandling::kNonInitialized);
+  HeapToStackTest(v8_isolate(), Operation::kCopy,
+                  TargetHandling::kInitializedYoungGen);
+  HeapToStackTest(v8_isolate(), Operation::kCopy,
+                  TargetHandling::kInitializedOldGen);
+  StackToStackTest(v8_isolate(), Operation::kCopy,
+                   TargetHandling::kNonInitialized);
+  StackToStackTest(v8_isolate(), Operation::kCopy,
+                   TargetHandling::kInitializedYoungGen);
+  StackToStackTest(v8_isolate(), Operation::kCopy,
+                   TargetHandling::kInitializedOldGen);
+}
+
+}  // namespace v8::internal
