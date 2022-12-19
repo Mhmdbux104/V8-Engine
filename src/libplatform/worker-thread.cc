@@ -10,6 +10,10 @@
 namespace v8 {
 namespace platform {
 
+#if V8_OS_AIX
+v8::base::Mutex task_destructor_lock_;
+#endif
+
 WorkerThread::WorkerThread(TaskQueue* queue)
     : Thread(Options("V8 WorkerThread")), queue_(queue) {
   CHECK(Start());
@@ -22,6 +26,12 @@ WorkerThread::~WorkerThread() {
 void WorkerThread::Run() {
   while (std::unique_ptr<Task> task = queue_->GetNext()) {
     task->Run();
+#if V8_OS_AIX
+    {
+      v8::base::MutexGuard lock_guard(&task_destructor_lock_);
+      task.reset(nullptr);
+    }
+#endif
   }
 }
 
