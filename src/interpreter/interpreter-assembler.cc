@@ -1323,12 +1323,13 @@ void InterpreterAssembler::UpdateInterruptBudgetOnReturn() {
   UpdateInterruptBudget(profiling_weight, true);
 }
 
-TNode<Int8T> InterpreterAssembler::LoadOsrState(
+TNode<Int8T> InterpreterAssembler::LoadMaybeOsrState(
     TNode<FeedbackVector> feedback_vector) {
   // We're loading an 8-bit field, mask it.
   return UncheckedCast<Int8T>(Word32And(
       LoadObjectField<Int8T>(feedback_vector, FeedbackVector::kOsrStateOffset),
-      0xFF));
+      FeedbackVector::OsrUrgencyBits::kMask |
+          FeedbackVector::MaybeHasOptimizedOsrCodeBit::kMask));
 }
 
 void InterpreterAssembler::Abort(AbortReason abort_reason) {

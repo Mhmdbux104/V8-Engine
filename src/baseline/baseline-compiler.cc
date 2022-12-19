@@ -1917,6 +1917,9 @@ void BaselineCompiler::VisitJumpLoop() {
                       FeedbackVector::kOsrStateOffset);
     static_assert(FeedbackVector::MaybeHasOptimizedOsrCodeBit::encode(true) >
                   FeedbackVector::kMaxOsrUrgency);
+    __ Word32And(osr_state, osr_state,
+                 FeedbackVector::OsrUrgencyBits::kMask |
+                     FeedbackVector::MaybeHasOptimizedOsrCodeBit::kMask);
     __ JumpIfByte(Condition::kUnsignedGreaterThan, osr_state, loop_depth,
                   &osr_armed, Label::kNear);
   }

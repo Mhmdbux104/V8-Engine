@@ -237,7 +237,7 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Updates the profiler interrupt budget for a return.
   void UpdateInterruptBudgetOnReturn();
 
-  TNode<Int8T> LoadOsrState(TNode<FeedbackVector> feedback_vector);
+  TNode<Int8T> LoadMaybeOsrState(TNode<FeedbackVector> feedback_vector);
 
   // Dispatch to the bytecode.
   void Dispatch();

@@ -3283,6 +3283,9 @@ void JumpLoopPrologue::GenerateCode(MaglevAssembler* masm,
   // expensive OSR logic.
   static_assert(FeedbackVector::MaybeHasOptimizedOsrCodeBit::encode(true) >
                 FeedbackVector::kMaxOsrUrgency);
+  __ andl(osr_state,
+          Immediate(FeedbackVector::OsrUrgencyBits::kMask |
+                    FeedbackVector::MaybeHasOptimizedOsrCodeBit::kMask));
   __ cmpl(osr_state, Immediate(loop_depth_));
   ZoneLabelRef no_code_for_osr(masm);
   __ JumpToDeferredIf(above, AttemptOnStackReplacement, no_code_for_osr, this,

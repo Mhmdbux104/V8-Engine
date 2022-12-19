@@ -2158,17 +2158,17 @@ IGNITION_HANDLER(JumpLoop, InterpreterAssembler) {
   Label ok(this);
   TNode<FeedbackVector> feedback_vector =
       CodeStubAssembler::LoadFeedbackVector(LoadFunctionClosure(), &ok);
-  TNode<Int8T> osr_state = LoadOsrState(feedback_vector);
+  TNode<Int8T> maybe_osr_state = LoadMaybeOsrState(feedback_vector);
   TNode<Int32T> loop_depth = BytecodeOperandImm(1);
 
   Label maybe_osr_because_baseline(this),
-      maybe_osr_because_osr_state(this, Label::kDeferred);
+      maybe_osr_because_turbofan(this, Label::kDeferred);
   // The quick initial OSR check. If it passes, we proceed on to more expensive
   // OSR logic.
   static_assert(FeedbackVector::MaybeHasOptimizedOsrCodeBit::encode(true) >
                 FeedbackVector::kMaxOsrUrgency);
-  GotoIfNot(Uint32GreaterThanOrEqual(loop_depth, osr_state),
-            &maybe_osr_because_osr_state);
+  GotoIfNot(Uint32GreaterThanOrEqual(loop_depth, maybe_osr_state),
+            &maybe_osr_because_turbofan);
 
   // Perhaps we've got cached baseline code?
   TNode<SharedFunctionInfo> sfi = LoadObjectField<SharedFunctionInfo>(
@@ -2188,16 +2188,16 @@ IGNITION_HANDLER(JumpLoop, InterpreterAssembler) {
     TNode<Context> context = GetContext();
     TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(2));
     OnStackReplacement(context, feedback_vector, relative_jump, loop_depth,
-                       slot_index, osr_state,
+                       slot_index, maybe_osr_state,
                        OnStackReplacementParams::kBaselineCodeIsCached);
   }
 
-  BIND(&maybe_osr_because_osr_state);
+  BIND(&maybe_osr_because_turbofan);
   {
     TNode<Context> context = GetContext();
     TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(2));
     OnStackReplacement(context, feedback_vector, relative_jump, loop_depth,
-                       slot_index, osr_state,
+                       slot_index, maybe_osr_state,
                        OnStackReplacementParams::kDefault);
   }
 }
