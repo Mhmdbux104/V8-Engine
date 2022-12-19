@@ -16,6 +16,57 @@
       "message": "ptal",
       "revId": "68dfd35cf8a556fae8468ea13489c16452dfb210",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a13184_34c008ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-19T19:08:37Z",
+      "side": 1,
+      "message": "Fix lgtm, but open question around why we create fixed-length buffers when the flag is off instead of just failing to deserialize.",
+      "revId": "68dfd35cf8a556fae8468ea13489c16452dfb210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d55fc801_3d5ceed9",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-19T19:08:37Z",
+      "side": 1,
+      "message": "`ReadJSArrayBuffer`, when deserializing a resizable buffer, creates a fixed-length `ArrayBuffer` if the flag is off. Is that permissiveness needed? Should we make that error out earlier so we don\u0027t need to remember to disable resizability?",
+      "revId": "68dfd35cf8a556fae8468ea13489c16452dfb210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d26838_5c70fbdf",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-19T19:08:37Z",
+      "side": 1,
+      "message": "Would be good to have a comment that the the buffer view and buffer must agree on RAB (i.e. 2-way implication).",
+      "revId": "68dfd35cf8a556fae8468ea13489c16452dfb210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
