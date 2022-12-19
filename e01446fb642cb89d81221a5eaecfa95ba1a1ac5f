@@ -196,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "152b76a3_9b3a2051",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2983,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-12-19T17:06:39Z",
+      "side": 1,
+      "message": "I updated the implementation to only allow the extraordinary access in:\n\n1) Script scope\n2) Module scope (I am actually not sure if it\u0027s possible to evaluate anything directly from a module scope in the DevTools?)\n3) Top-level function scopes (this is needed by Debugger.evalOnCallframe() when the statement being evaluated in a module scope, as there is a top-level wrapper function).\n4) Eval scope under any of the scopes above, or any eval scope that\u0027s nested directly within them without other scopes in between (again needed by Debugger.evalOnCallframe())\n\nPTAL, thanks",
+      "parentUuid": "8ca21af1_d35a03d9",
+      "revId": "e01446fb642cb89d81221a5eaecfa95ba1a1ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0754dbb_ee6f6ab4",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 21
