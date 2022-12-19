@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ee2ef1a0_fcd11246",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-12-19T17:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfe1f7be_d5347363",
+      "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "61431f80_e1e48ba0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -77,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "287938f0_4564be31",
+        "filename": "src/builtins/builtins-shadow-realm-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-12-19T17:21:19Z",
+      "side": 1,
+      "message": "`ShadowRealmThrow` can be called for a wrapped function (which wraps function from the outer realm) in a ShadowRealm. I\u0027d find `inner` may be misleading. I\u0027ve renamed this parameter to `exception` instead.",
+      "parentUuid": "f3c2cebc_a416e539",
+      "range": {
+        "startLine": 42,
+        "startChar": 72,
+        "endLine": 42,
+        "endChar": 77
+      },
+      "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1d8b96b_38e6d06a",
         "filename": "src/common/message-template.h",
         "patchSetId": 5
@@ -115,6 +157,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e5f126_1e24133d",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-12-19T17:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1d8b96b_38e6d06a",
+      "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b52a281e_a2d53743",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-12-19T17:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ccca046_c1954ad4",
+      "range": {
+        "startLine": 64,
+        "startChar": 57,
+        "endLine": 64,
+        "endChar": 63
+      },
+      "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4feb1ec5_92305986",
@@ -132,6 +216,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cab720f_5cba4398",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-12-19T17:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4feb1ec5_92305986",
+      "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4a5ee54_64f21c84",
@@ -145,6 +247,30 @@
       "writtenOn": "2022-12-14T01:55:15Z",
       "side": 1,
       "message": "English nit: drop \u0027the\u0027, since there might be \u003e1 ShadowRealms in the app.",
+      "range": {
+        "startLine": 114,
+        "startChar": 49,
+        "endLine": 114,
+        "endChar": 52
+      },
+      "revId": "c7edaa136c7d6aae83558fb82b9923eea968b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15054e99_78d90184",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-12-19T17:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4a5ee54_64f21c84",
       "range": {
         "startLine": 114,
         "startChar": 49,
