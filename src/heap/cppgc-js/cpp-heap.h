@@ -179,8 +179,12 @@ class V8_EXPORT_PRIVATE CppHeap final
   inline void VisitCrossHeapRememberedSetIfNeeded(F f);
   void ResetCrossHeapRememberedSet();
 
+  void ReduceGCCapabilitiesFromFlagsForTesting() {
+    ReduceGCCapabilitiesFromFlags();
+  }
+
  private:
-  void ReduceGCCapabilititesFromFlags();
+  void ReduceGCCapabilitiesFromFlags();
 
   void FinalizeIncrementalGarbageCollectionIfNeeded(
       cppgc::Heap::StackState) final {

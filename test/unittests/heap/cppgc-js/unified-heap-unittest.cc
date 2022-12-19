@@ -28,8 +28,7 @@
 #include "test/unittests/heap/cppgc-js/unified-heap-utils.h"
 #include "test/unittests/heap/heap-utils.h"
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 namespace {
 
@@ -211,8 +210,7 @@ TEST_F(UnifiedHeapDetachedTest, StandaloneTestingHeap) {
   heap.FinalizeGarbageCollection(cppgc::EmbedderStackState::kNoHeapPointers);
 }
 
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal
 
 namespace cppgc {
 
@@ -225,8 +223,7 @@ constexpr size_t CustomSpaceForTest::kSpaceIndex;
 
 }  // namespace cppgc
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 namespace {
 
@@ -267,8 +264,7 @@ class GCed final : public cppgc::GarbageCollected<GCed> {
 };
 
 }  // namespace
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal
 
 namespace cppgc {
 template <>
@@ -278,8 +274,7 @@ struct SpaceTrait<v8::internal::GCed> {
 
 }  // namespace cppgc
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 namespace {
 
@@ -420,5 +415,29 @@ TEST_F(UnifiedHeapTest, ResetReferenceInDestructor) {
   CollectGarbageWithoutEmbedderStack(cppgc::Heap::SweepingType::kAtomic);
 }
 
-}  // namespace internal
-}  // namespace v8
+TEST_F(UnifiedHeapTest, OnStackReferencesAreTemporary) {
+  ManualGCScope manual_gc(i_isolate());
+  v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
+  v8::Context::Scope context_scope(context);
+  v8::Global<v8::Object> observer;
+  {
+    v8::TracedReference<v8::Value> stack_ref;
+    v8::HandleScope scope(v8_isolate());
+    v8::Local<v8::Object> api_object = WrapperHelper::CreateWrapper(
+        v8_isolate()->GetCurrentContext(), nullptr, nullptr);
+    stack_ref.Reset(v8_isolate(), api_object);
+    observer.Reset(v8_isolate(), api_object);
+    observer.SetWeak();
+  }
+  EXPECT_FALSE(observer.IsEmpty());
+  {
+    // Conservative scanning may find stale pointers to on-stack handles.
+    // Disable scanning, assuming the slots are overwritten.
+    DisableConservativeStackScanningScopeForTesting no_stack_scanning(
+        reinterpret_cast<Isolate*>(v8_isolate())->heap());
+    CollectGarbageWithoutEmbedderStack(cppgc::Heap::SweepingType::kAtomic);
+  }
+  EXPECT_TRUE(observer.IsEmpty());
+}
+
+}  // namespace v8::internal

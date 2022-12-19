@@ -1158,51 +1158,6 @@ TEST_F(EmbedderTracingTest, TracedReferenceCopy) {
                    TargetHandling::kInitializedOldGen);
 }
 
-namespace {
-
-V8_NOINLINE void CreateTracedReferenceInDeepStack(
-    v8::Isolate* isolate, v8::Global<v8::Object>* observer) {
-  v8::TracedReference<v8::Value> stack_ref;
-  v8::HandleScope scope(isolate);
-  v8::Local<v8::Object> object(ConstructTraceableJSApiObject(
-      isolate->GetCurrentContext(), nullptr, nullptr));
-  stack_ref.Reset(isolate, object);
-  observer->Reset(isolate, object);
-  observer->SetWeak();
-}
-
-V8_NOINLINE void TracedReferenceOnStackReferencesAreTemporaryTest(
-    v8::Isolate* v8_isolate, TestEmbedderHeapTracer* tracer) {
-  v8::Global<v8::Object> observer;
-  CreateTracedReferenceInDeepStack(v8_isolate, &observer);
-  EXPECT_FALSE(observer.IsEmpty());
-  {
-    // Conservative scanning may find stale pointers to on-stack handles.
-    // Disable scanning, assuming the slots are overwritten.
-    DisableConservativeStackScanningScopeForTesting no_stack_scanning(
-        reinterpret_cast<Isolate*>(v8_isolate)->heap());
-    EmbedderStackStateScope scope =
-        EmbedderStackStateScope::ExplicitScopeForTesting(
-            reinterpret_cast<i::Isolate*>(v8_isolate)
-                ->heap()
-                ->local_embedder_heap_tracer(),
-            EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers);
-    FullGC(v8_isolate);
-  }
-  EXPECT_TRUE(observer.IsEmpty());
-}
-
-}  // namespace
-
-TEST_F(EmbedderTracingTest, OnStackReferencesAreTemporary) {
-  ManualGCScope manual_gc(i_isolate());
-  TestEmbedderHeapTracer tracer;
-  heap::TemporaryEmbedderHeapTracerScope tracer_scope(v8_isolate(), &tracer);
-  tracer.SetStackStart(
-      static_cast<void*>(base::Stack::GetCurrentFrameAddress()));
-  TracedReferenceOnStackReferencesAreTemporaryTest(v8_isolate(), &tracer);
-}
-
 }  // namespace heap
 }  // namespace internal
 }  // namespace v8
