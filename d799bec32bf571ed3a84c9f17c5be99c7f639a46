@@ -16,6 +16,228 @@
       "message": "Hi. Could you take a look?\nThis CL is an attempt to reduce the memory usage of WasmGraphBuildingInterface by actively deallocating the locals vector in SsaEnv.",
       "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b464c6_b330fc36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T17:30:24Z",
+      "side": 1,
+      "message": "I took a quick look, but need more time to really dig through it. Left a number of first comments and questions, answering them probably helps me for the second review round.",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4651d82a_88c9c7a9",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T17:30:24Z",
+      "side": 1,
+      "message": "The old code was using `Split` and `Steal` to get two copies of the outer ssa env. I don\u0027t get how this works via two `Steal` operations. Can you add a comment explaining this?",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 56
+      },
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c93ec2a6_94e5de58",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T17:30:24Z",
+      "side": 1,
+      "message": "Who is \"It\"? Please rephrase.",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "693d8e53_359cef12",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T17:30:24Z",
+      "side": 1,
+      "message": "Should we instead kill the two ssa envs that are potentially contained in the popped `Control` structure? That could be done in the destructor of `Control`.",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 21
+      },
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c451d255_7af96e1a",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T17:30:24Z",
+      "side": 1,
+      "message": "The two constructors of `ScopedSsaEnv` are confusing. Let\u0027s drop the one that makes a copy, and do that here in the caller instead. That should make it easier to follow where we split or steal environments.",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47ca3bf_1bd2e2f0",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T17:30:24Z",
+      "side": 1,
+      "message": "Is it wanted to still set a new env right after the destructor of `ScopedSsaEnv`?",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc6b2a8_8017c81c",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T17:30:24Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b54f0a6_07fe5a6e",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T17:30:24Z",
+      "side": 1,
+      "message": "nit: `from` is unused.",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089380ac_39dcdb9b",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1792,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T17:30:24Z",
+      "side": 1,
+      "message": "It really seems like `Split` is not doing any more what it is supposed to do. Otherwise you couldn\u0027t just restore the previous env any more.",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f8d0e0_fd20a9b6",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1805,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T17:30:24Z",
+      "side": 1,
+      "message": "nit: let\u0027s call it `previous_env_` instead of `last_env_`.",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f99dd69_5cca8152",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T17:30:24Z",
+      "side": 1,
+      "message": "Another location where the use of `ScopedSsaEnv` is questionable.",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43017593_437a6a51",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T17:30:24Z",
+      "side": 1,
+      "message": "Ah, I see, this is where we explicitly kill the `from` environment. Wouldn\u0027t it be more efficient to implement this via a move constructor still? That would directly reuse the previous storage, instead of creating a copy and then deallocating the previous array.",
+      "range": {
+        "startLine": 2066,
+        "startChar": 0,
+        "endLine": 2067,
+        "endChar": 17
+      },
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
