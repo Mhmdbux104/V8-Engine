@@ -101,9 +101,7 @@ MaybeHandle<HeapObject> JSReceiver::GetPrototype(Isolate* isolate,
   DCHECK(!receiver->IsAccessCheckNeeded() || receiver->IsJSObject());
 
   if (receiver->IsWasmObject()) {
-    THROW_NEW_ERROR(isolate,
-                    NewTypeError(MessageTemplate::kWasmObjectsAreOpaque),
-                    HeapObject);
+    return isolate->factory()->null_value();
   }
 
   PrototypeIterator iter(isolate, receiver, kStartAtReceiver,
