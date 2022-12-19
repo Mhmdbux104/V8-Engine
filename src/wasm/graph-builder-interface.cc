@@ -4,6 +4,7 @@
 
 #include "src/wasm/graph-builder-interface.h"
 
+#include "src/base/vector.h"
 #include "src/compiler/wasm-compiler-definitions.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/flags/flags.h"
@@ -25,6 +26,47 @@ namespace {
 
 // Expose {compiler::Node} opaquely as {wasm::TFNode}.
 using TFNode = compiler::Node;
+using LocalsAllocator = RecyclingZoneAllocator<TFNode*>;
+
+class LocalsVector {
+ public:
+  LocalsVector(LocalsAllocator* allocator, size_t size)
+      : allocator_(allocator), data_(allocator->allocate(size), size) {
+    std::fill(data_.begin(), data_.end(), nullptr);
+  }
+  LocalsVector(const LocalsVector& other) V8_NOEXCEPT
+      : allocator_(other.allocator_),
+        data_(allocator_->allocate(other.size()), other.size()) {
+    data_.OverwriteWith(other.data_);
+  }
+  LocalsVector(LocalsVector&& other) V8_NOEXCEPT
+      : allocator_(other.allocator_),
+        data_(other.data_.begin(), other.size()) {
+    other.data_.Truncate(0);
+  }
+  ~LocalsVector() { Clear(); }
+
+  LocalsVector& operator=(const LocalsVector& other) V8_NOEXCEPT {
+    allocator_ = other.allocator_;
+    if (!data_.size()) {
+      data_ = base::Vector<TFNode*>(allocator_->allocate(other.size()),
+                                    other.size());
+    }
+    data_.OverwriteWith(other.data_);
+    return *this;
+  }
+  TFNode*& operator[](size_t index) { return data_[index]; }
+  size_t size() const { return data_.size(); }
+
+  void Clear() {
+    if (size()) allocator_->deallocate(data_.begin(), size());
+    data_.Truncate(0);
+  }
+
+ private:
+  LocalsAllocator* allocator_ = nullptr;
+  base::Vector<TFNode*> data_;
+};
 
 // An SsaEnv environment carries the current local variable renaming
 // as well as the current effect and control dependency in the TF graph.
@@ -37,14 +79,14 @@ struct SsaEnv : public ZoneObject {
   TFNode* control;
   TFNode* effect;
   compiler::WasmInstanceCacheNodes instance_cache;
-  ZoneVector<TFNode*> locals;
+  LocalsVector locals;
 
-  SsaEnv(Zone* zone, State state, TFNode* control, TFNode* effect,
+  SsaEnv(LocalsAllocator* alloc, State state, TFNode* control, TFNode* effect,
          uint32_t locals_size)
       : state(state),
         control(control),
         effect(effect),
-        locals(locals_size, zone) {}
+        locals(alloc, locals_size) {}
 
   SsaEnv(const SsaEnv& other) V8_NOEXCEPT = default;
   SsaEnv(SsaEnv&& other) V8_NOEXCEPT : state(other.state),
@@ -57,12 +99,10 @@ struct SsaEnv : public ZoneObject {
 
   void Kill() {
     state = kUnreachable;
-    for (TFNode*& local : locals) {
-      local = nullptr;
-    }
     control = nullptr;
     effect = nullptr;
     instance_cache = {};
+    locals.Clear();
   }
   void SetNotMerged() {
     if (state == kMerged) state = kReached;
@@ -112,8 +152,10 @@ class WasmGraphBuildingInterface {
   };
 
   WasmGraphBuildingInterface(compiler::WasmGraphBuilder* builder,
-                             int func_index, InlinedStatus inlined_status)
-      : builder_(builder),
+                             int func_index, InlinedStatus inlined_status,
+                             Zone* zone)
+      : locals_allocator_(zone),
+        builder_(builder),
         func_index_(func_index),
         inlined_status_(inlined_status) {}
 
@@ -148,7 +190,7 @@ class WasmGraphBuildingInterface {
     builder_->Start(static_cast<int>(decoder->sig_->parameter_count() + 1 + 1));
     uint32_t num_locals = decoder->num_locals();
     SsaEnv* ssa_env = decoder->zone()->New<SsaEnv>(
-        decoder->zone(), SsaEnv::kReached, effect(), control(), num_locals);
+        &locals_allocator_, SsaEnv::kReached, effect(), control(), num_locals);
     SetEnv(ssa_env);
 
     // Initialize local variables. Parameters are shifted by 1 because of the
@@ -296,11 +338,10 @@ class WasmGraphBuildingInterface {
 
   void Try(FullDecoder* decoder, Control* block) {
     SsaEnv* outer_env = ssa_env_;
-    SsaEnv* catch_env = Split(decoder->zone(), outer_env);
-    // Mark catch environment as unreachable, since only accessable
-    // through catch unwinding (i.e. landing pads).
-    catch_env->state = SsaEnv::kUnreachable;
-    SsaEnv* try_env = Steal(decoder->zone(), outer_env);
+    SsaEnv* catch_env = Steal(decoder->zone(), outer_env);
+    // Steal catch_env to make catch_env unreachable and clear locals.
+    // The unreachable catch_env will create and copy locals in Goto.
+    SsaEnv* try_env = Steal(decoder->zone(), catch_env);
     SetEnv(try_env);
     TryInfo* try_info = decoder->zone()->New<TryInfo>(catch_env);
     block->merge_env = outer_env;
@@ -371,6 +412,8 @@ class WasmGraphBuildingInterface {
           block->start_merge.arity > 0 ? &block->start_merge[0] : nullptr;
       MergeValuesInto(decoder, block, &block->end_merge, values);
     }
+    // This SsaEnv is no longer used. Clear the locals array.
+    ssa_env_->Kill();
     // Now continue with the merged environment.
     SetEnv(block->merge_env);
   }
@@ -506,8 +549,9 @@ class WasmGraphBuildingInterface {
     uint32_t ret_count = static_cast<uint32_t>(decoder->sig_->return_count());
     NodeVector values(ret_count);
     SsaEnv* internal_env = ssa_env_;
+    SsaEnv* exit_env = nullptr;
     if (emit_loop_exits()) {
-      SsaEnv* exit_env = Split(decoder->zone(), ssa_env_);
+      exit_env = Split(decoder->zone(), ssa_env_);
       SetEnv(exit_env);
       auto stack_values = CopyStackValues(decoder, ret_count, drop_values);
       BuildNestedLoopExits(decoder, decoder->control_depth() - 1, false,
@@ -523,6 +567,7 @@ class WasmGraphBuildingInterface {
       builder_->TraceFunctionExit(base::VectorOf(values), decoder->position());
     }
     builder_->Return(base::VectorOf(values));
+    if (exit_env) exit_env->Kill();
     SetEnv(internal_env);
   }
 
@@ -532,15 +577,12 @@ class WasmGraphBuildingInterface {
     } else {
       Control* target = decoder->control_at(depth);
       if (emit_loop_exits()) {
-        SsaEnv* internal_env = ssa_env_;
-        SsaEnv* exit_env = Split(decoder->zone(), ssa_env_);
-        SetEnv(exit_env);
+        ScopedSsaEnv exit_env(this, Split(decoder->zone(), ssa_env_));
         uint32_t value_count = target->br_merge()->arity;
         auto stack_values = CopyStackValues(decoder, value_count, drop_values);
         BuildNestedLoopExits(decoder, depth, true, stack_values);
         MergeValuesInto(decoder, target, target->br_merge(),
                         stack_values.data());
-        SetEnv(internal_env);
       } else {
         MergeValuesInto(decoder, target, target->br_merge(), drop_values);
       }
@@ -567,9 +609,8 @@ class WasmGraphBuildingInterface {
         break;
     }
     builder_->SetControl(fenv->control);
-    SetEnv(tenv);
+    ScopedSsaEnv scoped_env(this, tenv);
     BrOrRet(decoder, depth, 1);
-    SetEnv(fenv);
   }
 
   void BrTable(FullDecoder* decoder, const BranchTableImmediate& imm,
@@ -591,7 +632,7 @@ class WasmGraphBuildingInterface {
     while (iterator.has_next()) {
       uint32_t i = iterator.cur_index();
       uint32_t target = iterator.next();
-      SetEnv(Split(decoder->zone(), copy));
+      ScopedSsaEnv env(this, Split(decoder->zone(), copy));
       builder_->SetControl(i == imm.table_count ? builder_->IfDefault(sw)
                                                 : builder_->IfValue(i, sw));
       BrOrRet(decoder, target, 1);
@@ -857,9 +898,10 @@ class WasmGraphBuildingInterface {
     builder_->BrOnNull(ref_object.node, &true_env->control,
                        &false_env->control);
     builder_->SetControl(false_env->control);
-    SetEnv(true_env);
-    BrOrRet(decoder, depth, pass_null_along_branch ? 0 : 1);
-    SetEnv(false_env);
+    {
+      ScopedSsaEnv scoped_env(this, true_env);
+      BrOrRet(decoder, depth, pass_null_along_branch ? 0 : 1);
+    }
     SetAndTypeNode(
         result_on_fallthrough,
         builder_->TypeGuard(ref_object.node, result_on_fallthrough->type));
@@ -875,9 +917,8 @@ class WasmGraphBuildingInterface {
     builder_->BrOnNull(ref_object.node, &false_env->control,
                        &true_env->control);
     builder_->SetControl(false_env->control);
-    SetEnv(true_env);
+    ScopedSsaEnv scoped_env(this, true_env);
     BrOrRet(decoder, depth, 0);
-    SetEnv(false_env);
   }
 
   void SimdOp(FullDecoder* decoder, WasmOpcode opcode, base::Vector<Value> args,
@@ -1280,13 +1321,14 @@ class WasmGraphBuildingInterface {
     builder_->SetControl(no_branch_env->control);
 
     if (branch_on_match) {
-      SetEnv(branch_env);
-      // Narrow type for the successful cast target branch.
-      Forward(decoder, object, forwarding_value);
-      // Currently, br_on_* instructions modify the value stack before calling
-      // the interface function, so we don't need to drop any values here.
-      BrOrRet(decoder, br_depth, 0);
-
+      {
+        ScopedSsaEnv scoped_env(this, branch_env);
+        // Narrow type for the successful cast target branch.
+        Forward(decoder, object, forwarding_value);
+        // Currently, br_on_* instructions modify the value stack before calling
+        // the interface function, so we don't need to drop any values here.
+        BrOrRet(decoder, br_depth, 0);
+      }
       SetEnv(no_branch_env);
       // Note: Differently to below for !{branch_on_match}, we do not Forward
       // the value here to perform a TypeGuard. It can't be done here due to
@@ -1294,12 +1336,14 @@ class WasmGraphBuildingInterface {
       // and ignored by the decoder. Therefore the decoder has to call Forward
       // itself.
     } else {
-      SetEnv(branch_env);
-      // It is necessary in case of {null_succeeds} to forward the value.
-      // This will add a TypeGuard to the non-null type (as in this case the
-      // object is non-nullable).
-      Forward(decoder, object, decoder->stack_value(1));
-      BrOrRet(decoder, br_depth, 0);
+      {
+        ScopedSsaEnv scoped_env(this, branch_env);
+        // It is necessary in case of {null_succeeds} to forward the value.
+        // This will add a TypeGuard to the non-null type (as in this case the
+        // object is non-nullable).
+        Forward(decoder, object, decoder->stack_value(1));
+        BrOrRet(decoder, br_depth, 0);
+      }
       SetEnv(no_branch_env);
       // Narrow type for the successful cast fallthrough branch.
       Forward(decoder, object, forwarding_value);
@@ -1738,6 +1782,7 @@ class WasmGraphBuildingInterface {
   DanglingExceptions& dangling_exceptions() { return dangling_exceptions_; }
 
  private:
+  LocalsAllocator locals_allocator_;
   SsaEnv* ssa_env_ = nullptr;
   compiler::WasmGraphBuilder* builder_;
   int func_index_;
@@ -1752,6 +1797,22 @@ class WasmGraphBuildingInterface {
   // consuming instructions (currently only calls).
   int feedback_instruction_index_ = 0;
   std::vector<CallSiteFeedback> type_feedback_;
+
+  class ScopedSsaEnv {
+   public:
+    ScopedSsaEnv(WasmGraphBuildingInterface* interface, SsaEnv* env)
+        : interface_(interface), previous_env_(interface->ssa_env_) {
+      interface_->SetEnv(env);
+    }
+    ~ScopedSsaEnv() {
+      interface_->ssa_env_->Kill();
+      interface_->SetEnv(previous_env_);
+    }
+
+   private:
+    WasmGraphBuildingInterface* interface_;
+    SsaEnv* previous_env_;
+  };
 
   TFNode* effect() { return builder_->effect(); }
 
@@ -1847,45 +1908,46 @@ class WasmGraphBuildingInterface {
     SsaEnv* exception_env = Split(decoder->zone(), success_env);
     exception_env->control = if_exception;
     exception_env->effect = if_exception;
-    SetEnv(exception_env);
+    {
+      ScopedSsaEnv scoped_env(this, exception_env);
 
-    // If the exceptional operation could have modified memory size, we need to
-    // reload the memory context into the exceptional control path.
-    if (reload_mode == kReloadContext &&
-        decoder->module_->initial_pages != decoder->module_->maximum_pages) {
-      LoadContextIntoSsa(ssa_env_, decoder);
-    }
-
-    if (emit_loop_exits()) {
-      ValueVector values;
-      BuildNestedLoopExits(decoder,
-                           inside_try_scope
-                               ? decoder->control_depth_of_current_catch()
-                               : decoder->control_depth() - 1,
-                           true, values, &if_exception);
-    }
-    if (inside_try_scope) {
-      TryInfo* try_info = current_try_info(decoder);
-      Goto(decoder, try_info->catch_env);
-      if (try_info->exception == nullptr) {
-        DCHECK_EQ(SsaEnv::kReached, try_info->catch_env->state);
-        try_info->exception = if_exception;
-      } else {
-        DCHECK_EQ(SsaEnv::kMerged, try_info->catch_env->state);
-        try_info->exception = builder_->CreateOrMergeIntoPhi(
-            MachineRepresentation::kTaggedPointer, try_info->catch_env->control,
-            try_info->exception, if_exception);
+      // If the exceptional operation could have modified memory size, we need
+      // to reload the memory context into the exceptional control path.
+      if (reload_mode == kReloadContext &&
+          decoder->module_->initial_pages != decoder->module_->maximum_pages) {
+        LoadContextIntoSsa(ssa_env_, decoder);
       }
-    } else {
-      DCHECK_EQ(inlined_status_, kInlinedHandledCall);
-      // We leave the IfException/LoopExit node dangling, and record the
-      // exception/effect/control here. We will connect them to the handler of
-      // the inlined call during inlining.
-      // Note: We have to generate the handler now since we have no way of
-      // generating a LoopExit if needed in the inlining code.
-      dangling_exceptions_.Add(if_exception, effect(), control());
-    }
 
+      if (emit_loop_exits()) {
+        ValueVector values;
+        BuildNestedLoopExits(decoder,
+                             inside_try_scope
+                                 ? decoder->control_depth_of_current_catch()
+                                 : decoder->control_depth() - 1,
+                             true, values, &if_exception);
+      }
+      if (inside_try_scope) {
+        TryInfo* try_info = current_try_info(decoder);
+        Goto(decoder, try_info->catch_env);
+        if (try_info->exception == nullptr) {
+          DCHECK_EQ(SsaEnv::kReached, try_info->catch_env->state);
+          try_info->exception = if_exception;
+        } else {
+          DCHECK_EQ(SsaEnv::kMerged, try_info->catch_env->state);
+          try_info->exception = builder_->CreateOrMergeIntoPhi(
+              MachineRepresentation::kTaggedPointer,
+              try_info->catch_env->control, try_info->exception, if_exception);
+        }
+      } else {
+        DCHECK_EQ(inlined_status_, kInlinedHandledCall);
+        // We leave the IfException/LoopExit node dangling, and record the
+        // exception/effect/control here. We will connect them to the handler of
+        // the inlined call during inlining.
+        // Note: We have to generate the handler now since we have no way of
+        // generating a LoopExit if needed in the inlining code.
+        dangling_exceptions_.Add(if_exception, effect(), control());
+      }
+    }
     SetEnv(success_env);
     return node;
   }
@@ -2011,8 +2073,6 @@ class WasmGraphBuildingInterface {
       ssa_env_->effect = effect();
     }
     SsaEnv* result = zone->New<SsaEnv>(std::move(*from));
-    // Restore the length of {from->locals} after applying move-constructor.
-    from->locals.resize(result->locals.size());
     result->state = SsaEnv::kReached;
     return result;
   }
@@ -2269,7 +2329,7 @@ DecodeResult BuildTFGraph(AccountingAllocator* allocator,
   Zone zone(allocator, ZONE_NAME);
   WasmFullDecoder<Decoder::NoValidationTag, WasmGraphBuildingInterface> decoder(
       &zone, module, enabled, detected, body, builder, func_index,
-      inlined_status);
+      inlined_status, &zone);
   if (node_origins) {
     builder->AddBytecodePositionDecorator(node_origins, &decoder);
   }
