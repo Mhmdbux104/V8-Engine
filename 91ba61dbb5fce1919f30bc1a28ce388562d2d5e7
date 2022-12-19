@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d580ff0_fc256edd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T12:06:18Z",
+      "side": 1,
+      "message": "Please only link `chromium:1395604`, the other two are not relevant for the merge.",
+      "revId": "91ba61dbb5fce1919f30bc1a28ce388562d2d5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6599374d_0e429a1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T12:06:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this all be removed, as it belongs to the original CL?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 44
+      },
+      "revId": "91ba61dbb5fce1919f30bc1a28ce388562d2d5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b2bde898_838e0ccf",
@@ -14,6 +54,23 @@
       "writtenOn": "2022-12-19T09:34:23Z",
       "side": 1,
       "message": "Tests passing locally:\n\n$ tools/dev/gm.py x64.release.check\n# autoninja -C out/x64.release bigint_shell cctest inspector-test wasm_api_tests unittests d8\ndepot_tools/ninja.py: Fallback to a deprecated legacy ninja binary. Note that this ninja binary will be removed soon.\nPlease install ninja to your project using DEPS. If your project does not have DEPS, Please install ninja in your PATH.\nSee also https://crbug.com/1340825\nninja: Entering directory `out/x64.release\u0027\n[23/23] LINK ./cctest\n# \"/usr/local/google/home/rzanoni/venv/bin/python\" tools/run-tests.py --outdir\u003dout/x64.release cctest unittests debugger message intl mjsunit \nBuild found: /usr/local/google/home/rzanoni/projects/v8/v8/out/x64.release\n\u003e\u003e\u003e Autodetected:\npointer_compression\npointer_compression_shared_cage\nwebassembly\n\u003e\u003e\u003e Running tests for x64.release\n\u003e\u003e\u003e Running with test processors\n[00:31|%  97|+ 18243|-   0]: Done                                             \n\u003e\u003e\u003e 18797 base tests produced 18243 (97%) non-filtered tests\n\u003e\u003e\u003e 18243 tests ran",
+      "revId": "91ba61dbb5fce1919f30bc1a28ce388562d2d5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e738953_295805b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-19T12:06:18Z",
+      "side": 1,
+      "message": "LGTM with comments about the CL description.",
       "revId": "91ba61dbb5fce1919f30bc1a28ce388562d2d5e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
