@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c593af22_9e8db933",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-19T20:32:31Z",
+      "side": 1,
+      "message": "My understanding was that the unreachable SsaEnv copies locals in Goto by the copy assignment operator, so it\u0027s safe to clear the locals here until it\u0027s really needed. So, it\u0027s kind of moving from eager allocation to lazy. Added a comment.",
+      "parentUuid": "4651d82a_88c9c7a9",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 56
+      },
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c93ec2a6_94e5de58",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 9
@@ -100,6 +124,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a819267_309d2847",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-19T20:32:31Z",
+      "side": 1,
+      "message": "We should not kill `block-\u003emerge_env` here since it\u0027s used afterward, and the `SsaEnv` for each block is not stored in `Control`. For example, when a block starts, it steals the current SsaEnv (`SetEnv(Steal(decoder-\u003ezone(), ssa_env_));`), and merge values into `merge_env` if needed. Then, after finishing the block (control), `merge_env` has all the locals for the rest, so the current `ssa_env_` can be killed.\n\nI also feel like it should be more clear, and I like the idea of using the destructor of Control. maybe we should add one more member such as `block_env` and kill the block_env explicitly here?\n\nAnd, this also needs to be more precise. We should kill `block-\u003emerge_env` for the loop, and kill `ssa_env_` as well before setting/killing `false_env`. I\u0027ll update this in the next round.",
+      "parentUuid": "693d8e53_359cef12",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 21
+      },
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c451d255_7af96e1a",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 9
@@ -111,6 +159,24 @@
       "writtenOn": "2022-12-19T17:30:24Z",
       "side": 1,
       "message": "The two constructors of `ScopedSsaEnv` are confusing. Let\u0027s drop the one that makes a copy, and do that here in the caller instead. That should make it easier to follow where we split or steal environments.",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe7f257_7f6419f6",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-19T20:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c451d255_7af96e1a",
       "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +232,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d123301e_c37e2e17",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-19T20:32:31Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "4b54f0a6_07fe5a6e",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "089380ac_39dcdb9b",
@@ -183,6 +267,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37cf8581_7895a045",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1792,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-19T20:32:31Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "089380ac_39dcdb9b",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0f8d0e0_fd20a9b6",
@@ -196,6 +298,24 @@
       "writtenOn": "2022-12-19T17:30:24Z",
       "side": 1,
       "message": "nit: let\u0027s call it `previous_env_` instead of `last_env_`.",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e493fad_f6556556",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1805,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-19T20:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f8d0e0_fd20a9b6",
       "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -219,6 +339,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fa8860a_85cb705e",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-19T20:32:31Z",
+      "side": 1,
+      "message": "My intention of `ScopedSsaEnv` was to show the clear lifetime of a split `SsaEnv`. I also tried to add a third parameter for `ScopedSsaEnv` for explicit declaration of next `SsaEnv`, but I felt a bit awkward, so I ended up calling `SetEnv` for another env again when it\u0027s not going back to `ssa_env_`.\nDoes it look more clear to use `SetEnv` + `Kill` instead of `ScopedSsaEnv` in this case? Or, should we pass the next `SsaEnv` to `ScopedSsaEnv` constructor?",
+      "parentUuid": "4f99dd69_5cca8152",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43017593_437a6a51",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 9
@@ -230,6 +368,30 @@
       "writtenOn": "2022-12-19T17:30:24Z",
       "side": 1,
       "message": "Ah, I see, this is where we explicitly kill the `from` environment. Wouldn\u0027t it be more efficient to implement this via a move constructor still? That would directly reuse the previous storage, instead of creating a copy and then deallocating the previous array.",
+      "range": {
+        "startLine": 2066,
+        "startChar": 0,
+        "endLine": 2067,
+        "endChar": 17
+      },
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60313fce_df9ec6f6",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-19T20:32:31Z",
+      "side": 1,
+      "message": "that makes sense. done.",
+      "parentUuid": "43017593_437a6a51",
       "range": {
         "startLine": 2066,
         "startChar": 0,
