@@ -4471,8 +4471,28 @@ void DescriptorArray::CopyFrom(InternalIndex index, DescriptorArray src) {
 }
 
 void DescriptorArray::Sort() {
-  // In-place heap sort.
+  // Reset sorting since the descriptor array might contain invalid pointers.
   const int len = number_of_descriptors();
+
+  if (len < 10) {
+    // Bubble sort.
+    for (int i = 0; i < len; ++i) SetSortedKey(i, i);
+
+    for (int i = 0; i < len; ++i) {
+      for (int j = 0; j < len - i - 1; ++j) {
+        const uint32_t j_hash = GetSortedKey(j).hash();
+        const uint32_t j_plus_hash = GetSortedKey(j + 1).hash();
+        if (j_hash > j_plus_hash) {
+          SwapSortedKeys(j, j + 1);
+        }
+      }
+    }
+    DCHECK(IsSortedNoDuplicates());
+    return;
+  }
+
+  // In-place heap sort.
+  // printf("DescriptorArray::sort %d\n", len);
   // Reset sorting since the descriptor array might contain invalid pointers.
   for (int i = 0; i < len; ++i) SetSortedKey(i, i);
   // Bottom-up max-heap construction.
