@@ -283,7 +283,9 @@ class V8_EXPORT_PRIVATE LocalHeap {
   void Park() {
     DCHECK(AllowSafepoints::IsAllowed());
     ThreadState expected = ThreadState::Running();
-    if (!state_.CompareExchangeWeak(expected, ThreadState::Parked())) {
+    if (state_.CompareExchangeWeak(expected, ThreadState::Parked())) {
+      SaveStackContextIfMainThread();
+    } else {
       ParkSlowPath();
     }
   }
@@ -291,7 +293,9 @@ class V8_EXPORT_PRIVATE LocalHeap {
   void Unpark() {
     DCHECK(AllowSafepoints::IsAllowed());
     ThreadState expected = ThreadState::Parked();
-    if (!state_.CompareExchangeWeak(expected, ThreadState::Running())) {
+    if (state_.CompareExchangeWeak(expected, ThreadState::Running())) {
+      ClearStackContextIfMainThread();
+    } else {
       UnparkSlowPath();
     }
   }
@@ -311,6 +315,21 @@ class V8_EXPORT_PRIVATE LocalHeap {
   void SetUpMainThread();
   void SetUp();
   void SetUpSharedMarking();
+
+  void SaveStackContext() {
+    DCHECK(!stack_context_scope_.has_value());
+    stack_context_scope_.emplace(&heap_->stack());
+  }
+
+  void SaveStackContextIfMainThread() {
+    if (is_main_thread()) SaveStackContext();
+  }
+
+  void ClearStackContext() { stack_context_scope_.reset(); }
+
+  void ClearStackContextIfMainThread() {
+    if (is_main_thread()) ClearStackContext();
+  }
 
   Heap* heap_;
   bool is_main_thread_;
@@ -337,6 +356,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
   std::unique_ptr<ConcurrentAllocator> shared_old_space_allocator_;
 
   MarkingBarrier* saved_marking_barrier_ = nullptr;
+
+  base::Optional<SaveStackContextScope> stack_context_scope_;
 
   friend class CollectionBarrier;
   friend class ConcurrentAllocator;
