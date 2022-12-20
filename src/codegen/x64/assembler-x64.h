@@ -2633,6 +2633,17 @@ void Assembler::vinstr(byte op, YMMRegister dst, XMMRegister src1,
                        Operand src2, SIMDPrefix pp, LeadingOpcode m,
                        VexW w, CpuFeature feature);
 
+template <typename T1>
+V8_INLINE void call_cold(void (*fn)(T1), T1 t1) {
+  // Pass the parameter in the first parameter register. This increases the
+  // chance that the value is already in the right register.
+#ifdef V8_OS_WIN_X64
+  asm("call call_cold_1" : : "a"(fn), "c"(t1) : "memory");
+#else
+  asm("call call_cold_1" : : "a"(fn), "D"(t1) : "memory");
+#endif
+}
+
 // Helper class that ensures that there is enough space for generating
 // instructions and relocation information.  The constructor makes
 // sure that there is enough space and (in debug mode) the destructor
@@ -2640,7 +2651,10 @@ void Assembler::vinstr(byte op, YMMRegister dst, XMMRegister src1,
 class EnsureSpace {
  public:
   explicit V8_INLINE EnsureSpace(Assembler* assembler) : assembler_(assembler) {
-    if (V8_UNLIKELY(assembler_->buffer_overflow())) assembler_->GrowBuffer();
+    if (V8_UNLIKELY(assembler_->buffer_overflow())) {
+      call_cold<Assembler*>(
+          [](Assembler* assembler) { assembler->GrowBuffer(); }, assembler_);
+    }
 #ifdef DEBUG
     space_before_ = assembler_->available_space();
 #endif
