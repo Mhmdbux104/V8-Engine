@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cedf0334_bc0c3c14",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-20T00:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c593af22_9e8db933",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 56
+      },
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c93ec2a6_94e5de58",
@@ -95,6 +119,24 @@
       "writtenOn": "2022-12-19T17:30:24Z",
       "side": 1,
       "message": "Who is \"It\"? Please rephrase.",
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca04fa3_836370a4",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-20T00:40:42Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "c93ec2a6_94e5de58",
       "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -136,6 +178,30 @@
       "side": 1,
       "message": "We should not kill `block-\u003emerge_env` here since it\u0027s used afterward, and the `SsaEnv` for each block is not stored in `Control`. For example, when a block starts, it steals the current SsaEnv (`SetEnv(Steal(decoder-\u003ezone(), ssa_env_));`), and merge values into `merge_env` if needed. Then, after finishing the block (control), `merge_env` has all the locals for the rest, so the current `ssa_env_` can be killed.\n\nI also feel like it should be more clear, and I like the idea of using the destructor of Control. maybe we should add one more member such as `block_env` and kill the block_env explicitly here?\n\nAnd, this also needs to be more precise. We should kill `block-\u003emerge_env` for the loop, and kill `ssa_env_` as well before setting/killing `false_env`. I\u0027ll update this in the next round.",
       "parentUuid": "693d8e53_359cef12",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 21
+      },
+      "revId": "d799bec32bf571ed3a84c9f17c5be99c7f639a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a91e6c_3db631d5",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-20T00:40:42Z",
+      "side": 1,
+      "message": "updated to use Control destructor.",
+      "parentUuid": "5a819267_309d2847",
       "range": {
         "startLine": 401,
         "startChar": 0,
