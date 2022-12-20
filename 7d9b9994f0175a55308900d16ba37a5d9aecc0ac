@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "80bd7b47_080e8bda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-20T13:30:56Z",
+      "side": 1,
+      "message": "Please add a CL description.",
+      "revId": "7d9b9994f0175a55308900d16ba37a5d9aecc0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a6dd2523_521fc518",
@@ -31,6 +48,23 @@
       "writtenOn": "2022-12-20T12:52:10Z",
       "side": 1,
       "message": "Clemens, can I get an LGTM for asm-parser.cc?",
+      "revId": "7d9b9994f0175a55308900d16ba37a5d9aecc0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d015b1c_906eb825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-20T13:30:56Z",
+      "side": 1,
+      "message": "asm LGTM.",
       "revId": "7d9b9994f0175a55308900d16ba37a5d9aecc0ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
