@@ -4865,8 +4865,7 @@ void Heap::IterateStackRoots(RootVisitor* v, StackState stack_state) {
   isolate_->Iterate(v);
 
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
-  if (stack_state == StackState::kMayContainHeapPointers &&
-      !disable_conservative_stack_scanning_for_testing_) {
+  if (stack_state == StackState::kMayContainHeapPointers && IsGCWithStack()) {
     ConservativeStackVisitor stack_visitor(isolate(), v);
     stack().IteratePointers(&stack_visitor);
   }
