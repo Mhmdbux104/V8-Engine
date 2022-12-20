@@ -326,8 +326,8 @@ class BranchEliminationReducer : public Next {
       // inline the destination block in place of the Goto.
       // We pass `false` to `direct_input` here, as we're looking one
       // block ahead of the current one.
-      Asm().CloneAndInlineBlock(old_dst, false);
-      return OpIndex::Invalid();
+      //      Asm().CloneAndInlineBlock(old_dst, false);
+      //      return OpIndex::Invalid();
     }
 
     goto no_change;
