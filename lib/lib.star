@@ -393,9 +393,7 @@ def v8_basic_builder(defaults, **kwargs):
 
     defaults = defaults_dict[kwargs["bucket"]]
 
-    experiments = kwargs.get("experiments", {})
-    rdb_experiment = experiments.get("v8.resultdb", 0)
-    if rdb_experiment or kwargs["bucket"].startswith("ci"):
+    if kwargs["bucket"].startswith("ci"):
         resultdb_bq_table_prefix = defaults.get("resultdb_bq_table_prefix")
         kwargs["resultdb_settings"] = resultdb.settings(
             enable = True,
