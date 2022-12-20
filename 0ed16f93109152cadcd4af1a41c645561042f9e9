@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbfa641a_39f82358",
+        "filename": "lib/lib.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-20T15:06:33Z",
+      "side": 1,
+      "message": "nit: Making",
+      "range": {
+        "startLine": 399,
+        "startChar": 10,
+        "endLine": 399,
+        "endChar": 17
+      },
+      "revId": "0ed16f93109152cadcd4af1a41c645561042f9e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03456ead_907ac43d",
+        "filename": "lib/lib.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-20T15:06:33Z",
+      "side": 1,
+      "message": "nit: receives",
+      "range": {
+        "startLine": 399,
+        "startChar": 34,
+        "endLine": 399,
+        "endChar": 42
+      },
+      "revId": "0ed16f93109152cadcd4af1a41c645561042f9e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
