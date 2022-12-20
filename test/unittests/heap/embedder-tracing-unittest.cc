@@ -569,12 +569,6 @@ TEST_F(EmbedderTracingTest, TracedReferenceCopyReferences) {
     // Disable scanning, assuming the slots are overwritten.
     DisableConservativeStackScanningScopeForTesting no_stack_scanning(
         i_isolate()->heap());
-    EmbedderStackStateScope stack_scope =
-        EmbedderStackStateScope::ExplicitScopeForTesting(
-            reinterpret_cast<i::Isolate*>(v8_isolate())
-                ->heap()
-                ->local_embedder_heap_tracer(),
-            EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers);
     FullGC();
   }
   EXPECT_EQ(initial_count, traced_handles->used_node_count());
@@ -695,12 +689,6 @@ TEST_F(EmbedderTracingTest, TracedReferenceHandlesMarking) {
       // Disable scanning, assuming the slots are overwritten.
       DisableConservativeStackScanningScopeForTesting no_stack_scanning(
           i_isolate()->heap());
-      EmbedderStackStateScope scope =
-          EmbedderStackStateScope::ExplicitScopeForTesting(
-              reinterpret_cast<i::Isolate*>(v8_isolate())
-                  ->heap()
-                  ->local_embedder_heap_tracer(),
-              EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers);
       FullGC();
     }
     const size_t final_count = traced_handles->used_node_count();
@@ -818,12 +806,6 @@ TEST_F(EmbedderTracingTest, BasicTracedReference) {
     // Disable scanning, assuming the slots are overwritten.
     DisableConservativeStackScanningScopeForTesting no_stack_scanning(
         i_isolate()->heap());
-    EmbedderStackStateScope scope =
-        EmbedderStackStateScope::ExplicitScopeForTesting(
-            reinterpret_cast<i::Isolate*>(v8_isolate())
-                ->heap()
-                ->local_embedder_heap_tracer(),
-            EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers);
     FullGC();
   }
   EXPECT_EQ(initial_count, traced_handles->used_node_count());
@@ -1011,12 +993,6 @@ V8_NOINLINE void StackToHeapTest(v8::Isolate* v8_isolate,
     // Disable scanning, assuming the slots are overwritten.
     DisableConservativeStackScanningScopeForTesting no_stack_scanning(
         reinterpret_cast<i::Isolate*>(v8_isolate)->heap());
-    EmbedderStackStateScope scope =
-        EmbedderStackStateScope::ExplicitScopeForTesting(
-            reinterpret_cast<i::Isolate*>(v8_isolate)
-                ->heap()
-                ->local_embedder_heap_tracer(),
-            EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers);
     FullGC(v8_isolate);
   }
   ASSERT_TRUE(observer.IsEmpty());
@@ -1060,7 +1036,13 @@ V8_NOINLINE void HeapToStackTest(v8::Isolate* v8_isolate,
   FullGC(v8_isolate);
   EXPECT_FALSE(observer.IsEmpty());
   stack_handle.Reset();
-  FullGC(v8_isolate);
+  {
+    // Conservative scanning may find stale pointers to on-stack handles.
+    // Disable scanning, assuming the slots are overwritten.
+    DisableConservativeStackScanningScopeForTesting no_stack_scanning(
+        reinterpret_cast<i::Isolate*>(v8_isolate)->heap());
+    FullGC(v8_isolate);
+  }
   EXPECT_TRUE(observer.IsEmpty());
   delete heap_handle;
 }
@@ -1100,7 +1082,13 @@ V8_NOINLINE void StackToStackTest(v8::Isolate* v8_isolate,
   FullGC(v8_isolate);
   EXPECT_FALSE(observer.IsEmpty());
   stack_handle2.Reset();
-  FullGC(v8_isolate);
+  {
+    // Conservative scanning may find stale pointers to on-stack handles.
+    // Disable scanning, assuming the slots are overwritten.
+    DisableConservativeStackScanningScopeForTesting no_stack_scanning(
+        reinterpret_cast<i::Isolate*>(v8_isolate)->heap());
+    FullGC(v8_isolate);
+  }
   EXPECT_TRUE(observer.IsEmpty());
 }
 
@@ -1181,12 +1169,6 @@ V8_NOINLINE void TracedReferenceOnStackReferencesAreTemporaryTest(
     // Disable scanning, assuming the slots are overwritten.
     DisableConservativeStackScanningScopeForTesting no_stack_scanning(
         reinterpret_cast<Isolate*>(v8_isolate)->heap());
-    EmbedderStackStateScope scope =
-        EmbedderStackStateScope::ExplicitScopeForTesting(
-            reinterpret_cast<i::Isolate*>(v8_isolate)
-                ->heap()
-                ->local_embedder_heap_tracer(),
-            EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers);
     FullGC(v8_isolate);
   }
   EXPECT_TRUE(observer.IsEmpty());
