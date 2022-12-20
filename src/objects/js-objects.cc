@@ -5140,7 +5140,7 @@ Maybe<bool> JSObject::SetPrototype(Isolate* isolate, Handle<JSObject> object,
   if (immutable_proto) {
     RETURN_FAILURE(
         isolate, should_throw,
-        NewTypeError(MessageTemplate::kImmutablePrototypeSet, object));
+        NewTypeError(MessageTemplate::kImmutablePrototypeSet));
   }
 
   // From 6.1.7.3 Invariants of the Essential Internal Methods
