@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead64eee_f7517940",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-12-20T13:04:14Z",
+      "side": 1,
+      "message": "My worry here is that initializing the stack context after transitioning the state would be too late. The thread might then sleep and the main thread requesting the safepoint might not observe that stack context update. Wdyt?",
+      "revId": "ccb97f3547222265d0b584f1e2dffc4e24a7ab06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
