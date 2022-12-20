@@ -591,6 +591,9 @@ JsonStringifier::Result JsonStringifier::Serialize_(Handle<Object> object,
                      JSRawJson::kRawJsonIndex),
                  isolate_)));
       return SUCCESS;
+    case WASM_STRUCT_TYPE:
+    case WASM_ARRAY_TYPE:
+      return UNCHANGED;
     default:
       if (InstanceTypeChecker::IsString(instance_type)) {
         if (deferred_string_key) SerializeDeferredKey(comma, key);
