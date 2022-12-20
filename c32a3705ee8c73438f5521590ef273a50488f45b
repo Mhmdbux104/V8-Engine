@@ -16,6 +16,74 @@
       "message": "Matthias: PTAL.\nAndreas: Please approve asm-parser.cc.",
       "revId": "c32a3705ee8c73438f5521590ef273a50488f45b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2acc27_69450e39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-20T10:01:45Z",
+      "side": 1,
+      "message": "Nice change, just a few questions.",
+      "revId": "c32a3705ee8c73438f5521590ef273a50488f45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1072e87e_d3eed24b",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-20T10:01:45Z",
+      "side": 1,
+      "message": "So if we import a function it\u0027s always `final`?",
+      "revId": "c32a3705ee8c73438f5521590ef273a50488f45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a09c06_6def511f",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-20T10:01:45Z",
+      "side": 1,
+      "message": "Could we improve the error message? Right now there isn\u0027t really a difference between\n- the super type index is invalid\n- the super type index refers to a final type",
+      "revId": "c32a3705ee8c73438f5521590ef273a50488f45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd81918_82f70a67",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-20T10:01:45Z",
+      "side": 1,
+      "message": "Unrelated, I didn\u0027t know this but could we also add\n`SUBTYPE(ValueType::Rtt(17), ValueType::Rtt(8));` here, assuming that identical means that there isn\u0027t a one-directional subtyping but it works in both directions?",
+      "revId": "c32a3705ee8c73438f5521590ef273a50488f45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
