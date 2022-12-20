@@ -300,6 +300,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5192e9f_5b2dcb08",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-20T14:48:09Z",
+      "side": 1,
+      "message": "I took another look and realized you were right that we have to do the lowering in ECL because it is impossible to know the return type of a call with mixed return type at compile time. I wonder why we make such a distinction here. I discussed it with Nico offline. We think the return type should always be bigint when the signature is int64 and rely on the optimization of small BigInts.",
+      "parentUuid": "8063f9a9_7fe75a85",
+      "range": {
+        "startLine": 5814,
+        "startChar": 8,
+        "endLine": 5814,
+        "endChar": 56
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5df12c53_ce688c1c",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 9
