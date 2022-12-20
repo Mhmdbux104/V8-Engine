@@ -324,6 +324,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45e0b257_c0f2bbd8",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2022-12-20T16:45:07Z",
+      "side": 1,
+      "message": "Node apparently also prefers pure BigInt return, but the general preference in Deno has been that a mixed approach is preferred. The main reasons for this are:\n1. Fast call API does not support 64-bit integers as BigInts in parameters.\n2. V8 seems to work faster with numbers compared to BigInts, despite the optimization of small BigInts (though moving the lowering to SL would possibly change this).\n3. Most 64-bit integers are safe as f64 integers. The current main use case for 64-bit integers for Deno is pointer numbers, which are essentially guaranteed to fit in a f64. Use-case where the full 64-bit integer size is needed are niche.\n\nRegarding SL and so on, based on my reading of SL\u0027s Wasm lowering I presume that the SL lowering depends on a few things:\n1. Type of the `Node`, which currently for fast call nodes is `AnyTagged` (`kTagged`) from what I\u0027ve gathered.\n2. A mapping from the `Node`\u0027s data to `MachineRepresentation`.\n3. A mapping from the `Node`\u0027s data to `Type`\n\nThe first part seems to be the main blocker for doing more lowering in SL: At least my attempt kept failing trying to change a `Node` type from eg. Tagged to Word64.\n\nThe second part is trivial and already done, essentially. The third part is likewise pretty trivial, even with the mixed 64 bit integer return mode: `Type::Numeric()` seems to be exactly what the mixed return mode is: `kNumber | kBigInt`. Is there some part that I\u0027m missing? Or is it just that SL needs to know the exact type of a `Node` to do anything, and that mixed `Type`s like `Numeric` are not supported?",
+      "parentUuid": "b5192e9f_5b2dcb08",
+      "range": {
+        "startLine": 5814,
+        "startChar": 8,
+        "endLine": 5814,
+        "endChar": 56
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5df12c53_ce688c1c",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 9
