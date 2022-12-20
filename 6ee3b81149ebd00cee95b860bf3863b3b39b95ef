@@ -33,6 +33,24 @@
       "message": "From reading https://tc39.es/ecma262/#sec-serializejsonproperty it sounds like a Wasm struct (which is an object but doesn\u0027t fulfill any of the cases in `4. If value is an Object, then`) will fall back to `12. Return undefined.`\n\nThis results in `assertEquals(\"{}\", JSON.stringify({wasm_obj});` which seems to be fine to me.\nIt also results in `assertEquals(undefined, JSON.stringify(wasm_obj));` which is consistent with stringifying undefined.\nSo basically we would treat a wasm object as a non-representable value in the serialized JSON.\n\nCould somebody confirm that this sounds right given the standard definition?",
       "revId": "6ee3b81149ebd00cee95b860bf3863b3b39b95ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51e9999_c9eefb7b",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2022-12-20T12:12:26Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "a72e2517_88a81649",
+      "revId": "6ee3b81149ebd00cee95b860bf3863b3b39b95ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
