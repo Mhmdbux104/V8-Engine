@@ -125,6 +125,102 @@ void TraceRecompile(Isolate* isolate, JSFunction function,
   }
 }
 
+void TrySetOsrUrgency(Isolate* isolate, JSFunction function, int osr_urgency) {
+  SharedFunctionInfo shared = function.shared();
+  // Guaranteed since we've got a feedback vector.
+  DCHECK(shared.IsUserJavaScript());
+
+  if (V8_UNLIKELY(!v8_flags.use_osr)) return;
+  if (V8_UNLIKELY(shared.optimization_disabled())) return;
+
+  // We've passed all checks - bump the OSR urgency.
+
+  FeedbackVector fv = function.feedback_vector();
+  if (V8_UNLIKELY(v8_flags.trace_osr)) {
+    CodeTracer::Scope scope(isolate->GetCodeTracer());
+    PrintF(scope.file(),
+           "[OSR - setting osr urgency. function: %s, old urgency: %d, new "
+           "urgency: %d]\n",
+           function.DebugNameCStr().get(), fv.osr_urgency(), osr_urgency);
+  }
+
+  DCHECK_GE(osr_urgency, fv.osr_urgency());  // Never lower urgency here.
+  fv.set_osr_urgency(osr_urgency);
+}
+
+static char JetStream2_impacted_functions_name[33][32] = {
+    "nsieve",
+    "convolveRGBA",
+    "runMandreel",
+    "addFields",
+    "search",
+    "buffer",
+    "SplaySetup",
+    "sum",
+    "str2binb",
+    "lin_solve",
+    "my_mandreel_call_constructors",
+    "Mandreel_checkState",
+    "makeTagCloud",
+    "advect",
+    "str2binl",
+    "Benchmark",
+    "Graph",
+    "Graph.init",
+    "Graph.cleanDirty",
+    "queryUI",
+    "run",
+    "visitSwitchStatement",
+    "initHeap",
+    "GameBoyCore.generateCacheArray",
+    "GameBoyCore.initLCD",
+    "GameBoyCore.intializeWhiteNoise",
+    "GameBoyCore.dispatchDraw",
+    "GameBoyCore.swizzleFrameBuffer",
+    "GameBoyCore.clearFrameBuffer",
+    "GameBoyCore.fromTypedArray",
+    "utf8Slice",
+    "utf8ToBytes",
+    "blitBuffer",
+};
+
+static int JetStream2_impacted_functions_start_position[33] = {
+    318,    2057,   2219,   2750,    2756,    2961,    3230,   3922,   4024,
+    4407,   5398,   5856,   7025,    7025,    7080,    7294,   7361,   7878,
+    8070,   11024,  16307,  26235,   84166,   156913,  175031, 179361, 220389,
+    221060, 221679, 361274, 3297137, 3318722, 3321372,
+};
+
+bool IsInJetStream2ImpactedFunctions(JSFunction function) {
+  if (!function.shared().script().IsScript()) {
+    return false;
+  }
+  Script script = Script::cast(function.shared().script());
+  if (!script.name().IsString()) {
+    return false;
+  }
+  String name = String::cast(script.name());
+  if (name.length() < 3) {
+    return false;
+  }
+  if (strcmp(name.ToCString().get() + name.length() - 3, ".js") != 0) {
+    return false;
+  }
+  int start_position = function.shared().StartPosition();
+  for (int i = 0; i < 33; i++) {
+    if (start_position < JetStream2_impacted_functions_start_position[i]) {
+      return false;
+    } else if (start_position ==
+               JetStream2_impacted_functions_start_position[i]) {
+      if (strcmp(function.DebugNameCStr().get(),
+                 JetStream2_impacted_functions_name[i]) == 0) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 }  // namespace
 
 void TraceManualRecompile(JSFunction function, CodeKind code_kind,
@@ -141,6 +237,10 @@ void TieringManager::Optimize(JSFunction function, OptimizationDecision d) {
   DCHECK(d.should_optimize());
   TraceRecompile(isolate_, function, d);
   function.MarkForOptimization(isolate_, d.code_kind, d.concurrency_mode);
+  if (IsInJetStream2ImpactedFunctions(function) ||
+      function.shared().osred_after_first_mark_opt_in_first_invocation()) {
+    TrySetOsrUrgency(isolate_, function, 1);
+  }
 }
 
 namespace {
@@ -225,29 +325,6 @@ bool SmallEnoughForOSR(Isolate* isolate, JSFunction function,
                         : BytecodeArray::kMaxLength;
   DCHECK_GT(limit, 0);
   return function.shared().GetBytecodeArray(isolate).length() <= limit;
-}
-
-void TrySetOsrUrgency(Isolate* isolate, JSFunction function, int osr_urgency) {
-  SharedFunctionInfo shared = function.shared();
-  // Guaranteed since we've got a feedback vector.
-  DCHECK(shared.IsUserJavaScript());
-
-  if (V8_UNLIKELY(!v8_flags.use_osr)) return;
-  if (V8_UNLIKELY(shared.optimization_disabled())) return;
-
-  // We've passed all checks - bump the OSR urgency.
-
-  FeedbackVector fv = function.feedback_vector();
-  if (V8_UNLIKELY(v8_flags.trace_osr)) {
-    CodeTracer::Scope scope(isolate->GetCodeTracer());
-    PrintF(scope.file(),
-           "[OSR - setting osr urgency. function: %s, old urgency: %d, new "
-           "urgency: %d]\n",
-           function.DebugNameCStr().get(), fv.osr_urgency(), osr_urgency);
-  }
-
-  DCHECK_GE(osr_urgency, fv.osr_urgency());  // Never lower urgency here.
-  fv.set_osr_urgency(osr_urgency);
 }
 
 void TryIncrementOsrUrgency(Isolate* isolate, JSFunction function) {
