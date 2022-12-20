@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a16e32_5fa6b005",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-20T10:38:03Z",
+      "side": 1,
+      "message": "The WasmModuleBuilder is used for asmjs and testing. For these applications, this is enough for now. We can always extend it later.",
+      "parentUuid": "1072e87e_d3eed24b",
+      "revId": "c32a3705ee8c73438f5521590ef273a50488f45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34a09c06_6def511f",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd0dea5_fb2da0cd",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-20T10:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34a09c06_6def511f",
+      "revId": "c32a3705ee8c73438f5521590ef273a50488f45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cd81918_82f70a67",
@@ -82,6 +118,24 @@
       "writtenOn": "2022-12-20T10:01:45Z",
       "side": 1,
       "message": "Unrelated, I didn\u0027t know this but could we also add\n`SUBTYPE(ValueType::Rtt(17), ValueType::Rtt(8));` here, assuming that identical means that there isn\u0027t a one-directional subtyping but it works in both directions?",
+      "revId": "c32a3705ee8c73438f5521590ef273a50488f45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c35d252_8376f6e0",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-12-20T10:38:03Z",
+      "side": 1,
+      "message": "Rtts are internal-only types at the moment, so I do not think we need to expand test coverage in an unrelated CL.",
+      "parentUuid": "4cd81918_82f70a67",
       "revId": "c32a3705ee8c73438f5521590ef273a50488f45b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
