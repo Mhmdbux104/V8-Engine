@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a6225f_3f4940d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-20T15:55:57Z",
+      "side": 1,
+      "message": "Possible data race when saving the context fixed, PTAL.",
+      "revId": "630b5c12d8c5bb705ca9a63d1f9b766040ddbbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
