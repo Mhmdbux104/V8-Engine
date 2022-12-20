@@ -175,6 +175,7 @@ defaults_triggered = {
             name = "v8_builder_cache_nowait",
         ),
     ],
+    "resultdb_bq_table_prefix": "try",
 }
 
 defaults_dict = {
@@ -380,7 +381,6 @@ def v8_basic_builder(defaults, **kwargs):
     properties["__wip__"] = kwargs.pop("work_in_progress", False)
 
     kwargs["properties"] = properties
-    kwargs.setdefault("resultdb_settings", resultdb.settings(enable = True))
     kwargs = fix_args(defaults, **kwargs)
 
     description = kwargs.pop("description", None)
@@ -392,20 +392,18 @@ def v8_basic_builder(defaults, **kwargs):
         )
 
     defaults = defaults_dict[kwargs["bucket"]]
-
-    if kwargs["bucket"].startswith("ci"):
-        resultdb_bq_table_prefix = defaults.get("resultdb_bq_table_prefix")
-        kwargs["resultdb_settings"] = resultdb.settings(
-            enable = True,
-            bq_exports = [
-                resultdb.export_test_results(
-                    bq_table = "v8-resultdb.resultdb." + resultdb_bq_table_prefix + "_test_results",
-                ),
-                resultdb.export_text_artifacts(
-                    bq_table = "v8-resultdb.resultdb." + resultdb_bq_table_prefix + "_text_artifacts",
-                ),
-            ],
-        )
+    resultdb_bq_table_prefix = defaults.get("resultdb_bq_table_prefix")
+    kwargs["resultdb_settings"] = resultdb.settings(
+        enable = True,
+        bq_exports = [
+            resultdb.export_test_results(
+                bq_table = "v8-resultdb.resultdb." + resultdb_bq_table_prefix + "_test_results",
+            ),
+            resultdb.export_text_artifacts(
+                bq_table = "v8-resultdb.resultdb." + resultdb_bq_table_prefix + "_text_artifacts",
+            ),
+        ],
+    )
     luci.builder(**kwargs)
 
 def multibranch_builder(**kwargs):
