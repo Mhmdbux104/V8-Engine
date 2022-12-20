@@ -16,6 +16,24 @@
       "message": "My worry here is that initializing the stack context after transitioning the state would be too late. The thread might then sleep and the main thread requesting the safepoint might not observe that stack context update. Wdyt?",
       "revId": "ccb97f3547222265d0b584f1e2dffc4e24a7ab06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48fabfcd_899d0ad4",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-12-20T13:51:29Z",
+      "side": 1,
+      "message": "The context is saved immediately after the state transitioning but, as this is not done atomically, the main thread could indeed try to use the context in the tiny moment before it is saved. I suppose this is what you mean.\n\nI\u0027ll rewrite this to save the context before transitioning and temporarily stash it while doing the nested GC. But it will require some changes in the Stack object.",
+      "parentUuid": "ead64eee_f7517940",
+      "revId": "ccb97f3547222265d0b584f1e2dffc4e24a7ab06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
