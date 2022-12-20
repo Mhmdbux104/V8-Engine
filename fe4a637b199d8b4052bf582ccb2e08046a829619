@@ -39,6 +39,30 @@
       },
       "revId": "fe4a637b199d8b4052bf582ccb2e08046a829619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d90a98_225bcac1",
+        "filename": "test/mjsunit/wasm/gc-js-interop.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-20T12:00:29Z",
+      "side": 1,
+      "message": "Does `__proto__` exist? If not it makes sense it returns undefined. E.g., `({__proto__:null}).__proto__ \u003d\u003d\u003d undefined` (because if the prototype is `null`, there\u0027s no `__proto__` getter from `Object.prototype` visible on the object). However `Object.prototype.__lookupGetter__(\"__proto__\").call(wasm_obj)` will return the same as `getPrototypeOf`.",
+      "parentUuid": "ae61753d_68de9f99",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 63
+      },
+      "revId": "fe4a637b199d8b4052bf582ccb2e08046a829619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
