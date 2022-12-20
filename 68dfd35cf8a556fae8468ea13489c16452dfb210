@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c14989_52be7fdc",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-20T10:01:20Z",
+      "side": 1,
+      "message": "As discussed offline: this is so that we soft-fail when reading data containing resizable arraybuffers from disk (assuming we\u0027ve panic-disabled RAB/GSAB); we\u0027ll still read the data, but buffers won\u0027t be resizable.",
+      "parentUuid": "d55fc801_3d5ceed9",
+      "revId": "68dfd35cf8a556fae8468ea13489c16452dfb210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4d26838_5c70fbdf",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-12-19T19:08:37Z",
       "side": 1,
       "message": "Would be good to have a comment that the the buffer view and buffer must agree on RAB (i.e. 2-way implication).",
+      "revId": "68dfd35cf8a556fae8468ea13489c16452dfb210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df6648e_b9db32ca",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-12-20T10:01:20Z",
+      "side": 1,
+      "message": "Done;\n\nAlso, these conditions are not as beautifully written as they could be. But I don\u0027t want to refactor them right now (doing a bit of a half-panicky end-of-year merge with this CL); I\u0027ll refactor them the next time I touch this (or as a follow up).",
+      "parentUuid": "e4d26838_5c70fbdf",
       "revId": "68dfd35cf8a556fae8468ea13489c16452dfb210",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
