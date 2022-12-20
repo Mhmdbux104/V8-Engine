@@ -348,6 +348,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "807a6cf3_7d35ae6a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2022-12-20T17:54:08Z",
+      "side": 1,
+      "message": "Thanks for the feedback!\n\n- Given the fact that BigInts cannot be used as parameters, how do users pass an int64/uint64 value that is outside the range of safe integers without loss of precision?\n- BigInts are slower because of heap allocations. If the lowering is done in SL, most unnecessary allocations can be eliminated. (Small BigInts are not necessarily faster than numbers though.)\n- For the use case of pointer numbers, why can\u0027t we just use `*as_number`? If users do not know what return type to expect from `*as_mixed`, how can they use the return value properly? Can they multiply the return value with another number or even pass it to another fast API call without getting any type errors?\n\nThe handling of BigInts and Numbers is almost orthogonal in v8 so the union type `Numeric` is not really helpful.",
+      "parentUuid": "45e0b257_c0f2bbd8",
+      "range": {
+        "startLine": 5814,
+        "startChar": 8,
+        "endLine": 5814,
+        "endChar": 56
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5df12c53_ce688c1c",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 9
