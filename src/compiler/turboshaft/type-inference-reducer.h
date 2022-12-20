@@ -246,22 +246,26 @@ struct FloatOperationTyper {
   static constexpr float_t inf = std::numeric_limits<float_t>::infinity();
   static constexpr int kSetThreshold = type_t::kMaxSetSize;
 
-  static type_t Range(float_t min, float_t max, bool maybe_nan, Zone* zone) {
+  static type_t Range(float_t min, float_t max, uint32_t special_values,
+                      Zone* zone) {
     DCHECK_LE(min, max);
-    if (min == max) return Set({min}, maybe_nan, zone);
-    return type_t::Range(
-        min, max, maybe_nan ? type_t::kNaN : type_t::kNoSpecialValues, zone);
+    if (min == max) return Set({min}, special_values, zone);
+    return type_t::Range(min, max, special_values, zone);
   }
 
-  static type_t Set(std::vector<float_t> elements, bool maybe_nan, Zone* zone) {
+  static type_t Set(std::vector<float_t> elements, uint32_t special_values,
+                    Zone* zone) {
     base::sort(elements);
     elements.erase(std::unique(elements.begin(), elements.end()),
                    elements.end());
     if (base::erase_if(elements, [](float_t v) { return std::isnan(v); }) > 0) {
-      maybe_nan = true;
+      special_values |= type_t::kNaN;
     }
-    return type_t::Set(
-        elements, maybe_nan ? type_t::kNaN : type_t::kNoSpecialValues, zone);
+    if (base::erase_if(elements, [](float_t v) { return IsMinusZero(v); }) >
+        0) {
+      special_values |= type_t::kMinusZero;
+    }
+    return type_t::Set(elements, special_values, zone);
   }
 
   static bool IsIntegerSet(const type_t& t) {
@@ -272,22 +276,26 @@ struct FloatOperationTyper {
     float_t unused_ipart;
     float_t min = t.set_element(0);
     if (std::modf(min, &unused_ipart) != 0.0) return false;
-    if (min == -std::numeric_limits<float_t>::infinity()) return false;
+    if (min == -inf) return false;
     float_t max = t.set_element(size - 1);
     if (std::modf(max, &unused_ipart) != 0.0) return false;
-    if (max == std::numeric_limits<float_t>::infinity()) return false;
+    if (max == inf) return false;
 
     for (int i = 1; i < size - 1; ++i) {
-      if (modf(t.set_element(i), &unused_ipart) != 0.0) return false;
+      if (std::modf(t.set_element(i), &unused_ipart) != 0.0) return false;
     }
     return true;
+  }
+
+  static bool IsZeroish(const type_t& l) {
+    return l.has_nan() || l.has_special_values() || l.Contains(0);
   }
 
   // Tries to construct the product of two sets where values are generated using
   // {combine}. Returns Type::Invalid() if a set cannot be constructed (e.g.
   // because the result exceeds the maximal number of set elements).
-  static Type ProductSet(const type_t& l, const type_t& r, bool maybe_nan,
-                         Zone* zone,
+  static Type ProductSet(const type_t& l, const type_t& r,
+                         uint32_t special_values, Zone* zone,
                          std::function<float_t(float_t, float_t)> combine) {
     DCHECK(l.is_set());
     DCHECK(r.is_set());
@@ -297,26 +305,46 @@ struct FloatOperationTyper {
         results.push_back(combine(l.set_element(i), r.set_element(j)));
       }
     }
-    maybe_nan = (base::erase_if(results,
-                                [](float_t v) { return std::isnan(v); }) > 0) ||
-                maybe_nan;
+    if (base::erase_if(results, [](float_t v) { return std::isnan(v); }) > 0) {
+      special_values |= type_t::kNaN;
+    }
+    if (base::erase_if(results, [](float_t v) { return IsMinusZero(v); }) > 0) {
+      special_values |= type_t::kMinusZero;
+    }
     base::sort(results);
     auto it = std::unique(results.begin(), results.end());
     if (std::distance(results.begin(), it) > kSetThreshold)
       return Type::Invalid();
     results.erase(it, results.end());
-    return Set(std::move(results),
-               maybe_nan ? type_t::kNaN : type_t::kNoSpecialValues, zone);
+    if (results.empty()) return type_t::OnlySpecialValues(special_values);
+    return Set(std::move(results), special_values, zone);
   }
 
-  static Type Add(const type_t& l, const type_t& r, Zone* zone) {
+  static Type Add(type_t l, type_t r, Zone* zone) {
+    // Addition can return NaN if either input can be NaN or we try to compute
+    // the sum of two infinities of opposite sign.
     if (l.is_only_nan() || r.is_only_nan()) return type_t::NaN();
     bool maybe_nan = l.has_nan() || r.has_nan();
 
+    // Addition can yield minus zero only if both inputs can be minus zero.
+    bool maybe_minuszero = true;
+    if (l.has_minus_zero()) {
+      l = type_t::LeastUpperBound(l, type_t::Constant(0), zone);
+    } else {
+      maybe_minuszero = false;
+    }
+    if (r.has_minus_zero()) {
+      r = type_t::LeastUpperBound(r, type_t::Constant(0), zone);
+    } else {
+      maybe_minuszero = false;
+    }
+
+    uint32_t special_values = (maybe_nan ? type_t::kNaN : 0) |
+                              (maybe_minuszero ? type_t::kMinusZero : 0);
     // If both sides are decently small sets, we produce the product set.
     auto combine = [](float_t a, float_t b) { return a + b; };
     if (l.is_set() && r.is_set()) {
-      auto result = ProductSet(l, r, maybe_nan, zone, combine);
+      auto result = ProductSet(l, r, special_values, zone, combine);
       if (!result.IsInvalid()) return result;
     }
 
@@ -334,24 +362,41 @@ struct FloatOperationTyper {
     for (int i = 0; i < 4; ++i) {
       if (std::isnan(results[i])) ++nans;
     }
-    if (nans >= 4) {
-      // All combinations of inputs produce NaN.
-      return type_t::NaN();
+    if (nans > 0) {
+      special_values |= type_t::kNaN;
+      if (nans >= 4) {
+        // All combinations of inputs produce NaN.
+        return type_t::OnlySpecialValues(special_values);
+      }
     }
-    maybe_nan = maybe_nan || nans > 0;
     const float_t result_min = array_min(results);
     const float_t result_max = array_max(results);
-    return Range(result_min, result_max, maybe_nan, zone);
+    return Range(result_min, result_max, special_values, zone);
   }
 
-  static Type Subtract(const type_t& l, const type_t& r, Zone* zone) {
+  static Type Subtract(type_t l, type_t r, Zone* zone) {
+    // Subtraction can return NaN if either input can be NaN or we try to
+    // compute the sum of two infinities of opposite sign.
     if (l.is_only_nan() || r.is_only_nan()) return type_t::NaN();
     bool maybe_nan = l.has_nan() || r.has_nan();
 
+    // Subtraction can yield minus zero if {lhs} can be minus zero and {rhs}
+    // can be zero.
+    bool maybe_minuszero = false;
+    if (l.has_minus_zero()) {
+      l = type_t::LeastUpperBound(l, type_t::Constant(0), zone);
+      maybe_minuszero = r.Contains(0);
+    }
+    if (r.has_minus_zero()) {
+      r = type_t::LeastUpperBound(r, type_t::Constant(0), zone);
+    }
+
+    uint32_t special_values = (maybe_nan ? type_t::kNaN : 0) |
+                              (maybe_minuszero ? type_t::kMinusZero : 0);
     // If both sides are decently small sets, we produce the product set.
     auto combine = [](float_t a, float_t b) { return a - b; };
     if (l.is_set() && r.is_set()) {
-      auto result = ProductSet(l, r, maybe_nan, zone, combine);
+      auto result = ProductSet(l, r, special_values, zone, combine);
       if (!result.IsInvalid()) return result;
     }
 
@@ -369,24 +414,44 @@ struct FloatOperationTyper {
     for (int i = 0; i < 4; ++i) {
       if (std::isnan(results[i])) ++nans;
     }
-    if (nans >= 4) {
-      // All combinations of inputs produce NaN.
-      return type_t::NaN();
+    if (nans > 0) {
+      special_values |= type_t::kNaN;
+      if (nans >= 4) {
+        // All combinations of inputs produce NaN.
+        return type_t::NaN();
+      }
     }
-    maybe_nan = maybe_nan || nans > 0;
     const float_t result_min = array_min(results);
     const float_t result_max = array_max(results);
-    return Range(result_min, result_max, maybe_nan, zone);
+    return Range(result_min, result_max, special_values, zone);
   }
 
-  static Type Multiply(const type_t& l, const type_t& r, Zone* zone) {
+  static Type Multiply(type_t l, type_t r, Zone* zone) {
+    // Multiplication propagates NaN:
+    //   NaN * x = NaN         (regardless of sign of x)
+    //   0 * Infinity = NaN    (regardless of signs)
     if (l.is_only_nan() || r.is_only_nan()) return type_t::NaN();
-    bool maybe_nan = l.has_nan() || r.has_nan();
+    bool maybe_nan = l.has_nan() || r.has_nan() ||
+                     (IsZeroish(l) && (r.min() == -inf || r.max() == inf)) ||
+                     (IsZeroish(r) && (l.min() == -inf || r.max() == inf));
 
+    // Try to rule out -0.
+    bool maybe_minuszero = l.has_minus_zero() || r.has_minus_zero() ||
+                           (IsZeroish(l) && r.min() < 0.0) ||
+                           (IsZeroish(r) && l.min() < 0.0);
+    if (l.has_minus_zero()) {
+      l = type_t::LeastUpperBound(l, type_t::Constant(0), zone);
+    }
+    if (r.has_minus_zero()) {
+      r = type_t::LeastUpperBound(r, type_t::Constant(0), zone);
+    }
+
+    uint32_t special_values = (maybe_nan ? type_t::kNaN : 0) |
+                              (maybe_minuszero ? type_t::kMinusZero : 0);
     // If both sides are decently small sets, we produce the product set.
     auto combine = [](float_t a, float_t b) { return a * b; };
     if (l.is_set() && r.is_set()) {
-      auto result = ProductSet(l, r, maybe_nan, zone, combine);
+      auto result = ProductSet(l, r, special_values, zone, combine);
       if (!result.IsInvalid()) return result;
     }
 
@@ -406,62 +471,71 @@ struct FloatOperationTyper {
       }
     }
 
-    constexpr float_t infty = std::numeric_limits<float_t>::infinity();
-    if (((l_min == -infty || l_max == infty) &&
-         (r_min <= 0.0 && 0.0 <= r_max)) ||
-        ((r_min == -infty || r_max == infty) &&
-         (l_min <= 0.0 && 0.0 <= l_max))) {
-      maybe_nan = true;
+    float_t result_min = array_min(results);
+    float_t result_max = array_max(results);
+    if (result_min <= 0.0 && 0.0 <= result_max &&
+        (l_min < 0.0 || r_min < 0.0)) {
+      special_values |= type_t::kMinusZero;
+      // Remove -0.
+      result_min += 0.0;
+      result_max += 0.0;
+    }
+    // 0 * V8_INFINITY is NaN, regardless of sign
+    if (((l_min == -inf || l_max == inf) && (r_min <= 0.0 && 0.0 <= r_max)) ||
+        ((r_min == -inf || r_max == inf) && (l_min <= 0.0 && 0.0 <= l_max))) {
+      special_values |= type_t::kNaN;
     }
 
-    const float_t result_min = array_min(results);
-    const float_t result_max = array_max(results);
-    type_t type = Range(result_min, result_max, maybe_nan, zone);
-    DCHECK_IMPLIES(
-        result_min <= 0.0 && 0.0 <= result_max && (l_min < 0.0 || r_min < 0.0),
-        type.Contains(-0.0));
+    type_t type = Range(result_min, result_max, special_values, zone);
     return type;
   }
 
   static Type Divide(const type_t& l, const type_t& r, Zone* zone) {
+    // Division is tricky, so all we do is try ruling out -0 and NaN.
     if (l.is_only_nan() || r.is_only_nan()) return type_t::NaN();
-    bool maybe_nan = l.has_nan() || r.has_nan();
+    bool maybe_nan = l.has_nan() || IsZeroish(r) ||
+                     ((l.min() == -inf || l.max() == inf) &&
+                      (r.min() == -inf || r.max() == inf));
 
+    // Try to rule out -0.
+    bool maybe_minuszero =
+        (IsZeroish(l) && r.min() < 0.0) || (r.min() == -inf || r.max() == inf);
+
+    uint32_t special_values = (maybe_nan ? type_t::kNaN : 0) |
+                              (maybe_minuszero ? type_t::kMinusZero : 0);
     // If both sides are decently small sets, we produce the product set.
     auto combine = [](float_t a, float_t b) {
       if (b == 0) return nan_v<Bits>;
       return a / b;
     };
     if (l.is_set() && r.is_set()) {
-      auto result = ProductSet(l, r, maybe_nan, zone, combine);
+      auto result = ProductSet(l, r, special_values, zone, combine);
       if (!result.IsInvalid()) return result;
     }
 
-    // Otherwise try to construct a range.
-    auto [l_min, l_max] = l.minmax();
-    auto [r_min, r_max] = r.minmax();
-
-    constexpr float_t infty = std::numeric_limits<float_t>::infinity();
-    maybe_nan = maybe_nan || r.Contains(0) ||
-                ((l_min == -infty || l_max == infty) &&
-                 (r_min == -infty || r_max == infty));
-    return type_t::Any(maybe_nan ? type_t::kNaN : 0);
+    // Otherwise we give up.
+    return type_t::Any(special_values);
   }
 
-  static Type Modulus(const type_t& l, const type_t& r, Zone* zone) {
+  static Type Modulus(type_t l, type_t r, Zone* zone) {
+    // Modulus can yield NaN if either {lhs} or {rhs} are NaN, or
+    // {lhs} is not finite, or the {rhs} is a zero value.
     if (l.is_only_nan() || r.is_only_nan()) return type_t::NaN();
+    bool maybe_nan =
+        l.has_nan() || IsZeroish(r) || l.min() == -inf || l.max() == inf;
 
-    bool maybe_nan = l.has_nan() || r.has_nan() ||
-                     l.Contains(-std::numeric_limits<float_t>::infinity()) ||
-                     l.Contains(std::numeric_limits<float_t>::infinity());
-    if (r.Contains(0)) {
-      if (r.IsSubtypeOf(type_t::Set({0}, type_t::kNaN, zone))) {
-        // If rhs contains nothing but 0 and NaN, the result will always be NaN.
-        return type_t::NaN();
-      }
-      maybe_nan = true;
+    // Deal with -0 inputs, only the signbit of {lhs} matters for the result.
+    bool maybe_minuszero = false;
+    if (l.has_minus_zero()) {
+      maybe_minuszero = true;
+      l = type_t::LeastUpperBound(l, type_t::Constant(0), zone);
+    }
+    if (r.has_minus_zero()) {
+      r = type_t::LeastUpperBound(r, type_t::Constant(0), zone);
     }
 
+    uint32_t special_values = (maybe_nan ? type_t::kNaN : 0) |
+                              (maybe_minuszero ? type_t::kMinusZero : 0);
     // For integer inputs {l} and {r} we can infer a precise type.
     if (IsIntegerSet(l) && IsIntegerSet(r)) {
       auto [l_min, l_max] = l.minmax();
@@ -481,22 +555,37 @@ struct FloatOperationTyper {
         min = 0.0 - abs;
         max = abs;
       }
-      if (min == max) return Set({min}, maybe_nan, zone);
-      return Range(min, max, maybe_nan, zone);
+      if (min == max) return Set({min}, special_values, zone);
+      return Range(min, max, special_values, zone);
     }
 
-    return type_t::Any(maybe_nan ? type_t::kNaN : 0);
+    // Otherwise, we give up.
+    return type_t::Any(special_values);
   }
 
-  static Type Min(const type_t& l, const type_t& r, Zone* zone) {
+  static Type Min(type_t l, type_t r, Zone* zone) {
     if (l.is_only_nan() || r.is_only_nan()) return type_t::NaN();
     bool maybe_nan = l.has_nan() || r.has_nan();
 
+    // In order to ensure monotonicity of the computation below, we additionally
+    // pretend +0 is present (for simplicity on both sides).
+    bool maybe_minuszero = false;
+    if (l.has_minus_zero() && !(r.max() < 0.0)) {
+      maybe_minuszero = true;
+      l = type_t::LeastUpperBound(l, type_t::Constant(0), zone);
+    }
+    if (r.has_minus_zero() && !(l.max() < 0.0)) {
+      maybe_minuszero = true;
+      r = type_t::LeastUpperBound(r, type_t::Constant(0), zone);
+    }
+
+    uint32_t special_values = (maybe_nan ? type_t::kNaN : 0) |
+                              (maybe_minuszero ? type_t::kMinusZero : 0);
     // If both sides are decently small sets, we produce the product set.
     auto combine = [](float_t a, float_t b) { return std::min(a, b); };
     if (l.is_set() && r.is_set()) {
       // TODO(nicohartmann@): There is a faster way to compute this set.
-      auto result = ProductSet(l, r, maybe_nan, zone, combine);
+      auto result = ProductSet(l, r, special_values, zone, combine);
       if (!result.IsInvalid()) return result;
     }
 
@@ -506,18 +595,32 @@ struct FloatOperationTyper {
 
     auto min = std::min(l_min, r_min);
     auto max = std::min(l_max, r_max);
-    return Range(min, max, maybe_nan, zone);
+    return Range(min, max, special_values, zone);
   }
 
-  static Type Max(const type_t& l, const type_t& r, Zone* zone) {
+  static Type Max(type_t l, type_t r, Zone* zone) {
     if (l.is_only_nan() || r.is_only_nan()) return type_t::NaN();
     bool maybe_nan = l.has_nan() || r.has_nan();
 
+    // In order to ensure monotonicity of the computation below, we additionally
+    // pretend +0 is present (for simplicity on both sides).
+    bool maybe_minuszero = false;
+    if (l.has_minus_zero() && !(r.min() > 0.0)) {
+      maybe_minuszero = true;
+      l = type_t::LeastUpperBound(l, type_t::Constant(0), zone);
+    }
+    if (r.has_minus_zero() && !(l.min() > 0.0)) {
+      maybe_minuszero = true;
+      r = type_t::LeastUpperBound(r, type_t::Constant(0), zone);
+    }
+
+    uint32_t special_values = (maybe_nan ? type_t::kNaN : 0) |
+                              (maybe_minuszero ? type_t::kMinusZero : 0);
     // If both sides are decently small sets, we produce the product set.
     auto combine = [](float_t a, float_t b) { return std::max(a, b); };
     if (l.is_set() && r.is_set()) {
       // TODO(nicohartmann@): There is a faster way to compute this set.
-      auto result = ProductSet(l, r, maybe_nan, zone, combine);
+      auto result = ProductSet(l, r, special_values, zone, combine);
       if (!result.IsInvalid()) return result;
     }
 
@@ -527,25 +630,28 @@ struct FloatOperationTyper {
 
     auto min = std::max(l_min, r_min);
     auto max = std::max(l_max, r_max);
-    return Range(min, max, maybe_nan, zone);
+    return Range(min, max, special_values, zone);
   }
 
   static Type Power(const type_t& l, const type_t& r, Zone* zone) {
     if (l.is_only_nan() || r.is_only_nan()) return type_t::NaN();
     bool maybe_nan = l.has_nan() || r.has_nan();
 
+    // a ** b produces NaN if a < 0 && b is fraction.
+    if (l.min() <= 0.0 && !IsIntegerSet(r)) maybe_nan = true;
+
+    // a ** b produces -0 iff a == -0 and b is odd.
+    uint32_t special_values =
+        (maybe_nan ? type_t::kNaN : 0) | l.special_values();
     // If both sides are decently small sets, we produce the product set.
     auto combine = [](float_t a, float_t b) { return std::pow(a, b); };
     if (l.is_set() && r.is_set()) {
-      auto result = ProductSet(l, r, maybe_nan, zone, combine);
+      auto result = ProductSet(l, r, special_values, zone, combine);
       if (!result.IsInvalid()) return result;
     }
 
-    // a ** b produces NaN if a < 0 && b is fraction
-    if (l.min() <= 0.0 && !IsIntegerSet(r)) maybe_nan = true;
-
     // TODO(nicohartmann@): Maybe we can produce a more precise range here.
-    return type_t::Any(maybe_nan ? type_t::kNaN : 0);
+    return type_t::Any(special_values);
   }
 
   static Type Atan2(const type_t& l, const type_t& r, Zone* zone) {
@@ -632,9 +738,11 @@ class Typer {
     switch (kind) {
       case ConstantOp::Kind::kFloat32:
         if (std::isnan(value.float32)) return Float32Type::NaN();
+        if (IsMinusZero(value.float32)) return Float32Type::MinusZero();
         return Float32Type::Constant(value.float32);
       case ConstantOp::Kind::kFloat64:
         if (std::isnan(value.float64)) return Float64Type::NaN();
+        if (IsMinusZero(value.float64)) return Float64Type::MinusZero();
         return Float64Type::Constant(value.float64);
       case ConstantOp::Kind::kWord32:
         return Word32Type::Constant(static_cast<uint32_t>(value.integral));
@@ -971,6 +1079,7 @@ class TypeInferenceReducer : public Next {
           break;
         }
         case RegisterRepresentation::Float64(): {
+          // TODO(nicohartmann@): Add proper kMinusZero handling.
           Float64Type l = lhs.AsFloat64();
           Float64Type r = rhs.AsFloat64();
           Type l_restrict, r_restrict;
