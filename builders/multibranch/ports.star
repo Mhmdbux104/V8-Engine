@@ -6,7 +6,6 @@ load("//lib/lib.star", "GCLIENT_VARS", "GOMA", "RECLIENT", "ci_pair_factory", "g
 
 def port_builder(*args, **kwargs):
     experiments = kwargs.pop("experiments", {})
-    experiments["v8.resultdb"] = 100
     kwargs["experiments"] = experiments
     return multibranch_builder(*args, **kwargs)
 
