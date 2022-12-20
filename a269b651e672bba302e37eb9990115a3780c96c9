@@ -372,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f17c0a12_7fa236ca",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2022-12-20T18:35:24Z",
+      "side": 1,
+      "message": "1. At present, a user _cannot_ pass a 64-bit integer value outside the range of safe integers to a fast call without loss of precision. Essentially, any native binding that needs 64 bit integers and requires perfect precision must either give up on using Fast API, implement the slow call in such a way that it will take care of BigInt parameters when given, or implement a JS-side handling where any 64-bit integer is turned into a BigUint64Array out buffer with arguments passed through that.\n2. For pointers, a user is generally not interested in the exact return type. In Deno\u0027s TypeScript definitions the return value is just `Deno.PointerValue` which is `number | bigint`. Those values are most commonly / likely just passed around without a single operation ever touching them, they\u0027re just passing through from native calls to JS and back again.\n\nThe way Deno currently does 64-bit integer returning is through a BigUint64Array out buffer and a assembly-compiled trampoline on the native side, which takes the return value and writes it into the BigUint64Array. Then, on JS side we take the return value from the out buffer, `Number(result)` it and check if the result is a safe integer. If it is, we return it, otherwise we return the BigInt.\n\nEven though it is \"essentially guaranteed\" that pointers are safe numbers, it would be catastrophic to lose precision with them. ARM 8.3 has a feature called \"pointer authentication\" that uses the top bits of a pointer to implement a cryptographic hash sum to sign the pointer to prevent pointer spoofing attacks. In an ARM environment it thus might be that we\u0027ll run into a BigInt pointer, so we cannot use returning as numbers directly.\n\nMy CL for Pointer support in Fast API is now in the newest V8 version so pointer numbers will (probably) be disappearing from Deno usage soon, though. So they won\u0027t be a big worry for long (hopefully).\n\nOf course, Deno or Deno FFI (foreign function interface, ie. C API from JavaScript) users might have APIs that return 64 bit integers that are not pointers but just normal integer data. Here users would definitely to check if they\u0027re dealing with numbers or bigints. Here I\u0027d hope that V8 could carry the lowering from the fast call\u0027s `Numeric` return Type all the way to user\u0027s `if (typeof result \u003d\u003d\u003d \"number\")` or perhaps `BigInt(result)` / `Number(result)`, where then the union type\u0027s runtime variant is either used as a discriminant, or is perhaps forced to only one variant.\n\nAm I correct in hoping that SL could enable something like that from the `Numeric` union type? There also seems to be the `Type::Union` which seems to be capable of further proving to SL that our mixed return type would always be either a BigInt with range beyond the safe integer line, or a safe integer number.",
+      "parentUuid": "807a6cf3_7d35ae6a",
+      "range": {
+        "startLine": 5814,
+        "startChar": 8,
+        "endLine": 5814,
+        "endChar": 56
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5df12c53_ce688c1c",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 9
