@@ -16,6 +16,24 @@
       "message": "Can\u0027t we keep all of this as is and push it to the place right before where resolution of the reference would have failed?",
       "revId": "c38e2ce46e4ce113de7aaa01228e57f3ade6d48f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbdb9515_4417b39f",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-12-21T11:16:10Z",
+      "side": 0,
+      "message": "Do you mean that we should keep `ExpressionFromPrivateName()` as-is and add another separate code path that introduces a `VariableProxy*` with `ForceDynamicLookup`?",
+      "parentUuid": "7cfc4286_5d3913d8",
+      "revId": "c38e2ce46e4ce113de7aaa01228e57f3ade6d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
