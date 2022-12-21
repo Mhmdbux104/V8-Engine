@@ -1101,6 +1101,10 @@ class WasmToJsFrame : public WasmFrame {
  public:
   Type type() const override { return WASM_TO_JS; }
 
+  // Printing support.
+  void Print(StringStream* accumulator, PrintMode mode,
+             int index) const override;
+
  protected:
   inline explicit WasmToJsFrame(StackFrameIteratorBase* iterator);
 

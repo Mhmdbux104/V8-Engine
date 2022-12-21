@@ -2606,6 +2606,11 @@ int WasmFrame::LookupExceptionHandlerInTable() {
   return -1;
 }
 
+void WasmToJsFrame::Print(StringStream* accumulator, PrintMode mode,
+                          int index) const {
+  StackFrame::Print(accumulator, mode, index);
+}
+
 void WasmDebugBreakFrame::Iterate(RootVisitor* v) const {
   DCHECK(caller_pc());
   wasm::WasmCode* code = wasm::GetWasmCodeManager()->LookupCode(caller_pc());
