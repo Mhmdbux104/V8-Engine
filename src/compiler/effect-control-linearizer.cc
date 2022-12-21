@@ -4038,11 +4038,7 @@ Node* EffectControlLinearizer::LowerNumberSameValue(Node* node) {
 Node* EffectControlLinearizer::LowerDeadValue(Node* node) {
   Node* input = NodeProperties::GetValueInput(node, 0);
   if (input->opcode() != IrOpcode::kUnreachable) {
-    // There is no fundamental reason not to connect to end here, except it
-    // integrates into the way the graph is constructed in a simpler way at
-    // this point.
-    // TODO(jgruber): Connect to end here as well.
-    Node* unreachable = __ UnreachableWithoutConnectToEnd();
+    Node* unreachable = __ Unreachable();
     NodeProperties::ReplaceValueInput(node, unreachable, 0);
   }
   return gasm()->AddNode(node);
