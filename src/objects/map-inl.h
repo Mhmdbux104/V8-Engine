@@ -57,6 +57,12 @@ ACCESSORS_CHECKED2(Map, prototype, HeapObject, kPrototypeOffset, true,
                        (value.IsJSObject() && (value.InSharedWritableHeap() ||
                                                value.map().is_prototype_map())))
 
+void Map::set_prototype_early(HeapObject value, Isolate* isolate) {
+  CHECK(value.IsNull(isolate) || value.IsJSProxy(isolate) ||
+        value.IsWasmObject(isolate));
+  TaggedField<HeapObject, kPrototypeOffset>::store(*this, value);
+}
+
 DEF_GETTER(Map, prototype_info, Object) {
   Object value = TaggedField<Object, kTransitionsOrPrototypeInfoOffset>::load(
       cage_base, *this);
@@ -801,6 +807,14 @@ ACCESSORS_CHECKED(Map, wasm_type_info, WasmTypeInfo,
                   IsWasmStructMap() || IsWasmArrayMap() ||
                       IsWasmInternalFunctionMap())
 #endif  // V8_ENABLE_WEBASSEMBLY
+
+void Map::set_constructor_or_back_pointer_early(HeapObject value,
+                                                Isolate* isolate) {
+  CHECK(value.IsNull(isolate) || !IsContextMap());
+  TaggedField<HeapObject,
+              kConstructorOrBackPointerOrNativeContextOffset>::store(*this,
+                                                                     value);
+}
 
 bool Map::IsPrototypeValidityCellValid() const {
   Object validity_cell = prototype_validity_cell(kRelaxedLoad);

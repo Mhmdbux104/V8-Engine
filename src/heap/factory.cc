@@ -2076,8 +2076,8 @@ Map Factory::InitializeMap(Map map, InstanceType type, int instance_size,
   map.set_instance_type(type);
   ReadOnlyRoots ro_roots(roots);
   HeapObject raw_null_value = ro_roots.null_value();
-  map.set_prototype(raw_null_value, SKIP_WRITE_BARRIER);
-  map.set_constructor_or_back_pointer(raw_null_value, SKIP_WRITE_BARRIER);
+  map.set_prototype_early(raw_null_value, isolate());
+  map.set_constructor_or_back_pointer_early(raw_null_value, isolate());
   map.set_instance_size(instance_size);
   if (map.IsJSObjectMap()) {
     DCHECK(!ReadOnlyHeap::Contains(map));

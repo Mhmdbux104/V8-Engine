@@ -91,6 +91,7 @@ bool SetupIsolateDelegate::SetupHeapInternal(Isolate* isolate) {
   auto heap = isolate->heap();
   if (!isolate->read_only_heap()->init_complete()) {
     if (!heap->CreateReadOnlyHeapObjects()) return false;
+    isolate->read_only_heap()->OnCreateHeapObjectsComplete(isolate);
   }
 #ifdef DEBUG
   auto ro_size = heap->read_only_space()->Size();
@@ -249,8 +250,8 @@ void Heap::FinalizePartialMap(Map map) {
   map.set_dependent_code(DependentCode::empty_dependent_code(roots));
   map.set_raw_transitions(MaybeObject::FromSmi(Smi::zero()));
   map.SetInstanceDescriptors(isolate(), roots.empty_descriptor_array(), 0);
-  map.set_prototype(roots.null_value());
-  map.set_constructor_or_back_pointer(roots.null_value());
+  map.set_prototype_early(roots.null_value(), isolate());
+  map.set_constructor_or_back_pointer_early(roots.null_value(), isolate());
 }
 
 AllocationResult Heap::Allocate(Handle<Map> map,
@@ -1023,7 +1024,7 @@ void Heap::CreateInitialMutableObjects() {
   set_number_string_cache(*factory->NewFixedArray(
       kInitialNumberStringCacheSize * 2, AllocationType::kOld));
 
-  set_basic_block_profiling_data(roots.empty_array_list());
+  set_basic_block_profiling_data(roots.unchecked_empty_array_list());
 
   // Allocate cache for string split and regexp-multiple.
   set_string_split_cache(*factory->NewFixedArray(

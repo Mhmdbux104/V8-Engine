@@ -563,6 +563,7 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
 
   // [prototype]: implicit prototype object.
   DECL_ACCESSORS(prototype, HeapObject)
+  inline void set_prototype_early(HeapObject value, Isolate* isolate);
   // TODO(jkummerow): make set_prototype private.
   V8_EXPORT_PRIVATE static void SetPrototype(
       Isolate* isolate, Handle<Map> map, Handle<HeapObject> prototype,
@@ -578,6 +579,8 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // The field also overlaps with the native context pointer for context maps,
   // and with the Wasm type info for WebAssembly object maps.
   DECL_ACCESSORS(constructor_or_back_pointer, Object)
+  inline void set_constructor_or_back_pointer_early(HeapObject value,
+                                                    Isolate* isolate);
   DECL_RELAXED_ACCESSORS(constructor_or_back_pointer, Object)
   DECL_ACCESSORS(native_context, NativeContext)
   DECL_ACCESSORS(native_context_or_null, Object)
