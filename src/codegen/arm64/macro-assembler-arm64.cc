@@ -1112,6 +1112,31 @@ void TurboAssembler::Abs(const Register& rd, const Register& rm,
   }
 }
 
+void TurboAssembler::Switch(Register value, int case_value_base, Label** labels,
+                            int num_labels) {
+  UseScratchRegisterScope temps(this);
+  Register table = temps.AcquireX();
+  Label fallthrough, jump_table;
+  Register index = value;
+  if (case_value_base != 0) {
+    index = temps.AcquireX();
+    Sub(index, value, case_value_base);
+  }
+  Cmp(index, Immediate(num_labels));
+  B(&fallthrough, hs);
+  Adr(table, &jump_table);
+  Add(table, table, value);
+  Ldr(table, MemOperand(table));
+  Br(table);
+  // Emit the jump table inline, under the assumption that it's not too big.
+  Align(kSystemPointerSize);
+  bind(&jump_table);
+  for (int i = 0; i < num_labels; ++i) {
+    dcptr(labels[i]);
+  }
+  bind(&fallthrough);
+}
+
 // Abstracted stack operations.
 
 void TurboAssembler::Push(const CPURegister& src0, const CPURegister& src1,

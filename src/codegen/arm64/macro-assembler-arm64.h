@@ -788,8 +788,11 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
 #define DECLARE_FUNCTION(FN, REGTYPE, REG, OP) \
   inline void FN(const REGTYPE REG, const MemOperand& addr);
-  LS_MACRO_LIST(DECLARE_FUNCTION)
+      LS_MACRO_LIST(DECLARE_FUNCTION)
 #undef DECLARE_FUNCTION
+
+  void Switch(Register value, int case_value_base, Label** labels,
+              int num_labels);
 
   // Push or pop up to 4 registers of the same width to or from the stack.
   //

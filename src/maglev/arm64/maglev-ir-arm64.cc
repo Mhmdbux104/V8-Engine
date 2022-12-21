@@ -151,7 +151,6 @@ UNIMPLEMENTED_NODE_WITH_CALL(ThrowSuperAlreadyCalledIfNotHole)
 UNIMPLEMENTED_NODE_WITH_CALL(ThrowIfNotSuperConstructor)
 UNIMPLEMENTED_NODE(BranchIfUndefinedOrNull)
 UNIMPLEMENTED_NODE(BranchIfJSReceiver)
-UNIMPLEMENTED_NODE(Switch)
 
 int BuiltinStringFromCharCode::MaxCallStackArgs() const {
   return AllocateDescriptor::GetStackParameterCount();
@@ -1353,6 +1352,21 @@ void StringLength::GenerateCode(MaglevAssembler* masm,
 // ---
 // Control nodes
 // ---
+
+void Switch::SetValueLocationConstraints() { UseRegister(value()); }
+void Switch::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
+  std::unique_ptr<Label*[]> labels = std::make_unique<Label*[]>(size());
+  for (int i = 0; i < size(); i++) {
+    labels[i] = (targets())[i].block_ptr()->label();
+  }
+  __ Switch(ToRegister(value()), value_base(), labels.get(), size());
+  if (has_fallthrough()) {
+    DCHECK_EQ(fallthrough(), state.next_block());
+  } else {
+    __ Trap();
+  }
+}
+
 void Return::SetValueLocationConstraints() {
   UseFixed(value_input(), kReturnRegister0);
 }
