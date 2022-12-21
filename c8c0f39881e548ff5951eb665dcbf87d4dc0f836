@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c56e0de_266e3856",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-21T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8820d853_6878d1df",
+      "range": {
+        "startLine": 105,
+        "startChar": 22,
+        "endLine": 105,
+        "endChar": 31
+      },
+      "revId": "c8c0f39881e548ff5951eb665dcbf87d4dc0f836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "624a126b_4d699e2d",
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bf3c687_3334e343",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 10
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-21T14:25:54Z",
+      "side": 1,
+      "message": "I don\u0027t think it is automatically on if it is a debug builder, I have checked if debug mixins contain it and if already existing debug builders have it (e.g. `V8 Linux - noi18n - debug builder`, `V8 Linux64 - debug builder`) and that does not to seem to be the case.",
+      "parentUuid": "624a126b_4d699e2d",
+      "range": {
+        "startLine": 605,
+        "startChar": 61,
+        "endLine": 605,
+        "endChar": 80
+      },
+      "revId": "c8c0f39881e548ff5951eb665dcbf87d4dc0f836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09306646_1a969eec",
         "filename": "infra/mb/mb_config.pyl",
         "patchSetId": 10
@@ -94,6 +142,30 @@
       "writtenOn": "2022-12-15T08:11:51Z",
       "side": 1,
       "message": "nit: I like simple language in configs where possible. Is debug_bot_fast_dchecks clear enough, WDYT?",
+      "range": {
+        "startLine": 720,
+        "startChar": 5,
+        "endLine": 720,
+        "endChar": 30
+      },
+      "revId": "c8c0f39881e548ff5951eb665dcbf87d4dc0f836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80eba7e_a2cdfdbe",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 10
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-21T14:25:54Z",
+      "side": 1,
+      "message": "I dont think so because there is no gn arg that has `v8_enable_fast_dchecks` so it might be confusing. A clearer name might be `debug_bot_disabled_slow_dchecks`, should I change it to that?",
+      "parentUuid": "09306646_1a969eec",
       "range": {
         "startLine": 720,
         "startChar": 5,
