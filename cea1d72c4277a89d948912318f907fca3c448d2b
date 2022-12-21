@@ -16,6 +16,121 @@
       "message": "PTAL!",
       "revId": "cea1d72c4277a89d948912318f907fca3c448d2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7b02d9_9c35cc1c",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-21T16:18:02Z",
+      "side": 1,
+      "message": "All of this can be combined as `Ldr(table, MemOperand(table, value, LSL, kSystemPointerSizeLog2))`",
+      "range": {
+        "startLine": 1126,
+        "startChar": 2,
+        "endLine": 1128,
+        "endChar": 32
+      },
+      "revId": "cea1d72c4277a89d948912318f907fca3c448d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df1cecf_9d49a659",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-21T16:18:02Z",
+      "side": 1,
+      "message": "Comment doesn\u0027t belong here for this code.",
+      "range": {
+        "startLine": 1262,
+        "startChar": 8,
+        "endLine": 1263,
+        "endChar": 39
+      },
+      "revId": "cea1d72c4277a89d948912318f907fca3c448d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd9c7926_9e0580cb",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-21T16:18:02Z",
+      "side": 1,
+      "message": "Couldn\u0027t you use `kScratchRegister` here?",
+      "range": {
+        "startLine": 1416,
+        "startChar": 2,
+        "endLine": 1416,
+        "endChar": 54
+      },
+      "revId": "cea1d72c4277a89d948912318f907fca3c448d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa5d4f2_8e5e2ebe",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2157,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-21T16:18:02Z",
+      "side": 1,
+      "message": "Same here: Can you use `kScratchRegister`?",
+      "range": {
+        "startLine": 2157,
+        "startChar": 0,
+        "endLine": 2157,
+        "endChar": 54
+      },
+      "revId": "cea1d72c4277a89d948912318f907fca3c448d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb3f4f8e_91f5edba",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2160,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-21T16:18:02Z",
+      "side": 1,
+      "message": "nit: Creating a variable here would increase readability",
+      "range": {
+        "startLine": 2160,
+        "startChar": 3,
+        "endLine": 2160,
+        "endChar": 30
+      },
+      "revId": "cea1d72c4277a89d948912318f907fca3c448d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
