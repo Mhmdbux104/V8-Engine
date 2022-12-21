@@ -16,6 +16,97 @@
       "message": "PTAL. The test262 tests covered most cases, so I only added mjsunit tests for uncached external strings to test the runtime slow paths.",
       "revId": "c6b186044ff5fade03f47ae3c1d912016c4b39c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bbef21_0bd17358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-12-21T17:50:44Z",
+      "side": 1,
+      "message": "Mostly nits below, but the failing test suggests something is off.",
+      "revId": "c6b186044ff5fade03f47ae3c1d912016c4b39c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a658fa92_9ebca78f",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-12-21T17:50:44Z",
+      "side": 1,
+      "message": "Can you add a DCHECK that this is a two-byte string? Looks like the callers and callees depend on that fact.",
+      "revId": "c6b186044ff5fade03f47ae3c1d912016c4b39c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a181894a_0d520191",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-12-21T17:50:44Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "c6b186044ff5fade03f47ae3c1d912016c4b39c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed884ea2_bae321dd",
+        "filename": "src/strings/unicode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-12-21T17:50:44Z",
+      "side": 1,
+      "message": "Typo: trailing",
+      "range": {
+        "startLine": 255,
+        "startChar": 9,
+        "endLine": 255,
+        "endChar": 18
+      },
+      "revId": "c6b186044ff5fade03f47ae3c1d912016c4b39c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad013afd_4dc877c8",
+        "filename": "src/strings/unicode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-12-21T17:50:44Z",
+      "side": 1,
+      "message": "Rather than if/else if, just use `||`?",
+      "revId": "c6b186044ff5fade03f47ae3c1d912016c4b39c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
