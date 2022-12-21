@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "232197cb_f0ddac8f",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-21T10:54:02Z",
+      "side": 0,
+      "message": "Re-add this DCHECK.",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 497,
+        "endChar": 48
+      },
+      "revId": "6f4848649fa5cf3cfe1e57c1604b424547d8c1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
