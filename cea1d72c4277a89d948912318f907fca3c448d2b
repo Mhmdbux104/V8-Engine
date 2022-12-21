@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e565398_d21c4318",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-21T16:33:40Z",
+      "side": 1,
+      "message": "You\u0027re right! Thanks!",
+      "parentUuid": "9e7b02d9_9c35cc1c",
+      "range": {
+        "startLine": 1126,
+        "startChar": 2,
+        "endLine": 1128,
+        "endChar": 32
+      },
+      "revId": "cea1d72c4277a89d948912318f907fca3c448d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9df1cecf_9d49a659",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-21T16:18:02Z",
       "side": 1,
       "message": "Comment doesn\u0027t belong here for this code.",
+      "range": {
+        "startLine": 1262,
+        "startChar": 8,
+        "endLine": 1263,
+        "endChar": 39
+      },
+      "revId": "cea1d72c4277a89d948912318f907fca3c448d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d85220_9b1cc883",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-21T16:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df1cecf_9d49a659",
       "range": {
         "startLine": 1262,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec1448b_4c835837",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-21T16:33:40Z",
+      "side": 1,
+      "message": "Not really, it is usually not safe to use kScratchRegister in arm64 code. We have it just to make it things easy during the port. But we should eliminate it eventually.\n\nThe reason is not safe is that the macro function can assume to use the scratch scope, which will return ip0 first (kScratchRegister), clobbering the register.\n\nThat\u0027s why I\u0027ve added the comment to create some arch-independent scope, that in x64 case, would return kScratchRegister (r10).",
+      "parentUuid": "fd9c7926_9e0580cb",
+      "range": {
+        "startLine": 1416,
+        "startChar": 2,
+        "endLine": 1416,
+        "endChar": 54
+      },
+      "revId": "cea1d72c4277a89d948912318f907fca3c448d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aa5d4f2_8e5e2ebe",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1c7b2d_34cf2ff3",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2157,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-21T16:33:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1aa5d4f2_8e5e2ebe",
+      "range": {
+        "startLine": 2157,
+        "startChar": 0,
+        "endLine": 2157,
+        "endChar": 54
+      },
+      "revId": "cea1d72c4277a89d948912318f907fca3c448d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb3f4f8e_91f5edba",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-12-21T16:18:02Z",
       "side": 1,
       "message": "nit: Creating a variable here would increase readability",
+      "range": {
+        "startLine": 2160,
+        "startChar": 3,
+        "endLine": 2160,
+        "endChar": 30
+      },
+      "revId": "cea1d72c4277a89d948912318f907fca3c448d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc405c0_49cfa827",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2160,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-21T16:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb3f4f8e_91f5edba",
       "range": {
         "startLine": 2160,
         "startChar": 3,
