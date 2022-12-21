@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1456b9d_b543c133",
+        "filename": "builders/multibranch/memory.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-21T14:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ba730a_3a3046f4",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 34
+      },
+      "revId": "4b21c082dfafd2134ad9703954dd46122475bce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29b236a8_ef698e6f",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-15T08:16:53Z",
       "side": 1,
       "message": "As commented on other CL, please remove redundant \u0027dcheck\u0027 from bot names.",
+      "range": {
+        "startLine": 70,
+        "startChar": 34,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "4b21c082dfafd2134ad9703954dd46122475bce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02d6ce86_d9647b46",
+        "filename": "builders/multibranch/memory.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-21T14:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29b236a8_ef698e6f",
       "range": {
         "startLine": 70,
         "startChar": 34,
@@ -84,6 +132,30 @@
       "side": 1,
       "message": "We can keep it. Rather rename to \"TSAN debug failures\"",
       "parentUuid": "3111b801_f8fbf2ce",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 44
+      },
+      "revId": "4b21c082dfafd2134ad9703954dd46122475bce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a447932_ef8cef3f",
+        "filename": "builders/multibranch/memory.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-21T14:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b989dc2_3aff7625",
       "range": {
         "startLine": 74,
         "startChar": 8,
