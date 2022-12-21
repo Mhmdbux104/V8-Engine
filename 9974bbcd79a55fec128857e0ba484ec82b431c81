@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b4a5433_21951890",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-21T10:48:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "401533c2_49e9d768",
+      "revId": "9974bbcd79a55fec128857e0ba484ec82b431c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04585aa6_37123117",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-12-21T10:16:01Z",
       "side": 1,
       "message": "Wdyt about `address[index] \u003d 0` instead of the memset call (where address is appropriately typedm, depending on kTaggedSize)? I ask because I\u0027m not sure the `memset` call can always be optimized out for this simple case.",
+      "revId": "9974bbcd79a55fec128857e0ba484ec82b431c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d8d7fec_8029a232",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-21T10:48:01Z",
+      "side": 1,
+      "message": "Are you aware of a compiler that would not recognize a memset of size 4? I picked memset because it seems less likely to break with future changes and in general less brittle.",
+      "parentUuid": "04585aa6_37123117",
       "revId": "9974bbcd79a55fec128857e0ba484ec82b431c81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
