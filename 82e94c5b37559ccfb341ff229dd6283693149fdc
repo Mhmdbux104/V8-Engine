@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad00841f_4b748e1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-21T09:15:43Z",
+      "side": 1,
+      "message": "That already looks much simpler, thanks. Another simplification idea though.",
+      "revId": "82e94c5b37559ccfb341ff229dd6283693149fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
