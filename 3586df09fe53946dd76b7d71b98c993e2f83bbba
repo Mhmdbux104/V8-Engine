@@ -68,6 +68,23 @@
       "message": "LGTM % failures",
       "revId": "3586df09fe53946dd76b7d71b98c993e2f83bbba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc82b00_a20cdf07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-21T10:18:29Z",
+      "side": 1,
+      "message": "Unfortunately seems that this doesn\u0027t work, because some values in the deopt data can be new-space JSFunctions, and then we need a generational write barrier, which doesn\u0027t work in background threads...",
+      "revId": "3586df09fe53946dd76b7d71b98c993e2f83bbba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
