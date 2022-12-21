@@ -56,6 +56,30 @@
       },
       "revId": "bf63322575455d7b20b7e4971ac4dfcecb8fe43a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb48723_42057a43",
+        "filename": "src/profiler/sampling-heap-profiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-21T09:39:07Z",
+      "side": 1,
+      "message": "The goal is that `obj-\u003eIsTheHole()` is not called on code objects, since this would end up in `CodeObject::operator\u003d\u003d(TheHoleValue)`, which is exactly what breaks the `operator\u003d\u003d`, since they are not in the same cage. I am using the previous check as a short circuit.",
+      "parentUuid": "68e0190c_b310956a",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "bf63322575455d7b20b7e4971ac4dfcecb8fe43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
