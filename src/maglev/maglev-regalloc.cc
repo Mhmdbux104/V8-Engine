@@ -1974,9 +1974,10 @@ void StraightForwardRegisterAllocator::MergeRegisterValues(ControlNode* control,
     if (node == nullptr) {
       merge->operand(predecessor_id) = register_info;
       if (v8_flags.trace_maglev_regalloc) {
-        printing_visitor_->os() << "  " << reg << " - new merge: loading new "
-                                << PrintNodeLabel(graph_labeller(), incoming)
-                                << " from " << register_info << " \n";
+        printing_visitor_->os()
+            << "  " << reg << " - new merge: loading new "
+            << PrintNodeLabel(graph_labeller(), incoming) << " from "
+            << register_info << " merged with " << info_so_far << "\n";
       }
     } else {
       merge->operand(predecessor_id) = node->allocation();
