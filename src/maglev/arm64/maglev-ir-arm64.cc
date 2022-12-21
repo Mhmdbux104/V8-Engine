@@ -144,12 +144,6 @@ UNIMPLEMENTED_NODE(StoreSignedIntDataViewElement, type_)
 UNIMPLEMENTED_NODE(StoreDoubleDataViewElement)
 UNIMPLEMENTED_NODE(StoreTaggedFieldNoWriteBarrier)
 UNIMPLEMENTED_NODE_WITH_CALL(StoreTaggedFieldWithWriteBarrier)
-UNIMPLEMENTED_NODE_WITH_CALL(ThrowReferenceErrorIfHole)
-UNIMPLEMENTED_NODE_WITH_CALL(ThrowSuperNotCalledIfHole)
-UNIMPLEMENTED_NODE_WITH_CALL(ThrowSuperAlreadyCalledIfNotHole)
-UNIMPLEMENTED_NODE_WITH_CALL(ThrowIfNotSuperConstructor)
-UNIMPLEMENTED_NODE(BranchIfUndefinedOrNull)
-UNIMPLEMENTED_NODE(BranchIfJSReceiver)
 UNIMPLEMENTED_NODE(Switch)
 
 int BuiltinStringFromCharCode::MaxCallStackArgs() const {
@@ -1351,6 +1345,30 @@ void StringLength::GenerateCode(MaglevAssembler* masm,
          FieldMemOperand(object, String::kLengthOffset));
 }
 
+int ThrowIfNotSuperConstructor::MaxCallStackArgs() const { return 2; }
+void ThrowIfNotSuperConstructor::SetValueLocationConstraints() {
+  UseRegister(constructor());
+  UseRegister(function());
+}
+void ThrowIfNotSuperConstructor::GenerateCode(MaglevAssembler* masm,
+                                              const ProcessingState& state) {
+  DeferredCodeInfo* deferred_abort = __ PushDeferredCode(
+      [](MaglevAssembler* masm, ThrowIfNotSuperConstructor* node) {
+        __ Push(ToRegister(node->constructor()), ToRegister(node->function()));
+        __ Move(kContextRegister, masm->native_context().object());
+        __ CallRuntime(Runtime::kThrowNotSuperConstructor, 2);
+        masm->DefineExceptionHandlerAndLazyDeoptPoint(node);
+        __ Abort(AbortReason::kUnexpectedReturnFromThrow);
+      },
+      this);
+  UseScratchRegisterScope temps(masm);
+  Register scratch = temps.AcquireX();
+  __ LoadMap(scratch, ToRegister(constructor()));
+  __ Ldr(scratch, FieldMemOperand(scratch, Map::kBitFieldOffset));
+  __ TestAndBranchIfAllClear(scratch, Map::Bits1::IsConstructorBit::kMask,
+                             &deferred_abort->deferred_code_label);
+}
+
 // ---
 // Control nodes
 // ---
@@ -1392,6 +1410,20 @@ void Return::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   // Drop receiver + arguments according to dynamic arguments size.
   __ DropArguments(params_size, TurboAssembler::kCountIncludesReceiver);
   __ Ret();
+}
+
+void BranchIfJSReceiver::SetValueLocationConstraints() {
+  UseRegister(condition_input());
+}
+void BranchIfJSReceiver::GenerateCode(MaglevAssembler* masm,
+                                      const ProcessingState& state) {
+  UseScratchRegisterScope temps(masm);
+  Register scratch = temps.AcquireX();
+  Register value = ToRegister(condition_input());
+  __ JumpIfSmi(value, if_false()->label());
+  __ LoadMap(scratch, value);
+  __ CompareInstanceType(scratch, scratch, FIRST_JS_RECEIVER_TYPE);
+  __ Branch(hs, if_true(), if_false(), state.next_block());
 }
 
 void BranchIfFloat64Compare::SetValueLocationConstraints() {
