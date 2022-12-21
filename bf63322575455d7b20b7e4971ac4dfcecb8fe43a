@@ -33,6 +33,29 @@
       "message": "PTAL,\n\n+cbruni for the sampling profiler",
       "revId": "bf63322575455d7b20b7e4971ac4dfcecb8fe43a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e0190c_b310956a",
+        "filename": "src/profiler/sampling-heap-profiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-12-21T08:37:36Z",
+      "side": 1,
+      "message": "Doesn\u0027t this render the previous two checks needless?\n\nBasically this is now `DCHECK(obj.is_null() || !obj-\u003eIsTheHole())`",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "bf63322575455d7b20b7e4971ac4dfcecb8fe43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
