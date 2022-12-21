@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77511d55_71bad7c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-21T00:55:10Z",
+      "side": 1,
+      "message": "PTAL. The test262 tests covered most cases, so I only added mjsunit tests for uncached external strings to test the runtime slow paths.",
+      "revId": "c6b186044ff5fade03f47ae3c1d912016c4b39c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
