@@ -857,15 +857,11 @@ Node* GraphAssembler::DebugBreak() {
 }
 
 Node* GraphAssembler::Unreachable() {
-  Node* result = UnreachableWithoutConnectToEnd();
+  Node* result =
+      AddNode(graph()->NewNode(common()->Unreachable(), effect(), control()));
   ConnectUnreachableToEnd();
   InitializeEffectControl(nullptr, nullptr);
   return result;
-}
-
-Node* GraphAssembler::UnreachableWithoutConnectToEnd() {
-  return AddNode(
-      graph()->NewNode(common()->Unreachable(), effect(), control()));
 }
 
 TNode<RawPtrT> GraphAssembler::StackSlot(int size, int alignment) {
