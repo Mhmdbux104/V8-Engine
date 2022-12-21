@@ -33,6 +33,24 @@
       "message": "Do you still want to land this?",
       "revId": "e77a4650f0a95e4014f4d0171194f90dbee56e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a79eb2_0478e16e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-12-21T09:56:03Z",
+      "side": 1,
+      "message": "Yeah, still a nice minor simplification. Rebasing.",
+      "parentUuid": "a84e5f4c_545856ea",
+      "revId": "e77a4650f0a95e4014f4d0171194f90dbee56e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
