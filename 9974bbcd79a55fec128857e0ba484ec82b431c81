@@ -69,6 +69,24 @@
       "parentUuid": "04585aa6_37123117",
       "revId": "9974bbcd79a55fec128857e0ba484ec82b431c81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725c99ae_83cc4bfb",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-12-21T10:57:57Z",
+      "side": 1,
+      "message": "Nope, just double-checking - if it\u0027s always applied, all good.",
+      "parentUuid": "3d8d7fec_8029a232",
+      "revId": "9974bbcd79a55fec128857e0ba484ec82b431c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
