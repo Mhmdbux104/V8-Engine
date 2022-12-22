@@ -16,6 +16,23 @@
       "message": "Clemens, PTAL.",
       "revId": "ca454215ecf1f8d9c78431ef4fe865b2019a99cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69994f5_86d15bea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-22T13:44:00Z",
+      "side": 1,
+      "message": "Thanks, LGTM. I just learned that we have both a CompileWasmImportCallWrapper and a CompileWasmToJsWrapper. That looks redundant, I am looking into cleaning that up.",
+      "revId": "ca454215ecf1f8d9c78431ef4fe865b2019a99cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
