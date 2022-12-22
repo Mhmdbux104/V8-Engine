@@ -1230,8 +1230,13 @@ Symbol Factory::NewSymbolInternal(AllocationType allocation) {
   int hash = isolate()->GenerateIdentityHash(Name::HashBits::kMax);
   symbol.set_raw_hash_field(
       Name::CreateHashFieldValue(hash, Name::HashFieldType::kHash));
-  symbol.set_description(read_only_roots().undefined_value(),
-                         SKIP_WRITE_BARRIER);
+  if (isolate()->read_only_heap()->init_complete()) {
+    symbol.set_description(read_only_roots().undefined_value(),
+                           SKIP_WRITE_BARRIER);
+  } else {
+    TaggedField<Object>::store(symbol, Symbol::kDescriptionOffset,
+                               read_only_roots().undefined_value());
+  }
   symbol.set_flags(0);
   DCHECK(!symbol.is_private());
   return symbol;
@@ -2076,8 +2081,8 @@ Map Factory::InitializeMap(Map map, InstanceType type, int instance_size,
   map.set_instance_type(type);
   ReadOnlyRoots ro_roots(roots);
   HeapObject raw_null_value = ro_roots.null_value();
-  map.set_prototype(raw_null_value, SKIP_WRITE_BARRIER);
-  map.set_constructor_or_back_pointer(raw_null_value, SKIP_WRITE_BARRIER);
+  map.set_prototype_early(raw_null_value, isolate());
+  map.set_constructor_or_back_pointer_early(raw_null_value, isolate());
   map.set_instance_size(instance_size);
   if (map.IsJSObjectMap()) {
     DCHECK(!ReadOnlyHeap::Contains(map));
