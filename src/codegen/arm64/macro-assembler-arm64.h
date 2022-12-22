@@ -2075,6 +2075,8 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   // that the new frame becomes the current frame.
   void EnterExitFrame(const Register& scratch, int extra_space,
                       StackFrame::Type frame_type);
+  void EnterExitFrame2(const Register& scratch, int extra_space,
+                       StackFrame::Type frame_type);
 
   // Leave the current exit frame, after a C function has returned to generated
   // (JavaScript) code.
@@ -2083,6 +2085,7 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   //  * The frame information is removed from the top frame.
   //  * The exit frame is dropped.
   void LeaveExitFrame(const Register& scratch, const Register& scratch2);
+  void LeaveExitFrame2(const Register& scratch, const Register& scratch2);
 
   // Load the global proxy from the current context.
   void LoadGlobalProxy(Register dst);

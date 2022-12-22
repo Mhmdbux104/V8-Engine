@@ -746,10 +746,64 @@ void MacroAssembler::CallRuntime(const Runtime::Function* f,
   // arguments passed in because it is constant. At some point we
   // should remove this need and make the runtime routine entry code
   // smarter.
-  Move(rax, num_arguments);
-  LoadAddress(rbx, ExternalReference::Create(f));
-  Handle<CodeT> code = CodeFactory::CEntry(isolate(), f->result_size);
-  Call(code, RelocInfo::CODE_TARGET);
+
+  if (V8_UNLIKELY(v8_flags.inline_centry_calls)) {
+    Move(rax, num_arguments);
+    Call(CodeFactory::CEntryPrologue(isolate(), f->result_size),
+         RelocInfo::CODE_TARGET);
+    Call(ExternalReference::Create(f));
+
+    // TODO: Here's the outlined epilogue call.
+    Call(CodeFactory::CEntryEpilogue(isolate(), f->result_size),
+         RelocInfo::CODE_TARGET);
+
+    // TODO: And the inlined epilogue call.
+    /* {
+#ifdef V8_TARGET_OS_WIN
+static const int kArgExtraStackSpace = 2;
+static const int kMaxRegisterResultSize = 1;
+#else
+static const int kArgExtraStackSpace = 0;
+static const int kMaxRegisterResultSize = 2;
+#endif  // V8_TARGET_OS_WIN
+
+      if (f->result_size > kMaxRegisterResultSize) {
+        // Read result values stored on stack. Result is stored
+        // above the the two Arguments object slots on Win64.
+        DCHECK_LE(f->result_size, 2);
+        movq(kReturnRegister0, StackSpaceOperand(kArgExtraStackSpace + 0));
+        movq(kReturnRegister1, StackSpaceOperand(kArgExtraStackSpace + 1));
+      }
+
+      // Result is in rax or rdx:rax - do not destroy these registers!
+      //
+      // r15: argv pointer (C callee-saved).
+
+      // Check result for exception sentinel.
+      Label call_epilogue, out;
+      CompareRoot(rax, RootIndex::kException);
+      j(equal, &call_epilogue);
+
+      DCHECK(!AreAliased(kReturnRegister0, kReturnRegister1, r15));
+
+      // Exit the JavaScript to C++ exit frame.
+      LeaveExitFrame(true);
+      popq(kScratchRegister);  // TODO: The unused old return address slot.
+      jmp(&out, Label::kNear);
+
+      bind(&call_epilogue);
+      // Exception handling is done in the out-of-line epilogue.
+      Call(CodeFactory::CEntryEpilogue(isolate(), f->result_size),
+           RelocInfo::CODE_TARGET);
+
+      bind(&out);
+    } */
+  } else {
+    Move(rax, num_arguments);
+    LoadAddress(rbx, ExternalReference::Create(f));
+    Handle<CodeT> code = CodeFactory::CEntry(isolate(), f->result_size);
+    Call(code, RelocInfo::CODE_TARGET);
+  }
 }
 
 void MacroAssembler::TailCallRuntime(Runtime::FunctionId fid) {
@@ -3165,8 +3219,7 @@ void TurboAssembler::AllocateStackSpace(int bytes) {
 }
 #endif
 
-void MacroAssembler::EnterExitFramePrologue(Register saved_rax_reg,
-                                            StackFrame::Type frame_type) {
+void MacroAssembler::EnterExitFramePrologue(StackFrame::Type frame_type) {
   ASM_CODE_COMMENT(this);
   DCHECK(frame_type == StackFrame::EXIT ||
          frame_type == StackFrame::BUILTIN_EXIT);
@@ -3186,10 +3239,6 @@ void MacroAssembler::EnterExitFramePrologue(Register saved_rax_reg,
   Push(Immediate(0));  // Saved entry sp, patched before call.
 
   // Save the frame pointer and the context in top.
-  if (saved_rax_reg != no_reg) {
-    movq(saved_rax_reg, rax);  // Backup rax in callee-save register.
-  }
-
   Store(
       ExternalReference::Create(IsolateAddressId::kCEntryFPAddress, isolate()),
       rbp);
@@ -3230,20 +3279,19 @@ void MacroAssembler::EnterExitFrameEpilogue(int arg_stack_space) {
 void MacroAssembler::EnterExitFrame(int arg_stack_space,
                                     StackFrame::Type frame_type) {
   ASM_CODE_COMMENT(this);
-  Register saved_rax_reg = r12;
-  EnterExitFramePrologue(saved_rax_reg, frame_type);
+  EnterExitFramePrologue(frame_type);
 
   // Set up argv in callee-saved register r15. It is reused in LeaveExitFrame,
   // so it must be retained across the C-call.
   int offset = StandardFrameConstants::kCallerSPOffset - kSystemPointerSize;
-  leaq(r15, Operand(rbp, saved_rax_reg, times_system_pointer_size, offset));
+  leaq(r15, Operand(rbp, rax, times_system_pointer_size, offset));
 
   EnterExitFrameEpilogue(arg_stack_space);
 }
 
 void MacroAssembler::EnterApiExitFrame(int arg_stack_space) {
   ASM_CODE_COMMENT(this);
-  EnterExitFramePrologue(no_reg, StackFrame::EXIT);
+  EnterExitFramePrologue(StackFrame::EXIT);
   EnterExitFrameEpilogue(arg_stack_space);
 }
 

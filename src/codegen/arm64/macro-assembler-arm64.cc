@@ -1825,12 +1825,21 @@ void MacroAssembler::CallRuntime(const Runtime::Function* f,
   // If f->nargs is -1, the function can accept a variable number of arguments.
   CHECK(f->nargs < 0 || f->nargs == num_arguments);
 
-  // Place the necessary arguments.
-  Mov(x0, num_arguments);
-  Mov(x1, ExternalReference::Create(f));
-
-  Handle<CodeT> code = CodeFactory::CEntry(isolate(), f->result_size);
-  Call(code, RelocInfo::CODE_TARGET);
+  if (V8_UNLIKELY(v8_flags.inline_centry_calls)) {
+    Mov(x0, num_arguments);
+    Call(CodeFactory::CEntryPrologue(isolate(), f->result_size),
+         RelocInfo::CODE_TARGET);
+    Mov(x23, ExternalReference::Create(f));
+    StoreReturnAddressAndCall(x23);
+    Call(CodeFactory::CEntryEpilogue(isolate(), f->result_size),
+         RelocInfo::CODE_TARGET);
+  } else {
+    // Place the necessary arguments.
+    Mov(x0, num_arguments);
+    Mov(x1, ExternalReference::Create(f));
+    Handle<CodeT> code = CodeFactory::CEntry(isolate(), f->result_size);
+    Call(code, RelocInfo::CODE_TARGET);
+  }
 }
 
 void MacroAssembler::JumpToExternalReference(const ExternalReference& builtin,
@@ -2958,6 +2967,70 @@ void MacroAssembler::EnterExitFrame(const Register& scratch, int extra_space,
   Str(scratch, MemOperand(fp, ExitFrameConstants::kSPOffset));
 }
 
+void MacroAssembler::EnterExitFrame2(const Register& scratch, int extra_space,
+                                     StackFrame::Type frame_type) {
+  ASM_CODE_COMMENT(this);
+  DCHECK(frame_type == StackFrame::EXIT ||
+         frame_type == StackFrame::BUILTIN_EXIT);
+
+  // Set up the new stack frame.
+#ifdef V8_ENABLE_CONTROL_FLOW_INTEGRITY
+  // TODO.
+  // Looks weird, but we want to store the signed lr value on the stack (for
+  // frame walks), yet keep lr itself unmodified.
+  Pacibsp();
+  Mov(scratch, lr);
+  Autibsp();
+#endif
+  Push(scratch, fp);
+  Mov(fp, sp);
+  Mov(scratch, StackFrame::TypeToMarker(frame_type));
+  Push(scratch, xzr);
+  //          fp[8]: CallerPC (lr)
+  //    fp -> fp[0]: CallerFP (old fp)
+  //          fp[-8]: STUB marker
+  //    sp -> fp[-16]: Space reserved for SPOffset.
+  static_assert((2 * kSystemPointerSize) ==
+                ExitFrameConstants::kCallerSPOffset);
+  static_assert((1 * kSystemPointerSize) ==
+                ExitFrameConstants::kCallerPCOffset);
+  static_assert((0 * kSystemPointerSize) ==
+                ExitFrameConstants::kCallerFPOffset);
+  static_assert((-2 * kSystemPointerSize) == ExitFrameConstants::kSPOffset);
+
+  // Save the frame pointer and context pointer in the top frame.
+  Mov(scratch,
+      ExternalReference::Create(IsolateAddressId::kCEntryFPAddress, isolate()));
+  Str(fp, MemOperand(scratch));
+  Mov(scratch,
+      ExternalReference::Create(IsolateAddressId::kContextAddress, isolate()));
+  Str(cp, MemOperand(scratch));
+
+  static_assert((-2 * kSystemPointerSize) ==
+                ExitFrameConstants::kLastExitFrameField);
+
+  // Round the number of space we need to claim to a multiple of two.
+  int slots_to_claim = RoundUp(extra_space + 1, 2);
+
+  // Reserve space for the return address and for user requested memory.
+  // We do this before aligning to make sure that we end up correctly
+  // aligned with the minimum of wasted space.
+  Claim(slots_to_claim, kXRegSize);
+  //         fp[8]: CallerPC (lr)
+  //   fp -> fp[0]: CallerFP (old fp)
+  //         fp[-8]: STUB marker
+  //         fp[-16]: Space reserved for SPOffset.
+  //         sp[8]: Extra space reserved for caller (if extra_space != 0).
+  //   sp -> sp[0]: Space reserved for the return address.
+
+  // ExitFrame::GetStateForFramePointer expects to find the return address at
+  // the memory address immediately below the pointer stored in SPOffset.
+  // It is not safe to derive much else from SPOffset, because the size of the
+  // padding can vary.
+  Add(scratch, sp, kXRegSize);
+  Str(scratch, MemOperand(fp, ExitFrameConstants::kSPOffset));
+}
+
 // Leave the current exit frame.
 void MacroAssembler::LeaveExitFrame(const Register& scratch,
                                     const Register& scratch2) {
@@ -2986,6 +3059,37 @@ void MacroAssembler::LeaveExitFrame(const Register& scratch,
   //         fp[...]: The rest of the frame.
   Mov(sp, fp);
   Pop<TurboAssembler::kAuthLR>(fp, lr);
+}
+
+void MacroAssembler::LeaveExitFrame2(const Register& scratch,
+                                     const Register& scratch2) {
+  ASM_CODE_COMMENT(this);
+
+  // Restore the context pointer from the top frame.
+  Mov(scratch,
+      ExternalReference::Create(IsolateAddressId::kContextAddress, isolate()));
+  Ldr(cp, MemOperand(scratch));
+
+  if (v8_flags.debug_code) {
+    // Also emit debug code to clear the cp in the top frame.
+    Mov(scratch2, Operand(Context::kInvalidContext));
+    Mov(scratch, ExternalReference::Create(IsolateAddressId::kContextAddress,
+                                           isolate()));
+    Str(scratch2, MemOperand(scratch));
+  }
+  // Clear the frame pointer from the top frame.
+  Mov(scratch,
+      ExternalReference::Create(IsolateAddressId::kCEntryFPAddress, isolate()));
+  Str(xzr, MemOperand(scratch));
+
+  // Pop the exit frame.
+  //         fp[8]: CallerPC (lr)
+  //   fp -> fp[0]: CallerFP (old fp)
+  //         fp[...]: The rest of the frame.
+  Mov(sp, fp);
+  // TODO.
+  // Pop<TurboAssembler::kAuthLR>(fp, lr);
+  Pop(fp, scratch);
 }
 
 void MacroAssembler::LoadGlobalProxy(Register dst) {
