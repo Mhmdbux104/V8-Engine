@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc9855da_053ebdd4",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-22T13:06:52Z",
+      "side": 1,
+      "message": "Can you do a manual run of testing a debug build with this adding -v to run-tests.py and ensuring that those flags are still passed?\n\nOur testing here is far from robust. E.g. if there\u0027s anything wrong with the code above, we\u0027d silently stop passing the --verify-heap and --enable-slow-asserts. \n\nThere\u0027s no test that checks that those flags were passed when they should. Any idea how to test this better and how to secure against that scenario?",
+      "range": {
+        "startLine": 390,
+        "startChar": 6,
+        "endLine": 390,
+        "endChar": 53
+      },
+      "revId": "6204fe30472cb03e367ad697589aa074ed2bb588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
