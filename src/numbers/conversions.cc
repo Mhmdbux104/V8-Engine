@@ -85,6 +85,24 @@ class SimpleStringBuilder {
     position_ += n;
   }
 
+  // Same as AddSubstring, but also assumes:
+  //
+  //  - Reading 24 bytes from the input must not cause a buffer overrun.
+  //  - Writing 24 bytes to the output must not cause a buffer overrun.
+  //  - n is at most 24.
+  //
+  // This is significantly faster than AddSubstring().
+  void AddSubstringAllowingOverrun(const char* s, int n) {
+    DCHECK(!is_finalized() && position_ + 24 <= buffer_.length());
+    DCHECK_LE(n, strlen(s));
+    char* dst = &buffer_[position_];
+    const char* src = s;
+    memcpy(dst, src, 8);
+    memcpy(dst + 8, src + 8, 8);
+    memcpy(dst + 16, src + 16, 8);
+    position_ += n;
+  }
+
   // Add character padding to the builder. If count is non-positive,
   // nothing is added to the builder.
   void AddPadding(char c, int count) {
@@ -1075,43 +1093,48 @@ const char* DoubleToCString(double v, base::Vector<char> buffer) {
         // (see ES section 7.1.12.1 #sec-tostring-applied-to-the-number-type)
         return IntToCString(FastD2I(v), buffer);
       }
-      SimpleStringBuilder builder(buffer.begin(), buffer.length());
       int decimal_point;
       int sign;
       const int kV8DtoaBufferCapacity = base::kBase10MaximalLength + 1;
-      char decimal_rep[kV8DtoaBufferCapacity];
+      static_assert(base::kBase10MaximalLength <= 24);
+      char decimal_rep[kV8DtoaBufferCapacity +
+                       24];  // +24 for AddSubstringAllowingOverrun().
       int length;
 
       base::DoubleToAscii(
           v, base::DTOA_SHORTEST, 0,
           base::Vector<char>(decimal_rep, kV8DtoaBufferCapacity), &sign,
           &length, &decimal_point);
+      DCHECK_LE(length, 24);
+
+      SimpleStringBuilder builder(buffer.begin(), buffer.length());
 
       if (sign) builder.AddCharacter('-');
 
       if (length <= decimal_point && decimal_point <= 21) {
         // ECMA-262 section 9.8.1 step 6.
-        builder.AddString(decimal_rep);
+        builder.AddSubstringAllowingOverrun(decimal_rep, length);
         builder.AddPadding('0', decimal_point - length);
 
       } else if (0 < decimal_point && decimal_point <= 21) {
         // ECMA-262 section 9.8.1 step 7.
-        builder.AddSubstring(decimal_rep, decimal_point);
+        builder.AddSubstringAllowingOverrun(decimal_rep, decimal_point);
         builder.AddCharacter('.');
-        builder.AddString(decimal_rep + decimal_point);
+        builder.AddSubstringAllowingOverrun(decimal_rep + decimal_point,
+                                            length - decimal_point);
 
       } else if (decimal_point <= 0 && decimal_point > -6) {
         // ECMA-262 section 9.8.1 step 8.
-        builder.AddString("0.");
+        builder.AddSubstring("0.", 2);
         builder.AddPadding('0', -decimal_point);
-        builder.AddString(decimal_rep);
+        builder.AddSubstringAllowingOverrun(decimal_rep, length);
 
       } else {
         // ECMA-262 section 9.8.1 step 9 and 10 combined.
         builder.AddCharacter(decimal_rep[0]);
         if (length != 1) {
           builder.AddCharacter('.');
-          builder.AddString(decimal_rep + 1);
+          builder.AddSubstringAllowingOverrun(decimal_rep + 1, length - 1);
         }
         builder.AddCharacter('e');
         builder.AddCharacter((decimal_point >= 0) ? '+' : '-');
