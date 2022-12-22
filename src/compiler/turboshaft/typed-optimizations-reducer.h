@@ -16,6 +16,8 @@ template <typename Next>
 class TypedOptimizationsReducerImpl : public Next {
  public:
   using Next::Asm;
+  //  using typename Next::ArgT;
+
   template <typename... Args>
   explicit TypedOptimizationsReducerImpl(const std::tuple<Args...>& args)
       : Next(args), types_(Asm().output_graph().operation_types()) {}
