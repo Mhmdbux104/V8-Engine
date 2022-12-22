@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075adaee_7b720a55",
+        "filename": "src/heap/read-only-heap-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-12-22T12:56:29Z",
+      "side": 1,
+      "message": "Is the current code already faster than the previous branching version? When do you plan to change to a DCHECK?",
+      "revId": "65deedd6f9ec886a607434792c5cc5f568a9a2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef2f644_0fc6d2a5",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-12-22T12:56:29Z",
+      "side": 1,
+      "message": "nit: const",
+      "revId": "65deedd6f9ec886a607434792c5cc5f568a9a2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52711b01_f76f0e2b",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-12-22T12:56:29Z",
+      "side": 1,
+      "message": "Perhaps a comment why the unchecked_cast is required here.",
+      "revId": "65deedd6f9ec886a607434792c5cc5f568a9a2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e8126d_7554732e",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-12-22T12:56:29Z",
+      "side": 1,
+      "message": "and here",
+      "revId": "65deedd6f9ec886a607434792c5cc5f568a9a2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
