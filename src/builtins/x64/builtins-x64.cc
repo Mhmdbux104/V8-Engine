@@ -4506,6 +4506,34 @@ void Builtins::Generate_WasmOnStackReplace(MacroAssembler* masm) {
 
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+namespace {
+
+#ifdef V8_TARGET_OS_WIN
+  // Windows 64-bit ABI passes arguments in rcx, rdx, r8, r9. It requires the
+  // stack to be aligned to 16 bytes. It only allows a single-word to be
+  // returned in register rax. Larger return sizes must be written to an address
+  // passed as a hidden first argument.
+static const Register kCCallArg0 = rcx;
+static const Register kCCallArg1 = rdx;
+static const Register kCCallArg2 = r8;
+static const Register kCCallArg3 = r9;
+static const int kArgExtraStackSpace = 2;
+static const int kMaxRegisterResultSize = 1;
+#else
+  // GCC / Clang passes arguments in rdi, rsi, rdx, rcx, r8, r9. Simple results
+  // are returned in rax, and a struct of two pointers are returned in rax+rdx.
+  // Larger return sizes must be written to an address passed as a hidden first
+  // argument.
+static const Register kCCallArg0 = rdi;
+static const Register kCCallArg1 = rsi;
+static const Register kCCallArg2 = rdx;
+static const Register kCCallArg3 = rcx;
+static const int kArgExtraStackSpace = 0;
+static const int kMaxRegisterResultSize = 2;
+#endif  // V8_TARGET_OS_WIN
+
+}  // namespace
+
 void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
                                ArgvMode argv_mode, bool builtin_exit_frame) {
   // rax: number of arguments including receiver
@@ -4517,49 +4545,30 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   // If argv_mode == ArgvMode::kRegister:
   // r15: pointer to the first argument
 
-#ifdef V8_TARGET_OS_WIN
-  // Windows 64-bit ABI passes arguments in rcx, rdx, r8, r9. It requires the
-  // stack to be aligned to 16 bytes. It only allows a single-word to be
-  // returned in register rax. Larger return sizes must be written to an address
-  // passed as a hidden first argument.
-  const Register kCCallArg0 = rcx;
-  const Register kCCallArg1 = rdx;
-  const Register kCCallArg2 = r8;
-  const Register kCCallArg3 = r9;
-  const int kArgExtraStackSpace = 2;
-  const int kMaxRegisterResultSize = 1;
-#else
-  // GCC / Clang passes arguments in rdi, rsi, rdx, rcx, r8, r9. Simple results
-  // are returned in rax, and a struct of two pointers are returned in rax+rdx.
-  // Larger return sizes must be written to an address passed as a hidden first
-  // argument.
-  const Register kCCallArg0 = rdi;
-  const Register kCCallArg1 = rsi;
-  const Register kCCallArg2 = rdx;
-  const Register kCCallArg3 = rcx;
-  const int kArgExtraStackSpace = 0;
-  const int kMaxRegisterResultSize = 2;
-#endif  // V8_TARGET_OS_WIN
+  DCHECK(!AreAliased(kCCallArg0, kCCallArg1, kCCallArg2, kCCallArg3, rax, r15,
+                     rbx));
 
   // Enter the exit frame that transitions from JavaScript to C++.
-  int arg_stack_space =
+  // TODO(jgruber): If my understanding is correct, kArgExtraStackSpace is
+  // unnecessary. It's intended as stack slots for the case of multiple return
+  // values, but we already consider result_size within arg_stack_space below.
+  const int arg_stack_space =
       kArgExtraStackSpace +
       (result_size <= kMaxRegisterResultSize ? 0 : result_size);
   if (argv_mode == ArgvMode::kRegister) {
     DCHECK(!builtin_exit_frame);
     __ EnterApiExitFrame(arg_stack_space);
-    // Move argc into r12 (argv is already in r15).
-    __ movq(r12, rax);
   } else {
+    // Initializes r15 to point at stack arguments.
     __ EnterExitFrame(arg_stack_space, builtin_exit_frame
                                            ? StackFrame::BUILTIN_EXIT
                                            : StackFrame::EXIT);
   }
 
+  // rax: number of arguments including receiver
   // rbx: pointer to builtin function  (C callee-saved).
   // rbp: frame pointer of exit frame  (restored after C call).
   // rsp: stack pointer (restored after C call).
-  // r12: number of arguments including receiver (C callee-saved).
   // r15: argv pointer (C callee-saved).
 
   // Check stack alignment.
@@ -4572,7 +4581,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   if (result_size <= kMaxRegisterResultSize) {
     // Pass a pointer to the Arguments object as the first argument.
     // Return result in single register (rax), or a register pair (rax, rdx).
-    __ movq(kCCallArg0, r12);  // argc.
+    __ movq(kCCallArg0, rax);  // argc.
     __ movq(kCCallArg1, r15);  // argv.
     __ Move(kCCallArg2, ExternalReference::isolate_address(masm->isolate()));
   } else {
@@ -4580,7 +4589,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
     // Pass a pointer to the result location as the first argument.
     __ leaq(kCCallArg0, StackSpaceOperand(kArgExtraStackSpace));
     // Pass a pointer to the Arguments object as the second argument.
-    __ movq(kCCallArg1, r12);  // argc.
+    __ movq(kCCallArg1, rax);  // argc.
     __ movq(kCCallArg2, r15);  // argv.
     __ Move(kCCallArg3, ExternalReference::isolate_address(masm->isolate()));
   }
@@ -4617,6 +4626,194 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
 
   // Exit the JavaScript to C++ exit frame.
   __ LeaveExitFrame(argv_mode == ArgvMode::kStack);
+  __ ret(0);
+
+  // Handling of exception.
+  __ bind(&exception_returned);
+
+  ExternalReference pending_handler_context_address = ExternalReference::Create(
+      IsolateAddressId::kPendingHandlerContextAddress, masm->isolate());
+  ExternalReference pending_handler_entrypoint_address =
+      ExternalReference::Create(
+          IsolateAddressId::kPendingHandlerEntrypointAddress, masm->isolate());
+  ExternalReference pending_handler_fp_address = ExternalReference::Create(
+      IsolateAddressId::kPendingHandlerFPAddress, masm->isolate());
+  ExternalReference pending_handler_sp_address = ExternalReference::Create(
+      IsolateAddressId::kPendingHandlerSPAddress, masm->isolate());
+
+  // Ask the runtime for help to determine the handler. This will set rax to
+  // contain the current pending exception, don't clobber it.
+  ExternalReference find_handler =
+      ExternalReference::Create(Runtime::kUnwindAndFindExceptionHandler);
+  {
+    FrameScope scope(masm, StackFrame::MANUAL);
+    __ Move(arg_reg_1, 0);  // argc.
+    __ Move(arg_reg_2, 0);  // argv.
+    __ Move(arg_reg_3, ExternalReference::isolate_address(masm->isolate()));
+    __ PrepareCallCFunction(3);
+    __ CallCFunction(find_handler, 3);
+  }
+
+#ifdef V8_ENABLE_CET_SHADOW_STACK
+  // Drop frames from the shadow stack.
+  ExternalReference num_frames_above_pending_handler_address =
+      ExternalReference::Create(
+          IsolateAddressId::kNumFramesAbovePendingHandlerAddress,
+          masm->isolate());
+  __ movq(rcx, masm->ExternalReferenceAsOperand(
+                   num_frames_above_pending_handler_address));
+  __ IncsspqIfSupported(rcx, kScratchRegister);
+#endif  // V8_ENABLE_CET_SHADOW_STACK
+
+  // Retrieve the handler context, SP and FP.
+  __ movq(rsi,
+          masm->ExternalReferenceAsOperand(pending_handler_context_address));
+  __ movq(rsp, masm->ExternalReferenceAsOperand(pending_handler_sp_address));
+  __ movq(rbp, masm->ExternalReferenceAsOperand(pending_handler_fp_address));
+
+  // If the handler is a JS frame, restore the context to the frame. Note that
+  // the context will be set to (rsi == 0) for non-JS frames.
+  Label skip;
+  __ testq(rsi, rsi);
+  __ j(zero, &skip, Label::kNear);
+  __ movq(Operand(rbp, StandardFrameConstants::kContextOffset), rsi);
+  __ bind(&skip);
+
+  // Clear c_entry_fp, like we do in `LeaveExitFrame`.
+  ExternalReference c_entry_fp_address = ExternalReference::Create(
+      IsolateAddressId::kCEntryFPAddress, masm->isolate());
+  Operand c_entry_fp_operand =
+      masm->ExternalReferenceAsOperand(c_entry_fp_address);
+  __ movq(c_entry_fp_operand, Immediate(0));
+
+  // Compute the handler entry address and jump to it.
+  __ movq(rdi,
+          masm->ExternalReferenceAsOperand(pending_handler_entrypoint_address));
+  __ jmp(rdi);
+}
+
+void Builtins::Generate_CEntryPrologue(MacroAssembler* masm, int result_size,
+                                       ArgvMode argv_mode,
+                                       bool builtin_exit_frame) {
+  // rax: number of arguments including receiver
+  // rbx: pointer to C function  (C callee-saved)
+  // rbp: frame pointer of calling JS frame (restored after C call)
+  // rsp: stack pointer  (restored after C call)
+  // rsi: current context (restored)
+  //
+  // If argv_mode == ArgvMode::kRegister:
+  // r15: pointer to the first argument
+
+  // TODO: rbx is not needed.
+  const Register return_address = r12;
+  DCHECK(!AreAliased(kCCallArg0, kCCallArg1, kCCallArg2, kCCallArg3, rax, r15,
+                     rbx, return_address));
+
+  // It'll be pushed again below after the exit frame has been set up.
+  // TODO: Tricky. The ret address is needed for frame walks, but in other
+  // places we expect only tagged contents in this stack slot (why?).
+  // __ PopReturnAddressTo(return_address);
+  // __ pushq(Immediate(0x42));  // Leave 0 in the slot.
+  __ movq(return_address, Operand(rsp, 0));
+
+  // Enter the exit frame that transitions from JavaScript to C++.
+  // TODO(jgruber): If my understanding is correct, kArgExtraStackSpace is
+  // unnecessary. It's intended as stack slots for the case of multiple return
+  // values, but we already consider result_size within arg_stack_space below.
+  const int arg_stack_space =
+      kArgExtraStackSpace +
+      (result_size <= kMaxRegisterResultSize ? 0 : result_size);
+  if (argv_mode == ArgvMode::kRegister) {
+    DCHECK(!builtin_exit_frame);
+    __ EnterApiExitFrame(arg_stack_space);
+  } else {
+    // Initializes r15 to point at stack arguments.
+    __ EnterExitFrame(arg_stack_space, builtin_exit_frame
+                                           ? StackFrame::BUILTIN_EXIT
+                                           : StackFrame::EXIT);
+  }
+
+  // rax: number of arguments including receiver
+  // rbx: pointer to builtin function  (C callee-saved).
+  // rbp: frame pointer of exit frame  (restored after C call).
+  // rsp: stack pointer (restored after C call).
+  // r15: argv pointer (C callee-saved).
+
+  // Check stack alignment.
+  if (v8_flags.debug_code) {
+    __ CheckStackAlignment();
+  }
+
+  __ PushReturnAddressFrom(return_address);
+
+  // Call C function. The arguments object will be created by stubs declared by
+  // DECLARE_RUNTIME_FUNCTION().
+  if (result_size <= kMaxRegisterResultSize) {
+    // Pass a pointer to the Arguments object as the first argument.
+    // Return result in single register (rax), or a register pair (rax, rdx).
+    __ movq(kCCallArg0, rax);  // argc.
+    __ movq(kCCallArg1, r15);  // argv.
+    __ Move(kCCallArg2, ExternalReference::isolate_address(masm->isolate()));
+  } else {
+    DCHECK_LE(result_size, 2);
+    // Pass a pointer to the result location as the first argument.
+    __ leaq(kCCallArg0, StackSpaceOperand(kArgExtraStackSpace));
+    // Pass a pointer to the Arguments object as the second argument.
+    __ movq(kCCallArg1, rax);  // argc.
+    __ movq(kCCallArg2, r15);  // argv.
+    __ Move(kCCallArg3, ExternalReference::isolate_address(masm->isolate()));
+  }
+
+  // After this `ret`, the return address has been popped but the new exit
+  // frame remains set up on the stack.
+
+  __ ret(0);
+}
+
+void Builtins::Generate_CEntryEpilogue(MacroAssembler* masm, int result_size,
+                                       ArgvMode argv_mode) {
+  if (result_size > kMaxRegisterResultSize) {
+    // Read result values stored on stack. Result is stored
+    // above the the two Arguments object slots on Win64.
+    DCHECK_LE(result_size, 2);
+    __ movq(kReturnRegister0, StackSpaceOperand(kArgExtraStackSpace + 0));
+    __ movq(kReturnRegister1, StackSpaceOperand(kArgExtraStackSpace + 1));
+  }
+
+  // Result is in rax or rdx:rax - do not destroy these registers!
+  //
+  // r15: argv pointer (C callee-saved).
+
+  // Check result for exception sentinel.
+  Label exception_returned;
+  __ CompareRoot(rax, RootIndex::kException);
+  __ j(equal, &exception_returned);
+
+  // Check that there is no pending exception, otherwise we
+  // should have returned the exception sentinel.
+  if (v8_flags.debug_code) {
+    Label okay;
+    __ LoadRoot(kScratchRegister, RootIndex::kTheHoleValue);
+    ExternalReference pending_exception_address = ExternalReference::Create(
+        IsolateAddressId::kPendingExceptionAddress, masm->isolate());
+    Operand pending_exception_operand =
+        masm->ExternalReferenceAsOperand(pending_exception_address);
+    __ cmp_tagged(kScratchRegister, pending_exception_operand);
+    __ j(equal, &okay, Label::kNear);
+    __ int3();
+    __ bind(&okay);
+  }
+
+  const Register return_address = r12;
+  DCHECK(!AreAliased(kReturnRegister0, kReturnRegister1, r15, return_address));
+
+  // It'll be pushed again below after the exit frame has been torn down.
+  __ PopReturnAddressTo(return_address);
+
+  // Exit the JavaScript to C++ exit frame.
+  __ LeaveExitFrame(argv_mode == ArgvMode::kStack);
+  __ popq(kScratchRegister);  // TODO: The unused old return address slot.
+  __ PushReturnAddressFrom(return_address);
   __ ret(0);
 
   // Handling of exception.

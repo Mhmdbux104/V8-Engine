@@ -1081,6 +1081,17 @@ namespace internal {
   ASM(CEntry_Return2_ArgvOnStack_NoBuiltinExit, CEntryDummy)                   \
   ASM(DirectCEntry, CEntryDummy)                                               \
                                                                                \
+  ASM(CEntryPrologue_Return1_ArgvInRegister_NoBuiltinExit, CEntryDummy)        \
+  ASM(CEntryPrologue_Return1_ArgvOnStack_BuiltinExit, CEntry1ArgvOnStack)      \
+  ASM(CEntryPrologue_Return1_ArgvOnStack_NoBuiltinExit, CEntryDummy)           \
+  ASM(CEntryPrologue_Return2_ArgvInRegister_NoBuiltinExit, CEntryDummy)        \
+  ASM(CEntryPrologue_Return2_ArgvOnStack_BuiltinExit, CEntryDummy)             \
+  ASM(CEntryPrologue_Return2_ArgvOnStack_NoBuiltinExit, CEntryDummy)           \
+  ASM(CEntryEpilogue_Return1_ArgvInRegister, CEntryDummy)                      \
+  ASM(CEntryEpilogue_Return1_ArgvOnStack, CEntryDummy)                         \
+  ASM(CEntryEpilogue_Return2_ArgvInRegister, CEntryDummy)                      \
+  ASM(CEntryEpilogue_Return2_ArgvOnStack, CEntryDummy)                         \
+                                                                               \
   /* String helpers */                                                         \
   TFS(StringAdd_CheckNone, kLeft, kRight)                                      \
   TFS(SubString, kString, kFrom, kTo)                                          \

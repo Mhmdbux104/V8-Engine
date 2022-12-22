@@ -221,6 +221,11 @@ class Builtins {
 
   static void Generate_CEntry(MacroAssembler* masm, int result_size,
                               ArgvMode argv_mode, bool builtin_exit_frame);
+  static void Generate_CEntryPrologue(MacroAssembler* masm, int result_size,
+                                      ArgvMode argv_mode,
+                                      bool builtin_exit_frame);
+  static void Generate_CEntryEpilogue(MacroAssembler* masm, int result_size,
+                                      ArgvMode argv_mode);
 
   static bool AllowDynamicFunction(Isolate* isolate, Handle<JSFunction> target,
                                    Handle<JSObject> target_global_proxy);
