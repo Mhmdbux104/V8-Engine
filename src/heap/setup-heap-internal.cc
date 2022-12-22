@@ -91,6 +91,7 @@ bool SetupIsolateDelegate::SetupHeapInternal(Isolate* isolate) {
   auto heap = isolate->heap();
   if (!isolate->read_only_heap()->init_complete()) {
     if (!heap->CreateReadOnlyHeapObjects()) return false;
+    isolate->read_only_heap()->OnCreateHeapObjectsComplete(isolate);
   }
 #ifdef DEBUG
   auto ro_size = heap->read_only_space()->Size();
@@ -249,8 +250,7 @@ void Heap::FinalizePartialMap(Map map) {
   map.set_dependent_code(DependentCode::empty_dependent_code(roots));
   map.set_raw_transitions(MaybeObject::FromSmi(Smi::zero()));
   map.SetInstanceDescriptors(isolate(), roots.empty_descriptor_array(), 0);
-  map.set_prototype(roots.null_value());
-  map.set_constructor_or_back_pointer(roots.null_value());
+  map.init_prototype_and_constructor_or_back_pointer(roots);
 }
 
 AllocationResult Heap::Allocate(Handle<Map> map,
@@ -599,10 +599,10 @@ bool Heap::CreateInitialReadOnlyMaps() {
         ArrayList::SizeFor(ArrayList::kFirstIndex), AllocationType::kReadOnly);
     if (!alloc.To(&obj)) return false;
     obj.set_map_after_allocation(roots.array_list_map(), SKIP_WRITE_BARRIER);
-    ArrayList::cast(obj).set_length(ArrayList::kFirstIndex);
-    ArrayList::cast(obj).SetLength(0);
+    ArrayList::unchecked_cast(obj).set_length(ArrayList::kFirstIndex);
+    ArrayList::unchecked_cast(obj).SetLength(0);
   }
-  set_empty_array_list(ArrayList::cast(obj));
+  set_empty_array_list(ArrayList::unchecked_cast(obj));
 
   {
     AllocationResult alloc =
@@ -1023,7 +1023,7 @@ void Heap::CreateInitialMutableObjects() {
   set_number_string_cache(*factory->NewFixedArray(
       kInitialNumberStringCacheSize * 2, AllocationType::kOld));
 
-  set_basic_block_profiling_data(roots.empty_array_list());
+  set_basic_block_profiling_data(roots.unchecked_empty_array_list());
 
   // Allocate cache for string split and regexp-multiple.
   set_string_split_cache(*factory->NewFixedArray(

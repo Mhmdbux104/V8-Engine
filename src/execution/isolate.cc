@@ -4512,11 +4512,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   {
     CodePageCollectionMemoryModificationScope modification_scope(heap());
 
-    if (create_heap_objects) {
-      if (!setup_up_existing_read_only_roots) {
-        read_only_heap_->OnCreateHeapObjectsComplete(this);
-      }
-    } else {
+    if (!create_heap_objects) {
       SharedHeapDeserializer shared_heap_deserializer(
           this, shared_heap_snapshot_data, can_rehash);
       shared_heap_deserializer.DeserializeIntoIsolate();
