@@ -486,6 +486,9 @@ DEFINE_BOOL(maglev_function_context_specialization, true,
             "enable function context specialization in maglev")
 DEFINE_BOOL(maglev_ool_prologue, false, "use the Maglev out of line prologue")
 
+DEFINE_BOOL(inline_centry_calls, true,
+            "inline the actual call to the C target in the CEntry sequence")
+
 #if ENABLE_SPARKPLUG
 DEFINE_WEAK_IMPLICATION(future, flush_baseline_code)
 #endif
@@ -1457,7 +1460,7 @@ DEFINE_BOOL(compact_on_every_full_gc, false,
 DEFINE_BOOL(compact_with_stack, true,
             "Perform compaction when finalizing a full GC with stack")
 DEFINE_BOOL(
-    compact_code_space_with_stack, true,
+    compact_code_space_with_stack, false,
     "Perform code space compaction when finalizing a full GC with stack")
 DEFINE_BOOL(shortcut_strings_with_stack, true,
             "Shortcut Strings during GC with stack")

@@ -32,6 +32,12 @@ class V8_EXPORT_PRIVATE CodeFactory final {
                               ArgvMode argv_mode = ArgvMode::kStack,
                               bool builtin_exit_frame = false);
 
+  static Handle<CodeT> CEntryPrologue(Isolate* isolate, int result_size = 1,
+                                      ArgvMode argv_mode = ArgvMode::kStack,
+                                      bool builtin_exit_frame = false);
+  static Handle<CodeT> CEntryEpilogue(Isolate* isolate, int result_size = 1,
+                                      ArgvMode argv_mode = ArgvMode::kStack);
+
   // Initial states for ICs.
   static Callable LoadGlobalIC(Isolate* isolate, TypeofMode typeof_mode);
   static Callable LoadGlobalICInOptimizedCode(Isolate* isolate,

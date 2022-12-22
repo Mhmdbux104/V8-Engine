@@ -1100,6 +1100,77 @@ static void DebugPrintImpl(MaybeObject maybe_object, std::ostream& os) {
   os << std::endl;
 }
 
+RUNTIME_FUNCTION(Runtime_Nop) {
+  SealHandleScope shs(isolate);
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+#define DEF_NOP(n) \
+RUNTIME_FUNCTION(Runtime_Nop##n) { \
+  SealHandleScope shs(isolate); \
+  return ReadOnlyRoots(isolate).undefined_value(); \
+}
+DEF_NOP(00)
+DEF_NOP(01)
+DEF_NOP(02)
+DEF_NOP(03)
+DEF_NOP(04)
+DEF_NOP(05)
+DEF_NOP(06)
+DEF_NOP(07)
+DEF_NOP(08)
+DEF_NOP(09)
+DEF_NOP(10)
+DEF_NOP(11)
+DEF_NOP(12)
+DEF_NOP(13)
+DEF_NOP(14)
+DEF_NOP(15)
+DEF_NOP(16)
+DEF_NOP(17)
+DEF_NOP(18)
+DEF_NOP(19)
+DEF_NOP(20)
+DEF_NOP(21)
+DEF_NOP(22)
+DEF_NOP(23)
+DEF_NOP(24)
+DEF_NOP(25)
+DEF_NOP(26)
+DEF_NOP(27)
+DEF_NOP(28)
+DEF_NOP(29)
+DEF_NOP(30)
+DEF_NOP(31)
+DEF_NOP(32)
+DEF_NOP(33)
+DEF_NOP(34)
+DEF_NOP(35)
+DEF_NOP(36)
+DEF_NOP(37)
+DEF_NOP(38)
+DEF_NOP(39)
+DEF_NOP(40)
+DEF_NOP(41)
+DEF_NOP(42)
+DEF_NOP(43)
+DEF_NOP(44)
+DEF_NOP(45)
+DEF_NOP(46)
+DEF_NOP(47)
+DEF_NOP(48)
+DEF_NOP(49)
+DEF_NOP(50)
+DEF_NOP(51)
+DEF_NOP(52)
+DEF_NOP(53)
+DEF_NOP(54)
+DEF_NOP(55)
+DEF_NOP(56)
+DEF_NOP(57)
+DEF_NOP(58)
+DEF_NOP(59)
+
 RUNTIME_FUNCTION(Runtime_DebugPrint) {
   SealHandleScope shs(isolate);
 

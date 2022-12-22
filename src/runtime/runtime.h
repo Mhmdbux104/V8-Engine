@@ -503,6 +503,67 @@ namespace internal {
   F(CurrentFrameIsTurbofan, 0, 1)             \
   F(DebugPrint, -1, 1)                        \
   F(DebugPrintPtr, 1, 1)                      \
+  F(Nop, 0, 1)                                \
+  F(Nop00, 0, 1)                                \
+  F(Nop01, 0, 1)                                \
+  F(Nop02, 0, 1)                                \
+  F(Nop03, 0, 1)                                \
+  F(Nop04, 0, 1)                                \
+  F(Nop05, 0, 1)                                \
+  F(Nop06, 0, 1)                                \
+  F(Nop07, 0, 1)                                \
+  F(Nop08, 0, 1)                                \
+  F(Nop09, 0, 1)                                \
+  F(Nop10, 0, 1)                                \
+  F(Nop11, 0, 1)                                \
+  F(Nop12, 0, 1)                                \
+  F(Nop13, 0, 1)                                \
+  F(Nop14, 0, 1)                                \
+  F(Nop15, 0, 1)                                \
+  F(Nop16, 0, 1)                                \
+  F(Nop17, 0, 1)                                \
+  F(Nop18, 0, 1)                                \
+  F(Nop19, 0, 1)                                \
+  F(Nop20, 0, 1)                                \
+  F(Nop21, 0, 1)                                \
+  F(Nop22, 0, 1)                                \
+  F(Nop23, 0, 1)                                \
+  F(Nop24, 0, 1)                                \
+  F(Nop25, 0, 1)                                \
+  F(Nop26, 0, 1)                                \
+  F(Nop27, 0, 1)                                \
+  F(Nop28, 0, 1)                                \
+  F(Nop29, 0, 1)                                \
+  F(Nop30, 0, 1)                                \
+  F(Nop31, 0, 1)                                \
+  F(Nop32, 0, 1)                                \
+  F(Nop33, 0, 1)                                \
+  F(Nop34, 0, 1)                                \
+  F(Nop35, 0, 1)                                \
+  F(Nop36, 0, 1)                                \
+  F(Nop37, 0, 1)                                \
+  F(Nop38, 0, 1)                                \
+  F(Nop39, 0, 1)                                \
+  F(Nop40, 0, 1)                                \
+  F(Nop41, 0, 1)                                \
+  F(Nop42, 0, 1)                                \
+  F(Nop43, 0, 1)                                \
+  F(Nop44, 0, 1)                                \
+  F(Nop45, 0, 1)                                \
+  F(Nop46, 0, 1)                                \
+  F(Nop47, 0, 1)                                \
+  F(Nop48, 0, 1)                                \
+  F(Nop49, 0, 1)                                \
+  F(Nop50, 0, 1)                                \
+  F(Nop51, 0, 1)                                \
+  F(Nop52, 0, 1)                                \
+  F(Nop53, 0, 1)                                \
+  F(Nop54, 0, 1)                                \
+  F(Nop55, 0, 1)                                \
+  F(Nop56, 0, 1)                                \
+  F(Nop57, 0, 1)                                \
+  F(Nop58, 0, 1)                                \
+  F(Nop59, 0, 1)                                \
   F(DebugTrace, 0, 1)                         \
   F(DebugTrackRetainingPath, -1, 1)           \
   F(DeoptimizeFunction, 1, 1)                 \

@@ -44,6 +44,58 @@ Handle<CodeT> CodeFactory::CEntry(Isolate* isolate, int result_size,
 }
 
 // static
+Handle<CodeT> CodeFactory::CEntryPrologue(Isolate* isolate, int result_size,
+                                          ArgvMode argv_mode,
+                                          bool builtin_exit_frame) {
+  // Aliases for readability below.
+  const int rs = result_size;
+  const ArgvMode am = argv_mode;
+  const bool be = builtin_exit_frame;
+
+  if (rs == 1 && am == ArgvMode::kStack && !be) {
+    return BUILTIN_CODE(isolate,
+                        CEntryPrologue_Return1_ArgvOnStack_NoBuiltinExit);
+  } else if (rs == 1 && am == ArgvMode::kStack && be) {
+    return BUILTIN_CODE(isolate,
+                        CEntryPrologue_Return1_ArgvOnStack_BuiltinExit);
+  } else if (rs == 1 && am == ArgvMode::kRegister && !be) {
+    return BUILTIN_CODE(isolate,
+                        CEntryPrologue_Return1_ArgvInRegister_NoBuiltinExit);
+  } else if (rs == 2 && am == ArgvMode::kStack && !be) {
+    return BUILTIN_CODE(isolate,
+                        CEntryPrologue_Return2_ArgvOnStack_NoBuiltinExit);
+  } else if (rs == 2 && am == ArgvMode::kStack && be) {
+    return BUILTIN_CODE(isolate,
+                        CEntryPrologue_Return2_ArgvOnStack_BuiltinExit);
+  } else if (rs == 2 && am == ArgvMode::kRegister && !be) {
+    return BUILTIN_CODE(isolate,
+                        CEntryPrologue_Return2_ArgvInRegister_NoBuiltinExit);
+  }
+
+  UNREACHABLE();
+}
+
+// static
+Handle<CodeT> CodeFactory::CEntryEpilogue(Isolate* isolate, int result_size,
+                                          ArgvMode argv_mode) {
+  // Aliases for readability below.
+  const int rs = result_size;
+  const ArgvMode am = argv_mode;
+
+  if (rs == 1 && am == ArgvMode::kStack) {
+    return BUILTIN_CODE(isolate, CEntryEpilogue_Return1_ArgvOnStack);
+  } else if (rs == 1 && am == ArgvMode::kRegister) {
+    return BUILTIN_CODE(isolate, CEntryEpilogue_Return1_ArgvInRegister);
+  } else if (rs == 2 && am == ArgvMode::kStack) {
+    return BUILTIN_CODE(isolate, CEntryEpilogue_Return2_ArgvOnStack);
+  } else if (rs == 2 && am == ArgvMode::kRegister) {
+    return BUILTIN_CODE(isolate, CEntryEpilogue_Return2_ArgvInRegister);
+  }
+
+  UNREACHABLE();
+}
+
+// static
 Callable CodeFactory::ApiGetter(Isolate* isolate) {
   return Builtins::CallableFor(isolate, Builtin::kCallApiGetter);
 }
