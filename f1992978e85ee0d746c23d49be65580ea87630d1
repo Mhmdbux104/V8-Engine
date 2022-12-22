@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58fb297e_b911b175",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-22T13:11:33Z",
+      "side": 1,
+      "message": "nit: This isn\u0027t a feature. Maybe rather add to FYI category starting in line ~100?",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 28
+      },
+      "revId": "f1992978e85ee0d746c23d49be65580ea87630d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c62b790_abd4b492",
         "filename": "builders/experiments.star",
         "patchSetId": 2
@@ -14,6 +37,30 @@
       "writtenOn": "2022-12-21T14:37:29Z",
       "side": 1,
       "message": "not sure if this is necessary here but I saw it on other bots in this console and added it. Please let me know if I should remove it.",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 27
+      },
+      "revId": "f1992978e85ee0d746c23d49be65580ea87630d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1752dbe0_caf7e0fe",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-22T13:11:33Z",
+      "side": 1,
+      "message": "I think False is the default. Just remove it and see if that changes generated files?",
+      "parentUuid": "2c62b790_abd4b492",
       "range": {
         "startLine": 86,
         "startChar": 8,
