@@ -3556,6 +3556,12 @@ void Isolate::Deinit() {
   TRACE_ISOLATE(deinit);
   DisallowGarbageCollection disallow_gc;
 
+  // All client isolates should already be detached when the shared heap isolate
+  // tears down.
+  if (is_shared_heap_isolate()) {
+    global_safepoint()->AssertNoClientsOnTearDown();
+  }
+
   tracing_cpu_profiler_.reset();
   if (v8_flags.stress_sampling_allocation_profiler > 0) {
     heap_profiler()->StopSamplingHeapProfiler();
@@ -3588,11 +3594,6 @@ void Isolate::Deinit() {
     optimizing_compile_dispatcher_->Stop();
     delete optimizing_compile_dispatcher_;
     optimizing_compile_dispatcher_ = nullptr;
-  }
-
-  // All client isolates should already be detached.
-  if (is_shared()) {
-    global_safepoint()->AssertNoClientsOnTearDown();
   }
 
   if (v8_flags.print_deopt_stress) {
@@ -3640,11 +3641,6 @@ void Isolate::Deinit() {
     AllowGarbageCollection allow_shared_gc;
     DetachFromSharedIsolate();
     DetachFromSharedSpaceIsolate();
-  }
-
-  // All client isolates should already be detached.
-  if (is_shared_space_isolate()) {
-    global_safepoint()->AssertNoClientsOnTearDown();
   }
 
   // Since there are no other threads left, we can lock this mutex without any
