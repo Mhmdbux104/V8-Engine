@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f107ac17_5806e41b",
+        "filename": "test/mjsunit/harmony/shadowrealm-callsite-throw.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-22T18:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c437da9a_5cf61b58",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "ecc885e51edfa29abb553c45531aa3bdffb08876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c58b49c_284a73ce",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-21T14:49:05Z",
       "side": 1,
       "message": "could you maybe join by \"\\n\", to make it a bit easier to debug which ones are new entries? (Or JSON.stringify the contents instead)",
+      "range": {
+        "startLine": 81,
+        "startChar": 19,
+        "endLine": 81,
+        "endChar": 20
+      },
+      "revId": "ecc885e51edfa29abb553c45531aa3bdffb08876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e84111_0779828f",
+        "filename": "test/mjsunit/harmony/shadowrealm-callsite-throw.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-12-22T18:30:14Z",
+      "side": 1,
+      "message": "Decided on JSON.stringify",
+      "parentUuid": "7c58b49c_284a73ce",
       "range": {
         "startLine": 81,
         "startChar": 19,
