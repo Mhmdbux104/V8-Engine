@@ -1333,6 +1333,56 @@ void Builtins::Generate_CEntry_Return2_ArgvInRegister_NoBuiltinExit(
   Generate_CEntry(masm, 2, ArgvMode::kRegister, false);
 }
 
+void Builtins::Generate_CEntryPrologue_Return1_ArgvOnStack_NoBuiltinExit(
+    MacroAssembler* masm) {
+  Generate_CEntryPrologue(masm, 1, ArgvMode::kStack, false);
+}
+
+void Builtins::Generate_CEntryPrologue_Return1_ArgvOnStack_BuiltinExit(
+    MacroAssembler* masm) {
+  Generate_CEntryPrologue(masm, 1, ArgvMode::kStack, true);
+}
+
+void Builtins::Generate_CEntryPrologue_Return1_ArgvInRegister_NoBuiltinExit(
+    MacroAssembler* masm) {
+  Generate_CEntryPrologue(masm, 1, ArgvMode::kRegister, false);
+}
+
+void Builtins::Generate_CEntryPrologue_Return2_ArgvOnStack_NoBuiltinExit(
+    MacroAssembler* masm) {
+  Generate_CEntryPrologue(masm, 2, ArgvMode::kStack, false);
+}
+
+void Builtins::Generate_CEntryPrologue_Return2_ArgvOnStack_BuiltinExit(
+    MacroAssembler* masm) {
+  Generate_CEntryPrologue(masm, 2, ArgvMode::kStack, true);
+}
+
+void Builtins::Generate_CEntryPrologue_Return2_ArgvInRegister_NoBuiltinExit(
+    MacroAssembler* masm) {
+  Generate_CEntryPrologue(masm, 2, ArgvMode::kRegister, false);
+}
+
+void Builtins::Generate_CEntryEpilogue_Return1_ArgvOnStack(
+    MacroAssembler* masm) {
+  Generate_CEntryEpilogue(masm, 1, ArgvMode::kStack);
+}
+
+void Builtins::Generate_CEntryEpilogue_Return1_ArgvInRegister(
+    MacroAssembler* masm) {
+  Generate_CEntryEpilogue(masm, 1, ArgvMode::kRegister);
+}
+
+void Builtins::Generate_CEntryEpilogue_Return2_ArgvOnStack(
+    MacroAssembler* masm) {
+  Generate_CEntryEpilogue(masm, 2, ArgvMode::kStack);
+}
+
+void Builtins::Generate_CEntryEpilogue_Return2_ArgvInRegister(
+    MacroAssembler* masm) {
+  Generate_CEntryEpilogue(masm, 2, ArgvMode::kRegister);
+}
+
 #if !defined(V8_TARGET_ARCH_ARM)
 void Builtins::Generate_MemCopyUint8Uint8(MacroAssembler* masm) {
   masm->Call(BUILTIN_CODE(masm->isolate(), Illegal), RelocInfo::CODE_TARGET);

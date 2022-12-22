@@ -3027,7 +3027,6 @@ void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
   __ SmiTag(kWasmCompileLazyFuncIndexRegister);
 
   UseScratchRegisterScope temps(masm);
-  temps.Exclude(x17);
   {
     HardAbortScope hard_abort(masm);  // Avoid calls to Abort.
     FrameScope scope(masm, StackFrame::INTERNAL);
@@ -3050,6 +3049,7 @@ void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
     __ CallRuntime(Runtime::kWasmCompileLazy, 2);
 
     // Untag the returned Smi into into x17 (ip1), for later use.
+    temps.Exclude(x17);
     static_assert(!kSavedGpRegs.has(x17));
     __ SmiUntag(x17, kReturnRegister0);
 
@@ -4752,11 +4752,6 @@ void Builtins::Generate_WasmOnStackReplace(MacroAssembler* masm) {
 
 void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
                                ArgvMode argv_mode, bool builtin_exit_frame) {
-  // The Abort mechanism relies on CallRuntime, which in turn relies on
-  // CEntry, so until this stub has been generated, we have to use a
-  // fall-back Abort mechanism.
-  //
-  // Note that this stub must be generated before any use of Abort.
   HardAbortScope hard_aborts(masm);
 
   ASM_LOCATION("CEntry::Generate entry");
@@ -4788,6 +4783,8 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   // it should), then we might be better off putting these parameters directly
   // into their argument registers, rather than using callee-saved registers and
   // preserving them on the stack.
+  // TODO(jgruber): We no longer retry calls so all these value moves are
+  // unnecessary.
   const Register& argv = x21;
   const Register& argc = x22;
   const Register& target = x23;
@@ -4889,6 +4886,221 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   __ Peek(target, 3 * kSystemPointerSize);
 
   __ LeaveExitFrame(x10, x9);
+  if (argv_mode == ArgvMode::kStack) {
+    // Drop the remaining stack slots and return from the stub.
+    __ DropArguments(x11);
+  }
+  __ AssertFPCRState();
+  __ Ret();
+
+  // Handling of exception.
+  __ Bind(&exception_returned);
+
+  ExternalReference pending_handler_context_address = ExternalReference::Create(
+      IsolateAddressId::kPendingHandlerContextAddress, masm->isolate());
+  ExternalReference pending_handler_entrypoint_address =
+      ExternalReference::Create(
+          IsolateAddressId::kPendingHandlerEntrypointAddress, masm->isolate());
+  ExternalReference pending_handler_fp_address = ExternalReference::Create(
+      IsolateAddressId::kPendingHandlerFPAddress, masm->isolate());
+  ExternalReference pending_handler_sp_address = ExternalReference::Create(
+      IsolateAddressId::kPendingHandlerSPAddress, masm->isolate());
+
+  // Ask the runtime for help to determine the handler. This will set x0 to
+  // contain the current pending exception, don't clobber it.
+  ExternalReference find_handler =
+      ExternalReference::Create(Runtime::kUnwindAndFindExceptionHandler);
+  {
+    FrameScope scope(masm, StackFrame::MANUAL);
+    __ Mov(x0, 0);  // argc.
+    __ Mov(x1, 0);  // argv.
+    __ Mov(x2, ExternalReference::isolate_address(masm->isolate()));
+    __ CallCFunction(find_handler, 3);
+  }
+
+  // Retrieve the handler context, SP and FP.
+  __ Mov(cp, pending_handler_context_address);
+  __ Ldr(cp, MemOperand(cp));
+  {
+    UseScratchRegisterScope temps(masm);
+    Register scratch = temps.AcquireX();
+    __ Mov(scratch, pending_handler_sp_address);
+    __ Ldr(scratch, MemOperand(scratch));
+    __ Mov(sp, scratch);
+  }
+  __ Mov(fp, pending_handler_fp_address);
+  __ Ldr(fp, MemOperand(fp));
+
+  // If the handler is a JS frame, restore the context to the frame. Note that
+  // the context will be set to (cp == 0) for non-JS frames.
+  Label not_js_frame;
+  __ Cbz(cp, &not_js_frame);
+  __ Str(cp, MemOperand(fp, StandardFrameConstants::kContextOffset));
+  __ Bind(&not_js_frame);
+
+  {
+    // Clear c_entry_fp, like we do in `LeaveExitFrame`.
+    UseScratchRegisterScope temps(masm);
+    Register scratch = temps.AcquireX();
+    __ Mov(scratch, ExternalReference::Create(
+                        IsolateAddressId::kCEntryFPAddress, masm->isolate()));
+    __ Str(xzr, MemOperand(scratch));
+  }
+
+  // Compute the handler entry address and jump to it. We use x17 here for the
+  // jump target, as this jump can occasionally end up at the start of
+  // InterpreterEnterAtBytecode, which when CFI is enabled starts with
+  // a "BTI c".
+  UseScratchRegisterScope temps(masm);
+  temps.Exclude(x17);
+  __ Mov(x17, pending_handler_entrypoint_address);
+  __ Ldr(x17, MemOperand(x17));
+  __ Br(x17);
+}
+
+void Builtins::Generate_CEntryPrologue(MacroAssembler* masm, int result_size,
+                                       ArgvMode argv_mode,
+                                       bool builtin_exit_frame) {
+  HardAbortScope hard_aborts(masm);
+
+  ASM_LOCATION("CEntry::Generate entry");
+
+  // Register parameters:
+  //    x0: argc (including receiver, untagged)
+  //    x1: target
+  // If argv_mode == ArgvMode::kRegister:
+  //    x11: argv (pointer to first argument)
+  //
+  // The stack on entry holds the arguments and the receiver, with the receiver
+  // at the highest address:
+  //
+  //    sp[argc-1]: receiver
+  //    sp[argc-2]: arg[argc-2]
+  //    ...           ...
+  //    sp[1]:      arg[1]
+  //    sp[0]:      arg[0]
+  //
+  // The arguments are in reverse order, so that arg[argc-2] is actually the
+  // first argument to the target function and arg[0] is the last.
+  const Register& argc_input = x0;
+  const Register& target_input = x1;
+
+  // Calculate argv, argc and the target address, and store them in
+  // callee-saved registers so we can retry the call without having to reload
+  // these arguments.
+  // TODO(jbramley): If the first call attempt succeeds in the common case (as
+  // it should), then we might be better off putting these parameters directly
+  // into their argument registers, rather than using callee-saved registers and
+  // preserving them on the stack.
+  // TODO(jgruber): We no longer retry calls so all these value moves are
+  // unnecessary.
+  const Register& argv = x21;
+  const Register& argc = x22;
+  const Register& target = x23;
+
+  // Derive argv from the stack pointer so that it points to the first argument
+  // (arg[argc-2]), or just below the receiver in case there are no arguments.
+  //  - Adjust for the arg[] array.
+  Register temp_argv = x11;
+  if (argv_mode == ArgvMode::kStack) {
+    __ SlotAddress(temp_argv, x0);
+    //  - Adjust for the receiver.
+    __ Sub(temp_argv, temp_argv, 1 * kSystemPointerSize);
+  }
+
+  // Reserve three slots to preserve x21-x23 callee-saved registers.
+  int extra_stack_space = 3;
+  // Enter the exit frame.
+  FrameScope scope(masm, StackFrame::MANUAL);
+  __ EnterExitFrame2(
+      x10, extra_stack_space,
+      builtin_exit_frame ? StackFrame::BUILTIN_EXIT : StackFrame::EXIT);
+
+  // Poke callee-saved registers into reserved space.
+  __ Poke(argv, 1 * kSystemPointerSize);
+  __ Poke(argc, 2 * kSystemPointerSize);
+  __ Poke(target, 3 * kSystemPointerSize);
+
+  // We normally only keep tagged values in callee-saved registers, as they
+  // could be pushed onto the stack by called stubs and functions, and on the
+  // stack they can confuse the GC. However, we're only calling C functions
+  // which can push arbitrary data onto the stack anyway, and so the GC won't
+  // examine that part of the stack.
+  __ Mov(argc, argc_input);
+  __ Mov(target, target_input);
+  __ Mov(argv, temp_argv);
+
+  // x21 : argv
+  // x22 : argc
+  // x23 : call target
+  //
+  // The stack (on entry) holds the arguments and the receiver, with the
+  // receiver at the highest address:
+  //
+  //         argv[8]:     receiver
+  // argv -> argv[0]:     arg[argc-2]
+  //         ...          ...
+  //         argv[...]:   arg[1]
+  //         argv[...]:   arg[0]
+  //
+  // Immediately below (after) this is the exit frame, as constructed by
+  // EnterExitFrame:
+  //         fp[8]:    CallerPC (lr)
+  //   fp -> fp[0]:    CallerFP (old fp)
+  //         fp[-8]:   Space reserved for SPOffset.
+  //         fp[-16]:  CodeObject()
+  //         sp[...]:  Saved doubles, if saved_doubles is true.
+  //         sp[32]:   Alignment padding, if necessary.
+  //         sp[24]:   Preserved x23 (used for target).
+  //         sp[16]:   Preserved x22 (used for argc).
+  //         sp[8]:    Preserved x21 (used for argv).
+  //   sp -> sp[0]:    Space reserved for the return address.
+  //
+  // After a successful call, the exit frame, preserved registers (x21-x23) and
+  // the arguments (including the receiver) are dropped or popped as
+  // appropriate. The stub then returns.
+  //
+  // After an unsuccessful call, the exit frame and suchlike are left
+  // untouched, and the stub either throws an exception by jumping to one of
+  // the exception_returned label.
+
+  // Prepare AAPCS64 arguments to pass to the builtin.
+  __ Mov(x0, argc);
+  __ Mov(x1, argv);
+  __ Mov(x2, ExternalReference::isolate_address(masm->isolate()));
+
+  __ Ret();
+}
+
+void Builtins::Generate_CEntryEpilogue(MacroAssembler* masm, int result_size,
+                                       ArgvMode argv_mode) {
+  // Result returned in x0 or x1:x0 - do not destroy these registers!
+
+  //  x0    result0      The return code from the call.
+  //  x1    result1      For calls which return ObjectPair.
+  //  x21   argv
+  //  x22   argc
+  //  x23   target
+  const Register& result = x0;
+
+  // Check result for exception sentinel.
+  Label exception_returned;
+  __ CompareRoot(result, RootIndex::kException);
+  __ B(eq, &exception_returned);
+
+  // The call succeeded, so unwind the stack and return.
+
+  // Restore callee-saved registers x21-x23.
+  const Register& argv = x21;
+  const Register& argc = x22;
+  const Register& target = x23;
+  __ Mov(x11, argc);
+
+  __ Peek(argv, 1 * kSystemPointerSize);
+  __ Peek(argc, 2 * kSystemPointerSize);
+  __ Peek(target, 3 * kSystemPointerSize);
+
+  __ LeaveExitFrame2(x10, x9);
   if (argv_mode == ArgvMode::kStack) {
     // Drop the remaining stack slots and return from the stub.
     __ DropArguments(x11);
