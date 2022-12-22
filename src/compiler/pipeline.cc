@@ -100,6 +100,7 @@
 #include "src/compiler/turboshaft/types.h"
 #include "src/compiler/turboshaft/value-numbering-reducer.h"
 #include "src/compiler/turboshaft/variable-reducer.h"
+#include "src/compiler/turboshaft/verify-reductions-reducer.h"
 #include "src/compiler/type-narrowing-reducer.h"
 #include "src/compiler/typed-optimization.h"
 #include "src/compiler/typer.h"
@@ -1985,7 +1986,8 @@ struct LateOptimizationPhase {
           turboshaft::VariableReducer, turboshaft::BranchEliminationReducer,
           turboshaft::SelectLoweringReducer,
           turboshaft::MachineOptimizationReducerSignallingNanImpossible,
-          turboshaft::ValueNumberingReducer>::Run(&data->turboshaft_graph(),
+          turboshaft::ValueNumberingReducer>::Run(data->isolate(),
+                                                  &data->turboshaft_graph(),
                                                   temp_zone,
                                                   data->node_origins());
     } else {
@@ -2117,7 +2119,8 @@ struct OptimizeTurboshaftPhase {
         turboshaft::MemoryOptimizationReducer, turboshaft::VariableReducer,
         turboshaft::MachineOptimizationReducerSignallingNanImpossible,
         turboshaft::ValueNumberingReducer>::
-        Run(&data->turboshaft_graph(), temp_zone, data->node_origins(),
+        Run(data->isolate(), &data->turboshaft_graph(), temp_zone,
+            data->node_origins(),
             std::tuple{
                 turboshaft::MemoryOptimizationReducerArgs{data->isolate()}});
   }
@@ -2130,7 +2133,8 @@ struct TurboshaftTypedOptimizationsPhase {
     DCHECK(data->HasTurboshaftGraph());
     turboshaft::OptimizationPhase<turboshaft::TypedOptimizationsReducer,
                                   turboshaft::TypeInferenceReducer>::
-        Run(&data->turboshaft_graph(), temp_zone, data->node_origins(),
+        Run(data->isolate(), &data->turboshaft_graph(), temp_zone,
+            data->node_origins(),
             std::tuple{turboshaft::TypeInferenceReducerArgs{data->isolate()}});
   }
 };
@@ -2145,7 +2149,8 @@ struct TurboshaftTypeAssertionsPhase {
     turboshaft::OptimizationPhase<turboshaft::AssertTypesReducer,
                                   turboshaft::ValueNumberingReducer,
                                   turboshaft::TypeInferenceReducer>::
-        Run(&data->turboshaft_graph(), temp_zone, data->node_origins(),
+        Run(data->isolate(), &data->turboshaft_graph(), temp_zone,
+            data->node_origins(),
             std::tuple{turboshaft::TypeInferenceReducerArgs{data->isolate()},
                        turboshaft::AssertTypesReducerArgs{data->isolate()}});
   }
@@ -2158,8 +2163,8 @@ struct TurboshaftFinalCleanupPhase {
     DCHECK(data->HasTurboshaftGraph());
 
     turboshaft::OptimizationPhase<turboshaft::DeadCodeEliminationReducer>::Run(
-        &data->turboshaft_graph(), temp_zone, data->node_origins(),
-        std::tuple{});
+        data->isolate(), &data->turboshaft_graph(), temp_zone,
+        data->node_origins());
   }
 };
 
