@@ -140,6 +140,7 @@ class SoleReadOnlyHeap : public ReadOnlyHeap {
 
  private:
   friend class ReadOnlyHeap;
+  friend class SetupIsolateDelegate;
 
   explicit SoleReadOnlyHeap(ReadOnlySpace* ro_space) : ReadOnlyHeap(ro_space) {}
   Address read_only_roots_[kEntriesCount];
