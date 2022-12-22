@@ -72,10 +72,15 @@ void Int32NegateWithOverflow::GenerateCode(MaglevAssembler* masm,
                                            const ProcessingState& state) {
   Register value = ToRegister(value_input()).W();
   Register out = ToRegister(result()).W();
-  __ negs(out, value);
   // Output register must not be a register input into the eager deopt info.
   DCHECK_REGLIST_EMPTY(RegList{out} &
                        GetGeneralRegistersUsedAsInputs(eager_deopt_info()));
+
+  // Deopt when result would be -0.
+  __ Cmp(value, wzr);
+  __ EmitEagerDeoptIf(eq, DeoptimizeReason::kOverflow, this);
+
+  __ negs(out, value);
   __ EmitEagerDeoptIf(vs, DeoptimizeReason::kOverflow, this);
 }
 
