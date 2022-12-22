@@ -34,6 +34,24 @@
       "parentUuid": "7cfc4286_5d3913d8",
       "revId": "c38e2ce46e4ce113de7aaa01228e57f3ade6d48f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a59c6d_abfd396c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-22T13:10:38Z",
+      "side": 0,
+      "message": "Basically yeah. I\u0027m guessing around here  https://source.chromium.org/chromium/chromium/src/+/main:v8/src/ast/scopes.cc;l\u003d2957 you could return a special dynamic variable, checking whether the scopes are the right kinds of scopes (right now it just walks all class scopes; but if we fail to look up we could get a second change if the flags are correct and we\u0027re in a script/global/.. scope.",
+      "parentUuid": "cbdb9515_4417b39f",
+      "revId": "c38e2ce46e4ce113de7aaa01228e57f3ade6d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
