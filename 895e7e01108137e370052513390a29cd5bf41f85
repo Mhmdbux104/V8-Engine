@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b14b6f_176343e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-22T18:42:26Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "parentUuid": "dafacd2c_0e9e798c",
+      "revId": "895e7e01108137e370052513390a29cd5bf41f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80325e61_4c91d798",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-12-22T15:55:09Z",
       "side": 1,
       "message": "The comment is misleading. It does not \"need\" to be cleared for correctness, right?\nWould it be fair to say \"environment that dies with this block.\"? (I tried to keep it short, feel free to expand a bit if you can\u0027t fit it behind the field)",
+      "revId": "895e7e01108137e370052513390a29cd5bf41f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9683c31e_e84c8c70",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-22T18:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80325e61_4c91d798",
       "revId": "895e7e01108137e370052513390a29cd5bf41f85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7785d6fe_41da9eb2",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-22T18:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33bb06f1_06247832",
+      "revId": "895e7e01108137e370052513390a29cd5bf41f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97ab69f9_2a6f434d",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-12-22T15:55:09Z",
       "side": 1,
       "message": "Please add a `V8_NODISCARD` annotation here to avoid creating temporary object with no name, which die immediately (like just `ScopedSsaEnv(this, new_env)`).",
+      "revId": "895e7e01108137e370052513390a29cd5bf41f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd55abca_dee8ff75",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2022-12-22T18:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97ab69f9_2a6f434d",
       "revId": "895e7e01108137e370052513390a29cd5bf41f85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
