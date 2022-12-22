@@ -16,6 +16,23 @@
       "message": "Hi. I\u0027d like to ask you to review my first CL to V8. Let me know if I\u0027m wrong. Thank you!",
       "revId": "42f3dff03136fdd01ef1b2e0dc23578804db5d6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42cde16b_ac8271f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-22T14:22:21Z",
+      "side": 1,
+      "message": "I\u0027m only reviewing infra changes, not V8 source changes. Please refer to another V8 team member.",
+      "revId": "42f3dff03136fdd01ef1b2e0dc23578804db5d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
