@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a97f04d_57ca951e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-22T12:59:28Z",
+      "side": 1,
+      "message": "Friendly ping Liviu to review this part.",
+      "parentUuid": "01318bfb_060be505",
+      "revId": "c8c0f39881e548ff5951eb665dcbf87d4dc0f836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8820d853_6878d1df",
         "filename": "infra/mb/mb_config.pyl",
         "patchSetId": 10
@@ -131,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f200e5b7_c362a5df",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 10
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-22T12:59:28Z",
+      "side": 1,
+      "message": "If you look here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/BUILD.gn;l\u003d408?q\u003ddcheck_always_on\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F\u0026start\u003d1\n\nWhat I mean is that the switch dcheck_always_on only does things in V8 that are already switched on with is_debug, e.g. compare is_debug \u003d v8_enable_debugging_features \u003e dcheck_always_on\n\nWe also don\u0027t explicitly enable dcheck_always_on on any debug bot here, do we? If it made sense, it should be added to all other debug bots and not having it would have been a bug.",
+      "parentUuid": "2bf3c687_3334e343",
+      "range": {
+        "startLine": 605,
+        "startChar": 61,
+        "endLine": 605,
+        "endChar": 80
+      },
+      "revId": "c8c0f39881e548ff5951eb665dcbf87d4dc0f836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09306646_1a969eec",
         "filename": "infra/mb/mb_config.pyl",
         "patchSetId": 10
@@ -166,6 +208,30 @@
       "side": 1,
       "message": "I dont think so because there is no gn arg that has `v8_enable_fast_dchecks` so it might be confusing. A clearer name might be `debug_bot_disabled_slow_dchecks`, should I change it to that?",
       "parentUuid": "09306646_1a969eec",
+      "range": {
+        "startLine": 720,
+        "startChar": 5,
+        "endLine": 720,
+        "endChar": 30
+      },
+      "revId": "c8c0f39881e548ff5951eb665dcbf87d4dc0f836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99d92ee4_1e2edb11",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 10
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-12-22T12:59:28Z",
+      "side": 1,
+      "message": "Doesn\u0027t really matter. All local to this config.",
+      "parentUuid": "c80eba7e_a2cdfdbe",
       "range": {
         "startLine": 720,
         "startChar": 5,
