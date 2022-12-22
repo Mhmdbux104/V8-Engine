@@ -148,7 +148,7 @@ bool DoubleToSmiInteger(double value, int* smi_int_value) {
 
 bool IsSmiDouble(double value) {
   return value >= Smi::kMinValue && value <= Smi::kMaxValue &&
-         !IsMinusZero(value) && value == FastI2D(FastD2I(value));
+         value == FastI2D(FastD2I(value)) && !IsMinusZero(value);
 }
 
 bool IsInt32Double(double value) {
