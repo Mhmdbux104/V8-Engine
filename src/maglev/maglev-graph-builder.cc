@@ -2084,6 +2084,12 @@ bool MaglevGraphBuilder::TryBuildNamedAccess(
       BuildCheckMaps(lookup_start_object, maps);
     }
 
+    if (access_mode == compiler::AccessMode::kLoad) {
+      if (TryReuseKnownPropertyLoad(lookup_start_object, feedback.name())) {
+        return true;
+      }
+    }
+
     // Generate the actual property access.
     return TryBuildPropertyAccess(receiver, lookup_start_object,
                                   feedback.name(), access_info, access_mode);
@@ -2349,7 +2355,6 @@ void MaglevGraphBuilder::VisitGetNamedProperty() {
       return;
 
     case compiler::ProcessedFeedback::kNamedAccess:
-      if (TryReuseKnownPropertyLoad(object, name)) return;
       if (TryBuildNamedAccess(object, object,
                               processed_feedback.AsNamedAccess(),
                               feedback_source, compiler::AccessMode::kLoad)) {
@@ -2391,7 +2396,6 @@ void MaglevGraphBuilder::VisitGetNamedPropertyFromSuper() {
       return;
 
     case compiler::ProcessedFeedback::kNamedAccess:
-      if (TryReuseKnownPropertyLoad(lookup_start_object, name)) return;
       if (TryBuildNamedAccess(receiver, lookup_start_object,
                               processed_feedback.AsNamedAccess(),
                               feedback_source, compiler::AccessMode::kLoad)) {
@@ -2443,7 +2447,6 @@ void MaglevGraphBuilder::VisitGetKeyedProperty() {
       ValueNode* key = GetAccumulatorTagged();
       compiler::NameRef name = processed_feedback.AsNamedAccess().name();
       if (!BuildCheckValue(key, name)) return;
-      if (TryReuseKnownPropertyLoad(object, name)) return;
       if (TryBuildNamedAccess(object, object,
                               processed_feedback.AsNamedAccess(),
                               feedback_source, compiler::AccessMode::kLoad)) {
