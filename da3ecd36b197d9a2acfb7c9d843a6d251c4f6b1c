@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "520a24d6_8ddc9687",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-23T11:37:33Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "da3ecd36b197d9a2acfb7c9d843a6d251c4f6b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb430a02_83f6a6c6",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-12-23T11:37:33Z",
+      "side": 1,
+      "message": "drive-by fix. Messed this up in a previous CL",
+      "range": {
+        "startLine": 5162,
+        "startChar": 4,
+        "endLine": 5162,
+        "endChar": 36
+      },
+      "revId": "da3ecd36b197d9a2acfb7c9d843a6d251c4f6b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
