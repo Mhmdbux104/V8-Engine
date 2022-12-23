@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1b00bf_497e4b95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-23T11:30:23Z",
+      "side": 1,
+      "message": "Thanks! LGTM % nit.",
+      "revId": "802f7c27cdf84b175ee5698646bc69279b164af5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768d6449_c6ad9aec",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-23T11:30:23Z",
+      "side": 1,
+      "message": "Nit: Can you put the CheckSmi in the else branch here as well?",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 369,
+        "endChar": 5
+      },
+      "revId": "802f7c27cdf84b175ee5698646bc69279b164af5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c9a6171_b464da84",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-23T11:30:23Z",
+      "side": 0,
+      "message": "Weird construction! lol",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 18
+      },
+      "revId": "53314cdc78aad73d522c556635291e0fab99e1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
