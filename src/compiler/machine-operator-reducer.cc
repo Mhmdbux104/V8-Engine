@@ -1514,6 +1514,16 @@ Reduction MachineOperatorReducer::ReduceStore(Node* node) {
   const int value_input = 2;
   Node* const value = node->InputAt(value_input);
 
+  const int effect_input = 3;
+  Node* const effect = node->InputAt(effect_input);
+  if (effect->opcode() == node->opcode() &&
+      effect->InputAt(0) == node->InputAt(0) &&
+      effect->InputAt(1) == node->InputAt(1) &&
+      effect->InputAt(2) == node->InputAt(2)) {
+    node->ReplaceInput(effect_input, effect->InputAt(effect_input));
+    return Changed(node);
+  }
+
   switch (value->opcode()) {
     case IrOpcode::kWord32And: {
       Uint32BinopMatcher m(value);
