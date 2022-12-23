@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e91f71c_4524cd0c",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-23T09:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58fb297e_b911b175",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 28
+      },
+      "revId": "f1992978e85ee0d746c23d49be65580ea87630d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c62b790_abd4b492",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "I think False is the default. Just remove it and see if that changes generated files?",
       "parentUuid": "2c62b790_abd4b492",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 27
+      },
+      "revId": "f1992978e85ee0d746c23d49be65580ea87630d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdcbd9e7_52c9dd63",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-12-23T09:33:12Z",
+      "side": 1,
+      "message": "Done, it does not change the generated files.",
+      "parentUuid": "1752dbe0_caf7e0fe",
       "range": {
         "startLine": 86,
         "startChar": 8,
