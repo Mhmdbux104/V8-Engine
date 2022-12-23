@@ -16,6 +16,40 @@
       "message": "PTAL\n\n+toon for heap/*",
       "revId": "3d6123fd5eaa783fccdaa8c1e0a5696a2e400426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa6733d_7ac8ac83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-23T08:44:18Z",
+      "side": 1,
+      "message": "Added a thought, but no need to handle this in this CL.",
+      "revId": "3d6123fd5eaa783fccdaa8c1e0a5696a2e400426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569ee609_c8857352",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-23T08:44:18Z",
+      "side": 1,
+      "message": "Would there be a fairly easy way to statically set this to `true` for non-mksnapshot builds? E.g, by moving it to a cc file so we don\u0027t need to rebuild everything every time things change. Official builds will use link-time optimisations that might be able to fold the remaining checks away that way.",
+      "revId": "3d6123fd5eaa783fccdaa8c1e0a5696a2e400426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
