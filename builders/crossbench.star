@@ -4,6 +4,27 @@
 
 load("//lib/lib.star", "CQ", "v8_builder")
 
+def crossbench_cbb_builder(builder_name, recipe_path, os, dimensions = None):
+    dims = {
+        "pool": "luci.flex.try",
+        "os": os,
+    }
+
+    if dimensions:
+        dims.update(dimensions)
+
+    luci.builder(
+        name = builder_name,
+        bucket = "try",
+        executable = luci.recipe(
+            name = recipe_path,
+            cipd_package = "infra/recipe_bundles/chromium.googlesource.com/chromium/tools/build",
+        ),
+    )
+
+# TODO(ashwinpv): Once verified, add this builder to CQ
+crossbench_cbb_builder("Crossbench CBB Mac Try", "crossbench", "Mac")
+
 luci.cq_group(
     name = "crossbench-main-cq",
     watch = cq.refset(
