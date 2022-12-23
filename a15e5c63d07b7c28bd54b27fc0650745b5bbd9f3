@@ -63,6 +63,30 @@
       },
       "revId": "a15e5c63d07b7c28bd54b27fc0650745b5bbd9f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73666b83_5895fa02",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-23T11:21:50Z",
+      "side": 1,
+      "message": "We can specialise for arm64\n```\n#if defined(DEBUG) \u0026\u0026 defined(V8_TARGET_ARCH_ARM64)\n... push with new value...\n#else\n... normal stuf...\n#endif\n```\nThe extra register is probably fine, because it will be the ip0 (kScratchRegister). Since it is free here.",
+      "parentUuid": "03eb69c2_c7854e00",
+      "range": {
+        "startLine": 1939,
+        "startChar": 0,
+        "endLine": 1945,
+        "endChar": 31
+      },
+      "revId": "a15e5c63d07b7c28bd54b27fc0650745b5bbd9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
