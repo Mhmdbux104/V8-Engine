@@ -228,11 +228,11 @@ int main(int argc, char** argv) {
   // Print the usage if an error occurs when parsing the command line
   // flags or if the help flag is set.
   using HelpOptions = i::FlagList::HelpOptions;
-  std::string usage = "Usage: " + std::string(argv[0]) +
-                      " [--startup-src=file]" + " [--startup-blob=file]" +
-                      " [--embedded-src=file]" + " [--embedded-variant=label]" +
-                      " [--static-roots=file]" + " [--target-arch=arch]" +
-                      " [--target-os=os] [extras]\n\n";
+  std::string usage =
+      "Usage: " + std::string(argv[0]) + " [--startup-src=file]" +
+      " [--startup-blob=file]" + " [--embedded-src=file]" +
+      " [--embedded-variant=label]" + " [--generate-static-roots=file]" +
+      " [--target-arch=arch]" + " [--target-os=os] [extras]\n\n";
   int result = i::FlagList::SetFlagsFromCommandLine(
       &argc, argv, true, HelpOptions(HelpOptions::kExit, usage.c_str()));
   if (result > 0 || (argc > 3)) {
@@ -291,8 +291,9 @@ int main(int argc, char** argv) {
       // That's fine as far as the embedded file writer is concerned.
       WriteEmbeddedFile(&embedded_writer);
 
-      if (i::v8_flags.static_roots) {
-        i::StaticRootsTableGen::write(i_isolate, i::v8_flags.static_roots);
+      if (i::v8_flags.generate_static_roots) {
+        i::StaticRootsTableGen::write(i_isolate,
+                                      i::v8_flags.generate_static_roots);
       }
     }
 

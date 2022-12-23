@@ -4149,7 +4149,8 @@ VirtualMemoryCage* Isolate::GetPtrComprCodeCageForTesting() {
 }
 
 // If this check fails mksnapshot needs to be built without static roots and
-// then called with --static-roots to re-regenerate the static-roots.h file.
+// then called with --generate-static-roots to re-regenerate the static-roots.h
+// file.
 void Isolate::VerifyStaticRoots() {
 #if V8_STATIC_ROOTS_BOOL
   static_assert(ReadOnlyHeap::IsReadOnlySpaceShared(),
