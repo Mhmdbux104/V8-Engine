@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef9f06c_e7e5abe0",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-12-23T07:19:42Z",
+      "side": 1,
+      "message": "This pattern is actually not common, it only appears in 15 built-in functions (all related to BigInt):\n```\n# built-in size change after patch \n----------BigIntDivideNoThrow: 580-\u003e572\n----------BigIntDivide: 668-\u003e660\n----------BigIntModulusNoThrow: 492-\u003e484\n----------BigIntModulus: 580-\u003e576\n----------BigIntBitwiseAndNoThrow: 1024-\u003e1012\n----------BigIntBitwiseAnd: 1148-\u003e1136\n----------BigIntBitwiseOrNoThrow: 1024-\u003e1020\n----------BigIntBitwiseOr: 1124-\u003e1120\n----------BigIntBitwiseXorNoThrow: 1040-\u003e1032\n----------BigIntBitwiseXor: 1164-\u003e1156\n----------BigIntShiftLeftNoThrow: 1396-\u003e1376\n----------BigIntShiftLeft: 1492-\u003e1468\n----------BigIntShiftRightNoThrow: 1396-\u003e1376\n----------BigIntShiftRight: 1492-\u003e1468\n----------DataViewPrototypeGetBigUint64: 1236-\u003e1232\n```\n\nI only check the tq and CSA for `BigIntDivide` now. \nThe two duplicate `mov` seem to come from `StoreBigIntBitfield` in `AllocateBigInt` and `WriteBigIntSignAndLength`.\n\nI\u0027m not sure this duplicate `mov` can be removed by fixing the CSA code, or remove it using machine-operator-reducer like as this patch does.",
+      "revId": "7bf1620bf2590b1250a19cd26bc8e29f3ad535f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
