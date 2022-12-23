@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "1e0b009e7e1f83c04eabe20f8bbaad39fb78d4b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4f452a_997466e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-12-23T14:06:30Z",
+      "side": 1,
+      "message": "Actually if we managed to change the map we shouldn\u0027t have reused the previous property load but should have failed to reuse?",
+      "revId": "1e0b009e7e1f83c04eabe20f8bbaad39fb78d4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
