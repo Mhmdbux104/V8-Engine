@@ -247,9 +247,9 @@ void CheckedUint32ToInt32::GenerateCode(MaglevAssembler* masm,
   // TODO(victorgomes): I am manually creating an eager deopt here, if this is a
   // common pattern, maybe abstract to a helper function.
   static_assert(CheckedUint32ToInt32::kProperties.can_eager_deopt());
-  __ RegisterEagerDeopt(eager_deopt_info(), DeoptimizeReason::kNotInt32);
+  Label* fail = __ GetDeoptLabel(this, DeoptimizeReason::kNotInt32);
   __ RecordComment("-- Jump to eager deopt");
-  __ Tbnz(input_reg, 31, eager_deopt_info()->deopt_entry_label());
+  __ Tbnz(input_reg, 31, fail);
 }
 
 void ChangeInt32ToFloat64::SetValueLocationConstraints() {
@@ -374,8 +374,7 @@ void CheckMaps::GenerateCode(MaglevAssembler* masm,
   // TODO(victorgomes): This can happen, because we do not emit an unconditional
   // deopt when we intersect the map sets.
   if (maps().is_empty()) {
-    __ RegisterEagerDeopt(eager_deopt_info(), DeoptimizeReason::kWrongMap);
-    __ B(eager_deopt_info()->deopt_entry_label());
+    __ EmitEagerDeopt(this, DeoptimizeReason::kWrongMap);
     return;
   }
 
@@ -422,12 +421,10 @@ void CheckMapsWithMigration::SetValueLocationConstraints() {
 }
 void CheckMapsWithMigration::GenerateCode(MaglevAssembler* masm,
                                           const ProcessingState& state) {
-  __ RegisterEagerDeopt(eager_deopt_info(), DeoptimizeReason::kWrongMap);
-
   // TODO(victorgomes): This can happen, because we do not emit an unconditional
   // deopt when we intersect the map sets.
   if (maps().is_empty()) {
-    __ B(eager_deopt_info()->deopt_entry_label());
+    __ EmitEagerDeopt(this, DeoptimizeReason::kWrongMap);
     return;
   }
 
