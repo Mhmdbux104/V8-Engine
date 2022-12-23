@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a04092e2_45df3e3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-12-23T15:16:46Z",
+      "side": 1,
+      "message": "Leszek, WDYT about a custom \"preserve all\" calling convention? This reduces the Assembler::emit_mov(Register, Operand) overhead from 2.3% of Liftoff time to 1.3% (and probably improves many more Assembler methods).\n\nDaniel FYI.\nStephen, any objections from a security perspective? We might need to add CFI markers to the inline assembly, which shouldn\u0027t be a problem.",
+      "revId": "026b1744ce8113f1752757691556a1145b5a03be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
