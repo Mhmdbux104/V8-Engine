@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f9a34e_af3e4bf1",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-23T10:48:16Z",
+      "side": 1,
+      "message": "Remove TODO.",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 57
+      },
+      "revId": "b27a831a62a005f218a6774e586dfd075fe4f0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6247d5d_8f9a1704",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-23T10:48:16Z",
+      "side": 1,
+      "message": "We have other jumps to eager deopt that must be registered as well.",
+      "range": {
+        "startLine": 444,
+        "startChar": 11,
+        "endLine": 444,
+        "endChar": 50
+      },
+      "revId": "b27a831a62a005f218a6774e586dfd075fe4f0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4930d379_d5934379",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-23T10:48:16Z",
+      "side": 1,
+      "message": "Same as in arm64",
+      "range": {
+        "startLine": 368,
+        "startChar": 15,
+        "endLine": 368,
+        "endChar": 60
+      },
+      "revId": "b27a831a62a005f218a6774e586dfd075fe4f0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf9ea23_35708f69",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2455,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-12-23T10:48:16Z",
+      "side": 1,
+      "message": "Nice! 😊",
+      "range": {
+        "startLine": 2455,
+        "startChar": 38,
+        "endLine": 2455,
+        "endChar": 43
+      },
+      "revId": "b27a831a62a005f218a6774e586dfd075fe4f0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
