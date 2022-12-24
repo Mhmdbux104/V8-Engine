@@ -561,7 +561,8 @@ bool OS::DiscardSystemPages(void* address, size_t size) {
 #else
   int ret = madvise(address, size, MADV_DONTNEED);
 #endif
-  return ret == 0;
+  CHECK_EQ(0, ret);
+  return true;
 }
 
 #if !defined(_AIX)
