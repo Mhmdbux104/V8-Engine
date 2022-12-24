@@ -2028,8 +2028,13 @@ void WasmCodeManager::Decommit(base::AddressRegion region) {
   USE(old_committed);
   TRACE_HEAP("Decommitting system pages 0x%" PRIxPTR ":0x%" PRIxPTR "\n",
              region.begin(), region.end());
-  CHECK(allocator->DecommitPages(reinterpret_cast<void*>(region.begin()),
-                                 region.size()));
+  if (!allocator->DecommitPages(reinterpret_cast<void*>(region.begin()),
+                                region.size())) {
+    // If we cannot decommit (because or near-OOM), at least try to discard the
+    // pages.
+    allocator->DiscardSystemPages(reinterpret_cast<void*>(region.begin()),
+                                  region.size());
+  }
 }
 
 void WasmCodeManager::AssignRange(base::AddressRegion region,
