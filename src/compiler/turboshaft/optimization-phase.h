@@ -19,7 +19,9 @@
 #include "src/compiler/turboshaft/graph.h"
 #include "src/compiler/turboshaft/index.h"
 #include "src/compiler/turboshaft/operations.h"
+#include "src/compiler/turboshaft/reducer-traits.h"
 #include "src/compiler/turboshaft/snapshot-table.h"
+#include "src/compiler/turboshaft/type-inference-reducer.h"
 
 namespace v8::internal::compiler::turboshaft {
 
@@ -58,9 +60,9 @@ V8_INLINE bool ShouldSkipOperation(const Operation& op) {
 }
 
 template <template <class> class... Reducers>
-class OptimizationPhase {
+class OptimizationPhaseImpl {
  public:
-  template <class... ReducerArgs>
+  //  template <class... ReducerArgs>
   static void Run(Graph* input, Zone* phase_zone, NodeOriginTable* origins,
                   const typename Assembler<Reducers...>::ArgT& reducer_args =
                       std::tuple<>{}) {
@@ -72,10 +74,47 @@ class OptimizationPhase {
       phase.template VisitGraph<false>();
     }
   }
-  static void RunWithoutTracing(Graph* input, Zone* phase_zone) {
-    Assembler<Reducers...> phase(input, input->GetOrCreateCompanion(),
-                                 phase_zone, nullptr);
-    phase->template VisitGraph<false>();
+};
+
+template <template <typename> typename... Reducers>
+class OptimizationPhase {
+  using impl_t = OptimizationPhaseImpl<Reducers...>;
+#ifdef DEBUG
+  static constexpr bool has_type_inference =
+      reducer_list_contains<reducer_list<Reducers...>,
+                            TypeInferenceReducer>::value;
+  using impl_with_verification_t = std::conditional_t<
+      has_type_inference, impl_t,
+      OptimizationPhaseImpl<Reducers..., TypeInferenceReducer>>;
+  template <typename... Args>
+  static auto AdaptArgsForVerification(std::tuple<Args...> args,
+                                       Isolate* isolate) {
+    if constexpr (has_type_inference) {
+      return args;
+    } else {
+      return std::tuple_cat(std::make_tuple(TypeInferenceReducerArgs{isolate}),
+                            args);
+    }
+  }
+#endif
+
+ public:
+  //  template<typename... ReducerArgs>
+  static void Run(Isolate* isolate, Graph* input, Zone* phase_zone,
+                  NodeOriginTable* origins,
+                  const typename Assembler<Reducers...>::ArgT& reducer_args =
+                      std::tuple<>{}) {
+#ifdef DEBUG
+    if (v8_flags.turboshaft_verify_reductions) {
+      impl_with_verification_t::Run(
+          input, phase_zone, origins,
+          AdaptArgsForVerification(reducer_args, isolate));
+    } else {
+#endif  // DEBUG
+      impl_t::Run(input, phase_zone, origins, reducer_args);
+#ifdef DEBUG
+    }
+#endif  // DEBUG
   }
 };
 
@@ -316,6 +355,13 @@ class GraphVisitor {
         TraceReductionResult(current_block, first_output_index, new_index);
       }
     }
+#ifdef DEBUG
+    if (V8_UNLIKELY(v8_flags.turboshaft_verify_reductions)) {
+      if (new_index.valid()) {
+        assembler().Verify(index, new_index);
+      }
+    }
+#endif  // DEBUG
     return true;
   }
 
