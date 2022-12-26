@@ -28,7 +28,7 @@ Builtin TryLookupCode(const EmbeddedData& d, Address address) {
   int l = 0, r = Builtins::kBuiltinCount;
   while (l < r) {
     const int mid = (l + r) / 2;
-    const Builtin builtin = Builtins::FromInt(mid);
+    const Builtin builtin = MapEmbeddedIndexToBuiltinIndex(mid);
     Address start = d.InstructionStartOfBuiltin(builtin);
     Address end = start + d.PaddedInstructionSizeOfBuiltin(builtin);
 
@@ -286,19 +286,22 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
   static_assert(Builtins::kAllBuiltinsAreIsolateIndependent);
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
        ++builtin) {
-    Code code = FromCodeT(builtins->code(builtin));
+    Builtin reorder_builtin =
+        MapEmbeddedIndexToBuiltinIndex(static_cast<int>(builtin));
+    Code code = FromCodeT(builtins->code(reorder_builtin));
+    // Code code = FromCodeT(builtins->code(builtin));
 
     // Sanity-check that the given builtin is isolate-independent and does not
     // use the trampoline register in its calling convention.
     if (!code.IsIsolateIndependent(isolate)) {
       saw_unsafe_builtin = true;
       fprintf(stderr, "%s is not isolate-independent.\n",
-              Builtins::name(builtin));
+              Builtins::name(reorder_builtin));
     }
     if (BuiltinAliasesOffHeapTrampolineRegister(isolate, code)) {
       saw_unsafe_builtin = true;
       fprintf(stderr, "%s aliases the off-heap trampoline register.\n",
-              Builtins::name(builtin));
+              Builtins::name(reorder_builtin));
     }
 
     uint32_t instruction_size =
@@ -307,7 +310,7 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
 
     DCHECK_EQ(0, raw_code_size % kCodeAlignment);
     {
-      const int builtin_index = static_cast<int>(builtin);
+      const int builtin_index = static_cast<int>(reorder_builtin);
       struct LayoutDescription& layout_desc =
           layout_descriptions[builtin_index];
       layout_desc.instruction_offset = raw_code_size;
@@ -421,6 +424,12 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
     DCHECK_EQ(code_hash, d.CreateEmbeddedBlobCodeHash());
     DCHECK_EQ(code_hash, d.EmbeddedBlobCodeHash());
   }
+
+  /*for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
+       ++builtin) {
+    PrintF("%s start at: 0x%lx\n", Builtins::name(builtin),
+           d.InstructionStartOfBuiltin(builtin));
+  }*/
 
   if (DEBUG_BOOL) {
     for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
