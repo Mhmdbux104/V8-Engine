@@ -396,6 +396,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c91ae25b_295c3275",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2022-12-26T16:01:37Z",
+      "side": 1,
+      "message": "Question regarding this comment:\n\n\u003e The handling of BigInts and Numbers is almost orthogonal in v8 so the union type Numeric is not really helpful.\n\nIs the union type not helpful specifically because:\na) It requires the JavaScript code to eventually make a type check before usage? Or,\nb) V8 cannot deal with it / cannot optimise it well?\n\nIf the answer is a) then I\u0027d argue that this is not really an issue, as it just leaves more tools in a users hands. Especially so if V8 can turn a `Numeric` into a `BigInt64` if user code calls `BigInt(numeric_value)` right after receiving the `numeric_value` from a fast call as return value.\n\nIf the answer is b) then this becomes a bit more of a meaningful question.",
+      "parentUuid": "f17c0a12_7fa236ca",
+      "range": {
+        "startLine": 5814,
+        "startChar": 8,
+        "endLine": 5814,
+        "endChar": 56
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5df12c53_ce688c1c",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 9
