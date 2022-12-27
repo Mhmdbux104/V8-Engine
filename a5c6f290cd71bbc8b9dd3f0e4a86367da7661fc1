@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ea87d0_90d1bab2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T08:12:15Z",
+      "side": 1,
+      "message": "Mostly LGTM, but I\u0027m not super comfortable with all the template magic in `reducer-traits.h` (but it\u0027s a good idea to have made a separate file to group those functions together). Maya, are you template-fluent enough to review `reducer-traits.h`? If not, I\u0027d suggest asking Tobias to check this file.",
+      "revId": "a5c6f290cd71bbc8b9dd3f0e4a86367da7661fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9eea29d_5d110d19",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T08:12:15Z",
+      "side": 1,
+      "message": "The point of all of this is to pass the isolate to the stacks that need them, and to not pass it to those that don\u0027t, right? Could you add a comment explaining that? I feel like casual readers shouldn\u0027t spend time trying to understand this function class, whose task is just to start the reducer stack.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 16
+      },
+      "revId": "a5c6f290cd71bbc8b9dd3f0e4a86367da7661fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
