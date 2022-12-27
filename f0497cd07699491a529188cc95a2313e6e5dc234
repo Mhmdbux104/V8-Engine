@@ -1,6 +1,92 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5561fe25_eae0847e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T12:39:07Z",
+      "side": 1,
+      "message": "I haven\u0027t reviewed `dead-code-elimination-reducer.h` yet, but everything else LGTM with some small comments. \nI\u0027ll review `dead-code-elimination-reducer.h` later this week.",
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62aa71b_9a7a3b1e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2154,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T12:39:07Z",
+      "side": 1,
+      "message": "This is called FinalCleanup, but we might benefit from running this pass more than once (I\u0027m thinking in particular that between LateOptimizationPhase and OptimizeTurboshaftPhase could be useful). Maybe rename TurboshaftFinalCleanupPhase to DeadCodeEliminationPhase?",
+      "range": {
+        "startLine": 2154,
+        "startChar": 7,
+        "endLine": 2154,
+        "endChar": 34
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "895d400a_97677033",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T12:39:07Z",
+      "side": 1,
+      "message": "This TODO has IMO a higher priority than most other TODOs in turboshaft. I\u0027m wondering if we should keep a list of TODOs with priorities somewhere (the \"turboshaft backlog\" is more higher-level than this), so that such TODOs don\u0027t remain forgotten for too long...",
+      "range": {
+        "startLine": 329,
+        "startChar": 5,
+        "endLine": 333,
+        "endChar": 35
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08c179c_a9e904b9",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T12:39:07Z",
+      "side": 1,
+      "message": "Can you add a high-level comment explaining how the analysis works? (here or at the top of the file, which ever you prefer) :)",
+      "range": {
+        "startLine": 139,
+        "startChar": 6,
+        "endLine": 139,
+        "endChar": 22
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b7f1041_fbd384da",
@@ -19,6 +105,230 @@
         "startChar": 0,
         "endLine": 356,
         "endChar": 5
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d09dc27_71a3301f",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T12:39:07Z",
+      "side": 1,
+      "message": "Maybe \"See VisitGoto and ShouldEliminateBranch\"?",
+      "range": {
+        "startLine": 283,
+        "startChar": 26,
+        "endLine": 283,
+        "endChar": 52
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5744de84_0c809d4e",
+        "filename": "src/compiler/turboshaft/type-inference-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T12:39:07Z",
+      "side": 1,
+      "message": "You don\u0027t check if `b is odd` though. Did you forget this check in the following line? If you decided that just checking if `a \u003d\u003d -0` was a reasonable first approximation (which is fine by me), could you add a comment saying so?",
+      "range": {
+        "startLine": 643,
+        "startChar": 7,
+        "endLine": 643,
+        "endChar": 51
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd517e4_e0ecae5d",
+        "filename": "src/compiler/turboshaft/type-inference-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T12:39:07Z",
+      "side": 1,
+      "message": "`type_t::kNoSpecialValues` instead of this `0` maybe? (same thing below, and same thing in RestrictionForLessThan_False as well in the ternaries)",
+      "range": {
+        "startLine": 710,
+        "startChar": 60,
+        "endLine": 710,
+        "endChar": 61
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78cde8f3_ebe650c1",
+        "filename": "src/compiler/turboshaft/typed-optimizations-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T12:39:07Z",
+      "side": 1,
+      "message": "Just in case, it might be safe to add a\n```\nif (!output_graph().Get(index).Properties().can_be_eliminated) { \n  return index; \n}\n```\nWell, a more static version of this would be nice, so something like\n```\nif ((kOperationPropertiesTable[OpcodeIndex(opcode)].has_value() \u0026\u0026 \n     !kOperationPropertiesTable[OpcodeIndex(opcode)]-\u003ecan_be_eliminated) || \n    !output_graph().Get(index).Properties().can_be_eliminated) {\n  return index;    \n}\n```\nWell, that\u0027s a bit ugly, so feel free to beautify as you see fit :D\n\n---\n\nAlternatively, since we should never be able to replace an Operation that cannot be eliminated, each `return Asm().xxxConstant(...)` could be preceded by a `DCHECK(can_be_eliminated)`. The type system should never be able to infer type of things that cannot be eliminated (well, I think that for now it\u0027s true, but maybe it could become false eventually?), so have a DCHECK is probably better than silently bailing out like my first suggestion does...",
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7342b1a6_bbd15280",
+        "filename": "src/compiler/turboshaft/typed-optimizations-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T12:39:07Z",
+      "side": 1,
+      "message": "Pleasantly simple :)",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 7
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c3a5417_7ee012c8",
+        "filename": "src/compiler/turboshaft/types.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T12:39:07Z",
+      "side": 1,
+      "message": "If we ever add additional special values (infinity for instance), then this will become (silently) wrong. What about adding a `DCHECK(is_only_nan())` to prevent this?",
+      "range": {
+        "startLine": 613,
+        "startChar": 7,
+        "endLine": 613,
+        "endChar": 8
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4091a682_ab8595d0",
+        "filename": "src/compiler/turboshaft/types.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T12:39:07Z",
+      "side": 1,
+      "message": "Same thing for the `DCHECK(is_only_nan())`.",
+      "range": {
+        "startLine": 624,
+        "startChar": 7,
+        "endLine": 624,
+        "endChar": 8
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ca9750_d0a5e028",
+        "filename": "src/compiler/turboshaft/uniform-reducer-adapter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T12:39:07Z",
+      "side": 1,
+      "message": "Cool! :)",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a424d4c_221c5eb4",
+        "filename": "test/mjsunit/turboshaft/typed-optimizations.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T12:39:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you add a `%CheckTurboshaftTypeOf(result, \"Uint64{6})`? Well, I guess this would break on 32-bit builds, so maybe add a TODO to add such a check when we have an architecture-independent way to express uint types?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff04c2a_e62d2854",
+        "filename": "test/mjsunit/turboshaft/typed-optimizations.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-27T12:39:07Z",
+      "side": 1,
+      "message": "And a `%CheckTurboshaftTypeOf(result, \"Uint64{10})` here?",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 2
       },
       "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
