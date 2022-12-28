@@ -16,6 +16,23 @@
       "message": "PTAL, +bikineev for heap/*",
       "revId": "5bafe9817e3b83c8f14262169082cde157ae2daf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f326777f_8821ceae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-12-28T13:49:31Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5bafe9817e3b83c8f14262169082cde157ae2daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
