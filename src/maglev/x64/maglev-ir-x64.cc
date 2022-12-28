@@ -2533,6 +2533,97 @@ void IncreaseInterruptBudget::GenerateCode(MaglevAssembler* masm,
           Immediate(amount()));
 }
 
+namespace {
+
+void HandleInterruptsAndTiering(MaglevAssembler* masm, ZoneLabelRef done,
+                                ReduceInterruptBudget* node,
+                                Register scratch0) {
+  // First, check for interrupts.
+  {
+    Label next;
+
+    // Here, we only care about interrupts since we've already guarded against
+    // real stack overflows on function entry.
+    __ cmpq(rsp, __ StackLimitAsOperand(StackLimitKind::kInterruptStackLimit));
+    __ j(above, &next);
+
+    // An interrupt has been requested and we must call into runtime to handle
+    // it; since we already pay the call cost, combine with the TieringManager
+    // call.
+    {
+      SaveRegisterStateForCall save_register_state(masm,
+                                                   node->register_snapshot());
+      __ Move(kContextRegister, masm->native_context().object());
+      __ Push(MemOperand(rbp, StandardFrameConstants::kFunctionOffset));
+      __ CallRuntime(Runtime::kBytecodeBudgetInterruptWithStackCheck_Maglev, 1);
+      save_register_state.DefineSafepointWithLazyDeopt(node->lazy_deopt_info());
+    }
+    __ jmp(*done);  // All done, continue.
+
+    __ bind(&next);
+  }
+
+  // No pending interrupts. Call into the TieringManager if needed.
+  {
+    // Skip the runtime call if the tiering state is kInProgress (since the
+    // runtime does nothing in this case).
+    // TODO(jgruber): Use the correct feedback vector once Maglev inlining is
+    // enabled.
+    Label inc_profiler_ticks;
+    {
+      static_assert(kTieringStateInProgressBlocksTierup);
+      const Register scratch1 = kScratchRegister;
+      __ Move(scratch0, masm->compilation_info()
+                            ->toplevel_compilation_unit()
+                            ->feedback()
+                            .object());
+
+      // If tiering_state is kInProgress, skip the runtime call.
+      __ movzxwl(scratch1,
+                 FieldOperand(scratch0, FeedbackVector::kFlagsOffset));
+      __ DecodeField<FeedbackVector::TieringStateBits>(scratch1);
+      __ cmpl(scratch1, Immediate(static_cast<int>(TieringState::kInProgress)));
+      __ j(equal, &inc_profiler_ticks);
+
+      // If osr_tiering_state is kInProgress, skip the runtime call.
+      __ movzxwl(scratch1,
+                 FieldOperand(scratch0, FeedbackVector::kFlagsOffset));
+      __ DecodeField<FeedbackVector::OsrTieringStateBit>(scratch1);
+      __ cmpl(scratch1, Immediate(static_cast<int>(TieringState::kInProgress)));
+      __ j(equal, &inc_profiler_ticks);
+    }
+
+    {
+      SaveRegisterStateForCall save_register_state(masm,
+                                                   node->register_snapshot());
+      __ Move(kContextRegister, masm->native_context().object());
+      __ Push(MemOperand(rbp, StandardFrameConstants::kFunctionOffset));
+      // Note: must not cause a lazy deopt!
+      __ CallRuntime(Runtime::kBytecodeBudgetInterrupt_Maglev, 1);
+      save_register_state.DefineSafepoint();
+    }
+    __ jmp(*done);
+
+    __ bind(&inc_profiler_ticks);
+    __ AssertFeedbackVector(scratch0);
+    // FeedbackVector::SaturatingIncrementProfilerTicks.
+    // TODO(jgruber): This isn't saturating and nothing prevents us from
+    // exceeding Smi::kMaxValue. But, 1) this is very unlikely since it'd take
+    // quite some time to exhaust the budget that many times; and 2) even an
+    // overflow doesn't hurt us at all.
+    __ incl(FieldOperand(scratch0, FeedbackVector::kProfilerTicksOffset));
+    // JSFunction::SetInterruptBudget.
+    __ movq(scratch0, MemOperand(rbp, StandardFrameConstants::kFunctionOffset));
+    __ LoadTaggedPointerField(
+        scratch0, FieldOperand(scratch0, JSFunction::kFeedbackCellOffset));
+    __ movl(FieldOperand(scratch0, FeedbackCell::kInterruptBudgetOffset),
+            Immediate(v8_flags.interrupt_budget));
+    __ jmp(*done);
+  }
+}
+
+}  // namespace
+
 int ReduceInterruptBudget::MaxCallStackArgs() const { return 1; }
 void ReduceInterruptBudget::SetValueLocationConstraints() {
   set_temporaries_needed(1);
@@ -2546,23 +2637,7 @@ void ReduceInterruptBudget::GenerateCode(MaglevAssembler* masm,
   __ subl(FieldOperand(scratch, FeedbackCell::kInterruptBudgetOffset),
           Immediate(amount()));
   ZoneLabelRef done(masm);
-  __ JumpToDeferredIf(
-      less,
-      [](MaglevAssembler* masm, ZoneLabelRef done,
-         ReduceInterruptBudget* node) {
-        {
-          SaveRegisterStateForCall save_register_state(
-              masm, node->register_snapshot());
-          __ Move(kContextRegister, masm->native_context().object());
-          __ Push(MemOperand(rbp, StandardFrameConstants::kFunctionOffset));
-          __ CallRuntime(Runtime::kBytecodeBudgetInterruptWithStackCheck_Maglev,
-                         1);
-          save_register_state.DefineSafepointWithLazyDeopt(
-              node->lazy_deopt_info());
-        }
-        __ jmp(*done);
-      },
-      done, this);
+  __ JumpToDeferredIf(less, HandleInterruptsAndTiering, done, this, scratch);
   __ bind(*done);
 }
 
