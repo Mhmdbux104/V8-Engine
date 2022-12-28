@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe297f58_b3573ccc",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4152,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-28T13:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04bee242_016531a9",
+      "revId": "55963fc1d488be2accccf31f583e2655510580ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c61ac5a_b0f9fe78",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcbefa64_0c408eff",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-28T13:33:59Z",
+      "side": 1,
+      "message": "I would prefer the same as is used for the other related options.",
+      "parentUuid": "7c61ac5a_b0f9fe78",
+      "revId": "55963fc1d488be2accccf31f583e2655510580ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91db848d_dad33c39",
         "filename": "src/snapshot/mksnapshot.cc",
         "patchSetId": 1
@@ -65,6 +101,24 @@
       "writtenOn": "2022-12-28T08:36:58Z",
       "side": 1,
       "message": "Naming suggestion: --static-roots-src to match startup-src and embedded-src, both of which generate .cc/.h files as well. Whichever name we pick, let\u0027s stick with one convention for these 3 flags.",
+      "revId": "55963fc1d488be2accccf31f583e2655510580ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5da405_f99a53cb",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2022-12-28T13:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91db848d_dad33c39",
       "revId": "55963fc1d488be2accccf31f583e2655510580ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
