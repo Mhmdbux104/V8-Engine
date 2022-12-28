@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad58270_27a1c629",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-12-28T13:08:24Z",
+      "side": 1,
+      "message": "ptal - as discussed, this is somewhat experimental and I\u0027ll be watching perf results from the bots.",
+      "revId": "0eb7772a1aca33b6dfc4709c6a2050c1583b8c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
