@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "55963fc1d488be2accccf31f583e2655510580ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04bee242_016531a9",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4152,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-12-28T08:36:58Z",
+      "side": 1,
+      "message": "Let\u0027s move/combine these instructions with STATIC_ROOTS_FAILED_MSG? The message should contain enough info to fix the problem.",
+      "revId": "55963fc1d488be2accccf31f583e2655510580ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c61ac5a_b0f9fe78",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-12-28T08:36:58Z",
+      "side": 1,
+      "message": "fyi mksnapshot also defines its own custom flags not part of flag-definitions.h (see argv parsing in mksnapshot.cc). I slightly prefer that since we don\u0027t pollute this global file. No strong opinion though, optional.",
+      "revId": "55963fc1d488be2accccf31f583e2655510580ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91db848d_dad33c39",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-12-28T08:36:58Z",
+      "side": 1,
+      "message": "Naming suggestion: --static-roots-src to match startup-src and embedded-src, both of which generate .cc/.h files as well. Whichever name we pick, let\u0027s stick with one convention for these 3 flags.",
+      "revId": "55963fc1d488be2accccf31f583e2655510580ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
