@@ -1413,7 +1413,7 @@ void GeneratorStore::GenerateCode(MaglevAssembler* masm,
     // Consider hoisting the check out of the loop and duplicating the loop into
     // with and without write barrier.
     __ CheckPageFlag(array, MemoryChunk::kPointersFromHereAreInterestingMask,
-                     ne, &deferred_write_barrier->deferred_code_label);
+                     eq, &deferred_write_barrier->deferred_code_label);
 
     __ bind(*done);
   }
@@ -1458,7 +1458,7 @@ void GeneratorStore::GenerateCode(MaglevAssembler* masm,
       context, FieldMemOperand(generator, JSGeneratorObject::kContextOffset));
   __ AssertNotSmi(context);
   __ CheckPageFlag(generator, MemoryChunk::kPointersFromHereAreInterestingMask,
-                   ne, &deferred_context_write_barrier->deferred_code_label);
+                   eq, &deferred_context_write_barrier->deferred_code_label);
   __ bind(*done);
 
   UseScratchRegisterScope temps(masm);
