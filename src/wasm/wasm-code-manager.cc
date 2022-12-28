@@ -1152,6 +1152,75 @@ WasmCode* NativeModule::AddCodeForTesting(Handle<Code> code) {
   return PublishCodeLocked(std::move(new_code));
 }
 
+void NativeModule::InitializeAllLazyStubsLocked() {
+  uint32_t num_wasm_functions = module_->num_declared_functions;
+  if (!num_wasm_functions) return;
+  allocation_mutex_.AssertHeld();
+  DCHECK(CodeSpaceWriteScope::IsInScope());
+
+  DCHECK_NULL(lazy_compile_table_);
+  lazy_compile_table_ = CreateEmptyJumpTableLocked(
+      JumpTableAssembler::SizeForNumberOfLazyFunctions(num_wasm_functions));
+  Address compile_lazy_address = GetNearRuntimeStubEntry(
+      WasmCode::kWasmCompileLazy,
+      FindJumpTablesForRegionLocked(
+          base::AddressRegionOf(lazy_compile_table_->instructions())));
+  JumpTableAssembler::GenerateLazyCompileTable(
+      lazy_compile_table_->instruction_start(), num_wasm_functions,
+      module_->num_imported_functions, compile_lazy_address);
+
+  DCHECK_EQ(1, code_space_data_.size());
+  const CodeSpaceData& code_space_data = code_space_data_[0];
+  DCHECK_IMPLIES(code_space_data.jump_table, code_space_data.far_jump_table);
+  DCHECK_NOT_NULL(code_space_data.jump_table);
+  // Jump tables are often allocated next to each other, so we can switch
+  // permissions on both at the same time.
+  if (code_space_data.jump_table->instructions().end() ==
+      code_space_data.far_jump_table->instructions().begin()) {
+    base::Vector<uint8_t> jump_tables_space = base::VectorOf(
+        code_space_data.jump_table->instructions().begin(),
+        code_space_data.jump_table->instructions().size() +
+            code_space_data.far_jump_table->instructions().size());
+    code_allocator_.MakeWritable(AddressRegionOf(jump_tables_space));
+  } else {
+    code_allocator_.MakeWritable(
+        AddressRegionOf(code_space_data.jump_table->instructions()));
+    code_allocator_.MakeWritable(
+        AddressRegionOf(code_space_data.far_jump_table->instructions()));
+  }
+
+  for (uint32_t i = 0; i < num_wasm_functions; ++i) {
+    uint32_t func_index = module_->num_imported_functions + i;
+    // Add jump table entry for jump to the lazy compile stub.
+    uint32_t slot_index = declared_function_index(module(), func_index);
+    DCHECK_NULL(code_table_[slot_index]);
+    Address lazy_compile_target =
+        lazy_compile_table_->instruction_start() +
+        JumpTableAssembler::LazyCompileSlotIndexToOffset(slot_index);
+
+    DCHECK_LT(slot_index, module_->num_declared_functions);
+    Address jump_table_slot =
+        code_space_data.jump_table->instruction_start() +
+        JumpTableAssembler::JumpSlotIndexToOffset(slot_index);
+    uint32_t far_jump_table_offset =
+        JumpTableAssembler::FarJumpSlotIndexToOffset(
+            WasmCode::kRuntimeStubCount + slot_index);
+    // Only pass the far jump table start if the far jump table actually has a
+    // slot for this function index (i.e. does not only contain runtime
+    // stubs).
+    bool has_far_jump_slot =
+        far_jump_table_offset <
+        code_space_data.far_jump_table->instructions().size();
+    Address far_jump_table_start =
+        code_space_data.far_jump_table->instruction_start();
+    Address far_jump_table_slot =
+        has_far_jump_slot ? far_jump_table_start + far_jump_table_offset
+                          : kNullAddress;
+    JumpTableAssembler::PatchJumpTableSlot(jump_table_slot, far_jump_table_slot,
+                                           lazy_compile_target);
+  }
+}
+
 void NativeModule::UseLazyStubLocked(uint32_t func_index) {
   allocation_mutex_.AssertHeld();
   DCHECK_LE(module_->num_imported_functions, func_index);
@@ -1691,9 +1760,7 @@ void NativeModule::AddCodeSpaceLocked(base::AddressRegion region) {
   code_space_data_.push_back(CodeSpaceData{region, jump_table, far_jump_table});
 
   if (is_first_code_space) {
-    for (uint32_t i = 0; i < num_wasm_functions; ++i) {
-      UseLazyStubLocked(module_->num_imported_functions + i);
-    }
+    InitializeAllLazyStubsLocked();
   }
 
   if (jump_table && !is_first_code_space) {
