@@ -311,11 +311,9 @@
   'built-ins/RegExp/prototype/Symbol.replace/get-unicode-error': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11544
-  'built-ins/Temporal/Duration/prototype/total/balance-negative-result': [FAIL],
   'intl402/Temporal/Calendar/prototype/dateFromFields/infinity-throws-rangeerror': [FAIL],
   'intl402/Temporal/Calendar/prototype/monthDayFromFields/infinity-throws-rangeerror': [FAIL],
   'intl402/Temporal/Calendar/prototype/yearMonthFromFields/infinity-throws-rangeerror': [FAIL],
-  'intl402/Temporal/Duration/prototype/total/relativeto-string-datetime': [FAIL],
   'intl402/Temporal/PlainYearMonth/from/argument-object': [FAIL],
 
   'intl402/Temporal/PlainDateTime/prototype/withPlainDate/argument-string-calendar': [FAIL],
@@ -323,12 +321,8 @@
   'intl402/Temporal/Calendar/prototype/dateFromFields/order-of-operations': [FAIL],
   'intl402/Temporal/Calendar/prototype/monthDayFromFields/order-of-operations': [FAIL],
   'intl402/Temporal/Calendar/prototype/yearMonthFromFields/order-of-operations': [FAIL],
-  'built-ins/Temporal/Duration/prototype/total/relativeto-zoneddatetime-with-fractional-days-different-sign': [FAIL],
-  'built-ins/Temporal/Duration/prototype/total/relativeto-zoneddatetime-with-fractional-days': [FAIL],
 
-  'staging/Temporal/Duration/old/round': [FAIL],
   'staging/Temporal/Duration/old/total': [FAIL],
-  'staging/Temporal/ZonedDateTime/old/dst-math': [FAIL],
 
   # UBSan complain about static_cast<int32_t> from double in AddISODate()
   'built-ins/Temporal/Calendar/prototype/dateAdd/argument-duration-years-and-months-number-max-value': [SKIP],
@@ -358,28 +352,12 @@
   'built-ins/Temporal/Duration/prototype/round/precision-exact-in-balance-duration-relative-years-days': [FAIL],
   'built-ins/Temporal/Duration/prototype/round/precision-exact-in-balance-duration-relative-years-months': [FAIL],
   'built-ins/Temporal/Duration/prototype/round/precision-exact-in-balance-duration-relative-years-with-calendar': [FAIL],
-  'built-ins/Temporal/Duration/prototype/round/precision-exact-in-round-duration': [FAIL],
-  'built-ins/Temporal/Duration/prototype/round/roundingmode-ceil': [FAIL],
-  'built-ins/Temporal/Duration/prototype/round/roundingmode-floor': [FAIL],
-  'built-ins/Temporal/Duration/prototype/round/roundingmode-trunc': [FAIL],
-  'built-ins/Temporal/PlainDateTime/prototype/since/roundingmode-ceil': [FAIL],
-  'built-ins/Temporal/PlainDateTime/prototype/since/roundingmode-expand': [FAIL],
-  'built-ins/Temporal/PlainDateTime/prototype/since/roundingmode-floor': [FAIL],
-  'built-ins/Temporal/PlainDateTime/prototype/until/roundingmode-ceil': [FAIL],
-  'built-ins/Temporal/PlainDateTime/prototype/until/roundingmode-expand': [FAIL],
-  'built-ins/Temporal/PlainDateTime/prototype/until/roundingmode-floor': [FAIL],
   'built-ins/Temporal/PlainTime/prototype/add/precision-exact-mathematical-values-1': [FAIL],
   'built-ins/Temporal/PlainTime/prototype/add/precision-exact-mathematical-values-2': [FAIL],
   'built-ins/Temporal/PlainTime/prototype/add/precision-exact-mathematical-values-3': [FAIL],
   'built-ins/Temporal/PlainTime/prototype/subtract/precision-exact-mathematical-values-1': [FAIL],
   'built-ins/Temporal/PlainTime/prototype/subtract/precision-exact-mathematical-values-2': [FAIL],
   'built-ins/Temporal/PlainTime/prototype/subtract/precision-exact-mathematical-values-3': [FAIL],
-  'built-ins/Temporal/ZonedDateTime/prototype/since/roundingmode-ceil': [FAIL],
-  'built-ins/Temporal/ZonedDateTime/prototype/since/roundingmode-expand': [FAIL],
-  'built-ins/Temporal/ZonedDateTime/prototype/since/roundingmode-floor': [FAIL],
-  'built-ins/Temporal/ZonedDateTime/prototype/until/roundingmode-ceil': [FAIL],
-  'built-ins/Temporal/ZonedDateTime/prototype/until/roundingmode-expand': [FAIL],
-  'built-ins/Temporal/ZonedDateTime/prototype/until/roundingmode-floor': [FAIL],
 
   'built-ins/Temporal/Duration/compare/order-of-operations': [FAIL],
   'built-ins/Temporal/Duration/prototype/round/order-of-operations': [FAIL],
@@ -425,8 +403,6 @@
   'built-ins/Temporal/ZonedDateTime/prototype/inLeapYear/validate-calendar-value': [FAIL],
   'built-ins/Temporal/ZonedDateTime/prototype/monthsInYear/validate-calendar-value': [FAIL],
   'built-ins/Temporal/ZonedDateTime/prototype/weekOfYear/validate-calendar-value': [FAIL],
-
-  'staging/Intl402/Temporal/old/duration-arithmetic-dst': [FAIL],
 
   'built-ins/Temporal/Calendar/from/calendar-instance-does-not-get-calendar-property': [FAIL],
   'built-ins/Temporal/Calendar/prototype/dateAdd/argument-calendar-fields-undefined': [FAIL],
@@ -1231,7 +1207,6 @@
   # calendar other than "iso8601" which are not supported in no i18n mode.
   'staging/Temporal/TimeZone/old/getInstantFor': [FAIL],
   'staging/Temporal/TimeZone/old/getNextTransition': [FAIL],
-  'staging/Temporal/ZonedDateTime/old/construction-and-properties': [FAIL],
 }],  # no_i18n == True
 
 ['arch == arm or arch == arm64 or arch == mips64 or arch == mips64el', {
