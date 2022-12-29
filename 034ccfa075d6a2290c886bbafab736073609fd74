@@ -16,6 +16,24 @@
       "message": "Wow that is super confusing, nice find. Was this the math-abs crash?\n\nIMHO the arm64 impl is just wrong - it doesn\u0027t make sense to treat `eq` as TestAndBranchIfAnySet. It\u0027s a footgun for all future uses. Wdyt about fixing arm64 CheckFlags instead? Also okay in a followup..\n\nSee codereview.chromium.org/1632913003/diff/420001/src/arm/macro-assembler-arm.cc?context\u003d10\u0026column_width\u003d80\u0026tab_spaces\u003d8 where the arm InNewSpace callers were updated to have their conditions flipped, but not arm64.",
       "revId": "034ccfa075d6a2290c886bbafab736073609fd74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d092552f_7e25e9d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-29T07:28:55Z",
+      "side": 1,
+      "message": "Sadly no, this isn\u0027t the math-abs crash, but another crash on which I stumbled while trying to reproduce the math-abs crash 😢\n\n\"It\u0027s a footgun for all future uses\" +1\n\"Wdyt about fixing arm64 CheckFlags instead?\" That\u0027s a good idea yeah. I\u0027ll prepare a follow-up CL for that.",
+      "parentUuid": "f552a2d3_7c8e8c68",
+      "revId": "034ccfa075d6a2290c886bbafab736073609fd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
