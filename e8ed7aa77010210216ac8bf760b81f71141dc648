@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0820c1dd_257c7c38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-12-29T09:16:39Z",
+      "side": 1,
+      "message": "Thanks for both the fix for -0 and the comment for the other case! :)",
+      "revId": "e8ed7aa77010210216ac8bf760b81f71141dc648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
