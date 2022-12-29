@@ -16,6 +16,23 @@
       "message": "PTAL :)",
       "revId": "f5f71af2679279204c7fc17f9614449cb9d5b11c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ddabfc_7d87bae5",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-12-29T10:52:07Z",
+      "side": 1,
+      "message": "Please comment why, since it\u0027s not obvious that this is a Switch impl-requirement. Also in the CL message.",
+      "revId": "f5f71af2679279204c7fc17f9614449cb9d5b11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
