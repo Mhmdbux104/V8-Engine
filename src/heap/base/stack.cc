@@ -10,6 +10,40 @@
 #include "src/base/sanitizer/msan.h"
 #include "src/base/sanitizer/tsan.h"
 
+// Find which DCHECK in this file is responsible for the timeout.
+#undef DCHECK
+#undef DCHECK_WITH_MSG
+#undef DCHECK_EQ
+#undef DCHECK_NE
+#undef DCHECK_GT
+#undef DCHECK_GE
+#undef DCHECK_LT
+#undef DCHECK_LE
+#undef DCHECK_NULL
+#undef DCHECK_NOT_NULL
+#undef DCHECK_IMPLIES
+#define DCHECK(condition) DCHECK_WITH_MSG(condition, #condition)
+#define DCHECK_WITH_MSG(condition, message)                            \
+  do {                                                                 \
+    if (V8_UNLIKELY(!(condition))) {                                   \
+      printf("%s:%d: suspect DCHECK failed: %s\n", __FILE__, __LINE__, \
+             message);                                                 \
+      fprintf(stderr, "%s:%d: suspect DCHECK failed: %s\n", __FILE__,  \
+              __LINE__, message);                                      \
+      CHECK(false);                                                    \
+    }                                                                  \
+  } while (false)
+#define DCHECK(condition) DCHECK_WITH_MSG(condition, #condition)
+#define DCHECK_EQ(v1, v2) DCHECK((v1) == (v2))
+#define DCHECK_NE(v1, v2) DCHECK((v1) != (v2))
+#define DCHECK_GT(v1, v2) DCHECK((v1) > (v2))
+#define DCHECK_GE(v1, v2) DCHECK((v1) >= (v2))
+#define DCHECK_LT(v1, v2) DCHECK((v1) < (v2))
+#define DCHECK_LE(v1, v2) DCHECK((v1) <= (v2))
+#define DCHECK_NULL(val) DCHECK((val) == nullptr)
+#define DCHECK_NOT_NULL(val) DCHECK((val) != nullptr)
+#define DCHECK_IMPLIES(v1, v2) DCHECK(!(v1) || (v2))
+
 namespace heap::base {
 
 Stack::Stack(const void* stack_start) : stack_start_(stack_start) {}
