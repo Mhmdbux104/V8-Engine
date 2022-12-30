@@ -53,15 +53,26 @@ void StaticRootsTableGen::write(Isolate* isolate, const char* file) {
       << "namespace v8 {\n"
       << "namespace internal {\n"
       << "\n"
-      << "constexpr static std::array<Tagged_t, " << size
-      << "> StaticReadOnlyRootsPointerTable = {\n";
-  auto pos = RootIndex::kFirstReadOnlyRoot;
+      << "struct StaticReadOnlyRootsPointerTable {\n";
+  RootIndex pos = RootIndex::kFirstReadOnlyRoot;
   for (; pos <= RootIndex::kLastReadOnlyRoot; ++pos) {
     auto el = roots[pos];
     auto n = roots.name(pos);
     el = V8HeapCompressionScheme::CompressTagged(el);
-    out << "    " << reinterpret_cast<void*>(el) << ",  // " << n << "\n";
+    out << "  static constexpr Tagged_t " << n << " =";
+    if (strlen(n) + 38 > 80) out << "\n     ";
+    out << " " << reinterpret_cast<void*>(el) << ";\n";
   }
+  out << "\n  static constexpr std::array<Tagged_t, " << size
+      << "> ByRootIndex = {\n";
+  pos = RootIndex::kFirstReadOnlyRoot;
+  for (; pos <= RootIndex::kLastReadOnlyRoot; ++pos) {
+    auto el = roots[pos];
+    auto n = roots.name(pos);
+    el = V8HeapCompressionScheme::CompressTagged(el);
+    out << "      " << n << ",\n";
+  }
+  out << "  };\n";
   CHECK_EQ(static_cast<int>(pos), size);
   out << "};\n"
       << "\n"
