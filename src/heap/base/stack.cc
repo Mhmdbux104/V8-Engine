@@ -2,6 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// Remove all DCHECKs in this file, to see if they're responsible for the
+// timeout.
+#undef DEBUG
+
 #include "src/heap/base/stack.h"
 
 #include <limits>
