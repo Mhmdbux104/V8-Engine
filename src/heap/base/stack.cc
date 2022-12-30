@@ -10,6 +10,29 @@
 #include "src/base/sanitizer/msan.h"
 #include "src/base/sanitizer/tsan.h"
 
+// Remove all DCHECKs in this file, to see if they're responsible for the
+// timeout.
+#undef DCHECK
+#undef DCHECK_EQ
+#undef DCHECK_NE
+#undef DCHECK_GT
+#undef DCHECK_GE
+#undef DCHECK_LT
+#undef DCHECK_LE
+#undef DCHECK_NULL
+#undef DCHECK_NOT_NULL
+#undef DCHECK_IMPLIES
+#define DCHECK(condition) ((void)0)
+#define DCHECK_EQ(v1, v2) ((void)0)
+#define DCHECK_NE(v1, v2) ((void)0)
+#define DCHECK_GT(v1, v2) ((void)0)
+#define DCHECK_GE(v1, v2) ((void)0)
+#define DCHECK_LT(v1, v2) ((void)0)
+#define DCHECK_LE(v1, v2) ((void)0)
+#define DCHECK_NULL(val) ((void)0)
+#define DCHECK_NOT_NULL(val) ((void)0)
+#define DCHECK_IMPLIES(v1, v2) ((void)0)
+
 namespace heap::base {
 
 Stack::Stack(const void* stack_start) : stack_start_(stack_start) {}
@@ -198,6 +221,7 @@ bool IsOnCurrentStack(const void* ptr) {
 }  // namespace
 
 void Stack::SaveContext(bool check_invariant) {
+  USE(IsOnCurrentStack);
   // TODO(v8:13493): Remove the method's parameter and the implication as soon
   // as IsOnCurrentStack is compatible with stack switching.
   DCHECK_IMPLIES(check_invariant, IsOnCurrentStack(stack_start_));
