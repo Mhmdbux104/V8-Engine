@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da8e6df_21e1ad7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-02T16:37:05Z",
+      "side": 1,
+      "message": "Should we hold back this CL until mprotect support is removed? That should already remove most of the overhead. Actually, `MakeWritable` is a no-op if mprotect is disabled (which should be the case). All it does is taking a mutex and then returning. If we don\u0027t want to wait for infra review to remove the mprotect test variant, we could try to avoid taking the mutex if mprotect is disabled anyway.",
+      "range": {
+        "startLine": 12,
+        "startChar": 34,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "33bbe864b8da7e4bb0f49cca042f06daa615a887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9360bc79_c77b2874",
@@ -14,6 +37,80 @@
       "writtenOn": "2022-12-28T12:33:12Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "33bbe864b8da7e4bb0f49cca042f06daa615a887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "333c68eb_484aed40",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-02T16:37:05Z",
+      "side": 1,
+      "message": "Below, you make the assumption that there is only a single code space. This code is redundant then, we would always use the single existing jump table.",
+      "revId": "33bbe864b8da7e4bb0f49cca042f06daa615a887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d114e8d9_c9911a7e",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-02T16:37:05Z",
+      "side": 1,
+      "message": "Can we share this code with `UseLazyStubLocked`?",
+      "range": {
+        "startLine": 1161,
+        "startChar": 0,
+        "endLine": 1171,
+        "endChar": 0
+      },
+      "revId": "33bbe864b8da7e4bb0f49cca042f06daa615a887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff3e8d1_6434e6e7",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-02T16:37:05Z",
+      "side": 1,
+      "message": "I wonder if this could be even faster if we make it a method of the `JumpTableAssembler`, similar to `GenerateLazyCompileTable`. We would only have to create a single `JumpTableAssembler` instance then, and could share some computations (e.g. the check if the far jump table even exists). I would assume that we never actually need to use the far jump table, since at this point everything is in a single code space anyway.",
+      "revId": "33bbe864b8da7e4bb0f49cca042f06daa615a887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb490c13_9e56f696",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-02T16:37:05Z",
+      "side": 1,
+      "message": "Please add a little comment. Also, the name is misleading: There is only one \"lazy stub\", this method initializes the (single) jump table with jumps to that lazy stub (see the comment on the method below).",
       "revId": "33bbe864b8da7e4bb0f49cca042f06daa615a887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
