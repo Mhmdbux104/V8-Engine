@@ -77,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec40d541_2053786c",
+        "filename": "src/base/call_cold.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-02T13:00:36Z",
+      "side": 1,
+      "message": "It would not be guaranteed that the compiler does not clobber any registers between function entry and the beginning of the asm block.",
+      "parentUuid": "3dcdefef_c5a46341",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70c5a98d_d1e907ea",
@@ -96,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a49385a5_c780d985",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-02T13:00:36Z",
+      "side": 1,
+      "message": "Right, currently the caller does a `lea` + `call`. That\u0027s acceptable, I would say.\nI also would not know how to avoid this, without adding a little inline assembly blob per call site. Any idea?",
+      "parentUuid": "70c5a98d_d1e907ea",
+      "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bffb614_67e0e31f",
         "filename": "src/base/call_cold.h",
         "patchSetId": 8
@@ -107,6 +149,30 @@
       "writtenOn": "2023-01-02T11:56:10Z",
       "side": 1,
       "message": "why explicitly spell out the calling convention register instead of using the `r` constraint?",
+      "range": {
+        "startLine": 69,
+        "startChar": 24,
+        "endLine": 69,
+        "endChar": 30
+      },
+      "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "021cc9ef_c472d0cf",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-02T13:00:36Z",
+      "side": 1,
+      "message": "Using the `r` constraint, the compiler would be allowed to pick any register, no? The callee needs to know which register it is, though. I just picked the default parameter registers for simplicity, otherwise we need to `mov` a bit more in the `v8_base_call_cold` implementation.",
+      "parentUuid": "2bffb614_67e0e31f",
       "range": {
         "startLine": 69,
         "startChar": 24,
