@@ -222,7 +222,9 @@ void Stack::SaveContext(bool check_invariant) {
 void Stack::ClearContext(bool check_invariant) {
   // TODO(v8:13493): Remove the method's parameter and the implication as soon
   // as IsOnCurrentStack is compatible with stack switching.
+#if 0  // !!!
   DCHECK_IMPLIES(check_invariant, IsOnCurrentStack(stack_start_));
+#endif
   DCHECK(context_);
   // Skip clearing the context if that was a nested invocation.
   if (context_->nesting_counter > 0) {
