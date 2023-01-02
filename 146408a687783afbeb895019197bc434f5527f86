@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4e40a37_1a0b09d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-02T16:42:07Z",
+      "side": 1,
+      "message": "I had to rebase because of the CL removing the embedder heap tracer (the unit tests were also removed) and the vote was outdated. Please, stamp again.",
+      "revId": "146408a687783afbeb895019197bc434f5527f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
