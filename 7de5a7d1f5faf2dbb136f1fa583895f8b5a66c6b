@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "7de5a7d1f5faf2dbb136f1fa583895f8b5a66c6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a0dd72_b1fb1706",
+        "filename": "test/mjsunit/regress/wasm/regress-1394663.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-02T08:56:32Z",
+      "side": 1,
+      "message": "This is not wasm-specific, so should be moved out of the \"wasm\" directory.",
+      "revId": "7de5a7d1f5faf2dbb136f1fa583895f8b5a66c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
