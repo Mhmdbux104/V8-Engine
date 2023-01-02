@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "96150d17a7c6b7d852f47980bd97439f0157156e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5340d63_0e19f6ba",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-02T13:29:48Z",
+      "side": 1,
+      "message": "In the GC we still opt to crash when decommitting fails because we essentially loose track of what pages are committed/uncommitted which may be relied on for security guarantees.\n\nYou see this as less of a problem here?",
+      "range": {
+        "startLine": 2017,
+        "startChar": 15,
+        "endLine": 2017,
+        "endChar": 33
+      },
+      "revId": "96150d17a7c6b7d852f47980bd97439f0157156e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
