@@ -16,6 +16,46 @@
       "message": "Thibaud, PTAL.",
       "revId": "c3fc8c08e7c29304484d0460e3e3ae19a6365f6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e413ce_31bc0ec2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-02T15:07:44Z",
+      "side": 1,
+      "message": "LGTM with one comment",
+      "revId": "c3fc8c08e7c29304484d0460e3e3ae19a6365f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f9bc1e_5e697f48",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-02T15:07:44Z",
+      "side": 1,
+      "message": "steps_done?",
+      "range": {
+        "startLine": 1127,
+        "startChar": 53,
+        "endLine": 1127,
+        "endChar": 54
+      },
+      "revId": "c3fc8c08e7c29304484d0460e3e3ae19a6365f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
