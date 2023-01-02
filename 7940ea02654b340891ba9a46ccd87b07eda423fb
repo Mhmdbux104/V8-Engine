@@ -16,6 +16,24 @@
       "message": "This is not relevant for Wasm any more, but maybe good to check anyway?",
       "revId": "7940ea02654b340891ba9a46ccd87b07eda423fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e24b519c_2828cd3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-02T14:06:00Z",
+      "side": 1,
+      "message": "yip, agreed.",
+      "parentUuid": "c8dbe54a_90cbeed4",
+      "revId": "7940ea02654b340891ba9a46ccd87b07eda423fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
