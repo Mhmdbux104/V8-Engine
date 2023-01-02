@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "106a6c02_aad707c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-02T11:26:13Z",
+      "side": 1,
+      "message": "crrev.com/c/4111954 was reverted because of a dependency with crrev.com/c/4092737, which was also reverted and still has issues. This a simple reland, without the dependency this time.",
+      "revId": "1e2f632972282e490b5abcc60c2630a804d62e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
