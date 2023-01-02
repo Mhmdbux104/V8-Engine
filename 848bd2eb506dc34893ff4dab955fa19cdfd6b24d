@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed768fa1_6661ed5e",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-02T15:01:06Z",
+      "side": 0,
+      "message": "Thanks!",
+      "range": {
+        "startLine": 1242,
+        "startChar": 0,
+        "endLine": 1242,
+        "endChar": 28
+      },
+      "revId": "848bd2eb506dc34893ff4dab955fa19cdfd6b24d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
