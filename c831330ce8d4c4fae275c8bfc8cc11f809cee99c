@@ -16,6 +16,24 @@
       "message": "How\u0027s support for `preserve_most` in clang/c++? This seems to be closer to that given that it clobbers float regs.",
       "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24975724_4c12872b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-02T11:41:37Z",
+      "side": 1,
+      "message": "`preserve_most` is similarly incomplete as `preserve_all`. Using any of those attributes on `Assembler::GrowBuffer` leads to crashes in `mksnapshot`.\n\nI decided to clobber XMM registers instead of pushing them as they are unused most of the time anyway. PS6 did spill them, and only clobbered \"memory\". We can go back to that if you prefer that.",
+      "parentUuid": "0689301b_75822cb1",
+      "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
