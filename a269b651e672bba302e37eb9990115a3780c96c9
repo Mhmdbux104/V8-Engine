@@ -420,6 +420,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8114568_37441d47",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1549857
+      },
+      "writtenOn": "2023-01-02T14:52:55Z",
+      "side": 1,
+      "message": "Just to make sure we are on the same page, by type checks do you mean writing code like this:\n\n```\nfunction SumAndMul(a, b, c) {\n  const result \u003d api.sum_int64_as_mixed(a, b);\n  if (typeof result \u003d\u003d\u003d \"number\") {\n    return result * c;\n  } else {\n    return result * BigInt(c);\n  }\n}\n```\n\nIf so, the performance is pretty bad when the result is bigint even with stable branch prediction. The code also has bad ergonomics because bigints cannot be coerced to numbers.\n\nV8 cannot turn a `Numeric` to a `BigInt64` in a fast path using a bigint constructor except for `Integral32OrMinusZero` and `BigInt`. Think about this: a `Numeric` is not necessarily an integer, let alone a 64-bit integer. So the answer is b) unfortunately.\n\nI created a prototype CL to test the performance difference between the bigint-only implementation (where int64 args and return values can only be bigints) and your implementations, which you have already seen. It turns out that the as-number api has the best performance with smi inputs. Otherwise, the bigint-only implementation is always better and has the most stable performance in terms of operand ranges. There are some ongoing discussions on if we should use bigints for int64 args and return values. Stay tuned!",
+      "parentUuid": "c91ae25b_295c3275",
+      "range": {
+        "startLine": 5814,
+        "startChar": 8,
+        "endLine": 5814,
+        "endChar": 56
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5df12c53_ce688c1c",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 9
