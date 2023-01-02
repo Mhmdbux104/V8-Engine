@@ -203,6 +203,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfe898c2_a7ece245",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-02T14:42:10Z",
+      "side": 1,
+      "message": "I think this might actually be subtly broken because it writes into the red zone, which I believe the compiler is actually allowed to assume is unchanged (see https://stackoverflow.com/questions/37502841/calling-printf-in-extended-inline-asm/37503773#37503773:~:text\u003dThat%20means%20you%20can%27t%20push%20anything%20onto%20the%20stack%20without%20potential%20corruption)",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 11
+      },
+      "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bffb614_67e0e31f",
         "filename": "src/base/call_cold.h",
         "patchSetId": 8
