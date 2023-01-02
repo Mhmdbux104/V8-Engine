@@ -33,6 +33,24 @@
       "message": "Why are these priority units? It would be more efficient to add them as regular top tier units via a CompilationUnitBuilder.",
       "revId": "0e57411fa9eb36a71f181ee49bc742cd6baee1c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93972bc4_61d013ad",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3718,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-02T12:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15fa3293_5a952199",
+      "revId": "0e57411fa9eb36a71f181ee49bc742cd6baee1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
