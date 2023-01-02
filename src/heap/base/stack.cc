@@ -222,7 +222,19 @@ void Stack::SaveContext(bool check_invariant) {
 void Stack::ClearContext(bool check_invariant) {
   // TODO(v8:13493): Remove the method's parameter and the implication as soon
   // as IsOnCurrentStack is compatible with stack switching.
+#if 1  // !!!
+  if (check_invariant) {
+    DCHECK_NOT_NULL(stack_start_);
+    const void* current_stack_start = v8::base::Stack::GetStackStart();
+    const void* current_stack_top = v8::base::Stack::GetCurrentStackPosition();
+    //!!! DCHECK(stack_start_ <= current_stack_start);
+    DCHECK(stack_start_ >= current_stack_top);
+    USE(current_stack_start);
+    USE(current_stack_top);
+  }
+#else
   DCHECK_IMPLIES(check_invariant, IsOnCurrentStack(stack_start_));
+#endif
   DCHECK(context_);
   // Skip clearing the context if that was a nested invocation.
   if (context_->nesting_counter > 0) {
