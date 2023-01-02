@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "0e57411fa9eb36a71f181ee49bc742cd6baee1c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fa3293_5a952199",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3718,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-02T09:58:40Z",
+      "side": 1,
+      "message": "Why are these priority units? It would be more efficient to add them as regular top tier units via a CompilationUnitBuilder.",
+      "revId": "0e57411fa9eb36a71f181ee49bc742cd6baee1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
