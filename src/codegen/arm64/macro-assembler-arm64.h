@@ -2014,7 +2014,7 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   // A version of CompareObjectType which does not set the {type_reg} and has
   // the same signatureas the x64 version of CmpObjectType.
   void CmpObjectType(Register heap_object, InstanceType type, Register map) {
-    CompareObjectType(heap_object, map, xzr, type);
+    CompareObjectType(heap_object, map, no_reg, type);
   }
 
   // Compare object type for heap object, and branch if equal (or not.)
