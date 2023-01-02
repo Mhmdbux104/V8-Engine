@@ -56,6 +56,30 @@
       },
       "revId": "ce7b567e6f31e27e48764c7ca910114d7ae64531",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ecd1ad7_41233b23",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-01-02T17:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "865f8ca5_32ea3fcd",
+      "range": {
+        "startLine": 2292,
+        "startChar": 25,
+        "endLine": 2292,
+        "endChar": 45
+      },
+      "revId": "ce7b567e6f31e27e48764c7ca910114d7ae64531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
