@@ -34,6 +34,87 @@
       "parentUuid": "0689301b_75822cb1",
       "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae104401_51ef96ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-02T11:56:10Z",
+      "side": 1,
+      "message": "clobbering sgtm, I was just wondering if one of the attrs might work better than the other.",
+      "parentUuid": "24975724_4c12872b",
+      "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dcdefef_c5a46341",
+        "filename": "src/base/call_cold.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-02T11:56:10Z",
+      "side": 1,
+      "message": "why define a global label, with explicit function prologue/epilogue, rather than an asm block inside an `extern C` function?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c5a98d_d1e907ea",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-02T11:56:10Z",
+      "side": 1,
+      "message": "this uses a single \"call cold\" trampoline, that forces the caller to write a function pointer address into `rax`. Would it make sense (and be possible) to instead emit a cold call wrapper per call_cold call, and call the passed function pointer directly instead of indirecting via `rax`? i.e. change\n\n```\nif (assembler_-\u003ebuffer_overflow()) {\n  mov rax, \u0026GrowBufferLambda\n  call v8_base_call_cold\n}\n```\ninto\n```\nif (assembler_-\u003ebuffer_overflow()) {\n  call cold_grow_buffer\n}\n...\n.cold_grow_buffer\n   push ...\n   call GrowBufferLambda // (or even inline the code)\n   pop ...\n```",
+      "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bffb614_67e0e31f",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-02T11:56:10Z",
+      "side": 1,
+      "message": "why explicitly spell out the calling convention register instead of using the `r` constraint?",
+      "range": {
+        "startLine": 69,
+        "startChar": 24,
+        "endLine": 69,
+        "endChar": 30
+      },
+      "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
