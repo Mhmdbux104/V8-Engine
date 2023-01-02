@@ -538,7 +538,7 @@
     'release_x64_trybot': [
       'release_trybot', 'x64'],
     'release_x64_test_features_trybot': [
-      'release_trybot', 'x64', 'v8_enable_test_features'],
+      'release_trybot', 'x64', 'v8_enable_test_features', 'enable_fuzzers'],
     'release_x64_tsan': [
       'release_bot', 'x64', 'tsan'],
     'release_x64_tsan_no_cm': [
@@ -811,6 +811,10 @@
 
     'no_sandbox': {
       'gn_args': 'v8_enable_sandbox=false',
+    },
+
+    'enable_fuzzers': {
+      'gn_args': 'v8_enable_fuzzers=true',
     },
 
     'no_sysroot': {
