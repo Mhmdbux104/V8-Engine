@@ -10,17 +10,43 @@
 #include "src/base/sanitizer/msan.h"
 #include "src/base/sanitizer/tsan.h"
 
+// Find which DCHECK in this file is responsible for the timeout.
+constexpr int active_dchecks = 0b011111111111;
+#undef DCHECK
+#undef DCHECK_EQ
+#undef DCHECK_NE
+#undef DCHECK_GT
+#undef DCHECK_GE
+#undef DCHECK_LT
+#undef DCHECK_LE
+#undef DCHECK_NULL
+#undef DCHECK_NOT_NULL
+#undef DCHECK_IMPLIES
+#define DCHECK(id, condition)                                               \
+  do {                                                                      \
+    if ((1 << id) & active_dchecks) DCHECK_WITH_MSG(condition, #condition); \
+  } while (0)
+#define DCHECK_EQ(id, v1, v2) DCHECK(id, (v1) == (v2))
+#define DCHECK_NE(id, v1, v2) DCHECK(id, (v1) != (v2))
+#define DCHECK_GT(id, v1, v2) DCHECK(id, (v1) > (v2))
+#define DCHECK_GE(id, v1, v2) DCHECK(id, (v1) >= (v2))
+#define DCHECK_LT(id, v1, v2) DCHECK(id, (v1) < (v2))
+#define DCHECK_LE(id, v1, v2) DCHECK(id, (v1) <= (v2))
+#define DCHECK_NULL(id, val) DCHECK(id, (val) == nullptr)
+#define DCHECK_NOT_NULL(id, val) DCHECK(id, (val) != nullptr)
+#define DCHECK_IMPLIES(id, v1, v2) DCHECK(id, !(v1) || (v2))
+
 namespace heap::base {
 
 Stack::Stack(const void* stack_start) : stack_start_(stack_start) {}
 
 void Stack::SetStackStart(const void* stack_start) {
-  DCHECK(!context_);
+  DCHECK(0, !context_);
   stack_start_ = stack_start;
 }
 
 bool Stack::IsOnStack(const void* slot) const {
-  DCHECK_NOT_NULL(stack_start_);
+  DCHECK_NOT_NULL(1, stack_start_);
 #ifdef V8_USE_ADDRESS_SANITIZER
   // If the slot is part of a fake frame, then it is definitely on the stack.
   if (__asan_addr_is_in_fake_stack(__asan_get_current_fake_stack(),
@@ -142,9 +168,9 @@ void IteratePointersInStack(StackVisitor* visitor, const void* top,
 }  // namespace
 
 void Stack::IteratePointers(StackVisitor* visitor) const {
-  DCHECK_NOT_NULL(stack_start_);
-  DCHECK(context_);
-  DCHECK_NOT_NULL(context_->stack_marker);
+  DCHECK_NOT_NULL(2, stack_start_);
+  DCHECK(3, context_);
+  DCHECK_NOT_NULL(4, context_->stack_marker);
 
 #ifdef V8_USE_ADDRESS_SANITIZER
   const void* asan_fake_stack = __asan_get_current_fake_stack();
@@ -187,7 +213,7 @@ extern "C" void SaveCalleeSavedRegisters(intptr_t* buffer);
 #ifdef DEBUG
 
 bool IsOnCurrentStack(const void* ptr) {
-  DCHECK_NOT_NULL(ptr);
+  DCHECK_NOT_NULL(5, ptr);
   const void* current_stack_start = v8::base::Stack::GetStackStart();
   const void* current_stack_top = v8::base::Stack::GetCurrentStackPosition();
   return ptr <= current_stack_start && ptr >= current_stack_top;
@@ -200,7 +226,7 @@ bool IsOnCurrentStack(const void* ptr) {
 void Stack::SaveContext(bool check_invariant) {
   // TODO(v8:13493): Remove the method's parameter and the implication as soon
   // as IsOnCurrentStack is compatible with stack switching.
-  DCHECK_IMPLIES(check_invariant, IsOnCurrentStack(stack_start_));
+  DCHECK_IMPLIES(6, check_invariant, IsOnCurrentStack(stack_start_));
   // Contexts can be nested but the marker and the registers are only saved on
   // the first invocation.
   if (context_) {
@@ -209,11 +235,11 @@ void Stack::SaveContext(bool check_invariant) {
   }
   // Allocate the context and set the marker.
   const void* stack_top = v8::base::Stack::GetCurrentStackPosition();
-  DCHECK_NOT_NULL(stack_top);
+  DCHECK_NOT_NULL(7, stack_top);
   context_ = std::make_unique<Context>(stack_top);
   // TODO(v8:13493): Remove the implication as soon as IsValidMarker is
   // compatible with stack switching.
-  DCHECK_IMPLIES(check_invariant, stack_top <= stack_start_);
+  DCHECK_IMPLIES(8, check_invariant, stack_top <= stack_start_);
   context_->stack_marker = stack_top;
   // Save the registers.
   SaveCalleeSavedRegisters(context_->registers.data());
@@ -222,8 +248,8 @@ void Stack::SaveContext(bool check_invariant) {
 void Stack::ClearContext(bool check_invariant) {
   // TODO(v8:13493): Remove the method's parameter and the implication as soon
   // as IsOnCurrentStack is compatible with stack switching.
-  DCHECK_IMPLIES(check_invariant, IsOnCurrentStack(stack_start_));
-  DCHECK(context_);
+  DCHECK_IMPLIES(9, check_invariant, IsOnCurrentStack(stack_start_));
+  DCHECK(10, context_);
   // Skip clearing the context if that was a nested invocation.
   if (context_->nesting_counter > 0) {
     --context_->nesting_counter;
@@ -233,7 +259,7 @@ void Stack::ClearContext(bool check_invariant) {
 }
 
 void Stack::AddStackSegment(const void* start, const void* top) {
-  DCHECK_LE(top, start);
+  DCHECK_LE(11, top, start);
   inactive_stacks_.push_back({start, top});
 }
 
