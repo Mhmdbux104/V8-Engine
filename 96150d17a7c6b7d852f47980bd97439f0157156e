@@ -39,6 +39,30 @@
       },
       "revId": "96150d17a7c6b7d852f47980bd97439f0157156e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b21ee7_e8ddd7da",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-02T13:43:38Z",
+      "side": 1,
+      "message": "In Wasm we only decommit when freeing code, and that code space is never used again. But since we will most likely crash shortly afterwards anyway because of OOM, it\u0027s probably better to crash here.\nI changed the code to get an OOM crash signature instead.",
+      "parentUuid": "a5340d63_0e19f6ba",
+      "range": {
+        "startLine": 2017,
+        "startChar": 15,
+        "endLine": 2017,
+        "endChar": 33
+      },
+      "revId": "96150d17a7c6b7d852f47980bd97439f0157156e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
