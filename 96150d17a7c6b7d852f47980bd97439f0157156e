@@ -63,6 +63,30 @@
       },
       "revId": "96150d17a7c6b7d852f47980bd97439f0157156e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f885c8_85481adb",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-02T15:21:18Z",
+      "side": 1,
+      "message": "Ack. (I generally agree with crashing in such cases as there\u0027s usually no hope of continuing anyways.)",
+      "parentUuid": "96b21ee7_e8ddd7da",
+      "range": {
+        "startLine": 2017,
+        "startChar": 15,
+        "endLine": 2017,
+        "endChar": 33
+      },
+      "revId": "96150d17a7c6b7d852f47980bd97439f0157156e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
