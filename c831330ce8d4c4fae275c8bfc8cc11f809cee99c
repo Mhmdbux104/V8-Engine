@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0689301b_75822cb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-02T10:48:09Z",
+      "side": 1,
+      "message": "How\u0027s support for `preserve_most` in clang/c++? This seems to be closer to that given that it clobbers float regs.",
+      "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
