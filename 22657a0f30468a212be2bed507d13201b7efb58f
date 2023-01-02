@@ -50,6 +50,24 @@
       "message": "Is this counting approach still necessary with PKU? As far as I understood Stephen, this counter can be used to disable memory protection by never letting it return to 0. I thought this counter would only be needed for the mprotect-based approach.",
       "revId": "22657a0f30468a212be2bed507d13201b7efb58f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1ebc14_6db07c51",
+        "filename": "src/wasm/code-space-access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-02T11:45:20Z",
+      "side": 1,
+      "message": "No, it\u0027s also needed for PKU. For mprotect we had a process-global counter, as protection switching was process-wide. For PKU we use this thread-local counter, and switch permissions only on the `0 -\u003e 1` and `1 -\u003e 0` transactions. Otherwise nested scopes would not work.",
+      "parentUuid": "9c5ccded_0de12dbf",
+      "revId": "22657a0f30468a212be2bed507d13201b7efb58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
