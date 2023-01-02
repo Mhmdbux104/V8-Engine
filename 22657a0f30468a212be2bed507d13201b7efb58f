@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "22657a0f30468a212be2bed507d13201b7efb58f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c44de31e_cf0b451e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-02T11:06:56Z",
+      "side": 1,
+      "message": "LGTM for the CL, question about some of the leftover code.",
+      "revId": "22657a0f30468a212be2bed507d13201b7efb58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5ccded_0de12dbf",
+        "filename": "src/wasm/code-space-access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-02T11:06:56Z",
+      "side": 1,
+      "message": "Is this counting approach still necessary with PKU? As far as I understood Stephen, this counter can be used to disable memory protection by never letting it return to 0. I thought this counter would only be needed for the mprotect-based approach.",
+      "revId": "22657a0f30468a212be2bed507d13201b7efb58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
