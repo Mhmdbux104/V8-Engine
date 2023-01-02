@@ -101,6 +101,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe33d25d_6e3c53b1",
+        "filename": "src/base/call_cold.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-02T13:38:17Z",
+      "side": 1,
+      "message": "I see -- then an alternative could be to use an `__attribute((naked))` function, but then I guess you don\u0027t get any benefit over a global label.",
+      "parentUuid": "ec40d541_2053786c",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "695563f9_0658355b",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-02T13:38:17Z",
+      "side": 1,
+      "message": "Could you use `register` variables to write into r8 directly? Something like\n\n```\nvoid call_cold(const Fn\u0026 fn, P1 p1, P2 p2, P3 p3) {\n  using FnPtr \u003d void (*)(P1, P2, P3);\n  \n  register FnPtr fn_reg asm(\"rax\") \u003d fn;\n#ifdef V8_OS_WIN\n  register P1 p1_reg asm(\"rcx\") \u003d p1;\n  register P2 p2_reg asm(\"rdx\") \u003d p2;\n  register P3 p3_reg asm(\"r8\") \u003d p3;\n#else\n  register P1 p1_reg asm(\"rdi\") \u003d p1;\n  register P2 p2_reg asm(\"rsi\") \u003d p2;\n  register P3 p3_reg asm(\"rdx\") \u003d p3;\n#endif\n  asm(\"call v8_base_call_cold\"\n      :\n      : \"r\"(fn_reg), \"r\"(p1), \"r\"(p2), \"r\"(p3)\n      : CLOBBER);\n}\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70c5a98d_d1e907ea",
@@ -132,6 +179,24 @@
       "side": 1,
       "message": "Right, currently the caller does a `lea` + `call`. That\u0027s acceptable, I would say.\nI also would not know how to avoid this, without adding a little inline assembly blob per call site. Any idea?",
       "parentUuid": "70c5a98d_d1e907ea",
+      "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a80bc9_b75e0ebc",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-02T13:38:17Z",
+      "side": 1,
+      "message": "I was precisely thinking of a little inline assembly per call site (maybe via a macro).",
+      "parentUuid": "a49385a5_c780d985",
       "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +238,30 @@
       "side": 1,
       "message": "Using the `r` constraint, the compiler would be allowed to pick any register, no? The callee needs to know which register it is, though. I just picked the default parameter registers for simplicity, otherwise we need to `mov` a bit more in the `v8_base_call_cold` implementation.",
       "parentUuid": "2bffb614_67e0e31f",
+      "range": {
+        "startLine": 69,
+        "startChar": 24,
+        "endLine": 69,
+        "endChar": 30
+      },
+      "revId": "c831330ce8d4c4fae275c8bfc8cc11f809cee99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ec5e53_28dea9f7",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-02T13:38:17Z",
+      "side": 1,
+      "message": "Yeah, my assumption was that since these are passed by register, the compiler would pick the existing register. But, now writing this, I realise that you want these to be in a different register than they would be by the call_cold calling convention, so I\u0027m just wrong :)",
+      "parentUuid": "021cc9ef_c472d0cf",
       "range": {
         "startLine": 69,
         "startChar": 24,
