@@ -444,6 +444,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4d32c7a_e5240193",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2023-01-02T15:06:32Z",
+      "side": 1,
+      "message": "I was rather thinking that in most cases a user would probably wrap their fast call (or API that internally just calls a fast call) with either `Number()` or `BigInt()` to coerce into one or the other depending on their use case.\n\nOne example would be getting the length of an array. The usual C++ type for that is size_t but a user can be fairly sure that the actual value will never be larger than 53 bits, so they wrap their call into `Number()`. (Note: My interest is in Demo FFI where a user of the FFI API may not control the C API they bind to, so they cannot choose to change the size_t into a double before returning.)\n\nOn the other hand, some physics simulator library might return 64 bit integers with all bits in use. Here a user would likely wrap the return in `BigInt()`.\n\nI also tried doing a mixed return type in simplified lowering, based on a custom type union that defined a safe number or BigInt outside that range. It was definitely problematic to try deal with that :) So I\u0027m beginning to think that BigInt returns would be acceptable but only if they\u0027re also available in parameters.",
+      "parentUuid": "d8114568_37441d47",
+      "range": {
+        "startLine": 5814,
+        "startChar": 8,
+        "endLine": 5814,
+        "endChar": 56
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5df12c53_ce688c1c",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 9
