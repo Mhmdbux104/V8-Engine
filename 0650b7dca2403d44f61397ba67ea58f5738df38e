@@ -16,6 +16,46 @@
       "message": "PTAL!",
       "revId": "0650b7dca2403d44f61397ba67ea58f5738df38e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbb239d1_c9fd3bfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-02T17:39:05Z",
+      "side": 1,
+      "message": "Looks good, except for this HoleyFloat64Box, which I\u0027m not sure can actually be shared with x64 and arm64 because of this scratch issue...",
+      "revId": "0650b7dca2403d44f61397ba67ea58f5738df38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541bd5ee_f5259805",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-02T17:39:05Z",
+      "side": 1,
+      "message": "If input() and result() alias, then this will break, as you need `value` to be intact for `AllocateHeapNumber`...",
+      "range": {
+        "startLine": 1530,
+        "startChar": 2,
+        "endLine": 1530,
+        "endChar": 38
+      },
+      "revId": "0650b7dca2403d44f61397ba67ea58f5738df38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
