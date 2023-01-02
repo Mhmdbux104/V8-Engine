@@ -1717,6 +1717,31 @@ void StringLength::GenerateCode(MaglevAssembler* masm,
          FieldMemOperand(object, String::kLengthOffset));
 }
 
+void FunctionLength::SetValueLocationConstraints() {
+  UseRegister(object_input());
+  DefineAsRegister(this);
+}
+void FunctionLength::GenerateCode(MaglevAssembler* masm,
+                                  const ProcessingState& state) {
+  Register object = ToRegister(object_input());
+  if (v8_flags.debug_code) {
+    // Check if {object} is a function.
+    UseScratchRegisterScope temps(masm);
+    Register scratch = temps.AcquireX();
+    __ AssertNotSmi(object);
+    __ LoadMap(scratch, object);
+    __ CompareInstanceTypeRange(scratch, scratch, FIRST_JS_FUNCTION_TYPE,
+                                LAST_JS_FUNCTION_TYPE);
+    __ Check(ls, AbortReason::kUnexpectedValue);
+  }
+  UseScratchRegisterScope temps(masm);
+  Register shared = temps.AcquireX();
+  __ Ldr(ToRegister(shared,
+         FieldMemOperand(object, JSFunction::kSharedFunctionInfoOffset));
+  __ Ldr(ToRegister(result()).W(),
+         FieldMemOperand(shared, SharedFunctionInfo::kLengthOffset));
+}
+
 void TestUndetectable::SetValueLocationConstraints() {
   UseRegister(value());
   DefineAsRegister(this);
