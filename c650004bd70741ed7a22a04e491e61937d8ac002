@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c348ccdd_be70fa1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-01-03T09:16:38Z",
+      "side": 1,
+      "message": "Neat!",
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ec4860_1cda946f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-01-03T09:16:38Z",
+      "side": 1,
+      "message": "Looks like clang-cl doesn\u0027t support mangling of `preserve_all`:\nhttps://github.com/llvm-mirror/clang/blob/master/lib/AST/MicrosoftMangle.cpp#L2398\nHowever, `preserve_most` should be supported.\n\nIf you provide details on how to reproduce the issue with `mksnapshot`, I\u0027d be happy to take a look (likely only on the weekend though).",
+      "parentUuid": "bd43f1e2_3274dfa5",
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e94a6a5_644a6e6c",
@@ -43,6 +78,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15a893b6_0e6eddeb",
+        "filename": "src/base/call_cold.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-01-03T09:16:38Z",
+      "side": 1,
+      "message": "nit: stale?",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ae22e0_15506594",
+        "filename": "src/base/call_cold.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-01-03T09:16:38Z",
+      "side": 1,
+      "message": "note: Manual pushing can be tricky as it can break the stack alignment. I think it would be great to somehow static-assert that the number of pushed registers (excluding the frame pointer) is multiple of 2 (IIRC, the stack alignment in x86_64 ps ABI must be 16 bytes).",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1de24a_9735d9ff",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-01-03T09:16:38Z",
+      "side": 1,
+      "message": "nit: n",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 7
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1358cfb_bbd2de2c",
         "filename": "src/base/call_cold.h",
         "patchSetId": 9
@@ -59,6 +163,29 @@
         "startChar": 8,
         "endLine": 51,
         "endChar": 15
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f4b366_a2d0b314",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-01-03T09:16:38Z",
+      "side": 1,
+      "message": "nit: Since you probably want a hard error instead of dropping the function from the overload set, `static_assert` may be favourable over SFINAE (\u003d\u003e better error message).",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 65
       },
       "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
