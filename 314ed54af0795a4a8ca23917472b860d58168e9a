@@ -51,6 +51,24 @@
       "parentUuid": "28ef2b23_a7aa0110",
       "revId": "314ed54af0795a4a8ca23917472b860d58168e9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb711b4_baed02c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T15:52:11Z",
+      "side": 1,
+      "message": "Right yes, I meant the merged one :D",
+      "parentUuid": "f1a44da8_7c2eb9ec",
+      "revId": "314ed54af0795a4a8ca23917472b860d58168e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
