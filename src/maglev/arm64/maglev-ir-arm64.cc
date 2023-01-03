@@ -165,7 +165,6 @@ UNIMPLEMENTED_NODE(LoadDoubleDataViewElement)
 UNIMPLEMENTED_NODE(LoadSignedIntTypedArrayElement, elements_kind_)
 UNIMPLEMENTED_NODE(LoadUnsignedIntTypedArrayElement, elements_kind_)
 UNIMPLEMENTED_NODE(LoadDoubleTypedArrayElement, elements_kind_)
-UNIMPLEMENTED_NODE(SetPendingMessage)
 
 int ToObject::MaxCallStackArgs() const {
   using D = CallInterfaceDescriptorFor<Builtin::kToObject>::type;
@@ -1884,6 +1883,32 @@ void StoreTaggedFieldWithWriteBarrier::GenerateCode(
                    &deferred_write_barrier->deferred_code_label);
 
   __ bind(*done);
+}
+
+void SetPendingMessage::SetValueLocationConstraints() {
+  UseRegister(value());
+  DefineAsRegister(this);
+}
+
+void SetPendingMessage::GenerateCode(MaglevAssembler* masm,
+                                     const ProcessingState& state) {
+  Register new_message = ToRegister(value());
+  Register return_value = ToRegister(result());
+
+  MemOperand pending_message_operand = __ ExternalReferenceAsOperand(
+      ExternalReference::address_of_pending_message(masm->isolate()),
+      kScratchRegister);
+
+  if (new_message != return_value) {
+    __ Ldr(return_value, pending_message_operand);
+    __ Str(new_message, pending_message_operand);
+  } else {
+    UseScratchRegisterScope temps(masm);
+    Register scratch = temps.AcquireX();
+    __ Ldr(scratch, pending_message_operand);
+    __ Str(new_message, pending_message_operand);
+    __ Move(return_value, scratch);
+  }
 }
 
 void StringLength::SetValueLocationConstraints() {
