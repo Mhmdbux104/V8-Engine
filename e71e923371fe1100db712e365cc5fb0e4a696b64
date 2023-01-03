@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5cee24a_c2c86b56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-01-03T20:26:26Z",
+      "side": 1,
+      "message": "Thanks for the cleanup! Makes sense to me, but I\u0027d like to get a runtime reviewer as well, adding Leszek.",
+      "revId": "e71e923371fe1100db712e365cc5fb0e4a696b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346357a9_19f20684",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-01-03T20:26:26Z",
+      "side": 1,
+      "message": "This code is already going to some length to make the old code safe. Would it make sense to \"inline\" the CharTraits cast//GetChars calls here as in string.cc?",
+      "revId": "e71e923371fe1100db712e365cc5fb0e4a696b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
