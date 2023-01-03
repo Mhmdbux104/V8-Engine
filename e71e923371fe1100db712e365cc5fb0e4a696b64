@@ -33,6 +33,24 @@
       "message": "This code is already going to some length to make the old code safe. Would it make sense to \"inline\" the CharTraits cast//GetChars calls here as in string.cc?",
       "revId": "e71e923371fe1100db712e365cc5fb0e4a696b64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34140aaa_eb270626",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-03T23:03:24Z",
+      "side": 1,
+      "message": "Done, that sounds sensible. I\u0027m not sure how performant NewConsString needs to be, so I didn\u0027t opt for it initially.",
+      "parentUuid": "346357a9_19f20684",
+      "revId": "e71e923371fe1100db712e365cc5fb0e4a696b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
