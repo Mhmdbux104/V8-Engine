@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "403739f3_e67ebf99",
+        "filename": "test/cctest/test-strings.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-01-03T16:07:14Z",
+      "side": 1,
+      "message": "Hi Patrick,\n\nThis line\u0027s failing on ppc/s390 pntr compressed builds and I\u0027m assuming it\u0027s due to us not having shared cage enabled yet, should we skip the test or would you suggest a different workaround?",
+      "revId": "cabbc128e40a0ab747b1005200af0c5004b8c171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
