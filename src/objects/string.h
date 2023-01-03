@@ -203,19 +203,6 @@ class String : public TorqueGeneratedString<String, Name> {
   V8_INLINE base::Vector<const Char> GetCharVector(
       const DisallowGarbageCollection& no_gc);
 
-  // Get chars from sequential or external strings. May only be called when a
-  // SharedStringAccessGuard is not needed (i.e. on the main thread or on
-  // read-only strings).
-  template <typename Char>
-  inline const Char* GetChars(PtrComprCageBase cage_base,
-                              const DisallowGarbageCollection& no_gc) const;
-
-  // Get chars from sequential or external strings.
-  template <typename Char>
-  inline const Char* GetChars(
-      PtrComprCageBase cage_base, const DisallowGarbageCollection& no_gc,
-      const SharedStringAccessGuardIfNeeded& access_guard) const;
-
   // Returns the address of the character at an offset into this string.
   // Requires: this->IsFlat()
   const byte* AddressOfCharacterAt(int start_index,
@@ -290,6 +277,9 @@ class String : public TorqueGeneratedString<String, Name> {
   V8_EXPORT_PRIVATE V8_INLINE FlatContent
   GetFlatContent(const DisallowGarbageCollection& no_gc,
                  const SharedStringAccessGuardIfNeeded&);
+  V8_INLINE FlatContent GetFlatContent(PtrComprCageBase cage_base,
+                                       const DisallowGarbageCollection& no_gc,
+                                       const SharedStringAccessGuardIfNeeded&);
 
   // Returns the parent of a sliced string or first part of a flat cons string.
   // Requires: StringShape(this).IsIndirect() && this->IsFlat()

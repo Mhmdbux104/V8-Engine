@@ -620,25 +620,6 @@ bool String::IsOneByteEqualTo(base::Vector<const char> str) {
   return IsEqualTo(str);
 }
 
-template <typename Char>
-const Char* String::GetChars(PtrComprCageBase cage_base,
-                             const DisallowGarbageCollection& no_gc) const {
-  DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(*this));
-  return StringShape(*this, cage_base).IsExternal()
-             ? CharTraits<Char>::ExternalString::cast(*this).GetChars(cage_base)
-             : CharTraits<Char>::String::cast(*this).GetChars(no_gc);
-}
-
-template <typename Char>
-const Char* String::GetChars(
-    PtrComprCageBase cage_base, const DisallowGarbageCollection& no_gc,
-    const SharedStringAccessGuardIfNeeded& access_guard) const {
-  return StringShape(*this, cage_base).IsExternal()
-             ? CharTraits<Char>::ExternalString::cast(*this).GetChars(cage_base)
-             : CharTraits<Char>::String::cast(*this).GetChars(no_gc,
-                                                              access_guard);
-}
-
 // static
 Handle<String> String::Flatten(Isolate* isolate, Handle<String> string,
                                AllocationType allocation) {
@@ -774,7 +755,12 @@ uint32_t String::FlatContent::ComputeChecksum() const {
 String::FlatContent String::GetFlatContent(
     const DisallowGarbageCollection& no_gc,
     const SharedStringAccessGuardIfNeeded& access_guard) {
-  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  return GetFlatContent(GetPtrComprCageBase(*this), no_gc, access_guard);
+}
+
+String::FlatContent String::GetFlatContent(
+    PtrComprCageBase cage_base, const DisallowGarbageCollection& no_gc,
+    const SharedStringAccessGuardIfNeeded& access_guard) {
   base::Optional<FlatContent> flat_content = TryGetFlatContentFromDirectString(
       cage_base, no_gc, *this, 0, length(), access_guard);
   if (flat_content.has_value()) return flat_content.value();

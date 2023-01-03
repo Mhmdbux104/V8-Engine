@@ -763,14 +763,16 @@ MaybeHandle<String> FactoryBase<Impl>::NewConsString(
       uint8_t* dest = result->GetChars(no_gc, access_guard);
       // Copy left part.
       {
-        const uint8_t* src =
-            left->template GetChars<uint8_t>(isolate(), no_gc, access_guard);
+        String::FlatContent flat =
+            left->GetFlatContent(isolate(), no_gc, access_guard);
+        const uint8_t* src = flat.ToOneByteVector().begin();
         CopyChars(dest, src, left_length);
       }
       // Copy right part.
       {
-        const uint8_t* src =
-            right->template GetChars<uint8_t>(isolate(), no_gc, access_guard);
+        String::FlatContent flat =
+            right->GetFlatContent(isolate(), no_gc, access_guard);
+        const uint8_t* src = flat.ToOneByteVector().begin();
         CopyChars(dest + left_length, src, right_length);
       }
       return result;
