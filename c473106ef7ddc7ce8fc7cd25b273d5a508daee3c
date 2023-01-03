@@ -16,6 +16,46 @@
       "message": "Hello Simon, would you please review this change? I know there\u0027s still a Chromium test failure which would need to be updated first as a separate change, but I\u0027d appreciate your feedback on this proposal. Thanks!",
       "revId": "c473106ef7ddc7ce8fc7cd25b273d5a508daee3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97983c89_f22a4cd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-01-03T08:26:56Z",
+      "side": 1,
+      "message": "Sorry for the long delay, I was OOO.\n\nI\u0027m a bit unsure about this change. It touches one of the core debugging workflows: Something goes wrong on the page and the developer opens DevTools after the fact to check what went wrong.\n\nGiven that we still have the stack trace + error message this might be enough. I don\u0027t know how common it is to have custom error objects with custom properties that would be relevant for DevTools.\n\nLooping in Benedikt for an additional opinion.\n\nW.r.t to the implementation: What if we hook the \"removePotentiallyLeakydata\" call to the \"context destroyed\" event instead? Then we\u0027d clear the strong reference to the exception when the iframe is detached. I\u0027m just not sure if its possible since console storage is per context group and not per context.",
+      "revId": "c473106ef7ddc7ce8fc7cd25b273d5a508daee3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd63238_9ab527e0",
+        "filename": "src/inspector/v8-inspector-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-01-03T08:26:56Z",
+      "side": 1,
+      "message": "Could be private if I read the code correctly?",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 58
+      },
+      "revId": "c473106ef7ddc7ce8fc7cd25b273d5a508daee3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
