@@ -313,6 +313,10 @@ declare_args() {
   # Sets -DV8_ENABLE_SANDBOX.
   v8_enable_sandbox = ""
 
+  # Enable the fuzzer binaries.
+  # Sets -DV8_ENABLE_FUZZERS.
+  v8_enable_fuzzers = false
+
   # Expose the memory corruption API to JavaScript. Useful for testing the sandbox.
   # WARNING This will expose builtins that (by design) cause memory corruption.
   # Sets -DV8_EXPOSE_MEMORY_CORRUPTION_API
@@ -766,6 +770,7 @@ external_v8_defines = [
   "V8_31BIT_SMIS_ON_64BIT_ARCH",
   "V8_COMPRESS_ZONES",
   "V8_ENABLE_SANDBOX",
+  "V8_ENABLE_FUZZERS",
   "V8_DEPRECATION_WARNINGS",
   "V8_IMMINENT_DEPRECATION_WARNINGS",
   "V8_NO_ARGUMENTS_ADAPTOR",
@@ -795,6 +800,9 @@ if (v8_enable_zone_compression) {
 }
 if (v8_enable_sandbox) {
   enabled_external_v8_defines += [ "V8_ENABLE_SANDBOX" ]
+}
+if (v8_enable_fuzzers) {
+  enabled_external_v8_defines += [ "V8_ENABLE_FUZZERS" ]
 }
 if (v8_deprecation_warnings) {
   enabled_external_v8_defines += [ "V8_DEPRECATION_WARNINGS" ]
@@ -2342,6 +2350,7 @@ action("v8_dump_build_config") {
     "v8_enable_pointer_compression_shared_cage=" +
         "$v8_enable_pointer_compression_shared_cage",
     "v8_enable_sandbox=$v8_enable_sandbox",
+    "v8_enable_fuzzers=$v8_enable_fuzzers",
     "v8_enable_shared_ro_heap=$v8_enable_shared_ro_heap",
     "v8_disable_write_barriers=$v8_disable_write_barriers",
     "v8_enable_third_party_heap=$v8_enable_third_party_heap",
@@ -6414,7 +6423,6 @@ group("gn_all") {
 
   deps = [
     ":d8",
-    ":v8_fuzzers",
     ":v8_hello_world",
     ":v8_sample_process",
     "test:gn_all",
@@ -6433,6 +6441,10 @@ group("gn_all") {
   if (v8_check_header_includes) {
     deps += [ ":check_headers" ]
   }
+
+  if (v8_enable_fuzzers) {
+    deps += [ ":v8_fuzzers" ]
+  }
 }
 
 group("v8_python_base") {
@@ -6444,9 +6456,12 @@ group("v8_clusterfuzz") {
 
   deps = [
     ":d8",
-    ":v8_simple_inspector_fuzzer",
     "tools/clusterfuzz/trials:v8_clusterfuzz_resources",
   ]
+
+  if (v8_enable_fuzzers) {
+    deps += [ ":v8_simple_inspector_fuzzer" ]
+  }
 
   if (v8_multi_arch_build) {
     deps += [
@@ -6504,25 +6519,27 @@ if (is_fuchsia && !build_with_chromium) {
   }
 }
 
-group("v8_fuzzers") {
-  testonly = true
-  data_deps = [
-    ":v8_simple_inspector_fuzzer",
-    ":v8_simple_json_fuzzer",
-    ":v8_simple_parser_fuzzer",
-    ":v8_simple_regexp_builtins_fuzzer",
-    ":v8_simple_regexp_fuzzer",
-  ]
-
-  if (v8_enable_webassembly) {
-    data_deps += [
-      ":v8_simple_multi_return_fuzzer",
-      ":v8_simple_wasm_async_fuzzer",
-      ":v8_simple_wasm_code_fuzzer",
-      ":v8_simple_wasm_compile_fuzzer",
-      ":v8_simple_wasm_fuzzer",
-      ":v8_simple_wasm_streaming_fuzzer",
+if (v8_enable_fuzzers) {
+  group("v8_fuzzers") {
+    testonly = true
+    data_deps = [
+      ":v8_simple_inspector_fuzzer",
+      ":v8_simple_json_fuzzer",
+      ":v8_simple_parser_fuzzer",
+      ":v8_simple_regexp_builtins_fuzzer",
+      ":v8_simple_regexp_fuzzer",
     ]
+
+    if (v8_enable_webassembly) {
+      data_deps += [
+        ":v8_simple_multi_return_fuzzer",
+        ":v8_simple_wasm_async_fuzzer",
+        ":v8_simple_wasm_code_fuzzer",
+        ":v8_simple_wasm_compile_fuzzer",
+        ":v8_simple_wasm_fuzzer",
+        ":v8_simple_wasm_streaming_fuzzer",
+      ]
+    }
   }
 }
 
@@ -6806,7 +6823,9 @@ v8_source_set("json_fuzzer") {
   ]
 }
 
-v8_fuzzer("json_fuzzer") {
+if (v8_enable_fuzzers) {
+  v8_fuzzer("json_fuzzer") {
+  }
 }
 
 v8_source_set("parser_fuzzer") {
@@ -6820,7 +6839,9 @@ v8_source_set("parser_fuzzer") {
   ]
 }
 
-v8_fuzzer("parser_fuzzer") {
+if (v8_enable_fuzzers) {
+  v8_fuzzer("parser_fuzzer") {
+  }
 }
 
 v8_source_set("regexp_builtins_fuzzer") {
@@ -6837,7 +6858,9 @@ v8_source_set("regexp_builtins_fuzzer") {
   ]
 }
 
-v8_fuzzer("regexp_builtins_fuzzer") {
+if (v8_enable_fuzzers) {
+  v8_fuzzer("regexp_builtins_fuzzer") {
+  }
 }
 
 v8_source_set("regexp_fuzzer") {
@@ -6851,7 +6874,9 @@ v8_source_set("regexp_fuzzer") {
   ]
 }
 
-v8_fuzzer("regexp_fuzzer") {
+if (v8_enable_fuzzers) {
+  v8_fuzzer("regexp_fuzzer") {
+  }
 }
 
 if (v8_enable_webassembly) {
@@ -6866,7 +6891,9 @@ if (v8_enable_webassembly) {
     ]
   }
 
-  v8_fuzzer("multi_return_fuzzer") {
+  if (v8_enable_fuzzers) {
+    v8_fuzzer("multi_return_fuzzer") {
+    }
   }
 
   v8_source_set("wasm_test_common") {
@@ -6911,7 +6938,9 @@ if (v8_enable_webassembly) {
     ]
   }
 
-  v8_fuzzer("wasm_fuzzer") {
+  if (v8_enable_fuzzers) {
+    v8_fuzzer("wasm_fuzzer") {
+    }
   }
 
   v8_source_set("wasm_async_fuzzer") {
@@ -6929,7 +6958,9 @@ if (v8_enable_webassembly) {
     ]
   }
 
-  v8_fuzzer("wasm_async_fuzzer") {
+  if (v8_enable_fuzzers) {
+    v8_fuzzer("wasm_async_fuzzer") {
+    }
   }
 
   v8_source_set("wasm_code_fuzzer") {
@@ -6950,7 +6981,9 @@ if (v8_enable_webassembly) {
     ]
   }
 
-  v8_fuzzer("wasm_code_fuzzer") {
+  if (v8_enable_fuzzers) {
+    v8_fuzzer("wasm_code_fuzzer") {
+    }
   }
 
   v8_source_set("lib_wasm_fuzzer_common") {
@@ -6994,7 +7027,9 @@ if (v8_enable_webassembly) {
     ]
   }
 
-  v8_fuzzer("wasm_compile_fuzzer") {
+  if (v8_enable_fuzzers) {
+    v8_fuzzer("wasm_compile_fuzzer") {
+    }
   }
 
   v8_source_set("wasm_streaming_fuzzer") {
@@ -7012,7 +7047,9 @@ if (v8_enable_webassembly) {
     ]
   }
 
-  v8_fuzzer("wasm_streaming_fuzzer") {
+  if (v8_enable_fuzzers) {
+    v8_fuzzer("wasm_streaming_fuzzer") {
+    }
   }
 }
 
@@ -7030,7 +7067,9 @@ v8_source_set("inspector_fuzzer") {
   ]
 }
 
-v8_fuzzer("inspector_fuzzer") {
+if (v8_enable_fuzzers) {
+  v8_fuzzer("inspector_fuzzer") {
+  }
 }
 
 # Target to build all generated .cc files.

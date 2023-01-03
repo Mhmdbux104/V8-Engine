@@ -7,10 +7,11 @@ import("../../gni/v8.gni")
 group("v8_fuzzer") {
   testonly = true
 
-  data_deps = [
-    "../..:v8_fuzzers",
-    "../../tools:v8_testrunner",
-  ]
+  data_deps = [ "../../tools:v8_testrunner" ]
+
+  if (v8_enable_fuzzers) {
+    data_deps += [ "../..:v8_fuzzers" ]
+  }
 
   data = [
     "./fuzzer.status",
