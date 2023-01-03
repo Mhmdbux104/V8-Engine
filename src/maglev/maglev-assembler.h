@@ -78,6 +78,7 @@ class MaglevAssembler : public MacroAssembler {
   void LoadSingleCharacterString(Register result, Register char_code,
                                  Register scratch);
 
+  inline void BindJumpTarget(Label* label);
   inline void BindBlock(BasicBlock* block);
 
   inline Condition IsRootConstant(Input input, RootIndex root_index);
