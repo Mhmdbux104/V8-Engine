@@ -200,6 +200,19 @@ int ExternalArrayElementSize(const ExternalArrayType element_type) {
   }
 }
 
+int ElementsKindSize(ElementsKind element_kind) {
+  switch (element_kind) {
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) \
+  case TYPE##_ELEMENTS:                           \
+    DCHECK_LE(sizeof(ctype), 8);                  \
+    return sizeof(ctype);
+    TYPED_ARRAYS(TYPED_ARRAY_CASE)
+    default:
+      UNREACHABLE();
+#undef TYPED_ARRAY_CASE
+  }
+}
+
 bool FromConstantToBool(MaglevAssembler* masm, ValueNode* node) {
   DCHECK(IsConstantNode(node->opcode()));
   LocalIsolate* local_isolate = masm->isolate()->AsLocalIsolate();

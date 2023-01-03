@@ -401,6 +401,7 @@ enum class ValueRepresentation : uint8_t {
 constexpr Condition ConditionFor(Operation cond);
 
 int ExternalArrayElementSize(const ExternalArrayType element_type);
+int ElementsKindSize(ElementsKind element_kind);
 bool FromConstantToBool(MaglevAssembler* masm, ValueNode* node);
 
 inline std::ostream& operator<<(std::ostream& os,
