@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01000577_9cc38109",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-03T17:16:24Z",
+      "side": 1,
+      "message": "Right, I ran into that mangling problem. It seems like only annotating `Assembler::GrowBuffer` with `preserve_most` is working, let\u0027s see if all bots like it: https://crrev.com/c/4127230\n\nI definitely saw crashes when applying it more widely, so I am not sure if we want to start introducing it to the code base.",
+      "parentUuid": "e1ec4860_1cda946f",
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e94a6a5_644a6e6c",
         "filename": "src/base/call_cold.cc",
         "patchSetId": 9
