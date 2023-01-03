@@ -16,6 +16,125 @@
       "message": "I have fixed the type of the opcode. Thanks!",
       "revId": "771843a00b3b943878ef59013f5e749704701d7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b31647_74829fde",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-03T06:41:43Z",
+      "side": 1,
+      "message": "AssertFunction?",
+      "revId": "771843a00b3b943878ef59013f5e749704701d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee602b3_3c501d8a",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-03T06:41:43Z",
+      "side": 1,
+      "message": "LoadTaggedPointerField",
+      "revId": "771843a00b3b943878ef59013f5e749704701d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023689c8_a9a42b4c",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4637,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-03T06:41:43Z",
+      "side": 1,
+      "message": "Is this defined somewhere?",
+      "revId": "771843a00b3b943878ef59013f5e749704701d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d838f33_f06a0607",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-03T06:41:43Z",
+      "side": 1,
+      "message": "AssertFunction",
+      "revId": "771843a00b3b943878ef59013f5e749704701d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2014c22_8a34037c",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-03T06:41:43Z",
+      "side": 1,
+      "message": "Hmm don\u0027t you need to set_temporaries_needed(1) for this? Or use kScratchRegister.",
+      "revId": "771843a00b3b943878ef59013f5e749704701d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf490f7_322868a6",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-03T06:41:43Z",
+      "side": 1,
+      "message": "LoadTaggedPointerField",
+      "revId": "771843a00b3b943878ef59013f5e749704701d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e87978_900d3b4f",
+        "filename": "test/mjsunit/function-length-accessor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-03T06:41:43Z",
+      "side": 1,
+      "message": "Why not add a new separate test?",
+      "revId": "771843a00b3b943878ef59013f5e749704701d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
