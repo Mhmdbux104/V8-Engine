@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9fe4bb_e0df9410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-03T22:56:10Z",
+      "side": 1,
+      "message": "pthier@ PTAL, also dinfuehr@ for OWNER stamp.\n\nThe linked ASAN fuzz bug is reporting a leak on shutdown with the forwarding table. This CL fixes the leak, but I\u0027m not 100% on that it\u0027s the right one. Do you recall the reason why the line I changed is currently calling `DisposeUnusedExternalResource`, Patrick? Maybe I missed something.",
+      "revId": "214afb1855c25a6f653950be81096c590e601ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
