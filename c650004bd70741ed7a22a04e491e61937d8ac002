@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d4ac4f_481ce919",
+        "filename": "src/base/call_cold.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-03T17:06:57Z",
+      "side": 1,
+      "message": "Oh, right, we don\u0027t. I removed them.",
+      "parentUuid": "7e94a6a5_644a6e6c",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15a893b6_0e6eddeb",
@@ -89,6 +113,30 @@
       "writtenOn": "2023-01-03T09:16:38Z",
       "side": 1,
       "message": "nit: stale?",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94d2a569_49d7e445",
+        "filename": "src/base/call_cold.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-03T17:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15a893b6_0e6eddeb",
       "range": {
         "startLine": 49,
         "startChar": 16,
@@ -122,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf3c091_b12481a9",
+        "filename": "src/base/call_cold.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-03T17:06:57Z",
+      "side": 1,
+      "message": "Good point. It\u0027s also not guaranteed that the stack is 16-byte aligned at the point when the inline assembly is executed. I added code to align it (in the outlined trampoline).",
+      "parentUuid": "31ae22e0_15506594",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df1de24a_9735d9ff",
@@ -135,6 +207,30 @@
       "writtenOn": "2023-01-03T09:16:38Z",
       "side": 1,
       "message": "nit: n",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 7
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e58509_40d9ed8a",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-03T17:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df1de24a_9735d9ff",
       "range": {
         "startLine": 39,
         "startChar": 6,
@@ -170,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7382af8_4b744e51",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-03T17:06:57Z",
+      "side": 1,
+      "message": "IIUC, \"cc\" is always clobbered implicitly. I added it anyway now, for completeness. What is \"flags\" and \"fpsr\"? I have not heard of those before.\nI also included the mm and st registers now.",
+      "parentUuid": "f1358cfb_bbd2de2c",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2f4b366_a2d0b314",
         "filename": "src/base/call_cold.h",
         "patchSetId": 9
@@ -181,6 +301,30 @@
       "writtenOn": "2023-01-03T09:16:38Z",
       "side": 1,
       "message": "nit: Since you probably want a hard error instead of dropping the function from the overload set, `static_assert` may be favourable over SFINAE (\u003d\u003e better error message).",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 65
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a02ddcb_233642d7",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-03T17:06:57Z",
+      "side": 1,
+      "message": "Good suggestion, done.",
+      "parentUuid": "f2f4b366_a2d0b314",
       "range": {
         "startLine": 57,
         "startChar": 10,
@@ -204,6 +348,30 @@
       "writtenOn": "2023-01-03T09:04:16Z",
       "side": 1,
       "message": "IIRC, the register keyword was deprecated. Checking in the standard, it says: \"The export and register keywords are unused but are reserved for future use.\"",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd2458b_33bb2894",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-03T17:06:57Z",
+      "side": 1,
+      "message": "We only use this code for clang and GCC, and they both seem to understand this syntax. If this changes, we would need to rewrite this code, but I would not worry about this now.",
+      "parentUuid": "ccded45b_dd03ddfe",
       "range": {
         "startLine": 70,
         "startChar": 2,
