@@ -1398,16 +1398,16 @@ TEST(Regress1402187) {
   i::Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();
   // This won't leak; the external string mechanism will call Dispose() on it.
-  const char ext_string_content[] = "prop-1234567";
+  const char ext_string_content[] = "prop-1234567890asdf";
   OneByteVectorResource* resource = new OneByteVectorResource(
-      v8::base::Vector<const char>(ext_string_content, 12));
+      v8::base::Vector<const char>(ext_string_content, 19));
   const uint32_t fake_hash =
       String::CreateHashFieldValue(4711, String::HashFieldType::kHash);
   {
     v8::HandleScope scope(CcTest::isolate());
     // Internalize a string with the same hash to ensure collision.
     Handle<String> intern = isolate->factory()->NewStringFromAsciiChecked(
-        "internalized", AllocationType::kOld);
+        "internalized1234567", AllocationType::kOld);
     intern->set_raw_hash_field(fake_hash);
     factory->InternalizeName(intern);
     CHECK(intern->IsInternalizedString());
