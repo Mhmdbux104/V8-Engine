@@ -764,13 +764,21 @@ MaybeHandle<String> FactoryBase<Impl>::NewConsString(
       // Copy left part.
       {
         const uint8_t* src =
-            left->template GetChars<uint8_t>(isolate(), no_gc, access_guard);
+            left->IsExternalString()
+                ? CharTraits<uint8_t>::ExternalString::cast(*left).GetChars(
+                      isolate())
+                : CharTraits<uint8_t>::String::cast(*left).GetChars(
+                      no_gc, access_guard);
         CopyChars(dest, src, left_length);
       }
       // Copy right part.
       {
         const uint8_t* src =
-            right->template GetChars<uint8_t>(isolate(), no_gc, access_guard);
+            right->IsExternalString()
+                ? CharTraits<uint8_t>::ExternalString::cast(*right).GetChars(
+                      isolate())
+                : CharTraits<uint8_t>::String::cast(*right).GetChars(
+                      no_gc, access_guard);
         CopyChars(dest + left_length, src, right_length);
       }
       return result;

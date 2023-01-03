@@ -1672,7 +1672,8 @@ uint32_t HashString(String string, size_t start, int length, uint64_t seed,
   std::unique_ptr<Char[]> buffer;
   const Char* chars;
 
-  if (string.IsConsString(cage_base)) {
+  StringShape shape(string, cage_base);
+  if (shape.IsCons()) {
     DCHECK_EQ(0, start);
     DCHECK(!string.IsFlat());
     buffer.reset(new Char[length]);
@@ -1680,7 +1681,14 @@ uint32_t HashString(String string, size_t start, int length, uint64_t seed,
                         access_guard);
     chars = buffer.get();
   } else {
-    chars = string.GetChars<Char>(cage_base, no_gc, access_guard) + start;
+    if (shape.IsExternal()) {
+      chars =
+          CharTraits<Char>::ExternalString::cast(string).GetChars(cage_base);
+    } else {
+      chars =
+          CharTraits<Char>::String::cast(string).GetChars(no_gc, access_guard);
+    }
+    chars += start;
   }
 
   return StringHasher::HashSequentialString<Char>(chars, length, seed);

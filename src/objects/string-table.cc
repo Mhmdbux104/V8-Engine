@@ -734,13 +734,20 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(Isolate* isolate,
   const Char* chars;
 
   SharedStringAccessGuardIfNeeded access_guard(isolate);
-  if (source.IsConsString(isolate)) {
+  StringShape source_shape(source, isolate);
+  if (source_shape.IsCons()) {
     DCHECK(!source.IsFlat(isolate));
     buffer.reset(new Char[length]);
     String::WriteToFlat(source, buffer.get(), 0, length, isolate, access_guard);
     chars = buffer.get();
   } else {
-    chars = source.GetChars<Char>(isolate, no_gc, access_guard) + start;
+    if (source_shape.IsExternal()) {
+      chars = CharTraits<Char>::ExternalString::cast(source).GetChars(isolate);
+    } else {
+      chars =
+          CharTraits<Char>::String::cast(source).GetChars(no_gc, access_guard);
+    }
+    chars += start;
   }
 
   if (!Name::IsHashFieldComputed(raw_hash_field) || !is_source_hash_usable) {
