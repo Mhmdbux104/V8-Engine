@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee7e7c5_ad17405a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T10:57:06Z",
+      "side": 1,
+      "message": "Thanks for the review, I\u0027ve addressed your comments. You haven\u0027t +1ed, is this on purpose? :)",
+      "revId": "c9ba5d1a13dea29649151aa05667706512a9fcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6846c032_9dae46db",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-01-03T09:52:43Z",
       "side": 1,
       "message": "Add DCHECK that this is a W register?",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 25
+      },
+      "revId": "c9ba5d1a13dea29649151aa05667706512a9fcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7f5bcd_35278c76",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T10:57:06Z",
+      "side": 1,
+      "message": "Good idea. Done",
+      "parentUuid": "6846c032_9dae46db",
       "range": {
         "startLine": 328,
         "startChar": 0,
@@ -41,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "640485b1_bb3e0fa1",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T10:57:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "487f3675_112f3b5c",
+      "revId": "c9ba5d1a13dea29649151aa05667706512a9fcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f66af2ee_da07901b",
@@ -54,6 +113,30 @@
       "writtenOn": "2023-01-03T09:52:43Z",
       "side": 1,
       "message": "Nit: Maybe these two functions should be in inlined in the header file (if we can)?",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 28
+      },
+      "revId": "c9ba5d1a13dea29649151aa05667706512a9fcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7293e34_0da72c0c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T10:57:06Z",
+      "side": 1,
+      "message": "I moved ExternalArrayElementSize to the header, but FromConstantToBool is a bit harder to extract to the header because it needs the definition of MaglevAssembler, which itself needs maglev-ir.h... Given that this function isn\u0027t used too often, I think that it\u0027s reasonable to leave it in the .cc.",
+      "parentUuid": "f66af2ee_da07901b",
       "range": {
         "startLine": 190,
         "startChar": 4,
