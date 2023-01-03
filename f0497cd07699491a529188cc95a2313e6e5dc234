@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6239c3d_fed0416b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T19:46:49Z",
+      "side": 1,
+      "message": "Replying to some of your comments and adding a few minor comments for DeadCodeElimination. Could you add a comment describing a bit the algorithm of DeadCodeElimination before I review it? :)\n\nAlso, I think that it would make sense for DeadCodeElimination to be in a separate CL, because:\n - it\u0027s not really related to the type system, so it makes sense to have it as a separate CL\n - if something needs to be reverted, you\u0027ll be able to revert only the part that is wrong\n - fuzzers will more easily detect where issues are coming from (type system vs dead code elimination) (well, if they find any issues)\nThat being said, splitting a CL can be annoying, so I\u0027m fine with you leaving DeadCodeElimination in this CL ;)",
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a62aa71b_9a7a3b1e",
@@ -161,6 +178,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98b09563_4069d84a",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T19:46:49Z",
+      "side": 1,
+      "message": "I don\u0027t think that this should be a template parameter. It\u0027s only used once in this function, and only for PhiOp. Given that code size is already kind of an issue with turboshaft, I\u0027d suggest making this a regular argument.",
+      "range": {
+        "startLine": 190,
+        "startChar": 38,
+        "endLine": 190,
+        "endChar": 45
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3eafbf0_a41b766c",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T19:46:49Z",
+      "side": 1,
+      "message": "\"possibly weak\" would be better than \"weak\" here",
+      "range": {
+        "startLine": 283,
+        "startChar": 20,
+        "endLine": 283,
+        "endChar": 24
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e38dea_2fe527cd",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T19:46:49Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of this DCHECK, given than the order of kDead/kWeakLive/kLive is kind of an implementation detail. You could maybe instead move it to `OperationState::LeastUpperBound`.",
+      "range": {
+        "startLine": 297,
+        "startChar": 8,
+        "endLine": 297,
+        "endChar": 52
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b7f1041_fbd384da",
         "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
         "patchSetId": 9
@@ -201,6 +287,29 @@
         "startChar": 0,
         "endLine": 356,
         "endChar": 5
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5364863c_c6616409",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T19:46:49Z",
+      "side": 1,
+      "message": "It could be interesting to call this before calling `analyzer_.Run`, so that information from the next analyzers can be used here. For instance, LateEscapeAnalysis is stronger than DeadCodeElimination w.r.t. allocations/store, so taking its result into account go make DeadCodeElimination realize that an AllocateOp is actually dead.",
+      "range": {
+        "startLine": 408,
+        "startChar": 4,
+        "endLine": 408,
+        "endChar": 20
       },
       "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -302,6 +411,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55846900_3b1b7ccd",
+        "filename": "src/compiler/turboshaft/type-inference-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T19:46:49Z",
+      "side": 1,
+      "message": "All right, sounds reasonable. Do you think you could expand the comment with your explanation, or just write something like \"(and b is odd, which we don\u0027t check because it\u0027s a bit tedious to check if a double is odd, so we accept this over-approximation)\"?",
+      "parentUuid": "ffbbebb0_9ced903c",
+      "range": {
+        "startLine": 643,
+        "startChar": 7,
+        "endLine": 643,
+        "endChar": 51
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dd517e4_e0ecae5d",
         "filename": "src/compiler/turboshaft/type-inference-reducer.h",
         "patchSetId": 9
@@ -378,6 +511,24 @@
       "side": 1,
       "message": "Hmm, not sure I completely understand what your concerns are. Just to clarify this. What we do here, is not replace any operation by a constant, but we add an additional constant. So from `x \u003d op(...)` we create\n\n```\nx \u003d op(...)\ny \u003d c\n```\n\nand make all uses of `x` use `y` instead, if we figured out that the type of `x` is the constant `c`. So `op(...)` is not removed from the graph by this reducer regardless of whether it can be eliminated or not. The dead code elimination that runs later might remove it, if it is eliminatable (and dead).\n\nCan you please clarify what I missed?",
       "parentUuid": "78cde8f3_ebe650c1",
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a09f4d3_ee070ff3",
+        "filename": "src/compiler/turboshaft/typed-optimizations-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T19:46:49Z",
+      "side": 1,
+      "message": "Whups, nevermind 😄",
+      "parentUuid": "54194d3b_728af653",
       "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -569,6 +720,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "356d55a9_67af9a8e",
+        "filename": "test/mjsunit/turboshaft/typed-optimizations.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T19:46:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ca0744c5_277f630d",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ff04c2a_e62d2854",
@@ -606,6 +781,30 @@
       "side": 1,
       "message": "Well, loops are still a bit tricky and not typed precisely, because the typing happens in a Reducer at the moment and there it is difficult (impossible) to compute fixpoints for loops. I\u0027m thinking about moving the typing into an analyzer. Left a TODO here.",
       "parentUuid": "0ff04c2a_e62d2854",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "805cff82_dc6240f4",
+        "filename": "test/mjsunit/turboshaft/typed-optimizations.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T19:46:49Z",
+      "side": 1,
+      "message": "Right, I kinda assumed that the point of this test was to check that you could indeed infer `result \u003d\u003d 10` after the loop, but the main point was \"we probably want to check that we inferred at least something on `result` after the loop, even if its [10, inf] :)\n(your TODO does the job)",
+      "parentUuid": "97262974_f0e26547",
       "range": {
         "startLine": 23,
         "startChar": 1,
