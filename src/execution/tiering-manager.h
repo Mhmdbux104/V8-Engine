@@ -44,7 +44,13 @@ class TieringManager {
   // This function is also responsible for bumping the OSR urgency.
   void MaybeOptimizeFrame(JSFunction function, CodeKind code_kind);
 
-  OptimizationDecision ShouldOptimize(JSFunction function, CodeKind code_kind);
+  // If feedback vector was lazy allocated, we may not have feedback for the
+  // initial part of the function that was executed before we allocate a
+  // feedback vector. If in the first invocation, we check only should OSR
+  // optimize, else we check only should non-OSR optimize.
+  OptimizationDecision ShouldOptimize(
+      JSFunction function, CodeKind code_kind,
+      bool lazy_allocated_feedback_vector_and_first_invocation = false);
   void Optimize(JSFunction function, OptimizationDecision decision);
   void Baseline(JSFunction function, OptimizationReason reason);
 
