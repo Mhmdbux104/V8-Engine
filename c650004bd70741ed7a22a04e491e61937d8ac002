@@ -16,6 +16,75 @@
       "message": "+Anton in case he has any ideas about implementing custom calling conventions (or what the clang issue with preserve_all/most could be)",
       "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e94a6a5_644a6e6c",
+        "filename": "src/base/call_cold.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-01-03T09:04:16Z",
+      "side": 1,
+      "message": "do you need to save the callee-saved registers?",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1358cfb_bbd2de2c",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-01-03T09:04:16Z",
+      "side": 1,
+      "message": "Do you also need to mark flags as clobbered (or restore them)?\nI had to write similar code and ended up adding a bunch of additional registers to the clobber list:\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/allocator/partition_allocator/pkey_unittest.cc;l\u003d234;drc\u003da8fb2be0d511813f30beccc5c8f88a23edc7c7ed\nThough it\u0027s certainly possible that I added more than necessary.",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccded45b_dd03ddfe",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-01-03T09:04:16Z",
+      "side": 1,
+      "message": "IIRC, the register keyword was deprecated. Checking in the standard, it says: \"The export and register keywords are unused but are reserved for future use.\"",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
