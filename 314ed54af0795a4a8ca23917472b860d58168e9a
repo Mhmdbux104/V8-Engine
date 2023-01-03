@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "314ed54af0795a4a8ca23917472b860d58168e9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28ef2b23_a7aa0110",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-03T15:41:33Z",
+      "side": 1,
+      "message": "Isn\u0027t this the same as https://chromium-review.googlesource.com/c/v8/v8/+/4128530 ?",
+      "revId": "314ed54af0795a4a8ca23917472b860d58168e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
