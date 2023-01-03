@@ -1144,10 +1144,13 @@ RUNTIME_FUNCTION(Runtime_DefineKeyedOwnPropertyInLiteral) {
   }
 
   DefineKeyedOwnPropertyInLiteralFlags flags(flag);
-  PropertyAttributes attrs =
-      (flags & DefineKeyedOwnPropertyInLiteralFlag::kDontEnum)
-          ? PropertyAttributes::DONT_ENUM
-          : PropertyAttributes::NONE;
+  int attrs = PropertyAttributes::NONE;
+  if (flags & DefineKeyedOwnPropertyInLiteralFlag::kDontEnum) {
+    attrs |= DONT_ENUM;
+  }
+  if (flags & DefineKeyedOwnPropertyInLiteralFlag::kReadOnly) {
+    attrs |= READ_ONLY;
+  }
 
   if (flags & DefineKeyedOwnPropertyInLiteralFlag::kSetFunctionName) {
     DCHECK(value->IsJSFunction());
@@ -1167,8 +1170,8 @@ RUNTIME_FUNCTION(Runtime_DefineKeyedOwnPropertyInLiteral) {
   LookupIterator it(isolate, object, key, object, LookupIterator::OWN);
   // Cannot fail since this should only be called when
   // creating an object literal.
-  CHECK(JSObject::DefineOwnPropertyIgnoreAttributes(&it, value, attrs,
-                                                    Just(kDontThrow))
+  CHECK(JSObject::DefineOwnPropertyIgnoreAttributes(
+            &it, value, PropertyAttributesFromInt(attrs), Just(kDontThrow))
             .IsJust());
 
   // Return the value so that
