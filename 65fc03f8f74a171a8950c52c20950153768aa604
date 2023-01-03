@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "262a809b_4128bf6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-03T20:34:51Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "65fc03f8f74a171a8950c52c20950153768aa604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6287d33f_2aaec188",
+        "filename": "tools/gcmole/test-expectations.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-03T20:34:51Z",
+      "side": 1,
+      "message": "This should flip to line 358 once associated bug is fixed. The test indicates this with a TODO.",
+      "range": {
+        "startLine": 220,
+        "startChar": 28,
+        "endLine": 220,
+        "endChar": 31
+      },
+      "revId": "65fc03f8f74a171a8950c52c20950153768aa604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
