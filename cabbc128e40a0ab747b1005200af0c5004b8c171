@@ -34,6 +34,24 @@
       "parentUuid": "403739f3_e67ebf99",
       "revId": "cabbc128e40a0ab747b1005200af0c5004b8c171",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d6d715_a9cac6a6",
+        "filename": "test/cctest/test-strings.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-01-03T16:39:24Z",
+      "side": 1,
+      "message": "Thanks a lot for this quick fix.",
+      "parentUuid": "8d9d7300_5a27ae99",
+      "revId": "cabbc128e40a0ab747b1005200af0c5004b8c171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
