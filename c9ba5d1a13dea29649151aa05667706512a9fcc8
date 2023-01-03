@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6846c032_9dae46db",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-03T09:52:43Z",
+      "side": 1,
+      "message": "Add DCHECK that this is a W register?",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 25
+      },
+      "revId": "c9ba5d1a13dea29649151aa05667706512a9fcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "487f3675_112f3b5c",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-03T09:52:43Z",
+      "side": 1,
+      "message": "The same here",
+      "revId": "c9ba5d1a13dea29649151aa05667706512a9fcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66af2ee_da07901b",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-03T09:52:43Z",
+      "side": 1,
+      "message": "Nit: Maybe these two functions should be in inlined in the header file (if we can)?",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 28
+      },
+      "revId": "c9ba5d1a13dea29649151aa05667706512a9fcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
