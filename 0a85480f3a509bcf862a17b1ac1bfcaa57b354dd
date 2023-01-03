@@ -16,6 +16,23 @@
       "message": "This file is blocking the roll of V8 into google3. Deleting the file, as I propose here, is one solution, and the easiest if it is possible. \n\nIf deleting the file is not possible because the file is needed for something, then we have to decide how to rename the file. Easier would be to rename the file in the V8 repository. Alternatively we can also change the script that does the roll to google3 to do the renaming.\n\nPTAL, and tell me the preferred alternative if deleting the file is not possible.\n\nsky@ as the author of the CL that introduced the file,\nhpayer@ as the reviewer of that CL.",
       "revId": "0a85480f3a509bcf862a17b1ac1bfcaa57b354dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea3a367_527d47b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000763
+      },
+      "writtenOn": "2023-01-03T16:41:00Z",
+      "side": 1,
+      "message": "Thanks for figuring out the right thing Andreas.",
+      "revId": "0a85480f3a509bcf862a17b1ac1bfcaa57b354dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
