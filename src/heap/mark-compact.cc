@@ -2970,7 +2970,7 @@ class StringForwardingTableCleaner final {
       if (!forward.IsHeapObject()) return;
       marking_state_->WhiteToBlack(HeapObject::cast(forward));
     } else {
-      record->DisposeUnusedExternalResource(original_string);
+      record->DisposeExternalResource();
       record->set_original_string(StringForwardingTable::deleted_element());
     }
   }
