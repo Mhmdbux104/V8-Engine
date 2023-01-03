@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc61e5ff_5dc9abba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-03T13:32:18Z",
+      "side": 1,
+      "message": "FYI: There is an open issue now to add an arm64 bot to the CQ / CI: https://crbug.com/v8/13631\nRequirements are not totally clear yet, but I\u0027ll push for a Linux bot.",
+      "parentUuid": "f573373a_a245325a",
+      "revId": "1eba2e1a8943240d5139c31fc615aa5be95ba43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee7ad97e_698fc54e",
         "filename": "src/wasm/compilation-environment.h",
         "patchSetId": 13
