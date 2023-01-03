@@ -231,17 +231,22 @@ class StandardRunnerTest(TestRunnerTest):
           v8_enable_sandbox=False
         )
     )
-    expect_text = (
-        '>>> Autodetected:\n'
-        'asan\n'
-        'cfi_vptr\n'
-        'dcheck_always_on\n'
-        'msan\n'
-        'no_i18n\n'
-        'tsan\n'
-        'ubsan_vptr\n'
-        'webassembly\n'
-        '>>> Running tests for ia32.release')
+    expect_text = ('>>> Autodetected:\n'
+                   'asan\n'
+                   'cfi_vptr\n'
+                   'no_code_comments\n'
+                   'dcheck_always_on\n'
+                   'no_is_debug\n'
+                   'no_debug_code\n'
+                   'msan\n'
+                   'no_i18n\n'
+                   'tsan\n'
+                   'ubsan_vptr\n'
+                   'no_verify_heap\n'
+                   'no_turbofan\n'
+                   'webassembly\n'
+                   'no_slow_dchecks\n'
+                   '>>> Running tests for ia32.release')
     result.stdout_includes(expect_text)
     result.has_returncode(0)
     # TODO(machenbach): Test some more implications of the auto-detected

@@ -23,6 +23,8 @@ class BuildConfig(object):
 
     self.asan = build_config['is_asan']
     self.cfi_vptr = build_config['is_cfi']
+    self.code_comments = build_config['v8_code_comments']
+    self.no_code_comments = not self.code_comments  # For access in variants.py.
     self.component_build = build_config['is_component_build']
     self.conservative_stack_scanning = build_config[
         'v8_enable_conservative_stack_scanning']
@@ -34,7 +36,9 @@ class BuildConfig(object):
     self.is_android = build_config['is_android']
     self.is_clang = build_config['is_clang']
     self.is_debug = build_config['is_debug']
+    self.no_is_debug = not self.is_debug  # For access in variants.py.
     self.is_full_debug = build_config['is_full_debug']
+    self.no_debug_code = not build_config['v8_enable_debug_code']
     self.msan = build_config['is_msan']
     self.no_i18n = not build_config['v8_enable_i18n_support']
     self.predictable = build_config['v8_enable_verify_predictable']
@@ -44,6 +48,8 @@ class BuildConfig(object):
     # TODO(machenbach): We only have ubsan not ubsan_vptr.
     self.ubsan_vptr = build_config['is_ubsan_vptr']
     self.verify_csa = build_config['v8_enable_verify_csa']
+    self.verify_heap = build_config['v8_enable_verify_heap']
+    self.no_verify_heap = not self.verify_heap  # For access in variants.py.
     self.lite_mode = build_config['v8_enable_lite_mode']
     self.pointer_compression = build_config['v8_enable_pointer_compression']
     self.pointer_compression_shared_cage = build_config[
@@ -52,9 +58,13 @@ class BuildConfig(object):
     self.write_barriers = not build_config['v8_disable_write_barriers']
     self.sandbox = build_config['v8_enable_sandbox']
     self.third_party_heap = build_config['v8_enable_third_party_heap']
+    self.maglev = build_config['v8_enable_maglev']
+    self.turbofan = build_config['v8_enable_turbofan']
+    self.no_turbofan = not self.turbofan  # For access in variants.py.
     self.webassembly = build_config['v8_enable_webassembly']
     self.dict_property_const_tracking = build_config[
         'v8_dict_property_const_tracking']
+    self.no_slow_dchecks = not build_config['v8_enable_slow_dchecks']
     # Export only for MIPS target
     if self.arch in ['mips64', 'mips64el']:
       self._mips_arch_variant = build_config['mips_arch_variant']
@@ -136,22 +146,33 @@ class BuildConfig(object):
     attrs = [
         'asan',
         'cfi_vptr',
+        'code_comments',
+        'no_code_comments',
         'control_flow_integrity',
         'dcheck_always_on',
         'gcov_coverage',
+        'is_debug',
+        'no_is_debug',
+        'no_debug_code',
         'msan',
         'no_i18n',
         'predictable',
         'tsan',
         'ubsan_vptr',
         'verify_csa',
+        'verify_heap',
+        'no_verify_heap',
         'lite_mode',
         'pointer_compression',
         'pointer_compression_shared_cage',
         'sandbox',
         'third_party_heap',
+        'maglev',
+        'turbofan',
+        'no_turbofan',
         'webassembly',
         'dict_property_const_tracking',
+        'no_slow_dchecks',
     ]
     detected_options = [attr for attr in attrs if getattr(self, attr, False)]
     return '\n'.join(detected_options)
