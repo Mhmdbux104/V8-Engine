@@ -59,15 +59,21 @@ ALL_VARIANT_FLAGS = {
     "google3_noicu": [[]],
 }
 
+kIncompatibleFlagsForNoTurbofan = [
+    "--turbofan", "--always-turbofan", "--liftoff", "--validate-asm",
+    "--maglev", "--stress-concurrent-inlining"
+]
+
 # Flags that lead to a contradiction with the flags provided by the respective
 # variant. This depends on the flags specified in ALL_VARIANT_FLAGS and on the
 # implications defined in flag-definitions.h.
 INCOMPATIBLE_FLAGS_PER_VARIANT = {
-    "jitless": [
-        "--turbofan", "--always-turbofan", "--liftoff", "--track-field-types",
-        "--validate-asm", "--sparkplug", "--concurrent-sparkplug", "--maglev",
-        "--always-sparkplug", "--regexp-tier-up", "--no-regexp-interpret-all"
-    ],
+    "jitless":
+        kIncompatibleFlagsForNoTurbofan + [
+            "--track-field-types", "--sparkplug", "--concurrent-sparkplug",
+            "--always-sparkplug", "--regexp-tier-up",
+            "--no-regexp-interpret-all"
+        ],
     "nooptimization": ["--always-turbofan"],
     "slow_path": ["--no-force-slow-path"],
     "stress_concurrent_allocation": [
@@ -75,7 +81,8 @@ INCOMPATIBLE_FLAGS_PER_VARIANT = {
     ],
     "stress_concurrent_inlining": [
         "--single-threaded", "--predictable", "--lazy-feedback-allocation",
-        "--assert-types", "--no-concurrent-recompilation"
+        "--assert-types", "--no-concurrent-recompilation", "--no-turbofan",
+        "--jitless"
     ],
     # The fast API tests initialize an embedder object that never needs to be
     # serialized to the snapshot, so we don't have a
@@ -110,16 +117,29 @@ INCOMPATIBLE_FLAGS_PER_VARIANT = {
 # The conflicts might be directly contradictory flags or be caused by the
 # implications defined in flag-definitions.h.
 INCOMPATIBLE_FLAGS_PER_BUILD_VARIABLE = {
-  "lite_mode": ["--no-lazy-feedback-allocation", "--max-semi-space-size=*",
-                "--stress-concurrent-inlining"]
-               + INCOMPATIBLE_FLAGS_PER_VARIANT["jitless"],
-  "predictable": ["--parallel-compile-tasks-for-eager-toplevel",
-                  "--parallel-compile-tasks-for-lazy",
-                  "--concurrent-recompilation",
-                  "--stress-concurrent-allocation",
-                  "--stress-concurrent-inlining"],
-  "dict_property_const_tracking": [
-                  "--stress-concurrent-inlining"],
+    "no_code_comments": ["--code-comments"],
+    "no_is_debug": [
+        "--print_ast", "--trap_on_abort", "--print_scopes", "--trace_contexts",
+        "--gc_verbose", "--code_stats", "--print_handles",
+        "--check_handle_count", "--print_global_handles",
+        "--trace_turbo_escape", "--trace_module_status",
+        "--trace_normalization", "--trace_lazy", "--trace_isolates",
+        "--regexp_possessive_quantifier", "--print_break_location"
+    ],
+    "no_verify_heap": ["--verify-heap"],
+    "no_debug_code": ["--debug-code"],
+    "no_slow_dchecks": ["--enable-slow-asserts"],
+    "no_maglev": ["--maglev"],
+    "no_turbofan":
+        kIncompatibleFlagsForNoTurbofan,
+    "lite_mode": ["--no-lazy-feedback-allocation", "--max-semi-space-size=*"] +
+                 INCOMPATIBLE_FLAGS_PER_VARIANT["jitless"],
+    "predictable": [
+        "--parallel-compile-tasks-for-eager-toplevel",
+        "--parallel-compile-tasks-for-lazy", "--concurrent-recompilation",
+        "--stress-concurrent-allocation", "--stress-concurrent-inlining"
+    ],
+    "dict_property_const_tracking": ["--stress-concurrent-inlining"],
 }
 
 # Flags that lead to a contradiction when a certain extra-flag is present.
