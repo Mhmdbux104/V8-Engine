@@ -997,7 +997,23 @@ void V8RuntimeAgentImpl::reportExecutionContextDestroyed(
     InspectedContext* context) {
   if (m_enabled && context->isReported(m_session->sessionId())) {
     context->setReported(m_session->sessionId(), false);
-    m_frontend.executionContextDestroyed(context->contextId());
+    std::unique_ptr<protocol::Runtime::ExecutionContextDescription>
+        description = protocol::Runtime::ExecutionContextDescription::create()
+                          .setId(context->contextId())
+                          .setName(context->humanReadableName())
+                          .setOrigin(context->origin())
+                          .setUniqueId(context->uniqueId().toString())
+                          .build();
+    const String16& aux = context->auxData();
+    if (!aux.isEmpty()) {
+      std::vector<uint8_t> cbor;
+      v8_crdtp::json::ConvertJSONToCBOR(
+          v8_crdtp::span<uint16_t>(aux.characters16(), aux.length()), &cbor);
+      description->setAuxData(protocol::DictionaryValue::cast(
+          protocol::Value::parseBinary(cbor.data(), cbor.size())));
+    }
+    m_frontend.executionContextDestroyed(context->contextId(),
+                                         std::move(description));
   }
 }
 
