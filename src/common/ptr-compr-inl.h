@@ -70,11 +70,17 @@ Address V8HeapCompressionScheme::DecompressTaggedPointer(
     TOnHeapAddress on_heap_addr, Tagged_t raw_value) {
 #if defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE) && \
     !defined(V8_COMPRESS_POINTERS_DONT_USE_GLOBAL_BASE)
-  Address cage_base = base();
+  // Casting to an aligned pointer is what allows clang to optimize
+  // `Compress(Decompress(o)) -> o` since adding an aligned base does not alter
+  // the lower bits.
+  typedef byte aligned __attribute__((aligned(kPtrComprCageBaseAlignment)));
+  aligned* aligned_base = reinterpret_cast<aligned*>(V8_ASSUME_ALIGNED(
+      reinterpret_cast<void*>(base_), kPtrComprCageBaseAlignment));
+  return reinterpret_cast<Address>(aligned_base + raw_value);
 #else
   Address cage_base = GetPtrComprCageBaseAddress(on_heap_addr);
-#endif
   return cage_base + static_cast<Address>(raw_value);
+#endif
 }
 
 // static

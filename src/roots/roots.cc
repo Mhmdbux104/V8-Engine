@@ -74,7 +74,7 @@ void ReadOnlyRoots::InitFromStaticRootsTable(Address cage_base) {
   CHECK(V8_STATIC_ROOTS_BOOL);
 #if V8_STATIC_ROOTS_BOOL
   RootIndex pos = RootIndex::kFirstReadOnlyRoot;
-  for (auto element : StaticReadOnlyRootsPointerTable) {
+  for (auto element : StaticReadOnlyRootsPointerTable::ByRootIndex) {
     auto ptr =
         V8HeapCompressionScheme::DecompressTaggedPointer(cage_base, element);
     DCHECK(!is_initialized(pos));

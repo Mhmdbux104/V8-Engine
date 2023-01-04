@@ -431,7 +431,7 @@ size_t Isolate::HashIsolateForEmbeddedBlob() {
   hash = base::hash_combine(hash,
                             static_cast<int>(RootIndex::kReadOnlyRootsCount));
   RootIndex i = RootIndex::kFirstReadOnlyRoot;
-  for (auto ptr : StaticReadOnlyRootsPointerTable) {
+  for (auto ptr : StaticReadOnlyRootsPointerTable::ByRootIndex) {
     hash = base::hash_combine(ptr, hash);
     hash = base::hash_combine(std::hash<std::string>{}(roots_table().name(i)),
                               hash);
@@ -4157,12 +4157,12 @@ void Isolate::VerifyStaticRoots() {
   "Read-only heap layout changed. Run `tools/dev/gen-static-roots.py` to " \
   "update static-roots.h."
   static_assert(static_cast<int>(RootIndex::kReadOnlyRootsCount) ==
-                    StaticReadOnlyRootsPointerTable.size(),
+                    StaticReadOnlyRootsPointerTable::ByRootIndex.size(),
                 STATIC_ROOTS_FAILED_MSG);
   auto& roots = roots_table();
   RootIndex idx = RootIndex::kFirstReadOnlyRoot;
   ReadOnlyPage* first_page = read_only_heap()->read_only_space()->pages()[0];
-  for (Tagged_t cmp_ptr : StaticReadOnlyRootsPointerTable) {
+  for (Tagged_t cmp_ptr : StaticReadOnlyRootsPointerTable::ByRootIndex) {
     Address the_root = roots[idx];
     Address ptr =
         V8HeapCompressionScheme::DecompressTaggedPointer(cage_base(), cmp_ptr);

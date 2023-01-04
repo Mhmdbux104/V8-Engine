@@ -791,10 +791,10 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
       LS_MACRO_LIST(DECLARE_FUNCTION)
 #undef DECLARE_FUNCTION
 
-  // Caution: if {value} is a 32-bit negative int, it should be sign-extended
-  // to 64-bit before calling this function.
-  void Switch(Register scratch, Register value, int case_value_base,
-              Label** labels, int num_labels);
+      // Caution: if {value} is a 32-bit negative int, it should be
+      // sign-extended to 64-bit before calling this function.
+      void Switch(Register scratch, Register value, int case_value_base,
+                  Label** labels, int num_labels);
 
   // Push or pop up to 4 registers of the same width to or from the stack.
   //
@@ -1326,6 +1326,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   // Load an object from the root table.
   void LoadRoot(Register destination, RootIndex index) final;
+  void LoadTaggedRoot(Register destination, RootIndex index);
   void PushRoot(RootIndex index);
 
   inline void Ret(const Register& xn = lr);
@@ -1436,6 +1437,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
                                const MemOperand& field_operand);
   void DecompressTaggedPointer(const Register& destination,
                                const Register& source);
+  void DecompressTaggedPointer(const Register& destination, Tagged_t immediate);
   void DecompressAnyTagged(const Register& destination,
                            const MemOperand& field_operand);
 
