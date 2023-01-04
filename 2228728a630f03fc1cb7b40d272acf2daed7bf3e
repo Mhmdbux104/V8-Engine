@@ -16,6 +16,41 @@
       "message": "Hi ahmad, thanks for the CL. However, I don\u0027t consider this an improvement, because embedders can mark other objects as being immutable protos via `ObjectTemplate::SetImmutableProto`, and in those cases the current message is likely to be a more helpful message.",
       "revId": "2228728a630f03fc1cb7b40d272acf2daed7bf3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21a353b_474ba18d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565972
+      },
+      "writtenOn": "2023-01-04T04:17:44Z",
+      "side": 1,
+      "message": "Thank you so much for taking the time to review this,\nI actually agree with you that it’s beneficial to show the name of the object (built-in or user-defined) if the object has its toString implementation,\nbut my point is that if it doesn’t have toString implementation it will use the Object object toString method, and the message will not be helpful, and maybe not true, like Object object’s prototype, as it shows that [Object object] is immutable, and this is not the best to be shown especially this is a built-in object that people expect it has its own toString....and at the same time user should obviously know which operation throws this error and expect that the object he tried to set its prototype in this operation has immutable prototype.\n\nI think providing a message like: “You can’t set this object’s prototype, because it’s immutable”, or something equivalent will be better, what do you think?",
+      "revId": "2228728a630f03fc1cb7b40d272acf2daed7bf3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466af655_dc250155",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565972
+      },
+      "writtenOn": "2023-01-04T04:17:44Z",
+      "side": 1,
+      "message": "Thank you so much for taking the time to review this,\nI actually agree with you that it’s beneficial to show the name of the object (built-in or user-defined) if the object has its toString implementation,\nbut my point is that if it doesn’t have toString implementation it will use the Object object toString method, and the message will not be helpful, and maybe not true, like Object object’s prototype, as it shows that [Object object] is immutable, and this is not the best to be shown especially this is a built-in object that people expect it has its own toString....and at the same time user should obviously know which operation throws this error and expect that the object he tried to set its prototype in this operation has immutable prototype.\n\nI think providing a message like: “You can’t set this object’s prototype, because it’s immutable”, or something equivalent will be better, what do you think?",
+      "parentUuid": "f3ba72b5_caee5b2a",
+      "revId": "2228728a630f03fc1cb7b40d272acf2daed7bf3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
