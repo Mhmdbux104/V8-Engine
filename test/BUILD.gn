@@ -9,7 +9,6 @@ group("gn_all") {
 
   data_deps = [
     "benchmarks:v8_benchmarks",
-    "fuzzer:v8_fuzzer",
     "intl:v8_intl",
     "message:v8_message",
     "mjsunit:v8_mjsunit",
@@ -17,6 +16,10 @@ group("gn_all") {
     "test262:v8_test262",
     "webkit:v8_webkit",
   ]
+
+  if (v8_enable_fuzzers) {
+    data_deps += [ "fuzzer:v8_fuzzer" ]
+  }
 
   deps = [
     "bigint:bigint_shell",
@@ -78,7 +81,6 @@ group("v8_bot_default") {
   data_deps = [
     "cctest:cctest",
     "debugger:v8_debugger",
-    "fuzzer:v8_fuzzer",
     "inspector:inspector-test",
     "intl:v8_intl",
     "message:v8_message",
@@ -87,6 +89,10 @@ group("v8_bot_default") {
     "unittests:unittests",
     "webkit:v8_webkit",
   ]
+
+  if (v8_enable_fuzzers) {
+    data_deps += [ "fuzzer:v8_fuzzer" ]
+  }
 
   if (v8_enable_webassembly) {
     data_deps += [
@@ -103,7 +109,6 @@ group("v8_default") {
   data_deps = [
     "cctest:cctest",
     "debugger:v8_debugger",
-    "fuzzer:v8_fuzzer",
     "inspector:inspector-test",
     "intl:v8_intl",
     "message:v8_message",
@@ -111,6 +116,10 @@ group("v8_default") {
     "mkgrokdump:mkgrokdump",
     "unittests:unittests",
   ]
+
+  if (v8_enable_fuzzers) {
+    data_deps += [ "fuzzer:v8_fuzzer" ]
+  }
 
   if (v8_enable_webassembly) {
     data_deps += [
