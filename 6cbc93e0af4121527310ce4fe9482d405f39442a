@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e341fe2_79240a35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-01-04T18:08:26Z",
+      "side": 1,
+      "message": "lgtm, though it\u0027d be nice to remove the original CL\u0027s metadata from the CL description for cleanliness before landing.",
+      "revId": "6cbc93e0af4121527310ce4fe9482d405f39442a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
