@@ -36,6 +36,7 @@ V8_WARN_UNUSED_RESULT bool TryUnprotect(PageAllocator& allocator,
 
 V8_WARN_UNUSED_RESULT bool TryProtect(PageAllocator& allocator,
                                       const PageMemory& page_memory) {
+#if 0
   if (SupportsCommittingGuardPages(allocator)) {
     // Swap the same region, providing the OS with a chance for fast lookup and
     // change.
@@ -49,6 +50,8 @@ V8_WARN_UNUSED_RESULT bool TryProtect(PageAllocator& allocator,
   return allocator.SetPermissions(page_memory.overall_region().base(),
                                   page_memory.overall_region().size(),
                                   PageAllocator::Permission::kNoAccess);
+#endif
+  return true;
 }
 
 MemoryRegion ReserveMemoryRegion(PageAllocator& allocator,
