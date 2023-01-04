@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7eade5_7b56859e",
+        "filename": "src/compiler/turboshaft/type-inference-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-04T10:59:51Z",
+      "side": 1,
+      "message": "Can\u0027t you refine a little bit? The fact the r contains 0 isn\u0027t really enough I think: `n / 0` is `+-inf`, as long as `n` is not 0 or +-inf. (I could be wrong though)",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 77
+      },
+      "revId": "cc3338892d8bffdddcf1492b74f9bc4fedf968a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56cfb60_fa729921",
+        "filename": "src/compiler/turboshaft/type-inference-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-04T10:59:51Z",
+      "side": 1,
+      "message": "Does this return true if `r` contains -0? If not, I think that you need to check that as well.",
+      "range": {
+        "startLine": 451,
+        "startChar": 8,
+        "endLine": 451,
+        "endChar": 21
+      },
+      "revId": "cc3338892d8bffdddcf1492b74f9bc4fedf968a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
