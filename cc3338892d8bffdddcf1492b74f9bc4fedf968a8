@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77bdaa7c_01d69ca7",
+        "filename": "src/compiler/turboshaft/type-inference-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-01-04T11:13:48Z",
+      "side": 1,
+      "message": "Copied from `operation-typer.cc` but it seems indeed more imprecise than necessary. Changed it.",
+      "parentUuid": "aa7eade5_7b56859e",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 77
+      },
+      "revId": "cc3338892d8bffdddcf1492b74f9bc4fedf968a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f56cfb60_fa729921",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-04T10:59:51Z",
       "side": 1,
       "message": "Does this return true if `r` contains -0? If not, I think that you need to check that as well.",
+      "range": {
+        "startLine": 451,
+        "startChar": 8,
+        "endLine": 451,
+        "endChar": 21
+      },
+      "revId": "cc3338892d8bffdddcf1492b74f9bc4fedf968a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97efb2d_bdd1eec7",
+        "filename": "src/compiler/turboshaft/type-inference-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-01-04T11:13:48Z",
+      "side": 1,
+      "message": "Yes should. `-0` handling is still a bit off here, will be improved/fixed in the following CL.",
+      "parentUuid": "f56cfb60_fa729921",
       "range": {
         "startLine": 451,
         "startChar": 8,
