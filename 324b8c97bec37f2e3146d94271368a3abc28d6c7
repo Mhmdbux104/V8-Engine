@@ -52,6 +52,24 @@
       "parentUuid": "3cce6e25_6a5f11e5",
       "revId": "324b8c97bec37f2e3146d94271368a3abc28d6c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b6c4f4_b548c418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-01-04T18:34:47Z",
+      "side": 1,
+      "message": "I\u0027d be fine with `GetDirectStringChars` + a `DCHECK(IsDirect())` right at the beginning.",
+      "parentUuid": "04de4344_cb634dbd",
+      "revId": "324b8c97bec37f2e3146d94271368a3abc28d6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
