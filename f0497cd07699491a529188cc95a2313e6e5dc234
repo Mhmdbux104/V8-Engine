@@ -199,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e67d66_a0f21f4b",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-01-04T12:50:52Z",
+      "side": 1,
+      "message": "Yes, I also noticed that while working on a follow up CL. Will remove it.",
+      "parentUuid": "98b09563_4069d84a",
+      "range": {
+        "startLine": 190,
+        "startChar": 38,
+        "endLine": 190,
+        "endChar": 45
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3eafbf0_a41b766c",
@@ -222,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cadf6df9_924beadb",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-01-04T12:50:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3eafbf0_a41b766c",
+      "range": {
+        "startLine": 283,
+        "startChar": 20,
+        "endLine": 283,
+        "endChar": 24
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90e38dea_2fe527cd",
@@ -235,6 +283,30 @@
       "writtenOn": "2023-01-03T19:46:49Z",
       "side": 1,
       "message": "I\u0027m not a fan of this DCHECK, given than the order of kDead/kWeakLive/kLive is kind of an implementation detail. You could maybe instead move it to `OperationState::LeastUpperBound`.",
+      "range": {
+        "startLine": 297,
+        "startChar": 8,
+        "endLine": 297,
+        "endChar": 52
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f90e13a_ecf3f073",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-01-04T12:50:52Z",
+      "side": 1,
+      "message": "Yeah, agreed. Removed it.",
+      "parentUuid": "90e38dea_2fe527cd",
       "range": {
         "startLine": 297,
         "startChar": 8,
@@ -305,6 +377,30 @@
       "writtenOn": "2023-01-03T19:46:49Z",
       "side": 1,
       "message": "It could be interesting to call this before calling `analyzer_.Run`, so that information from the next analyzers can be used here. For instance, LateEscapeAnalysis is stronger than DeadCodeElimination w.r.t. allocations/store, so taking its result into account go make DeadCodeElimination realize that an AllocateOp is actually dead.",
+      "range": {
+        "startLine": 408,
+        "startChar": 4,
+        "endLine": 408,
+        "endChar": 20
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51f65836_b1ccc21a",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-01-04T12:50:52Z",
+      "side": 1,
+      "message": "Does the `LateEscapeAnalysis` alone have an observable effect here? The reducer will not have run yet.",
+      "parentUuid": "5364863c_c6616409",
       "range": {
         "startLine": 408,
         "startChar": 4,
@@ -423,6 +519,30 @@
       "side": 1,
       "message": "All right, sounds reasonable. Do you think you could expand the comment with your explanation, or just write something like \"(and b is odd, which we don\u0027t check because it\u0027s a bit tedious to check if a double is odd, so we accept this over-approximation)\"?",
       "parentUuid": "ffbbebb0_9ced903c",
+      "range": {
+        "startLine": 643,
+        "startChar": 7,
+        "endLine": 643,
+        "endChar": 51
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76db6c0_cb13dbdb",
+        "filename": "src/compiler/turboshaft/type-inference-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-01-04T12:50:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55846900_3b1b7ccd",
       "range": {
         "startLine": 643,
         "startChar": 7,
