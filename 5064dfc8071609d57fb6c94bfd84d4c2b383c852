@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9913d202_3a4684b1",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-04T13:36:50Z",
+      "side": 1,
+      "message": "Can you help me remember how failure is signaled here? Skimming this code, I\u0027d think that using a CAS to get the freelist entry guarantees exclusitivty. Clearly, I am missing something.",
+      "range": {
+        "startLine": 181,
+        "startChar": 9,
+        "endLine": 181,
+        "endChar": 13
+      },
+      "revId": "5064dfc8071609d57fb6c94bfd84d4c2b383c852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
