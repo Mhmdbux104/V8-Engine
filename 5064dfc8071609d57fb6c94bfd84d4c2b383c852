@@ -46,6 +46,30 @@
       },
       "revId": "5064dfc8071609d57fb6c94bfd84d4c2b383c852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2605becb_a739662c",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-04T13:52:19Z",
+      "side": 1,
+      "message": "Ah, I found the CAS but didn\u0027t make the connection to the non-atomic write that\u0027s following :)",
+      "parentUuid": "9ece8aa0_b42bf653",
+      "range": {
+        "startLine": 181,
+        "startChar": 9,
+        "endLine": 181,
+        "endChar": 13
+      },
+      "revId": "5064dfc8071609d57fb6c94bfd84d4c2b383c852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
