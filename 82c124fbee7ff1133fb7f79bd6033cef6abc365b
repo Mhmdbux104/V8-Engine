@@ -33,6 +33,24 @@
       "message": "Hi Tao, I feel this related comment from crrev.com/c/4110468 hasn\u0027t really been addressed:\n\n\"\"\"\nIf I may make a general remark, I don\u0027t feel all these micro-optimization CLs around tiering are very helpful. May I suggest coordinating in the design phase, before the changes are made and a CL submitted? For example, we could discuss and LGTM ideas in a shared design doc.\n\"\"\"\n\nI see you have multiple changes that all attempt to gather more information to guide tiering heuristics. That could be a good idea, but IMO should be combined into one well-designed project, instead of landed as multiple small isolated changes. Tiering behavior is already somewhat unpredictable and hard to understand - all these small changes make it even more so.",
       "revId": "82c124fbee7ff1133fb7f79bd6033cef6abc365b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad91b558_297884da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-01-04T06:41:42Z",
+      "side": 1,
+      "message": "Hi Jakob,\n\nSorry for not addressing your comment! I had briefly introduced some profile guided tiering optimization ideas (include this one) in previous meeting doc, and received briefly feedback. \nYes, you are right, combine all profile guided tiering optimization ideas into one ***well-designed*** project is much better than multiple small isolated changes. I\u0027ll prepare a shared design doc. Thank you very much.",
+      "parentUuid": "a1911061_d36a68b4",
+      "revId": "82c124fbee7ff1133fb7f79bd6033cef6abc365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
