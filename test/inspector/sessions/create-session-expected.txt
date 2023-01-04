@@ -69,6 +69,12 @@ From session 2
 {
     method : Runtime.executionContextDestroyed
     params : {
+        context : {
+            id : 1
+            name : 
+            origin : 
+            uniqueId : <uniqueId>
+        }
         executionContextId : <executionContextId>
     }
 }
@@ -77,6 +83,12 @@ From session 1
 {
     method : Runtime.executionContextDestroyed
     params : {
+        context : {
+            id : 1
+            name : 
+            origin : 
+            uniqueId : <uniqueId>
+        }
         executionContextId : <executionContextId>
     }
 }
@@ -85,6 +97,12 @@ From session 3
 {
     method : Runtime.executionContextDestroyed
     params : {
+        context : {
+            id : 1
+            name : 
+            origin : 
+            uniqueId : <uniqueId>
+        }
         executionContextId : <executionContextId>
     }
 }
