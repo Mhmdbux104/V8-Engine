@@ -63,10 +63,18 @@ for var in [
     "windows", "linux", "aix", "r1", "r2", "r3", "r5", "r6", "riscv32",
     "riscv64", "loong64"
 ]:
+  assert var not in VARIABLES
   VARIABLES[var] = var
 
 # Allow using variants as keywords.
+# TODO(jgruber): This silently overwrites values, for example if a variant has
+# the same name as a build config attribute. This problem is then hidden until
+# statusfile rules behave unexpectedly. I ran into this with variant == build
+# config attribute == "maglev". Through the build config, maglev was set to
+# `False`, and is now overwritten with `"maglev"`. In status files rules, it's
+# thus incorrectly treated as `True`.
 for var in ALL_VARIANTS:
+  assert var not in VARIABLES
   VARIABLES[var] = var
 
 class StatusFile(object):
@@ -244,7 +252,14 @@ def ReadStatusFile(content, variables):
   prefix_rules = {variant: {} for variant in ALL_VARIANTS}
   prefix_rules[""] = {}
 
-  variables.update(VARIABLES)
+  # This method can be called with the same `variables` object multiple times.
+  # Ensure we only update `variables` (and check it for consistency) once.
+  if ALWAYS not in variables:
+    for var in VARIABLES:
+      assert var not in variables, (
+          "build_config variable '%s' conflicts with VARIABLES" % var)
+    variables.update(VARIABLES)
+
   for conditional_section in ReadContent(content):
     assert type(conditional_section) == list
     assert len(conditional_section) == 2
