@@ -2,6 +2,12 @@ Tests that contextDesrtoyed nofitication is fired when context is collected.
 {
     method : Runtime.executionContextDestroyed
     params : {
+        context : {
+            id : 1
+            name : 
+            origin : 
+            uniqueId : <uniqueId>
+        }
         executionContextId : <executionContextId>
     }
 }
