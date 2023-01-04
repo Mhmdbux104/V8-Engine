@@ -552,6 +552,10 @@ class BaseTestRunner(object):
             sys.byteorder,
         "cfi_vptr":
             self.build_config.cfi_vptr,
+        "code_comments":
+            self.build_config.code_comments,
+        "no_code_comments":
+            self.build_config.no_code_comments,
         "component_build":
             self.build_config.component_build,
         "conservative_stack_scanning":
@@ -574,14 +578,30 @@ class BaseTestRunner(object):
             False,
         "gcov_coverage":
             self.build_config.gcov_coverage,
+        "maglev":
+            self.build_config.maglev,
+        "no_maglev":
+            self.build_config.no_maglev,
+        "turbofan":
+            self.build_config.turbofan,
+        "no_turbofan":
+            self.build_config.no_turbofan,
         "has_webassembly":
             self.build_config.webassembly,
         "isolates":
             self.options.isolates,
         "is_clang":
             self.build_config.is_clang,
+        "is_debug":
+            self.build_config.is_debug,
+        "no_is_debug":
+            self.build_config.no_is_debug,
         "is_full_debug":
             self.build_config.is_full_debug,
+        "no_debug_code":
+            self.build_config.no_debug_code,
+        "no_disassembler":
+            self.build_config.no_disassembler,
         "interrupt_fuzzer":
             False,
         "mips_arch_variant":
@@ -617,6 +637,10 @@ class BaseTestRunner(object):
             self.build_config.ubsan_vptr,
         "verify_csa":
             self.build_config.verify_csa,
+        "verify_heap":
+            self.build_config.verify_heap,
+        "no_verify_heap":
+            self.build_config.no_verify_heap,
         "lite_mode":
             self.build_config.lite_mode,
         "pointer_compression":
@@ -629,6 +653,8 @@ class BaseTestRunner(object):
             self.build_config.sandbox,
         "dict_property_const_tracking":
             self.build_config.dict_property_const_tracking,
+        "no_slow_dchecks":
+            self.build_config.no_slow_dchecks,
     }
 
   def _runner_flags(self):
