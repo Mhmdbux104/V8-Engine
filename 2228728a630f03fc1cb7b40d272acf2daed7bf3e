@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ba72b5_caee5b2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-04T01:52:28Z",
+      "side": 1,
+      "message": "Hi ahmad, thanks for the CL. However, I don\u0027t consider this an improvement, because embedders can mark other objects as being immutable protos via `ObjectTemplate::SetImmutableProto`, and in those cases the current message is likely to be a more helpful message.",
+      "revId": "2228728a630f03fc1cb7b40d272acf2daed7bf3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
