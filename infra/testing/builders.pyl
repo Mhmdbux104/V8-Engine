@@ -186,9 +186,6 @@
       {'name': 'gcmole_v2', 'variant': 'arm64'},
       # TODO(https://crbug.com/v8/12660): Remove v2 above after testing.
       {'name': 'gcmole_v3', 'variant': 'ia32', 'shards': 4},
-      {'name': 'gcmole_v3', 'variant': 'x64', 'shards': 4},
-      {'name': 'gcmole_v3', 'variant': 'arm', 'shards': 4},
-      {'name': 'gcmole_v3', 'variant': 'arm64', 'shards': 4},
       {
         'name': 'gcmole_v2',
         'variant': 'x64',
@@ -350,6 +347,7 @@
       {'name': 'test262', 'variant': 'default', 'shards': 2},
       {'name': 'v8testing', 'shards': 10},
       {'name': 'v8testing', 'variant': 'extra', 'shards': 10},
+      {'name': 'gcmole_v3', 'variant': 'arm', 'shards': 4},
     ],
   },
   ##############################################################################
@@ -634,6 +632,7 @@
       {'name': 'v8testing', 'variant': 'stress_instruction_scheduling'},
       # Maglev -- move to extra once more architectures are supported.
       {'name': 'mjsunit', 'variant': 'maglev'},
+      {'name': 'gcmole_v3', 'variant': 'x64', 'shards': 4},
     ],
   },
   'v8_linux64_predictable_rel': {
@@ -756,6 +755,7 @@
       {'name': 'test262', 'variant': 'default', 'shards': 4},
       {'name': 'v8testing', 'shards': 14},
       {'name': 'v8testing', 'variant': 'extra', 'shards': 14},
+      {'name': 'gcmole_v3', 'variant': 'arm64', 'shards': 4},
     ],
   },
   'v8_linux_arm64_cfi_rel': {
