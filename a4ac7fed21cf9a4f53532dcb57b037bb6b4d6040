@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d3ce64_cf71eb8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-04T14:44:35Z",
+      "side": 1,
+      "message": "Thibaud, PTAL.",
+      "revId": "a4ac7fed21cf9a4f53532dcb57b037bb6b4d6040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a973a5ad_e4eed034",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-04T14:44:35Z",
+      "side": 1,
+      "message": "Is this correct?",
+      "range": {
+        "startLine": 1847,
+        "startChar": 24,
+        "endLine": 1847,
+        "endChar": 25
+      },
+      "revId": "a4ac7fed21cf9a4f53532dcb57b037bb6b4d6040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
