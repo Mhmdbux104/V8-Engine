@@ -16,6 +16,29 @@
       "message": "Jakob, PTAL.",
       "revId": "020fafc9c7bbd445211dbffef743c0f34dcd92d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "792e61c2_d9954745",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7515,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-04T13:19:09Z",
+      "side": 1,
+      "message": "There is a debugger test that fails if we attempt to drop this value earlier. I don\u0027t know if it is something we want to fix.",
+      "range": {
+        "startLine": 7515,
+        "startChar": 6,
+        "endLine": 7515,
+        "endChar": 23
+      },
+      "revId": "020fafc9c7bbd445211dbffef743c0f34dcd92d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
