@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af7e304_8a76699c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-04T09:54:14Z",
+      "side": 1,
+      "message": "hm, my initial reaction when seeing this CL was \"we do this IsExternalString check a few times, can we extract it to a helper method?\" -- and then realised that that\u0027s precisely the method this CL is removing. What\u0027s the misuse you\u0027re preventing here, and how does inlining this helper help?",
+      "revId": "324b8c97bec37f2e3146d94271368a3abc28d6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
