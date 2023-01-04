@@ -16,6 +16,24 @@
       "message": "hm, my initial reaction when seeing this CL was \"we do this IsExternalString check a few times, can we extract it to a helper method?\" -- and then realised that that\u0027s precisely the method this CL is removing. What\u0027s the misuse you\u0027re preventing here, and how does inlining this helper help?",
       "revId": "324b8c97bec37f2e3146d94271368a3abc28d6c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cce6e25_6a5f11e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-04T16:39:09Z",
+      "side": 1,
+      "message": "The misuse is that `String::GetChars` sounds like it can be used on flat strings, whereas really it can only be used on direct strings. A common pattern is \"flatten, then get chars\", which in code is \"call `Flatten`, then `GetFlatContent`\", but can be mistakenly done as \"call `Flatten`, then `GetChars`\" (and indeed reads pretty reasonable to reviewers who don\u0027t have the details paged in). Also the bug won\u0027t be immediately noticeable unless the tests went out of their way to test for indirect flat strings (sliced and flat cons).\n\nI made this mistake in [1]. At the very least we should rename this `GetDirectChars` IMO.\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/4131800",
+      "parentUuid": "2af7e304_8a76699c",
+      "revId": "324b8c97bec37f2e3146d94271368a3abc28d6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
