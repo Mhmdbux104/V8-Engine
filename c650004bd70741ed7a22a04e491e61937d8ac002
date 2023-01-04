@@ -308,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe9d9e28_5a64a04a",
+        "filename": "src/base/call_cold.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-01-04T09:23:55Z",
+      "side": 1,
+      "message": "I think flags is just cc on x86 and fpsr was some register from the x87 floating point operations.",
+      "parentUuid": "f7382af8_4b744e51",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2f4b366_a2d0b314",
         "filename": "src/base/call_cold.h",
         "patchSetId": 9
