@@ -22,6 +22,30 @@
       },
       "revId": "5064dfc8071609d57fb6c94bfd84d4c2b383c852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ece8aa0_b42bf653",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-01-04T13:41:45Z",
+      "side": 1,
+      "message": "Sure! The code is here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/external-pointer-table-inl.h;l\u003d51 it will do an atomic CAS to bump the freelist head. If that fails (because another thread allocated the same entry first), it will retry with the now current head.\nSo it can happen that two threads try to allocate the same entry, causing both threads to read the pointer to the next entry on the freelist from that entry. Afterwards, the thread that \"won\" does the non-atomic store, and TSan catches that.",
+      "parentUuid": "9913d202_3a4684b1",
+      "range": {
+        "startLine": 181,
+        "startChar": 9,
+        "endLine": 181,
+        "endChar": 13
+      },
+      "revId": "5064dfc8071609d57fb6c94bfd84d4c2b383c852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
