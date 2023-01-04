@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c86444_954dddcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-04T17:45:25Z",
+      "side": 1,
+      "message": "Thanks for the comment describing how DeadCodeAnalysis works, it\u0027s definitely helpful to understand the analysis! And now I can really understand that it\u0027s a really nice analysis! :D",
+      "revId": "5939182d1526b8aa0295a113e5b87935fc453751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d042943e_143cb166",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-04T17:45:25Z",
+      "side": 1,
+      "message": "super-nit: one more space for indentation of this line and the following so that it\u0027s clearer for the eyes to read? :)",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 4
+      },
+      "revId": "5939182d1526b8aa0295a113e5b87935fc453751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3726466_7bab4991",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-04T17:45:25Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 69,
+        "startChar": 54,
+        "endLine": 69,
+        "endChar": 55
+      },
+      "revId": "5939182d1526b8aa0295a113e5b87935fc453751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a44b93_aad94527",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-04T17:45:25Z",
+      "side": 1,
+      "message": "nit: Could you write `else if` rather than `if` (I think that it\u0027s equivalent)? I think that if would be a bit clearer.",
+      "range": {
+        "startLine": 299,
+        "startChar": 6,
+        "endLine": 299,
+        "endChar": 8
+      },
+      "revId": "5939182d1526b8aa0295a113e5b87935fc453751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e15bc9_25d78ffb",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-04T17:45:25Z",
+      "side": 1,
+      "message": "You\u0027re not marking the backedge as used though. I think that you don\u0027t to do it, because now if the state of {op} is kLive (instead of kDead as it was the first time the backedge was processed), when reprocessing the backedge, it should become kLive because one of its uses is kLive. Could you update the comment? :)",
+      "range": {
+        "startLine": 304,
+        "startChar": 13,
+        "endLine": 304,
+        "endChar": 44
+      },
+      "revId": "5939182d1526b8aa0295a113e5b87935fc453751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d11c0d_16c19509",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-04T17:45:25Z",
+      "side": 1,
+      "message": "nit: newline",
+      "range": {
+        "startLine": 322,
+        "startChar": 31,
+        "endLine": 322,
+        "endChar": 32
+      },
+      "revId": "5939182d1526b8aa0295a113e5b87935fc453751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e2b2e4_b88ec292",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-04T17:45:25Z",
+      "side": 1,
+      "message": "Could you add a comment saying something like \"This block has live operations, which means that we can\u0027t skip it, so we reset it\u0027s ControlState to None\" or something like that? :)",
+      "range": {
+        "startLine": 357,
+        "startChar": 6,
+        "endLine": 357,
+        "endChar": 8
+      },
+      "revId": "5939182d1526b8aa0295a113e5b87935fc453751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8379bfed_51ae7522",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-04T17:45:25Z",
+      "side": 1,
+      "message": "This could be a FixedSidetable so that you don\u0027t need to write `index.id()` everytime you want to access it and can instead use `index`. Same thing for `entry_control_state_`.",
+      "range": {
+        "startLine": 408,
+        "startChar": 2,
+        "endLine": 408,
+        "endChar": 38
+      },
+      "revId": "5939182d1526b8aa0295a113e5b87935fc453751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35623c97_94b4325c",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-04T17:45:25Z",
+      "side": 1,
+      "message": "Any reason not to make that a ZoneVector?",
+      "range": {
+        "startLine": 409,
+        "startChar": 2,
+        "endLine": 409,
+        "endChar": 49
+      },
+      "revId": "5939182d1526b8aa0295a113e5b87935fc453751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

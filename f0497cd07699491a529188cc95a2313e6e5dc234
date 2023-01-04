@@ -413,6 +413,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac53dc37_530c3652",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-04T17:45:25Z",
+      "side": 1,
+      "message": "`LateEscapeAnalysis` marks some Operations as dead (sets their `saturated_use_count` to 0). If you take that into account in your analysis here, then it could help you figure out that more stuff are dead.",
+      "parentUuid": "51f65836_b1ccc21a",
+      "range": {
+        "startLine": 408,
+        "startChar": 4,
+        "endLine": 408,
+        "endChar": 20
+      },
+      "revId": "f0497cd07699491a529188cc95a2313e6e5dc234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d09dc27_71a3301f",
         "filename": "src/compiler/turboshaft/optimization-phase.h",
         "patchSetId": 9
