@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7369152_6961cb42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-04T17:00:27Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "8fb9bb261f635be5d339a08bc2f961842606afee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da5f62e_f605e194",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 22997,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-04T17:00:27Z",
+      "side": 1,
+      "message": "FYI: This is an unrelated reformatting that presubmit complained about.",
+      "revId": "8fb9bb261f635be5d339a08bc2f961842606afee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
