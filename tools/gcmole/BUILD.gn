@@ -10,6 +10,7 @@ if (v8_gcmole) {
     data_deps = [
       "../../:v8_dump_build_config",
       "../../:v8_generated_cc_files",
+      ":v8_gcmole_args",
     ]
     data = [
       "gcmole.py",
@@ -43,5 +44,16 @@ if (v8_gcmole) {
       # into v8/tools/gcmole/gcmole_tools.
       "gcmole-tools/",
     ]
+  }
+
+  # Only prepare gcmole args if gcmole is activated by a gn arg.
+  action("v8_gcmole_args") {
+    script = "gcmole_args.py"
+    outputs = [ "$root_out_dir/v8_gcmole.args" ]
+
+    # We use an arbitrary v8 target as proxy for calculating globally used
+    # gcmole plugin arguments. Should be a target that's early in the chain
+    # and that enables icu.
+    deps = [ "../../:v8_base_without_compiler" ]
   }
 }
