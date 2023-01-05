@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14e8e9a_418451cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-05T13:06:02Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a4ac7fed21cf9a4f53532dcb57b037bb6b4d6040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a973a5ad_e4eed034",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-01-04T14:44:35Z",
       "side": 1,
       "message": "Is this correct?",
+      "range": {
+        "startLine": 1847,
+        "startChar": 24,
+        "endLine": 1847,
+        "endChar": 25
+      },
+      "revId": "a4ac7fed21cf9a4f53532dcb57b037bb6b4d6040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a2f5ce7_c7766ab7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-05T13:06:02Z",
+      "side": 1,
+      "message": "I think this is right. This means that we only use one slot to store a reference in the FixedArray.\nNumeric values are split into chunks of 16 bits, which is why the number of slots depends on their actual size in bytes above.",
+      "parentUuid": "a973a5ad_e4eed034",
       "range": {
         "startLine": 1847,
         "startChar": 24,
