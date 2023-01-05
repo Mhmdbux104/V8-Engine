@@ -2146,6 +2146,7 @@ filegroup(
         "src/strings/string-case.h",
         "src/strings/string-hasher-inl.h",
         "src/strings/string-hasher.h",
+        "src/strings/string-search-inl.h",
         "src/strings/string-search.h",
         "src/strings/string-stream.cc",
         "src/strings/string-stream.h",

@@ -97,7 +97,7 @@ transitioning javascript builtin StringPrototypeReplaceAll(
   // 14. For each position in matchPositions, do
   let endOfLastMatch: Smi = 0;
   let result: String = kEmptyString;
-  let position = AbstractStringIndexOf(string, searchString, 0);
+  let position = AbstractStringIndexOf(string, searchString, 0, false);
   while (position != -1) {
     // a. If functionalReplace is true, then
     // b. Else,
@@ -139,8 +139,8 @@ transitioning javascript builtin StringPrototypeReplaceAll(
     // e. Let endOfLastMatch be position + searchLength.
     endOfLastMatch = position + searchLength;
 
-    position =
-        AbstractStringIndexOf(string, searchString, position + advanceBy);
+    position = AbstractStringIndexOf(
+        string, searchString, position + advanceBy, false);
   }
 
   // 15. If endOfLastMatch < the length of string, then
