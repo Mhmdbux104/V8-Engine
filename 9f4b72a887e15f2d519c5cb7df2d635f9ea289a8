@@ -50,6 +50,98 @@
       "message": "Leszek, does this get a thumbs up from you as well?",
       "revId": "9f4b72a887e15f2d519c5cb7df2d635f9ea289a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b606617_6cfca531",
+        "filename": "src/base/call_cold.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-05T15:41:25Z",
+      "side": 1,
+      "message": "callee?",
+      "range": {
+        "startLine": 14,
+        "startChar": 52,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "9f4b72a887e15f2d519c5cb7df2d635f9ea289a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2266f7d_dd95f48c",
+        "filename": "src/base/call_cold.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-05T15:41:25Z",
+      "side": 1,
+      "message": "do we need to save rax? all it contains is the function.",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "9f4b72a887e15f2d519c5cb7df2d635f9ea289a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c630a9_d2934688",
+        "filename": "src/base/call_cold.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-05T15:41:25Z",
+      "side": 1,
+      "message": "we could avoid pushing these on `V8_OS_WIN`, they\u0027re callee saved there. Also, at the moment we don\u0027t have a zero-arg version of this call, so `rdi` contains the first arg to `call_cold` and also doesn\u0027t need to be saved.",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "9f4b72a887e15f2d519c5cb7df2d635f9ea289a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a9a6bd_da68a482",
+        "filename": "src/base/call_cold.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-05T15:41:25Z",
+      "side": 1,
+      "message": "nit: add a comment that this works because r15 is callee saved.",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "9f4b72a887e15f2d519c5cb7df2d635f9ea289a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
