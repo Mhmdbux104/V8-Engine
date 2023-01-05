@@ -6209,9 +6209,17 @@ class DefaultWasmAsyncResolvePromiseTask : public v8::Task {
     v8::Local<v8::Value> result = result_.Get(isolate_);
 
     if (success_ == WasmAsyncSuccess::kSuccess) {
-      CHECK(resolver->Resolve(context, result).FromJust());
+      Maybe<bool> ret = resolver->Resolve(context, result);
+      bool ret_val;
+      if (ret.To(&ret_val)) {
+        CHECK(ret_val);
+      }
     } else {
-      CHECK(resolver->Reject(context, result).FromJust());
+      Maybe<bool> ret = resolver->Reject(context, result);
+      bool ret_val;
+      if (ret.To(&ret_val)) {
+        CHECK(ret_val);
+      }
     }
   }
 
