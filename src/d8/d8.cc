@@ -3871,6 +3871,7 @@ void Shell::WriteLcovData(v8::Isolate* isolate, const char* file) {
 
 void Shell::OnExit(v8::Isolate* isolate, bool dispose) {
   platform::NotifyIsolateShutdown(g_default_platform, isolate);
+  Shell::ResetOnProfileEndListener(isolate);
   isolate->Dispose();
 
   // Simulate errors before disposing V8, as that resets flags (via
