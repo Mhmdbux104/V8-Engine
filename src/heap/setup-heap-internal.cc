@@ -989,22 +989,11 @@ void Heap::CreateInitialReadOnlyObjects() {
   set_off_heap_trampoline_relocation_info(*reloc_info);
   StaticRootsEnsureAllocatedSize(*reloc_info, 4 * kTaggedSize);
 
-  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-    // These roots will not be used.
-    HeapObject no_container = *isolate()->factory()->undefined_value();
-    set_trampoline_trivial_code_data_container(no_container);
-    set_trampoline_promise_rejection_code_data_container(no_container);
-
-  } else {
-    set_trampoline_trivial_code_data_container(
-        *isolate()->factory()->NewCodeDataContainer(0,
-                                                    AllocationType::kReadOnly));
-
-    set_trampoline_promise_rejection_code_data_container(
-        *isolate()->factory()->NewCodeDataContainer(
-            Code::IsPromiseRejectionField::encode(true),
-            AllocationType::kReadOnly));
-  }
+  // These roots will not be used.
+  // TODO
+  HeapObject no_container = *isolate()->factory()->undefined_value();
+  set_trampoline_trivial_code_data_container(no_container);
+  set_trampoline_promise_rejection_code_data_container(no_container);
 }
 
 void Heap::CreateInitialMutableObjects() {
