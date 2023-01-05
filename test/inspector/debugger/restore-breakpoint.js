@@ -12,6 +12,11 @@ InspectorTest.runTestSuite([
     test(source, source, { lineNumber: 1, columnNumber: 0 }, next);
   },
 
+  function testSameSourceDuplicateLines(next) {
+    var source = 'function foo() {\nboo();\n// something\nboo();\n}';
+    test(source, source, { lineNumber: 2, columnNumber: 0 }, next);
+  },
+
   function testOneLineOffset(next) {
     var source = 'function foo() {\nboo();\n}';
     var newSource = 'function foo() {\nboo();\nboo();\n}';
