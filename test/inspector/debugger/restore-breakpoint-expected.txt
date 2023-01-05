@@ -8,6 +8,18 @@ function foo() {
 #boo();
 }
 
+Running test: testSameSourceDuplicateLines
+function foo() {
+boo();
+// something
+#boo();
+}
+function foo() {
+boo();
+// something
+#boo();
+}
+
 Running test: testOneLineOffset
 function foo() {
 #boo();
