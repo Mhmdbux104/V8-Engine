@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "341da7a5_f14d3d48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-05T10:22:25Z",
+      "side": 1,
+      "message": "PTAL, since you reviewed Camillo\u0027s refactoring.",
+      "revId": "da1d593e483ea14efd9c629e010c09d97cf83615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
