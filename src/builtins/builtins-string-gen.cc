@@ -1036,9 +1036,8 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
     // slices works only when the replaced string is a single character, being
     // replaced by a simple string and only pays off for long strings.
     // TODO(jgruber): Reevaluate if this is still beneficial.
-    // TODO(jgruber): TailCallRuntime when it correctly handles adapter frames.
-    Return(CallRuntime(Runtime::kStringReplaceOneCharWithString, context,
-                       subject_string, search_string, replace_string));
+    TailCallRuntime(Runtime::kStringReplaceOneCharWithString, context,
+                    subject_string, search_string, replace_string);
 
     BIND(&next);
   }
@@ -1078,24 +1077,9 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
   const TNode<Smi> match_end_index =
       SmiAdd(match_start_index, SmiFromIntPtr(search_length));
 
-  TVARIABLE(String, var_result, EmptyStringConstant());
-
-  // Compute the prefix.
-  {
-    Label next(this);
-
-    GotoIf(SmiEqual(match_start_index, smi_zero), &next);
-    const TNode<String> prefix =
-        CAST(CallBuiltin(Builtin::kStringSubstring, context, subject_string,
-                         IntPtrConstant(0), SmiUntag(match_start_index)));
-    var_result = prefix;
-
-    Goto(&next);
-    BIND(&next);
-  }
+  TVARIABLE(String, var_replacement, EmptyStringConstant());
 
   // Compute the string to replace with.
-
   Label if_iscallablereplace(this), if_notcallablereplace(this);
   GotoIf(TaggedIsSmi(replace), &if_notcallablereplace);
   Branch(IsCallableMap(LoadMap(CAST(replace))), &if_iscallablereplace,
@@ -1106,33 +1090,49 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
     const TNode<Object> replacement =
         Call(context, replace, UndefinedConstant(), search_string,
              match_start_index, subject_string);
-    const TNode<String> replacement_string =
-        ToString_Inline(context, replacement);
-    var_result = CAST(CallBuiltin(Builtin::kStringAdd_CheckNone, context,
-                                  var_result.value(), replacement_string));
+    var_replacement = ToString_Inline(context, replacement);
     Goto(&out);
   }
 
   BIND(&if_notcallablereplace);
   {
     const TNode<String> replace_string = ToString_Inline(context, replace);
-    const TNode<Object> replacement =
+    var_replacement =
         GetSubstitution(context, subject_string, match_start_index,
                         match_end_index, replace_string);
-    var_result = CAST(CallBuiltin(Builtin::kStringAdd_CheckNone, context,
-                                  var_result.value(), replacement));
     Goto(&out);
   }
 
   BIND(&out);
-  {
-    const TNode<Object> suffix =
-        CallBuiltin(Builtin::kStringSubstring, context, subject_string,
-                    SmiUntag(match_end_index), subject_length);
-    const TNode<Object> result = CallBuiltin(
-        Builtin::kStringAdd_CheckNone, context, var_result.value(), suffix);
-    Return(result);
-  }
+
+  TNode<String> result;
+
+  // Add the prefix, if any,
+  result = Select<String>(
+      SmiEqual(match_start_index, smi_zero),
+      [&]() { return var_replacement.value(); },
+      [&]() {
+        const TNode<String> prefix =
+            CAST(CallBuiltin(Builtin::kStringSubstring, context, subject_string,
+                             IntPtrConstant(0), SmiUntag(match_start_index)));
+        return CAST(CallBuiltin(Builtin::kStringAdd_CheckNone, context, prefix,
+                                var_replacement.value()));
+      });
+
+  // Add the suffix, if any,
+  TNode<IntPtrT> match_end_index_intptr = SmiUntag(match_end_index);
+  result = Select<String>(
+      IntPtrEqual(match_end_index_intptr, subject_length),
+      [&]() { return result; },
+      [&]() {
+        const TNode<Object> suffix =
+            CallBuiltin(Builtin::kStringSubstring, context, subject_string,
+                        SmiUntag(match_end_index), subject_length);
+        return CAST(CallBuiltin(Builtin::kStringAdd_CheckNone, context, result,
+                                suffix));
+      });
+
+  Return(result);
 }
 
 // ES #sec-string.prototype.matchAll
