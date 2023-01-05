@@ -50,6 +50,24 @@
       "message": "I defnitely lack expertise to judge the impact of this change, but as it fixes a correctness issue the change in isolation LGTM to me.\n\nJust some thoughts (for a potential follow-up): Is `V8FileLogger` the only listener that changes listening behaviour dynamically? How common is `V8FileLogger` used vs other listeners? Maybe it\u0027s worth adding a virtual method `is_listening_cachable` (or similar) to code event listeners and use this method when registering listeners to decide if the cache can be used or not.",
       "revId": "da1d593e483ea14efd9c629e010c09d97cf83615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a735b9e_32d7ebc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-05T12:34:07Z",
+      "side": 1,
+      "message": "I agree, there are many possibilities here: to specialise for `V8FileLogger`, or to have a dynamic code event listeners vector, or to have a status flag, many options... but since I don\u0027t know this code either, I\u0027d rather let Camillo do this _if needed_ when he is back.\nThis is basically a partial revert of his recent refactoring. `is_listening_to_code_events` has the same behaviour as before.",
+      "parentUuid": "857c2657_e26f9a4b",
+      "revId": "da1d593e483ea14efd9c629e010c09d97cf83615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
