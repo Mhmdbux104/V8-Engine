@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df4c9f9_d9ac8c05",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-01-05T11:19:32Z",
+      "side": 1,
+      "message": "the only examples where maglev variant was used were for `mjsunit`, can I also use this variant for v8testing?",
+      "range": {
+        "startLine": 1827,
+        "startChar": 6,
+        "endLine": 1827,
+        "endChar": 48
+      },
+      "revId": "87cc145ff59c1d7caa958372a447a5a52580f66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
