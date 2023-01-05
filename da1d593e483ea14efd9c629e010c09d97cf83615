@@ -16,6 +16,23 @@
       "message": "PTAL, since you reviewed Camillo\u0027s refactoring.",
       "revId": "da1d593e483ea14efd9c629e010c09d97cf83615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abfdaba9_c4acd8bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-05T11:23:59Z",
+      "side": 1,
+      "message": "Jakob is OOO. Maybe Patrick, PTAL!",
+      "revId": "da1d593e483ea14efd9c629e010c09d97cf83615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
