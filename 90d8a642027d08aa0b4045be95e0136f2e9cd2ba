@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8950ccf5_bee71788",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-05T13:24:54Z",
+      "side": 1,
+      "message": "PTAL, this changed indexOf both for replace and when used standalone -- replace will still flatten on substring creation.",
+      "revId": "90d8a642027d08aa0b4045be95e0136f2e9cd2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
