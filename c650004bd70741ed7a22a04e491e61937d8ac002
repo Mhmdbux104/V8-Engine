@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd92f0ff_5c75eaa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-01-05T11:15:00Z",
+      "side": 1,
+      "message": "Regarding compilation failures and internal errors: I think we can assume that both calling conventions are not supported on 32bit. This is what llvm assertions report (too late) and what I could see from the sources. The diagnostic could definitely be better though.\n\nRegarding runtime errors: I looked at the disassembly of `read_leb_slowpath` annotated with `[[clang::preserve_most]]`. The issue is actually trivial:\n\n```\npush   %r10\npush   %r9\npush   %r8\npush   %rdi\npush   %rsi\npush   %rdx\npush   %rcx\npush   %rax\n...                                                      |\ncallq  0x55667d0f76f0 \u003cv8::internal::wasm::Decoder::read_leb_tail\u003cunsigned...\n...\npop    %rax\npop    %rcx\npop    %rdx\npop    %rsi\npop    %rdi\npop    %r8\npop    %r9\npop    %r10\n```\n\nBoth calling conventions preserve %rax which discards the return value of the inner call. Of course, the trivial fix on our side could be to return by an output parameter. However, this is error-prone and pollutes the caller code, so I don\u0027t see this as a viable solution.\n\nInterestingly, the current behaviour contradicts the specification which says that preserve_all \"behaves identical to the C calling conventions on how arguments and return values are passed\", so I sent out a CL that removes %rax from the callee-saved-list: https://reviews.llvm.org/D141020. Let\u0027s see how it goes.\n\nI ran locally - the CL seems to fix all the wasm test issues on x86_64. But until (and if) it lands, let\u0027s proceed with inline assembly 😊",
+      "parentUuid": "dc94ad18_5d9e8ae8",
+      "revId": "c650004bd70741ed7a22a04e491e61937d8ac002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e94a6a5_644a6e6c",
         "filename": "src/base/call_cold.cc",
         "patchSetId": 9
