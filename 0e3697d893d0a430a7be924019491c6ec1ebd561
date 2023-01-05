@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc9a405_c341d475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-05T01:02:27Z",
+      "side": 1,
+      "message": "mlippautz@ PTAL while dinfuehr@ is OOO.\n\nFor an explanation of the bug, see https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1403129#c18\n\nI see 2 ways to fix this:\n\n1) What this CL does.\n\n2) In the `WeakObjects::UpdateFooEphemerons` methods, pass in the mark compact collector and avoid forwarding ephemerons that shouldn\u0027t be marked. That approach is more involved, since it ties `WeakObjects` to the mark compact collector and it\u0027s also used in this reference summarizer thing.\n\nWDYT?",
+      "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
