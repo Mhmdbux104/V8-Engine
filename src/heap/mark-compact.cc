@@ -2622,8 +2622,15 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
 }
 
 bool MarkCompactCollector::ProcessEphemeron(HeapObject key, HeapObject value) {
+  // Objects in the shared heap cannot be used as ephemeron keys, as that would
+  // enable thread local -> shared heap edges.
+  DCHECK(!key.InSharedWritableHeap());
   if (marking_state()->IsBlackOrGrey(key)) {
-    if (marking_state()->WhiteToGrey(value)) {
+    // Usually values that should not be marked are not added to the ephemeron
+    // worklist. However, minor collection during incremental marking may
+    // promote strings from the younger generation into the shared heap. The
+    // ShouldMarkObject call below catches those cases.
+    if (ShouldMarkObject(value) && marking_state()->WhiteToGrey(value)) {
       local_marking_worklists()->Push(value);
       return true;
     }
