@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "f93a3dae3b9aeec25f773dd8e1005913f28900fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff0d1f5_f2274ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-05T13:20:46Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "f93a3dae3b9aeec25f773dd8e1005913f28900fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccb9491_06a9366f",
+        "filename": "test/mjsunit/regress/regress-1394663.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-05T13:20:46Z",
+      "side": 1,
+      "message": "nit: perhaps comment since it\u0027s not obvious that this disables file creation",
+      "revId": "f93a3dae3b9aeec25f773dd8e1005913f28900fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
