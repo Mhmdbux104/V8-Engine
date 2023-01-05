@@ -1661,12 +1661,10 @@ class RepresentationSelector {
     // signed overflow. This is incompatible with relying on a Word32 truncation
     // in order to skip the overflow check.  Similarly, we must not drop -0 from
     // the result type unless we deopt for -0 inputs.
-    Type const restriction =
-        truncation.IsUsedAsWord32()
-            ? Type::Any()
-            : (truncation.identify_zeros() == kIdentifyZeros)
-                  ? Type::Signed32OrMinusZero()
-                  : Type::Signed32();
+    Type const restriction = truncation.IsUsedAsWord32() ? Type::Any()
+                             : (truncation.identify_zeros() == kIdentifyZeros)
+                                 ? Type::Signed32OrMinusZero()
+                                 : Type::Signed32();
 
     // Handle the case when no int32 checks on inputs are necessary (but
     // an overflow check is needed on the output). Note that we do not
@@ -1933,12 +1931,14 @@ class RepresentationSelector {
   }
 
   UseInfo UseInfoForFastApiCallArgument(CTypeInfo type,
+                                        CFunctionInfo::ConversionMode mode,
                                         FeedbackSource const& feedback) {
     switch (type.GetSequenceType()) {
       case CTypeInfo::SequenceType::kScalar: {
         uint8_t flags = uint8_t(type.GetFlags());
         if (flags & uint8_t(CTypeInfo::Flags::kEnforceRangeBit) ||
             flags & uint8_t(CTypeInfo::Flags::kClampBit)) {
+          DCHECK(mode != CFunctionInfo::ConversionMode::kBigInt);
           return UseInfo::CheckedNumberAsFloat64(kIdentifyZeros, feedback);
         }
         switch (type.GetType()) {
@@ -1955,6 +1955,14 @@ class RepresentationSelector {
           // path.
           case CTypeInfo::Type::kInt64:
           case CTypeInfo::Type::kUint64:
+            switch (mode) {
+              case CFunctionInfo::ConversionMode::kUnrestricted:
+              case CFunctionInfo::ConversionMode::kRestricted:
+                return UseInfo::CheckedSigned64AsWord64(kIdentifyZeros,
+                                                        feedback);
+              case CFunctionInfo::ConversionMode::kBigInt:
+                return UseInfo::CheckedBigIntTruncatingWord64(feedback);
+            }
           case CTypeInfo::Type::kAny:
             return UseInfo::CheckedSigned64AsWord64(kIdentifyZeros, feedback);
           case CTypeInfo::Type::kFloat32:
@@ -2004,7 +2012,8 @@ class RepresentationSelector {
     // Propagate representation information from TypeInfo.
     for (int i = 0; i < c_arg_count; i++) {
       arg_use_info[i] = UseInfoForFastApiCallArgument(
-          c_signature->ArgumentInfo(i), op_params.feedback());
+          c_signature->ArgumentInfo(i), c_signature->GetConversionMode(),
+          op_params.feedback());
       ProcessInput<T>(node, i, arg_use_info[i]);
     }
 
@@ -2028,7 +2037,7 @@ class RepresentationSelector {
       case wasm::kI32:
         return MachineType::Int32();
       case wasm::kI64:
-        return MachineType::SignedBigInt64();
+        return MachineType::Int64();
       case wasm::kF32:
         return MachineType::Float32();
       case wasm::kF64:
@@ -4545,11 +4554,11 @@ class RepresentationSelector {
 
   JSGraph* jsgraph_;
   JSHeapBroker* broker_;
-  Zone* zone_;                      // Temporary zone.
+  Zone* zone_;  // Temporary zone.
   // Map from node to its uses that might need to be revisited.
   ZoneMap<Node*, ZoneVector<Node*>> might_need_revisit_;
-  size_t count_;                    // number of nodes in the graph
-  ZoneVector<NodeInfo> info_;       // node id -> usage information
+  size_t count_;               // number of nodes in the graph
+  ZoneVector<NodeInfo> info_;  // node id -> usage information
 #ifdef DEBUG
   ZoneVector<InputUseInfos> node_input_use_infos_;  // Debug information about
                                                     // requirements on inputs.
