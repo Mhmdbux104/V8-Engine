@@ -3342,8 +3342,9 @@ ValueNode* MaglevGraphBuilder::ReduceFunctionPrototypeApplyCallWithReceiver(
     CallArguments& args, const compiler::FeedbackSource& feedback_source,
     SpeculationMode speculation_mode) {
   compiler::NativeContextRef native_context = broker()->target_native_context();
-  if (!BuildCheckValue(target_node,
-                       native_context.function_prototype_apply())) {
+  compiler::JSFunctionRef proto_apply =
+      native_context.function_prototype_apply();
+  if (!BuildCheckValue(target_node, proto_apply)) {
     return nullptr;
   }
   ValueNode* receiver_node = GetTaggedOrUndefined(args.receiver());
@@ -3357,9 +3358,9 @@ ValueNode* MaglevGraphBuilder::ReduceFunctionPrototypeApplyCallWithReceiver(
     call = ReduceCall(receiver, empty_args, feedback_source, speculation_mode);
   } else if (args.count() == 1 || IsNullValue(args[1]) ||
              IsUndefinedValue(args[1])) {
-    // No need for spread. We have only the new receiver.
-    CallArguments new_args(ConvertReceiverMode::kAny,
-                           {GetTaggedValue(args[0])});
+    // No need for spread.
+    CallArguments new_args(ConvertReceiverMode::kAny, {GetTaggedValue(args[0])},
+                           args.mode());
     call = ReduceCall(receiver, new_args, feedback_source, speculation_mode);
   } else {
     // FunctionPrototypeApply only consider two arguments: the new receiver and
@@ -3376,8 +3377,7 @@ ValueNode* MaglevGraphBuilder::ReduceFunctionPrototypeApplyCallWithReceiver(
       call = ReduceCall(receiver, new_args, feedback_source, speculation_mode);
     } else {
       args.Truncate(2);
-      call = ReduceCall(native_context.function_prototype_apply(), args,
-                        feedback_source, speculation_mode);
+      call = ReduceCall(proto_apply, args, feedback_source, speculation_mode);
     }
   }
   return call;
