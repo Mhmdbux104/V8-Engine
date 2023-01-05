@@ -229,4 +229,11 @@ in_category(
         use_remoteexec = RECLIENT.DEFAULT,
         notifies = ["sheriffs on new failure", "blamelist"],
     ),
+    experiment_builder(
+        name = "V8 Mac - maglev - arm64 - release",
+        parent_builder = "V8 Mac - arm64 - release builder",
+        execution_timeout = 19800,
+        notify_owners = ["jgruber@chromium.org"],
+        notifies = ["sheriffs on new failure", "blamelist"],
+    ),
 )
