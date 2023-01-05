@@ -16,6 +16,24 @@
       "message": "Nit: You link here to an issue that is marked as a duplicate of another issue. This makes it likely that the test will not get re-enabled when the main issue, chromium: 1394659 gets resolved.",
       "revId": "1fe6f5ca925a325a4f6a6ac409fe080b54acadc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f13e05a_acd50f99",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-05T14:07:02Z",
+      "side": 1,
+      "message": "Note that the CL was created before the bug was deduped... So that was a race.",
+      "parentUuid": "e7541edd_aaddc4fb",
+      "revId": "1fe6f5ca925a325a4f6a6ac409fe080b54acadc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
