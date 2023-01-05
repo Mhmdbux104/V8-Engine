@@ -16,6 +16,40 @@
       "message": "Victor ptal at bazel/",
       "revId": "3730cac5b4371d64da6cf84f9553c70a9c123316",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a45b6a_9165e5b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-05T09:00:20Z",
+      "side": 1,
+      "message": "bazel/ LGTM!",
+      "revId": "3730cac5b4371d64da6cf84f9553c70a9c123316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23f1478_54814f9c",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-05T09:00:20Z",
+      "side": 1,
+      "message": "Thanks! This will actually fix the current import: cl/499161682.",
+      "revId": "3730cac5b4371d64da6cf84f9553c70a9c123316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
