@@ -138,6 +138,15 @@ class String : public TorqueGeneratedString<String, Name> {
       return base::Vector<const base::uc16>(twobyte_start, length_);
     }
 
+    template <typename Char>
+    V8_INLINE base::Vector<const Char> ToVector() const {
+      if constexpr (std::is_same_v<Char, uint8_t>) {
+        return ToOneByteVector();
+      } else {
+        return ToUC16Vector();
+      }
+    }
+
     base::uc16 Get(int i) const {
       DCHECK(i < length_);
       DCHECK(state_ != NON_FLAT);

@@ -87,6 +87,9 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
   TNode<IntPtrT> SearchOneByteInOneByteString(
       const TNode<RawPtrT> subject_ptr, const TNode<IntPtrT> subject_length,
       const TNode<RawPtrT> search_ptr, const TNode<IntPtrT> start_position);
+  TNode<IntPtrT> SearchFlatInConstString(const TNode<ConsString> subject_ptr,
+                                         const TNode<String> search_ptr,
+                                         const TNode<IntPtrT> start_position);
 
  protected:
   void StringEqual_Loop(TNode<String> lhs, TNode<Word32T> lhs_instance_type,
