@@ -252,6 +252,25 @@ builtin StringCharAt(implicit context: Context)(
   // And return the single character string with only that {code}
   return StringFromSingleCharCode(code);
 }
+
+@export
+macro ReplaceInString(implicit context: Context)(
+    subject: String, replacement: String, matchStartIndex: Smi,
+    matchEndIndex: Smi): String {
+  let returnVal = replacement;
+  if (matchStartIndex > 0) {
+    returnVal = SubString(
+                    subject, FromConstexpr<uintptr>(0),
+                    Unsigned(SmiUntag(matchStartIndex))) +
+        returnVal;
+  }
+  if (matchEndIndex < subject.length_smi) {
+    returnVal = returnVal +
+        SubString(subject, Unsigned(SmiUntag(matchEndIndex)),
+                  subject.length_uintptr);
+  }
+  return returnVal;
+}
 }
 
 // Check two slices for equal content.

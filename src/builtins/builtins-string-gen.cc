@@ -9,6 +9,7 @@
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/code-factory.h"
+#include "src/codegen/code-stub-assembler.h"
 #include "src/execution/protectors.h"
 #include "src/heap/factory-inl.h"
 #include "src/heap/heap-inl.h"
@@ -1095,6 +1096,7 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
   }
 
   // Compute the string to replace with.
+  TVARIABLE(String, var_replacement);
 
   Label if_iscallablereplace(this), if_notcallablereplace(this);
   GotoIf(TaggedIsSmi(replace), &if_notcallablereplace);
@@ -1106,33 +1108,22 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
     const TNode<Object> replacement =
         Call(context, replace, UndefinedConstant(), search_string,
              match_start_index, subject_string);
-    const TNode<String> replacement_string =
-        ToString_Inline(context, replacement);
-    var_result = CAST(CallBuiltin(Builtin::kStringAdd_CheckNone, context,
-                                  var_result.value(), replacement_string));
+    var_replacement = ToString_Inline(context, replacement);
     Goto(&out);
   }
 
   BIND(&if_notcallablereplace);
   {
     const TNode<String> replace_string = ToString_Inline(context, replace);
-    const TNode<Object> replacement =
+    var_replacement =
         GetSubstitution(context, subject_string, match_start_index,
                         match_end_index, replace_string);
-    var_result = CAST(CallBuiltin(Builtin::kStringAdd_CheckNone, context,
-                                  var_result.value(), replacement));
     Goto(&out);
   }
 
   BIND(&out);
-  {
-    const TNode<Object> suffix =
-        CallBuiltin(Builtin::kStringSubstring, context, subject_string,
-                    SmiUntag(match_end_index), subject_length);
-    const TNode<Object> result = CallBuiltin(
-        Builtin::kStringAdd_CheckNone, context, var_result.value(), suffix);
-    Return(result);
-  }
+  Return(ReplaceInString(context, subject_string, var_replacement.value(),
+                         match_start_index, match_end_index));
 }
 
 // ES #sec-string.prototype.matchAll
@@ -1248,10 +1239,10 @@ TNode<JSArray> StringBuiltinsAssembler::StringToArray(
 
   // Try to use cached one byte characters.
   {
-    TNode<Smi> length_smi =
-        Select<Smi>(TaggedIsSmi(limit_number),
-                    [=] { return SmiMin(CAST(limit_number), subject_length); },
-                    [=] { return subject_length; });
+    TNode<Smi> length_smi = Select<Smi>(
+        TaggedIsSmi(limit_number),
+        [=] { return SmiMin(CAST(limit_number), subject_length); },
+        [=] { return subject_length; });
     TNode<IntPtrT> length = SmiToIntPtr(length_smi);
 
     ToDirectStringAssembler to_direct(state(), subject_string);
@@ -1423,7 +1414,6 @@ TF_BUILTIN(StringSubstring, StringBuiltinsAssembler) {
 
   Return(SubString(string, from, to));
 }
-
 
 // Return the |word32| codepoint at {index}. Supports SeqStrings and
 // ExternalStrings.
