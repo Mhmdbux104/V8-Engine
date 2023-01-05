@@ -22,6 +22,30 @@
       },
       "revId": "3d32730b7f9f55a4dd065c5dbdbe8deae06cb143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd8e6436_55bd90a3",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-05T14:40:03Z",
+      "side": 0,
+      "message": "OLD_TO_CODE is what updates CDC::code_entry_point slots, so indeed they are related to CodeT\u003dCDC and unrelated to ECS. (At least that is my understanding.)",
+      "parentUuid": "79d02761_e616563b",
+      "range": {
+        "startLine": 279,
+        "startChar": 7,
+        "endLine": 279,
+        "endChar": 29
+      },
+      "revId": "3d32730b7f9f55a4dd065c5dbdbe8deae06cb143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

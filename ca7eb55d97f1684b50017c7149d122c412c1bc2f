@@ -129,6 +129,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "710db207_0a2960f4",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-05T14:40:03Z",
+      "side": 1,
+      "message": "I was planning to clean up all the CodeT mentions in a followup.",
+      "parentUuid": "6fa4d517_be2dc17c",
+      "range": {
+        "startLine": 250,
+        "startChar": 54,
+        "endLine": 250,
+        "endChar": 59
+      },
+      "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10c4b240_6c3b87c0",
         "filename": "src/heap/heap.h",
         "patchSetId": 4
@@ -140,6 +164,30 @@
       "writtenOn": "2023-01-05T14:35:50Z",
       "side": 1,
       "message": "worth removing these in this CL already (since this already has big code changes)?",
+      "range": {
+        "startLine": 2619,
+        "startChar": 2,
+        "endLine": 2619,
+        "endChar": 23
+      },
+      "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc711da_edae1207",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2619,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-05T14:40:03Z",
+      "side": 1,
+      "message": "Same here.",
+      "parentUuid": "10c4b240_6c3b87c0",
       "range": {
         "startLine": 2619,
         "startChar": 2,
