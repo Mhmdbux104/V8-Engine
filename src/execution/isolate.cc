@@ -428,15 +428,7 @@ size_t Isolate::HashIsolateForEmbeddedBlob() {
   // Hash static entries of the roots table.
   hash = base::hash_combine(hash, V8_STATIC_ROOTS_BOOL);
 #if V8_STATIC_ROOTS_BOOL
-  hash = base::hash_combine(hash,
-                            static_cast<int>(RootIndex::kReadOnlyRootsCount));
-  RootIndex i = RootIndex::kFirstReadOnlyRoot;
-  for (auto ptr : StaticReadOnlyRootsPointerTable) {
-    hash = base::hash_combine(ptr, hash);
-    hash = base::hash_combine(std::hash<std::string>{}(roots_table().name(i)),
-                              hash);
-    ++i;
-  }
+  hash = base::hash_combine(hash, kStaticReadOnlyRootsPointerTableHash);
 #endif  // V8_STATIC_ROOTS_BOOL
 
   // Hash data sections of builtin code objects.
