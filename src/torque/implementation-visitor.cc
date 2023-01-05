@@ -5397,9 +5397,14 @@ void ImplementationVisitor::GenerateExportedMacrosAssembler(
       CurrentSourcePosition::Scope position_activator(macro->Position());
 
       cpp::Class assembler("TorqueGeneratedExportedMacrosAssembler");
+      std::string readable_name = macro->ReadableName();
+      // If this is a method, mangle in the owner class name.
+      if (Method* method = Method::DynamicCast(macro)) {
+        readable_name = method->aggregate_type()->name() + readable_name;
+      }
       std::vector<std::string> generated_parameter_names;
       cpp::Function f = GenerateFunction(
-          &assembler, macro->ReadableName(), macro->signature(),
+          &assembler, readable_name, macro->signature(),
           macro->parameter_names(), false, &generated_parameter_names);
 
       f.PrintDeclaration(h_contents);

@@ -118,8 +118,9 @@ void DeclareMethods(AggregateType* container_type,
     signature.parameter_types.types.insert(
         signature.parameter_types.types.begin() + signature.implicit_count,
         container_type);
+    bool export_to_csa = method->export_to_csa;
     Method* m = Declarations::CreateMethod(container_type, method_name,
-                                           signature, body);
+                                           signature, body, export_to_csa);
     m->SetPosition(method->pos);
     m->SetIdentifierPosition(method->name->pos);
   }

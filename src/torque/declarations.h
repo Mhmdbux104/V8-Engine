@@ -113,7 +113,7 @@ class Declarations {
 
   static Method* CreateMethod(AggregateType* class_type,
                               const std::string& name, Signature signature,
-                              Statement* body);
+                              Statement* body, bool exported_to_csa);
 
   static Intrinsic* CreateIntrinsic(const std::string& name,
                                     const Signature& signature);

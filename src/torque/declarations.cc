@@ -231,11 +231,12 @@ Macro* Declarations::DeclareMacro(
 
 Method* Declarations::CreateMethod(AggregateType* container_type,
                                    const std::string& name, Signature signature,
-                                   Statement* body) {
+                                   Statement* body, bool exported_to_csa) {
   std::string generated_name = GlobalContext::MakeUniqueName(
       "Method_" + container_type->SimpleName() + "_" + name);
-  Method* result = RegisterDeclarable(std::unique_ptr<Method>(new Method(
-      container_type, generated_name, name, std::move(signature), body)));
+  Method* result = RegisterDeclarable(std::unique_ptr<Method>(
+      new Method(container_type, generated_name, name, std::move(signature),
+                 body, exported_to_csa)));
   container_type->RegisterMethod(result);
   return result;
 }

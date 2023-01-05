@@ -778,6 +778,7 @@ base::Optional<ParseResult> MakeAbstractTypeDeclaration(
 
 base::Optional<ParseResult> MakeMethodDeclaration(
     ParseResultIterator* child_results) {
+  bool export_to_csa = HasExportAnnotation(child_results, "macro");
   auto transitioning = child_results->NextAs<bool>();
   auto operator_name = child_results->NextAs<base::Optional<std::string>>();
   auto name = child_results->NextAs<Identifier*>();
@@ -789,9 +790,9 @@ base::Optional<ParseResult> MakeMethodDeclaration(
   auto return_type = child_results->NextAs<TypeExpression*>();
   auto labels = child_results->NextAs<LabelAndTypesVector>();
   auto body = child_results->NextAs<Statement*>();
-  Declaration* result =
-      MakeNode<TorqueMacroDeclaration>(transitioning, name, operator_name, args,
-                                       return_type, labels, false, body);
+  Declaration* result = MakeNode<TorqueMacroDeclaration>(
+      transitioning, name, operator_name, args, return_type, labels,
+      export_to_csa, body);
   return ParseResult{result};
 }
 
@@ -2759,7 +2760,7 @@ struct TorqueGrammar : Grammar {
 
   // Result: Declaration*
   Symbol method = {Rule(
-      {CheckIf(Token("transitioning")),
+      {annotations, CheckIf(Token("transitioning")),
        Optional<std::string>(Sequence({Token("operator"), &externalString})),
        Token("macro"), &name, &parameterListNoVararg, &returnType,
        optionalLabelList, &block},

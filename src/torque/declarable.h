@@ -488,9 +488,11 @@ class Method : public TorqueMacro {
  private:
   friend class Declarations;
   Method(AggregateType* aggregate_type, std::string external_name,
-         std::string readable_name, const Signature& signature, Statement* body)
+         std::string readable_name, const Signature& signature, Statement* body,
+         bool exported_to_csa)
       : TorqueMacro(Declarable::kMethod, std::move(external_name),
-                    std::move(readable_name), signature, body, true, false),
+                    std::move(readable_name), signature, body, true,
+                    exported_to_csa),
         aggregate_type_(aggregate_type) {}
   AggregateType* aggregate_type_;
 };
