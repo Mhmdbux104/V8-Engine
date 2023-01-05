@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c96dfa5_be84ae65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-01-05T16:45:08Z",
+      "side": 1,
+      "message": "PTAL, my suggestion is to remove the names of the roots from the snapshot hash. On second thought the test was actually quite pointless, as for correctness we don\u0027t care about the name as long as all the `idx -\u003e ptr` tuples are right. If anything the issue might be that the comments of the names in `static-roots.h` get out of sync, which this check would not prevent.",
+      "revId": "40c7410ee735bdd1a3c374a07d3ac1ee1b77b8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
