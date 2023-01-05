@@ -468,6 +468,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbe50486_8ddb6614",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-05T17:10:34Z",
+      "side": 1,
+      "message": "Hi folks, thanks to both of you for the thoughtful discussion! Using BigInts only sounds like a tempting approach to follow (and gives a predictably good performance). Unfortunately that\u0027s not aligned with expectations in WebIDL (which includes users such as WebGL and 2D Canvas).\n\nThe best idea we had when discussing this before was to support both modes in V8 and give the embedder the ability to explicitly choose a conversion mode per function (which includes both arguments and return values), please see option d) here: https://docs.google.com/document/d/1SAHn7d8M7CoazTd1laVF8gduFC_ikZWiYuytrR9c4Oc/edit?pli\u003d1#bookmark\u003dkix.i844lbb82q4p\n\nThis document has not been updated for a while, but looking at the last comment from the thread with devsnek@, it seems that now that we have the BigInt optimizations it might be a good time to continue with extending the API. Let\u0027s discuss this and continue with a detailed plan, though unfortunately I\u0027d most probably lack the cycles to implement it myself?",
+      "parentUuid": "f4d32c7a_e5240193",
+      "range": {
+        "startLine": 5814,
+        "startChar": 8,
+        "endLine": 5814,
+        "endChar": 56
+      },
+      "revId": "a269b651e672bba302e37eb9990115a3780c96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5df12c53_ce688c1c",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 9
