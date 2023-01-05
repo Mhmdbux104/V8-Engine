@@ -16,6 +16,80 @@
       "message": "PTAL",
       "revId": "b83f8029b01e2acd09965847f590d46f345b83a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23aac0f_33583d5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-05T19:55:52Z",
+      "side": 1,
+      "message": "lgtm % minor comments",
+      "revId": "b83f8029b01e2acd09965847f590d46f345b83a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5004f15f_7e9ef407",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3050,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-05T19:55:52Z",
+      "side": 1,
+      "message": "Does this unnecessarily add `nullptr` to `disposed_resource_`? Since this CL guards all existing calls to `DisposeExternalResource()` with the check in the set, how about lifting the null check to be with the is-it-in-the-set check and making `DisposeExternalResource` `DCHECK`ing that the resource isn\u0027t null?",
+      "revId": "b83f8029b01e2acd09965847f590d46f345b83a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08f9ad8_8c99096e",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-05T19:55:52Z",
+      "side": 1,
+      "message": "Typo: exactly",
+      "range": {
+        "startLine": 1622,
+        "startChar": 22,
+        "endLine": 1622,
+        "endChar": 29
+      },
+      "revId": "b83f8029b01e2acd09965847f590d46f345b83a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50258cb9_f098ef97",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-05T19:55:52Z",
+      "side": 1,
+      "message": "Great test!",
+      "revId": "b83f8029b01e2acd09965847f590d46f345b83a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
