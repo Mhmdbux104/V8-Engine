@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db69eaa2_c6cb2bfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-05T10:54:51Z",
+      "side": 1,
+      "message": "PTAL :)\n(I\u0027ve CCed you on the bug)",
+      "revId": "ac66d02fdc19eba9beea2750d9c36fc0f1f7341b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
