@@ -16,7 +16,8 @@ void StringComparator::State::Init(
   if (!cons_string.is_null()) {
     int offset;
     string = iter_.Next(&offset);
-    String::VisitFlat(this, string, offset, access_guard);
+    DCHECK_EQ(offset, 0);
+    String::VisitFlat(this, string, 0, access_guard);
   }
 }
 
