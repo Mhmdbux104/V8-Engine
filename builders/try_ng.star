@@ -525,6 +525,15 @@ trybot_pair(
 )
 
 trybot_pair(
+    name = "v8_mac_arm64_maglev_rel",
+    total_timeout = 7200,
+    cq_properties = CQ.OPTIONAL,
+    cq_branch_properties = CQ.OPTIONAL,
+    dimensions = {"os": "Mac"},
+    use_goma = GOMA.DEFAULT,
+)
+
+trybot_pair(
     name = "v8_mac_arm64_no_pointer_compression_dbg",
     total_timeout = 7200,
     cq_properties = CQ.OPTIONAL,

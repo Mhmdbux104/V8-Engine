@@ -210,6 +210,13 @@ in_category(
         notifies = ["v8-infra-cc"],
     ),
     experiment_builder(
+        name = "V8 Mac - arm64 - maglev - release",
+        parent_builder = "V8 Mac - arm64 - release builder",
+        execution_timeout = 19800,
+        notify_owners = ["jgruber@chromium.org"],
+        notifies = ["sheriffs on new failure", "blamelist"],
+    ),
+    experiment_builder(
         name = "V8 Mac - arm64 - sim - debug",
         parent_builder = "V8 Mac - arm64 - sim - debug builder",
         execution_timeout = 19800,
