@@ -130,7 +130,6 @@ class MarkingVerifier : public ObjectVisitorWithCageBases, public RootVisitor {
   }
 
   void VisitCodePointer(HeapObject host, CodeObjectSlot slot) override {
-    CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
     VerifyCodePointer(slot);
   }
 
@@ -260,7 +259,6 @@ class FullMarkingVerifier : public MarkingVerifier {
   }
 
   void VerifyCodePointer(CodeObjectSlot slot) override {
-    CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
     Object maybe_code = slot.load(code_cage_base());
     HeapObject code;
     // The slot might contain smi during CodeDataContainer creation, so skip it.
@@ -1095,10 +1093,9 @@ class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
     // Must match behavior in RootsReferencesExtractor::VisitRunningCode, so
     // that heap snapshots accurately describe the roots.
     HeapObject value = HeapObject::cast(*p);
-    if (V8_EXTERNAL_CODE_SPACE_BOOL && !IsCodeSpaceObject(value)) {
-      // When external code space is enabled, the slot might contain a CodeT
-      // object representing an embedded builtin, which doesn't require
-      // additional processing.
+    if (!IsCodeSpaceObject(value)) {
+      // The slot might contain a CodeT object representing an embedded
+      // builtin, which doesn't require additional processing.
       DCHECK(CodeT::cast(value).is_off_heap_trampoline());
     } else {
       Code code = Code::cast(value);
@@ -1532,7 +1529,6 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
   }
 
   inline void VisitCodePointer(HeapObject host, CodeObjectSlot slot) final {
-    CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
     // This code is similar to the implementation of VisitPointer() modulo
     // new kind of slot.
     DCHECK(!HasWeakHeapObjectTag(slot.load(code_cage_base())));
@@ -3951,6 +3947,8 @@ static inline void UpdateStrongCodeSlot(HeapObject host,
             slot.address() - CodeDataContainer::kCodeOffset));
     Code code = code_data_container.code(code_cage_base);
     Isolate* isolate_for_sandbox = GetIsolateForSandbox(host);
+    // TODO!
+    // We don't properly update the code_entry_point yet when V8_EXTERNAL_CODE_SPACE is disabled.
     code_data_container.UpdateCodeEntryPoint(isolate_for_sandbox, code);
   }
 }
