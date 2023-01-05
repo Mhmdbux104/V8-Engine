@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d009107_269c5a84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2023-01-05T09:19:25Z",
+      "side": 1,
+      "message": "Could you add a flag to control this behavior? In case we break existing workflows (which seems likely), we can paddle back quickly, and developers will have a handle to mitigate the problem short-term.",
+      "revId": "c473106ef7ddc7ce8fc7cd25b273d5a508daee3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afd63238_9ab527e0",
