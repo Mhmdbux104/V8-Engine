@@ -69,6 +69,23 @@
       "parentUuid": "466af655_dc250155",
       "revId": "2228728a630f03fc1cb7b40d272acf2daed7bf3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c480d32_99db27ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565972
+      },
+      "writtenOn": "2023-01-05T07:32:57Z",
+      "side": 1,
+      "message": "I said maybe because I\u0027m not quite sure if saying \"Immutable prototype object \u0027#\u003cObject\u003e\u0027 cannot have their prototype set\" is right to be said.... because the words say that objects of type \u0027#\u003cObject\u003e\u0027 has immutable prototype while it\u0027s just the Object.prototype instance only in the core language ... but anyways It\u0027s totally fine, I\u0027m just trying to improve it.",
+      "revId": "2228728a630f03fc1cb7b40d272acf2daed7bf3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
