@@ -33,6 +33,144 @@
       "message": "Dominik please look closely at heap/",
       "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff877a43_e2cc5931",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-05T14:35:50Z",
+      "side": 1,
+      "message": "expand or remove",
+      "range": {
+        "startLine": 241,
+        "startChar": 5,
+        "endLine": 241,
+        "endChar": 9
+      },
+      "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "090806fd_1e65e07a",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-05T14:35:50Z",
+      "side": 1,
+      "message": "missing indentation change.",
+      "range": {
+        "startLine": 1108,
+        "startChar": 6,
+        "endLine": 1108,
+        "endChar": 8
+      },
+      "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3cacee0_bdfa2b1b",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-05T14:35:50Z",
+      "side": 1,
+      "message": "also here",
+      "range": {
+        "startLine": 1124,
+        "startChar": 8,
+        "endLine": 1124,
+        "endChar": 9
+      },
+      "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fa4d517_be2dc17c",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-05T14:35:50Z",
+      "side": 1,
+      "message": "may as well write CodeDataContainer here already.",
+      "range": {
+        "startLine": 250,
+        "startChar": 54,
+        "endLine": 250,
+        "endChar": 59
+      },
+      "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c4b240_6c3b87c0",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2619,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-05T14:35:50Z",
+      "side": 1,
+      "message": "worth removing these in this CL already (since this already has big code changes)?",
+      "range": {
+        "startLine": 2619,
+        "startChar": 2,
+        "endLine": 2619,
+        "endChar": 23
+      },
+      "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037cd9b8_af0392cc",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-05T14:35:50Z",
+      "side": 1,
+      "message": "expand or remove",
+      "range": {
+        "startLine": 993,
+        "startChar": 5,
+        "endLine": 993,
+        "endChar": 9
+      },
+      "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

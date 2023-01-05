@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d02761_e616563b",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-05T14:35:50Z",
+      "side": 0,
+      "message": "are these ifdefs not still necessary? I would have thought that OLD_TO_CODE is actual V8_EXTERNAL_CODE_SPACE stuff.",
+      "range": {
+        "startLine": 279,
+        "startChar": 7,
+        "endLine": 279,
+        "endChar": 29
+      },
+      "revId": "3d32730b7f9f55a4dd065c5dbdbe8deae06cb143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
