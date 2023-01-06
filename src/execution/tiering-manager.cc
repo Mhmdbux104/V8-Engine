@@ -275,12 +275,9 @@ void TieringManager::RequestOsrAtNextOpportunity(JSFunction function) {
 void TieringManager::MaybeOptimizeFrame(JSFunction function,
                                         CodeKind calling_code_kind) {
   const TieringState tiering_state = function.feedback_vector().tiering_state();
-  const TieringState osr_tiering_state =
-      function.feedback_vector().osr_tiering_state();
   // Attenzione! Update this constant in case the condition below changes.
   static_assert(kTieringStateInProgressBlocksTierup);
-  if (V8_UNLIKELY(IsInProgress(tiering_state)) ||
-      V8_UNLIKELY(IsInProgress(osr_tiering_state))) {
+  if (V8_UNLIKELY(IsInProgress(tiering_state))) {
     // Note: This effectively disables further tiering actions (e.g. OSR, or
     // tiering up into Maglev) for the function while it is being compiled.
     TraceInOptimizationQueue(function, calling_code_kind);
@@ -302,6 +299,24 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
     // Continue below and do a normal optimized compile as well.
   }
 
+  // If feedback vector was lazy allocated, we may not have feedback for the
+  // initial part of the function that was executed before we allocate a
+  // feedback vector. We only allow OSR in the first invocation.
+  if (function.feedback_vector().was_lazy_allocated() &&
+      function.feedback_vector().invocation_count() <= 1) {
+    if (V8_UNLIKELY(
+            IsInProgress(function.feedback_vector().osr_tiering_state()))) {
+      TraceInOptimizationQueue(function, calling_code_kind);
+    } else {
+      OptimizationDecision d = ShouldOptimize(function, calling_code_kind);
+      if (d.should_optimize() &&
+          SmallEnoughForOSR(isolate_, function, calling_code_kind)) {
+        TryIncrementOsrUrgency(isolate_, function);
+      }
+    }
+    return;
+  }
+
   // Baseline OSR uses a separate mechanism and must not be considered here,
   // therefore we limit to kOptimizedJSFunctionCodeKindsMask.
   // TODO(v8:7700): Change the condition below for Maglev OSR once it is
@@ -310,7 +325,10 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
       function.HasAvailableCodeKind(CodeKind::TURBOFAN)) {
     // OSR kicks in only once we've previously decided to tier up, but we are
     // still in a lower-tier frame (this implies a long-running loop).
-    if (SmallEnoughForOSR(isolate_, function, calling_code_kind)) {
+    if (V8_UNLIKELY(
+            IsInProgress(function.feedback_vector().osr_tiering_state()))) {
+      TraceInOptimizationQueue(function, calling_code_kind);
+    } else if (SmallEnoughForOSR(isolate_, function, calling_code_kind)) {
       TryIncrementOsrUrgency(isolate_, function);
     }
 
@@ -360,9 +378,13 @@ OptimizationDecision TieringManager::ShouldOptimize(
     return OptimizationDecision::DoNotOptimize();
   }
   const int ticks = function.feedback_vector().profiler_ticks();
+  // If feedback was lazy allocated and in the first invocation, we check only
+  // should OSR optimize, one more tick than ticks for should non-OSR optimize.
   const int ticks_for_optimization =
       v8_flags.ticks_before_optimization +
-      (bytecode.length() / v8_flags.bytecode_size_allowance_per_tick);
+      (bytecode.length() / v8_flags.bytecode_size_allowance_per_tick) /*
+      (lazy_allocated_feedback_vector_and_first_invocation ? 1 : 0)*/
+      ;
   if (ticks >= ticks_for_optimization) {
     return OptimizationDecision::TurbofanHotAndStable();
   } else if (ShouldOptimizeAsSmallFunction(bytecode.length(),
@@ -412,6 +434,7 @@ void TieringManager::OnInterruptTick(Handle<JSFunction> function,
     JSFunction::CreateAndAttachFeedbackVector(isolate_, function,
                                               &is_compiled_scope);
     DCHECK(is_compiled_scope.is_compiled());
+    function->feedback_vector().set_was_lazy_allocated(true);
     // Also initialize the invocation count here. This is only really needed for
     // OSR. When we OSR functions with lazy feedback allocation we want to have
     // a non zero invocation count so we can inline functions.
