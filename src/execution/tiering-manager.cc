@@ -302,6 +302,19 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
     // Continue below and do a normal optimized compile as well.
   }
 
+  // If feedback vector was lazy allocated, we may not have feedback for the
+  // initial part of the function that was executed before we allocate a
+  // feedback vector. We only allow OSR in the first invocation.
+  if (function.feedback_vector().was_lazy_allocated() &&
+      function.feedback_vector().invocation_count() <= 1) {
+    OptimizationDecision d = ShouldOptimize(function, calling_code_kind);
+    if (d.should_optimize() &&
+        SmallEnoughForOSR(isolate_, function, calling_code_kind)) {
+      TryIncrementOsrUrgency(isolate_, function);
+    }
+    return;
+  }
+
   // Baseline OSR uses a separate mechanism and must not be considered here,
   // therefore we limit to kOptimizedJSFunctionCodeKindsMask.
   // TODO(v8:7700): Change the condition below for Maglev OSR once it is
@@ -412,6 +425,7 @@ void TieringManager::OnInterruptTick(Handle<JSFunction> function,
     JSFunction::CreateAndAttachFeedbackVector(isolate_, function,
                                               &is_compiled_scope);
     DCHECK(is_compiled_scope.is_compiled());
+    function->feedback_vector().set_was_lazy_allocated(true);
     // Also initialize the invocation count here. This is only really needed for
     // OSR. When we OSR functions with lazy feedback allocation we want to have
     // a non zero invocation count so we can inline functions.
