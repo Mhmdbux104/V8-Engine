@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eee22ea_19105b00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-01-09T17:07:11Z",
+      "side": 1,
+      "message": "Mechanical change: Split the first branch of the large function into a separate one.\n\nPTAL, thanks",
+      "revId": "8e20bc37e1ed256f2676dd1c1fa57df7c5ffa7f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
