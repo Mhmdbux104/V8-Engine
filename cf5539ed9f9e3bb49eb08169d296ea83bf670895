@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b02cae8_5876ed2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-09T16:47:59Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027ve added a TODO to split the LoadTypedArray Nodes into deopting and non-deopting versions.\nI\u0027ve also had to comment out the unit test, because it only works with in-heap typed arrays, which are currently disabled. I\u0027ll re-enable the test once I re-enable typed arrays :)",
+      "revId": "cf5539ed9f9e3bb49eb08169d296ea83bf670895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
