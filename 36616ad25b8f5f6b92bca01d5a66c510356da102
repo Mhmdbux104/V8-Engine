@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d35ecc_5bbe13ae",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-09T08:24:44Z",
+      "side": 1,
+      "message": "alternatively, use our own hash here, `base::hash_range(roots_table().name(i).begin(), roots_table().name(i).end())` or something like that.\n\nAs you say though, removing the name entirely seems entirely reasonable.",
+      "range": {
+        "startLine": 436,
+        "startChar": 30,
+        "endLine": 436,
+        "endChar": 54
+      },
+      "revId": "36616ad25b8f5f6b92bca01d5a66c510356da102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
