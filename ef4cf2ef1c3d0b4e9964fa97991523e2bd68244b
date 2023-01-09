@@ -33,6 +33,24 @@
       "message": "If this is only expected to happen if the isolate is terminating, can we check for that?\n\nSomething like:\nCHECK(ret.IsJust() ? ret.FromJust() : isolate_.is_execution_terminating());\n\n(or similar in multiple lines, if you prefer that)",
       "revId": "ef4cf2ef1c3d0b4e9964fa97991523e2bd68244b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24753ad3_c7670210",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6214,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-09T13:57:27Z",
+      "side": 1,
+      "message": "As far as I can tell it\u0027s the only reason, but the `resolver-\u003eResolve` calls several macros, and this is one return in one of them (in `ENTER_V8`).\n\nPersonally I would keep the implementation in the CL, because this is actually code from outside the API, and your code snippet would touch V8-internals. It is also not clear to me what we would get from this stronger check. We would notice if another reason is added to `ENTER_V8` to return `Nothing`, but would that tell us something?\n\nWhat are your reasons for this stronger CHECK?\n\nBtw, I\u0027m not an owner, so Jakob, maybe you can decide which variant you prefer?",
+      "parentUuid": "70c7c7cb_a819e482",
+      "revId": "ef4cf2ef1c3d0b4e9964fa97991523e2bd68244b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
