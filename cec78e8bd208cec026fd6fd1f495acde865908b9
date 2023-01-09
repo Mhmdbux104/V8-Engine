@@ -16,6 +16,24 @@
       "message": "Currently Int32Op does not allow input with MachineRepresentation::kWord64. Should we update the `machine-graph-verifier` or move this optimization after verifier phase? (such as to BitcastElisionPhase)",
       "revId": "cec78e8bd208cec026fd6fd1f495acde865908b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7172e2eb_8677c113",
+        "filename": "src/compiler/machine-graph-verifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-09T07:50:24Z",
+      "side": 1,
+      "message": "I think we should move the optimization to after the verifier phase. The purpose of the verifier is to check that CSA-code makes sense, while the optimizations themselves have less strict requirements.",
+      "parentUuid": "e4c77469_db9a90f8",
+      "revId": "cec78e8bd208cec026fd6fd1f495acde865908b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
