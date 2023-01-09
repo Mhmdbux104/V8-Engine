@@ -16,6 +16,24 @@
       "message": "Great! I wonder if this CL already improves performance in some benchmarks. I thought that allocation in a zone is fast, but your measurements of the WasmCallDescriptor creation suggests otherwise. Do you think there are more opportunities to save allocations?",
       "revId": "9d4be849de330d34162d6a939b3f28297e7f8723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1be66b9_046ddfe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-09T14:12:21Z",
+      "side": 1,
+      "message": "Allocations are fast, but one allocation is still faster than two allocations. I think this will have to be optimized per call site, guided by profiling.",
+      "parentUuid": "0bd489fe_1f73f347",
+      "revId": "9d4be849de330d34162d6a939b3f28297e7f8723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
