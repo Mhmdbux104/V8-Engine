@@ -63,6 +63,30 @@
       },
       "revId": "aa68054f473875e7b40f885ef8d7ae46d7429c4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085d854d_bcef65a5",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1167225
+      },
+      "writtenOn": "2023-01-09T15:33:18Z",
+      "side": 1,
+      "message": "Strange, whatever, than land it as is ... Maybe `Convert\u003cuintptr\u003e(0)` would be slightly nicer. If that compiles :)",
+      "parentUuid": "8c3a87ee_b3a3587f",
+      "range": {
+        "startLine": 263,
+        "startChar": 29,
+        "endLine": 263,
+        "endChar": 52
+      },
+      "revId": "aa68054f473875e7b40f885ef8d7ae46d7429c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
