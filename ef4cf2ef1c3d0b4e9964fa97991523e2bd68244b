@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd67089d_158fe6f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-09T16:28:11Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "ef4cf2ef1c3d0b4e9964fa97991523e2bd68244b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70c7c7cb_a819e482",
@@ -67,6 +84,24 @@
       "side": 1,
       "message": "It feels like there is a risk of silently dropping an error here. There is also something about pending exceptions in the code (called via `RETURN_ON_FAILED_EXECUTION_PRIMITIVE(bool)`):\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/api/api-macros.h;l\u003d139;drc\u003d28b2ecfc42e06110bff4932773c30caab79847a1\n\nIf this would ever happen, we would have to handle it, instead of just continuing. So I think there is value in getting a signal if we ever see a case of a `Nothing` return without being in a terminating situation.",
       "parentUuid": "24753ad3_c7670210",
+      "revId": "ef4cf2ef1c3d0b4e9964fa97991523e2bd68244b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d41c56_3dd13c38",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6214,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-09T16:28:11Z",
+      "side": 1,
+      "message": "It does seem weird to have a Release-mode CHECK (which indicates an important, maybe even security-relevant check) behind an `if`, and it also seems weird to allow any exceptions without handling/reporting them at all.\nIIUC, it is guaranteed from context that no \"actual exceptions\" can be thrown here; if that\u0027s true then terminating execution is indeed the only failure mode. I see two options:\n\n(1) Either we let this caller not care (since it doesn\u0027t know how to handle failures anyway), and trust callees to be correct. In that case, we shouldn\u0027t have a CHECK at all. We\u0027ll need a `USE` though to satisfy `V8_WARN_UNUSED_RESULT`.\n\n(2) Or we let this caller continue to check that nothing unexpected happened; in that case I agree with Clemens that it should be precise in its checking. Maybe a DCHECK+USE would be enough? I\u0027d avoid code duplication:\n```\n  Maybe\u003cbool\u003e ret \u003d success_ \u003d\u003d WasmAsyncSuccess::kSuccess\n      ? resolver-\u003eResolve(context, result)\n      : resolver-\u003eReject(context, result);\n  // It\u0027s guaranteed that no exceptions will be thrown by these\n  // operations, but execution might be terminating.\n  CHECK(ret.IsJust() ? ret.FromJust() : isolate_-\u003eIsExecutionTerminating());\n```",
+      "parentUuid": "56efbe42_ec7a8723",
       "revId": "ef4cf2ef1c3d0b4e9964fa97991523e2bd68244b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
