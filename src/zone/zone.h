@@ -232,7 +232,7 @@ class V8_EXPORT_PRIVATE Zone final {
   // the bytes. Returns the address of the newly allocated chunk of
   // memory in the Zone. Should only be called if there isn't enough
   // room in the Zone already.
-  Address NewExpand(size_t size);
+  V8_NOINLINE V8_PRESERVE_MOST Address NewExpand(size_t size);
 
   // The free region in the current (front) segment is represented as
   // the half-open interval [position, limit). The 'position' variable
