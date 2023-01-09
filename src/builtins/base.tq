@@ -469,6 +469,8 @@ const kTypedArrayMaxLength:
     constexpr uintptr generates 'JSTypedArray::kMaxLength';
 const kMaxTypedArrayInHeap:
     constexpr int31 generates 'JSTypedArray::kMaxSizeInHeap';
+const kConsStringMinLength:
+    constexpr int31 generates 'ConsString::kMinLength';
 // CSA does not support 64-bit types on 32-bit platforms so as a workaround the
 // kMaxSafeIntegerUint64 is defined as uintptr and allowed to be used only
 // inside if constexpr (Is64()) i.e. on 64-bit architectures.
@@ -1285,6 +1287,7 @@ extern macro EmptyFixedArrayConstant(): EmptyFixedArray;
 extern macro PromiseCapabilityMapConstant(): Map;
 extern macro OneByteStringMapConstant(): Map;
 extern macro StringMapConstant(): Map;
+extern macro ConsStringMapConstant(): Map;
 
 const kFixedArrayMap: Map = FixedArrayMapConstant();
 const kFixedDoubleArrayMap: Map = FixedDoubleArrayMapConstant();
@@ -1296,6 +1299,7 @@ const kPromiseCapabilityMap: Map = PromiseCapabilityMapConstant();
 const kOneByteStringMap: Map = OneByteStringMapConstant();
 // The map of a non-internalized internal SeqTwoByteString.
 const kStringMap: Map = StringMapConstant();
+const kConsStringMap: Map = ConsStringMapConstant();
 
 macro OutOfBounds<T: type, X: type>(index: T, length: X): bool {
   return UintPtrGreaterThanOrEqual(
