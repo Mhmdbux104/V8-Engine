@@ -116,15 +116,15 @@ class V8_EXPORT WriteBarrier final {
   using WriteBarrierTypePolicy = WriteBarrierTypeForNonCagedHeapPolicy;
 #endif  // !CPPGC_CAGED_HEAP
 
-  static void DijkstraMarkingBarrierSlow(const void* value);
-  static void DijkstraMarkingBarrierSlowWithSentinelCheck(const void* value);
-  static void DijkstraMarkingBarrierRangeSlow(HeapHandle& heap_handle,
-                                              const void* first_element,
-                                              size_t element_size,
-                                              size_t number_of_elements,
-                                              TraceCallback trace_callback);
-  static void SteeleMarkingBarrierSlow(const void* value);
-  static void SteeleMarkingBarrierSlowWithSentinelCheck(const void* value);
+  static void V8_PRESERVE_MOST DijkstraMarkingBarrierSlow(const void* value);
+  static void V8_PRESERVE_MOST
+  DijkstraMarkingBarrierSlowWithSentinelCheck(const void* value);
+  static void V8_PRESERVE_MOST DijkstraMarkingBarrierRangeSlow(
+      HeapHandle& heap_handle, const void* first_element, size_t element_size,
+      size_t number_of_elements, TraceCallback trace_callback);
+  static void V8_PRESERVE_MOST SteeleMarkingBarrierSlow(const void* value);
+  static void V8_PRESERVE_MOST
+  SteeleMarkingBarrierSlowWithSentinelCheck(const void* value);
 
 #if defined(CPPGC_YOUNG_GENERATION)
   static CagedHeapLocalData& GetLocalData(HeapHandle&);
