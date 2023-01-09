@@ -930,7 +930,7 @@ void CppHeap::CollectGarbageForTesting(CollectionType collection_type,
   // Finish sweeping in case it is still running.
   sweeper().FinishIfRunning();
 
-  SaveStackContextScope stack_context_scope(stack());
+  ::heap::base::SaveStackContextScope stack_context_scope(stack());
 
   if (isolate_) {
     reinterpret_cast<v8::Isolate*>(isolate_)

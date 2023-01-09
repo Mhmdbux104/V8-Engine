@@ -51,11 +51,8 @@ class V8_EXPORT_PRIVATE Stack final {
 
   // Saves and clears the stack context, i.e., it sets the stack marker and
   // saves the registers.
-  // TODO(v8:13493): The parameter is for suppressing the invariant check in
-  // the case of WASM stack switching. It will be removed as soon as context
-  // saving becomes compatible with stack switching.
-  void SaveContext(bool check_invariant = true);
-  void ClearContext(bool check_invariant = true);
+  void SaveContext();
+  void ClearContext();
 
   void AddStackSegment(const void* start, const void* top);
   void ClearStackSegments();
@@ -125,6 +122,17 @@ class V8_EXPORT_PRIVATE Stack final {
     const void* top;
   };
   std::vector<StackSegments> inactive_stacks_;
+};
+
+class V8_EXPORT_PRIVATE V8_NODISCARD SaveStackContextScope {
+ public:
+  explicit SaveStackContextScope(Stack* stack) : stack_(stack) {
+    stack_->SaveContext();
+  }
+  ~SaveStackContextScope() { stack_->ClearContext(); }
+
+ private:
+  Stack* stack_;
 };
 
 }  // namespace heap::base

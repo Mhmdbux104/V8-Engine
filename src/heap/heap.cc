@@ -1685,7 +1685,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
     DevToolsTraceEventScope devtools_trace_event_scope(
         this, IsYoungGenerationCollector(collector) ? "MinorGC" : "MajorGC",
         GarbageCollectionReasonToString(gc_reason));
-    SaveStackContextScope stack_context_scope(&stack());
+    ::heap::base::SaveStackContextScope stack_context_scope(&stack());
 
     GarbageCollectionPrologue(gc_reason, gc_callback_flags);
     {
@@ -2384,7 +2384,7 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
   DCHECK(incremental_marking_->IsStopped());
   DCHECK_NOT_NULL(isolate()->global_safepoint());
 
-  SaveStackContextScope stack_context_scope(&stack());
+  ::heap::base::SaveStackContextScope stack_context_scope(&stack());
 
   isolate()->global_safepoint()->IterateClientIsolates([](Isolate* client) {
     client->heap()->FreeSharedLinearAllocationAreas();
@@ -7385,29 +7385,6 @@ CppClassNamesAsHeapObjectNameScope::CppClassNamesAsHeapObjectNameScope(
 
 CppClassNamesAsHeapObjectNameScope::~CppClassNamesAsHeapObjectNameScope() =
     default;
-
-SaveStackContextScope::SaveStackContextScope(::heap::base::Stack* stack)
-    : stack_(stack) {
-#if V8_ENABLE_WEBASSEMBLY
-  // TODO(v8:13493): Do not check the stack context invariant if WASM stack
-  // switching is enabled. This will be removed as soon as context saving
-  // becomes compatible with stack switching.
-  stack_->SaveContext(!v8_flags.experimental_wasm_stack_switching);
-#else
-  stack_->SaveContext();
-#endif  // V8_ENABLE_WEBASSEMBLY
-}
-
-SaveStackContextScope::~SaveStackContextScope() {
-#if V8_ENABLE_WEBASSEMBLY
-  // TODO(v8:13493): Do not check the stack context invariant if WASM stack
-  // switching is enabled. This will be removed as soon as context saving
-  // becomes compatible with stack switching.
-  stack_->ClearContext(!v8_flags.experimental_wasm_stack_switching);
-#else
-  stack_->ClearContext();
-#endif  // V8_ENABLE_WEBASSEMBLY
-}
 
 }  // namespace internal
 }  // namespace v8

@@ -197,10 +197,8 @@ bool IsOnCurrentStack(const void* ptr) {
 
 }  // namespace
 
-void Stack::SaveContext(bool check_invariant) {
-  // TODO(v8:13493): Remove the method's parameter and the implication as soon
-  // as IsOnCurrentStack is compatible with stack switching.
-  DCHECK_IMPLIES(check_invariant, IsOnCurrentStack(stack_start_));
+void Stack::SaveContext() {
+  DCHECK(IsOnCurrentStack(stack_start_));
   // Contexts can be nested but the marker and the registers are only saved on
   // the first invocation.
   if (context_) {
@@ -211,18 +209,14 @@ void Stack::SaveContext(bool check_invariant) {
   const void* stack_top = v8::base::Stack::GetCurrentStackPosition();
   DCHECK_NOT_NULL(stack_top);
   context_ = std::make_unique<Context>(stack_top);
-  // TODO(v8:13493): Remove the implication as soon as IsValidMarker is
-  // compatible with stack switching.
-  DCHECK_IMPLIES(check_invariant, stack_top <= stack_start_);
+  DCHECK(stack_top <= stack_start_);
   context_->stack_marker = stack_top;
   // Save the registers.
   SaveCalleeSavedRegisters(context_->registers.data());
 }
 
-void Stack::ClearContext(bool check_invariant) {
-  // TODO(v8:13493): Remove the method's parameter and the implication as soon
-  // as IsOnCurrentStack is compatible with stack switching.
-  DCHECK_IMPLIES(check_invariant, IsOnCurrentStack(stack_start_));
+void Stack::ClearContext() {
+  DCHECK(IsOnCurrentStack(stack_start_));
   DCHECK(context_);
   // Skip clearing the context if that was a nested invocation.
   if (context_->nesting_counter > 0) {
