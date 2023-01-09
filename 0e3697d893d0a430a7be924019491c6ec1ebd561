@@ -69,6 +69,24 @@
       "message": "Couldn\u0027t we use any object as key in a WeakMap? By default that would allow shared objects as well or is this restricted already? In that case we could update VisitEphemeronHashTable as well.",
       "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6663faa9_25444f03",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2627,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-09T19:40:52Z",
+      "side": 1,
+      "message": "They are explicitly prohibited in user-facing ephemerons here [1]. Are there V8-internal uses of ephemeron tables? If so we should add a DCHECK or similar.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-collections-gen.cc;l\u003d435;drc\u003d8a795a593ea726d4e49ca00f2a19ab85853ddb4d",
+      "parentUuid": "747213b6_9a6e36a0",
+      "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
