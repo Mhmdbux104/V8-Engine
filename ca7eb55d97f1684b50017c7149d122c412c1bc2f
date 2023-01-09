@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e09f485_ef973f4c",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-09T07:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff877a43_e2cc5931",
+      "range": {
+        "startLine": 241,
+        "startChar": 5,
+        "endLine": 241,
+        "endChar": 9
+      },
+      "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "090806fd_1e65e07a",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "097eff03_b23b1085",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-09T07:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "090806fd_1e65e07a",
+      "range": {
+        "startLine": 1108,
+        "startChar": 6,
+        "endLine": 1108,
+        "endChar": 8
+      },
+      "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3cacee0_bdfa2b1b",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-01-05T14:35:50Z",
       "side": 1,
       "message": "also here",
+      "range": {
+        "startLine": 1124,
+        "startChar": 8,
+        "endLine": 1124,
+        "endChar": 9
+      },
+      "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c1962b_cdeb0734",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-09T07:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3cacee0_bdfa2b1b",
       "range": {
         "startLine": 1124,
         "startChar": 8,
