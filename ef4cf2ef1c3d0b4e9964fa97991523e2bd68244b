@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "ef4cf2ef1c3d0b4e9964fa97991523e2bd68244b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c7c7cb_a819e482",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6214,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-09T13:13:35Z",
+      "side": 1,
+      "message": "If this is only expected to happen if the isolate is terminating, can we check for that?\n\nSomething like:\nCHECK(ret.IsJust() ? ret.FromJust() : isolate_.is_execution_terminating());\n\n(or similar in multiple lines, if you prefer that)",
+      "revId": "ef4cf2ef1c3d0b4e9964fa97991523e2bd68244b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
