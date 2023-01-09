@@ -16,6 +16,23 @@
       "message": "PTAL, as discussed, pretty trivial.",
       "revId": "be9c036e4481ab4a5ee12b073370e1ee2afb3030",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "508e087a_c95d6abe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-09T14:44:54Z",
+      "side": 1,
+      "message": "Looks good, but as far as I can see, this also allows @export for struct methods, which won\u0027t really work. So maybe an error message for this case would be good? You could use `Callable::ShouldGenerateExternalCode` to check if we even generate CSA for the method and warn otherwise.",
+      "revId": "be9c036e4481ab4a5ee12b073370e1ee2afb3030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
