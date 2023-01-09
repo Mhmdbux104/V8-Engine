@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c8440853_b63b7edc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-09T06:28:05Z",
+      "side": 1,
+      "message": "Michael, please TBR - still interested in a review, just want to proceed with the CL chain.",
+      "revId": "3730cac5b4371d64da6cf84f9553c70a9c123316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c23f1478_54814f9c",
         "filename": "bazel/defs.bzl",
         "patchSetId": 10
@@ -65,6 +82,30 @@
       "writtenOn": "2023-01-05T15:57:51Z",
       "side": 1,
       "message": "The const overload is pretty subtle, maybe add a comment here?",
+      "range": {
+        "startLine": 914,
+        "startChar": 7,
+        "endLine": 914,
+        "endChar": 25
+      },
+      "revId": "3730cac5b4371d64da6cf84f9553c70a9c123316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32d07bb_ace308ff",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-09T06:28:05Z",
+      "side": 1,
+      "message": "Good idea. I\u0027ll squash it in the followup CL - I\u0027m afraid any change here will make gerrit remove the +1s....",
+      "parentUuid": "63275ecf_ca66e69b",
       "range": {
         "startLine": 914,
         "startChar": 7,
