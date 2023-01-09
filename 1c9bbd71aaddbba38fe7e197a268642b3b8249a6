@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06999edc_267a6830",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-09T19:58:17Z",
+      "side": 1,
+      "message": "This could be the next candidate, if https://crrev.com/c/4147788 sticks.",
+      "revId": "1c9bbd71aaddbba38fe7e197a268642b3b8249a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
