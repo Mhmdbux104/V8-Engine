@@ -22,6 +22,30 @@
       },
       "revId": "aa68054f473875e7b40f885ef8d7ae46d7429c4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fec41ff_ac847af7",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-09T16:11:05Z",
+      "side": 0,
+      "message": "yeah, rebase error.",
+      "parentUuid": "9fd937e3_ac76ee79",
+      "range": {
+        "startLine": 1081,
+        "startChar": 0,
+        "endLine": 1096,
+        "endChar": 3
+      },
+      "revId": "aa68054f473875e7b40f885ef8d7ae46d7429c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
