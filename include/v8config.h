@@ -346,6 +346,7 @@ path. Add it with -I<path> to the command line
 # define V8_HAS_ATTRIBUTE_NONNULL (__has_attribute(nonnull))
 # define V8_HAS_ATTRIBUTE_NOINLINE (__has_attribute(noinline))
 # define V8_HAS_ATTRIBUTE_UNUSED (__has_attribute(unused))
+# define V8_HAS_ATTRIBUTE_PRESERVE_ALL (__has_attribute(preserve_all))
 # define V8_HAS_ATTRIBUTE_VISIBILITY (__has_attribute(visibility))
 # define V8_HAS_ATTRIBUTE_WARN_UNUSED_RESULT \
     (__has_attribute(warn_unused_result))
@@ -503,6 +504,17 @@ path. Add it with -I<path> to the command line
 # define V8_NOINLINE /* NOT SUPPORTED */
 #endif
 
+// A macro used to change the calling conventions to preserve all registers (no
+// caller-saved registers). Use this for cold functions called from hot
+// functions.
+// Note: The attribute is considered experimental, so apply with care.
+// Use like:
+//   V8_NOINLINE void V8_PRESERVE_ALL UnlikelyMethod();
+#if V8_HAS_ATTRIBUTE_PRESERVE_ALL
+# define V8_PRESERVE_ALL __attribute__((preserve_all))
+#else
+# define V8_PRESERVE_ALL /* NOT SUPPORTED */
+#endif
 
 // A macro (V8_DEPRECATED) to mark classes or functions as deprecated.
 #if defined(V8_DEPRECATION_WARNINGS)
