@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23222f4_fa54ad1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-09T16:31:45Z",
+      "side": 1,
+      "message": "Looks like cbruni@ is OOO this week. Adam, are you comfortable reviewing this?",
+      "revId": "34d4ecd1ddc44e80a0025d6c118a0b7e8ae5dd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
