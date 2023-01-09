@@ -185,6 +185,25 @@ T SilenceNaN(T x) {
   return x - x;
 }
 
+bool OwnedByWord32Op(Node* const node) {
+  for (Node* const use : node->uses()) {
+    switch (use->opcode()) {
+      case IrOpcode::kWord32Equal:
+      case IrOpcode::kInt32LessThan:
+      case IrOpcode::kInt32LessThanOrEqual:
+      case IrOpcode::kUint32LessThan:
+      case IrOpcode::kUint32LessThanOrEqual:
+#define Word32Op(Name) case IrOpcode::k##Name:
+        MACHINE_BINOP_32_LIST(Word32Op)
+#undef Word32Op
+        break;
+      default:
+        return false;
+    }
+  }
+  return true;
+}
+
 }  // namespace
 
 MachineOperatorReducer::MachineOperatorReducer(
@@ -1053,7 +1072,8 @@ Reduction MachineOperatorReducer::ReduceTruncateInt64ToInt32(Node* node) {
   Int64Matcher m(node->InputAt(0));
   if (m.HasResolvedValue())
     return ReplaceInt32(static_cast<int32_t>(m.ResolvedValue()));
-  if (m.IsChangeInt32ToInt64()) return Replace(m.node()->InputAt(0));
+  if (m.IsChangeInt32ToInt64() || m.IsChangeUint32ToUint64())
+    return Replace(m.node()->InputAt(0));
   // TruncateInt64ToInt32(BitcastTaggedToWordForTagAndSmiBits(Load(x))) =>
   // Load(x)
   // where the new Load uses Int32 rather than the tagged representation.
@@ -1084,6 +1104,8 @@ Reduction MachineOperatorReducer::ReduceTruncateInt64ToInt32(Node* node) {
       }
     }
   }
+  // Word32Op automatically truncate int64 to int32.
+  if (OwnedByWord32Op(node)) return Replace(node->InputAt(0));
   return NoChange();
 }
 
