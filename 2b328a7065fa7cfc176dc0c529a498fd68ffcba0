@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a39d63e_faeea91b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-09T23:25:32Z",
+      "side": 1,
+      "message": "Jakob, PTAL. Shared constructors currently aren\u0027t correctly setting the `has_non_instance_prototype` bit.\n\nLuis, these tests would need to be updated with the @@hasInstance support you\u0027re implementing.",
+      "revId": "2b328a7065fa7cfc176dc0c529a498fd68ffcba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
