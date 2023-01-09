@@ -51,6 +51,24 @@
       "parentUuid": "70c7c7cb_a819e482",
       "revId": "ef4cf2ef1c3d0b4e9964fa97991523e2bd68244b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56efbe42_ec7a8723",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6214,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-09T14:03:59Z",
+      "side": 1,
+      "message": "It feels like there is a risk of silently dropping an error here. There is also something about pending exceptions in the code (called via `RETURN_ON_FAILED_EXECUTION_PRIMITIVE(bool)`):\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/api/api-macros.h;l\u003d139;drc\u003d28b2ecfc42e06110bff4932773c30caab79847a1\n\nIf this would ever happen, we would have to handle it, instead of just continuing. So I think there is value in getting a signal if we ever see a case of a `Nothing` return without being in a terminating situation.",
+      "parentUuid": "24753ad3_c7670210",
+      "revId": "ef4cf2ef1c3d0b4e9964fa97991523e2bd68244b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
