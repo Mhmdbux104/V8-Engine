@@ -52,16 +52,13 @@ struct DijkstraWriteBarrierPolicy {
   V8_INLINE static void WriteBarrier(WriteBarrier::Type type,
                                      const WriteBarrier::Params& params,
                                      const void* slot, const void* value) {
-    switch (type) {
-      case WriteBarrier::Type::kGenerational:
-        WriteBarrier::GenerationalBarrier<
-            WriteBarrier::GenerationalBarrierType::kPreciseSlot>(params, slot);
-        break;
-      case WriteBarrier::Type::kMarking:
-        WriteBarrier::DijkstraMarkingBarrier(params, value);
-        break;
-      case WriteBarrier::Type::kNone:
-        break;
+    if (V8_LIKELY(type == WriteBarrier::Type::kNone)) {
+      return;
+    } else if (type == WriteBarrier::Type::kGenerational) {
+      WriteBarrier::GenerationalBarrier<
+          WriteBarrier::GenerationalBarrierType::kPreciseSlot>(params, slot);
+    } else if (type == WriteBarrier::Type::kMarking) {
+      WriteBarrier::DijkstraMarkingBarrier(params, value);
     }
   }
 };

@@ -116,28 +116,31 @@ class V8_EXPORT WriteBarrier final {
   using WriteBarrierTypePolicy = WriteBarrierTypeForNonCagedHeapPolicy;
 #endif  // !CPPGC_CAGED_HEAP
 
-  static void DijkstraMarkingBarrierSlow(const void* value);
-  static void DijkstraMarkingBarrierSlowWithSentinelCheck(const void* value);
-  static void DijkstraMarkingBarrierRangeSlow(HeapHandle& heap_handle,
-                                              const void* first_element,
-                                              size_t element_size,
-                                              size_t number_of_elements,
-                                              TraceCallback trace_callback);
-  static void SteeleMarkingBarrierSlow(const void* value);
-  static void SteeleMarkingBarrierSlowWithSentinelCheck(const void* value);
+  static V8_NOINLINE void V8_PRESERVE_MOST
+  DijkstraMarkingBarrierSlow(const void* value);
+  static V8_NOINLINE void V8_PRESERVE_MOST
+  DijkstraMarkingBarrierSlowWithSentinelCheck(const void* value);
+  static V8_NOINLINE void V8_PRESERVE_MOST DijkstraMarkingBarrierRangeSlow(
+      HeapHandle& heap_handle, const void* first_element, size_t element_size,
+      size_t number_of_elements, TraceCallback trace_callback);
+  static V8_NOINLINE void V8_PRESERVE_MOST
+  SteeleMarkingBarrierSlow(const void* value);
+  static V8_NOINLINE void V8_PRESERVE_MOST
+  SteeleMarkingBarrierSlowWithSentinelCheck(const void* value);
 
 #if defined(CPPGC_YOUNG_GENERATION)
   static CagedHeapLocalData& GetLocalData(HeapHandle&);
-  static void GenerationalBarrierSlow(const CagedHeapLocalData& local_data,
-                                      const AgeTable& age_table,
-                                      const void* slot, uintptr_t value_offset,
-                                      HeapHandle* heap_handle);
-  static void GenerationalBarrierForUncompressedSlotSlow(
+  static V8_NOINLINE void V8_PRESERVE_MOST GenerationalBarrierSlow(
       const CagedHeapLocalData& local_data, const AgeTable& age_table,
       const void* slot, uintptr_t value_offset, HeapHandle* heap_handle);
-  static void GenerationalBarrierForSourceObjectSlow(
-      const CagedHeapLocalData& local_data, const void* object,
-      HeapHandle* heap_handle);
+  static V8_NOINLINE void V8_PRESERVE_MOST
+  GenerationalBarrierForUncompressedSlotSlow(
+      const CagedHeapLocalData& local_data, const AgeTable& age_table,
+      const void* slot, uintptr_t value_offset, HeapHandle* heap_handle);
+  static V8_NOINLINE void V8_PRESERVE_MOST
+  GenerationalBarrierForSourceObjectSlow(const CagedHeapLocalData& local_data,
+                                         const void* object,
+                                         HeapHandle* heap_handle);
 #endif  // CPPGC_YOUNG_GENERATION
 
   static AtomicEntryFlag write_barrier_enabled_;
