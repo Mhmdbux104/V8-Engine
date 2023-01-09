@@ -1243,15 +1243,30 @@ void Thread::SetThreadLocal(LocalStorageKey key, void* value) {
 // static
 Stack::StackSlot Stack::GetStackStart() {
   pthread_attr_t attr;
-  int error = pthread_getattr_np(pthread_self(), &attr);
+  pthread_t self = pthread_self();
+  unsigned long long id = self;
+  fprintf(stdout, "!!! GetStackStart, self=%llx, start\n", id);
+  fflush(stdout);
+  fprintf(stderr, "!!! GetStackStart, self=%llx, start\n", id);
+  int error = pthread_getattr_np(self, &attr);
   if (!error) {
-    void* base;
-    size_t size;
+    void* base = nullptr;
+    size_t size = 0;
     error = pthread_attr_getstack(&attr, &base, &size);
-    CHECK(!error);
+    fprintf(stdout, "!!! GetStackStart, self=%llx, error? %d\n", id, error);
+    fflush(stdout);
+    fprintf(stderr, "!!! GetStackStart, self=%llx, error? %d\n", id, error);
+    //!!! CHECK(!error);
     pthread_attr_destroy(&attr);
-    return reinterpret_cast<uint8_t*>(base) + size;
+    auto result = reinterpret_cast<uint8_t*>(base) + size;
+    fprintf(stdout, "!!! GetStackStart, self=%llx, return %p\n", id, result);
+    fflush(stdout);
+    fprintf(stderr, "!!! GetStackStart, self=%llx, return %p\n", id, result);
+    return result;
   }
+  fprintf(stdout, "!!! GetStackStart, self=%llx, error! %d\n", id, error);
+  fflush(stdout);
+  fprintf(stderr, "!!! GetStackStart, self=%llx, error! %d\n", id, error);
 
 #if defined(V8_LIBC_GLIBC)
   // pthread_getattr_np can fail for the main thread. In this case
