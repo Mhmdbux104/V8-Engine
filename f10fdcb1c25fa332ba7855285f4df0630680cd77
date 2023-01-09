@@ -16,6 +16,63 @@
       "message": "Hm, looks like we need to be careful about alignment issues. Good that I added the assertion. I\u0027ll take a look on Monday.",
       "revId": "f10fdcb1c25fa332ba7855285f4df0630680cd77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b34a6645_d1fb6cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-09T05:39:14Z",
+      "side": 1,
+      "message": "Looks good, thank you. I will wait with the +1 until you fix the alignment issue.",
+      "revId": "f10fdcb1c25fa332ba7855285f4df0630680cd77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b2f9ac_982af169",
+        "filename": "src/codegen/signature.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-09T05:39:14Z",
+      "side": 1,
+      "message": "At first when I read this code, I was surprised why you don\u0027t initialize `sig_` and `buffer_` directly in `AllocateSignatureStorage`, but I guess the reason is that you made `buffer_` a `const` pointer. Is it worth the extra complexity though?",
+      "range": {
+        "startLine": 72,
+        "startChar": 10,
+        "endLine": 73,
+        "endChar": 49
+      },
+      "revId": "f10fdcb1c25fa332ba7855285f4df0630680cd77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9375046c_a6b93858",
+        "filename": "src/codegen/signature.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-09T05:39:14Z",
+      "side": 1,
+      "message": "`zone_` is not used anywhere anymore in the code. We could just remove it.",
+      "revId": "f10fdcb1c25fa332ba7855285f4df0630680cd77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
