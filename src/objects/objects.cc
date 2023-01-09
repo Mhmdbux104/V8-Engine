@@ -4477,8 +4477,8 @@ void DescriptorArray::Sort() {
   // Index of the last node with children.
   int max_parent_index = (len / 2) - 1;
   for (int i = max_parent_index; i >= 0; --i) {
-    int parent_index = i;
     const uint32_t parent_hash = GetSortedKey(i).hash();
+    int parent_index = i;
     while (parent_index <= max_parent_index) {
       int child_index = 2 * parent_index + 1;
       uint32_t child_hash = GetSortedKey(child_index).hash();
