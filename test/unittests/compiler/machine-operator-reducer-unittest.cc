@@ -886,32 +886,26 @@ TEST_F(MachineOperatorReducerTest, Word32AndWithBitFields) {
     Reduction r1 = Reduce(
         graph()->NewNode(machine()->Word32And(), three_bits, single_bit_true));
     ASSERT_TRUE(r1.Changed());
-    EXPECT_THAT(
-        r1.replacement(),
-        IsWord32Equal(
-            IsWord32And(truncate_from_64_bit ? IsTruncateInt64ToInt32(p) : p,
-                        IsInt32Constant(7 | (1 << 4))),
-            IsInt32Constant(5 | (1 << 4))));
+    EXPECT_THAT(r1.replacement(),
+                IsWord32Equal(IsWord32And(p, IsInt32Constant(7 | (1 << 4))),
+                              IsInt32Constant(5 | (1 << 4))));
 
     Reduction r2 = Reduce(
         graph()->NewNode(machine()->Word32And(), single_bit_false, two_bits));
     ASSERT_TRUE(r2.Changed());
     EXPECT_THAT(
         r2.replacement(),
-        IsWord32Equal(
-            IsWord32And(truncate_from_64_bit ? IsTruncateInt64ToInt32(p) : p,
-                        IsInt32Constant((1 << 6) | (3 << 10))),
-            IsInt32Constant(2 << 10)));
+        IsWord32Equal(IsWord32And(p, IsInt32Constant((1 << 6) | (3 << 10))),
+                      IsInt32Constant(2 << 10)));
 
     Reduction const r3 = Reduce(graph()->NewNode(
         machine()->Word32And(), r1.replacement(), r2.replacement()));
     ASSERT_TRUE(r3.Changed());
     EXPECT_THAT(
         r3.replacement(),
-        IsWord32Equal(
-            IsWord32And(truncate_from_64_bit ? IsTruncateInt64ToInt32(p) : p,
-                        IsInt32Constant(7 | (1 << 4) | (1 << 6) | (3 << 10))),
-            IsInt32Constant(5 | (1 << 4) | (2 << 10))));
+        IsWord32Equal(IsWord32And(p, IsInt32Constant(7 | (1 << 4) | (1 << 6) |
+                                                     (3 << 10))),
+                      IsInt32Constant(5 | (1 << 4) | (2 << 10))));
   }
 }
 
