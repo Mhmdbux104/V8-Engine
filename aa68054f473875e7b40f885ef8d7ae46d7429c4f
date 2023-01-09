@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd937e3_ac76ee79",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1167225
+      },
+      "writtenOn": "2023-01-09T16:07:55Z",
+      "side": 0,
+      "message": "Shouldn\u0027t this be in the previous CL?",
+      "range": {
+        "startLine": 1081,
+        "startChar": 0,
+        "endLine": 1096,
+        "endChar": 3
+      },
+      "revId": "aa68054f473875e7b40f885ef8d7ae46d7429c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
