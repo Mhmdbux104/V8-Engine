@@ -33,6 +33,23 @@
       "message": "I\u0027d be happy to do a review, but I feel like it\u0027d be appropriate to have a reviewer from the Modern team (adding leszkes@ as a start) since it makes some fundamental design decisions I don\u0027t feel like I have authority over.",
       "revId": "34d4ecd1ddc44e80a0025d6c118a0b7e8ae5dd9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac7cbd9d_19132b20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-01-09T19:08:29Z",
+      "side": 1,
+      "message": "Code lgtm, but would like to wait for Leszek\u0027s review before landing.",
+      "revId": "34d4ecd1ddc44e80a0025d6c118a0b7e8ae5dd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
