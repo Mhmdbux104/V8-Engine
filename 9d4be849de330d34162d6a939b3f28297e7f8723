@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd489fe_1f73f347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-09T14:09:48Z",
+      "side": 1,
+      "message": "Great! I wonder if this CL already improves performance in some benchmarks. I thought that allocation in a zone is fast, but your measurements of the WasmCallDescriptor creation suggests otherwise. Do you think there are more opportunities to save allocations?",
+      "revId": "9d4be849de330d34162d6a939b3f28297e7f8723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
