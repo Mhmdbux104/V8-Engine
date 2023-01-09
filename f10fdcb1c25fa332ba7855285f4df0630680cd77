@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5a2df5_8a959e3f",
+        "filename": "src/codegen/signature.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-09T13:51:00Z",
+      "side": 1,
+      "message": "The `const` was not the reason, more a consequence of doing it right. But if you feel that that adds complexity, I removed it and set the fields in the constructor body now, fully avoiding the `AllocateSignatureStorage` method.",
+      "parentUuid": "33b2f9ac_982af169",
+      "range": {
+        "startLine": 72,
+        "startChar": 10,
+        "endLine": 73,
+        "endChar": 49
+      },
+      "revId": "f10fdcb1c25fa332ba7855285f4df0630680cd77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9375046c_a6b93858",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-01-09T05:39:14Z",
       "side": 1,
       "message": "`zone_` is not used anywhere anymore in the code. We could just remove it.",
+      "revId": "f10fdcb1c25fa332ba7855285f4df0630680cd77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5677b76_53af4f50",
+        "filename": "src/codegen/signature.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-09T13:51:00Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "9375046c_a6b93858",
       "revId": "f10fdcb1c25fa332ba7855285f4df0630680cd77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
