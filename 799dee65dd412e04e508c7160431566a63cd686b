@@ -16,6 +16,23 @@
       "message": "Copying test/mjsunit/compiler/typedarray-resizablearraybuffer.js to maglev directory and use %OptimizeMaglevOnNextCall",
       "revId": "799dee65dd412e04e508c7160431566a63cd686b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e22a4389_16052560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-09T15:29:45Z",
+      "side": 1,
+      "message": "PTAL again!",
+      "revId": "799dee65dd412e04e508c7160431566a63cd686b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
