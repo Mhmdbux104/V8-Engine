@@ -16,6 +16,41 @@
       "message": "mlippautz@ PTAL while dinfuehr@ is OOO.\n\nFor an explanation of the bug, see https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1403129#c18\n\nI see 2 ways to fix this:\n\n1) What this CL does.\n\n2) In the `WeakObjects::UpdateFooEphemerons` methods, pass in the mark compact collector and avoid forwarding ephemerons that shouldn\u0027t be marked. That approach is more involved, since it ties `WeakObjects` to the mark compact collector and it\u0027s also used in this reference summarizer thing.\n\nWDYT?",
       "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44293e8a_b2078572",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-01-09T14:04:54Z",
+      "side": 1,
+      "message": "I guess ideally we should filter ephemerons before pushing into that worklist and that seems to be what we are already doing (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/marking-visitor-inl.h;l\u003d1;drc\u003d8eb3bf43387d8f4d35a6007723ff68686d9a6b36;bpv\u003d1;bpt\u003d1?q\u003dmarking-visitor-inl.h\u0026ss\u003dchromium%2Fchromium%2Fsrc). Is the problem that we might promote young strings into the shared heap in a scavenger and that\u0027s why we have that problem then?",
+      "parentUuid": "2fc9a405_c341d475",
+      "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "747213b6_9a6e36a0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2627,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-01-09T14:04:54Z",
+      "side": 1,
+      "message": "Couldn\u0027t we use any object as key in a WeakMap? By default that would allow shared objects as well or is this restricted already? In that case we could update VisitEphemeronHashTable as well.",
+      "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
