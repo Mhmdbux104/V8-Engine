@@ -35,7 +35,7 @@
 #include "src/regexp/regexp-interpreter.h"
 #include "src/regexp/regexp-macro-assembler-arch.h"
 #include "src/regexp/regexp-stack.h"
-#include "src/strings/string-search.h"
+#include "src/strings/string-search-inl.h"
 #include "src/strings/unicode-inl.h"
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -980,6 +980,9 @@ ExternalReference ExternalReference::search_string_raw() {
   auto f = SearchStringRaw<SubjectChar, PatternChar>;
   return ExternalReference(Redirect(FUNCTION_ADDR(f)));
 }
+
+FUNCTION_REFERENCE(search_flat_string_in_cons_string,
+                   SearchFlatStringInConsStringRaw)
 
 FUNCTION_REFERENCE(jsarray_array_join_concat_to_sequential_string,
                    JSArray::ArrayJoinConcatToSequentialString)

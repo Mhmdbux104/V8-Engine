@@ -556,6 +556,10 @@ intptr_t SearchStringRaw(Isolate* isolate, const SubjectChar* subject_ptr,
   return SearchString(isolate, subject, pattern, start_index);
 }
 
+inline intptr_t SearchFlatStringInConsStringRaw(Isolate* isolate,
+                                                Address subject, Address search,
+                                                int start_index);
+
 }  // namespace internal
 }  // namespace v8
 

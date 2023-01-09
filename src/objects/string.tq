@@ -324,6 +324,8 @@ extern macro StringBuiltinsAssembler::SearchTwoByteStringInOneByteString(
     RawPtr<char8>, intptr, RawPtr<char16>, intptr, intptr): intptr;
 extern macro StringBuiltinsAssembler::SearchOneByteInOneByteString(
     RawPtr<char8>, intptr, RawPtr<char8>, intptr): intptr;
+extern macro StringBuiltinsAssembler::SearchFlatInConstString(
+    ConsString, String, intptr): intptr;
 
 macro AbstractStringIndexOf(
     subject: RawPtr<char16>, subjectLen: intptr, search: RawPtr<char8>,
@@ -354,7 +356,7 @@ macro AbstractStringIndexOf(
 }
 
 struct AbstractStringIndexOfFunctor {
-  fromIndex: Smi;
+  fromIndex: intptr;
 }
 // Ideally, this would be a method of AbstractStringIndexOfFunctor, but
 // currently methods don't support templates.
@@ -363,12 +365,15 @@ macro Call<A: type, B: type>(
     searchStr: ConstSlice<B>): Smi {
   return Convert<Smi>(AbstractStringIndexOf(
       string.GCUnsafeStartPointer(), string.length,
-      searchStr.GCUnsafeStartPointer(), searchStr.length,
-      Convert<intptr>(self.fromIndex)));
+      searchStr.GCUnsafeStartPointer(), searchStr.length, self.fromIndex));
 }
 
+extern macro StringBuiltinsAssembler::ConsStringIndexOf(
+    RawPtr<char16>, intptr, RawPtr<char8>, intptr, intptr): intptr;
+
 macro AbstractStringIndexOf(implicit context: Context)(
-    string: String, searchString: String, fromIndex: Smi): Smi {
+    string: String, searchString: String, fromIndex: Smi,
+    tryAvoidFlattening: constexpr bool): Smi {
   // Special case the empty string.
   const searchStringLength = searchString.length_intptr;
   const stringLength = string.length_intptr;
@@ -383,11 +388,29 @@ macro AbstractStringIndexOf(implicit context: Context)(
     return -1;
   }
 
+  const flatSearchString = Flatten(searchString);
+  if (tryAvoidFlattening) {
+    typeswitch (string) {
+      case (cons: ConsString): {
+        if (!cons.IsFlat()) {
+          // Try to find the string in the cons string without flattening.
+          const index: intptr = SearchFlatInConstString(
+              cons, flatSearchString, SmiUntag(fromIndex));
+          // A return value of -2 is a bailout, meaning that we have to flatten
+          // the cons string after all.
+          if (index != -2) return Convert<Smi>(index);
+        }
+      }
+      case (String): {
+      }
+    }
+  }
   return TwoStringsToSlices<Smi>(
-      string, searchString, AbstractStringIndexOfFunctor{fromIndex: fromIndex});
+      string, flatSearchString,
+      AbstractStringIndexOfFunctor{fromIndex: SmiUntag(fromIndex)});
 }
 
 builtin StringIndexOf(implicit context: Context)(
     s: String, searchString: String, start: Smi): Smi {
-  return AbstractStringIndexOf(s, searchString, SmiMax(start, 0));
+  return AbstractStringIndexOf(s, searchString, SmiMax(start, 0), true);
 }

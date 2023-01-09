@@ -123,6 +123,24 @@ TNode<IntPtrT> StringBuiltinsAssembler::SearchOneByteInOneByteString(
                          start_position);
       });
 }
+TNode<IntPtrT> StringBuiltinsAssembler::SearchFlatInConstString(
+    const TNode<ConsString> subject_ptr, const TNode<String> search_ptr,
+    const TNode<IntPtrT> start_position) {
+  const TNode<ExternalReference> function_addr =
+      ExternalConstant(ExternalReference::search_flat_string_in_cons_string());
+  const TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
+  MachineType type_ptr = MachineType::Pointer();
+  MachineType type_taggedptr = MachineType::TaggedPointer();
+  MachineType type_intptr = MachineType::IntPtr();
+
+  return UncheckedCast<IntPtrT>(CallCFunction(
+      function_addr, type_intptr, std::make_pair(type_ptr, isolate_ptr),
+      std::make_pair(type_taggedptr, subject_ptr),
+      std::make_pair(type_taggedptr, search_ptr),
+      std::make_pair(type_intptr, start_position)));
+}
 
 void StringBuiltinsAssembler::GenerateStringEqual(TNode<String> left,
                                                   TNode<String> right,
@@ -1078,22 +1096,6 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
 
   const TNode<Smi> match_end_index =
       SmiAdd(match_start_index, SmiFromIntPtr(search_length));
-
-  TVARIABLE(String, var_result, EmptyStringConstant());
-
-  // Compute the prefix.
-  {
-    Label next(this);
-
-    GotoIf(SmiEqual(match_start_index, smi_zero), &next);
-    const TNode<String> prefix =
-        CAST(CallBuiltin(Builtin::kStringSubstring, context, subject_string,
-                         IntPtrConstant(0), SmiUntag(match_start_index)));
-    var_result = prefix;
-
-    Goto(&next);
-    BIND(&next);
-  }
 
   // Compute the string to replace with.
   TVARIABLE(String, var_replacement);
