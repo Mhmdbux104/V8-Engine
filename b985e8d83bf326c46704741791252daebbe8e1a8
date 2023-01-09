@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efcc2df7_385fd861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-01-09T15:15:54Z",
+      "side": 1,
+      "message": "Hm, could be that the CC doesn\u0027t work with .plt indirected calls... Can we maybe gate it behind `!IS_COMPONENT_BUILD()`?",
+      "revId": "b985e8d83bf326c46704741791252daebbe8e1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
