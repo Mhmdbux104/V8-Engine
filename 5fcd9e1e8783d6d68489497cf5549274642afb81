@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76564761_827cba81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1567323
+      },
+      "writtenOn": "2023-01-09T03:26:58Z",
+      "side": 1,
+      "message": "Zone Realties Nagpur",
+      "revId": "5fcd9e1e8783d6d68489497cf5549274642afb81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
