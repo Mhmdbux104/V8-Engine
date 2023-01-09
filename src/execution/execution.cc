@@ -481,9 +481,9 @@ MaybeHandle<Object> InvokeWithTryCatch(Isolate* isolate,
   // creating message objects during stack overflow we shouldn't
   // capture messages.
   {
-    v8::TryCatch catcher(reinterpret_cast<v8::Isolate*>(isolate));
-    catcher.SetVerbose(false);
-    catcher.SetCaptureMessage(false);
+    // v8::TryCatch catcher(reinterpret_cast<v8::Isolate*>(isolate));
+    // catcher.SetVerbose(false);
+    // catcher.SetCaptureMessage(false);
 
     maybe_result = Invoke(isolate, params);
 
@@ -494,9 +494,11 @@ MaybeHandle<Object> InvokeWithTryCatch(Isolate* isolate,
         is_termination = true;
       } else {
         if (params.exception_out != nullptr) {
-          DCHECK(catcher.HasCaught());
-          DCHECK(isolate->external_caught_exception());
-          *params.exception_out = v8::Utils::OpenHandle(*catcher.Exception());
+          // DCHECK(catcher.HasCaught());
+          // DCHECK(isolate->external_caught_exception());
+          // *params.exception_out =
+          // v8::Utils::OpenHandle(*catcher.Exception());
+          *params.exception_out = handle(isolate->pending_exception(), isolate);
         }
         if (params.message_handling == Execution::MessageHandling::kReport) {
           isolate->OptionalRescheduleException(true);
