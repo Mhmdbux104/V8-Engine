@@ -16,6 +16,24 @@
       "message": "See my comments on https://chromium-review.googlesource.com/c/v8/v8/+/4054006: I think it would be better to do this in `MachineOperatorReducer`.",
       "revId": "a84bed2226feab56e1f8c143315f09abe6656f08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d76f25f_0195c930",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-01-09T05:50:52Z",
+      "side": 1,
+      "message": "Done but please see my comment in `src/compiler/machine-graph-verifier.cc`",
+      "parentUuid": "b6b0faf6_4504744c",
+      "revId": "a84bed2226feab56e1f8c143315f09abe6656f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
