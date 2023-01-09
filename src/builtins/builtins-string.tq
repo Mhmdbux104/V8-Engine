@@ -253,8 +253,7 @@ builtin StringCharAt(implicit context: Context)(
   return StringFromSingleCharCode(code);
 }
 
-@export
-macro ReplaceInString(implicit context: Context)(
+macro ReplaceInStringWithSubstring(implicit context: Context)(
     subject: String, replacement: String, matchStartIndex: Smi,
     matchEndIndex: Smi): String {
   let returnVal = replacement;
@@ -270,6 +269,156 @@ macro ReplaceInString(implicit context: Context)(
                   subject.length_uintptr);
   }
   return returnVal;
+}
+
+// Attempts to perform a replacement in a ConsString as in-place as possible,
+// i.e. without flattening, and not copying untouched parts of the ConsString.
+//
+// This is a tree transformation that transforms:
+//
+//           C1                    C1'
+//          /  \                  /  \
+//       C2      C3     -->    C2      C3'
+//      /  \    /  \          /  \    /  \
+//     S1  S2  S3  S4        S1  S2  C4  S4
+//                                  /  \
+//                                 C5  S3_s
+//                                /  \
+//                             S3_p   R
+//
+// where the match is in S3, the replacement is R, and S3_p/s are the
+// prefix/suffix of S3. Note that C2 is unchanged, and the contents of S1, S2,
+// and S4 do not need to be read or (most importantly) flattened.
+//
+// This works especially well when chaining multiple replacements, in which case
+// S3 will already be a substring of a larger original string, and S3_p/s will
+// become other substrings, making the entire cons tree a tree of substrings
+// rather than repeated flattened copies.
+@export
+macro TryInPlaceReplaceInConsString(implicit context: Context)(
+    subject: String, replacement: String, matchStartIndex: Smi,
+    matchEndIndex: Smi): String labels Bailout {
+  const consSubject = Cast<ConsString>(subject) otherwise Bailout;
+  // We can't in-place replace flat ConsStrings, we'll break the flatness
+  // invariant.
+  if (consSubject.IsFlat()) goto Bailout;
+
+  const matchLength = SmiToInt32(matchEndIndex - matchStartIndex);
+  const replacementLength = replacement.length;
+  const lengthDiff = replacementLength - matchLength;
+
+  // If the new length isn't big enough for a ConsString, bail out.
+  if (consSubject.length + lengthDiff < kConsStringMinLength) goto Bailout;
+
+  // If both the subject and replacement have the same byteness (either one- or
+  // two- byte), the byteness won't change, so the replaced string will have the
+  // same map as the subject. Otherwise, one of the two must be two-byte, so use
+  // the two-byte ConsString map.
+  const newMap = replacement.IsOneByteRepresentation() ==
+          subject.IsOneByteRepresentation() ?
+      subject.map :
+      kConsStringMap;
+
+  // Create the result string as a copy of the subject string, with the new
+  // length.
+  const result = new ConsString{
+    map: newMap,
+    raw_hash_field: kNameEmptyHashField,
+    length: consSubject.length + lengthDiff,
+    first: consSubject.first,
+    second: consSubject.second
+  };
+
+  // Walk the ConsString tree until we hit the segment with matchStartIndex.
+  let current = result;
+  let searchIndex = matchStartIndex;
+  while (true) {
+    // Make sure we haven't invalidated the flatness invariant by trying to
+    // visit a flat string.
+    dcheck(!current.IsFlat());
+
+    // Check whether the match is in the left or right side of the ConsString.
+    let next: String;
+    const first = current.first;
+    const inFirst = searchIndex < first.length_smi;
+    if (inFirst) {
+      next = first;
+    } else {
+      searchIndex -= first.length_smi;
+      next = current.second;
+    }
+    // The match must be entirely within this string, an invariant provided by
+    // the indexOf builtin -- otherwise the in-place replacement would be much
+    // more complex.
+    dcheck(SmiToInt32(searchIndex) + matchLength < next.length);
+
+    try {
+      const consNext = Cast<ConsString>(next) otherwise DoReplacement;
+      // We can't in-place replace flat ConsStrings, we'll break the flatness
+      // invariant, but we _can_ just grab the flattened string and use that as
+      // the terminal segment (same as if it had not been a ConsString at all).
+      if (consNext.IsFlat()) {
+        next = consNext.first;
+        goto DoReplacement;
+      }
+      // If replacing within this ConsString would drop it below the min length,
+      // terminate the iteration and do the replacement.
+      // TODO(leszeks): This will flatten the ConsString, substring it (copying
+      // the contents since they'll be too small for a slice), and then add the
+      // results together into another SeqString (since the addition won't
+      // create ConsStrings by construction). We could probably avoid all these
+      // intermediate allocations by writing from the ConsString and replacement
+      // string directly into a new SeqString.
+      if (consNext.length + lengthDiff < kConsStringMinLength) {
+        goto DoReplacement;
+      }
+
+      // Otherwise, continue the iteration, creating a new copy of the string
+      // and replacing the old `next` string in the parent with the copy.
+      const newNext = new ConsString{
+        map: newMap,
+        raw_hash_field: kNameEmptyHashField,
+        length: consNext.length + lengthDiff,
+        first: consNext.first,
+        second: consNext.second
+      };
+      if (inFirst) {
+        current.first = newNext;
+      } else {
+        current.second = newNext;
+      }
+      current = newNext;
+    } label DoReplacement {
+      // Terminate the iteration when we've found a flat string (or a string
+      // that needs flattening), and do the standard substring-based replacement
+      // on this terminal string, adjusting the match start/end indices as
+      // appropriate. Then, replace the appropriate field in the parent and
+      // return the overall result.
+      const newNext = ReplaceInStringWithSubstring(
+          next, replacement, searchIndex,
+          searchIndex + SmiFromInt32(matchLength));
+      if (inFirst) {
+        current.first = newNext;
+      } else {
+        current.second = newNext;
+      }
+      return result;
+    }
+  }
+  unreachable;
+}
+
+@export
+macro ReplaceInString(implicit context: Context)(
+    subject: String, replacement: String, matchStartIndex: Smi,
+    matchEndIndex: Smi): String {
+  try {
+    return TryInPlaceReplaceInConsString(
+        subject, replacement, matchStartIndex, matchEndIndex) otherwise Bailout;
+  } label Bailout {
+    return ReplaceInStringWithSubstring(
+        subject, replacement, matchStartIndex, matchEndIndex);
+  }
 }
 }
 
