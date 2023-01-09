@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbda1cc_8cf160f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-09T16:19:04Z",
+      "side": 1,
+      "message": "a",
+      "revId": "b86d7827f2e525fe67f5cf20e086b39483d112dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3afd483_3e03ff27",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-01-09T16:15:32Z",
       "side": 1,
       "message": "This could be made faster using the information from the Boyer–Moore–Horspool table. If the last character has a shift of `search.length()`, the whole loop is not necessary.",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 57
+      },
+      "revId": "b86d7827f2e525fe67f5cf20e086b39483d112dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43327f20_349c5888",
+        "filename": "src/strings/string-search-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-09T16:19:04Z",
+      "side": 1,
+      "message": "Can you elaborate? I don\u0027t see how the loop could be skipped given that we at least have to check the first character for each possible suffix.",
+      "parentUuid": "c3afd483_3e03ff27",
       "range": {
         "startLine": 62,
         "startChar": 4,
