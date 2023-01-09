@@ -63,6 +63,30 @@
       },
       "revId": "9a7b40c4de51664db22d76c0f96a6309819b194b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4c43f9_87b977cb",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-09T17:49:21Z",
+      "side": 1,
+      "message": "I just attached this comment to a random location, not related to this file. Looks like you added a test so marking this as resolved.",
+      "parentUuid": "8f1d8999_fefb9e02",
+      "range": {
+        "startLine": 1447,
+        "startChar": 1,
+        "endLine": 1447,
+        "endChar": 2
+      },
+      "revId": "9a7b40c4de51664db22d76c0f96a6309819b194b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
