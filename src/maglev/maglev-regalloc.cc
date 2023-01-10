@@ -24,6 +24,7 @@
 #include "src/maglev/maglev-ir-inl.h"
 #include "src/maglev/maglev-ir.h"
 #include "src/maglev/maglev-regalloc-data.h"
+#include "src/zone/zone-containers.h"
 
 #ifdef V8_TARGET_ARCH_ARM64
 #include "src/codegen/arm64/register-arm64.h"
@@ -446,7 +447,7 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
         DCHECK(phi->owner().is_receiver());
         // The receiver is a special case for a fairly silly reason:
         // OptimizedFrame::Summarize requires the receiver (and the function)
-        // to be in a stack slot, since it's value must be available even
+        // to be in a stack slot, since its value must be available even
         // though we're not deoptimizing (and thus register states are not
         // available).
         //
@@ -470,7 +471,7 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
         // a DCHECK.
         if (!phi->has_valid_live_range()) continue;
         if (phi->result().operand().IsAllocated()) continue;
-        // We assume that Phis are always untagged, and so are always allocated
+        // We assume that Phis are always tagged, and so are always allocated
         // in a general register.
         if (!general_registers_.UnblockedFreeIsEmpty()) {
           compiler::AllocatedOperand allocation =
@@ -1781,6 +1782,7 @@ void StraightForwardRegisterAllocator::InitializeRegisterValues(
 }
 
 #ifdef DEBUG
+
 bool StraightForwardRegisterAllocator::IsInRegister(
     MergePointRegisterState& target_state, ValueNode* incoming) {
   bool found = false;
@@ -1797,7 +1799,35 @@ bool StraightForwardRegisterAllocator::IsInRegister(
   }
   return found;
 }
-#endif
+
+// Returns true if {target} is forward-reachable from {current}.
+bool StraightForwardRegisterAllocator::IsForwardReachable(
+    BasicBlock* start_block, NodeIdT target_id) {
+  ZoneQueue<BasicBlock*> queue(compilation_info_->zone());
+  ZoneSet<BasicBlock*> seen(compilation_info_->zone());
+  while (!queue.empty()) {
+    BasicBlock* curr = queue.front();
+    queue.pop();
+
+    if (curr->contains_node(target_id)) return true;
+
+    for (BasicBlock* succ : curr->successors()) {
+      if (seen.find(succ) != seen.end()) continue;
+      if (succ->first_id() > curr->first_id()) {
+        seen.insert(succ);
+        queue.push(succ);
+      } else {
+        // {succ} is earlier than {curr} in the graph, which means that {curr}
+        // ends with a JumpLoop. We ignore {succ}, as we are only interested in
+        // checking if {target_id} is **forward** reachable from {start_block}.
+        DCHECK(curr->control_node()->Is<JumpLoop>());
+      }
+    }
+  }
+  return false;
+}
+
+#endif  //  DEBUG
 
 void StraightForwardRegisterAllocator::InitializeBranchTargetRegisterValues(
     ControlNode* source, BasicBlock* target) {
@@ -1928,7 +1958,9 @@ void StraightForwardRegisterAllocator::MergeRegisterValues(ControlNode* control,
       // If there's a value in the incoming state, that value is either
       // already spilled or in another place in the merge state.
       if (incoming != nullptr && !incoming->is_loadable()) {
-        DCHECK(IsInRegister(target_state, incoming));
+        // If incoming isn't accessible in the merge state, we must be in a
+        // liveness hole for incoming.
+        DCHECK(!IsForwardReachable(target, incoming->next_use()));
       }
       return;
     }
