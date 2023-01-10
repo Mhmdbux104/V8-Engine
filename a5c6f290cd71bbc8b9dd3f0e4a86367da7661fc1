@@ -39,6 +39,30 @@
       },
       "revId": "a5c6f290cd71bbc8b9dd3f0e4a86367da7661fc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba4c535_03753022",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-01-10T12:47:57Z",
+      "side": 1,
+      "message": "The idea is that we want to add a `TypeInferenceReducer` to the bottom of the stack when running the verification, because it computes the types and verifies them. However, we don\u0027t want to do that if the stack already contains one, that\u0027s why we build the `impl_with_verification_t` conditionally. We also have to adapt the arguments if we added a `TypeInferenceReducer`, because this requires a `TypeInferenceReducerArgs` in the tuple.\n\nI added a comment. Does this help?",
+      "parentUuid": "a9eea29d_5d110d19",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 16
+      },
+      "revId": "a5c6f290cd71bbc8b9dd3f0e4a86367da7661fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
