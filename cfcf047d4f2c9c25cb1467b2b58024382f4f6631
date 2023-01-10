@@ -16,6 +16,46 @@
       "message": "PTAL,\nleszeks @ codegen/*\ndmercadier @ compiler/*",
       "revId": "cfcf047d4f2c9c25cb1467b2b58024382f4f6631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7544581d_1090ca29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-10T12:44:12Z",
+      "side": 1,
+      "message": "src/compiler LGTM :)",
+      "revId": "cfcf047d4f2c9c25cb1467b2b58024382f4f6631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83222cee_e17d36b7",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-10T12:44:12Z",
+      "side": 1,
+      "message": "nit: Could you use the same style for both functions: either if/else in both, or \"if(){return}\" in both?",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 0
+      },
+      "revId": "cfcf047d4f2c9c25cb1467b2b58024382f4f6631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
