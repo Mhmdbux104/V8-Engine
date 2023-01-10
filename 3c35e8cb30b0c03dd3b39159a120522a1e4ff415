@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb7cb7a_834695d1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2206,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-10T14:35:13Z",
+      "side": 1,
+      "message": "We need to wait in case there were pages already taken by the concurrent sweeper.\nWe can split the waiting to a separate loop (i.e. first parallel iterate for all clients and then wait for all clients) to minimize the chances that there is something to wait for.",
+      "range": {
+        "startLine": 2206,
+        "startChar": 8,
+        "endLine": 2206,
+        "endChar": 56
+      },
+      "revId": "3c35e8cb30b0c03dd3b39159a120522a1e4ff415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15038bcb_2945725f",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-10T14:35:13Z",
+      "side": 1,
+      "message": "This was essentially the bug in the previously submitted version.\nPages in the shared heap belonged to a different memory allocator and thus weren\u0027t part of the page sets in the snapshot. When there is a shared heap, we need to snapshot its pages as well.",
+      "range": {
+        "startLine": 769,
+        "startChar": 14,
+        "endLine": 769,
+        "endChar": 43
+      },
+      "revId": "3c35e8cb30b0c03dd3b39159a120522a1e4ff415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
