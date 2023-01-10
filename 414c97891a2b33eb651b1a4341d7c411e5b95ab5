@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab3aa0a1_f23630ee",
+        "filename": "test/mjsunit/shared-memory/non-instance-prototype.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-10T20:14:33Z",
+      "side": 1,
+      "message": "Ha, good catch. 😊",
+      "parentUuid": "6b76a1d0_11459110",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "414c97891a2b33eb651b1a4341d7c411e5b95ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "517e91bb_631d9b97",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-10T09:36:37Z",
       "side": 1,
       "message": "`TestInstanceOf` itself doesn\u0027t do anything interesting. Have you verified that this inlines the four arrow functions?",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "414c97891a2b33eb651b1a4341d7c411e5b95ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a6f8f4_22407113",
+        "filename": "test/mjsunit/shared-memory/non-instance-prototype.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-10T20:14:33Z",
+      "side": 1,
+      "message": "Another great catch, originally `TestInstanceOf` were bare `instanceof` statements. I\u0027ve split this out into 4 functions and confirmed in the debugger that the check [1] in TF is hit.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-native-context-specialization.cc;l\u003d950;drc\u003db53f4d82479dbe1d4006acd193240845f9871cc6",
+      "parentUuid": "517e91bb_631d9b97",
       "range": {
         "startLine": 20,
         "startChar": 1,
