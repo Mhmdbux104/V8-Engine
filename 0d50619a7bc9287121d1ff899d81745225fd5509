@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "410cd02d_eca00f0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-10T10:34:21Z",
+      "side": 1,
+      "message": "I believe this was reverted incorrectly.\n1. The test does not use the --maglev flag, so it should be unrelated to this CL.\n2. The test continued to fail after the revert: https://ci.chromium.org/p/v8/builders/ci/V8%20Linux64%20TSAN%20-%20isolates\n\nDarius, PTAL!",
+      "revId": "0d50619a7bc9287121d1ff899d81745225fd5509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
