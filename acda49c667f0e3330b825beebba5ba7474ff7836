@@ -16,6 +16,58 @@
       "message": "I\u0027m having difficulty distinguishing the refactor here from the bug fix, which part has the behaviour change?",
       "revId": "acda49c667f0e3330b825beebba5ba7474ff7836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b71d7389_7468fc62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-10T15:30:50Z",
+      "side": 1,
+      "message": "I\u0027ve added two comments for where the bugfixes are.",
+      "parentUuid": "7c6a40b7_571e3c9a",
+      "revId": "acda49c667f0e3330b825beebba5ba7474ff7836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c32ef9e_50b028a6",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-10T15:30:50Z",
+      "side": 1,
+      "message": "This is the other bug fix.",
+      "revId": "acda49c667f0e3330b825beebba5ba7474ff7836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f25ba338_9b93143e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 16838,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-10T15:30:50Z",
+      "side": 1,
+      "message": "This is the bug fix. Previously the share value barrier manually checked for shared structs and shared arrays, and missed mutexes and conditions, which are also in shared space. The new superclass catches all of it.",
+      "revId": "acda49c667f0e3330b825beebba5ba7474ff7836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
