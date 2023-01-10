@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "1c9bbd71aaddbba38fe7e197a268642b3b8249a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a850dd_7cef39bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-01-10T10:38:11Z",
+      "side": 1,
+      "message": "lgtm. Michi has also suggested to apply the attribute on cold Oilpan allocation paths.",
+      "revId": "1c9bbd71aaddbba38fe7e197a268642b3b8249a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
