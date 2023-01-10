@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8ebbbe_929e13fd",
+        "filename": "src/compiler/backend/bitcast-elider.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-01-10T09:48:35Z",
+      "side": 1,
+      "message": "`TruncateInt64ToInt2` can also be used by Branch/Call/Store/TailCall, is it safe to elide all of them? (V8 test won\u0027t failed actually)",
+      "revId": "3270a681eb23fae0306cbbae8d89597ac44be0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c451fa1_f37d0a5e",
+        "filename": "src/compiler/backend/bitcast-elider.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-01-10T09:48:35Z",
+      "side": 1,
+      "message": "Does Jit code contain `TruncateInt64ToInt32` that can be elided? Currently BitcastElisionPhase is only run in builtin compilation.",
+      "revId": "3270a681eb23fae0306cbbae8d89597ac44be0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
