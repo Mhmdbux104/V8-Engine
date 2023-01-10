@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82889f1c_391afa3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-10T14:53:12Z",
+      "side": 1,
+      "message": "E.g. see here:\nhttps://clusterfuzz.com/crash-stats?block\u003dday\u0026days\u003d7\u0026end\u003d464822\u0026fuzzer\u003dochang_js_fuzzer\u0026group\u003dplatform\u0026number\u003dcount\u0026sort\u003dtotal_count\n\nThe cycle statistics are already bad, but now they are making an additional jump (x3?). Not sure if that was only attributed to the short time this CL was in. The stats are lagging a day behind usually.",
+      "parentUuid": "404d5d20_569107a0",
+      "revId": "6e1b9141ecb74bcd83eac7a1a5eb6cc0ea7bae40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b875deb6_12ec118c",
         "filename": "tools/testrunner/base_runner.py",
         "patchSetId": 2
