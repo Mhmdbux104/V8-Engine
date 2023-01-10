@@ -16,6 +16,7 @@
 
 #include <optional>
 
+#include "src/base/bounds.h"
 #include "src/base/small-vector.h"
 #include "src/base/strings.h"
 #include "src/base/v8-fallthrough.h"
@@ -2596,13 +2597,15 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   template <typename... InterfaceArgs>
   WasmFullDecoder(Zone* zone, const WasmModule* module,
                   const WasmFeatures& enabled, WasmFeatures* detected,
-                  const FunctionBody& body, InterfaceArgs&&... interface_args)
+                  const FunctionBody& body, uintptr_t max_memory_size,
+                  InterfaceArgs&&... interface_args)
       : WasmDecoder<ValidationTag, decoding_mode>(
             zone, module, enabled, detected, body.sig, body.start, body.end,
             body.offset),
         interface_(std::forward<InterfaceArgs>(interface_args)...),
         stack_(16, zone),
-        control_(16, zone) {}
+        control_(16, zone),
+        max_memory_size_(max_memory_size) {}
 
   ~WasmFullDecoder() {
     control_.Reset(this->compilation_zone_);
@@ -2891,6 +2894,8 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
 
   // Depth of the current try block.
   int32_t current_catch_ = -1;
+
+  uintptr_t max_memory_size_ = 0;
 
   static Value UnreachableValue(const uint8_t* pc) {
     return Value{pc, kWasmBottom};
@@ -4176,7 +4181,9 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     ValueType index_type = this->module_->is_memory64 ? kWasmI64 : kWasmI32;
     Value index = Peek(0, 0, index_type);
     Value result = CreateValue(type.value_type());
-    CALL_INTERFACE_IF_OK_AND_REACHABLE(LoadMem, type, imm, index, &result);
+    if (!CheckStaticallyOutOfBounds(type.size(), imm.offset)) {
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(LoadMem, type, imm, index, &result);
+    }
     Drop(index);
     Push(result);
     return prefix_len + imm.length;
@@ -4193,8 +4200,10 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     ValueType index_type = this->module_->is_memory64 ? kWasmI64 : kWasmI32;
     Value index = Peek(0, 0, index_type);
     Value result = CreateValue(kWasmS128);
-    CALL_INTERFACE_IF_OK_AND_REACHABLE(LoadTransform, type, transform, imm,
-                                       index, &result);
+    if (!CheckStaticallyOutOfBounds(type.size(), imm.offset)) {
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(LoadTransform, type, transform, imm,
+                                         index, &result);
+    }
     Drop(index);
     Push(result);
     return opcode_length + imm.length;
@@ -4211,8 +4220,10 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     Value index = Peek(1, 0, kWasmI32);
 
     Value result = CreateValue(kWasmS128);
-    CALL_INTERFACE_IF_OK_AND_REACHABLE(LoadLane, type, v128, index, mem_imm,
-                                       lane_imm.lane, &result);
+    if (!CheckStaticallyOutOfBounds(type.size(), mem_imm.offset)) {
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(LoadLane, type, v128, index, mem_imm,
+                                         lane_imm.lane, &result);
+    }
     Drop(2);
     Push(result);
     return opcode_length + mem_imm.length + lane_imm.length;
@@ -4229,10 +4240,22 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     Value v128 = Peek(0, 1, kWasmS128);
     Value index = Peek(1, 0, kWasmI32);
 
-    CALL_INTERFACE_IF_OK_AND_REACHABLE(StoreLane, type, mem_imm, index, v128,
-                                       lane_imm.lane);
+    if (!CheckStaticallyOutOfBounds(type.size(), mem_imm.offset)) {
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(StoreLane, type, mem_imm, index, v128,
+                                         lane_imm.lane);
+    }
     Drop(2);
     return opcode_length + mem_imm.length + lane_imm.length;
+  }
+
+  bool CheckStaticallyOutOfBounds(uintptr_t size, uintptr_t offset) {
+    const bool statically_oob =
+        !base::IsInBounds<uintptr_t>(offset, size, max_memory_size_);
+    if (statically_oob) {
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(Trap, TrapReason::kTrapMemOutOfBounds);
+      SetSucceedingCodeDynamicallyUnreachable();
+    }
+    return statically_oob;
   }
 
   int DecodeStoreMem(StoreType store, int prefix_len = 1) {
@@ -4242,7 +4265,9 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     Value value = Peek(0, 1, store.value_type());
     ValueType index_type = this->module_->is_memory64 ? kWasmI64 : kWasmI32;
     Value index = Peek(1, 0, index_type);
-    CALL_INTERFACE_IF_OK_AND_REACHABLE(StoreMem, store, imm, index, value);
+    if (!CheckStaticallyOutOfBounds(store.size(), imm.offset)) {
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(StoreMem, store, imm, index, value);
+    }
     Drop(2);
     return prefix_len + imm.length;
   }
@@ -6181,14 +6206,22 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     CHECK(!this->module_->is_memory64);
     ArgVector args = PeekArgs(sig);
     if (sig->return_count() == 0) {
-      CALL_INTERFACE_IF_OK_AND_REACHABLE(AtomicOp, opcode, base::VectorOf(args),
-                                         imm, nullptr);
+      // FIXME(mliedtke): Is memtype.MemSize() the same as
+      // Store/LoadType.size()?
+      if (!CheckStaticallyOutOfBounds(memtype.MemSize(), imm.offset)) {
+        CALL_INTERFACE_IF_OK_AND_REACHABLE(AtomicOp, opcode,
+                                           base::VectorOf(args), imm, nullptr);
+      }
       DropArgs(sig);
     } else {
       DCHECK_EQ(1, sig->return_count());
       Value result = CreateValue(sig->GetReturn());
-      CALL_INTERFACE_IF_OK_AND_REACHABLE(AtomicOp, opcode, base::VectorOf(args),
-                                         imm, &result);
+      // FIXME(mliedtke): Is memtype.MemSize() the same as
+      // Store/LoadType.size()?
+      if (!CheckStaticallyOutOfBounds(memtype.MemSize(), imm.offset)) {
+        CALL_INTERFACE_IF_OK_AND_REACHABLE(AtomicOp, opcode,
+                                           base::VectorOf(args), imm, &result);
+      }
       DropArgs(sig);
       Push(result);
     }

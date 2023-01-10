@@ -424,18 +424,20 @@ void TestBuildingGraphWithBuilder(compiler::WasmGraphBuilder* builder,
   WasmFeatures unused_detected_features;
   FunctionBody body(sig, 0, start, end);
   std::vector<compiler::WasmLoopInfo> loops;
+  uint64_t max_memory_size = 0;
   DecodeResult result =
       BuildTFGraph(zone->allocator(), WasmFeatures::All(), nullptr, builder,
-                   &unused_detected_features, body, &loops, nullptr, nullptr, 0,
-                   kRegularFunction);
+                   &unused_detected_features, body, max_memory_size, &loops,
+                   nullptr, nullptr, 0, kRegularFunction);
   if (result.failed()) {
 #ifdef DEBUG
     if (!v8_flags.trace_wasm_decoder) {
       // Retry the compilation with the tracing flag on, to help in debugging.
       v8_flags.trace_wasm_decoder = true;
-      result = BuildTFGraph(zone->allocator(), WasmFeatures::All(), nullptr,
-                            builder, &unused_detected_features, body, &loops,
-                            nullptr, nullptr, 0, kRegularFunction);
+      result =
+          BuildTFGraph(zone->allocator(), WasmFeatures::All(), nullptr, builder,
+                       &unused_detected_features, body, max_memory_size, &loops,
+                       nullptr, nullptr, 0, kRegularFunction);
     }
 #endif
 

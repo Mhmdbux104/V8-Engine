@@ -59,10 +59,11 @@ ValueOrError EvaluateConstantExpression(Zone* zone, ConstantExpression expr,
       // We use FullValidationTag so we do not have to create another template
       // instance of WasmFullDecoder, which would cost us >50Kb binary code
       // size.
+      uint64_t max_memory_size = 0;
       WasmFullDecoder<Decoder::FullValidationTag, ConstantExpressionInterface,
                       kConstantExpression>
           decoder(zone, instance->module(), WasmFeatures::All(), &detected,
-                  body, instance->module(), isolate, instance);
+                  body, max_memory_size, instance->module(), isolate, instance);
 
       decoder.DecodeFunctionBody();
 

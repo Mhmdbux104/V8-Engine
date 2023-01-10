@@ -77,8 +77,9 @@ DecodeResult ValidateFunctionBody(const WasmFeatures& enabled,
   // Asm.js functions should never be validated; they are valid by design.
   DCHECK_EQ(kWasmOrigin, module->origin);
   Zone zone(GetWasmEngine()->allocator(), ZONE_NAME);
+  uint64_t max_memory_size = 0;
   WasmFullDecoder<Decoder::FullValidationTag, EmptyInterface> decoder(
-      &zone, module, enabled, detected, body);
+      &zone, module, enabled, detected, body, max_memory_size);
   decoder.Decode();
   return decoder.toResult(nullptr);
 }

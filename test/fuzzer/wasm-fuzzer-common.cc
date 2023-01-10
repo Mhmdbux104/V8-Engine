@@ -460,9 +460,11 @@ void DecodeAndAppendInitExpr(StdoutStream& os, Zone* zone,
       FunctionBody body(&sig, ref.offset(), module_bytes.start() + ref.offset(),
                         module_bytes.start() + ref.end_offset());
       WasmFeatures detected;
+      uint64_t max_memory_size = 0;
       WasmFullDecoder<Decoder::FullValidationTag, InitExprInterface,
                       kConstantExpression>
-          decoder(zone, module, WasmFeatures::All(), &detected, body, os);
+          decoder(zone, module, WasmFeatures::All(), &detected, body,
+                  max_memory_size, os);
       decoder.DecodeFunctionBody();
       break;
     }

@@ -3418,10 +3418,6 @@ WasmGraphBuilder::CheckBoundsAndAlignment(int8_t access_size, Node* index,
   std::tie(index, bounds_check_result) =
       BoundsCheckMem(access_size, index, offset, position, enforce_check);
 
-  if (bounds_check_result == kOutOfBounds) {
-    return {index, bounds_check_result};
-  }
-
   const uintptr_t align_mask = access_size - 1;
 
   // {offset} is validated to be within uintptr_t range in {BoundsCheckMem}.
@@ -3466,7 +3462,7 @@ WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
       !base::IsInBounds<uintptr_t>(offset, access_size,
                                    env_->max_memory_size)) {
     // The access will be out of bounds, even for the largest memory.
-    Trap(wasm::TrapReason::kTrapMemOutOfBounds, position);
+    TrapIfEq32(wasm::kTrapMemOutOfBounds, Int32Constant(0), 0, position);
     return {gasm_->UintPtrConstant(0), kOutOfBounds};
   }
 
@@ -3689,10 +3685,6 @@ Node* WasmGraphBuilder::LoadLane(wasm::ValueType type, MachineType memtype,
   std::tie(index, bounds_check_result) =
       BoundsCheckMem(access_size, index, offset, position, kCanOmitBoundsCheck);
 
-  if (bounds_check_result == kOutOfBounds) {
-    return nullptr;
-  }
-
   // {offset} is validated to be within uintptr_t range in {BoundsCheckMem}.
   uintptr_t capped_offset = static_cast<uintptr_t>(offset);
   MemoryAccessKind load_kind = GetMemoryAccessKind(
@@ -3735,10 +3727,6 @@ Node* WasmGraphBuilder::LoadTransform(wasm::ValueType type, MachineType memtype,
   std::tie(index, bounds_check_result) =
       BoundsCheckMem(access_size, index, offset, position, kCanOmitBoundsCheck);
 
-  if (bounds_check_result == kOutOfBounds) {
-    return nullptr;
-  }
-
   LoadTransformation transformation = GetLoadTransformation(memtype, transform);
   MemoryAccessKind load_kind = GetMemoryAccessKind(
       mcgraph_, memtype.representation(), bounds_check_result);
@@ -3773,10 +3761,6 @@ Node* WasmGraphBuilder::LoadMem(wasm::ValueType type, MachineType memtype,
   BoundsCheckResult bounds_check_result;
   std::tie(index, bounds_check_result) = BoundsCheckMem(
       memtype.MemSize(), index, offset, position, kCanOmitBoundsCheck);
-
-  if (bounds_check_result == kOutOfBounds) {
-    return nullptr;
-  }
 
   // {offset} is validated to be within uintptr_t range in {BoundsCheckMem}.
   uintptr_t capped_offset = static_cast<uintptr_t>(offset);
@@ -3815,7 +3799,7 @@ Node* WasmGraphBuilder::LoadMem(wasm::ValueType type, MachineType memtype,
   return load;
 }
 
-bool WasmGraphBuilder::StoreLane(MachineRepresentation mem_rep, Node* index,
+void WasmGraphBuilder::StoreLane(MachineRepresentation mem_rep, Node* index,
                                  uint64_t offset, uint32_t alignment, Node* val,
                                  uint8_t laneidx,
                                  wasm::WasmCodePosition position,
@@ -3825,10 +3809,6 @@ bool WasmGraphBuilder::StoreLane(MachineRepresentation mem_rep, Node* index,
   std::tie(index, bounds_check_result) =
       BoundsCheckMem(i::ElementSizeInBytes(mem_rep), index, offset, position,
                      kCanOmitBoundsCheck);
-
-  if (bounds_check_result == kOutOfBounds) {
-    return false;
-  }
 
   // {offset} is validated to be within uintptr_t range in {BoundsCheckMem}.
   uintptr_t capped_offset = static_cast<uintptr_t>(offset);
@@ -3845,10 +3825,9 @@ bool WasmGraphBuilder::StoreLane(MachineRepresentation mem_rep, Node* index,
   if (v8_flags.trace_wasm_memory) {
     TraceMemoryOperation(true, mem_rep, index, capped_offset, position);
   }
-  return true;
 }
 
-bool WasmGraphBuilder::StoreMem(MachineRepresentation mem_rep, Node* index,
+void WasmGraphBuilder::StoreMem(MachineRepresentation mem_rep, Node* index,
                                 uint64_t offset, uint32_t alignment, Node* val,
                                 wasm::WasmCodePosition position,
                                 wasm::ValueType type) {
@@ -3860,10 +3839,6 @@ bool WasmGraphBuilder::StoreMem(MachineRepresentation mem_rep, Node* index,
   std::tie(index, bounds_check_result) =
       BoundsCheckMem(i::ElementSizeInBytes(mem_rep), index, offset, position,
                      kCanOmitBoundsCheck);
-
-  if (bounds_check_result == kOutOfBounds) {
-    return false;
-  }
 
 #if defined(V8_TARGET_BIG_ENDIAN)
   val = BuildChangeEndiannessStore(val, mem_rep, type);
@@ -3899,7 +3874,6 @@ bool WasmGraphBuilder::StoreMem(MachineRepresentation mem_rep, Node* index,
   if (v8_flags.trace_wasm_memory) {
     TraceMemoryOperation(true, mem_rep, index, capped_offset, position);
   }
-  return true;
 }
 
 Node* WasmGraphBuilder::BuildAsmjsLoadMem(MachineType type, Node* index) {
@@ -4990,9 +4964,6 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
   std::tie(index, bounds_check_result) =
       CheckBoundsAndAlignment(info.machine_type.MemSize(), inputs[0], offset,
                               position, enforce_bounds_check);
-  if (bounds_check_result == BoundsCheckResult::kOutOfBounds) {
-    return nullptr;
-  }
   // MemoryAccessKind::kUnalligned is impossible due to explicit aligment check.
   MemoryAccessKind access_kind =
       bounds_check_result == WasmGraphBuilder::kTrapHandler
@@ -8524,10 +8495,10 @@ bool BuildGraphForWasmFunction(wasm::CompilationEnv* env,
   WasmGraphBuilder builder(env, mcgraph->zone(), mcgraph, func_body.sig,
                            source_positions);
   auto* allocator = wasm::GetWasmEngine()->allocator();
-  wasm::VoidResult graph_construction_result =
-      wasm::BuildTFGraph(allocator, env->enabled_features, env->module,
-                         &builder, detected, func_body, loop_infos, nullptr,
-                         node_origins, func_index, wasm::kRegularFunction);
+  wasm::VoidResult graph_construction_result = wasm::BuildTFGraph(
+      allocator, env->enabled_features, env->module, &builder, detected,
+      func_body, env->max_memory_size, loop_infos, nullptr, node_origins,
+      func_index, wasm::kRegularFunction);
   if (graph_construction_result.failed()) {
     if (v8_flags.trace_wasm_compiler) {
       StdoutStream{} << "Compilation failed: "
