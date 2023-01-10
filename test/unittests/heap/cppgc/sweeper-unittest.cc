@@ -533,5 +533,29 @@ TEST_F(SweeperTest, SweepOnAllocationTakeLastFreeListEntry) {
                 &HeapObjectHeader::FromObject(allocated_after_sweeping)));
 }
 
+TEST_F(SweeperTest, SweepOnAllocationReturnEmptyPage) {
+  PreciseGC();
+
+  // Allocate the layout.
+  auto* ptr = MakeGarbageCollected<GCed<256>>(GetAllocationHandle());
+  auto* page =
+      NormalPage::FromInnerAddress(&HeapBase::From(GetHeapHandle()), ptr);
+
+  // Start the GC without sweeping.
+  testing::TestPlatform::DisableBackgroundTasksScope no_concurrent_sweep_scope(
+      GetPlatformHandle().get());
+  static constexpr GCConfig config = {
+      CollectionType::kMajor, StackState::kNoHeapPointers,
+      GCConfig::MarkingType::kAtomic,
+      GCConfig::SweepingType::kIncrementalAndConcurrent};
+  Heap::From(GetHeap())->CollectGarbage(config);
+
+  // Allocate and sweep.
+  auto* allocated_after_sweeping =
+      MakeGarbageCollected<GCed<256>>(GetAllocationHandle());
+  EXPECT_EQ(page, NormalPage::FromInnerAddress(&HeapBase::From(GetHeapHandle()),
+                                               allocated_after_sweeping));
+}
+
 }  // namespace internal
 }  // namespace cppgc
