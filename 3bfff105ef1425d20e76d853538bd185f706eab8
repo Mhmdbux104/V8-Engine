@@ -16,6 +16,24 @@
       "message": "Leszek, could you please double-check the revert reason? I couldn\u0027t repro the test failure locally, and then I noticed that the blamelist doesn\u0027t even contain this CL: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug/44259/blamelist\n\nPlease feel free to reland this if so 😊",
       "revId": "3bfff105ef1425d20e76d853538bd185f706eab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c821de2_59b7112e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-10T09:56:14Z",
+      "side": 1,
+      "message": "The blamelisted CL is the one immediately after the reverted one, and the failure reason was something to do with read_only, so the revert reason seemed reasonable.\n\nHappy to try again to see if that was just a weird flake though.",
+      "parentUuid": "02a16696_43bb3f6b",
+      "revId": "3bfff105ef1425d20e76d853538bd185f706eab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
