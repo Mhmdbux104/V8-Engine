@@ -25,6 +25,7 @@ class BitcastElider {
   void Reduce();
 
   void Enqueue(Node* node);
+  void Revisit(Node* node);
   void VisitNode(Node* node);
   void ProcessGraph();
 
