@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f47f5f_cfa420f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-10T16:16:04Z",
+      "side": 1,
+      "message": "PTAL :)\n\nI plan on adding a small ascii graph showing the example that you showed me today to illustrate the specific case that my fix is fixing, but I\u0027m out of time for today and you probably don\u0027t need it to review ;)",
+      "revId": "bbb1030a0a9cc7da44f3a9c95d27d790f21bc4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
