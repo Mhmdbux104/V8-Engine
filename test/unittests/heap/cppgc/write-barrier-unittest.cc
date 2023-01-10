@@ -13,6 +13,7 @@
 #include "src/base/logging.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/marker.h"
+#include "src/heap/cppgc/object-allocator.h"
 #include "test/unittests/heap/cppgc/tests.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -472,6 +473,12 @@ TEST_F(WriteBarrierTest, SteeleWriteBarrierTriggersWhenMarkingIsOn) {
                   &object2->next_ref(), object2->next_ref().Get(), params));
     HeapConsistency::SteeleWriteBarrier(params, object2->next_ref().Get());
   }
+}
+
+extern "C" __attribute__((retain, used)) V8_NOINLINE int PRESUME_TEST(
+    Member<GCed>* member, GCed* gced, int a, int b, int c) {
+  *member = gced;  // write barrier
+  return a + b + c;
 }
 
 TEST_F(WriteBarrierTest, SteeleWriteBarrierBailoutIfNotMarked) {

@@ -34,34 +34,33 @@ struct DijkstraWriteBarrierPolicy {
   }
 
   V8_INLINE static void AssigningBarrier(const void* slot, const void* value) {
-    WriteBarrier::Params params;
-    const WriteBarrier::Type type =
-        WriteBarrier::GetWriteBarrierType(slot, value, params);
-    WriteBarrier(type, params, slot, value);
+    if (V8_LIKELY(!WriteBarrier::IsEnabled())) return;
+
+    WriteBarrier::CombinedWriteBarrierSlow(slot);
   }
 
   V8_INLINE static void AssigningBarrier(const void* slot,
                                          MemberStorage storage) {
-    WriteBarrier::Params params;
-    const WriteBarrier::Type type =
-        WriteBarrier::GetWriteBarrierType(slot, storage, params);
-    WriteBarrier(type, params, slot, storage.Load());
+    if (V8_LIKELY(!WriteBarrier::IsEnabled())) return;
+
+    WriteBarrier::CombinedWriteBarrierCompressedSlotSlow(slot);
   }
 
  private:
   V8_INLINE static void WriteBarrier(WriteBarrier::Type type,
                                      const WriteBarrier::Params& params,
                                      const void* slot, const void* value) {
-    switch (type) {
-      case WriteBarrier::Type::kGenerational:
-        WriteBarrier::GenerationalBarrier<
-            WriteBarrier::GenerationalBarrierType::kPreciseSlot>(params, slot);
-        break;
-      case WriteBarrier::Type::kMarking:
-        WriteBarrier::DijkstraMarkingBarrier(params, value);
-        break;
-      case WriteBarrier::Type::kNone:
-        break;
+    WriteBarrierImpl(type, params, slot, value);
+  }
+
+  V8_NOINLINE static void V8_PRESERVE_MOST
+  WriteBarrierImpl(WriteBarrier::Type type, const WriteBarrier::Params& params,
+                   const void* slot, const void* value) {
+    if (type == WriteBarrier::Type::kGenerational) {
+      WriteBarrier::GenerationalBarrier<
+          WriteBarrier::GenerationalBarrierType::kPreciseSlot>(params, slot);
+    } else if (type == WriteBarrier::Type::kMarking) {
+      WriteBarrier::DijkstraMarkingBarrier(params, value);
     }
   }
 };

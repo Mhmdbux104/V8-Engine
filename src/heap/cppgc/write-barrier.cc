@@ -74,6 +74,39 @@ void WriteBarrier::DijkstraMarkingBarrierSlow(const void* value) {
 }
 
 // static
+void WriteBarrier::CombinedWriteBarrierSlow(const void* slot) {
+  void* value = *reinterpret_cast<void**>(const_cast<void*>(slot));
+  WriteBarrier::Params params;
+  const WriteBarrier::Type type =
+      WriteBarrier::GetWriteBarrierType(slot, value, params);
+  if (type == WriteBarrier::Type::kGenerational) {
+    WriteBarrier::GenerationalBarrier<
+        WriteBarrier::GenerationalBarrierType::kPreciseSlot>(params, slot);
+  } else if (type == WriteBarrier::Type::kMarking) {
+    WriteBarrier::DijkstraMarkingBarrier(params, value);
+  } else {
+    CHECK(false);
+  }
+}
+
+// static
+void WriteBarrier::CombinedWriteBarrierCompressedSlotSlow(const void* slot) {
+  void* value = CompressedPointer::Decompress(
+      *reinterpret_cast<uint32_t*>(const_cast<void*>(slot)));
+  WriteBarrier::Params params;
+  const WriteBarrier::Type type =
+      WriteBarrier::GetWriteBarrierType(slot, value, params);
+  if (type == WriteBarrier::Type::kGenerational) {
+    WriteBarrier::GenerationalBarrier<
+        WriteBarrier::GenerationalBarrierType::kPreciseSlot>(params, slot);
+  } else if (type == WriteBarrier::Type::kMarking) {
+    WriteBarrier::DijkstraMarkingBarrier(params, value);
+  } else {
+    CHECK(false);
+  }
+}
+
+// static
 void WriteBarrier::DijkstraMarkingBarrierRangeSlow(
     HeapHandle& heap_handle, const void* first_element, size_t element_size,
     size_t number_of_elements, TraceCallback trace_callback) {
