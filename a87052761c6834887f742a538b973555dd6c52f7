@@ -56,6 +56,30 @@
       },
       "revId": "a87052761c6834887f742a538b973555dd6c52f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a6fabf8_5ce8fb37",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-10T13:31:01Z",
+      "side": 1,
+      "message": "I couldn\u0027t figure out a way to make clang-format happy, all I know is that we have this issue elsewhere so at least I\u0027m being consistent...",
+      "parentUuid": "1dd7abd0_c777eea5",
+      "range": {
+        "startLine": 570,
+        "startChar": 0,
+        "endLine": 588,
+        "endChar": 53
+      },
+      "revId": "a87052761c6834887f742a538b973555dd6c52f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
