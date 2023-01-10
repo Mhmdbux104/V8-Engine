@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25602e4e_2a137fba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-01-10T09:53:21Z",
+      "side": 1,
+      "message": "PTAL, this is creating symbols for each static root. I feel it is stretching our naming conventions a bit. However, using the kCamelCase names for static roots would be annoying, as all the current users access by `StaticRoots().underscore_name_value()`. wdyt?",
+      "revId": "7a167acdc7c603cbda1d0447189983fb29882bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
