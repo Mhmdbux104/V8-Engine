@@ -1996,10 +1996,11 @@ struct BranchOp : FixedArityOperationT<1, BranchOp> {
 
 struct SwitchOp : FixedArityOperationT<1, SwitchOp> {
   struct Case {
-    int32_t value;
-    Block* destination;
-    BranchHint hint;
+    int32_t value = 0;
+    Block* destination = nullptr;
+    BranchHint hint = BranchHint::kNone;
 
+    Case() = default;
     Case(int32_t value, Block* destination, BranchHint hint)
         : value(value), destination(destination), hint(hint) {}
 
