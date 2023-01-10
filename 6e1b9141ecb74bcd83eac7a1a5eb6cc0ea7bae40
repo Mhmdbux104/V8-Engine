@@ -16,6 +16,46 @@
       "message": "What changed on reland?",
       "revId": "6e1b9141ecb74bcd83eac7a1a5eb6cc0ea7bae40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "404d5d20_569107a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-10T14:49:26Z",
+      "side": 1,
+      "message": "Finally catching up with reviews. LGTM (tentative... fuzzing not clear - see below), besides that I don\u0027t know if anything changed on reland... maybe nothing? Test fixed in different CL?\n\nNote there is:\nhttps://crbug.com/1406056\n\nIs this in general fully compatible with fuzzing, where we pass --fuzzing (which I think is supposed to skip only the soft flag-contradiction checks, but still keeps a hard implication-contradiction check)?\n\nNote we added some contradictions to some trials, e.g.:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/clusterfuzz/trials/clusterfuzz_trials_config.json;l\u003d33\n\nDo we need more such contradiction configs here as well now, as maybe otherwise the number of contradiction check cases on clusterfuzz increases?",
+      "revId": "6e1b9141ecb74bcd83eac7a1a5eb6cc0ea7bae40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b875deb6_12ec118c",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-10T14:49:26Z",
+      "side": 1,
+      "message": "nit: I originally reduced the number of different \"debug\" notions, because they were misused in the status files.\n\nE.g. a simple case that happened sometimes: Some test isn\u0027t really debug compatible, so folks skipped it with is_debug and CI went green. But the test was also not compatible with dcheck_always_on, only used on trybots, where the test kept nagging folks with flaky timeouts, without being detected for a while. I\u0027d like to keep this scenario less likely.\n\nMaybe it\u0027d be ok to add those flags to build_config, while not making them available for status-file manipulations? Is it needed for status file?",
+      "range": {
+        "startLine": 596,
+        "startChar": 9,
+        "endLine": 599,
+        "endChar": 47
+      },
+      "revId": "6e1b9141ecb74bcd83eac7a1a5eb6cc0ea7bae40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
