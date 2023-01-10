@@ -36,6 +36,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b6cb33_69880aae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-10T15:41:28Z",
+      "side": 1,
+      "message": "Perfect, thanks! Just goes to show how valuable the refactoring is, given how hard the bug is to spot.",
+      "parentUuid": "b71d7389_7468fc62",
+      "revId": "acda49c667f0e3330b825beebba5ba7474ff7836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57cf807c_0305de71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-10T15:41:28Z",
+      "side": 1,
+      "message": "Perfect, thanks!",
+      "revId": "acda49c667f0e3330b825beebba5ba7474ff7836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c32ef9e_50b028a6",
@@ -53,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71a83cb_0eb5499f",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-10T15:41:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7c32ef9e_50b028a6",
+      "revId": "acda49c667f0e3330b825beebba5ba7474ff7836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f25ba338_9b93143e",
@@ -66,6 +119,24 @@
       "writtenOn": "2023-01-10T15:30:50Z",
       "side": 1,
       "message": "This is the bug fix. Previously the share value barrier manually checked for shared structs and shared arrays, and missed mutexes and conditions, which are also in shared space. The new superclass catches all of it.",
+      "revId": "acda49c667f0e3330b825beebba5ba7474ff7836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b271a4_9a66994e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 16838,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-10T15:41:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f25ba338_9b93143e",
       "revId": "acda49c667f0e3330b825beebba5ba7474ff7836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
