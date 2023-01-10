@@ -1423,6 +1423,10 @@ void TurboAssembler::TestAndBranchIfAllClear(const Register& reg,
   }
 }
 
+void TurboAssembler::MoveNumber(Register dst, double value) {
+  Mov(dst, Operand::EmbeddedNumber(value));
+}
+
 }  // namespace internal
 }  // namespace v8
 
