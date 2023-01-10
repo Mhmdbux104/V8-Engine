@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "025a4d5a_0c89563a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-10T16:17:10Z",
+      "side": 1,
+      "message": "Doonne.",
+      "parentUuid": "d7decdfc_7f7d3932",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "a8d7b6b1f7e3cea42eaf4ed1d48c2ff7fab1b665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8859b0fe_fb6520a9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -101,6 +125,30 @@
       "writtenOn": "2023-01-10T15:41:07Z",
       "side": 1,
       "message": "These experiments only make sense if added also to this file:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/clusterfuzz/foozzie/v8_fuzz_experiments.json;l\u003d1\n\nIf you want to add a new entry, you need to flex the others, so that the overall percentage is 100.\n\nSo far we only test --maglev, via the --future flag that gets added randomly to some configs. By adding it to this file, we\u0027d ensure that the other flags are also passed in sync.\n\nOnly ignition_turbo is always run as a default in all cases.",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 19
+      },
+      "revId": "a8d7b6b1f7e3cea42eaf4ed1d48c2ff7fab1b665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc03893b_93f3ae43",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-10T16:17:10Z",
+      "side": 1,
+      "message": "Ok, added to that file and massaged some of the other numbers. Did I do it right?",
+      "parentUuid": "cb1ed18c_6f31da9e",
       "range": {
         "startLine": 79,
         "startChar": 4,
