@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1830af64_41f0e75b",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-01-10T13:11:11Z",
+      "side": 1,
+      "message": "I saw this, but was not entirely sure how to use it. Would this be a safety feature, or for better keeping track when it is enough to load the tagged version? It seems overblown for these simple optimizations, but maybe there would be more elaborate ones that you have in mind?",
+      "parentUuid": "c7d86af5_fa2055a2",
+      "range": {
+        "startLine": 166,
+        "startChar": 36,
+        "endLine": 166,
+        "endChar": 44
+      },
+      "revId": "cfcf047d4f2c9c25cb1467b2b58024382f4f6631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83222cee_e17d36b7",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 3
@@ -77,6 +101,47 @@
         "endLine": 183,
         "endChar": 0
       },
+      "revId": "cfcf047d4f2c9c25cb1467b2b58024382f4f6631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5f1c46_901279b7",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-01-10T13:11:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83222cee_e17d36b7",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 0
+      },
+      "revId": "cfcf047d4f2c9c25cb1467b2b58024382f4f6631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca05822d_86dac622",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-01-10T13:11:11Z",
+      "side": 1,
+      "message": "you missed the missing return ;)",
       "revId": "cfcf047d4f2c9c25cb1467b2b58024382f4f6631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
