@@ -50,6 +50,24 @@
       "message": "lgtm. Michi has also suggested to apply the attribute on cold Oilpan allocation paths.",
       "revId": "1c9bbd71aaddbba38fe7e197a268642b3b8249a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00631d7_ac7dd9c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-10T14:28:55Z",
+      "side": 1,
+      "message": "Sure, there are probably dozens or more of methods where the attribute makes sense. But we first have to get the initial CL relanded (https://crrev.com/c/4147788). For some reason the \"linux-rel\" bot is really flaky. I don\u0027t see a connection to the change, so I\u0027ll just keep trying until the bot gets green.",
+      "parentUuid": "c6a850dd_7cef39bc",
+      "revId": "1c9bbd71aaddbba38fe7e197a268642b3b8249a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
