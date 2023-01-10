@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73029532_e797c34e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-10T09:36:37Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "414c97891a2b33eb651b1a4341d7c411e5b95ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b76a1d0_11459110",
+        "filename": "test/mjsunit/shared-memory/non-instance-prototype.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-10T09:36:37Z",
+      "side": 1,
+      "message": "nit: that\u0027s so last year!",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "414c97891a2b33eb651b1a4341d7c411e5b95ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517e91bb_631d9b97",
+        "filename": "test/mjsunit/shared-memory/non-instance-prototype.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-10T09:36:37Z",
+      "side": 1,
+      "message": "`TestInstanceOf` itself doesn\u0027t do anything interesting. Have you verified that this inlines the four arrow functions?",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "414c97891a2b33eb651b1a4341d7c411e5b95ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
