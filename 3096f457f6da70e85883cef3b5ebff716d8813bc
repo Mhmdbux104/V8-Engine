@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f0b8cbb_525ac6d4",
+        "filename": "src/wasm/constant-expression.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-10T16:03:33Z",
+      "side": 1,
+      "message": "Given the interface my assumption is that anything that depends on other state like \"Is there any memory in this module\" is not considered constant?\nThere are some other places (e.g. validation) where the memory size doesn\u0027t matter and is set to 0. For safety we could add a constant `MEMORY_SIZE_UNKNOWN \u003d -1`, so that we always treat it as *not out of bounds* in these cases.\n\nSee comment below regarding storing it in the module.",
+      "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e1770f_a695eafb",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2608,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-10T16:03:33Z",
+      "side": 1,
+      "message": "If we stored it in the `WasmModule`, we didn\u0027t have the pain of this additional parameter.\nHowever:\n- The module is a struct.\n- The module gets updated whenever a memory definition is parsed.\n- It\u0027s \"expensive\" to calculate the max memory size.\n\nTherefore we\u0027d need some kind of lazy initialization. This lazy initialization in the module may not be done before all memories have been decoded.\nThe complicated calculation would have to done in a getter within the WasmModule yet.\nthe WasmModule is a struct so we may not add private members and a getter according to our code style.\nChanging it to a struct means replacing all forward declarations and adding a trailing `_` to all instance variables and all their uses.\nI don\u0027t feel tempted doing that.",
+      "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133b1130_29442f96",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6210,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-10T16:03:33Z",
+      "side": 1,
+      "message": "The whole `MachineRepresentation` -\u003e `MemType` -\u003e `LoadType` / `StoreType` is somewhat complicated, so I\u0027m unsure about this...",
+      "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d30fc3e2_8897ee21",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2028,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-10T16:03:33Z",
+      "side": 1,
+      "message": "I guess, this should be -1, although I guess one may not use atomics or loads and stores in init expressions?",
+      "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
