@@ -116,6 +116,7 @@ bool ThreadManager::RestoreThread() {
   // archive it now.
   if (lazily_archived_thread_.IsValid()) {
     EagerlyArchiveThread();
+    isolate_->ArchiveThreadResources();
   }
   Isolate::PerIsolateThreadData* per_thread =
       isolate_->FindPerThreadDataForThisThread();

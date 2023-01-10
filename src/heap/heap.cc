@@ -5813,7 +5813,9 @@ void Heap::SetStackStart(void* stack_start) {
 }
 
 ::heap::base::Stack& Heap::stack() {
-  return isolate_->thread_local_top()->stack_;
+  ::heap::base::Stack* stack = isolate_->stack();
+  DCHECK_NOT_NULL(stack);
+  return *stack;
 }
 
 void Heap::StartTearDown() {

@@ -30,7 +30,7 @@ class ThreadLocalTop {
   // TODO(all): This is not particularly beautiful. We should probably
   // refactor this to really consist of just Addresses and 32-bit
   // integer fields.
-  static constexpr uint32_t kSizeInBytes = 30 * kSystemPointerSize;
+  static constexpr uint32_t kSizeInBytes = 26 * kSystemPointerSize;
 
   // Does early low-level initialization that does not depend on the
   // isolate being present.
@@ -149,7 +149,7 @@ class ThreadLocalTop {
   Address thread_in_wasm_flag_address_;
 
   // Stack information.
-  ::heap::base::Stack stack_;
+  ::heap::base::Stack* stack_;
 };
 
 }  // namespace internal
