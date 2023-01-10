@@ -391,13 +391,13 @@ inline void MaglevAssembler::MaterialiseValueNode(Register dst,
       if (Smi::IsValid(int_value)) {
         Move(dst, Smi::FromInt(int_value));
       } else {
-        movq_heap_number(dst, int_value);
+        MoveNumber(dst, int_value);
       }
       return;
     }
     case Opcode::kFloat64Constant: {
       double double_value = value->Cast<Float64Constant>()->value();
-      movq_heap_number(dst, double_value);
+      MoveNumber(dst, double_value);
       return;
     }
     default:
@@ -433,7 +433,7 @@ inline void MaglevAssembler::MaterialiseValueNode(Register dst,
       // The value was loaded with movl, so is zero extended in 64-bit.
       // Therefore, we can do an unsigned 32-bit converstion to double with a
       // 64-bit signed conversion (Cvt_q_si2sd instead of Cvt_l_si2sd).
-      Cvtqsi2sd(D::GetDoubleRegisterParameter(D::kValue), src);
+      Cvtqsi2sd(D::GetDoubleRegisterParameter(D::kValue), dst);
       CallBuiltin(Builtin::kNewHeapNumber);
       Move(dst, kReturnRegister0);
       jmp(&done, Label::kNear);
