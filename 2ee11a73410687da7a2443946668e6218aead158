@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "785decb7_fabacf14",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-10T16:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0d56b08_447f81cc",
+      "range": {
+        "startLine": 524,
+        "startChar": 8,
+        "endLine": 524,
+        "endChar": 17
+      },
+      "revId": "2ee11a73410687da7a2443946668e6218aead158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdcba55e_b0e2c651",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-01-10T15:48:24Z",
       "side": 1,
       "message": "Isn\u0027t that a little overkill? That converts the int32_t to a double, performs additional checks (related to double values) and then performs `movq_heap_number`.",
+      "range": {
+        "startLine": 394,
+        "startChar": 8,
+        "endLine": 394,
+        "endChar": 18
+      },
+      "revId": "2ee11a73410687da7a2443946668e6218aead158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8693d61c_40afeead",
+        "filename": "src/maglev/x64/maglev-assembler-x64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-10T16:10:05Z",
+      "side": 1,
+      "message": "Oops.. I think you\u0027re right! Reverted this!",
+      "parentUuid": "bdcba55e_b0e2c651",
       "range": {
         "startLine": 394,
         "startChar": 8,
