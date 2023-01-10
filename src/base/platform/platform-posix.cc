@@ -1242,16 +1242,31 @@ void Thread::SetThreadLocal(LocalStorageKey key, void* value) {
 
 // static
 Stack::StackSlot Stack::GetStackStart() {
+  thread_local static int counter = 0;
   pthread_attr_t attr;
-  int error = pthread_getattr_np(pthread_self(), &attr);
+  pthread_t self = pthread_self();
+  unsigned long long id = self;
+  fprintf(stderr, "!!! GetStackStart, pid=%d, tid=%llx, counter=%d, start\n",
+          base::OS::GetCurrentProcessId(), id, ++counter);
+  int error = pthread_getattr_np(self, &attr);
   if (!error) {
-    void* base;
-    size_t size;
+    void* base = nullptr;
+    size_t size = 0;
     error = pthread_attr_getstack(&attr, &base, &size);
-    CHECK(!error);
+    fprintf(stderr,
+            "!!! GetStackStart, pid=%d, tid=%llx, counter=%d, error? %d\n",
+            base::OS::GetCurrentProcessId(), id, ++counter, error);
+    //!!! CHECK(!error);
     pthread_attr_destroy(&attr);
-    return reinterpret_cast<uint8_t*>(base) + size;
+    auto result = reinterpret_cast<uint8_t*>(base) + size;
+    fprintf(stderr,
+            "!!! GetStackStart, pid=%d, tid=%llx, counter=%d, return %p\n",
+            base::OS::GetCurrentProcessId(), id, ++counter, result);
+    return result;
   }
+  fprintf(stderr,
+          "!!! GetStackStart, pid=%d, tid=%llx, counter=%d, error! %d\n",
+          base::OS::GetCurrentProcessId(), id, ++counter, error);
 
 #if defined(V8_LIBC_GLIBC)
   // pthread_getattr_np can fail for the main thread. In this case

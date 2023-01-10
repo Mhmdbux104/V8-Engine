@@ -41,6 +41,7 @@ class V8_EXPORT_PRIVATE Stack final {
 
   // Sets the start of the stack.
   void SetStackStart(const void* stack_start);
+  const void* GetStackStart() const { return stack_start_; }
 
   // Returns true if |slot| is part of the stack and false otherwise.
   bool IsOnStack(const void* slot) const;
