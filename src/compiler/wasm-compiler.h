@@ -385,12 +385,10 @@ class WasmGraphBuilder {
   Node* LoadLane(wasm::ValueType type, MachineType memtype, Node* value,
                  Node* index, uint64_t offset, uint32_t alignment,
                  uint8_t laneidx, wasm::WasmCodePosition position);
-
-  // Returns false if the store operation unconditionally fails.
-  bool StoreMem(MachineRepresentation mem_rep, Node* index, uint64_t offset,
+  void StoreMem(MachineRepresentation mem_rep, Node* index, uint64_t offset,
                 uint32_t alignment, Node* val, wasm::WasmCodePosition position,
                 wasm::ValueType type);
-  bool StoreLane(MachineRepresentation mem_rep, Node* index, uint64_t offset,
+  void StoreLane(MachineRepresentation mem_rep, Node* index, uint64_t offset,
                  uint32_t alignment, Node* val, uint8_t laneidx,
                  wasm::WasmCodePosition position, wasm::ValueType type);
   static void PrintDebugName(Node* node);
