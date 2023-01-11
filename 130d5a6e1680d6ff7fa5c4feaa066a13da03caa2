@@ -16,6 +16,29 @@
       "message": "Thanks for the review. You could please have a quick look at patchsets 2 \u0026 3? In particular, I\u0027ve re-added a IsInRegister check that I think was missing ;)",
       "revId": "130d5a6e1680d6ff7fa5c4feaa066a13da03caa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "effddbe4_144a0f42",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1966,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-11T09:23:40Z",
+      "side": 1,
+      "message": "since this is just for a DCHECK, move both this and is_loadable into the DCHECK (likely best as a DCHECK_IMPLIES)",
+      "range": {
+        "startLine": 1966,
+        "startChar": 11,
+        "endLine": 1966,
+        "endChar": 23
+      },
+      "revId": "130d5a6e1680d6ff7fa5c4feaa066a13da03caa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
