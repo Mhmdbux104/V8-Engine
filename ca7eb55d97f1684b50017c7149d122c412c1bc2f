@@ -223,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1129625b_4ff34f5f",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-11T14:32:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "710db207_0a2960f4",
+      "range": {
+        "startLine": 250,
+        "startChar": 54,
+        "endLine": 250,
+        "endChar": 59
+      },
+      "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10c4b240_6c3b87c0",
@@ -270,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4cd7697_7418769e",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2619,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-11T14:32:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9dc711da_edae1207",
+      "range": {
+        "startLine": 2619,
+        "startChar": 2,
+        "endLine": 2619,
+        "endChar": 23
+      },
+      "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "037cd9b8_af0392cc",
@@ -283,6 +331,30 @@
       "writtenOn": "2023-01-05T14:35:50Z",
       "side": 1,
       "message": "expand or remove",
+      "range": {
+        "startLine": 993,
+        "startChar": 5,
+        "endLine": 993,
+        "endChar": 9
+      },
+      "revId": "ca7eb55d97f1684b50017c7149d122c412c1bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ba19f2_bb278612",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-11T14:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "037cd9b8_af0392cc",
       "range": {
         "startLine": 993,
         "startChar": 5,
