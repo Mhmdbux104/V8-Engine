@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678004f8_824837c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-11T08:02:48Z",
+      "side": 1,
+      "message": "Jakob: PTAL overall.\nMaya: Please approve pipeline.cc.",
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
