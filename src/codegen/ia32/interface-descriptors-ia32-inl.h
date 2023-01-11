@@ -96,6 +96,9 @@ constexpr Register StoreWithVectorDescriptor::VectorRegister() {
 }
 
 // static
+constexpr Register DefineKeyedOwnDescriptor::FlagsRegister() { return edi; }
+
+// static
 constexpr Register StoreTransitionDescriptor::MapRegister() { return edi; }
 
 // static
