@@ -53,6 +53,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4bb1557_85aaa885",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-11T07:34:20Z",
+      "side": 1,
+      "message": "Sry I forgot to put that in this CL message. Nothing changed, the revert was tentative and AFAIK the crash unrelated to the original CL.",
+      "parentUuid": "023ad3d2_f6b9d7f7",
+      "revId": "6e1b9141ecb74bcd83eac7a1a5eb6cc0ea7bae40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcdb376_5cdcf060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-11T07:34:20Z",
+      "side": 1,
+      "message": "\u003e Is this in general fully compatible with fuzzing\n\nThat was the intent, but it\u0027s possible it doesn\u0027t fully work yet. I\u0027m looking at https://crbug.com/1406056 now.\n\n\u003e Note we added some contradictions to some trials\n\nHmm it\u0027s unfortunate that there\u0027s another spot besides variants.py with flag contradiction info. That list is probably incomplete.",
+      "parentUuid": "82889f1c_391afa3f",
+      "revId": "6e1b9141ecb74bcd83eac7a1a5eb6cc0ea7bae40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b875deb6_12ec118c",
@@ -66,6 +102,30 @@
       "writtenOn": "2023-01-10T14:49:26Z",
       "side": 1,
       "message": "nit: I originally reduced the number of different \"debug\" notions, because they were misused in the status files.\n\nE.g. a simple case that happened sometimes: Some test isn\u0027t really debug compatible, so folks skipped it with is_debug and CI went green. But the test was also not compatible with dcheck_always_on, only used on trybots, where the test kept nagging folks with flaky timeouts, without being detected for a while. I\u0027d like to keep this scenario less likely.\n\nMaybe it\u0027d be ok to add those flags to build_config, while not making them available for status-file manipulations? Is it needed for status file?",
+      "range": {
+        "startLine": 596,
+        "startChar": 9,
+        "endLine": 599,
+        "endChar": 47
+      },
+      "revId": "6e1b9141ecb74bcd83eac7a1a5eb6cc0ea7bae40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899391a1_9d7c1d46",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-11T07:34:20Z",
+      "side": 1,
+      "message": "I see, that makes sense. Yes, most of these new vars shouldn\u0027t be exposed to status files and are only needed for build_config. Note also the list of detected vars printed by run-tests.py is quite long, e.g.:\n\n```\n\u003e\u003e\u003e Autodetected:\ncode_comments\ndcheck_always_on\ndebug_code\ndisassembler\ngdbjit\nis_debug\nis_DEBUG_defined\nmaglev\npointer_compression\npointer_compression_shared_cage\nsandbox\nslow_dchecks\nverify_heap\nwebassembly\n```\n\nWe could think about what the intent of this printed list is and update behavior.",
+      "parentUuid": "b875deb6_12ec118c",
       "range": {
         "startLine": 596,
         "startChar": 9,
