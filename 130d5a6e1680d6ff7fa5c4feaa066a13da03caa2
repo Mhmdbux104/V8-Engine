@@ -39,6 +39,30 @@
       },
       "revId": "130d5a6e1680d6ff7fa5c4feaa066a13da03caa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4374b1_9cf13a1b",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1966,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-11T09:30:25Z",
+      "side": 1,
+      "message": "Ah, actually I\u0027ve put a `#ifdef DEBUG` around everything here so that it\u0027s not called in release builds. Do you still want me to put is_loadable and IsInRegister in the DCHECK for readability/style reasons?",
+      "parentUuid": "effddbe4_144a0f42",
+      "range": {
+        "startLine": 1966,
+        "startChar": 11,
+        "endLine": 1966,
+        "endChar": 23
+      },
+      "revId": "130d5a6e1680d6ff7fa5c4feaa066a13da03caa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
