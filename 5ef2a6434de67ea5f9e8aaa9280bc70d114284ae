@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c48dc5_cf840082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-11T08:27:50Z",
+      "side": 1,
+      "message": "What was a bit tricky in this CL was the fact that the stack object is owned by ThreadLocalTop and must be deallocated when the latter goes out of life. This is tricky because ThreadLocalTop may be used via the ThreadManager, in which case it can be archived (serialized and stored in memory), and later restored.",
+      "revId": "5ef2a6434de67ea5f9e8aaa9280bc70d114284ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
