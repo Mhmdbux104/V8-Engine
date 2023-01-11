@@ -52,6 +52,24 @@
       "parentUuid": "cbdb9515_4417b39f",
       "revId": "c38e2ce46e4ce113de7aaa01228e57f3ade6d48f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "621594b7_2a035c57",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-01-11T16:13:05Z",
+      "side": 0,
+      "message": "This is not where the lookup happens though, it\u0027s an early failure that gets thrown as soon as we realize that there is not going to be an eligible class scope in which we add private name variables pending to be resolved. If this is left as is we won\u0027t be able to reach `ClassScope::LookupPrivateName` (e.g. when there isn\u0027t any class scopes). Currently we do not allow any extraordinary access to happen within a valid class scope, so the only place that a dynamic variable needs to be created is this early place (as soon as we parse the reference).",
+      "parentUuid": "34a59c6d_abfd396c",
+      "revId": "c38e2ce46e4ce113de7aaa01228e57f3ade6d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
