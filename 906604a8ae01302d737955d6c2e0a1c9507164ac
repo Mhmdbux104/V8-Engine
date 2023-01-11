@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7341488f_4313196c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-11T13:37:59Z",
+      "side": 1,
+      "message": "nit: That DCHECK is part of `NormalPage::From()`",
+      "range": {
+        "startLine": 490,
+        "startChar": 6,
+        "endLine": 490,
+        "endChar": 12
+      },
+      "revId": "906604a8ae01302d737955d6c2e0a1c9507164ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
