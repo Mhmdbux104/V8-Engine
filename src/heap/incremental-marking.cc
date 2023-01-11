@@ -558,7 +558,6 @@ void IncrementalMarking::EmbedderStep(double expected_duration_ms,
   LocalEmbedderHeapTracer* local_tracer = heap_->local_embedder_heap_tracer();
   const double start = heap_->MonotonicallyIncreasingTimeInMs();
   const double deadline = start + expected_duration_ms;
-  bool empty_worklist = true;
   if (local_marking_worklists()->PublishWrapper()) {
     DCHECK(local_marking_worklists()->IsWrapperEmpty());
   }
@@ -567,7 +566,6 @@ void IncrementalMarking::EmbedderStep(double expected_duration_ms,
   // need to check for |deadline <= heap_->MonotonicallyIncreasingTimeInMs()|.
   local_tracer->Trace(deadline - heap_->MonotonicallyIncreasingTimeInMs());
   double current = heap_->MonotonicallyIncreasingTimeInMs();
-  local_tracer->SetEmbedderWorklistEmpty(empty_worklist);
   *duration_ms = current - start;
 }
 

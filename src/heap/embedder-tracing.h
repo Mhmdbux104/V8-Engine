@@ -48,17 +48,13 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
     // incremental marking have been disabled.
     if (!SupportsIncrementalEmbedderSteps()) return true;
 
-    return IsRemoteTracingDone() && embedder_worklist_empty_;
+    return IsRemoteTracingDone();
   }
 
   bool SupportsIncrementalEmbedderSteps() const {
     if (!InUse()) return false;
 
     return v8_flags.cppheap_incremental_marking;
-  }
-
-  void SetEmbedderWorklistEmpty(bool is_empty) {
-    embedder_worklist_empty_ = is_empty;
   }
 
   cppgc::EmbedderStackState embedder_stack_state() const {
@@ -77,10 +73,6 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
 
   cppgc::EmbedderStackState embedder_stack_state_ =
       cppgc::EmbedderStackState::kMayContainHeapPointers;
-  // Indicates whether the embedder worklist was observed empty on the main
-  // thread. This is opportunistic as concurrent marking tasks may hold local
-  // segments of potential embedder fields to move to the main thread.
-  bool embedder_worklist_empty_ = false;
 
   friend class EmbedderStackStateScope;
 };
