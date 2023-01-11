@@ -21,7 +21,7 @@ static_assert(V8_INTL_SUPPORT);
 namespace v8 {
 namespace internal {
 
-constexpr static std::array<Tagged_t, 739> StaticReadOnlyRootsPointerTable = {
+constexpr static std::array<Tagged_t, 737> StaticReadOnlyRootsPointerTable = {
     0x3235,  // free_space_map
     0x38a5,  // one_pointer_filler_map
     0x38cd,  // two_pointer_filler_map
@@ -173,8 +173,6 @@ constexpr static std::array<Tagged_t, 739> StaticReadOnlyRootsPointerTable = {
     0x7c55,  // self_reference_marker
     0x7c95,  // basic_block_counters_marker
     0x831d,  // off_heap_trampoline_relocation_info
-    0x22e1,  // trampoline_trivial_code_data_container
-    0x22e1,  // trampoline_promise_rejection_code_data_container
     0x82a9,  // global_this_binding_scope_info
     0x82c9,  // empty_function_scope_info
     0x82ed,  // native_scope_info
