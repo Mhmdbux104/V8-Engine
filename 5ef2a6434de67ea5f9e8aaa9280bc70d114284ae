@@ -16,6 +16,69 @@
       "message": "What was a bit tricky in this CL was the fact that the stack object is owned by ThreadLocalTop and must be deallocated when the latter goes out of life. This is tricky because ThreadLocalTop may be used via the ThreadManager, in which case it can be archived (serialized and stored in memory), and later restored.",
       "revId": "5ef2a6434de67ea5f9e8aaa9280bc70d114284ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b70399c6_dedde91d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-11T08:57:29Z",
+      "side": 1,
+      "message": "Reading this I wonder if we shouldn\u0027t go a step further right away and move the ownership to `Isolate`. It seems like this would simplify reasoning.",
+      "revId": "5ef2a6434de67ea5f9e8aaa9280bc70d114284ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a19445_f85a6617",
+        "filename": "src/execution/thread-local-top.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-11T08:57:29Z",
+      "side": 1,
+      "message": "I am not sure we should distingish `Free()` and `Clear()` here. If somebody calls `Clear()` alone than that would leak the `Stack` object.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "5ef2a6434de67ea5f9e8aaa9280bc70d114284ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0438c6_e049d56f",
+        "filename": "src/execution/v8threads.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-11T08:57:29Z",
+      "side": 1,
+      "message": "This calls just `Clear()` so it would leak an existing `Stack` object?",
+      "range": {
+        "startLine": 119,
+        "startChar": 14,
+        "endLine": 119,
+        "endChar": 36
+      },
+      "revId": "5ef2a6434de67ea5f9e8aaa9280bc70d114284ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
