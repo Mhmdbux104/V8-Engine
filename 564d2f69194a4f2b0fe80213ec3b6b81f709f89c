@@ -56,6 +56,30 @@
       },
       "revId": "564d2f69194a4f2b0fe80213ec3b6b81f709f89c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f2a3507_a039f2d1",
+        "filename": "test/mjsunit/wasm/gc-optimizations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-11T09:23:34Z",
+      "side": 1,
+      "message": "Oh, yes. If you don\u0027t mind, I\u0027ll merge it in this change, as it is a minor test only change.",
+      "parentUuid": "2718a3ea_b175b3e0",
+      "range": {
+        "startLine": 471,
+        "startChar": 6,
+        "endLine": 472,
+        "endChar": 76
+      },
+      "revId": "564d2f69194a4f2b0fe80213ec3b6b81f709f89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
