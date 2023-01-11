@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e092194_7696d366",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-01-11T13:34:19Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "b20342a53c4a800d0599a5a5fca9d23b6c5a56bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65905911_1ca8fb6a",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-01-11T08:51:19Z",
       "side": 1,
       "message": "nit: Since we dont use `Type` suffix above, I\u0027d suggest `EmptyPageHandling`. (Or rename the other enum to have the suffix 😊)",
+      "range": {
+        "startLine": 423,
+        "startChar": 17,
+        "endLine": 423,
+        "endChar": 38
+      },
+      "revId": "b20342a53c4a800d0599a5a5fca9d23b6c5a56bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c9d8c3_04100e02",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-01-11T13:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65905911_1ca8fb6a",
       "range": {
         "startLine": 423,
         "startChar": 17,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cecd1b6_2f2cfd87",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-01-11T13:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f7384ec_59d019ee",
+      "range": {
+        "startLine": 491,
+        "startChar": 6,
+        "endLine": 491,
+        "endChar": 10
+      },
+      "revId": "b20342a53c4a800d0599a5a5fca9d23b6c5a56bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0316cbb_20401cb6",
@@ -77,6 +142,30 @@
       "writtenOn": "2023-01-11T08:51:19Z",
       "side": 1,
       "message": "Since you are here: We only need the handlers if `page_state-\u003eunfinalized_free_list` is non-empty. Let\u0027s avoid the allocation in here.",
+      "range": {
+        "startLine": 515,
+        "startChar": 37,
+        "endLine": 515,
+        "endChar": 44
+      },
+      "revId": "b20342a53c4a800d0599a5a5fca9d23b6c5a56bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79062c4b_23705eab",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-01-11T13:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0316cbb_20401cb6",
       "range": {
         "startLine": 515,
         "startChar": 37,
