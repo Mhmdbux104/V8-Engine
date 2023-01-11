@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a06d3ba_92b513b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-01-11T09:13:57Z",
+      "side": 1,
+      "message": "Please mention here that new space --\u003e shared heap promotion might mean that ephemerons in the worklist might contain shared objects after all.",
+      "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2fc9a405_c341d475",
