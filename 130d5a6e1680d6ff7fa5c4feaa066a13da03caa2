@@ -63,6 +63,30 @@
       },
       "revId": "130d5a6e1680d6ff7fa5c4feaa066a13da03caa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac559fa4_5e7f697e",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1966,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-11T09:37:07Z",
+      "side": 1,
+      "message": "I still have a weak preference for DCHECK_IMPLIES, but less important with the wrapping ifdef so up to you.",
+      "parentUuid": "fd4374b1_9cf13a1b",
+      "range": {
+        "startLine": 1966,
+        "startChar": 11,
+        "endLine": 1966,
+        "endChar": 23
+      },
+      "revId": "130d5a6e1680d6ff7fa5c4feaa066a13da03caa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
