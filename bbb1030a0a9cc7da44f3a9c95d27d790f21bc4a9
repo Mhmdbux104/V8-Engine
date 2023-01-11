@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a56b33_c92d18f0",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-11T09:05:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f721e12e_8e0cd872",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 20
+      },
+      "revId": "bbb1030a0a9cc7da44f3a9c95d27d790f21bc4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff88b7fc_23f1d55c",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-01-10T16:23:25Z",
       "side": 1,
       "message": "nit: `return {}`",
+      "range": {
+        "startLine": 146,
+        "startChar": 10,
+        "endLine": 146,
+        "endChar": 46
+      },
+      "revId": "bbb1030a0a9cc7da44f3a9c95d27d790f21bc4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0131e4f_9874bd43",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-11T09:05:40Z",
+      "side": 1,
+      "message": "As discussed online, Clang doesn\u0027t like that :\u0027(",
+      "parentUuid": "ff88b7fc_23f1d55c",
       "range": {
         "startLine": 146,
         "startChar": 10,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41374e48_a161a364",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-11T09:05:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbdaef28_9b977384",
+      "range": {
+        "startLine": 1816,
+        "startChar": 10,
+        "endLine": 1816,
+        "endChar": 45
+      },
+      "revId": "bbb1030a0a9cc7da44f3a9c95d27d790f21bc4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61c6dbed_ebf5da42",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eaa32b7_f9fdd261",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-11T09:05:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c6dbed_ebf5da42",
+      "range": {
+        "startLine": 1817,
+        "startChar": 13,
+        "endLine": 1817,
+        "endChar": 19
+      },
+      "revId": "bbb1030a0a9cc7da44f3a9c95d27d790f21bc4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a89c99fb_c4029f4e",
@@ -140,6 +236,30 @@
       "writtenOn": "2023-01-10T16:23:25Z",
       "side": 1,
       "message": "not just the next use, also the last use (and any uses in between, but I won\u0027t make you figure out how to check that 😊)",
+      "range": {
+        "startLine": 1963,
+        "startChar": 53,
+        "endLine": 1963,
+        "endChar": 61
+      },
+      "revId": "bbb1030a0a9cc7da44f3a9c95d27d790f21bc4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678caeda_0becda4c",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-11T09:05:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a89c99fb_c4029f4e",
       "range": {
         "startLine": 1963,
         "startChar": 53,
