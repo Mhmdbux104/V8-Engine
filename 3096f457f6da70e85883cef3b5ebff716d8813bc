@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed8ead72_43873487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-11T15:01:10Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eea9549_66a6a3df",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3465,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-11T15:01:10Z",
+      "side": 1,
+      "message": "This line could stay as it is, right?",
+      "range": {
+        "startLine": 3465,
+        "startChar": 4,
+        "endLine": 3465,
+        "endChar": 73
+      },
+      "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f0b8cbb_525ac6d4",
@@ -31,6 +71,24 @@
       "writtenOn": "2023-01-10T16:03:33Z",
       "side": 1,
       "message": "Given the interface my assumption is that anything that depends on other state like \"Is there any memory in this module\" is not considered constant?\nThere are some other places (e.g. validation) where the memory size doesn\u0027t matter and is set to 0. For safety we could add a constant `MEMORY_SIZE_UNKNOWN \u003d -1`, so that we always treat it as *not out of bounds* in these cases.\n\nSee comment below regarding storing it in the module.",
+      "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa82192_aac58e22",
+        "filename": "src/wasm/constant-expression.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-11T15:01:10Z",
+      "side": 1,
+      "message": "Yes, AFAIK there are no memory-dependent \"constant instructions\". One way to check is the `INTERFACE_CONSTANT_FUNCTIONS` macro.",
+      "parentUuid": "8f0b8cbb_525ac6d4",
       "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +112,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee89c4c6_49f7806f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2608,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-11T15:01:10Z",
+      "side": 1,
+      "message": "As long as we only support one memory, \"computing\" the max memory size is trivial, no?\nAnd even once we implement support for multiple memories, tracking the largest size seen in `ModuleDecoderTemplate::AddMemory` should be quite easy and cheap, unless I\u0027m missing something?\nIn summary, I think at least a `TODO: store max memory size on the WasmModule` would be warranted. (Or just do it right away.)",
+      "parentUuid": "96e1770f_a695eafb",
+      "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8429cf_c8462765",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4184,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-11T15:01:10Z",
+      "side": 1,
+      "message": "The impact might not be measurable, but since we\u0027re somewhat concerned about 1000 paper cuts in Liftoff, I\u0027d add `V8_LIKELY` here (and at the other checks below).",
+      "range": {
+        "startLine": 4184,
+        "startChar": 4,
+        "endLine": 4184,
+        "endChar": 61
+      },
+      "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "133b1130_29442f96",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 1
@@ -65,6 +164,24 @@
       "writtenOn": "2023-01-10T16:03:33Z",
       "side": 1,
       "message": "The whole `MachineRepresentation` -\u003e `MemType` -\u003e `LoadType` / `StoreType` is somewhat complicated, so I\u0027m unsure about this...",
+      "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0c66bf_6aef0e45",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6210,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-11T15:01:10Z",
+      "side": 1,
+      "message": "Yes: `LoadType::kLoadSizeLog2` and `MachineType::MemSize` are effectively the same.",
+      "parentUuid": "133b1130_29442f96",
       "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +199,24 @@
       "writtenOn": "2023-01-10T16:03:33Z",
       "side": 1,
       "message": "I guess, this should be -1, although I guess one may not use atomics or loads and stores in init expressions?",
+      "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6793980_16171e6b",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2028,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-11T15:01:10Z",
+      "side": 1,
+      "message": "Right, `0` should be fine.",
+      "parentUuid": "d30fc3e2_8897ee21",
       "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
