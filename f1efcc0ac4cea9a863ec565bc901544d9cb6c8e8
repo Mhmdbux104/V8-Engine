@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f4e4d6c_7c3a261d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-11T11:56:53Z",
+      "side": 1,
+      "message": "nit: accept",
+      "range": {
+        "startLine": 11,
+        "startChar": 104,
+        "endLine": 11,
+        "endChar": 108
+      },
+      "revId": "f1efcc0ac4cea9a863ec565bc901544d9cb6c8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d537c279_904a67c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-11T11:56:53Z",
+      "side": 1,
+      "message": "The new modes look good (% the naming we discussed offline), let\u0027s see what the trybots think about the template code in the interface - I don\u0027t see any issues with it from reading the code.",
+      "revId": "f1efcc0ac4cea9a863ec565bc901544d9cb6c8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e01f7c16_d530b77e",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-11T11:56:53Z",
+      "side": 1,
+      "message": "We shouldn\u0027t need `explicit` for default constructors, what is the purpose of it here?",
+      "range": {
+        "startLine": 630,
+        "startChar": 12,
+        "endLine": 630,
+        "endChar": 20
+      },
+      "revId": "f1efcc0ac4cea9a863ec565bc901544d9cb6c8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
