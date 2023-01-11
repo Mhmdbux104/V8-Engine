@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7e0296_0b155d14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-01-11T08:09:23Z",
+      "side": 1,
+      "message": "thanks, lgtm\n+leszek we need somebody with actual power :) can you stamp this",
+      "revId": "78dc5188ea670ce2faee3ccdcca0d1ac228dee37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
