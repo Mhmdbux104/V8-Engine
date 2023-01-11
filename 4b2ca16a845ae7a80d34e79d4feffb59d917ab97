@@ -33,6 +33,24 @@
       "message": "We already iterate the client isolates below to pause concurrent marking. Would be nice to merge these loops.",
       "revId": "4b2ca16a845ae7a80d34e79d4feffb59d917ab97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ff14ff_338ea45b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2223,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-11T09:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33c08a9e_b1b38fb9",
+      "revId": "4b2ca16a845ae7a80d34e79d4feffb59d917ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
