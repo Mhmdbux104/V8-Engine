@@ -13046,9 +13046,10 @@ void ApiTestFuzzer::Run() {
   // When it is our turn...
   gate_.Wait();
   {
-    // ... get the V8 lock
+    // ... Get the V8 lock
     v8::Locker locker(CcTest::isolate());
-    // ... and start running the test.
+    // ... and start running the test, which will enter the isolate and exit it
+    // when it finishes.
     CallTest();
   }
   // This test finished.
@@ -13089,11 +13090,16 @@ static void CallTestNumber(int test_number) {
 
 
 void ApiTestFuzzer::RunAllTests() {
-  // Set off the first test.
-  current_ = -1;
-  NextThread();
-  // Wait till they are all done.
-  all_tests_done_.Wait();
+  CcTest::isolate()->Exit();
+  {
+    v8::Unlocker unlocker(CcTest::isolate());
+    // Set off the first test.
+    current_ = -1;
+    NextThread();
+    // Wait till they are all done.
+    all_tests_done_.Wait();
+  }
+  CcTest::isolate()->Enter();
 }
 
 
@@ -13111,10 +13117,16 @@ int ApiTestFuzzer::GetNextTestNumber() {
 void ApiTestFuzzer::ContextSwitch() {
   // If the new thread is the same as the current thread there is nothing to do.
   if (NextThread()) {
-    // Now it can start.
-    v8::Unlocker unlocker(CcTest::isolate());
-    // Wait till someone starts us again.
-    gate_.Wait();
+    // Exit the isolate from this thread.
+    CcTest::i_isolate()->Exit();
+    {
+      // Now the new thread can start.
+      v8::Unlocker unlocker(CcTest::isolate());
+      // Wait till someone starts us again.
+      gate_.Wait();
+    }
+    // Enter the isolate from this thread again.
+    CcTest::i_isolate()->Enter();
     // And we're off.
   }
 }
@@ -13141,6 +13153,7 @@ void ApiTestFuzzer::CallTest() {
 
 #define THREADING_TEST(INDEX, NAME)            \
   TEST(Threading##INDEX) {                     \
+    v8::Locker locker(CcTest::isolate());      \
     ApiTestFuzzer::SetUp(ApiTestFuzzer::NAME); \
     ApiTestFuzzer::RunAllTests();              \
     ApiTestFuzzer::TearDown();                 \
