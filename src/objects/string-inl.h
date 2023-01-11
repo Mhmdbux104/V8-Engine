@@ -538,15 +538,31 @@ bool String::IsEqualToImpl(
     int32_t type = string.map(cage_base).instance_type();
     switch (type & kStringRepresentationAndEncodingMask) {
       case kSeqOneByteStringTag:
-        return CompareCharsEqual(
-            SeqOneByteString::cast(string).GetChars(no_gc, access_guard) +
-                slice_offset,
-            data, len);
+        if (len % kObjectAlignment == 0) {
+          DCHECK(SupportsChunkedStringCompare());
+          return CompareCharsEqualChunked(
+              SeqOneByteString::cast(string).GetChars(no_gc, access_guard) +
+                  slice_offset,
+              data, len);
+        } else {
+          return CompareCharsEqual(
+              SeqOneByteString::cast(string).GetChars(no_gc, access_guard) +
+                  slice_offset,
+              data, len);
+        }
       case kSeqTwoByteStringTag:
-        return CompareCharsEqual(
-            SeqTwoByteString::cast(string).GetChars(no_gc, access_guard) +
-                slice_offset,
-            data, len);
+        if (len % kObjectAlignment == 0) {
+          DCHECK(SupportsChunkedStringCompare());
+          return CompareCharsEqualChunked(
+              SeqTwoByteString::cast(string).GetChars(no_gc, access_guard) +
+                  slice_offset,
+              data, len);
+        } else {
+          return CompareCharsEqual(
+              SeqTwoByteString::cast(string).GetChars(no_gc, access_guard) +
+                  slice_offset,
+              data, len);
+        }
       case kExternalOneByteStringTag:
         return CompareCharsEqual(
             ExternalOneByteString::cast(string).GetChars(cage_base) +

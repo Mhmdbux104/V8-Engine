@@ -333,6 +333,38 @@ inline bool CompareCharsEqualUnsigned(const lchar* lhs, const rchar* rhs,
   return true;
 }
 
+// Compare 8bit/16bit chars to 8bit/16bit chars.
+template <typename lchar, typename rchar>
+inline bool CompareCharsEqualUnsignedChunked(const lchar* lhs, const rchar* rhs,
+                                             size_t chars) {
+  static_assert(std::is_unsigned<lchar>::value);
+  static_assert(std::is_unsigned<rchar>::value);
+  if (sizeof(*lhs) == sizeof(*rhs)) {
+    static_assert(sizeof(Tagged_t) == kObjectAlignment);
+    auto lhs_ = reinterpret_cast<const Tagged_t*>(lhs);
+    auto rhs_ = reinterpret_cast<const Tagged_t*>(rhs);
+    size_t end =
+        (chars * sizeof(*lhs) + kObjectAlignmentMask) >> kObjectAlignmentBits;
+    for (size_t i = 0; i < end; ++i) {
+      if (lhs_[i] != rhs_[i]) {
+        return false;
+      }
+    }
+    return true;
+  }
+  return CompareCharsEqualUnsigned(lhs, rhs, chars);
+}
+
+template <typename lchar, typename rchar>
+inline bool CompareCharsEqualChunked(const lchar* lhs, const rchar* rhs,
+                                     size_t chars) {
+  using ulchar = typename std::make_unsigned<lchar>::type;
+  using urchar = typename std::make_unsigned<rchar>::type;
+  return CompareCharsEqualUnsignedChunked(reinterpret_cast<const ulchar*>(lhs),
+                                          reinterpret_cast<const urchar*>(rhs),
+                                          chars);
+}
+
 template <typename lchar, typename rchar>
 inline bool CompareCharsEqual(const lchar* lhs, const rchar* rhs,
                               size_t chars) {

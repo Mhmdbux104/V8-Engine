@@ -607,6 +607,8 @@ class String : public TorqueGeneratedString<String, Name> {
   static inline bool IsInPlaceInternalizableExcludingExternal(
       InstanceType instance_type);
 
+  bool SupportsChunkedStringCompare() const;
+
  private:
   friend class Name;
   friend class StringTableInsertionKey;
@@ -724,6 +726,7 @@ class SeqString : public TorqueGeneratedSeqString<SeqString, String> {
 #ifdef VERIFY_HEAP
   V8_EXPORT_PRIVATE void SeqStringVerify(Isolate* isolate);
 #endif
+  bool PaddingIsZero() const;
 
   TQ_OBJECT_CONSTRUCTORS(SeqString)
 };

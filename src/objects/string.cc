@@ -1854,14 +1854,19 @@ SeqString::DataAndPaddingSizes SeqTwoByteString::GetDataAndPaddingSizes()
 #ifdef VERIFY_HEAP
 V8_EXPORT_PRIVATE void SeqString::SeqStringVerify(Isolate* isolate) {
   TorqueGeneratedSeqString<SeqString, String>::SeqStringVerify(isolate);
+  CHECK(PaddingIsZero());
+}
+#endif  // VERIFY_HEAP
+
+bool SeqString::PaddingIsZero() const {
   DataAndPaddingSizes sz = GetDataAndPaddingSizes();
   auto padding = reinterpret_cast<char*>(address() + sz.data_size);
   CHECK(sz.padding_size <= kTaggedSize);
   for (int i = 0; i < sz.padding_size; ++i) {
-    CHECK_EQ(padding[i], 0);
+    if (padding[i] != 0) return false;
   }
+  return true;
 }
-#endif  // VERIFY_HEAP
 
 void SeqString::ClearPadding() {
   DataAndPaddingSizes sz = GetDataAndPaddingSizes();
@@ -2143,6 +2148,11 @@ static_assert(kIsNotInternalizedMask == IsNotInternalizedBit::kMask);
 static_assert(kNotInternalizedTag == IsNotInternalizedBit::encode(true));
 static_assert(kInternalizedTag == IsNotInternalizedBit::encode(false));
 }  // namespace
+
+bool String::SupportsChunkedStringCompare() const {
+  return IsSeqString() && !IsExternalString() &&
+         SeqString::cast(*this).PaddingIsZero();
+}
 
 }  // namespace internal
 }  // namespace v8
