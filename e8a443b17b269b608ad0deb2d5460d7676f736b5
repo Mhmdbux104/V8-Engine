@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b36a9c_e2e6e4ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-11T14:38:23Z",
+      "side": 1,
+      "message": "ptal - for lite mode (\u003d the build-time option) we can disable (\u003d compile out) Turbofan.",
+      "revId": "e8a443b17b269b608ad0deb2d5460d7676f736b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
