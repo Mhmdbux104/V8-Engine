@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b326125a_a21ac0ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-11T08:51:19Z",
+      "side": 1,
+      "message": "lgtm with a few suggestions",
+      "revId": "b20342a53c4a800d0599a5a5fca9d23b6c5a56bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65905911_1ca8fb6a",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-11T08:51:19Z",
+      "side": 1,
+      "message": "nit: Since we dont use `Type` suffix above, I\u0027d suggest `EmptyPageHandling`. (Or rename the other enum to have the suffix 😊)",
+      "range": {
+        "startLine": 423,
+        "startChar": 17,
+        "endLine": 423,
+        "endChar": 38
+      },
+      "revId": "b20342a53c4a800d0599a5a5fca9d23b6c5a56bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f7384ec_59d019ee",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-11T08:51:19Z",
+      "side": 1,
+      "message": "Suggestion: Can we change the block here to use the code below uniformly? I am thinking:\n1. Initiallize `page_sate-\u003ecached_free_list` to a `FreeList` with one block.\n2. Clear `page_sate-\u003eunifinalized_ree_list`.\n3. Set `page_state-\u003elargest_new_freelist_entry` accordingly.",
+      "range": {
+        "startLine": 491,
+        "startChar": 6,
+        "endLine": 491,
+        "endChar": 10
+      },
+      "revId": "b20342a53c4a800d0599a5a5fca9d23b6c5a56bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0316cbb_20401cb6",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-11T08:51:19Z",
+      "side": 1,
+      "message": "Since you are here: We only need the handlers if `page_state-\u003eunfinalized_free_list` is non-empty. Let\u0027s avoid the allocation in here.",
+      "range": {
+        "startLine": 515,
+        "startChar": 37,
+        "endLine": 515,
+        "endChar": 44
+      },
+      "revId": "b20342a53c4a800d0599a5a5fca9d23b6c5a56bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
