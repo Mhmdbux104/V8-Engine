@@ -56,6 +56,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa8ee104_94015cf8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2625,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-01-11T08:57:07Z",
+      "side": 1,
+      "message": "Should we mention here that we are not allowing shared objects as WeakMap keys and that\u0027s why this DCHECK holds?",
+      "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "747213b6_9a6e36a0",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 1
@@ -85,6 +102,41 @@
       "side": 1,
       "message": "They are explicitly prohibited in user-facing ephemerons here [1]. Are there V8-internal uses of ephemeron tables? If so we should add a DCHECK or similar.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-collections-gen.cc;l\u003d435;drc\u003d8a795a593ea726d4e49ca00f2a19ab85853ddb4d",
       "parentUuid": "747213b6_9a6e36a0",
+      "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96dcb7df_b9f2ea6d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2627,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-01-11T08:57:07Z",
+      "side": 1,
+      "message": "Ah thanks, I wasn\u0027t aware of that. In this case we could also use this property in VisitEphemeronHashTable to not invoke ShouldMarkObject on the key (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/marking-visitor-inl.h;l\u003d369-370?q\u003dmarking-visitor\u0026ss\u003dchromium). We (or I) can do that as a follow-up as well.",
+      "parentUuid": "6663faa9_25444f03",
+      "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab19f4f_aa7dce96",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2638,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-01-11T08:57:07Z",
+      "side": 1,
+      "message": "Should we use `ShouldMarkObject(value) \u0026\u0026 WhiteToGrey(value)` here as well? Otherwise we would check mark bits from a different heap for shared values as well, which isn\u0027t wrong in this case I believe (we might just keep the ephemeron a bit longer around) but maybe more tricky to understand.",
       "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
