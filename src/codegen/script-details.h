@@ -32,6 +32,7 @@ struct ScriptDetails {
   MaybeHandle<Object> host_defined_options;
   REPLMode repl_mode;
   const ScriptOriginOptions origin_options;
+  uint32_t script_name_pre_hash = 0;
 };
 
 }  // namespace internal

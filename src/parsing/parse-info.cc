@@ -190,7 +190,7 @@ ParseInfo::ParseInfo(const UnoptimizedCompileFlags flags,
                      UnoptimizedCompileState* state,
                      ReusableUnoptimizedCompileState* reusable_state,
                      uintptr_t stack_limit,
-                     RuntimeCallStats* runtime_call_stats)
+                     RuntimeCallStats* runtime_call_stats, CompileHintCallback compile_hint_callback, uint32_t script_name_pre_hash)
     : flags_(flags),
       state_(state),
       reusable_state_(reusable_state),
@@ -199,6 +199,8 @@ ParseInfo::ParseInfo(const UnoptimizedCompileFlags flags,
       stack_limit_(stack_limit),
       parameters_end_pos_(kNoSourcePosition),
       max_function_literal_id_(kFunctionLiteralIdInvalid),
+      compile_hint_callback_(compile_hint_callback),
+      script_name_pre_hash_(script_name_pre_hash),
       character_stream_(nullptr),
       function_name_(nullptr),
       runtime_call_stats_(runtime_call_stats),
@@ -218,17 +220,18 @@ ParseInfo::ParseInfo(const UnoptimizedCompileFlags flags,
 
 ParseInfo::ParseInfo(Isolate* isolate, const UnoptimizedCompileFlags flags,
                      UnoptimizedCompileState* state,
-                     ReusableUnoptimizedCompileState* reusable_state)
+                     ReusableUnoptimizedCompileState* reusable_state, CompileHintCallback compile_hint_callback, uint32_t script_name_pre_hash)
     : ParseInfo(flags, state, reusable_state,
                 isolate->stack_guard()->real_climit(),
-                isolate->counters()->runtime_call_stats()) {}
+                isolate->counters()->runtime_call_stats(), compile_hint_callback, script_name_pre_hash) {
+}
 
 ParseInfo::ParseInfo(LocalIsolate* isolate, const UnoptimizedCompileFlags flags,
                      UnoptimizedCompileState* state,
                      ReusableUnoptimizedCompileState* reusable_state,
-                     uintptr_t stack_limit)
+                     uintptr_t stack_limit, CompileHintCallback compile_hint_callback, uint32_t script_name_pre_hash)
     : ParseInfo(flags, state, reusable_state, stack_limit,
-                isolate->runtime_call_stats()) {}
+                isolate->runtime_call_stats(), compile_hint_callback, script_name_pre_hash) {}
 
 ParseInfo::~ParseInfo() { reusable_state_->NotifySingleParseCompleted(); }
 
@@ -275,7 +278,7 @@ Handle<Script> ParseInfo::CreateScript(
     raw_script.set_compilation_type(Script::COMPILATION_TYPE_EVAL);
   }
   CheckFlagsForToplevelCompileFromScript(raw_script);
-
+  raw_script.set_script_name_pre_hash(script_name_pre_hash());
   return script;
 }
 

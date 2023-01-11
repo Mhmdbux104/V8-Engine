@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "include/v8-callbacks.h"
 #include "src/base/bit-field.h"
 #include "src/base/export-template.h"
 #include "src/base/logging.h"
@@ -224,11 +225,11 @@ class V8_EXPORT_PRIVATE ParseInfo {
  public:
   ParseInfo(Isolate* isolate, const UnoptimizedCompileFlags flags,
             UnoptimizedCompileState* state,
-            ReusableUnoptimizedCompileState* reusable_state);
+            ReusableUnoptimizedCompileState* reusable_state, CompileHintCallback compile_hint_callback = nullptr, uint32_t script_name_pre_hash = 0);
   ParseInfo(LocalIsolate* isolate, const UnoptimizedCompileFlags flags,
             UnoptimizedCompileState* state,
             ReusableUnoptimizedCompileState* reusable_state,
-            uintptr_t stack_limit);
+            uintptr_t stack_limit, CompileHintCallback compile_hint_callback = nullptr, uint32_t script_name_pre_hash = 0);
 
   ~ParseInfo();
 
@@ -345,11 +346,14 @@ class V8_EXPORT_PRIVATE ParseInfo {
   bool is_streaming_compilation() const { return is_streaming_compilation_; }
 
   void set_is_streaming_compilation() { is_streaming_compilation_ = true; }
+  CompileHintCallback compile_hint_callback() const { return compile_hint_callback_; }
+
+  uint32_t script_name_pre_hash() const { return script_name_pre_hash_; }
 
  private:
   ParseInfo(const UnoptimizedCompileFlags flags, UnoptimizedCompileState* state,
             ReusableUnoptimizedCompileState* reusable_state,
-            uintptr_t stack_limit, RuntimeCallStats* runtime_call_stats);
+            uintptr_t stack_limit, RuntimeCallStats* runtime_call_stats, CompileHintCallback compile_hint_callback, uint32_t script_name_pre_hash);
 
   void CheckFlagsForToplevelCompileFromScript(Script script);
 
@@ -363,6 +367,9 @@ class V8_EXPORT_PRIVATE ParseInfo {
   uintptr_t stack_limit_;
   int parameters_end_pos_;
   int max_function_literal_id_;
+
+  CompileHintCallback compile_hint_callback_ = nullptr;
+  uint32_t script_name_pre_hash_ = 0;
 
   //----------- Inputs+Outputs of parsing and scope analysis -----------------
   std::unique_ptr<Utf16CharacterStream> character_stream_;
