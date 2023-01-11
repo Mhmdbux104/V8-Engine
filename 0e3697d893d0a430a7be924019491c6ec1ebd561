@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2cc8b49_dc81cab3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2625,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-11T19:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa8ee104_94015cf8",
+      "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "747213b6_9a6e36a0",
@@ -158,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54394a70_4360111c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2627,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-11T19:57:21Z",
+      "side": 1,
+      "message": "Done. Though I couldn\u0027t use `DCHECK(ShouldMarkObject(key))` and used `DCHECK(!key.InSharedWritableHeap())`, because during the hash table iteration we can see RO-space oddballs like undefined.",
+      "parentUuid": "96dcb7df_b9f2ea6d",
+      "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ab19f4f_aa7dce96",
@@ -171,6 +207,24 @@
       "writtenOn": "2023-01-11T08:57:07Z",
       "side": 1,
       "message": "Should we use `ShouldMarkObject(value) \u0026\u0026 WhiteToGrey(value)` here as well? Otherwise we would check mark bits from a different heap for shared values as well, which isn\u0027t wrong in this case I believe (we might just keep the ephemeron a bit longer around) but maybe more tricky to understand.",
+      "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282f3b44_46df95fc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2638,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-11T19:57:21Z",
+      "side": 1,
+      "message": "I think it should just be `ShouldMarkObject(value)`, since this is the branch for when `key` is white, and we don\u0027t yet know if `value` is in fact alive until fixpoint, thus adding to the worklist. Wouldn\u0027t `WhiteToGrey(value)` end up making all ephemerons eternal?\n\nAlso, during a non-shared GC, all objects in the shared space are already considered black, right?",
+      "parentUuid": "1ab19f4f_aa7dce96",
       "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
