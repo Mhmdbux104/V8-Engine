@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89932309_58e5172e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-11T09:12:58Z",
+      "side": 1,
+      "message": "Regarding moving ownership to the Isolate, let\u0027s discuss it offline.",
+      "revId": "5ef2a6434de67ea5f9e8aaa9280bc70d114284ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4a19445_f85a6617",
@@ -58,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0073f5e_c380f0a4",
+        "filename": "src/execution/thread-local-top.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-11T09:12:58Z",
+      "side": 1,
+      "message": "The distinction is exactly like you said. Calling `Clear` without `Free` is useful, as I answered in another comment. In some previous version of this CL, I just used `Clear` with a `bool free_resources` parameter. But I thought this is more intuitive.",
+      "parentUuid": "f4a19445_f85a6617",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "5ef2a6434de67ea5f9e8aaa9280bc70d114284ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da0438c6_e049d56f",
@@ -71,6 +112,30 @@
       "writtenOn": "2023-01-11T08:57:29Z",
       "side": 1,
       "message": "This calls just `Clear()` so it would leak an existing `Stack` object?",
+      "range": {
+        "startLine": 119,
+        "startChar": 14,
+        "endLine": 119,
+        "endChar": 36
+      },
+      "revId": "5ef2a6434de67ea5f9e8aaa9280bc70d114284ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c61d49_05ba14ef",
+        "filename": "src/execution/v8threads.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-11T09:12:58Z",
+      "side": 1,
+      "message": "This is exactly the tricky part. EagerlyArchiveThread serializes ThreadLocalTop, including the pointer to the stack object, and stores it in memory. It will be restored later on, so the stack object (and all other thread resources, if any) must not be destroyed now. The call to ArchiveThreadResources makes sure that any resources owned by the current thread are \"cleared\", so that when the ThreadLocalTop is reused they are not destroyed.",
+      "parentUuid": "da0438c6_e049d56f",
       "range": {
         "startLine": 119,
         "startChar": 14,
