@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9265f7f0_75612e1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-12T15:35:46Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL.\n@richard.winterton@intel.com: FYI.",
+      "revId": "764a9ef9f86fe945a3cf3b94385cf3f8457eae75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
