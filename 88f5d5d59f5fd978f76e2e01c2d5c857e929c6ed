@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "565e9e28_eefc2115",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-12T08:23:37Z",
+      "side": 1,
+      "message": "ptal, I have to split the patch into smaller pieces as there\u0027s issues somewhere around clock monotonicity",
+      "revId": "88f5d5d59f5fd978f76e2e01c2d5c857e929c6ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
