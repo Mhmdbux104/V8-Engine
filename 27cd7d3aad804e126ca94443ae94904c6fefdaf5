@@ -33,6 +33,23 @@
       "message": "Seems reasonable to me, so lgtm.\n\nI don\u0027t understand why it was important in the past to reduce the visibility of this target, but since it goes back to the initial gn config for V8 that reason has likely been lost to history. CCing machenbach@ just in case there\u0027s a good reason I\u0027m missing.",
       "revId": "27cd7d3aad804e126ca94443ae94904c6fefdaf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a945443_2434f243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2023-01-12T01:49:11Z",
+      "side": 1,
+      "message": "Thanks for checking.",
+      "revId": "27cd7d3aad804e126ca94443ae94904c6fefdaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
