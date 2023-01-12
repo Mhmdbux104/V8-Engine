@@ -245,6 +245,24 @@
       "parentUuid": "282f3b44_46df95fc",
       "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e76a1d0_1eeb0f8c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2638,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-12T19:27:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aa1ebf1_491c4003",
+      "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
