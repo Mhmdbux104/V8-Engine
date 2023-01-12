@@ -56,6 +56,30 @@
       },
       "revId": "26fbce83809060eb3b45baae407931dcde04d747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45dded3d_dd1fdaab",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-01-12T12:44:17Z",
+      "side": 1,
+      "message": "We don\u0027t always need a scratch reg in `ToRegister`, so I prefer to keep it as is.\nIf you have a strong opinion about it, I can change it (I have only a weak preference for passing the scope)",
+      "parentUuid": "37e8e518_87ffdad9",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 3
+      },
+      "revId": "26fbce83809060eb3b45baae407931dcde04d747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
