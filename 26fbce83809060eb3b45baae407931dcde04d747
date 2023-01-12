@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "26fbce83809060eb3b45baae407931dcde04d747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91d17aa4_fc0f76fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-12T11:58:45Z",
+      "side": 1,
+      "message": "LGTM, just a different proposition.",
+      "revId": "26fbce83809060eb3b45baae407931dcde04d747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e8e518_87ffdad9",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-12T11:58:45Z",
+      "side": 1,
+      "message": "I think this is fine, but we could also just pass the scratch register used. It would be more legible (imo).\nSomething like that:\n```\n    UseScratchRegisterScope temps(masm);\n    Register scratch \u003d temps.AcquireX();\n    masm-\u003eMacroAssembler::Push(ToRegister(masm, scratch, arg1), padreg);\n    masm-\u003eMacroAssembler::str(ToRegister(masm, scratch, arg2), MemOperand(sp));\n```",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 3
+      },
+      "revId": "26fbce83809060eb3b45baae407931dcde04d747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
