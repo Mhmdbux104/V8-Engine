@@ -95,6 +95,7 @@
 #include "src/compiler/turboshaft/recreate-schedule.h"
 #include "src/compiler/turboshaft/select-lowering-reducer.h"
 #include "src/compiler/turboshaft/simplify-tf-loops.h"
+#include "src/compiler/turboshaft/structural-optimization-reducer.h"
 #include "src/compiler/turboshaft/type-inference-reducer.h"
 #include "src/compiler/turboshaft/typed-optimizations-reducer.h"
 #include "src/compiler/turboshaft/types.h"
@@ -1828,7 +1829,7 @@ struct ControlFlowOptimizationPhase {
                                    data->machine(),
                                    &data->info()->tick_counter(), temp_zone);
     optimizer.Optimize();
-  }
+  }  // else run StructuralOptimizationReducer.
 };
 
 struct EffectControlLinearizationPhase {
@@ -2113,6 +2114,7 @@ struct OptimizeTurboshaftPhase {
     UnparkedScopeIfNeeded scope(data->broker(),
                                 v8_flags.turboshaft_trace_reduction);
     turboshaft::OptimizationPhase<
+        turboshaft::StructuralOptimizationReducer,
         turboshaft::LateEscapeAnalysisReducer,
         turboshaft::MemoryOptimizationReducer, turboshaft::VariableReducer,
         turboshaft::MachineOptimizationReducerSignallingNanImpossible,
@@ -3091,7 +3093,7 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   }
 
   // Optimize control flow.
-  if (v8_flags.turbo_cf_optimization) {
+  if (v8_flags.turbo_cf_optimization && !data->HasTurboshaftGraph()) {
     Run<ControlFlowOptimizationPhase>();
     RunPrintAndVerify(ControlFlowOptimizationPhase::phase_name(), true);
   }
