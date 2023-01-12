@@ -5,8 +5,6 @@
 #ifndef V8_HEAP_BASE_STACK_H_
 #define V8_HEAP_BASE_STACK_H_
 
-#include <memory>
-
 #include "src/base/macros.h"
 #include "src/base/platform/platform.h"
 
@@ -105,10 +103,10 @@ class V8_EXPORT_PRIVATE Stack final {
 #error Unknown architecture.
 #endif
 
-    explicit Context(const void* marker) : stack_marker(marker) {}
-
     int nesting_counter = 0;
-    const void* stack_marker;
+    // The marker is not null iff the context has been saved.
+    const void* stack_marker = nullptr;
+
     // We always double-align this buffer, to support for longer registers,
     // e.g., 128-bit registers in WIN64.
     alignas(2 * sizeof(intptr_t))
@@ -116,7 +114,7 @@ class V8_EXPORT_PRIVATE Stack final {
   };
 
   const void* stack_start_;
-  std::unique_ptr<Context> context_;
+  Context context_;
 
   // Stack segments that may also contain pointers and should be
   // scanned.
