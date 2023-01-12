@@ -80,6 +80,30 @@
       },
       "revId": "26fbce83809060eb3b45baae407931dcde04d747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b15aa4b_8b474839",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-12T12:46:18Z",
+      "side": 1,
+      "message": "I think we always need, expect for:\n```\ninline Register ToRegister(MaglevAssembler* masm,\n                           UseScratchRegisterScope* scratch, Register reg) {\n  return reg;\n}\n```\nWhich is no harm done.\n\nBut as I said, it was a proposition, I don\u0027t have any strong preference. LGTM!",
+      "parentUuid": "45dded3d_dd1fdaab",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 3
+      },
+      "revId": "26fbce83809060eb3b45baae407931dcde04d747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
