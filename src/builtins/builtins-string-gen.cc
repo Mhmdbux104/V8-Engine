@@ -1014,6 +1014,14 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
   const TNode<IntPtrT> subject_length = LoadStringLengthAsWord(subject_string);
   const TNode<IntPtrT> search_length = LoadStringLengthAsWord(search_string);
 
+  // Fast-path for flat input- and output-strings.
+  {
+    Label next(this);
+    Return(InlineStringReplaceFastPath(context, subject_string, search_string,
+                                       replace, &next));
+    BIND(&next);
+  }
+
   // Fast-path single-char {search}, long cons {receiver}, and simple string
   // {replace}.
   {

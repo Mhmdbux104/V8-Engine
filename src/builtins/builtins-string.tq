@@ -278,3 +278,55 @@ macro EqualContent<T1: type, T2: type>(
   }
   return true;
 }
+
+@export
+macro InlineStringReplaceFastPath(implicit context: Context)(
+    subject: String, search: String, replacement: JSAny):
+    String labels Bailout {
+  if (subject.length > 1000) goto Bailout;
+  const replacement = Cast<SeqOneByteString>(replacement) otherwise Bailout;
+  const subject = Cast<SeqOneByteString>(subject) otherwise Bailout;
+  const search = Cast<SeqOneByteString>(search) otherwise Bailout;
+
+  const replacementSlice = &replacement.chars;
+  const subjectSlice = &subject.chars;
+  const searchSlice = &search.chars;
+
+  if (searchSlice.length == 0) {
+    return replacement + subject;
+  }
+  const resultLength = subject.length - search.length + replacement.length;
+  if (resultLength <= 0) goto Bailout;
+  const result = UnsafeCast<SeqOneByteString>(
+      AllocateSeqOneByteString(Unsigned(resultLength)));
+  const resultSlice = unsafe::MakeMutable(&result.chars);
+
+  let resultPos: intptr = 0;
+  let subjectPos: intptr = 0;
+  while (resultPos != resultSlice.length) {
+    for (let i: intptr = 0;; ++i) {
+      if (*subjectSlice.UncheckedAtIndex(
+              subjectPos + i) != *searchSlice.UncheckedAtIndex(i)) {
+        // Did not find the search string at the current position.
+        *resultSlice.UncheckedAtIndex(
+            resultPos++) = *subjectSlice.UncheckedAtIndex(subjectPos++);
+        break;
+      }
+      if (i == searchSlice.length) {
+        // Found the search string.
+        subjectPos += searchSlice.length;
+        for (let j: intptr = 0; j < replacementSlice.length; ++j) {
+          *resultSlice.UncheckedAtIndex(
+              resultPos++) = *replacementSlice.UncheckedAtIndex(j);
+        }
+        // Copy the rest of the string.
+        while (resultPos != resultSlice.length) {
+          *resultSlice.UncheckedAtIndex(
+              resultPos++) = *subjectSlice.UncheckedAtIndex(subjectPos++);
+        }
+        return result;
+      }
+    }
+  }
+  return subject;
+}
