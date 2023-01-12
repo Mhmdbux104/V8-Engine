@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec031d6_eb7112f9",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-01-12T06:55:05Z",
+      "side": 1,
+      "message": "If we remove all TruncateInt64ToInt32 before instruction selection, do we need to remove the check here?",
+      "revId": "33307bf63b3926551a6b70a7f641949800db77b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

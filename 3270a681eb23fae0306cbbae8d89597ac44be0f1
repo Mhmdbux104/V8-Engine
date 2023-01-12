@@ -33,6 +33,24 @@
       "message": "Does Jit code contain `TruncateInt64ToInt32` that can be elided? Currently BitcastElisionPhase is only run in builtin compilation.",
       "revId": "3270a681eb23fae0306cbbae8d89597ac44be0f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ae3679_499f6e1a",
+        "filename": "src/compiler/backend/bitcast-elider.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-01-12T06:55:05Z",
+      "side": 1,
+      "message": "I saw this node in some JIT function. Maybe we need to enable BitcastElisionPhase for JIT compilation?",
+      "parentUuid": "8c451fa1_f37d0a5e",
+      "revId": "3270a681eb23fae0306cbbae8d89597ac44be0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
