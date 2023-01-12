@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "738fdcd4_c33fce3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-12T14:24:14Z",
+      "side": 1,
+      "message": "LGTM (only reviewed some samples).",
+      "revId": "5322c27bf58d41018f51dbbdb2ff30be3daf555a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "493fe8e3_6f1dc6c2",
         "filename": "test/cctest/wasm/wasm-run-utils.h",
         "patchSetId": 2
