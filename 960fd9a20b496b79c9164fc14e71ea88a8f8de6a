@@ -16,6 +16,23 @@
       "message": "The change merely contains syntactic changes, using No-try:true now...",
       "revId": "960fd9a20b496b79c9164fc14e71ea88a8f8de6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68a1daf_c3c536f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-12T19:44:37Z",
+      "side": 1,
+      "message": "Change lost +1, ptal...",
+      "revId": "960fd9a20b496b79c9164fc14e71ea88a8f8de6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
