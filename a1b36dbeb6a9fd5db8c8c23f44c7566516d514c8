@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3149b250_9428ba1d",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-12T15:52:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e8a5f5_6f74b02e",
+      "range": {
+        "startLine": 1828,
+        "startChar": 3,
+        "endLine": 1828,
+        "endChar": 38
+      },
+      "revId": "a1b36dbeb6a9fd5db8c8c23f44c7566516d514c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c38ebe70_9743e001",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-12T14:51:54Z",
       "side": 1,
       "message": "This seems specific to `StructuralOptimizationReducer`, so I\u0027d suggest to move it there.\nAlso, how about using `!is_required_when_unused` and skipping the final branch? Maybe we should rename `is_required_when_unused` to `observable_when_unused`.",
+      "range": {
+        "startLine": 943,
+        "startChar": 0,
+        "endLine": 954,
+        "endChar": 1
+      },
+      "revId": "a1b36dbeb6a9fd5db8c8c23f44c7566516d514c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70af1ddc_cc7cd5f8",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-12T15:52:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c38ebe70_9743e001",
       "range": {
         "startLine": 943,
         "startChar": 0,
