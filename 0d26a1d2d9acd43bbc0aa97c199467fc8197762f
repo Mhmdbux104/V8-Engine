@@ -16,6 +16,23 @@
       "message": "Hi tobias, this CL can reduce the code size of some hot CSA codes. For example, we observed ~7% code size reduction on \"LoadIC\" and ~6% reduction on \"LoadIC_Megamorphic\" in x64 platform. And the pinpoint data below showed ~0.5% improvement on Speedometer2. Please take a look, thanks!",
       "revId": "0d26a1d2d9acd43bbc0aa97c199467fc8197762f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d78a72a_626a4294",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-01-12T10:59:15Z",
+      "side": 1,
+      "message": "@Tobias Hi Tobias, the new pinpoint data have showed ~0.1% improvement for Speedometer on Windows and MacOS. Can you please take a look is it worth to do this optimization? Thanks!",
+      "revId": "0d26a1d2d9acd43bbc0aa97c199467fc8197762f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
