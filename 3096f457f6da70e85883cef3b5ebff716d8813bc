@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43a96c3_942dabba",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3465,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-12T09:43:36Z",
+      "side": 1,
+      "message": "Yes, redoing it. This here is the original code and to the left is the change I did on the previous CL and reverted that change here.\nAs we decided to go this way, I\u0027ll merge both CLs ( \u003d rebasing this CL onto main) to have a smaller diff and less back and forth in this file.",
+      "parentUuid": "9eea9549_66a6a3df",
+      "range": {
+        "startLine": 3465,
+        "startChar": 4,
+        "endLine": 3465,
+        "endChar": 73
+      },
+      "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f0b8cbb_525ac6d4",
@@ -128,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "617d3817_c672e521",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2608,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-12T09:43:36Z",
+      "side": 1,
+      "message": "As discussed offline, I did this change. We have to calculate it twice (for the imported and for the memory section in a wasm module during decoding) but that isn\u0027t too bad to make sure that we call it in those two places where we change the max_pages values.\n\nAlso, as you mentioned, this saves us from recalculating it on every function.",
+      "parentUuid": "ee89c4c6_49f7806f",
+      "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a8429cf_c8462765",
@@ -141,6 +183,30 @@
       "writtenOn": "2023-01-11T15:01:10Z",
       "side": 1,
       "message": "The impact might not be measurable, but since we\u0027re somewhat concerned about 1000 paper cuts in Liftoff, I\u0027d add `V8_LIKELY` here (and at the other checks below).",
+      "range": {
+        "startLine": 4184,
+        "startChar": 4,
+        "endLine": 4184,
+        "endChar": 61
+      },
+      "revId": "3096f457f6da70e85883cef3b5ebff716d8813bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "213bf84f_f23737e2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4184,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-12T09:43:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a8429cf_c8462765",
       "range": {
         "startLine": 4184,
         "startChar": 4,

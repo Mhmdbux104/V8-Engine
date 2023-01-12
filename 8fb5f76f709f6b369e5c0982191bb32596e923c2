@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b41a883_38c2c8c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-12T09:43:36Z",
+      "side": 1,
+      "message": "Addressed the comments. Once you approved, I\u0027m not sure if there is an easy way to merge it with the previous CL as we decided to go for handling it in the decoder?\nOn git I\u0027d just rebase but if I rebase it in gerrit, I guess, it\u0027ll just apply the diff from below and not the actual git diff of the branch I used for the CL...",
+      "revId": "8fb5f76f709f6b369e5c0982191bb32596e923c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
