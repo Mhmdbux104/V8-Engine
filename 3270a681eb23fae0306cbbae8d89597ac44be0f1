@@ -51,6 +51,24 @@
       "parentUuid": "8c451fa1_f37d0a5e",
       "revId": "3270a681eb23fae0306cbbae8d89597ac44be0f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3b505b_20f84cd8",
+        "filename": "src/compiler/backend/bitcast-elider.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-12T15:50:14Z",
+      "side": 1,
+      "message": "Yes, we emit it in JIT code in a bunch of places, but it mostly seems to be not needed. In Turboshaft, we have removed all of them and only ran into a single small issue, which is that `FrameState`/`StateValue` inputs currently don\u0027t support 64bit inputs where 32bit inputs are expected. Other than that, we have not seen any problem so far. So we could certainly try to add the `BitcastElisionPhase` to the JIT pipeline and see what happens :) (Maybe adding a special case that we don\u0027t eliminate if used by a `FrameState`/`StateValue`.",
+      "parentUuid": "d8ae3679_499f6e1a",
+      "revId": "3270a681eb23fae0306cbbae8d89597ac44be0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
