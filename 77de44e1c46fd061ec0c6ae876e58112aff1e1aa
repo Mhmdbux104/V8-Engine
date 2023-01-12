@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "938dd2d8_ceb12396",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-12T11:31:45Z",
+      "side": 0,
+      "message": "FYI: This is the removed macro.",
+      "revId": "77de44e1c46fd061ec0c6ae876e58112aff1e1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
