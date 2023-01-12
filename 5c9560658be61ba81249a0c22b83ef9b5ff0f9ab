@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d671bba3_b1e4a183",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-12T14:10:43Z",
+      "side": 0,
+      "message": "This change is supposed to be backmerged, right? In that case, I\u0027d suggest leaving this part out of the CL and committing it as follow up.",
+      "range": {
+        "startLine": 108,
+        "startChar": 13,
+        "endLine": 108,
+        "endChar": 20
+      },
+      "revId": "5c9560658be61ba81249a0c22b83ef9b5ff0f9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

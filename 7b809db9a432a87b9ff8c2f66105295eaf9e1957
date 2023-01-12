@@ -16,6 +16,121 @@
       "message": "I moved the ownership of the Stack object to the Isolate, as we discussed offline. Now it\u0027s Isolate::Enter that sets the stack start appropriately, when a main thread enters the isolate. All checks remain as they were. I had to fix a number of tests that used v8::Locker/v8::Unlocker but did not properly exit/enter the isolate.\n\nPTAL.",
       "revId": "7b809db9a432a87b9ff8c2f66105295eaf9e1957",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59af629b_e161ea38",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-12T14:10:43Z",
+      "side": 1,
+      "message": "Here and below: Can you factor out unrelated changes?",
+      "range": {
+        "startLine": 556,
+        "startChar": 2,
+        "endLine": 556,
+        "endChar": 8
+      },
+      "revId": "7b809db9a432a87b9ff8c2f66105295eaf9e1957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff650b31_beff0f42",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13049,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-12T14:10:43Z",
+      "side": 1,
+      "message": "Since you are here. Let\u0027s make these proper comments without ellipsis.",
+      "range": {
+        "startLine": 13049,
+        "startChar": 8,
+        "endLine": 13049,
+        "endChar": 9
+      },
+      "revId": "7b809db9a432a87b9ff8c2f66105295eaf9e1957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8949caf3_3375e707",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13093,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-12T14:10:43Z",
+      "side": 1,
+      "message": "Why do we need to exit here? (end enter at the end?",
+      "range": {
+        "startLine": 13093,
+        "startChar": 21,
+        "endLine": 13093,
+        "endChar": 25
+      },
+      "revId": "7b809db9a432a87b9ff8c2f66105295eaf9e1957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6286e2d_15476f34",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13095,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-12T14:10:43Z",
+      "side": 1,
+      "message": "Why unlock? Shouldn\u0027t all tests be executed in the `NextThread()` below?",
+      "range": {
+        "startLine": 13095,
+        "startChar": 8,
+        "endLine": 13095,
+        "endChar": 16
+      },
+      "revId": "7b809db9a432a87b9ff8c2f66105295eaf9e1957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88fa98cc_adb2725e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13156,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-12T14:10:43Z",
+      "side": 1,
+      "message": "Why a global locker and not just Lock/Unlock on execution?",
+      "range": {
+        "startLine": 13156,
+        "startChar": 15,
+        "endLine": 13156,
+        "endChar": 21
+      },
+      "revId": "7b809db9a432a87b9ff8c2f66105295eaf9e1957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
