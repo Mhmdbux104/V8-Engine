@@ -983,7 +983,6 @@ inline Handle<Code> FromCodeT(Handle<CodeT> code, Isolate* isolate);
 inline AbstractCode ToAbstractCode(CodeT code);
 inline Handle<AbstractCode> ToAbstractCode(Handle<CodeT> code,
                                            Isolate* isolate);
-inline CodeDataContainer CodeDataContainerFromCodeT(CodeT code);
 
 // AbstractCode is a helper wrapper around
 // {Code|CodeDataContainer|BytecodeArray}.  Note that the same abstract code
