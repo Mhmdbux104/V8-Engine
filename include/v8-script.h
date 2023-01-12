@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <functional>  // FIXME: remove when this changes
 #include <memory>
 #include <vector>
 
@@ -347,6 +348,9 @@ class V8_EXPORT Script {
    * ScriptOrigin. This can be either a v8::String or v8::Undefined.
    */
   Local<Value> GetResourceName();
+
+  void GetCompiledLazyFunctionPositions(
+      std::function<void(int)> callback) const;
 };
 
 enum class ScriptType { kClassic, kModule };
@@ -562,7 +566,8 @@ class V8_EXPORT ScriptCompiler {
   enum CompileOptions {
     kNoCompileOptions = 0,
     kConsumeCodeCache,
-    kEagerCompile
+    kEagerCompile,
+    kProduceCompileHints
   };
 
   /**
