@@ -95,6 +95,7 @@
 #include "src/compiler/turboshaft/recreate-schedule.h"
 #include "src/compiler/turboshaft/select-lowering-reducer.h"
 #include "src/compiler/turboshaft/simplify-tf-loops.h"
+#include "src/compiler/turboshaft/structural-optimization-reducer.h"
 #include "src/compiler/turboshaft/type-inference-reducer.h"
 #include "src/compiler/turboshaft/typed-optimizations-reducer.h"
 #include "src/compiler/turboshaft/types.h"
@@ -1824,10 +1825,12 @@ struct ControlFlowOptimizationPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(ControlFlowOptimization)
 
   void Run(PipelineData* data, Zone* temp_zone) {
-    ControlFlowOptimizer optimizer(data->graph(), data->common(),
-                                   data->machine(),
-                                   &data->info()->tick_counter(), temp_zone);
-    optimizer.Optimize();
+    if (!data->HasTurboshaftGraph()) {
+      ControlFlowOptimizer optimizer(data->graph(), data->common(),
+                                     data->machine(),
+                                     &data->info()->tick_counter(), temp_zone);
+      optimizer.Optimize();
+    }  // else run StructuralOptimizationReducer.
   }
 };
 
@@ -2113,6 +2116,7 @@ struct OptimizeTurboshaftPhase {
     UnparkedScopeIfNeeded scope(data->broker(),
                                 v8_flags.turboshaft_trace_reduction);
     turboshaft::OptimizationPhase<
+        turboshaft::StructuralOptimizationReducer,
         turboshaft::LateEscapeAnalysisReducer,
         turboshaft::MemoryOptimizationReducer, turboshaft::VariableReducer,
         turboshaft::MachineOptimizationReducerSignallingNanImpossible,

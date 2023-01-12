@@ -181,6 +181,25 @@ class GraphVisitor {
     visiting_cloned_block_ = false;
   }
 
+  // Visits and emits {input_block} right now (ie, in the current block),
+  // starting from the first operation until n operations to the last one
+  // are left unemitted.
+  // Returns true if all requested operations were inlined successfully.
+  bool InlineAllButNOperations(const Block* input_block, size_t n) {
+    auto all_ops = input_graph().OperationIndices(*input_block);
+    size_t emitted = 0, size = 0;
+    for (OpIndex index : input_graph().OperationIndices(*input_block)) {
+      USE(index);
+      size++;
+    }
+
+    for (auto index = all_ops.begin();
+         emitted < size - n && index != all_ops.end(); ++index, ++emitted) {
+      if (!VisitOp<false>(*index, input_block)) return false;
+    }
+    return true;
+  }
+
   template <bool can_be_invalid = false>
   OpIndex MapToNewGraph(OpIndex old_index, int predecessor_index = -1) {
     DCHECK(old_index.valid());
