@@ -41,6 +41,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49593457_38fb5299",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-12T15:58:45Z",
+      "side": 1,
+      "message": "Ack. This is unrelated and removed.",
+      "parentUuid": "59af629b_e161ea38",
+      "range": {
+        "startLine": 556,
+        "startChar": 2,
+        "endLine": 556,
+        "endChar": 8
+      },
+      "revId": "7b809db9a432a87b9ff8c2f66105295eaf9e1957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ab4b2f_189172d2",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-12T15:58:45Z",
+      "side": 1,
+      "message": "This is also unrelated and removed.",
+      "revId": "7b809db9a432a87b9ff8c2f66105295eaf9e1957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff650b31_beff0f42",
@@ -54,6 +95,30 @@
       "writtenOn": "2023-01-12T14:10:43Z",
       "side": 1,
       "message": "Since you are here. Let\u0027s make these proper comments without ellipsis.",
+      "range": {
+        "startLine": 13049,
+        "startChar": 8,
+        "endLine": 13049,
+        "endChar": 9
+      },
+      "revId": "7b809db9a432a87b9ff8c2f66105295eaf9e1957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6432faac_8ce9047e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13049,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-12T15:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff650b31_beff0f42",
       "range": {
         "startLine": 13049,
         "startChar": 8,
@@ -87,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d1cf81_b05f5f3c",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13093,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-12T15:58:45Z",
+      "side": 1,
+      "message": "Because the threading test (defined on line 13169) is an initialized test on its own and has entered the isolate before calling this method.",
+      "parentUuid": "8949caf3_3375e707",
+      "range": {
+        "startLine": 13093,
+        "startChar": 21,
+        "endLine": 13093,
+        "endChar": 25
+      },
+      "revId": "7b809db9a432a87b9ff8c2f66105295eaf9e1957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6286e2d_15476f34",
@@ -110,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a18138f_2abd7449",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13095,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-12T15:58:45Z",
+      "side": 1,
+      "message": "This was necessary because of line 13156, which I introduced. I am removing them both, as you also have a comment there.\n\nFor completeness, `NextThread` does not execute any test. It just signals the next thread to take over. If the isolate was still locked (from line 13156, which I had introduced), the other thread wouldn\u0027t be able to proceed.",
+      "parentUuid": "a6286e2d_15476f34",
+      "range": {
+        "startLine": 13095,
+        "startChar": 8,
+        "endLine": 13095,
+        "endChar": 16
+      },
+      "revId": "7b809db9a432a87b9ff8c2f66105295eaf9e1957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88fa98cc_adb2725e",
@@ -123,6 +236,30 @@
       "writtenOn": "2023-01-12T14:10:43Z",
       "side": 1,
       "message": "Why a global locker and not just Lock/Unlock on execution?",
+      "range": {
+        "startLine": 13156,
+        "startChar": 15,
+        "endLine": 13156,
+        "endChar": 21
+      },
+      "revId": "7b809db9a432a87b9ff8c2f66105295eaf9e1957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d05c4c_0541cc73",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13156,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-12T15:58:45Z",
+      "side": 1,
+      "message": "Replied above, I am removing this too.",
+      "parentUuid": "88fa98cc_adb2725e",
       "range": {
         "startLine": 13156,
         "startChar": 15,
