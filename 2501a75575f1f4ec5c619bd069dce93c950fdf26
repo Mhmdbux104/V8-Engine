@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e9e689f_1fa411f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-01-12T13:49:45Z",
+      "side": 1,
+      "message": "Hi all,\n\nThis change is a little unfortunate, if Maglev often needs more than 2 scratch registers for the assembler, have you considered taking a register away from the allocatable set, and reserving it as another scratch for the assembler? We do have quite a lot of registers on arm64, so it might be worth it, and hopefully also make the code simpler in some places.\n\nI\u0027ve not yet looked closely at Maglev, apologies if I\u0027m misunderstanding this issue!\n\nThanks,\nPierre",
+      "revId": "2501a75575f1f4ec5c619bd069dce93c950fdf26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
