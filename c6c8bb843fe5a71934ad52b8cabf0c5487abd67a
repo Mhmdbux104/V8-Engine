@@ -39,6 +39,30 @@
       },
       "revId": "c6c8bb843fe5a71934ad52b8cabf0c5487abd67a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "299c69fd_a5e937ad",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 13093,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-12T16:42:19Z",
+      "side": 1,
+      "message": "This is called from the tests defined here: test-api.cc:13152\nwhich are initialized tests.\nThey enter the isolate here when they start running, just before getting to the callback:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/cctest.cc;drc\u003d3c15773d007439201c5d3f03d09aab8a4d96b956;l\u003d153",
+      "parentUuid": "1f85e0a4_68c0878d",
+      "range": {
+        "startLine": 13093,
+        "startChar": 21,
+        "endLine": 13093,
+        "endChar": 25
+      },
+      "revId": "c6c8bb843fe5a71934ad52b8cabf0c5487abd67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
