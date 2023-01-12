@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6224d82e_96072755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-12T09:19:39Z",
+      "side": 1,
+      "message": "I moved the ownership of the Stack object to the Isolate, as we discussed offline. Now it\u0027s Isolate::Enter that sets the stack start appropriately, when a main thread enters the isolate. All checks remain as they were. I had to fix a number of tests that used v8::Locker/v8::Unlocker but did not properly exit/enter the isolate.\n\nPTAL.",
+      "revId": "7b809db9a432a87b9ff8c2f66105295eaf9e1957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
