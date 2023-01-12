@@ -48,6 +48,7 @@ class PredictableTest(unittest.TestCase):
 
   def testNoAllocationOutput(self):
     self.assertEqual(2, call_wrapper('missing'))
+    self.assertFalse(True)
 
   def testDifferentAllocationOutput(self):
     self.assertEqual(3, call_wrapper('differ'))
