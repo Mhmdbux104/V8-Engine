@@ -34,6 +34,24 @@
       "parentUuid": "6e9e689f_1fa411f0",
       "revId": "2501a75575f1f4ec5c619bd069dce93c950fdf26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9ca701_4e402c41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-01-12T18:27:38Z",
+      "side": 1,
+      "message": "Sounds good! I was just wondering if it had been considered.\n\n\u003e *) Request another register from the register allocator to be used as scratch (basically what you suggested if I understand correctly).\n\u003e *) Reserve the whole stack base required (aligned) and store each slot individually (slight improvement over the current version maybe).\n\nI was also wondering if PushAligned() could be specialized for Register arguments, in which case we could just emit a single Stp(), but that might not be too common?\n\n\u003e Is there anything we might not know that makes this solution worse? (Except the obvious 1 extra instruction).\n\nI don\u0027t think the sequence is especially problematic in unexpected ways. I suspect out-of-order cores would not be too affected. In-order cores might see more of an impact, and are still quite common (Cortex A53/A55/A510). However I wouldn\u0027t expect a performace cliff or anything really surprising.",
+      "parentUuid": "089c9fea_64acb132",
+      "revId": "2501a75575f1f4ec5c619bd069dce93c950fdf26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
