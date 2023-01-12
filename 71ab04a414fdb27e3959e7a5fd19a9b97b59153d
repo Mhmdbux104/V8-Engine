@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c537bf6_2a64ccbd",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-12T11:07:54Z",
+      "side": 0,
+      "message": "What was wrong with this test?",
+      "range": {
+        "startLine": 557,
+        "startChar": 13,
+        "endLine": 557,
+        "endChar": 24
+      },
+      "revId": "71ab04a414fdb27e3959e7a5fd19a9b97b59153d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

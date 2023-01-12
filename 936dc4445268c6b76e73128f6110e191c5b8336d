@@ -33,6 +33,167 @@
       "message": "LGTM for pipeline.cc, thanks!",
       "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "472c2b22_ac84f2ba",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-12T11:07:54Z",
+      "side": 1,
+      "message": "2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0269652_7dd9b5b2",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-12T11:07:54Z",
+      "side": 1,
+      "message": "nit: `AbstractState`",
+      "range": {
+        "startLine": 341,
+        "startChar": 7,
+        "endLine": 341,
+        "endChar": 19
+      },
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af0cd10_f910fcf6",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-12T11:07:54Z",
+      "side": 1,
+      "message": "nit: `same_index_map` would be more accurate.",
+      "range": {
+        "startLine": 358,
+        "startChar": 18,
+        "endLine": 358,
+        "endChar": 33
+      },
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "072a49af_e276e02e",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-12T11:07:54Z",
+      "side": 1,
+      "message": "nit: as long as they don\u0027t require additional #includes, I would have defined these right at their declarations the header. Not a big deal though; you can keep them here if you prefer.",
+      "range": {
+        "startLine": 423,
+        "startChar": 7,
+        "endLine": 423,
+        "endChar": 24
+      },
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c662abf0_e5ef37e2",
+        "filename": "src/compiler/wasm-load-elimination.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-12T11:07:54Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2b7121_8198e056",
+        "filename": "src/compiler/wasm-load-elimination.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-12T11:07:54Z",
+      "side": 1,
+      "message": "This doc is (1) not shared with the world, (2) marked as obsolete. Do you have a better link?",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 39
+      },
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d90561a_0104778e",
+        "filename": "src/compiler/wasm-load-elimination.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-12T11:07:54Z",
+      "side": 1,
+      "message": "This comment seems outdated.",
+      "range": {
+        "startLine": 104,
+        "startChar": 55,
+        "endLine": 106,
+        "endChar": 45
+      },
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
