@@ -92,9 +92,9 @@ for (const [name, code] of Object.entries(testCases)) {
     ...code,
     // Call function.
     // With speculative inlining this requires a slot in the feedback vector.
-    // As it is unreachable based on trapping out of bounds store, the allocation
-    // of this slot can be skipped. However, this should be treated consistently
-    // between liftoff and turbofan.
+    // As it is unreachable based on trapping out of bounds store, the
+    // allocation of this slot can be skipped. However, this should be treated
+    // consistently between liftoff and turbofan.
     kExprCallFunction, callee.index,
   ]).index;
 }

@@ -672,63 +672,43 @@ class WasmGraphBuildingInterface {
   void LoadMem(FullDecoder* decoder, LoadType type,
                const MemoryAccessImmediate& imm, const Value& index,
                Value* result) {
-    TFNode* load_op =
-        builder_->LoadMem(type.value_type(), type.mem_type(), index.node,
-                          imm.offset, imm.alignment, decoder->position());
-    if (load_op == nullptr) {
-      decoder->SetSucceedingCodeDynamicallyUnreachable();
-      return;
-    }
-    SetAndTypeNode(result, load_op);
+    SetAndTypeNode(result, builder_->LoadMem(
+                               type.value_type(), type.mem_type(), index.node,
+                               imm.offset, imm.alignment, decoder->position()));
   }
 
   void LoadTransform(FullDecoder* decoder, LoadType type,
                      LoadTransformationKind transform,
                      const MemoryAccessImmediate& imm, const Value& index,
                      Value* result) {
-    TFNode* load_op = builder_->LoadTransform(
-        type.value_type(), type.mem_type(), transform, index.node, imm.offset,
-        imm.alignment, decoder->position());
-    if (load_op == nullptr) {
-      decoder->SetSucceedingCodeDynamicallyUnreachable();
-      return;
-    }
-    SetAndTypeNode(result, load_op);
+    SetAndTypeNode(result,
+                   builder_->LoadTransform(type.value_type(), type.mem_type(),
+                                           transform, index.node, imm.offset,
+                                           imm.alignment, decoder->position()));
   }
 
   void LoadLane(FullDecoder* decoder, LoadType type, const Value& value,
                 const Value& index, const MemoryAccessImmediate& imm,
                 const uint8_t laneidx, Value* result) {
-    TFNode* load_op = builder_->LoadLane(
-        type.value_type(), type.mem_type(), value.node, index.node, imm.offset,
-        imm.alignment, laneidx, decoder->position());
-    if (load_op == nullptr) {
-      decoder->SetSucceedingCodeDynamicallyUnreachable();
-      return;
-    }
-    SetAndTypeNode(result, load_op);
+    SetAndTypeNode(
+        result, builder_->LoadLane(
+                    type.value_type(), type.mem_type(), value.node, index.node,
+                    imm.offset, imm.alignment, laneidx, decoder->position()));
   }
 
   void StoreMem(FullDecoder* decoder, StoreType type,
                 const MemoryAccessImmediate& imm, const Value& index,
                 const Value& value) {
-    bool ok = builder_->StoreMem(type.mem_rep(), index.node, imm.offset,
-                                 imm.alignment, value.node, decoder->position(),
-                                 type.value_type());
-    if (!ok) {
-      decoder->SetSucceedingCodeDynamicallyUnreachable();
-    }
+    builder_->StoreMem(type.mem_rep(), index.node, imm.offset, imm.alignment,
+                       value.node, decoder->position(), type.value_type());
   }
 
   void StoreLane(FullDecoder* decoder, StoreType type,
                  const MemoryAccessImmediate& imm, const Value& index,
                  const Value& value, const uint8_t laneidx) {
-    bool ok = builder_->StoreLane(type.mem_rep(), index.node, imm.offset,
-                                  imm.alignment, value.node, laneidx,
-                                  decoder->position(), type.value_type());
-    if (!ok) {
-      decoder->SetSucceedingCodeDynamicallyUnreachable();
-    }
+    builder_->StoreLane(type.mem_rep(), index.node, imm.offset, imm.alignment,
+                        value.node, laneidx, decoder->position(),
+                        type.value_type());
   }
 
   void CurrentMemoryPages(FullDecoder* decoder, Value* result) {
@@ -1108,10 +1088,6 @@ class WasmGraphBuildingInterface {
     GetNodes(inputs.begin(), args);
     TFNode* node = builder_->AtomicOp(opcode, inputs.begin(), imm.alignment,
                                       imm.offset, decoder->position());
-    if (!node) {
-      decoder->SetSucceedingCodeDynamicallyUnreachable();
-      return;
-    }
     if (result) SetAndTypeNode(result, node);
   }
 

@@ -3418,10 +3418,6 @@ WasmGraphBuilder::CheckBoundsAndAlignment(int8_t access_size, Node* index,
   std::tie(index, bounds_check_result) =
       BoundsCheckMem(access_size, index, offset, position, enforce_check);
 
-  if (bounds_check_result == kOutOfBounds) {
-    return {index, bounds_check_result};
-  }
-
   const uintptr_t align_mask = access_size - 1;
 
   // {offset} is validated to be within uintptr_t range in {BoundsCheckMem}.
@@ -3464,7 +3460,7 @@ WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
   // machine.
   if (offset > std::numeric_limits<uintptr_t>::max() ||
       !base::IsInBounds<uintptr_t>(offset, access_size,
-                                   env_->max_memory_size)) {
+                                   env_->module->max_memory_size)) {
     // The access will be out of bounds, even for the largest memory.
     Trap(wasm::TrapReason::kTrapMemOutOfBounds, position);
     return {gasm_->UintPtrConstant(0), kOutOfBounds};
@@ -3502,8 +3498,8 @@ WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
   uintptr_t end_offset = offset + access_size - 1u;
 
   UintPtrMatcher match(index);
-  if (match.HasResolvedValue() && end_offset <= env_->min_memory_size &&
-      match.ResolvedValue() < env_->min_memory_size - end_offset) {
+  if (match.HasResolvedValue() && end_offset <= env_->module->min_memory_size &&
+      match.ResolvedValue() < env_->module->min_memory_size - end_offset) {
     // The input index is a constant and everything is statically within
     // bounds of the smallest possible memory.
     return {index, kInBounds};
@@ -3516,7 +3512,7 @@ WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
 
   Node* mem_size = instance_cache_->mem_size;
   Node* end_offset_node = mcgraph_->UintPtrConstant(end_offset);
-  if (end_offset > env_->min_memory_size) {
+  if (end_offset > env_->module->min_memory_size) {
     // The end offset is larger than the smallest memory.
     // Dynamically check the end offset against the dynamic memory size.
     Node* cond = gasm_->UintLessThan(end_offset_node, mem_size);
@@ -3689,10 +3685,6 @@ Node* WasmGraphBuilder::LoadLane(wasm::ValueType type, MachineType memtype,
   std::tie(index, bounds_check_result) =
       BoundsCheckMem(access_size, index, offset, position, kCanOmitBoundsCheck);
 
-  if (bounds_check_result == kOutOfBounds) {
-    return nullptr;
-  }
-
   // {offset} is validated to be within uintptr_t range in {BoundsCheckMem}.
   uintptr_t capped_offset = static_cast<uintptr_t>(offset);
   MemoryAccessKind load_kind = GetMemoryAccessKind(
@@ -3735,10 +3727,6 @@ Node* WasmGraphBuilder::LoadTransform(wasm::ValueType type, MachineType memtype,
   std::tie(index, bounds_check_result) =
       BoundsCheckMem(access_size, index, offset, position, kCanOmitBoundsCheck);
 
-  if (bounds_check_result == kOutOfBounds) {
-    return nullptr;
-  }
-
   LoadTransformation transformation = GetLoadTransformation(memtype, transform);
   MemoryAccessKind load_kind = GetMemoryAccessKind(
       mcgraph_, memtype.representation(), bounds_check_result);
@@ -3773,10 +3761,6 @@ Node* WasmGraphBuilder::LoadMem(wasm::ValueType type, MachineType memtype,
   BoundsCheckResult bounds_check_result;
   std::tie(index, bounds_check_result) = BoundsCheckMem(
       memtype.MemSize(), index, offset, position, kCanOmitBoundsCheck);
-
-  if (bounds_check_result == kOutOfBounds) {
-    return nullptr;
-  }
 
   // {offset} is validated to be within uintptr_t range in {BoundsCheckMem}.
   uintptr_t capped_offset = static_cast<uintptr_t>(offset);
@@ -3815,7 +3799,7 @@ Node* WasmGraphBuilder::LoadMem(wasm::ValueType type, MachineType memtype,
   return load;
 }
 
-bool WasmGraphBuilder::StoreLane(MachineRepresentation mem_rep, Node* index,
+void WasmGraphBuilder::StoreLane(MachineRepresentation mem_rep, Node* index,
                                  uint64_t offset, uint32_t alignment, Node* val,
                                  uint8_t laneidx,
                                  wasm::WasmCodePosition position,
@@ -3825,10 +3809,6 @@ bool WasmGraphBuilder::StoreLane(MachineRepresentation mem_rep, Node* index,
   std::tie(index, bounds_check_result) =
       BoundsCheckMem(i::ElementSizeInBytes(mem_rep), index, offset, position,
                      kCanOmitBoundsCheck);
-
-  if (bounds_check_result == kOutOfBounds) {
-    return false;
-  }
 
   // {offset} is validated to be within uintptr_t range in {BoundsCheckMem}.
   uintptr_t capped_offset = static_cast<uintptr_t>(offset);
@@ -3845,10 +3825,9 @@ bool WasmGraphBuilder::StoreLane(MachineRepresentation mem_rep, Node* index,
   if (v8_flags.trace_wasm_memory) {
     TraceMemoryOperation(true, mem_rep, index, capped_offset, position);
   }
-  return true;
 }
 
-bool WasmGraphBuilder::StoreMem(MachineRepresentation mem_rep, Node* index,
+void WasmGraphBuilder::StoreMem(MachineRepresentation mem_rep, Node* index,
                                 uint64_t offset, uint32_t alignment, Node* val,
                                 wasm::WasmCodePosition position,
                                 wasm::ValueType type) {
@@ -3860,10 +3839,6 @@ bool WasmGraphBuilder::StoreMem(MachineRepresentation mem_rep, Node* index,
   std::tie(index, bounds_check_result) =
       BoundsCheckMem(i::ElementSizeInBytes(mem_rep), index, offset, position,
                      kCanOmitBoundsCheck);
-
-  if (bounds_check_result == kOutOfBounds) {
-    return false;
-  }
 
 #if defined(V8_TARGET_BIG_ENDIAN)
   val = BuildChangeEndiannessStore(val, mem_rep, type);
@@ -3899,7 +3874,6 @@ bool WasmGraphBuilder::StoreMem(MachineRepresentation mem_rep, Node* index,
   if (v8_flags.trace_wasm_memory) {
     TraceMemoryOperation(true, mem_rep, index, capped_offset, position);
   }
-  return true;
 }
 
 Node* WasmGraphBuilder::BuildAsmjsLoadMem(MachineType type, Node* index) {
@@ -4990,9 +4964,6 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
   std::tie(index, bounds_check_result) =
       CheckBoundsAndAlignment(info.machine_type.MemSize(), inputs[0], offset,
                               position, enforce_bounds_check);
-  if (bounds_check_result == BoundsCheckResult::kOutOfBounds) {
-    return nullptr;
-  }
   // MemoryAccessKind::kUnalligned is impossible due to explicit aligment check.
   MemoryAccessKind access_kind =
       bounds_check_result == WasmGraphBuilder::kTrapHandler
