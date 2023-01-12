@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23ce4d4_6985a62e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-12T11:05:03Z",
+      "side": 1,
+      "message": "Hi Tobias, could you ptal? I think all tests should pass now.",
+      "revId": "a1b36dbeb6a9fd5db8c8c23f44c7566516d514c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
