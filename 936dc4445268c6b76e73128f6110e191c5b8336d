@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "590e8386_64747b6b",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-12T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "472c2b22_ac84f2ba",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0269652_7dd9b5b2",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-01-12T11:07:54Z",
       "side": 1,
       "message": "nit: `AbstractState`",
+      "range": {
+        "startLine": 341,
+        "startChar": 7,
+        "endLine": 341,
+        "endChar": 19
+      },
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "621455d4_8564c00e",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-12T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0269652_7dd9b5b2",
       "range": {
         "startLine": 341,
         "startChar": 7,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e50a2c_5de61c83",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-12T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8af0cd10_f910fcf6",
+      "range": {
+        "startLine": 358,
+        "startChar": 18,
+        "endLine": 358,
+        "endChar": 33
+      },
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "072a49af_e276e02e",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-01-12T11:07:54Z",
       "side": 1,
       "message": "nit: as long as they don\u0027t require additional #includes, I would have defined these right at their declarations the header. Not a big deal though; you can keep them here if you prefer.",
+      "range": {
+        "startLine": 423,
+        "startChar": 7,
+        "endLine": 423,
+        "endChar": 24
+      },
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f41213_7a6f9a07",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-12T11:55:25Z",
+      "side": 1,
+      "message": "Moved JSGraph include and constructor to the .cc file.",
+      "parentUuid": "072a49af_e276e02e",
       "range": {
         "startLine": 423,
         "startChar": 7,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c866c4_0dcc26c8",
+        "filename": "src/compiler/wasm-load-elimination.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-12T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c662abf0_e5ef37e2",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec2b7121_8198e056",
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b4b689_9620cafe",
+        "filename": "src/compiler/wasm-load-elimination.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-12T11:55:25Z",
+      "side": 1,
+      "message": "Removing the link for now as the existing design doc is specific to CSALoadElimination.",
+      "parentUuid": "ec2b7121_8198e056",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 39
+      },
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d90561a_0104778e",
@@ -186,6 +330,30 @@
       "writtenOn": "2023-01-12T11:07:54Z",
       "side": 1,
       "message": "This comment seems outdated.",
+      "range": {
+        "startLine": 104,
+        "startChar": 55,
+        "endLine": 106,
+        "endChar": 45
+      },
+      "revId": "936dc4445268c6b76e73128f6110e191c5b8336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c96a81_ec0e307a",
+        "filename": "src/compiler/wasm-load-elimination.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-12T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d90561a_0104778e",
       "range": {
         "startLine": 104,
         "startChar": 55,
