@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d68774ac_b1acbe32",
+        "filename": "src/compiler/backend/bitcast-elider.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-12T15:53:26Z",
+      "side": 1,
+      "message": "It\u0027s hard to say, as I said before, the only exception we observed in Turboshaft was `FrameState`/`StateValue`, but there might be unnoticed ones.",
+      "parentUuid": "ad8ebbbe_929e13fd",
+      "revId": "3270a681eb23fae0306cbbae8d89597ac44be0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c451fa1_f37d0a5e",
         "filename": "src/compiler/backend/bitcast-elider.h",
         "patchSetId": 8
