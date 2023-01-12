@@ -227,6 +227,24 @@
       "parentUuid": "1ab19f4f_aa7dce96",
       "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa1ebf1_491c4003",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2638,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-01-12T09:04:42Z",
+      "side": 1,
+      "message": "You are absolutely right, not sure where my mind was... I indeed meant `ShouldMarkObject(value) \u0026\u0026 IsWhite(value)`.. `WhiteToGrey(value)` is definitely incorrect.\n\nBTW we could also have `if (!ShouldMarkObject(value)) return false;` at the top of the method. Then we wouldn\u0027t need to check this in both branches.",
+      "parentUuid": "282f3b44_46df95fc",
+      "revId": "0e3697d893d0a430a7be924019491c6ec1ebd561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
