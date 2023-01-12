@@ -1193,6 +1193,10 @@ class NodeBase : public ZoneObject {
         snapshot;
   }
 
+  void set_input(int index, ValueNode* node) {
+    new (&input(index)) Input(node);
+  }
+
  protected:
   explicit NodeBase(uint64_t bitfield) : bitfield_(bitfield) {}
 
@@ -1207,10 +1211,6 @@ class NodeBase : public ZoneObject {
 
   Address last_input_address() const {
     return reinterpret_cast<Address>(last_input());
-  }
-
-  void set_input(int index, ValueNode* node) {
-    new (&input(index)) Input(node);
   }
 
   // For nodes that don't have data past the input, allow trimming the input
@@ -4895,6 +4895,9 @@ class Phi : public ValueNodeT<Phi> {
 
   bool is_exception_phi() const { return input_count() == 0; }
 
+  void set_tagged(ValueNode* tagged) { tagged_ = tagged; }
+  ValueNode* tagged() { return tagged_; }
+
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4906,6 +4909,7 @@ class Phi : public ValueNodeT<Phi> {
   const interpreter::Register owner_;
   Phi* next_ = nullptr;
   const int merge_offset_;
+  ValueNode* tagged_ = nullptr;
   friend base::ThreadedListTraits<Phi>;
 };
 

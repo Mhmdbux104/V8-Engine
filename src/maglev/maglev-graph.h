@@ -34,7 +34,8 @@ class Graph final : public ZoneObject {
         float_(zone),
         external_references_(zone),
         parameters_(zone),
-        constants_(zone) {}
+        constants_(zone),
+        zone_(zone) {}
 
   BasicBlock* operator[](int i) { return blocks_[i]; }
   const BasicBlock* operator[](int i) const { return blocks_[i]; }
@@ -75,6 +76,7 @@ class Graph final : public ZoneObject {
     max_deopted_stack_size_ = size;
   }
 
+  Zone* zone() { return zone_; }
   ZoneMap<RootIndex, RootConstant*>& root() { return root_; }
   ZoneMap<int, SmiConstant*>& smi() { return smi_; }
   ZoneMap<int, Int32Constant*>& int32() { return int_; }
@@ -106,6 +108,7 @@ class Graph final : public ZoneObject {
   ZoneVector<InitialValue*> parameters_;
   compiler::ZoneRefMap<compiler::ObjectRef, Constant*> constants_;
   Float64Constant* nan_ = nullptr;
+  Zone* zone_;
 };
 
 }  // namespace maglev

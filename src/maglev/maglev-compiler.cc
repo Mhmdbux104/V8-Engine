@@ -10,6 +10,7 @@
 
 #include "src/base/iterator.h"
 #include "src/base/logging.h"
+#include "src/base/small-vector.h"
 #include "src/base/threaded-list.h"
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/codegen/machine-type.h"
@@ -51,7 +52,9 @@ namespace maglev {
 
 class ValueLocationConstraintProcessor {
  public:
-  void PreProcessGraph(Graph* graph) {}
+  void PreProcessGraph(Graph* graph) {
+    std::cout << "PreProcessGraph ValueLocationConstraintProcessor\n";
+  }
   void PostProcessGraph(Graph* graph) {}
   void PreProcessBasicBlock(BasicBlock* block) {}
 
@@ -65,7 +68,9 @@ class ValueLocationConstraintProcessor {
 
 class MaxCallDepthProcessor {
  public:
-  void PreProcessGraph(Graph* graph) {}
+  void PreProcessGraph(Graph* graph) {
+    std::cout << "PreProcessGraph MaxCallDepthProcessor\n";
+  }
   void PostProcessGraph(Graph* graph) {
     graph->set_max_call_stack_args(max_call_stack_args_);
     graph->set_max_deopted_stack_size(max_deopted_stack_size_);
@@ -141,7 +146,10 @@ class UseMarkingProcessor {
   explicit UseMarkingProcessor(MaglevCompilationInfo* compilation_info)
       : compilation_info_(compilation_info) {}
 
-  void PreProcessGraph(Graph* graph) { next_node_id_ = kFirstValidNodeId; }
+  void PreProcessGraph(Graph* graph) {
+    next_node_id_ = kFirstValidNodeId;
+    std::cout << "PreProcessGraph UseMarkingProcessor\n";
+  }
   void PostProcessGraph(Graph* graph) { DCHECK(loop_used_nodes_.empty()); }
   void PreProcessBasicBlock(BasicBlock* block) {
     if (!block->has_state()) return;
@@ -155,12 +163,23 @@ class UseMarkingProcessor {
 
   template <typename NodeT>
   void Process(NodeT* node, const ProcessingState& state) {
+    std::cout << "UseMarkingProcessor::Process " << node->opcode() << " "
+              << node << "\n\n";
     node->set_id(next_node_id_++);
     MarkInputUses(node, state);
   }
 
   template <typename NodeT>
   void MarkInputUses(NodeT* node, const ProcessingState& state) {
+    if (std::is_same_v<NodeT, Phi>) {
+      Phi* phi = node->template Cast<Phi>();
+      if (!phi->tagged()) {
+        // Don't mark Phi uses when visiting the node, because of loop phis.
+        // Instead, they'll be visited while processing Jump/JumpLoop.
+        return;
+      }
+    }
+
     LoopUsedNodes* loop_used_nodes = GetCurrentLoopUsedNodes();
     // Mark input uses in the same order as inputs are assigned in the register
     // allocator (see StraightForwardRegisterAllocator::AssignInputs).
@@ -229,11 +248,6 @@ class UseMarkingProcessor {
       MarkCheckpointNodes(node, node->lazy_deopt_info(), loop_used_nodes,
                           state);
     }
-  }
-
-  void MarkInputUses(Phi* node, const ProcessingState& state) {
-    // Don't mark Phi uses when visiting the node, because of loop phis.
-    // Instead, they'll be visited while processing Jump/JumpLoop.
   }
 
   // Specialize the two unconditional jumps to extend their Phis' inputs' live
@@ -344,6 +358,75 @@ class UseMarkingProcessor {
   std::vector<LoopUsedNodes> loop_used_nodes_;
 };
 
+class PhiUntaggingProcessor {
+ public:
+  void PreProcessGraph(Graph* graph) {
+    std::cout << "PreProcessGraph PhiUntaggingProcessor\n";
+    zone_ = graph->zone();
+  }
+  void PostProcessGraph(Graph* graph) {}
+  void PreProcessBasicBlock(BasicBlock* block) { current_block_ = block; }
+
+  void Process(Phi* phi, const ProcessingState&) {
+    std::cout << "PhiUntaggingProcessor::Process " << phi->opcode() << " "
+              << phi << "\n";
+
+    // Checking if all inputs can be untagged.
+    for (Input& input : *phi) {
+      if (input.node()->opcode() != Opcode::kUnsafeSmiTag) {
+        // This input cannot be untagged.
+        return;
+      }
+    }
+
+    // Replacing all of the inputs with their untagged version.
+    int i = 0;
+    for (Input& input : *phi) {
+      UnsafeSmiTag* input_node = input.node()->Cast<UnsafeSmiTag>();
+      phi->set_input(i++, input_node->input().node());
+    }
+
+    // Now we'd need to insert an untagging. Problem.
+    UnsafeSmiTag* tagging = NodeBase::New<UnsafeSmiTag>(zone_, {phi});
+    current_block_->nodes().AddFront(tagging);
+    phi->set_tagged(tagging);
+  }
+
+  template <typename NodeT>
+  void Process(NodeT* node, const ProcessingState&) {
+    std::cout << "PhiUntaggingProcessor::Process " << node->opcode() << " "
+              << node << "\n";
+
+    // Updating inputs to use tagged Phi instead of raw Phi.
+    int i = 0;
+    for (Input& input : *node) {
+      if (Phi* phi = input.node()->TryCast<Phi>()) {
+        if (phi->tagged() != nullptr &&
+            static_cast<void*>(phi->tagged()) != static_cast<void*>(node)) {
+          node->set_input(i, phi->tagged());
+        }
+      }
+      i++;
+    }
+
+    // Getting rid of unless tagging->untagging.
+    i = 0;
+    for (Input& input : *node) {
+      if (CheckedSmiUntag* untag = input.node()->TryCast<CheckedSmiUntag>()) {
+        if (UnsafeSmiTag* tag =
+                untag->input().node()->TryCast<UnsafeSmiTag>()) {
+          node->set_input(i, tag->input().node());
+        }
+      }
+      i++;
+    }
+  }
+
+ private:
+  Zone* zone_ = nullptr;
+  BasicBlock* current_block_ = nullptr;
+};
+
 // static
 bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
                              MaglevCompilationInfo* compilation_info) {
@@ -394,8 +477,8 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
     //   - Collect input/output location constraints
     //   - Find the maximum number of stack arguments passed to calls
     //   - Collect use information, for SSA liveness and next-use distance.
-    GraphMultiProcessor<ValueLocationConstraintProcessor, MaxCallDepthProcessor,
-                        UseMarkingProcessor>
+    GraphMultiProcessor<PhiUntaggingProcessor, ValueLocationConstraintProcessor,
+                        MaxCallDepthProcessor, UseMarkingProcessor>
         processor(UseMarkingProcessor{compilation_info});
     processor.ProcessGraph(graph);
   }
