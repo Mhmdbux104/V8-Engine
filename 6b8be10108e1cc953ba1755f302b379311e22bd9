@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c149745_8319b478",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-13T18:30:12Z",
+      "side": 1,
+      "message": "Yes, let\u0027s do this in a follow-up.",
+      "parentUuid": "edf74ef8_6f7046f5",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f2836b9_30b9a365",
@@ -159,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfccb070_7ee1bd37",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-13T18:30:12Z",
+      "side": 1,
+      "message": "Done, and I restricted `SkipUntil` to the intel platforms, and added comments to the calls to `NopBytes`.",
+      "parentUuid": "03dd2eb9_f5ed48bd",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25274fb8_77adf9f1",
@@ -208,6 +244,24 @@
       "side": 1,
       "message": "Ah, I see. Together with the `DCHECK_LE` below, it looks a bit confusing. What about just `if (bytes) Nop(bytes);`?\n`Assembler::Nop` already has a DCHECK that `bytes` is positive.",
       "parentUuid": "d568d595_e61d94bf",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf012424_257f41ef",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-13T18:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd4d714d_9e15c8e1",
       "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
