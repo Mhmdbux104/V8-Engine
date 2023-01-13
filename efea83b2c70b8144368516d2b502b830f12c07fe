@@ -33,6 +33,24 @@
       "message": "FYI, this saves ~100kB binary size on x64 :)",
       "revId": "efea83b2c70b8144368516d2b502b830f12c07fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd84cb27_6a8f7b6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-01-13T17:59:32Z",
+      "side": 1,
+      "message": "Amazing. Michael, is there a chance to measure the binary size improvement from preserve_most on the Oilpan barrier slow path?",
+      "parentUuid": "2165ae0b_ddd49d50",
+      "revId": "efea83b2c70b8144368516d2b502b830f12c07fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
