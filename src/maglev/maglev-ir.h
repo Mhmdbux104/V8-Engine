@@ -224,6 +224,7 @@ class CompactInterpreterFrameState;
   V(GapMove)
 
 #define NODE_LIST(V)                  \
+  V(Dead)                             \
   V(AssertInt32)                      \
   V(CheckDynamicValue)                \
   V(CheckInt32IsSmi)                  \
@@ -1193,6 +1194,21 @@ class NodeBase : public ZoneObject {
         snapshot;
   }
 
+  void set_input(int index, ValueNode* node) {
+    new (&input(index)) Input(node);
+  }
+
+  void kill(ValueNode* forwarding_value) {
+    // We nuke all of the existing properties (can_deopt, is_call, etc)
+    bitfield_ = 0;
+    // And create fresh properties.
+    bitfield_ = InputCountField::update(bitfield_, 1);
+    set_input(0, forwarding_value);
+    std::cout << "Before changing the opcode: " << opcode() << "\n";
+    bitfield_ = OpcodeField::update(bitfield_, Opcode::kDead);
+    std::cout << "After changing the opcode: " << opcode() << "\n";
+  }
+
  protected:
   explicit NodeBase(uint64_t bitfield) : bitfield_(bitfield) {}
 
@@ -1207,10 +1223,6 @@ class NodeBase : public ZoneObject {
 
   Address last_input_address() const {
     return reinterpret_cast<Address>(last_input());
-  }
-
-  void set_input(int index, ValueNode* node) {
-    new (&input(index)) Input(node);
   }
 
   // For nodes that don't have data past the input, allow trimming the input
@@ -1446,6 +1458,7 @@ class ValueNode : public Node {
   bool has_valid_live_range() const { return end_id_ != 0; }
   LiveRange live_range() const { return {start_id(), end_id_}; }
   NodeIdT next_use() const { return next_use_; }
+  NodeIdT end_id() const { return end_id_; }
 
   // The following metods should only be used during register allocation, to
   // mark the _current_ state of this Node according to the register allocator.
@@ -4874,6 +4887,24 @@ class ConstantGapMove : public FixedInputNodeT<0, ConstantGapMove> {
   compiler::AllocatedOperand target_;
 };
 
+class Dead : public NodeT<Dead> {
+  using Base = NodeT<Dead>;
+
+ public:
+  Dead(uint64_t bitfield, ValueNode* forwarding_value)
+      : Base(bitfield), forwarding_value_(forwarding_value) {}
+
+  ValueNode* forwarding_value() const { return forwarding_value_; }
+
+  void VerifyInputs(MaglevGraphLabeller* graph_labeller) const {}
+  void SetValueLocationConstraints() {}
+  void GenerateCode(MaglevAssembler*, const ProcessingState&) {}
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  ValueNode* forwarding_value_;
+};
+
 // TODO(verwaest): It may make more sense to buffer phis in merged_states until
 // we set up the interpreter frame state for code generation. At that point we
 // can generate correctly-sized phis.
@@ -4895,6 +4926,20 @@ class Phi : public ValueNodeT<Phi> {
 
   bool is_exception_phi() const { return input_count() == 0; }
 
+  void set_tagged(ValueNode* tagged) { tagged_ = tagged; }
+  ValueNode* tagged() { return tagged_; }
+
+  void set_could_untag(bool could_untag) { could_untag_ = could_untag; }
+  bool could_untag() { return could_untag_; }
+
+  // TODO: need a field to record which type this is I think.
+  void set_untagged_alternative(Phi* untagged) {
+    untagged_alternative_ = untagged;
+  }
+  Phi* untagged_alternative() { return untagged_alternative_; }
+  void set_is_untagged(bool is_untagged) { is_untagged_ = is_untagged; }
+  bool is_untagged() { return is_untagged_; }
+
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4906,6 +4951,13 @@ class Phi : public ValueNodeT<Phi> {
   const interpreter::Register owner_;
   Phi* next_ = nullptr;
   const int merge_offset_;
+  ValueNode* tagged_ = nullptr;
+  // TODO(dm): to support untagging of both int32 & double, could_untag could be
+  // an enum like { Any, Int32, Double, None } (do we need to distinguish
+  // between Int32 and Uint32?).
+  bool could_untag_ = true;
+  Phi* untagged_alternative_ = nullptr;
+  bool is_untagged_ = false;
   friend base::ThreadedListTraits<Phi>;
 };
 

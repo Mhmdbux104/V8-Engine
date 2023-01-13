@@ -19,6 +19,7 @@ namespace maglev {
 
 using NodeIterator = Node::List::Iterator;
 using NodeConstIterator = Node::List::Iterator;
+using PhiIterator = Phi::List::Iterator;
 
 class BasicBlock {
  public:

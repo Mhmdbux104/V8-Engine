@@ -417,7 +417,10 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
         // Ignore dead phis.
         // TODO(leszeks): We should remove dead phis entirely and turn this
         // into a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
+        if (!phi->has_valid_live_range()) {
+          std::cout << "Phi is dead [1]: " << static_cast<void*>(phi) << "\n";
+          continue;
+        }
         phi->SetNoSpillOrHint();
         TryAllocateToInput(phi);
       }
@@ -469,7 +472,10 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
         // Ignore dead phis.
         // TODO(leszeks): We should remove dead phis entirely and turn this into
         // a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
+        if (!phi->has_valid_live_range()) {
+          std::cout << "Phi is dead [2]: " << static_cast<void*>(phi) << "\n";
+          continue;
+        }
         if (phi->result().operand().IsAllocated()) continue;
         // We assume that Phis are always tagged, and so are always allocated
         // in a general register.
@@ -489,7 +495,10 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
         // Ignore dead phis.
         // TODO(leszeks): We should remove dead phis entirely and turn this into
         // a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
+        if (!phi->has_valid_live_range()) {
+          std::cout << "Phi is dead [3]: " << static_cast<void*>(phi) << "\n";
+          continue;
+        }
         if (phi->result().operand().IsAllocated()) continue;
         AllocateSpillSlot(phi);
         // TODO(verwaest): Will this be used at all?
@@ -605,6 +614,8 @@ void StraightForwardRegisterAllocator::AllocateNode(Node* node) {
   // have inserted gap moves in past visits.
   DCHECK(!node->Is<GapMove>());
   DCHECK(!node->Is<ConstantGapMove>());
+
+  if (node->opcode() == Opcode::kDead) return;
 
   current_node_ = node;
   if (v8_flags.trace_maglev_regalloc) {
@@ -825,7 +836,10 @@ void StraightForwardRegisterAllocator::InitializeBranchTargetPhis(
     // Ignore dead phis.
     // TODO(leszeks): We should remove dead phis entirely and turn this into a
     // DCHECK.
-    if (!phi->has_valid_live_range()) continue;
+    if (!phi->has_valid_live_range()) {
+      std::cout << "Phi is dead [4]: " << static_cast<void*>(phi) << "\n";
+      continue;
+    }
 
     Input& input = phi->input(predecessor_id);
     input.InjectLocation(input.node()->allocation());
@@ -1350,7 +1364,10 @@ void StraightForwardRegisterAllocator::VerifyRegisterState() {
         // Ignore dead phis.
         // TODO(leszeks): We should remove dead phis entirely and turn this into
         // a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
+        if (!phi->has_valid_live_range()) {
+          std::cout << "Phi is dead [5]: " << static_cast<void*>(phi) << "\n";
+          continue;
+        }
         ValidateValueNode(phi);
       }
     }

@@ -11,6 +11,7 @@
 #include "src/maglev/maglev-graph.h"
 #include "src/maglev/maglev-interpreter-frame-state.h"
 #include "src/maglev/maglev-ir.h"
+#include "src/zone/zone-containers.h"
 
 namespace v8 {
 namespace internal {
@@ -45,7 +46,9 @@ class GraphProcessor;
 
 class ProcessingState {
  public:
-  explicit ProcessingState(BlockConstIterator block_it) : block_it_(block_it) {}
+  explicit ProcessingState(BlockConstIterator block_it,
+                           ZoneVector<Phi*>* new_untagged_phis = nullptr)
+      : block_it_(block_it), new_untagged_phis_(new_untagged_phis) {}
 
   // Disallow copies, since the underlying frame states stay mutable.
   ProcessingState(const ProcessingState&) = delete;
@@ -54,8 +57,11 @@ class ProcessingState {
   BasicBlock* block() const { return *block_it_; }
   BasicBlock* next_block() const { return *(block_it_ + 1); }
 
+  ZoneVector<Phi*>* new_untagged_phis() const { return new_untagged_phis_; }
+
  private:
   BlockConstIterator block_it_;
+  ZoneVector<Phi*>* new_untagged_phis_;
 };
 
 template <typename NodeProcessor>
@@ -67,6 +73,7 @@ class GraphProcessor {
 
   void ProcessGraph(Graph* graph) {
     graph_ = graph;
+    new_untagged_phis_ = new ZoneVector<Phi*>(graph->zone());
 
     node_processor_.PreProcessGraph(graph);
 
@@ -104,8 +111,13 @@ class GraphProcessor {
       node_processor_.PreProcessBasicBlock(block);
 
       if (block->has_phi()) {
+        new_untagged_phis_->clear();
         for (Phi* phi : *block->phis()) {
           node_processor_.Process(phi, GetCurrentState());
+        }
+        for (Phi* phi : *new_untagged_phis_) {
+          node_processor_.Process(phi, GetCurrentState());
+          block->phis()->Add(phi);
         }
       }
 
@@ -125,7 +137,9 @@ class GraphProcessor {
   const NodeProcessor& node_processor() const { return node_processor_; }
 
  private:
-  ProcessingState GetCurrentState() { return ProcessingState(block_it_); }
+  ProcessingState GetCurrentState() {
+    return ProcessingState(block_it_, new_untagged_phis_);
+  }
 
   void ProcessNodeBase(NodeBase* node, const ProcessingState& state) {
     switch (node->opcode()) {
@@ -145,6 +159,8 @@ class GraphProcessor {
   Graph* graph_;
   BlockConstIterator block_it_;
   NodeConstIterator node_it_;
+  PhiIterator phi_it_;
+  ZoneVector<Phi*>* new_untagged_phis_;
 };
 
 // A NodeProcessor that wraps multiple NodeProcessors, and forwards to each of
