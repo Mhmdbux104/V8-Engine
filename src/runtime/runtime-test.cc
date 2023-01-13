@@ -1764,5 +1764,17 @@ RUNTIME_FUNCTION(Runtime_GetWeakCollectionSize) {
       EphemeronHashTable::cast(collection->table()).NumberOfElements());
 }
 
+// This runtime function enables WebAssembly GC through an embedder
+// callback and thereby bypasses the value in v8_flags.
+RUNTIME_FUNCTION(Runtime_SetWasmGCEnabled) {
+  DCHECK_EQ(1, args.length());
+  bool enable = args.at(0)->BooleanValue(isolate);
+  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+  v8_isolate->SetWasmGCEnabledCallback(
+      enable ? [](v8::Local<v8::Context>) { return true; }
+             : [](v8::Local<v8::Context>) { return false; });
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 }  // namespace internal
 }  // namespace v8

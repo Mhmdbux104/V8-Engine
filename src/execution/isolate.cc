@@ -2940,6 +2940,23 @@ bool Isolate::IsSharedArrayBufferConstructorEnabled(Handle<Context> context) {
   return false;
 }
 
+bool Isolate::IsWasmGCEnabled(Handle<Context> context) {
+  if (wasm_gc_enabled_callback()) {
+    v8::Local<v8::Context> api_context = v8::Utils::ToLocal(context);
+    return wasm_gc_enabled_callback()(api_context);
+  }
+  return v8_flags.experimental_wasm_gc;
+}
+
+bool Isolate::IsWasmStringRefEnabled(Handle<Context> context) {
+  // If Wasm GC is explicitly enabled via a callback, also enable stringref.
+  if (wasm_gc_enabled_callback()) {
+    v8::Local<v8::Context> api_context = v8::Utils::ToLocal(context);
+    return wasm_gc_enabled_callback()(api_context);
+  }
+  return v8_flags.experimental_wasm_stringref;
+}
+
 Handle<Context> Isolate::GetIncumbentContext() {
   JavaScriptFrameIterator it(this);
 
