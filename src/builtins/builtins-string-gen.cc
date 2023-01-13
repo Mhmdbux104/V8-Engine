@@ -197,22 +197,39 @@ void StringBuiltinsAssembler::StringEqual_Core(
                         Int32Constant(0)),
             if_indirect);
 
+  Label if_skip_fast_case(this), if_oneonebytestring(this),
+      if_twotwobytestring(this), if_onetwobytestring(this),
+      if_twoonebytestring(this);
+
   // Dispatch based on the {lhs} and {rhs} string encoding.
   int const kBothStringEncodingMask =
       kStringEncodingMask | (kStringEncodingMask << 8);
+  int const kBothExternalStringTag =
+      kExternalStringTag | (kExternalStringTag << 8);
   int const kOneOneByteStringTag = kOneByteStringTag | (kOneByteStringTag << 8);
   int const kTwoTwoByteStringTag = kTwoByteStringTag | (kTwoByteStringTag << 8);
   int const kOneTwoByteStringTag = kOneByteStringTag | (kTwoByteStringTag << 8);
-  Label if_oneonebytestring(this), if_twotwobytestring(this),
-      if_onetwobytestring(this), if_twoonebytestring(this);
+
   TNode<Word32T> masked_instance_types =
       Word32And(both_instance_types, Int32Constant(kBothStringEncodingMask));
-  GotoIf(
-      Word32Equal(masked_instance_types, Int32Constant(kOneOneByteStringTag)),
-      &if_oneonebytestring);
-  GotoIf(
-      Word32Equal(masked_instance_types, Int32Constant(kTwoTwoByteStringTag)),
-      &if_twotwobytestring);
+  auto both_one_byte =
+      Word32Equal(masked_instance_types, Int32Constant(kOneOneByteStringTag));
+  auto both_two_byte =
+      Word32Equal(masked_instance_types, Int32Constant(kTwoTwoByteStringTag));
+
+  // If both strings are not external we know that their payload length is
+  // kTagged sized. When they have the same type we can compare in chunks. The
+  // padding bytes are set to zero.
+  GotoIfNot(IntPtrGreaterThan(length, IntPtrConstant(4)), &if_skip_fast_case);
+  GotoIf(Word32And(both_instance_types, Int32Constant(kBothExternalStringTag)),
+         &if_skip_fast_case);
+  GotoIfNot(Word32Or(both_one_byte, both_one_byte), &if_skip_fast_case);
+  StringEqual_FastLoop(lhs, lhs_instance_type, rhs, rhs_instance_type, length,
+                       if_equal, if_not_equal);
+
+  BIND(&if_skip_fast_case);
+  GotoIf(both_one_byte, &if_oneonebytestring);
+  GotoIf(both_two_byte, &if_twotwobytestring);
   Branch(
       Word32Equal(masked_instance_types, Int32Constant(kOneTwoByteStringTag)),
       &if_onetwobytestring, &if_twoonebytestring);
@@ -236,6 +253,54 @@ void StringBuiltinsAssembler::StringEqual_Core(
   StringEqual_Loop(lhs, lhs_instance_type, MachineType::Uint16(), rhs,
                    rhs_instance_type, MachineType::Uint8(), length, if_equal,
                    if_not_equal);
+}
+
+void StringBuiltinsAssembler::StringEqual_FastLoop(
+    TNode<String> lhs, TNode<Word32T> lhs_instance_type, TNode<String> rhs,
+    TNode<Word32T> rhs_instance_type, TNode<IntPtrT> length, Label* if_equal,
+    Label* if_not_equal) {
+  CSA_DCHECK(this, WordEqual(LoadStringLengthAsWord(lhs), length));
+  CSA_DCHECK(this, WordEqual(LoadStringLengthAsWord(rhs), length));
+
+  TNode<RawPtrT> lhs_data = DirectStringData(lhs, lhs_instance_type);
+  TNode<RawPtrT> rhs_data = DirectStringData(rhs, rhs_instance_type);
+
+  // Compare strings in chunks of either 4 or 8 bytes, depending on the
+  // alignment of allocations. The padding must me zeroed for this to be
+  // correct.
+  if (kObjectAlignment == ElementSizeInBytes(MachineRepresentation::kWord64)) {
+    TNode<IntPtrT> rounded_up_len = UncheckedCast<IntPtrT>(
+        WordAnd(UncheckedCast<WordT>(
+                    IntPtrAdd(length, IntPtrConstant(kObjectAlignmentMask))),
+                UncheckedCast<WordT>(IntPtrConstant(~kObjectAlignmentMask))));
+    BuildFastLoop<IntPtrT>(
+        IntPtrConstant(0), rounded_up_len,
+        [&](TNode<IntPtrT> index) {
+          TNode<Word64T> lhs_value = UncheckedCast<Word64T>(
+              Load(MachineType::Uint64(), lhs_data, index));
+          TNode<Word64T> rhs_value = UncheckedCast<Word64T>(
+              Load(MachineType::Uint64(), rhs_data, index));
+          GotoIf(Word64NotEqual(lhs_value, rhs_value), if_not_equal);
+        },
+        kObjectAlignment, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+  } else {
+    constexpr int kChunk = ElementSizeInBytes(MachineRepresentation::kWord32);
+    static_assert(kObjectAlignment % kChunk == 0);
+    TNode<IntPtrT> rounded_up_len = UncheckedCast<IntPtrT>(WordAnd(
+        UncheckedCast<WordT>(IntPtrAdd(length, IntPtrConstant(kChunk - 1))),
+        UncheckedCast<WordT>(IntPtrConstant(~(kChunk - 1)))));
+    BuildFastLoop<IntPtrT>(
+        IntPtrConstant(0), rounded_up_len,
+        [&](TNode<IntPtrT> index) {
+          TNode<Word32T> lhs_value = UncheckedCast<Word32T>(
+              Load(MachineType::Uint32(), lhs_data, index));
+          TNode<Word32T> rhs_value = UncheckedCast<Word32T>(
+              Load(MachineType::Uint32(), rhs_data, index));
+          GotoIf(Word32NotEqual(lhs_value, rhs_value), if_not_equal);
+        },
+        kChunk, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+  }
+  Goto(if_equal);
 }
 
 void StringBuiltinsAssembler::StringEqual_Loop(
