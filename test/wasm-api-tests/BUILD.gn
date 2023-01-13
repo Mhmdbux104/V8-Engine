@@ -24,7 +24,10 @@ v8_executable("wasm_api_tests") {
     "wasm-api-tests.status",
   ]
 
-  configs = [ "../..:internal_config_base" ]
+  configs = [
+    "../..:external_config",
+    "../..:internal_config_base",
+  ]
 
   sources = [
     "../../testing/gmock-support.h",
