@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07d5bbf1_30435962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-13T09:00:46Z",
+      "side": 1,
+      "message": "Sorry, I wrote the reply, but somehow forgot to send it!",
+      "revId": "169bdfe40814b648bd0e1fe758ad00e28008c89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
