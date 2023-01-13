@@ -51,6 +51,24 @@
       "parentUuid": "9d78a72a_626a4294",
       "revId": "0d26a1d2d9acd43bbc0aa97c199467fc8197762f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b90b05_55605fac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-13T10:20:06Z",
+      "side": 1,
+      "message": "Sorry for the slow review. I tried a few times, but I didn\u0027t understand the patch. Could you explain how we handle frame deconstruction differently now and why the optimization is valid?",
+      "parentUuid": "183cf976_5c291510",
+      "revId": "0d26a1d2d9acd43bbc0aa97c199467fc8197762f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
