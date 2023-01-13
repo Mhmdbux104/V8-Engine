@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "193dd4eb_ada5a558",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-01-13T12:19:15Z",
+      "side": 1,
+      "message": "PTAL, this disables what I think is the cause of m1 regressions from https://chromium-review.googlesource.com/c/v8/v8/+/4151195",
+      "revId": "6c18ef759e0adfc52bb02c7dbb0e47bd2708b2a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
