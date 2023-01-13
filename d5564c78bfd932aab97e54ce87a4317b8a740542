@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28285783_77f6986f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-01-13T14:24:06Z",
+      "side": 1,
+      "message": "PTAL. The change in the reland is this:\n\nThe uses of Int32Constants that are present in the graph before SimplifiedLowering already need to be recorded, because they come from explicitly constructed Machine(Sub)Graphs and they don\u0027t get JS types assigned during verification (since constants are cached in the graph, we need to record the uses, because the same constant can have machine- and non-machine-subgraph uses).\n\nThe bug was: When some Int32Constant uses are generated during lowering, we don\u0027t want them to be tracked. However, since the kInt32Constant opcode is visited also during lowering, we might accidentally also record these newly created uses.\n\nThe fix: Record constant uses only in PROPAGATION phase, such that we really only get those present in the graph before SimplifiedLowering.",
+      "revId": "d5564c78bfd932aab97e54ce87a4317b8a740542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
