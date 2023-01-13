@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece899af_3460e287",
+        "filename": "test/mjsunit/maglev/regress-1406456.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-13T08:58:44Z",
+      "side": 1,
+      "message": "😊",
+      "parentUuid": "2a495443_41149722",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "4f23cdcb713b925c483b9b86f0d4c72ba1a5a250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64b470e7_37aac826",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e97ce3d_8da0b4b9",
+        "filename": "test/mjsunit/maglev/regress-1406456.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-13T08:58:44Z",
+      "side": 1,
+      "message": "No, I was just lazy and copied the \"minified\" version from CF.\nLet me fix!",
+      "parentUuid": "64b470e7_37aac826",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 5
+      },
+      "revId": "4f23cdcb713b925c483b9b86f0d4c72ba1a5a250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d2f6b06_73abd6de",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-01-11T13:49:45Z",
       "side": 1,
       "message": "I guess you could trigger the thing with %OptimizeWithMaglev or whatever the correct func is.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "4f23cdcb713b925c483b9b86f0d4c72ba1a5a250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cb346b7_b799ba89",
+        "filename": "test/mjsunit/maglev/regress-1406456.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-13T08:58:44Z",
+      "side": 1,
+      "message": "Yes. Done.",
+      "parentUuid": "1d2f6b06_73abd6de",
       "range": {
         "startLine": 17,
         "startChar": 0,
