@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edf74ef8_6f7046f5",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-13T17:15:47Z",
+      "side": 1,
+      "message": "A `CHECK` here would check that guarantee, no?\nWe previously did not know if we can allocate the lazy compile table in the first code space, because other functions have already been compiled and written into that space. Since we allocate the lazy compile table as the first thing now, right after generating the jump tables, we should always have enough space in the first code space. If not, we should allocate the first code space bigger.\nBut we can totally do this in a follow-up.",
+      "parentUuid": "f637307d_a3d49d26",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f2836b9_30b9a365",
         "filename": "src/wasm/jump-table-assembler.cc",
         "patchSetId": 4
@@ -125,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03dd2eb9_f5ed48bd",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-13T17:15:47Z",
+      "side": 1,
+      "message": "The main reason is that `int3` is not available on all platforms. On Intel, `int3` would certainly be better than `nop`, but we do not expect to ever execute that code anyway. If part of the code space stays uninitialized, that sounds even worse, because we cannot disassemble that (if you do `jco \u003cwasm_call_target\u003e` in gdb, it will disassemble the jump table), and it could even create security holes. I vote for `nop`s, similar to what we do in `PatchJumpTableSlot`.",
+      "parentUuid": "999ece75_4f990009",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25274fb8_77adf9f1",
         "filename": "src/wasm/jump-table-assembler.cc",
         "patchSetId": 4
@@ -154,6 +190,24 @@
       "side": 1,
       "message": "This is a drive-by cleanup. The code of `NopBytes(0)` eventually ends up in a memcpy of size \u00270\u0027. This is not a problem, but it seems like unnecessary overhead, when it is actually expected that most of the time \u00270\u0027 nops get emitted.",
       "parentUuid": "25274fb8_77adf9f1",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4d714d_9e15c8e1",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-13T17:15:47Z",
+      "side": 1,
+      "message": "Ah, I see. Together with the `DCHECK_LE` below, it looks a bit confusing. What about just `if (bytes) Nop(bytes);`?\n`Assembler::Nop` already has a DCHECK that `bytes` is positive.",
+      "parentUuid": "d568d595_e61d94bf",
       "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
