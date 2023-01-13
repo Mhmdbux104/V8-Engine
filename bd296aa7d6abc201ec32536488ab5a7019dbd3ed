@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbe88ee_9cd45945",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-13T14:21:30Z",
+      "side": 1,
+      "message": "The instruction index is just the lifetime position divided by 4, so this doesn\u0027t really make the error message more precise, does it?",
+      "revId": "bd296aa7d6abc201ec32536488ab5a7019dbd3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
