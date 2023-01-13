@@ -101,10 +101,13 @@ class MachineType {
  public:
   constexpr MachineType()
       : representation_(MachineRepresentation::kNone),
-        semantic_(MachineSemantic::kNone) {}
+        semantic_(MachineSemantic::kNone),
+        int64_sign_extension_(false) {}
   constexpr MachineType(MachineRepresentation representation,
                         MachineSemantic semantic)
-      : representation_(representation), semantic_(semantic) {}
+      : representation_(representation),
+        semantic_(semantic),
+        int64_sign_extension_(false) {}
 
   constexpr bool operator==(MachineType other) const {
     return representation() == other.representation() &&
@@ -119,6 +122,10 @@ class MachineType {
     return representation_;
   }
   constexpr MachineSemantic semantic() const { return semantic_; }
+
+  void set_int64_sign_extension() { int64_sign_extension_ = true; }
+
+  bool int64_sign_extension() const { return int64_sign_extension_; }
 
   constexpr bool IsNone() const {
     return representation() == MachineRepresentation::kNone;
@@ -334,6 +341,7 @@ class MachineType {
  private:
   MachineRepresentation representation_;
   MachineSemantic semantic_;
+  bool int64_sign_extension_;
 };
 
 V8_INLINE size_t hash_value(MachineRepresentation rep) {
