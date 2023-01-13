@@ -16,6 +16,24 @@
       "message": "The instruction index is just the lifetime position divided by 4, so this doesn\u0027t really make the error message more precise, does it?",
       "revId": "bd296aa7d6abc201ec32536488ab5a7019dbd3ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18244a78_1d422d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2023-01-13T14:26:12Z",
+      "side": 1,
+      "message": "No, but it makes it clearer to people bumping into this message who may not know anything about the register allocator and so have no knowledge of LifeTimePositions. I and others have found that this is a common error to bump into when modifying or creating Turbofan passes and accidentally producing an invalid graph state, and so those people won\u0027t necessarily know what the number is, but the instruction index is easily matchable with the debug output.",
+      "parentUuid": "5cbe88ee_9cd45945",
+      "revId": "bd296aa7d6abc201ec32536488ab5a7019dbd3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
