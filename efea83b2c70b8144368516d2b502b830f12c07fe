@@ -16,6 +16,23 @@
       "message": "I think I finally found the right macro: `COMPONENT_BUILD`\nThis is always set if `is_component_build` is set, so we do not need to check for `BUILDING_V8_SHARED`, `BUILDING_V8_BASE_SHARED`, `BUILDING_V8_PLATFORM_SHARED`, `USING_V8_SHARED`, ...\n\nPTAL if this makes sense to you. The previous patchset did still fail on win64 debug component builds.",
       "revId": "efea83b2c70b8144368516d2b502b830f12c07fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2165ae0b_ddd49d50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-13T17:28:43Z",
+      "side": 1,
+      "message": "FYI, this saves ~100kB binary size on x64 :)",
+      "revId": "efea83b2c70b8144368516d2b502b830f12c07fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
