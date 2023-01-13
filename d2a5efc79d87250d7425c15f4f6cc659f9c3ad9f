@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4d3e58_3bd5acaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-13T14:12:55Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "d2a5efc79d87250d7425c15f4f6cc659f9c3ad9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ad817c_ad91eb94",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-13T14:12:55Z",
+      "side": 1,
+      "message": "I added this dedicated variable to avoid loading both iterated_promoted_pages_count_ and promoted_pages_for_iteration_count_ everytime we call CopyRange or MoveRange.\nSince this new variable is generally accessed under a lock, I believe a relaxed load is sufficient here (CopyRange and MoveRange don\u0027t use a lock but for them this is just an optimization).",
+      "range": {
+        "startLine": 876,
+        "startChar": 9,
+        "endLine": 876,
+        "endChar": 44
+      },
+      "revId": "d2a5efc79d87250d7425c15f4f6cc659f9c3ad9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
