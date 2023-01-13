@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbbb9cc9_f8e91a97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2023-01-13T21:04:33Z",
+      "side": 1,
+      "message": "I didn\u0027t measure this. Just going off of this being a speed/size trade-off.",
+      "revId": "fd1cc98f44227d0ad493cc5c86801325fad30c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
