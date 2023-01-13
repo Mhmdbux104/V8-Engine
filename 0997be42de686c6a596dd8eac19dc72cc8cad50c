@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeae03c1_f1696aa8",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-13T16:58:32Z",
+      "side": 1,
+      "message": "nit: if you moved the function to `runtime-test-wasm.cc`, you wouldn\u0027t need the `#ifdef`.",
+      "range": {
+        "startLine": 1769,
+        "startChar": 0,
+        "endLine": 1769,
+        "endChar": 28
+      },
+      "revId": "0997be42de686c6a596dd8eac19dc72cc8cad50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
