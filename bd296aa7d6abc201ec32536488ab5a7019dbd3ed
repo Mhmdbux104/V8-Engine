@@ -34,6 +34,24 @@
       "parentUuid": "5cbe88ee_9cd45945",
       "revId": "bd296aa7d6abc201ec32536488ab5a7019dbd3ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d35ce0_563aeeb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-13T14:37:18Z",
+      "side": 1,
+      "message": "Ack, just wanted to make sure I understand the value proposition here. Maybe using `operator\u003c\u003c(std::ostream\u0026, LifetimePosition)` makes the output even easier to use? (It prints the instruction index + pretty prints the lifetime pos within that instruction). But anyway, happy to LGTM as it is.",
+      "parentUuid": "18244a78_1d422d01",
+      "revId": "bd296aa7d6abc201ec32536488ab5a7019dbd3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
