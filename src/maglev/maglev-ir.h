@@ -1193,6 +1193,10 @@ class NodeBase : public ZoneObject {
         snapshot;
   }
 
+  void set_input(int index, ValueNode* node) {
+    new (&input(index)) Input(node);
+  }
+
  protected:
   explicit NodeBase(uint64_t bitfield) : bitfield_(bitfield) {}
 
@@ -1207,10 +1211,6 @@ class NodeBase : public ZoneObject {
 
   Address last_input_address() const {
     return reinterpret_cast<Address>(last_input());
-  }
-
-  void set_input(int index, ValueNode* node) {
-    new (&input(index)) Input(node);
   }
 
   // For nodes that don't have data past the input, allow trimming the input
@@ -1446,6 +1446,7 @@ class ValueNode : public Node {
   bool has_valid_live_range() const { return end_id_ != 0; }
   LiveRange live_range() const { return {start_id(), end_id_}; }
   NodeIdT next_use() const { return next_use_; }
+  NodeIdT end_id() const { return end_id_; }
 
   // The following metods should only be used during register allocation, to
   // mark the _current_ state of this Node according to the register allocator.
@@ -4895,6 +4896,12 @@ class Phi : public ValueNodeT<Phi> {
 
   bool is_exception_phi() const { return input_count() == 0; }
 
+  void set_tagged(ValueNode* tagged) { tagged_ = tagged; }
+  ValueNode* tagged() { return tagged_; }
+
+  void set_could_untag(bool could_untag ) { could_untag_ = could_untag; }
+  bool could_untag() { return could_untag_; }
+
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4906,6 +4913,11 @@ class Phi : public ValueNodeT<Phi> {
   const interpreter::Register owner_;
   Phi* next_ = nullptr;
   const int merge_offset_;
+  ValueNode* tagged_ = nullptr;
+  // TODO(dm): to support untagging of both int32 & double, could_untag could be
+  // an enum like { Any, Int32, Double, None } (do we need to distinguish
+  // between Int32 and Uint32?).
+  bool could_untag_ = true;
   friend base::ThreadedListTraits<Phi>;
 };
 

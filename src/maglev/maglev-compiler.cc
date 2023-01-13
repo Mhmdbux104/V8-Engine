@@ -10,6 +10,7 @@
 
 #include "src/base/iterator.h"
 #include "src/base/logging.h"
+#include "src/base/small-vector.h"
 #include "src/base/threaded-list.h"
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/codegen/machine-type.h"
@@ -51,7 +52,9 @@ namespace maglev {
 
 class ValueLocationConstraintProcessor {
  public:
-  void PreProcessGraph(Graph* graph) {}
+  void PreProcessGraph(Graph* graph) {
+    std::cout << "PreProcessGraph ValueLocationConstraintProcessor\n";
+  }
   void PostProcessGraph(Graph* graph) {}
   void PreProcessBasicBlock(BasicBlock* block) {}
 
@@ -65,7 +68,9 @@ class ValueLocationConstraintProcessor {
 
 class MaxCallDepthProcessor {
  public:
-  void PreProcessGraph(Graph* graph) {}
+  void PreProcessGraph(Graph* graph) {
+    std::cout << "PreProcessGraph MaxCallDepthProcessor\n";
+  }
   void PostProcessGraph(Graph* graph) {
     graph->set_max_call_stack_args(max_call_stack_args_);
     graph->set_max_deopted_stack_size(max_deopted_stack_size_);
@@ -141,7 +146,10 @@ class UseMarkingProcessor {
   explicit UseMarkingProcessor(MaglevCompilationInfo* compilation_info)
       : compilation_info_(compilation_info) {}
 
-  void PreProcessGraph(Graph* graph) { next_node_id_ = kFirstValidNodeId; }
+  void PreProcessGraph(Graph* graph) {
+    next_node_id_ = kFirstValidNodeId;
+    std::cout << "PreProcessGraph UseMarkingProcessor\n";
+  }
   void PostProcessGraph(Graph* graph) { DCHECK(loop_used_nodes_.empty()); }
   void PreProcessBasicBlock(BasicBlock* block) {
     if (!block->has_state()) return;
@@ -155,12 +163,23 @@ class UseMarkingProcessor {
 
   template <typename NodeT>
   void Process(NodeT* node, const ProcessingState& state) {
+    std::cout << "UseMarkingProcessor::Process " << node->opcode() << " "
+              << node << "\n\n";
     node->set_id(next_node_id_++);
     MarkInputUses(node, state);
   }
 
   template <typename NodeT>
   void MarkInputUses(NodeT* node, const ProcessingState& state) {
+    if (std::is_same_v<NodeT, Phi>) {
+      Phi* phi = node->template Cast<Phi>();
+      if (!phi->tagged()) {
+        // Don't mark Phi uses when visiting the node, because of loop phis.
+        // Instead, they'll be visited while processing Jump/JumpLoop.
+        return;
+      }
+    }
+
     LoopUsedNodes* loop_used_nodes = GetCurrentLoopUsedNodes();
     // Mark input uses in the same order as inputs are assigned in the register
     // allocator (see StraightForwardRegisterAllocator::AssignInputs).
@@ -229,11 +248,6 @@ class UseMarkingProcessor {
       MarkCheckpointNodes(node, node->lazy_deopt_info(), loop_used_nodes,
                           state);
     }
-  }
-
-  void MarkInputUses(Phi* node, const ProcessingState& state) {
-    // Don't mark Phi uses when visiting the node, because of loop phis.
-    // Instead, they'll be visited while processing Jump/JumpLoop.
   }
 
   // Specialize the two unconditional jumps to extend their Phis' inputs' live
@@ -344,6 +358,83 @@ class UseMarkingProcessor {
   std::vector<LoopUsedNodes> loop_used_nodes_;
 };
 
+class PhiUntaggingProcessor {
+ public:
+  void PreProcessGraph(Graph* graph) {
+    std::cout << "PreProcessGraph PhiUntaggingProcessor\n";
+    zone_ = graph->zone();
+    graph_ = graph;
+  }
+  void PostProcessGraph(Graph* graph) {}
+  void PreProcessBasicBlock(BasicBlock* block) { current_block_ = block; }
+
+  template <typename NodeT>
+  void Process(NodeT* node, const ProcessingState&) {
+    std::cout << "PhiUntaggingProcessor::Process " << node->opcode() << " "
+              << node << "\n";
+
+    if (node->opcode() == Opcode::kPhi) {
+      CheckPhiInputs(node->template Cast<Phi>());
+    }
+
+    // Checking if this node uses a Phi, and if so, if the Phi is marked as
+    // could_untag, and if this operation is an untagging.
+    for (Input& input : *node) {
+      if (Phi* phi = input.node()->TryCast<Phi>()) {
+        if (phi->could_untag() && !std::is_same_v<NodeT, CheckedSmiUntag>) {
+          // This is a tagged use of the Phi, so we mark the Phi as
+          // not-untaggable.
+          // TODO(dm): If a Phi is used in another Phi, which itself is
+          // untaggable, then both could be untagged...
+          MarkPhiAsNeedingTagging(phi);
+        }
+      }
+    }
+  }
+
+ private:
+
+  void CheckPhiInputs(Phi* phi) {
+    std::cout << "PhiUntaggingProcessor::Process " << phi->opcode() << " "
+              << phi << "\n";
+
+    // Checking if all inputs can be untagged.
+    for (Input& input : *phi) {
+      // TODO(dm): take other tagging operations into account.
+      if (input.node()->opcode() != Opcode::kUnsafeSmiTag) {
+        if (Phi* input_phi = input.node()->TryCast<Phi>()) {
+          if (input_phi->could_untag()) continue;
+        }
+        // This input cannot be untagged.
+        phi->set_could_untag(false);
+        return;
+      }
+    }
+
+    // Given its inputs, the Phi could be untagged. Its uses will be checked
+    // later.
+    graph_->AddUntaggablePhi(phi);
+  }
+
+  void MarkPhiAsNeedingTagging(Phi* phi) {
+    phi->set_could_untag(false);
+
+    // Check the Phi's inputs: if one of them is a Phi itself, it needs to be
+    // marked as NeedingTagging as well.
+    for (Input& input : *phi) {
+      if (Phi* input_phi = input.node()->TryCast<Phi>();
+          input_phi && input_phi->could_untag()) {
+        MarkPhiAsNeedingTagging(input_phi);
+      }
+    }
+  }
+
+
+  Zone* zone_ = nullptr;
+  Graph* graph_ = nullptr;
+  BasicBlock* current_block_ = nullptr;
+};
+
 // static
 bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
                              MaglevCompilationInfo* compilation_info) {
@@ -394,10 +485,32 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
     //   - Collect input/output location constraints
     //   - Find the maximum number of stack arguments passed to calls
     //   - Collect use information, for SSA liveness and next-use distance.
-    GraphMultiProcessor<ValueLocationConstraintProcessor, MaxCallDepthProcessor,
-                        UseMarkingProcessor>
+    GraphMultiProcessor<PhiUntaggingProcessor, ValueLocationConstraintProcessor,
+                        MaxCallDepthProcessor, UseMarkingProcessor>
         processor(UseMarkingProcessor{compilation_info});
     processor.ProcessGraph(graph);
+
+    // Extending the live ranges of untaggable Phis, and update untaggable phis
+    // inputs.
+    for (Phi* phi : graph->untaggable_phis()) {
+      if (!phi->could_untag()) {
+        // Even though the inputs of this Phi were promising, when analyzing its
+        // uses, we realized that it should be tagged.
+        // TODO(dm): support partial Phi tagging: if a Phi has tagged &&
+        // untagged uses, then we could duplicate it.
+        continue;
+      }
+      int i = 0;
+      for (Input& input : *phi) {
+        ValueNode* new_input = input.node()->input(0).node();
+        phi->set_input(i++, new_input);
+        if (phi->id() > new_input->end_id()) {
+          input.node()->mark_use(phi->id(), &input);
+        }
+      }
+      // TODO!!!!!!! NEED TO UPDATE THE USES TO USE THE PHI INSTEAD OF THE
+      // UNTAGGING.
+    }
   }
 
   if (v8_flags.print_maglev_graph) {

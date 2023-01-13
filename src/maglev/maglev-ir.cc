@@ -615,13 +615,19 @@ void Phi::SetValueLocationConstraints() {
     UseAny(input);
   }
 
-  // We have to pass a policy for the result, but it is ignored during register
-  // allocation. See StraightForwardRegisterAllocator::AllocateRegisters which
-  // has special handling for Phis.
-  static const compiler::UnallocatedOperand::ExtendedPolicy kIgnoredPolicy =
-      compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT;
+  if (tagged() == nullptr) {
+    // We have to pass a policy for the result, but it is ignored during
+    // register allocation. See
+    // StraightForwardRegisterAllocator::AllocateRegisters which has special
+    // handling for Phis.
+    static const compiler::UnallocatedOperand::ExtendedPolicy kIgnoredPolicy =
+        compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT;
 
-  result().SetUnallocated(kIgnoredPolicy, kNoVreg);
+    result().SetUnallocated(kIgnoredPolicy, kNoVreg);
+  } else {
+    std::cout << "Defining Phi as register\n";
+    DefineAsRegister(this);
+  }
 }
 void Phi::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {}
 
