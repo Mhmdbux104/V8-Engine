@@ -16,6 +16,23 @@
       "message": "ptal, the jobs that ran suggest that this is within noise.",
       "revId": "cf232357020f660c2314ca86a8c8fc0774fe403a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9827ed92_7ab48155",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-13T08:21:36Z",
+      "side": 1,
+      "message": "Results are inconclusive, generated code is minmally worse (additional index load in the deferred block instead of using RAX for return value) but we should otherwise require less spilling",
+      "revId": "cf232357020f660c2314ca86a8c8fc0774fe403a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
