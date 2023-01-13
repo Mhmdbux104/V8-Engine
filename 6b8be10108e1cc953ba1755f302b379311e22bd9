@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "99f5eb6a_4b7c77bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-13T17:02:40Z",
+      "side": 1,
+      "message": "I removed it. It was probably not correct in the first place.",
+      "parentUuid": "735aa991_954758dd",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9bd6dbe6_1ff613d1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f637307d_a3d49d26",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-13T17:02:40Z",
+      "side": 1,
+      "message": "I did not check it, and I would also not know how I could check it reliably. Is there any code in place that guarantees that the lazy compile table is close to the first jump table? Should we add code to guarantee that?",
+      "parentUuid": "895f0cf7_dee25b81",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f2836b9_30b9a365",
         "filename": "src/wasm/jump-table-assembler.cc",
         "patchSetId": 4
@@ -65,6 +101,24 @@
       "writtenOn": "2023-01-13T16:19:42Z",
       "side": 1,
       "message": "In `PatchJumpTableSlot` we emit `nop`s to fill the remaining space. This makes us not crash on disassembly, if we hit partially overwritten instructions. Is there a reason to not do the same? Are you concerned about the overhead of emitting nops?",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "999ece75_4f990009",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-13T17:02:40Z",
+      "side": 1,
+      "message": "There was indeed a reason, partly I guess due to my lack of knowledge. In my first implementation I didn\u0027t have the `SkipUntil` in line 23, which lead to crashes in some tests. There I noticed that the correct jump table has holes filled with int3. These holes were created because no code got written over the initial int3s. Since with this CL I use only one assembler and not multiples, I had to move the `pc_` of the assembler forward somehow. First I thought to write a number of nops, but that would be a regression to the existing code. Then I thought of writing a number of int3s, but that would also be a regression, when the jump table is anyways already full with int3s. Then I thought I can just add a `SkipUntil` function. And then I thought that the code here is much nicer if I also use SkipUntil down here, and the code is better because an int3 just crashes instead of executing incorrect code like the nop.\n\nI didn\u0027t know about the problem of disassembling partially overwritten instructions. But that problem should not occur here, should it? The table is uninitialized before.\n\nAnother question: why does `PatchJumpTableSlot` actually emit `nop` to fill the remaining space, and not `int3`?",
+      "parentUuid": "7f2836b9_30b9a365",
       "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d568d595_e61d94bf",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-13T17:02:40Z",
+      "side": 1,
+      "message": "This is a drive-by cleanup. The code of `NopBytes(0)` eventually ends up in a memcpy of size \u00270\u0027. This is not a problem, but it seems like unnecessary overhead, when it is actually expected that most of the time \u00270\u0027 nops get emitted.",
+      "parentUuid": "25274fb8_77adf9f1",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "636ee1fa_a22f8af6",
@@ -99,6 +171,30 @@
       "writtenOn": "2023-01-13T16:19:42Z",
       "side": 1,
       "message": "This method is unneeded here. We know exactly which far jump table we want (the only one that exists), and which entry. We should just do:\n  Address compile_lazy_address \u003d code_space_data.far_jump_table-\u003einstruction_start() + JumpTableAssembler::FarJumpSlotIndexToOffset(WasmCode::kWasmCompileLazy);",
+      "range": {
+        "startLine": 976,
+        "startChar": 0,
+        "endLine": 979,
+        "endChar": 61
+      },
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54a83c6_48f61bee",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-13T17:02:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "636ee1fa_a22f8af6",
       "range": {
         "startLine": 976,
         "startChar": 0,
