@@ -1435,15 +1435,18 @@ void CheckJSDataViewBounds::GenerateCode(MaglevAssembler* masm,
         RegisterSnapshot snapshot = node->register_snapshot();
         snapshot.live_registers.set(index);  // Make sure index is saved.
         {
-          // TODO(v8:7700): Inline DataViewPrototypeGetByteLength or create a
-          // different builtin that does not re-check the DataView object.
+          using D = CallInterfaceDescriptorFor<
+              Builtin::kDataViewGetVariableLength>::type;
           SaveRegisterStateForCall save_register_state(masm, snapshot);
-          __ PushReverse(object);
-          __ Mov(kContextRegister, masm->native_context().object());
-          __ Mov(kJavaScriptCallArgCountRegister, 1);
-          __ CallBuiltin(Builtin::kDataViewPrototypeGetByteLength);
+          __ Move(D::GetRegisterParameter(D::kDataView), object);
+          __ Move(kContextRegister, masm->native_context().object());
+          __ CallBuiltin(Builtin::kDataViewGetVariableLength);
         }
-        __ SmiUntag(byte_length, kReturnRegister0);
+        __ Cmp(kReturnRegister0, Immediate(0));
+        // The reason might not be OOB, but because array was detached.
+        // Unfortunately we can only add one reason type in Maglev.
+        __ EmitEagerDeoptIf(lt, DeoptimizeReason::kOutOfBounds, node);
+        __ Move(byte_length, kReturnRegister0);
         __ B(*done);
       },
       this, done_byte_length, object, index, byte_length);
