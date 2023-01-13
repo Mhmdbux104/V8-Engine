@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "183c9440_9a92c034",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-01-13T14:12:44Z",
+      "side": 1,
+      "message": "PTAL, had to weaken a check in free-space-inl.h since you last checked. The reason is it that now the free_space_map check can actually succeed during heap setup due to static roots already returning the (future) correct pointer for the map.",
+      "revId": "a206fd7130933f94ad5d30f3c623ee34f69aaa69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
