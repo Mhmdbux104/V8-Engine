@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735aa991_954758dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-13T16:19:42Z",
+      "side": 1,
+      "message": "This is not the case any more, right?",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd6dbe6_1ff613d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-13T16:19:42Z",
+      "side": 1,
+      "message": "Thanks, this looks great! Just a few minor comments.",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "895f0cf7_dee25b81",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-13T16:19:42Z",
+      "side": 1,
+      "message": "Did you check if this can ever happen if we initialize the jump table this early? Maybe this could be a CHECK instead, and the `far_jump_table_start` parameter would not be needed.",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2836b9_30b9a365",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-13T16:19:42Z",
+      "side": 1,
+      "message": "In `PatchJumpTableSlot` we emit `nop`s to fill the remaining space. This makes us not crash on disassembly, if we hit partially overwritten instructions. Is there a reason to not do the same? Are you concerned about the overhead of emitting nops?",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25274fb8_77adf9f1",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-13T16:19:42Z",
+      "side": 1,
+      "message": "Why is this needed? I don\u0027t see new calls to `NopBytes`.",
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636ee1fa_a22f8af6",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-13T16:19:42Z",
+      "side": 1,
+      "message": "This method is unneeded here. We know exactly which far jump table we want (the only one that exists), and which entry. We should just do:\n  Address compile_lazy_address \u003d code_space_data.far_jump_table-\u003einstruction_start() + JumpTableAssembler::FarJumpSlotIndexToOffset(WasmCode::kWasmCompileLazy);",
+      "range": {
+        "startLine": 976,
+        "startChar": 0,
+        "endLine": 979,
+        "endChar": 61
+      },
+      "revId": "6b8be10108e1cc953ba1755f302b379311e22bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
