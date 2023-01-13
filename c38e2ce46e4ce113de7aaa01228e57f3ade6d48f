@@ -70,6 +70,24 @@
       "parentUuid": "34a59c6d_abfd396c",
       "revId": "c38e2ce46e4ce113de7aaa01228e57f3ade6d48f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06525e9_8888211b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-01-13T17:01:55Z",
+      "side": 0,
+      "message": "i guess I mean keep the bit above but drop the bit below this comment.",
+      "parentUuid": "621594b7_2a035c57",
+      "revId": "c38e2ce46e4ce113de7aaa01228e57f3ade6d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
