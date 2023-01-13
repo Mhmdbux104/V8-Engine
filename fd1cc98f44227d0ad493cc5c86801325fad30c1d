@@ -16,6 +16,23 @@
       "message": "I didn\u0027t measure this. Just going off of this being a speed/size trade-off.",
       "revId": "fd1cc98f44227d0ad493cc5c86801325fad30c1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02993d50_61e1313f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-01-13T21:09:26Z",
+      "side": 1,
+      "message": "Passing off to cbruni@ for review who knows the snapshot compression feature.",
+      "revId": "fd1cc98f44227d0ad493cc5c86801325fad30c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
