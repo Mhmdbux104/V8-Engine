@@ -51,6 +51,24 @@
       "parentUuid": "2165ae0b_ddd49d50",
       "revId": "efea83b2c70b8144368516d2b502b830f12c07fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8154b223_c3e17e2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-15T13:32:27Z",
+      "side": 1,
+      "message": "The roll suggests that adding the attribute for the write barrier is actually a small regression (3k) [1]. The slim barrier itself was a 74k improvement in binary size.\n\n[1] https://chromium-review.googlesource.com/c/chromium/src/+/4163094\n[2] https://chromium-review.googlesource.com/c/chromium/src/+/4160712?checksRunsSelected\u003dChromium%20Binary%20Size\u0026tab\u003dchecks",
+      "parentUuid": "bd84cb27_6a8f7b6f",
+      "revId": "efea83b2c70b8144368516d2b502b830f12c07fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
