@@ -4513,7 +4513,8 @@ void Heap::ZapCodeObject(Address start_address, int size_in_bytes) {
 #ifdef DEBUG
   DCHECK(IsAligned(start_address, kIntSize));
   for (int i = 0; i < size_in_bytes / kIntSize; i++) {
-    Memory<int>(start_address + i * kIntSize) = kCodeZapValue;
+    base::AsAtomicPtr(&Memory<int>(start_address + i * kIntSize))
+        ->store(kCodeZapValue, std::memory_order_relaxed);
   }
 #endif
 }
