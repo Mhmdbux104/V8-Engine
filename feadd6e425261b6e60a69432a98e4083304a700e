@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c802095e_53e16a08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-16T16:31:49Z",
+      "side": 1,
+      "message": "didn\u0027t finish the review yet, but here are some comments already",
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e32f3f2_6fa7b068",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-16T16:31:49Z",
+      "side": 1,
+      "message": "outdated?",
+      "range": {
+        "startLine": 1832,
+        "startChar": 5,
+        "endLine": 1832,
+        "endChar": 47
+      },
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6dd53f_08813a38",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3096,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-16T16:31:49Z",
+      "side": 1,
+      "message": "why not `!v8_flags.turboshaft`?",
+      "range": {
+        "startLine": 3096,
+        "startChar": 39,
+        "endLine": 3096,
+        "endChar": 67
+      },
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66434fa_5f359357",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-16T16:31:49Z",
+      "side": 1,
+      "message": "leftover?",
+      "range": {
+        "startLine": 440,
+        "startChar": 2,
+        "endLine": 440,
+        "endChar": 53
+      },
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962a8981_2d5366d2",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-16T16:31:49Z",
+      "side": 1,
+      "message": "I think you either want this or `iterator_range::without_last` but not both.",
+      "range": {
+        "startLine": 732,
+        "startChar": 47,
+        "endLine": 732,
+        "endChar": 70
+      },
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146c9d38_e7ee4b15",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2003,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-16T16:31:49Z",
+      "side": 1,
+      "message": "What do you need the default constructor for?",
+      "range": {
+        "startLine": 2003,
+        "startChar": 4,
+        "endLine": 2003,
+        "endChar": 21
+      },
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c53469e_57c707a9",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-16T16:31:49Z",
+      "side": 1,
+      "message": "The return value means if the last operation in the block is reachable. \n\nIn general, I think it is better not to have this function here. I\u0027d rather suggest to expose an `InlineOp` function here that just forwards to `VisitOp\u003cfalse\u003e` and put the loop into `StructuralOptimizationReducer`.",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 72
+      },
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d0fb8b_5aaaf525",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-16T16:31:49Z",
+      "side": 1,
+      "message": "We should just stop the loop here, but I don\u0027t think we should abort the whole optimization, unless we didn\u0027t even collect two cases (excluding the default). But in that case, we\u0027d still have already emitted a bunch of operations. So maybe we should first count how many cases there will be and only start inlining operations afterwards?",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
