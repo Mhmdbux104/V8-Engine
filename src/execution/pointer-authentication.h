@@ -22,9 +22,9 @@ class PointerAuthentication : public AllStatic {
   V8_INLINE static Address AuthenticatePC(Address* pc_address,
                                           unsigned offset_from_sp);
 
-  // When CFI is enabled, strip Pointer Authentication Code (PAC) from {pc} and
-  // return the raw value.
-  // When CFI is not enabled, return {pc} unmodified.
+  // When CFI is enabled, strip Pointer Authentication InstructionStream (PAC)
+  // from {pc} and return the raw value. When CFI is not enabled, return {pc}
+  // unmodified.
   V8_INLINE static Address StripPAC(Address pc);
 
   // When CFI is enabled, authenticate the address stored in {pc_address} and

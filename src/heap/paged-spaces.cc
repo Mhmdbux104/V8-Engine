@@ -242,8 +242,9 @@ size_t PagedSpaceBase::CommittedPhysicalMemory() const {
     return CommittedMemory();
   }
   CodePageHeaderModificationScope rwx_write_scope(
-      "Updating high water mark for Code pages requires write access to "
-      "the Code page headers");
+      "Updating high water mark for InstructionStream pages requires write "
+      "access to "
+      "the InstructionStream page headers");
   BasicMemoryChunk::UpdateHighWaterMark(allocation_info_.top());
   return committed_physical_memory();
 }

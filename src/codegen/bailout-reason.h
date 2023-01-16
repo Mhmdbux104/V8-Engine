@@ -98,7 +98,7 @@ namespace internal {
   V(kNoReason, "no reason")                                                 \
                                                                             \
   V(kBailedOutDueToDependencyChange, "Bailed out due to dependency change") \
-  V(kCodeGenerationFailed, "Code generation failed")                        \
+  V(kCodeGenerationFailed, "InstructionStream generation failed")           \
   V(kFunctionBeingDebugged, "Function is being debugged")                   \
   V(kGraphBuildingFailed, "Optimized graph construction failed")            \
   V(kFunctionTooBig, "Function is too big to be optimized")                 \

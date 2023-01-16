@@ -220,7 +220,8 @@ class V8_EXPORT_PRIVATE NodeProperties {
     kReliableMaps,   // Maps can be trusted.
     kUnreliableMaps  // Maps might have changed (side-effect).
   };
-  // DO NOT USE InferMapsUnsafe IN NEW CODE. Use MapInference instead.
+  // DO NOT USE InferMapsUnsafe IN NEW INSTRUCTION_STREAM. Use MapInference
+  // instead.
   static InferMapsResult InferMapsUnsafe(JSHeapBroker* broker, Node* receiver,
                                          Effect effect,
                                          ZoneRefUnorderedSet<MapRef>* maps_out);

@@ -653,7 +653,7 @@ double InternalStringToDouble(Iterator current, EndMark end, int flags,
   // 3. If 'current' becomes be equal to 'end' the function returns or goes to
   // 'parsing_done'.
   // 4. 'current' is not dereferenced after the 'parsing_done' label.
-  // 5. Code before 'parsing_done' may rely on 'current != end'.
+  // 5. InstructionStream before 'parsing_done' may rely on 'current != end'.
   if (!AdvanceToNonspace(&current, end)) {
     return empty_string_val;
   }

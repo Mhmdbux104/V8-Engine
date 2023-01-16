@@ -13,8 +13,8 @@ namespace v8 {
 namespace base {
 
 // Latin1/UTF-16 constants
-// Code-point values in Unicode 4.0 are 21 bits wide.
-// Code units in UTF-16 are 16 bits wide.
+// InstructionStream-point values in Unicode 4.0 are 21 bits wide.
+// InstructionStream units in UTF-16 are 16 bits wide.
 using uc16 = uint16_t;
 using uc32 = uint32_t;
 constexpr int kUC16Size = sizeof(uc16);

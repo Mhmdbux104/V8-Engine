@@ -28,7 +28,7 @@ shouldBe("hexMD5('kde')", "'186cf28b76f2264e9fea8fcf91cb4f5d'");
  * A JavaScript implementation of the RSA Data Security, Inc. MD5 Message
  * Digest Algorithm, as defined in RFC 1321.
  * Version 1.1 Copyright (C) Paul Johnston 1999 - 2002.
- * Code also contributed by Greg Holt
+ * InstructionStream also contributed by Greg Holt
  * See http://pajhome.org.uk/site/legal.html for details.
  */
 

@@ -36,7 +36,7 @@ class EmbedderDataArray
   static Handle<EmbedderDataArray> EnsureCapacity(
       Isolate* isolate, Handle<EmbedderDataArray> array, int index);
 
-  // Code Generation support.
+  // InstructionStream Generation support.
   static constexpr int OffsetOfElementAt(int index) { return SizeFor(index); }
 
   // Address of the first slot.

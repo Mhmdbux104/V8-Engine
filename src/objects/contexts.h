@@ -516,7 +516,7 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
     return result;
   }
 
-  // Code Generation support.
+  // InstructionStream Generation support.
   // Offset of the element from the beginning of object.
   V8_INLINE static constexpr int OffsetOfElementAt(int index) {
     return SizeFor(index);

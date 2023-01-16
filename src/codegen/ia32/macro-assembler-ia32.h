@@ -36,7 +36,7 @@
 namespace v8 {
 namespace internal {
 
-class Code;
+class InstructionStream;
 class ExternalReference;
 class StatsCounter;
 
@@ -162,9 +162,9 @@ class V8_EXPORT_PRIVATE TurboAssembler
   void LoadCodeDataContainerEntry(Register destination,
                                   Register code_data_container_object);
   // Load code entry point from the CodeDataContainer object and compute
-  // Code object pointer out of it. Must not be used for CodeDataContainers
-  // corresponding to builtins, because their entry points values point to
-  // the embedded instruction stream in .text section.
+  // InstructionStream object pointer out of it. Must not be used for
+  // CodeDataContainers corresponding to builtins, because their entry points
+  // values point to the embedded instruction stream in .text section.
   void LoadCodeDataContainerCodeNonBuiltin(Register destination,
                                            Register code_data_container_object);
   void CallCodeDataContainerObject(Register code_data_container_object);

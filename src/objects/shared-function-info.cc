@@ -87,7 +87,8 @@ CodeDataContainer SharedFunctionInfo::GetCode() const {
     return isolate->builtins()->code(Builtin::kInterpreterEntryTrampoline);
   }
   if (data.IsCodeDataContainer()) {
-    // Having baseline Code means we are a compiled, baseline function.
+    // Having baseline InstructionStream means we are a compiled, baseline
+    // function.
     DCHECK(HasBaselineCode());
     return CodeDataContainer::cast(data);
   }
@@ -495,7 +496,7 @@ void SharedFunctionInfo::DisableOptimization(BailoutReason reason) {
 
   set_flags(DisabledOptimizationReasonBits::update(flags(kRelaxedLoad), reason),
             kRelaxedStore);
-  // Code should be the lazy compilation stub or else interpreted.
+  // InstructionStream should be the lazy compilation stub or else interpreted.
   Isolate* isolate = GetIsolate();
   if constexpr (DEBUG_BOOL) {
     CodeKind kind = abstract_code(isolate).kind(isolate);

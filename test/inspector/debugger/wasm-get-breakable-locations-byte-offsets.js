@@ -46,7 +46,7 @@ InspectorTest.runAsyncTestSuite([
     // Begin executing code:
     var promise = WasmInspectorTest.evalWithUrl('instance.exports.main(1)', 'runWasm');
     await waitForAllPauses();
-    // Code should now complete
+    // InstructionStream should now complete
     await promise;
   }
 ]);

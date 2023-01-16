@@ -151,7 +151,7 @@ int AstRawString::Compare(const AstRawString* lhs, const AstRawString* rhs) {
   const unsigned char* rhs_data = rhs->raw_data();
   size_t length = std::min(lhs->length(), rhs->length());
 
-  // Code point order by contents.
+  // InstructionStream point order by contents.
   if (lhs->is_one_byte()) {
     if (rhs->is_one_byte()) {
       if (int result = CompareCharsUnsigned(

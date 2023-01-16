@@ -1414,7 +1414,7 @@
   'regress/regress-crbug-454091': [SKIP],
   'regress/regress-crbug-663750': [SKIP],
   'regress/regress-freeze-setter': [SKIP],
-  # TODO(v8:10494): asm Code objects can't be flushed and end up in the isolate
+  # TODO(v8:10494): asm InstructionStream objects can't be flushed and end up in the isolate
   # serializer.
   'asm/*': [SKIP],
   'compiler/regress-439743': [SKIP],

@@ -256,7 +256,8 @@ class IncrementalMarking::IncrementalMarkingRootMarkingVisitor final
 void IncrementalMarking::MarkRoots() {
   IncrementalMarkingRootMarkingVisitor visitor(heap_);
   CodePageHeaderModificationScope rwx_write_scope(
-      "Marking of builtins table entries require write access to Code page "
+      "Marking of builtins table entries require write access to "
+      "InstructionStream page "
       "header");
   if (IsMajorMarking()) {
     heap_->IterateRoots(
@@ -404,7 +405,8 @@ void IncrementalMarking::StartBlackAllocation() {
   heap()->old_space()->MarkLinearAllocationAreaBlack();
   {
     CodePageHeaderModificationScope rwx_write_scope(
-        "Marking Code objects requires write access to the Code page header");
+        "Marking InstructionStream objects requires write access to the "
+        "InstructionStream page header");
     heap()->code_space()->MarkLinearAllocationAreaBlack();
   }
   if (isolate()->is_shared_heap_isolate()) {
@@ -427,7 +429,8 @@ void IncrementalMarking::PauseBlackAllocation() {
   heap()->old_space()->UnmarkLinearAllocationArea();
   {
     CodePageHeaderModificationScope rwx_write_scope(
-        "Marking Code objects requires write access to the Code page header");
+        "Marking InstructionStream objects requires write access to the "
+        "InstructionStream page header");
     heap()->code_space()->UnmarkLinearAllocationArea();
   }
   if (isolate()->is_shared_heap_isolate()) {
@@ -776,8 +779,8 @@ void IncrementalMarking::AdvanceOnAllocation() {
   DCHECK(v8_flags.incremental_marking);
   DCHECK(IsMajorMarking());
 
-  // Code using an AlwaysAllocateScope assumes that the GC state does not
-  // change; that implies that no marking steps must be performed.
+  // InstructionStream using an AlwaysAllocateScope assumes that the GC state
+  // does not change; that implies that no marking steps must be performed.
   if (heap_->always_allocate()) {
     return;
   }

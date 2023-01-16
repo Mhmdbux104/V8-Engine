@@ -184,7 +184,7 @@
 
 ##############################################################################
 ['lite_mode', {
-  # TODO(mythria): Code logging tests that currently fail with lazy feedback
+  # TODO(mythria): InstructionStream logging tests that currently fail with lazy feedback
   # allocation. Fix logging to work without feedback vectors and enable these
   # tests in lite_mode.
   'LogExternalInterpretedFramesNativeStackTest.ExternalLogEventListenerWithInterpretedFramesNativeStack': [SKIP],

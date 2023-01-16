@@ -592,7 +592,7 @@
   # TODO(v8:8510): Tests that currently fail with lazy source positions.
   'test-cpu-profiler/Inlining2': [SKIP],
 
-  # TODO(mythria): Code logging tests that currently fail with lazy feedback
+  # TODO(mythria): InstructionStream logging tests that currently fail with lazy feedback
   # allocation. Fix logging to work without feedback vectors and enable these
   # tests in lite_mode.
   'test-serialize/CodeSerializerOnePlusOneWithInterpretedFramesNativeStack': [SKIP]

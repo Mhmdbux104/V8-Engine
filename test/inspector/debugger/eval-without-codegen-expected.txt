@@ -61,7 +61,7 @@ Running test: testEvaluateUnsafeEvalDisableBypass
             columnNumber : 0
             exception : {
                 className : EvalError
-                description : EvalError: Code generation from strings disallowed for this context     at <anonymous>:1:1
+                description : EvalError: InstructionStream generation from strings disallowed for this context     at <anonymous>:1:1
                 objectId : <objectId>
                 subtype : error
                 type : object
@@ -84,7 +84,7 @@ Running test: testEvaluateUnsafeEvalDisableBypass
         }
         result : {
             className : EvalError
-            description : EvalError: Code generation from strings disallowed for this context     at <anonymous>:1:1
+            description : EvalError: InstructionStream generation from strings disallowed for this context     at <anonymous>:1:1
             objectId : <objectId>
             subtype : error
             type : object
@@ -98,7 +98,7 @@ Running test: testEvaluateUnsafeEvalDisableBypass
             columnNumber : 0
             exception : {
                 className : EvalError
-                description : EvalError: Code generation from strings disallowed for this context     at new Function (<anonymous>)     at <anonymous>:1:1
+                description : EvalError: InstructionStream generation from strings disallowed for this context     at new Function (<anonymous>)     at <anonymous>:1:1
                 objectId : <objectId>
                 subtype : error
                 type : object
@@ -121,7 +121,7 @@ Running test: testEvaluateUnsafeEvalDisableBypass
         }
         result : {
             className : EvalError
-            description : EvalError: Code generation from strings disallowed for this context     at new Function (<anonymous>)     at <anonymous>:1:1
+            description : EvalError: InstructionStream generation from strings disallowed for this context     at new Function (<anonymous>)     at <anonymous>:1:1
             objectId : <objectId>
             subtype : error
             type : object

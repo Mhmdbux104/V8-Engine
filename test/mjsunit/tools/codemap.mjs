@@ -133,7 +133,7 @@ function assertNoEntry(codeMap, addr) {
 
 (function testDynamicNamesDuplicates() {
   var codeMap = new CodeMap();
-  // Code entries with same names but different addresses.
+  // InstructionStream entries with same names but different addresses.
   codeMap.addCode(0x1500, new CodeEntry(0x200, 'code'));
   codeMap.addCode(0x1700, new CodeEntry(0x100, 'code'));
   assertEntry(codeMap, 'code', 0x1500);

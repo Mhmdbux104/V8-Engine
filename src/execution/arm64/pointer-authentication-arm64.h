@@ -39,7 +39,8 @@ V8_INLINE Address PointerAuthentication::AuthenticatePC(
   return pc;
 }
 
-// Strip Pointer Authentication Code (PAC) from {pc} and return the raw value.
+// Strip Pointer Authentication InstructionStream (PAC) from {pc} and return the
+// raw value.
 V8_INLINE Address PointerAuthentication::StripPAC(Address pc) {
 #ifdef USE_SIMULATOR
   return Simulator::StripPAC(pc, Simulator::kInstructionPointer);

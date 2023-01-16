@@ -39,7 +39,7 @@ const char* SectionName(SectionCode code) {
     case kStartSectionCode:
       return "Start";
     case kCodeSectionCode:
-      return "Code";
+      return "InstructionStream";
     case kElementSectionCode:
       return "Element";
     case kDataSectionCode:

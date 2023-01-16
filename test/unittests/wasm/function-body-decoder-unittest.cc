@@ -172,8 +172,8 @@ class TestModuleBuilder {
 
   // Set the number of data segments as declared by the DataCount section.
   void SetDataSegmentCount(uint32_t data_segment_count) {
-    // The Data section occurs after the Code section, so we don't need to
-    // update mod.data_segments, as it is always empty.
+    // The Data section occurs after the InstructionStream section, so we don't
+    // need to update mod.data_segments, as it is always empty.
     mod.num_declared_data_segments = data_segment_count;
   }
 
@@ -252,12 +252,12 @@ class FunctionBodyDecoderTestBase : public WithZoneMixin<BaseTest> {
 
   // Prepends local variable declarations and renders nice error messages for
   // verification failures.
-  template <typename Code = std::initializer_list<const byte>>
-  void Validate(bool expected_success, const FunctionSig* sig, Code&& raw_code,
-                AppendEnd append_end = kAppendEnd,
+  template <typename InstructionStream = std::initializer_list<const byte>>
+  void Validate(bool expected_success, const FunctionSig* sig,
+                InstructionStream&& raw_code, AppendEnd append_end = kAppendEnd,
                 const char* message = nullptr) {
-    base::Vector<const byte> code =
-        PrepareBytecode(CodeToVector(std::forward<Code>(raw_code)), append_end);
+    base::Vector<const byte> code = PrepareBytecode(
+        CodeToVector(std::forward<InstructionStream>(raw_code)), append_end);
 
     // Validate the code.
     FunctionBody body(sig, 0, code.begin(), code.end());
@@ -278,18 +278,20 @@ class FunctionBodyDecoderTestBase : public WithZoneMixin<BaseTest> {
     }
   }
 
-  template <typename Code = std::initializer_list<const byte>>
-  void ExpectValidates(const FunctionSig* sig, Code&& raw_code,
+  template <typename InstructionStream = std::initializer_list<const byte>>
+  void ExpectValidates(const FunctionSig* sig, InstructionStream&& raw_code,
                        AppendEnd append_end = kAppendEnd,
                        const char* message = nullptr) {
-    Validate(true, sig, std::forward<Code>(raw_code), append_end, message);
+    Validate(true, sig, std::forward<InstructionStream>(raw_code), append_end,
+             message);
   }
 
-  template <typename Code = std::initializer_list<const byte>>
-  void ExpectFailure(const FunctionSig* sig, Code&& raw_code,
+  template <typename InstructionStream = std::initializer_list<const byte>>
+  void ExpectFailure(const FunctionSig* sig, InstructionStream&& raw_code,
                      AppendEnd append_end = kAppendEnd,
                      const char* message = nullptr) {
-    Validate(false, sig, std::forward<Code>(raw_code), append_end, message);
+    Validate(false, sig, std::forward<InstructionStream>(raw_code), append_end,
+             message);
   }
 
   void TestBinop(WasmOpcode opcode, const FunctionSig* success) {

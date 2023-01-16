@@ -45,7 +45,7 @@ enum class Style { DECIMAL, PERCENT, CURRENCY, UNIT };
 // [[CurrencyDisplay]] is one of the values "code", "symbol", "name",
 // or "narrowSymbol" identifying the display of the currency number format.
 enum class CurrencyDisplay {
-  CODE,
+  INSTRUCTION_STREAM,
   SYMBOL,
   NAME,
   NARROW_SYMBOL,
@@ -143,7 +143,7 @@ UNumberUnitWidth ToUNumberUnitWidth(CurrencyDisplay currency_display) {
   switch (currency_display) {
     case CurrencyDisplay::SYMBOL:
       return UNumberUnitWidth::UNUM_UNIT_WIDTH_SHORT;
-    case CurrencyDisplay::CODE:
+    case CurrencyDisplay::INSTRUCTION_STREAM:
       return UNumberUnitWidth::UNUM_UNIT_WIDTH_ISO_CODE;
     case CurrencyDisplay::NAME:
       return UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME;
@@ -1295,7 +1295,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
       GetStringOption<CurrencyDisplay>(
           isolate, options, "currencyDisplay", service,
           {"code", "symbol", "name", "narrowSymbol"},
-          {CurrencyDisplay::CODE, CurrencyDisplay::SYMBOL,
+          {CurrencyDisplay::INSTRUCTION_STREAM, CurrencyDisplay::SYMBOL,
            CurrencyDisplay::NAME, CurrencyDisplay::NARROW_SYMBOL},
           CurrencyDisplay::SYMBOL);
   MAYBE_RETURN(maybe_currency_display, MaybeHandle<JSNumberFormat>());

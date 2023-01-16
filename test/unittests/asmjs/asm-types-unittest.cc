@@ -182,7 +182,8 @@ TEST_F(AsmTypeTest, SensibleParentsMap) {
   // This test ensures our parents map contains all the parents types that are
   // specified in the types' declaration. It does not report bogus inheritance.
 
-  // Handy-dandy lambda for counting bits. Code borrowed from stack overflow.
+  // Handy-dandy lambda for counting bits. InstructionStream borrowed from stack
+  // overflow.
   auto NumberOfSetBits = [](uintptr_t parent_mask) -> uint32_t {
     uint32_t parent_mask32 = static_cast<uint32_t>(parent_mask);
     CHECK_EQ(parent_mask, parent_mask32);

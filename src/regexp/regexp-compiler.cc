@@ -41,7 +41,7 @@ using namespace regexp_compiler_constants;  // NOLINT(build/namespaces)
 //      the search).  The code generation step is described in more
 //      detail below.
 
-// Code generation.
+// InstructionStream generation.
 //
 //   The nodes are divided into four main categories.
 //   * Choice nodes
@@ -117,9 +117,9 @@ using namespace regexp_compiler_constants;  // NOLINT(build/namespaces)
 //
 // Actual regular expression code generation.
 //
-//   Code generation is actually more complicated than the above.  In order
-//   to improve the efficiency of the generated code some optimizations are
-//   performed
+//   InstructionStream generation is actually more complicated than the above.
+//   In order to improve the efficiency of the generated code some optimizations
+//   are performed
 //
 //   * Choice nodes have 1-character lookahead.
 //     A choice node looks at the following character and eliminates some of
@@ -2961,7 +2961,7 @@ void BoyerMooreLookahead::EmitSkipInstructions(RegExpMacroAssembler* masm) {
   masm->Bind(&cont);
 }
 
-/* Code generation for choice nodes.
+/* InstructionStream generation for choice nodes.
  *
  * We generate quick checks that do a mask and compare to eliminate a
  * choice.  If the quick check succeeds then it jumps to the continuation to

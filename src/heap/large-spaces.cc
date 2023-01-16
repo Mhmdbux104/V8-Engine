@@ -40,7 +40,7 @@ LargePage::LargePage(Heap* heap, BaseSpace* space, size_t chunk_size,
   static_assert(LargePage::kMaxCodePageSize <= TypedSlotSet::kMaxOffset);
 
   if (executable && chunk_size > LargePage::kMaxCodePageSize) {
-    FATAL("Code page is too large.");
+    FATAL("InstructionStream page is too large.");
   }
 
   SetFlag(MemoryChunk::LARGE_PAGE);
@@ -51,7 +51,7 @@ LargePage* LargePage::Initialize(Heap* heap, MemoryChunk* chunk,
                                  Executability executable) {
   if (executable && chunk->size() > LargePage::kMaxCodePageSize) {
     static_assert(LargePage::kMaxCodePageSize <= TypedSlotSet::kMaxOffset);
-    FATAL("Code page is too large.");
+    FATAL("InstructionStream page is too large.");
   }
 
   MSAN_ALLOCATED_UNINITIALIZED_MEMORY(chunk->area_start(), chunk->area_size());
