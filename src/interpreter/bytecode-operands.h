@@ -58,8 +58,9 @@ namespace interpreter {
   NON_REGISTER_OPERAND_TYPE_LIST(V) \
   REGISTER_OPERAND_TYPE_LIST(V)
 
-// Enumeration of scaling factors applicable to scalable operands. Code
-// relies on being able to cast values to integer scaling values.
+// Enumeration of scaling factors applicable to scalable operands.
+// InstructionStream relies on being able to cast values to integer scaling
+// values.
 #define OPERAND_SCALE_LIST(V) \
   V(Single, 1)                \
   V(Double, 2)                \
@@ -73,7 +74,7 @@ enum class OperandScale : uint8_t {
 };
 
 // Enumeration of the size classes of operand types used by
-// bytecodes. Code relies on being able to cast values to integer
+// bytecodes. InstructionStream relies on being able to cast values to integer
 // types to get the size in bytes.
 enum class OperandSize : uint8_t {
   kNone = 0,

@@ -774,7 +774,7 @@ constexpr ExceptionOp SMC = ExceptionFixed | 0x00000003;
 constexpr ExceptionOp DCPS1 = ExceptionFixed | 0x00A00001;
 constexpr ExceptionOp DCPS2 = ExceptionFixed | 0x00A00002;
 constexpr ExceptionOp DCPS3 = ExceptionFixed | 0x00A00003;
-// Code used to spot hlt instructions that should not be hit.
+// InstructionStream used to spot hlt instructions that should not be hit.
 constexpr int kHltBadCode = 0xbad;
 
 using MemBarrierOp = uint32_t;

@@ -105,7 +105,7 @@
   0x01,                    // index: 1
   0x03,                    // index: 3
 
-  0x0a,                    // section kind: Code
+  0x0a,                    // section kind: InstructionStream
   0xdc, 0x07,              // section length 988
   0x08,                    // functions count 8
                            // function #1 $func1

@@ -27,7 +27,7 @@
 
 // Test that passing the strict_mode flag in extra ic state from
 // StubCache::ComputeKeyedLoadOrStoreExternalArray does not
-// hit an assertion in Code::ComputeFlags.
+// hit an assertion in InstructionStream::ComputeFlags.
 
 x="";
 function foo(){

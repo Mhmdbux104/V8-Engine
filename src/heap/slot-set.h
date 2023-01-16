@@ -229,7 +229,8 @@ enum class SlotType : uint8_t {
   // accessing. Used when pointer is stored in the instruction stream.
   kEmbeddedObjectCompressed,
 
-  // Full pointer sized slot storing instruction start of Code object.
+  // Full pointer sized slot storing instruction start of InstructionStream
+  // object.
   // RelocInfo::target_address/RelocInfo::set_target_address methods are used
   // for accessing. Used when pointer is stored in the instruction stream.
   kCodeEntry,
@@ -242,7 +243,8 @@ enum class SlotType : uint8_t {
   // stored in constant pool.
   kConstPoolEmbeddedObjectCompressed,
 
-  // Raw full pointer sized slot storing instruction start of Code object. Slot
+  // Raw full pointer sized slot storing instruction start of InstructionStream
+  // object. Slot
   // is accessed directly. Used when pointer is stored in constant pool.
   kConstPoolCodeEntry,
 
@@ -253,7 +255,7 @@ enum class SlotType : uint8_t {
 };
 
 // Data structure for maintaining a list of typed slots in a page.
-// Typed slots can only appear in Code objects, so
+// Typed slots can only appear in InstructionStream objects, so
 // the maximum possible offset is limited by the LargePage::kMaxCodePageSize.
 // The implementation is a chain of chunks, where each chunk is an array of
 // encoded (slot type, slot offset) pairs.

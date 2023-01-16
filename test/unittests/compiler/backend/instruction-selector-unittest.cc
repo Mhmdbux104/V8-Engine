@@ -53,9 +53,10 @@ InstructionSelectorTest::Stream InstructionSelectorTest::StreamBuilder::Build(
       InstructionSelector::kEnableRootsRelativeAddressing);
   selector.SelectInstructions();
   if (v8_flags.trace_turbo) {
-    StdoutStream{} << "=== Code sequence after instruction selection ==="
-                   << std::endl
-                   << sequence;
+    StdoutStream{}
+        << "=== InstructionStream sequence after instruction selection ==="
+        << std::endl
+        << sequence;
   }
   Stream s;
   s.virtual_registers_ = selector.GetVirtualRegistersForTesting();
@@ -450,13 +451,13 @@ TARGET_TEST_F(InstructionSelectorTest, CallStubWithDeopt) {
   const Instruction* call_instr = s[index++];
   EXPECT_EQ(kArchCallCodeObject, call_instr->arch_opcode());
   size_t num_operands =
-      1 +  // Code object.
+      1 +  // InstructionStream object.
       6 +  // Frame state deopt id + one input for each value in frame state.
       1 +  // Function.
       1;   // Context.
   ASSERT_EQ(num_operands, call_instr->InputCount());
 
-  // Code object.
+  // InstructionStream object.
   EXPECT_TRUE(call_instr->InputAt(0)->IsImmediate());
 
   // Deoptimization id.
@@ -556,14 +557,14 @@ TARGET_TEST_F(InstructionSelectorTest, CallStubWithDeoptRecursiveFrameState) {
   const Instruction* call_instr = s[index++];
   EXPECT_EQ(kArchCallCodeObject, call_instr->arch_opcode());
   size_t num_operands =
-      1 +  // Code object.
+      1 +  // InstructionStream object.
       1 +  // Frame state deopt id
       5 +  // One input for each value in frame state + context.
       5 +  // One input for each value in the parent frame state + context.
       1 +  // Function.
       1;   // Context.
   EXPECT_EQ(num_operands, call_instr->InputCount());
-  // Code object.
+  // InstructionStream object.
   EXPECT_TRUE(call_instr->InputAt(0)->IsImmediate());
 
   // Deoptimization id.

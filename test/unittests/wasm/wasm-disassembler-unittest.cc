@@ -18,8 +18,8 @@ namespace wasm {
 
 class WasmDisassemblerTest : public ::v8::TestWithPlatform {};
 
-// Code that is shared for all tests, the only difference is the input module
-// and expected disassembler output.
+// InstructionStream that is shared for all tests, the only difference is the
+// input module and expected disassembler output.
 void CheckDisassemblerOutput(base::Vector<const byte> module_bytes,
                              std::string expected_output) {
   AccountingAllocator allocator;

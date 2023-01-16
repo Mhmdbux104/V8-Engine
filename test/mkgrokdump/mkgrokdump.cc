@@ -174,7 +174,7 @@ static int DumpHeapConstants(FILE* out, const char* argv0) {
       i::PagedSpaceIterator spit(heap);
       for (i::PagedSpace* s = spit.Next(); s != nullptr; s = spit.Next()) {
         i::PagedSpaceObjectIterator it(heap, s);
-        // Code objects are generally platform-dependent.
+        // InstructionStream objects are generally platform-dependent.
         if (s->identity() == i::CODE_SPACE) continue;
         const char* sname = s->name();
         for (i::HeapObject o = it.Next(); !o.is_null(); o = it.Next()) {
@@ -197,7 +197,8 @@ static int DumpHeapConstants(FILE* out, const char* argv0) {
       i::PrintF(out, "HEAP_FIRST_PAGES = {\n");
       i::PagedSpaceIterator it(heap);
       for (i::PagedSpace* s = it.Next(); s != nullptr; s = it.Next()) {
-        // Code page is different on Windows vs Linux (bug v8:9844), so skip it.
+        // InstructionStream page is different on Windows vs Linux (bug
+        // v8:9844), so skip it.
         if (s->identity() == i::CODE_SPACE) {
           continue;
         }

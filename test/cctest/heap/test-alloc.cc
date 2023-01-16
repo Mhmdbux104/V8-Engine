@@ -82,7 +82,7 @@ Handle<Object> HeapTester::TestAllocateAfterFailures() {
   obj = heap->AllocateRaw(Map::kSize, AllocationType::kMap).ToObjectChecked();
   heap->CreateFillerObjectAt(obj.address(), Map::kSize);
 
-  // Code space.
+  // InstructionStream space.
   heap::SimulateFullSpace(heap->code_space());
   CodePageCollectionMemoryModificationScopeForTesting code_scope(heap);
   size = CcTest::i_isolate()->builtins()->code(Builtin::kIllegal).Size();

@@ -361,10 +361,10 @@ void PlatformEmbeddedFileWriterWin::MaybeEmitUnwindData(
 
 void PlatformEmbeddedFileWriterWin::SectionText() {
   if (target_arch_ == EmbeddedTargetArch::kArm64) {
-    fprintf(fp_, "  AREA |.text|, CODE, ALIGN=%d, READONLY\n",
+    fprintf(fp_, "  AREA |.text|, INSTRUCTION_STREAM, ALIGN=%d, READONLY\n",
             ARM64_CODE_ALIGNMENT_POWER);
   } else {
-    fprintf(fp_, ".CODE\n");
+    fprintf(fp_, ".INSTRUCTION_STREAM\n");
   }
 }
 

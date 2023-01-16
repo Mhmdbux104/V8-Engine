@@ -44,7 +44,7 @@
 }], # arch != x64 and arch != ia32 and arch != arm64 and arch != arm and arch != s390x
 
 ['variant == code_serializer', {
-  # Code serializer output is incompatible with all message tests
+  # InstructionStream serializer output is incompatible with all message tests
   # because the same test is executed twice.
   '*': [SKIP],
 }],  # variant == code_serializer

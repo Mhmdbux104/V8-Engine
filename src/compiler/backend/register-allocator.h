@@ -166,8 +166,9 @@ class LifetimePosition final {
   static const int kHalfStep = 2;
   static const int kStep = 2 * kHalfStep;
 
-  static_assert(base::bits::IsPowerOfTwo(kHalfStep),
-                "Code relies on kStep and kHalfStep being a power of two");
+  static_assert(
+      base::bits::IsPowerOfTwo(kHalfStep),
+      "InstructionStream relies on kStep and kHalfStep being a power of two");
 
   explicit LifetimePosition(int value) : value_(value) {}
 

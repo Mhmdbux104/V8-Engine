@@ -208,7 +208,7 @@ class SharedFunctionInfo
   V8_EXPORT_PRIVATE CodeDataContainer GetCode() const;
 
   // Get the abstract code associated with the function, which will either be
-  // a Code object or a BytecodeArray.
+  // a InstructionStream object or a BytecodeArray.
   template <typename IsolateT>
   inline AbstractCode abstract_code(IsolateT* isolate);
 

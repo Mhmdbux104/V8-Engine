@@ -77,7 +77,7 @@
   0x01, 0x01, 0x00,        // segment count 1: flag: passive, element type: function
   0x01, 0x01,              // number of elements 1: index: 1
 
-  0x0a,                    // section kind: Code
+  0x0a,                    // section kind: InstructionStream
   0x1d,                    // section length 29
   0x02,                    // functions count 2
                            // function #1 $function_with_name
