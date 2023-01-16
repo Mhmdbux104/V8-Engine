@@ -14,7 +14,7 @@ let bytes = Uint8Array.from([
   0x01,                    // functions count 1
   0x00,                    // func0: type0 (result i32)
 
-  0x0a, 0x02,              // Code section, 2 bytes
+  0x0a, 0x02,              // InstructionStream section, 2 bytes
   0x01,                    // functions count 1
                            // function #0
   0x00,                    // body size 0 (which is invalid, which causes
@@ -49,7 +49,7 @@ let duplicate_funcname_subsection = Uint8Array.from([
   0x01,                    // functions count 1
   0x00,                    // func0: type0 (result i32)
 
-  0x0a, 0x02,              // Code section, 2 bytes
+  0x0a, 0x02,              // InstructionStream section, 2 bytes
   0x01,                    // functions count 1
                            // function #0
   0x00,                    // body size 0 (which is invalid, which causes

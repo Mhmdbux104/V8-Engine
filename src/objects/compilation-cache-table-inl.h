@@ -130,7 +130,7 @@ uint32_t CompilationCacheShape::HashForObject(ReadOnlyRoots roots,
   // Eval: The key field contains the hash as a Number.
   if (object.IsNumber()) return static_cast<uint32_t>(object.Number());
 
-  // Code: The key field contains the SFI key.
+  // InstructionStream: The key field contains the SFI key.
   if (object.IsSharedFunctionInfo()) {
     return SharedFunctionInfo::cast(object).Hash();
   }

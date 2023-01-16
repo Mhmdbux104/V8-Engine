@@ -3056,7 +3056,8 @@ void InstructionSelector::VisitI8x16Shuffle(Node* node) {
          g.UseRegister(input1), g.UseImmediate(offset));
     return;
   }
-  // Code generator uses vtbl, arrange sources to form a valid lookup table.
+  // InstructionStream generator uses vtbl, arrange sources to form a valid
+  // lookup table.
   InstructionOperand src0, src1;
   ArrangeShuffleTable(&g, input0, input1, &src0, &src1);
   Emit(kArmI8x16Shuffle, g.DefineAsRegister(node), src0, src1,

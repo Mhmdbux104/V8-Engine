@@ -207,7 +207,7 @@ class DeadCodeAnalysis {
             ZoneMap<uint32_t, BlockIndex>>
   Run() {
     if constexpr (trace_analysis) {
-      std::cout << "===== Running Dead Code Analysis =====\n";
+      std::cout << "===== Running Dead InstructionStream Analysis =====\n";
     }
     for (uint32_t unprocessed_count = graph_.block_count();
          unprocessed_count > 0;) {

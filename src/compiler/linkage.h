@@ -201,7 +201,7 @@ class V8_EXPORT_PRIVATE CallDescriptor final
  public:
   // Describes the kind of this call, which determines the target.
   enum Kind {
-    kCallCodeObject,         // target is a Code object
+    kCallCodeObject,         // target is a InstructionStream object
     kCallJSFunction,         // target is a JSFunction object
     kCallAddress,            // target is a machine pointer
 #if V8_ENABLE_WEBASSEMBLY    // ↓ WebAssembly only
@@ -236,7 +236,7 @@ class V8_EXPORT_PRIVATE CallDescriptor final
     // enough similar aspects that reusing the TailCall opcode is pragmatic).
     // Specifically:
     //
-    // 1. Caller and callee are both JS-linkage Code objects.
+    // 1. Caller and callee are both JS-linkage InstructionStream objects.
     // 2. JS runtime arguments are passed unchanged from caller to callee.
     // 3. JS runtime arguments are not attached as inputs to the TailCall node.
     // 4. Prior to the tail call, frame and register state is torn down to just

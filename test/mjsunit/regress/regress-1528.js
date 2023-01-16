@@ -29,7 +29,7 @@
 // first outer non-catch scope to decide which closure to use when
 // allocating the new context.
 
-// Code below should not assert or crash.
+// InstructionStream below should not assert or crash.
 try {
   fail;
 } catch (e) {

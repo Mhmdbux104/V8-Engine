@@ -57,7 +57,7 @@ const module_bytes = [
   0x00,  // kind: function
   0x00,  // index: 0
 
-  /////////////////////////// CODE SECTION //////////////////////////
+  /////////////////////////// INSTRUCTION_STREAM SECTION //////////////////////////
   0x0a,  // code section
   0x2f,  // section length
   0x01,  // number of functions

@@ -2057,8 +2057,8 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
       compiler::CompileJSToJSWrapper(isolate, sig, nullptr).ToHandleChecked(),
       isolate);
 
-  // WasmJSFunctions use on-heap Code objects as call targets, so we can't
-  // cache the target address, unless the WasmJSFunction wraps a
+  // WasmJSFunctions use on-heap InstructionStream objects as call targets, so
+  // we can't cache the target address, unless the WasmJSFunction wraps a
   // WasmExportedFunction.
   Address call_target = kNullAddress;
   if (WasmExportedFunction::IsWasmExportedFunction(*callable)) {

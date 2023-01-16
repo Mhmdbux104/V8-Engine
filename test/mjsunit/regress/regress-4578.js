@@ -42,7 +42,7 @@ setTimeout(() => {
   // Check that the memory leak described in v8:4578 no longer happens.
   assertEquals(undefined, weak.deref());
 
-  // Next, let's check the opposite case: if an optimized function's Code is
+  // Next, let's check the opposite case: if an optimized function's InstructionStream is
   // currently running at the time of gc, then it must keep its deoptimization
   // data alive.
 

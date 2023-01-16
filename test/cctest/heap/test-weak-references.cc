@@ -48,7 +48,7 @@ TEST(WeakReferencesBasic) {
   {
     HandleScope inner_scope(isolate);
 
-    // Create a new Code.
+    // Create a new InstructionStream.
     Assembler assm(AssemblerOptions{});
     assm.nop();  // supported on all architectures
     CodeDesc desc;

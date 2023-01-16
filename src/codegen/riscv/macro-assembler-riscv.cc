@@ -175,7 +175,7 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
 
     CallRuntime(function_id, 1);
     // Use the return value before restoring a0
-    AddWord(a2, a0, Operand(Code::kHeaderSize - kHeapObjectTag));
+    AddWord(a2, a0, Operand(InstructionStream::kHeaderSize - kHeapObjectTag));
     // Restore target function, new target and actual argument count.
     Pop(kJavaScriptCallTargetRegister, kJavaScriptCallNewTargetRegister,
         kJavaScriptCallArgCountRegister);
@@ -4268,7 +4268,7 @@ void TurboAssembler::Jump(Address target, RelocInfo::Mode rmode, Condition cond,
   Jump(static_cast<intptr_t>(target), rmode, cond, rs, rt);
 }
 
-void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
+void TurboAssembler::Jump(Handle<InstructionStream> code, RelocInfo::Mode rmode,
                           Condition cond, Register rs, const Operand& rt) {
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   DCHECK_IMPLIES(options().isolate_independent_code,
@@ -4340,7 +4340,7 @@ void TurboAssembler::Call(Address target, RelocInfo::Mode rmode, Condition cond,
   Call(t6, cond, rs, rt);
 }
 
-void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
+void TurboAssembler::Call(Handle<InstructionStream> code, RelocInfo::Mode rmode,
                           Condition cond, Register rs, const Operand& rt) {
   BlockTrampolinePoolScope block_trampoline_pool(this);
   DCHECK(RelocInfo::IsCodeTarget(rmode));
@@ -4414,7 +4414,8 @@ void TurboAssembler::CallBuiltin(Builtin builtin) {
     }
     case BuiltinCallJumpMode::kForMksnapshot: {
       if (options().use_pc_relative_calls_and_jumps_for_mksnapshot) {
-        Handle<Code> code = isolate()->builtins()->code_handle(builtin);
+        Handle<InstructionStream> code =
+            isolate()->builtins()->code_handle(builtin);
         EmbeddedObjectIndex index = AddEmbeddedObject(code);
         DCHECK(is_int32(index));
         RecordRelocInfo(RelocInfo::RELATIVE_CODE_TARGET,
@@ -4496,9 +4497,9 @@ void TurboAssembler::StoreReturnAddressAndCall(Register target) {
   // This generates the final instruction sequence for calls to C functions
   // once an exit frame has been constructed.
   //
-  // Note that this assumes the caller code (i.e. the Code object currently
-  // being generated) is immovable or that the callee function cannot trigger
-  // GC, since the callee function will return to it.
+  // Note that this assumes the caller code (i.e. the InstructionStream object
+  // currently being generated) is immovable or that the callee function cannot
+  // trigger GC, since the callee function will return to it.
   //
   // Compute the return address in lr to return to after the jump below. The
   // pc is already at '+ 8' from the current instruction; but return is after
@@ -5343,7 +5344,8 @@ void MacroAssembler::CallRuntime(const Runtime::Function* f,
   // smarter.
   PrepareCEntryArgs(num_arguments);
   PrepareCEntryFunction(ExternalReference::Create(f));
-  Handle<Code> code = CodeFactory::CEntry(isolate(), f->result_size);
+  Handle<InstructionStream> code =
+      CodeFactory::CEntry(isolate(), f->result_size);
   Call(code, RelocInfo::CODE_TARGET);
 }
 
@@ -5361,7 +5363,7 @@ void MacroAssembler::JumpToExternalReference(const ExternalReference& builtin,
                                              bool builtin_exit_frame) {
   ASM_CODE_COMMENT(this);
   PrepareCEntryFunction(builtin);
-  Handle<Code> code =
+  Handle<InstructionStream> code =
       CodeFactory::CEntry(isolate(), 1, ArgvMode::kStack, builtin_exit_frame);
   Jump(code, RelocInfo::CODE_TARGET, al, zero_reg, Operand(zero_reg));
 }
@@ -5738,11 +5740,12 @@ void MacroAssembler::JumpIfCodeDataContainerIsMarkedForDeoptimization(
     Register code_data_container, Register scratch,
     Label* if_marked_for_deoptimization) {
   LoadTaggedPointerField(
-      scratch,
-      FieldMemOperand(code_data_container, Code::kCodeDataContainerOffset));
+      scratch, FieldMemOperand(code_data_container,
+                               InstructionStream::kCodeDataContainerOffset));
   Lw(scratch,
      FieldMemOperand(scratch, CodeDataContainer::kKindSpecificFlagsOffset));
-  And(scratch, scratch, Operand(1 << Code::kMarkedForDeoptimizationBit));
+  And(scratch, scratch,
+      Operand(1 << InstructionStream::kMarkedForDeoptimizationBit));
   Branch(if_marked_for_deoptimization, ne, scratch, Operand(zero_reg));
 }
 
@@ -6164,14 +6167,16 @@ void TurboAssembler::CallForDeoptimization(Builtin target, int, Label* exit,
 
 void TurboAssembler::LoadCodeObjectEntry(Register destination,
                                          Register code_object) {
-  // Code objects are called differently depending on whether we are generating
-  // builtin code (which will later be embedded into the binary) or compiling
-  // user JS code at runtime.
+  // InstructionStream objects are called differently depending on whether we
+  // are generating builtin code (which will later be embedded into the binary)
+  // or compiling user JS code at runtime.
   // * Builtin code runs in --jitless mode and thus must not call into on-heap
-  //   Code targets. Instead, we dispatch through the builtins entry table.
+  //   InstructionStream targets. Instead, we dispatch through the builtins
+  //   entry table.
   // * Codegen at runtime does not have this restriction and we can use the
   //   shorter, branchless instruction sequence. The assumption here is that
-  //   targets are usually generated code and not builtin Code objects.
+  //   targets are usually generated code and not builtin InstructionStream
+  //   objects.
   ASM_CODE_COMMENT(this);
   if (options().isolate_independent_code) {
     DCHECK(root_array_available());
@@ -6183,22 +6188,26 @@ void TurboAssembler::LoadCodeObjectEntry(Register destination,
     DCHECK(!AreAliased(destination, scratch));
     DCHECK(!AreAliased(code_object, scratch));
 
-    // Check whether the Code object is an off-heap trampoline. If so, call its
-    // (off-heap) entry point directly without going through the (on-heap)
-    // trampoline.  Otherwise, just call the Code object as always.
+    // Check whether the InstructionStream object is an off-heap trampoline. If
+    // so, call its (off-heap) entry point directly without going through the
+    // (on-heap) trampoline.  Otherwise, just call the InstructionStream object
+    // as always.
 
-    Lw(scratch, FieldMemOperand(code_object, Code::kFlagsOffset));
-    And(scratch, scratch, Operand(Code::IsOffHeapTrampoline::kMask));
+    Lw(scratch, FieldMemOperand(code_object, InstructionStream::kFlagsOffset));
+    And(scratch, scratch,
+        Operand(InstructionStream::IsOffHeapTrampoline::kMask));
     Branch(&if_code_is_off_heap, ne, scratch, Operand(zero_reg));
     // Not an off-heap trampoline object, the entry point is at
-    // Code::raw_instruction_start().
-    AddWord(destination, code_object, Code::kHeaderSize - kHeapObjectTag);
+    // InstructionStream::raw_instruction_start().
+    AddWord(destination, code_object,
+            InstructionStream::kHeaderSize - kHeapObjectTag);
     Branch(&out);
 
     // An off-heap trampoline, the entry point is loaded from the builtin entry
     // table.
     bind(&if_code_is_off_heap);
-    Lw(scratch, FieldMemOperand(code_object, Code::kBuiltinIndexOffset));
+    Lw(scratch,
+       FieldMemOperand(code_object, InstructionStream::kBuiltinIndexOffset));
     slli(destination, scratch, kSystemPointerSizeLog2);
     AddWord(destination, destination, kRootRegister);
     LoadWord(
@@ -6207,7 +6216,8 @@ void TurboAssembler::LoadCodeObjectEntry(Register destination,
 
     bind(&out);
   } else {
-    AddWord(destination, code_object, Code::kHeaderSize - kHeapObjectTag);
+    AddWord(destination, code_object,
+            InstructionStream::kHeaderSize - kHeapObjectTag);
   }
 }
 

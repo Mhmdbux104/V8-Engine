@@ -258,8 +258,8 @@ bool TickSample::GetStackSample(Isolate* v8_isolate, RegisterState* regs,
 
   // Check whether we interrupted setup/teardown of a stack frame in JS code.
   // Avoid this check for C++ code, as that would trigger false positives.
-  // TODO(petermarshall): Code range is always null on ia32 so this check for
-  // IsNoFrameRegion will never actually run there.
+  // TODO(petermarshall): InstructionStream range is always null on ia32 so this
+  // check for IsNoFrameRegion will never actually run there.
   if (regs->pc &&
       isolate->heap()->code_region().contains(
           reinterpret_cast<i::Address>(regs->pc)) &&

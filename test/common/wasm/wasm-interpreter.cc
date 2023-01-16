@@ -574,7 +574,7 @@ constexpr int32_t kRethrowOrDelegateExceptionIndex = -2;
 
 class SideTable;
 
-// Code and metadata needed to execute a function.
+// InstructionStream and metadata needed to execute a function.
 struct InterpreterCode {
   const WasmFunction* function;  // wasm function
   BodyLocalDecls locals;         // local declarations

@@ -91,7 +91,7 @@ function testErrorPosition(bytes, pos, message) {
 
   testErrorPositionAsyncOnly(
       bytes, pos,
-      'section \\(code 10, "Code"\\) extends past end of the module ' +
+      'section \\(code 10, "InstructionStream"\\) extends past end of the module ' +
           '\\(length 20, remaining bytes 6\\)');
 })();
 
@@ -118,7 +118,7 @@ function testErrorPosition(bytes, pos, message) {
 
   testErrorPositionAsyncOnly(
       bytes, pos,
-      'section \\(code 10, "Code"\\) extends past end of the module ' +
+      'section \\(code 10, "InstructionStream"\\) extends past end of the module ' +
           '\\(length 20, remaining bytes 5\\)');
 })();
 
@@ -145,7 +145,7 @@ function testErrorPosition(bytes, pos, message) {
 
   testErrorPositionAsyncOnly(
       bytes, pos,
-      'section \\(code 10, "Code"\\) extends past end of the module ' +
+      'section \\(code 10, "InstructionStream"\\) extends past end of the module ' +
           '\\(length 20, remaining bytes 1\\)');
 })();
 
@@ -177,7 +177,7 @@ function testErrorPosition(bytes, pos, message) {
 
   testErrorPositionAsyncOnly(
       bytes, pos,
-      'section \\(code 10, "Code"\\) extends past end of the module ' +
+      'section \\(code 10, "InstructionStream"\\) extends past end of the module ' +
           '\\(length 20, remaining bytes 7\\)');
 })();
 
@@ -209,7 +209,7 @@ function testErrorPosition(bytes, pos, message) {
 
   testErrorPositionAsyncOnly(
       bytes, pos,
-      'section \\(code 10, "Code"\\) extends past end of the module ' +
+      'section \\(code 10, "InstructionStream"\\) extends past end of the module ' +
           '\\(length 20, remaining bytes 6\\)');
 })();
 
@@ -241,7 +241,7 @@ function testErrorPosition(bytes, pos, message) {
 
   testErrorPositionAsyncOnly(
       bytes, pos,
-      'section \\(code 10, "Code"\\) extends past end of the module ' +
+      'section \\(code 10, "InstructionStream"\\) extends past end of the module ' +
           '\\(length 20, remaining bytes 2\\)');
 })();
 
@@ -273,7 +273,7 @@ function testErrorPosition(bytes, pos, message) {
 
   testErrorPositionAsyncOnly(
       bytes, pos,
-      'section \\(code 10, "Code"\\) extends past end of the module ' +
+      'section \\(code 10, "InstructionStream"\\) extends past end of the module ' +
           '\\(length 20, remaining bytes 2\\)');
 })();
 
@@ -383,7 +383,7 @@ function testErrorPosition(bytes, pos, message) {
   ]);
 
   // Find error at the second kCodeSectionCode.
-  testErrorPositionAsyncOnly(bytes, pos, 'unexpected section <Code>');
+  testErrorPositionAsyncOnly(bytes, pos, 'unexpected section <InstructionStream>');
 })();
 
 (function testCodeSectionSizeZero() {

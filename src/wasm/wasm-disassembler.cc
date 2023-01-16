@@ -855,7 +855,7 @@ void ModuleDisassembler::PrintModule(Indentation indentation, size_t max_mb) {
 
   // V. Memories
   static_assert(kV8MaxWasmMemories == 1,
-                "Code below needs updating for multi-memory");
+                "InstructionStream below needs updating for multi-memory");
   uint32_t num_memories = module_->has_memory ? 1 : 0;
   for (uint32_t i = 0; i < num_memories; i++) {
     if (memory_imported) continue;
@@ -932,7 +932,7 @@ void ModuleDisassembler::PrintModule(Indentation indentation, size_t max_mb) {
   // now called *after* printing something, instead of before.
   if (out_.length() != 0) out_.NextLine(0);
 
-  // XI. Code / function bodies.
+  // XI. InstructionStream / function bodies.
   if (function_body_offsets_ != nullptr) {
     size_t num_defined_functions =
         module_->functions.size() - module_->num_imported_functions;

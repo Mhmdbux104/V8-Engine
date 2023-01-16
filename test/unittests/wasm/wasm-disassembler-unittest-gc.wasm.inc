@@ -59,7 +59,7 @@
   0x6d, 0x01,              // global #3: eqref mutable
   0xd0, 0x65, 0x0b,        // ref.null none
 
-  0x0a,                    // section kind: Code
+  0x0a,                    // section kind: InstructionStream
   0x99, 0x01,              // section length 153
   0x01,                    // functions count 1
                            // function #0 $func0

@@ -29,7 +29,7 @@ Print content of a v8::Local handle
 Usage: jlh local_handle
 end
 
-# Print Code objects containing given PC.
+# Print InstructionStream objects containing given PC.
 define jco
   if $argc == 0
     call (void) _v8_internal_Print_Code((void*)($pc))
@@ -38,7 +38,7 @@ define jco
   end
 end
 document jco
-Print a v8 Code object from an internal code address
+Print a v8 InstructionStream object from an internal code address
 Usage: jco pc
 end
 
@@ -208,7 +208,7 @@ def v8_stop_handler(event):
 gdb.events.stop.connect(v8_stop_handler)
 end
 
-# Code imported from chromium/src/tools/gdb/gdbinit
+# InstructionStream imported from chromium/src/tools/gdb/gdbinit
 python
 
 import os

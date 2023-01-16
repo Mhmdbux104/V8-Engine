@@ -997,7 +997,7 @@ static void CreateSymbolsTable(CodeDescription* desc, Zone* zone, ELF* elf,
   elf->AddSection(symtab);
   elf->AddSection(strtab);
 
-  symtab->Add(ELFSymbol("V8 Code", 0, 0, ELFSymbol::BIND_LOCAL,
+  symtab->Add(ELFSymbol("V8 InstructionStream", 0, 0, ELFSymbol::BIND_LOCAL,
                         ELFSymbol::TYPE_FILE, ELFSection::INDEX_ABSOLUTE));
 
   symtab->Add(ELFSymbol(desc->name(), 0, desc->CodeSize(),
@@ -2061,7 +2061,7 @@ void EventHandler(const v8::JitCodeEvent* event) {
       // TurboProp, TurboFan, whereas CodeKindIsOptimizedJSFunction is only
       // TurboProp and TurboFan. is_function is used for AddUnwindInfo, and the
       // prologue that SP generates probably matches that of TP/TF, so we can
-      // use event->code_type here instead of finding the Code.
+      // use event->code_type here instead of finding the InstructionStream.
       // TODO(zhin): Rename is_function to be more accurate.
       if (event->code_type == v8::JitCodeEvent::JIT_CODE) {
         CodeLookupResult lookup_result =
