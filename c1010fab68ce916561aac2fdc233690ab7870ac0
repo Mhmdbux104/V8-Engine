@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefba779_3047000a",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-01-16T14:58:21Z",
+      "side": 1,
+      "message": "Where are these flags coming from? We don\u0027t simulate arm anymore.",
+      "range": {
+        "startLine": 665,
+        "startChar": 32,
+        "endLine": 665,
+        "endChar": 67
+      },
+      "revId": "c1010fab68ce916561aac2fdc233690ab7870ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
