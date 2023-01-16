@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "a3920c1a2b2c44502c8ec1c951e4adf6b0c4de5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b56f518_9633ec63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-16T19:40:11Z",
+      "side": 1,
+      "message": "Should we even remove Thibaud and me as owners now, to force reviews from Mark and Mark?",
+      "revId": "a3920c1a2b2c44502c8ec1c951e4adf6b0c4de5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
