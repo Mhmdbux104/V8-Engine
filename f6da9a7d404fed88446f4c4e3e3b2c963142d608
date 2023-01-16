@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e250b9d_6f4c0ae3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-01-16T15:11:35Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d6cd2c8_602d358c",
@@ -40,6 +57,54 @@
       "range": {
         "startLine": 41,
         "startChar": 9,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27792a65_987e7426",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-01-16T15:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc05efa9_d2f394a4",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71257ff9_0a2558c1",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-01-16T15:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d6cd2c8_602d358c",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
         "endLine": 41,
         "endChar": 31
       },
@@ -94,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71778b9c_a4829630",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-01-16T15:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff16190a_504d2916",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5082d4e1_1dd1656d",
@@ -107,6 +196,30 @@
       "writtenOn": "2023-01-16T08:06:21Z",
       "side": 1,
       "message": "nit: Move below where it\u0027s needed.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "352165d6_a19f99a3",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-01-16T15:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5082d4e1_1dd1656d",
       "range": {
         "startLine": 60,
         "startChar": 4,
@@ -136,6 +249,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68e25483_4c146dca",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-01-16T15:11:35Z",
+      "side": 1,
+      "message": "The algo is not copied from CF but it is doing a similar thing; but instead of matching each line with a regex it is splitting potential stackframe lines and filtering unwanted components. It is using some components from CF though (`MAX_CRASH_STATE_FRAMES` and `ignore_stack_frame`). The inspiration I guess would be `add_frame_on_match` from the stack parser, do I need to add that as a comment?\n\nFor the test coverage, I think we can just merge it and look for test cases in the real world because if it fails or has an error it just would not display the result so it is not intrusive.",
+      "parentUuid": "9628ca6b_96eafd32",
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f1a6412_b6dfbcb6",
         "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
         "patchSetId": 1
@@ -147,6 +278,30 @@
       "writtenOn": "2023-01-16T08:06:21Z",
       "side": 1,
       "message": "nit: Line break mid expression. See below where I commented on a similar case. \n\nHow about (less efficient, more focusing on readability):\n\n    status \u003d [frame for frame in frames\n              if not self.stack_parser.ignore_stack_frame(frame)]\n    status \u003d status[:self.MAX_CRASH_STATE_FRAMES]",
+      "range": {
+        "startLine": 76,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 20
+      },
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c012bd63_ab42200c",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-01-16T15:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f1a6412_b6dfbcb6",
       "range": {
         "startLine": 76,
         "startChar": 17,
@@ -193,6 +348,30 @@
       "writtenOn": "2023-01-16T08:06:21Z",
       "side": 1,
       "message": "nit: breaking lines mid expression is always a bit hard to read IMO.\nRather:\n\n    fallback_state \u003d self._custom_san_status(crash_info.crash_stacktrace)\n    crash_info.crash_state \u003d fallback_state or crash_info.crash_state",
+      "range": {
+        "startLine": 84,
+        "startChar": 38,
+        "endLine": 84,
+        "endChar": 64
+      },
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b5ecbf_7670ccb2",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-01-16T15:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e371176a_e47a710a",
       "range": {
         "startLine": 84,
         "startChar": 38,
