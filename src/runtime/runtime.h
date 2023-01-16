@@ -415,7 +415,7 @@ namespace internal {
   F(RegExpExecTreatMatchAtEndAsFailure, 4, 1)                    \
   F(RegExpExperimentalOneshotExec, 4, 1)                         \
   F(RegExpExperimentalOneshotExecTreatMatchAtEndAsFailure, 4, 1) \
-  F(RegExpExecMultiple, 4, 1)                                    \
+  F(RegExpExecMultiple, 3, 1)                                    \
   F(RegExpInitializeAndCompile, 3, 1)                            \
   F(RegExpReplaceRT, 3, 1)                                       \
   F(RegExpSplit, 3, 1)                                           \
@@ -457,7 +457,7 @@ namespace internal {
   F(GetSubstitution, 5, 1)                \
   F(InternalizeString, 1, 1)              \
   F(StringAdd, 2, 1)                      \
-  F(StringBuilderConcat, 3, 1)            \
+  F(StringBuilderConcat, 2, 1)            \
   F(StringCharCodeAt, 2, 1)               \
   F(StringEqual, 2, 1)                    \
   F(StringEscapeQuotes, 1, 1)             \
