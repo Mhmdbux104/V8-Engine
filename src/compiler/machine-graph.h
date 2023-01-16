@@ -50,8 +50,8 @@ class V8_EXPORT_PRIVATE MachineGraph : public NON_EXPORTED_BASE(ZoneObject) {
 
   // Creates a Int32Constant/Int64Constant node, depending on the word size of
   // the target machine.
-  // TODO(turbofan): Code using Int32Constant/Int64Constant to store pointer
-  // constants is probably not serializable.
+  // TODO(turbofan): InstructionStream using Int32Constant/Int64Constant to
+  // store pointer constants is probably not serializable.
   Node* IntPtrConstant(intptr_t value);
   Node* UintPtrConstant(uintptr_t value);
 

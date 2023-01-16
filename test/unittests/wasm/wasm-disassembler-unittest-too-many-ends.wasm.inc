@@ -19,7 +19,7 @@
 0x64,                    // field name: doubleEnd
 0x00, 0x00,              // kind: function index: 0
 
-0x0a,                    // section kind: Code
+0x0a,                    // section kind: InstructionStream
 0x07,                    // section length 7
 0x01,                    // functions count 1
                           // function #0 $doubleEnd

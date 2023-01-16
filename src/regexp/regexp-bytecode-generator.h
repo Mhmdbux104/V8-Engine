@@ -100,7 +100,7 @@ class V8_EXPORT_PRIVATE RegExpBytecodeGenerator : public RegExpMacroAssembler {
  private:
   void ExpandBuffer();
 
-  // Code and bitmap emission.
+  // InstructionStream and bitmap emission.
   inline void EmitOrLink(Label* label);
   inline void Emit32(uint32_t x);
   inline void Emit16(uint32_t x);

@@ -448,7 +448,7 @@ Handle<Object> Context::ErrorMessageForCodeGenerationFromStrings() {
   Handle<Object> result(error_message_for_code_gen_from_strings(), isolate);
   if (!result->IsUndefined(isolate)) return result;
   return isolate->factory()->NewStringFromStaticChars(
-      "Code generation from strings disallowed for this context");
+      "InstructionStream generation from strings disallowed for this context");
 }
 
 Handle<Object> Context::ErrorMessageForWasmCodeGeneration() {

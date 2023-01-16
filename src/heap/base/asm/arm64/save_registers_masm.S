@@ -8,7 +8,7 @@
 ; Save all callee-saved registers in the specified buffer.
 ; extern "C" void SaveCalleeSavedRegisters(intptr_t* buffer);
 
-    AREA |.text|, CODE, ALIGN=4, READONLY
+    AREA |.text|, INSTRUCTION_STREAM, ALIGN=4, READONLY
     EXPORT SaveCalleeSavedRegisters
 SaveCalleeSavedRegisters
     ; x0: [ intptr_t* buffer ]

@@ -144,7 +144,7 @@
     This code should be minified before deployment.
     See http://javascript.crockford.com/jsmin.html
 
-    USE YOUR OWN COPY. IT IS EXTREMELY UNWISE TO LOAD CODE FROM SERVERS YOU DO
+    USE YOUR OWN COPY. IT IS EXTREMELY UNWISE TO LOAD INSTRUCTION_STREAM FROM SERVERS YOU DO
     NOT CONTROL.
 */
 

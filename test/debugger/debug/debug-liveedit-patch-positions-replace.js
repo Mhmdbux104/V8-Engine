@@ -27,11 +27,11 @@
 
 
 // Scenario: a function is being changed, which causes enclosing function to
-// have its positions patched; position changing requires new instance of Code
+// have its positions patched; position changing requires new instance of InstructionStream
 // object to be introduced; the function happens to be on stack at this moment;
-// later it will resume over new instance of Code.
+// later it will resume over new instance of InstructionStream.
 // Before the change 2 rinfo are 22 characters away from each other. After the
-// change they are 114 characters away from each other. New instance of Code is
+// change they are 114 characters away from each other. New instance of InstructionStream is
 // required when those numbers cross the border value of 64 (in any direction).
 
 // Flags: --allow-natives-syntax

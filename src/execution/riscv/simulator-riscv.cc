@@ -3321,7 +3321,8 @@ void Simulator::PrintStopInfo(reg_t code) {
     PrintF("That is a watchpoint, not a stop.\n");
     return;
   } else if (code > kMaxStopCode) {
-    PrintF("Code too large, only %u stops can be used\n", kMaxStopCode + 1);
+    PrintF("InstructionStream too large, only %u stops can be used\n",
+           kMaxStopCode + 1);
     return;
   }
   const char* state = IsEnabledStop(code) ? "Enabled" : "Disabled";

@@ -68,7 +68,7 @@ var testCode = [
     ["'.'.split(/(.?)(.?)/)",        ["", ".", "", ""]],
     ["'.'.split(/(.??)(.??)/)",        ["."]],
     ["'.'.split(/(.)?(.)?/)",        ["", ".", undefined, ""]],
-    ["'A<B>bold</B>and<CODE>coded</CODE>'.split(ecmaSampleRe)", ["A", undefined, "B", "bold", "/", "B", "and", undefined, "CODE", "coded", "/", "CODE", ""]],
+    ["'A<B>bold</B>and<INSTRUCTION_STREAM>coded</INSTRUCTION_STREAM>'.split(ecmaSampleRe)", ["A", undefined, "B", "bold", "/", "B", "and", undefined, "INSTRUCTION_STREAM", "coded", "/", "INSTRUCTION_STREAM", ""]],
     ["'tesst'.split(/(s)*/)",        ["t", undefined, "e", "s", "t"]],
     ["'tesst'.split(/(s)*?/)",        ["t", undefined, "e", undefined, "s", undefined, "s", undefined, "t"]],
     ["'tesst'.split(/(s*)/)",        ["t", "", "e", "ss", "t"]],

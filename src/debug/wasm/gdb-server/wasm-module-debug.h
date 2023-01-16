@@ -59,9 +59,9 @@ class WasmModuleDebug {
   uint32_t GetWasmData(Isolate* isolate, uint32_t offset, uint8_t* buffer,
                        uint32_t size);
 
-  // Gets {size} bytes, starting from {offset}, from the Code space of this
-  // module.
-  // Returns the number of byte copied to {buffer}, or 0 is case of error.
+  // Gets {size} bytes, starting from {offset}, from the InstructionStream space
+  // of this module. Returns the number of byte copied to {buffer}, or 0 is case
+  // of error.
   uint32_t GetWasmModuleBytes(wasm_addr_t wasm_addr, uint8_t* buffer,
                               uint32_t size);
 

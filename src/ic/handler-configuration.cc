@@ -524,7 +524,7 @@ void LoadHandler::PrintHandler(Object handler, std::ostream& os) {
     PrintSmiLoadHandler(raw_handler, os);
     os << ")";
   } else if (handler.IsCodeDataContainer()) {
-    os << "LoadHandler(Code)("
+    os << "LoadHandler(InstructionStream)("
        << Builtins::name(CodeDataContainer::cast(handler).builtin_id()) << ")";
   } else if (handler.IsSymbol()) {
     os << "LoadHandler(Symbol)(" << Brief(Symbol::cast(handler)) << ")";

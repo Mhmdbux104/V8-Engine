@@ -1849,7 +1849,8 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
           graph()->zone(), descriptor, 1 + arity, flags);
       Node* stub_code = jsgraph()->HeapConstant(callable.code());
       node->RemoveInput(n.FeedbackVectorIndex());
-      node->InsertInput(graph()->zone(), 0, stub_code);  // Code object.
+      node->InsertInput(graph()->zone(), 0,
+                        stub_code);  // InstructionStream object.
       node->InsertInput(graph()->zone(), 2, new_target);
       node->InsertInput(graph()->zone(), 3,
                         jsgraph()->Constant(JSParameterCount(arity)));

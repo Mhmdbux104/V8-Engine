@@ -194,7 +194,7 @@ class FixedArray
     return kHeaderSize + length * kTaggedSize;
   }
 
-  // Code Generation support.
+  // InstructionStream Generation support.
   static constexpr int OffsetOfElementAt(int index) {
     static_assert(kObjectsOffset == SizeFor(0));
     return SizeFor(index);
@@ -267,7 +267,7 @@ class FixedDoubleArray
 
   inline void FillWithHoles(int from, int to);
 
-  // Code Generation support.
+  // InstructionStream Generation support.
   static int OffsetOfElementAt(int index) { return SizeFor(index); }
 
   // Start offset of elements.
@@ -565,7 +565,7 @@ class ByteArray : public TorqueGeneratedByteArray<ByteArray, FixedArrayBase> {
   // Returns a pointer to the ByteArray object for a given data start address.
   static inline ByteArray FromDataStartAddress(Address address);
 
-  // Code Generation support.
+  // InstructionStream Generation support.
   static int OffsetOfElementAt(int index) { return kHeaderSize + index; }
 
   // Dispatched behavior.
@@ -600,7 +600,7 @@ class FixedIntegerArray : public ByteArray {
   T get(int index) const;
   void set(int index, T value);
 
-  // Code Generation support.
+  // InstructionStream Generation support.
   static constexpr int OffsetOfElementAt(int index) {
     return kHeaderSize + index * sizeof(T);
   }

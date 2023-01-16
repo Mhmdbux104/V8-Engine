@@ -327,7 +327,8 @@ struct WasmEngine::CurrentGCInfo {
   std::unordered_map<Isolate*, WasmGCForegroundTask*> outstanding_isolates;
 
   // Set of dead code. Filled with all potentially dead code on initialization.
-  // Code that is still in-use is removed by the individual isolates.
+  // InstructionStream that is still in-use is removed by the individual
+  // isolates.
   std::unordered_set<WasmCode*> dead_code;
 
   // The number of GCs triggered in the native module that triggered this GC.
@@ -430,8 +431,8 @@ struct WasmEngine::NativeModuleInfo {
   // deleted, it is also removed from {dead_code}.
   std::unordered_set<WasmCode*> potentially_dead_code;
 
-  // Code that is not being executed in any isolate any more, but the ref count
-  // did not drop to zero yet.
+  // InstructionStream that is not being executed in any isolate any more, but
+  // the ref count did not drop to zero yet.
   std::unordered_set<WasmCode*> dead_code;
 
   // Number of code GCs triggered because code in this native module became
@@ -1430,7 +1431,8 @@ bool WasmEngine::AddPotentiallyDeadCode(WasmCode* code) {
   auto it = native_modules_.find(code->native_module());
   DCHECK_NE(native_modules_.end(), it);
   NativeModuleInfo* info = it->second.get();
-  if (info->dead_code.count(code)) return false;  // Code is already dead.
+  if (info->dead_code.count(code))
+    return false;  // InstructionStream is already dead.
   auto added = info->potentially_dead_code.insert(code);
   if (!added.second) return false;  // An entry already existed.
   new_potentially_dead_code_size_ += code->instructions().size();

@@ -22,7 +22,7 @@
   0x01, 0x00,              // memory count 1:  no maximum
   0x00,                    // initial size 0
 
-  0x0a,                    // section kind: Code
+  0x0a,                    // section kind: InstructionStream
   0xed, 0x08,              // section length 1133
   0x02,                    // functions count 2
                            // function #0 $func0

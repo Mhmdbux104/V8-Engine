@@ -33,7 +33,7 @@
 // it has no true/false labels set, it causes a null-pointer dereference and
 // segmentation fault.
 
-// Code should not crash:
+// InstructionStream should not crash:
 
 // Original bug report by Robert Swiecki (wrapped to not throw):
 try {

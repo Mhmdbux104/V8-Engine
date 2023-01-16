@@ -200,7 +200,7 @@ namespace internal {
   ASM(MaglevOnStackReplacement, OnStackReplacement)                            \
   ASM(MaglevOutOfLinePrologue, NoContext)                                      \
                                                                                \
-  /* Code life-cycle */                                                        \
+  /* InstructionStream life-cycle */                                           \
   TFC(CompileLazy, JSTrampoline)                                               \
   TFC(CompileLazyDeoptimizedCode, JSTrampoline)                                \
   TFC(InstantiateAsmJs, JSTrampoline)                                          \

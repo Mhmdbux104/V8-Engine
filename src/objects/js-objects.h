@@ -309,7 +309,7 @@ class JSReceiver : public TorqueGeneratedJSReceiver<JSReceiver, HeapObject> {
 
   bool HasProxyInPrototype(Isolate* isolate);
 
-  // TC39 "Dynamic Code Brand Checks"
+  // TC39 "Dynamic InstructionStream Brand Checks"
   bool IsCodeLike(Isolate* isolate) const;
 
  private:

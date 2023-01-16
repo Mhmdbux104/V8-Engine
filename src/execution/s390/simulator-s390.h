@@ -412,7 +412,7 @@ class Simulator : public SimulatorBase {
     (reinterpret_cast<T*>(&fp_registers_[reg]))[lane] = value;
   }
 
-  // Condition Code register. In S390, the last 4 bits are used.
+  // Condition InstructionStream register. In S390, the last 4 bits are used.
   int32_t condition_reg_;
   // Special register to track PC.
   intptr_t special_reg_pc_;

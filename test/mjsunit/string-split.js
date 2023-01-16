@@ -27,8 +27,8 @@
 
 // Flags: --allow-natives-syntax
 
-expected = ["A", undefined, "B", "bold", "/", "B", "and", undefined, "CODE", "coded", "/", "CODE", ""];
-result = "A<B>bold</B>and<CODE>coded</CODE>".split(/<(\/)?([^<>]+)>/);
+expected = ["A", undefined, "B", "bold", "/", "B", "and", undefined, "INSTRUCTION_STREAM", "coded", "/", "INSTRUCTION_STREAM", ""];
+result = "A<B>bold</B>and<INSTRUCTION_STREAM>coded</INSTRUCTION_STREAM>".split(/<(\/)?([^<>]+)>/);
 assertArrayEquals(expected, result);
 
 
