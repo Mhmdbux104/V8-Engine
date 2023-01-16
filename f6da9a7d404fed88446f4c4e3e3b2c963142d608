@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d6cd2c8_602d358c",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-16T08:06:21Z",
+      "side": 1,
+      "message": "nit: Make this a top-level constant. Ideally share with the bug-link CL.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc05efa9_d2f394a4",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-16T08:06:21Z",
+      "side": 1,
+      "message": "nit: s/alaysis/analysis",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bed1c7a_ce8de56e",
         "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
         "patchSetId": 1
@@ -26,6 +72,93 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff16190a_504d2916",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-16T08:06:21Z",
+      "side": 1,
+      "message": "Maybe fallback_crash_state?",
+      "parentUuid": "0bed1c7a_ce8de56e",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5082d4e1_1dd1656d",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-16T08:06:21Z",
+      "side": 1,
+      "message": "nit: Move below where it\u0027s needed.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9628ca6b_96eafd32",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-16T08:06:21Z",
+      "side": 1,
+      "message": "Is this algo your invention or is it partially copied from CF? Can you add a reference link if there was an inspiration?\n\nHow about test coverage, are the two cases, we have covering all edge cases here?",
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1a6412_b6dfbcb6",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-16T08:06:21Z",
+      "side": 1,
+      "message": "nit: Line break mid expression. See below where I commented on a similar case. \n\nHow about (less efficient, more focusing on readability):\n\n    status \u003d [frame for frame in frames\n              if not self.stack_parser.ignore_stack_frame(frame)]\n    status \u003d status[:self.MAX_CRASH_STATE_FRAMES]",
+      "range": {
+        "startLine": 76,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 20
+      },
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ec34f44_3a8c901c",
         "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
         "patchSetId": 1
@@ -42,6 +175,29 @@
         "startChar": 6,
         "endLine": 81,
         "endChar": 21
+      },
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e371176a_e47a710a",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-16T08:06:21Z",
+      "side": 1,
+      "message": "nit: breaking lines mid expression is always a bit hard to read IMO.\nRather:\n\n    fallback_state \u003d self._custom_san_status(crash_info.crash_stacktrace)\n    crash_info.crash_state \u003d fallback_state or crash_info.crash_state",
+      "range": {
+        "startLine": 84,
+        "startChar": 38,
+        "endLine": 84,
+        "endChar": 64
       },
       "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
