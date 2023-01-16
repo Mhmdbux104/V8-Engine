@@ -10,11 +10,11 @@ extern builtin
 SubString(implicit context: Context)(String, Smi, Smi): String;
 
 extern runtime RegExpExecMultiple(implicit context: Context)(
-    JSRegExp, String, RegExpMatchInfo, JSArray): Null|JSArray;
+    JSRegExp, String, RegExpMatchInfo): Null|FixedArray;
 extern transitioning runtime
 RegExpReplaceRT(Context, JSReceiver, String, Object): String;
 extern transitioning runtime
-StringBuilderConcat(implicit context: Context)(JSArray, Smi, String): String;
+StringBuilderConcat(implicit context: Context)(FixedArray, String): String;
 extern transitioning runtime
 StringReplaceNonGlobalRegExpWithFunction(implicit context: Context)(
     String, JSRegExp, Callable): String;
@@ -54,6 +54,10 @@ transitioning macro RegExpReplaceCallableNoExplicitCaptures(
         matchesElements.objects[i] = replacement;
         matchStart += elString.length_smi;
       }
+      case (TheHole): deferred {
+        // No more elements.
+        return;
+      }
       case (Object): deferred {
         unreachable;
       }
@@ -66,6 +70,10 @@ RegExpReplaceCallableWithExplicitCaptures(implicit context: Context)(
     matchesElements: FixedArray, matchesLength: intptr,
     replaceFn: Callable): void {
   for (let i: intptr = 0; i < matchesLength; i++) {
+    if (matchesElements.objects[i] == TheHole) {
+      // No more elements.
+      return;
+    }
     const elArray =
         Cast<JSArray>(matchesElements.objects[i]) otherwise continue;
 
@@ -84,23 +92,19 @@ transitioning macro RegExpReplaceFastGlobalCallable(implicit context: Context)(
     regexp: FastJSRegExp, string: String, replaceFn: Callable): String {
   regexp.lastIndex = 0;
 
-  const kInitialCapacity: intptr = 16;
-  const kInitialLength: Smi = 0;
-  const result: Null|JSArray = RegExpExecMultiple(
-      regexp, string, GetRegExpLastMatchInfo(),
-      AllocateJSArray(
-          ElementsKind::PACKED_ELEMENTS, GetFastPackedElementsJSArrayMap(),
-          kInitialCapacity, kInitialLength));
+  const result: Null|FixedArray =
+      RegExpExecMultiple(regexp, string, GetRegExpLastMatchInfo());
 
   regexp.lastIndex = 0;
 
   // If no matches, return the subject string.
   if (result == Null) return string;
 
-  const matches: JSArray = UnsafeCast<JSArray>(result);
+  const matches: FixedArray = UnsafeCast<FixedArray>(result);
+
+  // matchesLength overshoots; we need to check for holes in the FixedArray.
   const matchesLength: Smi = Cast<Smi>(matches.length) otherwise unreachable;
   const matchesLengthInt: intptr = Convert<intptr>(matchesLength);
-  const matchesElements: FixedArray = UnsafeCast<FixedArray>(matches.elements);
 
   // Reload last match info since it might have changed.
   const nofCaptures: Smi = GetRegExpLastMatchInfo().NumberOfCaptures();
@@ -110,13 +114,13 @@ transitioning macro RegExpReplaceFastGlobalCallable(implicit context: Context)(
   // this case we can simplify quite a bit and end up with something faster.
   if (nofCaptures == 2) {
     RegExpReplaceCallableNoExplicitCaptures(
-        matchesElements, matchesLengthInt, string, replaceFn);
+        matches, matchesLengthInt, string, replaceFn);
   } else {
     RegExpReplaceCallableWithExplicitCaptures(
-        matchesElements, matchesLengthInt, replaceFn);
+        matches, matchesLengthInt, replaceFn);
   }
 
-  return StringBuilderConcat(matches, matchesLength, string);
+  return StringBuilderConcat(matches, string);
 }
 
 transitioning macro RegExpReplaceFastString(implicit context: Context)(
