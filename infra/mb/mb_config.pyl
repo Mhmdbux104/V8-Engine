@@ -52,6 +52,10 @@
       'linux-v8-dr': 'release_x64',
     },
     'client.v8': {
+      # PGO
+      'D8 PGO instrument32' : 'builtins_profiling_arm',
+      'D8 PGO instrument64' : 'builtins_profiling_arm64',
+
       # Linux.
       'V8 Linux - builder': 'release_x86_gcmole',
       'V8 Linux - debug builder': 'debug_x86',
@@ -655,7 +659,12 @@
 
     # Torque compare test
     'torque_compare': [
-        'release_bot', 'verify_torque']
+        'release_bot', 'verify_torque'],
+
+    # PGO
+    'builtins_profiling_arm': ['builtins_profiling', 'simulate_arm'],
+
+    'builtins_profiling_arm64': ['builtins_profiling', 'simulate_arm64'],
   },
 
   'mixins': {
@@ -678,6 +687,11 @@
     'asan': {
       'mixins': ['clang', 'v8_enable_test_features'],
       'gn_args': 'is_asan=true',
+    },
+
+    'builtins_profiling': {
+      'mixins' : ['clang', 'release'],
+      'gn_args': 'v8_enable_builtins_profiling=true',
     },
 
     'cfi': {
