@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f8863b_1a159660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-16T15:56:07Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "63738c1452e07859793679b9c95fb453dd9dc0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d93062a_d3b74a09",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-16T15:56:07Z",
+      "side": 1,
+      "message": "In my previous attempts I used `base::TimeTicks::Now()` for this duration.\n\nI think this was wrong as the caller uses `MonotonicallyIncreasingTimeInMs()` for an overall duration and subtracting the delta then can get negative.\n\nUnfortunately we are now in the situation that we cannot mix the clocks and we have different code that uses either way. (Oilpan uses TimeTicks exclusively.) Need to check dependencies here...",
+      "range": {
+        "startLine": 562,
+        "startChar": 24,
+        "endLine": 562,
+        "endChar": 55
+      },
+      "revId": "63738c1452e07859793679b9c95fb453dd9dc0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
