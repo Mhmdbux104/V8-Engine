@@ -36,8 +36,6 @@ void LocalEmbedderHeapTracer::PrepareForTrace(CollectionType type) {
 void LocalEmbedderHeapTracer::TracePrologue() {
   if (!InUse()) return;
 
-  embedder_worklist_empty_ = false;
-
   cpp_heap()->StartTracing();
 }
 
@@ -59,10 +57,6 @@ void LocalEmbedderHeapTracer::EnterFinalPause() {
 
 bool LocalEmbedderHeapTracer::Trace(double max_duration) {
   return !InUse() || cpp_heap()->AdvanceTracing(max_duration);
-}
-
-bool LocalEmbedderHeapTracer::IsRemoteTracingDone() {
-  return !InUse() || cpp_heap()->IsTracingDone();
 }
 
 }  // namespace v8::internal
