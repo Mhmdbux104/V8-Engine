@@ -699,11 +699,17 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(Float64)                 \
   V(Simd128)                 \
   V(Int8)                    \
+  V(SignExtendInt8)          \
   V(Uint8)                   \
+  V(ZeroExtendUint8)         \
   V(Int16)                   \
+  V(SignExtendInt16)         \
   V(Uint16)                  \
+  V(ZeroExtendUint16)        \
   V(Int32)                   \
+  V(SignExtendInt32)         \
   V(Uint32)                  \
+  V(ZeroExtendUint32)        \
   V(Int64)                   \
   V(Uint64)                  \
   V(Pointer)                 \

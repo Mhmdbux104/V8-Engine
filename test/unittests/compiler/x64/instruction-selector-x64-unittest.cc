@@ -138,7 +138,10 @@ using InstructionSelectorChangeInt32ToInt64Test =
 TEST_P(InstructionSelectorChangeInt32ToInt64Test, ChangeInt32ToInt64WithLoad) {
   const LoadWithToInt64Extension extension = GetParam();
   StreamBuilder m(this, MachineType::Int64(), MachineType::Pointer());
-  m.Return(m.ChangeInt32ToInt64(m.Load(extension.type, m.Parameter(0))));
+  Node* load = m.Load(extension.type, m.Parameter(0));
+  load->AppendInput(m.zone(), m.graph()->start());
+  load->AppendInput(m.zone(), m.graph()->start());
+  m.Return(m.ChangeInt32ToInt64(load));
   Stream s = m.Build();
   ASSERT_EQ(1U, s.size());
   EXPECT_EQ(extension.expected_opcode, s[0]->arch_opcode());
