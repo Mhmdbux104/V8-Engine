@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "db05234f2ac7af753ea76f2c1c189caa2e2718b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3da22c_86828f91",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 6
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-01-16T15:53:27Z",
+      "side": 1,
+      "message": "The reclient config is not using `goma` while the reference implementation does. But not sure if that\u0027s a performance issue.",
+      "range": {
+        "startLine": 692,
+        "startChar": 19,
+        "endLine": 692,
+        "endChar": 39
+      },
+      "revId": "db05234f2ac7af753ea76f2c1c189caa2e2718b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
