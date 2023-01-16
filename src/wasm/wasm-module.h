@@ -561,6 +561,10 @@ struct V8_EXPORT_PRIVATE WasmModule {
   static_assert(alignof(std::atomic<uint8_t>) == 1);
   mutable std::unique_ptr<std::atomic<uint8_t>[]> validated_functions;
 
+  // Maximum capacity required for the value stack for any function in the
+  // module. Is atomically updated by multiple threads during validation.
+  mutable std::atomic<int> max_value_stack_capacity{-1};
+
   // ================ Constructors =============================================
   explicit WasmModule(ModuleOrigin = kWasmOrigin);
   WasmModule(const WasmModule&) = delete;
@@ -664,6 +668,14 @@ struct V8_EXPORT_PRIVATE WasmModule {
     size_t num_words = (num_declared_functions + 7) / 8;
     for (size_t i = 0; i < num_words; ++i) {
       validated_functions[i].store(0xff, std::memory_order_relaxed);
+    }
+  }
+
+  void set_max_value_stack_capacity(int capacity) const {
+    int previous_capacity = max_value_stack_capacity.load();
+    while (previous_capacity < capacity &&
+           !max_value_stack_capacity.compare_exchange_weak(previous_capacity,
+                                                           capacity)) {
     }
   }
 
