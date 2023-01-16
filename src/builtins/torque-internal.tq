@@ -36,6 +36,11 @@ macro AddOffset<T: type>(ref: const &T, offset: intptr): const &T {
       ref.object, ref.offset + torque_internal::TimesSizeOf<T>(offset));
 }
 
+macro MakeMutable<T: type>(slice: ConstSlice<T>): MutableSlice<T> {
+  return torque_internal::unsafe::NewMutableSlice<T>(
+      slice.object, slice.offset, slice.length);
+}
+
 }  // namespace unsafe
 
 namespace torque_internal {

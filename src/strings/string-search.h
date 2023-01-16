@@ -556,6 +556,27 @@ intptr_t SearchStringRaw(Isolate* isolate, const SubjectChar* subject_ptr,
   return SearchString(isolate, subject, pattern, start_index);
 }
 
+inline uint32_t StringReplaceRaw(const char* subject_ptr, size_t subject_length,
+                                 const char* pattern_ptr, size_t pattern_length,
+                                 const char* replacement_ptr,
+                                 size_t replacement_length, char* result_ptr) {
+  DisallowGarbageCollection no_gc;
+  std::string_view subject{subject_ptr, subject_length};
+  std::string_view pattern{pattern_ptr, pattern_length};
+
+  size_t pos = subject.find(pattern);
+  if (pos != subject.npos) {
+    memcpy(result_ptr, subject_ptr, pos);
+    memcpy(result_ptr + pos, replacement_ptr, replacement_length);
+    memcpy(result_ptr + pos + replacement_length,
+           subject_ptr + pos + pattern_length,
+           subject_length - pos - pattern_length);
+    return 1;
+  } else {
+    return 0;
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
 

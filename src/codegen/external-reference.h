@@ -222,6 +222,7 @@ class StatsCounter;
   V(search_string_raw_one_two, "search_string_raw_one_two")                    \
   V(search_string_raw_two_one, "search_string_raw_two_one")                    \
   V(search_string_raw_two_two, "search_string_raw_two_two")                    \
+  V(string_replace_raw, "string_replace_raw")                                  \
   V(string_write_to_flat_one_byte, "string_write_to_flat_one_byte")            \
   V(string_write_to_flat_two_byte, "string_write_to_flat_two_byte")            \
   V(external_one_byte_string_get_chars, "external_one_byte_string_get_chars")  \
@@ -482,6 +483,8 @@ class ExternalReference {
 
   template <typename SubjectChar, typename PatternChar>
   static ExternalReference search_string_raw();
+
+  static ExternalReference search_replace_raw();
 
   V8_EXPORT_PRIVATE static ExternalReference FromRawAddress(Address address);
 

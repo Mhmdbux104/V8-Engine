@@ -88,6 +88,14 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
       const TNode<RawPtrT> subject_ptr, const TNode<IntPtrT> subject_length,
       const TNode<RawPtrT> search_ptr, const TNode<IntPtrT> start_position);
 
+  TNode<Uint32T> StringReplaceRaw(TNode<RawPtrT> subject_ptr,
+                                  TNode<IntPtrT> subject_length,
+                                  TNode<RawPtrT> search_ptr,
+                                  TNode<IntPtrT> search_length,
+                                  TNode<RawPtrT> replacement_ptr,
+                                  TNode<IntPtrT> replacement_length,
+                                  TNode<RawPtrT> result_ptr);
+
  protected:
   void StringEqual_Loop(TNode<String> lhs, TNode<Word32T> lhs_instance_type,
                         MachineType lhs_type, TNode<String> rhs,

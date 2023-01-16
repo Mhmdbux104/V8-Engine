@@ -278,3 +278,50 @@ macro EqualContent<T1: type, T2: type>(
   }
   return true;
 }
+
+extern macro StringBuiltinsAssembler::StringReplaceRaw(
+    RawPtr, intptr, RawPtr, intptr, RawPtr, intptr, RawPtr): uint32;
+
+@export
+macro InlineStringReplaceFastPath(implicit context: Context)(
+    subject: String, search: String, replacement: JSAny):
+    String labels Bailout {
+  if (subject.length > 1000) goto Bailout;
+  const subject = Cast<SeqOneByteString>(subject) otherwise Bailout;
+  const search = Cast<SeqOneByteString>(search) otherwise Bailout;
+
+  let replacementString: SeqOneByteString;
+  typeswitch (replacement) {
+    case (replacement: SeqOneByteString): {
+      replacementString = replacement;
+    }
+    case (replacement: Number): {
+      replacementString =
+          Cast<SeqOneByteString>(NumberToString(replacement)) otherwise Bailout;
+    }
+    case (JSAny): {
+      goto Bailout;
+    }
+  }
+
+  const replacementSlice = &replacementString.chars;
+  const subjectSlice = &subject.chars;
+  const searchSlice = &search.chars;
+
+  if (searchSlice.length == 0) {
+    return replacementString + subject;
+  }
+  const resultLength =
+      subject.length - search.length + replacementString.length;
+  if (resultLength <= 0) goto Bailout;
+  const result = UnsafeCast<SeqOneByteString>(
+      AllocateSeqOneByteString(Unsigned(resultLength)));
+  const resultSlice = unsafe::MakeMutable(&result.chars);
+
+  const success: uint32 = StringReplaceRaw(
+      subjectSlice.GCUnsafeStartPointer(), subjectSlice.length,
+      searchSlice.GCUnsafeStartPointer(), searchSlice.length,
+      replacementSlice.GCUnsafeStartPointer(), replacementSlice.length,
+      resultSlice.GCUnsafeStartPointer());
+  return success != 0 ? result : subject;
+}

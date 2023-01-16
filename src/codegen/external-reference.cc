@@ -1002,6 +1002,10 @@ ExternalReference ExternalReference::search_string_raw_two_two() {
   return search_string_raw<const base::uc16, const base::uc16>();
 }
 
+ExternalReference ExternalReference::string_replace_raw() {
+  return ExternalReference(Redirect(FUNCTION_ADDR(StringReplaceRaw)));
+}
+
 ExternalReference
 ExternalReference::typed_array_and_rab_gsab_typed_array_elements_kind_shifts() {
   uint8_t* ptr =

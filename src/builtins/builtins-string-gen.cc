@@ -123,6 +123,30 @@ TNode<IntPtrT> StringBuiltinsAssembler::SearchOneByteInOneByteString(
       });
 }
 
+TNode<Uint32T> StringBuiltinsAssembler::StringReplaceRaw(
+    TNode<RawPtrT> subject_ptr, TNode<IntPtrT> subject_length,
+    TNode<RawPtrT> search_ptr, TNode<IntPtrT> search_length,
+    TNode<RawPtrT> replacement_ptr, TNode<IntPtrT> replacement_length,
+    TNode<RawPtrT> result_ptr) {
+  const TNode<ExternalReference> function_addr =
+      ExternalConstant(ExternalReference::string_replace_raw());
+
+  MachineType type_ptr = MachineType::Pointer();
+  MachineType type_intptr = MachineType::IntPtr();
+
+  const TNode<Uint32T> result = UncheckedCast<Uint32T>(
+      CallCFunction(function_addr, MachineType::Uint32(),
+                    std::make_pair(type_ptr, subject_ptr),
+                    std::make_pair(type_intptr, subject_length),
+                    std::make_pair(type_ptr, search_ptr),
+                    std::make_pair(type_intptr, search_length),
+                    std::make_pair(type_ptr, replacement_ptr),
+                    std::make_pair(type_intptr, replacement_length),
+                    std::make_pair(type_ptr, result_ptr)));
+
+  return result;
+}
+
 void StringBuiltinsAssembler::GenerateStringEqual(TNode<String> left,
                                                   TNode<String> right,
                                                   TNode<IntPtrT> length) {
@@ -992,19 +1016,31 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
   RequireObjectCoercible(context, receiver, "String.prototype.replace");
 
   // Redirect to replacer method if {search[@@replace]} is not undefined.
+  {
+    Label next(this);
+    Label check_for_replace(this);
 
-  MaybeCallFunctionAtSymbol(
-      context, search, receiver, isolate()->factory()->replace_symbol(),
-      DescriptorIndexNameValue{JSRegExp::kSymbolReplaceFunctionDescriptorIndex,
-                               RootIndex::kreplace_symbol,
-                               Context::REGEXP_REPLACE_FUNCTION_INDEX},
-      [=]() {
-        Return(CallBuiltin(Builtin::kRegExpReplace, context, search, receiver,
-                           replace));
-      },
-      [=](TNode<Object> fn) {
-        Return(Call(context, fn, search, receiver, replace));
-      });
+    GotoIf(IsStringPrototypeNoReplaceSymbolInvalid(), &check_for_replace);
+    GotoIf(TaggedIsSmi(search), &check_for_replace);
+    Branch(IsString(CAST(search)), &next, &check_for_replace);
+
+    BIND(&check_for_replace);
+    MaybeCallFunctionAtSymbol(
+        context, search, receiver, isolate()->factory()->replace_symbol(),
+        DescriptorIndexNameValue{
+            JSRegExp::kSymbolReplaceFunctionDescriptorIndex,
+            RootIndex::kreplace_symbol, Context::REGEXP_REPLACE_FUNCTION_INDEX},
+        [=]() {
+          Return(CallBuiltin(Builtin::kRegExpReplace, context, search, receiver,
+                             replace));
+        },
+        [=](TNode<Object> fn) {
+          Return(Call(context, fn, search, receiver, replace));
+        });
+    Goto(&next);
+
+    BIND(&next);
+  }
 
   // Convert {receiver} and {search} to strings.
 
@@ -1013,6 +1049,14 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
 
   const TNode<IntPtrT> subject_length = LoadStringLengthAsWord(subject_string);
   const TNode<IntPtrT> search_length = LoadStringLengthAsWord(search_string);
+
+  // Fast-path for flat input- and output-strings.
+  {
+    Label next(this);
+    Return(InlineStringReplaceFastPath(context, subject_string, search_string,
+                                       replace, &next));
+    BIND(&next);
+  }
 
   // Fast-path single-char {search}, long cons {receiver}, and simple string
   // {replace}.

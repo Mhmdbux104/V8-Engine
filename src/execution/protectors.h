@@ -78,6 +78,9 @@ class Protectors : public AllStatic {
   /* non-configurable and non-writable.                                    */ \
   V(StringIteratorLookupChain, StringIteratorProtector,                       \
     string_iterator_protector)                                                \
+  /*  */                                                                      \
+  V(StringPrototypeNoReplaceSymbol, StringReplaceSymbolProtector,             \
+    string_replace_symbol_protector)                                          \
   V(StringLengthOverflowLookupChain, StringLengthProtector,                   \
     string_length_protector)                                                  \
   V(TypedArraySpeciesLookupChain, TypedArraySpeciesProtector,                 \

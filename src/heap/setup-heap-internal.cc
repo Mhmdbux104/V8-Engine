@@ -1081,6 +1081,7 @@ void Heap::CreateInitialMutableObjects() {
   set_promise_hook_protector(*factory->NewProtector());
   set_promise_resolve_protector(*factory->NewProtector());
   set_promise_species_protector(*factory->NewProtector());
+  set_string_replace_symbol_protector(*factory->NewProtector());
   set_promise_then_protector(*factory->NewProtector());
   set_regexp_species_protector(*factory->NewProtector());
   set_set_iterator_protector(*factory->NewProtector());

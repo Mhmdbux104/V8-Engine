@@ -25,7 +25,7 @@ struct kStaticReadOnlyRoot {
   static constexpr Tagged_t free_space_map = 0x3235;
   static constexpr Tagged_t one_pointer_filler_map = 0x38a5;
   static constexpr Tagged_t two_pointer_filler_map = 0x38cd;
-  static constexpr Tagged_t uninitialized_value = 0x7b19;
+  static constexpr Tagged_t uninitialized_value = 0x7b35;
   static constexpr Tagged_t undefined_value = 0x22e1;
   static constexpr Tagged_t the_hole_value = 0x22fd;
   static constexpr Tagged_t null_value = 0x22c5;
@@ -53,11 +53,11 @@ struct kStaticReadOnlyRoot {
   static constexpr Tagged_t empty_scope_info = 0x3f19;
   static constexpr Tagged_t empty_fixed_array = 0x22a9;
   static constexpr Tagged_t empty_descriptor_array = 0x2aa5;
-  static constexpr Tagged_t arguments_marker = 0x7b51;
-  static constexpr Tagged_t exception = 0x7bc9;
-  static constexpr Tagged_t termination_exception = 0x7b89;
-  static constexpr Tagged_t optimized_out = 0x7be5;
-  static constexpr Tagged_t stale_register = 0x7c1d;
+  static constexpr Tagged_t arguments_marker = 0x7b6d;
+  static constexpr Tagged_t exception = 0x7be5;
+  static constexpr Tagged_t termination_exception = 0x7ba5;
+  static constexpr Tagged_t optimized_out = 0x7c01;
+  static constexpr Tagged_t stale_register = 0x7c39;
   static constexpr Tagged_t script_context_table_map = 0x3bc5;
   static constexpr Tagged_t closure_feedback_cell_array_map = 0x2b05;
   static constexpr Tagged_t feedback_metadata_map = 0x31bd;
@@ -173,8 +173,8 @@ struct kStaticReadOnlyRoot {
   static constexpr Tagged_t smi_min_value = 0x400d;
   static constexpr Tagged_t smi_max_value_plus_one = 0x4019;
   static constexpr Tagged_t single_character_string_table = 0x4035;
-  static constexpr Tagged_t self_reference_marker = 0x7c55;
-  static constexpr Tagged_t basic_block_counters_marker = 0x7c95;
+  static constexpr Tagged_t self_reference_marker = 0x7c71;
+  static constexpr Tagged_t basic_block_counters_marker = 0x7cb1;
   static constexpr Tagged_t off_heap_trampoline_relocation_info = 0x831d;
   static constexpr Tagged_t trampoline_trivial_code_data_container = 0x22e1;
   static constexpr Tagged_t trampoline_promise_rejection_code_data_container =
@@ -587,96 +587,96 @@ struct kStaticReadOnlyRoot {
   static constexpr Tagged_t string_string = 0x7759;
   static constexpr Tagged_t string_to_string = 0x776d;
   static constexpr Tagged_t Symbol_iterator_string = 0x7789;
-  static constexpr Tagged_t symbol_species_string = 0x77a5;
-  static constexpr Tagged_t Symbol_species_string = 0x77c1;
-  static constexpr Tagged_t Symbol_string = 0x77dd;
-  static constexpr Tagged_t symbol_string = 0x77f1;
-  static constexpr Tagged_t SyntaxError_string = 0x7805;
-  static constexpr Tagged_t target_string = 0x781d;
-  static constexpr Tagged_t this_function_string = 0x7831;
-  static constexpr Tagged_t this_string = 0x784d;
-  static constexpr Tagged_t throw_string = 0x785d;
-  static constexpr Tagged_t timed_out_string = 0x7871;
-  static constexpr Tagged_t timeZone_string = 0x7889;
-  static constexpr Tagged_t toJSON_string = 0x789d;
-  static constexpr Tagged_t toString_string = 0x78b1;
-  static constexpr Tagged_t true_string = 0x78c5;
-  static constexpr Tagged_t total_string = 0x78d5;
-  static constexpr Tagged_t TypeError_string = 0x78e9;
-  static constexpr Tagged_t Uint16Array_string = 0x7901;
-  static constexpr Tagged_t Uint32Array_string = 0x7919;
-  static constexpr Tagged_t Uint8Array_string = 0x7931;
-  static constexpr Tagged_t Uint8ClampedArray_string = 0x7949;
-  static constexpr Tagged_t undefined_string = 0x7969;
-  static constexpr Tagged_t undefined_to_string = 0x7981;
-  static constexpr Tagged_t unicode_string = 0x79a1;
-  static constexpr Tagged_t unicodeSets_string = 0x79b5;
-  static constexpr Tagged_t unit_string = 0x79cd;
-  static constexpr Tagged_t URIError_string = 0x79dd;
-  static constexpr Tagged_t UTC_string = 0x79f1;
-  static constexpr Tagged_t value_string = 0x7a01;
-  static constexpr Tagged_t valueOf_string = 0x7a15;
-  static constexpr Tagged_t WeakMap_string = 0x7a29;
-  static constexpr Tagged_t WeakRef_string = 0x7a3d;
-  static constexpr Tagged_t WeakSet_string = 0x7a51;
-  static constexpr Tagged_t week_string = 0x7a65;
-  static constexpr Tagged_t weeks_string = 0x7a75;
-  static constexpr Tagged_t weekOfYear_string = 0x7a89;
-  static constexpr Tagged_t word_string = 0x7aa1;
-  static constexpr Tagged_t writable_string = 0x7ab1;
-  static constexpr Tagged_t yearMonthFromFields_string = 0x7ac5;
-  static constexpr Tagged_t year_string = 0x7ae5;
-  static constexpr Tagged_t years_string = 0x7af5;
+  static constexpr Tagged_t Symbol_replace_string = 0x77a5;
+  static constexpr Tagged_t symbol_species_string = 0x77c1;
+  static constexpr Tagged_t Symbol_species_string = 0x77dd;
+  static constexpr Tagged_t Symbol_string = 0x77f9;
+  static constexpr Tagged_t symbol_string = 0x780d;
+  static constexpr Tagged_t SyntaxError_string = 0x7821;
+  static constexpr Tagged_t target_string = 0x7839;
+  static constexpr Tagged_t this_function_string = 0x784d;
+  static constexpr Tagged_t this_string = 0x7869;
+  static constexpr Tagged_t throw_string = 0x7879;
+  static constexpr Tagged_t timed_out_string = 0x788d;
+  static constexpr Tagged_t timeZone_string = 0x78a5;
+  static constexpr Tagged_t toJSON_string = 0x78b9;
+  static constexpr Tagged_t toString_string = 0x78cd;
+  static constexpr Tagged_t true_string = 0x78e1;
+  static constexpr Tagged_t total_string = 0x78f1;
+  static constexpr Tagged_t TypeError_string = 0x7905;
+  static constexpr Tagged_t Uint16Array_string = 0x791d;
+  static constexpr Tagged_t Uint32Array_string = 0x7935;
+  static constexpr Tagged_t Uint8Array_string = 0x794d;
+  static constexpr Tagged_t Uint8ClampedArray_string = 0x7965;
+  static constexpr Tagged_t undefined_string = 0x7985;
+  static constexpr Tagged_t undefined_to_string = 0x799d;
+  static constexpr Tagged_t unicode_string = 0x79bd;
+  static constexpr Tagged_t unicodeSets_string = 0x79d1;
+  static constexpr Tagged_t unit_string = 0x79e9;
+  static constexpr Tagged_t URIError_string = 0x79f9;
+  static constexpr Tagged_t UTC_string = 0x7a0d;
+  static constexpr Tagged_t value_string = 0x7a1d;
+  static constexpr Tagged_t valueOf_string = 0x7a31;
+  static constexpr Tagged_t WeakMap_string = 0x7a45;
+  static constexpr Tagged_t WeakRef_string = 0x7a59;
+  static constexpr Tagged_t WeakSet_string = 0x7a6d;
+  static constexpr Tagged_t week_string = 0x7a81;
+  static constexpr Tagged_t weeks_string = 0x7a91;
+  static constexpr Tagged_t weekOfYear_string = 0x7aa5;
+  static constexpr Tagged_t word_string = 0x7abd;
+  static constexpr Tagged_t writable_string = 0x7acd;
+  static constexpr Tagged_t yearMonthFromFields_string = 0x7ae1;
+  static constexpr Tagged_t year_string = 0x7b01;
+  static constexpr Tagged_t years_string = 0x7b11;
   static constexpr Tagged_t zero_string = 0x473d;
-  static constexpr Tagged_t array_buffer_wasm_memory_symbol = 0x7cd9;
-  static constexpr Tagged_t call_site_info_symbol = 0x7ce9;
-  static constexpr Tagged_t console_context_id_symbol = 0x7cf9;
-  static constexpr Tagged_t console_context_name_symbol = 0x7d09;
-  static constexpr Tagged_t class_fields_symbol = 0x7d19;
-  static constexpr Tagged_t class_positions_symbol = 0x7d29;
-  static constexpr Tagged_t elements_transition_symbol = 0x7d39;
-  static constexpr Tagged_t error_end_pos_symbol = 0x7d49;
-  static constexpr Tagged_t error_script_symbol = 0x7d59;
-  static constexpr Tagged_t error_stack_symbol = 0x7d69;
-  static constexpr Tagged_t error_start_pos_symbol = 0x7d79;
-  static constexpr Tagged_t frozen_symbol = 0x7d89;
-  static constexpr Tagged_t interpreter_trampoline_symbol = 0x7d99;
-  static constexpr Tagged_t mega_dom_symbol = 0x7da9;
-  static constexpr Tagged_t megamorphic_symbol = 0x7db9;
-  static constexpr Tagged_t native_context_index_symbol = 0x7dc9;
-  static constexpr Tagged_t nonextensible_symbol = 0x7dd9;
-  static constexpr Tagged_t not_mapped_symbol = 0x7de9;
-  static constexpr Tagged_t promise_debug_marker_symbol = 0x7df9;
-  static constexpr Tagged_t promise_debug_message_symbol = 0x7e09;
-  static constexpr Tagged_t promise_forwarding_handler_symbol = 0x7e19;
-  static constexpr Tagged_t promise_handled_by_symbol = 0x7e29;
-  static constexpr Tagged_t promise_awaited_by_symbol = 0x7e39;
-  static constexpr Tagged_t regexp_result_names_symbol = 0x7e49;
-  static constexpr Tagged_t regexp_result_regexp_input_symbol = 0x7e59;
-  static constexpr Tagged_t regexp_result_regexp_last_index_symbol = 0x7e69;
-  static constexpr Tagged_t sealed_symbol = 0x7e79;
-  static constexpr Tagged_t strict_function_transition_symbol = 0x7e89;
+  static constexpr Tagged_t array_buffer_wasm_memory_symbol = 0x7cf5;
+  static constexpr Tagged_t call_site_info_symbol = 0x7d05;
+  static constexpr Tagged_t console_context_id_symbol = 0x7d15;
+  static constexpr Tagged_t console_context_name_symbol = 0x7d25;
+  static constexpr Tagged_t class_fields_symbol = 0x7d35;
+  static constexpr Tagged_t class_positions_symbol = 0x7d45;
+  static constexpr Tagged_t elements_transition_symbol = 0x7d55;
+  static constexpr Tagged_t error_end_pos_symbol = 0x7d65;
+  static constexpr Tagged_t error_script_symbol = 0x7d75;
+  static constexpr Tagged_t error_stack_symbol = 0x7d85;
+  static constexpr Tagged_t error_start_pos_symbol = 0x7d95;
+  static constexpr Tagged_t frozen_symbol = 0x7da5;
+  static constexpr Tagged_t interpreter_trampoline_symbol = 0x7db5;
+  static constexpr Tagged_t mega_dom_symbol = 0x7dc5;
+  static constexpr Tagged_t megamorphic_symbol = 0x7dd5;
+  static constexpr Tagged_t native_context_index_symbol = 0x7de5;
+  static constexpr Tagged_t nonextensible_symbol = 0x7df5;
+  static constexpr Tagged_t not_mapped_symbol = 0x7e05;
+  static constexpr Tagged_t promise_debug_marker_symbol = 0x7e15;
+  static constexpr Tagged_t promise_debug_message_symbol = 0x7e25;
+  static constexpr Tagged_t promise_forwarding_handler_symbol = 0x7e35;
+  static constexpr Tagged_t promise_handled_by_symbol = 0x7e45;
+  static constexpr Tagged_t promise_awaited_by_symbol = 0x7e55;
+  static constexpr Tagged_t regexp_result_names_symbol = 0x7e65;
+  static constexpr Tagged_t regexp_result_regexp_input_symbol = 0x7e75;
+  static constexpr Tagged_t regexp_result_regexp_last_index_symbol = 0x7e85;
+  static constexpr Tagged_t sealed_symbol = 0x7e95;
+  static constexpr Tagged_t strict_function_transition_symbol = 0x7ea5;
   static constexpr Tagged_t template_literal_function_literal_id_symbol =
-      0x7e99;
-  static constexpr Tagged_t template_literal_slot_id_symbol = 0x7ea9;
-  static constexpr Tagged_t wasm_exception_tag_symbol = 0x7eb9;
-  static constexpr Tagged_t wasm_exception_values_symbol = 0x7ec9;
-  static constexpr Tagged_t wasm_uncatchable_symbol = 0x7ed9;
-  static constexpr Tagged_t wasm_wrapped_object_symbol = 0x7ee9;
-  static constexpr Tagged_t wasm_debug_proxy_cache_symbol = 0x7ef9;
-  static constexpr Tagged_t wasm_debug_proxy_names_symbol = 0x7f09;
-  static constexpr Tagged_t uninitialized_symbol = 0x7f19;
-  static constexpr Tagged_t async_iterator_symbol = 0x7f29;
-  static constexpr Tagged_t intl_fallback_symbol = 0x7f59;
-  static constexpr Tagged_t match_all_symbol = 0x7f91;
-  static constexpr Tagged_t match_symbol = 0x7fbd;
-  static constexpr Tagged_t replace_symbol = 0x7fe5;
-  static constexpr Tagged_t search_symbol = 0x8011;
-  static constexpr Tagged_t split_symbol = 0x803d;
-  static constexpr Tagged_t to_primitive_symbol = 0x8065;
-  static constexpr Tagged_t unscopables_symbol = 0x8095;
-  static constexpr Tagged_t has_instance_symbol = 0x80c5;
-  static constexpr Tagged_t to_string_tag_symbol = 0x80f5;
+      0x7eb5;
+  static constexpr Tagged_t template_literal_slot_id_symbol = 0x7ec5;
+  static constexpr Tagged_t wasm_exception_tag_symbol = 0x7ed5;
+  static constexpr Tagged_t wasm_exception_values_symbol = 0x7ee5;
+  static constexpr Tagged_t wasm_uncatchable_symbol = 0x7ef5;
+  static constexpr Tagged_t wasm_wrapped_object_symbol = 0x7f05;
+  static constexpr Tagged_t wasm_debug_proxy_cache_symbol = 0x7f15;
+  static constexpr Tagged_t wasm_debug_proxy_names_symbol = 0x7f25;
+  static constexpr Tagged_t uninitialized_symbol = 0x7f35;
+  static constexpr Tagged_t async_iterator_symbol = 0x7f45;
+  static constexpr Tagged_t intl_fallback_symbol = 0x7f75;
+  static constexpr Tagged_t match_all_symbol = 0x7fad;
+  static constexpr Tagged_t match_symbol = 0x7fd9;
+  static constexpr Tagged_t search_symbol = 0x8001;
+  static constexpr Tagged_t split_symbol = 0x802d;
+  static constexpr Tagged_t to_primitive_symbol = 0x8055;
+  static constexpr Tagged_t unscopables_symbol = 0x8085;
+  static constexpr Tagged_t has_instance_symbol = 0x80b5;
+  static constexpr Tagged_t to_string_tag_symbol = 0x80e5;
   static constexpr Tagged_t promise_fulfill_reaction_job_task_map = 0x2319;
   static constexpr Tagged_t promise_reject_reaction_job_task_map = 0x2341;
   static constexpr Tagged_t callable_task_map = 0x2369;
@@ -754,11 +754,12 @@ struct kStaticReadOnlyRoot {
   static constexpr Tagged_t wasm_string_view_iter_map = 0x36e5;
   static constexpr Tagged_t allocation_site_map = 0x2931;
   static constexpr Tagged_t allocation_site_without_weaknext_map = 0x2959;
-  static constexpr Tagged_t constructor_string = 0x814d;
-  static constexpr Tagged_t next_string = 0x8165;
-  static constexpr Tagged_t resolve_string = 0x8175;
-  static constexpr Tagged_t then_string = 0x8189;
-  static constexpr Tagged_t iterator_symbol = 0x8199;
+  static constexpr Tagged_t constructor_string = 0x813d;
+  static constexpr Tagged_t next_string = 0x8155;
+  static constexpr Tagged_t resolve_string = 0x8165;
+  static constexpr Tagged_t then_string = 0x8179;
+  static constexpr Tagged_t iterator_symbol = 0x8189;
+  static constexpr Tagged_t replace_symbol = 0x8199;
   static constexpr Tagged_t species_symbol = 0x81a9;
   static constexpr Tagged_t is_concat_spreadable_symbol = 0x81b9;
   static constexpr Tagged_t load_handler1_map = 0x2981;
@@ -770,7 +771,7 @@ struct kStaticReadOnlyRoot {
   static constexpr Tagged_t store_handler3_map = 0x2a71;
 };
 
-static constexpr std::array<Tagged_t, 739> StaticReadOnlyRootsPointerTable = {
+static constexpr std::array<Tagged_t, 740> StaticReadOnlyRootsPointerTable = {
     kStaticReadOnlyRoot::free_space_map,
     kStaticReadOnlyRoot::one_pointer_filler_map,
     kStaticReadOnlyRoot::two_pointer_filler_map,
@@ -1332,6 +1333,7 @@ static constexpr std::array<Tagged_t, 739> StaticReadOnlyRootsPointerTable = {
     kStaticReadOnlyRoot::string_string,
     kStaticReadOnlyRoot::string_to_string,
     kStaticReadOnlyRoot::Symbol_iterator_string,
+    kStaticReadOnlyRoot::Symbol_replace_string,
     kStaticReadOnlyRoot::symbol_species_string,
     kStaticReadOnlyRoot::Symbol_species_string,
     kStaticReadOnlyRoot::Symbol_string,
@@ -1414,7 +1416,6 @@ static constexpr std::array<Tagged_t, 739> StaticReadOnlyRootsPointerTable = {
     kStaticReadOnlyRoot::intl_fallback_symbol,
     kStaticReadOnlyRoot::match_all_symbol,
     kStaticReadOnlyRoot::match_symbol,
-    kStaticReadOnlyRoot::replace_symbol,
     kStaticReadOnlyRoot::search_symbol,
     kStaticReadOnlyRoot::split_symbol,
     kStaticReadOnlyRoot::to_primitive_symbol,
@@ -1501,6 +1502,7 @@ static constexpr std::array<Tagged_t, 739> StaticReadOnlyRootsPointerTable = {
     kStaticReadOnlyRoot::resolve_string,
     kStaticReadOnlyRoot::then_string,
     kStaticReadOnlyRoot::iterator_symbol,
+    kStaticReadOnlyRoot::replace_symbol,
     kStaticReadOnlyRoot::species_symbol,
     kStaticReadOnlyRoot::is_concat_spreadable_symbol,
     kStaticReadOnlyRoot::load_handler1_map,
