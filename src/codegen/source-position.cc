@@ -79,12 +79,11 @@ std::vector<SourcePositionInfo> SourcePosition::InliningStack(
   return stack;
 }
 
-SourcePositionInfo SourcePosition::FirstInfo(
-    Handle<InstructionStream> code) const {
+SourcePositionInfo SourcePosition::FirstInfo(InstructionStream code) const {
   DisallowGarbageCollection no_gc;
-  Isolate* isolate = code->GetIsolate();
+  Isolate* isolate = code.GetIsolate();
   DeoptimizationData deopt_data =
-      DeoptimizationData::cast(code->deoptimization_data());
+      DeoptimizationData::cast(code.deoptimization_data());
   SourcePosition pos = *this;
   if (pos.isInlined()) {
     InliningPosition inl = deopt_data.InliningPositions().get(pos.InliningId());
