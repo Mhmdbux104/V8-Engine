@@ -19,50 +19,6 @@ namespace internal {
 class Heap;
 class JSObject;
 
-class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
- public:
-  enum class CollectionType : uint8_t {
-    kMinor,
-    kMajor,
-  };
-
-  explicit LocalEmbedderHeapTracer(Isolate* isolate) : isolate_(isolate) {}
-
-  ~LocalEmbedderHeapTracer() {
-    // CppHeap is not detached from Isolate here. Detaching is done explicitly
-    // on Isolate/Heap/CppHeap destruction.
-  }
-
-  bool InUse() const { return cpp_heap_; }
-
-  void SetCppHeap(CppHeap* cpp_heap);
-  void PrepareForTrace(CollectionType type);
-  void TracePrologue();
-  void TraceEpilogue();
-  void EnterFinalPause();
-  bool Trace(double deadline);
-  bool IsRemoteTracingDone();
-
-  cppgc::EmbedderStackState embedder_stack_state() const {
-    return embedder_stack_state_;
-  }
-
- private:
-  CppHeap* cpp_heap() {
-    DCHECK_NOT_NULL(cpp_heap_);
-    DCHECK_IMPLIES(isolate_, cpp_heap_ == isolate_->heap()->cpp_heap());
-    return cpp_heap_;
-  }
-
-  Isolate* const isolate_;
-  CppHeap* cpp_heap_ = nullptr;
-
-  cppgc::EmbedderStackState embedder_stack_state_ =
-      cppgc::EmbedderStackState::kMayContainHeapPointers;
-
-  friend class EmbedderStackStateScope;
-};
-
 }  // namespace internal
 }  // namespace v8
 
