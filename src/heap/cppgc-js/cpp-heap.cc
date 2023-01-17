@@ -932,26 +932,28 @@ void CppHeap::CollectGarbageForTesting(CollectionType collection_type,
   // Finish sweeping in case it is still running.
   sweeper().FinishIfRunning();
 
-  SaveStackContextScope stack_context_scope(stack());
-
-  if (isolate_) {
-    reinterpret_cast<v8::Isolate*>(isolate_)
-        ->RequestGarbageCollectionForTesting(
-            v8::Isolate::kFullGarbageCollection, stack_state);
-  } else {
-    // Perform an atomic GC, with starting incremental/concurrent marking and
-    // immediately finalizing the garbage collection.
-    if (!IsMarking()) {
-      InitializeTracing(collection_type, GarbageCollectionFlagValues::kForced);
-      StartTracing();
-    }
-    EnterFinalPause(stack_state);
-    CHECK(AdvanceTracing(std::numeric_limits<double>::infinity()));
-    if (FinishConcurrentMarkingIfNeeded()) {
-      CHECK(AdvanceTracing(std::numeric_limits<double>::infinity()));
-    }
-    TraceEpilogue();
-  }
+  Heap::PushAllRegistersAndInvokeCallback(
+      stack(), [this, collection_type, stack_state]() {
+        if (isolate_) {
+          reinterpret_cast<v8::Isolate*>(isolate_)
+              ->RequestGarbageCollectionForTesting(
+                  v8::Isolate::kFullGarbageCollection, stack_state);
+        } else {
+          // Perform an atomic GC, with starting incremental/concurrent marking
+          // and immediately finalizing the garbage collection.
+          if (!IsMarking()) {
+            InitializeTracing(collection_type,
+                              GarbageCollectionFlagValues::kForced);
+            StartTracing();
+          }
+          EnterFinalPause(stack_state);
+          CHECK(AdvanceTracing(std::numeric_limits<double>::infinity()));
+          if (FinishConcurrentMarkingIfNeeded()) {
+            CHECK(AdvanceTracing(std::numeric_limits<double>::infinity()));
+          }
+          TraceEpilogue();
+        }
+      });
 }
 
 void CppHeap::EnableDetachedGarbageCollectionsForTesting() {
