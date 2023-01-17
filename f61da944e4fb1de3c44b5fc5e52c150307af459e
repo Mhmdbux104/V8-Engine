@@ -39,6 +39,30 @@
       },
       "revId": "f61da944e4fb1de3c44b5fc5e52c150307af459e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07688311_f354d0bd",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-17T09:33:47Z",
+      "side": 1,
+      "message": "Not sure how useful this macro is. It doesn\u0027t make the code shorter and can get mixed up with `TRACE_IF`.",
+      "parentUuid": "dd3f6167_64306804",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "f61da944e4fb1de3c44b5fc5e52c150307af459e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

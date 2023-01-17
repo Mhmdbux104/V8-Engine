@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "957c3f8a_cb1ce03d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-17T09:33:47Z",
+      "side": 1,
+      "message": "LGTM with some questions. Thanks!",
+      "revId": "1a7de66e913162bc981c176ee8f7a2fd7e235560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e634e90_aaa13525",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-17T09:33:47Z",
+      "side": 1,
+      "message": "Sorry if this is a silly C++ question, but why have subclasses at all if we are passing the tracer as a parameter anyway?",
+      "revId": "1a7de66e913162bc981c176ee8f7a2fd7e235560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
