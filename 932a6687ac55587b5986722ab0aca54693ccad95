@@ -16,6 +16,23 @@
       "message": "LGTM, thanks! +mlippautz as OWNER",
       "revId": "932a6687ac55587b5986722ab0aca54693ccad95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b24a38_ba3d36ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-17T16:30:32Z",
+      "side": 1,
+      "message": "lgtm stamp",
+      "revId": "932a6687ac55587b5986722ab0aca54693ccad95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
