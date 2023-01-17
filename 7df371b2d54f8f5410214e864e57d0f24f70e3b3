@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e20eeef_9dc503ae",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-17T08:33:06Z",
+      "side": 0,
+      "message": "Unused and invalid. Unfortunately due to SFINAE this wasn\u0027t even noticed.\n(It could be fixed by replacing `ValidateValueType` with `ValidateHeapType` but I guess, there isn\u0027t any need if it\u0027s unused.",
+      "revId": "7df371b2d54f8f5410214e864e57d0f24f70e3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

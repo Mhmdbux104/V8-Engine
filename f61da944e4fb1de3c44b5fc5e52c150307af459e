@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93170ba_3e360846",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-17T08:33:06Z",
+      "side": 1,
+      "message": "This is the only painful part:\nNow we have `TRACE_IF` and `IF_TRACE` and they don\u0027t have anything in common...",
+      "revId": "f61da944e4fb1de3c44b5fc5e52c150307af459e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3f6167_64306804",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-17T08:33:06Z",
+      "side": 1,
+      "message": "Should this be wrapped in `do { ... } while(false)` for mandatory semicolon? I don\u0027t have a strong opinion on that.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "f61da944e4fb1de3c44b5fc5e52c150307af459e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
