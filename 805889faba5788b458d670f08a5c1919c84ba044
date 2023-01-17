@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "28203f92_fb3ee40f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-17T08:57:47Z",
+      "side": 1,
+      "message": "How? please add a bit more detail and perhaps a tracking bug",
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6ca79fa3_36b31bd4",
@@ -14,6 +31,148 @@
       "writtenOn": "2023-01-17T08:45:20Z",
       "side": 1,
       "message": "ptal",
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a3e92b_2b491ac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-17T08:57:47Z",
+      "side": 1,
+      "message": "An overall comment, I think it\u0027d be nicer to pass a real `length` to all these functions; implicitly passing `capacity` and expecting all these places to properly check for TheHole is a bit magic. Wdyt?",
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15f459e_4f009f2d",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-17T08:57:47Z",
+      "side": 1,
+      "message": "Please add \u0027overshoots because it\u0027s the FixedArray\u0027s capacity\u0027",
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c855bc_869bb7b0",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-17T08:57:47Z",
+      "side": 1,
+      "message": "s/Length/Capacity/`",
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e55c810d_de765d82",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-17T08:57:47Z",
+      "side": 1,
+      "message": "Let\u0027s comment these 2 functions explaining that `length` is actually `capacity`, and rename the parameter.",
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df80fcd8_366e80f1",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-17T08:57:47Z",
+      "side": 1,
+      "message": "nit: int32_t* instead of auto to clarify",
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07df5554_8c241a80",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-17T08:57:47Z",
+      "side": 1,
+      "message": "Please keep the concrete type.. Otherwise it\u0027s totally unclear size_t? int? int32_t?",
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a4d17a_fd93798f",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-17T08:57:47Z",
+      "side": 1,
+      "message": "capacity",
+      "range": {
+        "startLine": 236,
+        "startChar": 13,
+        "endLine": 236,
+        "endChar": 19
+      },
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb1c765_06a87d7d",
+        "filename": "src/strings/string-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-17T08:57:47Z",
+      "side": 1,
+      "message": "capacity?",
       "revId": "805889faba5788b458d670f08a5c1919c84ba044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
