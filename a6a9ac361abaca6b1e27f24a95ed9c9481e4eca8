@@ -173,6 +173,24 @@
       "parentUuid": "527a2d97_eaf4aa76",
       "revId": "a6a9ac361abaca6b1e27f24a95ed9c9481e4eca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907ea00d_b404e9d8",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4525,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-17T18:15:19Z",
+      "side": 1,
+      "message": "Ping on this and please excuse my forgetfulness - did the register allocation and code generator patches already land?",
+      "parentUuid": "6e9573ce_edcfb075",
+      "revId": "a6a9ac361abaca6b1e27f24a95ed9c9481e4eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
