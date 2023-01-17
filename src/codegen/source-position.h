@@ -83,7 +83,7 @@ class SourcePosition final {
       Handle<InstructionStream> code) const;
   std::vector<SourcePositionInfo> InliningStack(
       OptimizedCompilationInfo* cinfo) const;
-  SourcePositionInfo FirstInfo(Handle<InstructionStream> code) const;
+  SourcePositionInfo FirstInfo(InstructionStream code) const;
 
   void Print(std::ostream& out, InstructionStream code) const;
   void PrintJson(std::ostream& out) const;
