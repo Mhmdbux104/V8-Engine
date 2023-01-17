@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "690db5d843ea80bc54b580e0474c44f2c41637c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c4d6b08_fc635859",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-01-17T09:01:43Z",
+      "side": 1,
+      "message": "Awesome catch!",
+      "revId": "690db5d843ea80bc54b580e0474c44f2c41637c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a97c0afa_afd58395",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5522,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-01-17T09:01:43Z",
+      "side": 1,
+      "message": "Since this is global thing and not heap/isolate specific, should we do that in V8::Initialize instead? That\u0027s where we apply flag implications and free flags.",
+      "revId": "690db5d843ea80bc54b580e0474c44f2c41637c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
