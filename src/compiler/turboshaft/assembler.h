@@ -35,6 +35,15 @@ namespace v8::internal::compiler::turboshaft {
 
 Handle<CodeDataContainer> BuiltinCodeHandle(Builtin builtin, Isolate* isolate);
 
+// All operations whose `saturated_use_count` are unused and can be skipped.
+// Analyzers modify the input graph in-place when they want to mark some
+// Operations as removeable. In order to make that work for operations that have
+// no uses such as Goto and Branch, all operations that have the property
+// `is_required_when_unused` have a non-zero `saturated_use_count`.
+V8_INLINE bool ShouldSkipOperation(const Operation& op) {
+  return op.saturated_use_count == 0;
+}
+
 // Forward declarations
 template <class Assembler>
 class GraphVisitor;

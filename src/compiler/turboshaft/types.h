@@ -127,6 +127,7 @@ template <size_t Bits>
 class WordType;
 template <size_t Bits>
 class FloatType;
+class TupleType;
 
 using Word32Type = WordType<32>;
 using Word64Type = WordType<64>;
@@ -142,6 +143,7 @@ class V8_EXPORT_PRIVATE Type {
     kWord64,
     kFloat32,
     kFloat64,
+    kTuple,
     kAny,
   };
 
@@ -173,6 +175,7 @@ class V8_EXPORT_PRIVATE Type {
   inline bool IsWord64() const { return kind_ == Kind::kWord64; }
   inline bool IsFloat32() const { return kind_ == Kind::kFloat32; }
   inline bool IsFloat64() const { return kind_ == Kind::kFloat64; }
+  inline bool IsTuple() const { return kind_ == Kind::kTuple; }
   inline bool IsAny() const { return kind_ == Kind::kAny; }
   template <size_t B>
   inline bool IsWord() const {
@@ -187,6 +190,7 @@ class V8_EXPORT_PRIVATE Type {
   inline const Word64Type& AsWord64() const;
   inline const Float32Type& AsFloat32() const;
   inline const Float64Type& AsFloat64() const;
+  inline const TupleType& AsTuple() const;
   template <size_t B>
   inline const auto& AsWord() const {
     if constexpr (B == 32)
@@ -209,6 +213,7 @@ class V8_EXPORT_PRIVATE Type {
   }
 
   // Other functions
+  static Type LeastUpperBound(const Type& lhs, const Type& rhs, Zone* zone);
   static base::Optional<Type> ParseFromString(const std::string_view& str,
                                               Zone* zone);
   Handle<TurboshaftType> AllocateOnHeap(Factory* factory) const;
@@ -665,6 +670,49 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) FloatType : public Type {
   }
 };
 
+class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) TupleType : public Type {
+ public:
+  // Constructors
+  static TupleType Tuple(const Type& element0, const Type& element1,
+                         Zone* zone) {
+    Payload p;
+    p.array = zone->NewArray<Type>(2);
+    DCHECK_NOT_NULL(p.array);
+    p.array[0] = element0;
+    p.array[1] = element1;
+    return TupleType{2, p};
+  }
+
+  // Accessors
+  int size() const { return static_cast<int>(set_size_); }
+  const Type& element(int index) const {
+    DCHECK_LE(0, index);
+    DCHECK_LT(index, size());
+    return payload<Payload>().array[index];
+  }
+  base::Vector<Type> elements() const {
+    return base::Vector<Type>{payload<Payload>().array,
+                              static_cast<size_t>(size())};
+  }
+
+  // Misc
+  bool Equals(const TupleType& other) const;
+  bool IsSubtypeOf(const TupleType& other) const;
+  static Type LeastUpperBound(const TupleType& lhs, const TupleType& rhs,
+                              Zone* zone);
+  //  static Type Intersect(const TupleType& lhs, const TupleType& rhs, Zone*
+  //  zone);
+  void PrintTo(std::ostream& stream) const;
+  //  Handle<TurboshaftType> AllocateOnHeap(Factory* factory) const;
+
+ private:
+  static constexpr Kind KIND = Kind::kTuple;
+  using Payload = detail::Payload_OutlineSet<Type>;
+
+  TupleType(uint8_t tuple_size, const Payload& payload)
+      : Type(KIND, 0, tuple_size, 0, 0, payload) {}
+};
+
 const Word32Type& Type::AsWord32() const {
   DCHECK(IsWord32());
   return *static_cast<const Word32Type*>(this);
@@ -679,9 +727,15 @@ const Float32Type& Type::AsFloat32() const {
   DCHECK(IsFloat32());
   return *static_cast<const Float32Type*>(this);
 }
+
 const Float64Type& Type::AsFloat64() const {
   DCHECK(IsFloat64());
   return *static_cast<const Float64Type*>(this);
+}
+
+const TupleType& Type::AsTuple() const {
+  DCHECK(IsTuple());
+  return *static_cast<const TupleType*>(this);
 }
 
 inline std::ostream& operator<<(std::ostream& stream, const Type& type) {
@@ -696,6 +750,7 @@ inline bool operator==(const Type& lhs, const Type& rhs) {
 template <>
 struct fast_hash<Type> {
   size_t operator()(const Type& v) const {
+    // TODO(nicohartmann@): Fix fast_hash for outline payload.
     return fast_hash_combine(v.header_, v.payload_[0], v.payload_[1]);
   }
 };

@@ -40,6 +40,8 @@ bool Type::Equals(const Type& other) const {
       return AsFloat32().Equals(other.AsFloat32());
     case Kind::kFloat64:
       return AsFloat64().Equals(other.AsFloat64());
+    case Kind::kTuple:
+      return AsTuple().Equals(other.AsTuple());
     case Kind::kAny:
       return true;
   }
@@ -64,6 +66,8 @@ bool Type::IsSubtypeOf(const Type& other) const {
       return AsFloat32().IsSubtypeOf(other.AsFloat32());
     case Kind::kFloat64:
       return AsFloat64().IsSubtypeOf(other.AsFloat64());
+    case Kind::kTuple:
+      return AsTuple().IsSubtypeOf(other.AsTuple());
     case Kind::kAny:
       UNREACHABLE();
   }
@@ -92,6 +96,10 @@ void Type::PrintTo(std::ostream& stream) const {
       AsFloat64().PrintTo(stream);
       break;
     }
+    case Kind::kTuple: {
+      AsTuple().PrintTo(stream);
+      break;
+    }
     case Kind::kAny: {
       stream << "Any";
       break;
@@ -103,6 +111,38 @@ void Type::Print() const {
   StdoutStream os;
   PrintTo(os);
   os << std::endl;
+}
+
+// static
+Type Type::LeastUpperBound(const Type& lhs, const Type& rhs, Zone* zone) {
+  if (lhs.IsAny() || rhs.IsAny()) return Type::Any();
+  if (lhs.IsNone()) return rhs;
+  if (rhs.IsNone()) return lhs;
+
+  // TODO(nicohartmann@): We might use more precise types here but currently
+  // there is not much benefit in that.
+  if (lhs.kind() != rhs.kind()) return Type::Any();
+
+  switch (lhs.kind()) {
+    case Type::Kind::kInvalid:
+      UNREACHABLE();
+    case Type::Kind::kNone:
+      UNREACHABLE();
+    case Type::Kind::kWord32:
+      return Word32Type::LeastUpperBound(lhs.AsWord32(), rhs.AsWord32(), zone);
+    case Type::Kind::kWord64:
+      return Word64Type::LeastUpperBound(lhs.AsWord64(), rhs.AsWord64(), zone);
+    case Type::Kind::kFloat32:
+      return Float32Type::LeastUpperBound(lhs.AsFloat32(), rhs.AsFloat32(),
+                                          zone);
+    case Type::Kind::kFloat64:
+      return Float64Type::LeastUpperBound(lhs.AsFloat64(), rhs.AsFloat64(),
+                                          zone);
+    case Type::Kind::kTuple:
+      return TupleType::LeastUpperBound(lhs.AsTuple(), rhs.AsTuple(), zone);
+    case Type::Kind::kAny:
+      UNREACHABLE();
+  }
 }
 
 base::Optional<Type> Type::ParseFromString(const std::string_view& str,
@@ -126,6 +166,8 @@ Handle<TurboshaftType> Type::AllocateOnHeap(Factory* factory) const {
       return AsFloat32().AllocateOnHeap(factory);
     case Kind::kFloat64:
       return AsFloat64().AllocateOnHeap(factory);
+    case Kind::kTuple:
+      UNIMPLEMENTED();
     case Kind::kAny:
       UNIMPLEMENTED();
   }
@@ -634,6 +676,43 @@ Handle<TurboshaftType> FloatType<Bits>::AllocateOnHeap(Factory* factory) const {
     }
     return result;
   }
+}
+
+bool TupleType::Equals(const TupleType& other) const {
+  if (size() != other.size()) return false;
+  for (int i = 0; i < size(); ++i) {
+    if (!element(i).Equals(other.element(i))) return false;
+  }
+  return true;
+}
+
+bool TupleType::IsSubtypeOf(const TupleType& other) const {
+  if (size() != other.size()) return false;
+  for (int i = 0; i < size(); ++i) {
+    if (!element(i).IsSubtypeOf(other.element(i))) return false;
+  }
+  return true;
+}
+
+// static
+Type TupleType::LeastUpperBound(const TupleType& lhs, const TupleType& rhs,
+                                Zone* zone) {
+  if (lhs.size() != rhs.size()) return Type::Any();
+  Payload p;
+  p.array = zone->NewArray<Type>(lhs.size());
+  for (int i = 0; i < lhs.size(); ++i) {
+    p.array[i] = Type::LeastUpperBound(lhs.element(i), rhs.element(i), zone);
+  }
+  return TupleType{static_cast<uint8_t>(lhs.size()), p};
+}
+
+void TupleType::PrintTo(std::ostream& stream) const {
+  stream << "(";
+  for (int i = 0; i < size(); ++i) {
+    if (i != 0) stream << ", ";
+    element(i).PrintTo(stream);
+  }
+  stream << ")";
 }
 
 template class EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) WordType<32>;
