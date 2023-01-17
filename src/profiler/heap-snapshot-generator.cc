@@ -2054,8 +2054,7 @@ bool V8HeapExplorer::IterateAndExtractReferences(
   // its custom name to a generic builtin.
   RootsReferencesExtractor extractor(this);
   ReadOnlyRoots(heap_).Iterate(&extractor);
-  {
-    SaveStackContextScope scope(&heap_->stack());
+  heap_->PushAllRegistersAndInvokeCallback([this, &extractor]() {
     heap_->IterateRoots(&extractor, base::EnumSet<SkipRoot>{SkipRoot::kWeak});
     // TODO(v8:11800): The heap snapshot generator incorrectly considers the
     // weak string tables as strong retainers. Move IterateWeakRoots after
@@ -2063,7 +2062,8 @@ bool V8HeapExplorer::IterateAndExtractReferences(
     heap_->IterateWeakRoots(&extractor, {});
     extractor.SetVisitingWeakRoots();
     heap_->IterateWeakGlobalHandles(&extractor);
-  }
+  });
+
   bool interrupted = false;
 
   CombinedHeapObjectIterator iterator(heap_,
