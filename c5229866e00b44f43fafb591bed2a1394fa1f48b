@@ -206,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d031b181_57d929e0",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-01-17T15:27:46Z",
+      "side": 1,
+      "message": "Added a test case that passes by `_fallback_crash_state`",
+      "parentUuid": "d0fd1934_a7d23572",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 59
+      },
+      "revId": "c5229866e00b44f43fafb591bed2a1394fa1f48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74c14a92_fc096f68",
