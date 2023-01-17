@@ -33,6 +33,24 @@
       "message": "The race looks like the compiler reaches into a zapped code object. Why is that fine?",
       "revId": "462bd29dbf9d4ebb606f8958a50e8016e067f641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a606d55_98fce20a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4516,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-17T08:17:05Z",
+      "side": 1,
+      "message": "For some reason we zap the code object when we allocate it, so since it\u0027s new allocated memory I think it makes sense that we reach into it later.",
+      "parentUuid": "f07602c0_531e9533",
+      "revId": "462bd29dbf9d4ebb606f8958a50e8016e067f641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
