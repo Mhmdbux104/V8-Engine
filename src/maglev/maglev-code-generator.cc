@@ -476,7 +476,10 @@ class ExceptionHandlerTrampolineBuilder {
 // remove this arch depedent code.
 #ifdef V8_TARGET_ARCH_ARM64
     UseScratchRegisterScope temps(masm_);
-    Register scratch = temps.AcquireX();
+    // TODO(victorgomes): All registers, except kReturnRegister0 should be free.
+    // Add all free registers to the scratch scope before calling
+    // ExceptionHandlerTrampolineBuilder, instead of forcing x15 here.
+    Register scratch = x15;
 #elif V8_TARGET_ARCH_X64
     Register scratch = kScratchRegister;
 #else
