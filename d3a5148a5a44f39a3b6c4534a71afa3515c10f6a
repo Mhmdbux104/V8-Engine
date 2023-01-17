@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88237222_c0b843e6",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-17T09:54:27Z",
+      "side": 1,
+      "message": "This is something we could do, but for consistency I\u0027d leave it like the others for now. We have 9 \u0027with open\u0027 statements in this file in total. Should we change all of them?\n\nI\u0027m also not fully happy about the outcome. Is the new version really superior to the old? I don\u0027t find it more readable given the additional first parentheses needed.\n\nwith name.open() as f:\nis ok IMO, but\nwith (path / name).open() as f:\nis less readable IMO than\nwith open(path / name) as f:",
+      "parentUuid": "b574fc33_38c8ebc5",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 58
+      },
+      "revId": "d3a5148a5a44f39a3b6c4534a71afa3515c10f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27fb952f_0223c220",
         "filename": "tools/gcmole/gcmole.py",
         "patchSetId": 19
@@ -88,6 +112,30 @@
       "writtenOn": "2023-01-16T15:57:05Z",
       "side": 1,
       "message": "I think `readlines()` would work here.",
+      "range": {
+        "startLine": 80,
+        "startChar": 23,
+        "endLine": 80,
+        "endChar": 45
+      },
+      "revId": "d3a5148a5a44f39a3b6c4534a71afa3515c10f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ffbd3e_b37dee97",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-17T09:54:27Z",
+      "side": 1,
+      "message": "Oh this is all in one line. This splits by space. The strip() is probably unnecessary - I always include it defensively.",
+      "parentUuid": "27fb952f_0223c220",
       "range": {
         "startLine": 80,
         "startChar": 23,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c13735fa_70b218bb",
+        "filename": "tools/gcmole/gcmole_args.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-17T09:54:27Z",
+      "side": 1,
+      "message": "Yes!",
+      "parentUuid": "6e3fe24d_e17a4c82",
+      "range": {
+        "startLine": 18,
+        "startChar": 11,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "d3a5148a5a44f39a3b6c4534a71afa3515c10f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b129e64_ce020790",
@@ -134,6 +206,30 @@
       "writtenOn": "2023-01-16T15:57:05Z",
       "side": 1,
       "message": "nit: `Path.cwd()`",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "d3a5148a5a44f39a3b6c4534a71afa3515c10f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "563c9f7a_ccdd1902",
+        "filename": "tools/gcmole/gcmole_args.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-17T09:54:27Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1b129e64_ce020790",
       "range": {
         "startLine": 22,
         "startChar": 16,
@@ -167,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cfd25f7_5c5c1c7b",
+        "filename": "tools/gcmole/gcmole_args.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-17T09:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6f8e274_b43d8d9c",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "d3a5148a5a44f39a3b6c4534a71afa3515c10f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3ec17a5_04ae75e2",
@@ -190,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17231ecc_cbe9e0c3",
+        "filename": "tools/gcmole/gcmole_args.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-17T09:54:27Z",
+      "side": 1,
+      "message": "Done. Since I added one method now, I also added a main() method as it otherwise looks odd.",
+      "parentUuid": "c3ec17a5_04ae75e2",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "d3a5148a5a44f39a3b6c4534a71afa3515c10f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c337177_2876e1a5",
@@ -203,6 +347,30 @@
       "writtenOn": "2023-01-16T15:57:05Z",
       "side": 1,
       "message": "nit: `Path(__file__).parent.absolute()`",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 62
+      },
+      "revId": "d3a5148a5a44f39a3b6c4534a71afa3515c10f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "753a7c11_49710a2f",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-17T09:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c337177_2876e1a5",
       "range": {
         "startLine": 20,
         "startChar": 14,
@@ -250,6 +418,30 @@
       "side": 1,
       "message": "+1 for context manager and auto-cleanup.",
       "parentUuid": "4dcf9260_45cf7ae4",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 57
+      },
+      "revId": "d3a5148a5a44f39a3b6c4534a71afa3515c10f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c471595d_fc5488b9",
+        "filename": "tools/gcmole/gcmole_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-17T09:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bd3b806_5ab9c345",
       "range": {
         "startLine": 413,
         "startChar": 0,
