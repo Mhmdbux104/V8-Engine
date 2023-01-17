@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e354f8_099e6fa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-01-17T10:28:22Z",
+      "side": 1,
+      "message": "Thanks for your review! I\u0027ve updated this CL to address these comments.",
+      "parentUuid": "66eebe9e_6e04e2cf",
+      "revId": "24b4297d58bc9361d98ed9e25b53626c513361a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30826548_b4f2c2df",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-01-16T11:37:00Z",
       "side": 1,
       "message": "nit: here and below you could use `DCHECK_NOT_NULL`.",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 13
+      },
+      "revId": "24b4297d58bc9361d98ed9e25b53626c513361a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09be3bb0_0cbcad53",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-01-17T10:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30826548_b4f2c2df",
       "range": {
         "startLine": 166,
         "startChar": 4,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e525e2_8736427b",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-01-17T10:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe03a201_eb404e81",
+      "range": {
+        "startLine": 346,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 10
+      },
+      "revId": "24b4297d58bc9361d98ed9e25b53626c513361a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcbc4d7e_9ef4d24f",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "446e7f2b_7f84fc8d",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-01-17T10:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcbc4d7e_9ef4d24f",
+      "range": {
+        "startLine": 347,
+        "startChar": 7,
+        "endLine": 347,
+        "endChar": 49
+      },
+      "revId": "24b4297d58bc9361d98ed9e25b53626c513361a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22175966_50e86fa5",
@@ -117,6 +207,30 @@
       "writtenOn": "2023-01-16T11:37:00Z",
       "side": 1,
       "message": "Shouldn\u0027t that insert `*it` instead?",
+      "range": {
+        "startLine": 356,
+        "startChar": 23,
+        "endLine": 356,
+        "endChar": 27
+      },
+      "revId": "24b4297d58bc9361d98ed9e25b53626c513361a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5aa21a1_2079b6c3",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-01-17T10:28:22Z",
+      "side": 1,
+      "message": "Yes, I think you are right. Thanks for pointing out this mistake!",
+      "parentUuid": "22175966_50e86fa5",
       "range": {
         "startLine": 356,
         "startChar": 23,
