@@ -123,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f05e58b0_e19c9690",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-17T13:54:29Z",
+      "side": 1,
+      "message": "OK, thanks! Leaving it as it is for now. Won\u0027t oppose a clean-up in this direction, but I often lean towards the code that requires fewer structural characters (e.g. parens and dots...).",
+      "parentUuid": "3634c491_f742d44f",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 58
+      },
+      "revId": "d3a5148a5a44f39a3b6c4534a71afa3515c10f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27fb952f_0223c220",
