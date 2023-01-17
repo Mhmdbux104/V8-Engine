@@ -22,6 +22,30 @@
       },
       "revId": "713cf5dfa728b21c48f711fa63379c2741c6367d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "319b7966_11a4cb57",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-17T16:37:11Z",
+      "side": 1,
+      "message": "Fixed in crrev.com/c/4174078",
+      "parentUuid": "fbc33695_6a18419b",
+      "range": {
+        "startLine": 893,
+        "startChar": 19,
+        "endLine": 893,
+        "endChar": 20
+      },
+      "revId": "713cf5dfa728b21c48f711fa63379c2741c6367d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
