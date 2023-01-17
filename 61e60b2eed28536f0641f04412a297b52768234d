@@ -33,6 +33,24 @@
       "message": "Could we now keep the old version of StringBuilderConcatHelper including the array_length and without Hole logic?",
       "revId": "61e60b2eed28536f0641f04412a297b52768234d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfdd8139_6063d31b",
+        "filename": "src/strings/string-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-17T10:32:34Z",
+      "side": 1,
+      "message": "Oops, yes, thanks for pointing that out!",
+      "parentUuid": "ccb05e47_a5fce08e",
+      "revId": "61e60b2eed28536f0641f04412a297b52768234d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
