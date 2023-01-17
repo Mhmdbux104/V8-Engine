@@ -57,10 +57,22 @@ class V8_EXPORT_PRIVATE Stack final {
   void SaveContext(bool check_invariant = true);
   void ClearContext(bool check_invariant = true);
 
+  template <typename Callback>
+  void PushAllRegistersAndInvokeCallback(Callback callback,
+                                         bool check_invariant = true);
+
   void AddStackSegment(const void* start, const void* top);
   void ClearStackSegments();
 
+  using IterateStackCallback = void (*)(Stack*, void*, const void*);
+
  private:
+  void PushAllRegistersAndIterateStack(void*, IterateStackCallback);
+
+  template <typename Callback, bool check_invariant>
+  V8_NOINLINE static void PushAllRegistersAndInvokeCallbackImpl(
+      Stack* stack, void* argument, const void* stack_top);
+
   struct Context {
     // The following constant is architecture-specific.
 #if V8_HOST_ARCH_IA32
@@ -126,6 +138,42 @@ class V8_EXPORT_PRIVATE Stack final {
   };
   std::vector<StackSegments> inactive_stacks_;
 };
+
+// static
+template <typename Callback, bool check_invariant>
+V8_NOINLINE void Stack::PushAllRegistersAndInvokeCallbackImpl(
+    Stack* stack, void* argument, const void* stack_top) {
+  DCHECK_NOT_NULL(stack);
+  DCHECK_NOT_NULL(argument);
+  DCHECK_NOT_NULL(stack_top);
+  // Allocate the context and set the marker.
+  stack->context_ = std::make_unique<Stack::Context>(stack_top);
+  // TODO(v8:13493): Remove the template argument and the implication as soon as
+  // IsOnCurrentStack is compatible with stack switching.
+  DCHECK_IMPLIES(check_invariant, stack_top <= stack->stack_start_);
+  // Invoke the callback.
+  (*static_cast<Callback*>(argument))();
+  // Clear the context.
+  stack->context_.reset();
+}
+
+// TODO(v8:13493): Remove the second parameter as soon as IsOnCurrentStack is
+// compatible with stack switching.
+template <typename Callback>
+void Stack::PushAllRegistersAndInvokeCallback(Callback callback,
+                                              bool check_invariant) {
+  // Contexts can be nested but the marker and the registers are only saved on
+  // the first invocation.
+  if (context_) {
+    callback();
+  } else {
+    PushAllRegistersAndIterateStack(
+        &callback,
+        check_invariant
+            ? &PushAllRegistersAndInvokeCallbackImpl<Callback, true>
+            : &PushAllRegistersAndInvokeCallbackImpl<Callback, false>);
+  }
+}
 
 }  // namespace heap::base
 

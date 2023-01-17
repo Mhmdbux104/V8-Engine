@@ -28,6 +28,7 @@
 #include "src/common/globals.h"
 #include "src/heap/allocation-observer.h"
 #include "src/heap/allocation-result.h"
+#include "src/heap/base/stack.h"
 #include "src/heap/gc-callbacks.h"
 #include "src/heap/heap-allocator.h"
 #include "src/heap/marking-state.h"
@@ -1173,6 +1174,17 @@ class Heap {
   V8_EXPORT_PRIVATE void SetStackStart(void* stack_start);
 
   V8_EXPORT_PRIVATE ::heap::base::Stack& stack();
+
+  // TODO(v8:13493): This method will be removed as soon as context saving
+  // becomes compatible with stack switching.
+  template <typename Callback>
+  void PushAllRegistersAndInvokeCallback(Callback callback);
+
+  // TODO(v8:13493): This method will be removed as soon as context saving
+  // becomes compatible with stack switching.
+  template <typename Callback>
+  static void PushAllRegistersAndInvokeCallback(::heap::base::Stack* stack,
+                                                Callback callback);
 
   // ===========================================================================
   // Embedder roots optimizations. =============================================
@@ -2660,6 +2672,30 @@ class V8_EXPORT_PRIVATE V8_NODISCARD SaveStackContextScope {
   ::heap::base::Stack* stack_;
 };
 
+// TODO(v8:13493): This method will be removed as soon as context saving
+// becomes compatible with stack switching.
+template <typename Callback>
+void Heap::PushAllRegistersAndInvokeCallback(Callback callback) {
+  Heap::PushAllRegistersAndInvokeCallback(&stack(), callback);
+}
+
+// TODO(v8:13493): This method will be removed as soon as context saving
+// becomes compatible with stack switching.
+// static
+template <typename Callback>
+void Heap::PushAllRegistersAndInvokeCallback(::heap::base::Stack* stack,
+                                             Callback callback) {
+#if V8_ENABLE_WEBASSEMBLY
+  // TODO(v8:13493): Do not check the stack context invariant if WASM stack
+  // switching is enabled. This will be removed as soon as context saving
+  // becomes compatible with stack switching.
+  stack->PushAllRegistersAndInvokeCallback(
+      callback, !v8_flags.experimental_wasm_stack_switching);
+#else
+  stack->PushAllRegistersAndInvokeCallback(callback);
+#endif  // V8_ENABLE_WEBASSEMBLY
+}
+
 // Space iterator for iterating over all the paged spaces of the heap: Map
 // space, old space and code space. Returns each space in turn, and null when it
 // is done.
@@ -2711,7 +2747,6 @@ class V8_EXPORT_PRIVATE HeapObjectIterator {
   SpaceIterator* space_iterator_;
   // Object iterator for the space currently being iterated.
   std::unique_ptr<ObjectIterator> object_iterator_;
-  SaveStackContextScope stack_context_scope_;
 
   DISALLOW_GARBAGE_COLLECTION(no_heap_allocation_)
 };

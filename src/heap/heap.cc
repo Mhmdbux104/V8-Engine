@@ -1674,18 +1674,20 @@ bool Heap::CollectGarbage(AllocationSpace space,
 
   // Part 2: The main garbage collection phase.
   DisallowGarbageCollection no_gc_during_gc;
-
   size_t freed_global_handles = 0;
-  size_t committed_memory_before = collector == GarbageCollector::MARK_COMPACTOR
-                                       ? CommittedOldGenerationMemory()
-                                       : 0;
-  {
+
+  PushAllRegistersAndInvokeCallback([this, collector, gc_reason,
+                                     gc_callback_flags, &freed_global_handles,
+                                     collector_reason]() {
+    size_t committed_memory_before =
+        collector == GarbageCollector::MARK_COMPACTOR
+            ? CommittedOldGenerationMemory()
+            : 0;
     tracer()->StartObservablePause();
     VMState<GC> state(isolate());
     DevToolsTraceEventScope devtools_trace_event_scope(
         this, IsYoungGenerationCollector(collector) ? "MinorGC" : "MajorGC",
         GarbageCollectionReasonToString(gc_reason));
-    SaveStackContextScope stack_context_scope(&stack());
 
     GarbageCollectionPrologue(gc_reason, gc_callback_flags);
     {
@@ -1769,7 +1771,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
     } else {
       tracer()->StopFullCycleIfNeeded();
     }
-  }
+  });
 
   // Part 3: Invoke all callbacks which should happen after the actual garbage
   // collection is triggered. Note that these callbacks may trigger another
@@ -2391,22 +2393,22 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
   DCHECK(incremental_marking_->IsStopped());
   DCHECK_NOT_NULL(isolate()->global_safepoint());
 
-  SaveStackContextScope stack_context_scope(&stack());
+  PushAllRegistersAndInvokeCallback([this, gc_reason]() {
+    isolate()->global_safepoint()->IterateClientIsolates([](Isolate* client) {
+      client->heap()->FreeSharedLinearAllocationAreas();
 
-  isolate()->global_safepoint()->IterateClientIsolates([](Isolate* client) {
-    client->heap()->FreeSharedLinearAllocationAreas();
+      // As long as we need to iterate the client heap to find references into
+      // the shared heap, all client heaps need to be iterable.
+      client->heap()->MakeHeapIterable();
+    });
 
-    // As long as we need to iterate the client heap to find references into the
-    // shared heap, all client heaps need to be iterable.
-    client->heap()->MakeHeapIterable();
+    PerformGarbageCollection(GarbageCollector::MARK_COMPACTOR, gc_reason,
+                             nullptr);
   });
-
-  const GarbageCollector collector = GarbageCollector::MARK_COMPACTOR;
-  PerformGarbageCollection(collector, gc_reason, nullptr);
 
   tracer()->StopAtomicPause();
   tracer()->StopObservablePause();
-  tracer()->UpdateStatistics(collector);
+  tracer()->UpdateStatistics(GarbageCollector::MARK_COMPACTOR);
   tracer()->StopFullCycleIfNeeded();
 }
 
@@ -6400,18 +6402,20 @@ HeapObjectIterator::HeapObjectIterator(
       filtering_(filtering),
       filter_(nullptr),
       space_iterator_(nullptr),
-      object_iterator_(nullptr),
-      stack_context_scope_(&heap->stack()) {
-  heap_->MakeHeapIterable();
-  // Start the iteration.
-  space_iterator_ = new SpaceIterator(heap_);
-  switch (filtering_) {
-    case kFilterUnreachable:
-      filter_ = new UnreachableObjectsFilter(heap_);
-      break;
-    default:
-      break;
-  }
+      object_iterator_(nullptr) {
+  heap->PushAllRegistersAndInvokeCallback([this]() {
+    heap_->MakeHeapIterable();
+    // Start the iteration.
+    space_iterator_ = new SpaceIterator(heap_);
+    switch (filtering_) {
+      case kFilterUnreachable:
+        filter_ = new UnreachableObjectsFilter(heap_);
+        break;
+      default:
+        break;
+    }
+  });
+
   CHECK(space_iterator_->HasNext());
   object_iterator_ = space_iterator_->Next()->GetObjectIterator(heap_);
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) heap_->tp_heap_->ResetIterator();
