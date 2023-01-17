@@ -50,6 +50,24 @@
       "message": "Since this is global thing and not heap/isolate specific, should we do that in V8::Initialize instead? That\u0027s where we apply flag implications and free flags.",
       "revId": "690db5d843ea80bc54b580e0474c44f2c41637c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "274f74c5_e5eef6c0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5522,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-17T09:29:38Z",
+      "side": 1,
+      "message": "I put it in `Heap::InitializeOncePerProcess()` as that avoids a `DEPS` exception for the `heap/base/worklist.h` header outside of `heap/`.",
+      "parentUuid": "a97c0afa_afd58395",
+      "revId": "690db5d843ea80bc54b580e0474c44f2c41637c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
