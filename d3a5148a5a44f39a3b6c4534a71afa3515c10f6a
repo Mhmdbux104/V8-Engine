@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3634c491_f742d44f",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1133625
+      },
+      "writtenOn": "2023-01-17T13:49:46Z",
+      "side": 1,
+      "message": "No strong opinion here :), I prefer the more OOP methods on objects (but that\u0027s also not too pythonic in many places... aka `len(foo`)).",
+      "parentUuid": "88237222_c0b843e6",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 58
+      },
+      "revId": "d3a5148a5a44f39a3b6c4534a71afa3515c10f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27fb952f_0223c220",
         "filename": "tools/gcmole/gcmole.py",
         "patchSetId": 19
