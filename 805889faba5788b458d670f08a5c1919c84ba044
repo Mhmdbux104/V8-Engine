@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2c6473ee_9f8ec906",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-17T10:10:25Z",
+      "side": 1,
+      "message": "Added a comment here; not adding a tracking bug since it would contain just this CL (no further work expected in this area) and not much additional info.",
+      "parentUuid": "28203f92_fb3ee40f",
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6ca79fa3_36b31bd4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63cfc701_e9981591",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-17T10:10:25Z",
+      "side": 1,
+      "message": "Renamed to matchesCapacity and rewrote the comment.",
+      "parentUuid": "a15f459e_4f009f2d",
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68c855bc_869bb7b0",
@@ -82,6 +118,24 @@
       "writtenOn": "2023-01-17T08:57:47Z",
       "side": 1,
       "message": "s/Length/Capacity/`",
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b572ff_d3c4633a",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-17T10:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68c855bc_869bb7b0",
       "revId": "805889faba5788b458d670f08a5c1919c84ba044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec88fdd2_27aa4290",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-17T10:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e55c810d_de765d82",
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df80fcd8_366e80f1",
@@ -116,6 +188,24 @@
       "writtenOn": "2023-01-17T08:57:47Z",
       "side": 1,
       "message": "nit: int32_t* instead of auto to clarify",
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38089b92_b11f137c",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-17T10:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df80fcd8_366e80f1",
       "revId": "805889faba5788b458d670f08a5c1919c84ba044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +246,48 @@
         "endLine": 236,
         "endChar": 19
       },
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1451beb_e26135db",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-17T10:10:25Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "d5a4d17a_fd93798f",
+      "range": {
+        "startLine": 236,
+        "startChar": 13,
+        "endLine": 236,
+        "endChar": 19
+      },
+      "revId": "805889faba5788b458d670f08a5c1919c84ba044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35fe3d9f_772648ee",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-17T10:10:25Z",
+      "side": 1,
+      "message": "This part of the code is removed now; I\u0027ll need the real length here so transmitting it.",
+      "parentUuid": "07df5554_8c241a80",
       "revId": "805889faba5788b458d670f08a5c1919c84ba044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
