@@ -210,7 +210,7 @@ base::Optional<CodeDataContainer> FeedbackVector::GetOptimizedOsrCode(
   CodeDataContainer code_data_container =
       CodeDataContainer::cast(maybe_code->GetHeapObject());
   if (code_data_container.marked_for_deoptimization()) {
-    // Clear the cached Code object if deoptimized.
+    // Clear the cached InstructionStream object if deoptimized.
     // TODO(jgruber): Add tracing.
     Set(slot, HeapObjectReference::ClearedValue(isolate));
     return {};

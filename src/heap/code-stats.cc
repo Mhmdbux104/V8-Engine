@@ -32,7 +32,7 @@ void CodeStatistics::RecordCodeAndMetadataStatistics(HeapObject object,
     // Record code+metadata statistics.
     AbstractCode abstract_code = AbstractCode::cast(object);
     int size = abstract_code.SizeIncludingMetadata(cage_base);
-    if (abstract_code.IsCode(cage_base)) {
+    if (abstract_code.IsInstructionStream(cage_base)) {
       size += isolate->code_and_metadata_size();
       isolate->set_code_and_metadata_size(size);
     } else {
@@ -87,7 +87,7 @@ void CodeStatistics::CollectCodeStatistics(OldLargeObjectSpace* space,
 void CodeStatistics::ReportCodeStatistics(Isolate* isolate) {
   // Report code kind statistics
   int* code_kind_statistics = isolate->code_kind_statistics();
-  PrintF("\n   Code kind histograms: \n");
+  PrintF("\n   InstructionStream kind histograms: \n");
   for (int i = 0; i < kCodeKindCount; i++) {
     if (code_kind_statistics[i] > 0) {
       PrintF("     %-20s: %10d bytes\n",
@@ -99,7 +99,7 @@ void CodeStatistics::ReportCodeStatistics(Isolate* isolate) {
 
   // Report code and metadata statistics
   if (isolate->code_and_metadata_size() > 0) {
-    PrintF("Code size including metadata    : %10d bytes\n",
+    PrintF("InstructionStream size including metadata    : %10d bytes\n",
            isolate->code_and_metadata_size());
   }
   if (isolate->bytecode_and_metadata_size() > 0) {
@@ -111,7 +111,7 @@ void CodeStatistics::ReportCodeStatistics(Isolate* isolate) {
   CommentStatistic* comments_statistics =
       isolate->paged_space_comments_statistics();
   PrintF(
-      "Code comment statistics (\"   [ comment-txt   :    size/   "
+      "InstructionStream comment statistics (\"   [ comment-txt   :    size/   "
       "count  (average)\"):\n");
   for (int i = 0; i <= CommentStatistic::kMaxComments; i++) {
     const CommentStatistic& cs = comments_statistics[i];
@@ -204,9 +204,9 @@ void CodeStatistics::CollectCodeCommentStatistics(AbstractCode obj,
   // them in the stats.
   // Only process code objects for code comment statistics.
   PtrComprCageBase cage_base(isolate);
-  if (!obj.IsCode(cage_base)) return;
+  if (!obj.IsInstructionStream(cage_base)) return;
 
-  Code code = Code::cast(obj);
+  InstructionStream code = InstructionStream::cast(obj);
   CodeCommentsIterator cit(code.code_comments(), code.code_comments_size());
   int delta = 0;
   int prev_pc_offset = 0;

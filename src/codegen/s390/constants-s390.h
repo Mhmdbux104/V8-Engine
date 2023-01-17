@@ -1379,10 +1379,11 @@ using SixByteInstr = uint64_t;
   V(slgfr, SLGFR, 0xB91B) /* type = RRE   SUBTRACT LOGICAL (64<-32)  */        \
   V(msgfr, MSGFR, 0xB91C) /* type = RRE   MULTIPLY SINGLE (64<-32)  */         \
   V(dsgfr, DSGFR, 0xB91D) /* type = RRE   DIVIDE SINGLE (64<-32)  */           \
-  V(kmac, KMAC, 0xB91E) /* type = RRE   COMPUTE MESSAGE AUTHENTICATION CODE */ \
-  V(lrvr, LRVR, 0xB91F) /* type = RRE   LOAD REVERSED (32)  */                 \
-  V(cgr, CGR, 0xB920)   /* type = RRE   COMPARE (64)  */                       \
-  V(clgr, CLGR, 0xB921) /* type = RRE   COMPARE LOGICAL (64)  */               \
+  V(kmac, KMAC, 0xB91E)   /* type = RRE   COMPUTE MESSAGE AUTHENTICATION       \
+                             INSTRUCTION_STREAM */                             \
+  V(lrvr, LRVR, 0xB91F)   /* type = RRE   LOAD REVERSED (32)  */               \
+  V(cgr, CGR, 0xB920)     /* type = RRE   COMPARE (64)  */                     \
+  V(clgr, CLGR, 0xB921)   /* type = RRE   COMPARE LOGICAL (64)  */             \
   V(sturg, STURG, 0xB925) /* type = RRE   STORE USING REAL ADDRESS (64)  */    \
   V(lbr, LBR, 0xB926)     /* type = RRE   LOAD BYTE (32<-8)  */                \
   V(lhr, LHR, 0xB927)     /* type = RRE   LOAD HALFWORD (32<-16)  */           \

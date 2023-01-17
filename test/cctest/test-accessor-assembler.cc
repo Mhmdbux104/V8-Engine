@@ -41,7 +41,7 @@ void TestStubCacheOffsetCalculation(StubCache::Table table) {
     m.Return(m.SmiTag(result));
   }
 
-  Handle<Code> code = data.GenerateCode();
+  Handle<InstructionStream> code = data.GenerateCode();
   FunctionTester ft(code, kNumParams);
 
   Factory* factory = isolate->factory();
@@ -105,7 +105,7 @@ TEST(StubCacheSecondaryOffset) {
 
 namespace {
 
-Handle<Code> CreateCodeOfKind(CodeKind kind) {
+Handle<InstructionStream> CreateCodeOfKind(CodeKind kind) {
   Isolate* isolate(CcTest::InitIsolateOnce());
   CodeAssemblerTester data(isolate, kind);
   CodeStubAssembler m(data.state());
@@ -152,12 +152,12 @@ TEST(TryProbeStubCache) {
     m.Return(m.BooleanConstant(false));
   }
 
-  Handle<Code> code = data.GenerateCode();
+  Handle<InstructionStream> code = data.GenerateCode();
   FunctionTester ft(code, kNumParams);
 
   std::vector<Handle<Name>> names;
   std::vector<Handle<JSObject>> receivers;
-  std::vector<Handle<Code>> handlers;
+  std::vector<Handle<InstructionStream>> handlers;
 
   base::RandomNumberGenerator rand_gen(v8_flags.random_seed);
 
@@ -214,7 +214,7 @@ TEST(TryProbeStubCache) {
     int index = rand_gen.NextInt();
     Handle<Name> name = names[index % names.size()];
     Handle<JSObject> receiver = receivers[index % receivers.size()];
-    Handle<Code> handler = handlers[index % handlers.size()];
+    Handle<InstructionStream> handler = handlers[index % handlers.size()];
     stub_cache.Set(*name, receiver->map(),
                    MaybeObject::FromObject(ToCodeDataContainer(*handler)));
   }

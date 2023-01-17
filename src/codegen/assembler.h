@@ -177,8 +177,9 @@ struct V8_EXPORT_PRIVATE AssemblerOptions {
   // PC-relative call/jump instructions can be used for builtin to builtin
   // calls/tail calls. The embedded builtins blob generator also ensures that.
   // However, there are serializer tests, where we force isolate creation at
-  // runtime and at this point, Code space isn't restricted to a size s.t.
-  // PC-relative calls may be used. So, we fall back to an indirect mode.
+  // runtime and at this point, InstructionStream space isn't restricted to a
+  // size s.t. PC-relative calls may be used. So, we fall back to an indirect
+  // mode.
   // TODO(v8:11527): remove once kForMksnapshot is removed.
   bool use_pc_relative_calls_and_jumps_for_mksnapshot = false;
 

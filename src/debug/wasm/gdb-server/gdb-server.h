@@ -82,9 +82,10 @@ class GdbServer {
   uint32_t GetWasmData(uint32_t module_id, uint32_t offset, uint8_t* buffer,
                        uint32_t size);
 
-  // Reads {size} bytes, starting from the low dword of {address}, from the Code
-  // space of th Wasm module identified by high dword of {address}.
-  // Returns the number of bytes copied to {buffer}, or 0 is case of error.
+  // Reads {size} bytes, starting from the low dword of {address}, from the
+  // InstructionStream space of th Wasm module identified by high dword of
+  // {address}. Returns the number of bytes copied to {buffer}, or 0 is case of
+  // error.
   uint32_t GetWasmModuleBytes(wasm_addr_t address, uint8_t* buffer,
                               uint32_t size);
 

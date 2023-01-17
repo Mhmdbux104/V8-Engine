@@ -976,7 +976,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerHasNamedCase(
 // 1. Checks prototype validity cell.
 // 2. If |on_code_handler| is provided, then it checks if the sub handler is
 //    a smi or code and if it's a code then it calls |on_code_handler| to
-//    generate a code that handles Code handlers.
+//    generate a code that handles InstructionStream handlers.
 //    If |on_code_handler| is not provided, then only smi sub handler are
 //    expected.
 // 3. Does access check on lookup start object if
@@ -1095,7 +1095,8 @@ void AccessorAssembler::HandleLoadICProtoHandler(
     LoadAccessMode access_mode) {
   TNode<Smi> smi_handler = CAST(HandleProtoHandler<LoadHandler>(
       p, handler,
-      // Code sub-handlers are not expected in LoadICs, so no |on_code_handler|.
+      // InstructionStream sub-handlers are not expected in LoadICs, so no
+      // |on_code_handler|.
       nullptr,
       // on_found_on_lookup_start_object
       [=](TNode<PropertyDictionary> properties, TNode<IntPtrT> name_index) {
@@ -1784,7 +1785,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
   OnCodeHandler on_code_handler;
   if (support_elements == kSupportElements) {
-    // Code sub-handlers are expected only in KeyedStoreICs.
+    // InstructionStream sub-handlers are expected only in KeyedStoreICs.
     on_code_handler = [=](TNode<CodeDataContainer> code_handler) {
       // This is either element store or transitioning element store.
       Label if_element_store(this), if_transitioning_element_store(this);

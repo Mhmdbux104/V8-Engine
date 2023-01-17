@@ -509,7 +509,7 @@ void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
   if (chunk->executable() == EXECUTABLE) {
     rwx_write_scope.emplace(
         "We are going to modify the chunk's header, so ensure we have write "
-        "access to Code page headers");
+        "access to InstructionStream page headers");
   }
 
   DCHECK(chunk->IsFlagSet(MemoryChunk::UNREGISTERED));

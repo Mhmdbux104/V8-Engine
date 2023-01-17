@@ -35,7 +35,7 @@ inline LinkageLocation regloc(DoubleRegister reg, MachineType type) {
 std::ostream& operator<<(std::ostream& os, const CallDescriptor::Kind& k) {
   switch (k) {
     case CallDescriptor::kCallCodeObject:
-      os << "Code";
+      os << "InstructionStream";
       break;
     case CallDescriptor::kCallJSFunction:
       os << "JS";

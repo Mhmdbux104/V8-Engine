@@ -256,7 +256,7 @@ class FeedbackVector
   inline void reset_osr_state();
 
   inline CodeDataContainer optimized_code() const;
-  // Whether maybe_optimized_code contains a cached Code object.
+  // Whether maybe_optimized_code contains a cached InstructionStream object.
   inline bool has_optimized_code() const;
 
   inline bool log_next_execution() const;
@@ -275,7 +275,7 @@ class FeedbackVector
   void ClearOptimizedCode();
 
   // Optimized OSR'd code is cached in JumpLoop feedback vector slots. The
-  // slots either contain a Code object or the ClearedValue.
+  // slots either contain a InstructionStream object or the ClearedValue.
   inline base::Optional<CodeDataContainer> GetOptimizedOsrCode(
       Isolate* isolate, FeedbackSlot slot);
   void SetOptimizedOsrCode(FeedbackSlot slot, CodeDataContainer code);
