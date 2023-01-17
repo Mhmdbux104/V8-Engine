@@ -56,6 +56,30 @@
       },
       "revId": "603d437b3aa00a3e74e457c1ccee4ebfbf4f7d9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc44e337_91975826",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-01-17T10:29:20Z",
+      "side": 1,
+      "message": "I wanted to future proof it for larger than 64bit alignments, but failed. Changed it to checking `kObjectAlignment % 8 \u003d\u003d 0` instead.",
+      "parentUuid": "0f487faf_3e9b664f",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 63
+      },
+      "revId": "603d437b3aa00a3e74e457c1ccee4ebfbf4f7d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
