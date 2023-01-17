@@ -63,6 +63,30 @@
       },
       "revId": "a47e48feb1cf11aac9c5f4d8758b781b7d0d8172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2276b3a2_f6a9f8db",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-17T12:25:10Z",
+      "side": 1,
+      "message": "Thanks for pointing this out. The available registers should be {allocatable} - {ExceptionPhi targets}.\nNote that we don\u0027t need to specialise the kReturnRegister0.",
+      "parentUuid": "0c737ec5_23de2808",
+      "range": {
+        "startLine": 478,
+        "startChar": 4,
+        "endLine": 478,
+        "endChar": 41
+      },
+      "revId": "a47e48feb1cf11aac9c5f4d8758b781b7d0d8172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
