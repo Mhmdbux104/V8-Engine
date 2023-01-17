@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb080bc_ee688065",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-17T10:45:07Z",
+      "side": 1,
+      "message": "Obsolete.",
+      "parentUuid": "f93170ba_3e360846",
+      "revId": "f61da944e4fb1de3c44b5fc5e52c150307af459e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd3f6167_64306804",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "Not sure how useful this macro is. It doesn\u0027t make the code shorter and can get mixed up with `TRACE_IF`.",
       "parentUuid": "dd3f6167_64306804",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "f61da944e4fb1de3c44b5fc5e52c150307af459e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e913eb83_6abe6c1d",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-17T10:45:07Z",
+      "side": 1,
+      "message": "Good point. Removed.",
+      "parentUuid": "07688311_f354d0bd",
       "range": {
         "startLine": 84,
         "startChar": 0,

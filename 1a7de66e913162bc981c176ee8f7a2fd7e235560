@@ -33,6 +33,24 @@
       "message": "Sorry if this is a silly C++ question, but why have subclasses at all if we are passing the tracer as a parameter anyway?",
       "revId": "1a7de66e913162bc981c176ee8f7a2fd7e235560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f28d29a_ea696514",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-17T10:45:07Z",
+      "side": 1,
+      "message": "So before my change it\u0027s for being able to forward declare which wouldn\u0027t work for a template.\nNow, as mentioned in the `TODO` above, there isn\u0027t any need for this sub-class anymore.\nHowever, it also makes sense to then move the class to the cc file and I don\u0027t want to mix code changes with huge code moves as it would be hard to review.\nMy plan is to upload a follow-up CL that just moves the code and gets rid of this extra subclass.",
+      "parentUuid": "7e634e90_aaa13525",
+      "revId": "1a7de66e913162bc981c176ee8f7a2fd7e235560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
