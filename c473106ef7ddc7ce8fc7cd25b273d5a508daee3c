@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63af5a5_3201cf7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-01-17T20:03:36Z",
+      "side": 1,
+      "message": "\u003e Sorry for the long delay\n\nNo worries, I hope you had a nice vacation! And thanks for the thoughtful response 😊.\n\n\u003e What if we hook the \"removePotentiallyLeakydata\" call to the \"context destroyed\" event instead?\n\nOh, there is already a function V8ConsoleMessageStorage::contextDestroyed which does exactly this. It wasn\u0027t being called, but I now see that you already fixed that bug via https://crrev.com/c/chromium/src/+/3975691 . I guess I was just working with an out-of-date version of the code when I verified the repro steps from chromium:1355615. I\u0027ll close this bug as a duplicate of the one you already fixed.",
+      "parentUuid": "97983c89_f22a4cd6",
+      "revId": "c473106ef7ddc7ce8fc7cd25b273d5a508daee3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afd63238_9ab527e0",
