@@ -43,6 +43,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c4a011c_7c752bc7",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-17T11:42:07Z",
+      "side": 1,
+      "message": "nit: Superfluous \\ before \\# ?",
+      "range": {
+        "startLine": 63,
+        "startChar": 21,
+        "endLine": 63,
+        "endChar": 22
+      },
+      "revId": "c5229866e00b44f43fafb591bed2a1394fa1f48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eadcc957_49dcb6a7",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-17T11:42:07Z",
+      "side": 1,
+      "message": "The default of -1 is odd. That means per default we always cut off the last item. Is this ever executed and does it make sense?",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 20
+      },
+      "revId": "c5229866e00b44f43fafb591bed2a1394fa1f48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8266461f_43ebe654",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-17T11:42:07Z",
+      "side": 1,
+      "message": "Do we have coverage for this? I\u0027m not finding this in typical tsan traces. Do you have an example in our test data?",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 59
+      },
+      "revId": "c5229866e00b44f43fafb591bed2a1394fa1f48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c14a92_fc096f68",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-17T11:42:07Z",
+      "side": 1,
+      "message": "Intuitively I\u0027d say that this should be split_frame[start_log:] wdyt? Any reason where it makes sens to iterate over the items before? Then of course the idx moves. \nSo maybe we should do before this line something like:\nsplit_frame \u003d split_frame[start_log:]",
+      "range": {
+        "startLine": 69,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 46
+      },
+      "revId": "c5229866e00b44f43fafb591bed2a1394fa1f48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd9ee148_5d123bd3",
         "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
         "patchSetId": 2
