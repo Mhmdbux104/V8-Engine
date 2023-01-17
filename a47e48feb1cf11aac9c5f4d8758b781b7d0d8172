@@ -111,6 +111,30 @@
       },
       "revId": "a47e48feb1cf11aac9c5f4d8758b781b7d0d8172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c735ee_e52bdee5",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-17T13:11:55Z",
+      "side": 1,
+      "message": "Okay, here\u0027s another solution: we need 2 register in EmitMaterialisationsAndPushResults, we can delay removing the scratch register from the scope until it is used.\nEmitMoves and EmitPopMaterialisedResults should not need more than 1 scratch register (since it is just a load). Wdyt?",
+      "parentUuid": "094b65d5_ff4aace6",
+      "range": {
+        "startLine": 478,
+        "startChar": 4,
+        "endLine": 478,
+        "endChar": 41
+      },
+      "revId": "a47e48feb1cf11aac9c5f4d8758b781b7d0d8172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
