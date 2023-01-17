@@ -477,6 +477,18 @@ class ExceptionHandlerTrampolineBuilder {
 #ifdef V8_TARGET_ARCH_ARM64
     UseScratchRegisterScope temps(masm_);
     Register scratch = temps.AcquireX();
+    // All allocatable registers excepts the ExceptionPhi targets should be
+    // free.
+    RegList free = kAllocatableGeneralRegisters;
+    // TODO(victorgomes): Make this code generic when we have maglev scratch
+    // scopes and check if it is safe to merge this computation in RecordMoves.
+    for (Phi* phi : *catch_block->phis()) {
+      const ValueLocation& target = phi->result();
+      if (target.IsGeneralRegister()) {
+        free.clear(target.AssignedGeneralRegister());
+      }
+    }
+    temps.Include(CPURegList(kXRegSizeInBits, free));
 #elif V8_TARGET_ARCH_X64
     Register scratch = kScratchRegister;
 #else
