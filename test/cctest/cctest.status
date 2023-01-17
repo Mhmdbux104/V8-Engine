@@ -959,7 +959,7 @@
   'test-heap/LeakNativeContextViaMapProto': [SKIP],
   'test-heap/LiveBytes': [SKIP],
   'test-heap/MonomorphicStaysMonomorphicAfterGC': [SKIP],
-  'test-heap/NextCodeLinkInCodeDataContainerIsCleared': [SKIP],
+  'test-heap/NextCodeLinkInCodeIsCleared': [SKIP],
   'test-heap/NextCodeLinkIsWeak': [SKIP],
   'test-heap/NextCodeLinkIsWeak2': [SKIP],
   'test-heap/ObjectsInEagerlyDeoptimizedCodeAreWeak': [SKIP],
