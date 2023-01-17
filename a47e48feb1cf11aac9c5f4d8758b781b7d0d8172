@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd034b2_a3e6dd9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-17T10:58:12Z",
+      "side": 1,
+      "message": "PTAL! I am kind of glad we removed kScratchRegister, it would have been difficult to debug this!",
+      "revId": "a47e48feb1cf11aac9c5f4d8758b781b7d0d8172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
