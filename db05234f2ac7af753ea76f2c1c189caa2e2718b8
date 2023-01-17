@@ -63,6 +63,30 @@
       },
       "revId": "db05234f2ac7af753ea76f2c1c189caa2e2718b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce10cc92_6d99ffbc",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 6
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-17T09:21:30Z",
+      "side": 1,
+      "message": "Yea, we\u0027re in the process of replacing all of goma. So there won\u0027t be a use of it in the future. The compile artifacts from both systems should be equal (there was a checker for that running for a while). Compilation duration might differ slightly, but it already varies a lot from build to build.",
+      "parentUuid": "9f7a6b40_313a51e5",
+      "range": {
+        "startLine": 692,
+        "startChar": 19,
+        "endLine": 692,
+        "endChar": 39
+      },
+      "revId": "db05234f2ac7af753ea76f2c1c189caa2e2718b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
