@@ -1046,7 +1046,6 @@ void Sweeper::AddNewSpacePage(Page* page) {
 void Sweeper::AddPromotedPageForIteration(MemoryChunk* chunk) {
   DCHECK(chunk->owner_identity() == OLD_SPACE ||
          chunk->owner_identity() == LO_SPACE);
-  base::MutexGuard guard(&promoted_pages_iteration_mutex_);
   DCHECK_IMPLIES(v8_flags.concurrent_sweeping,
                  !job_handle_ || !job_handle_->IsValid());
   DCHECK_GE(chunk->area_size(),
@@ -1069,6 +1068,7 @@ void Sweeper::AddPromotedPageForIteration(MemoryChunk* chunk) {
         chunk, &local_pretenuring_feedback_,
         &snapshot_old_to_new_remembered_sets_);
   } else {
+    base::MutexGuard guard(&promoted_pages_iteration_mutex_);
     sweeping_list_for_promoted_page_iteration_.push_back(chunk);
     promoted_pages_for_iteration_count_++;
   }
