@@ -86,6 +86,24 @@
       "parentUuid": "3a606d55_98fce20a",
       "revId": "462bd29dbf9d4ebb606f8958a50e8016e067f641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c75a9a5_74e8d3ca",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4516,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-01-17T09:21:11Z",
+      "side": 1,
+      "message": "I agree, pending allocation should bail out in this case. Seems like https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-inlining-heuristic.cc;l\u003d230;drc\u003d56ded55dde787e09c78ae111813b020451b1a382;bpv\u003d1;bpt\u003d1?q\u003dsrc%2Fcompiler%2Fjs-inlining-heuristic.cc:230\u0026ss\u003dchromium%2Fchromium%2Fsrc is loading the code object from the JSFunction with kAssumeMemoryFence: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/heap-refs.cc;l\u003d2209;drc\u003d56ded55dde787e09c78ae111813b020451b1a382;bpv\u003d1;bpt\u003d1. That seems to make the heap broker not use Heap::IsPendingAllocation: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/heap-refs.cc;l\u003d1011;drc\u003d56ded55dde787e09c78ae111813b020451b1a382;bpv\u003d1;bpt\u003d1. Could indeed be that a publishing store is missing here. Could be that it is not a coincidence that this happens with Maglev, there is a relaxed store here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-concurrent-dispatcher.cc;l\u003d121;drc\u003d56ded55dde787e09c78ae111813b020451b1a382;bpv\u003d1;bpt\u003d1?q\u003dMaglevCompilationJob::FinalizeJobImpl\u0026ss\u003dchromium%2Fchromium%2Fsrc. @Leszek: Could it be that this store should be a publishing one?",
+      "parentUuid": "d504dbc0_e1c83a53",
+      "revId": "462bd29dbf9d4ebb606f8958a50e8016e067f641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
