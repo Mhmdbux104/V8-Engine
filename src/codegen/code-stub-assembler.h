@@ -122,6 +122,9 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
     ShadowRealmImportValueFulfilledSFI)                                        \
   V(StringIteratorProtector, string_iterator_protector,                        \
     StringIteratorProtector)                                                   \
+  V(NumberStringPrototypeNoReplaceProtector,                                   \
+    number_string_prototype_no_replace_protector,                              \
+    NumberStringPrototypeNoReplaceProtector)                                   \
   V(TypedArraySpeciesProtector, typed_array_species_protector,                 \
     TypedArraySpeciesProtector)
 
@@ -2694,6 +2697,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsTypedArraySpeciesProtectorCellInvalid();
   TNode<BoolT> IsRegExpSpeciesProtectorCellInvalid();
   TNode<BoolT> IsPromiseSpeciesProtectorCellInvalid();
+  TNode<BoolT> IsNumberStringPrototypeNoReplaceProtectorCellInvalid();
 
   TNode<IntPtrT> LoadBasicMemoryChunkFlags(TNode<HeapObject> object);
 

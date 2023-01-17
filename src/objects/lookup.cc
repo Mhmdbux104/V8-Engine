@@ -324,6 +324,13 @@ void LookupIterator::InternalUpdateProtector(Isolate* isolate,
         receiver->IsJSPromisePrototype()) {
       Protectors::InvalidatePromiseThenLookupChain(isolate);
     }
+  } else if (*name == roots.replace_symbol()) {
+    // This check is not quite precise, but prototypes that are
+    // JSPrimitiveWrapper themselves should be sufficiently rare.
+    if ((receiver->IsJSPrimitiveWrapper() &&
+         receiver->map().is_prototype_map())) {
+      Protectors::InvalidateNumberStringPrototypeNoReplace(isolate);
+    }
   }
 }
 
