@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "603d437b3aa00a3e74e457c1ccee4ebfbf4f7d9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e04d659_db036381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-17T09:03:31Z",
+      "side": 1,
+      "message": "Really nice! LGTM!",
+      "revId": "603d437b3aa00a3e74e457c1ccee4ebfbf4f7d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f487faf_3e9b664f",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-17T09:03:31Z",
+      "side": 1,
+      "message": "Nit: why not just `kChunk \u003d kObjectAlignment` ?\nTogether with the static_assert in 314. That should be the same thing right?",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 63
+      },
+      "revId": "603d437b3aa00a3e74e457c1ccee4ebfbf4f7d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
