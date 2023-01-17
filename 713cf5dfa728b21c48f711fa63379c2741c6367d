@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc33695_6a18419b",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-17T15:23:45Z",
+      "side": 1,
+      "message": "\u0027r\u0027",
+      "range": {
+        "startLine": 893,
+        "startChar": 19,
+        "endLine": 893,
+        "endChar": 20
+      },
+      "revId": "713cf5dfa728b21c48f711fa63379c2741c6367d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
