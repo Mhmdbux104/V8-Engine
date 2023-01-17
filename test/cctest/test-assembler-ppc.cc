@@ -60,7 +60,7 @@ TEST(0) {
 
   CodeDesc desc;
   assm.GetCode(isolate, &desc);
-  Handle<Code> code =
+  Handle<InstructionStream> code =
       Factory::CodeBuilder(isolate, desc, CodeKind::FOR_TESTING).Build();
 #ifdef DEBUG
   code->Print();
@@ -96,7 +96,7 @@ TEST(1) {
 
   CodeDesc desc;
   assm.GetCode(isolate, &desc);
-  Handle<Code> code =
+  Handle<InstructionStream> code =
       Factory::CodeBuilder(isolate, desc, CodeKind::FOR_TESTING).Build();
 #ifdef DEBUG
   code->Print();
@@ -144,7 +144,7 @@ TEST(2) {
 
   CodeDesc desc;
   assm.GetCode(isolate, &desc);
-  Handle<Code> code =
+  Handle<InstructionStream> code =
       Factory::CodeBuilder(isolate, desc, CodeKind::FOR_TESTING).Build();
 #ifdef DEBUG
   code->Print();
@@ -213,7 +213,7 @@ TEST(3) {
 
   CodeDesc desc;
   assm.GetCode(isolate, &desc);
-  Handle<Code> code =
+  Handle<InstructionStream> code =
       Factory::CodeBuilder(isolate, desc, CodeKind::FOR_TESTING).Build();
 #ifdef DEBUG
   code->Print();
@@ -328,10 +328,10 @@ TEST(4) {
     Object code = isolate->heap()->CreateCode(
         desc,
         CodeKind::FOR_TESTING,
-        Handle<Code>())->ToObjectChecked();
-    CHECK(code->IsCode());
+        Handle<InstructionStream>())->ToObjectChecked();
+    CHECK(code->IsInstructionStream());
 #ifdef DEBUG
-    Code::cast(code)->Print();
+    InstructionStream::cast(code)->Print();
 #endif
     auto f = GeneratedCode<F_piiii>::FromCode(*code);
     t.a = 1.5;
@@ -388,10 +388,10 @@ TEST(5) {
     Object code = isolate->heap()->CreateCode(
         desc,
         CodeKind::FOR_TESTING,
-        Handle<Code>())->ToObjectChecked();
-    CHECK(code->IsCode());
+        Handle<InstructionStream>())->ToObjectChecked();
+    CHECK(code->IsInstructionStream());
 #ifdef DEBUG
-    Code::cast(code)->Print();
+    InstructionStream::cast(code)->Print();
 #endif
     auto f = GeneratedCode<F_iiiii>::FromCode(*code);
     int res = reinterpret_cast<int>(f.Call(0xAAAAAAAA, 0, 0, 0, 0));
@@ -423,10 +423,10 @@ TEST(6) {
     Object code = isolate->heap()->CreateCode(
         desc,
         CodeKind::FOR_TESTING,
-        Handle<Code>())->ToObjectChecked();
-    CHECK(code->IsCode());
+        Handle<InstructionStream>())->ToObjectChecked();
+    CHECK(code->IsInstructionStream());
 #ifdef DEBUG
-    Code::cast(code)->Print();
+    InstructionStream::cast(code)->Print();
 #endif
     auto f = GeneratedCode<F_iiiii>::FromCode(*code);
     int res = reinterpret_cast<int>(f.Call(0xFFFF, 0, 0, 0, 0));
@@ -498,10 +498,10 @@ static void TestRoundingMode(VCVTTypes types,
     Object code = isolate->heap()->CreateCode(
         desc,
         CodeKind::FOR_TESTING,
-        Handle<Code>())->ToObjectChecked();
-    CHECK(code->IsCode());
+        Handle<InstructionStream>())->ToObjectChecked();
+    CHECK(code->IsInstructionStream());
 #ifdef DEBUG
-    Code::cast(code)->Print();
+    InstructionStream::cast(code)->Print();
 #endif
     auto f = GeneratedCode<F_iiiii>::FromCode(*code);
     int res = reinterpret_cast<int>(f.Call(0, 0, 0, 0, 0));
@@ -685,10 +685,10 @@ TEST(8) {
     Object code = isolate->heap()->CreateCode(
         desc,
         CodeKind::FOR_TESTING,
-        Handle<Code>())->ToObjectChecked();
-    CHECK(code->IsCode());
+        Handle<InstructionStream>())->ToObjectChecked();
+    CHECK(code->IsInstructionStream());
 #ifdef DEBUG
-    Code::cast(code)->Print();
+    InstructionStream::cast(code)->Print();
 #endif
     auto fn = GeneratedCode<F_ppiii>::FromCode(*code);
     d.a = 1.1;
@@ -800,10 +800,10 @@ TEST(9) {
     Object code = isolate->heap()->CreateCode(
         desc,
         CodeKind::FOR_TESTING,
-        Handle<Code>())->ToObjectChecked();
-    CHECK(code->IsCode());
+        Handle<InstructionStream>())->ToObjectChecked();
+    CHECK(code->IsInstructionStream());
 #ifdef DEBUG
-    Code::cast(code)->Print();
+    InstructionStream::cast(code)->Print();
 #endif
     auto fn = GeneratedCode<F_ppiii>::FromCode(*code);
     d.a = 1.1;
@@ -911,10 +911,10 @@ TEST(10) {
     Object code = isolate->heap()->CreateCode(
         desc,
         CodeKind::FOR_TESTING,
-        Handle<Code>())->ToObjectChecked();
-    CHECK(code->IsCode());
+        Handle<InstructionStream>())->ToObjectChecked();
+    CHECK(code->IsInstructionStream());
 #ifdef DEBUG
-    Code::cast(code)->Print();
+    InstructionStream::cast(code)->Print();
 #endif
     auto fn = GeneratedCode<F_ppiii>::FromCode(*code);
     d.a = 1.1;
@@ -1008,10 +1008,10 @@ TEST(11) {
   Object code = isolate->heap()->CreateCode(
       desc,
       CodeKind::FOR_TESTING,
-      Handle<Code>())->ToObjectChecked();
-  CHECK(code->IsCode());
+      Handle<InstructionStream>())->ToObjectChecked();
+  CHECK(code->IsInstructionStream());
 #ifdef DEBUG
-  Code::cast(code)->Print();
+  InstructionStream::cast(code)->Print();
 #endif
   auto f = GeneratedCode<F_piiii>::FromCode(*code);
   f.Call(&i, 0, 0, 0, 0);
@@ -1072,7 +1072,7 @@ TEST(WordSizedVectorInstructions) {
 
   CodeDesc desc;
   assm.GetCode(isolate, &desc);
-  Handle<Code> code =
+  Handle<InstructionStream> code =
       Factory::CodeBuilder(isolate, desc, CodeKind::FOR_TESTING).Build();
 #ifdef DEBUG
   code->Print();

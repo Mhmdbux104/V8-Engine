@@ -22,13 +22,13 @@ int32_t GenAndRunTest(Func test_generator) {
 
   CodeDesc desc;
   assm.GetCode(isolate, &desc);
-  Handle<Code> code =
+  Handle<InstructionStream> code =
       Factory::CodeBuilder(isolate, desc, CodeKind::FOR_TESTING).Build();
   auto f = GeneratedCode<int32_t()>::FromCode(*code);
   return f.Call();
 }
 
-Handle<Code> AssembleCodeImpl(Func assemble) {
+Handle<InstructionStream> AssembleCodeImpl(Func assemble) {
   Isolate* isolate = CcTest::i_isolate();
   MacroAssembler assm(isolate, CodeObjectRequired::kYes);
 
@@ -37,7 +37,7 @@ Handle<Code> AssembleCodeImpl(Func assemble) {
 
   CodeDesc desc;
   assm.GetCode(isolate, &desc);
-  Handle<Code> code =
+  Handle<InstructionStream> code =
       Factory::CodeBuilder(isolate, desc, CodeKind::FOR_TESTING).Build();
   if (v8_flags.print_code) {
     code->Print();
