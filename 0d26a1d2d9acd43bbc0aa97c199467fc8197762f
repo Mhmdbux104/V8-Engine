@@ -69,6 +69,24 @@
       "parentUuid": "183cf976_5c291510",
       "revId": "0d26a1d2d9acd43bbc0aa97c199467fc8197762f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe59113_a8110422",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-01-17T09:18:47Z",
+      "side": 1,
+      "message": "Hi @tobias, I added an example of this optimization in the design doc at the \"Apply jump threading optimize for blocks with frame deconstruction flag\" section. Please refer to this link: https://docs.google.com/document/d/1SpO7Kw4e6CnCesFT118MUnCufUHZDy3QaVSymcci5jE/edit#heading\u003dh.lbxern5vrww1\nThanks!",
+      "parentUuid": "24b90b05_55605fac",
+      "revId": "0d26a1d2d9acd43bbc0aa97c199467fc8197762f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
