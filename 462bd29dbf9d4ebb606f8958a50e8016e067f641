@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "462bd29dbf9d4ebb606f8958a50e8016e067f641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07602c0_531e9533",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4516,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-17T07:20:45Z",
+      "side": 1,
+      "message": "The race looks like the compiler reaches into a zapped code object. Why is that fine?",
+      "revId": "462bd29dbf9d4ebb606f8958a50e8016e067f641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
