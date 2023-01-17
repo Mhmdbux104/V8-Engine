@@ -13,10 +13,11 @@ namespace internal {
 
 template <typename sinkchar>
 void StringBuilderConcatHelper(String special, sinkchar* sink,
-                               FixedArray fixed_array, int array_length) {
+                               FixedArray fixed_array) {
   DisallowGarbageCollection no_gc;
   int position = 0;
-  for (int i = 0; i < array_length; i++) {
+  int array_capacity = fixed_array.length();
+  for (int i = 0; i < array_capacity; i++) {
     Object element = fixed_array.get(i);
     if (element.IsSmi()) {
       // Smi encoding of position and length.
@@ -36,29 +37,32 @@ void StringBuilderConcatHelper(String special, sinkchar* sink,
       }
       String::WriteToFlat(special, sink + position, pos, len);
       position += len;
-    } else {
+    } else if (element.IsString()) {
       String string = String::cast(element);
       int element_length = string.length();
       String::WriteToFlat(string, sink + position, 0, element_length);
       position += element_length;
+    } else {
+      DCHECK(element.IsTheHole());
+      // No more elements.
+      break;
     }
   }
 }
 
 template void StringBuilderConcatHelper<uint8_t>(String special, uint8_t* sink,
-                                                 FixedArray fixed_array,
-                                                 int array_length);
+                                                 FixedArray fixed_array);
 
 template void StringBuilderConcatHelper<base::uc16>(String special,
                                                     base::uc16* sink,
-                                                    FixedArray fixed_array,
-                                                    int array_length);
+                                                    FixedArray fixed_array);
 
 int StringBuilderConcatLength(int special_length, FixedArray fixed_array,
-                              int array_length, bool* one_byte) {
+                              bool* one_byte) {
   DisallowGarbageCollection no_gc;
   int position = 0;
-  for (int i = 0; i < array_length; i++) {
+  int array_capacity = fixed_array.length();
+  for (int i = 0; i < array_capacity; i++) {
     int increment = 0;
     Object elt = fixed_array.get(i);
     if (elt.IsSmi()) {
@@ -75,7 +79,7 @@ int StringBuilderConcatLength(int special_length, FixedArray fixed_array,
         len = -smi_value;
         // Get the position and check that it is a positive smi.
         i++;
-        if (i >= array_length) return -1;
+        if (i >= array_capacity) return -1;
         Object next_smi = fixed_array.get(i);
         if (!next_smi.IsSmi()) return -1;
         pos = Smi::ToInt(next_smi);
@@ -92,6 +96,9 @@ int StringBuilderConcatLength(int special_length, FixedArray fixed_array,
       if (*one_byte && !element.IsOneByteRepresentation()) {
         *one_byte = false;
       }
+    } else if (elt.IsTheHole()) {
+      // No more elements.
+      break;
     } else {
       return -1;
     }
@@ -203,8 +210,7 @@ MaybeHandle<String> ReplacementStringBuilder::ToString() {
 
     DisallowGarbageCollection no_gc;
     uint8_t* char_buffer = seq->GetChars(no_gc);
-    StringBuilderConcatHelper(*subject_, char_buffer, *array_builder_.array(),
-                              array_builder_.length());
+    StringBuilderConcatHelper(*subject_, char_buffer, *array_builder_.array());
     joined_string = Handle<String>::cast(seq);
   } else {
     // Two-byte.
@@ -215,8 +221,7 @@ MaybeHandle<String> ReplacementStringBuilder::ToString() {
 
     DisallowGarbageCollection no_gc;
     base::uc16* char_buffer = seq->GetChars(no_gc);
-    StringBuilderConcatHelper(*subject_, char_buffer, *array_builder_.array(),
-                              array_builder_.length());
+    StringBuilderConcatHelper(*subject_, char_buffer, *array_builder_.array());
     joined_string = Handle<String>::cast(seq);
   }
   return joined_string;
