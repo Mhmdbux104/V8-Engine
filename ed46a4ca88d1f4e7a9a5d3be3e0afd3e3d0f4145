@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "ed46a4ca88d1f4e7a9a5d3be3e0afd3e3d0f4145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "799030af_0c1116d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-17T18:44:11Z",
+      "side": 1,
+      "message": "LGTM from my side, but please bear with me for not looking deeply into src/compiler/backend/x64/code-generator-x64.cc, as I\u0027m mostly unfamiliar with the context. Two questions to ensure the CL works well:\n1) do we have extensive tests covering the refactored instructions?\n2) could you also wait for approval from Deepti?",
+      "revId": "ed46a4ca88d1f4e7a9a5d3be3e0afd3e3d0f4145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
