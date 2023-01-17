@@ -179,23 +179,30 @@ void Stack::IteratePointers(StackVisitor* visitor) const {
   IterateUnsafeStackIfNecessary(visitor);
 }
 
-namespace {
+namespace assembly {
+
 // Function with architecture-specific implementation:
 // Saves all callee-saved registers in the specified buffer.
 extern "C" void SaveCalleeSavedRegisters(intptr_t* buffer);
 
-#ifdef DEBUG
+// Function with architecture-specific implementation:
+// Pushes all callee-saved registers to the stack and invokes the callback,
+// passing the supplied pointers (stack and argument) and the intended stack
+// marker.
+extern "C" void PushAllRegistersAndIterateStack(
+    Stack* stack, void* argument, Stack::IterateStackCallback funcptr);
 
-bool IsOnCurrentStack(const void* ptr) {
+}  // namespace assembly
+
+#ifdef DEBUG
+// static
+bool Stack::IsOnCurrentStack(const void* ptr) {
   DCHECK_NOT_NULL(ptr);
   const void* current_stack_start = v8::base::Stack::GetStackStart();
   const void* current_stack_top = v8::base::Stack::GetCurrentStackPosition();
   return ptr <= current_stack_start && ptr >= current_stack_top;
 }
-
 #endif  // DEBUG
-
-}  // namespace
 
 void Stack::SaveContext(bool check_invariant) {
   // TODO(v8:13493): Remove the method's parameter and the implication as soon
@@ -214,9 +221,8 @@ void Stack::SaveContext(bool check_invariant) {
   // TODO(v8:13493): Remove the implication as soon as IsValidMarker is
   // compatible with stack switching.
   DCHECK_IMPLIES(check_invariant, stack_top <= stack_start_);
-  context_->stack_marker = stack_top;
   // Save the registers.
-  SaveCalleeSavedRegisters(context_->registers.data());
+  assembly::SaveCalleeSavedRegisters(context_->registers.data());
 }
 
 void Stack::ClearContext(bool check_invariant) {
@@ -230,6 +236,11 @@ void Stack::ClearContext(bool check_invariant) {
     return;
   }
   context_.reset();
+}
+
+void Stack::PushAllRegistersAndIterateStack(void* argument,
+                                            IterateStackCallback funcptr) {
+  assembly::PushAllRegistersAndIterateStack(this, argument, funcptr);
 }
 
 void Stack::AddStackSegment(const void* start, const void* top) {
