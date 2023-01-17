@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4244ee4a_6de34d86",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-17T15:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e32f3f2_6fa7b068",
+      "range": {
+        "startLine": 1832,
+        "startChar": 5,
+        "endLine": 1832,
+        "endChar": 47
+      },
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab6dd53f_08813a38",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-16T16:31:49Z",
       "side": 1,
       "message": "why not `!v8_flags.turboshaft`?",
+      "range": {
+        "startLine": 3096,
+        "startChar": 39,
+        "endLine": 3096,
+        "endChar": 67
+      },
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e413bcf_fcb8c027",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3096,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-17T15:14:59Z",
+      "side": 1,
+      "message": "Again leftover from when the TS reducer was in the same phase, thanks!",
+      "parentUuid": "ab6dd53f_08813a38",
       "range": {
         "startLine": 3096,
         "startChar": 39,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d513942a_cf66ba92",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-17T15:14:59Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ve removed the definition, but forgot the declaration.",
+      "parentUuid": "d66434fa_5f359357",
+      "range": {
+        "startLine": 440,
+        "startChar": 2,
+        "endLine": 440,
+        "endChar": 53
+      },
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "962a8981_2d5366d2",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-01-16T16:31:49Z",
       "side": 1,
       "message": "I think you either want this or `iterator_range::without_last` but not both.",
+      "range": {
+        "startLine": 732,
+        "startChar": 47,
+        "endLine": 732,
+        "endChar": 70
+      },
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4385eaf_f4b7c480",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-17T15:14:59Z",
+      "side": 1,
+      "message": "Good point, thanks! I reused `iterator_range::without_last` instead.",
+      "parentUuid": "962a8981_2d5366d2",
       "range": {
         "startLine": 732,
         "startChar": 47,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3332bb5_48825b0a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2003,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-17T15:14:59Z",
+      "side": 1,
+      "message": "Initially I had a different vector when collecting the Cases for the new op, but it\u0027s obsolete already. Thanks!",
+      "parentUuid": "146c9d38_e7ee4b15",
+      "range": {
+        "startLine": 2003,
+        "startChar": 4,
+        "endLine": 2003,
+        "endChar": 21
+      },
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c53469e_57c707a9",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3558ca74_c121b4ec",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-17T15:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c53469e_57c707a9",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 72
+      },
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38d0fb8b_5aaaf525",
@@ -169,6 +313,30 @@
       "writtenOn": "2023-01-16T16:31:49Z",
       "side": 1,
       "message": "We should just stop the loop here, but I don\u0027t think we should abort the whole optimization, unless we didn\u0027t even collect two cases (excluding the default). But in that case, we\u0027d still have already emitted a bunch of operations. So maybe we should first count how many cases there will be and only start inlining operations afterwards?",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "feadd6e425261b6e60a69432a98e4083304a700e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c43688_840e09b2",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-17T15:14:59Z",
+      "side": 1,
+      "message": "All good points. Added a check to not change anything for less than two cases. Once we agree on tracing approach for the reducers, I\u0027ll check how useful this reduction is in various cases (e.g. benchmarks).",
+      "parentUuid": "38d0fb8b_5aaaf525",
       "range": {
         "startLine": 58,
         "startChar": 8,
