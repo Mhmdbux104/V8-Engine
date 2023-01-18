@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc92b1bd_a80d51bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-18T01:17:49Z",
+      "side": 1,
+      "message": "This has been rebased and depends on crrev.com/c/4152476.\nThe current patchset 12 has very minor changes in comparison to patchset 6\nthat you LGTMed a few days ago.\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4152476/6..12\nLet\u0027s wait for crrev.com/c/4152476 before seeing this again.",
+      "revId": "0d337bb382b29381fa74b8a85efb95f549d5b080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
