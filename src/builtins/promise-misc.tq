@@ -269,20 +269,18 @@ transitioning macro NewJSPromise(implicit context: Context)(
 }
 
 macro NewPromiseReaction(implicit context: Context)(
-    handlerContext: Context, next: Zero|PromiseReaction,
+    next: Zero|PromiseReaction,
     promiseOrCapability: JSPromise|PromiseCapability|Undefined,
     fulfillHandler: Callable|Undefined,
     rejectHandler: Callable|Undefined): PromiseReaction {
-  const nativeContext = LoadNativeContext(handlerContext);
+  // const nativeContext = LoadNativeContext(handlerContext);
   return new PromiseReaction{
     map: PromiseReactionMapConstant(),
     next: next,
     reject_handler: rejectHandler,
     fulfill_handler: fulfillHandler,
     promise_or_capability: promiseOrCapability,
-    continuation_preserved_embedder_data:
-        *ContextSlot(
-        nativeContext, ContextSlot::CONTINUATION_PRESERVED_EMBEDDER_DATA_INDEX)
+    continuation_preserved_embedder_data: Undefined
   };
 }
 
