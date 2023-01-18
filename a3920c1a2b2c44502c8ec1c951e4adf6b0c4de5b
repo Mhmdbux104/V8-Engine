@@ -104,6 +104,24 @@
       "parentUuid": "461d430d_f2ba76e4",
       "revId": "a3920c1a2b2c44502c8ec1c951e4adf6b0c4de5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c9d0bd_5c18c52a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2023-01-18T05:47:28Z",
+      "side": 1,
+      "message": "\u003e \u003e I lost my V8 committership a long time ago, and I don\u0027t know if other-Mark ever had it, but I recall that\u0027s why we aren\u0027t OWNERS in here.\n\u003e \n\u003e We have been made V8 committers recently, because I asked Clemens to get that set up, so that I can do proper OWNERS reviews of src/trap-handler/. :-)  (See the thread \"V8 trap handler code reviews\".)\n\u003e \n\u003e You might have been a V8 committer before, Mark, because you have been able to +1 some V8 changes in Gerrit, which I was not able to do before.\n\nGreat! Good to have it back, or fixed, as the case seems to be for me.\n\n\u003e e.g. Running \"git log --grep\u003d\u0027Reviewed-by:.*mark@chromium.org\u0027\" lists these:\n\u003e \n\u003e * https://chromium-review.googlesource.com/c/v8/v8/+/3964232\n\u003e * https://chromium-review.googlesource.com/c/v8/v8/+/3956130\n\u003e * https://chromium-review.googlesource.com/c/v8/v8/+/3038529\n\u003e \n\u003e \n\u003e \u003e Does the WATCHLISTS change supersede this one?\n\u003e \n\u003e No, WATCHLISTS just influences who gets CC\u0027d.  It doesn\u0027t affect ownership checks.\n\nThis all sounds reasonable.",
+      "parentUuid": "fb12a664_cf0fbcf3",
+      "revId": "a3920c1a2b2c44502c8ec1c951e4adf6b0c4de5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
