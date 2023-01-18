@@ -48,6 +48,12 @@ class iterator_range {
 
   bool empty() const { return cbegin() == cend(); }
 
+  iterator_range without_last() const {
+    DCHECK(!empty());
+    iterator new_end = end_;
+    return {begin_, --new_end};
+  }
+
   // Random Access iterators only.
   reference operator[](difference_type n) { return begin()[n]; }
   difference_type size() const { return cend() - cbegin(); }
