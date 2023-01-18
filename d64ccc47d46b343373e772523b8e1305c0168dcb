@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ecee820_a92fc4c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-18T06:23:08Z",
+      "side": 1,
+      "message": "LGTM, but why don\u0027t you just move `JumpToOffHeapInstructionStream` from the MacroAssembler to the TurboAssembler? As far as I can tell it does not access the isolate, so there should not be a problem to move it to the TurboAssembler.\n\nBackground:\nThe MacroAssembler was split into TurboAssembler and MacroAssembler when we introduced compilation in background threads. The problem was that the MacroAssembler needed the isolate, but the isolate is not available on background threads. So the solution was to move all functions that don\u0027t need the isolate and that are used in background compilation to the TurboAssembler.",
+      "revId": "d64ccc47d46b343373e772523b8e1305c0168dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
