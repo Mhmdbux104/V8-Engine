@@ -33,6 +33,24 @@
       "message": "Nice idea! I wonder until when the compiler will start complaining saying useless static assert! 😊",
       "revId": "01ae5ada3039b9a15fc7c46ad5030aab0cdfd183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140da095_7bcc0c63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-18T10:11:06Z",
+      "side": 1,
+      "message": "then I\u0027ll start forward declaring a dummy struct I guess....",
+      "parentUuid": "25f3a5b5_0c029dc9",
+      "revId": "01ae5ada3039b9a15fc7c46ad5030aab0cdfd183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
