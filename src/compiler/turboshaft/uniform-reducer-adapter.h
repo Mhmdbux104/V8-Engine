@@ -68,6 +68,44 @@ class UniformReducerAdapter : public Impl<Next> {
 #undef REDUCE
 };
 
+// TODO(nicohartmann@): Replace UniformReducerAdapter with the new
+// UniformReducerAdapter2, change names and update comment once all
+// uses of UniformReducerAdapter have been updated.
+template <typename Impl, typename Next>
+class UniformReducerAdapter2 : public Next {
+ public:
+  template <typename... Args>
+  explicit UniformReducerAdapter2(const std::tuple<Args...>& args)
+      : Next(args) {}
+
+#define REDUCE(op)                                                           \
+  struct Reduce##op##Continuation final {                                    \
+    explicit Reduce##op##Continuation(Next* _this) : this_(_this) {}         \
+    OpIndex ReduceInputGraph(OpIndex ig_index, const op##Op& operation) {    \
+      return this_->ReduceInputGraph##op(ig_index, operation);               \
+    }                                                                        \
+    template <typename... Args>                                              \
+    OpIndex Reduce(Args... args) const {                                     \
+      return this_->Reduce##op(args...);                                     \
+    }                                                                        \
+    Next* this_;                                                             \
+  };                                                                         \
+  OpIndex ReduceInputGraph##op(OpIndex ig_index, const op##Op& operation) {  \
+    return static_cast<Impl*>(this)                                          \
+        ->template ReduceInputGraphOperation<op##Op,                         \
+                                             Reduce##op##Continuation>(      \
+            ig_index, operation);                                            \
+  }                                                                          \
+  template <typename... Args>                                                \
+  OpIndex Reduce##op(Args... args) {                                         \
+    return static_cast<Impl*>(this)                                          \
+        ->template ReduceOperation<Opcode::k##op, Reduce##op##Continuation>( \
+            args...);                                                        \
+  }
+  TURBOSHAFT_OPERATION_LIST(REDUCE)
+#undef REDUCE
+};
+
 }  // namespace v8::internal::compiler::turboshaft
 
 #endif  // V8_COMPILER_TURBOSHAFT_UNIFORM_REDUCER_ADAPTER_H_

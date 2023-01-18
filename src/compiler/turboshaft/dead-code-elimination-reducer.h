@@ -277,7 +277,7 @@ class DeadCodeAnalysis {
       if (op.Is<BranchOp>()) {
         if (control_state != ControlState::NotEliminatable()) {
           // Branch is still dead.
-          op_state = OperationState::kWeakLive;
+          DCHECK_EQ(op_state, OperationState::kDead);
           // If we know a target block we can rewrite into a goto.
           if (control_state.kind == ControlState::kBlock) {
             BlockIndex target = control_state.block;
@@ -297,7 +297,8 @@ class DeadCodeAnalysis {
         DCHECK_EQ(op_state, OperationState::kDead);
       } else if (op.Is<GotoOp>()) {
         // Gotos are WeakLive.
-        op_state = OperationState::kWeakLive;
+        liveness_[index] = OperationState::kLive;
+        continue;
       } else if (op.Properties().is_required_when_unused) {
         op_state = OperationState::kLive;
       } else if (op.Is<PhiOp>()) {
