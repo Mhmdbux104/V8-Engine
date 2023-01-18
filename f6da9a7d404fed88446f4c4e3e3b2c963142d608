@@ -265,6 +265,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7aef44_3f758394",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-18T13:48:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68e25483_4c146dca",
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f1a6412_b6dfbcb6",
@@ -325,6 +343,30 @@
       "writtenOn": "2023-01-13T14:23:34Z",
       "side": 1,
       "message": "I am planning to make this the extra layer of logic that activates if the ClusterFuzz analyzer fails. In the future we would add more functions that analyzes the stacktrace for different situations and apply it sequentially until one of them succeeds. Let me know if you can think of a better structure to go about it.",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "revId": "f6da9a7d404fed88446f4c4e3e3b2c963142d608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10532564_15335801",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-18T13:48:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7ec34f44_3a8c901c",
       "range": {
         "startLine": 81,
         "startChar": 6,

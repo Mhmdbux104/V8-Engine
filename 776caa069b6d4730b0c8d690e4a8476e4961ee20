@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff279f40_baf11627",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-18T13:48:52Z",
+      "side": 1,
+      "message": "btw, if we have no code coverage and this index is inspired by clusterfuzz, but clusterfuzz frame items are different - are you sure this is at item 2 for us? We could alternatively also just drop this until we run into a case were we need it?",
+      "range": {
+        "startLine": 66,
+        "startChar": 44,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "776caa069b6d4730b0c8d690e4a8476e4961ee20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed777ce6_dada9f61",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-18T13:48:52Z",
+      "side": 1,
+      "message": "nit: Implicit None return. Maybe rather return None in the end. Will None then be filtered?\n\nYou could also use for-else syntax (not everyone likes that though):\n\nfor...\nelse:\n  return None\n\nreturn as before...",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 6
+      },
+      "revId": "776caa069b6d4730b0c8d690e4a8476e4961ee20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
