@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e55adb_94e2c3c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-18T11:21:27Z",
+      "side": 1,
+      "message": "Cool opti :) \n\nI\u0027ve added a few comments inline, and I have a more high-level one: you are currently trying to do the analysis on the output graph, and I don\u0027t think that this can work. Basically, any Block/Operation that is later in the graph is not emitted at this point, and looking at it in the output graph won\u0027t work. I think that you need to look rather at the input graph.",
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762b7afd_8d9aae0c",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-18T11:21:27Z",
+      "side": 1,
+      "message": "Because you update `if_true` and `if_false` at the end of the `do-while` loop, some of the `goto no_change` are generating the wrong branch I think.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03aee646_335aacd8",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-18T11:21:27Z",
+      "side": 1,
+      "message": "I\u0027m a bit surprised by this condition: Origins should pretty much always be set except maybe for edge-splitting blocks and blocks that were introduced by the OptimizationPhase and that have thus no origin. (even in those case, we might set an Origin, I\u0027m not sure)",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 7
+      },
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e5a690_753ca1e6",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-18T11:21:27Z",
+      "side": 1,
+      "message": "I don\u0027t think that a block can be in the graph but not bound.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 7
+      },
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1074bd14_1c74e686",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-18T11:21:27Z",
+      "side": 1,
+      "message": "Shouldn\u0027t `cond` be updated at each iteration? (currently it always refer to the input if I\u0027m not mistaken)\n\nWell, actually, since `cond` is an OpIndex of the output graph, it cannot be updated at each iteration, since the successors probably haven\u0027t been generated yet.",
+      "range": {
+        "startLine": 66,
+        "startChar": 62,
+        "endLine": 66,
+        "endChar": 66
+      },
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f8c7e3_c7aa46c9",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-18T11:21:27Z",
+      "side": 1,
+      "message": "The new `if_true` and `if_false` cannot be bound I think (unless there is a loop involved), which means that they are empty at this point.",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 34
+      },
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e6990b_1f0d48e3",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-18T11:21:27Z",
+      "side": 1,
+      "message": "This is kinda covered by `if (cases.size() \u003c\u003d 2)`, no? (ie, `!branch` implies `cases.size() \u003c\u003d 2` I think)",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 32
+      },
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c16d7962_1a91a1a8",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-18T11:21:27Z",
+      "side": 1,
+      "message": "`branch` cannot be null here.",
+      "range": {
+        "startLine": 145,
+        "startChar": 11,
+        "endLine": 145,
+        "endChar": 17
+      },
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

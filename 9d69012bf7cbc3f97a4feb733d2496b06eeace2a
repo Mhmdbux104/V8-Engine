@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33d26958_ee51e0ef",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-18T11:21:27Z",
+      "side": 1,
+      "message": "This should probably be a DCHECK rather than a CHECK. If it doesn\u0027t hold, one of the next 2 lines will segfault anyways.",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "9d69012bf7cbc3f97a4feb733d2496b06eeace2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf3988f_76d79956",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-18T11:21:27Z",
+      "side": 1,
+      "message": "I\u0027d write this as:\n```\nconst EqualOp* equal \u003d Asm().output_graph().Get(cond).TryCast\u003cEqualOp\u003e();\nif (!equal) goto no_change;\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "revId": "9d69012bf7cbc3f97a4feb733d2496b06eeace2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7336737_07df04cf",
         "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
         "patchSetId": 5
