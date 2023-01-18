@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+
+# Copyright 2022 the V8 project authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can
+# be found in the LICENSE file.
+
+import subprocess
+import argparse
+from pathlib import Path
+
+parser = argparse.ArgumentParser(
+    description='Generate builtin PGO profiles. ' +
+    'The script has is designed to run in swarming context where the isolate aready contains the instrumented binary.'
+)
+parser.add_argument(
+    '--v8_target_cpu',
+    help='target cpu to build the profile for: x64 or arm64')
+parser.add_argument(
+    '--benchmark_path',
+    default=Path('../../JetStream2'),
+    help='path to benchmark runner .js file, usually JetStream2\'s `cli.js`',
+    type=Path)
+parser.add_argument(
+    '--d8-path',
+    default=Path('../../out/build'),
+    help='path to the d8 executable, by default `./out/build` in swarming context. Use together with `--profile-only`',
+    type=Path)
+parser.add_argument(
+    '--profile-out-dir',
+    default=Path('.'),
+    help='path where the profile file will be generated.',
+    type=Path)
+
+
+args = parser.parse_args()
+
+def run(cmd, **kwargs):
+  print(f"# CMD: {cmd} {kwargs}")
+  return subprocess.run(cmd, **kwargs, check=True)
+
+tools_pgo_dir = Path(__file__).parent
+benchmark_dir = args.benchmark_path.parent
+benchmark_file = args.benchmark_path.name
+log_path = ( '.' / "v8.builtins.pgo").absolute()
+cmd = [
+    args.d8_path, f"--turbo-profiling-output={log_path}", benchmark_file
+]
+run(cmd, cwd=benchmark_dir)
+get_hints_path = tools_pgo_dir / "get_hints.py"
+profile_path = args.profile_out_dir / f"{args.arch}.profile"
+run([get_hints_path, log_path, profile_path])
+
