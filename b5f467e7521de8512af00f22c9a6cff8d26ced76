@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801d750f_a6e583d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-01-18T08:54:22Z",
+      "side": 1,
+      "message": "The lucicfg version in generated/project.cfg keeps getting reverted to 1.35.3?",
+      "revId": "b5f467e7521de8512af00f22c9a6cff8d26ced76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
