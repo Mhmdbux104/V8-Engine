@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "680bd247_6d1968f8",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-18T14:19:18Z",
+      "side": 1,
+      "message": "I believe this should not be possible, and it is consistent with {IsHeapSubtypeOfImpl}. We can extend it later if need be.",
+      "parentUuid": "5d982417_aaf76ca1",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 40
+      },
+      "revId": "3ef78b2fd36ed16e2c93b57f433178449a1e8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c2cb2ea_3b6057bf",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-01-18T14:06:25Z",
       "side": 1,
       "message": "Should be `(heap2.is_index() \u0026\u0026 module2-\u003ehas_signature(heap2.ref_index()))` as `ref_index` traps for non-index types.\nWe have the same code above at least once, it could be worthwhile to extract it to a helper function like `isAnyFunc`.",
+      "revId": "3ef78b2fd36ed16e2c93b57f433178449a1e8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "012b4b9f_47bf7d88",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-18T14:19:18Z",
+      "side": 1,
+      "message": "We are in the default case and have handled all generic types, so the type is always going to be an index.",
+      "parentUuid": "0c2cb2ea_3b6057bf",
       "revId": "3ef78b2fd36ed16e2c93b57f433178449a1e8395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
