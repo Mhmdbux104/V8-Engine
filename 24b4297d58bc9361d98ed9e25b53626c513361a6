@@ -287,6 +287,30 @@
       },
       "revId": "24b4297d58bc9361d98ed9e25b53626c513361a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a583f781_56faeda4",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-18T09:45:01Z",
+      "side": 1,
+      "message": "Okay, that\u0027s a good point. In this case I don\u0027t think there\u0027s a test necessary, as the correctness of the result wouldn\u0027t change. Thanks!",
+      "parentUuid": "891b9d5a_2173653a",
+      "range": {
+        "startLine": 356,
+        "startChar": 23,
+        "endLine": 356,
+        "endChar": 27
+      },
+      "revId": "24b4297d58bc9361d98ed9e25b53626c513361a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

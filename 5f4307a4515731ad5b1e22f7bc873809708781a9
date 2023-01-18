@@ -34,6 +34,23 @@
       "parentUuid": "beb2c38e_95a60bb9",
       "revId": "5f4307a4515731ad5b1e22f7bc873809708781a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "708b5624_95baf8b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-18T09:45:01Z",
+      "side": 1,
+      "message": "Thanks for your contribution! LGTM still, so please feel free to land.",
+      "revId": "5f4307a4515731ad5b1e22f7bc873809708781a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
