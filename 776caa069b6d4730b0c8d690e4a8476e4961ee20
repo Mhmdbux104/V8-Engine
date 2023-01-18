@@ -45,6 +45,52 @@
       },
       "revId": "776caa069b6d4730b0c8d690e4a8476e4961ee20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6f5c19_9105f8bb",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-18T14:07:13Z",
+      "side": 1,
+      "message": "Actually, not sure why we need a secondary list here. Can you not just move the condition into the existing loop around line 80?",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 58
+      },
+      "revId": "776caa069b6d4730b0c8d690e4a8476e4961ee20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e570b9db_ce784e5b",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-18T14:07:13Z",
+      "side": 1,
+      "message": "nit: Probably a micro-optimization, but I assume this number here is usually 3. But we always calculate the full stack frames above (could be 100) and then again reduce this.\n\nThis could be turned into a more generator like approach, yielding only as many frames as needed.",
+      "range": {
+        "startLine": 88,
+        "startChar": 34,
+        "endLine": 88,
+        "endChar": 56
+      },
+      "revId": "776caa069b6d4730b0c8d690e4a8476e4961ee20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
