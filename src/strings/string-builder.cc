@@ -114,18 +114,40 @@ FixedArrayBuilder::FixedArrayBuilder(Isolate* isolate, int initial_capacity)
 
 FixedArrayBuilder::FixedArrayBuilder(Handle<FixedArray> backing_store)
     : array_(backing_store), length_(0), has_non_smi_elements_(false) {
-  // Require a non-zero initial size. Ensures that doubling the size to
-  // extend the array will work.
-  DCHECK_GT(backing_store->length(), 0);
+  if (!backing_store.is_null()) {
+    // Require a non-zero initial size. Ensures that doubling the size to
+    // extend the array will work.
+    DCHECK_GT(backing_store->length(), 0);
+  }
+}
+
+// static
+FixedArrayBuilder FixedArrayBuilder::Lazy(Isolate* isolate,
+                                          int initial_capacity) {
+  Handle<FixedArray> empty;
+  FixedArrayBuilder builder(empty);
+  builder.isolate_ = isolate;
+  builder.initial_capacity_for_lazy_ = initial_capacity;
+  return builder;
 }
 
 bool FixedArrayBuilder::HasCapacity(int elements) {
+  if (array_.is_null()) {
+    return false;
+  }
   int length = array_->length();
   int required_length = length_ + elements;
   return (length >= required_length);
 }
 
 void FixedArrayBuilder::EnsureCapacity(Isolate* isolate, int elements) {
+  if (array_.is_null()) {
+    DCHECK_GT(initial_capacity_for_lazy_, 0);
+    DCHECK_NOT_NULL(isolate_);
+    array_ = isolate->factory()->NewFixedArrayWithHoles(
+        std::max(initial_capacity_for_lazy_, elements));
+    return;
+  }
   int length = array_->length();
   int required_length = length_ + elements;
   if (length < required_length) {
@@ -153,12 +175,11 @@ void FixedArrayBuilder::Add(Smi value) {
   length_++;
 }
 
-int FixedArrayBuilder::capacity() { return array_->length(); }
-
-Handle<JSArray> FixedArrayBuilder::ToJSArray(Handle<JSArray> target_array) {
-  JSArray::SetContent(target_array, array_);
-  target_array->set_length(Smi::FromInt(length_));
-  return target_array;
+int FixedArrayBuilder::capacity() {
+  if (array_.is_null()) {
+    return 0;
+  }
+  return array_->length();
 }
 
 ReplacementStringBuilder::ReplacementStringBuilder(Heap* heap,
