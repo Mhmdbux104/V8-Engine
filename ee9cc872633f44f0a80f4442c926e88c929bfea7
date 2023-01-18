@@ -16,6 +16,52 @@
       "message": "The files in `src/heap/base/asm` (implementation of the stack trampoline) are the same as the ones in `606c5c4c3a` (that were removed by crrev.com/c/3989143) with the exception of:\n\n```\ndiff --git a/src/heap/base/asm/ppc/push_registers_asm.cc b/src/heap/base/asm/ppc/push_registers_asm.cc\nindex 056d6f3015..f879980556 100644\n--- a/src/heap/base/asm/ppc/push_registers_asm.cc\n+++ b/src/heap/base/asm/ppc/push_registers_asm.cc\n@@ -18,10 +18,13 @@\n // https://www.ibm.com/support/knowledgecenter/ssw_aix_71/assembler/idalangref_runtime_process.html\n asm(\n #if defined(_AIX)\n-    \".globl .PushAllRegistersAndIterateStack, hidden    \\n\"\n     \".csect .text[PR]                                   \\n\"\n+    \".align 2                                           \\n\"\n+    \".globl .PushAllRegistersAndIterateStack, hidden    \\n\"\n     \".PushAllRegistersAndIterateStack:                  \\n\"\n #else\n+    \".text                                              \\n\"\n+    \".align 2                                           \\n\"\n     \".globl PushAllRegistersAndIterateStack             \\n\"\n     \".type PushAllRegistersAndIterateStack, %function   \\n\"\n     \".hidden PushAllRegistersAndIterateStack            \\n\"\ndiff --git a/src/heap/base/asm/s390/push_registers_asm.cc b/src/heap/base/asm/s390/push_registers_asm.cc\nindex 6b9b2c0853..ef954fa03a 100644\n--- a/src/heap/base/asm/s390/push_registers_asm.cc\n+++ b/src/heap/base/asm/s390/push_registers_asm.cc\n@@ -13,7 +13,9 @@\n\n // S390 ABI source:\n // http://refspecs.linuxbase.org/ELF/zSeries/lzsabi0_zSeries.html\n-asm(\".globl PushAllRegistersAndIterateStack             \\n\"\n+asm(\".text                                              \\n\"\n+    \".align 8                                           \\n\"\n+    \".globl PushAllRegistersAndIterateStack             \\n\"\n     \".type PushAllRegistersAndIterateStack, %function   \\n\"\n     \".hidden PushAllRegistersAndIterateStack            \\n\"\n     \"PushAllRegistersAndIterateStack:                   \\n\"\n```",
       "revId": "ee9cc872633f44f0a80f4442c926e88c929bfea7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc24783e_c6e137b4",
+        "filename": "src/heap/base/asm/arm64/push_registers_asm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-18T09:24:52Z",
+      "side": 1,
+      "message": "I\u0027m assuming all of these assembler files are exact copies of what we had before. If there were any changes to them, please highlight that.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 3
+      },
+      "revId": "ee9cc872633f44f0a80f4442c926e88c929bfea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2341ec8b_a88243f0",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-18T09:24:52Z",
+      "side": 1,
+      "message": "Can we revert to the state we had prior to crrev.com/c/4017512 where we call PushAllRegistersAndInvokeCallback exactly when we\u0027re going to do css (it used to be called from Stack::IteratePointers) instead of having to call it from all over the code?",
+      "range": {
+        "startLine": 171,
+        "startChar": 11,
+        "endLine": 171,
+        "endChar": 44
+      },
+      "revId": "ee9cc872633f44f0a80f4442c926e88c929bfea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
