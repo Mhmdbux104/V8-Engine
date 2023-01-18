@@ -7,6 +7,7 @@
 import subprocess
 import argparse
 from pathlib import Path
+import sys
 
 parser = argparse.ArgumentParser(
     description='Generate builtin PGO profiles. ' +
@@ -25,7 +26,7 @@ parser.add_argument(
     help='Use qemu for running cross-compiled V8 binary.',
     action=argparse.BooleanOptionalAction)
 parser.add_argument(
-    'benchmark_path',
+    '--benchmark_path',
     help='path to benchmark runner .js file, usually JetStream2\'s `cli.js`',
     type=Path)
 parser.add_argument(
@@ -33,6 +34,26 @@ parser.add_argument(
     default=Path("out"),
     help='directory to be used for building V8, by default `./out`',
     type=Path)
+
+parser.add_argument(
+    '--profile-only',
+    default=False,
+    help='Run profile against given d8 location (in swarming context)',
+    type=argparse.BooleanOptionalAction)
+
+parser.add_argument(
+    '--arch',
+    default='x86',
+    help='Architecture to run the profile on (in swarming context). Use together with `--profile-only`',
+    type=argparse.BooleanOptionalAction)
+
+
+parser.add_argument(
+    '--d8-path',
+    default=Path('.'),
+    help='path to the d8 executable, by default `.` in swarming context. Use together with `--profile-only`',
+    type=Path)
+
 
 args = parser.parse_args()
 
@@ -65,6 +86,20 @@ def build_d8(path, gn_args):
 
 
 tools_pgo_dir = Path(__file__).parent
+
+if args.profile_only:
+  benchmark_dir = args.benchmark_path.parent
+  benchmark_file = args.benchmark_path.name
+  log_path = ( '.' / "v8.builtins.pgo").absolute()
+  cmd = [
+      args.d8_path, f"--turbo-profiling-output={log_path}", benchmark_file
+  ]
+  run(cmd, cwd=benchmark_dir)
+  get_hints_path = tools_pgo_dir / "get_hints.py"
+  profile_path = tools_pgo_dir / f"{args.arch}.profile"
+  run([get_hints_path, log_path, profile_path])
+  sys.exit(0)
+
 v8_path = tools_pgo_dir.parent.parent
 
 if not args.benchmark_path.is_file() or args.benchmark_path.suffix != ".js":
