@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f39db0a_c0aaf85c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-18T14:16:24Z",
+      "side": 1,
+      "message": "PTAL. Thanks for investigating the bug!\n\nNot including a regression test because that would be both slow and brittle (and of dubious future utility). Tested locally.",
+      "revId": "8867f80be57a7753479e542e38525584ec6c2419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
