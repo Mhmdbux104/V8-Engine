@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90775bcf_50d30b17",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-18T09:43:54Z",
+      "side": 1,
+      "message": "Not sure what extern \"C\" + C++ namespace together means actually. I guess if we rework this to the old API (see Omer\u0027s suggestion below), then the name is freed up again.",
+      "range": {
+        "startLine": 192,
+        "startChar": 16,
+        "endLine": 192,
+        "endChar": 47
+      },
+      "revId": "ee9cc872633f44f0a80f4442c926e88c929bfea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2341ec8b_a88243f0",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 8
@@ -54,6 +77,30 @@
       "writtenOn": "2023-01-18T09:24:52Z",
       "side": 1,
       "message": "Can we revert to the state we had prior to crrev.com/c/4017512 where we call PushAllRegistersAndInvokeCallback exactly when we\u0027re going to do css (it used to be called from Stack::IteratePointers) instead of having to call it from all over the code?",
+      "range": {
+        "startLine": 171,
+        "startChar": 11,
+        "endLine": 171,
+        "endChar": 44
+      },
+      "revId": "ee9cc872633f44f0a80f4442c926e88c929bfea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82089d21_8041dba1",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-18T09:43:54Z",
+      "side": 1,
+      "message": "+1, also for the GC it really doesn\u0027t need to be a continuation.",
+      "parentUuid": "2341ec8b_a88243f0",
       "range": {
         "startLine": 171,
         "startChar": 11,
