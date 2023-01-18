@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "578d6fa2_1e934d77",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4182,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-18T13:04:32Z",
+      "side": 1,
+      "message": "Could have used `1u \u003c\u003c max_alignment`, but this is fine too.",
+      "range": {
+        "startLine": 4182,
+        "startChar": 8,
+        "endLine": 4182,
+        "endChar": 71
+      },
+      "revId": "02ad6280287eb80ab7ffee44b10f5387b56b7725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
