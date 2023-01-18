@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "714698f9_62500ac5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-18T08:48:36Z",
+      "side": 1,
+      "message": "Do you want to file a bug so that we can add it to the benchmark hotlist?",
+      "revId": "8b106efa81c4bd21280ebce4011bc998e3f80621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8b458ea0_c64976bd",
@@ -14,6 +31,46 @@
       "writtenOn": "2023-01-18T07:29:47Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "8b106efa81c4bd21280ebce4011bc998e3f80621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6fbd469_3856bc2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-18T08:48:36Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8b106efa81c4bd21280ebce4011bc998e3f80621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76764c6_337924a9",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-18T08:48:36Z",
+      "side": 1,
+      "message": "I realize the pattern is a bit unfortuante. Will go away with conservative stack scan though...",
+      "range": {
+        "startLine": 1931,
+        "startChar": 2,
+        "endLine": 1934,
+        "endChar": 44
+      },
       "revId": "8b106efa81c4bd21280ebce4011bc998e3f80621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
