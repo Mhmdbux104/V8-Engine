@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "c1fcba41f275a2da46557ac1e0a10748cdd97798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85882008_c681f7bf",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2665,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-18T12:33:11Z",
+      "side": 1,
+      "message": "why not keep this as `Code`?",
+      "range": {
+        "startLine": 2665,
+        "startChar": 54,
+        "endLine": 2665,
+        "endChar": 61
+      },
+      "revId": "c1fcba41f275a2da46557ac1e0a10748cdd97798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c519cc_a9980919",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-18T12:33:11Z",
+      "side": 1,
+      "message": "`InstallDependency` should probably keep taking `Code`, with an update to `DependentCode::InsertWeakCode` to take the `Code` directly (right now it calls `ToCode` on the `IStream`)",
+      "range": {
+        "startLine": 160,
+        "startChar": 21,
+        "endLine": 160,
+        "endChar": 38
+      },
+      "revId": "c1fcba41f275a2da46557ac1e0a10748cdd97798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
