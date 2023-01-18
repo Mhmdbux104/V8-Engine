@@ -16,6 +16,46 @@
       "message": "Added tests for `_fallback_crash_state`, PTAL",
       "revId": "0d3cd72a1761f65ba5f72690b9dd7ac411d4d05a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60eb953c_7efc76f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-18T11:28:03Z",
+      "side": 1,
+      "message": "Looked at the logic again. Looking at the test now...",
+      "revId": "0d3cd72a1761f65ba5f72690b9dd7ac411d4d05a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a484d1db_29e45c26",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-18T11:28:03Z",
+      "side": 1,
+      "message": "nit: I wouldn\u0027t make those class members. Unnecessary self needed. Just move up to toplevel near ANALYSIS_FAILURE_STATES?",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 9
+      },
+      "revId": "0d3cd72a1761f65ba5f72690b9dd7ac411d4d05a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce650638_6f241d5b",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-18T11:28:03Z",
+      "side": 1,
+      "message": "See my comment. It wouldn\u0027t show the rest of the frame, but cut off the last element. I don\u0027t know if Python has a simpler syntax to include the last element. You could use len(split_frame) as default or some very huge number...\n\nHow about building the result as you go? Then you don\u0027t need any index calculations?\n\n\n    from itertools import takewhile\n\n    return \u0027 \u0027.join(takewhile(\n        lambda item: not re.match(self.FILE_LOCATION_REGEX, item),\n        split_frame))\n\n\nThen ideally compile the regexp:\n\n\n  FILE_LOCATION_REGEX \u003d re.compile...\n  \n\nThen the lambda get\u0027s simpler. If you were able to invert the boolean logic in the regexp you could just pass NOT_FILE_LOCATION_REGEX.match - but not sure if possible.\n\nOr define a tiny function is_no_file_loc so that the logic here looks like:\n\n\n    return \u0027 \u0027.join(takewhile(is_no_file_loc, split_frame))",
+      "parentUuid": "910e1ae1_79d475aa",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 20
+      },
+      "revId": "c5229866e00b44f43fafb591bed2a1394fa1f48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8266461f_43ebe654",
         "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
         "patchSetId": 2
