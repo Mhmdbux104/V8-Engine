@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d949ae1b_2a636bce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-18T13:46:16Z",
+      "side": 1,
+      "message": "Dominik/Clemens ptal at heap/wasm, thanks!",
+      "revId": "3830f872c2fff97368d1b2e82f2a4f86b725d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
