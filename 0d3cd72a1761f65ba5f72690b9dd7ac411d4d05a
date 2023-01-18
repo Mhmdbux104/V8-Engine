@@ -56,6 +56,30 @@
       },
       "revId": "0d3cd72a1761f65ba5f72690b9dd7ac411d4d05a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c3974c3_99a2c61f",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-01-18T13:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a484d1db_29e45c26",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 9
+      },
+      "revId": "0d3cd72a1761f65ba5f72690b9dd7ac411d4d05a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

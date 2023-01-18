@@ -185,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f43115d_8ede0571",
+        "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-01-18T13:24:06Z",
+      "side": 1,
+      "message": "After checking this I don\u0027t think that returning the whole line is a good idea after all. In the test case `data_race_5` it is returning the build ID as well, in this case I will just skip any line that doesn\u0027t display an exact location. If this is not okay I can modify the `FILE_LOCATION_REGEX` to also find files by extension as well. What do you think?",
+      "parentUuid": "ce650638_6f241d5b",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 20
+      },
+      "revId": "c5229866e00b44f43fafb591bed2a1394fa1f48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8266461f_43ebe654",
         "filename": "tools/testrunner/testproc/stack_utils/stack_analyzer_util.py",
         "patchSetId": 2
