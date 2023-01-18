@@ -611,9 +611,11 @@ Handle<InstructionStream> CreateDummyOptimizedCode(Isolate* isolate) {
   desc.buffer = buffer;
   desc.buffer_size = arraysize(buffer);
   desc.instr_size = arraysize(buffer);
-  return Factory::CodeBuilder(isolate, desc, CodeKind::TURBOFAN)
-      .set_is_turbofanned()
-      .Build();
+  return handle(Factory::CodeBuilder(isolate, desc, CodeKind::TURBOFAN)
+                    .set_is_turbofanned()
+                    .Build()
+                    ->instruction_stream(),
+                isolate);
 }
 
 static void CheckCodeObjectForDeopt(const CRFTData& from,
