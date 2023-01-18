@@ -5,8 +5,6 @@
 #ifndef V8_HEAP_BASE_STACK_H_
 #define V8_HEAP_BASE_STACK_H_
 
-#include <memory>
-
 #include "src/base/macros.h"
 #include "src/base/platform/platform.h"
 
@@ -121,10 +119,10 @@ class V8_EXPORT_PRIVATE Stack final {
 #error Unknown architecture.
 #endif
 
-    explicit Context(const void* marker) : stack_marker(marker) {}
-
     int nesting_counter = 0;
-    const void* stack_marker;
+    // The marker is not null iff the context has been saved.
+    const void* stack_marker = nullptr;
+
     // We always double-align this buffer, to support for longer registers,
     // e.g., 128-bit registers in WIN64.
     alignas(2 * sizeof(intptr_t))
@@ -132,7 +130,7 @@ class V8_EXPORT_PRIVATE Stack final {
   };
 
   const void* stack_start_;
-  std::unique_ptr<Context> context_;
+  Context context_;
 
   // Stack segments that may also contain pointers and should be
   // scanned.
@@ -150,15 +148,15 @@ V8_NOINLINE void Stack::PushAllRegistersAndInvokeCallbackImpl(
   DCHECK_NOT_NULL(stack);
   DCHECK_NOT_NULL(argument);
   DCHECK_NOT_NULL(stack_top);
-  // Allocate the context and set the marker.
-  stack->context_ = std::make_unique<Stack::Context>(stack_top);
+  // Set the marker.
+  stack->context_.stack_marker = stack_top;
   // TODO(v8:13493): Remove the template argument and the implication as soon as
   // IsOnCurrentStack is compatible with stack switching.
   DCHECK_IMPLIES(check_invariant, stack_top <= stack->stack_start_);
   // Invoke the callback.
   (*static_cast<Callback*>(argument))();
   // Clear the context.
-  stack->context_.reset();
+  stack->context_.stack_marker = nullptr;
 }
 
 // TODO(v8:13493): Remove the second parameter as soon as IsOnCurrentStack is
@@ -171,7 +169,7 @@ void Stack::PushAllRegistersAndInvokeCallback(Callback callback,
   DCHECK_IMPLIES(check_invariant, IsOnCurrentStack(stack_start_));
   // Contexts can be nested but the marker and the registers are only saved on
   // the first invocation.
-  if (context_) {
+  if (context_.stack_marker) {
     callback();
   } else {
     PushAllRegistersAndIterateStack(
