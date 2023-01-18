@@ -383,7 +383,9 @@ bool InstructionStream::IsIsolateIndependent(Isolate* isolate) {
       InstructionStream target =
           InstructionStream::GetCodeFromTargetAddress(target_address);
       CHECK(target.IsInstructionStream());
-      if (Builtins::IsIsolateIndependentBuiltin(target)) continue;
+      if (Builtins::IsIsolateIndependentBuiltin(target.code(kAcquireLoad))) {
+        continue;
+      }
     }
     return false;
   }
@@ -533,10 +535,10 @@ void DeoptimizationData::DeoptimizationDataPrint(std::ostream& os) {
 
 namespace {
 
-template <typename CodeOrCode>
+template <typename CodeOrInstructionStream>
 inline void DisassembleCodeRange(Isolate* isolate, std::ostream& os,
-                                 CodeOrCode code, Address begin, size_t size,
-                                 Address current_pc) {
+                                 CodeOrInstructionStream code, Address begin,
+                                 size_t size, Address current_pc) {
   Address end = begin + size;
   AllowHandleAllocation allow_handles;
   DisallowGarbageCollection no_gc;
@@ -546,9 +548,9 @@ inline void DisassembleCodeRange(Isolate* isolate, std::ostream& os,
                        CodeReference(handle(code, isolate)), current_pc);
 }
 
-template <typename CodeOrCode>
+template <typename CodeOrInstructionStream>
 void Disassemble(const char* name, std::ostream& os, Isolate* isolate,
-                 CodeOrCode code, Address current_pc) {
+                 CodeOrInstructionStream code, Address current_pc) {
   CodeKind kind = code.kind();
   os << "kind = " << CodeKindToString(kind) << "\n";
   if (name == nullptr && code.is_builtin()) {

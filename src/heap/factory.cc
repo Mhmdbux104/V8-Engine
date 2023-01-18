@@ -225,7 +225,7 @@ MaybeHandle<InstructionStream> Factory::CodeBuilder::BuildInternal(
     if (V8_EXTERNAL_CODE_SPACE_BOOL) {
       raw_code.set_main_cage_base(isolate_->cage_base(), kRelaxedStore);
     }
-    data_container->SetCodeAndEntryPoint(isolate_, raw_code);
+    data_container->SetInstructionStreamAndEntryPoint(isolate_, raw_code);
 #ifdef VERIFY_HEAP
     if (v8_flags.verify_heap) HeapObject::VerifyCodePointer(isolate_, raw_code);
 #endif

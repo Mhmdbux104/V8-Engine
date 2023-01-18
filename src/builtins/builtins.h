@@ -192,12 +192,7 @@ class Builtins {
   }
 
   // True, iff the given code object is a builtin with off-heap embedded code.
-  template <typename CodeOrCode>
-  static bool IsIsolateIndependentBuiltin(CodeOrCode code) {
-    Builtin builtin = code.builtin_id();
-    return Builtins::IsBuiltinId(builtin) &&
-           Builtins::IsIsolateIndependent(builtin);
-  }
+  static bool IsIsolateIndependentBuiltin(Code code);
 
   static void InitializeIsolateDataTables(Isolate* isolate);
 
