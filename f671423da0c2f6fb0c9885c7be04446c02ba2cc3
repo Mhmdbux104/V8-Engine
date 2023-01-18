@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "918c61d0_1e01a8dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-01-18T14:01:43Z",
+      "side": 1,
+      "message": "Hello,\nThanks a lot for your review!\nWhat is the next step? Maybe you should start a CQ dry run? I cannot do it since I\u0027m neither a dry-runner nor a commiter.",
+      "revId": "f671423da0c2f6fb0c9885c7be04446c02ba2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
