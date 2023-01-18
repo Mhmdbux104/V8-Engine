@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e6e59c_9c6b6dc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-18T14:06:25Z",
+      "side": 1,
+      "message": "LGTM, two minor comments.",
+      "revId": "3ef78b2fd36ed16e2c93b57f433178449a1e8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d982417_aaf76ca1",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-18T14:06:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these also be `HeapType::kAny`? (Same question for the other cases below.)\nCan\u0027t I cast a stringview to an anyref?",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 40
+      },
+      "revId": "3ef78b2fd36ed16e2c93b57f433178449a1e8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c2cb2ea_3b6057bf",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-18T14:06:25Z",
+      "side": 1,
+      "message": "Should be `(heap2.is_index() \u0026\u0026 module2-\u003ehas_signature(heap2.ref_index()))` as `ref_index` traps for non-index types.\nWe have the same code above at least once, it could be worthwhile to extract it to a helper function like `isAnyFunc`.",
+      "revId": "3ef78b2fd36ed16e2c93b57f433178449a1e8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "339d997f_7dd848b8",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-18T14:06:25Z",
+      "side": 1,
+      "message": "Good catch!",
+      "range": {
+        "startLine": 608,
+        "startChar": 20,
+        "endLine": 608,
+        "endChar": 27
+      },
+      "revId": "3ef78b2fd36ed16e2c93b57f433178449a1e8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
