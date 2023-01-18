@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4aa596_2d39e28c",
+        "filename": "src/heap/base/asm/arm64/push_registers_asm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-18T22:26:29Z",
+      "side": 1,
+      "message": "Yes they are. My previous comment describes the two things that I backmerged from a couple of CLs that landed after the trampoline was removed.\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4171639/comments/88a445c7_13c32c6c",
+      "parentUuid": "bc24783e_c6e137b4",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 3
+      },
+      "revId": "ee9cc872633f44f0a80f4442c926e88c929bfea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90775bcf_50d30b17",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-18T09:43:54Z",
       "side": 1,
       "message": "Not sure what extern \"C\" + C++ namespace together means actually. I guess if we rework this to the old API (see Omer\u0027s suggestion below), then the name is freed up again.",
+      "range": {
+        "startLine": 192,
+        "startChar": 16,
+        "endLine": 192,
+        "endChar": 47
+      },
+      "revId": "ee9cc872633f44f0a80f4442c926e88c929bfea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38093f05_851e04d2",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-18T22:26:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "90775bcf_50d30b17",
       "range": {
         "startLine": 192,
         "startChar": 16,
@@ -101,6 +149,30 @@
       "side": 1,
       "message": "+1, also for the GC it really doesn\u0027t need to be a continuation.",
       "parentUuid": "2341ec8b_a88243f0",
+      "range": {
+        "startLine": 171,
+        "startChar": 11,
+        "endLine": 171,
+        "endChar": 44
+      },
+      "revId": "ee9cc872633f44f0a80f4442c926e88c929bfea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd6f0f3_fa0a588c",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-18T22:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82089d21_8041dba1",
       "range": {
         "startLine": 171,
         "startChar": 11,
