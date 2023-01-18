@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b4e99e_e8ad3f8a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2665,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-18T13:35:26Z",
+      "side": 1,
+      "message": "AFAIK logging / the profiler implicitly requires InstructionStream abstract code.. Super weird, and we gotta fix it soon. I\u0027m planning to remove the \u0027AbstractCode\u003dIS\u0027 case anyways.",
+      "parentUuid": "85882008_c681f7bf",
+      "range": {
+        "startLine": 2665,
+        "startChar": 54,
+        "endLine": 2665,
+        "endChar": 61
+      },
+      "revId": "c1fcba41f275a2da46557ac1e0a10748cdd97798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56c519cc_a9980919",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-18T12:33:11Z",
       "side": 1,
       "message": "`InstallDependency` should probably keep taking `Code`, with an update to `DependentCode::InsertWeakCode` to take the `Code` directly (right now it calls `ToCode` on the `IStream`)",
+      "range": {
+        "startLine": 160,
+        "startChar": 21,
+        "endLine": 160,
+        "endChar": 38
+      },
+      "revId": "c1fcba41f275a2da46557ac1e0a10748cdd97798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e7d3d4_23eb33ef",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-18T13:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56c519cc_a9980919",
       "range": {
         "startLine": 160,
         "startChar": 21,
