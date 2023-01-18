@@ -68,6 +68,42 @@
       "message": "I lost my V8 committership a long time ago, and I don\u0027t know if other-Mark ever had it, but I recall that\u0027s why we aren\u0027t OWNERS in here.\n\nDoes the WATCHLISTS change supersede this one?",
       "revId": "a3920c1a2b2c44502c8ec1c951e4adf6b0c4de5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f2de435_7883ea4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-01-18T01:27:22Z",
+      "side": 1,
+      "message": "That sounds OK to me.  I am happy to do most of the (very few) code reviews for src/trap-handler/, but it does make sense to have other owners as a backup.",
+      "parentUuid": "d1d461d7_a1489027",
+      "revId": "a3920c1a2b2c44502c8ec1c951e4adf6b0c4de5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb12a664_cf0fbcf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-01-18T01:27:22Z",
+      "side": 1,
+      "message": "\u003e I lost my V8 committership a long time ago, and I don\u0027t know if other-Mark ever had it, but I recall that\u0027s why we aren\u0027t OWNERS in here.\n\nWe have been made V8 committers recently, because I asked Clemens to get that set up, so that I can do proper OWNERS reviews of src/trap-handler/. :-)  (See the thread \"V8 trap handler code reviews\".)\n\nYou might have been a V8 committer before, Mark, because you have been able to +1 some V8 changes in Gerrit, which I was not able to do before.\n\ne.g. Running \"git log --grep\u003d\u0027Reviewed-by:.*mark@chromium.org\u0027\" lists these:\n\n* https://chromium-review.googlesource.com/c/v8/v8/+/3964232\n* https://chromium-review.googlesource.com/c/v8/v8/+/3956130\n* https://chromium-review.googlesource.com/c/v8/v8/+/3038529\n\n\n\u003e Does the WATCHLISTS change supersede this one?\n\nNo, WATCHLISTS just influences who gets CC\u0027d.  It doesn\u0027t affect ownership checks.",
+      "parentUuid": "461d430d_f2ba76e4",
+      "revId": "a3920c1a2b2c44502c8ec1c951e4adf6b0c4de5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
