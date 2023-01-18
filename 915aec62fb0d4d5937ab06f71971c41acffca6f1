@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8e1c60_ffd368df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-01-18T16:24:28Z",
+      "side": 1,
+      "message": "lgtm for src/wasm (didn\u0027t look at anything else)",
+      "revId": "915aec62fb0d4d5937ab06f71971c41acffca6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
