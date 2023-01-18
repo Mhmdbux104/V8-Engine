@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aaec854_c3fe20b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-01-18T13:51:19Z",
+      "side": 1,
+      "message": "LGTM with nit.\n\nThis should have some nice impact, according th my old doc https://docs.google.com/document/d/1ud7UqvhGBcANURwfyTSEhD6sv8AKLqNQxI7Kb0G2M7U/edit#heading\u003dh.n1atlriavj6v\n\nLooking forward to see some numbers 👍",
+      "revId": "eb29c72b04aea47bc6aec7355a0cf88e28b155af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c5e622_b36e4d62",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-01-18T13:51:19Z",
+      "side": 1,
+      "message": "nit: formatting",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 84
+      },
+      "revId": "eb29c72b04aea47bc6aec7355a0cf88e28b155af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
