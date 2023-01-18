@@ -16,6 +16,24 @@
       "message": "LGTM, thanks for your fixes! Please double-check if we need more detailed unit test.\n\nPlease let me know if you need assistance with landing this CL, I can trigger the CQ+2.",
       "revId": "5f4307a4515731ad5b1e22f7bc873809708781a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa6f0b78_588ca8c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-01-18T09:19:23Z",
+      "side": 1,
+      "message": "Thanks! I can land this CL by myself.",
+      "parentUuid": "beb2c38e_95a60bb9",
+      "revId": "5f4307a4515731ad5b1e22f7bc873809708781a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

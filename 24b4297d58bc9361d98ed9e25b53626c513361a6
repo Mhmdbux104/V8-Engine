@@ -263,6 +263,30 @@
       },
       "revId": "24b4297d58bc9361d98ed9e25b53626c513361a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891b9d5a_2173653a",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-01-18T09:19:23Z",
+      "side": 1,
+      "message": "The set `visited` is used to shorten the compile time. For example if we go through the effect chain from `Load1` and found another candidate `Load2`, we don\u0027t need to go through the effect chain from `Load2` again in the outer loop. This is because in this iteration we will continue visiting the effect input of `Load2` until we find a node that is not a Load or in different basic block.\n\nPrevious mistake breaks this mechanism so we might go through the effect chain from `Load2` again. But this only brings some unnecessary check and the result won\u0027t change. So the test didn\u0027t fail.\n\nI\u0027m not sure if this worth a case. What do you think?",
+      "parentUuid": "f561ab64_5e49719e",
+      "range": {
+        "startLine": 356,
+        "startChar": 23,
+        "endLine": 356,
+        "endChar": 27
+      },
+      "revId": "24b4297d58bc9361d98ed9e25b53626c513361a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
