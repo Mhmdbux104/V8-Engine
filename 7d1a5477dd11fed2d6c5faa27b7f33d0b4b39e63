@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b443223_086a51c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-18T14:31:47Z",
+      "side": 1,
+      "message": "I only took a quick look since this is still WIP. The approach makes sense to me, but I have some inline comments/questions below.\nAlso this definitely needs a few tests. The existing tests don\u0027t provide any coverage for this change afaict. We should have tests that enter a JSPI prompt, call a runtime function, and then check that the switched happened, that we can walk the stack (e.g. with a GC or an exception), that we can re-enter JS/Wasm, etc.",
+      "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fbe14b5_69fb25fb",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3235,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-18T14:31:47Z",
+      "side": 1,
+      "message": "Couldn\u0027t we implement this in C++? We already have a runtime function that is called after each stack switch, SyncStackLimit, so we could update the flag there.",
+      "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267e834a_c5f6ff49",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3597,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-18T14:31:47Z",
+      "side": 1,
+      "message": "Don\u0027t we need to call `UpdateOnCentralStackFlag()` somewhere here, since we just switched to a new stack?",
+      "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f44f9ce5_acf03a94",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4595,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-18T14:31:47Z",
+      "side": 1,
+      "message": "Don\u0027t we need to call `UpdateOnCentralStackFlag()` in this builtin too, after we switch to the resumed continuation?",
+      "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fdbb3d4_10f46718",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4880,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-18T14:31:47Z",
+      "side": 1,
+      "message": "Don\u0027t we need to update the stack limit?",
+      "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815d5598_79c958fb",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3068,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-18T14:31:47Z",
+      "side": 1,
+      "message": "This is only needed when we leave the central stack, right? How about moving this to the `AllocateSuspender` runtime function, which is only called when we enter a prompt?",
+      "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
