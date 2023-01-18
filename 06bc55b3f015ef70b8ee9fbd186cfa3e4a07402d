@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "06bc55b3f015ef70b8ee9fbd186cfa3e4a07402d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "531aafa6_c083b1ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-18T11:38:56Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "06bc55b3f015ef70b8ee9fbd186cfa3e4a07402d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990c10be_0a0b6303",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-18T11:38:56Z",
+      "side": 1,
+      "message": "I think this can be simplified to:\n\n    return isolate-\u003eheap()-\u003eToBoolean(!native_module-\u003eHasCode(func_index));",
+      "range": {
+        "startLine": 502,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 0
+      },
+      "revId": "06bc55b3f015ef70b8ee9fbd186cfa3e4a07402d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
