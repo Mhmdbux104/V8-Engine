@@ -489,6 +489,14 @@ MaybeHandle<String> Object::NoSideEffectsToMaybeString(Isolate* isolate,
   } else if (input->IsBigInt()) {
     MaybeHandle<String> maybe_string =
         BigInt::ToString(isolate, Handle<BigInt>::cast(input), 10, kDontThrow);
+    // If the BigInt was big and the operation was terminated early, reset
+    // the termination request. Leaving the isolate in terminating state would
+    // be an observable side effect, which we don't want here.
+    if (isolate->is_execution_termination_pending()) {
+      isolate->CancelTerminateExecution();
+      return isolate->factory()->NewStringFromStaticChars(
+          "<termination request received>");
+    }
     Handle<String> result;
     if (maybe_string.ToHandle(&result)) return result;
     // BigInt-to-String conversion can fail on 32-bit platforms where
