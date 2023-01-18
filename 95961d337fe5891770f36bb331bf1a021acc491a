@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87c2e48_39f8d0ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-18T13:42:35Z",
+      "side": 1,
+      "message": "Where and how much?",
+      "revId": "95961d337fe5891770f36bb331bf1a021acc491a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "823b9022_276e8a82",
@@ -14,6 +31,108 @@
       "writtenOn": "2023-01-18T13:12:05Z",
       "side": 1,
       "message": "ptal",
+      "revId": "95961d337fe5891770f36bb331bf1a021acc491a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a585da82_8b28d1ae",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-18T13:42:35Z",
+      "side": 1,
+      "message": "Suggestion: drop the arbitrary \u002716\u0027 and use some default value in FABuilder.",
+      "revId": "95961d337fe5891770f36bb331bf1a021acc491a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e12b125_e17fd88e",
+        "filename": "src/strings/string-builder-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-18T13:42:35Z",
+      "side": 1,
+      "message": "Then this could be dropped, too.",
+      "revId": "95961d337fe5891770f36bb331bf1a021acc491a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f41d318c_db1dfe2c",
+        "filename": "src/strings/string-builder-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-18T13:42:35Z",
+      "side": 1,
+      "message": "Unused?",
+      "revId": "95961d337fe5891770f36bb331bf1a021acc491a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d303747_eead5f8e",
+        "filename": "src/strings/string-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-18T13:42:35Z",
+      "side": 1,
+      "message": "Please define a private constructor with 0 args instead of this `if`. Normal users should never pass a null handle.",
+      "revId": "95961d337fe5891770f36bb331bf1a021acc491a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3ad6cd_48cb10b8",
+        "filename": "src/strings/string-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-18T13:42:35Z",
+      "side": 1,
+      "message": "Suggestion: define a `is_lazy_uninitialized` predicate that does this underneath (but is more readable at callsites).",
+      "revId": "95961d337fe5891770f36bb331bf1a021acc491a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee5ab6f7_ba7bf447",
+        "filename": "src/strings/string-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-18T13:42:35Z",
+      "side": 1,
+      "message": "Could move the \u002716\u0027 here :P",
       "revId": "95961d337fe5891770f36bb331bf1a021acc491a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
