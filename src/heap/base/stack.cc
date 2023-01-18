@@ -15,7 +15,7 @@ namespace heap::base {
 Stack::Stack(const void* stack_start) : stack_start_(stack_start) {}
 
 void Stack::SetStackStart(const void* stack_start) {
-  DCHECK(!context_);
+  DCHECK_NULL(context_.stack_marker);
   stack_start_ = stack_start;
 }
 
@@ -143,8 +143,7 @@ void IteratePointersInStack(StackVisitor* visitor, const void* top,
 
 void Stack::IteratePointers(StackVisitor* visitor) const {
   DCHECK_NOT_NULL(stack_start_);
-  DCHECK(context_);
-  DCHECK_NOT_NULL(context_->stack_marker);
+  DCHECK_NOT_NULL(context_.stack_marker);
 
 #ifdef V8_USE_ADDRESS_SANITIZER
   const void* asan_fake_stack = __asan_get_current_fake_stack();
@@ -153,23 +152,23 @@ void Stack::IteratePointers(StackVisitor* visitor) const {
 #endif  // V8_USE_ADDRESS_SANITIZER
 
   // Iterate through the registers.
-  for (intptr_t value : context_->registers) {
+  for (intptr_t value : context_.registers) {
     const void* address = reinterpret_cast<const void*>(value);
     MSAN_MEMORY_IS_INITIALIZED(&address, sizeof(address));
     if (address == nullptr) continue;
     visitor->VisitPointer(address);
     IterateAsanFakeFrameIfNecessary(visitor, asan_fake_stack, stack_start_,
-                                    context_->stack_marker, address);
+                                    context_.stack_marker, address);
   }
 
   // Iterate through the stack.
   // All supported platforms should have their stack aligned to at least
   // sizeof(void*).
   constexpr size_t kMinStackAlignment = sizeof(void*);
-  CHECK_EQ(0u, reinterpret_cast<uintptr_t>(context_->stack_marker) &
+  CHECK_EQ(0u, reinterpret_cast<uintptr_t>(context_.stack_marker) &
                    (kMinStackAlignment - 1));
   IteratePointersInStack(
-      visitor, reinterpret_cast<const void* const*>(context_->stack_marker),
+      visitor, reinterpret_cast<const void* const*>(context_.stack_marker),
       stack_start_, asan_fake_stack);
 
   for (const auto& stack : inactive_stacks_) {
@@ -210,32 +209,32 @@ void Stack::SaveContext(bool check_invariant) {
   DCHECK_IMPLIES(check_invariant, IsOnCurrentStack(stack_start_));
   // Contexts can be nested but the marker and the registers are only saved on
   // the first invocation.
-  if (context_) {
-    ++context_->nesting_counter;
+  if (context_.stack_marker) {
+    ++context_.nesting_counter;
     return;
   }
-  // Allocate the context and set the marker.
+  // Set the marker.
   const void* stack_top = v8::base::Stack::GetCurrentStackPosition();
   DCHECK_NOT_NULL(stack_top);
-  context_ = std::make_unique<Context>(stack_top);
-  // TODO(v8:13493): Remove the implication as soon as IsValidMarker is
+  context_.stack_marker = stack_top;
+  // TODO(v8:13493): Remove the implication as soon as IsOnCurrentStack is
   // compatible with stack switching.
   DCHECK_IMPLIES(check_invariant, stack_top <= stack_start_);
   // Save the registers.
-  assembly::SaveCalleeSavedRegisters(context_->registers.data());
+  assembly::SaveCalleeSavedRegisters(context_.registers.data());
 }
 
 void Stack::ClearContext(bool check_invariant) {
   // TODO(v8:13493): Remove the method's parameter and the implication as soon
   // as IsOnCurrentStack is compatible with stack switching.
   DCHECK_IMPLIES(check_invariant, IsOnCurrentStack(stack_start_));
-  DCHECK(context_);
+  DCHECK_NOT_NULL(context_.stack_marker);
   // Skip clearing the context if that was a nested invocation.
-  if (context_->nesting_counter > 0) {
-    --context_->nesting_counter;
+  if (context_.nesting_counter > 0) {
+    --context_.nesting_counter;
     return;
   }
-  context_.reset();
+  context_.stack_marker = nullptr;
 }
 
 void Stack::PushAllRegistersAndIterateStack(void* argument,
