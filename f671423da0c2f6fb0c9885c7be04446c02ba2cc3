@@ -51,6 +51,24 @@
       "message": "fyi \u0027Code\u0027 is now called \u0027InstructionStream\u0027. I\u0027ll +2 again once you\u0027ve updated the CL (let me know).",
       "revId": "f671423da0c2f6fb0c9885c7be04446c02ba2cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf867b1_b41a834e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-01-19T16:23:33Z",
+      "side": 1,
+      "message": "Thanks! I have updated the CL.",
+      "parentUuid": "a077b6cf_e0951aea",
+      "revId": "f671423da0c2f6fb0c9885c7be04446c02ba2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
