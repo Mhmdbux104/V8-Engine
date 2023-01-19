@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeeeebca_05bf2c9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-19T18:01:17Z",
+      "side": 1,
+      "message": "Test added -\u003e needs new CR+1 approval.",
+      "revId": "616a2d69aa2204287cf7eb3fe8915b4bb73a3f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
