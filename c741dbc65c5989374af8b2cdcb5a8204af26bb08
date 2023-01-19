@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d2b5a7_57b0f2a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-01-19T12:27:56Z",
+      "side": 1,
+      "message": "PTAL. I fixed this in the gap resolver in the end since this is simpler. But I will still try to avoid generating these unexpected moves in the move optimizer itself later.",
+      "revId": "c741dbc65c5989374af8b2cdcb5a8204af26bb08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
