@@ -4216,6 +4216,14 @@ void Shell::RunShell(Isolate* isolate) {
   PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
   Local<String> name = String::NewFromUtf8Literal(isolate, "(d8)");
   printf("V8 version %s\n", V8::GetVersion());
+  if (i::v8_flags.experimental) {
+    puts(
+        "V8 is running in an experimental configuration which should not be "
+        "used in production.");
+    puts(
+        "Please note that bugs specific to this configuration are not eligible "
+        "for the VRP.");
+  }
   while (true) {
     HandleScope inner_scope(isolate);
     printf("d8> ");
