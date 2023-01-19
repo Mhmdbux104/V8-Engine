@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e647495_d51071eb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-19T09:53:18Z",
+      "side": 1,
+      "message": "Please use `MaybeObject` instead of `auto`. It\u0027s totally not obvious what we get otherwise, because the type of `js_to_wasm_wrappers` is also not spelled out anywhere here.",
+      "revId": "6dcd1bb33049cc6f889ee07a270b5a381b07a29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3518e63c_1f173874",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -37,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8287e2a2_1a484c90",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-19T09:53:18Z",
+      "side": 1,
+      "message": "Ack, I share that concern. After checking that the object exists, we should store a strong reference somewhere, so it won\u0027t be garbage-collected in the meantime.\n\nAdding Manos and Jakob as author and reviewer of the existing design.",
+      "parentUuid": "3518e63c_1f173874",
+      "revId": "6dcd1bb33049cc6f889ee07a270b5a381b07a29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a6c8a1b_d4da579d",
         "filename": "test/mjsunit/wasm/wrapper-compilation.js",
         "patchSetId": 1
@@ -48,6 +83,30 @@
       "writtenOn": "2023-01-19T09:20:36Z",
       "side": 1,
       "message": "Not really a test, with `--trace-turbo` I could see that the new code prevents compiling the wrapper multiple times.\nNot sure if there is any easy way to test the cache\u0027s behavior?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "6dcd1bb33049cc6f889ee07a270b5a381b07a29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92bd9299_5fc6522a",
+        "filename": "test/mjsunit/wasm/wrapper-compilation.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-19T09:53:18Z",
+      "side": 1,
+      "message": "We could introduce a counter for the number of js-to-wasm wrappers that were compiled, or we could have a runtime function that checks that the exports share the same code.",
+      "parentUuid": "7a6c8a1b_d4da579d",
       "range": {
         "startLine": 24,
         "startChar": 0,
