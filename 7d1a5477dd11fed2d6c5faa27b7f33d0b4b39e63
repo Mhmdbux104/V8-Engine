@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40f4147c_e0209523",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3235,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-01-19T03:10:49Z",
+      "side": 1,
+      "message": "I implemented it in SyncStackLimit initially but I encountered with an issue. SyncStackLimit is a runtime function itself and somehow it started execution on the central stack already, but with with old SP value stored in isolate, so SyncStackLimit was executed in a wrong space and corrupted the central stack. When I moved it to asm code it solved the problem.",
+      "parentUuid": "7fbe14b5_69fb25fb",
+      "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "267e834a_c5f6ff49",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2023-01-18T14:31:47Z",
       "side": 1,
       "message": "Don\u0027t we need to call `UpdateOnCentralStackFlag()` somewhere here, since we just switched to a new stack?",
+      "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "719be717_d237257a",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3597,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-01-19T03:10:49Z",
+      "side": 1,
+      "message": "In Runtime_WasmAllocateSuspender we change active_continuation, but execution still continues on previous stack. I put UpdateOnCentralStackFlag() here initially, but it caused a crash in StackOverflow test.",
+      "parentUuid": "267e834a_c5f6ff49",
       "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad734942_9743fb66",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4595,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-01-19T03:10:49Z",
+      "side": 1,
+      "message": "Same here. I added `UpdateOnCentralStackFlag()` initially, but it caused a crash. I\u0027m still thinking why it happens.",
+      "parentUuid": "f44f9ce5_acf03a94",
+      "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4fdbb3d4_10f46718",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 1
@@ -82,6 +136,24 @@
       "writtenOn": "2023-01-18T14:31:47Z",
       "side": 1,
       "message": "Don\u0027t we need to update the stack limit?",
+      "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84820fe5_f4f7503a",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4880,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-01-19T03:10:49Z",
+      "side": 1,
+      "message": "You are right! I forgot about it 😊",
+      "parentUuid": "4fdbb3d4_10f46718",
       "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
