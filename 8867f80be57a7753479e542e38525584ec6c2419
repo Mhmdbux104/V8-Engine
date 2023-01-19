@@ -16,6 +16,24 @@
       "message": "PTAL. Thanks for investigating the bug!\n\nNot including a regression test because that would be both slow and brittle (and of dubious future utility). Tested locally.",
       "revId": "8867f80be57a7753479e542e38525584ec6c2419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b098b79d_deb876fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-19T16:21:31Z",
+      "side": 1,
+      "message": "Let\u0027s include some variant of a regression test, even though it does not reproduce reliably. If it flakes, it\u0027s still a helpful signal, and it\u0027s food for the fuzzers.",
+      "parentUuid": "8f39db0a_c0aaf85c",
+      "revId": "8867f80be57a7753479e542e38525584ec6c2419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
