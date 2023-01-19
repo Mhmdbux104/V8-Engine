@@ -402,6 +402,11 @@ inline void MaglevAssembler::LoadByte(Register dst, MemOperand src) {
   movzxbl(dst, src);
 }
 
+inline void MaglevAssembler::CompareTagged(Register reg,
+                                           Handle<HeapObject> obj) {
+  Cmp(reg, obj);
+}
+
 inline void MaglevAssembler::CompareInt32(Register reg, int32_t imm) {
   cmpl(reg, Immediate(imm));
 }
@@ -414,6 +419,10 @@ inline void MaglevAssembler::Jump(Label* target) { jmp(target); }
 
 inline void MaglevAssembler::JumpIf(Condition cond, Label* target) {
   j(cond, target);
+}
+
+inline void MaglevAssembler::JumpIfNotEqual(Label* target) {
+  j(not_equal, target);
 }
 
 inline void MaglevAssembler::JumpIfTaggedEqual(Register r1, Register r2,
