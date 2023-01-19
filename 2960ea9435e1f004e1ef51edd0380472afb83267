@@ -16,6 +16,40 @@
       "message": "Shu, I believe you added the relevant code. Ptal.",
       "revId": "2960ea9435e1f004e1ef51edd0380472afb83267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9e71e4_9fbd611d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-19T18:27:20Z",
+      "side": 1,
+      "message": "lgtm, thanks for the fix.",
+      "revId": "2960ea9435e1f004e1ef51edd0380472afb83267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb1b33d_e72aebc1",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-19T18:27:20Z",
+      "side": 1,
+      "message": "Nit: I think it\u0027s better to assign `raw_properties_or_hash(cage_base, kRelaxedLoad)` to a variable and `USE` it than to reload it multiple times.",
+      "revId": "2960ea9435e1f004e1ef51edd0380472afb83267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
