@@ -37,10 +37,10 @@ Handle<WasmModuleObject> CompileReferenceModule(
     int32_t* max_steps, int32_t* nondeterminism) {
   // Create the native module.
   std::shared_ptr<NativeModule> native_module;
-  constexpr bool kNoVerifyFunctions = false;
   auto enabled_features = WasmFeatures::FromIsolate(isolate);
+  constexpr bool kVerifyFunctions = true;
   ModuleResult module_res =
-      DecodeWasmModule(enabled_features, wire_bytes, kNoVerifyFunctions,
+      DecodeWasmModule(enabled_features, wire_bytes, kVerifyFunctions,
                        ModuleOrigin::kWasmOrigin);
   CHECK(module_res.ok());
   std::shared_ptr<WasmModule> module = module_res.value();
@@ -48,9 +48,6 @@ Handle<WasmModuleObject> CompileReferenceModule(
   native_module =
       GetWasmEngine()->NewNativeModule(isolate, enabled_features, module, 0);
   native_module->SetWireBytes(base::OwnedVector<uint8_t>::Of(wire_bytes));
-  // The module is known to be valid as this point (it was compiled by the
-  // caller before).
-  module->set_all_functions_validated();
 
   // Compile all functions with Liftoff.
   WasmCodeRefScope code_ref_scope;

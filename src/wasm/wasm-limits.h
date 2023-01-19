@@ -77,6 +77,8 @@ constexpr uint64_t kWasmMaxHeapOffset =
         std::numeric_limits<uint32_t>::max())  // maximum base value
     + std::numeric_limits<uint32_t>::max();    // maximum index value
 
+constexpr size_t kV8MaxWasmValueStackCapacitySingleFunction = 100000;
+
 // The following functions are defined in wasm-engine.cc.
 
 // Maximum number of pages we can allocate, for memory32 and memory64. This

@@ -500,7 +500,11 @@ MaybeHandle<AsmWasmData> WasmEngine::SyncCompileTranslatedAsmJs(
   v8::metrics::Recorder::ContextId context_id =
       v8::metrics::Recorder::ContextId::Empty();
   ModuleResult result =
-      DecodeWasmModule(WasmFeatures::ForAsmjs(), bytes.module_bytes(), false,
+      // TODO(dlehmann): Validation of the generated module is only necessary
+      // to pre-compute the maximum value stack depth. One could also compute it
+      // during generation of the module, but that's probably not worth the
+      // complexity for how little asm.js we execute (and how long it compiles).
+      DecodeWasmModule(WasmFeatures::ForAsmjs(), bytes.module_bytes(), true,
                        origin, isolate->counters(), isolate->metrics_recorder(),
                        context_id, DecodingMethod::kSync);
   if (result.failed()) {
