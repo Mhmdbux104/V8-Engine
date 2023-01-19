@@ -77,6 +77,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21673059_af8b304d",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-01-19T08:19:44Z",
+      "side": 1,
+      "message": "We could add a profile_only_test.py (similar to crrev.com/c/4111528), which is executed as part of presubmit.",
+      "parentUuid": "b4316aa0_8ef145c7",
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76a517cc_186a55cb",
         "filename": "tools/builtins-pgo/profile_only.py",
         "patchSetId": 28
