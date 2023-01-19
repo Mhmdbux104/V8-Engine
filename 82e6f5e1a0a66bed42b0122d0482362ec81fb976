@@ -37,6 +37,172 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04a9dd83_faa4d595",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 28
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-19T08:10:52Z",
+      "side": 1,
+      "message": "So this is making the builder isolate the files, right? It is the only one that works like this (all the others are testers), but I guess it\u0027s clear enough if it works.",
+      "range": {
+        "startLine": 1311,
+        "startChar": 6,
+        "endLine": 1311,
+        "endChar": 37
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4316aa0_8ef145c7",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-19T08:10:52Z",
+      "side": 1,
+      "message": "Please test this. If we don\u0027t have a strong reason I\u0027d like to not check in py files that aren\u0027t called. Don\u0027t know about get_hints.py.\n\nAny tiny syntax error in a refactoring can break this file later, which will then first be detected when trying to roll V8.\n\nHow about just executing this as a system test. Copy the file and some test data to a fake temp dir structure. Have a d8.py executable called that just asserts the params it\u0027s given. Other ideas?",
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a517cc_186a55cb",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-19T08:10:52Z",
+      "side": 1,
+      "message": "nit: Usually no empty line here?",
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac854c6_cd3fe1d7",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-19T08:10:52Z",
+      "side": 1,
+      "message": "nit: alpha sort",
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233fbd2b_3ea17e46",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-19T08:10:52Z",
+      "side": 1,
+      "message": "nit: has is",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7237b1f6_9e8da2d8",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-19T08:10:52Z",
+      "side": 1,
+      "message": "nit: Long lines... break strings",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 118
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4768da19_0cd5e33f",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-19T08:10:52Z",
+      "side": 1,
+      "message": "nit: I prefer to introduce only functions as soon as there\u0027s one function. E.g. drop the rest into:\ndef main()",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcad81fa_543d34f6",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-19T08:10:52Z",
+      "side": 1,
+      "message": "Do we make any assumptions about the cwd when calling this? Note that some benchmarks (maybe not JetStream2) have the assumption to be called from the V8 base dir, because they have relative file load instructions.",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e03c4e50_f0f3b7e7",
         "filename": "tools/builtins-pgo/profile_only.py",
         "patchSetId": 28
@@ -53,6 +219,75 @@
         "startChar": 0,
         "endLine": 44,
         "endChar": 52
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dccd7fa5_a2bdb434",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-19T08:10:52Z",
+      "side": 1,
+      "message": "Can you remind me what v8.builtins.pgo is? Should it not also end up in the output_dir for debugging purposes?",
+      "range": {
+        "startLine": 44,
+        "startChar": 23,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b93c5bf_4fc35c27",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-19T08:10:52Z",
+      "side": 1,
+      "message": "Do we need this argument? We only use it to give this output file a name. But we could also just name it output.profile right?\nOr why not just pass the whole file name with dir as --output-profile param?",
+      "range": {
+        "startLine": 49,
+        "startChar": 37,
+        "endLine": 49,
+        "endChar": 56
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2605da1b_c4b006c0",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-19T08:10:52Z",
+      "side": 1,
+      "message": "Should this not for good measure include sys.executable? E.g. to keep using vpython if called with vpython?",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 19
       },
       "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
