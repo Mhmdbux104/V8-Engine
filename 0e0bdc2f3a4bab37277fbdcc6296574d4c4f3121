@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b183a860_ce3c9b78",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-19T09:59:26Z",
+      "side": 1,
+      "message": "It\u0027s simpler like this, because this method needs access to `stack-\u003estack_start_` and `stack-\u003einactive_stacks_`, for which we currently don\u0027t have getters.",
+      "parentUuid": "a65f435d_daf2e770",
+      "range": {
+        "startLine": 148,
+        "startChar": 12,
+        "endLine": 148,
+        "endChar": 31
+      },
+      "revId": "0e0bdc2f3a4bab37277fbdcc6296574d4c4f3121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6a2064a_043be235",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec367fe_ec2d2bb6",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-19T09:59:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d6a2064a_043be235",
+      "range": {
+        "startLine": 166,
+        "startChar": 36,
+        "endLine": 166,
+        "endChar": 52
+      },
+      "revId": "0e0bdc2f3a4bab37277fbdcc6296574d4c4f3121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcd51f6a_65e6ae84",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-01-19T09:31:44Z",
       "side": 1,
       "message": "Do we still care about this check? Given that there is no saved context, is it still useful?\nInstead of calling SetStackStart in advance, I assume we could get the current stack start at the start of the GC pause or when we call the trampoline and that would guarantee that the start and end match by design.\nThen we can get rid of this check, the `wasm_stack_switching_` field and the `SetStackStart` method.\nIf that\u0027s viable, we can do that in a followup.",
+      "range": {
+        "startLine": 177,
+        "startChar": 41,
+        "endLine": 177,
+        "endChar": 57
+      },
+      "revId": "0e0bdc2f3a4bab37277fbdcc6296574d4c4f3121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f847e79_bef6766b",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-19T09:59:26Z",
+      "side": 1,
+      "message": "The check is not essential and what you suggest is viable.\nThe downside is that we won\u0027t have an easy way of knowing that the compatibility issue with stack switching has been fixed.",
+      "parentUuid": "bcd51f6a_65e6ae84",
       "range": {
         "startLine": 177,
         "startChar": 41,
