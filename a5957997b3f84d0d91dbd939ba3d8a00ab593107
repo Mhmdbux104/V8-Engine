@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ece16b0c_4f854703",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-01-19T09:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9f78caa_28ec2078",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "a5957997b3f84d0d91dbd939ba3d8a00ab593107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5e9eb5be_6b133584",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -54,6 +78,24 @@
       "writtenOn": "2023-01-19T07:41:34Z",
       "side": 1,
       "message": "Is there a clusterfuzz utility function already that could be called to extract the function name portion only?\n\nOr how about a simple algo like:\nif \u0027(\u0027 in frame:\n  frame \u003d frame.split(\u0027(\u0027)[0].split()[-1]\n  \nWould that to the trick?",
+      "revId": "a5957997b3f84d0d91dbd939ba3d8a00ab593107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a8a5b9_e03c7f9a",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/custom_analyzer/data_race_3.expected",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-01-19T09:23:58Z",
+      "side": 1,
+      "message": "There was a function called `_filter_stack_frame` in ClusterFuzz that does that but it causes functions with this format `Func\u003c(Module)\u003e` to be incorrectly cutoff. I have added another test case (`data_race_9`) to demonstrate that. We can investigate that more in separate CL though.",
+      "parentUuid": "7dff2d1e_a986e23d",
       "revId": "a5957997b3f84d0d91dbd939ba3d8a00ab593107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
