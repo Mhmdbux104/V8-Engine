@@ -122,6 +122,24 @@
       "parentUuid": "4c75a9a5_74e8d3ca",
       "revId": "462bd29dbf9d4ebb606f8958a50e8016e067f641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15c2543_07358c07",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4516,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-19T10:44:55Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll revise the CL accordingly and check if it resolves the race.",
+      "parentUuid": "b8b738d6_b4ff77cd",
+      "revId": "462bd29dbf9d4ebb606f8958a50e8016e067f641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
