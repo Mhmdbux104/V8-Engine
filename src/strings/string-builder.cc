@@ -119,13 +119,28 @@ FixedArrayBuilder::FixedArrayBuilder(Handle<FixedArray> backing_store)
   DCHECK_GT(backing_store->length(), 0);
 }
 
+FixedArrayBuilder::FixedArrayBuilder()
+    : length_(0), has_non_smi_elements_(false) {}
+
+// static
+FixedArrayBuilder FixedArrayBuilder::Lazy() { return FixedArrayBuilder(); }
+
 bool FixedArrayBuilder::HasCapacity(int elements) {
+  if (is_lazy_uninitialized()) {
+    return false;
+  }
   int length = array_->length();
   int required_length = length_ + elements;
   return (length >= required_length);
 }
 
 void FixedArrayBuilder::EnsureCapacity(Isolate* isolate, int elements) {
+  if (is_lazy_uninitialized()) {
+    constexpr int kInitialCapacityForLazy = 16;
+    array_ = isolate->factory()->NewFixedArrayWithHoles(
+        std::max(kInitialCapacityForLazy, elements));
+    return;
+  }
   int length = array_->length();
   int required_length = length_ + elements;
   if (length < required_length) {
@@ -153,12 +168,11 @@ void FixedArrayBuilder::Add(Smi value) {
   length_++;
 }
 
-int FixedArrayBuilder::capacity() { return array_->length(); }
-
-Handle<JSArray> FixedArrayBuilder::ToJSArray(Handle<JSArray> target_array) {
-  JSArray::SetContent(target_array, array_);
-  target_array->set_length(Smi::FromInt(length_));
-  return target_array;
+int FixedArrayBuilder::capacity() {
+  if (is_lazy_uninitialized()) {
+    return 0;
+  }
+  return array_->length();
 }
 
 ReplacementStringBuilder::ReplacementStringBuilder(Heap* heap,
