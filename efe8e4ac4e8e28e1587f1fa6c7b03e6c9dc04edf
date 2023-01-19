@@ -16,6 +16,23 @@
       "message": "Hi Marja, would you please review this change? Thanks a lot for the detailed analysis in the bug; you\u0027re correct that the zero shouldn\u0027t have persisted outside of the block in which it was set.",
       "revId": "efe8e4ac4e8e28e1587f1fa6c7b03e6c9dc04edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0701c074_1744443d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-19T09:58:50Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing!",
+      "revId": "efe8e4ac4e8e28e1587f1fa6c7b03e6c9dc04edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
