@@ -91,16 +91,57 @@ class V8_EXPORT_PRIVATE MemoryReducer {
   struct State {
     State(Action action, int started_gcs, double next_gc_start_ms,
           double last_gc_time_ms, size_t committed_memory_at_last_run)
-        : action(action),
-          started_gcs(started_gcs),
-          next_gc_start_ms(next_gc_start_ms),
-          last_gc_time_ms(last_gc_time_ms),
-          committed_memory_at_last_run(committed_memory_at_last_run) {}
-    Action action;
-    int started_gcs;
-    double next_gc_start_ms;
-    double last_gc_time_ms;
-    size_t committed_memory_at_last_run;
+        : action_(action),
+          started_gcs_(started_gcs),
+          next_gc_start_ms_(next_gc_start_ms),
+          last_gc_time_ms_(last_gc_time_ms),
+          committed_memory_at_last_run_(committed_memory_at_last_run) {}
+
+    static State CreateUninitialized() { return State(kDone, 0, 0, 0, 0); }
+
+    static State CreateDone(double last_gc_time_ms,
+                            size_t committed_memory_at_last_run) {
+      return {kDone, kMaxNumberOfGCs, 0, last_gc_time_ms,
+              committed_memory_at_last_run};
+    }
+
+    static State CreateWait(int started_gcs, double next_gc_start_ms,
+                            double last_gc_time_ms) {
+      return {kWait, started_gcs, next_gc_start_ms, last_gc_time_ms, 0};
+    }
+
+    static State CreateRun(int started_gcs) {
+      return {kRun, started_gcs, 0, 0, 0};
+    }
+
+    Action action() const { return action_; }
+
+    int started_gcs() const {
+      DCHECK(action() == kWait || action() == kRun || action() == kDone);
+      return started_gcs_;
+    }
+
+    double next_gc_start_ms() const {
+      DCHECK_EQ(action(), kWait);
+      return next_gc_start_ms_;
+    }
+
+    double last_gc_time_ms() const {
+      DCHECK(action() == kWait || action() == kDone);
+      return last_gc_time_ms_;
+    }
+
+    size_t committed_memory_at_last_run() const {
+      DCHECK_EQ(action(), kDone);
+      return committed_memory_at_last_run_;
+    }
+
+   private:
+    Action action_;
+    int started_gcs_;
+    double next_gc_start_ms_;
+    double last_gc_time_ms_;
+    size_t committed_memory_at_last_run_;
   };
 
   enum EventType { kTimer, kMarkCompact, kPossibleGarbage };
@@ -140,7 +181,7 @@ class V8_EXPORT_PRIVATE MemoryReducer {
   Heap* heap() { return heap_; }
 
   bool ShouldGrowHeapSlowly() {
-    return state_.action == kDone && state_.started_gcs > 0;
+    return state_.action() == kDone && state_.started_gcs() > 0;
   }
 
  private:
