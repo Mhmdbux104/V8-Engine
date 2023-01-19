@@ -16,6 +16,24 @@
       "message": "Hello,\nThanks a lot for your review!\nWhat is the next step? Maybe you should start a CQ dry run? I cannot do it since I\u0027m neither a dry-runner nor a commiter.",
       "revId": "f671423da0c2f6fb0c9885c7be04446c02ba2cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dccc068_f6c7ecb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-19T06:25:56Z",
+      "side": 1,
+      "message": "Reminding us is the next step, thanks :) Submitting.",
+      "parentUuid": "918c61d0_1e01a8dc",
+      "revId": "f671423da0c2f6fb0c9885c7be04446c02ba2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
