@@ -57,6 +57,30 @@
       },
       "revId": "13190905fa6867348102acf376ca6fc6c47a76a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df641c8_75628b6f",
+        "filename": "src/heap/cppgc/object-allocator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-19T14:33:44Z",
+      "side": 1,
+      "message": "I would change both in one go and revert back to using a return value once we have a stable clang roll.",
+      "parentUuid": "b84ba679_27357339",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 7
+      },
+      "revId": "13190905fa6867348102acf376ca6fc6c47a76a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
