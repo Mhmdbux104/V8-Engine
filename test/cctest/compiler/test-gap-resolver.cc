@@ -86,7 +86,8 @@ class InterpreterState {
     ExecuteInParallel(moves);
   }
 
-  void MoveToTempLocation(InstructionOperand& source) {
+  void MoveToTempLocation(InstructionOperand& source,
+                          MachineRepresentation rep) {
     scratch_ = KeyFor(source);
   }
 
@@ -269,8 +270,9 @@ class MoveInterpreter : public GapResolver::Assembler {
     state_.ClearTemps();
   }
 
-  void MoveToTempLocation(InstructionOperand* source) final {
-    state_.MoveToTempLocation(*source);
+  void MoveToTempLocation(InstructionOperand* source,
+                          MachineRepresentation rep) final {
+    state_.MoveToTempLocation(*source, rep);
   }
   void MoveTempLocationTo(InstructionOperand* dest,
                           MachineRepresentation rep) final {
