@@ -521,14 +521,15 @@ inline void MaglevAssembler::CompareInt32(Register src1, Register src2) {
   Cmp(src1.W(), src2.W());
 }
 
-inline void MaglevAssembler::Jump(Label* target) { B(target); }
+inline void MaglevAssembler::Jump(Label* target, Label::Distance) { B(target); }
 
-inline void MaglevAssembler::JumpIf(Condition cond, Label* target) {
+inline void MaglevAssembler::JumpIf(Condition cond, Label* target,
+                                    Label::Distance) {
   b(target, cond);
 }
 
 inline void MaglevAssembler::JumpIfTaggedEqual(Register r1, Register r2,
-                                               Label* target) {
+                                               Label* target, Label::Distance) {
   CmpTagged(r1, r2);
   b(target, eq);
 }
