@@ -50,6 +50,24 @@
       "message": "Nit: I think it\u0027s better to assign `raw_properties_or_hash(cage_base, kRelaxedLoad)` to a variable and `USE` it than to reload it multiple times.",
       "revId": "2960ea9435e1f004e1ef51edd0380472afb83267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6947b4_b3b6bd0c",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-19T18:48:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bb1b33d_e72aebc1",
+      "revId": "2960ea9435e1f004e1ef51edd0380472afb83267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
