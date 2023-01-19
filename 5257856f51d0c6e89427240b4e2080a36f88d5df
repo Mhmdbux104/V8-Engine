@@ -50,6 +50,46 @@
       "message": "and now really adding leszeks",
       "revId": "5257856f51d0c6e89427240b4e2080a36f88d5df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0aa827_2dde9735",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-19T10:40:43Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "5257856f51d0c6e89427240b4e2080a36f88d5df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e7d186_ddbc9d4d",
+        "filename": "src/strings/string-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-19T10:40:43Z",
+      "side": 1,
+      "message": "could this initialize `array_` with `empty_fixed_array` to avoid (some of) the special cases?",
+      "range": {
+        "startLine": 123,
+        "startChar": 6,
+        "endLine": 123,
+        "endChar": 17
+      },
+      "revId": "5257856f51d0c6e89427240b4e2080a36f88d5df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
