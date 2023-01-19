@@ -441,6 +441,35 @@ void CheckedTruncateFloat64ToUint32::GenerateCode(
   __ bind(&check_done);
 }
 
+namespace {
+
+void EmitTruncateNumberToInt32(MaglevAssembler* masm, Register value,
+                               Register result_reg, DoubleRegister double_value,
+                               Label* not_a_number) {
+  Label is_not_smi, done;
+  // Check if Smi.
+  __ JumpIfNotSmi(value, &is_not_smi);
+  // If Smi, convert to Int32.
+  __ SmiToInt32(result_reg, value);
+  __ B(&done);
+  __ bind(&is_not_smi);
+  if (not_a_number != nullptr) {
+    // Check if HeapNumber, deopt otherwise.
+    UseScratchRegisterScope temps(masm);
+    Register scratch = temps.AcquireW();
+    __ Ldr(scratch, FieldMemOperand(value, HeapObject::kMapOffset));
+    __ CompareRoot(scratch, RootIndex::kHeapNumberMap);
+    //__ EmitEagerDeoptIf(ne, DeoptimizeReason::kNotANumber, this);
+    __ RecordComment("-- Jump to eager deopt");
+    __ JumpIf(ne, not_a_number);
+  }
+  __ Ldr(double_value, FieldMemOperand(value, HeapNumber::kValueOffset));
+  __ TruncateDoubleToInt32(result_reg, double_value);
+  __ bind(&done);
+}
+
+}  // namespace
+
 void CheckedTruncateNumberToInt32::SetValueLocationConstraints() {
   UseRegister(input());
   DefineAsRegister(this);
@@ -451,22 +480,22 @@ void CheckedTruncateNumberToInt32::GenerateCode(MaglevAssembler* masm,
   MaglevAssembler::ScratchRegisterScope temps(masm);
   Register value = ToRegister(input());
   Register result_reg = ToRegister(result());
-  Label is_not_smi, done;
-  // Check if Smi.
-  __ JumpIfNotSmi(value, &is_not_smi);
-  // If Smi, convert to Int32.
-  __ SmiToInt32(result_reg, value);
-  __ B(&done);
-  __ bind(&is_not_smi);
-  // Check if HeapNumber, deopt otherwise.
-  Register scratch = temps.Acquire().W();
-  __ Ldr(scratch, FieldMemOperand(value, HeapObject::kMapOffset));
-  __ CompareRoot(scratch, RootIndex::kHeapNumberMap);
-  __ EmitEagerDeoptIf(ne, DeoptimizeReason::kNotANumber, this);
-  DoubleRegister double_value = temps.AcquireDouble();
-  __ Ldr(double_value, FieldMemOperand(value, HeapNumber::kValueOffset));
-  __ TruncateDoubleToInt32(result_reg, double_value);
-  __ bind(&done);
+  DoubleRegister double_value = double_temporaries().PopFirst();
+  Label* deopt_label = __ GetDeoptLabel(this, DeoptimizeReason::kNotANumber);
+  EmitTruncateNumberToInt32(masm, value, result_reg, double_value, deopt_label);
+}
+
+void TruncateNumberToInt32::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineAsRegister(this);
+  set_double_temporaries_needed(1);
+}
+void TruncateNumberToInt32::GenerateCode(MaglevAssembler* masm,
+                                         const ProcessingState& state) {
+  Register value = ToRegister(input());
+  Register result_reg = ToRegister(result());
+  DoubleRegister double_value = double_temporaries().PopFirst();
+  EmitTruncateNumberToInt32(masm, value, result_reg, double_value, nullptr);
 }
 
 void CheckMaps::SetValueLocationConstraints() { UseRegister(receiver_input()); }
