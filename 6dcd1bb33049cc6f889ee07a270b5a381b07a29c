@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a969116_bdbefe14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-19T09:20:36Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: PTAL. My main issue is that I don\u0027t really know how to test and how to make sure that omitting the compilation cannot lead to ending up missing the wrapper in the end because the cached one got GC\u0027ed.",
+      "revId": "6dcd1bb33049cc6f889ee07a270b5a381b07a29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3518e63c_1f173874",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-19T09:20:36Z",
+      "side": 1,
+      "message": "This is inspired by `CompileJsToWasmWrappers` which is very similar but seems to be used for when a module was already compiled and is found in the code cache:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-compiler.cc;l\u003d3763?q\u003dCompileJsToWasmWrappers\u0026ss\u003dchromium\n\nI\u0027m a bit worried that here we lookup the existing wrapper but we do not do anything with it (same as for the other occurrence). So I\u0027d claim this doesn\u0027t prevent the wrapper being GC\u0027ed? But I also wouldn\u0027t know how that would be achieved in the other place.",
+      "revId": "6dcd1bb33049cc6f889ee07a270b5a381b07a29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a6c8a1b_d4da579d",
+        "filename": "test/mjsunit/wasm/wrapper-compilation.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-19T09:20:36Z",
+      "side": 1,
+      "message": "Not really a test, with `--trace-turbo` I could see that the new code prevents compiling the wrapper multiple times.\nNot sure if there is any easy way to test the cache\u0027s behavior?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "6dcd1bb33049cc6f889ee07a270b5a381b07a29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
