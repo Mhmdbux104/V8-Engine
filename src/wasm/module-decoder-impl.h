@@ -832,12 +832,6 @@ class ModuleDecoderBase : public Decoder {
     DCHECK_NULL(module_->validated_functions);
     module_->validated_functions =
         std::make_unique<std::atomic<uint8_t>[]>((functions_count + 7) / 8);
-    if (is_asmjs_module(module_.get())) {
-      // Mark all asm.js functions as valid by design (it's faster to do this
-      // here than to check this in {WasmModule::function_was_validated}).
-      std::fill_n(module_->validated_functions.get(), (functions_count + 7) / 8,
-                  0xff);
-    }
 
     for (uint32_t func_index = module_->num_imported_functions;
          func_index < total_function_count; ++func_index) {
