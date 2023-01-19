@@ -6837,19 +6837,11 @@ void Context::SetAbortScriptExecution(
 Local<Value> Context::GetContinuationPreservedEmbedderData() const {
   i::Handle<i::Context> context = Utils::OpenHandle(this);
   i::Isolate* i_isolate = context->GetIsolate();
-  i::Handle<i::Object> data(
-      context->native_context().continuation_preserved_embedder_data(),
-      i_isolate);
-  return ToApiHandle<Object>(data);
+  return v8::Undefined(reinterpret_cast<v8::Isolate*>(i_isolate));
 }
 
 void Context::SetContinuationPreservedEmbedderData(Local<Value> data) {
-  i::Handle<i::Context> context = Utils::OpenHandle(this);
-  i::Isolate* i_isolate = context->GetIsolate();
-  if (data.IsEmpty())
-    data = v8::Undefined(reinterpret_cast<v8::Isolate*>(i_isolate));
-  context->native_context().set_continuation_preserved_embedder_data(
-      *i::Handle<i::HeapObject>::cast(Utils::OpenHandle(*data)));
+  // No-op.
 }
 
 void v8::Context::SetPromiseHooks(Local<Function> init_hook,
