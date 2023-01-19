@@ -98,6 +98,24 @@
       "parentUuid": "7dff2d1e_a986e23d",
       "revId": "a5957997b3f84d0d91dbd939ba3d8a00ab593107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32c9c76_2fcb5c7e",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/custom_analyzer/data_race_3.expected",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-19T11:29:21Z",
+      "side": 1,
+      "message": "Let\u0027s investigate separately then and this is ok to land.",
+      "parentUuid": "38a8a5b9_e03c7f9a",
+      "revId": "a5957997b3f84d0d91dbd939ba3d8a00ab593107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
