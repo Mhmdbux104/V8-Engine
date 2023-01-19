@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7fd5d8f_e3327c6a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T15:50:07Z",
+      "side": 1,
+      "message": "Is it OK to keep it as a `CHECK`, since it\u0027s a memory safety issue if the stack is silently initialized to a too small size and later overrun? (And one check per function shouldn\u0027t be too expensive.)",
+      "parentUuid": "981ed6ba_5e9e75da",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d050bb7_480c7fd0",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 6
@@ -100,6 +118,24 @@
       "writtenOn": "2023-01-19T13:35:51Z",
       "side": 1,
       "message": "It would be *a bit* faster (and nicer) to allocate in the constructor instead of via `EnsureMoreCapacity`. You should be able to do this via a small helper, called from the initializer list: `stack_(StackPreallocSize\u003cValidationTag\u003e(module), zone)`.",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1da7a4a_dcd35530",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2617,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T15:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d050bb7_480c7fd0",
       "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +153,30 @@
       "writtenOn": "2023-01-19T13:35:51Z",
       "side": 1,
       "message": "WDYT about wrapping this in an `EnsureMoreStackCapacity` helper, which is a no-op if we are validating, and calls `stack_.EnsureMoreCapacity` otherwise?",
+      "range": {
+        "startLine": 2823,
+        "startChar": 0,
+        "endLine": 2825,
+        "endChar": 9
+      },
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f5e37e9_21afd49b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2825,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T15:50:07Z",
+      "side": 1,
+      "message": "Good idea, DONE.",
+      "parentUuid": "8ce5125e_b6732ccc",
       "range": {
         "startLine": 2823,
         "startChar": 0,
@@ -158,6 +218,24 @@
       "side": 1,
       "message": "There is no perfect answer to that. For `set_function_validated`, I found it nicer to do this in the caller, where validation was triggered, instead of \"hiding\" it down here. But in this case, you need access to the stack capacity, so doing it here looks ok.",
       "parentUuid": "7c8491d2_5030472e",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2528f3_987f074b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T15:50:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fcb5d615_c601c33d",
       "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -232,6 +310,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a488ab9_f63044c5",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T15:50:07Z",
+      "side": 1,
+      "message": "Ah thanks, what I missed was that the default initialization of `validated_functions` is not sufficient, since it doesn\u0027t know about the `functions_count`.",
+      "parentUuid": "84e6b782_a798244f",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6787129b_51445def",
@@ -267,6 +363,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e08320c1_8c3627cf",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T15:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "943b7fa6_a63868bc",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f9cd5d6_08fe4fdf",
@@ -298,6 +412,24 @@
       "side": 1,
       "message": "There are ways to push more than one value on the stack in one instruction (e.g. via a call). We should indeed introduce a limit for the stack size, in `wasm-limits.h`, and check against that in the function body decoder.",
       "parentUuid": "5f9cd5d6_08fe4fdf",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b287ad82_ba6f6b63",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T15:50:07Z",
+      "side": 1,
+      "message": "Good point wrt. `call`.",
+      "parentUuid": "dae5d098_0214f387",
       "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -356,6 +488,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a7317ca2_d3768e0c",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T15:50:07Z",
+      "side": 1,
+      "message": "Ah, that makes sense. Thanks.",
+      "parentUuid": "d62d2446_e2158cc5",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1796a75a_0acf8553",
         "filename": "test/cctest/wasm/test-run-wasm.cc",
         "patchSetId": 6
@@ -401,6 +551,24 @@
       "writtenOn": "2023-01-19T13:35:51Z",
       "side": 1,
       "message": "We should use this result instead of the `if (result.failed())` below, and then just `CHECK(result.ok())` below.",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b3124c_36d6d915",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T15:50:07Z",
+      "side": 1,
+      "message": "Mh, I understand that we should add a `CHECK` for the validation result.\nBut I am not sure whether that is equivalent to checking the result of the compilation. From what I understand, we want to retry compilation for debugging purposes below, and for that we need to know whether the compilation itself failed, no?",
+      "parentUuid": "7c0d3600_197128c6",
       "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -453,6 +621,24 @@
       "side": 1,
       "message": "It will make the fuzzers slower. Not ideal, but also not a big problem.\nThe idea of the `kNoVerifyFunctions` constant above is to give this argument a name. You could change that into `constexpr bool kVerifyFunctions \u003d true` to maintain that pattern.",
       "parentUuid": "3935d5dc_0208e678",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b3a8f9_bdb3a556",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T15:50:07Z",
+      "side": 1,
+      "message": "I added the named constant (since I use an editor with inline hints for constant arguments, I didn\u0027t need it, but I agree it\u0027s better to not rely on it.)",
+      "parentUuid": "b60e62d4_914ec0b0",
       "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

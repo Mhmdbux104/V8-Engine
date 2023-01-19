@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fdc4e5_3330e239",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T15:50:07Z",
+      "side": 1,
+      "message": "Addressed most comments, 3 questions remaining + the decision whether this added complexity is worth the runtime improvement of ~0.5%?",
+      "revId": "01d475e6467a14b01a83beec657ad03b43b8738b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d5e415_fa26dde6",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T15:50:07Z",
+      "side": 1,
+      "message": "As discussed, I added a limit for the value stack capacity. Note that this is not exactly the same as a limit for the maximum number of values on the stack (hence `Capacity`), which is much more expensive to track (and which I would thus not want to limit).\nThis feels quite implementation specific, so I am unsure if this should really go here?\nAlso: 100k seems like plenty of values on the stack, but obviously it\u0027s a gut feeling. How were the other limits chosen?",
+      "revId": "01d475e6467a14b01a83beec657ad03b43b8738b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
