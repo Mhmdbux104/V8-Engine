@@ -37,11 +37,9 @@ Handle<WasmModuleObject> CompileReferenceModule(
     int32_t* max_steps, int32_t* nondeterminism) {
   // Create the native module.
   std::shared_ptr<NativeModule> native_module;
-  constexpr bool kNoVerifyFunctions = false;
   auto enabled_features = WasmFeatures::FromIsolate(isolate);
-  ModuleResult module_res =
-      DecodeWasmModule(enabled_features, wire_bytes, kNoVerifyFunctions,
-                       ModuleOrigin::kWasmOrigin);
+  ModuleResult module_res = DecodeWasmModule(enabled_features, wire_bytes, true,
+                                             ModuleOrigin::kWasmOrigin);
   CHECK(module_res.ok());
   std::shared_ptr<WasmModule> module = module_res.value();
   CHECK_NOT_NULL(module);

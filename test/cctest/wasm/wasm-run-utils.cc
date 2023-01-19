@@ -420,13 +420,16 @@ Handle<WasmInstanceObject> TestingModuleBuilder::InitInstanceObject() {
 }
 
 void TestBuildingGraphWithBuilder(compiler::WasmGraphBuilder* builder,
-                                  Zone* zone, const FunctionSig* sig,
-                                  const byte* start, const byte* end) {
+                                  Zone* zone, const WasmModule* module,
+                                  const FunctionSig* sig, const byte* start,
+                                  const byte* end) {
   WasmFeatures unused_detected_features;
   FunctionBody body(sig, 0, start, end);
+  DecodeResult unused_result = ValidateFunctionBody(
+      WasmFeatures::All(), module, &unused_detected_features, body);
   std::vector<compiler::WasmLoopInfo> loops;
   DecodeResult result =
-      BuildTFGraph(zone->allocator(), WasmFeatures::All(), nullptr, builder,
+      BuildTFGraph(zone->allocator(), WasmFeatures::All(), module, builder,
                    &unused_detected_features, body, &loops, nullptr, nullptr, 0,
                    kRegularFunction);
   if (result.failed()) {
@@ -447,12 +450,13 @@ void TestBuildingGraphWithBuilder(compiler::WasmGraphBuilder* builder,
 }
 
 void TestBuildingGraph(Zone* zone, compiler::JSGraph* jsgraph,
-                       CompilationEnv* env, const FunctionSig* sig,
+                       CompilationEnv* env, const WasmModule* module,
+                       const FunctionSig* sig,
                        compiler::SourcePositionTable* source_position_table,
                        const byte* start, const byte* end) {
   compiler::WasmGraphBuilder builder(env, zone, jsgraph, sig,
                                      source_position_table);
-  TestBuildingGraphWithBuilder(&builder, zone, sig, start, end);
+  TestBuildingGraphWithBuilder(&builder, zone, module, sig, start, end);
 }
 
 WasmFunctionWrapper::WasmFunctionWrapper(Zone* zone, int num_params)
@@ -618,16 +622,12 @@ void WasmFunctionCompiler::Build(base::Vector<const uint8_t> bytes) {
       native_module->IsInDebugState() ? kForDebugging : kNotForDebugging;
 
   WasmFeatures unused_detected_features;
-  // Validate Wasm modules; asm.js is assumed to be always valid.
-  if (env.module->origin == kWasmOrigin) {
-    DecodeResult validation_result = ValidateFunctionBody(
-        env.enabled_features, env.module, &unused_detected_features, func_body);
-    if (validation_result.failed()) {
-      FATAL("Validation failed: %s",
-            validation_result.error().message().c_str());
-    }
-    env.module->set_function_validated(function_->func_index);
+  DecodeResult validation_result = ValidateFunctionBody(
+      env.enabled_features, env.module, &unused_detected_features, func_body);
+  if (validation_result.failed()) {
+    FATAL("Validation failed: %s", validation_result.error().message().c_str());
   }
+  env.module->set_function_validated(function_->func_index);
 
   base::Optional<WasmCompilationResult> result;
   if (builder_->test_execution_tier() ==

@@ -188,7 +188,8 @@ uint32_t GetWasmCalleeTag(RelocInfo* rinfo) {
 }
 
 constexpr size_t kHeaderSize = sizeof(size_t) +  // total code size
-                               sizeof(bool);     // all functions validated
+                               sizeof(bool) +    // all functions validated
+                               sizeof(int);      // maximum value stack capacity
 
 constexpr size_t kCodeHeaderSize = sizeof(uint8_t) +  // code kind
                                    sizeof(int) +      // offset of constant pool
@@ -338,14 +339,16 @@ void NativeModuleSerializer::WriteHeader(Writer* writer,
   // information per function.
   const bool fully_validated = !v8_flags.wasm_lazy_validation;
   writer->Write(fully_validated);
+  const WasmModule* module = native_module_->module();
 #ifdef DEBUG
   if (fully_validated) {
-    const WasmModule* module = native_module_->module();
     for (auto& function : module->declared_functions()) {
       DCHECK(module->function_was_validated(function.func_index));
     }
   }
 #endif
+
+  writer->Write(module->max_value_stack_capacity.load());
 }
 
 void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
@@ -739,6 +742,7 @@ bool NativeModuleDeserializer::Read(Reader* reader) {
 void NativeModuleDeserializer::ReadHeader(Reader* reader) {
   remaining_code_size_ = reader->Read<size_t>();
   all_functions_validated_ = reader->Read<bool>();
+  native_module_->module()->set_max_value_stack_capacity(reader->Read<int>());
 }
 
 DeserializationUnit NativeModuleDeserializer::ReadCode(int fn_index,
