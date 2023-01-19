@@ -115,6 +115,24 @@
       "parentUuid": "d7758a63_b24f4941",
       "revId": "0d3cd72a1761f65ba5f72690b9dd7ac411d4d05a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d15c579d_1b1ac8ff",
+        "filename": "tools/testrunner/testproc/stack_utils/testdata/custom_analyzer/data_race_8.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-19T07:41:34Z",
+      "side": 1,
+      "message": "Fine, then keep. With this other micro-optimization of not calculating all frames it\u0027s also that python tests run super quick in presubmit.",
+      "parentUuid": "af992872_76590a90",
+      "revId": "0d3cd72a1761f65ba5f72690b9dd7ac411d4d05a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
