@@ -187,6 +187,22 @@
 //
 #define FLAG FLAG_FULL
 
+// Experimental features.
+// Features that are still considered experimental and which are not ready for
+// fuzz testing should be defined using this macro. They will then also
+// automatically imply --experimental, which will indicate to the user that they
+// are running an experimental configuration of V8. Experimental features are
+// always default disabled. When these features mature, they should first turn
+// into a regular feature flag (still disabled by default) and ideally be staged
+// behind (for example) --future before being enabled by default.
+// Bugs in experimental features are not eligible for the Chrome VRP.
+DEFINE_BOOL(experimental, false,
+            "Indicates that V8 is running with experimental features enabled. "
+            "This flag is typically not set explicitly but instead enabled as "
+            "an implication of other flags which enable experimental features.")
+#define DEFINE_EXPERIMENTAL_FEATURE(nam, cmt) \
+  FLAG(BOOL, bool, nam, false, cmt) DEFINE_IMPLICATION(nam, experimental)
+
 // ATTENTION: This is set to true by default in d8. But for API compatibility,
 // it generally defaults to false.
 DEFINE_BOOL(abort_on_contradictory_flags, false,
@@ -453,6 +469,8 @@ DEFINE_BOOL_READONLY(inner_pointer_resolution_mb,
 DEFINE_BOOL(future, FUTURE_BOOL,
             "Implies all staged features that we want to ship in the "
             "not-too-far future")
+// Features considered experimental should not be staged behind --future.
+DEFINE_NEG_IMPLICATION(future, experimental)
 
 DEFINE_BOOL(lower_tier_as_toptier, false,
             "remove tier-up logic from the top tier")
@@ -461,8 +479,8 @@ DEFINE_BOOL(lower_tier_as_toptier, false,
 #define V8_ENABLE_MAGLEV_BOOL true
 DEFINE_BOOL(maglev, false, "enable the maglev optimizing compiler")
 DEFINE_WEAK_IMPLICATION(future, maglev)
-DEFINE_BOOL(maglev_inlining, false,
-            "enable inlining in the maglev optimizing compiler")
+DEFINE_EXPERIMENTAL_FEATURE(maglev_inlining,
+                            "enable inlining in the maglev optimizing compiler")
 DEFINE_BOOL(maglev_reuse_stack_slots, true,
             "reuse stack slots in the maglev optimizing compiler")
 
