@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d01596_d6eb1f95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-01-19T13:00:53Z",
+      "side": 1,
+      "message": "PTAL, unfortunately the previous attempt was unsuccessful. Currently clang does not propagate __builtin_assume when casting int-\u003eptr and __assume_aligned when casting ptr-\u003eint. However this assumption that exactly mimics `compress` seems to do the trick. I would still keep the first assume in there, since other compilers might use it.",
+      "revId": "aa1cde66abb14d9b20ca427fc025e6224945686a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
