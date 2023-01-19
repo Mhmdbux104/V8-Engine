@@ -2132,11 +2132,11 @@ struct TurboshaftTypedOptimizationsPhase {
 
   void Run(PipelineData* data, Zone* temp_zone) {
     DCHECK(data->HasTurboshaftGraph());
-    turboshaft::OptimizationPhase<turboshaft::TypedOptimizationsReducer,
-                                  turboshaft::TypeInferenceReducer>::
-        Run(data->isolate(), &data->turboshaft_graph(), temp_zone,
-            data->node_origins(),
-            std::tuple{turboshaft::TypeInferenceReducerArgs{data->isolate()}});
+    UnparkedScopeIfNeeded scope(data->broker());
+
+    turboshaft::OptimizationPhase<turboshaft::TypedOptimizationsReducer>::Run(
+        data->isolate(), &data->turboshaft_graph(), temp_zone,
+        data->node_origins(), {});
   }
 };
 
@@ -2779,6 +2779,21 @@ struct PrintTurboshaftGraphPhase {
             stream << static_cast<int>(graph.Get(index).saturated_use_count);
             return true;
           });
+#ifdef DEBUG
+      PrintTurboshaftCustomDataPerBlock(
+          data->info(), "Type Refinements", data->turboshaft_graph(),
+          [](std::ostream& stream, const turboshaft::Graph& graph,
+             turboshaft::BlockIndex index) -> bool {
+            const std::vector<std::pair<turboshaft::OpIndex, turboshaft::Type>>&
+                refinements = graph.block_type_refinement()[index];
+            if (refinements.empty()) return false;
+            stream << "\\n";
+            for (const auto& [op, type] : refinements) {
+              stream << op << " : " << type << "\\n";
+            }
+            return true;
+          });
+#endif  // DEBUG
     }
 
     if (data->info()->trace_turbo_graph()) {
