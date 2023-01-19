@@ -88,6 +88,24 @@
       "parentUuid": "621594b7_2a035c57",
       "revId": "c38e2ce46e4ce113de7aaa01228e57f3ade6d48f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a642e1_a4b4ffa1",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-01-19T13:47:55Z",
+      "side": 0,
+      "message": "I moved the dynamic lookup binding into PrivateNameScopeIterator::AddUnresolvedPrivateName() and keep this bit closer to what it was (but with the `IsExtraordinaryPrivateNameAccessAllowed()` condition because we should not throw here). Let me know if that\u0027s what you meant, thanks",
+      "parentUuid": "b06525e9_8888211b",
+      "revId": "c38e2ce46e4ce113de7aaa01228e57f3ade6d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
