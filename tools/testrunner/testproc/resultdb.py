@@ -54,7 +54,7 @@ class ResultDBIndicator(ProgressIndicator):
       summary += '<p><text-artifact artifact-id="cmd"></p>'
       rdb_result.update(summary_html=summary)
 
-    record = base_test_record(test, result, run)
+    record = base_test_record(test, result, run, self.options)
     record.update(
         processor=test.processor_name,
         subtest_id=test.subtest_id,

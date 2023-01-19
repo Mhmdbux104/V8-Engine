@@ -54,13 +54,16 @@ def kill_processes_linux():
       logging.exception('Failed to kill process')
 
 
-def base_test_record(test, result, run):
+def base_test_record(test, result, run, options):
+  shard_id, shard_count = options.shard_info
   record = {
       'name': test.full_name,
       'flags': result.cmd.args,
       'run': run + 1,
       'expected': test.expected_outcomes,
       'random_seed': test.random_seed,
+      'shard_id': shard_id,
+      'shard_count': shard_count,
       'target_name': test.get_shell(),
       'variant': test.variant,
       'variant_flags': test.variant_flags,
