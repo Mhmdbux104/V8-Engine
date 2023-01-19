@@ -378,6 +378,10 @@ inline void MaglevAssembler::JumpIf(Condition cond, Label* target) {
   j(cond, target);
 }
 
+inline void MaglevAssembler::JumpIfNotEqual(Label* target) {
+  j(not_equal, target);
+}
+
 inline void MaglevAssembler::JumpIfTaggedEqual(Register r1, Register r2,
                                                Label* target) {
   cmp_tagged(r1, r2);
