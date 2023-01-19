@@ -33,6 +33,24 @@
       "message": "LGTM again, thanks! Please double-check Deepti\u0027s comment.\n\nBtw, a nit regarding using the Gerrit review tool - after initial comments, you could `git upload` the rebase and your fixes as two separate patch sets. This way you could avoid having them mixed like in https://chromium-review.googlesource.com/c/v8/v8/+/3849644/2..3, therefore making the fixes easier to review in isolation.",
       "revId": "5add8e72c05b1df5447e36dacfc67092ef95d97d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a64d60c_9102b2cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2023-01-19T06:27:04Z",
+      "side": 1,
+      "message": "Thanks a lot! I will follow this steps in the future",
+      "parentUuid": "cab230f3_563004ae",
+      "revId": "5add8e72c05b1df5447e36dacfc67092ef95d97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
