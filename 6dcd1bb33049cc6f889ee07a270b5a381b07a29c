@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13458918_c3152c2d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-19T15:21:38Z",
+      "side": 1,
+      "message": "Copy-paste. Done.",
+      "parentUuid": "9e647495_d51071eb",
+      "revId": "6dcd1bb33049cc6f889ee07a270b5a381b07a29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3518e63c_1f173874",
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Ack, I share that concern. After checking that the object exists, we should store a strong reference somewhere, so it won\u0027t be garbage-collected in the meantime.\n\nAdding Manos and Jakob as author and reviewer of the existing design.",
       "parentUuid": "3518e63c_1f173874",
+      "revId": "6dcd1bb33049cc6f889ee07a270b5a381b07a29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbeb060_f1d70b7f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-19T15:21:38Z",
+      "side": 1,
+      "message": "As discussed, as it turns out there isn\u0027t any requirement that the wrapper is still around when the WasmInternalFunction is instantiated. In case of a missing wrapper, we compile it on the spot.\nI added a comment here.",
+      "parentUuid": "8287e2a2_1a484c90",
       "revId": "6dcd1bb33049cc6f889ee07a270b5a381b07a29c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
