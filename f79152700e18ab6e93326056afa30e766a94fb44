@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0326323_1a6c963d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T12:09:15Z",
+      "side": 1,
+      "message": "Clemens, could you take a look at this first draft? More questions inline.",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe332b8_c8abd5a0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2613,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T12:09:15Z",
+      "side": 1,
+      "message": "Can we always assume/`DCHECK` that the module is not null?",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8491d2_5030472e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T12:09:15Z",
+      "side": 1,
+      "message": "I am unsure where to put this, as there are so many layers until the actual validation. I need at least access to the `ValidationTag` and at least here it is close to the `EnsureMoreCapacity` call (which is why we do all of that in the first place.)\nI also saw that you put `set_function_validated` more upwards in the call chain, why not put that here as well?",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4731b9b_5b3add0a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 6579,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T12:09:15Z",
+      "side": 1,
+      "message": "I think that was a typo, so I fixed it.",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "712ee5e6_113e0cab",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T12:09:15Z",
+      "side": 1,
+      "message": "I am not sure whether the assignment above should also be removed? (In general: we break abstraction layers here, wouldn\u0027t `WasmModule::set_all_functions_validated` have been the function to do this before?)",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6787129b_51445def",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T12:09:15Z",
+      "side": 1,
+      "message": "Always validates the Wasm module generated from asm.js. Is there a easy to implement alternative, where we compute the value stack depth during generation of the module?",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f9cd5d6_08fe4fdf",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T12:09:15Z",
+      "side": 1,
+      "message": "Made it -1 by default, such that we can `CHECK` that it is positive in the decoder.\n(Double check: The `int` range is sufficient, since one would need to push `INT_MAX` values on the stack, which is only possible with a module larger than `INT_MAX`, i.e. ~2GB, which cannot happen, correct?)",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2af71b9_35e6e5a8",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T12:09:15Z",
+      "side": 1,
+      "message": "Serialize and deserialize the maximum value stack capacity, instead of re-validating the module on deserialization.",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ec16b33_9a40fbc0",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T12:09:15Z",
+      "side": 1,
+      "message": "I don\u0027t understand why we have those constants for header sizes instead of tracking them dynamically in the `Writer`. It seems pretty complicated/error prone (in fact, I first forgot to update this constant), and it surely is not that performance sensitive (in the worst case, one would need a reallocation of the buffer.\n\nDo we have some stability guarantee across different serialization format \"versions\"?",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1796a75a_0acf8553",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T12:09:15Z",
+      "side": 1,
+      "message": "Need to pass the `module`, such that we can validate it before compilation.",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "028fef75_91f8a7f1",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T12:09:15Z",
+      "side": 1,
+      "message": "Validate the `module` before compilation.",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5592eeb_687e2f6a",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T12:09:15Z",
+      "side": 1,
+      "message": "Need to pass the `module`, such that we can validate it before compilation.",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3935d5dc_0208e678",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-19T12:09:15Z",
+      "side": 1,
+      "message": "Is it a problem to always validate before fuzzing?",
+      "revId": "f79152700e18ab6e93326056afa30e766a94fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
