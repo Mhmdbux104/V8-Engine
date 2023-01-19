@@ -120,7 +120,7 @@ CompilationJob::Status MaglevCompilationJob::FinalizeJobImpl(Isolate* isolate) {
     return CompilationJob::FAILED;
   }
   info()->toplevel_compilation_unit()->function().object()->set_code(
-      *code_data_container);
+      *code_data_container, kReleaseStore);
   return CompilationJob::SUCCEEDED;
 }
 
