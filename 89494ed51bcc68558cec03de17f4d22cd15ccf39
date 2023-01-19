@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3864000c_55a384d8",
+        "filename": "src/heap/memory-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-01-19T16:56:51Z",
+      "side": 1,
+      "message": "IMHO action is a bit surprising for the state, this is something I would expect the event to use. So I renamed this to id().",
+      "revId": "89494ed51bcc68558cec03de17f4d22cd15ccf39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
