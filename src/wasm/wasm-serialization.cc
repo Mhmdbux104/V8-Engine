@@ -907,7 +907,7 @@ MaybeHandle<WasmModuleObject> DeserializeNativeModule(
   // TODO(titzer): module features should be part of the serialization format.
   WasmFeatures enabled_features = WasmFeatures::FromIsolate(isolate);
   ModuleResult decode_result = DecodeWasmModule(
-      enabled_features, owned_wire_bytes.as_vector(), false,
+      enabled_features, owned_wire_bytes.as_vector(), true,
       i::wasm::kWasmOrigin, isolate->counters(), isolate->metrics_recorder(),
       isolate->GetOrRegisterRecorderContextId(isolate->native_context()),
       DecodingMethod::kDeserialize);

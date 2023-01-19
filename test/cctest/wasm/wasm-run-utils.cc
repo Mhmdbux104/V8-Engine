@@ -420,13 +420,16 @@ Handle<WasmInstanceObject> TestingModuleBuilder::InitInstanceObject() {
 }
 
 void TestBuildingGraphWithBuilder(compiler::WasmGraphBuilder* builder,
-                                  Zone* zone, const FunctionSig* sig,
-                                  const byte* start, const byte* end) {
+                                  Zone* zone, const WasmModule* module,
+                                  const FunctionSig* sig, const byte* start,
+                                  const byte* end) {
   WasmFeatures unused_detected_features;
   FunctionBody body(sig, 0, start, end);
+  DecodeResult unused_result = ValidateFunctionBody(
+      WasmFeatures::All(), module, &unused_detected_features, body);
   std::vector<compiler::WasmLoopInfo> loops;
   DecodeResult result =
-      BuildTFGraph(zone->allocator(), WasmFeatures::All(), nullptr, builder,
+      BuildTFGraph(zone->allocator(), WasmFeatures::All(), module, builder,
                    &unused_detected_features, body, &loops, nullptr, nullptr, 0,
                    kRegularFunction);
   if (result.failed()) {
@@ -447,12 +450,13 @@ void TestBuildingGraphWithBuilder(compiler::WasmGraphBuilder* builder,
 }
 
 void TestBuildingGraph(Zone* zone, compiler::JSGraph* jsgraph,
-                       CompilationEnv* env, const FunctionSig* sig,
+                       CompilationEnv* env, const WasmModule* module,
+                       const FunctionSig* sig,
                        compiler::SourcePositionTable* source_position_table,
                        const byte* start, const byte* end) {
   compiler::WasmGraphBuilder builder(env, zone, jsgraph, sig,
                                      source_position_table);
-  TestBuildingGraphWithBuilder(&builder, zone, sig, start, end);
+  TestBuildingGraphWithBuilder(&builder, zone, module, sig, start, end);
 }
 
 WasmFunctionWrapper::WasmFunctionWrapper(Zone* zone, int num_params)
@@ -617,6 +621,12 @@ void WasmFunctionCompiler::Build(base::Vector<const uint8_t> bytes) {
   ForDebugging for_debugging =
       native_module->IsInDebugState() ? kForDebugging : kNotForDebugging;
 
+  const WasmModule* module =
+      builder_->instance_object()->module_object().module();
+  WasmFeatures unused_detected_features;
+  ValidateFunctionBody(env.enabled_features, module, &unused_detected_features,
+                       func_body);
+
   base::Optional<WasmCompilationResult> result;
   if (builder_->test_execution_tier() ==
       TestExecutionTier::kLiftoffForFuzzing) {
@@ -630,7 +640,6 @@ void WasmFunctionCompiler::Build(base::Vector<const uint8_t> bytes) {
   } else {
     WasmCompilationUnit unit(function_->func_index, builder_->execution_tier(),
                              for_debugging);
-    WasmFeatures unused_detected_features;
     result.emplace(unit.ExecuteCompilation(
         &env, native_module->compilation_state()->GetWireBytesStorage().get(),
         nullptr, nullptr, &unused_detected_features));

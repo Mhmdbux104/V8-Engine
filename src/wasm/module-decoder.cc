@@ -483,8 +483,6 @@ WasmError ValidateFunctions(const WasmModule* module,
                             WasmFeatures enabled_features,
                             base::Vector<const uint8_t> wire_bytes,
                             std::function<bool(int)> filter) {
-  DCHECK_EQ(kWasmOrigin, module->origin);
-
   class NeverYieldDelegate final : public JobDelegate {
    public:
     bool ShouldYield() override { return false; }

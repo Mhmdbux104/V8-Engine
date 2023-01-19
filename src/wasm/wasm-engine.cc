@@ -500,7 +500,7 @@ MaybeHandle<AsmWasmData> WasmEngine::SyncCompileTranslatedAsmJs(
   v8::metrics::Recorder::ContextId context_id =
       v8::metrics::Recorder::ContextId::Empty();
   ModuleResult result =
-      DecodeWasmModule(WasmFeatures::ForAsmjs(), bytes.module_bytes(), false,
+      DecodeWasmModule(WasmFeatures::ForAsmjs(), bytes.module_bytes(), true,
                        origin, isolate->counters(), isolate->metrics_recorder(),
                        context_id, DecodingMethod::kSync);
   if (result.failed()) {

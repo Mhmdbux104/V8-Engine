@@ -1204,7 +1204,7 @@ class FastZoneVector {
         ptr->~T();
       }
     }
-    zone->DeleteArray(begin_, capacity_end_ - begin_);
+    zone->DeleteArray(begin_, capacity());
     begin_ = nullptr;
     end_ = nullptr;
     capacity_end_ = nullptr;
@@ -1226,6 +1226,10 @@ class FastZoneVector {
   uint32_t size() const { return static_cast<uint32_t>(end_ - begin_); }
 
   bool empty() const { return begin_ == end_; }
+
+  uint32_t capacity() const {
+    return static_cast<uint32_t>(capacity_end_ - begin_);
+  }
 
   T& operator[](uint32_t index) {
     DCHECK_GE(size(), index);
@@ -1268,7 +1272,7 @@ class FastZoneVector {
     size_t new_capacity = std::max(
         size_t{8}, base::bits::RoundUpToPowerOfTwo(size() + slots_needed));
     CHECK_GE(kMaxUInt32, new_capacity);
-    DCHECK_LT(capacity_end_ - begin_, new_capacity);
+    DCHECK_LT(capacity(), new_capacity);
     T* new_begin = zone->template NewArray<T>(new_capacity);
     if (begin_) {
       for (T *ptr = begin_, *new_ptr = new_begin; ptr != end_;
@@ -1276,7 +1280,7 @@ class FastZoneVector {
         new (new_ptr) T{std::move(*ptr)};
         ptr->~T();
       }
-      zone->DeleteArray(begin_, capacity_end_ - begin_);
+      zone->DeleteArray(begin_, capacity());
     }
     end_ = new_begin + (end_ - begin_);
     begin_ = new_begin;
@@ -2601,8 +2605,17 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
             zone, module, enabled, detected, body.sig, body.start, body.end,
             body.offset),
         interface_(std::forward<InterfaceArgs>(interface_args)...),
-        stack_(16, zone),
-        control_(16, zone) {}
+        control_(16, zone) {
+    int prealloc_size;
+    if (ValidationTag::validate) {
+      prealloc_size = 16;
+    } else {
+      DCHECK_NOT_NULL(module);
+      prealloc_size = module->max_value_stack_capacity.load();
+      CHECK_GE(prealloc_size, 0);
+    }
+    stack_.EnsureMoreCapacity(prealloc_size, zone);
+  }
 
   ~WasmFullDecoder() {
     control_.Reset(this->compilation_zone_);
@@ -2804,7 +2817,12 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         // and binary operations, local.get, constants, ...). Thus check that
         // there is enough space for those operations centrally, and avoid any
         // bounds checks in those operations.
-        stack_.EnsureMoreCapacity(1, this->compilation_zone_);
+        // Also, only check that the stack has enough space during validation.
+        // After a function is validated, we allocate the stack with enough
+        // capacity, such that we can always elide this bounds check.
+        if (ValidationTag::validate) {
+          stack_.EnsureMoreCapacity(1, this->compilation_zone_);
+        }
         uint8_t first_byte = *this->pc_;
         WasmOpcode opcode = static_cast<WasmOpcode>(first_byte);
         CALL_INTERFACE_IF_OK_AND_REACHABLE(NextInstruction, opcode);
@@ -2842,7 +2860,12 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         // and binary operations, local.get, constants, ...). Thus check that
         // there is enough space for those operations centrally, and avoid any
         // bounds checks in those operations.
-        stack_.EnsureMoreCapacity(1, this->compilation_zone_);
+        // Also, only check that the stack has enough space during validation.
+        // After a function is validated, we allocate the stack with enough
+        // capacity, such that we can always elide this bounds check.
+        if (ValidationTag::validate) {
+          stack_.EnsureMoreCapacity(1, this->compilation_zone_);
+        }
         uint8_t first_byte = *this->pc_;
         WasmOpcode opcode = static_cast<WasmOpcode>(first_byte);
         CALL_INTERFACE_IF_OK_AND_REACHABLE(NextInstruction, opcode);
@@ -2857,6 +2880,10 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     // {end_}. Thus do not wrap the next check in {VALIDATE}.
     if (this->pc_ != this->end_) {
       this->DecodeError("Beyond end of code");
+    }
+
+    if (ValidationTag::validate) {
+      this->module_->set_max_value_stack_capacity(stack_.capacity());
     }
   }
 
@@ -3118,8 +3145,10 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     c->reachability = control_at(1)->innerReachability();
     RollbackLocalsInitialization(c);
     const WasmTagSig* sig = imm.tag->sig;
-    stack_.EnsureMoreCapacity(static_cast<int>(sig->parameter_count()),
-                              this->compilation_zone_);
+    if (ValidationTag::validate) {
+      stack_.EnsureMoreCapacity(static_cast<int>(sig->parameter_count()),
+                                this->compilation_zone_);
+    }
     for (ValueType type : sig->parameters()) Push(CreateValue(type));
     base::Vector<Value> values(stack_.begin() + c->stack_depth,
                                sig->parameter_count());
@@ -4044,7 +4073,9 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     int current_values = stack_.size() - limit;
     int additional_values = count - current_values;
     DCHECK_GT(additional_values, 0);
-    stack_.EnsureMoreCapacity(additional_values, this->compilation_zone_);
+    if (ValidationTag::validate) {
+      stack_.EnsureMoreCapacity(additional_values, this->compilation_zone_);
+    }
     Value unreachable_value = UnreachableValue(this->pc_);
     for (int i = 0; i < additional_values; ++i) stack_.push(unreachable_value);
     if (current_values > 0) {
@@ -6341,7 +6372,9 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
       // central decoding loop.
       stack_.push(merge->vals.first);
     } else {
-      stack_.EnsureMoreCapacity(merge->arity, this->compilation_zone_);
+      if (ValidationTag::validate) {
+        stack_.EnsureMoreCapacity(merge->arity, this->compilation_zone_);
+      }
       for (uint32_t i = 0; i < merge->arity; i++) {
         stack_.push(merge->vals.array[i]);
       }
@@ -6357,8 +6390,10 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     return values;
   }
   V8_INLINE void PushReturns(ReturnVector values) {
-    stack_.EnsureMoreCapacity(static_cast<int>(values.size()),
-                              this->compilation_zone_);
+    if (ValidationTag::validate) {
+      stack_.EnsureMoreCapacity(static_cast<int>(values.size()),
+                                this->compilation_zone_);
+    }
     for (Value& value : values) Push(value);
   }
 
@@ -6539,10 +6574,10 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
       uint32_t inserted_value_count =
           static_cast<uint32_t>(EnsureStackArguments(drop_values + arity));
       if (inserted_value_count > 0) {
-        // stack_.EnsureMoreCapacity() may have inserted unreachable values into
-        // the bottom of the stack. If so, mark them with the correct type. If
-        // drop values were also inserted, disregard them, as they will be
-        // dropped anyway.
+        // EnsureStackArguments() may have inserted unreachable values into the
+        // bottom of the stack. If so, mark them with the correct type. If drop
+        // values were also inserted, disregard them, as they will be dropped
+        // anyway.
         Value* stack_base = stack_value(drop_values + arity);
         for (uint32_t i = 0; i < std::min(arity, inserted_value_count); i++) {
           if (stack_base[i].type == kWasmBottom) {
