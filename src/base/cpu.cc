@@ -404,6 +404,7 @@ CPU::CPU()
       has_vfp3_(false),
       has_vfp3_d32_(false),
       has_jscvt_(false),
+      has_lse_(false),
       is_fp64_mode_(false),
       has_non_stop_time_stamp_counter_(false),
       is_running_in_vm_(false),
@@ -735,26 +736,38 @@ CPU::CPU()
   uint32_t hwcaps = ReadELFHWCaps();
   if (hwcaps != 0) {
     has_jscvt_ = (hwcaps & HWCAP_JSCVT) != 0;
+    has_lse_ = (hwcaps & HWCAP_ATOMICS) != 0;
   } else {
     // Try to fallback to "Features" CPUInfo field
     CPUInfo cpu_info;
     char* features = cpu_info.ExtractField("Features");
     has_jscvt_ = HasListItem(features, "jscvt");
+    has_lse_ = HasListItem(features, "atomics");
     delete[] features;
   }
 #elif V8_OS_DARWIN
 #if V8_OS_IOS
-  int64_t feat_jscvt = 0;
-  size_t feat_jscvt_size = sizeof(feat_jscvt);
-  if (sysctlbyname("hw.optional.arm.FEAT_JSCVT", &feat_jscvt, &feat_jscvt_size,
-                   nullptr, 0) == -1) {
+  int64_t feat = 0;
+  size_t feat_size = sizeof(feat);
+  if (sysctlbyname("hw.optional.arm.FEAT_JSCVT", &feat, &feat_size, nullptr,
+                   0) == -1) {
     has_jscvt_ = false;
   } else {
-    has_jscvt_ = feat_jscvt;
+    has_jscvt_ = feat;
+  }
+
+  feat = 0;
+  feat_size = sizeof(feat);
+  if (sysctlbyname("hw.optional.arm.FEAT_LSE", &feat, &feat_size, nullptr, 0) ==
+      -1) {
+    has_lse_ = false;
+  } else {
+    has_lse_ = feat;
   }
 #else
-  // ARM64 Macs always have JSCVT.
+  // ARM64 Macs always have JSCVT and LSE.
   has_jscvt_ = true;
+  has_lse_ = true;
 #endif  // V8_OS_IOS
 #endif  // V8_OS_WIN
 
