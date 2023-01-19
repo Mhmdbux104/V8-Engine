@@ -5356,5 +5356,39 @@ UNINITIALIZED_TEST(CreateIsolateFromReadOnlySnapshot) {
 }
 #endif  // V8_EXTERNAL_CODE_SPACE_BOOL
 
+// These two flags are preconditions for static roots to work. We want to run
+// this test also with `v8_enable_static_roots = false`, because this is
+// required for mksnapshot to generate a fresh static-roots.h file.
+#if defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE) && defined(V8_SHARED_RO_HEAP)
+UNINITIALIZED_TEST(StaticRootsPredictableSnapshot) {
+  if (v8_flags.random_seed == 0) {
+    return;
+  }
+
+  // Serialize
+  v8::Isolate* isolate1 = TestSerializer::NewIsolateInitialized();
+  StartupBlobs blobs1 = Serialize(isolate1);
+  std::stringstream roots1;
+  isolate1->Dispose();
+
+  // Serialize again
+  v8::Isolate* isolate2 = TestSerializer::NewIsolateInitialized();
+  StartupBlobs blobs2 = Serialize(isolate2);
+  std::stringstream roots2;
+  isolate2->Dispose();
+
+  // We want to ensure that setup-heap-internal.cc creates a predictable heap.
+  // It would be sufficient to check that the root pointers relative to the cage
+  // base are identical, however we can't test this, since when we create two
+  // isolates in the same process, the offsets will actually be different.
+  CHECK_EQ(blobs1.read_only, blobs2.read_only);
+
+  blobs1.Dispose();
+  blobs2.Dispose();
+  FreeCurrentEmbeddedBlob();
+}
+#endif  // defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE) &&
+        // defined(V8_SHARED_RO_HEAP)
+
 }  // namespace internal
 }  // namespace v8
