@@ -801,12 +801,15 @@ void EffectControlLinearizer::Run() {
         break;
     }
 
+    USE(TryCloneBranch);
+    /*
     if (!should_maintain_schedule() &&
         block->control() == BasicBlock::kBranch) {
       TryCloneBranch(block->control_input(), block, temp_zone(), graph(),
                      common(), &block_effects, source_positions_,
                      node_origins_);
     }
+    */
 
     // Store the effect, control and frame state for later use.
     for (BasicBlock* successor : block->successors()) {
