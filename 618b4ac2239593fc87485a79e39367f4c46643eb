@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "618b4ac2239593fc87485a79e39367f4c46643eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed126540_dfefae0b",
+        "filename": "builders/try.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-20T07:42:54Z",
+      "side": 1,
+      "message": "Note, these properties address only the V8 CQ. If we get more non-v8 builders, we might need to start organizing this differently. But for this one-off builder it\u0027s ok as it is I think.",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "618b4ac2239593fc87485a79e39367f4c46643eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
