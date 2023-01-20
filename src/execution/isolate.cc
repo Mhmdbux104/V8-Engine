@@ -4900,6 +4900,22 @@ void Isolate::UpdateTypedArraySpeciesLookupChainProtectorOnSetPrototype(
   }
 }
 
+void Isolate::UpdateNumberStringPrototypeNoReplaceProtectorOnSetPrototype(
+    Handle<JSObject> object) {
+  if (!Protectors::IsNumberStringPrototypeNoReplaceIntact(this)) {
+    return;
+  }
+  // We need to protect the prototype chain of `Number.prototype` and
+  // `String.prototype`. The following check is not very precise, but should be
+  // good enough.
+  DCHECK_IMPLIES(object->IsJSObjectPrototype(),
+                 object->map().is_prototype_map());
+  if (object->map().is_prototype_map() &&
+      (object->IsJSPrimitiveWrapper() || object->IsJSObjectPrototype())) {
+    Protectors::InvalidateNumberStringPrototypeNoReplace(this);
+  }
+}
+
 static base::RandomNumberGenerator* ensure_rng_exists(
     base::RandomNumberGenerator** rng, int seed) {
   if (*rng == nullptr) {
