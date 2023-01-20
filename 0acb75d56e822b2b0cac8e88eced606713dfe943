@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808c4bf8_db052eb3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5769,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-20T09:39:45Z",
+      "side": 0,
+      "message": "Stale change or update CL description",
+      "range": {
+        "startLine": 5769,
+        "startChar": 15,
+        "endLine": 5769,
+        "endChar": 45
+      },
+      "revId": "0acb75d56e822b2b0cac8e88eced606713dfe943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
