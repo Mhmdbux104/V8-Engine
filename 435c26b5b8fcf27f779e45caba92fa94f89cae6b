@@ -62,6 +62,30 @@
       },
       "revId": "435c26b5b8fcf27f779e45caba92fa94f89cae6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaaa40f8_10a28b2d",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-20T15:09:51Z",
+      "side": 1,
+      "message": "Done now. shard info and framework name are now part of the global test options. Those are shared now more simply where possible.",
+      "parentUuid": "32a144a8_8179d388",
+      "range": {
+        "startLine": 411,
+        "startChar": 54,
+        "endLine": 411,
+        "endChar": 67
+      },
+      "revId": "435c26b5b8fcf27f779e45caba92fa94f89cae6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
