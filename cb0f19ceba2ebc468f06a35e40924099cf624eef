@@ -69,6 +69,24 @@
       "parentUuid": "b86debbe_a2a45270",
       "revId": "cb0f19ceba2ebc468f06a35e40924099cf624eef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47299e4e_806ebeaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-01-20T20:20:28Z",
+      "side": 1,
+      "message": "Yes, he was a colleague, part of the IBM/Red Hat teams collaborating on V8.",
+      "parentUuid": "e80f8508_c34d57f4",
+      "revId": "cb0f19ceba2ebc468f06a35e40924099cf624eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
