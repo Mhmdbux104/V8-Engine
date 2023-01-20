@@ -261,6 +261,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39969835_9c24b3ae",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6547,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-20T23:21:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0c4d9ee_a3249a20",
+      "range": {
+        "startLine": 6547,
+        "startChar": 4,
+        "endLine": 6547,
+        "endChar": 11
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c46a3cf9_667c7009",
@@ -298,6 +322,30 @@
       "side": 1,
       "message": "From my experience debugging this implementation, this also visits the prototype. Otherwise there\u0027s no way I would have gotten stuck recursing into Object.constructor.prototype.constructor.prototype.constructor.prototype... when I was hashing Handle addresses instead of Object addresses.",
       "parentUuid": "c46a3cf9_667c7009",
+      "range": {
+        "startLine": 6589,
+        "startChar": 22,
+        "endLine": 6589,
+        "endChar": 29
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56ed8f31_d04f263f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6589,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-20T23:21:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b43646c_10c15bb6",
       "range": {
         "startLine": 6589,
         "startChar": 22,
@@ -416,6 +464,30 @@
       "side": 1,
       "message": "none that I can think of, but it\u0027d be better to allowlist by checking IsPrimitive and (D)CHECKing IsJSReceiver.",
       "parentUuid": "aa686525_bf59b3db",
+      "range": {
+        "startLine": 6624,
+        "startChar": 4,
+        "endLine": 6624,
+        "endChar": 41
+      },
+      "revId": "b598d83daa2355d4343b8525674bbf52e95cc9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "903d40ee_2e2cefac",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6624,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-20T23:21:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1cc7c4d8_60b1ab9a",
       "range": {
         "startLine": 6624,
         "startChar": 4,

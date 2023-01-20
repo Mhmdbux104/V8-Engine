@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ab374a_5a296148",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-20T23:21:12Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. I found that it works much better if I only walk through HeapObjects.\n\nI have also resolved the issue where it wasn\u0027t freezing things. It turns out those were not regular objects, so TestIntegrity still returns false after they\u0027ve been frozen. They actually can\u0027t be modified so it turns out not to be a problem.",
+      "parentUuid": "5d9b1444_8d3bc441",
+      "revId": "ca4b1161fc030efe1df3d09412f5a6d4e3840dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d18769d_5e940a8e",
@@ -59,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "851ae9cd_a8c1f8b7",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6742,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-20T23:21:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7d18769d_5e940a8e",
+      "range": {
+        "startLine": 6742,
+        "startChar": 26,
+        "endLine": 6742,
+        "endChar": 63
+      },
+      "revId": "ca4b1161fc030efe1df3d09412f5a6d4e3840dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c59d7bfe_9ab9f566",
@@ -72,6 +114,30 @@
       "writtenOn": "2022-06-27T08:01:49Z",
       "side": 1,
       "message": "you\u0027re only iterating global isolate roots here, you should pass in the context and iterate that -- in fact, I\u0027m not sure you want to iterate the _isolate_ roots at all, these are the context independent things that shouldn\u0027t leak context state in the first place.",
+      "range": {
+        "startLine": 9842,
+        "startChar": 22,
+        "endLine": 9842,
+        "endChar": 34
+      },
+      "revId": "ca4b1161fc030efe1df3d09412f5a6d4e3840dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f99286_ee17fece",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9842,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-20T23:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c59d7bfe_9ab9f566",
       "range": {
         "startLine": 9842,
         "startChar": 22,
