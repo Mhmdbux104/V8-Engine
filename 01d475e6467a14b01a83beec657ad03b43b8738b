@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a04c18_e00c45cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-20T10:06:12Z",
+      "side": 1,
+      "message": "LGTM. I think the change is good, but please don\u0027t land until Clemens also +1.",
+      "revId": "01d475e6467a14b01a83beec657ad03b43b8738b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a080447d_d6905ed5",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2871,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-20T10:06:12Z",
+      "side": 1,
+      "message": "Is it correct that the stack capacity is set unconditionally here? From the chosen function name I would not expect such a behavior.",
+      "revId": "01d475e6467a14b01a83beec657ad03b43b8738b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91d5e415_fa26dde6",
@@ -31,6 +65,29 @@
       "writtenOn": "2023-01-19T15:50:07Z",
       "side": 1,
       "message": "As discussed, I added a limit for the value stack capacity. Note that this is not exactly the same as a limit for the maximum number of values on the stack (hence `Capacity`), which is much more expensive to track (and which I would thus not want to limit).\nThis feels quite implementation specific, so I am unsure if this should really go here?\nAlso: 100k seems like plenty of values on the stack, but obviously it\u0027s a gut feeling. How were the other limits chosen?",
+      "revId": "01d475e6467a14b01a83beec657ad03b43b8738b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc1f15d_5c6083f2",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-20T10:06:12Z",
+      "side": 1,
+      "message": "Would `RecordValueStackCapacity` be better? (Sorry for the naming discussion. If you like your name better than my suggestion, then go ahead)",
+      "range": {
+        "startLine": 672,
+        "startChar": 7,
+        "endLine": 672,
+        "endChar": 35
+      },
       "revId": "01d475e6467a14b01a83beec657ad03b43b8738b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
