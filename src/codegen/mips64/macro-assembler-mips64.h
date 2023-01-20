@@ -266,8 +266,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // Load the code entry point from the CodeDataContainer object.
   void LoadCodeDataContainerEntry(Register destination,
                                   Register code_data_container_object);
-  // Load code entry point from the CodeDataContainer object and compute
-  // InstructionStream object pointer out of it. Must not be used for
+  // Load InstructionStream entry point from the CodeDataContainer object and
+  // compute InstructionStream object pointer out of it. Must not be used for
   // CodeDataContainers corresponding to builtins, because their entry points
   // values point to the embedded instruction stream in .text section.
   void LoadCodeDataContainerInstructionStreamNonBuiltin(
