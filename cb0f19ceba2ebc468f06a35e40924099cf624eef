@@ -16,6 +16,23 @@
       "message": "Hi Michael,\n\nWould you please help review this CL, thank you.",
       "revId": "cb0f19ceba2ebc468f06a35e40924099cf624eef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c17860f_0a1179f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-20T17:01:38Z",
+      "side": 1,
+      "message": "There\u0027s still changes done by Vasili. Is there any news here? Ideally people remove themselves before they move on.",
+      "revId": "cb0f19ceba2ebc468f06a35e40924099cf624eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
