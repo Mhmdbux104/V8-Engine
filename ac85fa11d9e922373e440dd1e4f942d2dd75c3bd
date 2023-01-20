@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d967f4_b23207b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-20T09:39:49Z",
+      "side": 1,
+      "message": "Nice! LGTM % few suggestions...",
+      "revId": "ac85fa11d9e922373e440dd1e4f942d2dd75c3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8348614c_1a91b7a7",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-20T09:39:49Z",
+      "side": 1,
+      "message": "This is a bit messy. If you check the implementation of TestAndBranchIf***\nYou notice that if mask has more than a bit (which is the case), it falls to \n```\n    Tst(reg, bit_pattern);\n    B( **Condition** , label);\n```\nWhere only the condition change. I think it would be more readable that way with\na `fallthrough_when_false ? eq : ne`\nOr even just Tst and call Branch again.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 40
+      },
+      "revId": "ac85fa11d9e922373e440dd1e4f942d2dd75c3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141452c9_e669be0f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-20T09:39:49Z",
+      "side": 1,
+      "message": "Nit: Just TryBuildBranchFor? Maybe it is my functional head, but I read predicate and I thought that there was a lambda (a \u003d\u003e bool) as an argument.",
+      "range": {
+        "startLine": 796,
+        "startChar": 25,
+        "endLine": 796,
+        "endChar": 51
+      },
+      "revId": "ac85fa11d9e922373e440dd1e4f942d2dd75c3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210b1099_a7958cca",
+        "filename": "src/maglev/x64/maglev-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-20T09:39:49Z",
+      "side": 1,
+      "message": "Can this really happen?",
+      "range": {
+        "startLine": 354,
+        "startChar": 2,
+        "endLine": 354,
+        "endChar": 55
+      },
+      "revId": "ac85fa11d9e922373e440dd1e4f942d2dd75c3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
