@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20156725_68a3218c",
+        "filename": "test/mjsunit/wasm/wrapper-compilation.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-20T11:51:56Z",
+      "side": 1,
+      "message": "There is something weird going on with the counter without this option. I\u0027m not sure if counters are not properly allocated or what happens but I was getting bogus numbers without this option.\n\nI\u0027m not sure if anyone ever used d8 with counters without dumping them.",
+      "range": {
+        "startLine": 5,
+        "startChar": 56,
+        "endLine": 5,
+        "endChar": 71
+      },
+      "revId": "400631e720e88ad3b84b1b63f3ff22e952844dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
