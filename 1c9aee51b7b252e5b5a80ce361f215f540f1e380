@@ -67,6 +67,75 @@
       "message": "(Sorry I didn\u0027t notice this change turned green, I\u0027ll review Monday if still needed then.)",
       "revId": "1c9aee51b7b252e5b5a80ce361f215f540f1e380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b6a950_de2f0e89",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4914,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-20T09:01:53Z",
+      "side": 1,
+      "message": "is the JSObject prototype\u0027s prototype settable?",
+      "range": {
+        "startLine": 4914,
+        "startChar": 49,
+        "endLine": 4914,
+        "endChar": 68
+      },
+      "revId": "1c9aee51b7b252e5b5a80ce361f215f540f1e380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671cb462_e1811e0e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4914,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-20T09:01:53Z",
+      "side": 1,
+      "message": "maybe it\u0027s worth adding instance types for the String and Number prototypes, same as we have for JSObject, StringIterator, etc.? Alternatively, UpdateNoElementsProtectorOnSetElement has IsArrayOrObjectOrStringPrototype, maybe we should use something similar?",
+      "range": {
+        "startLine": 4914,
+        "startChar": 15,
+        "endLine": 4914,
+        "endChar": 35
+      },
+      "revId": "1c9aee51b7b252e5b5a80ce361f215f540f1e380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8791b0d7_c0bc50bd",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4916,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-20T09:01:53Z",
+      "side": 1,
+      "message": "should we add a use counter?",
+      "range": {
+        "startLine": 4916,
+        "startChar": 2,
+        "endLine": 4916,
+        "endChar": 3
+      },
+      "revId": "1c9aee51b7b252e5b5a80ce361f215f540f1e380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
