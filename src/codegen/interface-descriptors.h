@@ -305,6 +305,9 @@ class V8_EXPORT_PRIVATE CallDescriptors : public AllStatic {
 // refactoring the calling convention of other existing stubs.
 constexpr int kMaxBuiltinRegisterParams = 4;
 constexpr int kMaxTFSBuiltinRegisterParams = 3;
+#elif defined(V8_TARGET_ARCH_ARM64)
+constexpr int kMaxBuiltinRegisterParams = 8;
+constexpr int kMaxTFSBuiltinRegisterParams = kMaxBuiltinRegisterParams;
 #else
 constexpr int kMaxBuiltinRegisterParams = 5;
 constexpr int kMaxTFSBuiltinRegisterParams = kMaxBuiltinRegisterParams;
@@ -2114,13 +2117,13 @@ class Construct_BaselineDescriptor
 };
 
 class Construct_WithFeedbackDescriptor
-    : public StaticJSCallInterfaceDescriptor<Construct_WithFeedbackDescriptor> {
+    : public StaticCallInterfaceDescriptor<Construct_WithFeedbackDescriptor> {
  public:
   // kSlot is passed in a register, kFeedbackVector on the stack.
   DEFINE_JS_PARAMETERS(kSlot, kFeedbackVector)
   DEFINE_JS_PARAMETER_TYPES(MachineType::UintPtr(),    // kSlot
                             MachineType::AnyTagged())  // kFeedbackVector
-  DECLARE_JS_COMPATIBLE_DESCRIPTOR(Construct_WithFeedbackDescriptor)
+  DECLARE_DESCRIPTOR(Construct_WithFeedbackDescriptor)
 };
 
 class UnaryOp_WithFeedbackDescriptor

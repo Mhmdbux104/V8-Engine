@@ -858,10 +858,14 @@ void ForInNext::GenerateCode(MaglevAssembler* masm,
   DCHECK_EQ(ToRegister(cache_type()), D::GetRegisterParameter(D::kCacheType));
   DCHECK_EQ(ToRegister(cache_index()), D::GetRegisterParameter(D::kCacheIndex));
   __ Move(D::GetRegisterParameter(D::kSlot), feedback().index());
-  // Feedback vector is pushed into the stack.
-  static_assert(D::GetStackParameterIndex(D::kFeedbackVector) == 0);
-  static_assert(D::GetStackParameterCount() == 1);
-  __ Push(feedback().vector);
+  if constexpr (D::GetStackParameterCount() == 1) {
+    DCHECK_EQ(D::GetStackParameterIndex(D::kFeedbackVector), 0);
+    __ Push(feedback().vector);
+  } else {
+    DCHECK_EQ(D::GetStackParameterCount(), 0);
+    __ Move(D::GetRegisterParameter(D::kFeedbackVector), feedback().vector);
+  }
+
   __ CallBuiltin(Builtin::kForInNext);
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
@@ -1972,6 +1976,8 @@ int CallBuiltin::MaxCallStackArgs() const {
   if (!descriptor.AllowVarArgs()) {
     return descriptor.GetStackParameterCount();
   } else {
+    // TOOD(pthier): Check that the descriptor contains kSlot and
+    // kFeedbackVector.
     int all_input_count = InputCountWithoutContext() + (has_feedback() ? 2 : 0);
     DCHECK_GE(all_input_count, descriptor.GetRegisterParameterCount());
     return all_input_count - descriptor.GetRegisterParameterCount();
@@ -2102,18 +2108,23 @@ int CallWithSpread::MaxCallStackArgs() const {
   }
 }
 void CallWithSpread::SetValueLocationConstraints() {
+  bool receiver_is_fixed = false;
   if (feedback_.IsValid()) {
     using D =
         CallInterfaceDescriptorFor<Builtin::kCallWithSpread_WithFeedback>::type;
     UseFixed(function(), D::GetRegisterParameter(D::kTarget));
     UseFixed(spread(), D::GetRegisterParameter(D::kSpread));
+    if constexpr (D::GetStackParameterCount() == 0) {
+      UseFixed(receiver(), D::GetRegisterParameter(D::kReceiver));
+      receiver_is_fixed = true;
+    }
   } else {
     using D = CallInterfaceDescriptorFor<Builtin::kCallWithSpread>::type;
     UseFixed(function(), D::GetRegisterParameter(D::kTarget));
     UseFixed(spread(), D::GetRegisterParameter(D::kSpread));
   }
   UseFixed(context(), kContextRegister);
-  for (int i = 0; i < num_args() - 1; i++) {
+  for (int i = receiver_is_fixed ? 1 : 0; i < num_args_no_spread(); i++) {
     UseAny(arg(i));
   }
   DefineAsFixed(this, kReturnRegister0);
@@ -2139,12 +2150,16 @@ void CallWithSpread::GenerateCode(MaglevAssembler* masm,
         CallInterfaceDescriptorFor<Builtin::kCallWithSpread_WithFeedback>::type;
     __ PushReverse(base::make_iterator_range(args_no_spread_begin(),
                                              args_no_spread_end()));
-    // Receiver needs to be pushed (aligned) separately as it is consumed by
-    // CallWithSpread_WithFeedback directly while the other arguments on the
-    // stack are passed through to CallWithSpread.
-    static_assert(D::GetStackParameterIndex(D::kReceiver) == 0);
-    static_assert(D::GetStackParameterCount() == 1);
-    __ Push(receiver());
+    if constexpr (D::GetStackParameterCount() == 1) {
+      DCHECK_EQ(D::GetStackParameterIndex(D::kReceiver), 0);
+      // Receiver needs to be pushed (aligned) separately as it is consumed by
+      // CallWithSpread_WithFeedback directly while the other arguments on the
+      // stack are passed through to CallWithSpread.
+      __ Push(receiver());
+    } else {
+      DCHECK_EQ(D::GetStackParameterCount(), 0);
+      DCHECK_EQ(ToRegister(receiver()), D::GetRegisterParameter(D::kReceiver));
+    }
 
     __ Move(D::GetRegisterParameter(D::kArgumentsCount), num_args_no_spread());
     __ Move(D::GetRegisterParameter(D::kFeedbackVector), feedback().vector);
@@ -2213,12 +2228,17 @@ void Construct::GenerateCode(MaglevAssembler* masm,
   DCHECK_EQ(ToRegister(context()), kContextRegister);
 
   __ PushReverse(base::make_iterator_range(args_begin(), args_end()));
-  // Feedback needs to be pushed (aligned) separately as it is consumed by
-  // Construct_WithFeedback directly while the other arguments on the stack
-  // are passed through to Construct.
-  static_assert(D::GetStackParameterIndex(D::kFeedbackVector) == 0);
-  static_assert(D::GetStackParameterCount() == 1);
-  __ Push(feedback().vector);
+
+  if constexpr (D::GetStackParameterCount() == 1) {
+    DCHECK_EQ(D::GetStackParameterIndex(D::kFeedbackVector), 0);
+    // Feedback needs to be pushed (aligned) separately as it is consumed by
+    // Construct_WithFeedback directly while the other arguments on the
+    // stack are passed through to Construct
+    __ Push(feedback().vector);
+  } else {
+    DCHECK_EQ(D::GetStackParameterCount(), 0);
+    __ Move(D::GetRegisterParameter(D::kFeedbackVector), feedback().vector);
+  }
 
   __ Move(D::GetRegisterParameter(D::kActualArgumentsCount), num_args());
   __ Move(D::GetRegisterParameter(D::kSlot), feedback().index());
@@ -2255,12 +2275,13 @@ void ConstructWithSpread::GenerateCode(MaglevAssembler* masm,
   __ PushReverse(
       base::make_iterator_range(args_no_spread_begin(), args_no_spread_end()));
 
-  // Feedback needs to be pushed (aligned) separately as it is consumed by
-  // Construct_WithFeedback directly while the other arguments on the stack
-  // are passed through to Construct.
-  static_assert(D::GetStackParameterIndex(D::kFeedbackVector) == 0);
-  static_assert(D::GetStackParameterCount() == 1);
-  __ Push(feedback().vector);
+  if constexpr (D::GetStackParameterCount() == 1) {
+    DCHECK_EQ(D::GetStackParameterIndex(D::kFeedbackVector), 0);
+    __ Push(feedback().vector);
+  } else {
+    DCHECK_EQ(D::GetStackParameterCount(), 0);
+    __ Move(D::GetRegisterParameter(D::kFeedbackVector), feedback().vector);
+  }
 
   __ Move(D::GetRegisterParameter(D::kActualArgumentsCount),
           num_args_no_spread());

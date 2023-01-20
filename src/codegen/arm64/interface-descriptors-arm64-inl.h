@@ -15,7 +15,7 @@ namespace v8 {
 namespace internal {
 
 constexpr auto CallInterfaceDescriptor::DefaultRegisterArray() {
-  auto registers = RegisterArray(x0, x1, x2, x3, x4);
+  auto registers = RegisterArray(x0, x1, x2, x3, x4, x5, x6, x7);
   static_assert(registers.size() == kMaxBuiltinRegisterParams);
   return registers;
 }

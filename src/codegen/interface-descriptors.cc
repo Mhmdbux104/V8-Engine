@@ -41,6 +41,15 @@ void CallInterfaceDescriptorData::InitializeRegisters(
 
   // The caller owns the the registers array, so we just set the pointer.
   register_params_ = registers;
+
+#if V8_TARGET_ARCH_ARM64
+  // Check that on arm64 we don't mix varargs with named stack parameters.
+  // The reason is that named arguments are likely consumed by the builtin
+  // directly and varargs might be passed through to another builtin. This leads
+  // to issues with stack alignment.
+  DCHECK_IMPLIES((flags & CallInterfaceDescriptorData::kAllowVarArgs) != 0,
+                 parameter_count == register_parameter_count);
+#endif
 }
 
 void CallInterfaceDescriptorData::InitializeTypes(
