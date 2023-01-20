@@ -16,6 +16,23 @@
       "message": "Hi Andreas,\n\nAs mentioned on the bug, here\u0027s a CL that adds support for LSE instructions, so that people can test it out and see if it helps solve performance issues! Sorry it took me a little longer to finalize it than I thought.\n\nThe CL itself is complete, however it adds the full set of instructions while V8 does not necessarily need them. It was actually easier for me to do that, by importing from our VIXL library (compatible license):\n\n- Compare\u0026Swap: https://github.com/Linaro/vixl/commit/4e5bad9e4915ba673bfe016dbdced31fe3cb7687\n- Atomic memory ops: https://github.com/Linaro/vixl/commit/ca789743e5514898789665068e7c84aae1dbfe75\n\nPlus, I figured we may need the other instructions at some point in the future.\n\nHopefully this is useful! \n\nPS: I\u0027m on annual leave next week until February the 13th, but feel free to CC v8-arm-ports if it needs more work before then and I\u0027m away.",
       "revId": "bfc3db621fd557af02d77b7995b7b2a3ae935431",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5efdbe_72cab0ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-01-20T08:19:59Z",
+      "side": 1,
+      "message": "I scanned quickly over the CL, and it looks good. But it\u0027s very big, so a detailed look takes a bit longer.\nI think we should wait with landing this CL until after the branch cut on Thursday, to give us maximum time to find potential errors.\n\nDo you have a reviewer for all the arm code? I\u0027m not an expert there, so I cannot give you good feedback on that. I plan to do a more detailed review of the Liftoff code.\n\nClemens, I added you as an owner of base/*",
+      "revId": "bfc3db621fd557af02d77b7995b7b2a3ae935431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
