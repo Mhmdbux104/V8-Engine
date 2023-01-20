@@ -33,6 +33,23 @@
       "message": "@Dominik: just OWNER review for src/heap",
       "revId": "1c9aee51b7b252e5b5a80ce361f215f540f1e380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6acbb238_dd2f9961",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-01-20T08:49:30Z",
+      "side": 1,
+      "message": "src/heap LGTM",
+      "revId": "1c9aee51b7b252e5b5a80ce361f215f540f1e380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
