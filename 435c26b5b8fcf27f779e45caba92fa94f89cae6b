@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2426a3c0_23ac6037",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-20T07:48:50Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "435c26b5b8fcf27f779e45caba92fa94f89cae6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea943e2_6f3a6c88",
+        "filename": "tools/testrunner/testdata/expected_test_results1.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-20T07:48:50Z",
+      "side": 1,
+      "message": "Note, I regenerated those files and this is the current actual output. Besides adding those two new keys, there should only be these whitespace removals.",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "435c26b5b8fcf27f779e45caba92fa94f89cae6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
