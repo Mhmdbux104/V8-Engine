@@ -2683,7 +2683,8 @@ void AccessorAssembler::GenericPropertyLoad(
 
   Comment("key is unique name");
   Label if_found_on_lookup_start_object(this), if_property_dictionary(this),
-      lookup_prototype_chain(this), special_receiver(this);
+      lookup_prototype_chain(this), special_receiver(this),
+      descriptor_lookup(this);
   TVARIABLE(Uint32T, var_details);
   TVARIABLE(Object, var_value);
 
@@ -2699,16 +2700,50 @@ void AccessorAssembler::GenericPropertyLoad(
   GotoIf(IsSetWord32<Map::Bits3::IsDictionaryMapBit>(bitfield3),
          &if_property_dictionary);
 
+  if (use_stub_cache == kUseStubCache) {
+    DCHECK_EQ(lookup_start_object, p->receiver_and_lookup_start_object());
+    Label stub_cache(this);
+    // When there is no feedback vector don't use stub cache.
+    GotoIfNot(IsUndefined(p->vector()), &stub_cache);
+    // Fall back to the slow path for private symbols.
+    Branch(IsPrivateSymbol(name), slow, &descriptor_lookup);
+
+    BIND(&stub_cache);
+    Comment("stub cache probe for fast property load");
+    TVARIABLE(MaybeObject, var_handler);
+    Label found_handler(this, &var_handler), stub_cache_miss(this);
+    TryProbeStubCache(isolate()->load_stub_cache(), lookup_start_object, name,
+                      &found_handler, &var_handler, &stub_cache_miss);
+    BIND(&found_handler);
+    {
+      LazyLoadICParameters lazy_p(p);
+      HandleLoadICHandlerCase(&lazy_p, var_handler.value(), &stub_cache_miss,
+                              &direct_exit);
+    }
+
+    BIND(&stub_cache_miss);
+    {
+      // TODO(jkummerow): Check if the property exists on the prototype
+      // chain. If it doesn't, then there's no point in missing.
+      Comment("KeyedLoadGeneric_miss");
+      TailCallRuntime(Runtime::kKeyedLoadIC_Miss, p->context(),
+                      p->receiver_and_lookup_start_object(), name, p->slot(),
+                      p->vector());
+    }
+  } else {
+    Goto(&descriptor_lookup);
+  }
+
   {
-    // Try looking up the property on the lookup_start_object; if unsuccessful,
-    // look for a handler in the stub cache.
+    BIND(&descriptor_lookup);
+    // Try looking up the property on the lookup_start_object; if
+    // unsuccessful, look for a handler in the stub cache.
     TNode<DescriptorArray> descriptors =
         LoadMapDescriptors(lookup_start_object_map);
 
-    Label if_descriptor_found(this), try_stub_cache(this);
+    Label if_descriptor_found(this);
     TVARIABLE(IntPtrT, var_name_index);
-    Label* notfound = use_stub_cache == kUseStubCache ? &try_stub_cache
-                                                      : &lookup_prototype_chain;
+    Label* notfound = &lookup_prototype_chain;
     DescriptorLookup(name, descriptors, bitfield3, &if_descriptor_found,
                      &var_name_index, notfound);
 
@@ -2718,39 +2753,6 @@ void AccessorAssembler::GenericPropertyLoad(
                                  descriptors, var_name_index.value(),
                                  &var_details, &var_value);
       Goto(&if_found_on_lookup_start_object);
-    }
-
-    if (use_stub_cache == kUseStubCache) {
-      DCHECK_EQ(lookup_start_object, p->receiver_and_lookup_start_object());
-      Label stub_cache(this);
-      BIND(&try_stub_cache);
-      // When there is no feedback vector don't use stub cache.
-      GotoIfNot(IsUndefined(p->vector()), &stub_cache);
-      // Fall back to the slow path for private symbols.
-      Branch(IsPrivateSymbol(name), slow, &lookup_prototype_chain);
-
-      BIND(&stub_cache);
-      Comment("stub cache probe for fast property load");
-      TVARIABLE(MaybeObject, var_handler);
-      Label found_handler(this, &var_handler), stub_cache_miss(this);
-      TryProbeStubCache(isolate()->load_stub_cache(), lookup_start_object, name,
-                        &found_handler, &var_handler, &stub_cache_miss);
-      BIND(&found_handler);
-      {
-        LazyLoadICParameters lazy_p(p);
-        HandleLoadICHandlerCase(&lazy_p, var_handler.value(), &stub_cache_miss,
-                                &direct_exit);
-      }
-
-      BIND(&stub_cache_miss);
-      {
-        // TODO(jkummerow): Check if the property exists on the prototype
-        // chain. If it doesn't, then there's no point in missing.
-        Comment("KeyedLoadGeneric_miss");
-        TailCallRuntime(Runtime::kKeyedLoadIC_Miss, p->context(),
-                        p->receiver_and_lookup_start_object(), name, p->slot(),
-                        p->vector());
-      }
     }
   }
 
@@ -3629,7 +3631,7 @@ void AccessorAssembler::KeyedLoadICGeneric(const LoadICParameters* p) {
           GenericPropertyLoad(CAST(lookup_start_object),
                               lookup_start_object_map,
                               LoadMapInstanceType(lookup_start_object_map), &pp,
-                              &if_runtime, kDontUseStubCache);
+                              &if_runtime, kUseStubCache);
         }
       } else {
         Goto(&if_runtime);
