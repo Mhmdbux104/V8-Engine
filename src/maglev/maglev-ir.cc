@@ -902,6 +902,90 @@ void LoadTaggedField::GenerateCode(MaglevAssembler* masm,
                          FieldMemOperand(object, offset()));
 }
 
+void LoadPolymorphicTaggedField::SetValueLocationConstraints() {
+  UseRegister(object_input());
+  DefineAsRegister(this);
+  set_temporaries_needed(1);
+}
+void LoadPolymorphicTaggedField::GenerateCode(MaglevAssembler* masm,
+                                              const ProcessingState& state) {
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  Register result_reg = ToRegister(result());
+  Register object = ToRegister(object_input());
+  Register object_map = temps.Acquire();
+  Label done;
+
+  Condition is_smi = __ CheckSmi(object);
+  __ EmitEagerDeoptIf(is_smi, DeoptimizeReason::kWrongMap, this);
+
+  __ LoadMap(object_map, object);
+
+  for (compiler::PropertyAccessInfo access_info : access_infos_) {
+    Label next;
+    Label do_load;
+
+    // Check if one of the maps.
+    for (compiler::MapRef map : access_info.lookup_start_object_maps()) {
+      __ CompareTagged(object_map, map.object());
+      __ JumpIfEqual(&do_load);
+    }
+    __ Jump(&next);
+
+    // Do the load based on the PropertyAccess kind.
+    __ bind(&do_load);
+    switch (access_info.kind()) {
+      case compiler::PropertyAccessInfo::kNotFound:
+        __ LoadRoot(result_reg, RootIndex::kUndefinedValue);
+        break;
+      case compiler::PropertyAccessInfo::kModuleExport: {
+        Register cell = object_map;  // Reuse scratch.
+        __ Move(cell, access_info.constant().value().AsCell().object());
+        __ AssertNotSmi(cell);
+        __ DecompressAnyTagged(result_reg,
+                               FieldMemOperand(cell, Cell::kValueOffset));
+        break;
+      }
+      case compiler::PropertyAccessInfo::kDataField:
+      case compiler::PropertyAccessInfo::kFastDataConstant: {
+        // TODO(victorgomes): Support ConstantDataFields.
+        Register load_source = object;
+        // Resolve property holder.
+        if (access_info.holder().has_value()) {
+          load_source = object_map;  // Reuse scratch.
+          __ Move(load_source, access_info.holder().value().object());
+        }
+        FieldIndex field_index = access_info.field_index();
+        if (!field_index.is_inobject()) {
+          Register load_source_object = load_source;
+          if (load_source == object) {
+            load_source = object_map;  // Reuse scratch.
+          }
+          // The field is in the property array, first load it from there.
+          __ AssertNotSmi(load_source_object);
+          __ DecompressAnyTagged(
+              load_source,
+              FieldMemOperand(load_source_object,
+                              JSReceiver::kPropertiesOrHashOffset));
+        }
+        __ AssertNotSmi(load_source);
+        __ DecompressAnyTagged(
+            result_reg, FieldMemOperand(load_source, field_index.offset()));
+
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+
+    __ Jump(&done);
+    __ bind(&next);
+  }
+
+  // No map matched!
+  __ EmitEagerDeopt(this, DeoptimizeReason::kWrongMap);
+  __ bind(&done);
+}
+
 void LoadEnumCacheLength::SetValueLocationConstraints() {
   UseRegister(map_input());
   DefineAsRegister(this);

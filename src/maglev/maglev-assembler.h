@@ -183,11 +183,14 @@ class MaglevAssembler : public MacroAssembler {
   inline void DeoptIfBufferDetached(Register array, Register scratch,
                                     NodeT* node);
 
+  inline void CompareTagged(Register reg, Handle<HeapObject> obj);
+
   inline void CompareInt32(Register reg, int32_t imm);
   inline void CompareInt32(Register src1, Register src2);
 
   inline void Jump(Label* target);
   inline void JumpIf(Condition cond, Label* target);
+  inline void JumpIfEqual(Label* target);
   inline void JumpIfTaggedEqual(Register r1, Register r2, Label* target);
 
   // TODO(victorgomes): Import baseline Pop(T...) methods.

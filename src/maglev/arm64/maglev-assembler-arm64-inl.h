@@ -513,6 +513,14 @@ inline void MaglevAssembler::LoadByte(Register dst, MemOperand src) {
   Ldrb(dst, src);
 }
 
+inline void MaglevAssembler::CompareTagged(Register reg,
+                                           Handle<HeapObject> obj) {
+  ScratchRegisterScope temps(this);
+  Register scratch = temps.Acquire();
+  Move(scratch, obj);
+  Cmp(reg, scratch);
+}
+
 inline void MaglevAssembler::CompareInt32(Register reg, int32_t imm) {
   Cmp(reg.W(), Immediate(imm));
 }
@@ -526,6 +534,8 @@ inline void MaglevAssembler::Jump(Label* target) { B(target); }
 inline void MaglevAssembler::JumpIf(Condition cond, Label* target) {
   b(target, cond);
 }
+
+inline void MaglevAssembler::JumpIfEqual(Label* target) { b(target, eq); }
 
 inline void MaglevAssembler::JumpIfTaggedEqual(Register r1, Register r2,
                                                Label* target) {
