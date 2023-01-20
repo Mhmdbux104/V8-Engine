@@ -33,6 +33,24 @@
       "message": "There\u0027s still changes done by Vasili. Is there any news here? Ideally people remove themselves before they move on.",
       "revId": "cb0f19ceba2ebc468f06a35e40924099cf624eef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86debbe_a2a45270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-01-20T17:11:52Z",
+      "side": 1,
+      "message": "User has already moved on and the address is no longer active. Is this the only WIP item https://chromium-review.googlesource.com/c/v8/v8/+/4116489? in which case we can mark it as abandoned.",
+      "parentUuid": "0c17860f_0a1179f4",
+      "revId": "cb0f19ceba2ebc468f06a35e40924099cf624eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
