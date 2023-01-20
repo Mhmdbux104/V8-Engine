@@ -117,6 +117,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bb1648b_a6d4a2bc",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4914,
+      "author": {
+        "id": 1167225
+      },
+      "writtenOn": "2023-01-20T09:17:14Z",
+      "side": 1,
+      "message": "Yeah, I considered adding instance types, but thought that using JSPrimitiveWrapper objects as prototypes is sufficiently rare that it doesn\u0027t make a big difference. But it could make sense for the sake of uniformity. However, the current instance type hierarchy is:\n```\nextern class JSPrototype extends JSObject generates \u0027TNode\u003cJSObject\u003e\u0027;\nextern class JSObjectPrototype extends JSPrototype generates \u0027TNode\u003cJSObject\u003e\u0027;\n```\nand it is not possible to add the Number/String prototypes below `JSPrototype`, since they need to be JSPrimitiveWrapper. I don\u0027t think `JSPrototype` is actually used, so maybe we should get rid of it?\n\nThe while loop is probably fine too, I don\u0027t expect this to be performance critical, unless people set `Symbol.replace` and `__proto__` a lot ...",
+      "parentUuid": "671cb462_e1811e0e",
+      "range": {
+        "startLine": 4914,
+        "startChar": 15,
+        "endLine": 4914,
+        "endChar": 35
+      },
+      "revId": "1c9aee51b7b252e5b5a80ce361f215f540f1e380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e6e86a_02e95c48",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4914,
+      "author": {
+        "id": 1167225
+      },
+      "writtenOn": "2023-01-20T09:17:14Z",
+      "side": 1,
+      "message": "You\u0027re right, it\u0027s not settable. So I guess I can remove this, or add a DCHECK?",
+      "parentUuid": "63b6a950_de2f0e89",
+      "range": {
+        "startLine": 4914,
+        "startChar": 49,
+        "endLine": 4914,
+        "endChar": 68
+      },
+      "revId": "1c9aee51b7b252e5b5a80ce361f215f540f1e380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8791b0d7_c0bc50bd",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 9
@@ -128,6 +176,30 @@
       "writtenOn": "2023-01-20T09:01:53Z",
       "side": 1,
       "message": "should we add a use counter?",
+      "range": {
+        "startLine": 4916,
+        "startChar": 2,
+        "endLine": 4916,
+        "endChar": 3
+      },
+      "revId": "1c9aee51b7b252e5b5a80ce361f215f540f1e380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b675a2ac_b45464c3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4916,
+      "author": {
+        "id": 1167225
+      },
+      "writtenOn": "2023-01-20T09:17:14Z",
+      "side": 1,
+      "message": "I had to add one to make it compile :) (`include/v8-isolate.h`)\nBut it still needs to be set-up at the Chromium side I think.",
+      "parentUuid": "8791b0d7_c0bc50bd",
       "range": {
         "startLine": 4916,
         "startChar": 2,
