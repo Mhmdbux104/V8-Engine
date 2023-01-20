@@ -376,6 +376,9 @@ size_t Heap::OldGenerationCapacity() {
        space = spaces.Next()) {
     total += space->Capacity();
   }
+  if (shared_lo_space_) {
+    total += shared_lo_space_->SizeOfObjects();
+  }
   return total + lo_space_->SizeOfObjects() + code_lo_space_->SizeOfObjects();
 }
 
@@ -387,6 +390,9 @@ size_t Heap::CommittedOldGenerationMemory() {
   for (PagedSpace* space = spaces.Next(); space != nullptr;
        space = spaces.Next()) {
     total += space->CommittedMemory();
+  }
+  if (shared_lo_space_) {
+    total += shared_lo_space_->Size();
   }
   return total + lo_space_->Size() + code_lo_space_->Size();
 }
@@ -5110,6 +5116,9 @@ size_t Heap::OldGenerationSizeOfObjects() {
        space = spaces.Next()) {
     total += space->SizeOfObjects();
   }
+  if (shared_lo_space_) {
+    total += shared_lo_space_->SizeOfObjects();
+  }
   return total + lo_space_->SizeOfObjects() + code_lo_space_->SizeOfObjects();
 }
 
@@ -5765,8 +5774,7 @@ void Heap::NotifyOldGenerationExpansion(AllocationSpace space,
   if (memory_reducer() != nullptr && old_generation_capacity_after_bootstrap_ &&
       ms_count_ == 0 &&
       OldGenerationCapacity() >= old_generation_capacity_after_bootstrap_ +
-                                     kMemoryReducerActivationThreshold &&
-      v8_flags.memory_reducer_for_small_heaps) {
+                                     kMemoryReducerActivationThreshold) {
     memory_reducer()->NotifyPossibleGarbage();
   }
 }
