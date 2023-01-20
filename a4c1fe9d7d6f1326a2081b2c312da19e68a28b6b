@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a154e1d_bb5a5c71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-20T13:02:19Z",
+      "side": 1,
+      "message": "LGTM % fixing arm64 bots! 😊",
+      "revId": "a4c1fe9d7d6f1326a2081b2c312da19e68a28b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
