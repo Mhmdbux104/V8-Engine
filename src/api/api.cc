@@ -6734,6 +6734,204 @@ Local<Value> v8::Context::GetSecurityToken() {
   return Utils::ToLocal(token_handle);
 }
 
+namespace {
+
+bool IsObjectSafeToFreeze(i::Isolate* isolate, i::Handle<i::JSReceiver> obj) {
+  switch (obj->map().instance_type()) {
+    case i::JS_OBJECT_TYPE:
+    case i::JS_GLOBAL_OBJECT_TYPE:
+    case i::JS_GLOBAL_PROXY_TYPE:
+    case i::JS_PRIMITIVE_WRAPPER_TYPE:
+    case i::JS_FUNCTION_TYPE:
+    /* Function types */
+    case i::BIGINT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::BIGUINT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::FLOAT32_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::FLOAT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::INT16_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::INT32_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::INT8_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::UINT16_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::UINT32_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::UINT8_CLAMPED_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::UINT8_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::JS_ARRAY_CONSTRUCTOR_TYPE:
+    case i::JS_PROMISE_CONSTRUCTOR_TYPE:
+    case i::JS_REG_EXP_CONSTRUCTOR_TYPE:
+    case i::JS_CLASS_CONSTRUCTOR_TYPE:
+    /* Prototype Types */
+    case i::JS_ARRAY_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_MAP_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_OBJECT_PROTOTYPE_TYPE:
+    case i::JS_PROMISE_PROTOTYPE_TYPE:
+    case i::JS_REG_EXP_PROTOTYPE_TYPE:
+    case i::JS_SET_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_SET_PROTOTYPE_TYPE:
+    case i::JS_STRING_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_TYPED_ARRAY_PROTOTYPE_TYPE:
+    /* */
+    case i::JS_ARRAY_TYPE:
+      return true;
+#if V8_ENABLE_WEBASSEMBLY
+    case i::WASM_ARRAY_TYPE:
+    case i::WASM_STRUCT_TYPE:
+#endif  // V8_ENABLE_WEBASSEMBLY
+    case i::JS_PROXY_TYPE:
+      return true;
+    // These types are known not to freeze.
+    case i::JS_MAP_KEY_ITERATOR_TYPE:
+    case i::JS_MAP_KEY_VALUE_ITERATOR_TYPE:
+    case i::JS_MAP_VALUE_ITERATOR_TYPE:
+    case i::JS_SET_KEY_VALUE_ITERATOR_TYPE:
+    case i::JS_SET_VALUE_ITERATOR_TYPE:
+    case i::JS_GENERATOR_OBJECT_TYPE:
+    case i::JS_ASYNC_FUNCTION_OBJECT_TYPE:
+    case i::JS_ASYNC_GENERATOR_OBJECT_TYPE: {
+      isolate->ScheduleThrow(*isolate->factory()->NewTypeError(
+          i::MessageTemplate::kCannotDeepFreezeObject,
+          i::handle(obj->class_name(), isolate)));
+      return false;
+    }
+    default:
+      // TODO(behamilton): Handle any types that fall through here.
+      isolate->ScheduleThrow(*isolate->factory()->NewTypeError(
+          i::MessageTemplate::kCannotDeepFreezeObject,
+          i::handle(obj->class_name(), isolate)));
+      return false;
+  }
+}
+
+class ObjectVisitorDeepFreezer : i::ObjectVisitorWithCageBases {
+ public:
+  ObjectVisitorDeepFreezer(i::Isolate* isolate,
+                           const std::vector<Local<Data>>& exclude)
+      : i::ObjectVisitorWithCageBases(isolate), isolate_(isolate) {
+    for (const auto& item : exclude) {
+      excluded_or_finished_.insert(
+          i::Object(*reinterpret_cast<internal::Address*>(*item)));
+    }
+  }
+
+  void DeepFreeze(i::Handle<i::Context> context) {
+    VisitObject(*i::Handle<i::HeapObject>::cast(context));
+  }
+
+  void VisitPointers(i::HeapObject host, i::ObjectSlot start,
+                     i::ObjectSlot end) override {
+    VisitPointersImpl(start, end);
+  }
+  void VisitPointers(i::HeapObject host, i::MaybeObjectSlot start,
+                     i::MaybeObjectSlot end) override {
+    VisitPointersImpl(start, end);
+  }
+  void VisitCodePointer(i::HeapObject host, i::CodeObjectSlot slot) override {}
+  void VisitCodeTarget(i::InstructionStream host,
+                       i::RelocInfo* rinfo) override {}
+  void VisitEmbeddedPointer(i::InstructionStream host,
+                            i::RelocInfo* rinfo) override {}
+  void VisitCustomWeakPointers(i::HeapObject host, i::ObjectSlot start,
+                               i::ObjectSlot end) override {}
+
+  bool HasError() { return has_error_; }
+
+ private:
+  template <typename TSlot>
+  void VisitPointersImpl(TSlot start, TSlot end) {
+    for (TSlot current = start; current < end; ++current) {
+      typename TSlot::TObject object = current.load(cage_base());
+      i::HeapObject heap_object;
+      if (object.GetHeapObjectIfStrong(&heap_object)) {
+        VisitObject(heap_object);
+      }
+    }
+  }
+  void VisitObject(i::HeapObject obj) {
+    if (has_error_) return;
+    if (obj.is_null()) {
+      return;
+    }
+    if (excluded_or_finished_.count(obj) > 0) {
+      return;
+    }
+    excluded_or_finished_.insert(obj);
+
+    // For contexts we need to ensure that all accessible locals are const.
+    // If not they could be replaced to bypass freezing.
+    if (obj.IsContext()) {
+      i::Handle<i::Context> context =
+          i::Handle<i::Context>::cast(i::handle(obj, isolate_));
+      i::Handle<i::ScopeInfo> scope_info =
+          i::handle(context->scope_info(), isolate_);
+      for (auto it : i::ScopeInfo::IterateLocalNames(scope_info)) {
+        std::string name(std::string(it->name().ToCString().get()));
+        if (scope_info->ContextLocalMode(it->index()) !=
+            i::VariableMode::kConst) {
+          isolate_->ScheduleThrow(*isolate_->factory()->NewTypeError(
+              i::MessageTemplate::kCannotDeepFreezeValue,
+              i::handle(it->name(), isolate_)));
+          has_error_ = true;
+          return;
+        }
+      }
+    }
+    // Visit(obj);
+    if (obj.IsJSReceiver()) {
+      i::Handle<i::JSReceiver> r =
+          i::Handle<i::JSReceiver>::cast(i::handle(obj, isolate_));
+
+      if (!IsObjectSafeToFreeze(isolate_, r)) {
+        // This already threw an error.
+        has_error_ = true;
+        return;
+      }
+
+      Maybe<bool> maybe_success =
+          i::JSReceiver::SetIntegrityLevel(r, i::FROZEN, i::kThrowOnError);
+      if (maybe_success.IsNothing() || !maybe_success.ToChecked()) {
+        // This presumably already threw an error.
+        has_error_ = true;
+        return;
+      }
+
+      i::PrototypeIterator iter(isolate_, *r);
+      while (!iter.IsAtEnd()) {
+        VisitObject(iter.GetCurrent());
+        iter.Advance();
+      }
+    }
+    obj.IterateBody(cage_base(), this);
+  }
+
+  i::Isolate* isolate_;
+  std::unordered_set<i::Object, i::Object::Hasher> excluded_or_finished_;
+  bool has_error_ = false;
+};
+
+}  // namespace
+
+Maybe<bool> Context::DeepFreeze(const std::vector<Local<Data>>& exclude) {
+  i::Handle<i::Context> env = Utils::OpenHandle(this);
+  i::Isolate* i_isolate = env->GetIsolate();
+
+  // TODO(behamilton): Incorporate compatibility improvements from NodeJS:
+  // https://github.com/nodejs/node/blob/main/lib/internal/freeze_intrinsics.js
+  // These need to be done before freezing.
+
+  Local<Context> context = Utils::ToLocal(env);
+  ENTER_V8_NO_SCRIPT(i_isolate, context, Context, DeepFreeze, Nothing<bool>(),
+                     i::HandleScope);
+  ObjectVisitorDeepFreezer vfreezer(i_isolate, exclude);
+  vfreezer.DeepFreeze(env);
+
+  RETURN_ON_FAILED_EXECUTION_PRIMITIVE(bool);
+  if (vfreezer.HasError()) {
+    return Just(false);
+  }
+
+  return Just(true);
+}
+
 v8::Isolate* Context::GetIsolate() {
   i::Handle<i::Context> env = Utils::OpenHandle(this);
   return reinterpret_cast<Isolate*>(env->GetIsolate());
