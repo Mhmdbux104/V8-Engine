@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eb97a350_9ab2e1a0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-23T11:26:17Z",
+      "side": 1,
+      "message": "No, it should get removed, I\u0027ll do that now, I commented it out during an offline discussion and forgot to properly remove it.\n\nThe point is: In line 1944 in `CompileNativeModule` we compile the current module meaning we generate export wrappers for it as well. Now, if we end up in this branch, we throw away the \"compiled\" native module but the export wrappers should still be cached here. It doesn\u0027t \"help\" much to once again reiterate and ensure one more time that these are cached.",
+      "parentUuid": "a7bf3a78_e1a05217",
+      "range": {
+        "startLine": 1959,
+        "startChar": 4,
+        "endLine": 1959,
+        "endChar": 72
+      },
+      "revId": "400631e720e88ad3b84b1b63f3ff22e952844dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "20156725_68a3218c",
         "filename": "test/mjsunit/wasm/wrapper-compilation.js",
         "patchSetId": 4
@@ -77,6 +101,30 @@
       "writtenOn": "2023-01-23T11:09:50Z",
       "side": 1,
       "message": "Indentation is off.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "400631e720e88ad3b84b1b63f3ff22e952844dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "462b38b9_11418ae1",
+        "filename": "test/mjsunit/wasm/wrapper-compilation.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-23T11:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfa78d6d_3d725457",
       "range": {
         "startLine": 20,
         "startChar": 0,
