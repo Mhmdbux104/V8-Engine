@@ -16,6 +16,24 @@
       "message": "Hi Michael,\n\nfunctools.cached_property seems to only be available form python 3.8 and above. We are still using 3.6, is there an alternative way to accomplish this?",
       "revId": "29b3bd3826f4b5689aca522453a065026430078f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc2f7e6_7787713b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-01-23T22:15:05Z",
+      "side": 1,
+      "message": "I upgraded our python version to 3.8 to fix the issue, sorry for the noise.",
+      "parentUuid": "c1696cae_2978b829",
+      "revId": "29b3bd3826f4b5689aca522453a065026430078f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
