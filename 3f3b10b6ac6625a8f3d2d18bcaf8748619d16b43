@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aaa07bc_b276f0a4",
+        "filename": "test/mjsunit/array-tostring.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-23T09:48:41Z",
+      "side": 0,
+      "message": "I don\u0027t see a test for array elements being undefined or null.\nAccording to the spec, the empty string should be added to the result.\nAlso, the element\u0027s `toLocaleString` should not be called.\n\nMaybe change lines 176-177 to:\n```\nlet result \u003d [42, null, \"foo\", {}, undefined].toLocaleString();\nassertEquals([\"2,4,6,,8,\", result);\nassertEquals([\"Number\", noArgs, \"String\", noArgs, \"Object\", noArgs], log);\n```",
+      "revId": "3f3b10b6ac6625a8f3d2d18bcaf8748619d16b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
