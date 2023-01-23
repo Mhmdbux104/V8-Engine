@@ -192,6 +192,30 @@
       },
       "revId": "916641c08de44e0a915df223d55781c6c912717c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380ee369_afe236d3",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4215,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-23T21:08:23Z",
+      "side": 1,
+      "message": "Well, the invariant should be that the start of the stack registered in the Stack object (that is now in the isolate) is always equal to the value that `v8::base::Stack::GetStackStart` would return for the isolate\u0027s main thread. (Forgetting about stack switching, of course.)\n\nIt doesn\u0027t matter much, as I understand we\u0027ll soon drop registering the start of the stack.",
+      "parentUuid": "215b628c_897abba9",
+      "range": {
+        "startLine": 4215,
+        "startChar": 9,
+        "endLine": 4215,
+        "endChar": 57
+      },
+      "revId": "916641c08de44e0a915df223d55781c6c912717c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
