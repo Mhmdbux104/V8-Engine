@@ -16,6 +16,40 @@
       "message": "Adding Toon as reviewer, since Leszek is OOO. PTAl!",
       "revId": "270e1e9b4b17844a901c67337476a5d3b84319c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be8d772c_df70350c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-01-23T14:46:42Z",
+      "side": 1,
+      "message": "This should be merged with the HeapNumberMap case. By creating a label first you can bind it to the correct branch once you see it, or merge at the deopt at the end otherwise.",
+      "revId": "270e1e9b4b17844a901c67337476a5d3b84319c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca427d6e_c5ecdf3b",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-01-23T14:46:42Z",
+      "side": 1,
+      "message": "It would be best to JumpIfNotEqual for the last map and fall through into the do_load if so. That avoids branching in the common case.",
+      "revId": "270e1e9b4b17844a901c67337476a5d3b84319c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
