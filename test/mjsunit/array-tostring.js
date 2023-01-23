@@ -172,8 +172,10 @@ assertEquals("42,42,42", (42).arrayToLocaleString());
   String.prototype.toLocaleString = pushArgs("String");
   Object.prototype.toLocaleString = pushArgs("Object");
 
-  [42, "foo", {}].toLocaleString();
-  assertEquals(["Number", [], "String", [], "Object", []], log);
+  const noArgs = [undefined, undefined];
+  const result = [42, null, "foo", {}, undefined].toLocaleString();
+  assertEquals("2,,4,6,", result);
+  assertEquals(["Number", noArgs, "String", noArgs, "Object", noArgs], log);
 
   Number.prototype.toLocaleString = NumberToLocaleString;
   String.prototype.toLocaleString = StringToLocaleString;
