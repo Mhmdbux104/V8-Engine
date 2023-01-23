@@ -68,6 +68,23 @@
       "message": "I just tried the CL on my MacBook, the performance on https://wasm-mandelbrot-demo.netlify.app/ is amazing. Instead of 800+ms it\u0027s now less than 40ms. Thank you very much for this change!\n\nLGTM for the non-arm parts of the CL where I\u0027m the owner.",
       "revId": "bfc3db621fd557af02d77b7995b7b2a3ae935431",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b0432f_0fd4e5af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-23T16:45:39Z",
+      "side": 1,
+      "message": "base changes LGTM, did not look at the rest.",
+      "revId": "bfc3db621fd557af02d77b7995b7b2a3ae935431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
