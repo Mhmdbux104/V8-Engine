@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82a2856b_7fcc3501",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 13126,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-23T16:45:27Z",
+      "side": 1,
+      "message": "No, we probably don\u0027t.\n\nBut I think we should still exit and re-enter the isolate properly from the running thread, in threaded tests. Unless I\u0027m missing something, that\u0027s the correct thing to do.",
+      "parentUuid": "a4e66d33_9f3ec8cb",
+      "range": {
+        "startLine": 13126,
+        "startChar": 19,
+        "endLine": 13126,
+        "endChar": 27
+      },
+      "revId": "916641c08de44e0a915df223d55781c6c912717c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "169a7b0a_4a2bbbf3",
         "filename": "test/cctest/test-debug.cc",
         "patchSetId": 14
@@ -71,6 +95,30 @@
       "writtenOn": "2023-01-20T17:05:28Z",
       "side": 1,
       "message": "What would happen if we don\u0027t update stack start here? Since it doesn\u0027t exit the isolate, I assume we remain on the same thread, so shouldn\u0027t the old stack start be fine?",
+      "range": {
+        "startLine": 4215,
+        "startChar": 9,
+        "endLine": 4215,
+        "endChar": 57
+      },
+      "revId": "916641c08de44e0a915df223d55781c6c912717c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec6c46e_945ca26d",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4215,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-23T16:45:27Z",
+      "side": 1,
+      "message": "(It took me some time to go back and find why I had added this...)\n\nEach spawned thread defines an `v8::Isolate::Scope` in its `Run` method, so it enters and exits the isolate and, when entering, it sets the start of the stack. This method here spawns and joins such a thread, so when the spawned thread finishes, the start of the stack corresponds to that thread, not to the thread running this method.\n\nIn the version with `SaveContext`, without resetting the start of the stack I was getting a `DCHECK` failure when the test finished and a `ScavengeJob` was executed from `PumpMessageLoop`. Now that we don\u0027t have contexts and no CSS is performed for scavenge jobs, there\u0027s no failure; here would have been if there was a pending full GC.\n\nHowever, I think it is correct to restore the start of the stack here.",
+      "parentUuid": "169a7b0a_4a2bbbf3",
       "range": {
         "startLine": 4215,
         "startChar": 9,
