@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceac380c_add22cc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-23T11:34:18Z",
+      "side": 1,
+      "message": "Andreas, does that clarify your question? Agreed to rename, if it helps clarity.",
+      "revId": "01d475e6467a14b01a83beec657ad03b43b8738b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a080447d_d6905ed5",
@@ -48,6 +65,24 @@
       "writtenOn": "2023-01-20T10:06:12Z",
       "side": 1,
       "message": "Is it correct that the stack capacity is set unconditionally here? From the chosen function name I would not expect such a behavior.",
+      "revId": "01d475e6467a14b01a83beec657ad03b43b8738b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a00b86_143808f3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2871,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-23T11:34:18Z",
+      "side": 1,
+      "message": "To clarify: `set_max_value_stack_capacity` only ever increases the saved maximum stack capacity. That is, if `stack_capacity` is smaller or equal to the current maximum, this is a no-op. Does that answer your question?",
+      "parentUuid": "a080447d_d6905ed5",
       "revId": "01d475e6467a14b01a83beec657ad03b43b8738b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +117,30 @@
       "writtenOn": "2023-01-20T10:06:12Z",
       "side": 1,
       "message": "Would `RecordValueStackCapacity` be better? (Sorry for the naming discussion. If you like your name better than my suggestion, then go ahead)",
+      "range": {
+        "startLine": 672,
+        "startChar": 7,
+        "endLine": 672,
+        "endChar": 35
+      },
+      "revId": "01d475e6467a14b01a83beec657ad03b43b8738b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fade620a_a1c81800",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-23T11:34:18Z",
+      "side": 1,
+      "message": "Is it confusing because it is currently named like a setter? If so, yes, let\u0027s change it. It should convey that 1) the recorded value can only ever increase and 2) it is the maximum across all functions. Maybe `SaveMaxValueStackCapacity(int new_capacity)` is clearer still, also since record can be a noun?",
+      "parentUuid": "1cc1f15d_5c6083f2",
       "range": {
         "startLine": 672,
         "startChar": 7,
