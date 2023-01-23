@@ -34,6 +34,24 @@
       "parentUuid": "f3bbad99_6177f46f",
       "revId": "4d0d31f41b8b4ff35ccbb1d0b5a1f4b51e270d8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada6f851_86089a43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-23T12:08:46Z",
+      "side": 1,
+      "message": "Filed https://crbug.com/v8/13686 to follow up. Guess someone from infra can work on this, not sure how soon. Until then we could skip the tests on Android to keep the bot green.",
+      "parentUuid": "a0303616_f1ab750b",
+      "revId": "4d0d31f41b8b4ff35ccbb1d0b5a1f4b51e270d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
