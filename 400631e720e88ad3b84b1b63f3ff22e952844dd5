@@ -3,6 +3,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f6f1c40b_12f1385f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-23T11:09:50Z",
+      "side": 1,
+      "message": "Thanks! I have a couple of comments.",
+      "revId": "400631e720e88ad3b84b1b63f3ff22e952844dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7bf3a78_e1a05217",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-23T11:09:50Z",
+      "side": 1,
+      "message": "Should this get uncommented?",
+      "range": {
+        "startLine": 1959,
+        "startChar": 4,
+        "endLine": 1959,
+        "endChar": 72
+      },
+      "revId": "400631e720e88ad3b84b1b63f3ff22e952844dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "20156725_68a3218c",
         "filename": "test/mjsunit/wasm/wrapper-compilation.js",
         "patchSetId": 4
@@ -19,6 +59,29 @@
         "startChar": 56,
         "endLine": 5,
         "endChar": 71
+      },
+      "revId": "400631e720e88ad3b84b1b63f3ff22e952844dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa78d6d_3d725457",
+        "filename": "test/mjsunit/wasm/wrapper-compilation.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-23T11:09:50Z",
+      "side": 1,
+      "message": "Indentation is off.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 29
       },
       "revId": "400631e720e88ad3b84b1b63f3ff22e952844dd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
