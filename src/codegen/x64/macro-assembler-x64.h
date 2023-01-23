@@ -471,6 +471,7 @@ class V8_EXPORT_PRIVATE TurboAssembler
   // Compare instance type for map.
   // Always use unsigned comparisons: above and below, not less and greater.
   void CmpInstanceType(Register map, InstanceType type);
+  void CmpInstanceTypeEq(Register map, InstanceType type);
 
   // Abort execution if argument is not a Map, enabled via
   // --debug-code.
@@ -816,9 +817,11 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   // Incoming register is heap_object and outgoing register is map.
   // They may be the same register, and may be kScratchRegister.
   void CmpObjectType(Register heap_object, InstanceType type, Register map);
+  void CmpObjectTypeEq(Register heap_object, InstanceType type, Register map);
 
   // Compare instance type ranges for a map (low and high inclusive)
   // Always use unsigned comparisons: below_equal for a positive result.
+  void CmpIsString(Register object);
   void CmpInstanceTypeRange(Register map, Register instance_type_out,
                             InstanceType low, InstanceType high);
 
