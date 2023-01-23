@@ -16,6 +16,24 @@
       "message": "Note this fails on Android:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Android%20Arm64%20-%20N5X/21739/overview\n\nNot sure yet why this doesn\u0027t push all files. We have a pattern to detect all files loaded in a test case:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/testrunner/objects/testcase.py;l\u003d51\n\nThose get pushed to the phone. For some reason the files here aren\u0027t pushed, though the regexp should match the utils.load statements.\n\nMaybe you can check this further? There\u0027s also a way to add resources for each test in a comment like:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/regress/regress-797581.js;l\u003d6\n\nThe last method could be used if the first doesn\u0027t work... We have an Android opt-in trybot v8_android_arm64_n5x_rel.",
       "revId": "4d0d31f41b8b4ff35ccbb1d0b5a1f4b51e270d8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0303616_f1ab750b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-23T12:03:16Z",
+      "side": 1,
+      "message": "Oh, I think I understand now why this fails. The inspector tests are not d8-based and the feature for loading resources for Android is in the d8-based implementation. This is the first pattern like this within the inspector test suite.",
+      "parentUuid": "f3bbad99_6177f46f",
+      "revId": "4d0d31f41b8b4ff35ccbb1d0b5a1f4b51e270d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
