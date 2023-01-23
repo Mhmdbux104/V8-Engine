@@ -88,6 +88,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac6e9e16_12c2e4f1",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-23T08:09:24Z",
+      "side": 1,
+      "message": "Please comment these conditions (smi/string/hn) to clarify they\u0027re part of MaybeCallFunctionAtSymbol logic.",
+      "revId": "1c9aee51b7b252e5b5a80ce361f215f540f1e380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63b6a950_de2f0e89",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 9
