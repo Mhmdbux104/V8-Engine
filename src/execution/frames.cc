@@ -308,10 +308,9 @@ bool IsInterpreterFramePc(Isolate* isolate, Address pc,
     } else if (!isolate->heap()->InSpaceSlow(pc, CODE_SPACE)) {
       return false;
     }
-    CodeLookupResult interpreter_entry_trampoline =
+    base::Optional<Code> interpreter_entry_trampoline =
         isolate->heap()->GcSafeFindCodeForInnerPointer(pc);
-    return interpreter_entry_trampoline.instruction_stream()
-        .is_interpreter_trampoline_builtin();
+    return interpreter_entry_trampoline->is_interpreter_trampoline_builtin();
   } else {
     return false;
   }
@@ -561,39 +560,32 @@ void SafeStackFrameIterator::Advance() {
 // -------------------------------------------------------------------------
 
 namespace {
-CodeLookupResult GetContainingCode(Isolate* isolate, Address pc) {
+base::Optional<Code> GetContainingCode(Isolate* isolate, Address pc) {
   return isolate->inner_pointer_to_code_cache()->GetCacheEntry(pc)->code;
 }
 }  // namespace
 
-CodeLookupResult StackFrame::LookupCode() const {
-  CodeLookupResult result = GetContainingCode(isolate(), pc());
+base::Optional<Code> StackFrame::LookupCode() const {
+  base::Optional<Code> result = GetContainingCode(isolate(), pc());
   if (DEBUG_BOOL) {
-    CHECK(result.IsFound());
-    if (result.IsInstructionStream()) {
-      InstructionStream code = result.instruction_stream();
-      CHECK_GE(pc(), code.InstructionStart(isolate(), pc()));
-      CHECK_LT(pc(), code.InstructionEnd(isolate(), pc()));
-    } else {
-      Code code = result.code();
-      CHECK_GE(pc(), code.InstructionStart(isolate(), pc()));
-      CHECK_LT(pc(), code.InstructionEnd(isolate(), pc()));
-    }
+    CHECK_GE(pc(), result->InstructionStart(isolate(), pc()));
+    CHECK_LT(pc(), result->InstructionEnd(isolate(), pc()));
   }
   return result;
 }
 
 void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
                            Address* constant_pool_address,
-                           CodeLookupResult lookup_result) const {
-  if (lookup_result.IsCode()) {
+                           base::Optional<Code> lookup_result) const {
+  // TODO: Tricky - should code/IS be treated differently?
+  if (Builtins::IsBuiltinId(lookup_result->builtin_id())) {
     // The embedded builtins are immovable, so there's no need to update PCs on
     // the stack, just visit the Code object.
-    Object code = lookup_result.code();
+    Code code = lookup_result.value();
     v->VisitRunningCode(FullObjectSlot(&code));
     return;
   }
-  InstructionStream holder = lookup_result.instruction_stream();
+  InstructionStream holder = lookup_result->instruction_stream();
   Address old_pc = ReadPC(pc_address);
   DCHECK(ReadOnlyHeap::Contains(holder) ||
          holder.GetHeap()->GcSafeCodeContains(holder, old_pc));
@@ -697,17 +689,13 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
 #endif  // V8_ENABLE_WEBASSEMBLY
 
     // Look up the code object to figure out the type of the stack frame.
-    CodeLookupResult lookup_result = GetContainingCode(iterator->isolate(), pc);
-    if (lookup_result.IsFound()) {
-      switch (lookup_result.kind()) {
+    base::Optional<Code> lookup_result =
+        GetContainingCode(iterator->isolate(), pc);
+    if (lookup_result.has_value()) {
+      switch (lookup_result->kind()) {
         case CodeKind::BUILTIN: {
           if (StackFrame::IsTypeMarker(marker)) break;
-          // We can't use lookup_result.ToCode() because we might
-          // in the middle of GC.
-          if (lookup_result.IsCode()) {
-            return ComputeBuiltinFrameType(Code::cast(lookup_result.code()));
-          }
-          return ComputeBuiltinFrameType(lookup_result.instruction_stream());
+          return ComputeBuiltinFrameType(lookup_result.value());
         }
         case CodeKind::BASELINE:
           return BASELINE;
@@ -725,7 +713,7 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
           return TURBOFAN;
 #if V8_ENABLE_WEBASSEMBLY
         case CodeKind::JS_TO_WASM_FUNCTION:
-          if (lookup_result.builtin_id() == Builtin::kGenericJSToWasmWrapper) {
+          if (lookup_result->builtin_id() == Builtin::kGenericJSToWasmWrapper) {
             return JS_TO_WASM;
           } else {
             return TURBOFAN_STUB_WITH_CONTEXT;
@@ -924,11 +912,11 @@ void BuiltinExitFrame::Summarize(std::vector<FrameSummary>* frames) const {
   DCHECK(frames->empty());
   Handle<FixedArray> parameters = GetParameters();
   DisallowGarbageCollection no_gc;
-  CodeLookupResult code = LookupCode();
-  int code_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
+  base::Optional<Code> code = LookupCode();
+  int code_offset = code->GetOffsetFromInstructionStart(isolate(), pc());
   FrameSummary::JavaScriptFrameSummary summary(
-      isolate(), receiver(), function(), code.ToAbstractCode(), code_offset,
-      IsConstructor(), *parameters);
+      isolate(), receiver(), function(), AbstractCode::cast(code.value()),
+      code_offset, IsConstructor(), *parameters);
   frames->push_back(summary);
 }
 
@@ -1036,9 +1024,10 @@ Object CommonFrame::context() const {
 }
 
 int CommonFrame::position() const {
-  CodeLookupResult code = LookupCode();
-  int code_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
-  return code.ToAbstractCode().SourcePosition(isolate(), code_offset);
+  base::Optional<Code> code = LookupCode();
+  int code_offset = code->GetOffsetFromInstructionStart(isolate(), pc());
+  return AbstractCode::cast(code.value())
+      .SourcePosition(isolate(), code_offset);
 }
 
 int CommonFrame::ComputeExpressionsCount() const {
@@ -1177,11 +1166,11 @@ SafepointEntry GetSafepointEntryFromCodeCache(
     InnerPointerToCodeCache::InnerPointerToCodeCacheEntry* entry) {
   if (!entry->safepoint_entry.is_initialized()) {
     entry->safepoint_entry =
-        entry->code.GetSafepointEntry(isolate, inner_pointer);
+        entry->code->GetSafepointEntry(isolate, inner_pointer);
     DCHECK(entry->safepoint_entry.is_initialized());
   } else {
     DCHECK_EQ(entry->safepoint_entry,
-              entry->code.GetSafepointEntry(isolate, inner_pointer));
+              entry->code->GetSafepointEntry(isolate, inner_pointer));
   }
   return entry->safepoint_entry;
 }
@@ -1191,11 +1180,11 @@ MaglevSafepointEntry GetMaglevSafepointEntryFromCodeCache(
     InnerPointerToCodeCache::InnerPointerToCodeCacheEntry* entry) {
   if (!entry->maglev_safepoint_entry.is_initialized()) {
     entry->maglev_safepoint_entry =
-        entry->code.GetMaglevSafepointEntry(isolate, inner_pointer);
+        entry->code->GetMaglevSafepointEntry(isolate, inner_pointer);
     DCHECK(entry->maglev_safepoint_entry.is_initialized());
   } else {
     DCHECK_EQ(entry->maglev_safepoint_entry,
-              entry->code.GetMaglevSafepointEntry(isolate, inner_pointer));
+              entry->code->GetMaglevSafepointEntry(isolate, inner_pointer));
   }
   return entry->maglev_safepoint_entry;
 }
@@ -1338,8 +1327,8 @@ void TypedFrame::Iterate(RootVisitor* v) const {
   Address inner_pointer = pc();
   InnerPointerToCodeCache::InnerPointerToCodeCacheEntry* entry =
       isolate()->inner_pointer_to_code_cache()->GetCacheEntry(inner_pointer);
-  CHECK(entry->code.IsFound());
-  DCHECK(entry->code.is_turbofanned());
+  CHECK(entry->code.has_value());
+  DCHECK(entry->code->is_turbofanned());
   SafepointEntry safepoint_entry =
       GetSafepointEntryFromCodeCache(isolate(), inner_pointer, entry);
 
@@ -1352,7 +1341,7 @@ void TypedFrame::Iterate(RootVisitor* v) const {
   // Determine the fixed header and spill slot area size.
   int frame_header_size = TypedFrameConstants::kFixedFrameSizeFromFp;
   int spill_slots_size =
-      entry->code.stack_slots() * kSystemPointerSize -
+      entry->code->stack_slots() * kSystemPointerSize -
       (frame_header_size + StandardFrameConstants::kFixedFrameSizeAboveFp);
 
   // Fixed frame slots.
@@ -1371,7 +1360,7 @@ void TypedFrame::Iterate(RootVisitor* v) const {
   }
 
   // Visit pointer spill slots and locals.
-  DCHECK_GE((entry->code.stack_slots() + kBitsPerByte) / kBitsPerByte,
+  DCHECK_GE((entry->code->stack_slots() + kBitsPerByte) / kBitsPerByte,
             safepoint_entry.tagged_slots().size());
   VisitSpillSlots(isolate(), v, parameters_limit,
                   safepoint_entry.tagged_slots());
@@ -1428,8 +1417,8 @@ void MaglevFrame::Iterate(RootVisitor* v) const {
   Address inner_pointer = pc();
   InnerPointerToCodeCache::InnerPointerToCodeCacheEntry* entry =
       isolate()->inner_pointer_to_code_cache()->GetCacheEntry(inner_pointer);
-  CHECK(entry->code.IsFound());
-  DCHECK(entry->code.is_maglevved());
+  CHECK(entry->code.has_value());
+  DCHECK(entry->code->is_maglevved());
   MaglevSafepointEntry maglev_safepoint_entry =
       GetMaglevSafepointEntryFromCodeCache(isolate(), inner_pointer, entry);
 
@@ -1450,7 +1439,7 @@ void MaglevFrame::Iterate(RootVisitor* v) const {
   uint32_t tagged_slot_count = maglev_safepoint_entry.num_tagged_slots();
   uint32_t spill_slot_count =
       tagged_slot_count + maglev_safepoint_entry.num_untagged_slots();
-  DCHECK_EQ(entry->code.stack_slots(),
+  DCHECK_EQ(entry->code->stack_slots(),
             StandardFrameConstants::kFixedSlotCount +
                 maglev_safepoint_entry.num_tagged_slots() +
                 maglev_safepoint_entry.num_untagged_slots());
@@ -1478,7 +1467,7 @@ void MaglevFrame::Iterate(RootVisitor* v) const {
   }
 
   // Visit the outgoing parameters if they are tagged.
-  DCHECK(entry->code.has_tagged_outgoing_params());
+  DCHECK(entry->code->has_tagged_outgoing_params());
   FullObjectSlot parameters_base(&Memory<Address>(sp()));
   FullObjectSlot parameters_limit =
       frame_header_base - spill_slot_count -
@@ -1530,27 +1519,23 @@ BytecodeOffset MaglevFrame::GetBytecodeOffsetForOSR() const {
   return data.GetBytecodeOffset(deopt_index);
 }
 
-bool CommonFrame::HasTaggedOutgoingParams(CodeLookupResult& code_lookup) const {
+bool CommonFrame::HasTaggedOutgoingParams(
+    base::Optional<Code>& code_lookup) const {
 #if V8_ENABLE_WEBASSEMBLY
   // With inlined JS-to-Wasm calls, we can be in an OptimizedFrame and
   // directly call a Wasm function from JavaScript. In this case the
   // parameters we pass to the callee are not tagged.
   wasm::WasmCode* wasm_callee =
       wasm::GetWasmCodeManager()->LookupCode(callee_pc());
-  return (wasm_callee == nullptr) && code_lookup.has_tagged_outgoing_params();
+  return (wasm_callee == nullptr) && code_lookup->has_tagged_outgoing_params();
 #else
-  return code_lookup.has_tagged_outgoing_params();
+  return code_lookup->has_tagged_outgoing_params();
 #endif  // V8_ENABLE_WEBASSEMBLY
 }
 
 HeapObject TurbofanStubWithContextFrame::unchecked_code() const {
-  CodeLookupResult code_lookup = isolate()->FindCodeObject(pc());
-  if (code_lookup.IsCode()) {
-    return code_lookup.code();
-  }
-  if (code_lookup.IsInstructionStream()) {
-    return code_lookup.instruction_stream();
-  }
+  base::Optional<Code> code_lookup = isolate()->FindCodeObject(pc());
+  if (code_lookup.has_value()) return code_lookup.value();
   return {};
 }
 
@@ -1586,8 +1571,8 @@ void CommonFrame::IterateTurbofanOptimizedFrame(RootVisitor* v) const {
   Address inner_pointer = pc();
   InnerPointerToCodeCache::InnerPointerToCodeCacheEntry* entry =
       isolate()->inner_pointer_to_code_cache()->GetCacheEntry(inner_pointer);
-  CHECK(entry->code.IsFound());
-  DCHECK(entry->code.is_turbofanned());
+  CHECK(entry->code.has_value());
+  DCHECK(entry->code->is_turbofanned());
   SafepointEntry safepoint_entry =
       GetSafepointEntryFromCodeCache(isolate(), inner_pointer, entry);
 
@@ -1601,7 +1586,7 @@ void CommonFrame::IterateTurbofanOptimizedFrame(RootVisitor* v) const {
   // Determine the fixed header and spill slot area size.
   int frame_header_size = StandardFrameConstants::kFixedFrameSizeFromFp;
   int spill_slot_count =
-      entry->code.stack_slots() - StandardFrameConstants::kFixedSlotCount;
+      entry->code->stack_slots() - StandardFrameConstants::kFixedSlotCount;
 
   // Fixed frame slots.
   FullObjectSlot frame_header_base(&Memory<Address>(fp() - frame_header_size));
@@ -1619,7 +1604,7 @@ void CommonFrame::IterateTurbofanOptimizedFrame(RootVisitor* v) const {
 
   // Spill slots are in the region ]frame_header_base, parameters_limit];
   // Visit pointer spill slots and locals.
-  DCHECK_GE((entry->code.stack_slots() + kBitsPerByte) / kBitsPerByte,
+  DCHECK_GE((entry->code->stack_slots() + kBitsPerByte) / kBitsPerByte,
             safepoint_entry.tagged_slots().size());
   VisitSpillSlots(isolate(), v, parameters_limit,
                   safepoint_entry.tagged_slots());
@@ -1642,22 +1627,17 @@ void TurbofanFrame::Iterate(RootVisitor* v) const {
 }
 
 HeapObject StubFrame::unchecked_code() const {
-  CodeLookupResult code_lookup = isolate()->FindCodeObject(pc());
-  if (code_lookup.IsCode()) {
-    return code_lookup.code();
-  }
-  if (code_lookup.IsInstructionStream()) {
-    return code_lookup.instruction_stream();
-  }
+  base::Optional<Code> code_lookup = isolate()->FindCodeObject(pc());
+  if (code_lookup.has_value()) return code_lookup.value();
   return {};
 }
 
 int StubFrame::LookupExceptionHandlerInTable() {
-  CodeLookupResult code = LookupCode();
-  DCHECK(code.is_turbofanned());
-  DCHECK_EQ(code.kind(), CodeKind::BUILTIN);
-  HandlerTable table(code.code());
-  int pc_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
+  base::Optional<Code> code = LookupCode();
+  DCHECK(code->is_turbofanned());
+  DCHECK_EQ(code->kind(), CodeKind::BUILTIN);
+  HandlerTable table(code.value());
+  int pc_offset = code->GetOffsetFromInstructionStart(isolate(), pc());
   return table.LookupReturn(pc_offset);
 }
 
@@ -1680,8 +1660,8 @@ HeapObject CommonFrameWithJSLinkage::unchecked_code() const {
 }
 
 int TurbofanFrame::ComputeParametersCount() const {
-  CodeLookupResult code = LookupCode();
-  if (code.kind() == CodeKind::BUILTIN) {
+  base::Optional<Code> code = LookupCode();
+  if (code->kind() == CodeKind::BUILTIN) {
     return static_cast<int>(
                Memory<intptr_t>(fp() + StandardFrameConstants::kArgCOffset)) -
            kJSArgcReceiverSlots;
@@ -1718,9 +1698,10 @@ bool CommonFrameWithJSLinkage::IsConstructor() const {
 void CommonFrameWithJSLinkage::Summarize(
     std::vector<FrameSummary>* functions) const {
   DCHECK(functions->empty());
-  CodeLookupResult code = LookupCode();
-  int offset = code.GetOffsetFromInstructionStart(isolate(), pc());
-  Handle<AbstractCode> abstract_code(code.ToAbstractCode(), isolate());
+  base::Optional<Code> code = LookupCode();
+  int offset = code->GetOffsetFromInstructionStart(isolate(), pc());
+  Handle<AbstractCode> abstract_code(AbstractCode::cast(code.value()),
+                                     isolate());
   Handle<FixedArray> params = GetParameters();
   FrameSummary::JavaScriptFrameSummary summary(
       isolate(), receiver(), function(), *abstract_code, offset,
@@ -1757,10 +1738,10 @@ Script JavaScriptFrame::script() const {
 int CommonFrameWithJSLinkage::LookupExceptionHandlerInTable(
     int* stack_depth, HandlerTable::CatchPrediction* prediction) {
   if (DEBUG_BOOL) {
-    CodeLookupResult code_lookup_result = LookupCode();
-    CHECK(!code_lookup_result.has_handler_table());
-    CHECK(!code_lookup_result.is_optimized_code() ||
-          code_lookup_result.kind() == CodeKind::BASELINE);
+    base::Optional<Code> code_lookup_result = LookupCode();
+    CHECK(!code_lookup_result->has_handler_table());
+    CHECK(!code_lookup_result->is_optimized_code() ||
+          code_lookup_result->kind() == CodeKind::BASELINE);
   }
   return -1;
 }
@@ -1816,8 +1797,8 @@ void JavaScriptFrame::PrintTop(Isolate* isolate, FILE* file, bool print_args,
         code_offset = baseline_frame->GetBytecodeOffset();
         abstract_code = AbstractCode::cast(baseline_frame->GetBytecodeArray());
       } else {
-        CodeLookupResult code = frame->LookupCode();
-        code_offset = code.GetOffsetFromInstructionStart(isolate, frame->pc());
+        base::Optional<Code> code = frame->LookupCode();
+        code_offset = code->GetOffsetFromInstructionStart(isolate, frame->pc());
       }
       PrintFunctionAndOffset(function, abstract_code, code_offset, file,
                              print_line_number);
@@ -2141,8 +2122,8 @@ void OptimizedFrame::Summarize(std::vector<FrameSummary>* frames) const {
 
   // Delegate to JS frame in absence of deoptimization info.
   // TODO(turbofan): Revisit once we support deoptimization across the board.
-  CodeLookupResult code = LookupCode();
-  if (code.kind() == CodeKind::BUILTIN) {
+  base::Optional<Code> code = LookupCode();
+  if (code->kind() == CodeKind::BUILTIN) {
     return JavaScriptFrame::Summarize(frames);
   }
 
@@ -2156,7 +2137,7 @@ void OptimizedFrame::Summarize(std::vector<FrameSummary>* frames) const {
     // summary which is a bit more aware of maglev behaviour and can e.g. handle
     // more compact safepointed frame information for both function entry and
     // loop stack checks.
-    if (code.is_maglevved()) {
+    if (code->is_maglevved()) {
       DCHECK(frames->empty());
       Handle<AbstractCode> abstract_code(
           AbstractCode::cast(function().shared().GetBytecodeArray(isolate())),
@@ -2242,7 +2223,7 @@ int OptimizedFrame::LookupExceptionHandlerInTable(
   // to use FrameSummary to find the corresponding code offset in unoptimized
   // code to perform prediction there.
   DCHECK_NULL(prediction);
-  Code code = LookupCode().ToCode();
+  Code code = LookupCode().value();
 
   HandlerTable table(code);
   if (table.NumberOfReturnEntries() == 0) return -1;
@@ -2285,10 +2266,9 @@ DeoptimizationData OptimizedFrame::GetDeoptimizationData(
   // back to a slow search in this case to find the original optimized
   // code object.
   if (!code.contains(isolate(), pc())) {
-    CodeLookupResult lookup_result =
+    base::Optional<Code> lookup_result =
         isolate()->heap()->GcSafeFindCodeForInnerPointer(pc());
-    CHECK(lookup_result.IsFound());
-    code = lookup_result.ToCode();
+    code = lookup_result.value();
   }
   DCHECK(!code.is_null());
   DCHECK(CodeKindCanDeoptimize(code.kind()));
@@ -2318,8 +2298,8 @@ void OptimizedFrame::GetFunctions(
 
   // Delegate to JS frame in absence of turbofan deoptimization.
   // TODO(turbofan): Revisit once we support deoptimization across the board.
-  CodeLookupResult code = LookupCode();
-  if (code.kind() == CodeKind::BUILTIN) {
+  base::Optional<Code> code = LookupCode();
+  if (code->kind() == CodeKind::BUILTIN) {
     return JavaScriptFrame::GetFunctions(functions);
   }
 
@@ -2446,14 +2426,13 @@ void InterpretedFrame::PatchBytecodeArray(BytecodeArray bytecode_array) {
 }
 
 int BaselineFrame::GetBytecodeOffset() const {
-  InstructionStream code = LookupCode().instruction_stream();
-  return code.GetBytecodeOffsetForBaselinePC(this->pc(), GetBytecodeArray());
+  return LookupCode()->instruction_stream().GetBytecodeOffsetForBaselinePC(
+      pc(), GetBytecodeArray());
 }
 
 intptr_t BaselineFrame::GetPCForBytecodeOffset(int bytecode_offset) const {
-  InstructionStream code = LookupCode().instruction_stream();
-  return code.GetBaselineStartPCForBytecodeOffset(bytecode_offset,
-                                                  GetBytecodeArray());
+  return LookupCode()->instruction_stream().GetBaselineStartPCForBytecodeOffset(
+      bytecode_offset, GetBytecodeArray());
 }
 
 void BaselineFrame::PatchContext(Context value) {
@@ -2623,10 +2602,10 @@ WasmInstanceObject WasmToJsFrame::wasm_instance() const {
 }
 
 void JsToWasmFrame::Iterate(RootVisitor* v) const {
-  CodeLookupResult lookup_result = GetContainingCode(isolate(), pc());
-  CHECK(lookup_result.IsFound());
+  base::Optional<Code> lookup_result = GetContainingCode(isolate(), pc());
+  CHECK(lookup_result.has_value());
 #ifdef DEBUG
-  Builtin builtin = lookup_result.builtin_id();
+  Builtin builtin = lookup_result->builtin_id();
   DCHECK_EQ(builtin, Builtin::kGenericJSToWasmWrapper);
 #endif  // DEBUG
   //  GenericJSToWasmWrapper stack layout
@@ -2928,15 +2907,15 @@ void JavaScriptFrame::Iterate(RootVisitor* v) const {
 }
 
 void InternalFrame::Iterate(RootVisitor* v) const {
-  CodeLookupResult code = LookupCode();
-  IteratePc(v, pc_address(), constant_pool_address(), code);
+  base::Optional<Code> code = LookupCode();
+  IteratePc(v, pc_address(), constant_pool_address(), code.value());
   // Internal frames typically do not receive any arguments, hence their stack
   // only contains tagged pointers.
   // We are misusing the has_tagged_outgoing_params flag here to tell us whether
   // the full stack frame contains only tagged pointers or only raw values.
   // This is used for the WasmCompileLazy builtin, where we actually pass
   // untagged arguments and also store untagged values on the stack.
-  if (code.has_tagged_outgoing_params()) IterateExpressions(v);
+  if (code->has_tagged_outgoing_params()) IterateExpressions(v);
 }
 
 // -------------------------------------------------------------------------
@@ -2965,10 +2944,9 @@ InnerPointerToCodeCache::GetCacheEntry(Address inner_pointer) {
   InnerPointerToCodeCacheEntry* entry = cache(index);
   if (entry->inner_pointer == inner_pointer) {
     if (DEBUG_BOOL) {
-      CodeLookupResult lookup_result =
+      base::Optional<Code> lookup_result =
           isolate_->heap()->GcSafeFindCodeForInnerPointer(inner_pointer);
-      CHECK(lookup_result.IsFound());
-      CHECK_EQ(entry->code, lookup_result);
+      CHECK_EQ(entry->code.value(), lookup_result.value());
     }
   } else {
     // Because this code may be interrupted by a profiling signal that
@@ -2977,8 +2955,7 @@ InnerPointerToCodeCache::GetCacheEntry(Address inner_pointer) {
     // the code has been computed.
     entry->code =
         isolate_->heap()->GcSafeFindCodeForInnerPointer(inner_pointer);
-    if (entry->code.IsInstructionStream() &&
-        entry->code.instruction_stream().is_maglevved()) {
+    if (entry->code->is_maglevved()) {
       entry->maglev_safepoint_entry.Reset();
     } else {
       entry->safepoint_entry.Reset();

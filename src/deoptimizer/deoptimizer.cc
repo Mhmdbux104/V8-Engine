@@ -243,7 +243,7 @@ class ActivationsFinder : public ThreadVisitor {
   void VisitThread(Isolate* isolate, ThreadLocalTop* top) override {
     for (StackFrameIterator it(isolate, top); !it.done(); it.Advance()) {
       if (it.frame()->is_optimized()) {
-        Code code = it.frame()->LookupCode().ToCode();
+        Code code = it.frame()->LookupCode().value();
         if (CodeKindCanDeoptimize(code.kind()) &&
             code.marked_for_deoptimization()) {
           // Obtain the trampoline to the deoptimizer call.
@@ -292,7 +292,7 @@ void Deoptimizer::DeoptimizeMarkedCode(Isolate* isolate) {
   for (StackFrameIterator it(isolate, isolate->thread_local_top()); !it.done();
        it.Advance()) {
     if (it.frame()->is_optimized()) {
-      Code code = it.frame()->LookupCode().ToCode();
+      Code code = it.frame()->LookupCode().value();
       JSFunction function =
           static_cast<OptimizedFrame*>(it.frame())->function();
       TraceFoundActivation(isolate, function);
@@ -500,8 +500,8 @@ Deoptimizer::Deoptimizer(Isolate* isolate, JSFunction function,
 }
 
 InstructionStream Deoptimizer::FindOptimizedCode() {
-  CodeLookupResult lookup_result = isolate_->FindCodeObject(from_);
-  return lookup_result.instruction_stream();
+  base::Optional<Code> lookup_result = isolate_->FindCodeObject(from_);
+  return lookup_result->instruction_stream();
 }
 
 Handle<JSFunction> Deoptimizer::function() const {

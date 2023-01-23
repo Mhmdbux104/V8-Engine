@@ -1092,7 +1092,7 @@ void PropertyCell::PropertyCellVerify(Isolate* isolate) {
 void Code::CodeVerify(Isolate* isolate) {
   CHECK(IsCode());
   if (raw_instruction_stream() != Smi::zero()) {
-    InstructionStream code = this->instruction_stream();
+    InstructionStream code = instruction_stream();
     CHECK_EQ(code.kind(), kind());
     CHECK_EQ(code.builtin_id(), builtin_id());
     // When v8_flags.interpreted_frames_native_stack is enabled each
@@ -1119,10 +1119,9 @@ void Code::CodeVerify(Isolate* isolate) {
         // InstructionStream object lookup via code_entry_point value to ensure
         // it corresponds to the same InstructionStream object associated with
         // this Code.
-        CodeLookupResult lookup_result =
+        base::Optional<Code> lookup_result =
             isolate->heap()->GcSafeFindCodeForInnerPointer(code_entry_point());
-        CHECK(lookup_result.IsFound());
-        CHECK_EQ(lookup_result.ToInstructionStream(), code);
+        CHECK_EQ(lookup_result->instruction_stream(), code);
       }
     } else {
       CHECK_EQ(code.InstructionStart(), code_entry_point());

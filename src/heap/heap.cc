@@ -6831,12 +6831,11 @@ Map Heap::GcSafeMapOfCodeSpaceObject(HeapObject object) {
   return map_word.ToMap();
 }
 
-CodeLookupResult Heap::GcSafeCastToCode(HeapObject object,
-                                        Address inner_pointer) {
+Code Heap::GcSafeCastToCode(HeapObject object, Address inner_pointer) {
   InstructionStream code = InstructionStream::unchecked_cast(object);
   DCHECK(!code.is_null());
   DCHECK(GcSafeCodeContains(code, inner_pointer));
-  return CodeLookupResult{code};
+  return code.code(kAcquireLoad);
 }
 
 bool Heap::GcSafeCodeContains(InstructionStream code, Address addr) {
@@ -6853,12 +6852,12 @@ bool Heap::GcSafeCodeContains(InstructionStream code, Address addr) {
   return start <= addr && addr < end;
 }
 
-CodeLookupResult Heap::GcSafeFindCodeForInnerPointer(
+base::Optional<Code> Heap::GcSafeFindCodeForInnerPointer(
     Address inner_pointer, bool die_on_unsuccessful_lookup) {
   Builtin maybe_builtin =
       OffHeapInstructionStream::TryLookupCode(isolate(), inner_pointer);
   if (Builtins::IsBuiltinId(maybe_builtin)) {
-    return CodeLookupResult{isolate()->builtins()->code(maybe_builtin)};
+    return isolate()->builtins()->code(maybe_builtin);
   }
 
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
@@ -6906,35 +6905,16 @@ CodeLookupResult Heap::GcSafeFindCodeForInnerPointer(
   UNREACHABLE();
 }
 
-CodeLookupResult Heap::GcSafeFindCodeForInnerPointerForPrinting(
+base::Optional<Code> Heap::GcSafeFindCodeForInnerPointerForPrinting(
     Address inner_pointer) {
   if (InSpaceSlow(inner_pointer, i::CODE_SPACE) ||
       InSpaceSlow(inner_pointer, i::CODE_LO_SPACE) ||
       i::OffHeapInstructionStream::PcIsOffHeap(isolate(), inner_pointer)) {
-    CodeLookupResult result =
+    base::Optional<Code> result =
         GcSafeFindCodeForInnerPointer(inner_pointer, false);
-    if (result.IsFound()) return result;
+    if (result.has_value()) return result;
   }
 
-  // During normal execution builtins from RO_SPACE can't appear on the stack
-  // as instruction address because RO_SPACE is not executable. However during
-  // debugging "jco" macro might be called with an address from a readonly
-  // builtin trampoline.
-
-  if (read_only_space()->ContainsSlow(inner_pointer)) {
-    // TODO(delphick): Possibly optimize this as it iterates over all pages in
-    // RO_SPACE instead of just the one containing the address.
-    ReadOnlyHeapObjectIterator iterator(isolate()->read_only_heap());
-    for (HeapObject object = iterator.Next(); !object.is_null();
-         object = iterator.Next()) {
-      if (!object.IsInstructionStream()) continue;
-      InstructionStream code = InstructionStream::cast(object);
-      if (inner_pointer >= code.address() &&
-          inner_pointer < code.address() + code.Size()) {
-        return CodeLookupResult{code};
-      }
-    }
-  }
   return {};
 }
 

@@ -259,7 +259,7 @@ static void PrintRelocInfo(std::ostringstream& out, Isolate* isolate,
     out << "    ;; code:";
     Code code = isolate->heap()
                     ->GcSafeFindCodeForInnerPointer(relocinfo->target_address())
-                    .ToCode();
+                    .value();
     CodeKind kind = code.kind();
     if (code.is_builtin()) {
       out << " Builtin::" << Builtins::name(code.builtin_id());

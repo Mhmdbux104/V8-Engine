@@ -305,11 +305,12 @@ class StackFrame {
   virtual HeapObject unchecked_code() const = 0;
 
   // Search for the code associated with this frame.
-  V8_EXPORT_PRIVATE CodeLookupResult LookupCode() const;
+  V8_EXPORT_PRIVATE base::Optional<Code> LookupCode() const;
 
   virtual void Iterate(RootVisitor* v) const = 0;
   void IteratePc(RootVisitor* v, Address* pc_address,
-                 Address* constant_pool_address, CodeLookupResult holder) const;
+                 Address* constant_pool_address,
+                 base::Optional<Code> holder) const;
 
   // Sets a callback function for return-address rewriting profilers
   // to resolve the location of a return address to the location of the
@@ -508,7 +509,7 @@ class CommonFrame : public StackFrame {
   inline void SetExpression(int index, Object value);
   int ComputeExpressionsCount() const;
 
-  bool HasTaggedOutgoingParams(CodeLookupResult& code_lookup) const;
+  bool HasTaggedOutgoingParams(base::Optional<Code>& code_lookup) const;
 
   Address GetCallerStackPointer() const override;
 

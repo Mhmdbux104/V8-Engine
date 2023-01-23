@@ -2683,14 +2683,14 @@ void MarkCompactCollector::ProcessTopOptimizedFrame(ObjectVisitor* visitor,
        it.Advance()) {
     if (it.frame()->is_unoptimized()) return;
     if (it.frame()->is_optimized()) {
-      CodeLookupResult lookup_result = it.frame()->LookupCode();
-      // Embedded builtins can't deoptimize.
-      if (lookup_result.IsCode()) return;
-      InstructionStream code = lookup_result.instruction_stream();
-      if (!code.CanDeoptAt(isolate, it.frame()->pc())) {
+      base::Optional<Code> lookup_result = it.frame()->LookupCode();
+      // Builtins can't deoptimize.
+      if (lookup_result->is_builtin()) return;
+      InstructionStream istream = lookup_result->instruction_stream();
+      if (!istream.CanDeoptAt(isolate, it.frame()->pc())) {
         PtrComprCageBase cage_base(isolate);
-        InstructionStream::BodyDescriptor::IterateBody(code.map(cage_base),
-                                                       code, visitor);
+        InstructionStream::BodyDescriptor::IterateBody(istream.map(cage_base),
+                                                       istream, visitor);
       }
       return;
     }
