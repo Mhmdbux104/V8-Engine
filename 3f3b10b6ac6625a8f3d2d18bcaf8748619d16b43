@@ -70,6 +70,24 @@
       "parentUuid": "13c13ff8_3d65f944",
       "revId": "3f3b10b6ac6625a8f3d2d18bcaf8748619d16b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb841798_ade25032",
+        "filename": "test/mjsunit/array-tostring.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-23T20:25:49Z",
+      "side": 0,
+      "message": "Either from the UI, or with `git cl upload --edit-description`.",
+      "parentUuid": "66ab4d7e_b39b38a2",
+      "revId": "3f3b10b6ac6625a8f3d2d18bcaf8748619d16b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
