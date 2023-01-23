@@ -16,6 +16,24 @@
       "message": "I don\u0027t see a test for array elements being undefined or null.\nAccording to the spec, the empty string should be added to the result.\nAlso, the element\u0027s `toLocaleString` should not be called.\n\nMaybe change lines 176-177 to:\n```\nlet result \u003d [42, null, \"foo\", {}, undefined].toLocaleString();\nassertEquals([\"2,4,6,,8,\", result);\nassertEquals([\"Number\", noArgs, \"String\", noArgs, \"Object\", noArgs], log);\n```",
       "revId": "3f3b10b6ac6625a8f3d2d18bcaf8748619d16b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b49fff1_8106f558",
+        "filename": "test/mjsunit/array-tostring.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-01-23T18:04:59Z",
+      "side": 0,
+      "message": "Nice! Thanks for reviewing this!\n\n_BTW: I guess the expected result for that array will be:_\n```\n[42, null, \"foo\", {}, undefined].toLocaleString() // 2,,4,6,\n                                    \n```\nFirst element 2 pushed elements in log, second, no pushes, empty string concatenated, third 2 pushes, fourth, 2 pushes, and the fifth no push, empty string concatenated.",
+      "parentUuid": "6aaa07bc_b276f0a4",
+      "revId": "3f3b10b6ac6625a8f3d2d18bcaf8748619d16b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
