@@ -39,6 +39,29 @@
       },
       "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec3a505_3f10770f",
+        "filename": "test/mjsunit/wasm/stringrefs-exec.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-24T14:33:27Z",
+      "side": 1,
+      "message": "Note: This is not the same as e.g. `lhs.localeCompare(rhs, \u0027en-us\u0027)`!",
+      "range": {
+        "startLine": 1232,
+        "startChar": 23,
+        "endLine": 1232,
+        "endChar": 58
+      },
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
