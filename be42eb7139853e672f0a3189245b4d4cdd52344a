@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f717a3_e3fb02f4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5846,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-24T13:13:55Z",
+      "side": 0,
+      "message": "This one would always be false",
+      "range": {
+        "startLine": 5846,
+        "startChar": 0,
+        "endLine": 5846,
+        "endChar": 52
+      },
+      "revId": "be42eb7139853e672f0a3189245b4d4cdd52344a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
