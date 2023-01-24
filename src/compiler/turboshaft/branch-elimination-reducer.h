@@ -244,7 +244,7 @@ class BranchEliminationReducer : public Next {
       if (merge_block == other_merge_block &&
           !merge_block->HasPhis(Asm().input_graph())) {
         Block* new_merge_block = Asm().MapToNewGraph(merge_block->index());
-        Asm().Goto(new_merge_block);
+        Asm().ReduceGoto(new_merge_block);
         return OpIndex::Invalid();
       }
     }
