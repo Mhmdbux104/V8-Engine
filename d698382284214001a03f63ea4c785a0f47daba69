@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d6607ea_577adbba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-24T15:19:46Z",
+      "side": 1,
+      "message": "PTAL; this shouldn\u0027t have an effect on Liftoff compile times, but maybe validation time and binary size.",
+      "revId": "d698382284214001a03f63ea4c785a0f47daba69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
