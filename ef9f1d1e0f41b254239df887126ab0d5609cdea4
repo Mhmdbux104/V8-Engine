@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f4c78bc5_b0b8bd53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-24T23:24:32Z",
+      "side": 1,
+      "message": "Thanks for writing such a detailed commit message!",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3a2e3115_0ff87236",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +31,154 @@
       "writtenOn": "2023-01-24T17:19:47Z",
       "side": 1,
       "message": "This is not really XL, as there are many changes in whitespace.\nSorry, it\u0027s a lot of tests... :-)\nPing me if you need context.",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4bfe71a_c6999577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-24T23:24:32Z",
+      "side": 1,
+      "message": "lgtm % some questions and small nits below.",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96771d62_4687c89c",
+        "filename": "test/mjsunit/harmony/weakrefs/cleanup-from-different-realm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-24T23:24:32Z",
+      "side": 1,
+      "message": "I don\u0027t understand what the original test is doing here. Seems like a mistake, since the object that\u0027s actually registered is `object` below.",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e4ad11_fd748a7b",
+        "filename": "test/mjsunit/harmony/weakrefs/cleanup-is-not-a-microtask.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-24T23:24:32Z",
+      "side": 1,
+      "message": "Nit: o -\u003e object",
+      "range": {
+        "startLine": 29,
+        "startChar": 55,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd9169a4_85154f41",
+        "filename": "test/mjsunit/harmony/weakrefs/cleanup-on-detached-realm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-24T23:24:32Z",
+      "side": 1,
+      "message": "I wonder if this should be an `%AbortJS`. `assertUnreachable` throws an exception, and I\u0027m not sure what d8\u0027s event loop does with exceptions thrown from tasks.",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a185423_ca761245",
+        "filename": "test/mjsunit/harmony/weakrefs/finalizationregistry-independent-lifetime-multiple.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-24T23:24:32Z",
+      "side": 1,
+      "message": "I don\u0027t think it matters for this case, but any reason you changed the holdings from `{}` to the \"holdings\" strings?",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c1335d8_fcb19fab",
+        "filename": "test/mjsunit/harmony/weakrefs/symbol-in-finalizationregistry.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-24T23:24:32Z",
+      "side": 1,
+      "message": "2023 :)",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89225cf_5ba8e6ce",
+        "filename": "test/mjsunit/harmony/weakrefs/two-weakrefs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-24T23:24:32Z",
+      "side": 1,
+      "message": "I don\u0027t understand why `deref()` calls are wrapped in IIFEs in this file.",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4765172c_5f5b836a",
+        "filename": "test/mjsunit/harmony/weakrefs/weakref-deref-keeps-alive.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-24T23:24:32Z",
+      "side": 1,
+      "message": "Ditto here on not understand why `deref()` calls are wrapped in IIFEs.",
       "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
