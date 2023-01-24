@@ -6242,6 +6242,15 @@ Node* WasmGraphBuilder::StringViewIterSlice(Node* view, CheckForNull null_check,
                             Operator::kEliminatable, view, codepoints);
 }
 
+Node* WasmGraphBuilder::StringCompare(CheckForNull null_check, Node* lhs,
+                                      Node* rhs,
+                                      wasm::WasmCodePosition position) {
+  if (null_check == kWithNullCheck) lhs = AssertNotNull(lhs, position);
+  if (null_check == kWithNullCheck) rhs = AssertNotNull(rhs, position);
+  return gasm_->BuildChangeSmiToInt32(gasm_->CallRuntimeStub(
+      wasm::WasmCode::kWasmStringCompare, Operator::kEliminatable, lhs, rhs));
+}
+
 Node* WasmGraphBuilder::I31New(Node* input) {
   if constexpr (SmiValuesAre31Bits()) {
     return gasm_->Word32Shl(input, gasm_->BuildSmiShiftBitsConstant32());
