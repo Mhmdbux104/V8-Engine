@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2e3115_0ff87236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-24T17:19:47Z",
+      "side": 1,
+      "message": "This is not really XL, as there are many changes in whitespace.\nSorry, it\u0027s a lot of tests... :-)\nPing me if you need context.",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
