@@ -16,6 +16,115 @@
       "message": "Thanks for the comments! I restructured the reducer a bit, ptal.",
       "revId": "1c1354271818d5e48ba2743b29ba53bbc89ca4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a272dd1_8425ea9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-24T13:23:46Z",
+      "side": 1,
+      "message": "Yay, looks good! :)",
+      "revId": "1c1354271818d5e48ba2743b29ba53bbc89ca4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6c426f_e2a93438",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-24T13:23:46Z",
+      "side": 1,
+      "message": "Please don\u0027t forget this TODO before landing :)",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 56
+      },
+      "revId": "1c1354271818d5e48ba2743b29ba53bbc89ca4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f45d2a3_553f6653",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-24T13:23:46Z",
+      "side": 1,
+      "message": "A DCHECK would be enough IMO. If it doesn\u0027t hold, things are going to segfault, which in a release build should have a similar effect as a failing CHECK...",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "1c1354271818d5e48ba2743b29ba53bbc89ca4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954cfa1a_a5445043",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-24T13:23:46Z",
+      "side": 1,
+      "message": "I think that this would be nice. Did you try it? Does replacing `goto no_change` by `break` not work? If it\u0027s not too much work, I think that it would make sense to have this as part of this CL.",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 48
+      },
+      "revId": "1c1354271818d5e48ba2743b29ba53bbc89ca4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf9a3034_a7358efe",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-24T13:23:46Z",
+      "side": 1,
+      "message": "Please add a comment explaining why you\u0027re skipping the last false block. I\u0027m guessing that it\u0027s because the last false block becomes the default block?",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 4
+      },
+      "revId": "1c1354271818d5e48ba2743b29ba53bbc89ca4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
