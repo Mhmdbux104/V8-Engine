@@ -34,6 +34,24 @@
       "parentUuid": "c1696cae_2978b829",
       "revId": "29b3bd3826f4b5689aca522453a065026430078f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "050cac9f_8b2c144f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-24T11:48:52Z",
+      "side": 1,
+      "message": "Ah, thanks otherwise I\u0027d just copy the raw implementation of the decorator...",
+      "parentUuid": "acc2f7e6_7787713b",
+      "revId": "29b3bd3826f4b5689aca522453a065026430078f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
