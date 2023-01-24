@@ -181,3 +181,10 @@ function TestLookup() {
   assertFalse('y' in object);
 }
 TestLookup();
+
+function TestInmutableProtoype() {
+  assertThrows(function() {
+    Object.setPrototypeOf(Object.prototype, {});
+  }, TypeError, 'Immutable prototype object cannot have their prototype set');
+}
+TestInmutableProtoype()
