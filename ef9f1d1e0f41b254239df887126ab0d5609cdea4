@@ -181,6 +181,24 @@
       "message": "Ditto here on not understand why `deref()` calls are wrapped in IIFEs.",
       "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7982ed2_095ea01c",
+        "filename": "test/mjsunit/harmony/weakrefs/weakref-deref-keeps-alive.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-24T23:25:11Z",
+      "side": 1,
+      "message": "Not understanding*",
+      "parentUuid": "4765172c_5f5b836a",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
