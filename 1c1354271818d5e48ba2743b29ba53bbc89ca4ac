@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8217238_58701164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-24T13:02:04Z",
+      "side": 1,
+      "message": "Thanks for the comments! I restructured the reducer a bit, ptal.",
+      "revId": "1c1354271818d5e48ba2743b29ba53bbc89ca4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc0b04d_5ca1326c",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-24T13:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762b7afd_8d9aae0c",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03aee646_335aacd8",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-18T11:21:27Z",
       "side": 1,
       "message": "I\u0027m a bit surprised by this condition: Origins should pretty much always be set except maybe for edge-splitting blocks and blocks that were introduced by the OptimizationPhase and that have thus no origin. (even in those case, we might set an Origin, I\u0027m not sure)",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 7
+      },
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f572c242_fa64bbe6",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-24T13:02:04Z",
+      "side": 1,
+      "message": "You\u0027re right, replaced it with a CHECK instead.",
+      "parentUuid": "03aee646_335aacd8",
       "range": {
         "startLine": 48,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76322c00_725faeb0",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-24T13:02:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a2e5a690_753ca1e6",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 7
+      },
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1074bd14_1c74e686",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-01-18T11:21:27Z",
       "side": 1,
       "message": "Shouldn\u0027t `cond` be updated at each iteration? (currently it always refer to the input if I\u0027m not mistaken)\n\nWell, actually, since `cond` is an OpIndex of the output graph, it cannot be updated at each iteration, since the successors probably haven\u0027t been generated yet.",
+      "range": {
+        "startLine": 66,
+        "startChar": 62,
+        "endLine": 66,
+        "endChar": 66
+      },
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c397956_97f7b619",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-24T13:02:04Z",
+      "side": 1,
+      "message": "Replaced this to read the condition on each iteration, ptal again.",
+      "parentUuid": "1074bd14_1c74e686",
       "range": {
         "startLine": 66,
         "startChar": 62,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa0e4f9_8ea37b0a",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-24T13:02:04Z",
+      "side": 1,
+      "message": "Right, switched the code to ReduceInputGraphBranch to avoid this.",
+      "parentUuid": "28f8c7e3_c7aa46c9",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 34
+      },
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5e6990b_1f0d48e3",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aea1220_e077d81e",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-24T13:02:04Z",
+      "side": 1,
+      "message": "Good point, replaced it with a DCHECK that `branch !\u003d nullptr` after the check for the size of `cases`.",
+      "parentUuid": "a5e6990b_1f0d48e3",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 32
+      },
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c16d7962_1a91a1a8",
@@ -169,6 +313,30 @@
       "writtenOn": "2023-01-18T11:21:27Z",
       "side": 1,
       "message": "`branch` cannot be null here.",
+      "range": {
+        "startLine": 145,
+        "startChar": 11,
+        "endLine": 145,
+        "endChar": 17
+      },
+      "revId": "31f859a95ed68a04f35142c7e6aa996b15d08aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f952b2ae_9dfec81e",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-24T13:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c16d7962_1a91a1a8",
       "range": {
         "startLine": 145,
         "startChar": 11,
