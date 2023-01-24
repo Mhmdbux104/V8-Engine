@@ -1212,3 +1212,30 @@ function makeWtf16TestDataSegment() {
   assertThrows(() => instance.exports.slice_null(),
                WebAssembly.RuntimeError, "dereferencing a null pointer");
 })();
+
+(function TestStringCompare() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+
+  builder.addFunction("compare", makeSig([kWasmStringRef, kWasmStringRef], [kWasmI32]))
+    .exportFunc()
+    .addBody([
+      kExprLocalGet, 0,
+      kExprLocalGet, 1,
+      ...GCInstr(kExprStringCompare)
+    ]);
+
+  let instance = builder.instantiate();
+  for (let lhs of interestingStrings) {
+    for (let rhs of interestingStrings) {
+      print(`"${lhs}" <=> "${rhs}"`);
+      const expected = lhs < rhs ? -1 : lhs > rhs ? 1 : 0;
+      assertEquals(expected, instance.exports.compare(lhs, rhs));
+    }
+  }
+
+  assertThrows(() => instance.exports.compare(null, "abc"),
+               WebAssembly.RuntimeError, "dereferencing a null pointer");
+  assertThrows(() => instance.exports.compare("abc", null),
+               WebAssembly.RuntimeError, "dereferencing a null pointer");
+})();
