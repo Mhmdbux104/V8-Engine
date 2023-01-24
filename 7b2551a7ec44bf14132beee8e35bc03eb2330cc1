@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf88e57e_f63c8e59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-24T13:25:58Z",
+      "side": 1,
+      "message": "Jakob, PTAL.\nSam FYI. If would be good to rebase the spec tests before going to phase 4, so we can clean up our status file a bit and skip fewer tests.",
+      "revId": "7b2551a7ec44bf14132beee8e35bc03eb2330cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
