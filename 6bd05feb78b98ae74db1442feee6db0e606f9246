@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "598234ca_ca0dea5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-24T15:56:35Z",
+      "side": 1,
+      "message": "We call them \"instructions\" :-)",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e1cbb7b1_7cc4c0e8",
@@ -14,6 +37,92 @@
       "writtenOn": "2023-01-24T14:32:41Z",
       "side": 1,
       "message": "Jakob: PTAL.",
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f546bb62_fca22ec3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-24T15:56:35Z",
+      "side": 1,
+      "message": "LGTM with (mostly minor) comments.",
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eaea1c2_0e04e595",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-24T15:56:35Z",
+      "side": 1,
+      "message": "`kNoContext` should be enough, and should be faster.",
+      "range": {
+        "startLine": 1247,
+        "startChar": 34,
+        "endLine": 1247,
+        "endChar": 56
+      },
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f3c4dc_c5c276b1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6249,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-24T15:56:35Z",
+      "side": 1,
+      "message": "You\u0027re going to need a second parameter here, as the caller computes this as `NullCheckFor(lhs.type)`. Maybe add a test that covers this too?",
+      "range": {
+        "startLine": 6249,
+        "startChar": 6,
+        "endLine": 6249,
+        "endChar": 16
+      },
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4423aa97_038eecf0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6251,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-24T15:56:35Z",
+      "side": 1,
+      "message": "Is there a reason this isn\u0027t using `CallBuiltin(Builtin::kWasmStringCompare)` like the examples right above?\n\nAlso, FYI, we do have WasmGraphBuilder::BuildCallToRuntime, which can call runtime functions directly in cases where the builtin is just a wrapper around that runtime call anyway. The benefit of doing it that way is that call overhead is reduced; the drawback is that the existing infrastructure provides no way to mark the call as eliminatable. So I\u0027m fine with going through the Torque builtin, until measurements indicate that the direct runtime call would be beneficial.",
+      "range": {
+        "startLine": 6250,
+        "startChar": 45,
+        "endLine": 6251,
+        "endChar": 40
+      },
       "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -36,6 +145,76 @@
         "startChar": 28,
         "endLine": 1363,
         "endChar": 43
+      },
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f93d53c_57aad61e",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-24T15:56:35Z",
+      "side": 1,
+      "message": "I think the runtime call is good enough for this first implementation. We can add the builtin when we see it high enough on some profile.",
+      "parentUuid": "9369128f_9d5ed8b4",
+      "range": {
+        "startLine": 1363,
+        "startChar": 28,
+        "endLine": 1363,
+        "endChar": 43
+      },
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8c475d_1686d0c8",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-24T15:56:35Z",
+      "side": 1,
+      "message": "nit: it\u0027s not super important as we\u0027ll likely reshuffle the opcodes eventually anyway, but there is in fact a modicum of order here: the `fbb_` block is currently being used for stringref/GC interop. There\u0027s a nice gap before though: reserving `fbb0` through `fbb7` for potential new view_iter related stuff (each view_* has an 8-block currently), we can put this new instruction at `fba8`.\n\n(The upcoming `string.new_utf8_array_try`, being array-related, would fit well as `fbb8`.)",
+      "range": {
+        "startLine": 774,
+        "startChar": 19,
+        "endLine": 774,
+        "endChar": 25
+      },
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06a2a1e_7acd6c80",
+        "filename": "test/mjsunit/wasm/stringrefs-exec.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-24T15:56:35Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 1220,
+        "startChar": 80,
+        "endLine": 1220,
+        "endChar": 87
       },
       "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
