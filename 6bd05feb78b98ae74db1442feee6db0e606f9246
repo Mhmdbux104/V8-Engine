@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1cbb7b1_7cc4c0e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-24T14:32:41Z",
+      "side": 1,
+      "message": "Jakob: PTAL.",
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9369128f_9d5ed8b4",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-24T14:32:41Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: This was the function I found but you also found a built-in in Torque that could be adapted to the current needs.\nHow do you feel? Should we invest the time to provide a proper built-in, so we don\u0027t have to pay for the runtime call overhead?",
+      "range": {
+        "startLine": 1363,
+        "startChar": 28,
+        "endLine": 1363,
+        "endChar": 43
+      },
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
