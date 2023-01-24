@@ -16,6 +16,23 @@
       "message": "PTAL; this shouldn\u0027t have an effect on Liftoff compile times, but maybe validation time and binary size.",
       "revId": "d698382284214001a03f63ea4c785a0f47daba69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de1d901_4ae714f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-24T15:40:01Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d698382284214001a03f63ea4c785a0f47daba69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
