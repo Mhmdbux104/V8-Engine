@@ -38,6 +38,9 @@ void ThreadLocalTop::Clear() {
   failed_access_check_callback_ = nullptr;
   thread_in_wasm_flag_address_ = kNullAddress;
   stack_ = ::heap::base::Stack();
+  on_central_stack_flag_ = false;
+  central_stack_sp_address_ = kNullAddress;
+  central_stack_limit_address_ = kNullAddress;
 }
 
 void ThreadLocalTop::Initialize(Isolate* isolate) {
@@ -45,6 +48,7 @@ void ThreadLocalTop::Initialize(Isolate* isolate) {
   isolate_ = isolate;
   thread_id_ = ThreadId::Current();
   stack_.SetStackStart(base::Stack::GetStackStart());
+  on_central_stack_flag_ = true;
 #if V8_ENABLE_WEBASSEMBLY
   thread_in_wasm_flag_address_ = reinterpret_cast<Address>(
       trap_handler::GetThreadInWasmThreadLocalAddress());

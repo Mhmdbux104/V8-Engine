@@ -3051,6 +3051,7 @@ void Isolate::RecordStackSwitchForScanning() {
                                  .get()
                                  .get();
   current = WasmContinuationObject::cast(current).parent();
+  thread_local_top()->on_central_stack_flag_ = current.IsUndefined();
   thread_local_top()->stack_.SetStackStart(
       reinterpret_cast<void*>(stack->base()));
   // We don't need to add all inactive stacks. Only the ones in the active chain
@@ -3062,6 +3063,13 @@ void Isolate::RecordStackSwitchForScanning() {
         reinterpret_cast<const void*>(stack->base()),
         reinterpret_cast<const void*>(stack->jmpbuf()->sp));
     current = cont.parent();
+    // If a parent is undefined it is a central stack.
+    // Update the central stack SP for switching in CEntry.
+    if (current.IsUndefined()) {
+      thread_local_top()->central_stack_sp_address_ = stack->jmpbuf()->sp;
+      thread_local_top()->central_stack_limit_address_ =
+        reinterpret_cast<Address>(stack->jmpbuf()->stack_limit);
+    }
   }
 }
 
