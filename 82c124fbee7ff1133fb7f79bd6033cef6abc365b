@@ -69,6 +69,24 @@
       "parentUuid": "ad91b558_297884da",
       "revId": "82c124fbee7ff1133fb7f79bd6033cef6abc365b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a875a92_8ccb73f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-24T07:32:45Z",
+      "side": 1,
+      "message": "Hi Tao,\nHappy new year!\nI will start working on some bigger changes to the tier-up system in the coming weeks. In particular, I would like to experiment with counting invocations and loop iterations instead of executed bytecode. I\u0027m also considering removing ticks completely and only use something like the `interrupt_budget`. Since these changes are likely to collide with yours, I wanted to give you a heads-up.",
+      "parentUuid": "97bbaa95_2f1e24bb",
+      "revId": "82c124fbee7ff1133fb7f79bd6033cef6abc365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
