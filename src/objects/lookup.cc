@@ -698,6 +698,9 @@ void LookupIterator::ApplyTransitionToDataProperty(
                               property_details_, &number_);
       receiver->SetProperties(*dictionary);
       // Reload details containing proper enumeration index value.
+      if (name()->IsInterestingSymbol()) {
+        dictionary->set_flags(1);
+      }
       property_details_ = dictionary->DetailsAt(number_);
     }
     has_property_ = true;
