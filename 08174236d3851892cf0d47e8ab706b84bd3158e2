@@ -52,6 +52,24 @@
       "parentUuid": "d1efb9f8_50e80e33",
       "revId": "08174236d3851892cf0d47e8ab706b84bd3158e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84615a0d_d39f62ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-01-25T14:19:03Z",
+      "side": 1,
+      "message": "We disabled the check for valid pgo profiles in crrev.com/c/4147620.",
+      "parentUuid": "317112e8_226f81d2",
+      "revId": "08174236d3851892cf0d47e8ab706b84bd3158e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
