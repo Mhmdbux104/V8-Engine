@@ -33,6 +33,23 @@
       "message": "See https://chromium.googlesource.com/chromium/src/+/HEAD/docs/testing/web_test_expectations.md",
       "revId": "e3895e83ee7d951ead30f1884ac7e8c385739daf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9e3e50_45ebcf08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-01-25T10:07:14Z",
+      "side": 1,
+      "message": "Not sure if removing the variable is the right call... at least with other (non-objects) we get ok messages.\nMaybe you could special case Object.prototype in and print that as a string?",
+      "revId": "e3895e83ee7d951ead30f1884ac7e8c385739daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
