@@ -198,7 +198,8 @@ TEST(CodeEvents) {
                                     comment_code, "comment");
   profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kBuiltin,
                                     comment2_code, "comment2");
-  profiler_listener.CodeMoveEvent(*comment2_code, *moved_code);
+  profiler_listener.BytecodeMoveEvent(comment2_code->GetBytecodeArray(),
+                                      moved_code->GetBytecodeArray());
 
   PtrComprCageBase cage_base(isolate);
   // Enqueue a tick event to enable code events processing.
