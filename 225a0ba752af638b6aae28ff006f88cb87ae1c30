@@ -16,6 +16,23 @@
       "message": "PTAL, thank you.",
       "revId": "225a0ba752af638b6aae28ff006f88cb87ae1c30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58736795_0e2c1192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390085
+      },
+      "writtenOn": "2023-01-25T18:33:40Z",
+      "side": 1,
+      "message": "Thanks. Can you trigger a CQ dry run? I don\u0027t have such permissions.",
+      "revId": "225a0ba752af638b6aae28ff006f88cb87ae1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
