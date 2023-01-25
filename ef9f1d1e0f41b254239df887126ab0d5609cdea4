@@ -365,6 +365,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4054fc4b_ddd93350",
+        "filename": "test/mjsunit/harmony/weakrefs/two-weakrefs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-25T09:53:08Z",
+      "side": 1,
+      "message": "I didn\u0027t mean to mark this as resolved yet.",
+      "parentUuid": "d27e8aab_b0a190be",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4765172c_5f5b836a",
         "filename": "test/mjsunit/harmony/weakrefs/weakref-deref-keeps-alive.js",
         "patchSetId": 1
