@@ -16,6 +16,29 @@
       "message": "Cool! LGTM",
       "revId": "9b669ef2cc9a77624cd625ebe1e3d091671b4810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0579bb39_1972017d",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-01-25T12:33:17Z",
+      "side": 1,
+      "message": "follow-up-CL: Move common code into helper",
+      "range": {
+        "startLine": 596,
+        "startChar": 0,
+        "endLine": 605,
+        "endChar": 77
+      },
+      "revId": "9b669ef2cc9a77624cd625ebe1e3d091671b4810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
