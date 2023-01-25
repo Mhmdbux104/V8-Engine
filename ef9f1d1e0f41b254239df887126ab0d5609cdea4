@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3fb732a_7ccab4db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-25T07:39:47Z",
+      "side": 1,
+      "message": "lgtm from my side (modulo syg@\u0027s comments)",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96771d62_4687c89c",
@@ -65,6 +82,24 @@
       "writtenOn": "2023-01-24T23:24:32Z",
       "side": 1,
       "message": "I don\u0027t understand what the original test is doing here. Seems like a mistake, since the object that\u0027s actually registered is `object` below.",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca14c6b5_0bfaeb92",
+        "filename": "test/mjsunit/harmony/weakrefs/cleanup-from-different-realm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-25T07:39:47Z",
+      "side": 1,
+      "message": "You mean this \"let weak_cell\"? Yea, looks like a leftover.",
+      "parentUuid": "96771d62_4687c89c",
       "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +129,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65572b3c_5ee45964",
+        "filename": "test/mjsunit/harmony/weakrefs/cleanup-is-not-a-microtask.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-25T07:39:47Z",
+      "side": 1,
+      "message": "There are a few of these kinds of things, but I\u0027m fine with landing this CL without fixing such things. They were there already :)",
+      "parentUuid": "59e4ad11_fd748a7b",
+      "range": {
+        "startLine": 29,
+        "startChar": 55,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd9169a4_85154f41",
         "filename": "test/mjsunit/harmony/weakrefs/cleanup-on-detached-realm.js",
         "patchSetId": 1
@@ -105,6 +164,24 @@
       "writtenOn": "2023-01-24T23:24:32Z",
       "side": 1,
       "message": "I wonder if this should be an `%AbortJS`. `assertUnreachable` throws an exception, and I\u0027m not sure what d8\u0027s event loop does with exceptions thrown from tasks.",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7726e9d_8721deef",
+        "filename": "test/mjsunit/harmony/weakrefs/cleanup-on-detached-realm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-25T07:39:47Z",
+      "side": 1,
+      "message": "Should be fine, at least this makes the test fail:\n\n(async function() {\n  setTimeout(() \u003d\u003e { assertTrue(false); }, 0);\n})();\n\n-\u003e d8 returns with a non-zero value.\n\nHowever, if we want to make very sure this pattern stays legit, we could add a test which does this and then assert via the status file that it really fails.\n\nIf we go the %AbortJS route, a bunch of asserts become clumsier, like, we\u0027ll have if (someValue !\u003d expectedValue) { %AbortJS(\u0027got \u0027 + someValue + \u0027expected \u0027 + expectedValue); }\n\nOr, alternatively, assertStuff should use %AbortJS?",
+      "parentUuid": "dd9169a4_85154f41",
       "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
