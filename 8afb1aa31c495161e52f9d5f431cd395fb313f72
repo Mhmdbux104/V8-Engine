@@ -16,6 +16,24 @@
       "message": "I think this addresses all the issues with the previous version of this CL:\n- The FunctionLength opcode was missing a control dependency, so the generated code could be executed before checking that we really had a Function. I fixed that and added a test.\n- The function length is stored as a 16-bit value, but the Maglev code was loading it as a 64 bit value. I took the fix from https://chromium-review.googlesource.com/c/v8/v8/+/4183487 and added a test.\n\nAlso, Tobias Tebbi indicated me that kArgumentsLengthType was not the right type but I somehow forgot to replace all occurrences of this type...",
       "revId": "8afb1aa31c495161e52f9d5f431cd395fb313f72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "161320fc_f5a4a050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-25T07:28:36Z",
+      "side": 1,
+      "message": "Thanks - please also add these short fixed-since-last descriptions to the CL message.",
+      "parentUuid": "f267a98a_0fef0448",
+      "revId": "8afb1aa31c495161e52f9d5f431cd395fb313f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

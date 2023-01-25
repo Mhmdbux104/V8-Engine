@@ -16,6 +16,40 @@
       "message": "Ready for review",
       "revId": "f768a2609fc6c6bda7a1764a53bf4a21db9192cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f205c581_ba396f05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-25T07:28:36Z",
+      "side": 1,
+      "message": "maglev/ lgtm with a comment",
+      "revId": "f768a2609fc6c6bda7a1764a53bf4a21db9192cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a53d6b_646b3a5a",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-25T07:28:36Z",
+      "side": 1,
+      "message": "Why unsigned? `length` is an int16",
+      "revId": "f768a2609fc6c6bda7a1764a53bf4a21db9192cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
