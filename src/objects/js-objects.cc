@@ -2793,6 +2793,9 @@ void JSObject::SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
         details = details.set_index(enumeration_index);
         dictionary->SetEntry(entry, *name, *value, details);
       }
+      if (name->IsInterestingSymbol()) {
+        dictionary->set_flags(1);
+      }
     }
   }
 }
@@ -3338,6 +3341,9 @@ void MigrateFastToSlow(Isolate* isolate, Handle<JSObject> object,
           SwissNameDictionary::Add(isolate, ord_dictionary, key, value, d);
     } else {
       dictionary = NameDictionary::Add(isolate, dictionary, key, value, d);
+    }
+    if (key->IsInterestingSymbol()) {
+      dictionary->set_flags(1);
     }
   }
 

@@ -123,7 +123,7 @@ class NameDictionaryShape : public BaseDictionaryShape<Handle<Name>> {
   static inline Handle<Object> AsHandle(Isolate* isolate, Handle<Name> key);
   static inline Handle<Object> AsHandle(LocalIsolate* isolate,
                                         Handle<Name> key);
-  static const int kPrefixSize = 2;
+  static const int kPrefixSize = 3;
   static const int kEntrySize = 3;
   static const int kEntryValueIndex = 1;
   static const bool kMatchNeedsHoleCheck = false;
@@ -138,6 +138,7 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) BaseNameDictionary
   static const int kNextEnumerationIndexIndex =
       HashTableBase::kPrefixStartIndex;
   static const int kObjectHashIndex = kNextEnumerationIndexIndex + 1;
+  static const int kFlagsIndex = kObjectHashIndex + 1;
   static const int kEntryValueIndex = 1;
 
   inline void SetHash(int hash);
@@ -156,6 +157,7 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) BaseNameDictionary
   // Accessors for next enumeration index.
   inline int next_enumeration_index();
   inline void set_next_enumeration_index(int index);
+  inline void set_flags(uint32_t flags);
 
   // Return the key indices sorted by its enumeration index.
   static Handle<FixedArray> IterationIndices(Isolate* isolate,

@@ -1010,15 +1010,30 @@ TF_BUILTIN(ObjectToString, ObjectBuiltinsAssembler) {
     Goto(&loop);
     BIND(&loop);
     {
+      Label interesting_symbols(this);
       TNode<HeapObject> holder = var_holder.value();
       GotoIf(IsNull(holder), &return_default);
       TNode<Map> holder_map = LoadMap(holder);
       TNode<Uint32T> holder_bit_field3 = LoadMapBitField3(holder_map);
       GotoIf(IsSetWord32<Map::Bits3::MayHaveInterestingSymbolsBit>(
                  holder_bit_field3),
-             &return_generic);
+             &interesting_symbols);
       var_holder = LoadMapPrototype(holder_map);
       Goto(&loop);
+      BIND(&interesting_symbols);
+      {
+        // Check flags for dictionary objects.
+        GotoIf(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(holder_bit_field3),
+               &return_generic);
+        TNode<Object> properties =
+            LoadObjectField(holder, JSObject::kPropertiesOrHashOffset);
+        CSA_DCHECK(this, TaggedIsNotSmi(properties));
+        CSA_DCHECK(this, IsNameDictionary(CAST(properties)));
+        TNode<Smi> flags = GetDictionaryFlags<NameDictionary>(CAST(properties));
+        GotoIf(SmiEqual(flags, SmiConstant(1)), &return_generic);
+        var_holder = LoadMapPrototype(holder_map);
+        Goto(&loop);
+      }
     }
 
 #if V8_ENABLE_WEBASSEMBLY

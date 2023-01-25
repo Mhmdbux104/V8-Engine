@@ -88,6 +88,11 @@ void BaseNameDictionary<Derived, Shape>::set_next_enumeration_index(int index) {
 }
 
 template <typename Derived, typename Shape>
+void BaseNameDictionary<Derived, Shape>::set_flags(uint32_t flags) {
+  this->set(kFlagsIndex, Smi::FromInt(flags));
+}
+
+template <typename Derived, typename Shape>
 int BaseNameDictionary<Derived, Shape>::next_enumeration_index() {
   return Smi::ToInt(this->get(kNextEnumerationIndexIndex));
 }
