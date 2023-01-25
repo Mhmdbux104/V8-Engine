@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29310366_049ed340",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-25T08:57:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be8d772c_df70350c",
+      "revId": "270e1e9b4b17844a901c67337476a5d3b84319c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca427d6e_c5ecdf3b",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-01-23T14:46:42Z",
       "side": 1,
       "message": "It would be best to JumpIfNotEqual for the last map and fall through into the do_load if so. That avoids branching in the common case.",
+      "revId": "270e1e9b4b17844a901c67337476a5d3b84319c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c28e71e_83a6704f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-25T08:57:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca427d6e_c5ecdf3b",
       "revId": "270e1e9b4b17844a901c67337476a5d3b84319c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
