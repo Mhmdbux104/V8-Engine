@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c39510e1_07a57aff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-25T08:56:03Z",
+      "side": 1,
+      "message": "😊",
+      "parentUuid": "598234ca_ca0dea5b",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e1cbb7b1_7cc4c0e8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fc72e6_367ca292",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-25T08:56:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eaea1c2_0e04e595",
+      "range": {
+        "startLine": 1247,
+        "startChar": 34,
+        "endLine": 1247,
+        "endChar": 56
+      },
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08f3c4dc_c5c276b1",
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4037767_1c4ee339",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6249,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-25T08:56:03Z",
+      "side": 1,
+      "message": "Done, also verified that the test fails with the current implementation and is fixed by the updated patchset.",
+      "parentUuid": "08f3c4dc_c5c276b1",
+      "range": {
+        "startLine": 6249,
+        "startChar": 6,
+        "endLine": 6249,
+        "endChar": 16
+      },
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4423aa97_038eecf0",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-01-24T15:56:35Z",
       "side": 1,
       "message": "Is there a reason this isn\u0027t using `CallBuiltin(Builtin::kWasmStringCompare)` like the examples right above?\n\nAlso, FYI, we do have WasmGraphBuilder::BuildCallToRuntime, which can call runtime functions directly in cases where the builtin is just a wrapper around that runtime call anyway. The benefit of doing it that way is that call overhead is reduced; the drawback is that the existing infrastructure provides no way to mark the call as eliminatable. So I\u0027m fine with going through the Torque builtin, until measurements indicate that the direct runtime call would be beneficial.",
+      "range": {
+        "startLine": 6250,
+        "startChar": 45,
+        "endLine": 6251,
+        "endChar": 40
+      },
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9752796_6333d0ea",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6251,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-25T08:56:03Z",
+      "side": 1,
+      "message": "Done, probably because I\u0027d have to regenerate something to have the new builtin available under `Builtin::kWasmStringCompare` in my auto-complete and so I assumed it wasn\u0027t there...",
+      "parentUuid": "4423aa97_038eecf0",
       "range": {
         "startLine": 6250,
         "startChar": 45,
@@ -197,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "906e1638_75f3f6c9",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-25T08:56:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a8c475d_1686d0c8",
+      "range": {
+        "startLine": 774,
+        "startChar": 19,
+        "endLine": 774,
+        "endChar": 25
+      },
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f06a2a1e_7acd6c80",
@@ -210,6 +330,30 @@
       "writtenOn": "2023-01-24T15:56:35Z",
       "side": 1,
       "message": "nit: 80col",
+      "range": {
+        "startLine": 1220,
+        "startChar": 80,
+        "endLine": 1220,
+        "endChar": 87
+      },
+      "revId": "6bd05feb78b98ae74db1442feee6db0e606f9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65036b2c_8acb6d49",
+        "filename": "test/mjsunit/wasm/stringrefs-exec.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-25T08:56:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f06a2a1e_7acd6c80",
       "range": {
         "startLine": 1220,
         "startChar": 80,
