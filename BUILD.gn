@@ -854,10 +854,8 @@ if (cppgc_enable_caged_heap) {
   # Always enable young generation compile time flag if caged heap is enabled.
   cppgc_enable_young_generation = true
 
-  # Pointer compression regresses binary size on Fuchsia by about 300K.
-  # However, the change improves Oilpan memory by 15-20% (2-4% of PMF),
-  # which is beneficial for memory-impoverished platforms.
-  cppgc_enable_pointer_compression = true
+  # Disable compression :)
+  cppgc_enable_pointer_compression = false
 }
 if (cppgc_enable_young_generation) {
   enabled_external_cppgc_defines += [ "CPPGC_YOUNG_GENERATION" ]
