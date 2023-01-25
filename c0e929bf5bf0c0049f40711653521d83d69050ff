@@ -16,6 +16,40 @@
       "message": "Matthias, PTAL.",
       "revId": "c0e929bf5bf0c0049f40711653521d83d69050ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad6ca8c9_14d8c281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-25T13:55:36Z",
+      "side": 1,
+      "message": "LGTM, one minor suggestion, it\u0027s up to you to decide whether it\u0027s worth an additional patch set. 😊",
+      "revId": "c0e929bf5bf0c0049f40711653521d83d69050ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d06153_7aa13d69",
+        "filename": "test/mjsunit/wasm/reference-globals.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-25T13:55:36Z",
+      "side": 1,
+      "message": "Can we use `assertSame` here?",
+      "revId": "c0e929bf5bf0c0049f40711653521d83d69050ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
