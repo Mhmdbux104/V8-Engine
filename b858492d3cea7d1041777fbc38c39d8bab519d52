@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580b01df_1cb8d53f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-25T12:01:32Z",
+      "side": 1,
+      "message": "Hi Camillo and Dominik, ptal. I ended up passing the args as objects (instead of passing the start address), because serializer.h uses the object address. We could change that, but it currently seems more trouble than it\u0027s worth.",
+      "revId": "b858492d3cea7d1041777fbc38c39d8bab519d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
