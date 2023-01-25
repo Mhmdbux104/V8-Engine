@@ -16,6 +16,74 @@
       "message": "PTAL again",
       "revId": "05517c09f638b7190e235efb69978bb8b1ccf50f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6f980a_9bb83ef3",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-25T07:44:29Z",
+      "side": 1,
+      "message": "Rebase artifact? Looks like it should be IsCode.",
+      "revId": "05517c09f638b7190e235efb69978bb8b1ccf50f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a278627c_c9a7e156",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-25T07:44:29Z",
+      "side": 1,
+      "message": "This DCHECK no longer works on Code (and I don\u0027t know what it\u0027s supposed to protect - it\u0027s been here since git history start).",
+      "revId": "05517c09f638b7190e235efb69978bb8b1ccf50f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b073abd0_11bc20c0",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-25T07:44:29Z",
+      "side": 1,
+      "message": "nit: `CodeKind kind`. auto shouldn\u0027t be used unless \u0027it makes the code clearer to readers who aren\u0027t familiar with the project, or if it makes the code safer\u0027",
+      "revId": "05517c09f638b7190e235efb69978bb8b1ccf50f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b91d01_5997f593",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-25T07:44:29Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "05517c09f638b7190e235efb69978bb8b1ccf50f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
