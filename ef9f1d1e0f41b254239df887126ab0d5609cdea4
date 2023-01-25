@@ -106,6 +106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac121e68_f0d08041",
+        "filename": "test/mjsunit/harmony/weakrefs/cleanup-from-different-realm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-25T09:51:53Z",
+      "side": 1,
+      "message": "It seems to be a leftover from this: crrev.com/c/1435938\nI\u0027m removing the redundant `weak_cell`.\nThe rest seems to be OK but I\u0027m leaving this unresolved, in case Shu meant something else.",
+      "parentUuid": "ca14c6b5_0bfaeb92",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59e4ad11_fd748a7b",
         "filename": "test/mjsunit/harmony/weakrefs/cleanup-is-not-a-microtask.js",
         "patchSetId": 1
@@ -151,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff2f7fa6_78f31c3e",
+        "filename": "test/mjsunit/harmony/weakrefs/cleanup-is-not-a-microtask.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-25T09:51:53Z",
+      "side": 1,
+      "message": "Done.\n\nMy OCD and I will be happy to fix the others as well... :-)",
+      "parentUuid": "65572b3c_5ee45964",
+      "range": {
+        "startLine": 29,
+        "startChar": 55,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd9169a4_85154f41",
@@ -186,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7abd00a9_6f37f9d3",
+        "filename": "test/mjsunit/harmony/weakrefs/cleanup-on-detached-realm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-25T09:51:53Z",
+      "side": 1,
+      "message": "There are tons of\n```\nsetTimeout(function () { assertStuff(...); }, 0);\n```\nin these tests, so assertion failures in regular tasks should be OK.\n\nCleanup tasks should not be different, we have assertions in some of these, e.g. here and in `cleanup-from-different-realm.js`. I\u0027ve seen all of these tests fail locally, when the assertion was false, including the `assertUnreachable`.",
+      "parentUuid": "e7726e9d_8721deef",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a185423_ca761245",
@@ -199,6 +259,24 @@
       "writtenOn": "2023-01-24T23:24:32Z",
       "side": 1,
       "message": "I don\u0027t think it matters for this case, but any reason you changed the holdings from `{}` to the \"holdings\" strings?",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "250ae3dc_d4527b3a",
+        "filename": "test/mjsunit/harmony/weakrefs/finalizationregistry-independent-lifetime-multiple.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-25T09:51:53Z",
+      "side": 1,
+      "message": "No. I think I was debugging this at some point and I wanted to see which object was cleaned up.",
+      "parentUuid": "7a185423_ca761245",
       "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -226,6 +304,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39052f54_dc793032",
+        "filename": "test/mjsunit/harmony/weakrefs/symbol-in-finalizationregistry.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-25T09:51:53Z",
+      "side": 1,
+      "message": "Right. I was not sure of the policy when a file is renamed or, as it happens here, split in two.\n\nDone.",
+      "parentUuid": "4c1335d8_fcb19fab",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b89225cf_5ba8e6ce",
@@ -239,6 +341,24 @@
       "writtenOn": "2023-01-24T23:24:32Z",
       "side": 1,
       "message": "I don\u0027t understand why `deref()` calls are wrapped in IIFEs in this file.",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d27e8aab_b0a190be",
+        "filename": "test/mjsunit/harmony/weakrefs/two-weakrefs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-25T09:51:53Z",
+      "side": 1,
+      "message": "My guess is that the `wr.deref()` returns a pointer to the object and we don\u0027t want this pointer to stay around on the stack accidentally. This is what the comment above says.\n\nThis pattern is used only in a couple of tests where the `deref()` is before a synchronous GC that is expected to reclaim the object but *not* clear the weakref (which will be cleared in the next turn). With CSS, if the pointer stays on the stack, the GC could keep the object alive, so the weakref would not be cleared but for the wrong reason, so we wouldn\u0027t be testing what intend to.\n\nIt\u0027s a pity we cannot do an asynchronous GC in these cases, to avoid CSS. But, as it would start the next turn, it would force the weakref to be cleared immediately.",
+      "parentUuid": "b89225cf_5ba8e6ce",
       "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -274,6 +394,24 @@
       "side": 1,
       "message": "Not understanding*",
       "parentUuid": "4765172c_5f5b836a",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3ecda3_6cd8ffae",
+        "filename": "test/mjsunit/harmony/weakrefs/weakref-deref-keeps-alive.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-25T09:51:53Z",
+      "side": 1,
+      "message": "Replied elsewhere.",
+      "parentUuid": "e7982ed2_095ea01c",
       "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
