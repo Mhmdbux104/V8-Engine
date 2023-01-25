@@ -1816,6 +1816,7 @@ void Code::CodePrint(std::ostream& os) {
      << reinterpret_cast<void*>(code_entry_point());
   os << "\n - kind_specific_flags: " << kind_specific_flags(kRelaxedLoad);
   os << "\n";
+  instruction_stream().Print(os);
 }
 
 void Foreign::ForeignPrint(std::ostream& os) {
