@@ -16,6 +16,46 @@
       "message": "@jkummerow@chromium.org: PTAL",
       "revId": "ae692964caa90cec5fa7839ae060bc0535c289c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b5ea1b_e46f20bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-25T11:04:16Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "ae692964caa90cec5fa7839ae060bc0535c289c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7802048c_8ff138eb",
+        "filename": "test/mjsunit/wasm/stringrefs-exec-gc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-25T11:04:16Z",
+      "side": 1,
+      "message": "I\u0027ll trigger autosubmit, but please fix the formatting here as a drive-by change in an upcoming CL.",
+      "range": {
+        "startLine": 218,
+        "startChar": 80,
+        "endLine": 218,
+        "endChar": 82
+      },
+      "revId": "ae692964caa90cec5fa7839ae060bc0535c289c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
