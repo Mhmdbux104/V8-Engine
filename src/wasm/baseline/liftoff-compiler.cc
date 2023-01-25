@@ -1214,6 +1214,13 @@ class LiftoffCompiler {
             ? decoder->read_prefixed_opcode<Decoder::FullValidationTag>(
                   decoder->pc())
             : opcode));
+
+    if (!has_outstanding_op() && !decoder->control_at(0)->reachable()) {
+      // Decoder stack and liftoff stack have to be in sync if current code
+      // path is reachable.
+      DCHECK_EQ(decoder->stack_size() + __ num_locals(),
+                __ cache_state()->stack_state.size());
+    }
   }
 
   void EmitBreakpoint(FullDecoder* decoder) {
@@ -6523,15 +6530,16 @@ class LiftoffCompiler {
     LoadSmi(variant_reg, static_cast<int32_t>(variant));
     LiftoffAssembler::VarState variant_var(kSmiKind, variant_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringNewWtf8Array,
-                    MakeSig::Returns(kRef).Params(kI32, kI32, kRef, kSmiKind),
-                    {
-                        __ cache_state()->stack_state.end()[-2],  // start
-                        __ cache_state()->stack_state.end()[-1],  // end
-                        array_var,
-                        variant_var,
-                    },
-                    decoder->position());
+    CallRuntimeStub(
+        WasmCode::kWasmStringNewWtf8Array,
+        MakeSig::Returns(kRefNull).Params(kI32, kI32, kRef, kSmiKind),
+        {
+            __ cache_state()->stack_state.end()[-2],  // start
+            __ cache_state()->stack_state.end()[-1],  // end
+            array_var,
+            variant_var,
+        },
+        decoder->position());
     __ cache_state()->stack_state.pop_back(3);
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
 
@@ -7185,6 +7193,7 @@ class LiftoffCompiler {
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
 
     LiftoffRegister result_reg(kReturnRegister0);
+    __ DropValues(2);
     __ PushRegister(kI32, result_reg);
   }
 
@@ -7210,6 +7219,7 @@ class LiftoffCompiler {
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
 
     LiftoffRegister result_reg(kReturnRegister0);
+    __ DropValues(2);
     __ PushRegister(kI32, result_reg);
   }
 
@@ -7235,6 +7245,31 @@ class LiftoffCompiler {
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
 
     LiftoffRegister result_reg(kReturnRegister0);
+    __ DropValues(2);
+    __ PushRegister(kRef, result_reg);
+  }
+
+  void StringCompare(FullDecoder* decoder, const Value& lhs, const Value& rhs,
+                     Value* result) {
+    LiftoffRegList pinned;
+    LiftoffRegister rhs_reg = pinned.set(
+        __ LoadToRegister(__ cache_state()->stack_state.end()[-1], pinned));
+    MaybeEmitNullCheck(decoder, rhs_reg.gp(), pinned, rhs.type);
+    LiftoffAssembler::VarState rhs_var(kRef, rhs_reg, 0);
+
+    LiftoffRegister lhs_reg = pinned.set(
+        __ LoadToRegister(__ cache_state()->stack_state.end()[-2], pinned));
+    MaybeEmitNullCheck(decoder, lhs_reg.gp(), pinned, lhs.type);
+    LiftoffAssembler::VarState lhs_var(kRef, lhs_reg, 0);
+
+    CallRuntimeStub(WasmCode::kWasmStringCompare,
+                    MakeSig::Returns(kSmiKind).Params(kRef, kRef),
+                    {lhs_var, rhs_var}, decoder->position());
+    RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
+
+    LiftoffRegister result_reg(kReturnRegister0);
+    __ DropValue(2);
+    __ SmiToInt32(kReturnRegister0);
     __ PushRegister(kRef, result_reg);
   }
 
