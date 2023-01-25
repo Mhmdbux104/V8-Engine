@@ -122,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc939499_53cb80ce",
+        "filename": "test/mjsunit/harmony/weakrefs/cleanup-from-different-realm.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-25T16:05:05Z",
+      "side": 1,
+      "message": "Yep, I meant `weak_cell`. Thanks for fixing!",
+      "parentUuid": "ac121e68_f0d08041",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59e4ad11_fd748a7b",
@@ -377,6 +395,24 @@
       "side": 1,
       "message": "I didn\u0027t mean to mark this as resolved yet.",
       "parentUuid": "d27e8aab_b0a190be",
+      "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac2ddc88_425f1ed1",
+        "filename": "test/mjsunit/harmony/weakrefs/two-weakrefs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-25T16:05:05Z",
+      "side": 1,
+      "message": "Makes sense, thanks for the explanation.",
+      "parentUuid": "4054fc4b_ddd93350",
       "revId": "ef9f1d1e0f41b254239df887126ab0d5609cdea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
