@@ -858,7 +858,7 @@ void TailCallOptimizedCodeSlot(MacroAssembler* masm,
 #ifdef V8_ENABLE_DEBUG_CODE
 void MacroAssembler::AssertFeedbackVector(Register object) {
   if (v8_flags.debug_code) {
-    CmpObjectType(object, FEEDBACK_VECTOR_TYPE, kScratchRegister);
+    CmpObjectTypeEq(object, FEEDBACK_VECTOR_TYPE, kScratchRegister);
     Assert(equal, AbortReason::kExpectedFeedbackVector);
   }
 }
@@ -2572,6 +2572,25 @@ void TurboAssembler::IncsspqIfSupported(Register number_of_words,
   bind(&not_supported);
 }
 
+void MacroAssembler::CmpObjectTypeEq(Register heap_object, InstanceType type,
+                                     Register map) {
+// Define type checkers for classes with single instance type.
+#define INSTANCE_TYPE_CHECKER(it, forinstancetype)                          \
+  if (type == forinstancetype) {                                            \
+    if (auto expected = InstanceTypeChecker::StaticSingleMapOfInstanceType< \
+            InstanceTypeChecker::InstanceTypeTraits::it>()) {               \
+      cmp_tagged(FieldOperand(heap_object, HeapObject::kMapOffset),         \
+                 Immediate(*expected));                                     \
+      return;                                                               \
+    }                                                                       \
+  }
+  INSTANCE_TYPE_CHECKERS_SINGLE(INSTANCE_TYPE_CHECKER)
+#undef INSTANCE_TYPE_CHECKER
+
+  std::cout << "Failed for " << type << "\n";
+  CmpObjectType(heap_object, type, map);
+}
+
 void MacroAssembler::CmpObjectType(Register heap_object, InstanceType type,
                                    Register map) {
   LoadMap(map, heap_object);
@@ -2709,7 +2728,7 @@ void MacroAssembler::AssertBoundFunction(Register object) {
   testb(object, Immediate(kSmiTagMask));
   Check(not_equal, AbortReason::kOperandIsASmiAndNotABoundFunction);
   Push(object);
-  CmpObjectType(object, JS_BOUND_FUNCTION_TYPE, object);
+  CmpObjectTypeEq(object, JS_BOUND_FUNCTION_TYPE, object);
   Pop(object);
   Check(equal, AbortReason::kOperandIsNotABoundFunction);
 }
