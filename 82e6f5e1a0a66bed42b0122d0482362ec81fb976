@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19501d72_b8c66761",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 28
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-01-26T20:50:19Z",
+      "side": 1,
+      "message": "Indeed.",
+      "parentUuid": "04a9dd83_faa4d595",
+      "range": {
+        "startLine": 1311,
+        "startChar": 6,
+        "endLine": 1311,
+        "endChar": 37
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4316aa0_8ef145c7",
@@ -93,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bee756b_64374bec",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-01-26T20:50:19Z",
+      "side": 1,
+      "message": "I propose we discuss testing in another CL.",
+      "parentUuid": "21673059_af8b304d",
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76a517cc_186a55cb",
@@ -110,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9f572f_3cacf59a",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-01-26T20:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76a517cc_186a55cb",
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ac854c6_cd3fe1d7",
@@ -123,6 +183,24 @@
       "writtenOn": "2023-01-19T08:10:52Z",
       "side": 1,
       "message": "nit: alpha sort",
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b232cd7_3ec6d693",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-01-26T20:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ac854c6_cd3fe1d7",
       "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +251,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0bf34e8_a176881a",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-01-26T20:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "233fbd2b_3ea17e46",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "517c8eab_c69c8f9a",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-01-26T20:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7237b1f6_9e8da2d8",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 118
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4768da19_0cd5e33f",
@@ -196,6 +322,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1480c5d1_2dd7c2e4",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-01-26T20:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4768da19_0cd5e33f",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcad81fa_543d34f6",
@@ -209,6 +359,30 @@
       "writtenOn": "2023-01-19T08:10:52Z",
       "side": 1,
       "message": "Do we make any assumptions about the cwd when calling this? Note that some benchmarks (maybe not JetStream2) have the assumption to be called from the V8 base dir, because they have relative file load instructions.",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f313c42_6f1e759e",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-01-26T20:50:19Z",
+      "side": 1,
+      "message": "It seems too early to codify other benchmarks. The modifications would be trivial and can be added in a later CL together with the proposed smoke tests.",
+      "parentUuid": "bcad81fa_543d34f6",
       "range": {
         "startLine": 36,
         "startChar": 9,
@@ -265,6 +439,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0188c9_ba14d12b",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-01-26T20:50:19Z",
+      "side": 1,
+      "message": "I made it part of the output.",
+      "parentUuid": "dccd7fa5_a2bdb434",
+      "range": {
+        "startLine": 44,
+        "startChar": 23,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7054db20_45037e38",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-01-26T20:50:19Z",
+      "side": 1,
+      "message": "nit: done.\nQ: in swarming context we start at the root of the isolate, the log file does not exist and we will not get an opportunity to find it again as we run the profiling only once for a swarming instance.",
+      "parentUuid": "e03c4e50_f0f3b7e7",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 52
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b93c5bf_4fc35c27",
@@ -288,6 +510,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aae483c_0c1db283",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-01-26T20:50:19Z",
+      "side": 1,
+      "message": "This is supposed to be used in recipe context and it does save some (small) additional complexities of keeping track of the profile name. I think it goes well together with the recipe code.",
+      "parentUuid": "4b93c5bf_4fc35c27",
+      "range": {
+        "startLine": 49,
+        "startChar": 37,
+        "endLine": 49,
+        "endChar": 56
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2605da1b_c4b006c0",
@@ -301,6 +547,30 @@
       "writtenOn": "2023-01-19T08:10:52Z",
       "side": 1,
       "message": "Should this not for good measure include sys.executable? E.g. to keep using vpython if called with vpython?",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86aae14d_1878c397",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-01-26T20:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2605da1b_c4b006c0",
       "range": {
         "startLine": 50,
         "startChar": 5,
