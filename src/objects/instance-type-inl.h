@@ -12,6 +12,7 @@
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
+#include "src/roots/static-roots.h"
 
 namespace v8 {
 namespace internal {
@@ -36,8 +37,8 @@ HEAP_OBJECT_TYPE_LIST(DECL_TYPE)
 }  // namespace InstanceTypeTraits
 
 template <class type>
-inline constexpr Tagged_t StaticSingleMapOfInstanceType() {
-  return kNullAddress;
+inline constexpr std::optional<Tagged_t> StaticSingleMapOfInstanceType() {
+  return {};
 }
 
 #if V8_STATIC_ROOTS_BOOL
@@ -48,9 +49,9 @@ inline bool CheckInstanceMap(Tagged_t expected, Map map) {
 
 #define INSTANCE_TYPE_MAP(V, rootIndexName, rootAccessorName, class_name) \
   template <>                                                             \
-  inline constexpr Tagged_t                                               \
+  inline constexpr std::optional<Tagged_t>                                \
   StaticSingleMapOfInstanceType<InstanceTypeTraits::class_name>() {       \
-    return StaticReadOnlyRoot::k##rootIndexName;                          \
+    return {StaticReadOnlyRoot::k##rootIndexName};                        \
   }
 UNIQUE_INSTANCE_TYPE_MAP_LIST_GENERATOR(INSTANCE_TYPE_MAP, _)
 #undef INSTANCE_TYPE_MAP
@@ -67,9 +68,9 @@ inline bool CheckInstanceMap(Tagged_t expected, Map map) { UNREACHABLE(); }
     return instance_type == forinstancetype;                             \
   }                                                                      \
   V8_INLINE bool Is##type(Map map_object) {                              \
-    if (Tagged_t expected =                                              \
+    if (auto expected =                                                  \
             StaticSingleMapOfInstanceType<InstanceTypeTraits::type>()) { \
-      bool res = CheckInstanceMap(expected, map_object);                 \
+      bool res = CheckInstanceMap(*expected, map_object);                \
       SLOW_DCHECK(Is##type(map_object.instance_type()) == res);          \
       return res;                                                        \
     }                                                                    \
@@ -101,6 +102,41 @@ struct InstanceRangeChecker<lower_limit, LAST_TYPE> {
   }
 };
 
+#if V8_STATIC_ROOTS_BOOL
+inline bool CheckInstanceMapRange(Tagged_t first, Tagged_t last, Map map) {
+  Tagged_t ptr = V8HeapCompressionScheme::CompressTagged(map.ptr());
+  return ptr >= first && ptr <= last;
+}
+
+inline constexpr std::optional<std::pair<Tagged_t, Tagged_t>>
+ContinuousMapRange(InstanceType first, InstanceType last) {
+  if (first == FIRST_STRING_TYPE && last == LAST_STRING_TYPE) {
+    return {{StaticReadOnlyRoot::kFirstStringMap,
+             StaticReadOnlyRoot::kLastStringMap}};
+  }
+  if (first == FIRST_NAME_TYPE && last == LAST_NAME_TYPE) {
+    return {
+        {StaticReadOnlyRoot::kFirstNameMap, StaticReadOnlyRoot::kLastNameMap}};
+  }
+  if (first == FIRST_TEMPLATE_INFO_TYPE && last == LAST_TEMPLATE_INFO_TYPE) {
+    return {{StaticReadOnlyRoot::kFirstTemplateInfoMap,
+             StaticReadOnlyRoot::kLastTemplateInfoMap}};
+  }
+  return {};
+}
+
+#else
+
+inline constexpr std::optional<std::pair<Tagged_t, Tagged_t>>
+ContinuousMapRange(InstanceType first, InstanceType last) {
+  return {};
+}
+
+inline bool CheckInstanceMapRange(Tagged_t first, Tagged_t last, Map map) {
+  UNREACHABLE();
+}
+#endif  // V8_STATIC_ROOTS_BOOL
+
 // Define type checkers for classes with ranges of instance types.
 #define INSTANCE_TYPE_CHECKER_RANGE(type, first_instance_type,             \
                                     last_instance_type)                    \
@@ -109,6 +145,11 @@ struct InstanceRangeChecker<lower_limit, LAST_TYPE> {
                                 last_instance_type>::Check(instance_type); \
   }                                                                        \
   V8_INLINE bool Is##type(Map map_object) {                                \
+    if (auto range =                                                       \
+            ContinuousMapRange(first_instance_type, last_instance_type)) { \
+      return CheckInstanceMapRange((*range).first, (*range).second,        \
+                                   map_object);                            \
+    }                                                                      \
     return Is##type(map_object.instance_type());                           \
   }
 INSTANCE_TYPE_CHECKERS_RANGE(INSTANCE_TYPE_CHECKER_RANGE)
@@ -125,7 +166,13 @@ V8_INLINE constexpr bool IsInternalizedString(InstanceType instance_type) {
 }
 
 V8_INLINE bool IsInternalizedString(Map map_object) {
+#if V8_STATIC_ROOTS_BOOL
+  return CheckInstanceMapRange(StaticReadOnlyRoot::kFirstInternalizedStringMap,
+                               StaticReadOnlyRoot::kLastInternalizedStringMap,
+                               map_object);
+#else
   return IsInternalizedString(map_object.instance_type());
+#endif
 }
 
 V8_INLINE constexpr bool IsExternalString(InstanceType instance_type) {
@@ -158,7 +205,13 @@ V8_INLINE constexpr bool IsFreeSpaceOrFiller(InstanceType instance_type) {
 }
 
 V8_INLINE bool IsFreeSpaceOrFiller(Map map_object) {
+#if V8_STATIC_ROOTS_BOOL
+  return CheckInstanceMapRange(StaticReadOnlyRoot::kFirstFreeSpaceOrFillerMap,
+                               StaticReadOnlyRoot::kLastFreeSpaceOrFillerMap,
+                               map_object);
+#else
   return IsFreeSpaceOrFiller(map_object.instance_type());
+#endif
 }
 
 }  // namespace InstanceTypeChecker

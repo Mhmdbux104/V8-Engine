@@ -8,11 +8,63 @@
 
 #include "src/common/ptr-compr-inl.h"
 #include "src/execution/isolate.h"
+#include "src/objects/instance-type-inl.h"
 #include "src/roots/roots-inl.h"
 #include "src/roots/roots.h"
 
 namespace v8 {
 namespace internal {
+
+// Used to compute ranges of objects next to each other on the r/o heap
+struct ObjectRange {
+  ObjectRange(const char* name, const std::list<RootIndex> objects)
+      : name(name), objects(objects) {}
+  ~ObjectRange() {
+    CHECK(!open);
+    CHECK(!start.empty());
+    CHECK(!end.empty());
+  }
+
+  ObjectRange(ObjectRange& range) = delete;
+  ObjectRange& operator=(ObjectRange& range) = delete;
+  ObjectRange(ObjectRange&& range) V8_NOEXCEPT = default;
+  ObjectRange& operator=(ObjectRange&& range) V8_NOEXCEPT = default;
+
+  std::string name;
+  std::list<RootIndex> objects;
+
+  bool open = false;
+  std::string start;
+  std::string end;
+
+  int status() { return start.empty() + end.empty(); }
+  void apply(const std::string& root, RootIndex idx, Tagged_t ptr) {
+    auto test = [&](RootIndex obj) {
+      return std::find(objects.begin(), objects.end(), obj) != objects.end();
+    };
+    if (open) {
+      if (test(idx)) {
+        end = root;
+      } else {
+        open = false;
+      }
+      return;
+    }
+
+    if (start.empty()) {
+      if (test(idx)) {
+        start = root;
+        open = true;
+      }
+    } else {
+      CHECK_WITH_MSG(!test(idx), (name +
+                                  " does not specify a continuous range of "
+                                  "objects. There is a gap before " +
+                                  root)
+                                     .c_str());
+    }
+  }
+};
 
 void StaticRootsTableGen::write(Isolate* isolate, const char* file) {
   CHECK_WITH_MSG(!V8_STATIC_ROOTS_BOOL,
@@ -23,6 +75,31 @@ void StaticRootsTableGen::write(Isolate* isolate, const char* file) {
 
   std::ofstream out(file);
   const auto ro_roots = ReadOnlyRoots(isolate);
+
+  // Define some object ranges of interest
+  std::list<ObjectRange> obj_ranges;
+  {
+    std::list<RootIndex> string_types, internalized_string_types;
+#define ELEMENT(type, size, name, CamelName)                             \
+  {                                                                      \
+    if (InstanceTypeChecker::IsInternalizedString(type))                 \
+      internalized_string_types.push_back(RootIndex::k##CamelName##Map); \
+    string_types.push_back(RootIndex::k##CamelName##Map);                \
+  }
+    STRING_TYPE_LIST(ELEMENT)
+#undef ELEMENT
+    obj_ranges.emplace_back(
+        "FreeSpaceOrFillerMap",
+        std::list{RootIndex::kFreeSpaceMap, RootIndex::kOnePointerFillerMap,
+                  RootIndex::kTwoPointerFillerMap});
+    obj_ranges.emplace_back("StringMap", string_types);
+    obj_ranges.emplace_back("InternalizedStringMap", internalized_string_types);
+    string_types.push_back(RootIndex::kSymbolMap);
+    obj_ranges.emplace_back("NameMap", string_types);
+    obj_ranges.emplace_back("TemplateInfoMap",
+                            std::list{RootIndex::kFunctionTemplateInfoMap,
+                                      RootIndex::kObjectTemplateInfoMap});
+  }
 
   out << "// Copyright 2022 the V8 project authors. All rights reserved.\n"
       << "// Use of this source code is governed by a BSD-style license "
@@ -44,8 +121,7 @@ void StaticRootsTableGen::write(Isolate* isolate, const char* file) {
       << "// TODO(olivf): To support static roots for multiple build "
          "configurations we\n"
       << "//              will need to generate target specific versions of "
-         "this "
-         "file.\n"
+         "this file.\n"
       << "static_assert(V8_ENABLE_WEBASSEMBLY);\n"
       << "static_assert(V8_INTL_SUPPORT);\n"
       << "\n"
@@ -58,26 +134,47 @@ void StaticRootsTableGen::write(Isolate* isolate, const char* file) {
   // memory layout of the read only page.
   const auto size = static_cast<int>(RootIndex::kReadOnlyRootsCount);
   {
-    std::map<Tagged_t, std::list<std::string>> sorted_roots;
+    std::map<Tagged_t, std::list<std::pair<RootIndex, std::string>>>
+        sorted_roots;
+    {
+      RootIndex pos = RootIndex::kFirstReadOnlyRoot;
 #define ADD_ROOT(_, value, CamelName)                       \
   {                                                         \
     Tagged_t ptr = V8HeapCompressionScheme::CompressTagged( \
         ro_roots.unchecked_##value().ptr());                \
-    sorted_roots[ptr].push_back(#CamelName);                \
+    sorted_roots[ptr].push_back({pos, #CamelName});         \
+    ++pos;                                                  \
   }
-    READ_ONLY_ROOT_LIST(ADD_ROOT)
+      READ_ONLY_ROOT_LIST(ADD_ROOT)
 #undef ADD_ROOT
+    }
 
     for (auto& entry : sorted_roots) {
       Tagged_t ptr = entry.first;
-      std::list<std::string>& names = entry.second;
+      auto& roots = entry.second;
 
-      for (std::string& name : names) {
+      for (auto& root : roots) {
+        RootIndex pos = root.first;
+        std::string& name = root.second;
         out << "  static constexpr Tagged_t k" << name << " =";
         if (name.length() + 39 > 80) out << "\n     ";
         out << " " << reinterpret_cast<void*>(ptr) << ";\n";
+
+        for (auto& range : obj_ranges) {
+          range.apply(name, pos, ptr);
+        }
       }
     }
+  }
+  out << "\n";
+
+  for (auto& rng : obj_ranges) {
+    out << "  static constexpr Tagged_t kFirst" << rng.name << " =";
+    if (rng.name.length() + rng.start.length() + 39 > 80) out << "\n     ";
+    out << " k" << rng.start << ";\n";
+    out << "  static constexpr Tagged_t kLast" << rng.name << " =";
+    if (rng.name.length() + rng.end.length() + 38 > 80) out << "\n     ";
+    out << " k" << rng.end << ";\n";
   }
 
   out << "};\n";
