@@ -117,7 +117,7 @@ declare_args() {
 
   # Enable 2gb cage for fast compression/decompression. Currently disabled
   # due to an increased number of OOMs.
-  cppgc_enable_2gb_cage = false
+  cppgc_enable_2gb_cage = true
 
   # Enable advanced BigInt algorithms, costing about 10-30 KB binary size
   # depending on platform. Disabled on Android to save binary size.
