@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad91e05_6a67ed93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-26T15:17:16Z",
+      "side": 1,
+      "message": "ptal.\n\nRemaining incremental sweeping blocks are for PagedSpaceBase::RefillFreelist.\nWe eliminate them as well if we establish a scope inside RefillFreelist after getting the swept pages and checking if the vector is empty. Since getting the swept pages require a lock (and may impact performance) I chose for now to keep these scopes as is.",
+      "revId": "ec905342138ddf2ec7796374eaf324b354109565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
