@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a0678d_39aea943",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-26T19:10:30Z",
+      "side": 1,
+      "message": "See my comment on https://crbug.com/1410471#c11 - I think this is only part of the fix. There\u0027s a work-around needed due to a bazel bug.",
+      "revId": "180bb8ef0db4759ea2f4a33fec576eff7460fc07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
