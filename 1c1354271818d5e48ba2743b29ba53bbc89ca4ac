@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d41b19_f512f51f",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-26T12:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f45d2a3_553f6653",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "1c1354271818d5e48ba2743b29ba53bbc89ca4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "954cfa1a_a5445043",
@@ -104,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc670596_2eb22746",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-26T12:20:35Z",
+      "side": 1,
+      "message": "It seems to work, thanks!",
+      "parentUuid": "954cfa1a_a5445043",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 48
+      },
+      "revId": "1c1354271818d5e48ba2743b29ba53bbc89ca4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf9a3034_a7358efe",
@@ -117,6 +165,30 @@
       "writtenOn": "2023-01-24T13:23:46Z",
       "side": 1,
       "message": "Please add a comment explaining why you\u0027re skipping the last false block. I\u0027m guessing that it\u0027s because the last false block becomes the default block?",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 4
+      },
+      "revId": "1c1354271818d5e48ba2743b29ba53bbc89ca4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bedb364_c2070e91",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-26T12:20:35Z",
+      "side": 1,
+      "message": "Indeed, thanks!",
+      "parentUuid": "bf9a3034_a7358efe",
       "range": {
         "startLine": 136,
         "startChar": 2,
