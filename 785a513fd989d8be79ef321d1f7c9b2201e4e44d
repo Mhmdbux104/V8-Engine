@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b5a49f_6ac765e0",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-26T16:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3342feaa_f98445b5",
+      "revId": "785a513fd989d8be79ef321d1f7c9b2201e4e44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c5ebb4b_c208e433",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-01-26T15:18:02Z",
       "side": 1,
       "message": "I think this already does, no?",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 69
+      },
+      "revId": "785a513fd989d8be79ef321d1f7c9b2201e4e44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d919ba4e_3254cb2d",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-26T16:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c5ebb4b_c208e433",
       "range": {
         "startLine": 54,
         "startChar": 6,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d1769c_42fb7dfe",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-26T16:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13b08a07_a43d98a6",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "785a513fd989d8be79ef321d1f7c9b2201e4e44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82b31a11_9fcc142f",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc5e6dc_88602d57",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-26T16:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82b31a11_9fcc142f",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 74
+      },
+      "revId": "785a513fd989d8be79ef321d1f7c9b2201e4e44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30bbc90f_f3c7bee3",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-01-26T15:18:02Z",
       "side": 1,
       "message": "Why have this parameter if it is always `true`?",
+      "range": {
+        "startLine": 187,
+        "startChar": 51,
+        "endLine": 187,
+        "endChar": 70
+      },
+      "revId": "785a513fd989d8be79ef321d1f7c9b2201e4e44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5217b055_4da60ace",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-26T16:17:46Z",
+      "side": 1,
+      "message": "I initially used it twice, but it\u0027s not needed anymore.",
+      "parentUuid": "30bbc90f_f3c7bee3",
       "range": {
         "startLine": 187,
         "startChar": 51,
