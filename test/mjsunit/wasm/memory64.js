@@ -66,9 +66,20 @@ function BasicMemory64Tests(num_pages) {
   store(kStoreOffset, 11);
   assertEquals(11, load(kStoreOffset));
 
-  // Now check 100 random positions.
-  for (let i = 0; i < 100; ++i) {
-    let position = Math.floor(Math.random() * num_bytes);
+  // Now check some interesting positions, plus 100 random positions.
+  const positions = [
+    // Nothing at the beginning.
+    0, 1,
+    // Check positions around the store offset.
+    kStoreOffset - 1, kStoreOffset, kStoreOffset + 1,
+    // Check the end.
+    num_bytes - 5, num_bytes - 4, num_bytes - 3, num_bytes - 2, num_bytes - 1,
+    // Check positions at the end, truncated to 32 bit (might be
+    // redundant).
+    (num_bytes - 5) | 0, (num_bytes - 4) | 0, (num_bytes - 3) | 0,
+    (num_bytes - 2) | 0, (num_bytes - 1) | 0
+  ] + Array.from({length: 100}, () => Math.floor(Math.random() * num_bytes));
+  for (let position of positions) {
     let expected = 0;
     if (position == kStoreOffset) {
       expected = 11;
@@ -370,4 +381,111 @@ function allowOOM(fn) {
   assertEquals('OK', worker.getMessage());
   assertEquals(kValue, instance.exports.load(kOffset2));
   assertEquals(5n, instance.exports.grow(1n));
+})();
+
+function TestAtomicsOnMemory64(num_pages) {
+  const num_bytes = num_pages * kPageSize;
+  print(`Testing atomics on ${num_bytes} bytes (${num_pages} pages)`);
+
+  let builder = new WasmModuleBuilder();
+  builder.addMemory64(num_pages, num_pages, true);
+
+  let atomic_op = op => [kAtomicPrefix, op, 0, 0];  // align=1 offset=0
+  builder.addFunction('load_atomic', makeSig([kWasmF64], [kWasmI32]))
+      .addBody([
+        kExprLocalGet, 0,                  // local.get 0
+        kExprI64UConvertF64,               // i64.uconvert_sat.f64
+        ...atomic_op(kExprI32AtomicLoad),  // i32.atomic.load
+      ])
+      .exportFunc();
+  builder.addFunction('store_atomic', makeSig([kWasmF64, kWasmI32], []))
+      .addBody([
+        kExprLocalGet, 0,                   // local.get 0
+        kExprI64UConvertF64,                // i64.uconvert_sat.f64
+        kExprLocalGet, 1,                   // local.get 1
+        ...atomic_op(kExprI32AtomicStore),  // i32.atomic.store
+      ])
+      .exportFunc();
+  builder
+      .addFunction(
+          'cmpxchg', makeSig([kWasmF64, kWasmI32, kWasmI32], [kWasmI32]))
+      .addBody([
+        kExprLocalGet, 0,                             // local.get 0
+        kExprI64UConvertF64,                          // i64.uconvert_sat.f64
+        kExprLocalGet, 1,                             // local.get 1
+        kExprLocalGet, 2,                             // local.get 2
+        ...atomic_op(kExprI32AtomicCompareExchange),  // i32.atomic.rmw.cmpxchg
+      ])
+      .exportFunc();
+
+  let module = builder.instantiate();
+  let memory = module.exports.memory;
+  let load_atomic = module.exports.load_atomic;
+  let store_atomic = module.exports.store_atomic;
+
+  assertEquals(num_bytes, memory.buffer.byteLength);
+  // TODO(v8:4153): Enable for all sizes once the TypedArray size limit is
+  // raised.
+  const kMaxTypedArraySize = Math.pow(2, 32);
+  if (num_bytes > kMaxTypedArraySize) {
+    // TODO(v8:4153): Fix the error message below, if we don't decide to bump
+    // the limit soon.
+    assertThrows(
+        () => new Int8Array(memory.buffer), RangeError,
+        'Invalid typed array length: undefined');
+  } else {
+    let array = new Int8Array(memory.buffer);
+    assertEquals(num_bytes, array.length);
+  }
+
+  assertEquals(0, load_atomic(num_bytes - 4));
+  assertTraps(kTrapMemOutOfBounds, () => load_atomic(num_bytes));
+  assertTraps(kTrapMemOutOfBounds, () => load_atomic(num_bytes - 3));
+  assertTraps(kTrapUnalignedAccess, () => load_atomic(num_bytes - 7));
+  assertTraps(kTrapMemOutOfBounds, () => store_atomic(num_bytes));
+  assertTraps(kTrapMemOutOfBounds, () => store_atomic(num_bytes - 3));
+  assertTraps(kTrapUnalignedAccess, () => store_atomic(num_bytes - 7));
+
+  store_atomic(num_bytes - 4, 0x12345678);
+  assertEquals(0x12345678, load_atomic(num_bytes - 4));
+
+  let kStoreOffset = 40;
+  store_atomic(kStoreOffset, 11);
+  assertEquals(11, load_atomic(kStoreOffset));
+
+  // Now check some interesting positions, plus 100 random positions.
+  const positions = [
+    // Nothing at the beginning.
+    0, 1,
+    // Check positions around the store offset.
+    kStoreOffset - 1, kStoreOffset, kStoreOffset + 1,
+    // Check the end.
+    num_bytes - 5, num_bytes - 4, num_bytes - 3, num_bytes - 2, num_bytes - 1,
+    // Check positions at the end, truncated to 32 bit (might be
+    // redundant).
+    (num_bytes - 5) | 0, (num_bytes - 4) | 0, (num_bytes - 3) | 0,
+    (num_bytes - 2) | 0, (num_bytes - 1) | 0
+  ] + Array.from({length: 100}, () => Math.floor(Math.random() * num_bytes));
+  for (let position of positions) {
+    let expected = 0;
+    if (position == kStoreOffset) {
+      expected = 11;
+    } else if (num_bytes - position <= 4) {
+      expected = [0x12, 0x34, 0x56, 0x78][num_bytes - position - 1];
+    }
+    let value = new Int8Array(memory.buffer, position, 1)[0];
+    assertEquals(expected, value);
+  }
+}
+
+(function TestAtomics_SmallMemory() {
+  print(arguments.callee.name);
+  TestAtomicsOnMemory64(4);
+})();
+
+(function TestAtomics_5GB() {
+  print(arguments.callee.name);
+  let num_pages = 5 * GB / kPageSize;
+  // This test can fail if 5GB of memory cannot be allocated.
+  allowOOM(() => TestAtomicsOnMemory64(num_pages));
 })();
