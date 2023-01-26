@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8843a1b_aba9c80b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-26T17:13:18Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "11ba789a4fba3b6122b4346cce0c3b20ce3e66e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9ad50d_742ed444",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-26T17:13:18Z",
+      "side": 1,
+      "message": "Could that actually be exploited by the compiler?",
+      "revId": "11ba789a4fba3b6122b4346cce0c3b20ce3e66e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b57c9a5_9a342057",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-26T17:13:18Z",
+      "side": 1,
+      "message": "Maybe add a TODO here (or on `read_leb_slowpath`) that one could get fully rid of the stack allocation by returning a `std::pair`, but that we wait for `preserve_most` to support return values.",
+      "revId": "11ba789a4fba3b6122b4346cce0c3b20ce3e66e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a985f920_1e552538",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-26T17:13:18Z",
+      "side": 1,
+      "message": "Nit: Why do we not return `uint8_t` here?",
+      "revId": "11ba789a4fba3b6122b4346cce0c3b20ce3e66e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
