@@ -3843,6 +3843,8 @@ TNode<NameDictionary> CodeStubAssembler::AllocateNameDictionaryWithCapacity(
     StoreFixedArrayElement(result, NameDictionary::kObjectHashIndex,
                            SmiConstant(PropertyArray::kNoHashSentinel),
                            SKIP_WRITE_BARRIER);
+    StoreFixedArrayElement(result, NameDictionary::kFlagsIndex, SmiConstant(0),
+                           SKIP_WRITE_BARRIER);
   }
 
   // Initialize NameDictionary elements.

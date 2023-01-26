@@ -6091,6 +6091,7 @@ Handle<Derived> BaseNameDictionary<Derived, Shape>::New(
       isolate, at_least_space_for, allocation, capacity_option);
   dict->SetHash(PropertyArray::kNoHashSentinel);
   dict->set_next_enumeration_index(PropertyDetails::kInitialIndex);
+  dict->set_flags(0);
   return dict;
 }
 
