@@ -249,6 +249,60 @@ std::unique_ptr<protocol::Value> SerializeObjectValue(
   return result;
 }
 
+static const char kManipulatorType[] =
+    "manipulator-type-1eb2c800-1600-44f7-b18c-9e879059940d";
+static const char kSerializationMaxDepthManipulator[] = "MaxDepth";
+static const char kTarget[] = "target";
+static const char kMaxDepth[] = "maxDepth";
+
+bool IsMaxDepthManipulator(v8::Local<v8::Value> value,
+                           v8::Local<v8::Context> context) {
+  if (!value->IsObject()) return false;
+  v8::Local<v8::Object> value_v8_object = value.As<v8::Object>();
+  v8::Isolate* isolate = context->GetIsolate();
+  v8::MaybeLocal<v8::Value> maybe_manipulator_type_v8_value =
+      value_v8_object->Get(context, toV8String(isolate, kManipulatorType));
+  if (maybe_manipulator_type_v8_value.IsEmpty()) return false;
+  v8::Local<v8::Value> manipulator_type_v8_value =
+      maybe_manipulator_type_v8_value.ToLocalChecked();
+  if (!manipulator_type_v8_value->IsString()) return false;
+  v8::Local<v8::String> manipulator_type_v8_string =
+      manipulator_type_v8_value.As<v8::String>();
+  if (!manipulator_type_v8_string->StringEquals(
+          toV8String(isolate, kSerializationMaxDepthManipulator)))
+    return false;
+  return true;
+}
+
+bool ConsumeMaxDepthManipulator(v8::Local<v8::Value> value,
+                                v8::Local<v8::Context> context, int max_depth,
+                                v8::Local<v8::Value>* result_value,
+                                int* result_max_depth) {
+  v8::Local<v8::Object> value_v8_object = value.As<v8::Object>();
+  v8::Isolate* isolate = context->GetIsolate();
+
+  // maxDepth
+  v8::MaybeLocal<v8::Value> maybe_max_depth_v8_value =
+      value_v8_object->Get(context, toV8String(isolate, kMaxDepth));
+  if (maybe_max_depth_v8_value.IsEmpty()) return false;
+  v8::Local<v8::Value> max_depth_v8_value =
+      maybe_max_depth_v8_value.ToLocalChecked();
+  if (!max_depth_v8_value->IsInt32()) return false;
+  v8::Local<v8::Int32> max_depth_v8_int = max_depth_v8_value.As<v8::Int32>();
+  if (max_depth_v8_int->Value() < 0) {
+    return false;
+  }
+
+  // target
+  v8::MaybeLocal<v8::Value> maybe_target_v8_value =
+      value_v8_object->Get(context, toV8String(isolate, kTarget));
+  if (maybe_target_v8_value.IsEmpty()) return false;
+
+  *result_value = maybe_target_v8_value.ToLocalChecked();
+  *result_max_depth = std::min(max_depth, max_depth_v8_int->Value());
+  return true;
+}
+
 std::unique_ptr<protocol::Runtime::WebDriverValue> SerializeObject(
     v8::Local<v8::Object> value, v8::Local<v8::Context> context,
     int max_depth) {
@@ -269,6 +323,20 @@ std::unique_ptr<protocol::Runtime::WebDriverValue>
 V8WebDriverSerializer::serializeV8Value(v8::Local<v8::Object> value,
                                         v8::Local<v8::Context> context,
                                         int max_depth) {
+  // Manipulators are consumed in the loop to prevent stack overflow.
+  bool max_depth_manipulator_is_consumed = false;
+  v8::Local<v8::Value> target_v8_value = value;
+  int new_max_depth = max_depth;
+  while (IsMaxDepthManipulator(target_v8_value, context)) {
+    max_depth_manipulator_is_consumed =
+        ConsumeMaxDepthManipulator(target_v8_value, context, new_max_depth,
+                                   &target_v8_value, &new_max_depth);
+  }
+  if (max_depth_manipulator_is_consumed) {
+    std::unique_ptr<ValueMirror> mirror =
+        ValueMirror::create(context, target_v8_value);
+    return mirror->buildWebDriverValue(context, new_max_depth);
+  }
   if (value->IsArray()) {
     return SerializeArray(value.As<v8::Array>(), context, max_depth);
   }

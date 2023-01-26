@@ -1413,6 +1413,10 @@ domain Runtime
       # https://w3c.github.io/webdriver-bidi. This is mutually exclusive with `returnByValue`, but
       # resulting `objectId` is still provided.
       experimental optional boolean generateWebDriverValue
+      # Whether WebDriverValue serialization depth must be as big as possible.
+      # This flag is available temporarily until all BiDi related code is switched to manipulators.
+      # S/a: https://docs.google.com/document/d/1sBL-bk1PBr-HjYstomoV-JyVSs6-ACdnMTZsFU5s8no/edit#heading=h.5u4h5dx99iwb
+      experimental optional boolean deepWebDriverValueSerialization
     returns
       # Call result.
       RemoteObject result
@@ -1500,6 +1504,10 @@ domain Runtime
       experimental optional string uniqueContextId
       # Whether the result should be serialized according to https://w3c.github.io/webdriver-bidi.
       experimental optional boolean generateWebDriverValue
+      # Whether WebDriverValue serialization depth must be as big as possible.
+      # This flag is available temporarily until all BiDi related code is switched to manipulators.
+      # S/a: https://docs.google.com/document/d/1sBL-bk1PBr-HjYstomoV-JyVSs6-ACdnMTZsFU5s8no/edit#heading=h.5u4h5dx99iwb
+      experimental optional boolean deepWebDriverValueSerialization
     returns
       # Evaluation result.
       RemoteObject result

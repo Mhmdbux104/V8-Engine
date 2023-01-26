@@ -35,7 +35,8 @@ enum class WrapMode {
   kForceValue,
   kNoPreview,
   kWithPreview,
-  kGenerateWebDriverValue
+  kGenerateWebDriverValue,
+  kGenerateDeepWebDriverValue
 };
 
 using protocol::Response;

@@ -621,8 +621,22 @@ Response InjectedScript::wrapObjectMirror(
                           &customPreview);
     if (customPreview) (*result)->setCustomPreview(std::move(customPreview));
   }
-  if (wrapMode == WrapMode::kGenerateWebDriverValue) {
+  if (wrapMode == WrapMode::kGenerateWebDriverValue ||
+      wrapMode == WrapMode::kGenerateDeepWebDriverValue) {
     int maxDepth = 1;
+    if (wrapMode == WrapMode::kGenerateDeepWebDriverValue) {
+      // Max frame count estimate made in toProtocolValue (value-mirror.cc) is
+      // 900 - 1000
+      // We add 7 frames per recursion if we have a manipulator and an object.
+      // Thus the limit should be 128 - 142.
+      // Here we make this cap a little be stricter: 90 - 100
+#if defined(V8_USE_ADDRESS_SANITIZER) && V8_OS_DARWIN
+      // For whatever reason, ASan on MacOS has bigger stack frames.
+      maxDepth = 90;
+#else
+      maxDepth = 100;
+#endif
+    }
     std::unique_ptr<protocol::Runtime::WebDriverValue> webDriverValue =
         mirror.buildWebDriverValue(context, maxDepth);
     if (!response.IsSuccess()) return response;
