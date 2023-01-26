@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d095e86_7cb812cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-26T16:29:49Z",
+      "side": 1,
+      "message": "PTAL; I modified the test to share more code with the non-atomic version, and I fixed the zero-extension assert. We now pass down to the assembler whether the offset is a 64-bit value or not, and use that to decide whether it needs to be zero-extended. We could decide that that\u0027s not worth it, but as we had bugs in that part before, I would prefer to keep them.",
+      "revId": "08a153c14f67c12ab4505231294453fc3447d37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
