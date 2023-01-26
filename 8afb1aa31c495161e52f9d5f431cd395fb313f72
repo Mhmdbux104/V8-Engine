@@ -52,6 +52,24 @@
       "parentUuid": "161320fc_f5a4a050",
       "revId": "8afb1aa31c495161e52f9d5f431cd395fb313f72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51047484_0b7f719e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-01-26T15:05:50Z",
+      "side": 1,
+      "message": "Ouch, I looked at some of the issues and was a bit too fast at concluding that they were all fixed...\n\nI reproduced issues 1408957, 1408963 and 1409213 and checked that they were fixed\n\nI only add a cursory look at the issues that were reported as fixed by commit d236b0ebb75bfb651c91bf140d8415d4d4daf9ec, since I include this commit. These are the following issues: 1408956, 1409001, 1409004, 1409007, 1409008, 1409010, 1409013, 1409123, 1409193, 1409048.\n\nThis leaves us with issues 1409225 and 1409195 which were not addressed...\n\nFor issue 1409225 there are some `DCHECK(receiver, lookup_start_object)` that were failing since a function can be used as a class. I think it is safe to just remove them.\n\nIssue 1409195 is that the length property of a function can be deleted or changed. So, I now check that the map still contains the initial length accessor.",
+      "parentUuid": "137f6a22_dd4edf47",
+      "revId": "8afb1aa31c495161e52f9d5f431cd395fb313f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

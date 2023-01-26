@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa500cc6_737d419c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-01-26T15:05:50Z",
+      "side": 1,
+      "message": "I have gone through all the reported bugs and fixed two additionnai issues.\nThanks for your time!",
+      "revId": "76fc877f85607e9d2401074a2385a165be6dd16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

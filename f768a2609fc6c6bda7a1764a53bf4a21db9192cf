@@ -50,6 +50,24 @@
       "message": "Why unsigned? `length` is an int16",
       "revId": "f768a2609fc6c6bda7a1764a53bf4a21db9192cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "712cbc5d_c97592c2",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-01-26T15:05:50Z",
+      "side": 1,
+      "message": "It is weird that it is an int16. The comment right above says that we can have up to 2^16-2 parameters.\nIf we use `LoadSignedField`, we get a negative number for functions of 32768 parameters or more, which is not correct.",
+      "parentUuid": "c4a53d6b_646b3a5a",
+      "revId": "f768a2609fc6c6bda7a1764a53bf4a21db9192cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
