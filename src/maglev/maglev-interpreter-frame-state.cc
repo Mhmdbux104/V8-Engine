@@ -106,9 +106,8 @@ MergePointInterpreterFrameState* MergePointInterpreterFrameState::NewForLoop(
         }
         ++i;
       });
-  // TODO(v8:7700): Add contexts into assignment analysis.
-  frame_state.context(info) = state->NewLoopPhi(
-      info.zone(), interpreter::Register::current_context(), merge_offset);
+  // Contexts never change at static sites, so we don't need phis.
+  frame_state.context(info) = nullptr;
   frame_state.ForEachLocal(
       info, [&](ValueNode*& entry, interpreter::Register reg) {
         entry = nullptr;
