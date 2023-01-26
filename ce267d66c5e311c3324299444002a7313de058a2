@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2f9bc2_a5cc80b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-01-26T16:58:16Z",
+      "side": 1,
+      "message": "I\u0027ve been trying to understand this in more detail but I\u0027m not 100% this is ok.\nWe don\u0027t do the same check on the non-deprecation path.",
+      "revId": "ce267d66c5e311c3324299444002a7313de058a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
