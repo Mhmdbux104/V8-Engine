@@ -261,6 +261,7 @@ void V8RuntimeAgentImpl::evaluate(
     Maybe<double> timeout, Maybe<bool> disableBreaks, Maybe<bool> maybeReplMode,
     Maybe<bool> allowUnsafeEvalBlockedByCSP, Maybe<String16> uniqueContextId,
     Maybe<bool> generateWebDriverValue,
+    Maybe<bool> deepWebDriverValueSerialization,
     std::unique_ptr<EvaluateCallback> callback) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
                "EvaluateScript");
@@ -327,8 +328,12 @@ void V8RuntimeAgentImpl::evaluate(
   WrapMode wrap_mode = generatePreview.fromMaybe(false) ? WrapMode::kWithPreview
                                                         : WrapMode::kNoPreview;
   if (returnByValue.fromMaybe(false)) wrap_mode = WrapMode::kForceValue;
-  if (generateWebDriverValue.fromMaybe(false))
+  if (generateWebDriverValue.fromMaybe(false)) {
     wrap_mode = WrapMode::kGenerateWebDriverValue;
+    if (deepWebDriverValueSerialization.fromMaybe(false)) {
+      wrap_mode = WrapMode::kGenerateDeepWebDriverValue;
+    }
+  }
 
   // REPL mode always returns a promise that must be awaited.
   const bool await = replMode || maybeAwaitPromise.fromMaybe(false);
@@ -377,6 +382,7 @@ void V8RuntimeAgentImpl::callFunctionOn(
     Maybe<int> executionContextId, Maybe<String16> objectGroup,
     Maybe<bool> throwOnSideEffect, Maybe<String16> uniqueContextId,
     Maybe<bool> generateWebDriverValue,
+    Maybe<bool> deepWebDriverValueSerialization,
     std::unique_ptr<CallFunctionOnCallback> callback) {
   int justCount = (objectId.isJust() ? 1 : 0) +
                   (executionContextId.isJust() ? 1 : 0) +
@@ -396,8 +402,12 @@ void V8RuntimeAgentImpl::callFunctionOn(
   WrapMode wrap_mode = generatePreview.fromMaybe(false) ? WrapMode::kWithPreview
                                                         : WrapMode::kNoPreview;
   if (returnByValue.fromMaybe(false)) wrap_mode = WrapMode::kForceValue;
-  if (generateWebDriverValue.fromMaybe(false))
+  if (generateWebDriverValue.fromMaybe(false)) {
     wrap_mode = WrapMode::kGenerateWebDriverValue;
+    if (deepWebDriverValueSerialization.fromMaybe(false)) {
+      wrap_mode = WrapMode::kGenerateDeepWebDriverValue;
+    }
+  }
   if (objectId.isJust()) {
     InjectedScript::ObjectScope scope(m_session, objectId.fromJust());
     Response response = scope.initialize();
