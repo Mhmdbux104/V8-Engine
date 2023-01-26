@@ -1005,6 +1005,9 @@ class AssemblerOpInterface {
     return stack().ReduceCheckTurboshaftTypeOf(input, rep, expected_type,
                                                successful);
   }
+  OpIndex DeadValue(RegisterRepresentation rep) {
+    return stack().ReduceDeadValue(rep);
+  }
 
   OpIndex LoadException() { return stack().ReduceLoadException(); }
 
