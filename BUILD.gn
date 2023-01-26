@@ -841,6 +841,7 @@ external_cppgc_defines = [
   "CPPGC_SLIM_WRITE_BARRIER",
   "CPPGC_YOUNG_GENERATION",
   "CPPGC_POINTER_COMPRESSION",
+  "CPPGC_2GB_CAGE",
 ]
 
 enabled_external_cppgc_defines = []
@@ -858,6 +859,7 @@ if (cppgc_enable_caged_heap) {
   # However, the change improves Oilpan memory by 15-20% (2-4% of PMF),
   # which is beneficial for memory-impoverished platforms.
   cppgc_enable_pointer_compression = true
+  cppgc_enable_2gb_cage = true
 }
 if (cppgc_enable_young_generation) {
   enabled_external_cppgc_defines += [ "CPPGC_YOUNG_GENERATION" ]
