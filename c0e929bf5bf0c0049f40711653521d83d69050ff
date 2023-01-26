@@ -50,6 +50,24 @@
       "message": "Can we use `assertSame` here?",
       "revId": "c0e929bf5bf0c0049f40711653521d83d69050ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c6ae4d_7728bf4d",
+        "filename": "test/mjsunit/wasm/reference-globals.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-26T06:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45d06153_7aa13d69",
+      "revId": "c0e929bf5bf0c0049f40711653521d83d69050ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
