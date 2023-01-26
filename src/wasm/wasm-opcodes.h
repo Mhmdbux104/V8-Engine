@@ -763,6 +763,7 @@ bool V8_EXPORT_PRIVATE IsJSCompatibleSignature(const FunctionSig* sig);
   V(StringViewIterAdvance, 0xfba2, _, "stringview_iter.advance")               \
   V(StringViewIterRewind, 0xfba3, _, "stringview_iter.rewind")                 \
   V(StringViewIterSlice, 0xfba4, _, "stringview_iter.slice")                   \
+  V(StringCompare, 0xfba8, _, "string.compare")                                \
   V(StringNewUtf8Array, 0xfbb0, _, "string.new_utf8_array")                    \
   V(StringNewWtf16Array, 0xfbb1, _, "string.new_wtf16_array")                  \
   V(StringEncodeUtf8Array, 0xfbb2, _, "string.encode_utf8_array")              \
@@ -770,7 +771,8 @@ bool V8_EXPORT_PRIVATE IsJSCompatibleSignature(const FunctionSig* sig);
   V(StringNewLossyUtf8Array, 0xfbb4, _, "string.new_lossy_utf8_array")         \
   V(StringNewWtf8Array, 0xfbb5, _, "string.new_wtf8_array")                    \
   V(StringEncodeLossyUtf8Array, 0xfbb6, _, "string.encode_lossy_utf8_array")   \
-  V(StringEncodeWtf8Array, 0xfbb7, _, "string.encode_wtf8_array")
+  V(StringEncodeWtf8Array, 0xfbb7, _, "string.encode_wtf8_array")              \
+  V(StringNewUtf8ArrayTry, 0xfbb8, _, "string.new_utf8_array_try")
 
 // All opcodes.
 #define FOREACH_OPCODE(V)            \
