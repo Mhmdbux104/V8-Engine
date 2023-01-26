@@ -143,7 +143,11 @@ void BaselineAssembler::JumpIfObjectType(Condition cc, Register object,
                                          Register map, Label* target,
                                          Label::Distance distance) {
   __ AssertNotSmi(object);
-  __ CmpObjectType(object, instance_type, map);
+  if (cc == Condition::kEqual || cc == Condition::kNotEqual) {
+    __ CmpObjectTypeEq(object, instance_type, map);
+  } else {
+    __ CmpObjectType(object, instance_type, map);
+  }
   __ j(AsMasmCondition(cc), target, distance);
 }
 void BaselineAssembler::JumpIfInstanceType(Condition cc, Register map,
@@ -152,7 +156,7 @@ void BaselineAssembler::JumpIfInstanceType(Condition cc, Register map,
                                            Label::Distance distance) {
   if (v8_flags.debug_code) {
     __ AssertNotSmi(map);
-    __ CmpObjectType(map, MAP_TYPE, kScratchRegister);
+    __ CmpObjectTypeEq(map, MAP_TYPE, kScratchRegister);
     __ Assert(equal, AbortReason::kUnexpectedValue);
   }
   __ CmpInstanceType(map, instance_type);
