@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6c271d_f24efe61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-26T11:26:44Z",
+      "side": 1,
+      "message": "In a local measurement I failed to find any speedup by this change. Before investing more time here, we should validate if this has the expected benefit.\nDaniel, how did you measure the impact?",
+      "revId": "01d475e6467a14b01a83beec657ad03b43b8738b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a080447d_d6905ed5",
