@@ -17,7 +17,7 @@ namespace v8 {
 namespace internal {
 namespace baseline {
 
-enum class Condition : uint32_t;
+// using internal::Condition;
 
 class BaselineAssembler {
  public:
