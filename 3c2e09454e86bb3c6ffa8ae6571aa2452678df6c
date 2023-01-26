@@ -16,6 +16,23 @@
       "message": "The reason that crrev.com/c/4191774 was reverted is that some of these tests were failing in GC stress mode. In this mode, synchronous GCs may occur quite often when allocating. They may trigger either the scheduling a cleanup task or the clearing of some weak reference, which would otherwise be triggered later.\n\nSome tests explicitly check that these two have not happened. As this CL converts many GCs to asynchronous ones, there is an even trickier scenario: if a cleanup task is scheduled by an earlier synchronous GC (caused by the GC stress mode), it may be executed by the asynchronous GC that would normally schedule it.\n\n- In patchset 3, I am disabling the three tests that actually failed for GC stress mode.\n- In patchset 4, I am disabling all weakrefs/ tests that are fragile, even though we haven\u0027t seen them failing (yet).\n\nPTAL.",
       "revId": "3c2e09454e86bb3c6ffa8ae6571aa2452678df6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c128e699_92845dc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-26T19:56:09Z",
+      "side": 1,
+      "message": "Thanks for the detailed explanation. That async GC hazard is tricky! I don\u0027t really see a better way than to skip on GC stress bots for now.",
+      "revId": "3c2e09454e86bb3c6ffa8ae6571aa2452678df6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
