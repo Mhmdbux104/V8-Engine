@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "babb909e_e48b283e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-01-26T12:55:33Z",
+      "side": 1,
+      "message": "(The AllowGarbageCollection we need to keep in CollectCodeStatistics() in both cases I think because the epilogue outside the safepoint is also covered by the DisallowGC scope)",
+      "parentUuid": "7acea5ab_b214d88e",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "9628830ff6c0791ca7d08ac1295fae8a19c56974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3d44cda6_5e4d401b",
