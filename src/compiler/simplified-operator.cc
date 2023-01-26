@@ -1286,6 +1286,23 @@ struct SimplifiedOperatorGlobalCache final {
                    "WasmArrayInitializeLength", 2, 1, 1, 0, 1, 0) {}
   };
   WasmArrayInitializeLengthOperator kWasmArrayInitializeLength;
+
+  struct StringCanonicalizeToViewWtf16Operator final : public Operator {
+    StringCanonicalizeToViewWtf16Operator()
+        : Operator(IrOpcode::kStringCanonicalizeToViewWtf16,
+                   Operator::kEliminatable, "StringCanonicalizeToViewWtf16", 1,
+                   1, 1, 1, 1, 1) {}
+  };
+  StringCanonicalizeToViewWtf16Operator kStringCanonicalizeToViewWtf16;
+
+  struct PrepareStringForGetCodeunitOperator final : public Operator {
+    PrepareStringForGetCodeunitOperator()
+        : Operator(IrOpcode::kPrepareStringForGetCodeunit,
+                   Operator::kEliminatable, "PrepareStringForGetCodeunit", 1, 1,
+                   1, 3, 1, 1) {}
+  };
+  PrepareStringForGetCodeunitOperator kPrepareStringForGetCodeunit;
+
 #endif
 
 #define SPECULATIVE_NUMBER_BINOP(Name)                                      \
@@ -1517,6 +1534,14 @@ const Operator* SimplifiedOperatorBuilder::AssertNotNull(TrapId trap_id) {
 const Operator* SimplifiedOperatorBuilder::IsNull() { return &cache_.kIsNull; }
 const Operator* SimplifiedOperatorBuilder::IsNotNull() {
   return &cache_.kIsNotNull;
+}
+
+const Operator* SimplifiedOperatorBuilder::StringCanonicalizeToViewWtf16() {
+  return &cache_.kStringCanonicalizeToViewWtf16;
+}
+
+const Operator* SimplifiedOperatorBuilder::PrepareStringForGetCodeunit() {
+  return &cache_.kPrepareStringForGetCodeunit;
 }
 
 const Operator* SimplifiedOperatorBuilder::WasmExternInternalize() {

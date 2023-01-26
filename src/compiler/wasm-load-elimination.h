@@ -64,6 +64,7 @@ class V8_EXPORT_PRIVATE WasmLoadElimination final
     HalfState const* KillField(int field_index, Node* object) const;
     HalfState const* AddField(int field_index, Node* object, Node* value) const;
     FieldOrElementValue LookupField(int field_index, Node* object) const;
+    HalfState const* KillStringOps() const;
     void Print() const;
 
    private:
@@ -84,8 +85,6 @@ class V8_EXPORT_PRIVATE WasmLoadElimination final
       map.Set(outer_key, map_copy);
     }
 
-    static void KillField(int field_index, Node* object,
-                          MachineRepresentation repr, Zone* zone);
     static void Print(const FieldInfos& infos);
     static void Print(const ElementInfos& infos);
 
@@ -120,6 +119,8 @@ class V8_EXPORT_PRIVATE WasmLoadElimination final
   Reduction ReduceWasmStructSet(Node* node);
   Reduction ReduceWasmArrayLength(Node* node);
   Reduction ReduceWasmArrayInitializeLength(Node* node);
+  Reduction ReducePrepareStringForGetCodeunit(Node* node);
+  Reduction ReduceStringCanonicalizeToViewWtf16(Node* node);
   Reduction ReduceEffectPhi(Node* node);
   Reduction ReduceStart(Node* node);
   Reduction ReduceOtherNode(Node* node);

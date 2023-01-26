@@ -270,6 +270,10 @@ class WasmGraphAssembler : public GraphAssembler {
 
   void ArrayInitializeLength(Node* array, Node* length);
 
+  Node* StringCanonicalizeToViewWtf16(Node* string);
+
+  Node* PrepareStringForGetCodeunit(Node* string);
+
   // Generic helpers.
 
   Node* HasInstanceType(Node* heap_object, InstanceType type);

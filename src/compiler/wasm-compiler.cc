@@ -39,6 +39,7 @@
 #include "src/logging/counters.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/instance-type.h"
+#include "src/objects/string.h"
 #include "src/roots/roots.h"
 #include "src/tracing/trace-event.h"
 #include "src/trap-handler/trap-handler.h"
@@ -2969,7 +2970,6 @@ Node* WasmGraphBuilder::BuildLoadExternalPointerFromObject(
     Node* object, int offset, ExternalPointerTag tag) {
 #ifdef V8_ENABLE_SANDBOX
   DCHECK_NE(tag, kExternalPointerNullTag);
-  DCHECK(!IsSharedExternalPointerType(tag));
   Node* external_pointer = gasm_->LoadFromObject(
       MachineType::Uint32(), object, wasm::ObjectAccess::ToTagged(offset));
   static_assert(kExternalPointerIndexShift > kSystemPointerSizeLog2);
@@ -2977,10 +2977,19 @@ Node* WasmGraphBuilder::BuildLoadExternalPointerFromObject(
       gasm_->Int32Constant(kExternalPointerIndexShift - kSystemPointerSizeLog2);
   Node* scaled_index = gasm_->Word32Shr(external_pointer, shift_amount);
   Node* isolate_root = BuildLoadIsolateRoot();
-  Node* table =
-      gasm_->LoadFromObject(MachineType::Pointer(), isolate_root,
-                            IsolateData::external_pointer_table_offset() +
-                                Internals::kExternalPointerTableBufferOffset);
+  Node* table;
+  if (IsSharedExternalPointerType(tag)) {
+    Node* table_address = gasm_->LoadFromObject(
+        MachineType::Pointer(), isolate_root,
+        IsolateData::shared_external_pointer_table_offset());
+    table = gasm_->LoadFromObject(MachineType::Pointer(), table_address,
+                                  Internals::kExternalPointerTableBufferOffset);
+  } else {
+    table =
+        gasm_->LoadFromObject(MachineType::Pointer(), isolate_root,
+                              IsolateData::external_pointer_table_offset() +
+                                  Internals::kExternalPointerTableBufferOffset);
+  }
   Node* decoded_ptr = gasm_->Load(MachineType::Pointer(), table, scaled_index);
   return gasm_->WordAnd(decoded_ptr, gasm_->IntPtrConstant(~tag));
 #else
@@ -6065,6 +6074,14 @@ Node* WasmGraphBuilder::StringEncodeWtf16(uint32_t memory, Node* string,
                             offset, gasm_->SmiConstant(memory));
 }
 
+Node* WasmGraphBuilder::StringCanonicalizeToViewWtf16(
+    Node* string, CheckForNull null_check, wasm::WasmCodePosition position) {
+  if (null_check == kWithNullCheck) {
+    string = AssertNotNull(string, position);
+  }
+  return gasm_->StringCanonicalizeToViewWtf16(string);
+}
+
 Node* WasmGraphBuilder::StringEncodeWtf16Array(
     Node* string, CheckForNull string_null_check, Node* array,
     CheckForNull array_null_check, Node* start,
@@ -6167,9 +6184,50 @@ Node* WasmGraphBuilder::StringViewWtf16GetCodeUnit(
   if (null_check == kWithNullCheck) {
     string = AssertNotNull(string, position);
   }
-  return gasm_->CallBuiltin(Builtin::kWasmStringViewWtf16GetCodeUnit,
-                            Operator::kNoDeopt | Operator::kNoThrow, string,
-                            offset);
+  Node* prepare = gasm_->PrepareStringForGetCodeunit(string);
+  Node* base = gasm_->Projection(0, prepare);
+  Node* base_offset = gasm_->Projection(1, prepare);
+  Node* charwidth = gasm_->Projection(2, prepare);
+
+  // Bounds check.
+  Node* length = gasm_->LoadImmutableFromObject(
+      MachineType::Int32(), string,
+      wasm::ObjectAccess::ToTagged(String::kLengthOffset));
+  TrapIfFalse(wasm::kTrapStringOffsetOutOfBounds,
+              gasm_->Uint32LessThan(offset, length), position);
+
+  auto onebyte = gasm_->MakeLabel();
+  auto bailout = gasm_->MakeLabel();
+  auto done = gasm_->MakeLabel(MachineRepresentation::kWord32);
+  // TODO(jkummerow): Unify named constant.
+  gasm_->GotoIf(gasm_->Word32Equal(charwidth, gasm_->Int32Constant(3)),
+                &bailout);
+  gasm_->GotoIf(gasm_->Word32Equal(charwidth, gasm_->Int32Constant(1)),
+                &onebyte);
+
+  // Two-byte.
+  Node* object_offset = gasm_->Int32Add(
+      gasm_->IntMul(offset, gasm_->Int32Constant(2)), base_offset);
+  Node* result = gasm_->LoadImmutableFromObject(MachineType::Uint16(), base,
+                                                object_offset);
+  gasm_->Goto(&done, result);
+
+  // One-byte.
+  gasm_->Bind(&onebyte);
+  object_offset = gasm_->Int32Add(offset, base_offset);
+  result =
+      gasm_->LoadImmutableFromObject(MachineType::Uint8(), base, object_offset);
+  gasm_->Goto(&done, result);
+
+  gasm_->Bind(&bailout);
+  gasm_->Goto(&done,
+              gasm_->CallBuiltin(Builtin::kWasmStringViewWtf16GetCodeUnit,
+                                 Operator::kPure, string, offset));
+
+  gasm_->Bind(&done);
+  // Make sure external strings' resources won't get freed prematurely.
+  gasm_->Retain(string);
+  return done.PhiAt(0);
 }
 
 Node* WasmGraphBuilder::StringViewWtf16Encode(uint32_t memory, Node* string,

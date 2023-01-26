@@ -1162,6 +1162,8 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* WasmArraySet(const wasm::ArrayType* type);
   const Operator* WasmArrayLength();
   const Operator* WasmArrayInitializeLength();
+  const Operator* StringCanonicalizeToViewWtf16();
+  const Operator* PrepareStringForGetCodeunit();
 #endif
 
   const Operator* DateNow();
