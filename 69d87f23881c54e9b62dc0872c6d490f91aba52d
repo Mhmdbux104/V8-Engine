@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "69d87f23881c54e9b62dc0872c6d490f91aba52d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b3a4ef_7bd9dec7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-26T12:21:51Z",
+      "side": 1,
+      "message": "Nice! Thanks! LGTM!",
+      "revId": "69d87f23881c54e9b62dc0872c6d490f91aba52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc6d376_d73e8242",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-26T12:21:51Z",
+      "side": 1,
+      "message": "Nit: I would follow this code convention and not use the else.\n\n```\nif (node \u003d\u003d nullptr \u0026\u0026 control-\u003eIs\u003cJumpLoop\u003e()) {\n  // Don\u0027t load new nodes at loop headers.\n  return;\n}\n\nif (node !\u003d nullptr \u0026\u0026 !node-\u003eis_loadable() \u0026\u0026 !node-\u003ehas_register()) {\n...\n```\n\nI think clang is smart enough to optimize the checks! (hopefully)",
+      "range": {
+        "startLine": 1939,
+        "startChar": 0,
+        "endLine": 1942,
+        "endChar": 63
+      },
+      "revId": "69d87f23881c54e9b62dc0872c6d490f91aba52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
