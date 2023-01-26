@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1bb5436_4fe59c82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-26T14:09:38Z",
+      "side": 1,
+      "message": "\u003e I think the DisallowGC scope in Heap::CollectGarbage covers the invocation of GarbageCollectionEpilogue as well ( https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d1682;drc\u003d13720541282ee4e649614f220ba9eea32dbbc88b;bpv\u003d1;bpt\u003d1).\n\u003e \n\nEpilogue already has an allow scope\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d1350;drc\u003d13720541282ee4e649614f220ba9eea32dbbc88b\n\n\u003e We only introduce exceptions for GC prologue+epilogues that are allowed to run JS+cause GCs. So to me it feels like we need to introduce another exception or move it out of Heap::CollectGarbage completely.\n\u003e \n\u003e To me it feels like since we need to introduce this exception anyways we may as well do that in the safepoint and report the numbers without any possible background allocation noise.\n\nWe should aim for having the least amount of exception in our GC blocks. Since we already have a block with an exception we should move this code there. \n\nRe background noise: We already dump counters with background noise in there. I don\u0027t see why CodeStats need to be more accurate.",
+      "parentUuid": "ec05444a_32abe2ea",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "9628830ff6c0791ca7d08ac1295fae8a19c56974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3d44cda6_5e4d401b",
