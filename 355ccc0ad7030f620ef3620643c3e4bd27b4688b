@@ -16,6 +16,23 @@
       "message": "Mark, is there a better way than a plain renaming?",
       "revId": "355ccc0ad7030f620ef3620643c3e4bd27b4688b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d156cedd_b20254fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-26T13:06:56Z",
+      "side": 1,
+      "message": "(FYI, the watchlist seems to work; Andreas and Mark M. were automatically CCed)",
+      "revId": "355ccc0ad7030f620ef3620643c3e4bd27b4688b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
