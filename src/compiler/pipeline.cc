@@ -95,6 +95,7 @@
 #include "src/compiler/turboshaft/recreate-schedule.h"
 #include "src/compiler/turboshaft/select-lowering-reducer.h"
 #include "src/compiler/turboshaft/simplify-tf-loops.h"
+#include "src/compiler/turboshaft/structural-optimization-reducer.h"
 #include "src/compiler/turboshaft/type-inference-reducer.h"
 #include "src/compiler/turboshaft/typed-optimizations-reducer.h"
 #include "src/compiler/turboshaft/types.h"
@@ -2030,6 +2031,18 @@ struct LateOptimizationPhase {
   }
 };
 
+struct TestPhase {
+  DECL_PIPELINE_PHASE_CONSTANTS(Test)
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    UnparkedScopeIfNeeded scope(data->broker(),
+                                v8_flags.turboshaft_trace_reduction);
+    turboshaft::OptimizationPhase<turboshaft::StructuralOptimizationReducer>::
+        Run(data->isolate(), &data->turboshaft_graph(), temp_zone,
+            data->node_origins());
+  }
+};
+
 struct MachineOperatorOptimizationPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(MachineOperatorOptimization)
 
@@ -2116,6 +2129,7 @@ struct OptimizeTurboshaftPhase {
     UnparkedScopeIfNeeded scope(data->broker(),
                                 v8_flags.turboshaft_trace_reduction);
     turboshaft::OptimizationPhase<
+        turboshaft::StructuralOptimizationReducer,
         turboshaft::LateEscapeAnalysisReducer,
         turboshaft::MemoryOptimizationReducer, turboshaft::VariableReducer,
         turboshaft::MachineOptimizationReducerSignallingNanImpossible,
@@ -3100,7 +3114,7 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   }
 
   // Optimize control flow.
-  if (v8_flags.turbo_cf_optimization) {
+  if (v8_flags.turbo_cf_optimization && !v8_flags.turboshaft) {
     Run<ControlFlowOptimizationPhase>();
     RunPrintAndVerify(ControlFlowOptimizationPhase::phase_name(), true);
   }
@@ -3149,6 +3163,10 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
 
     Run<LateOptimizationPhase>();
     Run<PrintTurboshaftGraphPhase>(LateOptimizationPhase::phase_name());
+
+    // TODO: remove
+    Run<TestPhase>();
+    Run<PrintTurboshaftGraphPhase>(TestPhase::phase_name());
 
     Run<OptimizeTurboshaftPhase>();
     Run<PrintTurboshaftGraphPhase>(OptimizeTurboshaftPhase::phase_name());
