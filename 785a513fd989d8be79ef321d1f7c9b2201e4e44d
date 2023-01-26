@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3342feaa_f98445b5",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-26T15:18:02Z",
+      "side": 1,
+      "message": "It is better to use a macro for tracing, to avoid costs for computing the trace parameters when tracing is disabled.",
+      "revId": "785a513fd989d8be79ef321d1f7c9b2201e4e44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5ebb4b_c208e433",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-26T15:18:02Z",
+      "side": 1,
+      "message": "I think this already does, no?",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 69
+      },
+      "revId": "785a513fd989d8be79ef321d1f7c9b2201e4e44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b08a07_a43d98a6",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-26T15:18:02Z",
+      "side": 1,
+      "message": "I think we should check for `Word32` equality here too.",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "785a513fd989d8be79ef321d1f7c9b2201e4e44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b31a11_9fcc142f",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-26T15:18:02Z",
+      "side": 1,
+      "message": "MachineOptimizationReducer already normalizes equality to put constants right. I think it\u0027s fine to rely on that.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 74
+      },
+      "revId": "785a513fd989d8be79ef321d1f7c9b2201e4e44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30bbc90f_f3c7bee3",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-26T15:18:02Z",
+      "side": 1,
+      "message": "Why have this parameter if it is always `true`?",
+      "range": {
+        "startLine": 187,
+        "startChar": 51,
+        "endLine": 187,
+        "endChar": 70
+      },
+      "revId": "785a513fd989d8be79ef321d1f7c9b2201e4e44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
