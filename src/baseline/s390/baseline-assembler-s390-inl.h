@@ -587,27 +587,6 @@ void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
   }
 }
 
-void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
-    Register weight, Label* skip_interrupt_label) {
-  ASM_CODE_COMMENT(masm_);
-  ScratchRegisterScope scratch_scope(this);
-  Register feedback_cell = scratch_scope.AcquireScratch();
-  LoadFunction(feedback_cell);
-  LoadTaggedPointerField(feedback_cell, feedback_cell,
-                         JSFunction::kFeedbackCellOffset);
-
-  Register interrupt_budget = scratch_scope.AcquireScratch();
-  __ LoadU32(
-      interrupt_budget,
-      FieldMemOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset));
-  // Remember to set flags as part of the add!
-  __ AddS32(interrupt_budget, interrupt_budget, weight);
-  __ StoreU32(
-      interrupt_budget,
-      FieldMemOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset));
-  if (skip_interrupt_label) __ b(ge, skip_interrupt_label);
-}
-
 void BaselineAssembler::LdaContextSlot(Register context, uint32_t index,
                                        uint32_t depth) {
   for (; depth > 0; --depth) {
@@ -712,14 +691,14 @@ void BaselineAssembler::EmitReturn(MacroAssembler* masm) {
   ASM_CODE_COMMENT(masm);
   BaselineAssembler basm(masm);
 
-  Register weight = BaselineLeaveFrameDescriptor::WeightRegister();
   Register params_size = BaselineLeaveFrameDescriptor::ParamsSizeRegister();
 
   {
     ASM_CODE_COMMENT_STRING(masm, "Update Interrupt Budget");
 
     Label skip_interrupt_label;
-    __ AddToInterruptBudgetAndJumpIfNotExceeded(weight, &skip_interrupt_label);
+    __ AddToInterruptBudgetAndJumpIfNotExceeded(-kReturnTierUpWeight,
+                                                &skip_interrupt_label);
     {
       __ masm()->SmiTag(params_size);
       __ Push(params_size, kInterpreterAccumulatorRegister);

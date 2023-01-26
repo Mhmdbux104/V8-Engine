@@ -1007,13 +1007,8 @@ InterpreterAssembler::CallRuntimeN(TNode<Uint32T> function_id,
                                    const RegListNodePair& args,
                                    int return_count);
 
-void InterpreterAssembler::UpdateInterruptBudget(TNode<Int32T> weight,
-                                                 bool backward) {
+void InterpreterAssembler::UpdateInterruptBudget(int weight) {
   Comment("[ UpdateInterruptBudget");
-
-  // Assert that the weight is positive (negative weights should be implemented
-  // as backward updates).
-  CSA_DCHECK(this, Int32GreaterThanOrEqual(weight, Int32Constant(0)));
 
   Label load_budget_from_bytecode(this), load_budget_done(this);
   TNode<JSFunction> function = CAST(LoadRegister(Register::function_closure()));
@@ -1028,28 +1023,23 @@ void InterpreterAssembler::UpdateInterruptBudget(TNode<Int32T> weight,
 
   Label done(this);
   TVARIABLE(Int32T, new_budget);
-  if (backward) {
-    // Update budget by |weight| and check if it reaches zero.
-    new_budget = Int32Sub(budget_after_bytecode, weight);
-    TNode<BoolT> condition =
-        Int32GreaterThanOrEqual(new_budget.value(), Int32Constant(0));
-    Label ok(this), interrupt_check(this, Label::kDeferred);
-    Branch(condition, &ok, &interrupt_check);
 
-    BIND(&interrupt_check);
-    // JumpLoop should do a stack check as part of the interrupt.
-    CallRuntime(bytecode() == Bytecode::kJumpLoop
-                    ? Runtime::kBytecodeBudgetInterruptWithStackCheck_Ignition
-                    : Runtime::kBytecodeBudgetInterrupt_Ignition,
-                GetContext(), function);
-    Goto(&done);
+  // Update budget by |weight| and check if it reaches zero.
+  new_budget = Int32Sub(budget_after_bytecode, weight);
+  TNode<BoolT> condition =
+      Int32GreaterThanOrEqual(new_budget.value(), Int32Constant(0));
+  Label ok(this), interrupt_check(this, Label::kDeferred);
+  Branch(condition, &ok, &interrupt_check);
 
-    BIND(&ok);
-  } else {
-    // For a forward jump, we know we only increase the interrupt budget, so
-    // no need to check if it's below zero.
-    new_budget = Int32Add(budget_after_bytecode, weight);
-  }
+  BIND(&interrupt_check);
+  // JumpLoop should do a stack check as part of the interrupt.
+  CallRuntime(bytecode() == Bytecode::kJumpLoop
+                  ? Runtime::kBytecodeBudgetInterruptWithStackCheck_Ignition
+                  : Runtime::kBytecodeBudgetInterrupt_Ignition,
+              GetContext(), function);
+  Goto(&done);
+
+  BIND(&ok);
 
   // Update budget.
   StoreObjectFieldNoWriteBarrier(
@@ -1081,7 +1071,9 @@ TNode<IntPtrT> InterpreterAssembler::Advance(TNode<IntPtrT> delta,
 void InterpreterAssembler::Jump(TNode<IntPtrT> jump_offset, bool backward) {
   DCHECK(!Bytecodes::IsStarLookahead(bytecode_, operand_scale_));
 
-  UpdateInterruptBudget(TruncateIntPtrToInt32(jump_offset), backward);
+  if (backward) {
+    UpdateInterruptBudget(kLoopIterationTierUpWeight);
+  }
   TNode<IntPtrT> new_bytecode_offset = Advance(jump_offset, backward);
   TNode<RawPtrT> target_bytecode =
       UncheckedCast<RawPtrT>(LoadBytecode(new_bytecode_offset));
@@ -1317,10 +1309,7 @@ void InterpreterAssembler::UpdateInterruptBudgetOnReturn() {
   // length of the back-edge, so we just have to correct for the non-zero offset
   // of the first bytecode.
 
-  TNode<Int32T> profiling_weight =
-      Int32Sub(TruncateIntPtrToInt32(BytecodeOffset()),
-               Int32Constant(kFirstBytecodeOffset));
-  UpdateInterruptBudget(profiling_weight, true);
+  UpdateInterruptBudget(kReturnTierUpWeight);
 }
 
 TNode<Int8T> InterpreterAssembler::LoadOsrState(

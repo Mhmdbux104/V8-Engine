@@ -378,7 +378,7 @@ constexpr auto BaselineLeaveFrameDescriptor::registers() {
     V8_TARGET_ARCH_ARM || V8_TARGET_ARCH_PPC || V8_TARGET_ARCH_PPC64 ||       \
     V8_TARGET_ARCH_S390 || V8_TARGET_ARCH_RISCV64 || V8_TARGET_ARCH_MIPS64 || \
     V8_TARGET_ARCH_LOONG64 || V8_TARGET_ARCH_RISCV32
-  return RegisterArray(ParamsSizeRegister(), WeightRegister());
+  return RegisterArray(ParamsSizeRegister());
 #else
   return DefaultRegisterArray();
 #endif

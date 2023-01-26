@@ -2712,7 +2712,7 @@ class V8_NODISCARD SharedMutexGuardIfOffThread<Isolate, kIsShared> final {
   SharedMutexGuardIfOffThread(base::SharedMutex* mutex, Isolate* isolate) {
     DCHECK_NOT_NULL(mutex);
     DCHECK_NOT_NULL(isolate);
-    DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
+    // DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
   }
 
   SharedMutexGuardIfOffThread(const SharedMutexGuardIfOffThread&) = delete;

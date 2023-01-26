@@ -1888,6 +1888,9 @@ inline std::ostream& operator<<(std::ostream& os,
 
 using FileAndLine = std::pair<const char*, int>;
 
+constexpr int kReturnTierUpWeight = 1;
+constexpr int kLoopIterationTierUpWeight = 1;
+
 #define TIERING_STATE_LIST(V)           \
   V(None, 0b000)                        \
   V(InProgress, 0b001)                  \

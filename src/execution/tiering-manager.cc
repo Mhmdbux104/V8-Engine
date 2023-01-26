@@ -181,8 +181,7 @@ int TieringManager::InterruptBudgetFor(Isolate* isolate, JSFunction function) {
 
   DCHECK(!function.has_feedback_vector());
   DCHECK(function.shared().is_compiled());
-  return function.shared().GetBytecodeArray(isolate).length() *
-         v8_flags.interrupt_budget_factor_for_feedback_allocation;
+  return v8_flags.interrupt_budget_for_feedback_allocation;
 }
 
 // static
