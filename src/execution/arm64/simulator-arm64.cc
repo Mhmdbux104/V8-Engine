@@ -76,8 +76,8 @@ bool Simulator::ProbeMemory(uintptr_t address, uintptr_t access_size) {
 #if V8_ENABLE_WEBASSEMBLY && V8_TRAP_HANDLER_SUPPORTED
   uintptr_t last_accessed_byte = address + access_size - 1;
   uintptr_t current_pc = reinterpret_cast<uintptr_t>(pc_);
-  uintptr_t landing_pad =
-      trap_handler::ProbeMemory(last_accessed_byte, current_pc);
+  uintptr_t landing_pad = trap_handler::v8_internal_Simulator_ProbeMemory(
+      last_accessed_byte, current_pc);
   if (!landing_pad) return true;
   set_pc(landing_pad);
   return false;

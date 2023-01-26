@@ -56,7 +56,8 @@ struct TEB {
 };
 
 #ifdef V8_TRAP_HANDLER_VIA_SIMULATOR
-// This is the address where we continue on a failed "ProbeMemory". It's defined
+// This is the address where we continue on a failed
+// "v8_internal_Simulator_ProbeMemory". It's defined
 // in "handler-outside-simulator.cc".
 extern "C" char v8_probe_memory_continuation[];
 #endif  // V8_TRAP_HANDLER_VIA_SIMULATOR
@@ -101,8 +102,12 @@ bool TryHandleWasmTrap(EXCEPTION_POINTERS* exception) {
   uintptr_t landing_pad = 0;
 
 #ifdef V8_TRAP_HANDLER_VIA_SIMULATOR
-  // Only handle signals triggered by the load in {ProbeMemory}.
-  if (fault_addr != reinterpret_cast<uintptr_t>(&ProbeMemory)) return false;
+  // Only handle signals triggered by the load in
+  // {v8_internal_Simulator_ProbeMemory}.
+  if (fault_addr !=
+      reinterpret_cast<uintptr_t>(&v8_internal_Simulator_ProbeMemory)) {
+    return false;
+  }
 
   // The simulated ip will be in the second parameter register (%rdx).
   uintptr_t simulated_ip = exception->ContextRecord->Rdx;

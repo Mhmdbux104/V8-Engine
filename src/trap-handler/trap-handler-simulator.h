@@ -16,9 +16,7 @@
 #error "Do only include this file on simulator builds on x64."
 #endif
 
-namespace v8 {
-namespace internal {
-namespace trap_handler {
+namespace v8::internal::trap_handler {
 
 // Probe a memory address by doing a 1-byte read from the given address. If the
 // address is not readable, this will cause a trap as usual, but the trap
@@ -28,10 +26,9 @@ namespace trap_handler {
 // is not registered as a protected instruction, the signal will be propagated
 // as usual.
 // If the read at {address} succeeds, this function returns {0} instead.
-extern "C" uintptr_t ProbeMemory(uintptr_t address, uintptr_t pc);
+extern "C" uintptr_t v8_internal_Simulator_ProbeMemory(uintptr_t address,
+                                                       uintptr_t pc);
 
-}  // namespace trap_handler
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal::trap_handler
 
 #endif  // V8_TRAP_HANDLER_TRAP_HANDLER_SIMULATOR_H_

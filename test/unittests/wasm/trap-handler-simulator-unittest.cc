@@ -64,16 +64,19 @@ class SimulatorTrapHandlerTest : public TestWithIsolate {
 
 TEST_F(SimulatorTrapHandlerTest, ProbeMemorySuccess) {
   int x = 47;
-  EXPECT_EQ(0u, ProbeMemory(reinterpret_cast<uintptr_t>(&x), kFakePc));
+  EXPECT_EQ(0u, v8_internal_Simulator_ProbeMemory(
+                    reinterpret_cast<uintptr_t>(&x), kFakePc));
 }
 
 TEST_F(SimulatorTrapHandlerTest, ProbeMemoryFailNullptr) {
   constexpr uintptr_t kNullAddress = 0;
-  EXPECT_DEATH_IF_SUPPORTED(ProbeMemory(kNullAddress, kFakePc), "");
+  EXPECT_DEATH_IF_SUPPORTED(
+      v8_internal_Simulator_ProbeMemory(kNullAddress, kFakePc), "");
 }
 
 TEST_F(SimulatorTrapHandlerTest, ProbeMemoryFailInaccessible) {
-  EXPECT_DEATH_IF_SUPPORTED(ProbeMemory(InaccessibleMemoryPtr(), kFakePc), "");
+  EXPECT_DEATH_IF_SUPPORTED(
+      v8_internal_Simulator_ProbeMemory(InaccessibleMemoryPtr(), kFakePc), "");
 }
 
 TEST_F(SimulatorTrapHandlerTest, ProbeMemoryFailWhileInWasm) {
@@ -83,7 +86,8 @@ TEST_F(SimulatorTrapHandlerTest, ProbeMemoryFailWhileInWasm) {
   CHECK(v8::V8::EnableWebAssemblyTrapHandler(kUseDefaultHandler));
 
   SetThreadInWasm();
-  EXPECT_DEATH_IF_SUPPORTED(ProbeMemory(InaccessibleMemoryPtr(), kFakePc), "");
+  EXPECT_DEATH_IF_SUPPORTED(
+      v8_internal_Simulator_ProbeMemory(InaccessibleMemoryPtr(), kFakePc), "");
 }
 
 TEST_F(SimulatorTrapHandlerTest, ProbeMemoryWithTrapHandled) {
@@ -97,7 +101,8 @@ TEST_F(SimulatorTrapHandlerTest, ProbeMemoryWithTrapHandled) {
       RegisterHandlerData(0, 128, 1, &fake_protected_instruction);
 
   SetThreadInWasm();
-  EXPECT_EQ(kFakeLandingPad, ProbeMemory(InaccessibleMemoryPtr(), kFakePc));
+  EXPECT_EQ(kFakeLandingPad, v8_internal_Simulator_ProbeMemory(
+                                 InaccessibleMemoryPtr(), kFakePc));
 
   // Reset everything.
   ResetThreadInWasm();

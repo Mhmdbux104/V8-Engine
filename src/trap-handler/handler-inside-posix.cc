@@ -136,8 +136,10 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
     uintptr_t landing_pad = 0;
 
 #ifdef V8_TRAP_HANDLER_VIA_SIMULATOR
-    // Only handle signals triggered by the load in {ProbeMemory}.
-    if (fault_addr != reinterpret_cast<uintptr_t>(&ProbeMemory)) {
+    // Only handle signals triggered by the load in
+    // {v8_internal_Simulator_ProbeMemory}.
+    if (fault_addr !=
+        reinterpret_cast<uintptr_t>(&v8_internal_Simulator_ProbeMemory)) {
       return false;
     }
 
