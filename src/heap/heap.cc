@@ -4219,6 +4219,7 @@ std::unique_ptr<v8::MeasureMemoryDelegate> Heap::MeasureMemoryDelegate(
 
 void Heap::CollectCodeStatistics() {
   TRACE_EVENT0("v8", "Heap::CollectCodeStatistics");
+  AllowGarbageCollection allow_gc;
   IgnoreLocalGCRequests ignore_gc_requests(this);
   IsolateSafepointScope safepoint_scope(this);
   MakeHeapIterable();
