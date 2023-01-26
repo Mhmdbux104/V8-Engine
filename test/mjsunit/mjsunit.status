@@ -327,6 +327,13 @@
   'code-coverage-ad-hoc': [SKIP],
   'code-coverage-precise': [SKIP],
 
+  # Unsuitable for GC stress because it interferes with the execution of
+  # FinalizationRegistry cleanup tasks or with the clearing of WeakRefs,
+  # when asynchronous GC is used.
+  'harmony/weakrefs/cleanupsome-after-unregister': [SKIP],
+  'harmony/weakrefs/finalizationregistry-independent-lifetime-multiple': [SKIP],
+  'harmony/weakrefs/unregister-many': [SKIP],
+
   # Takes too long with TF.
   'array-sort': [PASS, NO_VARIANTS],
   'regress/regress-91008': [PASS, NO_VARIANTS],
