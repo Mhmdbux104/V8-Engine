@@ -485,8 +485,7 @@ void IncrementalMarking::UpdateMarkingWorklistAfterYoungGenGC() {
       HeapObject dest = map_word.ToForwardingAddress(obj);
       USE(this);
       DCHECK_IMPLIES(marking_state->IsWhite(obj), obj.IsFreeSpaceOrFiller());
-      if (dest.InSharedWritableHeap() &&
-          !isolate()->is_shared_space_isolate()) {
+      if (dest.InSharedWritableHeap() && !isolate()->is_shared_heap_isolate()) {
         // Object got promoted into the shared heap. Drop it from the client
         // heap marking worklist.
         return false;
@@ -590,12 +589,12 @@ bool IncrementalMarking::Stop() {
 
   is_marking_ = false;
 
-  if (isolate()->has_shared_heap() && !isolate()->is_shared_space_isolate()) {
+  if (isolate()->has_shared_heap() && !isolate()->is_shared_heap_isolate()) {
     // When disabling local incremental marking in a client isolate (= worker
     // isolate), the marking barrier needs to stay enabled when incremental
     // marking in the shared heap is running.
     const bool is_marking = isolate()
-                                ->shared_space_isolate()
+                                ->shared_heap_isolate()
                                 ->heap()
                                 ->incremental_marking()
                                 ->IsMajorMarking();

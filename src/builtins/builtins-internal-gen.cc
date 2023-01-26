@@ -457,7 +457,7 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     // always used when no shared heap exists.
     GotoIfNot(UsesSharedHeap(), &local_object_and_value);
 
-    // From the point-of-view of the shared space isolate (= the main isolate)
+    // From the point-of-view of the shared heap isolate (= the main isolate)
     // shared heap objects are just local objects.
     GotoIf(IsSharedSpaceIsolate(), &local_object_and_value);
 

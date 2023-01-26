@@ -110,7 +110,7 @@ int WriteBarrier::MarkingFromCode(Address raw_host, Address raw_slot) {
 
   // We will only reach local objects here while incremental marking in the
   // current isolate is enabled. However, we might still reach objects in the
-  // shared space but only from the shared space isolate (= the main isolate).
+  // shared space but only from the shared heap isolate (= the main isolate).
   MarkingBarrier* barrier = CurrentMarkingBarrier(host);
   DCHECK_IMPLIES(host.InSharedWritableHeap(),
                  barrier->heap()->isolate()->is_shared_heap_isolate());
@@ -134,7 +134,7 @@ int WriteBarrier::SharedMarkingFromCode(Address raw_host, Address raw_slot) {
   Heap* heap = MemoryChunk::FromHeapObject(host)->heap();
   DCHECK(heap->incremental_marking()->IsMarking());
   Isolate* isolate = heap->isolate();
-  DCHECK(isolate->is_shared_space_isolate());
+  DCHECK(isolate->is_shared_heap_isolate());
 
   // The shared marking barrier will only be reached from client isolates (=
   // worker isolates).

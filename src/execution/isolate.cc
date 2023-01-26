@@ -4115,14 +4115,14 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
       owns_shareable_data_ = false;
     } else {
       process_wide_shared_space_isolate_ = this;
-      is_shared_space_isolate_ = true;
+      is_shared_heap_isolate_ = true;
       DCHECK(owns_shareable_data_);
     }
 
     attach_to_shared_space_isolate = process_wide_shared_space_isolate_;
   }
 
-  CHECK_IMPLIES(is_shared_space_isolate_, V8_CAN_CREATE_SHARED_HEAP_BOOL);
+  CHECK_IMPLIES(is_shared_heap_isolate_, V8_CAN_CREATE_SHARED_HEAP_BOOL);
 
   stress_deopt_count_ = v8_flags.deopt_every_n_times;
   force_slow_path_ = v8_flags.force_slow_path;
@@ -4157,7 +4157,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   interpreter_ = new interpreter::Interpreter(this);
   bigint_processor_ = bigint::Processor::New(new BigIntPlatform(this));
 
-  if (is_shared_space_isolate_) {
+  if (is_shared_heap_isolate_) {
     global_safepoint_ = std::make_unique<GlobalSafepoint>(this);
   }
 
@@ -4215,7 +4215,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   isolate_data_.is_shared_space_isolate_flag_ = is_shared_heap_isolate();
   isolate_data_.uses_shared_heap_flag_ = has_shared_heap();
 
-  if (attach_to_shared_space_isolate && !is_shared_space_isolate() &&
+  if (attach_to_shared_space_isolate && !is_shared_heap_isolate() &&
       attach_to_shared_space_isolate->heap()
           ->incremental_marking()
           ->IsMajorMarking()) {
@@ -4240,7 +4240,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   } else {
     // Only refer to shared string table after attaching to the shared isolate.
     DCHECK(has_shared_heap());
-    DCHECK(!is_shared_space_isolate());
+    DCHECK(!is_shared_heap_isolate());
     string_table_ = shared_heap_isolate()->string_table_;
     string_forwarding_table_ = shared_heap_isolate()->string_forwarding_table_;
   }
@@ -5977,21 +5977,21 @@ Address Isolate::store_to_stack_count_address(const char* function_name) {
   return reinterpret_cast<Address>(&map[name].second);
 }
 
-void Isolate::AttachToSharedSpaceIsolate(Isolate* shared_space_isolate) {
-  DCHECK(!shared_space_isolate_.has_value());
-  shared_space_isolate_ = shared_space_isolate;
-  if (shared_space_isolate) {
-    shared_space_isolate->global_safepoint()->AppendClient(this);
+void Isolate::AttachToSharedSpaceIsolate(Isolate* shared_heap_isolate) {
+  DCHECK(!shared_heap_isolate_.has_value());
+  shared_heap_isolate_ = shared_heap_isolate;
+  if (shared_heap_isolate) {
+    shared_heap_isolate->global_safepoint()->AppendClient(this);
   }
 }
 
 void Isolate::DetachFromSharedSpaceIsolate() {
-  DCHECK(shared_space_isolate_.has_value());
-  Isolate* shared_space_isolate = shared_space_isolate_.value();
-  if (shared_space_isolate) {
-    shared_space_isolate->global_safepoint()->RemoveClient(this);
+  DCHECK(shared_heap_isolate_.has_value());
+  Isolate* shared_heap_isolate = shared_heap_isolate_.value();
+  if (shared_heap_isolate) {
+    shared_heap_isolate->global_safepoint()->RemoveClient(this);
   }
-  shared_space_isolate_.reset();
+  shared_heap_isolate_.reset();
 }
 
 #ifdef V8_COMPRESS_POINTERS

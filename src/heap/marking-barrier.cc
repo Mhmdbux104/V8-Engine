@@ -32,7 +32,7 @@ MarkingBarrier::MarkingBarrier(LocalHeap* local_heap)
       marking_state_(isolate()),
       is_main_thread_barrier_(local_heap->is_main_thread()),
       uses_shared_heap_(isolate()->has_shared_heap()),
-      is_shared_space_isolate_(isolate()->is_shared_space_isolate()) {}
+      is_shared_heap_isolate_(isolate()->is_shared_heap_isolate()) {}
 
 MarkingBarrier::~MarkingBarrier() { DCHECK(typed_slots_map_.empty()); }
 
@@ -52,9 +52,9 @@ void MarkingBarrier::WriteWithoutHost(HeapObject value) {
   DCHECK(is_main_thread_barrier_);
   DCHECK(is_activated_);
 
-  // Without a shared heap and on the shared space isolate (= main isolate) all
+  // Without a shared heap and on the shared heap isolate (= main isolate) all
   // objects are considered local.
-  if (V8_UNLIKELY(uses_shared_heap_) && !is_shared_space_isolate_) {
+  if (V8_UNLIKELY(uses_shared_heap_) && !is_shared_heap_isolate_) {
     // On client isolates (= worker isolates) shared values can be ignored.
     if (value.InSharedWritableHeap()) {
       return;
@@ -122,7 +122,7 @@ void MarkingBarrier::Write(DescriptorArray descriptor_array,
 
   if (V8_UNLIKELY(uses_shared_heap_) &&
       descriptor_array.InSharedWritableHeap()) {
-    if (is_shared_space_isolate_) {
+    if (is_shared_heap_isolate_) {
       gc_epoch = major_collector_->epoch();
     } else {
       gc_epoch = isolate()

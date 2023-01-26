@@ -98,7 +98,7 @@ class MarkingBarrier {
   bool is_activated_ = false;
   const bool is_main_thread_barrier_;
   const bool uses_shared_heap_;
-  const bool is_shared_space_isolate_;
+  const bool is_shared_heap_isolate_;
   MarkingBarrierType marking_barrier_type_ = MarkingBarrierType::kMajor;
 };
 

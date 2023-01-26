@@ -2333,9 +2333,9 @@ bool Heap::CollectGarbageShared(LocalHeap* local_heap,
   CHECK(deserialization_complete());
   DCHECK(isolate()->has_shared_heap());
 
-  Isolate* shared_space_isolate = isolate()->shared_space_isolate();
-  return shared_space_isolate->heap()->CollectGarbageFromAnyThread(local_heap,
-                                                                   gc_reason);
+  Isolate* shared_heap_isolate = isolate()->shared_heap_isolate();
+  return shared_heap_isolate->heap()->CollectGarbageFromAnyThread(local_heap,
+                                                                  gc_reason);
 }
 
 bool Heap::CollectGarbageFromAnyThread(LocalHeap* local_heap,
@@ -3499,7 +3499,7 @@ void Heap::MakeHeapIterable() {
     local_heap->MakeLinearAllocationAreaIterable();
   });
 
-  if (isolate()->is_shared_space_isolate()) {
+  if (isolate()->is_shared_heap_isolate()) {
     isolate()->global_safepoint()->IterateClientIsolates([](Isolate* client) {
       client->heap()->MakeSharedLinearAllocationAreasIterable();
     });
@@ -3521,7 +3521,7 @@ void Heap::FreeLinearAllocationAreas() {
   safepoint()->IterateLocalHeaps(
       [](LocalHeap* local_heap) { local_heap->FreeLinearAllocationArea(); });
 
-  if (isolate()->is_shared_space_isolate()) {
+  if (isolate()->is_shared_heap_isolate()) {
     isolate()->global_safepoint()->IterateClientIsolates([](Isolate* client) {
       client->heap()->FreeSharedLinearAllocationAreas();
     });
@@ -5519,7 +5519,7 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
   space_[CODE_SPACE] = std::make_unique<CodeSpace>(this);
   code_space_ = static_cast<CodeSpace*>(space_[CODE_SPACE].get());
 
-  if (isolate()->is_shared_space_isolate()) {
+  if (isolate()->is_shared_heap_isolate()) {
     space_[SHARED_SPACE] = std::make_unique<SharedSpace>(this);
     shared_space_ = static_cast<SharedSpace*>(space_[SHARED_SPACE].get());
   }
@@ -5531,7 +5531,7 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
   code_lo_space_ =
       static_cast<CodeLargeObjectSpace*>(space_[CODE_LO_SPACE].get());
 
-  if (isolate()->is_shared_space_isolate()) {
+  if (isolate()->is_shared_heap_isolate()) {
     space_[SHARED_LO_SPACE] = std::make_unique<SharedLargeObjectSpace>(this);
     shared_lo_space_ =
         static_cast<SharedLargeObjectSpace*>(space_[SHARED_LO_SPACE].get());
@@ -5606,8 +5606,8 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
   }
 #endif  // V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
 
-  if (isolate()->shared_space_isolate()) {
-    Heap* heap = isolate()->shared_space_isolate()->heap();
+  if (isolate()->shared_heap_isolate()) {
+    Heap* heap = isolate()->shared_heap_isolate()->heap();
 
     shared_space_allocator_ = std::make_unique<ConcurrentAllocator>(
         main_thread_local_heap(), heap->shared_space_,

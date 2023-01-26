@@ -628,7 +628,7 @@ Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
       is_incremental_marking_(heap->incremental_marking()->IsMarking()),
       is_compacting_(heap->incremental_marking()->IsCompacting()),
       shared_string_table_(shared_old_allocator_.get() != nullptr),
-      mark_shared_heap_(heap->isolate()->is_shared_space_isolate()),
+      mark_shared_heap_(heap->isolate()->is_shared_heap_isolate()),
       shortcut_strings_(!heap->IsGCWithStack() ||
                         v8_flags.shortcut_strings_with_stack) {}
 

@@ -17,7 +17,7 @@ void MarkingBarrier::MarkValue(HeapObject host, HeapObject value) {
   DCHECK(IsCurrentMarkingBarrier(host));
   DCHECK(is_activated_ || shared_heap_worklist_.has_value());
 
-  DCHECK_IMPLIES(!value.InSharedWritableHeap() || is_shared_space_isolate_,
+  DCHECK_IMPLIES(!value.InSharedWritableHeap() || is_shared_heap_isolate_,
                  !marking_state_.IsImpossible(value));
 
   // Host may have an impossible markbit pattern if manual allocation folding
@@ -31,7 +31,7 @@ void MarkingBarrier::MarkValue(HeapObject host, HeapObject value) {
   // When shared heap isn't enabled all objects are local, we can just run the
   // local marking barrier. Also from the point-of-view of the shared space
   // isolate (= main isolate) also shared objects are considered local.
-  if (V8_UNLIKELY(uses_shared_heap_) && !is_shared_space_isolate_) {
+  if (V8_UNLIKELY(uses_shared_heap_) && !is_shared_heap_isolate_) {
     // Check whether incremental marking is enabled for that object's space.
     if (!MemoryChunk::FromHeapObject(host)->IsMarking()) {
       return;
@@ -47,8 +47,8 @@ void MarkingBarrier::MarkValue(HeapObject host, HeapObject value) {
     }
   }
 
-  DCHECK_IMPLIES(host.InSharedWritableHeap(), is_shared_space_isolate_);
-  DCHECK_IMPLIES(value.InSharedWritableHeap(), is_shared_space_isolate_);
+  DCHECK_IMPLIES(host.InSharedWritableHeap(), is_shared_heap_isolate_);
+  DCHECK_IMPLIES(value.InSharedWritableHeap(), is_shared_heap_isolate_);
 
   DCHECK(is_activated_);
   MarkValueLocal(value);
@@ -59,7 +59,7 @@ void MarkingBarrier::MarkValueShared(HeapObject value) {
   DCHECK(value.InSharedHeap());
 
   // We should only reach this on client isolates (= worker isolates).
-  DCHECK(!is_shared_space_isolate_);
+  DCHECK(!is_shared_heap_isolate_);
   DCHECK(shared_heap_worklist_.has_value());
 
   // Mark shared object and push it onto shared heap worklist.

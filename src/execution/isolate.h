@@ -1698,7 +1698,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   std::vector<Object>* startup_object_cache() { return &startup_object_cache_; }
 
-  // When there is a shared space (i.e. when this is a client Isolate), the
+  // When there is a shared heap (i.e. when this is a client Isolate), the
   // shared heap object cache holds objects in shared among Isolates. Otherwise
   // this object cache is per-Isolate like the startup object cache.
   std::vector<Object>* shared_heap_object_cache() {
@@ -1975,23 +1975,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     using IsDebugActive = HasAsyncEventDelegate::Next<bool, 1>;
   };
 
-  bool is_shared_space_isolate() const { return is_shared_space_isolate_; }
-  Isolate* shared_space_isolate() const {
-    return shared_space_isolate_.value();
-  }
+  bool is_shared_heap_isolate() const { return is_shared_heap_isolate_; }
+  Isolate* shared_heap_isolate() const { return shared_heap_isolate_.value(); }
 
   // Returns true when this isolate supports allocation in shared spaces.
-  bool has_shared_heap() const { return shared_space_isolate(); }
-
-  // Returns the isolate that owns the shared spaces.
-  Isolate* shared_heap_isolate() const {
-    DCHECK(has_shared_heap());
-    Isolate* isolate = shared_space_isolate();
-    DCHECK_NOT_NULL(isolate);
-    return isolate;
-  }
-
-  bool is_shared_heap_isolate() const { return is_shared_space_isolate(); }
+  bool has_shared_heap() const { return shared_heap_isolate(); }
 
   GlobalSafepoint* global_safepoint() const { return global_safepoint_.get(); }
 
@@ -2002,7 +1990,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // TODO(pthier): Unify with owns_shareable_data() once the flag
   // --shared-string-table is removed.
   bool OwnsStringTables() {
-    return !v8_flags.shared_string_table || is_shared_space_isolate();
+    return !v8_flags.shared_string_table || is_shared_heap_isolate();
   }
 
 #if USE_SIMULATOR
@@ -2138,7 +2126,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // These methods add/remove the isolate to/from the list of clients in the
   // shared isolate. Isolates in the client list need to participate in a global
   // safepoint.
-  void AttachToSharedSpaceIsolate(Isolate* shared_space_isolate);
+  void AttachToSharedSpaceIsolate(Isolate* shared_heap_isolate);
   void DetachFromSharedSpaceIsolate();
 
   // This class contains a collection of data accessible from both C++ runtime
@@ -2147,7 +2135,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   IsolateData isolate_data_;
 
   // Set to true if this isolate is used as main isolate with a shared space.
-  bool is_shared_space_isolate_{false};
+  bool is_shared_heap_isolate_{false};
 
   std::unique_ptr<IsolateAllocator> isolate_allocator_;
   Heap heap_;
@@ -2446,8 +2434,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   base::Mutex thread_data_table_mutex_;
   ThreadDataTable thread_data_table_;
 
-  // Stores the isolate containing the shared space.
-  base::Optional<Isolate*> shared_space_isolate_;
+  // Stores the isolate containing the shared heap.
+  base::Optional<Isolate*> shared_heap_isolate_;
 
 #ifdef V8_COMPRESS_POINTERS
   // The external pointer handle to the Isolate's main thread's WaiterQueueNode.
