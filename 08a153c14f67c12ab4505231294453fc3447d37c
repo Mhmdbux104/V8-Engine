@@ -16,6 +16,69 @@
       "message": "PTAL; I modified the test to share more code with the non-atomic version, and I fixed the zero-extension assert. We now pass down to the assembler whether the offset is a 64-bit value or not, and use that to decide whether it needs to be zero-extended. We could decide that that\u0027s not worth it, but as we had bugs in that part before, I would prefer to keep them.",
       "revId": "08a153c14f67c12ab4505231294453fc3447d37c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "381e3bd1_ec327134",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-26T18:21:42Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "08a153c14f67c12ab4505231294453fc3447d37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dec19cf_bda8e9c8",
+        "filename": "test/mjsunit/wasm/memory64.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-26T18:21:42Z",
+      "side": 1,
+      "message": "Does the test still pass if you use `2` here? 😊",
+      "range": {
+        "startLine": 64,
+        "startChar": 22,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "08a153c14f67c12ab4505231294453fc3447d37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dca4f88_47d40e06",
+        "filename": "test/mjsunit/wasm/memory64.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-26T18:21:42Z",
+      "side": 1,
+      "message": "`+` does not concatenate Arrays in JavaScript. It converts them both to strings and then concatenates those; the `for`-loop below will then iterate over the characters of this string. Use `[...].concat(Array.from(...))` instead.",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 5
+      },
+      "revId": "08a153c14f67c12ab4505231294453fc3447d37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
