@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "045fda14_73b87014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-26T12:18:05Z",
+      "side": 1,
+      "message": "With this full CL, I cannot reliably measure a wall clock difference anymore (20 repetitions on an x64 workstation, single threaded). `perf stat` reports consistently -0.5% executed instructions (stddev \u003c0.0001%), but not sure whether that is enough to warrant it.",
+      "parentUuid": "aa6c271d_f24efe61",
+      "revId": "01d475e6467a14b01a83beec657ad03b43b8738b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a080447d_d6905ed5",
