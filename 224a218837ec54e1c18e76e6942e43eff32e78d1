@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb7e809_20bd76df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-26T12:33:18Z",
+      "side": 1,
+      "message": "Thanks Jakob!",
+      "revId": "224a218837ec54e1c18e76e6942e43eff32e78d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01e50715_e6ecb3ce",
@@ -52,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad44158_8154158d",
+        "filename": "src/codegen/s390/constants-s390.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-26T12:33:18Z",
+      "side": 1,
+      "message": "This is how they\u0027ve done for Sparkplug and Liftoff. They use the same condition, but a different instruction, something like (ppc):\n```\n        if (use_signed) {\n          CmpS32(lhs, rhs);\n        } else {\n          CmpU32(lhs, rhs);\n        }\n```",
+      "parentUuid": "01e50715_e6ecb3ce",
+      "revId": "224a218837ec54e1c18e76e6942e43eff32e78d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f142a76_f9b98872",
@@ -65,6 +100,24 @@
       "writtenOn": "2023-01-26T12:12:46Z",
       "side": 1,
       "message": "What about making this an enum class instead of the rename?",
+      "revId": "224a218837ec54e1c18e76e6942e43eff32e78d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf1a1dd8_8661e680",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-26T12:33:18Z",
+      "side": 1,
+      "message": "I initially did this, but the code uses WaitReturnValue as an int. I would need to change more lines that I wanted to.",
+      "parentUuid": "7f142a76_f9b98872",
       "revId": "224a218837ec54e1c18e76e6942e43eff32e78d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
