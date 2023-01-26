@@ -16,6 +16,46 @@
       "message": "PTAL, thanks",
       "revId": "a5399caa6cf53ba528e9d490051df69fbe553ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ccbd7e_e9af9e15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-26T15:15:33Z",
+      "side": 1,
+      "message": "LGTM, fun stuff! :D",
+      "revId": "a5399caa6cf53ba528e9d490051df69fbe553ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6cf6016_8bd8a246",
+        "filename": "src/compiler/redundancy-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-01-26T15:15:33Z",
+      "side": 1,
+      "message": "As mentioned offline, you probably need to use the graph\u0027s MachineOperatorBuilder instead of creating one in the temporary zone ;)",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "a5399caa6cf53ba528e9d490051df69fbe553ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
