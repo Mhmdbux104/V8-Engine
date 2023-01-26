@@ -50,6 +50,60 @@
       "message": "Not sure if removing the variable is the right call... at least with other (non-objects) we get ok messages.\nMaybe you could special case Object.prototype in and print that as a string?",
       "revId": "e3895e83ee7d951ead30f1884ac7e8c385739daf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecdc4a68_f7f2c686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-01-26T21:26:09Z",
+      "side": 1,
+      "message": "I\u0027ll take a look!",
+      "parentUuid": "5115c5cf_c1e0af9d",
+      "revId": "e3895e83ee7d951ead30f1884ac7e8c385739daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "314ba0af_9bca37ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-01-26T21:26:09Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "f76fe916_688588fe",
+      "revId": "e3895e83ee7d951ead30f1884ac7e8c385739daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b59a2d_2f27b066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-01-26T21:26:09Z",
+      "side": 1,
+      "message": "Maybe you could special case Object.prototype in and print that as a string?\n\n\nHow can I do that? I need some guidance to achieve that",
+      "parentUuid": "6d9e3e50_45ebcf08",
+      "revId": "e3895e83ee7d951ead30f1884ac7e8c385739daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
