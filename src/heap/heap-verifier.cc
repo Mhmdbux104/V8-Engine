@@ -286,10 +286,9 @@ void HeapVerification::Verify() {
   CHECK(heap()->HasBeenSetUp());
   AllowGarbageCollection allow_gc;
   IgnoreLocalGCRequests ignore_gc_requests(heap());
-  SafepointKind safepoint_kind =
-      v8_flags.shared_space && isolate()->is_shared_heap_isolate()
-          ? SafepointKind::kGlobal
-          : SafepointKind::kIsolate;
+  SafepointKind safepoint_kind = isolate()->is_shared_heap_isolate()
+                                     ? SafepointKind::kGlobal
+                                     : SafepointKind::kIsolate;
   SafepointScope safepoint_scope(isolate(), safepoint_kind);
   HandleScope scope(isolate());
 
@@ -702,28 +701,6 @@ void HeapVerifier::VerifyHeap(Heap* heap) {
 void HeapVerifier::VerifyReadOnlyHeap(Heap* heap) {
   HeapVerification verifier(heap);
   verifier.VerifyReadOnlyHeap();
-}
-
-// static
-void HeapVerifier::VerifySharedHeap(Heap* heap, Isolate* initiator) {
-  DCHECK(heap->IsShared());
-  Isolate* isolate = heap->isolate();
-
-  // Stop all client isolates attached to this isolate.
-  GlobalSafepointScope global_safepoint(initiator);
-
-  // Migrate shared isolate to the main thread of the initiator isolate.
-  v8::Locker locker(reinterpret_cast<v8::Isolate*>(isolate));
-  v8::Isolate::Scope isolate_scope(reinterpret_cast<v8::Isolate*>(isolate));
-
-  DCHECK_NOT_NULL(isolate->global_safepoint());
-
-  // Free all shared LABs to make the shared heap iterable.
-  isolate->global_safepoint()->IterateClientIsolates([](Isolate* client) {
-    client->heap()->FreeSharedLinearAllocationAreas();
-  });
-
-  HeapVerifier::VerifyHeap(heap);
 }
 
 // static
