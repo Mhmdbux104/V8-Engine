@@ -48,6 +48,7 @@ class MaglevCompilationUnit;
 class MaglevGraphLabeller;
 class MaglevVregAllocationState;
 class CompactInterpreterFrameState;
+class MergePointInterpreterFrameState;
 
 // Nodes are either
 // 1. side-effecting or value-holding SSA nodes in the body of basic blocks, or
@@ -182,7 +183,9 @@ class CompactInterpreterFrameState;
   V(GetKeyedGeneric)                         \
   V(SetKeyedGeneric)                         \
   V(DefineKeyedOwnGeneric)                   \
-  V(Phi)                                     \
+  V(GenericPhi)                              \
+  V(TaggedPhi)                               \
+  V(Int32Phi)                                \
   V(RegisterInput)                           \
   V(CheckedSmiTagInt32)                      \
   V(CheckedSmiTagUint32)                     \
@@ -231,6 +234,7 @@ class CompactInterpreterFrameState;
   V(GapMove)
 
 #define NODE_LIST(V)                  \
+  V(Dead)                             \
   V(AssertInt32)                      \
   V(CheckDynamicValue)                \
   V(CheckInt32IsSmi)                  \
@@ -1010,6 +1014,9 @@ constexpr const T* ObjectPtrBeforeAddress(const void* address) {
 
 }  // namespace detail
 
+// Forward declaration
+class Phi;
+
 class NodeBase : public ZoneObject {
  private:
   // Bitfield specification.
@@ -1099,8 +1106,14 @@ class NodeBase : public ZoneObject {
   }
   template <class T>
   constexpr T* TryCast() {
-    return Is<T>() ? static_cast<T*>(this) : nullptr;
+    if constexpr (std::is_same_v<T, Phi>) {
+      return TryCastPhi();
+    } else {
+      return Is<T>() ? static_cast<T*>(this) : nullptr;
+    }
   }
+
+  constexpr Phi* TryCastPhi();
 
   constexpr bool has_inputs() const { return input_count() > 0; }
   constexpr int input_count() const {
@@ -1200,6 +1213,21 @@ class NodeBase : public ZoneObject {
         snapshot;
   }
 
+  void set_input(int index, ValueNode* node) {
+    new (&input(index)) Input(node);
+  }
+
+  void kill(ValueNode* forwarding_value) {
+    // We nuke all of the existing properties (can_deopt, is_call, etc)
+    bitfield_ = 0;
+    // And create fresh properties.
+    bitfield_ = InputCountField::update(bitfield_, 1);
+    set_input(0, forwarding_value);
+    std::cout << "Before changing the opcode: " << opcode() << "\n";
+    bitfield_ = OpcodeField::update(bitfield_, Opcode::kDead);
+    std::cout << "After changing the opcode: " << opcode() << "\n";
+  }
+
  protected:
   explicit NodeBase(uint64_t bitfield) : bitfield_(bitfield) {}
 
@@ -1216,15 +1244,11 @@ class NodeBase : public ZoneObject {
     return reinterpret_cast<Address>(last_input());
   }
 
-  void set_input(int index, ValueNode* node) {
-    new (&input(index)) Input(node);
-  }
-
   // For nodes that don't have data past the input, allow trimming the input
   // count. This is used by Phis to reduce inputs when merging in dead control
   // flow.
   void reduce_input_count() {
-    DCHECK_EQ(opcode(), Opcode::kPhi);
+    DCHECK(opcode() == Opcode::kTaggedPhi || opcode() == Opcode::kInt32Phi);
     DCHECK(!properties().can_lazy_deopt());
     DCHECK(!properties().can_eager_deopt());
     bitfield_ = InputCountField::update(bitfield_, input_count() - 1);
@@ -1399,6 +1423,8 @@ class ValueNode : public Node {
 
   bool is_spilled() const { return spill_or_hint_.IsAnyStackSlot(); }
 
+  bool IsPhi() const { return Is<TaggedPhi>() || Is<Int32Phi>(); }
+
   void SetNoSpillOrHint();
   void SetConstantLocation();
 
@@ -1453,6 +1479,7 @@ class ValueNode : public Node {
   bool has_valid_live_range() const { return end_id_ != 0; }
   LiveRange live_range() const { return {start_id(), end_id_}; }
   NodeIdT next_use() const { return next_use_; }
+  NodeIdT end_id() const { return end_id_; }
 
   // The following metods should only be used during register allocation, to
   // mark the _current_ state of this Node according to the register allocator.
@@ -4831,11 +4858,29 @@ class ConstantGapMove : public FixedInputNodeT<0, ConstantGapMove> {
   compiler::AllocatedOperand target_;
 };
 
+class Dead : public NodeT<Dead> {
+  using Base = NodeT<Dead>;
+
+ public:
+  Dead(uint64_t bitfield, ValueNode* forwarding_value)
+      : Base(bitfield), forwarding_value_(forwarding_value) {}
+
+  ValueNode* forwarding_value() const { return forwarding_value_; }
+
+  void VerifyInputs(MaglevGraphLabeller* graph_labeller) const {}
+  void SetValueLocationConstraints() {}
+  void GenerateCode(MaglevAssembler*, const ProcessingState&) {}
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  ValueNode* forwarding_value_;
+};
+
 // TODO(verwaest): It may make more sense to buffer phis in merged_states until
 // we set up the interpreter frame state for code generation. At that point we
 // can generate correctly-sized phis.
-class Phi : public ValueNodeT<Phi> {
-  using Base = ValueNodeT<Phi>;
+class Phi : public ValueNode {
+  using Base = ValueNode;
 
  public:
   using List = base::ThreadedList<Phi>;
@@ -4852,7 +4897,10 @@ class Phi : public ValueNodeT<Phi> {
 
   bool is_exception_phi() const { return input_count() == 0; }
 
-  void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
+  bool is_ready() const { return ready_; }
+  void set_ready() { ready_ = true; }
+
+  // TODO: implement VerifyInputs & PrinParams for specialized Phis?
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
@@ -4863,7 +4911,65 @@ class Phi : public ValueNodeT<Phi> {
   const interpreter::Register owner_;
   Phi* next_ = nullptr;
   const int merge_offset_;
+  bool ready_ = false;
   friend base::ThreadedListTraits<Phi>;
+};
+
+// TODO(dmercadier): document GenericPhi/TaggedPhi/Int32Phi.
+class TaggedPhi : public Phi {
+ public:
+  TaggedPhi(uint64_t bitfield, interpreter::Register owner, int merge_offset)
+      : Phi(bitfield, owner, merge_offset) {}
+
+  static constexpr OpProperties kProperties = OpProperties::TaggedValue();
+
+  void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+};
+
+// TODO(dm): record whether this node is SafeSmi or not.
+class Int32Phi : public Phi {
+ public:
+  Int32Phi(uint64_t bitfield, interpreter::Register owner, int merge_offset)
+      : Phi(bitfield, owner, merge_offset) {}
+
+  static constexpr OpProperties kProperties = OpProperties::Int32();
+
+  void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+};
+
+class GenericPhi : public Phi {
+ public:
+  GenericPhi(uint64_t bitfield, interpreter::Register owner, int merge_offset,
+             MergePointInterpreterFrameState* state)
+      : Phi(bitfield, owner, merge_offset), state_(state) {}
+
+  TaggedPhi* tagged_alternative() { return tagged_alternative_; }
+  Int32Phi* int32_alternative() { return int32_alternative_; }
+
+  void set_tagged_alternative(TaggedPhi* tagged) {
+    tagged_alternative_ = tagged;
+  }
+  void set_int32_alternative(Int32Phi* int32) { int32_alternative_ = int32; }
+
+  bool has_tagged_alternative() { return tagged_alternative_ != nullptr; }
+  bool has_int32_alternative() { return int32_alternative_ != nullptr; }
+
+  MergePointInterpreterFrameState* state() { return state_; }
+
+  void VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+    UNREACHABLE();
+  }
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+
+ private:
+  TaggedPhi* tagged_alternative_ = nullptr;
+  Int32Phi* int32_alternative_ = nullptr;
+  MergePointInterpreterFrameState* state_ = nullptr;
 };
 
 class Call : public ValueNodeT<Call> {
@@ -5936,6 +6042,12 @@ class BranchIfReferenceCompare
  private:
   Operation operation_;
 };
+
+inline constexpr Phi* NodeBase::TryCastPhi() {
+  return Is<TaggedPhi>()  ? static_cast<Phi*>(this)
+         : Is<Int32Phi>() ? static_cast<Phi*>(this)
+                          : nullptr;
+}
 
 }  // namespace maglev
 }  // namespace internal

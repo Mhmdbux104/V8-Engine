@@ -325,9 +325,15 @@ void UnsafeSmiTag::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
   CheckValueInputIsWord32(this, 0, graph_labeller);
 }
 
-void Phi::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+void TaggedPhi::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
   for (int i = 0; i < input_count(); i++) {
     CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
+  }
+}
+
+void Int32Phi::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  for (int i = 0; i < input_count(); i++) {
+    CheckValueInputIs(this, i, ValueRepresentation::kInt32, graph_labeller);
   }
 }
 
@@ -610,20 +616,44 @@ void Deopt::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   __ EmitEagerDeopt(this, reason());
 }
 
-void Phi::SetValueLocationConstraints() {
+void TaggedPhi::SetValueLocationConstraints() {
   for (Input& input : *this) {
     UseAny(input);
   }
 
-  // We have to pass a policy for the result, but it is ignored during register
-  // allocation. See StraightForwardRegisterAllocator::AllocateRegisters which
-  // has special handling for Phis.
+  // We have to pass a policy for the result, but it is ignored during
+  // register allocation. See
+  // StraightForwardRegisterAllocator::AllocateRegisters which has special
+  // handling for Phis.
   static const compiler::UnallocatedOperand::ExtendedPolicy kIgnoredPolicy =
       compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT;
 
   result().SetUnallocated(kIgnoredPolicy, kNoVreg);
 }
-void Phi::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {}
+void TaggedPhi::GenerateCode(MaglevAssembler*, const ProcessingState&) {}
+
+void Int32Phi::SetValueLocationConstraints() {
+  for (Input& input : *this) {
+    UseAny(input);
+  }
+  DefineAsRegister(this);
+}
+void Int32Phi::GenerateCode(MaglevAssembler*, const ProcessingState&) {}
+
+void GenericPhi::SetValueLocationConstraints() { UNREACHABLE(); }
+void GenericPhi::GenerateCode(MaglevAssembler*, const ProcessingState&) {
+  UNREACHABLE();
+}
+
+void Phi::SetValueLocationConstraints() {
+  if (Is<TaggedPhi>()) {
+    Cast<TaggedPhi>()->SetValueLocationConstraints();
+  } else {
+    DCHECK(Is<Int32Phi>());
+    Cast<Int32Phi>()->SetValueLocationConstraints();
+  }
+}
+void Phi::GenerateCode(MaglevAssembler*, const ProcessingState&) {}
 
 namespace {
 
