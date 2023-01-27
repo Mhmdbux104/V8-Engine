@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de8e9d4_6dd108e1",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-27T16:33:41Z",
+      "side": 1,
+      "message": "Yes, `NextSpillOffset` calls `NeedsAlignment(kind)`, and that\u0027s always false for i32 and i64. Documenting this here would not be helpful long-term IMO, as such comments get outdated pretty quickly.",
+      "parentUuid": "3a9ad50d_742ed444",
+      "revId": "11ba789a4fba3b6122b4346cce0c3b20ce3e66e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b57c9a5_9a342057",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "973457f8_263a0968",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-27T16:33:41Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "4b57c9a5_9a342057",
+      "revId": "11ba789a4fba3b6122b4346cce0c3b20ce3e66e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a985f920_1e552538",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-01-26T17:13:18Z",
       "side": 1,
       "message": "Nit: Why do we not return `uint8_t` here?",
+      "revId": "11ba789a4fba3b6122b4346cce0c3b20ce3e66e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac899b65_b8ea959f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-27T16:33:41Z",
+      "side": 1,
+      "message": "Yeah, we could change that. Does not really make a difference, as this accessor will be inlined anyway.\nI changed it here and above (for `size_log_2`) now.",
+      "parentUuid": "a985f920_1e552538",
       "revId": "11ba789a4fba3b6122b4346cce0c3b20ce3e66e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
