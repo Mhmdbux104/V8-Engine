@@ -26,9 +26,33 @@ namespace v8::internal::compiler::turboshaft {
 
 template <typename>
 class TypeInferenceReducer;
+
 struct TypeInferenceReducerArgs {
+  enum class InputGraphTyping {
+    kNone,     // Do not compute types for the input graph.
+    kPrecise,  // Run a complete fixpoint analysis on the input graph.
+  };
+  enum class OutputGraphTyping {
+    kNone,                       // Do not compute types for the output graph.
+    kTryPreserveFromInputGraph,  // Reuse types of the input graph where
+                                 // possible.
+    kRefineFromInputGraph,  // Reuse types of the input graph and compute types
+                            // for new nodes and more precise types where
+                            // possible.
+  };
   Isolate* isolate;
+  InputGraphTyping input_graph_typing;
+  OutputGraphTyping output_graph_typing;
 };
+
+// All operations whose `saturated_use_count` are unused and can be skipped.
+// Analyzers modify the input graph in-place when they want to mark some
+// Operations as removeable. In order to make that work for operations that have
+// no uses such as Goto and Branch, all operations that have the property
+// `is_required_when_unused` have a non-zero `saturated_use_count`.
+V8_INLINE bool ShouldSkipOperation(const Operation& op) {
+  return op.saturated_use_count == 0;
+}
 
 using Variable =
     SnapshotTable<OpIndex, base::Optional<RegisterRepresentation>>::Key;
@@ -54,15 +78,6 @@ struct AnalyzerBase {
   explicit AnalyzerBase(const Graph& graph, Zone* phase_zone)
       : phase_zone(phase_zone), graph(graph) {}
 };
-
-// All operations whose `saturated_use_count` are unused and can be skipped.
-// Analyzers modify the input graph in-place when they want to mark some
-// Operations as removeable. In order to make that work for operations that have
-// no uses such as Goto and Branch, all operations that have the property
-// `is_required_when_unused` have a non-zero `saturated_use_count`.
-V8_INLINE bool ShouldSkipOperation(const Operation& op) {
-  return op.saturated_use_count == 0;
-}
 
 template <template <class> class... Reducers>
 class OptimizationPhaseImpl {
@@ -95,9 +110,10 @@ class OptimizationPhase {
   //
 
   // Check if the reducer stack already contains a TypeInferenceReducer.
-  static constexpr bool has_type_inference =
-      reducer_list_contains<reducer_list<Reducers...>,
-                            TypeInferenceReducer>::value;
+  static constexpr bool has_type_inference = true;
+  //  static constexpr bool has_type_inference =
+  //      reducer_list_contains<reducer_list<Reducers...>,
+  //                            TypeInferenceReducer>::value;
   // If it does not, add a TypeInferenceReducer at the bottom of the stack.
   // Otherwise just use the stack (impl_t) for the verification.
   using impl_with_verification_t = std::conditional_t<
@@ -111,8 +127,12 @@ class OptimizationPhase {
     if constexpr (has_type_inference) {
       return args;
     } else {
-      return std::tuple_cat(std::make_tuple(TypeInferenceReducerArgs{isolate}),
-                            args);
+      return std::tuple_cat(
+          std::make_tuple(TypeInferenceReducerArgs{
+              isolate, TypeInferenceReducerArgs::InputGraphTyping::kPrecise,
+              TypeInferenceReducerArgs::OutputGraphTyping::
+                  kRefineFromInputGraph}),
+          args);
     }
   }
 #endif
@@ -742,6 +762,9 @@ class GraphVisitor {
       const CheckTurboshaftTypeOfOp& op) {
     return assembler().ReduceCheckTurboshaftTypeOf(
         MapToNewGraph(op.input()), op.rep, op.type, op.successful);
+  }
+  OpIndex AssembleOutputGraphDeadValue(const DeadValueOp& op) {
+    return assembler().ReduceDeadValue(op.rep);
   }
 
   void CreateOldToNewMapping(OpIndex old_index, OpIndex new_index) {

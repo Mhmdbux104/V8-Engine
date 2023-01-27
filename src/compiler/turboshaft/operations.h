@@ -114,7 +114,8 @@ class Graph;
   V(CheckTurboshaftTypeOf)           \
   V(Check)                           \
   V(IsSmiTagged)                     \
-  V(ConvertToObject)
+  V(ConvertToObject)                 \
+  V(DeadValue)
 
 enum class Opcode : uint8_t {
 #define ENUM_CONSTANT(Name) k##Name,
@@ -1905,7 +1906,7 @@ struct LoadExceptionOp : FixedArityOperationT<0, LoadExceptionOp> {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
 
-  explicit LoadExceptionOp() : Base() {}
+  LoadExceptionOp() : Base() {}
 
   auto options() const { return std::tuple{}; }
 };
@@ -2173,6 +2174,18 @@ struct ConvertToObjectOp : FixedArityOperationT<1, ConvertToObjectOp> {
   auto options() const { return std::tuple{kind}; }
 };
 std::ostream& operator<<(std::ostream& os, ConvertToObjectOp::Kind kind);
+
+struct DeadValueOp : FixedArityOperationT<0, DeadValueOp> {
+  RegisterRepresentation rep;
+
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return base::VectorOf(&rep, 1);
+  }
+
+  explicit DeadValueOp(RegisterRepresentation rep) : Base(), rep(rep) {}
+  auto options() const { return std::tuple{}; }
+};
 
 #define OPERATION_PROPERTIES_CASE(Name) Name##Op::PropertiesIfStatic(),
 static constexpr base::Optional<OpProperties>
