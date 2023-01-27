@@ -130,7 +130,7 @@ void BaselineAssembler::JumpIfInstanceType(Condition cc, Register map,
   Register type = temps.AcquireScratch();
   if (v8_flags.debug_code) {
     __ AssertNotSmi(map);
-    __ CompareObjectType(map, type, type, MAP_TYPE);
+    __ CompareObjectTypeEq(map, type, type, MAP_TYPE);
     __ Assert(eq, AbortReason::kUnexpectedValue);
   }
   __ Ldrh(type, FieldMemOperand(map, Map::kInstanceTypeOffset));
