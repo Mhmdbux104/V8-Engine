@@ -961,10 +961,10 @@ void PagedSpaceForNewSpace::UpdateInlineAllocationLimit(size_t size_in_bytes) {
   PagedSpaceBase::UpdateInlineAllocationLimit(size_in_bytes);
 }
 
-size_t PagedSpaceForNewSpace::AddPage(Page* page) {
+void PagedSpaceForNewSpace::AddPage(Page* page) {
   current_capacity_ += Page::kPageSize;
   DCHECK_LE(current_capacity_, target_capacity_);
-  return PagedSpaceBase::AddPage(page);
+  PagedSpaceBase::AddPage(page);
 }
 
 void PagedSpaceForNewSpace::RemovePage(Page* page) {

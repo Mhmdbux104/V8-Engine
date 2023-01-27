@@ -158,6 +158,7 @@ class Sweeper {
   bool AreSweeperTasksRunning();
 
   Page* GetSweptPageSafe(PagedSpaceBase* space);
+  SweptList GetAllSweptPagesSafe(PagedSpaceBase* space);
 
   bool IsSweepingDoneForSpace(AllocationSpace space);
 
