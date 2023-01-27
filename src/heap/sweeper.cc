@@ -314,6 +314,13 @@ Page* Sweeper::GetSweptPageSafe(PagedSpaceBase* space) {
   return nullptr;
 }
 
+Sweeper::SweptList Sweeper::GetAllSweptPagesSafe(PagedSpaceBase* space) {
+  base::MutexGuard guard(&mutex_);
+  SweptList list;
+  list.swap(swept_list_[GetSweepSpaceIndex(space->identity())]);
+  return list;
+}
+
 void Sweeper::MergePretenuringFeedbackAndRememberedSets() {
   DCHECK_EQ(promoted_pages_for_iteration_count_,
             iterated_promoted_pages_count_);

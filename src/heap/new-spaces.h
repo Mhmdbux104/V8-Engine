@@ -611,7 +611,7 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
 
   void FreeLinearAllocationArea() final;
 
-  size_t AddPage(Page* page) final;
+  void AddPage(Page* page) final;
   void RemovePage(Page* page) final;
   void ReleasePage(Page* page) final;
 
