@@ -103,6 +103,24 @@
       "parentUuid": "f840e118_1ebdac4a",
       "revId": "355ccc0ad7030f620ef3620643c3e4bd27b4688b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e189c1_b88dbd31",
+        "filename": "src/trap-handler/trap-handler-simulator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-01-27T21:12:13Z",
+      "side": 1,
+      "message": "\u003e Ah, too bad, that causes linker confusion indeed:\n\nThat should be fixable.  I\u0027ve put a comment on that CL.",
+      "parentUuid": "d7ba8226_77426b34",
+      "revId": "355ccc0ad7030f620ef3620643c3e4bd27b4688b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
