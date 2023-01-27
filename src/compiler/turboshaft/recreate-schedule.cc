@@ -1112,6 +1112,9 @@ Node* ScheduleBuilder::ProcessOperation(const CheckTurboshaftTypeOfOp& op) {
         op.type.ToString().c_str(), op.input().id(),
         input_graph.Get(op.input()).ToString().c_str());
 }
+Node* ScheduleBuilder::ProcessOperation(const DeadValueOp& op) {
+  return AddNode(common.DeadValue(op.rep.machine_representation()), {});
+}
 
 std::pair<Node*, MachineType> ScheduleBuilder::BuildDeoptInput(
     FrameStateData::Iterator* it) {
