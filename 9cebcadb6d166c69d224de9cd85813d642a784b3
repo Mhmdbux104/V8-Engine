@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be5e21a_ae3d2d6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-27T12:07:29Z",
+      "side": 1,
+      "message": "ptal\n\nI don\u0027t touch the constants yet. They are still used by Scavenger and are static compile-time values that we can\u0027t nicely set based on the mutable flag for MinorMC.",
+      "revId": "9cebcadb6d166c69d224de9cd85813d642a784b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
