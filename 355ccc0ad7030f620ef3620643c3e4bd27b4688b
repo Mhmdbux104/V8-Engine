@@ -68,6 +68,24 @@
       "parentUuid": "10279977_4796e3f8",
       "revId": "355ccc0ad7030f620ef3620643c3e4bd27b4688b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ba8226_77426b34",
+        "filename": "src/trap-handler/trap-handler-simulator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-27T16:21:12Z",
+      "side": 1,
+      "message": "Ah, too bad, that causes linker confusion indeed:\n\nld64.lld: error: undefined symbol: v8_internal_simulator_ProbeMemory\n\u003e\u003e\u003e referenced by simulator-arm64.cc:80 [...]\n\u003e\u003e\u003e referenced 7 more times\n\u003e\u003e\u003e did you mean: v8_internal_simulator_ProbeMemory\n\u003e\u003e\u003e defined in: clang_x64_v8_arm64/obj/v8_base_without_compiler/handler-outside-simulator.o",
+      "parentUuid": "f840e118_1ebdac4a",
+      "revId": "355ccc0ad7030f620ef3620643c3e4bd27b4688b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
