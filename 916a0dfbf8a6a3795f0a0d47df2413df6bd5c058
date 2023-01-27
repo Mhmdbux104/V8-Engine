@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1028b465_88f529b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-27T10:22:42Z",
+      "side": 1,
+      "message": "Do we have a flag for shared space/heap in general still?\n\nI wonder because we e.g. need to keep the remembered set up to date and may not have a feature that uses it (yet)",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "916a0dfbf8a6a3795f0a0d47df2413df6bd5c058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "60cce911_82086b91",
