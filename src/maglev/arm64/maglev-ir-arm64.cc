@@ -199,7 +199,7 @@ void CheckJSObjectElementsBounds::GenerateCode(MaglevAssembler* masm,
   __ AssertNotSmi(object);
 
   if (v8_flags.debug_code) {
-    __ CompareObjectType(object, scratch, scratch, FIRST_JS_OBJECT_TYPE);
+    __ CompareObjectTypeEq(object, scratch, scratch, FIRST_JS_OBJECT_TYPE);
     __ Assert(ge, AbortReason::kUnexpectedValue);
   }
   __ LoadAnyTaggedField(scratch,
@@ -334,7 +334,7 @@ void CheckJSArrayBounds::GenerateCode(MaglevAssembler* masm,
   Register scratch = temps.Acquire();
 
   if (v8_flags.debug_code) {
-    __ CompareObjectType(object, scratch, scratch, JS_ARRAY_TYPE);
+    __ CompareObjectTypeEq(object, scratch, scratch, JS_ARRAY_TYPE);
     __ Assert(eq, AbortReason::kUnexpectedValue);
   }
 
@@ -700,7 +700,7 @@ void CheckSymbol::GenerateCode(MaglevAssembler* masm,
   }
   MaglevAssembler::ScratchRegisterScope temps(masm);
   Register scratch = temps.Acquire();
-  __ CompareObjectType(object, scratch, scratch, SYMBOL_TYPE);
+  __ CompareObjectTypeEq(object, scratch, scratch, SYMBOL_TYPE);
   __ EmitEagerDeoptIf(ne, DeoptimizeReason::kNotASymbol, this);
 }
 
@@ -1375,7 +1375,7 @@ void CheckJSTypedArrayBounds::GenerateCode(MaglevAssembler* masm,
     __ AssertNotSmi(object);
     MaglevAssembler::ScratchRegisterScope temps(masm);
     Register scratch = temps.Acquire();
-    __ CompareObjectType(object, scratch, scratch, JS_TYPED_ARRAY_TYPE);
+    __ CompareObjectTypeEq(object, scratch, scratch, JS_TYPED_ARRAY_TYPE);
     __ Assert(eq, AbortReason::kUnexpectedValue);
   }
 
@@ -1411,7 +1411,7 @@ void CheckJSDataViewBounds::GenerateCode(MaglevAssembler* masm,
   Register byte_length = scratch;
   if (v8_flags.debug_code) {
     __ AssertNotSmi(object);
-    __ CompareObjectType(object, scratch, scratch, JS_DATA_VIEW_TYPE);
+    __ CompareObjectTypeEq(object, scratch, scratch, JS_DATA_VIEW_TYPE);
     __ Assert(eq, AbortReason::kUnexpectedValue);
   }
 
@@ -1864,7 +1864,7 @@ void GenerateTypedArrayLoad(MaglevAssembler* masm, NodeT* node, Register object,
   if (v8_flags.debug_code) {
     MaglevAssembler::ScratchRegisterScope temps(masm);
     Register scratch = temps.Acquire();
-    __ CompareObjectType(object, scratch, scratch, JS_TYPED_ARRAY_TYPE);
+    __ CompareObjectTypeEq(object, scratch, scratch, JS_TYPED_ARRAY_TYPE);
     __ Assert(eq, AbortReason::kUnexpectedValue);
   }
 
@@ -1960,7 +1960,7 @@ void LoadFixedArrayElement::GenerateCode(MaglevAssembler* masm,
     MaglevAssembler::ScratchRegisterScope temps(masm);
     Register scratch = temps.Acquire();
     __ AssertNotSmi(elements);
-    __ CompareObjectType(elements, scratch, scratch, FIXED_ARRAY_TYPE);
+    __ CompareObjectTypeEq(elements, scratch, scratch, FIXED_ARRAY_TYPE);
     __ Assert(eq, AbortReason::kUnexpectedValue);
   }
   Register result_reg = ToRegister(result());
@@ -1982,7 +1982,7 @@ void LoadFixedDoubleArrayElement::GenerateCode(MaglevAssembler* masm,
     MaglevAssembler::ScratchRegisterScope temps(masm);
     Register scratch = temps.Acquire();
     __ AssertNotSmi(elements);
-    __ CompareObjectType(elements, scratch, scratch, FIXED_DOUBLE_ARRAY_TYPE);
+    __ CompareObjectTypeEq(elements, scratch, scratch, FIXED_DOUBLE_ARRAY_TYPE);
     __ Assert(eq, AbortReason::kUnexpectedValue);
   }
   __ Add(elements, elements, Operand(index, LSL, kDoubleSizeLog2));

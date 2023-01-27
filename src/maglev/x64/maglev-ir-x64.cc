@@ -267,8 +267,7 @@ void CheckSymbol::GenerateCode(MaglevAssembler* masm,
     Condition is_smi = __ CheckSmi(object);
     __ EmitEagerDeoptIf(is_smi, DeoptimizeReason::kNotASymbol, this);
   }
-  __ LoadMap(kScratchRegister, object);
-  __ CmpInstanceType(kScratchRegister, SYMBOL_TYPE);
+  __ CmpObjectTypeEq(object, SYMBOL_TYPE, kScratchRegister);
   __ EmitEagerDeoptIf(not_equal, DeoptimizeReason::kNotASymbol, this);
 }
 
@@ -284,8 +283,7 @@ void CheckInstanceType::GenerateCode(MaglevAssembler* masm,
     Condition is_smi = __ CheckSmi(object);
     __ EmitEagerDeoptIf(is_smi, DeoptimizeReason::kWrongInstanceType, this);
   }
-  __ LoadMap(kScratchRegister, object);
-  __ CmpInstanceType(kScratchRegister, instance_type());
+  __ CmpObjectTypeEq(object, instance_type(), kScratchRegister);
   __ EmitEagerDeoptIf(not_equal, DeoptimizeReason::kWrongInstanceType, this);
 }
 
@@ -438,7 +436,7 @@ void CheckJSArrayBounds::GenerateCode(MaglevAssembler* masm,
   __ AssertNotSmi(object);
 
   if (v8_flags.debug_code) {
-    __ CmpObjectType(object, JS_ARRAY_TYPE, kScratchRegister);
+    __ CmpObjectTypeEq(object, JS_ARRAY_TYPE, kScratchRegister);
     __ Assert(equal, AbortReason::kUnexpectedValue);
   }
   __ SmiUntagField(kScratchRegister,
@@ -462,7 +460,7 @@ void CheckJSTypedArrayBounds::GenerateCode(MaglevAssembler* masm,
   Register byte_length = kScratchRegister;
   if (v8_flags.debug_code) {
     __ AssertNotSmi(object);
-    __ CmpObjectType(object, JS_TYPED_ARRAY_TYPE, kScratchRegister);
+    __ CmpObjectTypeEq(object, JS_TYPED_ARRAY_TYPE, kScratchRegister);
     __ Assert(equal, AbortReason::kUnexpectedValue);
   }
   __ LoadBoundedSizeFromObject(byte_length, object,
@@ -490,7 +488,7 @@ void CheckJSDataViewBounds::GenerateCode(MaglevAssembler* masm,
   Register byte_length = kScratchRegister;
   if (v8_flags.debug_code) {
     __ AssertNotSmi(object);
-    __ CmpObjectType(object, JS_DATA_VIEW_TYPE, kScratchRegister);
+    __ CmpObjectTypeEq(object, JS_DATA_VIEW_TYPE, kScratchRegister);
     __ Assert(equal, AbortReason::kUnexpectedValue);
   }
 
@@ -768,7 +766,7 @@ void LoadFixedArrayElement::GenerateCode(MaglevAssembler* masm,
   Register result_reg = ToRegister(result());
   if (v8_flags.debug_code) {
     __ AssertNotSmi(elements);
-    __ CmpObjectType(elements, FIXED_ARRAY_TYPE, kScratchRegister);
+    __ CmpObjectTypeEq(elements, FIXED_ARRAY_TYPE, kScratchRegister);
     __ Assert(equal, AbortReason::kUnexpectedValue);
     __ cmpq(index, Immediate(0));
     __ Assert(above_equal, AbortReason::kUnexpectedNegativeValue);
@@ -790,7 +788,7 @@ void LoadFixedDoubleArrayElement::GenerateCode(MaglevAssembler* masm,
   DoubleRegister result_reg = ToDoubleRegister(result());
   if (v8_flags.debug_code) {
     __ AssertNotSmi(elements);
-    __ CmpObjectType(elements, FIXED_DOUBLE_ARRAY_TYPE, kScratchRegister);
+    __ CmpObjectTypeEq(elements, FIXED_DOUBLE_ARRAY_TYPE, kScratchRegister);
     __ Assert(equal, AbortReason::kUnexpectedValue);
     __ cmpq(index, Immediate(0));
     __ Assert(above_equal, AbortReason::kUnexpectedNegativeValue);
@@ -1048,7 +1046,7 @@ void GenerateTypedArrayLoad(MaglevAssembler* masm, NodeT* node, Register object,
                             Register scratch, ElementsKind kind) {
   __ AssertNotSmi(object);
   if (v8_flags.debug_code) {
-    __ CmpObjectType(object, JS_TYPED_ARRAY_TYPE, kScratchRegister);
+    __ CmpObjectTypeEq(object, JS_TYPED_ARRAY_TYPE, kScratchRegister);
     __ Assert(equal, AbortReason::kUnexpectedValue);
   }
 
