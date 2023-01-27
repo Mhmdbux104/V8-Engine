@@ -50,6 +50,24 @@
       "message": "One thing you *could* use is asm() on the declaration, e.g.\n\n namespace v8 {\n void foo() asm(\"v8_internal_foo\");\n }\n\nThat declares that the actual symbol name for v8::foo() is \"v8_internal_foo\".  (You could keep the \u0027extern \"C\"\u0027, but it would be redundant.)\n\nThis might be worth doing to keep the C++ name short, but it\u0027s potentially more obscure, and there might be other problems I haven\u0027t thought of.",
       "revId": "355ccc0ad7030f620ef3620643c3e4bd27b4688b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f840e118_1ebdac4a",
+        "filename": "src/trap-handler/trap-handler-simulator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-27T16:13:40Z",
+      "side": 1,
+      "message": "Oh, that\u0027s a great suggestion. It\u0027s a lot fewer changes.\nUploaded as a separate CL: https://crrev.com/c/4200630",
+      "parentUuid": "10279977_4796e3f8",
+      "revId": "355ccc0ad7030f620ef3620643c3e4bd27b4688b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
