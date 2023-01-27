@@ -135,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "431a36c7_55719a75",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-27T12:20:45Z",
+      "side": 1,
+      "message": "Other CL is fine, but it should to be done before running this in production.",
+      "parentUuid": "3bee756b_64374bec",
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76a517cc_186a55cb",
@@ -383,6 +401,30 @@
       "side": 1,
       "message": "It seems too early to codify other benchmarks. The modifications would be trivial and can be added in a later CL together with the proposed smoke tests.",
       "parentUuid": "bcad81fa_543d34f6",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "82e6f5e1a0a66bed42b0122d0482362ec81fb976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f97ca1d_1da23692",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-27T12:20:45Z",
+      "side": 1,
+      "message": "I was just hinting that you maybe coincidentally have executed this script while in V8\u0027s base dir as CWD. When calling from a different dir (which someone might do), it might not work and fail with obscure errors (e.g. missing files in a benchmark).",
+      "parentUuid": "0f313c42_6f1e759e",
       "range": {
         "startLine": 36,
         "startChar": 9,

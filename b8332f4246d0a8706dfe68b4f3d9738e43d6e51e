@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22df4c72_ecde4381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-27T12:20:45Z",
+      "side": 1,
+      "message": "Thanks, just some nits and expecting testing in a separate CL.",
+      "revId": "b8332f4246d0a8706dfe68b4f3d9738e43d6e51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ef0837_ff2209bb",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 35
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-27T12:20:45Z",
+      "side": 1,
+      "message": "nit: Maybe align with the other string for readability. No need for () since there is an outer pair already. Also above.",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 7
+      },
+      "revId": "b8332f4246d0a8706dfe68b4f3d9738e43d6e51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8abd479f_ab79a1d9",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 35
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-01-27T12:20:45Z",
+      "side": 1,
+      "message": "nit: For readability maybe insert an empty line here and there? E.g. my brain would relax more with an empty line after each of the asserts. Otherwise there are no better \"paragraphs\"...",
+      "revId": "b8332f4246d0a8706dfe68b4f3d9738e43d6e51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
