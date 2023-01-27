@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd65c2c_502617c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-27T12:14:48Z",
+      "side": 1,
+      "message": "I was wondering if we should keep some other flag around. The more I think about it the less it seems possible? E.g., right now we could gate it on the string table flag but if this eventually becomes a JS feature, then there would be no flag.",
+      "parentUuid": "0651e461_6813c83b",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "916a0dfbf8a6a3795f0a0d47df2413df6bd5c058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "60cce911_82086b91",
@@ -61,6 +85,23 @@
       "writtenOn": "2023-01-27T10:03:53Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "916a0dfbf8a6a3795f0a0d47df2413df6bd5c058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31602f2_03f832bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-27T12:14:48Z",
+      "side": 1,
+      "message": "lgtm",
       "revId": "916a0dfbf8a6a3795f0a0d47df2413df6bd5c058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
