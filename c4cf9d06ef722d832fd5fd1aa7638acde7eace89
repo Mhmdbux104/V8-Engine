@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "c4cf9d06ef722d832fd5fd1aa7638acde7eace89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f652f9_c0333e58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-01-27T11:08:44Z",
+      "side": 1,
+      "message": "lgtm - compile issues :)",
+      "revId": "c4cf9d06ef722d832fd5fd1aa7638acde7eace89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
