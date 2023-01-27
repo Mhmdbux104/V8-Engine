@@ -622,6 +622,7 @@ class MaglevCodeGeneratingNodeProcessor {
   void PostProcessGraph(Graph* graph) {}
 
   void PreProcessBasicBlock(BasicBlock* block) {
+    current_block_ = block;
     if (v8_flags.code_comments) {
       std::stringstream ss;
       ss << "-- Block b" << graph_labeller()->BlockId(block);
@@ -649,11 +650,20 @@ class MaglevCodeGeneratingNodeProcessor {
 
     if (v8_flags.debug_code) {
       // Check that all int32/uint32 inputs are zero extended
+      bool is_loop = current_block_ && current_block_->is_loop();
+      int input_num_base_1 = 0;
       for (Input& input : *node) {
+        ++input_num_base_1;
         ValueRepresentation rep =
             input.node()->properties().value_representation();
         if (rep == ValueRepresentation::kInt32 ||
             rep == ValueRepresentation::kUint32) {
+          if (is_loop && (std::is_same_v<NodeT, TaggedPhi> ||
+                          std::is_same_v<NodeT, Int32Phi>)&&input_num_base_1 ==
+                             node->input_count()) {
+            // Skip the loop backedge.
+            continue;
+          }
           // TODO(leszeks): Ideally we'd check non-register inputs too, but
           // AssertZeroExtended needs the scratch register, so we'd have to do
           // some manual push/pop here to free up another register.
@@ -811,6 +821,7 @@ class MaglevCodeGeneratingNodeProcessor {
 
  private:
   MaglevAssembler* const masm_;
+  BasicBlock* current_block_ = nullptr;
 };
 
 class SafepointingNodeProcessor {
@@ -1106,6 +1117,15 @@ class MaglevTranslationArrayBuilder {
 
   void BuildDeoptFrameSingleValue(ValueNode* value,
                                   const InputLocation& input_location) {
+    if (GenericPhi* phi = value->TryCast<GenericPhi>()) {
+      if (phi->int32_alternative() && phi->int32_alternative()->is_ready()) {
+        value = phi->int32_alternative();
+      } else {
+        DCHECK(phi->tagged_alternative() &&
+               phi->tagged_alternative()->is_ready());
+        value = phi->tagged_alternative();
+      }
+    }
     if (input_location.operand().IsConstant()) {
       translation_array_builder_->StoreLiteral(
           GetDeoptLiteral(*value->Reify(local_isolate_)));
