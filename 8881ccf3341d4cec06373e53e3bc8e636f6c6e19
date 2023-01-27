@@ -16,6 +16,24 @@
       "message": "The build failure on Mac is very probably because of this.  Mac *usually* prefixes every symbol with \"_\", but the new asm(\"v8_internal_simulator_ProbeMemory\") declaration doesn\u0027t have that prefix.  You would just need to make the definition and reference consistent with each other.",
       "revId": "8881ccf3341d4cec06373e53e3bc8e636f6c6e19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be62a40_457a1477",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-27T21:53:38Z",
+      "side": 1,
+      "message": "Ah, makes sense. Thanks!\nMac seems happy now, PTAL.",
+      "parentUuid": "14a3ba9c_e65c3615",
+      "revId": "8881ccf3341d4cec06373e53e3bc8e636f6c6e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
