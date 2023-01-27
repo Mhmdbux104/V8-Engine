@@ -33,6 +33,23 @@
       "message": "Thanks for the detailed explanation. That async GC hazard is tricky! I don\u0027t really see a better way than to skip on GC stress bots for now.",
       "revId": "3c2e09454e86bb3c6ffa8ae6571aa2452678df6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96f99fd_cacda63f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-01-27T07:13:07Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "3c2e09454e86bb3c6ffa8ae6571aa2452678df6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
