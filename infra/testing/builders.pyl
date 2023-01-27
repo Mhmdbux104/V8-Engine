@@ -842,6 +842,8 @@
   # Win64
   'v8_win64_asan_rel': {
     'swarming_dimensions' : {
+      # go/auto-dimension-bot: Assign the most frequent Windows-10 from
+      # {'pool': 'chromium.tests'}
       'os': 'Windows-10-19045',
     },
     'tests': [
