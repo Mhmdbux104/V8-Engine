@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea6d5e3f_ba64a3a7",
+        "filename": "test/mjsunit/wasm/memory64.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-27T16:14:53Z",
+      "side": 1,
+      "message": "Argh, fixed. Still passes :)",
+      "parentUuid": "8dec19cf_bda8e9c8",
+      "range": {
+        "startLine": 64,
+        "startChar": 22,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "08a153c14f67c12ab4505231294453fc3447d37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dca4f88_47d40e06",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-01-26T18:21:42Z",
       "side": 1,
       "message": "`+` does not concatenate Arrays in JavaScript. It converts them both to strings and then concatenates those; the `for`-loop below will then iterate over the characters of this string. Use `[...].concat(Array.from(...))` instead.",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 5
+      },
+      "revId": "08a153c14f67c12ab4505231294453fc3447d37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7017b8_240b21ac",
+        "filename": "test/mjsunit/wasm/memory64.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-27T16:14:53Z",
+      "side": 1,
+      "message": "... and of course nothing complains if you compare characters to numbers and use them to access a TypedArray...\n\nThanks, fixed.",
+      "parentUuid": "0dca4f88_47d40e06",
       "range": {
         "startLine": 96,
         "startChar": 4,
