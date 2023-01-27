@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df6e29c_d6b40607",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-01-27T12:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c93000c1_869e6082",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 10
+      },
+      "revId": "931760851bfb8d6b5ce9884f3b71f755b00cb2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76e0e489_b0ebbd0d",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-01-27T10:33:57Z",
       "side": 1,
       "message": "Comment suggestion: \"Checking if it fits in a 64-bit signed int\".",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 10
+      },
+      "revId": "931760851bfb8d6b5ce9884f3b71f755b00cb2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9e1e05_488e08ea",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-01-27T12:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76e0e489_b0ebbd0d",
       "range": {
         "startLine": 74,
         "startChar": 8,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bbf84cb_17c0516d",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-01-27T12:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d272916_805a9606",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 12
+      },
+      "revId": "931760851bfb8d6b5ce9884f3b71f755b00cb2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "398cbde3_f717b25a",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-01-27T10:33:57Z",
       "side": 1,
       "message": "As discussed offline, the output representation of the Operation will always be tagged, so you could get rid of the switch ;)",
+      "range": {
+        "startLine": 2165,
+        "startChar": 4,
+        "endLine": 2169,
+        "endChar": 5
+      },
+      "revId": "931760851bfb8d6b5ce9884f3b71f755b00cb2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "449f6dfe_c45626b2",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2169,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-01-27T12:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "398cbde3_f717b25a",
       "range": {
         "startLine": 2165,
         "startChar": 4,
