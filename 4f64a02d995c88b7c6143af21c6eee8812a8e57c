@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d9901f_8766f975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-28T16:36:12Z",
+      "side": 1,
+      "message": "PTAL, thanks!\n\ncc dinfuehr@, who I\u0027ve discussed this with. In the end I think the right thing to do is just to disable property redefinition.",
+      "revId": "4f64a02d995c88b7c6143af21c6eee8812a8e57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
