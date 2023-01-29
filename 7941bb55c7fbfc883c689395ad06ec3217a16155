@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639af51b_98aad49b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-01-29T03:33:12Z",
+      "side": 1,
+      "message": "Hi Tobias,\n\nHaoyu and I are also trying to optimize String.prototype.replace in crrev.com/c/4131796, I\u0027d like to share our findings for your reference.\nI tried this CL, there are 3 failed cases when running tools/run-tests.py, I tried to fix the failed cases based on this CL.\n1. test/mjsunit/regress/regress-v8-8357.js, in lookup.cc, below change can fix the failure. The default global prototype objects are deserialized from snapshot and can be accessed by native context. Note both obj.\\_\\_proto\\_\\_ and obj.\\_\\_proto\\_\\_.\\_\\_proto\\_\\_ can be added Symbol.replace.\n\\-    if (receiver-\u003eIsJSPrimitiveWrapper() \u0026\u0026\n\\-        receiver-\u003emap().is_prototype_map()) {\n\\+    if (*receiver \u003d\u003d isolate-\u003enative_context()-\u003eobject_function_prototype() ||\n\\+        *receiver \u003d\u003d isolate-\u003enative_context()-\u003einitial_string_prototype()) {\n  BTW, if the code\n  GotoIf(IsStringPrototypeNoReplaceSymbolInvalid(), \u0026check_for_replace);\n  in builtins-string-gen.cc can be changed to same logic with below C code\n\\+    if (isolate-\u003enative_context()-\u003einitial_string_prototype().map() \u003d\u003d\n\\+            isolate-\u003enative_context()-\u003estring_funciton_prototype_map() \u0026\u0026\n\\+        isolate-\u003enative_context()-\u003eobject_function_prototype().map() \u003d\u003d\n\\+            isolate-\u003enative_context()-\u003eobject_function_prototype_map())\n\\+      goto next;\n  other modification may be not needed.\n2. test/mjsunit/string-replace.js, remove \"Fast-path for flat input- and output-strings\" can fix the failure. The reason is the replacement may be regexp, e.g., line 59, the replacement is \"[$$]\", the Failure (\"xaxbxcx\".replace(x, [$$])): expected \u003c\"[$]axbxcx\"\u003e found \u003c\"[$$]axbxcx\"\u003e\n3. As this CL adds heap constant, needs to update tools/v8heapconst.py\n   $ out/release/mkgrokdump --random-seed\u003d1228567201 \u003e tools/v8heapconst.py",
+      "revId": "7941bb55c7fbfc883c689395ad06ec3217a16155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
