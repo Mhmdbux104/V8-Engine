@@ -95,6 +95,32 @@ class FastCApiObject {
   }
 
 #endif  //  V8_USE_SIMULATOR_WITH_GENERIC_C_CALLS
+
+  static void FallbackToThrowFastCallback(Local<Object> receiver,
+                                          bool should_fallback,
+                                          FastApiCallbackOptions& options) {
+    FastCApiObject* self = UnwrapObject(receiver);
+    CHECK_SELF_OR_FALLBACK();
+    self->fast_call_count_++;
+
+    if (should_fallback) {
+      options.fallback = true;
+    }
+  }
+
+  static void FallbackToThrowSlowCallback(
+      const FunctionCallbackInfo<Value>& args) {
+    Isolate* isolate = args.GetIsolate();
+
+    FastCApiObject* self = UnwrapObject(args.This());
+    CHECK_SELF_OR_THROW();
+    self->slow_call_count_++;
+
+    if (args.Length() >= 1 && args[0]->IsTrue()) {
+      isolate->ThrowError("Throw requested");
+    }
+  }
+
   static double AddAllFastCallback(Local<Object> receiver, bool should_fallback,
                                    int32_t arg_i32, uint32_t arg_u32,
                                    int64_t arg_i64, uint64_t arg_u64,
@@ -1264,6 +1290,15 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
                               Local<Value>(), signature, 1,
                               ConstructorBehavior::kThrow,
                               SideEffectType::kHasSideEffect, &copy_str_func));
+
+    CFunction fallback_to_throw =
+        CFunction::Make(FastCApiObject::FallbackToThrowFastCallback);
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "fallback_to_throw",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::FallbackToThrowSlowCallback,
+            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &fallback_to_throw));
 
     CFunction add_all_c_func =
         CFunction::Make(FastCApiObject::AddAllFastCallback V8_IF_USE_SIMULATOR(
