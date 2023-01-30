@@ -243,7 +243,7 @@ class ActivationsFinder : public ThreadVisitor {
   void VisitThread(Isolate* isolate, ThreadLocalTop* top) override {
     for (StackFrameIterator it(isolate, top); !it.done(); it.Advance()) {
       if (it.frame()->is_optimized()) {
-        Code code = it.frame()->LookupCode().ToCode();
+        Code code = it.frame()->LookupCode();
         if (CodeKindCanDeoptimize(code.kind()) &&
             code.marked_for_deoptimization()) {
           // Obtain the trampoline to the deoptimizer call.
@@ -292,7 +292,7 @@ void Deoptimizer::DeoptimizeMarkedCode(Isolate* isolate) {
   for (StackFrameIterator it(isolate, isolate->thread_local_top()); !it.done();
        it.Advance()) {
     if (it.frame()->is_optimized()) {
-      Code code = it.frame()->LookupCode().ToCode();
+      Code code = it.frame()->LookupCode();
       JSFunction function =
           static_cast<OptimizedFrame*>(it.frame())->function();
       TraceFoundActivation(isolate, function);
@@ -448,8 +448,10 @@ Deoptimizer::Deoptimizer(Isolate* isolate, JSFunction function,
   }
 
   DCHECK_NE(from, kNullAddress);
-  compiled_code_ = FindOptimizedCode();
+  compiled_code_ =
+      isolate_->heap()->FindCodeForInnerPointer(from).instruction_stream();
   DCHECK(!compiled_code_.is_null());
+  DCHECK(compiled_code_.IsInstructionStream());
 
   DCHECK(function.IsJSFunction());
 #ifdef DEBUG
@@ -497,11 +499,6 @@ Deoptimizer::Deoptimizer(Isolate* isolate, JSFunction function,
     DCHECK_EQ(0, offset % kLazyDeoptExitSize);
     deopt_exit_index_ = eager_deopt_count + (offset / kLazyDeoptExitSize);
   }
-}
-
-InstructionStream Deoptimizer::FindOptimizedCode() {
-  CodeLookupResult lookup_result = isolate_->FindCodeObject(from_);
-  return lookup_result.instruction_stream();
 }
 
 Handle<JSFunction> Deoptimizer::function() const {
