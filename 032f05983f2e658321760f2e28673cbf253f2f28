@@ -33,6 +33,23 @@
       "message": "Thanks, LGTM.\n\nIMO, we should also get rid of `IntVector`, and just spell out the real type where we use it, but that\u0027s a separate cleanup.",
       "revId": "032f05983f2e658321760f2e28673cbf253f2f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0774169a_b8fc0506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-30T13:22:34Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "032f05983f2e658321760f2e28673cbf253f2f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
