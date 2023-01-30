@@ -287,10 +287,15 @@ class MemoryAllocator {
 
   std::pair<const NormalPagesSet, const LargePagesSet> SnapshotPageSets()
       const {
+    return std::make_pair(normal_pages_, large_pages_);
+  }
+
+  std::pair<const NormalPagesSet, const LargePagesSet> SnapshotSharedPageSets()
+      const {
     // For shared heap, this method may be called by client isolates thus
     // requiring a mutex.
     base::MutexGuard guard(&pages_mutex_);
-    return std::make_pair(normal_pages_, large_pages_);
+    return SnapshotPageSets();
   }
 
  private:
