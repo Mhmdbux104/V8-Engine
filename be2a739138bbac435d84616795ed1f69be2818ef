@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9565905_e3e6e4b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-30T15:16:48Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08eda8e0_a637e295",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-30T15:16:48Z",
+      "side": 1,
+      "message": "Yay, goto-style! I am not really proud of this, but don\u0027t see a cleaner way to skip certain code paths below but still share the code afterwards. I am open to suggestions (but would also be OK with landing this as-is).",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c93bde6_8a2499df",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-30T15:16:48Z",
+      "side": 1,
+      "message": "This method moved from the `CacheState` to the `LiftoffAssembler`. The previous `this` is now `target`, and the previous `source` is now `cache_state_`.",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
