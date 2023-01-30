@@ -1540,10 +1540,11 @@ const Operator* SimplifiedOperatorBuilder::WasmExternExternalize() {
 }
 
 const Operator* SimplifiedOperatorBuilder::WasmStructGet(
-    const wasm::StructType* type, int field_index, bool is_signed) {
+    const wasm::StructType* type, int field_index, bool is_signed,
+    bool null_check) {
   return zone()->New<Operator1<WasmFieldInfo>>(
       IrOpcode::kWasmStructGet, Operator::kEliminatable, "WasmStructGet", 1, 1,
-      1, 1, 1, 0, WasmFieldInfo{type, field_index, is_signed});
+      1, 1, 1, 1, WasmFieldInfo{type, field_index, is_signed, null_check});
 }
 
 const Operator* SimplifiedOperatorBuilder::WasmStructSet(
@@ -1552,7 +1553,7 @@ const Operator* SimplifiedOperatorBuilder::WasmStructSet(
       IrOpcode::kWasmStructSet,
       Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoRead,
       "WasmStructSet", 2, 1, 1, 0, 1, 0,
-      WasmFieldInfo{type, field_index, true /* unused */});
+      WasmFieldInfo{type, field_index, true /* unused */, false /* unused */});
 }
 
 const Operator* SimplifiedOperatorBuilder::WasmArrayGet(

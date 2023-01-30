@@ -46,6 +46,7 @@
 #include "src/objects/turbofan-types.h"
 #include "src/objects/turboshaft-types.h"
 #include "src/regexp/regexp.h"
+#include "src/utils/allocation.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-objects.h"
@@ -1015,6 +1016,15 @@ void Heap::CreateInitialReadOnlyObjects() {
     set_wasm_null(WasmNull::cast(obj));
 
     CHECK_EQ(read_only_space_->top() % kMinimumOSPageSize, 0);
+
+    if (V8_STATIC_ROOTS_BOOL) {
+      // Protect the payload of wasm null.
+      Address payload =
+          obj.ptr() + HeapObject::kMapOffset + kTaggedSize - kHeapObjectTag;
+
+      SetPermissions(GetArrayBufferPageAllocator(), payload,
+                     WasmNull::kSize - kTaggedSize, PageAllocator::kNoAccess);
+    }
   }
 #endif
 
