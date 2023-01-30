@@ -104,6 +104,24 @@
       "parentUuid": "6d9e3e50_45ebcf08",
       "revId": "e3895e83ee7d951ead30f1884ac7e8c385739daf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a67af8_5c1e4dbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-01-30T10:36:11Z",
+      "side": 1,
+      "message": "Along the lines of checking whether the receiver is Object.prototype and instead of using the stringof value, use a separate \"Object.prototype\" string where we print the error message.",
+      "parentUuid": "19b59a2d_2f27b066",
+      "revId": "e3895e83ee7d951ead30f1884ac7e8c385739daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
