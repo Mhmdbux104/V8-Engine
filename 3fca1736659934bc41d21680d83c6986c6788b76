@@ -16,6 +16,29 @@
       "message": "@jkummerow@chromium.org: PTAL\n@manoskouk@chromium.org: FYI",
       "revId": "3fca1736659934bc41d21680d83c6986c6788b76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0875d3d_446fa306",
+        "filename": "src/compiler/loop-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-30T11:23:09Z",
+      "side": 1,
+      "message": "Taking this comment into account, I\u0027d integrate the new logic into the loop above. That should be easy: move the variable declaration (maybe renamed for future extensibility, but that\u0027s not important at this time) `bool has_instruction_worth_peeling \u003d false` to around line 560, and then insert a case at the end of the switch:\n```\n  case IrOpcode::kPrepareStringForGetCodeunit:\n    has_instruction_worth_peeling \u003d true;\n    V8_FALLTHROUGH;\n  default:\n    ...\n```",
+      "range": {
+        "startLine": 652,
+        "startChar": 5,
+        "endLine": 652,
+        "endChar": 75
+      },
+      "revId": "3fca1736659934bc41d21680d83c6986c6788b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
