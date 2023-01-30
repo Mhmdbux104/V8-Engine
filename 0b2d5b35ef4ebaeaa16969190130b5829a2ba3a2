@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ace30c_6038c3cd",
+        "filename": "src/compiler/loop-analysis.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-30T09:47:16Z",
+      "side": 0,
+      "message": "Warnings for inconsistent declaration and definition names would be something I\u0027d appreciate but I\u0027m not sure if that would be easy to introduce to v8 and it only rarely prevents bugs (e.g. when parameters with same type are swapped accidentially).",
+      "range": {
+        "startLine": 181,
+        "startChar": 39,
+        "endLine": 181,
+        "endChar": 49
+      },
+      "revId": "0b2d5b35ef4ebaeaa16969190130b5829a2ba3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
