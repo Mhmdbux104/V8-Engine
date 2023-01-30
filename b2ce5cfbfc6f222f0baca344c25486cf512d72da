@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "b2ce5cfbfc6f222f0baca344c25486cf512d72da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f72a21_03033fbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-30T10:58:01Z",
+      "side": 1,
+      "message": "LGTM with optional nit",
+      "revId": "b2ce5cfbfc6f222f0baca344c25486cf512d72da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c163996a_3770d85a",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-30T10:58:01Z",
+      "side": 1,
+      "message": "nit: Could you introduce a local variable `length`, just for clarity what `byte_index + (at_end ? 0 : 1)` means? (Since we don\u0027t have it as an argument anymore and we return a pair without field names, the only intuition is given by the `read_leb_slowpath` above, which is a bit far away.",
+      "revId": "b2ce5cfbfc6f222f0baca344c25486cf512d72da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
