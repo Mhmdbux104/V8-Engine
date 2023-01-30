@@ -1300,6 +1300,8 @@
   # Wasm serialization relies on TurboFan to be available, hence does not work
   # in the 'nooptimization' variant.
   'regress/wasm/regress-7785': [SKIP],
+  # Needs --stress-concurrent-inlining, which implies --turbofan.
+  'compiler/regress-crbug-1399490': [SKIP],
 }],  # variant == nooptimization
 
 ##############################################################################
