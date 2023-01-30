@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206d975d_4f1d457d",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-01-30T19:01:05Z",
+      "side": 1,
+      "message": "It might be worth referring to it as v8::internal::trap_handler::ProbeMemory() here, for searchability and to indicate that that is how it\u0027s referenced from C++.",
+      "revId": "af8feb7add4489b18a7b40aaeda9fb5034cc3b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f26a24_0b3a4a25",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-01-30T19:01:05Z",
+      "side": 1,
+      "message": "Suggestion: You could drop the use of \"SYMBOL\" from here rather than introducing the #if conditional in the .h file.",
+      "revId": "af8feb7add4489b18a7b40aaeda9fb5034cc3b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
