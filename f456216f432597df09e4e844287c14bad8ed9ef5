@@ -16,6 +16,23 @@
       "message": "ptal.\n\nSince we plan to delay filtering until the next GC, this will (hopefully) soon be obsolete, but it\u0027s an easy enough fix so let\u0027s land it regardless.",
       "revId": "f456216f432597df09e4e844287c14bad8ed9ef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1eadd5_e5446e6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-30T15:43:21Z",
+      "side": 1,
+      "message": "lgtm :)",
+      "revId": "f456216f432597df09e4e844287c14bad8ed9ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
