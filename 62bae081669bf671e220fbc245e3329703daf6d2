@@ -22,6 +22,30 @@
       },
       "revId": "62bae081669bf671e220fbc245e3329703daf6d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628ef7d7_58387852",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-30T10:28:42Z",
+      "side": 0,
+      "message": "I wanted to have a separate path just for compaction spaces during evacuation, but we could have a similar issue with concurrent allocators (i.e. one allocator is refilling the free list while another is trying to allocatoe, and the other will OOM because it think the freelist is empty 😞).\n\nSeparate path for new space it is then.",
+      "parentUuid": "fb417742_774bf287",
+      "range": {
+        "startLine": 184,
+        "startChar": 10,
+        "endLine": 184,
+        "endChar": 29
+      },
+      "revId": "62bae081669bf671e220fbc245e3329703daf6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
