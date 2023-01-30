@@ -417,7 +417,10 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
         // Ignore dead phis.
         // TODO(leszeks): We should remove dead phis entirely and turn this
         // into a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
+        if (!phi->has_valid_live_range()) {
+          std::cout << "Phi is dead [1]: " << static_cast<void*>(phi) << "\n";
+          continue;
+        }
         phi->SetNoSpillOrHint();
         TryAllocateToInput(phi);
       }
@@ -469,7 +472,10 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
         // Ignore dead phis.
         // TODO(leszeks): We should remove dead phis entirely and turn this into
         // a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
+        if (!phi->has_valid_live_range()) {
+          std::cout << "Phi is dead [2]: " << static_cast<void*>(phi) << "\n";
+          continue;
+        }
         if (phi->result().operand().IsAllocated()) continue;
         // We assume that Phis are always tagged, and so are always allocated
         // in a general register.
@@ -489,7 +495,10 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
         // Ignore dead phis.
         // TODO(leszeks): We should remove dead phis entirely and turn this into
         // a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
+        if (!phi->has_valid_live_range()) {
+          std::cout << "Phi is dead [3]: " << static_cast<void*>(phi) << "\n";
+          continue;
+        }
         if (phi->result().operand().IsAllocated()) continue;
         AllocateSpillSlot(phi);
         // TODO(verwaest): Will this be used at all?
@@ -566,27 +575,52 @@ void StraightForwardRegisterAllocator::UpdateUse(
 
 void StraightForwardRegisterAllocator::AllocateEagerDeopt(
     const EagerDeoptInfo& deopt_info) {
-  detail::DeepForEachInput(
-      &deopt_info, [&](ValueNode* node, InputLocation* input) {
-        // We might have dropped this node without spilling it. Spill it now.
-        if (!node->has_register() && !node->is_loadable()) {
-          Spill(node);
-        }
-        input->InjectLocation(node->allocation());
-        UpdateUse(node, input);
-      });
+  detail::DeepForEachInput(&deopt_info, [&](ValueNode* node,
+                                            InputLocation* input) {
+    // We might have dropped this node without spilling
+    // it. Spill it now.
+    if (GenericPhi* phi = node->TryCast<GenericPhi>()) {
+      if (phi->tagged_alternative() && phi->tagged_alternative()->is_ready()) {
+        node = phi->tagged_alternative();
+      } else if (phi->int32_alternative() &&
+                 phi->int32_alternative()->is_ready()) {
+        node = phi->int32_alternative();
+      } else {
+        // This Phi isn't used.
+        // TODO: is this correct??? Isn't this Phi precisely used for a deopt?
+        return;
+      }
+    }
+    if (!node->has_register() && !node->is_loadable()) {
+      Spill(node);
+    }
+    input->InjectLocation(node->allocation());
+    UpdateUse(node, input);
+  });
 }
 
 void StraightForwardRegisterAllocator::AllocateLazyDeopt(
     const LazyDeoptInfo& deopt_info) {
-  detail::DeepForEachInput(&deopt_info,
-                           [&](ValueNode* node, InputLocation* input) {
-                             // Lazy deopts always need spilling, and should
-                             // always be loaded from their loadable slot.
-                             Spill(node);
-                             input->InjectLocation(node->loadable_slot());
-                             UpdateUse(node, input);
-                           });
+  detail::DeepForEachInput(&deopt_info, [&](ValueNode* node,
+                                            InputLocation* input) {
+    // Lazy deopts always need spilling, and should
+    // always be loaded from their loadable slot.
+    if (GenericPhi* phi = node->TryCast<GenericPhi>()) {
+      if (phi->tagged_alternative() && phi->tagged_alternative()->is_ready()) {
+        node = phi->tagged_alternative();
+      } else if (phi->int32_alternative() &&
+                 phi->int32_alternative()->is_ready()) {
+        node = phi->int32_alternative();
+      } else {
+        // This Phi isn't used.
+        // TODO: is this correct??? Isn't this Phi precisely used for a deopt?
+        return;
+      }
+    }
+    Spill(node);
+    input->InjectLocation(node->loadable_slot());
+    UpdateUse(node, input);
+  });
 }
 
 #ifdef DEBUG
@@ -605,6 +639,8 @@ void StraightForwardRegisterAllocator::AllocateNode(Node* node) {
   // have inserted gap moves in past visits.
   DCHECK(!node->Is<GapMove>());
   DCHECK(!node->Is<ConstantGapMove>());
+
+  if (node->opcode() == Opcode::kDead) return;
 
   current_node_ = node;
   if (v8_flags.trace_maglev_regalloc) {
@@ -696,7 +732,7 @@ void StraightForwardRegisterAllocator::DropRegisterValueAtEnd(RegisterT reg) {
 }
 
 void StraightForwardRegisterAllocator::AllocateNodeResult(ValueNode* node) {
-  DCHECK(!node->Is<Phi>());
+  DCHECK(!node->IsPhi());
 
   node->SetNoSpillOrHint();
 
@@ -825,7 +861,10 @@ void StraightForwardRegisterAllocator::InitializeBranchTargetPhis(
     // Ignore dead phis.
     // TODO(leszeks): We should remove dead phis entirely and turn this into a
     // DCHECK.
-    if (!phi->has_valid_live_range()) continue;
+    if (!phi->has_valid_live_range()) {
+      std::cout << "Phi is dead [4]: " << static_cast<void*>(phi) << "\n";
+      continue;
+    }
 
     Input& input = phi->input(predecessor_id);
     input.InjectLocation(input.node()->allocation());
@@ -1350,7 +1389,10 @@ void StraightForwardRegisterAllocator::VerifyRegisterState() {
         // Ignore dead phis.
         // TODO(leszeks): We should remove dead phis entirely and turn this into
         // a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
+        if (!phi->has_valid_live_range()) {
+          std::cout << "Phi is dead [5]: " << static_cast<void*>(phi) << "\n";
+          continue;
+        }
         ValidateValueNode(phi);
       }
     }

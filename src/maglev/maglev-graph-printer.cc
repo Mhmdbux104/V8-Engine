@@ -582,9 +582,23 @@ void MaglevPrintingVisitor::Process(Phi* phi, const ProcessingState& state) {
   PrintVerticalArrows(os_, targets_);
   PrintPaddedId(os_, graph_labeller_, max_node_id_, phi);
   if (phi->input_count() == 0) {
-    os_ << "φₑ " << phi->owner().ToString();
+    os_ << "φ";
+    if (phi->Is<TaggedPhi>()) {
+      os_ << "ᵀ";
+    } else {
+      DCHECK(phi->Is<Int32Phi>());
+      os_ << "ᵁ";
+    }
+    os_ << "ₑ " << phi->owner().ToString();
   } else {
-    os_ << "φ (";
+    os_ << "φ";
+    if (phi->Is<TaggedPhi>()) {
+      os_ << "ᵀ";
+    } else {
+      DCHECK(phi->Is<Int32Phi>());
+      os_ << "ᵁ";
+    }
+    os_ << " (";
     // Manually walk Phi inputs to print just the node labels, without
     // input locations (which are shown in the predecessor block's gap
     // moves).

@@ -6,7 +6,9 @@
 
 #include "src/maglev/maglev-basic-block.h"
 #include "src/maglev/maglev-compilation-info.h"
+#include "src/maglev/maglev-graph-builder.h"
 #include "src/maglev/maglev-graph.h"
+#include "src/maglev/maglev-ir.h"
 
 namespace v8 {
 namespace internal {
@@ -162,6 +164,7 @@ MergePointInterpreterFrameState::MergePointInterpreterFrameState(
       predecessors_so_far_(predecessors_so_far),
       predecessors_(predecessors),
       basic_block_type_(type),
+      generic_phis_(info.zone()),
       frame_state_(info, liveness),
       per_predecessor_alternatives_(
           info.zone()->NewArray<Alternatives::List>(frame_state_.size(info))) {}
@@ -169,7 +172,10 @@ MergePointInterpreterFrameState::MergePointInterpreterFrameState(
 void MergePointInterpreterFrameState::Merge(
     MaglevCompilationUnit& compilation_unit,
     ZoneMap<int, SmiConstant*>& smi_constants, InterpreterFrameState& unmerged,
-    BasicBlock* predecessor, int merge_offset) {
+    BasicBlock* predecessor, int merge_offset,
+    MaglevGraphBuilder* graph_builder) {
+  if (v8_flags.trace_maglev_graph_building) std::cout << "Merge - merge_offset = " << merge_offset << "\n";
+  if (v8_flags.trace_maglev_graph_building) std::cout << "Block type: " << static_cast<int>(basic_block_type_) << "\n";
   DCHECK_GT(predecessor_count_, 1);
   DCHECK_LT(predecessors_so_far_, predecessor_count_);
   predecessors_[predecessors_so_far_] = predecessor;
@@ -189,7 +195,8 @@ void MergePointInterpreterFrameState::Merge(
     }
     value = MergeValue(compilation_unit, smi_constants, reg,
                        unmerged.known_node_aspects(), value, unmerged.get(reg),
-                       per_predecessor_alternatives_[i], merge_offset);
+                       per_predecessor_alternatives_[i], merge_offset,
+                       graph_builder);
     if (v8_flags.trace_maglev_graph_building) {
       std::cout << " => "
                 << PrintNodeLabel(compilation_unit.graph_labeller(), value)
@@ -217,7 +224,8 @@ void MergePointInterpreterFrameState::MergeLoop(
     MaglevCompilationUnit& compilation_unit,
     ZoneMap<int, SmiConstant*>& smi_constants,
     InterpreterFrameState& loop_end_state, BasicBlock* loop_end_block,
-    int merge_offset) {
+    int merge_offset, MaglevGraphBuilder* graph_builder) {
+  if (v8_flags.trace_maglev_graph_building) std::cout << "MergeLoop - merge_offset = " << merge_offset << "\n";
   // This should be the last predecessor we try to merge.
   DCHECK_EQ(predecessors_so_far_, predecessor_count_ - 1);
   DCHECK(is_unmerged_loop());
@@ -237,7 +245,7 @@ void MergePointInterpreterFrameState::MergeLoop(
     }
     MergeLoopValue(compilation_unit, smi_constants, reg,
                    loop_end_state.known_node_aspects(), value,
-                   loop_end_state.get(reg), merge_offset);
+                   loop_end_state.get(reg), merge_offset, graph_builder);
     if (v8_flags.trace_maglev_graph_building) {
       std::cout << " => "
                 << PrintNodeLabel(compilation_unit.graph_labeller(), value)
@@ -253,135 +261,155 @@ namespace {
 
 // TODO(victorgomes): Consider refactor this function to share code with
 // MaglevGraphBuilder::GetSmiConstant.
-SmiConstant* GetSmiConstant(MaglevCompilationUnit& compilation_unit,
-                            ZoneMap<int, SmiConstant*>& smi_constants,
-                            int constant) {
-  DCHECK(Smi::IsValid(constant));
-  auto it = smi_constants.find(constant);
-  if (it == smi_constants.end()) {
-    SmiConstant* node = Node::New<SmiConstant>(compilation_unit.zone(), 0,
-                                               Smi::FromInt(constant));
-    compilation_unit.RegisterNodeInGraphLabeller(node);
-    smi_constants.emplace(constant, node);
-    return node;
-  }
-  return it->second;
-}
+// SmiConstant* GetSmiConstant(MaglevCompilationUnit& compilation_unit,
+//                             ZoneMap<int, SmiConstant*>& smi_constants,
+//                             int constant) {
+//   DCHECK(Smi::IsValid(constant));
+//   auto it = smi_constants.find(constant);
+//   if (it == smi_constants.end()) {
+//     SmiConstant* node = Node::New<SmiConstant>(compilation_unit.zone(), 0,
+//                                                Smi::FromInt(constant));
+//     compilation_unit.RegisterNodeInGraphLabeller(node);
+//     smi_constants.emplace(constant, node);
+//     return node;
+//   }
+//   return it->second;
+// }
 
-ValueNode* FromInt32ToTagged(MaglevCompilationUnit& compilation_unit,
-                             ZoneMap<int, SmiConstant*>& smi_constants,
-                             NodeType node_type, ValueNode* value,
-                             BasicBlock* predecessor) {
-  DCHECK_EQ(value->properties().value_representation(),
-            ValueRepresentation::kInt32);
-  DCHECK(!value->properties().is_conversion());
+// ValueNode* EnsureTagged(MaglevCompilationUnit& compilation_unit,
+//                         ZoneMap<int, SmiConstant*>& smi_constants,
+//                         const KnownNodeAspects& known_node_aspects,
+//                         ValueNode* value, BasicBlock* predecessor) {
+//   if (value->properties().value_representation() ==
+//       ValueRepresentation::kTagged) {
+//     return value;
+//   }
 
-  ValueNode* tagged;
-  if (value->Is<Int32Constant>()) {
-    int32_t constant = value->Cast<Int32Constant>()->value();
-    return GetSmiConstant(compilation_unit, smi_constants, constant);
-  } else if (value->Is<StringLength>() ||
-             value->Is<BuiltinStringPrototypeCharCodeAt>()) {
-    static_assert(String::kMaxLength <= kSmiMaxValue,
-                  "String length must fit into a Smi");
-    tagged = Node::New<UnsafeSmiTag>(compilation_unit.zone(), {value});
-  } else if (NodeTypeIsSmi(node_type)) {
-    // For known Smis, we can tag without a check.
-    tagged = Node::New<UnsafeSmiTag>(compilation_unit.zone(), {value});
-  } else {
-    tagged = Node::New<Int32ToNumber>(compilation_unit.zone(), {value});
-  }
-
-  predecessor->nodes().Add(tagged);
-  compilation_unit.RegisterNodeInGraphLabeller(tagged);
-  return tagged;
-}
-
-ValueNode* FromUint32ToTagged(MaglevCompilationUnit& compilation_unit,
-                              ZoneMap<int, SmiConstant*>& smi_constants,
-                              NodeType node_type, ValueNode* value,
-                              BasicBlock* predecessor) {
-  DCHECK_EQ(value->properties().value_representation(),
-            ValueRepresentation::kUint32);
-  DCHECK(!value->properties().is_conversion());
-
-  ValueNode* tagged;
-  if (NodeTypeIsSmi(node_type)) {
-    tagged = Node::New<UnsafeSmiTag>(compilation_unit.zone(), {value});
-  } else {
-    tagged = Node::New<Uint32ToNumber>(compilation_unit.zone(), {value});
-  }
-
-  predecessor->nodes().Add(tagged);
-  compilation_unit.RegisterNodeInGraphLabeller(tagged);
-  return tagged;
-}
-
-ValueNode* FromFloat64ToTagged(MaglevCompilationUnit& compilation_unit,
-                               NodeType node_type, ValueNode* value,
-                               BasicBlock* predecessor) {
-  DCHECK_EQ(value->properties().value_representation(),
-            ValueRepresentation::kFloat64);
-  DCHECK(!value->properties().is_conversion());
-
-  // Create a tagged version, and insert it at the end of the predecessor.
-  ValueNode* tagged = Node::New<Float64Box>(compilation_unit.zone(), {value});
-
-  predecessor->nodes().Add(tagged);
-  compilation_unit.RegisterNodeInGraphLabeller(tagged);
-  return tagged;
-}
-
-ValueNode* NonTaggedToTagged(MaglevCompilationUnit& compilation_unit,
-                             ZoneMap<int, SmiConstant*>& smi_constants,
-                             NodeType node_type, ValueNode* value,
-                             BasicBlock* predecessor) {
-  switch (value->properties().value_representation()) {
-    case ValueRepresentation::kWord64:
-    case ValueRepresentation::kTagged:
-      UNREACHABLE();
-    case ValueRepresentation::kInt32:
-      return FromInt32ToTagged(compilation_unit, smi_constants, node_type,
-                               value, predecessor);
-    case ValueRepresentation::kUint32:
-      return FromUint32ToTagged(compilation_unit, smi_constants, node_type,
-                                value, predecessor);
-    case ValueRepresentation::kFloat64:
-      return FromFloat64ToTagged(compilation_unit, node_type, value,
-                                 predecessor);
-  }
-}
-ValueNode* EnsureTagged(MaglevCompilationUnit& compilation_unit,
-                        ZoneMap<int, SmiConstant*>& smi_constants,
-                        const KnownNodeAspects& known_node_aspects,
-                        ValueNode* value, BasicBlock* predecessor) {
-  if (value->properties().value_representation() ==
-      ValueRepresentation::kTagged) {
-    return value;
-  }
-
-  auto info_it = known_node_aspects.FindInfo(value);
-  const NodeInfo* info =
-      known_node_aspects.IsValid(info_it) ? &info_it->second : nullptr;
-  if (info && info->tagged_alternative) {
-    return info->tagged_alternative;
-  }
-  return NonTaggedToTagged(compilation_unit, smi_constants,
-                           info ? info->type : NodeType::kUnknown, value,
-                           predecessor);
-}
+//   auto info_it = known_node_aspects.FindInfo(value);
+//   const NodeInfo* info =
+//       known_node_aspects.IsValid(info_it) ? &info_it->second : nullptr;
+//   if (info && info->tagged_alternative) {
+//     return info->tagged_alternative;
+//   }
+//   return NonTaggedToTagged(compilation_unit, smi_constants,
+//                            info ? info->type : NodeType::kUnknown, value,
+//                            predecessor);
+// }
 
 }  // namespace
+
+void MergePointInterpreterFrameState::AddNodeToPhi(
+    MaglevCompilationUnit& compilation_unit, ValueNode* unmerged,
+    GenericPhi* phi, const NodeInfo* info, int predecessors_so_far,
+    MaglevGraphBuilder* graph_builder, base::Optional<ValueNode*> merged,
+    base::Optional<Alternatives::List*> per_predecessor_alternatives) {
+  if (v8_flags.trace_maglev_graph_building) std::cout << "AddNodeToPhi. phi=" << phi << " node=" << unmerged << "\n";
+  if (v8_flags.trace_maglev_graph_building) std::cout << "phi = " << PrintNode(graph_builder->graph_labeller(), phi)
+            << "\n";
+  if (v8_flags.trace_maglev_graph_building) std::cout << "node = " << PrintNode(graph_builder->graph_labeller(), unmerged)
+            << "\n";
+
+  // TODO: if {unmerged} is a generic phi, do something! :D
+
+  TaggedPhi* tagged_phi = phi->tagged_alternative();
+  Int32Phi* int32_phi = phi->int32_alternative();
+
+  ValueNode* int32_unmerged = nullptr;
+  if (unmerged->properties().value_representation() ==
+      ValueRepresentation::kInt32) {
+    int32_unmerged = unmerged;
+  } else if (unmerged->Is<GenericPhi>()) {
+    if (v8_flags.trace_maglev_graph_building) std::cout << "Trying to get GenericPhi int32 alt...\n";
+    int32_unmerged = unmerged->Cast<GenericPhi>()->int32_alternative();
+  } else if (info && info->int32_alternative) {
+    int32_unmerged = info->int32_alternative;
+  } else if (SmiConstant* constant = unmerged->TryCast<SmiConstant>()) {
+    // We can trivially at compile time convert a Smi into a Int32. So we do
+    // that: {unmerged} can then be used both as tagged and untagged.
+    int32_unmerged = graph_builder->GetInt32Constant(constant->value().value());
+  }
+
+  ValueNode* tagged_unmerged = nullptr;
+  if (unmerged->Is<GenericPhi>()) {
+    // GenericPhi has a kTagged ValueRepresentation, so it's important to check
+    // Is<GeneriPhi> before checking the value_representation: in the case of a
+    // GenericPhi, we always want the tagged alternative.
+    if (v8_flags.trace_maglev_graph_building) std::cout << "Trying to get GenericPhi tagged alt...\n";
+    tagged_unmerged = unmerged->Cast<GenericPhi>()->tagged_alternative();
+  } else if (unmerged->properties().value_representation() ==
+             ValueRepresentation::kTagged) {
+    tagged_unmerged = unmerged;
+  } else if (info && info->tagged_alternative) {
+    tagged_unmerged = info->tagged_alternative;
+  }
+
+  if (v8_flags.trace_maglev_graph_building) std::cout << "Int32alt: " << int32_unmerged
+            << " -- taggedalt: " << tagged_unmerged << "\n";
+
+  DCHECK(int32_unmerged || tagged_unmerged);
+
+  if (int32_phi || int32_unmerged) {
+    if (v8_flags.trace_maglev_graph_building) std::cout << "Will have a int32 alternative\n";
+    if (int32_phi == nullptr) {
+      // None of the nodes seen so far for this Phi had an int32 alternative.
+      int32_phi =
+          Node::New<Int32Phi>(compilation_unit.zone(), predecessor_count_,
+                              phi->owner(), phi->merge_offset());
+      for (int i = 0; i < predecessors_so_far; i++) {
+        int32_phi->set_input(
+            i, merged.has_value() &&
+                       merged.value()->properties().value_representation() ==
+                           ValueRepresentation::kInt32
+                   ? merged.value()
+                   : nullptr);
+      }
+    }
+    int32_phi->set_input(predecessors_so_far, int32_unmerged);
+  }
+
+  if (tagged_phi || tagged_unmerged) {
+    if (v8_flags.trace_maglev_graph_building) std::cout << "Will have a tagged alternative\n";
+    if (tagged_phi == nullptr) {
+      // None of the nodes seen so far for this Phi had an int32 alternative.
+      tagged_phi =
+          Node::New<TaggedPhi>(compilation_unit.zone(), predecessor_count_,
+                               phi->owner(), phi->merge_offset());
+      if (merged.has_value() &&
+          merged.value()->properties().value_representation() ==
+              ValueRepresentation::kTagged) {
+        for (int i = 0; i < predecessors_so_far; i++) {
+          tagged_phi->set_input(i, merged.value());
+        }
+      } else if (per_predecessor_alternatives.has_value()) {
+        int i = 0;
+        for (const Alternatives* alt : *per_predecessor_alternatives.value()) {
+          tagged_phi->set_input(i, alt->tagged_alternative());
+          i++;
+        }
+      } else {
+        for (int i = 0; i < predecessors_so_far; i++) {
+          tagged_phi->set_input(i, nullptr);
+        }
+      }
+    }
+    tagged_phi->set_input(predecessors_so_far, tagged_unmerged);
+  }
+
+  phi->set_tagged_alternative(tagged_phi);
+  phi->set_int32_alternative(int32_phi);
+}
 
 ValueNode* MergePointInterpreterFrameState::MergeValue(
     MaglevCompilationUnit& compilation_unit,
     ZoneMap<int, SmiConstant*>& smi_constants, interpreter::Register owner,
     const KnownNodeAspects& unmerged_aspects, ValueNode* merged,
     ValueNode* unmerged, Alternatives::List& per_predecessor_alternatives,
-    int merge_offset) {
+    int merge_offset, MaglevGraphBuilder* graph_builder) {
+  if (v8_flags.trace_maglev_graph_building) std::cout << "Merge value to " << merged << "\n";
   // If the merged node is null, this is a pre-created loop header merge
   // frame will null values for anything that isn't a loop Phi.
   if (merged == nullptr) {
+    if (v8_flags.trace_maglev_graph_building) std::cout << "merged == nullptr\n";
     DCHECK(is_unmerged_loop());
     DCHECK_EQ(predecessors_so_far_, 0);
     // Initialise the alternatives list and cache the alternative
@@ -392,14 +420,15 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     return unmerged;
   }
 
-  Phi* result = merged->TryCast<Phi>();
+  GenericPhi* result = merged->TryCast<GenericPhi>();
   if (result != nullptr && result->merge_offset() == merge_offset) {
+    if (v8_flags.trace_maglev_graph_building) std::cout << "The Phi is already here\n";
     // It's possible that merged == unmerged at this point since loop-phis are
     // not dropped if they are only assigned to themselves in the loop.
     DCHECK_EQ(result->owner(), owner);
-    unmerged = EnsureTagged(compilation_unit, smi_constants, unmerged_aspects,
-                            unmerged, predecessors_[predecessors_so_far_]);
-    result->set_input(predecessors_so_far_, unmerged);
+    AddNodeToPhi(compilation_unit, unmerged, result,
+                 unmerged_aspects.TryGetInfoFor(unmerged), predecessors_so_far_,
+                 graph_builder);
     return result;
   }
 
@@ -420,71 +449,180 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
   // the frame slot. In that case we only need the inputs for representation
   // selection, and hence could remove duplicate inputs. We'd likely need to
   // attach the interpreter register to the phi in that case?
-  result = Node::New<Phi>(compilation_unit.zone(), predecessor_count_, owner,
-                          merge_offset);
-  if (v8_flags.trace_maglev_graph_building) {
-    for (int i = 0; i < predecessor_count_; i++) {
-      result->set_input(i, nullptr);
-    }
-  }
+  result = Node::New<GenericPhi>(compilation_unit.zone(), 0, owner,
+                                 merge_offset, this);
+  if (v8_flags.trace_maglev_graph_building) std::cout << "Regular Phi: " << result << "\n";
+  // if (v8_flags.trace_maglev_graph_building) {
+  //   for (int i = 0; i < predecessor_count_; i++) {
+  //     result->set_input(i, nullptr);
+  //   }
+  // }
 
-  if (merged->properties().value_representation() ==
-      ValueRepresentation::kTagged) {
-    for (int i = 0; i < predecessors_so_far_; i++) {
-      result->set_input(i, merged);
-    }
-  } else {
-    // If the existing merged value is untagged, we look through the
-    // per-predecessor alternative representations, and try to find tagged
-    // representations there.
-    int i = 0;
-    for (const Alternatives* alt : per_predecessor_alternatives) {
-      // TODO(victorgomes): Support Phi nodes of untagged values.
-      ValueNode* tagged = alt->tagged_alternative();
-      if (tagged == nullptr) {
-        tagged = NonTaggedToTagged(compilation_unit, smi_constants,
-                                   alt->node_type(), merged, predecessors_[i]);
-      }
-      result->set_input(i, tagged);
-      i++;
-    }
-    DCHECK_EQ(i, predecessors_so_far_);
-  }
+  const NodeInfo* info = unmerged_aspects.TryGetInfoFor(unmerged);
+  AddNodeToPhi(compilation_unit, unmerged, result, info, predecessors_so_far_,
+               graph_builder, merged, &per_predecessor_alternatives);
 
-  unmerged = EnsureTagged(compilation_unit, smi_constants, unmerged_aspects,
-                          unmerged, predecessors_[predecessors_so_far_]);
-  result->set_input(predecessors_so_far_, unmerged);
+  // Int32Phi* int32_phi = nullptr;
+  // TaggedPhi* tagged_phi = nullptr;
+  // if (merged->properties().value_representation() ==
+  //         ValueRepresentation::kTagged) {
+  //   tagged_phi = Node::New<TaggedPhi>(compilation_unit.zone(),
+  //                                     predecessor_count_, owner,
+  //                                     merge_offset);
+  //   for (int i = 0; i < predecessors_so_far_; i++) {
+  //     tagged_phi->set_input(i, merged);
+  //   }
+  // } else {
+  //   // If the existing merged value is untagged, we look through the
+  //   // per-predecessor alternative representations, and try to find tagged
+  //   // representations there.
+  //   int32_phi = Node::New<Int32Phi>(
+  //       compilation_unit.zone(), predecessor_count_, owner, merge_offset);
+  //   for (int i = 0; i < predecessors_so_far_; i++) {
+  //     int32_phi->set_input(i, merged);
+  //   }
+  // }
 
-  phis_.Add(result);
+  // // TODO: should probably add in both cases no?
+  // if (unmerged->properties().value_representation() ==
+  //     ValueRepresentation::kTagged ||
+  //     (info && info->tagged_alternative)) {
+  //   if (!tagged_phi) {
+  //     // The values seen so far were untagged, but {unmerged} is tagged.
+  //     tagged_phi = Node::New<TaggedPhi>(
+  //         compilation_unit.zone(), predecessor_count_, owner, merge_offset);
+  //     int i = 0;
+  //     for (const Alternatives* alt : per_predecessor_alternatives) {
+  //       tagged_phi->set_input(i, alt->tagged_alternative());
+  //       i++;
+  //     }
+  //   }
+  //   tagged_phi->set_input(predecessors_so_far_, unmerged);
+  // }
+  // if (merged->properties().value_representation() ==
+  //         ValueRepresentation::kInt32 ||
+  //     (info && info->int32_alternative)) {
+  //   if (tagged_phi) {
+  //     // The values seen so far were tagged, but {unmerged} is untagged.
+  //     int32_phi = Node::New<Int32Phi>(
+  //         compilation_unit.zone(), predecessor_count_, owner, merge_offset);
+  //     int i = 0;
+  //     for (const Alternatives* alt : per_predecessor_alternatives) {
+  //       int32_phi->set_input(i, alt->int32_alternative());
+  //       i++;
+  //     }
+  //   }
+  //   int32_phi->set_input(predecessors_so_far_, unmerged);
+  // }
+
+  // // TODO: do something for floats.
+
+  // result->set_tagged_alternative(tagged_phi);
+  // result->set_int32_alternative(int32_phi);
+
+  generic_phis_.push_back(result);
   return result;
 }
 void MergePointInterpreterFrameState::MergeLoopValue(
     MaglevCompilationUnit& compilation_unit,
     ZoneMap<int, SmiConstant*>& smi_constants, interpreter::Register owner,
     KnownNodeAspects& unmerged_aspects, ValueNode* merged, ValueNode* unmerged,
-    int merge_offset) {
-  Phi* result = merged->TryCast<Phi>();
+    int merge_offset, MaglevGraphBuilder* graph_builder) {
+  if (v8_flags.trace_maglev_graph_building) std::cout << "MergeLoopValue " << merged << "\n";
+  GenericPhi* result = merged->TryCast<GenericPhi>();
   if (result == nullptr || result->merge_offset() != merge_offset) {
     // Not a loop phi, we don't have to do anything.
+    if (v8_flags.trace_maglev_graph_building) std::cout << "  Not a loop phi.\n";
     return;
   }
   DCHECK_EQ(result->owner(), owner);
-  unmerged = EnsureTagged(compilation_unit, smi_constants, unmerged_aspects,
-                          unmerged, predecessors_[predecessors_so_far_]);
-  result->set_input(predecessor_count_ - 1, unmerged);
+
+  // TODO: figure out if {predecessors_so_far_} should be {predecessors_count_}
+  // or not.
+  const NodeInfo* info = unmerged_aspects.TryGetInfoFor(unmerged);
+  AddNodeToPhi(compilation_unit, unmerged, result, info, predecessors_so_far_,
+               graph_builder);
+
+  // TODO: Need to collapse now maybe.
+  if (result->has_tagged_alternative() &&
+      result->tagged_alternative()->is_ready()) {
+    // We need to make sure that the node we just added has a tagged
+    // alternative.
+    if (unmerged->Is<GenericPhi>()) {
+      unmerged = unmerged->Cast<GenericPhi>()->tagged_alternative();
+      if (!unmerged) {
+        unmerged = unmerged->Cast<GenericPhi>()->int32_alternative();
+      }
+      DCHECK_NOT_NULL(unmerged);
+    }
+    if (!unmerged->is_tagged() && (!info || !info->tagged_alternative)) {
+      if (v8_flags.trace_maglev_graph_building) std::cout << "Converting a tagged alternative\n";
+      ValueNode* tagged = graph_builder->NonTaggedToTagged(
+          NodeType::kUnknown, unmerged, graph_builder->current_block());
+      result->tagged_alternative()->set_input(predecessors_so_far_, tagged);
+    }
+  }
+  if (result->has_int32_alternative() &&
+      result->int32_alternative()->is_ready()) {
+    // We need to make sure that the node we just added has an int32
+    // alternative.
+    if (unmerged->Is<GenericPhi>()) {
+      unmerged = unmerged->Cast<GenericPhi>()->int32_alternative();
+      if (!unmerged) {
+        unmerged = unmerged->Cast<GenericPhi>()->tagged_alternative();
+      }
+      DCHECK_NOT_NULL(unmerged);
+    }
+    if ((unmerged->properties().value_representation() !=
+         ValueRepresentation::kInt32) &&
+        (!info || !info->int32_alternative)) {
+      if (v8_flags.trace_maglev_graph_building) std::cout << "Converting a int32 alternative\n";
+      ValueNode* as_int32 = graph_builder->FromTaggedToInt32(
+          unmerged, graph_builder->current_block());
+      result->int32_alternative()->set_input(predecessors_so_far_, as_int32);
+    }
+  }
+
+  // const NodeInfo* info = unmerged_aspects.TryGetInfoFor(unmerged);
+  // if (result->has_int32_alternative() || (info && info->int32_alternative)) {
+  //   Int32Phi* int32_phi = result->int32_alternative();
+  //   if (!int32_phi) {
+  //     int32_phi = Node::New<Int32Phi>(
+  //         compilation_unit.zone(), predecessor_count_, owner, merge_offset);
+  //     for (int i = 0; i < predecessor_count_-1; i++) {
+  //       int32_phi->set_input(i, nullptr);
+  //     }
+  //   }
+  //   int32_phi->set_input(predecessor_count_-1, info->int32_alternative);
+  // }
+
+  // if (result->has_tagged_alternative() || (info && info->tagged_alternative))
+  // {
+  //   TaggedPhi* tagged_phi = result->tagged_alternative();
+  //   if (!tagged_phi) {
+  //     tagged_phi = Node::New<TaggedPhi>(
+  //         compilation_unit.zone(), predecessor_count_, owner, merge_offset);
+  //     for (int i = 0; i < predecessor_count_-1; i++) {
+  //       tagged_phi->set_input(i, nullptr);
+  //     }
+  //   }
+  //   tagged_phi->set_input(predecessor_count_-1, info->tagged_alternative);
+  // }
 }
 
 ValueNode* MergePointInterpreterFrameState::NewLoopPhi(
     Zone* zone, interpreter::Register reg, int merge_offset) {
   DCHECK_EQ(predecessors_so_far_, 0);
   // Create a new loop phi, which for now is empty.
-  Phi* result = Node::New<Phi>(zone, predecessor_count_, reg, merge_offset);
-  if (v8_flags.trace_maglev_graph_building) {
-    for (int i = 0; i < predecessor_count_; i++) {
-      result->set_input(i, nullptr);
-    }
-  }
-  phis_.Add(result);
+  GenericPhi* result =
+      Node::New<GenericPhi>(zone, predecessor_count_, reg, merge_offset, this);
+  if (v8_flags.trace_maglev_graph_building) std::cout << "LoopPhi: " << result << "\n";
+  // if (v8_flags.trace_maglev_graph_building) {
+  //   for (int i = 0; i < predecessor_count_; i++) {
+  //     result->set_input(i, nullptr);
+  //   }
+  // }
+  generic_phis_.push_back(result);
   return result;
 }
 
