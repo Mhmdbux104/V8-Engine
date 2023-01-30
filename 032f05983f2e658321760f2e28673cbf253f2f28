@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71514ca6_a94b47e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-30T12:02:23Z",
+      "side": 1,
+      "message": "Clemens: PTAL overall.\nMaya: for src/compiler/OWNERS.\n\nLeszek, Daniel: FYI.\n\nThis CL prepares simplification of crrev.com/c/3956240 (where we can then drop the `bool` specialization).",
+      "revId": "032f05983f2e658321760f2e28673cbf253f2f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
