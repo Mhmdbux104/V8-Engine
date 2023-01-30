@@ -10,6 +10,7 @@
 #include "src/compiler/globals.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/turboshaft/index.h"
+#include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/optimization-phase.h"
 #include "src/compiler/turboshaft/representations.h"
 #include "src/objects/bigint.h"
@@ -34,71 +35,111 @@ class MachineLoweringReducer : public Next {
       : Next(args),
         factory_(std::get<MachineLoweringReducerArgs>(args).factory) {}
 
-  OpIndex ReduceCheck(OpIndex input, OpIndex frame_state, CheckOp::Kind kind,
-                      FeedbackSource feedback) {
+  bool NeedsHeapObjectCheck(IsObjectOp::InputAssumptions input_assumptions) {
+    return input_assumptions == IsObjectOp::InputAssumptions::kNone;
+  }
+
+  OpIndex ReduceIsObject(OpIndex input, IsObjectOp::Kind kind,
+                         IsObjectOp::InputAssumptions input_assumptions) {
     switch (kind) {
-      case CheckOp::Kind::kCheckBigInt: {
-        // Check for Smi.
-        OpIndex smi_check = Asm().IsSmiTagged(input);
-        Asm().DeoptimizeIf(smi_check, frame_state, DeoptimizeReason::kSmi,
-                           feedback);
+      case IsObjectOp::Kind::kBigInt:
+      case IsObjectOp::Kind::kBigInt64: {
+        const bool bigint64_kind = kind == IsObjectOp::Kind::kBigInt64;
+        DCHECK_IMPLIES(bigint64_kind, Asm().Is64());
 
-        // Check for BigInt.
-        OpIndex value_map = LoadField(input, AccessBuilder::ForMap());
-        OpIndex bigint_check = Asm().TaggedEqual(
-            value_map, Asm().HeapConstant(factory_->bigint_map()));
-        Asm().DeoptimizeIfNot(bigint_check, frame_state,
-                              DeoptimizeReason::kWrongInstanceType, feedback);
-        return input;
-      }
-      case CheckOp::Kind::kBigIntIsBigInt64: {
-        DCHECK(Asm().Is64());
+        Block* true_block = Asm().NewBlock();
+        Block* false_block = Asm().NewBlock();
+        Block* bigint64_check_block = Asm().NewBlock();
 
-        Block* non_zero_block = Asm().NewBlock();
-        Block* done_block = Asm().NewBlock();
-        Block* maybe_out_of_range_block = Asm().NewBlock();
+        if (input_assumptions == IsObjectOp::InputAssumptions::kBigInt) {
+          Asm().Goto(bigint64_kind ? bigint64_check_block : true_block);
+        } else {
+          Block* map_check_block = Asm().NewBlock();
 
-        OpIndex bitfield = LoadField(input, AccessBuilder::ForBigIntBitfield());
-        Asm().Branch(Asm().Word32Equal(bitfield, Asm().Word32Constant(0)),
-                     done_block, non_zero_block);
+          if (NeedsHeapObjectCheck(input_assumptions)) {
+            // Check for Smi.
+            OpIndex is_smi = Asm().IsSmiTagged(input);
+            Asm().Branch(is_smi, false_block, map_check_block);
+          }
 
-        if (Asm().Bind(non_zero_block)) {
-          // Length must be 1.
-          OpIndex length_field = Asm().Word32BitwiseAnd(
-              bitfield, Asm().Word32Constant(BigInt::LengthBits::kMask));
-          Asm().DeoptimizeIfNot(
-              Asm().Word32Equal(length_field,
-                                Asm().Word32Constant(
-                                    uint32_t{1} << BigInt::LengthBits::kShift)),
-              frame_state, DeoptimizeReason::kNotABigInt64, feedback);
-
-          // Check if it fits in 64 bit signed int.
-          OpIndex lsd = LoadField(
-              input, AccessBuilder::ForBigIntLeastSignificantDigit64());
-          OpIndex magnitude_check = Asm().Uint64LessThanOrEqual(
-              lsd, Asm().Word64Constant(std::numeric_limits<int64_t>::max()));
-          Asm().Branch(magnitude_check, done_block, maybe_out_of_range_block);
-
-          if (Asm().Bind(maybe_out_of_range_block)) {
-            // The BigInt probably doesn't fit into signed int64. The only
-            // exception is int64_t::min. We check for this.
-            OpIndex sign = Asm().Word32BitwiseAnd(
-                bitfield, Asm().Word32Constant(BigInt::SignBits::kMask));
-            OpIndex sign_check = Asm().Word32Equal(
-                sign, Asm().Word32Constant(BigInt::SignBits::kMask));
-            Asm().DeoptimizeIfNot(sign_check, frame_state,
-                                  DeoptimizeReason::kNotABigInt64, feedback);
-
-            OpIndex min_check = Asm().Word64Equal(
-                lsd, Asm().Word64Constant(std::numeric_limits<int64_t>::min()));
-            Asm().DeoptimizeIfNot(min_check, frame_state,
-                                  DeoptimizeReason::kNotABigInt64, feedback);
-            Asm().Goto(done_block);
+          if (Asm().Bind(map_check_block)) {
+            // Check for BigInt.
+            OpIndex map = LoadField(input, AccessBuilder::ForMap());
+            OpIndex is_bigint_map = Asm().TaggedEqual(
+                map, Asm().HeapConstant(factory_->bigint_map()));
+            Asm().Branch(is_bigint_map,
+                         (bigint64_kind ? bigint64_check_block : true_block),
+                         false_block);
           }
         }
 
+        if (bigint64_kind && Asm().Bind(bigint64_check_block)) {
+          Block* non_zero_block = Asm().NewBlock();
+          Block* range_check_block = Asm().NewBlock();
+          Block* maybe_out_of_range_block = Asm().NewBlock();
+          Block* min_check_block = Asm().NewBlock();
+
+          OpIndex bitfield =
+              LoadField(input, AccessBuilder::ForBigIntBitfield());
+          Asm().Branch(Asm().Word32Equal(bitfield, Asm().Word32Constant(0)),
+                       true_block, non_zero_block);
+
+          if (Asm().Bind(non_zero_block)) {
+            // Length must be 1.
+            OpIndex length_field = Asm().Word32BitwiseAnd(
+                bitfield, Asm().Word32Constant(BigInt::LengthBits::kMask));
+            Asm().Branch(Asm().Word32Equal(
+                             length_field,
+                             Asm().Word32Constant(
+                                 uint32_t{1} << BigInt::LengthBits::kShift)),
+                         range_check_block, false_block);
+
+            if (Asm().Bind(range_check_block)) {
+              // Check if it fits in 64 bit signed int.
+              OpIndex lsd = LoadField(
+                  input, AccessBuilder::ForBigIntLeastSignificantDigit64());
+              OpIndex magnitude_check = Asm().Uint64LessThanOrEqual(
+                  lsd,
+                  Asm().Word64Constant(std::numeric_limits<int64_t>::max()));
+              Asm().Branch(magnitude_check, true_block,
+                           maybe_out_of_range_block);
+
+              if (Asm().Bind(maybe_out_of_range_block)) {
+                // The BigInt probably doesn't fit into signed int64. The only
+                // exception is int64_t::min. We check for this.
+                OpIndex sign = Asm().Word32BitwiseAnd(
+                    bitfield, Asm().Word32Constant(BigInt::SignBits::kMask));
+                OpIndex sign_check = Asm().Word32Equal(
+                    sign, Asm().Word32Constant(BigInt::SignBits::kMask));
+                Asm().Branch(sign_check, min_check_block, false_block);
+
+                if (Asm().Bind(min_check_block)) {
+                  OpIndex min_check = Asm().Word64Equal(
+                      lsd, Asm().Word64Constant(
+                               std::numeric_limits<int64_t>::min()));
+                  Asm().Branch(min_check, true_block, false_block);
+                }
+              }
+            }
+          }
+        }
+
+        Block* done_block = Asm().NewBlock();
+        Variable result =
+            Asm().NewFreshVariable(RegisterRepresentation::Word32());
+
+        if (Asm().Bind(true_block)) {
+          Asm().Set(result, Asm().Word32Constant(1));
+          Asm().Goto(done_block);
+        }
+
+        if (Asm().Bind(false_block)) {
+          Asm().Set(result, Asm().Word32Constant(0));
+          Asm().Goto(done_block);
+        }
+
         Asm().BindReachable(done_block);
-        return input;
+        return Asm().Get(result);
       }
     }
 

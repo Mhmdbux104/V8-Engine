@@ -625,9 +625,9 @@ class AssemblerOpInterface {
                          RegisterRepresentation::Tagged());
   }
 
-  OpIndex Check(OpIndex input, OpIndex frame_state, CheckOp::Kind kind,
-                FeedbackSource feedback) {
-    return stack().ReduceCheck(input, frame_state, kind, feedback);
+  OpIndex IsObject(OpIndex input, IsObjectOp::Kind kind,
+                   IsObjectOp::InputAssumptions input_assumptions) {
+    return stack().ReduceIsObject(input, kind, input_assumptions);
   }
 
   OpIndex IsSmiTagged(OpIndex input) {
