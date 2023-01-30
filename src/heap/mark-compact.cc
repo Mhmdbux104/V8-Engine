@@ -4,6 +4,7 @@
 
 #include "src/heap/mark-compact.h"
 
+#include <algorithm>
 #include <memory>
 #include <unordered_map>
 #include <unordered_set>
@@ -6604,18 +6605,19 @@ void MinorMarkCompactCollector::Evacuate() {
     EvacuatePagesInParallel();
   }
 
-  UpdatePointersAfterEvacuation();
-
-  {
-    TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_EVACUATE_CLEAN_UP);
-    for (Page* p : new_space_evacuation_pages_) {
-      DCHECK(!p->IsFlagSet(Page::PAGE_NEW_NEW_PROMOTION));
-      if (p->IsFlagSet(Page::PAGE_NEW_OLD_PROMOTION)) {
-        promoted_pages_.push_back(p);
-      }
-    }
-    new_space_evacuation_pages_.clear();
+  if (!promoted_pages_.empty() || !promoted_large_pages_.empty()) {
+    UpdatePointersAfterEvacuation();
   }
+
+#if DEBUG
+  for (Page* p : new_space_evacuation_pages_) {
+    DCHECK(!p->IsFlagSet(Page::PAGE_NEW_NEW_PROMOTION));
+    DCHECK_IMPLIES(p->IsFlagSet(Page::PAGE_NEW_OLD_PROMOTION),
+                   std::find(promoted_pages_.begin(), promoted_pages_.end(),
+                             p) != promoted_pages_.end());
+  }
+#endif  // DEBUG
+  new_space_evacuation_pages_.clear();
 
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_EVACUATE_EPILOGUE);
@@ -6696,7 +6698,6 @@ void MinorMarkCompactCollector::EvacuatePagesInParallel() {
   }
 
   const NonAtomicMarkingState* marking_state = non_atomic_marking_state();
-  size_t promoted_page_count = 0;
   for (Page* page : new_space_evacuation_pages_) {
     intptr_t live_bytes_on_page = marking_state->live_bytes(page);
     DCHECK_LT(0, live_bytes_on_page);
@@ -6707,7 +6708,7 @@ void MinorMarkCompactCollector::EvacuatePagesInParallel() {
                            ? PromoteUnusablePages::kYes
                            : PromoteUnusablePages::kNo)) {
       EvacuateNewSpacePageVisitor<NEW_TO_OLD>::Move(page);
-      promoted_page_count++;
+      promoted_pages_.push_back(page);
       handle_promoted_page(page, live_bytes_on_page);
     } else {
       // Page is not promoted. Sweep it instead.
@@ -6745,7 +6746,7 @@ void MinorMarkCompactCollector::EvacuatePagesInParallel() {
 
   if (v8_flags.trace_evacuation) {
     TraceEvacuation(isolate(),
-                    promoted_page_count + promoted_large_pages_.size(),
+                    promoted_pages_.size() + promoted_large_pages_.size(),
                     wanted_num_tasks, live_bytes, 0);
   }
 }
