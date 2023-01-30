@@ -16,6 +16,40 @@
       "message": "Shu, can you please review this cl?",
       "revId": "2bc6bf07ba001bb2da92057d192f0148dd1b24d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac244d20_2fbc7eda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-30T22:56:08Z",
+      "side": 1,
+      "message": "Looks mostly good, except no need for new `.cc` file.",
+      "revId": "2bc6bf07ba001bb2da92057d192f0148dd1b24d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e270f716_130674b2",
+        "filename": "src/builtins/builtins-array-fromasync.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-30T22:56:08Z",
+      "side": 1,
+      "message": "We don\u0027t need a new `.cc` file. For whatever reason, the convention is to have separate Torque (`.tq`) files per builtin, but for C++ builtins we just lump them together in e.g., `builtins/builtins-array.cc`.\n\nUntil we decide to change the codebase style as a whole, let\u0027s keep to that convention.",
+      "revId": "2bc6bf07ba001bb2da92057d192f0148dd1b24d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
