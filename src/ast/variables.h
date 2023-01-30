@@ -37,7 +37,8 @@ class Variable final : public ZoneObject {
                    ForceHoleInitializationField::encode(false) |
                    LocationField::encode(VariableLocation::UNALLOCATED) |
                    VariableKindField::encode(kind) |
-                   IsStaticFlagField::encode(is_static_flag)) {
+                   IsStaticFlagField::encode(is_static_flag) |
+                   BoundSloppyBlockFuncBit::encode(false)) {
     // Var declared variables never need initialization.
     DCHECK(!(mode == VariableMode::kVar &&
              initialization_flag == kNeedsInitialization));
@@ -81,6 +82,12 @@ class Variable final : public ZoneObject {
   }
   bool is_used() { return IsUsedField::decode(bit_field_); }
   void set_is_used() { bit_field_ = IsUsedField::update(bit_field_, true); }
+  bool bound_sloppy_block_function() {
+    return BoundSloppyBlockFuncBit::decode(bit_field_);
+  }
+  void set_bound_sloppy_block_function() {
+    bit_field_ = BoundSloppyBlockFuncBit::update(bit_field_, true);
+  }
   MaybeAssignedFlag maybe_assigned() const {
     return MaybeAssignedFlagField::decode(bit_field_);
   }
@@ -259,13 +266,13 @@ class Variable final : public ZoneObject {
   Variable* next_;
   int index_;
   int initializer_position_;
-  uint16_t bit_field_;
+  uint64_t bit_field_;
 
   void set_maybe_assigned() {
     bit_field_ = MaybeAssignedFlagField::update(bit_field_, kMaybeAssigned);
   }
 
-  using VariableModeField = base::BitField16<VariableMode, 0, 4>;
+  using VariableModeField = base::BitField64<VariableMode, 0, 4>;
   using VariableKindField = VariableModeField::Next<VariableKind, 3>;
   using LocationField = VariableKindField::Next<VariableLocation, 3>;
   using ForceContextAllocationBit = LocationField::Next<bool, 1>;
@@ -275,6 +282,7 @@ class Variable final : public ZoneObject {
   using MaybeAssignedFlagField =
       ForceHoleInitializationField::Next<MaybeAssignedFlag, 1>;
   using IsStaticFlagField = MaybeAssignedFlagField::Next<IsStaticFlag, 1>;
+  using BoundSloppyBlockFuncBit = IsStaticFlagField::Next<bool, 1>;
 
   Variable** next() { return &next_; }
   friend List;
