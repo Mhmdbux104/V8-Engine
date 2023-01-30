@@ -1,0 +1,291 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30813eb7_ea08bf2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-30T16:06:45Z",
+      "side": 1,
+      "message": "Thanks a lot! I only have minor comments and nits.",
+      "revId": "7dc51150e269a31153284f0804274062648d33f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae46586_070ac229",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-30T16:06:45Z",
+      "side": 1,
+      "message": "nit: These are not needed anymore.",
+      "range": {
+        "startLine": 1999,
+        "startChar": 4,
+        "endLine": 2001,
+        "endChar": 40
+      },
+      "revId": "7dc51150e269a31153284f0804274062648d33f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee3083c5_4691495b",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-30T16:06:45Z",
+      "side": 1,
+      "message": "Could we add a comment that if we use `InlineOp`, the input operation must not be emitted anymore as part of its regular input block and that `InlineOp` must not be used multiple times for the same input op? This is in contrast to `CloneAndInlineBlock` which does allow such things.\n\nMaybe we should also add a `DCHECK` that `op_mapping_[index` is still invalid. Actually, we should add this `DCHECK` in `CreateOldToNewMapping` in the path where `current_block_needs_variables_` is `false`.",
+      "range": {
+        "startLine": 246,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 58
+      },
+      "revId": "7dc51150e269a31153284f0804274062648d33f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe99d08_878c993b",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-30T16:06:45Z",
+      "side": 1,
+      "message": "Who knows if we will ever add more? :)",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "7dc51150e269a31153284f0804274062648d33f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db84cc15_7625c416",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-30T16:06:45Z",
+      "side": 1,
+      "message": "Why not just use `PrintF`? I guess you could use `fflush(stdout);`, although I\u0027m not quite convinced that flushing after every line is the right approach. If we do have multiple compile threads, the lines would still be interspersed and confusing, and the problem is even more difficult to spot. Therefore, using `--single-threaded` is probably better.",
+      "revId": "7dc51150e269a31153284f0804274062648d33f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbbb1d2a_f796b838",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-30T16:06:45Z",
+      "side": 1,
+      "message": "This still triggers side-effects from the printing arguments. I don\u0027t think this is what we want. We should rather silence unused warnings at the callsite with `USE`.",
+      "range": {
+        "startLine": 78,
+        "startChar": 24,
+        "endLine": 78,
+        "endChar": 47
+      },
+      "revId": "7dc51150e269a31153284f0804274062648d33f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "376f560d_19888047",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-30T16:06:45Z",
+      "side": 1,
+      "message": "I think this is now redundant given the longer comment above.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 56
+      },
+      "revId": "7dc51150e269a31153284f0804274062648d33f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170baf51_e59a5e6b",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-30T16:06:45Z",
+      "side": 1,
+      "message": "I think this should be a `SmallVector` too, after all, it will have the same length as `cases` and usually be short.",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 14
+      },
+      "revId": "7dc51150e269a31153284f0804274062648d33f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab8f670_b412d338",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-30T16:06:45Z",
+      "side": 1,
+      "message": "nit: This can be moved into the loop, then the last two lines of the loop can be removed.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 46
+      },
+      "revId": "7dc51150e269a31153284f0804274062648d33f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bcca327_de5d9c78",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-30T16:06:45Z",
+      "side": 1,
+      "message": "nit: Why not a normal `while (true)`?",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 8
+      },
+      "revId": "7dc51150e269a31153284f0804274062648d33f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91cecf97_45d2025f",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-30T16:06:45Z",
+      "side": 1,
+      "message": "`equal-\u003erep`",
+      "range": {
+        "startLine": 127,
+        "startChar": 10,
+        "endLine": 127,
+        "endChar": 39
+      },
+      "revId": "7dc51150e269a31153284f0804274062648d33f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10916281_da47fdfd",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-30T16:06:45Z",
+      "side": 1,
+      "message": "`!maybe_branch.Is\u003cBranchOp\u003e()`",
+      "range": {
+        "startLine": 171,
+        "startChar": 10,
+        "endLine": 171,
+        "endChar": 48
+      },
+      "revId": "7dc51150e269a31153284f0804274062648d33f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3adf2a5e_0f16bf99",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-01-30T16:06:45Z",
+      "side": 1,
+      "message": "`default_block`?",
+      "range": {
+        "startLine": 210,
+        "startChar": 11,
+        "endLine": 210,
+        "endChar": 25
+      },
+      "revId": "7dc51150e269a31153284f0804274062648d33f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
