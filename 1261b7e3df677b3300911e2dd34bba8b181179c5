@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b376b4_37499aec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-30T17:57:19Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL. If this conflicts with the null change, I\u0027d be happy to delay this CL and rebase it later on if that makes it easier.",
+      "revId": "1261b7e3df677b3300911e2dd34bba8b181179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "313ac042_bf9d1285",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3563,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-30T17:57:19Z",
+      "side": 1,
+      "message": "We could also add `type !\u003d wasm::kWasmExternRef.AsNonNull()`. I am not sure how useful that would be for actual applications but I guess for a hypothetical source language which doesn\u0027t use nullable types by default (sth. like C#?), it might be useful?",
+      "revId": "1261b7e3df677b3300911e2dd34bba8b181179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad09c80_6460bf19",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-30T17:57:19Z",
+      "side": 1,
+      "message": "Honestly, I\u0027m not quite sure what this is used for and what the implications of the `Any` would mean here.",
+      "range": {
+        "startLine": 2061,
+        "startChar": 8,
+        "endLine": 2061,
+        "endChar": 56
+      },
+      "revId": "1261b7e3df677b3300911e2dd34bba8b181179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39261e1_da99d962",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-01-30T17:57:19Z",
+      "side": 1,
+      "message": "The alternative to the `if constexpr` would be to add an overload for `ConvertJsValue\u003cv8::Local\u003cv8::Value\u003e\u003e` which doesn\u0027t do anything.\nI\u0027d be fine with either of the two, so I\u0027ll leave it up to the reviewer to share their thoughts. 😊\n\n(This is needed for the call with `v8_str(\"test\")` as the expected value.)",
+      "range": {
+        "startLine": 321,
+        "startChar": 17,
+        "endLine": 321,
+        "endChar": 39
+      },
+      "revId": "1261b7e3df677b3300911e2dd34bba8b181179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
