@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "056735fc_a7402724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-01-30T19:02:30Z",
+      "side": 1,
+      "message": "For reference, this was an earlier version of this change:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4188385",
+      "revId": "af8feb7add4489b18a7b40aaeda9fb5034cc3b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "206d975d_4f1d457d",
