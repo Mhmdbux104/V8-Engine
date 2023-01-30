@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec891a5_ac311d2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-30T08:55:25Z",
+      "side": 1,
+      "message": "Is this really a valid use case? From our last discussions this seems like it should not be possible and a bug in itself.\n\nIf EPT entry creation is tied to increasing memory (allocations), then we wouldn\u0027t need to do anything here as we should trigger GC/run OOM for regular memory before.",
+      "range": {
+        "startLine": 10,
+        "startChar": 65,
+        "endLine": 10,
+        "endChar": 95
+      },
+      "revId": "24d632d865a1a7f3f22240d38b3f8146201b3692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16dae065_8bc49e77",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6143,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-30T08:55:25Z",
+      "side": 1,
+      "message": "This really just starts incremental marking, independent of whether we are at 50% capacity or 99%.",
+      "range": {
+        "startLine": 6143,
+        "startChar": 25,
+        "endLine": 6143,
+        "endChar": 53
+      },
+      "revId": "24d632d865a1a7f3f22240d38b3f8146201b3692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc46951a_2f91d002",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-30T08:55:25Z",
+      "side": 1,
+      "message": "nit: We use UpperCamelCase.",
+      "range": {
+        "startLine": 1970,
+        "startChar": 7,
+        "endLine": 1970,
+        "endChar": 52
+      },
+      "revId": "24d632d865a1a7f3f22240d38b3f8146201b3692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439a9692_cb0d273f",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2516,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-30T08:55:25Z",
+      "side": 1,
+      "message": "Why atomics. EPT is per Isolate, no?",
+      "range": {
+        "startLine": 2516,
+        "startChar": 7,
+        "endLine": 2516,
+        "endChar": 13
+      },
+      "revId": "24d632d865a1a7f3f22240d38b3f8146201b3692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4669c4f_5c4b6f81",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-30T08:55:25Z",
+      "side": 1,
+      "message": "Why 4 thresholds? We often have to pick some but this here seems arbitrary. The result is a full",
+      "range": {
+        "startLine": 320,
+        "startChar": 21,
+        "endLine": 320,
+        "endChar": 34
+      },
+      "revId": "24d632d865a1a7f3f22240d38b3f8146201b3692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
