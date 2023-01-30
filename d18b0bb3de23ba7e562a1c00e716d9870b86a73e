@@ -33,6 +33,23 @@
       "message": "+Nico, as for the original CL.",
       "revId": "d18b0bb3de23ba7e562a1c00e716d9870b86a73e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c90cd7a_704f57ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-01-30T15:52:48Z",
+      "side": 1,
+      "message": "LGTM Thanks!",
+      "revId": "d18b0bb3de23ba7e562a1c00e716d9870b86a73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
