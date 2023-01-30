@@ -105,6 +105,37 @@ std::unique_ptr<protocol::FundamentalValue> toProtocolValue(
   return protocol::FundamentalValue::create(doubleValue);
 }
 
+bool IsNodeRef(v8::Local<v8::Object> value_v8_object,
+               v8::Local<v8::Context> context, int* backendNodeId) {
+  static const char kManipulatorType[] =
+      "manipulator-type-1eb2c800-1600-44f7-b18c-9e879059940d";
+  static const char kBackendNodeIdManipulator[] = "BackendNodeId";
+  static const char kTarget[] = "target";
+
+  v8::Isolate* isolate = context->GetIsolate();
+  // type
+  v8::MaybeLocal<v8::Value> maybe_manipulator_type_v8_value =
+      value_v8_object->Get(context, toV8String(isolate, kManipulatorType));
+  if (maybe_manipulator_type_v8_value.IsEmpty()) return false;
+  v8::Local<v8::Value> manipulator_type_v8_value =
+      maybe_manipulator_type_v8_value.ToLocalChecked();
+  if (!manipulator_type_v8_value->IsString()) return false;
+  v8::Local<v8::String> manipulator_type_v8_string =
+      manipulator_type_v8_value.As<v8::String>();
+  if (!manipulator_type_v8_string->StringEquals(
+          toV8String(isolate, kBackendNodeIdManipulator)))
+    return false;
+  // target
+  v8::MaybeLocal<v8::Value> maybe_target_v8_value =
+      value_v8_object->Get(context, toV8String(isolate, kTarget));
+  if (maybe_target_v8_value.IsEmpty()) return false;
+  v8::Local<v8::Value> target_v8_value = maybe_target_v8_value.ToLocalChecked();
+  V8InspectorClient* client =
+      static_cast<V8InspectorImpl*>(v8::debug::GetInspector(isolate))->client();
+  *backendNodeId = client->backendNodeId(target_v8_value);
+  return *backendNodeId != 0;
+}
+
 Response toProtocolValue(v8::Local<v8::Context> context,
                          v8::Local<v8::Value> value, int maxDepth,
                          std::unique_ptr<protocol::Value>* result) {
@@ -140,6 +171,11 @@ Response toProtocolValue(v8::Local<v8::Context> context,
   }
   if (value->IsObject()) {
     v8::Local<v8::Object> object = value.As<v8::Object>();
+    int backendNodeId = 0;
+    if (IsNodeRef(object, context, &backendNodeId)) {
+      *result = protocol::FundamentalValue::create(backendNodeId);
+      return Response::Success();
+    }
     std::unique_ptr<protocol::DictionaryValue> dict_result;
     auto response =
         objectToProtocolValue(context, object, maxDepth, &dict_result);
