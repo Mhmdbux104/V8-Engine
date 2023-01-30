@@ -16,6 +16,23 @@
       "message": "Clemens: PTAL overall.\nMaya: for src/compiler/OWNERS.\n\nLeszek, Daniel: FYI.\n\nThis CL prepares simplification of crrev.com/c/3956240 (where we can then drop the `bool` specialization).",
       "revId": "032f05983f2e658321760f2e28673cbf253f2f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4866c3d_82597332",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-30T13:05:57Z",
+      "side": 1,
+      "message": "Thanks, LGTM.\n\nIMO, we should also get rid of `IntVector`, and just spell out the real type where we use it, but that\u0027s a separate cleanup.",
+      "revId": "032f05983f2e658321760f2e28673cbf253f2f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
