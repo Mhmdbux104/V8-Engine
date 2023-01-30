@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b644b6a0_8f606a46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-30T15:40:09Z",
+      "side": 1,
+      "message": "ptal.\n\nSince we plan to delay filtering until the next GC, this will (hopefully) soon be obsolete, but it\u0027s an easy enough fix so let\u0027s land it regardless.",
+      "revId": "f456216f432597df09e4e844287c14bad8ed9ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
