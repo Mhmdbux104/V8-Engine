@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec63c98f_184582d8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6681,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-30T15:20:54Z",
+      "side": 1,
+      "message": "I believe so.",
+      "parentUuid": "fc1444cb_f181aac4",
+      "range": {
+        "startLine": 6681,
+        "startChar": 7,
+        "endLine": 6681,
+        "endChar": 15
+      },
+      "revId": "dc89db8e3ad30afbda60298621afca320c06f2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18c72bf5_e538bf13",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-30T14:53:16Z",
       "side": 1,
       "message": "DCHECK_IMPLIES(heap()-\u003eShouldReduceMemory(), moved_bytes \u003d\u003d 0);\n\nor maybe create an else branch",
+      "range": {
+        "startLine": 6741,
+        "startChar": 2,
+        "endLine": 6741,
+        "endChar": 6
+      },
+      "revId": "dc89db8e3ad30afbda60298621afca320c06f2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6addbd_22b04152",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6741,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-30T15:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18c72bf5_e538bf13",
       "range": {
         "startLine": 6741,
         "startChar": 2,
