@@ -220,3 +220,5 @@ class WasmStringViewIter extends HeapObject {
   string: String;
   offset: uint32;  // Index into string.
 }
+
+extern class WasmNull extends HeapObject {}
