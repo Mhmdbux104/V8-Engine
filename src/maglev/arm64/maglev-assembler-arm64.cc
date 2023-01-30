@@ -199,7 +199,7 @@ void MaglevAssembler::TestTypeOf(
       LoadMap(scratch, object);
       CompareInstanceTypeRange(scratch, scratch, FIRST_STRING_TYPE,
                                LAST_STRING_TYPE);
-      Branch(le, is_true, true_distance, fallthrough_when_true, is_false,
+      Branch(hi, is_true, true_distance, fallthrough_when_true, is_false,
              false_distance, fallthrough_when_false);
       return;
     }
