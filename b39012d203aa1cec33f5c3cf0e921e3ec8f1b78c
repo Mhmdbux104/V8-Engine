@@ -33,6 +33,23 @@
       "message": "@Clemens could you ptal at minor src/base change? Thanks!",
       "revId": "b39012d203aa1cec33f5c3cf0e921e3ec8f1b78c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96fcfaae_d08da7b8",
+        "filename": "src/base/iterator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-30T17:04:16Z",
+      "side": 1,
+      "message": "Can we make this a free-floating function instead, like `Reversed` below? It could be called `IterateWithoutLast`. Or is there a reason to only provide this for `iterator_range` arguments?",
+      "revId": "b39012d203aa1cec33f5c3cf0e921e3ec8f1b78c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
