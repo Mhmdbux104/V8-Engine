@@ -16,6 +16,29 @@
       "message": "I think this is ready for review/landing.\n\nConsidering the creation history of this patch, I\u0027d like to ask both Manos and Tobias to give it a full review. (I have just done a full review myself, but may have missed something.)",
       "revId": "b1bb38f566386252dae7540fca05d33e2ffd56d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f32b8c3_33ea1624",
+        "filename": "src/compiler/wasm-graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-30T14:42:15Z",
+      "side": 1,
+      "message": "This `if`-block (and the `isolate_root` parameter) is new, the rest of this function was moved verbatim from wasm-compiler.cc.",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 3
+      },
+      "revId": "b1bb38f566386252dae7540fca05d33e2ffd56d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
