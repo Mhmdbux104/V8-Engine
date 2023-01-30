@@ -346,6 +346,7 @@
   V(_, not_equal_string, "not-equal")                                \
   V(_, null_string, "null")                                          \
   V(_, null_to_string, "[object Null]")                              \
+  V(_, wasm_null_to_string, "[object wasm null]")                    \
   V(_, Number_string, "Number")                                      \
   V(_, number_string, "number")                                      \
   V(_, number_to_string, "[object Number]")                          \
