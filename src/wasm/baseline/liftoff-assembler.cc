@@ -102,6 +102,10 @@ class StackTransferRecipe {
       DCHECK_EQ(dst.i32_const(), src.i32_const());
       return;
     }
+    TransferToStackSlot(dst, src);
+  }
+
+  void TransferToStackSlot(const VarState& dst, const VarState& src) {
     DCHECK(dst.is_stack());
     switch (src.loc()) {
       case VarState::kStack:
@@ -401,73 +405,92 @@ void InitMergeRegion(LiftoffAssembler::CacheState* state,
                      MergeKeepStackSlots keep_stack_slots,
                      MergeAllowConstants allow_constants,
                      MergeAllowRegisters allow_registers,
-                     ReuseRegisters reuse_registers, LiftoffRegList used_regs) {
+                     ReuseRegisters reuse_registers, LiftoffRegList used_regs,
+                     int offset, StackTransferRecipe& transfers) {
   RegisterReuseMap register_reuse_map;
   for (const VarState* source_end = source + count; source < source_end;
        ++source, ++target) {
     if ((source->is_stack() && keep_stack_slots) ||
         (source->is_const() && allow_constants)) {
       *target = *source;
+      if (offset) {
+        offset = LiftoffAssembler::NextSpillOffset(source->kind(), offset);
+        target->set_offset(offset);
+      }
       continue;
+    }
+    int target_offset = source->offset();
+    if (offset) {
+      offset = LiftoffAssembler::NextSpillOffset(source->kind(), offset);
+      target_offset = offset;
     }
     base::Optional<LiftoffRegister> reg;
     if (allow_registers) {
       // First try: Keep the same register, if it's free.
       if (source->is_reg() && state->is_free(source->reg())) {
         reg = source->reg();
+        // Skip the "LoadIntoRegister" call below, which would not emit code,
+        // but execute several loads and branches to figure that out.
+        goto use_reg_without_transfer;
       }
       // Second try: Use the same register we used before (if we reuse
       // registers).
-      if (!reg && reuse_registers) {
+      if (reuse_registers) {
         reg = register_reuse_map.Lookup(source->reg());
+        if (reg) goto use_reg_with_transfer;
       }
       // Third try: Use any free register.
-      RegClass rc = reg_class_for(source->kind());
-      if (!reg && state->has_unused_register(rc, used_regs)) {
-        reg = state->unused_register(rc, used_regs);
+      if (state->has_unused_register(reg_class_for(source->kind()),
+                                     used_regs)) {
+        reg = state->unused_register(reg_class_for(source->kind()), used_regs);
+        goto use_reg_with_transfer;
       }
     }
-    if (!reg) {
-      // No free register; make this a stack slot.
-      *target = VarState(source->kind(), source->offset());
-      continue;
-    }
+    DCHECK(!reg);
+    // No free register; make this a stack slot.
+    *target = VarState(source->kind(), target_offset);
+    transfers.TransferToStackSlot(*target, *source);
+    continue;
+  use_reg_with_transfer:
+    transfers.LoadIntoRegister(*reg, *source);
+  use_reg_without_transfer:
     if (reuse_registers) register_reuse_map.Add(source->reg(), *reg);
     state->inc_used(*reg);
-    *target = VarState(source->kind(), *reg, source->offset());
+    *target = VarState(source->kind(), *reg, target_offset);
   }
 }
 
 }  // namespace
 
-// TODO(clemensb): Don't copy the full parent state (this makes us N^2).
-void LiftoffAssembler::CacheState::InitMerge(const CacheState& source,
-                                             uint32_t num_locals,
-                                             uint32_t arity,
-                                             uint32_t stack_depth) {
+void LiftoffAssembler::InitMerge(CacheState& target, uint32_t num_locals,
+                                 uint32_t arity, uint32_t stack_depth) {
+  // The target stack state must be uninitialized at this point.
+  DCHECK(target.stack_state.empty());
+  DCHECK_EQ(no_reg, target.cached_instance);
+  DCHECK_EQ(no_reg, target.cached_mem_start);
+
   // |------locals------|---(in between)----|--(discarded)--|----merge----|
   //  <-- num_locals --> <-- stack_depth -->^stack_base      <-- arity -->
 
-  if (source.cached_instance != no_reg) {
-    SetInstanceCacheRegister(source.cached_instance);
+  if (cache_state_.cached_instance != no_reg) {
+    target.SetInstanceCacheRegister(cache_state_.cached_instance);
   }
 
-  if (source.cached_mem_start != no_reg) {
-    SetMemStartCacheRegister(source.cached_mem_start);
+  if (cache_state_.cached_mem_start != no_reg) {
+    target.SetMemStartCacheRegister(cache_state_.cached_mem_start);
   }
 
   uint32_t stack_base = stack_depth + num_locals;
   uint32_t target_height = stack_base + arity;
-  uint32_t discarded = source.stack_height() - target_height;
-  DCHECK(stack_state.empty());
+  uint32_t discarded = cache_state_.stack_height() - target_height;
 
-  DCHECK_GE(source.stack_height(), stack_base);
-  stack_state.resize_no_init(target_height);
+  DCHECK_GE(cache_state_.stack_height(), stack_base);
+  target.stack_state.resize_no_init(target_height);
 
-  const VarState* source_begin = source.stack_state.data();
-  VarState* target_begin = stack_state.data();
+  const VarState* source_begin = cache_state_.stack_state.data();
+  VarState* target_begin = target.stack_state.data();
 
-  // Try to keep locals and the merge region in their registers. Register used
+  // Try to keep locals and the merge region in their registers. Registers used
   // multiple times need to be copied to another free register. Compute the list
   // of used registers.
   LiftoffRegList used_regs;
@@ -487,38 +510,36 @@ void LiftoffAssembler::CacheState::InitMerge(const CacheState& source,
     }
   }
 
+  StackTransferRecipe transfers(this);
+
   // Initialize the merge region. If this region moves, try to turn stack slots
   // into registers since we need to load the value anyways.
   MergeKeepStackSlots keep_merge_stack_slots =
       discarded == 0 ? kKeepStackSlots : kTurnStackSlotsIntoRegisters;
-  InitMergeRegion(this, source_begin + stack_base + discarded,
+  // Shift spill offsets down to keep slots contiguous.
+  int offset = stack_base == 0
+                   ? StaticStackFrameSize()
+                   : cache_state_.stack_state[stack_base - 1].offset();
+  InitMergeRegion(&target, source_begin + stack_base + discarded,
                   target_begin + stack_base, arity, keep_merge_stack_slots,
                   kConstantsNotAllowed, allow_registers, kNoReuseRegisters,
-                  used_regs);
-  // Shift spill offsets down to keep slots contiguous.
-  int offset = stack_base == 0 ? StaticStackFrameSize()
-                               : source.stack_state[stack_base - 1].offset();
-  auto merge_region = base::VectorOf(target_begin + stack_base, arity);
-  for (VarState& var : merge_region) {
-    offset = LiftoffAssembler::NextSpillOffset(var.kind(), offset);
-    var.set_offset(offset);
-  }
+                  used_regs, offset, transfers);
 
   // Initialize the locals region. Here, stack slots stay stack slots (because
   // they do not move). Try to keep register in registers, but avoid duplicates.
-  InitMergeRegion(this, source_begin, target_begin, num_locals, kKeepStackSlots,
-                  kConstantsNotAllowed, kRegistersAllowed, kNoReuseRegisters,
-                  used_regs);
+  InitMergeRegion(&target, source_begin, target_begin, num_locals,
+                  kKeepStackSlots, kConstantsNotAllowed, kRegistersAllowed,
+                  kNoReuseRegisters, used_regs, 0, transfers);
   // Consistency check: All the {used_regs} are really in use now.
-  DCHECK_EQ(used_regs, used_registers & used_regs);
+  DCHECK_EQ(used_regs, target.used_registers & used_regs);
 
   // Last, initialize the section in between. Here, constants are allowed, but
   // registers which are already used for the merge region or locals must be
   // moved to other registers or spilled. If a register appears twice in the
   // source region, ensure to use the same register twice in the target region.
-  InitMergeRegion(this, source_begin + num_locals, target_begin + num_locals,
+  InitMergeRegion(&target, source_begin + num_locals, target_begin + num_locals,
                   stack_depth, kKeepStackSlots, kConstantsAllowed,
-                  kRegistersAllowed, kReuseRegisters, used_regs);
+                  kRegistersAllowed, kReuseRegisters, used_regs, 0, transfers);
 }
 
 void LiftoffAssembler::CacheState::Steal(const CacheState& source) {

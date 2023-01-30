@@ -464,10 +464,6 @@ class LiftoffAssembler : public TurboAssembler {
       return reg;
     }
 
-    // TODO(clemensb): Don't copy the full parent state (this makes us N^2).
-    void InitMerge(const CacheState& source, uint32_t num_locals,
-                   uint32_t arity, uint32_t stack_depth);
-
     void Steal(const CacheState& source);
 
     void Split(const CacheState& source);
@@ -651,6 +647,8 @@ class LiftoffAssembler : public TurboAssembler {
   void PrepareForBranch(uint32_t arity, LiftoffRegList pinned);
 
   enum JumpDirection { kForwardJump, kBackwardJump };
+  void InitMerge(CacheState& target, uint32_t num_locals, uint32_t arity,
+                 uint32_t stack_depth);
   void MergeFullStackWith(CacheState& target);
   void MergeStackWith(CacheState& target, uint32_t arity, JumpDirection);
 
