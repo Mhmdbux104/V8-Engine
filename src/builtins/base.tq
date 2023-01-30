@@ -539,6 +539,7 @@ extern macro MessageStringConstant(): String;
 extern macro NanConstant(): NaN;
 extern macro NameStringConstant(): String;
 extern macro NullConstant(): Null;
+extern macro WasmNullConstant(): WasmNull;
 extern macro NumberStringConstant(): String;
 extern macro ReturnStringConstant(): String;
 extern macro SearchSymbolConstant(): Symbol;
@@ -553,6 +554,7 @@ extern macro WasmWrappedObjectSymbolConstant(): Symbol;
 
 const TheHole: TheHole = TheHoleConstant();
 const Null: Null = NullConstant();
+const kWasmNull: WasmNull = WasmNullConstant();
 const Undefined: Undefined = UndefinedConstant();
 const True: True = TrueConstant();
 const False: False = FalseConstant();

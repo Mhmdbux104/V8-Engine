@@ -72,6 +72,7 @@ class Oddball : public PrimitiveHeapObject {
   static const byte kStaleRegister = 10;
   static const byte kSelfReferenceMarker = 10;
   static const byte kBasicBlockCountersMarker = 11;
+  static const byte kWasmNull = 12;
 
   using BodyDescriptor =
       FixedBodyDescriptor<kToStringOffset, kKindOffset, kSize>;

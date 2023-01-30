@@ -137,6 +137,7 @@ bool RootToBoolean(RootIndex index) {
   switch (index) {
     case RootIndex::kFalseValue:
     case RootIndex::kNullValue:
+    case RootIndex::kWasmNull:
     case RootIndex::kUndefinedValue:
     case RootIndex::kNanValue:
     case RootIndex::kHoleNanValue:
