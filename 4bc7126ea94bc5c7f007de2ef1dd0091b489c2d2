@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10cf3d04_367db72d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-01-30T12:50:53Z",
+      "side": 1,
+      "message": "Hi there, I\u0027m not sure whether it\u0027s good to use a 64bits field to store attributes of a Variable while the original 16bits one did not has an extra bit for a bool value, maybe there is a better solution.\nPTAL.",
+      "revId": "4bc7126ea94bc5c7f007de2ef1dd0091b489c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
