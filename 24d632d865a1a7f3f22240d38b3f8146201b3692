@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fb44840_1fe3d22a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-01-30T17:10:21Z",
+      "side": 1,
+      "message": "I was not precise here, what we see is indeed a page creating a very large amount of live objects at the same time.",
+      "parentUuid": "6ad4528e_bb019252",
+      "range": {
+        "startLine": 10,
+        "startChar": 65,
+        "endLine": 10,
+        "endChar": 95
+      },
+      "revId": "24d632d865a1a7f3f22240d38b3f8146201b3692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16dae065_8bc49e77",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 7
@@ -61,6 +85,30 @@
       "writtenOn": "2023-01-30T08:55:25Z",
       "side": 1,
       "message": "This really just starts incremental marking, independent of whether we are at 50% capacity or 99%.",
+      "range": {
+        "startLine": 6143,
+        "startChar": 25,
+        "endLine": 6143,
+        "endChar": 53
+      },
+      "revId": "24d632d865a1a7f3f22240d38b3f8146201b3692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30c6622_34d16f12",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6143,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-01-30T17:10:21Z",
+      "side": 1,
+      "message": "This is what ExternalPointerTable::Grow() was doing before https://chromium-review.googlesource.com/c/v8/v8/+/4086221 (see comment in src/sandbox/external-pointer-table.cc, #320).",
+      "parentUuid": "16dae065_8bc49e77",
       "range": {
         "startLine": 6143,
         "startChar": 25,
@@ -94,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74fd1211_53316f38",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-01-30T17:10:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc46951a_2f91d002",
+      "range": {
+        "startLine": 1970,
+        "startChar": 7,
+        "endLine": 1970,
+        "endChar": 52
+      },
+      "revId": "24d632d865a1a7f3f22240d38b3f8146201b3692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "439a9692_cb0d273f",
@@ -117,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff11fd5_a4d65b4b",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2516,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-01-30T17:10:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "439a9692_cb0d273f",
+      "range": {
+        "startLine": 2516,
+        "startChar": 7,
+        "endLine": 2516,
+        "endChar": 13
+      },
+      "revId": "24d632d865a1a7f3f22240d38b3f8146201b3692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4669c4f_5c4b6f81",
@@ -130,6 +226,30 @@
       "writtenOn": "2023-01-30T08:55:25Z",
       "side": 1,
       "message": "Why 4 thresholds? We often have to pick some but this here seems arbitrary. The result is a full",
+      "range": {
+        "startLine": 320,
+        "startChar": 21,
+        "endLine": 320,
+        "endChar": 34
+      },
+      "revId": "24d632d865a1a7f3f22240d38b3f8146201b3692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be54b3ec_f8120964",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-01-30T17:10:21Z",
+      "side": 1,
+      "message": "This was the logic in ExternalPointerTable::Grow() before it was modified with https://chromium-review.googlesource.com/c/v8/v8/+/4086221:\n\n```\n  // Schedule GC when the table\u0027s utilization crosses one of these thresholds.\n  constexpr double kGCThresholds[] \u003d {0.5, 0.75, 0.9, 0.95, 0.99};\n  constexpr double kMaxCapacity \u003d static_cast\u003cdouble\u003e(kMaxExternalPointers);\n  double old_utilization \u003d static_cast\u003cdouble\u003e(old_capacity) / kMaxCapacity;\n  double new_utilization \u003d static_cast\u003cdouble\u003e(new_capacity) / kMaxCapacity;\n  for (double threshold : kGCThresholds) {\n    if (old_utilization \u003c threshold \u0026\u0026 new_utilization \u003e\u003d threshold) {\n      isolate-\u003eheap()-\u003eReportExternalMemoryPressure();\n      break;\n    }\n  }\n```\n\nWe could not directly call ReportExternalMemoryPressure() here because we don\u0027t want to trigger a GC. So I thought that we could instead post an interrupt to call ReportExternalMemoryPressure at a later time. But the heuristic with five thresholds is what we had before.\n\nThis still causes failures in gcmole though (ex: https://ci.chromium.org/ui/p/v8/builders/try/v8_linux64_rel/b8790665433814688433/overview).",
+      "parentUuid": "b4669c4f_5c4b6f81",
       "range": {
         "startLine": 320,
         "startChar": 21,
