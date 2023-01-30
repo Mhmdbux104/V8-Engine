@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ad4528e_bb019252",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-01-30T13:09:10Z",
+      "side": 1,
+      "message": "So it is currently forbidden for an external pointer slot (containing the 32-bit \"handle\") to be initialized multiple times: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/external-pointer-table.cc;l\u003d157\n\nFrom what I can tell, this OOM is caused by blink wrapper objects. These should use EmbedderDataSlots, which are lazily initialized external pointers: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/embedder-data-slot-inl.h;l\u003d122 as such, the first time an external pointer is stored in them, the table entry is allocated and the handle initialized. However, every subsequent store should reuse the same table entry. So IIUC, the table OOM can only happen when there is also a huge amount of live objects at the same time that own these entries. Is that correct?",
+      "parentUuid": "fec891a5_ac311d2c",
+      "range": {
+        "startLine": 10,
+        "startChar": 65,
+        "endLine": 10,
+        "endChar": 95
+      },
+      "revId": "24d632d865a1a7f3f22240d38b3f8146201b3692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16dae065_8bc49e77",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 7
