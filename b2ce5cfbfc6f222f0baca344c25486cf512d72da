@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1511fca_4d1e72d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-30T11:08:56Z",
+      "side": 1,
+      "message": "The LGTM didn\u0027t work. I think the automatic +1 is triggered by JavaScript in your browser when you type the \"LGTM\", something went wrong there.",
+      "parentUuid": "52f72a21_03033fbd",
+      "revId": "b2ce5cfbfc6f222f0baca344c25486cf512d72da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c163996a_3770d85a",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-01-30T10:58:01Z",
       "side": 1,
       "message": "nit: Could you introduce a local variable `length`, just for clarity what `byte_index + (at_end ? 0 : 1)` means? (Since we don\u0027t have it as an argument anymore and we return a pair without field names, the only intuition is given by the `read_leb_slowpath` above, which is a bit far away.",
+      "revId": "b2ce5cfbfc6f222f0baca344c25486cf512d72da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10557d66_f4211e98",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-30T11:08:56Z",
+      "side": 1,
+      "message": "Ack, done. Also, `at_end` is guaranteed to be `false` here, otherwise we would have taken an early exit. I removed that, it\u0027s now only `byte_index + 1`.",
+      "parentUuid": "c163996a_3770d85a",
       "revId": "b2ce5cfbfc6f222f0baca344c25486cf512d72da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
