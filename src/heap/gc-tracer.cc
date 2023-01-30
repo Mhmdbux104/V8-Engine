@@ -866,7 +866,6 @@ void GCTracer::PrintNVP() const {
           "complete.sweep_array_buffers=%.2f "
           "complete.sweeping=%.2f "
           "evacuate=%.2f "
-          "evacuate.clean_up=%.2f "
           "evacuate.copy=%.2f "
           "evacuate.prologue=%.2f "
           "evacuate.epilogue=%.2f "
@@ -915,7 +914,6 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::MINOR_MC_COMPLETE_SWEEP_ARRAY_BUFFERS),
           current_scope(Scope::MINOR_MC_COMPLETE_SWEEPING),
           current_scope(Scope::MINOR_MC_EVACUATE),
-          current_scope(Scope::MINOR_MC_EVACUATE_CLEAN_UP),
           current_scope(Scope::MINOR_MC_EVACUATE_COPY),
           current_scope(Scope::MINOR_MC_EVACUATE_PROLOGUE),
           current_scope(Scope::MINOR_MC_EVACUATE_EPILOGUE),
