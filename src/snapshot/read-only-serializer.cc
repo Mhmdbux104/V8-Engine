@@ -103,8 +103,20 @@ void ReadOnlySerializer::FinalizeSerialization() {
       __msan_check_mem_is_initialized(reinterpret_cast<void*>(p->area_start()),
                                       static_cast<int>(page_content_bytes));
 #endif
+      // Unprotect and reprotect the payload of wasm null.
+      Address wasm_null_payload = isolate()->root(RootIndex::kWasmNull).ptr() +
+                                  HeapObject::kMapOffset + kTaggedSize -
+                                  kHeapObjectTag;
+      if (V8_STATIC_ROOTS_BOOL) {
+        SetPermissions(GetArrayBufferPageAllocator(), wasm_null_payload,
+                       WasmNull::kSize - kTaggedSize, PageAllocator::kRead);
+      }
       sink_.PutRaw(reinterpret_cast<const byte*>(p->area_start()),
                    static_cast<int>(page_content_bytes), "page");
+      if (V8_STATIC_ROOTS_BOOL) {
+        SetPermissions(GetArrayBufferPageAllocator(), wasm_null_payload,
+                       WasmNull::kSize - kTaggedSize, PageAllocator::kNoAccess);
+      }
     }
   } else {
     // This comes right after serialization of the other snapshots, where we
