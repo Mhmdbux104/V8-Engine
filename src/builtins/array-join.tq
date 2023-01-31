@@ -69,13 +69,22 @@ transitioning builtin ConvertToLocaleString(
   try {
     const callable: Callable = Cast<Callable>(prop) otherwise TypeError;
     let result: JSAny;
+
+    // See
+    // https://chromium-review.googlesource.com/c/v8/v8/+/4184564/comments/b7baaa6d_27cba0e8
+    @if(V8_INTL_SUPPORT)
+    result = Call(context, callable, element, locales, options);
+    @ifnot(V8_INTL_SUPPORT)
     if (IsNullOrUndefined(locales)) {
       result = Call(context, callable, element);
-    } else if (IsNullOrUndefined(options)) {
+    }
+    else if (IsNullOrUndefined(options)) {
       result = Call(context, callable, element, locales);
-    } else {
+    }
+    else {
       result = Call(context, callable, element, locales, options);
     }
+
     return ToString_Inline(result);
   } label TypeError {
     ThrowTypeError(MessageTemplate::kCalledNonCallable, prop);
