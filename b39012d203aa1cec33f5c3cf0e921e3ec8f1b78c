@@ -50,6 +50,24 @@
       "message": "Can we make this a free-floating function instead, like `Reversed` below? It could be called `IterateWithoutLast`. Or is there a reason to only provide this for `iterator_range` arguments?",
       "revId": "b39012d203aa1cec33f5c3cf0e921e3ec8f1b78c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "446e50c4_77ddde36",
+        "filename": "src/base/iterator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-31T10:49:40Z",
+      "side": 1,
+      "message": "Very good idea, thanks! And sorry for not looking into what\u0027s available in iterator.h already.\nI added a version that should work on any container with bidirectional iterators, as well as iterator_range for such.",
+      "parentUuid": "96fcfaae_d08da7b8",
+      "revId": "b39012d203aa1cec33f5c3cf0e921e3ec8f1b78c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
