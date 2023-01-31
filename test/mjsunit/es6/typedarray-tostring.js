@@ -91,8 +91,9 @@ for (var constructor of typedArrayConstructors) {
     let NumberToLocaleString = Number.prototype.toLocaleString;
     Number.prototype.toLocaleString = pushArgs("Number");
 
+    const noArgs = [undefined, undefined];
     (new constructor([1, 2])).toLocaleString();
-    assertEquals(["Number", [], "Number", []], log);
+    assertEquals(["Number", noArgs, "Number", noArgs], log);
 
     Number.prototype.toLocaleString = NumberToLocaleString;
   })();

@@ -69,13 +69,23 @@ transitioning builtin ConvertToLocaleString(
   try {
     const callable: Callable = Cast<Callable>(prop) otherwise TypeError;
     let result: JSAny;
-    if (IsNullOrUndefined(locales)) {
-      result = Call(context, callable, element);
-    } else if (IsNullOrUndefined(options)) {
-      result = Call(context, callable, element, locales);
-    } else {
+
+    // According to the ECMA-402 specification, the optional arguments locales
+    // and options must be passed.
+    @if(V8_INTL_SUPPORT) {
       result = Call(context, callable, element, locales, options);
     }
+
+    @ifnot(V8_INTL_SUPPORT) {
+      if (IsNullOrUndefined(locales)) {
+        result = Call(context, callable, element);
+      } else if (IsNullOrUndefined(options)) {
+        result = Call(context, callable, element, locales);
+      } else {
+        result = Call(context, callable, element, locales, options);
+      }
+    }
+
     return ToString_Inline(result);
   } label TypeError {
     ThrowTypeError(MessageTemplate::kCalledNonCallable, prop);
