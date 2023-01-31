@@ -68,6 +68,24 @@
       "parentUuid": "96fcfaae_d08da7b8",
       "revId": "b39012d203aa1cec33f5c3cf0e921e3ec8f1b78c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76949d4_e53d3e56",
+        "filename": "src/base/iterator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-31T10:53:27Z",
+      "side": 1,
+      "message": "Btw, it looks like the linter suppression for `Reversed` is not needed anymore - should I remove that as well, now that I\u0027m changing this header anyway?",
+      "parentUuid": "446e50c4_77ddde36",
+      "revId": "b39012d203aa1cec33f5c3cf0e921e3ec8f1b78c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
