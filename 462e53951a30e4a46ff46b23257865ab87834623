@@ -68,6 +68,23 @@
       "message": "Sorry, I thought that Nikos would submit it since he had taken over the review. I took a look at it together with tebbi@ and it looks sound. Therefore pushing it to CQ.",
       "revId": "462e53951a30e4a46ff46b23257865ab87834623",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ae68ff_eccb0404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2023-01-31T10:34:46Z",
+      "side": 1,
+      "message": "The test test262/intl402/Array/prototype/toLocaleString/invoke-element-tolocalestring is failing. PTAL, thanks!",
+      "revId": "462e53951a30e4a46ff46b23257865ab87834623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
