@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61a3c49c_7ec0b838",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6789,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-31T22:43:41Z",
+      "side": 1,
+      "message": "The exception doesn\u0027t seem to get caught by the `v8::TryCatch` in the unit test if it throws an exception here instead of scheduling one.\n\nAlso, doesn\u0027t `RETURN_ON_FAILED_EXECUTION_PRIMITIVE` check for scheduled exceptions as well?",
+      "parentUuid": "ce75513c_17c26205",
+      "range": {
+        "startLine": 6789,
+        "startChar": 15,
+        "endLine": 6789,
+        "endChar": 28
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fb0b63b_d44fa38b",
         "filename": "src/api/api.cc",
         "patchSetId": 11
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-31T17:37:12Z",
       "side": 1,
       "message": "About the gcmole error you are getting: gcmole is a static analysis complains about the use of raw pointers (Foo instead of Handle\u003cFoo\u003e) across a call that can GC.\n\nIn your case, it\u0027s because ObjectVisitorDeepFreezer overrides VisitPointers with an implementation that can GC, and the serializer doesn\u0027t know that it won\u0027t get this implementation of ObjectVisitor.\n\nI don\u0027t think you actually need to subclass ObjectVisitorWithCageBases here, I don\u0027t see you iterating RelocInfos which is really where its value lies. That should fix your gcmole issue.",
+      "range": {
+        "startLine": 6804,
+        "startChar": 36,
+        "endLine": 6804,
+        "endChar": 62
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c08191_86fc2cea",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6804,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-31T22:43:41Z",
+      "side": 1,
+      "message": "Done.\nThanks, I\u0027m not sure how long it would have taken for me to figure that out!",
+      "parentUuid": "1fb0b63b_d44fa38b",
       "range": {
         "startLine": 6804,
         "startChar": 36,
@@ -77,6 +125,30 @@
       "writtenOn": "2023-01-31T17:37:12Z",
       "side": 1,
       "message": "you probably want to early exit this loop on has_error_.",
+      "range": {
+        "startLine": 6848,
+        "startChar": 4,
+        "endLine": 6848,
+        "endChar": 7
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6577f478_72631f00",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6848,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-31T22:43:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e325037_1864c2ca",
       "range": {
         "startLine": 6848,
         "startChar": 4,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58f85c8b_76110922",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6866,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-31T22:43:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure. I thought these were native functions that we added, so freezing wouldn\u0027t do anything. I\u0027ll remove this and we can always add it later.",
+      "parentUuid": "fd2e006f_346f04e4",
+      "range": {
+        "startLine": 6866,
+        "startChar": 35,
+        "endLine": 6866,
+        "endChar": 48
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ded9e7b_8968cf72",
         "filename": "src/api/api.cc",
         "patchSetId": 11
@@ -123,6 +219,30 @@
       "writtenOn": "2023-01-31T17:37:12Z",
       "side": 1,
       "message": "wrap this predicate in a helper, we can probably add to it.",
+      "range": {
+        "startLine": 6870,
+        "startChar": 7,
+        "endLine": 6870,
+        "endChar": 60
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3fc8baa_373d6156",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6870,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-31T22:43:41Z",
+      "side": 1,
+      "message": "I created a function `MayContainObjectsToFreeze`.",
+      "parentUuid": "3ded9e7b_8968cf72",
       "range": {
         "startLine": 6870,
         "startChar": 7,
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14354699_6410cd29",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6914,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-31T22:43:41Z",
+      "side": 1,
+      "message": "From inspection, it will always throw on failure if the last argument is kThrowOnError.\nI added a comment describing that behavior.",
+      "parentUuid": "b1d91002_51f2d02b",
+      "range": {
+        "startLine": 6914,
+        "startChar": 39,
+        "endLine": 6914,
+        "endChar": 65
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "faa6fa77_b33e812f",
         "filename": "src/api/api.cc",
         "patchSetId": 11
@@ -169,6 +313,30 @@
       "writtenOn": "2023-01-31T17:37:12Z",
       "side": 1,
       "message": "pass in the Handle, not the raw pointer, since VisitObject can GC.",
+      "range": {
+        "startLine": 6925,
+        "startChar": 42,
+        "endLine": 6925,
+        "endChar": 44
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ba2fe3_7630d4d5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6925,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-31T22:43:41Z",
+      "side": 1,
+      "message": "Done.\nThe tricky bit there was that you have to use the static method if you\u0027re using handles and the member if you\u0027re using objects and the only way to know you\u0027ve got it wrong is an runtime CHECK.",
+      "parentUuid": "faa6fa77_b33e812f",
       "range": {
         "startLine": 6925,
         "startChar": 42,
@@ -204,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97967521_4e1fd264",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6933,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-31T22:43:41Z",
+      "side": 1,
+      "message": "Yes, I was using it to track which types don\u0027t contain objects that can be frozen. I removed it now.",
+      "parentUuid": "cf915644_29d1fecb",
+      "range": {
+        "startLine": 6933,
+        "startChar": 7,
+        "endLine": 6933,
+        "endChar": 29
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c58132f_b49f0acf",
         "filename": "src/api/api.cc",
         "patchSetId": 11
@@ -215,6 +407,30 @@
       "writtenOn": "2023-01-31T17:37:12Z",
       "side": 1,
       "message": "this will break on GC, because objects can move and their hash can change. You should use an `IdentityMap` (you can use it as a set by giving it a dummy `int` value).",
+      "range": {
+        "startLine": 6955,
+        "startChar": 51,
+        "endLine": 6955,
+        "endChar": 72
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45a297e_d004568a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6955,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-31T22:43:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c58132f_b49f0acf",
       "range": {
         "startLine": 6955,
         "startChar": 51,
@@ -238,6 +454,30 @@
       "writtenOn": "2023-01-31T17:37:12Z",
       "side": 1,
       "message": "you won\u0027t need this if you make `ObjectVisitorDeepFreezer` throw.\n\nIn general, I see that you\u0027re slightly mixing exceptions and boolean return values here (e.g. `IsObjectSafeToFreeze` schedules an exception, but also makes this return `Just(false)`). In most cases, we allow failures to fall through as exceptions, i.e. empty `Maybe\u003cbool\u003e`, and return `Just(true)` on success. `Just(false)` is for cases where it\u0027s not a failure to return `false`, but rather a successful lookup of a boolean value (in your case, that could be something like a `IsDeepFreezable` predicate).",
+      "range": {
+        "startLine": 6984,
+        "startChar": 0,
+        "endLine": 6986,
+        "endChar": 3
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4526e320_86b5d90d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6986,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-01-31T22:43:41Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m not entirely clear here which would be preferred. I think it would be enough for our use case for it just return void and throw when there is an error.",
+      "parentUuid": "627457d9_7bd6e9b4",
       "range": {
         "startLine": 6984,
         "startChar": 0,
