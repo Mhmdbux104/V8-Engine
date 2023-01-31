@@ -103,6 +103,24 @@
       "parentUuid": "57ae68ff_eccb0404",
       "revId": "462e53951a30e4a46ff46b23257865ab87834623",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "051ccb23_9d937b7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2023-01-31T11:37:33Z",
+      "side": 1,
+      "message": "Did a bit of digging and the change has been rolled in with CL https://chromium-review.googlesource.com/c/v8/v8/+/4099704 which set the test expecation to FAIL. Rmeoving this line in test/test262/test262.status should fix the problem.",
+      "parentUuid": "a29e0e84_d3b8d289",
+      "revId": "462e53951a30e4a46ff46b23257865ab87834623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
