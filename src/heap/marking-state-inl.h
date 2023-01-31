@@ -27,41 +27,48 @@ MarkBit MarkingStateBase<ConcreteState, access_mode>::MarkBitFrom(
 template <typename ConcreteState, AccessMode access_mode>
 Marking::ObjectColor MarkingStateBase<ConcreteState, access_mode>::Color(
     const HeapObject obj) const {
+  if (obj.InReadOnlySpace()) return Marking::ObjectColor::BLACK_OBJECT;
   return Marking::Color(MarkBitFrom(obj));
 }
 
 template <typename ConcreteState, AccessMode access_mode>
 bool MarkingStateBase<ConcreteState, access_mode>::IsImpossible(
     const HeapObject obj) const {
+  if (obj.InReadOnlySpace()) return false;
   return Marking::IsImpossible<access_mode>(MarkBitFrom(obj));
 }
 
 template <typename ConcreteState, AccessMode access_mode>
 bool MarkingStateBase<ConcreteState, access_mode>::IsBlack(
     const HeapObject obj) const {
+  if (obj.InReadOnlySpace()) return true;
   return Marking::IsBlack<access_mode>(MarkBitFrom(obj));
 }
 
 template <typename ConcreteState, AccessMode access_mode>
 bool MarkingStateBase<ConcreteState, access_mode>::IsWhite(
     const HeapObject obj) const {
+  if (obj.InReadOnlySpace()) return false;
   return Marking::IsWhite<access_mode>(MarkBitFrom(obj));
 }
 
 template <typename ConcreteState, AccessMode access_mode>
 bool MarkingStateBase<ConcreteState, access_mode>::IsGrey(
     const HeapObject obj) const {
+  if (obj.InReadOnlySpace()) return false;
   return Marking::IsGrey<access_mode>(MarkBitFrom(obj));
 }
 
 template <typename ConcreteState, AccessMode access_mode>
 bool MarkingStateBase<ConcreteState, access_mode>::IsBlackOrGrey(
     const HeapObject obj) const {
+  if (obj.InReadOnlySpace()) return true;
   return Marking::IsBlackOrGrey<access_mode>(MarkBitFrom(obj));
 }
 
 template <typename ConcreteState, AccessMode access_mode>
 bool MarkingStateBase<ConcreteState, access_mode>::WhiteToGrey(HeapObject obj) {
+  if (obj.InReadOnlySpace()) return false;
   return Marking::WhiteToGrey<access_mode>(MarkBitFrom(obj));
 }
 
@@ -73,6 +80,7 @@ bool MarkingStateBase<ConcreteState, access_mode>::WhiteToBlack(
 
 template <typename ConcreteState, AccessMode access_mode>
 bool MarkingStateBase<ConcreteState, access_mode>::GreyToBlack(HeapObject obj) {
+  if (obj.InReadOnlySpace()) return false;
   BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(obj);
   MarkBit markbit = MarkBitFrom(chunk, obj.address());
   if (!Marking::GreyToBlack<access_mode>(markbit)) return false;
