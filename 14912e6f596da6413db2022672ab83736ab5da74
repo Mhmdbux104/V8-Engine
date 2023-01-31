@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9abcae1c_a865aa22",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 3953,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2023-01-31T16:06:41Z",
+      "side": 1,
+      "message": "Web assembly is compiled in but disabled dynamically because of the jit being disabled. If I use V8 Lite mode then I run into other compilation problems. This seemed like the least path forward.",
+      "parentUuid": "e83fd223_9c06beb9",
+      "range": {
+        "startLine": 3953,
+        "startChar": 48,
+        "endLine": 3953,
+        "endChar": 54
+      },
+      "revId": "14912e6f596da6413db2022672ab83736ab5da74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00c5ca10_c0cd2ae1",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-31T15:52:49Z",
       "side": 1,
       "message": "Do you want this to be `DEFINE_BOOL_READONLY` for IOS?",
+      "range": {
+        "startLine": 534,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 11
+      },
+      "revId": "14912e6f596da6413db2022672ab83736ab5da74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34755f68_36a1af6f",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2023-01-31T16:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00c5ca10_c0cd2ae1",
       "range": {
         "startLine": 534,
         "startChar": 0,
