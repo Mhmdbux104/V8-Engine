@@ -47,6 +47,7 @@
 #include "src/compiler-dispatcher/lazy-compile-dispatcher.h"
 #include "src/date/date.h"
 #include "src/objects/primitive-heap-object.h"
+#include "src/utils/identity-map.h"
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -6713,6 +6714,211 @@ Local<Value> v8::Context::GetSecurityToken() {
   i::Object security_token = env->security_token();
   i::Handle<i::Object> token_handle(security_token, i_isolate);
   return Utils::ToLocal(token_handle);
+}
+
+namespace {
+
+bool MayContainObjectsToFreeze(const i::HeapObject& obj) {
+  return !(obj.IsString() || obj.IsSharedFunctionInfo());
+}
+
+bool IsObjectSafeToFreeze(i::Isolate* isolate, i::Handle<i::JSReceiver> obj) {
+  switch (obj->map().instance_type()) {
+    case i::JS_OBJECT_TYPE:
+    case i::JS_GLOBAL_OBJECT_TYPE:
+    case i::JS_GLOBAL_PROXY_TYPE:
+    case i::JS_PRIMITIVE_WRAPPER_TYPE:
+    case i::JS_FUNCTION_TYPE:
+    /* Function types */
+    case i::BIGINT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::BIGUINT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::FLOAT32_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::FLOAT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::INT16_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::INT32_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::INT8_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::UINT16_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::UINT32_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::UINT8_CLAMPED_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::UINT8_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::JS_ARRAY_CONSTRUCTOR_TYPE:
+    case i::JS_PROMISE_CONSTRUCTOR_TYPE:
+    case i::JS_REG_EXP_CONSTRUCTOR_TYPE:
+    case i::JS_CLASS_CONSTRUCTOR_TYPE:
+    /* Prototype Types */
+    case i::JS_ARRAY_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_MAP_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_OBJECT_PROTOTYPE_TYPE:
+    case i::JS_PROMISE_PROTOTYPE_TYPE:
+    case i::JS_REG_EXP_PROTOTYPE_TYPE:
+    case i::JS_SET_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_SET_PROTOTYPE_TYPE:
+    case i::JS_STRING_ITERATOR_PROTOTYPE_TYPE:
+    case i::JS_TYPED_ARRAY_PROTOTYPE_TYPE:
+    /* */
+    case i::JS_ARRAY_TYPE:
+      return true;
+#if V8_ENABLE_WEBASSEMBLY
+    case i::WASM_ARRAY_TYPE:
+    case i::WASM_STRUCT_TYPE:
+#endif  // V8_ENABLE_WEBASSEMBLY
+    case i::JS_PROXY_TYPE:
+      return true;
+    // These types are known not to freeze.
+    case i::JS_MAP_KEY_ITERATOR_TYPE:
+    case i::JS_MAP_KEY_VALUE_ITERATOR_TYPE:
+    case i::JS_MAP_VALUE_ITERATOR_TYPE:
+    case i::JS_SET_KEY_VALUE_ITERATOR_TYPE:
+    case i::JS_SET_VALUE_ITERATOR_TYPE:
+    case i::JS_GENERATOR_OBJECT_TYPE:
+    case i::JS_ASYNC_FUNCTION_OBJECT_TYPE:
+    case i::JS_ASYNC_GENERATOR_OBJECT_TYPE:
+    case i::JS_ARRAY_ITERATOR_TYPE: {
+      isolate->ScheduleThrow(*isolate->factory()->NewTypeError(
+          i::MessageTemplate::kCannotDeepFreezeObject,
+          i::handle(obj->class_name(), isolate)));
+      return false;
+    }
+    default:
+      // TODO(behamilton): Handle any types that fall through here.
+      isolate->ScheduleThrow(*isolate->factory()->NewTypeError(
+          i::MessageTemplate::kCannotDeepFreezeObject,
+          i::handle(obj->class_name(), isolate)));
+      return false;
+  }
+}
+
+class ObjectVisitorDeepFreezer : i::ObjectVisitor {
+ public:
+  explicit ObjectVisitorDeepFreezer(i::Isolate* isolate)
+      : isolate_(isolate), excluded_or_finished_(isolate->heap()) {}
+
+  void DeepFreeze(i::Handle<i::Context> context) {
+    VisitObject(*i::Handle<i::HeapObject>::cast(context));
+  }
+
+  void VisitPointers(i::HeapObject host, i::ObjectSlot start,
+                     i::ObjectSlot end) override {
+    VisitPointersImpl(start, end);
+  }
+  void VisitPointers(i::HeapObject host, i::MaybeObjectSlot start,
+                     i::MaybeObjectSlot end) override {
+    VisitPointersImpl(start, end);
+  }
+  void VisitCodePointer(i::HeapObject host, i::CodeObjectSlot slot) override {}
+  void VisitCodeTarget(i::InstructionStream host,
+                       i::RelocInfo* rinfo) override {}
+  void VisitEmbeddedPointer(i::InstructionStream host,
+                            i::RelocInfo* rinfo) override {}
+  void VisitCustomWeakPointers(i::HeapObject host, i::ObjectSlot start,
+                               i::ObjectSlot end) override {}
+
+ private:
+  template <typename TSlot>
+  void VisitPointersImpl(TSlot start, TSlot end) {
+    for (TSlot current = start; current < end; ++current) {
+      typename TSlot::TObject object = current.load(isolate_);
+      i::HeapObject heap_object;
+      if (object.GetHeapObjectIfStrong(&heap_object)) {
+        VisitObject(heap_object);
+        if (has_error_) return;
+      }
+    }
+  }
+
+  void VisitObject(i::HeapObject obj) {
+    if (has_error_) return;
+    if (obj.is_null()) {
+      return;
+    }
+    if (excluded_or_finished_.Find(obj) != nullptr) {
+      return;
+    }
+    excluded_or_finished_.Insert(obj, 0);
+
+    if (!obj.IsHeapObject()) {
+      return;
+    }
+
+    // Skip common types that can't contain items to freeze.
+    if (!MayContainObjectsToFreeze(obj)) {
+      return;
+    }
+
+    // Grab a handle because GC may happen while we're visiting.
+    i::Handle<i::HeapObject> hobj = i::handle(obj, isolate_);
+
+    // For contexts we need to ensure that all accessible locals are const.
+    // If not they could be replaced to bypass freezing.
+    if (hobj->IsContext()) {
+      i::Handle<i::Context> context = i::Handle<i::Context>::cast(hobj);
+      i::Handle<i::ScopeInfo> scope_info =
+          i::handle(context->scope_info(), isolate_);
+      for (auto it : i::ScopeInfo::IterateLocalNames(scope_info)) {
+        std::string name(std::string(it->name().ToCString().get()));
+        if (scope_info->ContextLocalMode(it->index()) !=
+            i::VariableMode::kConst) {
+          isolate_->ScheduleThrow(*isolate_->factory()->NewTypeError(
+              i::MessageTemplate::kCannotDeepFreezeValue,
+              i::handle(it->name(), isolate_)));
+          has_error_ = true;
+          return;
+        }
+      }
+    } else if (hobj->IsJSReceiver()) {
+      i::Handle<i::JSReceiver> r = i::Handle<i::JSReceiver>::cast(hobj);
+      if (!IsObjectSafeToFreeze(isolate_, r)) {
+        // This already threw an error.
+        has_error_ = true;
+        return;
+      }
+
+      Maybe<bool> maybe_success = i::JSReceiver::SetIntegrityLevel(
+          isolate_, r, i::FROZEN, i::kThrowOnError);
+      if (maybe_success.IsNothing() || !maybe_success.ToChecked()) {
+        // Since we specified kThrowOnError, this already threw an error when it
+        // failed.
+        has_error_ = true;
+        return;
+      }
+
+      CHECK(!r.is_null());
+      i::PrototypeIterator iter(isolate_, r);
+      while (!iter.IsAtEnd()) {
+        VisitObject(*i::PrototypeIterator::GetCurrent(iter));
+        iter.Advance();
+      }
+    }
+
+    hobj->IterateBody(isolate_, this);
+  }
+
+  i::Isolate* isolate_;
+  // Since we are using the `IdentityMap` as a set that is robust to GC, we
+  // don't care about the `int` value in the map.
+  i::IdentityMap<int, base::DefaultAllocationPolicy> excluded_or_finished_;
+  bool has_error_ = false;
+};
+
+}  // namespace
+
+Maybe<bool> Context::DeepFreeze() {
+  i::Handle<i::Context> env = Utils::OpenHandle(this);
+  i::Isolate* i_isolate = env->GetIsolate();
+
+  // TODO(behamilton): Incorporate compatibility improvements from NodeJS:
+  // https://github.com/nodejs/node/blob/main/lib/internal/freeze_intrinsics.js
+  // These need to be done before freezing.
+
+  Local<Context> context = Utils::ToLocal(env);
+  ENTER_V8_NO_SCRIPT(i_isolate, context, Context, DeepFreeze, Nothing<bool>(),
+                     i::HandleScope);
+  ObjectVisitorDeepFreezer vfreezer(i_isolate);
+  vfreezer.DeepFreeze(env);
+
+  RETURN_ON_FAILED_EXECUTION_PRIMITIVE(bool);
+  return Just(true);
 }
 
 v8::Isolate* Context::GetIsolate() {
