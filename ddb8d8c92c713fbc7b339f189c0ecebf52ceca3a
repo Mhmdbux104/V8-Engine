@@ -49,6 +49,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "88ef1548_e31ff1af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-31T21:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b1d2079_d56af084",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "ddb8d8c92c713fbc7b339f189c0ecebf52ceca3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b5a7db_f33ce34f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-31T21:51:10Z",
+      "side": 1,
+      "message": "Updating the external string table also compacts it, which is why I suggests this CL may cause the table to grow more since it\u0027s not compacted. If it\u0027s anyway empty, than it doesn\u0027t matter.\nI removed the parenthesis.",
+      "parentUuid": "f93086b0_5f33dbc5",
+      "range": {
+        "startLine": 11,
+        "startChar": 58,
+        "endLine": 11,
+        "endChar": 69
+      },
+      "revId": "ddb8d8c92c713fbc7b339f189c0ecebf52ceca3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6cb42429_12b2980f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
