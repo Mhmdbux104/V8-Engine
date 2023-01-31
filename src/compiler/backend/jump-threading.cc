@@ -55,8 +55,8 @@ struct JumpThreadingState {
   RpoNumber onstack() { return RpoNumber::FromInt(-2); }
 };
 
-struct GapJumpRecord {
-  explicit GapJumpRecord(Zone* zone) : zone_(zone), gap_jump_records_(zone) {}
+struct JumpInstructionRecord {
+  explicit JumpInstructionRecord(Zone* zone) : zone_(zone), records_(zone) {}
 
   struct Record {
     RpoNumber block;
@@ -69,12 +69,12 @@ struct GapJumpRecord {
     }
   };
 
-  bool CanForwardGapJump(Instruction* instr, RpoNumber instr_block,
-                         RpoNumber target_block, RpoNumber* forward_to) {
+  bool CanForward(Instruction* instr, RpoNumber instr_block,
+                  RpoNumber target_block, RpoNumber* forward_to) {
     DCHECK_EQ(instr->arch_opcode(), kArchJmp);
     bool can_forward = false;
-    auto search = gap_jump_records_.find(target_block);
-    if (search != gap_jump_records_.end()) {
+    auto search = records_.find(target_block);
+    if (search != records_.end()) {
       for (Record& record : search->second) {
         Instruction* record_instr = record.instr;
         DCHECK_EQ(record_instr->arch_opcode(), kArchJmp);
@@ -105,9 +105,8 @@ struct GapJumpRecord {
         search->second.push_back({instr_block, instr});
       }
     } else {
-      // This is the first explored gap jump to target block.
-      auto ins =
-          gap_jump_records_.insert({target_block, ZoneVector<Record>(zone_)});
+      // This is the first explored jump instruction to target block.
+      auto ins = records_.insert({target_block, ZoneVector<Record>(zone_)});
       if (ins.second) {
         ins.first->second.reserve(4);
         ins.first->second.push_back({instr_block, instr});
@@ -117,8 +116,7 @@ struct GapJumpRecord {
   }
 
   Zone* zone_;
-  ZoneUnorderedMap<RpoNumber, ZoneVector<Record>, RpoNumberHash>
-      gap_jump_records_;
+  ZoneUnorderedMap<RpoNumber, ZoneVector<Record>, RpoNumberHash> records_;
 };
 
 }  // namespace
@@ -134,7 +132,7 @@ bool JumpThreading::ComputeForwarding(Zone* local_zone,
   int32_t empty_deconstruct_frame_return_size;
   RpoNumber empty_no_deconstruct_frame_return_block = RpoNumber::Invalid();
   int32_t empty_no_deconstruct_frame_return_size;
-  GapJumpRecord record(local_zone);
+  JumpInstructionRecord record(local_zone);
 
   // Iterate over the blocks forward, pushing the blocks onto the stack.
   for (auto const instruction_block : code->instruction_blocks()) {
@@ -158,11 +156,9 @@ bool JumpThreading::ComputeForwarding(Zone* local_zone,
           if (instr->arch_opcode() == kArchJmp) {
             TRACE(" jmp");
             RpoNumber forward_to;
-            if ((frame_at_start || !(block->must_deconstruct_frame() ||
-                                     block->must_construct_frame())) &&
-                record.CanForwardGapJump(instr, block->rpo_number(),
-                                         code->InputRpo(instr, 0),
-                                         &forward_to)) {
+            if ((frame_at_start || !block->must_construct_frame()) &&
+                record.CanForward(instr, block->rpo_number(),
+                                  code->InputRpo(instr, 0), &forward_to)) {
               DCHECK(forward_to.IsValid());
               fw = forward_to;
               TRACE("\n  merge B%d into B%d", block->rpo_number().ToInt(),
@@ -181,7 +177,7 @@ bool JumpThreading::ComputeForwarding(Zone* local_zone,
           continue;
         } else if (instr->arch_opcode() == kArchJmp) {
           // try to forward the jump instruction.
-          TRACE("  jmp\n");
+          TRACE("  jmp");
           // if this block deconstructs the frame, we can't forward it.
           // TODO(mtrofin): we can still forward if we end up building
           // the frame at start. So we should move the decision of whether
@@ -190,7 +186,17 @@ bool JumpThreading::ComputeForwarding(Zone* local_zone,
           if (frame_at_start || !(block->must_deconstruct_frame() ||
                                   block->must_construct_frame())) {
             fw = code->InputRpo(instr, 0);
+          } else if (block->must_deconstruct_frame()) {
+            RpoNumber forward_to;
+            if (record.CanForward(instr, block->rpo_number(),
+                                  code->InputRpo(instr, 0), &forward_to)) {
+              DCHECK(forward_to.IsValid());
+              fw = forward_to;
+              TRACE("\n  merge B%d into B%d", block->rpo_number().ToInt(),
+                    forward_to.ToInt());
+            }
           }
+          TRACE("\n");
           fallthru = false;
         } else if (instr->IsRet()) {
           TRACE("  ret\n");
@@ -312,6 +318,7 @@ void JumpThreading::ApplyForwarding(Zone* local_zone,
           }
           // If this block was marked as a handler, it can be unmarked now.
           code->InstructionBlockAt(block_rpo)->UnmarkHandler();
+          code->InstructionBlockAt(block_rpo)->clear_must_deconstruct_frame();
         }
         fallthru = false;  // jumps don't fall through to the next block.
       }
