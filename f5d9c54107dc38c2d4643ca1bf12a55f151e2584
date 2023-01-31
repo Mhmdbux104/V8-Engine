@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb11a5f_50bb470b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-31T12:01:47Z",
+      "side": 1,
+      "message": "Thanks, LGTM (with last minor comments)",
+      "revId": "f5d9c54107dc38c2d4643ca1bf12a55f151e2584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eccc6681_cf0a5fae",
+        "filename": "src/base/iterator.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-31T12:01:47Z",
+      "side": 1,
+      "message": "This would be a perfect place for using `auto`, IMO.",
+      "revId": "f5d9c54107dc38c2d4643ca1bf12a55f151e2584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

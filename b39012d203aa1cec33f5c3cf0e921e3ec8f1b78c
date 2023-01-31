@@ -86,6 +86,24 @@
       "parentUuid": "446e50c4_77ddde36",
       "revId": "b39012d203aa1cec33f5c3cf0e921e3ec8f1b78c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d4e34e_d6215c8d",
+        "filename": "src/base/iterator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-31T12:01:47Z",
+      "side": 1,
+      "message": "Yes, that would be nice. Thanks!",
+      "parentUuid": "c76949d4_e53d3e56",
+      "revId": "b39012d203aa1cec33f5c3cf0e921e3ec8f1b78c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
