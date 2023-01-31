@@ -16,6 +16,23 @@
       "message": "Adding Tobias for the Torque parser file.",
       "revId": "1ae94e1784431b573587fb7cbd5fd7d154ebb01d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc68dbe_be78d7fa",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-31T17:14:56Z",
+      "side": 1,
+      "message": "Try the patch I suggested before... 😊\n```\nlet result: JSAny;\n// According to the ECMA-402 specification, the optional arguments locales\n// and options must be passed.\n@if(V8_INTL_SUPPORT) {\n  result \u003d Call(context, callable, element, locales, options);\n}\n// Without the ECMA-402 internationalization API, the optional arguments\n// must not be passed.\n// See: https://tc39.es/ecma262/#sec-array.prototype.tolocalestring\n@ifnot(V8_INTL_SUPPORT) {\n  result \u003d Call(context, callable, element);\n  // Use the remaining parameters.\n  const _locales \u003d locales;\n  const _options \u003d options;\n}\n```",
+      "revId": "1ae94e1784431b573587fb7cbd5fd7d154ebb01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
