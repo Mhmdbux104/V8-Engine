@@ -29553,3 +29553,183 @@ TEST(WasmAbortStreamingAfterContextDisposal) {
   wasm_streaming.reset();
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
+
+TEST(DeepFreezeIncompatibleTypes) {
+  const int numCases = 4;
+  struct {
+    const char* script;
+    const char* exception;
+  } test_cases[numCases] = {
+      {
+          R"(
+      "use strict"
+      let foo = 1;
+    )",
+          "TypeError: Cannot DeepFreeze non-const value foo"},
+      {
+          R"(
+      "use strict"
+      const foo = 1;
+      const generator = function*() {
+        yield 1;
+        yield 2;
+      }
+      const gen = generator();
+    )",
+          "TypeError: Cannot DeepFreeze object of type Generator"},
+      {
+          R"(
+        "use strict"
+        const incrementer = (function() {
+        let a = 1;
+        return function() { a += 1; return a; };
+      })();
+      )",
+          "TypeError: Cannot DeepFreeze non-const value a"},
+      {
+          R"(
+      let a = new Number();
+      )",
+          "TypeError: Cannot DeepFreeze non-const value a"}};
+
+  for (int idx = 0; idx < numCases; idx++) {
+    LocalContext env;
+    v8::Isolate* isolate = env->GetIsolate();
+    v8::HandleScope scope(isolate);
+    v8::Local<v8::Context> context = env.local();
+    v8::Maybe<bool> maybe_success = v8::Nothing<bool>();
+    CompileRun(context, test_cases[idx].script);
+    v8::TryCatch tc(isolate);
+    maybe_success = context->DeepFreeze({});
+    CHECK(maybe_success.IsNothing() || !maybe_success.ToChecked());
+
+    CHECK(tc.HasCaught());
+    v8::String::Utf8Value uS(isolate, tc.Exception());
+    std::string exception(*uS, uS.length());
+    CHECK_EQ(std::string(test_cases[idx].exception), exception);
+  }
+}
+
+TEST(DeepFreezeIsFrozen) {
+  const int numCases = 7;
+  struct {
+    const char* script;
+    const char* exception;
+    int32_t expected;
+  } test_cases[numCases] = {{// Closure
+                             R"(
+      const incrementer = (function() {
+        const a = {b: 1};
+        return function() { a.b += 1; return a.b; };
+      })();
+      const foo = function() { return incrementer(); }
+      foo();
+      )",
+                             nullptr, 2},
+                            {
+                                R"(
+      const incrementer = (function() {
+        const a = {b: 1};
+        return function() { a.b += 1; return a.b; };
+      })();
+      const foo = function() { return incrementer(); }
+      foo();
+      )",
+                                nullptr, 2},
+                            {// Array
+                             R"(
+      const a = [0, -1, -2];
+      const foo = function() { a[0] += 1; return a[0]; }
+    )",
+                             nullptr, 0},
+                            {
+                                R"(
+      const a = [0, -1, -2];
+      const foo = function() { a[0] += 1; return a[0]; }
+    )",
+                                nullptr, 0},
+                            {// Wrapper Objects
+                             R"(
+        const a = {b: new Number()};
+        const foo = function() {
+          a.b = new Number(a.b + 1);
+          return a.b.valueOf();
+        }
+      )",
+                             nullptr, 0},
+                            {// Functions
+                             // Assignment to constant doesn't work.
+                             R"(
+      const foo = function() {
+        foo = function() { return 2;}
+        return 1;
+      }
+    )",
+                             "TypeError: Assignment to constant variable.", 0},
+                            {
+                                R"(
+      const a = {b: {c: {d: {e: {f: 1}}}}};
+      const foo = function() {
+        a.b.c.d.e.f += 1;
+        return a.b.c.d.e.f;
+      }
+    )",
+                                nullptr, 1}};
+  for (int idx = 0; idx < numCases; idx++) {
+    LocalContext env;
+    v8::Isolate* isolate = env->GetIsolate();
+    v8::HandleScope scope(isolate);
+    v8::Local<v8::Context> context = env.local();
+    v8::Maybe<bool> maybe_success = v8::Nothing<bool>();
+    v8::TryCatch tc(isolate);
+    v8::MaybeLocal<v8::Value> status =
+        CompileRun(context, test_cases[idx].script);
+    CHECK(!status.IsEmpty());
+    CHECK(!tc.HasCaught());
+
+    maybe_success = context->DeepFreeze({});
+    CHECK(!maybe_success.IsNothing() && maybe_success.ToChecked());
+    status = CompileRun(context, "foo()");
+    if (test_cases[idx].exception) {
+      CHECK(tc.HasCaught());
+      v8::String::Utf8Value uS(isolate, tc.Exception());
+      std::string exception(*uS, uS.length());
+      CHECK_EQ(std::string(test_cases[idx].exception), exception);
+    } else {
+      CHECK(!status.IsEmpty());
+      ExpectInt32("foo()", test_cases[idx].expected);
+      CHECK(!tc.HasCaught());
+    }
+  }
+}
+
+TEST(DeepFreezeAllowsSyntax) {
+  const int numCases = 1;
+  struct {
+    const char* script;
+    int32_t expected;
+  } test_cases[numCases] = {{
+      R"(
+      const a = 1;
+      function foo() {
+        let b = 4;
+        b += 1;
+        return a + b;
+      }
+    )",
+      6,
+  }};  // TODO(behamilton): Add more cases that should be supported.
+  for (int idx = 0; idx < numCases; idx++) {
+    LocalContext env;
+    v8::Isolate* isolate = env->GetIsolate();
+    v8::HandleScope scope(isolate);
+    v8::Local<v8::Context> context = env.local();
+    v8::Maybe<bool> maybe_success = v8::Nothing<bool>();
+    v8::MaybeLocal<v8::Value> status =
+        CompileRun(context, test_cases[idx].script);
+    CHECK(!status.IsEmpty());
+    maybe_success = context->DeepFreeze({});
+    CHECK(!maybe_success.IsNothing() && maybe_success.ToChecked());
+    ExpectInt32("foo()", test_cases[idx].expected);
+  }
+}
