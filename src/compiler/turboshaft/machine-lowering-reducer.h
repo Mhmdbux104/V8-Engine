@@ -25,7 +25,8 @@ struct MachineLoweringReducerArgs {
 template <typename Next>
 class MachineLoweringReducer : public Next {
  public:
-  using Next::Asm;
+  TURBOSHAFT_REDUCER_BOILERPLATE()
+
   using ArgT =
       base::append_tuple_type<typename Next::ArgT, MachineLoweringReducerArgs>;
 
