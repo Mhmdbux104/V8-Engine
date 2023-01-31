@@ -16,6 +16,23 @@
       "message": "WDYT, should we just land this and see what happens? We are right after a branch cut, so now would be a good time.",
       "revId": "568c443c48059b2a471a1af337f82b9ceaf4c921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "488dd5c0_46e351ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-31T14:48:58Z",
+      "side": 1,
+      "message": "Go for it!",
+      "revId": "568c443c48059b2a471a1af337f82b9ceaf4c921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
