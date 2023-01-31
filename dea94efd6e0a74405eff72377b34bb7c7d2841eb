@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f342a2_df532a4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-31T13:20:38Z",
+      "side": 1,
+      "message": "Thanks for the review, Mark! I decided to rename another related symbol as well, but that removed your +1. Can you take another look?",
+      "revId": "dea94efd6e0a74405eff72377b34bb7c7d2841eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

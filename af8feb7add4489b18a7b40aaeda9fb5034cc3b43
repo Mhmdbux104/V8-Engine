@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e88551_d594808d",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-31T13:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "206d975d_4f1d457d",
+      "revId": "af8feb7add4489b18a7b40aaeda9fb5034cc3b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f26a24_0b3a4a25",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-01-30T19:01:05Z",
       "side": 1,
       "message": "Suggestion: You could drop the use of \"SYMBOL\" from here rather than introducing the #if conditional in the .h file.",
+      "revId": "af8feb7add4489b18a7b40aaeda9fb5034cc3b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20b1f4e_ec30c357",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-01-31T13:20:38Z",
+      "side": 1,
+      "message": "Ah! Of course. I missed that connection. Thanks, this CL is getting nicer with each iteration :)",
+      "parentUuid": "17f26a24_0b3a4a25",
       "revId": "af8feb7add4489b18a7b40aaeda9fb5034cc3b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
