@@ -68,6 +68,23 @@
       "message": "Oops, missing backend review.\nMaya, can you take a look please?",
       "revId": "568c443c48059b2a471a1af337f82b9ceaf4c921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76750c8_bf0108f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-31T15:32:51Z",
+      "side": 1,
+      "message": "LGTM, happy that it works for JS now too!",
+      "revId": "568c443c48059b2a471a1af337f82b9ceaf4c921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
