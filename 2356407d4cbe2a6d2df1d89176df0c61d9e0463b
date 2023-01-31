@@ -16,6 +16,121 @@
       "message": "PTAL!",
       "revId": "2356407d4cbe2a6d2df1d89176df0c61d9e0463b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13fe166_266a1127",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:53:13Z",
+      "side": 1,
+      "message": "Do we want to do something special for strings here too?",
+      "range": {
+        "startLine": 995,
+        "startChar": 14,
+        "endLine": 995,
+        "endChar": 29
+      },
+      "revId": "2356407d4cbe2a6d2df1d89176df0c61d9e0463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336c14bb_f50b7090",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:53:13Z",
+      "side": 1,
+      "message": "`!is_bound`? In fact, shouldn\u0027t you DCHECK that it isn\u0027t bound?",
+      "range": {
+        "startLine": 1008,
+        "startChar": 31,
+        "endLine": 1008,
+        "endChar": 49
+      },
+      "revId": "2356407d4cbe2a6d2df1d89176df0c61d9e0463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da110aef_023a4dc4",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:53:13Z",
+      "side": 1,
+      "message": "this helper is really elegant, I like it.",
+      "range": {
+        "startLine": 1041,
+        "startChar": 2,
+        "endLine": 1041,
+        "endChar": 25
+      },
+      "revId": "2356407d4cbe2a6d2df1d89176df0c61d9e0463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235d71e9_9d81484a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:53:13Z",
+      "side": 1,
+      "message": "why is this guaranteed to be a Smi, and not a HeapNumber?",
+      "range": {
+        "startLine": 1118,
+        "startChar": 12,
+        "endLine": 1118,
+        "endChar": 38
+      },
+      "revId": "2356407d4cbe2a6d2df1d89176df0c61d9e0463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd07ad8_076f24a5",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4106,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:53:13Z",
+      "side": 1,
+      "message": "DCHECK the kind in these constructors.",
+      "range": {
+        "startLine": 4106,
+        "startChar": 14,
+        "endLine": 4106,
+        "endChar": 18
+      },
+      "revId": "2356407d4cbe2a6d2df1d89176df0c61d9e0463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
