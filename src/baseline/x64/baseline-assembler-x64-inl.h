@@ -112,6 +112,20 @@ void BaselineAssembler::JumpIf(Condition cc, Register lhs, const Operand& rhs,
   __ cmpq(lhs, rhs);
   __ j(cc, target, distance);
 }
+
+void BaselineAssembler::JumpIfObjectTypeFast(Condition cc, Register object,
+                                             InstanceType instance_type,
+                                             Register scratch, Label* target,
+                                             Label::Distance distance) {
+  __ AssertNotSmi(object);
+  if (cc == Condition::kEqual || cc == Condition::kNotEqual) {
+    __ CmpObjectTypeEq(object, instance_type, scratch);
+  } else {
+    __ CmpObjectType(object, instance_type, scratch);
+  }
+  __ j(cc, target, distance);
+}
+
 void BaselineAssembler::JumpIfObjectType(Condition cc, Register object,
                                          InstanceType instance_type,
                                          Register map, Label* target,
@@ -126,7 +140,7 @@ void BaselineAssembler::JumpIfInstanceType(Condition cc, Register map,
                                            Label::Distance distance) {
   if (v8_flags.debug_code) {
     __ AssertNotSmi(map);
-    __ CmpObjectType(map, MAP_TYPE, kScratchRegister);
+    __ CmpObjectTypeEq(map, MAP_TYPE, kScratchRegister);
     __ Assert(equal, AbortReason::kUnexpectedValue);
   }
   __ CmpInstanceType(map, instance_type);
