@@ -5230,6 +5230,36 @@ bool Is32BitOperand(InstructionOperand* operand) {
          mr == MachineRepresentation::kCompressedPointer;
 }
 
+class MoveDispatcher {
+ public:
+  // When we need only 32 bits, move only 32 bits. Benefits:
+  // - Save a byte here and there (depending on the destination
+  //   register; "movl eax, ..." is smaller than "movq rax, ...").
+  // - Safeguard against accidental decompression of compressed slots.
+  // We must check both {source} and {destination} to be 32-bit values,
+  // because treating 32-bit sources as 64-bit values can be perfectly
+  // fine as a result of virtual register renaming (to avoid redundant
+  // explicit zero-extensions that also happen implicitly).
+  MoveDispatcher(Assembler* assembler, InstructionOperand* source,
+                 InstructionOperand* destination)
+      : asm_(assembler),
+        use_32_bit_move_(Is32BitOperand(source) &&
+                         Is32BitOperand(destination)) {}
+
+  template <typename DstType, typename SrcType>
+  void Move(DstType dst, SrcType src) {
+    if (use_32_bit_move_) {
+      asm_->movl(dst, src);
+    } else {
+      asm_->movq(dst, src);
+    }
+  }
+
+ private:
+  Assembler* const asm_;
+  bool const use_32_bit_move_;
+};
+
 }  // namespace
 
 void CodeGenerator::AssembleMove(InstructionOperand* source,
@@ -5319,17 +5349,9 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
   switch (MoveType::InferMove(source, destination)) {
     case MoveType::kRegisterToRegister:
       if (source->IsRegister()) {
-        MachineRepresentation src_rep =
-            LocationOperand::cast(source)->representation();
-        MachineRepresentation dest_rep =
-            LocationOperand::cast(destination)->representation();
-        if (dest_rep == MachineRepresentation::kWord32 &&
-            src_rep == MachineRepresentation::kWord32) {
-          DCHECK(destination->IsRegister());
-          __ movl(g.ToRegister(destination), g.ToRegister(source));
-        } else {
-          __ movq(g.ToRegister(destination), g.ToRegister(source));
-        }
+        DCHECK(destination->IsRegister());
+        MoveDispatcher{tasm(), source, destination}.Move(
+            g.ToRegister(destination), g.ToRegister(source));
       } else {
         DCHECK(source->IsFPRegister());
         __ Movapd(g.ToDoubleRegister(destination), g.ToDoubleRegister(source));
@@ -5355,19 +5377,8 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
     case MoveType::kStackToRegister: {
       Operand src = g.ToOperand(source);
       if (source->IsStackSlot()) {
-        if (Is32BitOperand(source) && Is32BitOperand(destination)) {
-          // When we need only 32 bits, move only 32 bits. Benefits:
-          // - Save a byte here and there (depending on the destination
-          //   register; "movl eax, ..." is smaller than "movq rax, ...").
-          // - Safeguard against accidental decompression of compressed slots.
-          // We must check both {source} and {destination} to be 32-bit values,
-          // because treating 32-bit sources as 64-bit values can be perfectly
-          // fine as a result of virtual register renaming (to avoid redundant
-          // explicit zero-extensions that also happen implicitly).
-          __ movl(g.ToRegister(destination), src);
-        } else {
-          __ movq(g.ToRegister(destination), src);
-        }
+        MoveDispatcher{tasm(), source, destination}.Move(
+            g.ToRegister(destination), src);
       } else {
         DCHECK(source->IsFPStackSlot());
         XMMRegister dst = g.ToDoubleRegister(destination);
