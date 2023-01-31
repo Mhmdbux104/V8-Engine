@@ -16,6 +16,74 @@
       "message": "Hi there, I\u0027m not sure whether it\u0027s good to use a 64bits field to store attributes of a Variable while the original 16bits one did not has an extra bit for a bool value, maybe there is a better solution.\nPTAL.",
       "revId": "4bc7126ea94bc5c7f007de2ef1dd0091b489c2d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95eb8e44_4fde9bbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-31T00:37:01Z",
+      "side": 1,
+      "message": "Thanks for taking this on! Looks correct (I think!) but have some suggestions about the bit field expansion.",
+      "revId": "4bc7126ea94bc5c7f007de2ef1dd0091b489c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab4c11c9_348a7cbd",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-31T00:37:01Z",
+      "side": 1,
+      "message": "Do we need this extra bit? Can you encode the information into `VariableKind`? Seems like we have extra bits there.",
+      "revId": "4bc7126ea94bc5c7f007de2ef1dd0091b489c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2357be80_56d40378",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-31T00:37:01Z",
+      "side": 1,
+      "message": "Please add a comment here that redeclaring the synthesized `var` below for by leaving `should_hoist` to true works as expected, since `var`s can be redeclared.",
+      "revId": "4bc7126ea94bc5c7f007de2ef1dd0091b489c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e4c2e46_1cc2bf7f",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-01-31T00:37:01Z",
+      "side": 1,
+      "message": "The good news here is that changing this from `uint16_t` to `uint64_t` doesn\u0027t change `sizeof(Variable)`. Still, we can be more frugal with bits and shouldn\u0027t expand this to `uint64_t` for this extra field if we don\u0027t need to in case we want to add other fields later. See above about possibility of encoding the info into `VariableKind`.",
+      "revId": "4bc7126ea94bc5c7f007de2ef1dd0091b489c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
