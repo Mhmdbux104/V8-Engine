@@ -16,6 +16,23 @@
       "message": "Am I missing something?",
       "revId": "87ac67e992cbfcbf2dd31d595a5ef5f07c6b0ddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7baaa6d_27cba0e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2023-01-31T15:05:06Z",
+      "side": 1,
+      "message": "According to https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.tolocalestring:\n```\nAn ECMAScript implementation that includes the ECMA-402 Internationalization API must implement this method as specified in the ECMA-402 specification. If an ECMAScript implementation does not include the ECMA-402 API the following specification of this method is used.\n```\nSo if ECMA-402 is disabled, we need to pass no arguments. This is different from the previous behavior where we would pass as many arguments (up to two) as were provided.",
+      "revId": "87ac67e992cbfcbf2dd31d595a5ef5f07c6b0ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
