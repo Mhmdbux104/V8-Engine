@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ddb4bf9_4ca72da8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-31T09:26:08Z",
+      "side": 1,
+      "message": "ptal.\nAlternatively we can just drop the DCHECK.",
+      "revId": "8e80c2dc56924ebd4f4b32452ce1292730cf94e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "088357a4_552f2e4b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-01-31T09:26:08Z",
+      "side": 1,
+      "message": "Generally we won\u0027t have any feedback here when using MinorMC, but if we do I don\u0027t see a reason not to use it.",
+      "range": {
+        "startLine": 2267,
+        "startChar": 6,
+        "endLine": 2267,
+        "endChar": 51
+      },
+      "revId": "8e80c2dc56924ebd4f4b32452ce1292730cf94e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
