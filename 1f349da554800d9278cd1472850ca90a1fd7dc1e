@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b28243_92a1f68e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-31T15:42:00Z",
+      "side": 0,
+      "message": "These were missing VMState and the stack scope for conservative GC.",
+      "range": {
+        "startLine": 1661,
+        "startChar": 31,
+        "endLine": 1661,
+        "endChar": 63
+      },
+      "revId": "1f349da554800d9278cd1472850ca90a1fd7dc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd57b412_acc2f3d0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-31T15:42:00Z",
+      "side": 0,
+      "message": "These were missing VMState and the stack scope for conservative GC.",
+      "range": {
+        "startLine": 1781,
+        "startChar": 34,
+        "endLine": 1781,
+        "endChar": 65
+      },
+      "revId": "1f349da554800d9278cd1472850ca90a1fd7dc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

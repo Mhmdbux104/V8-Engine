@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2531b3c8_3721211a",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-31T15:42:00Z",
+      "side": 1,
+      "message": "`const` changes are drive-by to allow SelectGC() call to to be const.",
+      "range": {
+        "startLine": 1287,
+        "startChar": 41,
+        "endLine": 1287,
+        "endChar": 46
+      },
+      "revId": "363a5313418fbcaf22fd9edcc8aff2c56565f1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
