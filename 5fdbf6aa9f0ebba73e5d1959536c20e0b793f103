@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabc7355_6d70a940",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-01-31T20:15:15Z",
+      "side": 1,
+      "message": "Dominik, can you check again? I kept the testing API as simple as possible (no Mutex) to catch any misuses",
+      "revId": "5fdbf6aa9f0ebba73e5d1959536c20e0b793f103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
