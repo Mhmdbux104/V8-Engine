@@ -29,6 +29,8 @@ class WasmGCLowering final : public AdvancedReducer {
   Reduction Reduce(Node* node) final;
 
  private:
+  enum NullCheckStrategy { kExplicitNullChecks, kTrapHandler };
+
   Reduction ReduceWasmTypeCheck(Node* node);
   Reduction ReduceWasmTypeCast(Node* node);
   Reduction ReduceAssertNotNull(Node* node);
@@ -48,6 +50,7 @@ class WasmGCLowering final : public AdvancedReducer {
   Node* RootNode(RootIndex index);
   Node* Null(wasm::ValueType type);
   Node* IsNull(Node* object, wasm::ValueType type);
+  NullCheckStrategy null_check_strategy_;
   WasmGraphAssembler gasm_;
   const wasm::WasmModule* module_;
   Node* dead_;

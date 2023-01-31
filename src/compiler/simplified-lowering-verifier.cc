@@ -678,6 +678,7 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
       CASE(Word32PairSar)
       CASE(ProtectedLoad)
       CASE(ProtectedStore)
+      CASE(NullableLoad)
       CASE(MemoryBarrier)
       CASE(SignExtendWord8ToInt32)
       CASE(SignExtendWord16ToInt32)
