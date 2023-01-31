@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd97faf_270683f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-01-31T23:50:58Z",
+      "side": 1,
+      "message": "Following suggestions, I decided to go back to patchset 10 and fix the tests; thank u so much for your patience",
+      "revId": "1dfe2e09ef799ffbadf534dbe43495d4c7dfd192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
