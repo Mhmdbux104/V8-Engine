@@ -1032,7 +1032,7 @@ class Serializer::ObjectSerializer::RelocInfoObjectPreSerializer {
     DCHECK(!RelocInfo::IsRelativeCodeTarget(target->rmode()));
 #endif
     InstructionStream object =
-        InstructionStream::GetCodeFromTargetAddress(target->target_address());
+        InstructionStream::FromTargetAddress(target->target_address());
     serializer_->SerializeObject(handle(object, isolate()));
     num_serialized_objects_++;
   }
@@ -1078,11 +1078,11 @@ void Serializer::ObjectSerializer::VisitInternalReference(
   DCHECK_GE(rinfo->target_internal_reference(), entry);
   uintptr_t target_offset = rinfo->target_internal_reference() - entry;
   // TODO(jgruber,v8:11036): We are being permissive for this DCHECK, but
-  // consider using raw_instruction_size() instead of raw_body_size() in the
+  // consider using instruction_size() instead of body_size() in the
   // future.
   static_assert(InstructionStream::kOnHeapBodyIsContiguous);
   DCHECK_LE(target_offset,
-            Handle<InstructionStream>::cast(object_)->raw_body_size());
+            Handle<InstructionStream>::cast(object_)->body_size());
   sink_->Put(kInternalReference, "InternalRef");
   sink_->PutInt(target_offset, "internal ref value");
 }
