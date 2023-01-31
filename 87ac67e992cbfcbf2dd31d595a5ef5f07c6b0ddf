@@ -33,6 +33,23 @@
       "message": "According to https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.tolocalestring:\n```\nAn ECMAScript implementation that includes the ECMA-402 Internationalization API must implement this method as specified in the ECMA-402 specification. If an ECMAScript implementation does not include the ECMA-402 API the following specification of this method is used.\n```\nSo if ECMA-402 is disabled, we need to pass no arguments. This is different from the previous behavior where we would pass as many arguments (up to two) as were provided.",
       "revId": "87ac67e992cbfcbf2dd31d595a5ef5f07c6b0ddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71970ee_5f1df949",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-01-31T15:16:33Z",
+      "side": 1,
+      "message": "I just added this:\n\n```\n(function Test262() {\nconst unique \u003d {\n  toString() {\n    return \"\u003csentinel object\u003e\";\n  }\n};\n\nconst testCases \u003d [\n  { label: \"no arguments\", args: [], expectedArgs: [undefined, undefined] },\n  { label: \"undefined locale\", args: [undefined], expectedArgs: [undefined, undefined] },\n  { label: \"string locale\", args: [\"ar\"], expectedArgs: [\"ar\", undefined] },\n  { label: \"object locale\", args: [unique], expectedArgs: [unique, undefined] },\n  { label: \"undefined locale and options\", args: [undefined, unique], expectedArgs: [undefined, unique] },\n  { label: \"string locale and options\", args: [\"zh\", unique], expectedArgs: [\"zh\", unique] },\n  { label: \"object locale and options\", args: [unique, unique], expectedArgs: [unique, unique] },\n  { label: \"extra arguments\", args: [unique, unique, unique], expectedArgs: [unique, unique] },\n];\n\nfor (const { label, args, expectedArgs } of testCases) {\n  assertSame([undefined].toLocaleString(...args), \"\",\n    `must skip undefined elements when provided ${label}`);\n}\nfor (const { label, args, expectedArgs } of testCases) {\n  assertSame([null].toLocaleString(...args), \"\",\n    `must skip null elements when provided ${label}`);\n}\n\nfor (const { label, args, expectedArgs } of testCases) {\n  const spy \u003d {\n    toLocaleString(...receivedArgs) {\n      assertEquals(receivedArgs, expectedArgs,\n        `must invoke element toLocaleString with expected arguments when provided ${label}`);\n      return \"ok\";\n    }\n  };\n  assertSame([spy].toLocaleString(...args), \"ok\");\n}\n})();\n```\n\nWhich is https://github.com/tc39/test262/pull/3741/files#diff-6fbab8bcd5d1876d9ac9f24961c6c4d89089e19424eaee7213ed7c89c25e9087 in `test/mjsunit/array-tolocalestring.js`, ran `./tools/run-tests.py --outdir\u003d./out/x64.release mjsunit/array-tolocalestring` and tests passed. Not sure what is making this to fail",
+      "revId": "87ac67e992cbfcbf2dd31d595a5ef5f07c6b0ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
