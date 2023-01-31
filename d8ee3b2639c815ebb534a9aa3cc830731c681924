@@ -16,6 +16,24 @@
       "message": "@ecmziegler@chromium.org, what about this? I think this is the right fix for it.",
       "revId": "d8ee3b2639c815ebb534a9aa3cc830731c681924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f6b2cb_f1969216",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2023-01-31T15:45:34Z",
+      "side": 1,
+      "message": "I think it would be cleaner to fix both cases. You could use a `const enable_intl: constexpr bool generates \u0027defined(V8_INTL_SUPPORT)\u0027;` in Torque and then query this on call to either pass two or no parameters respectively. This should be resolved at mksnapshot time and not add any runtime overhead.",
+      "parentUuid": "72962c7e_f144624b",
+      "revId": "d8ee3b2639c815ebb534a9aa3cc830731c681924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
