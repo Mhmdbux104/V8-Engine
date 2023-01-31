@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c04dac3_7327b7db",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-31T06:53:22Z",
+      "side": 1,
+      "message": "Maybe AnyTagged is better here?",
+      "parentUuid": "cad09c80_6460bf19",
+      "range": {
+        "startLine": 2061,
+        "startChar": 8,
+        "endLine": 2061,
+        "endChar": 56
+      },
+      "revId": "1261b7e3df677b3300911e2dd34bba8b181179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e39261e1_da99d962",
         "filename": "test/cctest/test-js-to-wasm.cc",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2023-01-30T17:57:19Z",
       "side": 1,
       "message": "The alternative to the `if constexpr` would be to add an overload for `ConvertJsValue\u003cv8::Local\u003cv8::Value\u003e\u003e` which doesn\u0027t do anything.\nI\u0027d be fine with either of the two, so I\u0027ll leave it up to the reviewer to share their thoughts. 😊\n\n(This is needed for the call with `v8_str(\"test\")` as the expected value.)",
+      "range": {
+        "startLine": 321,
+        "startChar": 17,
+        "endLine": 321,
+        "endChar": 39
+      },
+      "revId": "1261b7e3df677b3300911e2dd34bba8b181179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d37630_9cbe6dec",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-01-31T06:53:22Z",
+      "side": 1,
+      "message": "I think the latter might be more elegant but I have no strong opinion either.",
+      "parentUuid": "e39261e1_da99d962",
       "range": {
         "startLine": 321,
         "startChar": 17,
