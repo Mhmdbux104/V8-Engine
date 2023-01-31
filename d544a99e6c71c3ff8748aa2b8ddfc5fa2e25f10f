@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70dd2ad1_5500034e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-01-31T08:09:51Z",
+      "side": 1,
+      "message": "Alright, Dominik ptal. There\u0027s one remaining test failure that I\u0027m currently looking at but overall this should be almost good to go.",
+      "revId": "d544a99e6c71c3ff8748aa2b8ddfc5fa2e25f10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
