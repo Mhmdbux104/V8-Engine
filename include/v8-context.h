@@ -7,8 +7,11 @@
 
 #include <stdint.h>
 
+#include <vector>
+
 #include "v8-data.h"          // NOLINT(build/include_directory)
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
+#include "v8-maybe.h"         // NOLINT(build/include_directory)
 #include "v8-snapshot.h"      // NOLINT(build/include_directory)
 #include "v8config.h"         // NOLINT(build/include_directory)
 
@@ -162,6 +165,14 @@ class V8_EXPORT Context : public Data {
    * context that was in place when entering the current context.
    */
   void Exit();
+
+  /**
+   * Attempts to recursively freeze all objects reachable from this context.
+   * Ignores any objects or contexts included in the exclude list. Some objects
+   * (generators, non-const closures) can not be frozen and will cause this
+   * method to throw an error. Returns whether or not the freeze succeeded.
+   */
+  Maybe<bool> DeepFreeze(const std::vector<Local<Data>>& exclude);
 
   /** Returns the isolate associated with a current context. */
   Isolate* GetIsolate();
