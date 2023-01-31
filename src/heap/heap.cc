@@ -2260,15 +2260,17 @@ size_t Heap::PerformGarbageCollection(GarbageCollector collector,
     Scavenge();
   }
 
-  DCHECK_IMPLIES(collector == GarbageCollector::MINOR_MARK_COMPACTOR,
+  DCHECK_IMPLIES(collector == GarbageCollector::MINOR_MARK_COMPACTOR &&
+                     !ShouldReduceMemory() && v8_flags.concurrent_sweeping,
                  !pretenuring_handler_.HasPretenuringFeedback());
-  if (collector != GarbageCollector::MINOR_MARK_COMPACTOR)
+  if (collector != GarbageCollector::MINOR_MARK_COMPACTOR ||
+      pretenuring_handler_.HasPretenuringFeedback())
     pretenuring_handler_.ProcessPretenuringFeedback();
 
   UpdateSurvivalStatistics(static_cast<int>(start_young_generation_size));
   ConfigureInitialOldGenerationSize();
 
-  if (collector != GarbageCollector::MARK_COMPACTOR) {
+  if (collector == GarbageCollector::SCAVENGER) {
     // Objects that died in the new space might have been accounted
     // as bytes marked ahead of schedule by the incremental marker.
     incremental_marking()->UpdateMarkedBytesAfterScavenge(
@@ -4893,6 +4895,13 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints) {
       }
       max_semi_space_size_ =
           SemiSpaceSizeFromYoungGenerationSize(young_generation_size);
+    }
+    if (v8_flags.minor_mc) {
+      // The conditions above this one assume a new space implementation
+      // consisting of two equally sized semi spaces. If MinorMC is used, new
+      // space contains only a single space. Thus max size can be doubled
+      // without regressing memory.
+      max_semi_space_size_ *= 2;
     }
     if (v8_flags.stress_compaction) {
       // This will cause more frequent GCs when stressing.

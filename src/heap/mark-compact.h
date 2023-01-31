@@ -283,7 +283,6 @@ class CollectorBase {
 
  private:
   std::vector<Page*> new_space_evacuation_pages_;
-  std::vector<LargePage*> promoted_large_pages_;
 
  protected:
   using ResizeNewSpaceMode = Heap::ResizeNewSpaceMode;
@@ -456,9 +455,6 @@ class MarkCompactCollector final : public CollectorBase {
 
   explicit MarkCompactCollector(Heap* heap);
   ~MarkCompactCollector() final;
-
-  std::unique_ptr<UpdatingItem> CreateRememberedSetUpdatingItem(
-      MemoryChunk* chunk);
 
 #ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_MB
   // Finds an object header based on a `maybe_inner_ptr`. It returns
@@ -706,9 +702,6 @@ class MinorMarkCompactCollector final : public CollectorBase {
 
   void MakeIterable(Page* page, FreeSpaceTreatmentMode free_space_mode);
   void CleanupPromotedPages();
-
-  std::unique_ptr<UpdatingItem> CreateRememberedSetUpdatingItem(
-      MemoryChunk* chunk);
 
   void Finish() final;
 
