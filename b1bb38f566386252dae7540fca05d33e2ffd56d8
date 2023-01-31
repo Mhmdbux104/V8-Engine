@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea28948e_b75f5ec6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6198,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-31T12:01:04Z",
+      "side": 1,
+      "message": "Expanded the comment a bit.\n\nWhat\u0027s special here is that lines 6177 through 6189 effectively operate on the object referenced by the `string` node, but without using a pointer to that object. If the distance to the last use of `string` is long (due to TF optimizations) and an allocation/GC happens between there and here, that could detect `string` as dead and free it. A manual reference to `string` at this point prevents that.",
+      "parentUuid": "e299be5f_64a3bff9",
+      "range": {
+        "startLine": 6197,
+        "startChar": 2,
+        "endLine": 6198,
+        "endChar": 24
+      },
+      "revId": "b1bb38f566386252dae7540fca05d33e2ffd56d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebaa0083_4a584cda",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdc826f0_113b53b5",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-31T12:01:04Z",
+      "side": 1,
+      "message": "Yes. ThinStrings always reference internalized direct strings. Added a comment.",
+      "parentUuid": "ebaa0083_4a584cda",
+      "range": {
+        "startLine": 550,
+        "startChar": 15,
+        "endLine": 550,
+        "endChar": 29
+      },
+      "revId": "b1bb38f566386252dae7540fca05d33e2ffd56d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "525dc1fe_252905e1",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-01-31T07:35:11Z",
       "side": 1,
       "message": "I think this is just\n`ReplaceWithValue(node, node, gasm_.effect(), gasm_.control())`",
+      "range": {
+        "startLine": 632,
+        "startChar": 2,
+        "endLine": 639,
+        "endChar": 3
+      },
+      "revId": "b1bb38f566386252dae7540fca05d33e2ffd56d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df72ea8d_81ca7a89",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-01-31T12:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "525dc1fe_252905e1",
       "range": {
         "startLine": 632,
         "startChar": 2,
