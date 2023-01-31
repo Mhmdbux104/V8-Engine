@@ -10,6 +10,7 @@
 #include "src/date/date.h"
 #include "src/execution/arguments.h"
 #include "src/execution/frames.h"
+#include "src/execution/isolate-utils.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/handles/maybe-handles.h"
@@ -3035,19 +3036,19 @@ void JSObject::UpdatePrototypeUserRegistration(Handle<Map> old_map,
   DCHECK(old_map->is_prototype_map());
   DCHECK(new_map->is_prototype_map());
   bool was_registered = JSObject::UnregisterPrototypeUser(old_map, isolate);
-  new_map->set_prototype_info(old_map->prototype_info(), kReleaseStore);
+  new_map->set_prototype_info(old_map->prototype_info(isolate), kReleaseStore);
   old_map->set_prototype_info(Smi::zero(), kReleaseStore);
   if (v8_flags.trace_prototype_users) {
     PrintF("Moving prototype_info %p from map %p to map %p.\n",
-           reinterpret_cast<void*>(new_map->prototype_info().ptr()),
+           reinterpret_cast<void*>(new_map->prototype_info(isolate).ptr()),
            reinterpret_cast<void*>(old_map->ptr()),
            reinterpret_cast<void*>(new_map->ptr()));
   }
   if (was_registered) {
-    if (new_map->prototype_info().IsPrototypeInfo()) {
+    if (new_map->prototype_info(isolate).IsPrototypeInfo()) {
       // The new map isn't registered with its prototype yet; reflect this fact
       // in the PrototypeInfo it just inherited from the old map.
-      PrototypeInfo::cast(new_map->prototype_info())
+      PrototypeInfo::cast(new_map->prototype_info(isolate))
           .set_registry_slot(PrototypeInfo::UNREGISTERED);
     }
     JSObject::LazyRegisterPrototypeUser(new_map, isolate);
@@ -4964,12 +4965,12 @@ void JSObject::LazyRegisterPrototypeUser(Handle<Map> user, Isolate* isolate) {
 bool JSObject::UnregisterPrototypeUser(Handle<Map> user, Isolate* isolate) {
   DCHECK(user->is_prototype_map());
   // If it doesn't have a PrototypeInfo, it was never registered.
-  if (!user->prototype_info().IsPrototypeInfo()) return false;
+  if (!user->prototype_info(isolate).IsPrototypeInfo()) return false;
   // If it had no prototype before, see if it had users that might expect
   // registration.
   if (!user->prototype().IsJSObject()) {
     Object users =
-        PrototypeInfo::cast(user->prototype_info()).prototype_users();
+        PrototypeInfo::cast(user->prototype_info(isolate)).prototype_users();
     return users.IsWeakArrayList();
   }
   Handle<JSObject> prototype(JSObject::cast(user->prototype()), isolate);
@@ -4978,7 +4979,7 @@ bool JSObject::UnregisterPrototypeUser(Handle<Map> user, Isolate* isolate) {
   int slot = user_info->registry_slot();
   if (slot == PrototypeInfo::UNREGISTERED) return false;
   DCHECK(prototype->map().is_prototype_map());
-  Object maybe_proto_info = prototype->map().prototype_info();
+  Object maybe_proto_info = prototype->map().prototype_info(isolate);
   // User knows its registry slot, prototype info and user registry must exist.
   DCHECK(maybe_proto_info.IsPrototypeInfo());
   Handle<PrototypeInfo> proto_info(PrototypeInfo::cast(maybe_proto_info),
@@ -5000,29 +5001,30 @@ namespace {
 // This function must be kept in sync with
 // AccessorAssembler::InvalidateValidityCellIfPrototype() which does pre-checks
 // before jumping here.
-void InvalidateOnePrototypeValidityCellInternal(Map map) {
+void InvalidateOnePrototypeValidityCellInternal(PtrComprCageBase cage_base,
+                                                Map map) {
   DCHECK(map.is_prototype_map());
   if (v8_flags.trace_prototype_users) {
     PrintF("Invalidating prototype map %p 's cell\n",
            reinterpret_cast<void*>(map.ptr()));
   }
-  Object maybe_cell = map.prototype_validity_cell(kRelaxedLoad);
-  if (maybe_cell.IsCell()) {
+  Object maybe_cell = map.prototype_validity_cell(cage_base, kRelaxedLoad);
+  if (maybe_cell.IsCell(cage_base)) {
     // Just set the value; the cell will be replaced lazily.
     Cell cell = Cell::cast(maybe_cell);
     Smi invalid_value = Smi::FromInt(Map::kPrototypeChainInvalid);
-    if (cell.value() != invalid_value) {
+    if (cell.value(cage_base) != invalid_value) {
       cell.set_value(invalid_value);
     }
   }
-  Object maybe_prototype_info = map.prototype_info();
-  if (maybe_prototype_info.IsPrototypeInfo()) {
+  Object maybe_prototype_info = map.prototype_info(cage_base);
+  if (maybe_prototype_info.IsPrototypeInfo(cage_base)) {
     PrototypeInfo prototype_info = PrototypeInfo::cast(maybe_prototype_info);
     prototype_info.set_prototype_chain_enum_cache(Object());
   }
 
-  // We may inline accesses to constants stored in dictionary mode protoypes in
-  // optimized code. When doing so, we install depenendies of group
+  // We may inline accesses to constants stored in dictionary mode prototypes in
+  // optimized code. When doing so, we install dependencies of group
   // |kPrototypeCheckGroup| on each prototype between the receiver's immediate
   // prototype and the holder of the constant property. This dependency is used
   // both to detect changes to the constant value itself, and other changes to
@@ -5040,19 +5042,19 @@ void InvalidateOnePrototypeValidityCellInternal(Map map) {
   }
 }
 
-void InvalidatePrototypeChainsInternal(Map map) {
+void InvalidatePrototypeChainsInternal(PtrComprCageBase cage_base, Map map) {
   // We handle linear prototype chains by looping, and multiple children
   // by recursion, in order to reduce the likelihood of running into stack
   // overflows. So, conceptually, the outer loop iterates the depth of the
   // prototype tree, and the inner loop iterates the breadth of a node.
   Map next_map;
   for (; !map.is_null(); map = next_map, next_map = Map()) {
-    InvalidateOnePrototypeValidityCellInternal(map);
+    InvalidateOnePrototypeValidityCellInternal(cage_base, map);
 
-    Object maybe_proto_info = map.prototype_info();
-    if (!maybe_proto_info.IsPrototypeInfo()) return;
+    Object maybe_proto_info = map.prototype_info(cage_base);
+    if (!maybe_proto_info.IsPrototypeInfo(cage_base)) return;
     PrototypeInfo proto_info = PrototypeInfo::cast(maybe_proto_info);
-    if (!proto_info.prototype_users().IsWeakArrayList()) {
+    if (!proto_info.prototype_users(cage_base).IsWeakArrayList(cage_base)) {
       return;
     }
     WeakArrayList prototype_users =
@@ -5061,14 +5063,15 @@ void InvalidatePrototypeChainsInternal(Map map) {
     for (int i = PrototypeUsers::kFirstIndex; i < prototype_users.length();
          ++i) {
       HeapObject heap_object;
-      if (prototype_users.Get(i)->GetHeapObjectIfWeak(&heap_object) &&
-          heap_object.IsMap()) {
+      if (prototype_users.Get(cage_base, i)
+              ->GetHeapObjectIfWeak(&heap_object) &&
+          heap_object.IsMap(cage_base)) {
         // Walk the prototype chain (backwards, towards leaf objects) if
         // necessary.
         if (next_map.is_null()) {
           next_map = Map::cast(heap_object);
         } else {
-          InvalidatePrototypeChainsInternal(Map::cast(heap_object));
+          InvalidatePrototypeChainsInternal(cage_base, Map::cast(heap_object));
         }
       }
     }
@@ -5080,7 +5083,7 @@ void InvalidatePrototypeChainsInternal(Map map) {
 // static
 Map JSObject::InvalidatePrototypeChains(Map map) {
   DisallowGarbageCollection no_gc;
-  InvalidatePrototypeChainsInternal(map);
+  InvalidatePrototypeChainsInternal(GetPtrComprCageBase(map), map);
   return map;
 }
 
@@ -5094,7 +5097,8 @@ Map JSObject::InvalidatePrototypeChains(Map map) {
 // static
 void JSObject::InvalidatePrototypeValidityCell(JSGlobalObject global) {
   DisallowGarbageCollection no_gc;
-  InvalidateOnePrototypeValidityCellInternal(global.map());
+  InvalidateOnePrototypeValidityCellInternal(GetPtrComprCageBase(global),
+                                             global.map());
 }
 
 Maybe<bool> JSObject::SetPrototype(Isolate* isolate, Handle<JSObject> object,
