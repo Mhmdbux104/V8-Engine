@@ -5247,12 +5247,13 @@ class MoveDispatcher {
                          Is32BitOperand(destination)) {}
 
   template <typename DstType, typename SrcType>
-  void Move(DstType dst, SrcType src) {
+  MoveDispatcher& Move(DstType dst, SrcType src) {
     if (use_32_bit_move_) {
       asm_->movl(dst, src);
     } else {
       asm_->movq(dst, src);
     }
+    return *this;
   }
 
  private:
@@ -5398,8 +5399,9 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
       if (source->IsStackSlot()) {
         // Spill on demand to use a temporary register for memory-to-memory
         // moves.
-        __ movq(kScratchRegister, src);
-        __ movq(dst, kScratchRegister);
+        MoveDispatcher{tasm(), source, destination}
+            .Move(kScratchRegister, src)
+            .Move(dst, kScratchRegister);
       } else {
         MachineRepresentation rep =
             LocationOperand::cast(source)->representation();
