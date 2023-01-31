@@ -10,6 +10,7 @@
 
 #include "src/base/iterator.h"
 #include "src/base/logging.h"
+#include "src/base/small-vector.h"
 #include "src/base/threaded-list.h"
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/codegen/machine-type.h"
@@ -51,7 +52,9 @@ namespace maglev {
 
 class ValueLocationConstraintProcessor {
  public:
-  void PreProcessGraph(Graph* graph) {}
+  void PreProcessGraph(Graph* graph) {
+    if (v8_flags.trace_maglev_graph_building) std::cout << "PreProcessGraph ValueLocationConstraintProcessor\n";
+  }
   void PostProcessGraph(Graph* graph) {}
   void PreProcessBasicBlock(BasicBlock* block) {}
 
@@ -231,10 +234,15 @@ class UseMarkingProcessor {
     }
   }
 
-  void MarkInputUses(Phi* node, const ProcessingState& state) {
+  void MarkInputUses(TaggedPhi* node, const ProcessingState& state) {
     // Don't mark Phi uses when visiting the node, because of loop phis.
     // Instead, they'll be visited while processing Jump/JumpLoop.
   }
+  void MarkInputUses(Int32Phi* node, const ProcessingState& state) {
+    // Don't mark Phi uses when visiting the node, because of loop phis.
+    // Instead, they'll be visited while processing Jump/JumpLoop.
+  }
+  void MarkInputUses(Phi* node, const ProcessingState& state) { UNREACHABLE(); }
 
   // Specialize the two unconditional jumps to extend their Phis' inputs' live
   // ranges.
@@ -322,19 +330,65 @@ class UseMarkingProcessor {
                            LoopUsedNodes* loop_used_nodes,
                            const ProcessingState& state) {
     int use_id = node->id();
-    detail::DeepForEachInput(deopt_info,
-                             [&](ValueNode* node, InputLocation* input) {
-                               MarkUse(node, use_id, input, loop_used_nodes);
-                             });
+    detail::DeepForEachInput(deopt_info, [&](ValueNode* node,
+                                             InputLocation* input) {
+      if (GenericPhi* phi = node->TryCast<GenericPhi>()) {
+        // TODO: we should probably update deopt infos earlier to get rid of
+        // GenericPhis there...
+        // DCHECK((phi->int32_alternative() &&
+        //         phi->int32_alternative()->is_ready()) ||
+        //        (phi->tagged_alternative() &&
+        //         phi->tagged_alternative()->is_ready()));
+        bool has_thing = false;
+        if (phi->int32_alternative() && phi->int32_alternative()->is_ready()) {
+          has_thing = true;
+          MarkUse(phi->int32_alternative(), use_id, input, loop_used_nodes);
+        }
+        if (phi->tagged_alternative() &&
+            phi->tagged_alternative()->is_ready()) {
+          has_thing = true;
+          MarkUse(phi->tagged_alternative(), use_id, input, loop_used_nodes);
+        }
+        if (!has_thing) {
+          if (v8_flags.trace_maglev_graph_building) std::cout << "Phi " << phi << "seems to have no uses. Input count: "
+                    << phi->input_count() << "\n";
+        }
+      } else {
+        MarkUse(node, use_id, input, loop_used_nodes);
+      }
+    });
   }
   void MarkCheckpointNodes(NodeBase* node, const LazyDeoptInfo* deopt_info,
                            LoopUsedNodes* loop_used_nodes,
                            const ProcessingState& state) {
     int use_id = node->id();
-    detail::DeepForEachInput(deopt_info,
-                             [&](ValueNode* node, InputLocation* input) {
-                               MarkUse(node, use_id, input, loop_used_nodes);
-                             });
+    detail::DeepForEachInput(deopt_info, [&](ValueNode* node,
+                                             InputLocation* input) {
+      if (GenericPhi* phi = node->TryCast<GenericPhi>()) {
+        // TODO: we should probably update deopt infos earlier to get rid of
+        // GenericPhis there...
+        // DCHECK((phi->int32_alternative() &&
+        //         phi->int32_alternative()->is_ready()) ||
+        //        (phi->tagged_alternative() &&
+        //         phi->tagged_alternative()->is_ready()));
+        bool has_thing = false;
+        if (phi->int32_alternative() && phi->int32_alternative()->is_ready()) {
+          has_thing = true;
+          MarkUse(phi->int32_alternative(), use_id, input, loop_used_nodes);
+        }
+        if (phi->tagged_alternative() &&
+            phi->tagged_alternative()->is_ready()) {
+          has_thing = true;
+          MarkUse(phi->tagged_alternative(), use_id, input, loop_used_nodes);
+        }
+        if (!has_thing) {
+          if (v8_flags.trace_maglev_graph_building) std::cout << "Phi " << phi << "seems to have no uses. Input count: "
+                    << phi->input_count() << "\n";
+        }
+      } else {
+        MarkUse(node, use_id, input, loop_used_nodes);
+      }
+    });
   }
 
   MaglevCompilationInfo* compilation_info_;
@@ -362,7 +416,7 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
         v8_flags.trace_maglev_regalloc) {
       MaglevCompilationUnit* top_level_unit =
           compilation_info->toplevel_compilation_unit();
-      std::cout << "Compiling " << Brief(*top_level_unit->function().object())
+      if (v8_flags.trace_maglev_graph_building) std::cout << "Compiling " << Brief(*top_level_unit->function().object())
                 << " with Maglev\n";
       BytecodeArray::Disassemble(top_level_unit->bytecode().object(),
                                  std::cout);

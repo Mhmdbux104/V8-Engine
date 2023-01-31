@@ -35,7 +35,9 @@ class Graph final : public ZoneObject {
         external_references_(zone),
         parameters_(zone),
         register_inputs_(),
-        constants_(zone) {}
+        constants_(zone),
+        untaggable_phis_(zone),
+        zone_(zone) {}
 
   BasicBlock* operator[](int i) { return blocks_[i]; }
   const BasicBlock* operator[](int i) const { return blocks_[i]; }
@@ -76,6 +78,7 @@ class Graph final : public ZoneObject {
     max_deopted_stack_size_ = size;
   }
 
+  Zone* zone() { return zone_; }
   ZoneMap<RootIndex, RootConstant*>& root() { return root_; }
   ZoneMap<int, SmiConstant*>& smi() { return smi_; }
   ZoneMap<int, Int32Constant*>& int32() { return int_; }
@@ -94,6 +97,9 @@ class Graph final : public ZoneObject {
     nan_ = nan;
   }
 
+  void AddUntaggablePhi(Phi* phi) { untaggable_phis_.push_back(phi); }
+  ZoneVector<Phi*> untaggable_phis() { return untaggable_phis_; }
+
  private:
   uint32_t tagged_stack_slots_ = kMaxUInt32;
   uint32_t untagged_stack_slots_ = kMaxUInt32;
@@ -109,6 +115,8 @@ class Graph final : public ZoneObject {
   RegList register_inputs_;
   compiler::ZoneRefMap<compiler::ObjectRef, Constant*> constants_;
   Float64Constant* nan_ = nullptr;
+  ZoneVector<Phi*> untaggable_phis_;
+  Zone* zone_;
 };
 
 }  // namespace maglev

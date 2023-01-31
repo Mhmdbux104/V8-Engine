@@ -24,6 +24,7 @@ namespace maglev {
 
 class BasicBlock;
 class MergePointInterpreterFrameState;
+class MaglevGraphBuilder;
 
 // Destructively intersects the right map into the left map, such that the
 // left map is mutated to become the result of the intersection. Values that
@@ -496,14 +497,15 @@ class MergePointInterpreterFrameState {
   void Merge(MaglevCompilationUnit& compilation_unit,
              ZoneMap<int, SmiConstant*>& smi_constants,
              InterpreterFrameState& unmerged, BasicBlock* predecessor,
-             int merge_offset);
+             int merge_offset, MaglevGraphBuilder* graph_builder);
 
   // Merges an unmerged framestate with a possibly merged framestate into |this|
   // framestate.
   void MergeLoop(MaglevCompilationUnit& compilation_unit,
                  ZoneMap<int, SmiConstant*>& smi_constants,
                  InterpreterFrameState& loop_end_state,
-                 BasicBlock* loop_end_block, int merge_offset);
+                 BasicBlock* loop_end_block, int merge_offset,
+                 MaglevGraphBuilder* graph_builder);
 
   // Merges a dead framestate (e.g. one which has been early terminated with a
   // deopt).
@@ -588,10 +590,13 @@ class MergePointInterpreterFrameState {
     explicit Alternatives(const NodeInfo* node_info)
         : node_type_(node_info ? node_info->type : NodeType::kUnknown),
           tagged_alternative_(node_info ? node_info->tagged_alternative
-                                        : nullptr) {}
+                                        : nullptr),
+          int32_alternative_(node_info ? node_info->int32_alternative
+                                       : nullptr) {}
 
     NodeType node_type() const { return node_type_; }
     ValueNode* tagged_alternative() const { return tagged_alternative_; }
+    ValueNode* int32_alternative() const { return int32_alternative_; }
 
    private:
     Alternatives** next() { return &next_; }
@@ -599,6 +604,7 @@ class MergePointInterpreterFrameState {
     // For now, Phis are tagged, so only store the tagged alternative.
     NodeType node_type_;
     ValueNode* tagged_alternative_;
+    ValueNode* int32_alternative_;
     Alternatives* next_ = nullptr;
     friend base::ThreadedListTraits<Alternatives>;
   };
@@ -621,7 +627,7 @@ class MergePointInterpreterFrameState {
                         const KnownNodeAspects& unmerged_aspects,
                         ValueNode* merged, ValueNode* unmerged,
                         Alternatives::List& per_predecessor_alternatives,
-                        int merge_offset);
+                        int merge_offset, MaglevGraphBuilder* graph_builder);
 
   void ReducePhiPredecessorCount(interpreter::Register owner, ValueNode* merged,
                                  int merge_offset);
@@ -630,7 +636,15 @@ class MergePointInterpreterFrameState {
                       ZoneMap<int, SmiConstant*>& smi_constants,
                       interpreter::Register owner,
                       KnownNodeAspects& unmerged_aspects, ValueNode* merged,
-                      ValueNode* unmerged, int merge_offset);
+                      ValueNode* unmerged, int merge_offset,
+                      MaglevGraphBuilder* graph_builder);
+
+  void AddNodeToPhi(MaglevCompilationUnit& compilation_unit,
+                    ValueNode* unmerged, GenericPhi* phi, const NodeInfo* info,
+                    int predecessors_so_far, MaglevGraphBuilder* graph_builder,
+                    base::Optional<ValueNode*> merged = base::nullopt,
+                    base::Optional<Alternatives::List*>
+                        per_predecessor_alternatives = base::nullopt);
 
   ValueNode* NewLoopPhi(Zone* zone, interpreter::Register reg,
                         int merge_offset);
@@ -640,7 +654,9 @@ class MergePointInterpreterFrameState {
     DCHECK_EQ(predecessors_so_far_, 0);
     DCHECK_EQ(predecessor_count_, 0);
     DCHECK_NULL(predecessors_);
-    Phi* result = Node::New<Phi>(zone, 0, reg, handler_offset);
+    // TODO: could ExceptionPhis be untagged?
+    TaggedPhi* result = Node::New<TaggedPhi>(zone, 0, reg, handler_offset);
+    result->set_ready();
     phis_.Add(result);
     return result;
   }
@@ -652,6 +668,7 @@ class MergePointInterpreterFrameState {
 
   BasicBlockType basic_block_type_;
   Phi::List phis_;
+  ZoneVector<GenericPhi*> generic_phis_;
 
   CompactInterpreterFrameState frame_state_;
   MergePointRegisterState register_state_;
