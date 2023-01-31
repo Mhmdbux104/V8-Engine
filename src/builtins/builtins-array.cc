@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <cstddef>
+
 #include "src/base/logging.h"
 #include "src/builtins/builtins-utils-inl.h"
 #include "src/builtins/builtins.h"
@@ -1847,6 +1849,13 @@ BUILTIN(ArrayPrototypeGroupToMap) {
 
   // 9. Return map.
   return *map;
+}
+
+BUILTIN(ArrayFromAsync) {
+  HandleScope scope(isolate);
+  DCHECK(v8_flags.harmony_array_from_async);
+
+  return Object();
 }
 
 }  // namespace internal
