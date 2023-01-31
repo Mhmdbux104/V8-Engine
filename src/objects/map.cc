@@ -4,6 +4,7 @@
 
 #include "src/objects/map.h"
 
+#include "src/common/assert-scope.h"
 #include "src/execution/frames.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
@@ -2210,21 +2211,25 @@ void Map::SetInstanceDescriptors(Isolate* isolate, DescriptorArray descriptors,
 Handle<PrototypeInfo> Map::GetOrCreatePrototypeInfo(Handle<JSObject> prototype,
                                                     Isolate* isolate) {
   DCHECK(prototype->IsJSObjectThatCanBeTrackedAsPrototype());
-  Object maybe_proto_info = prototype->map().prototype_info();
-  if (maybe_proto_info.IsPrototypeInfo()) {
-    return handle(PrototypeInfo::cast(maybe_proto_info), isolate);
+  {
+    Object maybe_proto_info = prototype->map(isolate).prototype_info(isolate);
+    if (maybe_proto_info != Smi::zero()) {
+      return handle(PrototypeInfo::cast(maybe_proto_info), isolate);
+    }
   }
   Handle<PrototypeInfo> proto_info = isolate->factory()->NewPrototypeInfo();
-  prototype->map().set_prototype_info(*proto_info, kReleaseStore);
+  prototype->map(isolate).set_prototype_info(*proto_info, kReleaseStore);
   return proto_info;
 }
 
 // static
 Handle<PrototypeInfo> Map::GetOrCreatePrototypeInfo(Handle<Map> prototype_map,
                                                     Isolate* isolate) {
-  Object maybe_proto_info = prototype_map->prototype_info();
-  if (maybe_proto_info.IsPrototypeInfo()) {
-    return handle(PrototypeInfo::cast(maybe_proto_info), isolate);
+  {
+    Object maybe_proto_info = prototype_map->prototype_info();
+    if (maybe_proto_info != Smi::zero()) {
+      return handle(PrototypeInfo::cast(maybe_proto_info), isolate);
+    }
   }
   Handle<PrototypeInfo> proto_info = isolate->factory()->NewPrototypeInfo();
   prototype_map->set_prototype_info(*proto_info, kReleaseStore);
@@ -2245,7 +2250,7 @@ void Map::SetShouldBeFastPrototypeMap(Handle<Map> map, bool value,
 Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
                                                           Isolate* isolate) {
   Handle<Object> maybe_prototype;
-  if (map->IsJSGlobalObjectMap()) {
+  if (map->IsJSGlobalObjectMap(isolate)) {
     DCHECK(map->is_prototype_map());
     // Global object is prototype of a global proxy and therefore we can
     // use its validity cell for guarding global object's prototype change.
@@ -2265,7 +2270,7 @@ Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
 
   Object maybe_cell = prototype->map().prototype_validity_cell(kRelaxedLoad);
   // Return existing cell if it's still valid.
-  if (maybe_cell.IsCell()) {
+  if (maybe_cell.IsCell(isolate)) {
     Handle<Cell> cell(Cell::cast(maybe_cell), isolate);
     if (cell->value() == Smi::FromInt(Map::kPrototypeChainValid)) {
       return cell;
@@ -2273,7 +2278,7 @@ Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
   }
   // Otherwise create a new cell.
   Handle<Cell> cell = isolate->factory()->NewCell(
-      handle(Smi::FromInt(Map::kPrototypeChainValid), isolate));
+      Smi::FromInt(Map::kPrototypeChainValid, isolate));
   prototype->map().set_prototype_validity_cell(*cell, kRelaxedStore);
   return cell;
 }
