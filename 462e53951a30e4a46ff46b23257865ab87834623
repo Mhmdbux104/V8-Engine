@@ -51,6 +51,23 @@
       "message": "I don\u0027t have any special knowledge of the code here. I don\u0027t think my review could provide any additional value.",
       "revId": "462e53951a30e4a46ff46b23257865ab87834623",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4568df_3dea3025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2023-01-31T09:58:22Z",
+      "side": 1,
+      "message": "Sorry, I thought that Nikos would submit it since he had taken over the review. I took a look at it together with tebbi@ and it looks sound. Therefore pushing it to CQ.",
+      "revId": "462e53951a30e4a46ff46b23257865ab87834623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
