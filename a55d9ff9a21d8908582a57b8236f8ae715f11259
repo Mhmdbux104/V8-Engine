@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d8c7be_28fbe35c",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-01-31T16:23:51Z",
+      "side": 1,
+      "message": "@ecmziegler@chromium.org, I think this is what we are looking for. It compiles on my machine and tests are working",
+      "revId": "a55d9ff9a21d8908582a57b8236f8ae715f11259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
