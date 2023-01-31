@@ -192,7 +192,7 @@ class GlobalHandles::PendingPhantomCallback final {
 
 class EternalHandles final {
  public:
-  EternalHandles() = default;
+  explicit EternalHandles(Isolate*);
   ~EternalHandles();
   EternalHandles(const EternalHandles&) = delete;
   EternalHandles& operator=(const EternalHandles&) = delete;
@@ -209,16 +209,20 @@ class EternalHandles final {
   void IterateAllRoots(RootVisitor* visitor);
   // Iterates over all handles which might be in the young generation.
   void IterateYoungRoots(RootVisitor* visitor);
-  // Rebuilds new space list.
-  void PostGarbageCollectionProcessing();
 
   size_t handles_count() const { return size_; }
 
  private:
+  static void PostGarbageCollectionProcessingTrampoline(LocalIsolate*, GCType,
+                                                        GCCallbackFlags, void*);
+
   static const int kInvalidIndex = -1;
   static const int kShift = 8;
   static const int kSize = 1 << kShift;
   static const int kMask = 0xff;
+
+  // Rebuilds new space list.
+  void PostGarbageCollectionProcessing();
 
   // Gets the slot for an index. This returns an Address* rather than an
   // ObjectSlot in order to avoid #including slots.h in this header file.

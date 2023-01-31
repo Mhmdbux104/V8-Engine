@@ -4231,7 +4231,6 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   compilation_cache_ = new CompilationCache(this);
   descriptor_lookup_cache_ = new DescriptorLookupCache();
   global_handles_ = new GlobalHandles(this);
-  eternal_handles_ = new EternalHandles();
   bootstrapper_ = new Bootstrapper(this);
   handle_scope_implementer_ = new HandleScopeImplementer(this);
   load_stub_cache_ = new StubCache(this);
@@ -4283,6 +4282,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
   // Requires a LocalHeap to be set up to register a GC epilogue callback.
   inner_pointer_to_code_cache_ = new InnerPointerToCodeCache(this);
+  eternal_handles_ = new EternalHandles(this);
 
   // Lock clients_mutex_ in order to prevent shared GCs from other clients
   // during deserialization.

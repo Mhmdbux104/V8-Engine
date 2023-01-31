@@ -2279,8 +2279,6 @@ size_t Heap::PerformGarbageCollection(GarbageCollector collector,
 
   isolate_->counters()->objs_since_last_young()->Set(0);
 
-  isolate_->eternal_handles()->PostGarbageCollectionProcessing();
-
   // Update relocatables.
   Relocatable::PostGarbageCollectionProcessing(isolate_);
 

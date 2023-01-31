@@ -28,6 +28,7 @@
 #include "src/tasks/cancelable-task.h"
 #include "src/tasks/task-utils.h"
 #include "src/utils/utils.h"
+#include "v8-callbacks.h"
 
 namespace v8 {
 namespace internal {
@@ -991,6 +992,20 @@ void GlobalHandles::Print() {
 }
 
 #endif
+
+// static
+void EternalHandles::PostGarbageCollectionProcessingTrampoline(LocalIsolate*,
+                                                               GCType,
+                                                               GCCallbackFlags,
+                                                               void* data) {
+  static_cast<EternalHandles*>(data)->PostGarbageCollectionProcessing();
+}
+
+EternalHandles::EternalHandles(Isolate* isolate) {
+  // Register a callback that is run after each GC.
+  isolate->main_thread_local_heap()->AddGCEpilogueCallback(
+      PostGarbageCollectionProcessingTrampoline, this);
+}
 
 EternalHandles::~EternalHandles() {
   for (Address* block : blocks_) delete[] block;
