@@ -16,6 +16,41 @@
       "message": "@ecmziegler@chromium.org, I think this is what we are looking for. It compiles on my machine and tests are working",
       "revId": "a55d9ff9a21d8908582a57b8236f8ae715f11259",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b2187f_7569a3ac",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-31T16:51:54Z",
+      "side": 1,
+      "message": "If I understand correctly, it should be even simpler according to the spec:\n```\n    let result: JSAny;\n    @if(V8_INTL_SUPPORT) {\n      result \u003d Call(context, callable, element, locales, options);\n    }\n    @ifnot(V8_INTL_SUPPORT) {\n      result \u003d Call(context, callable, element);\n      // Use the remaining parameters.\n      const _locales \u003d locales;\n      const _options \u003d options;\n    }\n```\nWhat we were doing before was not correct.",
+      "parentUuid": "d7d8c7be_28fbe35c",
+      "revId": "a55d9ff9a21d8908582a57b8236f8ae715f11259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69fbbb3e_d1443555",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-31T16:51:54Z",
+      "side": 1,
+      "message": "This does not compile with `v8_enable_i18n_support \u003d false` because `V8_INTL_SUPPORT` is undefined. It should be:\n\n```\n#ifdef V8_INTL_SUPPORT\n    build_flags_[\"V8_INTL_SUPPORT\"] \u003d true;\n#else\n    build_flags_[\"V8_INTL_SUPPORT\"] \u003d false;\n#endif\n```",
+      "revId": "a55d9ff9a21d8908582a57b8236f8ae715f11259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
