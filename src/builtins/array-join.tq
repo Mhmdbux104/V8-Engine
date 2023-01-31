@@ -68,14 +68,7 @@ transitioning builtin ConvertToLocaleString(
   const prop: JSAny = GetProperty(element, 'toLocaleString');
   try {
     const callable: Callable = Cast<Callable>(prop) otherwise TypeError;
-    let result: JSAny;
-    if (IsNullOrUndefined(locales)) {
-      result = Call(context, callable, element);
-    } else if (IsNullOrUndefined(options)) {
-      result = Call(context, callable, element, locales);
-    } else {
-      result = Call(context, callable, element, locales, options);
-    }
+    const result: JSAny = Call(context, callable, element, locales, options);
     return ToString_Inline(result);
   } label TypeError {
     ThrowTypeError(MessageTemplate::kCalledNonCallable, prop);
