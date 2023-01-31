@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abcc679f_2fcb1bb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:37:12Z",
+      "side": 1,
+      "message": "Some initial comments.",
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce75513c_17c26205",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6789,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:37:12Z",
+      "side": 1,
+      "message": "+cbruni\n\nI think it would be preferable to simply Throw here, rather than ScheduleThrow, and let Context::DeepFreeze propagate that exception via RETURN_ON_FAILED_EXECUTION_PRIMITIVE",
+      "range": {
+        "startLine": 6789,
+        "startChar": 15,
+        "endLine": 6789,
+        "endChar": 28
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb0b63b_d44fa38b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6804,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:37:12Z",
+      "side": 1,
+      "message": "About the gcmole error you are getting: gcmole is a static analysis complains about the use of raw pointers (Foo instead of Handle\u003cFoo\u003e) across a call that can GC.\n\nIn your case, it\u0027s because ObjectVisitorDeepFreezer overrides VisitPointers with an implementation that can GC, and the serializer doesn\u0027t know that it won\u0027t get this implementation of ObjectVisitor.\n\nI don\u0027t think you actually need to subclass ObjectVisitorWithCageBases here, I don\u0027t see you iterating RelocInfos which is really where its value lies. That should fix your gcmole issue.",
+      "range": {
+        "startLine": 6804,
+        "startChar": 36,
+        "endLine": 6804,
+        "endChar": 62
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e325037_1864c2ca",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6848,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:37:12Z",
+      "side": 1,
+      "message": "you probably want to early exit this loop on has_error_.",
+      "range": {
+        "startLine": 6848,
+        "startChar": 4,
+        "endLine": 6848,
+        "endChar": 7
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd2e006f_346f04e4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6866,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:37:12Z",
+      "side": 1,
+      "message": "is it ok for these to not be frozen?",
+      "range": {
+        "startLine": 6866,
+        "startChar": 35,
+        "endLine": 6866,
+        "endChar": 48
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ded9e7b_8968cf72",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6870,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:37:12Z",
+      "side": 1,
+      "message": "wrap this predicate in a helper, we can probably add to it.",
+      "range": {
+        "startLine": 6870,
+        "startChar": 7,
+        "endLine": 6870,
+        "endChar": 60
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d91002_51f2d02b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6914,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:37:12Z",
+      "side": 1,
+      "message": "can SetIntegrityLevel return `Just(false)`? If it does, then it won\u0027t throw an error, so has_error_ will be false.",
+      "range": {
+        "startLine": 6914,
+        "startChar": 39,
+        "endLine": 6914,
+        "endChar": 65
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa6fa77_b33e812f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6925,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:37:12Z",
+      "side": 1,
+      "message": "pass in the Handle, not the raw pointer, since VisitObject can GC.",
+      "range": {
+        "startLine": 6925,
+        "startChar": 42,
+        "endLine": 6925,
+        "endChar": 44
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf915644_29d1fecb",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6933,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:37:12Z",
+      "side": 1,
+      "message": "is this debug code?",
+      "range": {
+        "startLine": 6933,
+        "startChar": 7,
+        "endLine": 6933,
+        "endChar": 29
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c58132f_b49f0acf",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6955,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:37:12Z",
+      "side": 1,
+      "message": "this will break on GC, because objects can move and their hash can change. You should use an `IdentityMap` (you can use it as a set by giving it a dummy `int` value).",
+      "range": {
+        "startLine": 6955,
+        "startChar": 51,
+        "endLine": 6955,
+        "endChar": 72
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627457d9_7bd6e9b4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6986,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-01-31T17:37:12Z",
+      "side": 1,
+      "message": "you won\u0027t need this if you make `ObjectVisitorDeepFreezer` throw.\n\nIn general, I see that you\u0027re slightly mixing exceptions and boolean return values here (e.g. `IsObjectSafeToFreeze` schedules an exception, but also makes this return `Just(false)`). In most cases, we allow failures to fall through as exceptions, i.e. empty `Maybe\u003cbool\u003e`, and return `Just(true)` on success. `Just(false)` is for cases where it\u0027s not a failure to return `false`, but rather a successful lookup of a boolean value (in your case, that could be something like a `IsDeepFreezable` predicate).",
+      "range": {
+        "startLine": 6984,
+        "startChar": 0,
+        "endLine": 6986,
+        "endChar": 3
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
