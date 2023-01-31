@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0d08924_36b93aa2",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-31T17:03:09Z",
+      "side": 1,
+      "message": "I don\u0027t think we should link to a review comment here.\nHow about we add this here:\n```\n// According to the ECMA-402 specification, the optional arguments locales\n// and options must be passed.\n```\nand this one below, above `@ifnot`:\n```\n// Without the ECMA-402 internationalization API, the optional arguments\n// must not be passed.\n// See: https://tc39.es/ecma262/#sec-array.prototype.tolocalestring\n```",
+      "revId": "a55d9ff9a21d8908582a57b8236f8ae715f11259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7d8c7be_28fbe35c",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 7
