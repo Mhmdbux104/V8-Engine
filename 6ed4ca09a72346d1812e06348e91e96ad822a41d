@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084b5e04_7aaf6d90",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-01-31T19:14:51Z",
+      "side": 1,
+      "message": "IUIC, passing as many arguments as there are was our old arbitrary logic that is not compliant with the spec. Instead of making this \"backwards compatible\" if we don\u0027t have INTL support, why don\u0027t we fix the tests?\n\nI.e., go back to patchset 10 and change:\n- `test/mjsunit/array-tostring.js`\n- `test/mjsunit/es6/typedarray-tostring.js`\n\nto use:\n```\nconst noArgs \u003d (typeof Intl !\u003d\u003d \"object\") ? [] : [undefined, undefined];\n```\nto check that the correct args are passed, with and without INTL support.\n\n@ecmziegler@chromium.org, what do you think?",
+      "revId": "6ed4ca09a72346d1812e06348e91e96ad822a41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
