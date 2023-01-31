@@ -18,6 +18,57 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a749d683_3cae6be6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-31T15:17:20Z",
+      "side": 1,
+      "message": "I didn\u0027t find anything major, but have quite a number of code understanding questions. Besides talking offline, maybe we should put a bit more high-level explanations in comments as well.",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24fd2ba9_4b6e4837",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-31T15:17:20Z",
+      "side": 1,
+      "message": "At a very high level (possibly for offline discussion): What is a merge region? It seems to be a contiguous range of the `CacheState::stack_state`, i.e., the assignment of locals/evaluation stack/block arguments to registers or physical stack slots, but I am not sure.\nSince there is no type that corresponds to a \"merge region\", I guess the best place to add a two-linear explanation is here?",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dafb829_63ec4fc3",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-31T15:17:20Z",
+      "side": 1,
+      "message": "The intuition/reason for this offset is not quite clear to me. I think one might understand it by reading the caller, but could we rename `offset` to be more descriptive, or describe the problem in a comment, why it is necessary?",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08eda8e0_a637e295",
@@ -35,6 +86,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef30f885_e3c61e78",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-31T15:17:20Z",
+      "side": 1,
+      "message": "Mh, how about `do { ... break; \u003ccode to skip\u003e } while(false); \u003ccommon suffix\u003e`? Alternatively a lambda/IIFE with a return? Either of those is at least bit saner than goto (can never jump into a block).",
+      "parentUuid": "08eda8e0_a637e295",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df5d330_ad802af9",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-31T15:17:20Z",
+      "side": 1,
+      "message": "This line could be duplicated at the locations of `goto use_reg_with_transfer`. It is not much repetition, so I feel the goto/complex control-flow is not worth it.",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4c93bde6_8a2499df",
@@ -48,6 +134,159 @@
       "writtenOn": "2023-01-30T15:16:48Z",
       "side": 1,
       "message": "This method moved from the `CacheState` to the `LiftoffAssembler`. The previous `this` is now `target`, and the previous `source` is now `cache_state_`.",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f40e3d_2deb7713",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-31T15:17:20Z",
+      "side": 1,
+      "message": "If the `target` `CacheState` is initially empty anyway, could one alternatively create a new state in this function and return it? (That is, make this less \"stateful\" and more \"functional\"?)\nI am not sure if I fully understand what components of `target` are being used as inputs here.",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3015783_35bd0873",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-31T15:17:20Z",
+      "side": 1,
+      "message": "Is this the supposed `target` layout after the merge or the state of `this-\u003ecache_state` before? Or actually both, since they have the same layout after the merge? It is probably clear after reading this function, but it would be helpful to have a bit more context beforehand, maybe just add one line such as `// Layout of the stack after the merge`?",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7d2473_b16934eb",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-31T15:17:20Z",
+      "side": 1,
+      "message": "Couldn\u0027t one get rid of this if (and the one below)? One less branch, and the effect would be the same (target was `no_reg` checked to be before), right?",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea16b491_567ea7ed",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-31T15:17:20Z",
+      "side": 1,
+      "message": "See previous comment: remove if?",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f3dd78_bcf28aae",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-31T15:17:20Z",
+      "side": 1,
+      "message": "Do we have a better name for \"section in between\"? That would be the evaluation stack for instructions in the body of the block/function, right?",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22099e96_19fc85a8",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-31T15:17:20Z",
+      "side": 1,
+      "message": "Also: If it previously just prepared the merge/state but now it does actually emit code (at least how I understand the commit message), rename to reflect this?",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c21ff76_f1518166",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-31T15:17:20Z",
+      "side": 1,
+      "message": "Maybe this is just because I am new to the code base, but I think it would help me to have a two-line high-level description of why this exists. IIUC: This prepares the target stack cache state, such that it is compatible with `this-\u003ecache_state`, which is necessary for every control-flow join point, right?",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2ac5cd_f6d6f365",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-31T15:17:20Z",
+      "side": 1,
+      "message": "Those two `Merge*With` are clearly not obsolete, but what is the difference the `InitMerge`, now that the letter also performs the merges itself?",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5b7e55_819fbd5a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-01-31T15:17:20Z",
+      "side": 1,
+      "message": "(see also above) From what I understand, this changes the meaning of `InitMerge` from \"prepare datastructures to be used by `MergeStackWith`\" to \"directly emit the necessary code\". Also, only either of `InitMerge` and `MergeStackWith` is executed now.\nCould we make this clearer in the name? What would be a good name that also \"explains\" the difference to `MergeStackWith` a bit? Right now, both merge the state and emit code, but when to prefer one over the other?",
       "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
