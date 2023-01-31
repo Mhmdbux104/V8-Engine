@@ -33,6 +33,24 @@
       "message": "This would be a perfect place for using `auto`, IMO.",
       "revId": "f5d9c54107dc38c2d4643ca1bf12a55f151e2584",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ced1a9_fa466afa",
+        "filename": "src/base/iterator.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-01-31T14:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eccc6681_cf0a5fae",
+      "revId": "f5d9c54107dc38c2d4643ca1bf12a55f151e2584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
