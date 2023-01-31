@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72962c7e_f144624b",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-01-31T15:24:39Z",
+      "side": 1,
+      "message": "@ecmziegler@chromium.org, what about this? I think this is the right fix for it.",
+      "revId": "d8ee3b2639c815ebb534a9aa3cc830731c681924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
