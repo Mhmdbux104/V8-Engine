@@ -528,31 +528,19 @@ class Decoder {
       return result;
     }
     IntType result;
-    // Do not pass {length} to the slow path, because clang assumes that the
-    // pointer might be stored and the value clobbered later.
-    // TODO(clemensb): Return value+length from the slow path once
-    // https://reviews.llvm.org/D141020 is available.
-    uint32_t unaliased_length;
-    read_leb_slowpath<IntType, ValidationTag, trace, size_in_bits>(
-        pc, &unaliased_length, name, &result);
-    *length = unaliased_length;
+    std::tie(result, *length) =
+        read_leb_slowpath<IntType, ValidationTag, trace, size_in_bits>(pc,
+                                                                       name);
     return result;
   }
 
-  // {read_leb_slowpath} returns the result via an output parameter, because the
-  // "preserve_most" attribute currently does not support return values (see
-  // https://reviews.llvm.org/D141020).
-  // TODO(clemensb): Fix this once our clang version is new enough.
   template <typename IntType, typename ValidationTag, TraceFlag trace,
             size_t size_in_bits = 8 * sizeof(IntType)>
-  V8_NOINLINE V8_PRESERVE_MOST void read_leb_slowpath(const byte* pc,
-                                                      uint32_t* length,
-                                                      Name<ValidationTag> name,
-                                                      IntType* result) {
+  V8_NOINLINE V8_PRESERVE_MOST std::pair<IntType, uint32_t> read_leb_slowpath(
+      const byte* pc, Name<ValidationTag> name) {
     // Create an unrolled LEB decoding function per integer type.
-    std::tie(*result, *length) =
-        read_leb_tail<IntType, ValidationTag, trace, size_in_bits, 0>(pc, name,
-                                                                      0);
+    return read_leb_tail<IntType, ValidationTag, trace, size_in_bits, 0>(
+        pc, name, 0);
   }
 
   template <typename IntType, typename ValidationTag, TraceFlag trace,
