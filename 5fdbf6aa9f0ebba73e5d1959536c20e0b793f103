@@ -16,6 +16,23 @@
       "message": "Dominik, can you check again? I kept the testing API as simple as possible (no Mutex) to catch any misuses",
       "revId": "5fdbf6aa9f0ebba73e5d1959536c20e0b793f103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877dda24_98514f0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-01T08:29:58Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "revId": "5fdbf6aa9f0ebba73e5d1959536c20e0b793f103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
