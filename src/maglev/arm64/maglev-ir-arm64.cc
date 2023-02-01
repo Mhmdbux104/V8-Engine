@@ -1246,6 +1246,7 @@ void CheckJSDataViewBounds::GenerateCode(MaglevAssembler* masm,
     __ Assert(eq, AbortReason::kUnexpectedValue);
   }
 
+  // FIXME: maglev implementation
   ZoneLabelRef done_byte_length(masm);
   DeferredCodeInfo* deferred_get_byte_length = __ PushDeferredCode(
       [](MaglevAssembler* masm, CheckJSDataViewBounds* node, ZoneLabelRef done,
