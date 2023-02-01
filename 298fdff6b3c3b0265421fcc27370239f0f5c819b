@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94dfc5a3_91974455",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6789,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-01T08:46:26Z",
+      "side": 1,
+      "message": "the use of macros for api function implementation are unfortunately a bit unintuitive -- you would also need to set `has_pending_exception \u003d vfreezer.HasError()`, or more idiomatically, make `vfreezer.DeepFreeze` return a bool and set `has_pending_exception \u003d vfreezer.DeepFreeze()`. `has_pending_exception` is defined by the `ENTER_V8_NO_SCRIPT` macro and is read by `RETURN_ON_FAILED_EXECUTION_PRIMITIVE`",
+      "parentUuid": "61a3c49c_7ec0b838",
+      "range": {
+        "startLine": 6789,
+        "startChar": 15,
+        "endLine": 6789,
+        "endChar": 28
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fb0b63b_d44fa38b",
         "filename": "src/api/api.cc",
         "patchSetId": 11
@@ -326,6 +350,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8acc13e8_6cf07982",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6914,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-01T08:46:26Z",
+      "side": 1,
+      "message": "In which case you should `DCHECK(maybe_success.ToChecked())` instead of adding it to the `if`.",
+      "parentUuid": "14354699_6410cd29",
+      "range": {
+        "startLine": 6914,
+        "startChar": 39,
+        "endLine": 6914,
+        "endChar": 65
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "faa6fa77_b33e812f",
         "filename": "src/api/api.cc",
         "patchSetId": 11
@@ -502,6 +550,30 @@
       "side": 1,
       "message": "Yeah, I\u0027m not entirely clear here which would be preferred. I think it would be enough for our use case for it just return void and throw when there is an error.",
       "parentUuid": "627457d9_7bd6e9b4",
+      "range": {
+        "startLine": 6984,
+        "startChar": 0,
+        "endLine": 6986,
+        "endChar": 3
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db37477f_ad002fb4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6986,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-01T08:46:26Z",
+      "side": 1,
+      "message": "You could return `Maybe\u003cvoid\u003e` in that case.",
+      "parentUuid": "4526e320_86b5d90d",
       "range": {
         "startLine": 6984,
         "startChar": 0,
