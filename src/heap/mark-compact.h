@@ -201,6 +201,7 @@ class MainMarkingVisitor final
 
   // HeapVisitor override.
   bool ShouldVisit(HeapObject object) {
+    if (object.InReadOnlySpace()) return false;
     return marking_state_->GreyToBlack(object);
   }
 
