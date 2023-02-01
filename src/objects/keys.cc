@@ -5,6 +5,7 @@
 #include "src/objects/keys.h"
 
 #include "src/api/api-arguments-inl.h"
+#include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate-inl.h"
 #include "src/handles/handles-inl.h"
@@ -106,7 +107,7 @@ Handle<FixedArray> KeyAccumulator::GetKeys(GetKeysConversion convert) {
   DCHECK(ContainsOnlyValidKeys(result));
 
   if (try_prototype_info_cache_ && !first_prototype_map_.is_null()) {
-    PrototypeInfo::cast(first_prototype_map_->prototype_info())
+    PrototypeInfo::cast(first_prototype_map_->prototype_info(isolate_))
         .set_prototype_chain_enum_cache(*result);
     Map::GetOrCreatePrototypeChainValidityCell(
         Handle<Map>(receiver_->map(), isolate_), isolate_);
@@ -614,11 +615,11 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysWithPrototypeInfoCache(
   }
   Handle<FixedArray> prototype_chain_keys;
   if (has_prototype_info_cache_) {
-    prototype_chain_keys =
-        handle(FixedArray::cast(
-                   PrototypeInfo::cast(first_prototype_map_->prototype_info())
-                       .prototype_chain_enum_cache()),
-               isolate_);
+    prototype_chain_keys = handle(
+        FixedArray::cast(
+            PrototypeInfo::cast(first_prototype_map_->prototype_info(isolate_))
+                .prototype_chain_enum_cache()),
+        isolate_);
   } else {
     KeyAccumulator accumulator(isolate_, mode_, filter_);
     accumulator.set_is_for_in(is_for_in_);
@@ -659,19 +660,20 @@ bool FastKeyAccumulator::TryPrototypeInfoCache(Handle<JSReceiver> receiver) {
       !isolate_->MayAccess(handle(isolate_->context(), isolate_), object)) {
     return false;
   }
-  HeapObject prototype = receiver->map().prototype();
+  DisallowGarbageCollection no_gc;
+  HeapObject prototype = receiver->map(isolate_).prototype();
   if (prototype.is_null()) return false;
-  if (!prototype.map().is_prototype_map() ||
-      !prototype.map().prototype_info().IsPrototypeInfo()) {
-    return false;
-  }
+  Map maybe_proto_map = prototype.map(isolate_);
+  if (!maybe_proto_map.is_prototype_map()) return false;
+  Object maybe_proto_info = maybe_proto_map.prototype_info(isolate_);
+  if (maybe_proto_info.IsPrototypeInfo(isolate_)) return false;
+
   first_prototype_ = handle(JSReceiver::cast(prototype), isolate_);
-  Handle<Map> map(prototype.map(), isolate_);
-  first_prototype_map_ = map;
-  has_prototype_info_cache_ = map->IsPrototypeValidityCellValid() &&
-                              PrototypeInfo::cast(map->prototype_info())
+  first_prototype_map_ = handle(maybe_proto_map, isolate_);
+  has_prototype_info_cache_ = maybe_proto_map.IsPrototypeValidityCellValid() &&
+                              PrototypeInfo::cast(maybe_proto_info)
                                   .prototype_chain_enum_cache()
-                                  .IsFixedArray();
+                                  .IsFixedArray(isolate_);
   return true;
 }
 
