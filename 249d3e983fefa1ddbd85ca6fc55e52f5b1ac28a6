@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7508ddd8_eb3fdf19",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6f81ad3_f9d1fce3",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c34e89ab_31caaa89",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-02-01T12:04:22Z",
       "side": 1,
       "message": "Is this needed or just a spurious change?",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b659b89_e2a51c48",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "This is for having all the name maps next to each other.",
+      "parentUuid": "c34e89ab_31caaa89",
       "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafd34ed_16802422",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "🫣",
+      "parentUuid": "548d0ee6_209ea538",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfc575d2_3d1a998b",
@@ -99,6 +153,24 @@
       "writtenOn": "2023-02-01T12:04:22Z",
       "side": 1,
       "message": "base::Optional",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af969399_57aed751",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfc575d2_3d1a998b",
       "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ccf8057_a07d92e0",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2fbd697_4531ab08",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "070adfc8_7470725b",
@@ -133,6 +223,24 @@
       "writtenOn": "2023-02-01T12:04:22Z",
       "side": 1,
       "message": "Do we verify the ranges are contiguous somewhere?",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b942fe_975ee482",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "static-roots-gen.cc does when creating the table of ranges which are verified in mksnapshot.",
+      "parentUuid": "070adfc8_7470725b",
       "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc33b3e_86d6c41a",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e87e52c4_5541b0e0",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18bfd7ae_fadaf979",
@@ -167,6 +293,24 @@
       "writtenOn": "2023-02-01T12:04:22Z",
       "side": 1,
       "message": "Spell out the type please, also below.",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2f77ed_7dc50edb",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18bfd7ae_fadaf979",
       "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +332,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df17fd7b_3e62b1c6",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53fb121a_91269408",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ff668f9_780eb505",
@@ -201,6 +363,24 @@
       "writtenOn": "2023-02-01T12:04:22Z",
       "side": 1,
       "message": "? Is there no FIRST/LAST type here? If so, seems worth a comment. Also above for INTERNALIZED_STRING_TYPE.",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac816c6_774bd035",
+        "filename": "src/roots/static-roots.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "This is one instance type (ie. a range of size 1) that corresponds to a range of maps... But you are right, it is confusing. I will split it into two tables. One for 1:n mappings and one for n:m ones.",
+      "parentUuid": "9ff668f9_780eb505",
       "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -222,6 +402,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2f9dc1_ecd71281",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Yeah, this is for reading out kStaticReadOnlyRootRangesHash to detect if ranges have changed.",
+      "parentUuid": "c306949e_523f07c8",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90f822ac_582e568f",
@@ -235,6 +433,24 @@
       "writtenOn": "2023-02-01T12:04:22Z",
       "side": 1,
       "message": "nit: not too important but this is a bit fishy..",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f290ec84_09743fd0",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f822ac_582e568f",
       "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -256,6 +472,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f1347b_c3d44a43",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "900652d5_a50b04a2",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "575eeea5_cf805f40",
@@ -269,6 +503,24 @@
       "writtenOn": "2023-02-01T12:04:22Z",
       "side": 1,
       "message": "nit: more descriptive name",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a65b8cc_272b95b8",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "575eeea5_cf805f40",
       "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -290,6 +542,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f9d29d_f6bde893",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77906b60_7297921e",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a6429d4_cedb5b20",
@@ -303,6 +573,24 @@
       "writtenOn": "2023-02-01T12:04:22Z",
       "side": 1,
       "message": "And here RootIndex",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b5f05b_62a012f2",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a6429d4_cedb5b20",
       "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -324,6 +612,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9a1a17_2ccebb82",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bf100b3_e183aea6",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21b7f9a2_e23e8000",
@@ -341,6 +647,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a4959f_7fc2b7e3",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21b7f9a2_e23e8000",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb6af7e5_cce17659",
@@ -354,6 +678,24 @@
       "writtenOn": "2023-02-01T12:04:22Z",
       "side": 1,
       "message": "Same here",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8727632a_7f5efe67",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb6af7e5_cce17659",
       "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

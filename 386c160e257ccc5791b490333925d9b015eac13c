@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "761599cc_cb6d3cb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T14:41:37Z",
+      "side": 1,
+      "message": "Thanks for the nice comments.\n\n+Dominik to stamp setup-heap-internal (moving symbol map allocation such that map ptr range corresponds to instance type range)\n\nJakob: As a slightly bigger change I split the `StaticReadOnlyRootMapRange` into one for `1 instance type -\u003e map range` and one for `instance type range -\u003e map range`, which should be less confusing.",
+      "revId": "386c160e257ccc5791b490333925d9b015eac13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
