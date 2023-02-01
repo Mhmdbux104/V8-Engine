@@ -34,6 +34,24 @@
       "parentUuid": "211a66ce_38d417f7",
       "revId": "e24365eaf333df8f561556299849f55bda09a5e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f0dada_5d14a85b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-01T08:50:25Z",
+      "side": 1,
+      "message": "I guess you mean it\u0027s about keeping track of the smi representation; merging it into the phi. With upcoming int32 phis I think we can live without this. The downside of eagerly creating these overlapping livetimes is currently worse in the generated code than the benefit of avoiding the untag.\n\nI think we\u0027ll need to have a separate pass to select representations and insert changes, because our local decisions are currently resulting in very suboptimal code. This change simplifies some of the local choices.",
+      "parentUuid": "c218d482_95037d5d",
+      "revId": "e24365eaf333df8f561556299849f55bda09a5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
