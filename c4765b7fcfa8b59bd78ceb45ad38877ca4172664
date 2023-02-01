@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "c4765b7fcfa8b59bd78ceb45ad38877ca4172664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d720f0_9eef8495",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3039,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-01T09:19:28Z",
+      "side": 1,
+      "message": "Here and below: the `cage_base` value passed is not actually used for configurations with shared pointer compression cage and we were planning to remove support for per-Isolate cages along with `cage_base`-ful accessors (see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/common/ptr-compr-inl.h;l\u003d78;drc\u003dbb3b4d73e56f7c6d8494b398a703c13fa5d08d2f;bpv\u003d1;bpt\u003d1?q\u003dfile:ptr-compr\u0026ss\u003dchromium%2Fchromium%2Fsrc).",
+      "range": {
+        "startLine": 3039,
+        "startChar": 53,
+        "endLine": 3039,
+        "endChar": 62
+      },
+      "revId": "c4765b7fcfa8b59bd78ceb45ad38877ca4172664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
