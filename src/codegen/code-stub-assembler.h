@@ -429,7 +429,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<JSDataView> HeapObjectToJSDataView(TNode<HeapObject> heap_object,
                                            Label* fail) {
-    GotoIfNot(IsJSDataView(heap_object), fail);
+    GotoIfNot(IsJSDataView(heap_object), fail);  // FIXME
     return CAST(heap_object);
   }
 
@@ -2592,6 +2592,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsIndirectStringInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsJSArrayBuffer(TNode<HeapObject> object);
   TNode<BoolT> IsJSDataView(TNode<HeapObject> object);
+  TNode<BoolT> IsJSRabGsabDataView(TNode<HeapObject> object);
   TNode<BoolT> IsJSArrayInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsJSArrayMap(TNode<Map> map);
   TNode<BoolT> IsJSArray(TNode<HeapObject> object);
