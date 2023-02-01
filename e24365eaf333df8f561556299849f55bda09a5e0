@@ -52,6 +52,24 @@
       "parentUuid": "c218d482_95037d5d",
       "revId": "e24365eaf333df8f561556299849f55bda09a5e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f532c40c_f41f9e02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-01T09:57:49Z",
+      "side": 1,
+      "message": "I agree -- I think this logic predated using Int32ToNumber for merges (I think we were instead using CheckedSmiTag). We may still want to somehow track the expectation that the result fits in a Smi (i.e. differentiate between SignedSmall and SignedSmallInputs feedback), but I think you\u0027re right that inserting distinct checked conversion nodes isn\u0027t the right way to do it.",
+      "parentUuid": "57f0dada_5d14a85b",
+      "revId": "e24365eaf333df8f561556299849f55bda09a5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
