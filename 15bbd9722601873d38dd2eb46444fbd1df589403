@@ -33,6 +33,40 @@
       "message": "wasm LGTM",
       "revId": "15bbd9722601873d38dd2eb46444fbd1df589403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca6d0df_523d2a73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-01T08:20:27Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "15bbd9722601873d38dd2eb46444fbd1df589403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9840e409_8ddb8c5c",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-01T08:20:27Z",
+      "side": 1,
+      "message": "Nit: CHECK_GT, CHECK_LT",
+      "revId": "15bbd9722601873d38dd2eb46444fbd1df589403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
