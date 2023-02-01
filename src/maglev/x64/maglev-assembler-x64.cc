@@ -611,6 +611,32 @@ void MaglevAssembler::MaybeEmitDeoptBuiltinsCall(size_t eager_deopt_count,
                                                  size_t lazy_deopt_count,
                                                  Label* lazy_deopt_entry) {}
 
+void MaglevAssembler::TryLoadOptimizedOsrCode(Register scratch_and_result,
+                                              Register feedback_vector,
+                                              FeedbackSlot slot,
+                                              Label* on_result,
+                                              Label::Distance distance) {
+  Label fallthrough;
+  LoadTaggedPointerField(
+      scratch_and_result,
+      FieldOperand(feedback_vector,
+                   FeedbackVector::OffsetOfElementAt(slot.ToInt())));
+  LoadWeakValue(scratch_and_result, &fallthrough);
+
+  // Is it marked_for_deoptimization? If yes, clear the slot.
+  {
+    TestCodeIsMarkedForDeoptimization(scratch_and_result);
+    j(equal, on_result, distance);
+    StoreTaggedField(
+        FieldOperand(feedback_vector,
+                     FeedbackVector::OffsetOfElementAt(slot.ToInt())),
+        ClearedValue());
+  }
+
+  bind(&fallthrough);
+  Move(scratch_and_result, 0);
+}
+
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8
