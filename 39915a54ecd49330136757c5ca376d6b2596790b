@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fba96af_9063a009",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6131,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-02-01T23:11:12Z",
+      "side": 1,
+      "message": "Trying to fix the gcmole warnings by passing the pointer to a static function rather than a lambda...",
+      "range": {
+        "startLine": 6131,
+        "startChar": 19,
+        "endLine": 6131,
+        "endChar": 61
+      },
+      "revId": "39915a54ecd49330136757c5ca376d6b2596790b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
