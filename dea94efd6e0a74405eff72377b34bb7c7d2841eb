@@ -33,6 +33,24 @@
       "message": "This declaration should use asm() too, otherwise it breaks the simulator build on Mac:\nhttps://ci.chromium.org/p/v8/builders/try/v8_mac_arm64_sim_rel/b8790416818501175121\n\n(That is an optional try builder -- I ran it manually to check.)",
       "revId": "dea94efd6e0a74405eff72377b34bb7c7d2841eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f366d2d5_29b3c384",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T12:55:41Z",
+      "side": 1,
+      "message": "Oh, right. Fixed.",
+      "parentUuid": "c02b8885_bdd11330",
+      "revId": "dea94efd6e0a74405eff72377b34bb7c7d2841eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
