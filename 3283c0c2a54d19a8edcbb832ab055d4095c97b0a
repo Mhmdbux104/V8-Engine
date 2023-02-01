@@ -16,6 +16,57 @@
       "message": "Olivier: Thanks for the prototype for setup-heap-internal.cc. PTAL at that.",
       "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52010060_63d5c4cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T10:56:51Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb513fa1_e01c5525",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T10:56:51Z",
+      "side": 1,
+      "message": "nit: const int kOffsetAfterMapWord",
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88324aa7_d538ae6d",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T10:56:51Z",
+      "side": 1,
+      "message": "probably not needed since even in debug build at this point we won\u0027t have more than one page yet",
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
