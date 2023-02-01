@@ -16,6 +16,40 @@
       "message": "PTAL, mainly dominik, +jakob for codegen/*",
       "revId": "38b163a6e27edc9cfb972346573af4f51085e368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfef481d_b9b3d146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:36:34Z",
+      "side": 1,
+      "message": "codegen lgtm",
+      "revId": "38b163a6e27edc9cfb972346573af4f51085e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c05e914_0bafbddd",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1846,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:36:34Z",
+      "side": 1,
+      "message": "nit: Consider moving this comment down to line 1854 to which it applies.",
+      "revId": "38b163a6e27edc9cfb972346573af4f51085e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
