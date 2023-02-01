@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce83a7a2_5f46ad38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-01T13:02:43Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL.\n@dmercadier@chromium.org: I\u0027d need another component review for turbofan.",
+      "revId": "34fe00d4f037555f42924891d54b09f33c625e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99a0d67_4d8d9874",
+        "filename": "test/cctest/test-api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-01T13:02:43Z",
+      "side": 1,
+      "message": "This is certainly not a useful type and `nullptr_t` and the `null` oddball are semantically not fully equivalent. Still, there isn\u0027t a natural type that could be used in the existing tests and right now they use C++ types to set expectations.",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 29
+      },
+      "revId": "34fe00d4f037555f42924891d54b09f33c625e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c29400_4e54d04f",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-01T13:02:43Z",
+      "side": 1,
+      "message": "Not sure why I don\u0027t need this for `ref null extern` but for `ref extern` it is needed...",
+      "range": {
+        "startLine": 288,
+        "startChar": 16,
+        "endLine": 288,
+        "endChar": 47
+      },
+      "revId": "34fe00d4f037555f42924891d54b09f33c625e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
