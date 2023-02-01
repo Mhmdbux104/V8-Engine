@@ -34,6 +34,24 @@
       "parentUuid": "3a076afb_d5a5bea5",
       "revId": "05339e66f37193a6f1fd4bebc1736bc7c43b7d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c6140a_97140baa",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-01T09:10:08Z",
+      "side": 1,
+      "message": "Marking as resolved as non-actionable from my side.\nI guess, a properly named function like `LoadTaggedField` might be helpful and also improves readability.",
+      "parentUuid": "5911b883_3064e2e0",
+      "revId": "05339e66f37193a6f1fd4bebc1736bc7c43b7d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
