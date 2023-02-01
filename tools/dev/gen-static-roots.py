@@ -54,7 +54,8 @@ STATIC_ROOT_CONFIGURATIONS = {
             "src/roots/static-roots.h",
         "gn_args":
             f"""\
-is_debug = false
+is_debug = true
+v8_enable_fast_mksnapshot = false
 use_goma = {USE_GOMA}
 v8_enable_static_roots = false
 v8_enable_pointer_compression = true
