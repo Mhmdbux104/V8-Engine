@@ -6117,6 +6117,19 @@ ExternalPointerHandle Isolate::GetOrCreateWaiterQueueNodeExternalPointer() {
   DCHECK_NE(0, handle);
   return handle;
 }
+
+// static
+void Isolate::OnReportExternalPointerTableMemoryPressure(
+    v8::Isolate* v8_isolate, void*) {
+  Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
+  isolate->has_reported_external_pointer_table_memory_pressure_ = false;
+  isolate->heap()->ReportExternalMemoryPressure();
+}
+
+void Isolate::ReportExternalPointerTableMemoryPressure() {
+  has_reported_external_pointer_table_memory_pressure_ = true;
+  RequestInterrupt(OnReportExternalPointerTableMemoryPressure, nullptr);
+}
 #endif  // V8_COMPRESS_POINTERS
 
 void Isolate::LocalsBlockListCacheSet(Handle<ScopeInfo> scope_info,

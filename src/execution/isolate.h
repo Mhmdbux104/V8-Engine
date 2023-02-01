@@ -1961,6 +1961,13 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   }
 
   ExternalPointerHandle GetOrCreateWaiterQueueNodeExternalPointer();
+
+  bool HasReportedExternalPointerTableMemoryPressure() const {
+    return has_reported_external_pointer_table_memory_pressure_;
+  }
+  static void OnReportExternalPointerTableMemoryPressure(
+      v8::Isolate* v8_isolate, void*);
+  void ReportExternalPointerTableMemoryPressure();
 #endif  // V8_COMPRESS_POINTERS
 
   struct PromiseHookFields {
@@ -2501,6 +2508,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // It is used to wait for JS-exposed mutex or condition variable.
   ExternalPointerHandle waiter_queue_node_external_pointer_handle_ =
       kNullExternalPointerHandle;
+
+  bool has_reported_external_pointer_table_memory_pressure_ = false;
 #endif
 
 #if DEBUG
