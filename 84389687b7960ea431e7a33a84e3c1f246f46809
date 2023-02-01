@@ -354,6 +354,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9edc9b22_776263e2",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6865,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-01T17:33:37Z",
+      "side": 1,
+      "message": "SG, I thought that we have the kCannotDeepFreezeValue in all places, but I see now that\u0027s different 👍",
+      "parentUuid": "3d4e0fea_bfe2104c",
+      "range": {
+        "startLine": 6862,
+        "startChar": 7,
+        "endLine": 6865,
+        "endChar": 28
+      },
+      "revId": "84389687b7960ea431e7a33a84e3c1f246f46809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d57243e_ac9b77d5",
