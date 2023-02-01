@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d278c5_ab70a3b7",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2023-02-01T20:09:44Z",
+      "side": 0,
+      "message": "In losing this, you’re no longer mangling the name according to the macOS convention.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "993c2b45be8446a13b63c81848e6166a2380866b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
