@@ -2797,10 +2797,6 @@ void MarkCompactCollector::RetainMaps() {
 
 void MarkCompactCollector::MarkLiveObjects() {
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK);
-  // The recursive GC marker detects when it is nearing stack overflow,
-  // and switches to a different marking system.  JS interrupts interfere
-  // with the C stack limit check.
-  PostponeInterruptsScope postpone(isolate());
 
   bool was_marked_incrementally = false;
   {
@@ -6339,8 +6335,6 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
 
   DCHECK_NOT_NULL(local_marking_worklists_);
   DCHECK_NOT_NULL(main_marking_visitor_);
-
-  PostponeInterruptsScope postpone(isolate());
 
   bool was_marked_incrementally = false;
   {
