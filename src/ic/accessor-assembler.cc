@@ -2320,9 +2320,13 @@ void AccessorAssembler::EmitElementLoad(
     TNode<FixedArrayBase> elements = LoadJSObjectElements(CAST(object));
     EmitFastElementsBoundsCheck(CAST(object), elements, intptr_index,
                                 is_jsarray_condition, out_of_bounds);
+
+    GotoIf(Word32Equal(elements_kind, Int32Constant(PACKED_ELEMENTS)),
+           &if_fast_packed);
+
     int32_t kinds[] = {
         // Handled by if_fast_packed.
-        PACKED_SMI_ELEMENTS, PACKED_ELEMENTS, PACKED_NONEXTENSIBLE_ELEMENTS,
+        PACKED_SMI_ELEMENTS, PACKED_NONEXTENSIBLE_ELEMENTS,
         PACKED_SEALED_ELEMENTS, PACKED_FROZEN_ELEMENTS, SHARED_ARRAY_ELEMENTS,
         // Handled by if_fast_holey.
         HOLEY_SMI_ELEMENTS, HOLEY_ELEMENTS, HOLEY_NONEXTENSIBLE_ELEMENTS,
@@ -2333,7 +2337,7 @@ void AccessorAssembler::EmitElementLoad(
         HOLEY_DOUBLE_ELEMENTS};
     Label* labels[] = {// FAST_{SMI,}_ELEMENTS
                        &if_fast_packed, &if_fast_packed, &if_fast_packed,
-                       &if_fast_packed, &if_fast_packed, &if_fast_packed,
+                       &if_fast_packed, &if_fast_packed,
                        // FAST_HOLEY_{SMI,}_ELEMENTS
                        &if_fast_holey, &if_fast_holey, &if_fast_holey,
                        &if_fast_holey, &if_fast_holey,
