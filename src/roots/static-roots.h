@@ -751,17 +751,17 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kspecies_symbol = 0x81a9;
   static constexpr Tagged_t kis_concat_spreadable_symbol = 0x81b9;
   static constexpr Tagged_t kEmptyPropertyDictionary = 0x81c9;
-  static constexpr Tagged_t kEmptySymbolTable = 0x81f1;
-  static constexpr Tagged_t kEmptySlowElementDictionary = 0x820d;
-  static constexpr Tagged_t kEmptyOrderedHashMap = 0x8231;
-  static constexpr Tagged_t kEmptyOrderedHashSet = 0x8245;
-  static constexpr Tagged_t kEmptyOrderedPropertyDictionary = 0x8259;
-  static constexpr Tagged_t kEmptySwissPropertyDictionary = 0x827d;
-  static constexpr Tagged_t kEmptyFeedbackMetadata = 0x829d;
-  static constexpr Tagged_t kGlobalThisBindingScopeInfo = 0x82a9;
-  static constexpr Tagged_t kEmptyFunctionScopeInfo = 0x82c9;
-  static constexpr Tagged_t kNativeScopeInfo = 0x82ed;
-  static constexpr Tagged_t kShadowRealmScopeInfo = 0x8305;
+  static constexpr Tagged_t kEmptySymbolTable = 0x81f5;
+  static constexpr Tagged_t kEmptySlowElementDictionary = 0x8211;
+  static constexpr Tagged_t kEmptyOrderedHashMap = 0x8235;
+  static constexpr Tagged_t kEmptyOrderedHashSet = 0x8249;
+  static constexpr Tagged_t kEmptyOrderedPropertyDictionary = 0x825d;
+  static constexpr Tagged_t kEmptySwissPropertyDictionary = 0x8281;
+  static constexpr Tagged_t kEmptyFeedbackMetadata = 0x82a1;
+  static constexpr Tagged_t kGlobalThisBindingScopeInfo = 0x82ad;
+  static constexpr Tagged_t kEmptyFunctionScopeInfo = 0x82cd;
+  static constexpr Tagged_t kNativeScopeInfo = 0x82f1;
+  static constexpr Tagged_t kShadowRealmScopeInfo = 0x8309;
 };
 
 static constexpr std::array<Tagged_t, 737> StaticReadOnlyRootsPointerTable = {
