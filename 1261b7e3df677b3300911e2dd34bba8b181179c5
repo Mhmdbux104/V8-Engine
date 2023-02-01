@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e73240_61407d74",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3563,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-01T11:42:11Z",
+      "side": 1,
+      "message": "I\u0027ll do that. As I\u0027m having some pain with the test case writing, I\u0027ll move the non-null variant to a separate CL for easier review.",
+      "parentUuid": "313ac042_bf9d1285",
+      "revId": "1261b7e3df677b3300911e2dd34bba8b181179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cad09c80_6460bf19",
@@ -82,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a815696e_33a7fee3",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-01T11:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c04dac3_7327b7db",
+      "range": {
+        "startLine": 2061,
+        "startChar": 8,
+        "endLine": 2061,
+        "endChar": 56
+      },
+      "revId": "1261b7e3df677b3300911e2dd34bba8b181179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e39261e1_da99d962",
@@ -119,6 +161,30 @@
       "side": 1,
       "message": "I think the latter might be more elegant but I have no strong opinion either.",
       "parentUuid": "e39261e1_da99d962",
+      "range": {
+        "startLine": 321,
+        "startChar": 17,
+        "endLine": 321,
+        "endChar": 39
+      },
+      "revId": "1261b7e3df677b3300911e2dd34bba8b181179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a6de44_9c935b2f",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-01T11:42:11Z",
+      "side": 1,
+      "message": "Resolving. I tried it out now again and I don\u0027t know what changed but actually we\u0027d need `ConvertJsValue\u003cv8::Local\u003cv8::String\u003e\u003e` and any other `v8::Local\u003cT\u003e` would then still use the generic implementation (that produces a linker error as one should only use the specializations), so I just decided to keep the current solution.",
+      "parentUuid": "46d37630_9cbe6dec",
       "range": {
         "startLine": 321,
         "startChar": 17,
