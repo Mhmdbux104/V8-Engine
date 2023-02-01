@@ -245,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8597a792_9f708d88",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-01T19:26:52Z",
+      "side": 1,
+      "message": "Thanks a lot for checking!",
+      "parentUuid": "8240a16d_47aed190",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3015783_35bd0873",
@@ -280,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e137773_40707a0e",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-01T19:26:52Z",
+      "side": 1,
+      "message": "I think it\u0027s very clear now, thanks!",
+      "parentUuid": "b2a6c6e6_7836dceb",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f7d2473_b16934eb",
@@ -311,6 +347,24 @@
       "side": 1,
       "message": "As discussed offline, this would violate a DCHECK later. We can only set a valid register, not `no_reg`.",
       "parentUuid": "1f7d2473_b16934eb",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c14c1b_986d51de",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-01T19:26:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60c328ca_8ea8bf1a",
       "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

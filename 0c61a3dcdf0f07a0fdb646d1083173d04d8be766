@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c0700c_e83a4307",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-01T19:26:52Z",
+      "side": 1,
+      "message": "LGTM with minor nits and one potential follow-up cleanup. Thanks a lot for the clarification, it helped me a great deal!",
+      "revId": "0c61a3dcdf0f07a0fdb646d1083173d04d8be766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed361d1_72afe384",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-01T19:26:52Z",
+      "side": 1,
+      "message": "nit: parameters",
+      "revId": "0c61a3dcdf0f07a0fdb646d1083173d04d8be766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a48648_787209e2",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-01T19:26:52Z",
+      "side": 1,
+      "message": "(Not for this CL, but maybe in a follow-up cleanup:)\nIt seems we always call `has_unused_register()` and if true we follow up by actually getting the register with `unused_register()`.\n\nBriefly looking into those two (four, if you count the overloads) functions, I think we can refactor that into a single function that returns a `Optional\u003cLiftoffRegister\u003e`. Reasons: 1. The masking/lookup whether a register is available has to be done only once, 2. it would reduce code duplication, 3. general rule \"don\u0027t check whether a future operation might succeed, instead just try and see if it fails\".\nWhat do you think?",
+      "revId": "0c61a3dcdf0f07a0fdb646d1083173d04d8be766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66d9c21_0fdcbee2",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-01T19:26:52Z",
+      "side": 1,
+      "message": "This is really very clear now, thanks!",
+      "revId": "0c61a3dcdf0f07a0fdb646d1083173d04d8be766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34082385_9acf8413",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-01T19:26:52Z",
+      "side": 1,
+      "message": "This is the fastpath you mentioned offline, i.e., that most merge regions are actually empty, and very few a single or more entries, right?\nShall we document this here (otherwise someone might feel the if is redundant and remove it)? E.g., `// The arity is very often zero, hence no merge region hast to be initialized at all.` or `// Fastpath: The arity is very often zero, then don\u0027t initialize merge region at all.`?",
+      "revId": "0c61a3dcdf0f07a0fdb646d1083173d04d8be766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65f4236_152219c2",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-01T19:26:52Z",
+      "side": 1,
+      "message": "Nice little find :)",
+      "revId": "0c61a3dcdf0f07a0fdb646d1083173d04d8be766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
