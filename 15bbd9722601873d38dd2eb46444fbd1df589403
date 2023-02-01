@@ -16,6 +16,23 @@
       "message": "PTAL, Dominik overall, Clemens wasm/, Camillo profiler/.",
       "revId": "15bbd9722601873d38dd2eb46444fbd1df589403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1857f439_86765944",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T08:06:17Z",
+      "side": 1,
+      "message": "wasm LGTM",
+      "revId": "15bbd9722601873d38dd2eb46444fbd1df589403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
