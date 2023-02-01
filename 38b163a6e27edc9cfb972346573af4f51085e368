@@ -50,6 +50,57 @@
       "message": "nit: Consider moving this comment down to line 1854 to which it applies.",
       "revId": "38b163a6e27edc9cfb972346573af4f51085e368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ebebee_97c8db01",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-01T13:04:28Z",
+      "side": 1,
+      "message": "Nit: Maybe DCHECK is good enough",
+      "revId": "38b163a6e27edc9cfb972346573af4f51085e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ebc3499_bd40d390",
+        "filename": "src/heap/marking-state-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-01T13:04:28Z",
+      "side": 1,
+      "message": "Can we avoid invocations of these methods here altogether? It seems that with ShouldMarkObject, etc. we should be able to bail out from marking read only objects already. IMHO it would be super nice if we could switch all these bail outs in this file into `DCHECK_SLOW(!obj.InReadOnlySpace())`. I would hope that this holds for shared objects already and if we miss cases that\u0027s most likely a bug I think. Wdyt?",
+      "revId": "38b163a6e27edc9cfb972346573af4f51085e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b52c3fa_4ed1d1d3",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-01T13:04:28Z",
+      "side": 1,
+      "message": "I think we can move that check from above into this branch here. It is a bit uninituitive but object.InSharedHeap() checks for both IN_SHARED_HEAP | READ_ONLY_SPACE. (InSharedWritableHeap only checks for IN_SHARED_HEAP). For production should_mark_shared_heap_ should be false, so we would check page flags twice. It might get folded by the compiler into one load hopefully but it seems it makes sense here to make this optimization explicit.",
+      "revId": "38b163a6e27edc9cfb972346573af4f51085e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
