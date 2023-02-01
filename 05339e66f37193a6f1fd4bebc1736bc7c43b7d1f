@@ -52,6 +52,24 @@
       "parentUuid": "5911b883_3064e2e0",
       "revId": "05339e66f37193a6f1fd4bebc1736bc7c43b7d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2753f247_d8ff7222",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T09:49:18Z",
+      "side": 1,
+      "message": "naming nit: *if* you introduce such a thing, it should probably be called `LoadTaggedFieldWithoutDecompressionHereBeDragonsUseAtYourOwnRisk`, to avoid excessive footgunning.",
+      "parentUuid": "f2c6140a_97140baa",
+      "revId": "05339e66f37193a6f1fd4bebc1736bc7c43b7d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
