@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ba575c_f2c43110",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-01T12:44:31Z",
+      "side": 1,
+      "message": "All of this is copied to the pattern proposal that I linked. So I don\u0027t think this linke provides any extra information?",
+      "parentUuid": "ede0298e_9600a287",
+      "revId": "e4b2875d1811f03ea564c1488c0074f5ba8c056d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9bdd3002_86232f9f",
