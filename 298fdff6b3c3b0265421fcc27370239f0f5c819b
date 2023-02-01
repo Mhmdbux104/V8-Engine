@@ -137,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df852360_f075eaec",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6789,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-01T17:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d78a8b9_b5601bd9",
+      "range": {
+        "startLine": 6789,
+        "startChar": 15,
+        "endLine": 6789,
+        "endChar": 28
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fb0b63b_d44fa38b",
@@ -349,6 +373,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7659b750_7f0b037a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6870,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-01T17:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8691b41_477b059c",
+      "range": {
+        "startLine": 6870,
+        "startChar": 7,
+        "endLine": 6870,
+        "endChar": 60
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1d91002_51f2d02b",
@@ -410,6 +458,30 @@
       "side": 1,
       "message": "In which case you should `DCHECK(maybe_success.ToChecked())` instead of adding it to the `if`.",
       "parentUuid": "14354699_6410cd29",
+      "range": {
+        "startLine": 6914,
+        "startChar": 39,
+        "endLine": 6914,
+        "endChar": 65
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab4d63c_5808abdf",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6914,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-01T17:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8acc13e8_6cf07982",
       "range": {
         "startLine": 6914,
         "startChar": 39,
