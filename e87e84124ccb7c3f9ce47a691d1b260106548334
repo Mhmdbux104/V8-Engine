@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef97cb76_efb81c34",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-02-01T19:58:07Z",
+      "side": 1,
+      "message": "Nit: I wouldn\u0027t change the type from char[] to char*.\n\nIf you do extern char foo[]\", then both foo and \u0026foo have type char* and point to the data at the assembly label.  (i.e. You don\u0027t actually need the \"\u0026\" due to C/C++ array decay.)\n\nIf you do \"extern char* foo\", then foo (without \"\u0026\") dereferences the data at the assembly label as type `char*`, which is misleading because the label points to instructions, not to something of type `char*`.  \u0026foo has type `char**`.",
+      "revId": "e87e84124ccb7c3f9ce47a691d1b260106548334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
