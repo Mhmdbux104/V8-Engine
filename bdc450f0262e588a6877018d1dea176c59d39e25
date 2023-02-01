@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f737809_9d1f9881",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T18:19:17Z",
+      "side": 1,
+      "message": "Thanks for the reviews! Comments addressed.\n\nTobias, PTAL and +1 if you\u0027re happy now.",
+      "revId": "bdc450f0262e588a6877018d1dea176c59d39e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

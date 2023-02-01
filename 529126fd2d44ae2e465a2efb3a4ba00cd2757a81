@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9974ae78_503e9f54",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6168,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T18:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba7e2d46_bce48494",
+      "range": {
+        "startLine": 6168,
+        "startChar": 17,
+        "endLine": 6168,
+        "endChar": 36
+      },
+      "revId": "529126fd2d44ae2e465a2efb3a4ba00cd2757a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc3e3878_99b21a4d",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-01T10:31:29Z",
       "side": 1,
       "message": "It\u0027s likely more efficient to do the address arithmetic on intptr, so that we can select complex addressing operands.",
+      "range": {
+        "startLine": 6178,
+        "startChar": 31,
+        "endLine": 6178,
+        "endChar": 39
+      },
+      "revId": "529126fd2d44ae2e465a2efb3a4ba00cd2757a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1583e9de_96f50510",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6178,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T18:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc3e3878_99b21a4d",
       "range": {
         "startLine": 6178,
         "startChar": 31,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a638ed3_8725e222",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T18:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d427ee64_853392e5",
+      "range": {
+        "startLine": 499,
+        "startChar": 45,
+        "endLine": 499,
+        "endChar": 59
+      },
+      "revId": "529126fd2d44ae2e465a2efb3a4ba00cd2757a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4a30a35_5b4a88ef",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc57d86e_1229f514",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T18:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a30a35_5b4a88ef",
+      "range": {
+        "startLine": 607,
+        "startChar": 22,
+        "endLine": 607,
+        "endChar": 30
+      },
+      "revId": "529126fd2d44ae2e465a2efb3a4ba00cd2757a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2fca19c_d8a6f1d2",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-02-01T10:31:29Z",
       "side": 1,
       "message": "I think this is a very incomplete list of allocating nodes. For example, the newly introduced `StringAsWtf16` node can also allocate ...\nAs discussed offline with Jaokob, it is probably fine to not check for GCs at all, since the code seems too be GC-safe.\nAn incomplete check for GCing nodes however should certainly be avoided, since it could hide bugs without providing any real security. So I\u0027d suggest to either have a complete check here or to disable this completely.",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 34
+      },
+      "revId": "529126fd2d44ae2e465a2efb3a4ba00cd2757a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757049de_366405f3",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T18:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2fca19c_d8a6f1d2",
       "range": {
         "startLine": 374,
         "startChar": 0,
