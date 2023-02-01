@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00c98e4_79bfdfd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-01T22:00:24Z",
+      "side": 1,
+      "message": "I was still having issues with gcmole, so I moved the GC-causing operations outside of the Visitor pattern. I think this might also be faster since we don\u0027t have to worry about rehashing the IdentityMap.",
+      "revId": "fee9499895a05326dcc4cd653d9fb0b176ac7e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
