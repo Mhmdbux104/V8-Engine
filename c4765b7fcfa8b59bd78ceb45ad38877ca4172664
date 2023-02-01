@@ -39,6 +39,30 @@
       },
       "revId": "c4765b7fcfa8b59bd78ceb45ad38877ca4172664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e034be1_c68551ce",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3039,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-01T11:39:42Z",
+      "side": 1,
+      "message": "oh nice, that simplifies things a bit.",
+      "parentUuid": "f8d720f0_9eef8495",
+      "range": {
+        "startLine": 3039,
+        "startChar": 53,
+        "endLine": 3039,
+        "endChar": 62
+      },
+      "revId": "c4765b7fcfa8b59bd78ceb45ad38877ca4172664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
