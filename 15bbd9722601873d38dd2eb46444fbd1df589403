@@ -67,6 +67,24 @@
       "message": "Nit: CHECK_GT, CHECK_LT",
       "revId": "15bbd9722601873d38dd2eb46444fbd1df589403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "436a2614_7d8ac88d",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T09:02:43Z",
+      "side": 1,
+      "message": "Pushing this to a followup, don\u0027t wanna risk losing +1s.",
+      "parentUuid": "9840e409_8ddb8c5c",
+      "revId": "15bbd9722601873d38dd2eb46444fbd1df589403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
