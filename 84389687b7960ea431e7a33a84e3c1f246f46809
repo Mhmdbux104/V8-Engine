@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b5c1d4c_9df7b445",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6832,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-01T09:08:51Z",
+      "side": 1,
+      "message": "This should be always true, no?",
+      "range": {
+        "startLine": 6832,
+        "startChar": 0,
+        "endLine": 6832,
+        "endChar": 24
+      },
+      "revId": "84389687b7960ea431e7a33a84e3c1f246f46809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09c2649f_18912ae6",
         "filename": "src/api/api.cc",
         "patchSetId": 14
@@ -83,6 +106,30 @@
       "writtenOn": "2023-02-01T08:46:03Z",
       "side": 1,
       "message": "This should probably go up, only HeapObjects should go into `excluded_or_finished_`.",
+      "range": {
+        "startLine": 6840,
+        "startChar": 3,
+        "endLine": 6842,
+        "endChar": 5
+      },
+      "revId": "84389687b7960ea431e7a33a84e3c1f246f46809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78c63ad_e1436191",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6842,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-01T09:08:51Z",
+      "side": 1,
+      "message": "On second reading: This is always true, you can safely remove this.",
+      "parentUuid": "c67732bc_c2e48ef5",
       "range": {
         "startLine": 6840,
         "startChar": 3,
@@ -157,6 +204,29 @@
         "startChar": 31,
         "endLine": 6870,
         "endChar": 32
+      },
+      "revId": "84389687b7960ea431e7a33a84e3c1f246f46809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89dd9368_93cf2631",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6892,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-01T09:08:51Z",
+      "side": 1,
+      "message": "nit: Maybe adding a documenting `} else { DCHECK(hobj-\u003eIs...); }` would be nice here",
+      "range": {
+        "startLine": 6892,
+        "startChar": 4,
+        "endLine": 6892,
+        "endChar": 5
       },
       "revId": "84389687b7960ea431e7a33a84e3c1f246f46809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
