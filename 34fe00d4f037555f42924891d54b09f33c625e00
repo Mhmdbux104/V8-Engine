@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5c4ddcee_b43b4dd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-01T13:33:51Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "34fe00d4f037555f42924891d54b09f33c625e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f99a0d67_4d8d9874",
         "filename": "test/cctest/test-api.h",
         "patchSetId": 2
@@ -71,6 +88,30 @@
       "writtenOn": "2023-02-01T13:02:43Z",
       "side": 1,
       "message": "Not sure why I don\u0027t need this for `ref null extern` but for `ref extern` it is needed...",
+      "range": {
+        "startLine": 288,
+        "startChar": 16,
+        "endLine": 288,
+        "endChar": 47
+      },
+      "revId": "34fe00d4f037555f42924891d54b09f33c625e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fe7f0d_cba6d58f",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-01T13:33:51Z",
+      "side": 1,
+      "message": "`ref null extern` is part of the (merged) reftypes proposal.",
+      "parentUuid": "25c29400_4e54d04f",
       "range": {
         "startLine": 288,
         "startChar": 16,
