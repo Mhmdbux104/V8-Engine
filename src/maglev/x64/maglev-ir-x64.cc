@@ -447,6 +447,7 @@ void CheckJSDataViewBounds::GenerateCode(MaglevAssembler* masm,
   __ testb(kScratchRegister, kScratchRegister);
   __ JumpToDeferredIf(
       not_zero,
+      // FIXME: maglevl implementation
       [](MaglevAssembler* masm, CheckJSDataViewBounds* node, ZoneLabelRef done,
          Register object, Register index, Register byte_length) {
         RegisterSnapshot snapshot = node->register_snapshot();

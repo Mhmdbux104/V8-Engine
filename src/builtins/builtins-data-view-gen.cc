@@ -9,6 +9,7 @@
 namespace v8 {
 namespace internal {
 
+// FIXME: where is this used
 // Returns (intptr) a byte length value from [0..JSArrayBuffer::kMaxLength]
 // If it fails (due to detached or OOB), it returns -1.
 TF_BUILTIN(DataViewGetVariableLength, DataViewBuiltinsAssembler) {
