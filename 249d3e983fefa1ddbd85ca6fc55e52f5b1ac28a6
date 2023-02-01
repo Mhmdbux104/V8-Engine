@@ -16,6 +16,346 @@
       "message": "PTAL, the focus of this CL is the infrastructure. I am still trying to understand which maps would be the best to group and have range checks for....",
       "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb4a6f6_c7ed160a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "LG, just nits.",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f81ad3_f9d1fce3",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "nit: please `!foo.has_value()` to hint that we\u0027re dealing with an Optional.",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34e89ab_31caaa89",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "Is this needed or just a spurious change?",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "548d0ee6_209ea538",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "Move this up? See the comment in L13.",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfc575d2_3d1a998b",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "base::Optional",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2fbd697_4531ab08",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "nit: seems a perfect use case for a switch stmt?",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070adfc8_7470725b",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "Do we verify the ranges are contiguous somewhere?",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e87e52c4_5541b0e0",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "Please add a comment like for CHECKER1 above",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18bfd7ae_fadaf979",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "Spell out the type please, also below.",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53fb121a_91269408",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "Also here and below",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff668f9_780eb505",
+        "filename": "src/roots/static-roots.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "? Is there no FIRST/LAST type here? If so, seems worth a comment. Also above for INTERNALIZED_STRING_TYPE.",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c306949e_523f07c8",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": ":o I guess this recursion is needed somewhere?",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f822ac_582e568f",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "nit: not too important but this is a bit fishy..",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "900652d5_a50b04a2",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "nit: The type, also below. All these `auto` uses are hell for readability imo.",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "575eeea5_cf805f40",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "nit: more descriptive name",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77906b60_7297921e",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "Please spell out std::list\u003cRootIndex\u003e",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a6429d4_cedb5b20",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "And here RootIndex",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf100b3_e183aea6",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": ".. huh? Let\u0027s have some named constants please :D",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b7f9a2_e23e8000",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "base::Optional?",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6af7e5_cce17659",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-01T12:04:22Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "249d3e983fefa1ddbd85ca6fc55e52f5b1ac28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
