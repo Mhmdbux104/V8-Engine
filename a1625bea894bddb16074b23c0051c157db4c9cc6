@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8cf5b4e_68c1df9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-01T15:52:53Z",
+      "side": 1,
+      "message": "Sorry for the very slow review, I had some difficulties understanding the code.",
+      "revId": "a1625bea894bddb16074b23c0051c157db4c9cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c8c0f0_59808ce7",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-01T15:52:53Z",
+      "side": 1,
+      "message": "This comment seems outdated now?",
+      "range": {
+        "startLine": 181,
+        "startChar": 10,
+        "endLine": 185,
+        "endChar": 44
+      },
+      "revId": "a1625bea894bddb16074b23c0051c157db4c9cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
