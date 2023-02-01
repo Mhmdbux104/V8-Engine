@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede0298e_9600a287",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2023-02-01T12:37:57Z",
+      "side": 1,
+      "message": "In case you wanna link to it, the relevant FAQ entry in the proposal is: https://github.com/tc39/proposal-regexp-v-flag#how-is-the-v-flag-different-from-the-u-flag",
+      "revId": "e4b2875d1811f03ea564c1488c0074f5ba8c056d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9bdd3002_86232f9f",
