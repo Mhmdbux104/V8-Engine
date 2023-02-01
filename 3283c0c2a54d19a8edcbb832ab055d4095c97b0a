@@ -35,6 +35,253 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "209a5725_a5f4a007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "LGTM with a bunch of nits.",
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcbcd3ac_5a17b02c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5538,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "Reviewing the rest of this CL, I noticed that `WasmGCLowering::ReduceWasmTypeCheck` makes the opposite decision, so I suppose we really should revisit this. (Separately, though.)",
+      "range": {
+        "startLine": 5538,
+        "startChar": 17,
+        "endLine": 5538,
+        "endChar": 77
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e14eebea_b93bf8ab",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6620,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "I believe this creates code that always performs the null-load, before deciding which branch to take. So please reshuffle this, one option is:\n```\n  gasm_-\u003eGotoIfNot(IsNull(node, type), \u0026done, node);\n  gasm_-\u003eGoto(\u0026done, LOAD_ROOT(NullValue, null_value));\n```\nor you could define two labels and use `Branch` instead of `GotoIf`.",
+      "range": {
+        "startLine": 6619,
+        "startChar": 19,
+        "endLine": 6620,
+        "endChar": 60
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2396dd64_c48195a1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6626,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "nit: Please keep the structure of this code equivalent to the `kRef` switch above, either both should group `case kFunc:` and `default:` or neither of them. E.g. merge lines 6571..6576 into 6593..6599.",
+      "range": {
+        "startLine": 6625,
+        "startChar": 10,
+        "endLine": 6626,
+        "endChar": 18
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f148ba_5d7fa8c3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6632,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "Here too, please make sure the null value is only materialized if it is needed.",
+      "range": {
+        "startLine": 6632,
+        "startChar": 28,
+        "endLine": 6632,
+        "endChar": 60
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b531c8fb_44ffa8be",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6644,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "once more",
+      "range": {
+        "startLine": 6644,
+        "startChar": 28,
+        "endLine": 6644,
+        "endChar": 60
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504fde4a_dc143d5a",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "nit: full sentences please, maybe `The {type} argument is only required for null-checking ops.`",
+      "range": {
+        "startLine": 269,
+        "startChar": 5,
+        "endLine": 269,
+        "endChar": 36
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170dda1f_0ac61fd4",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "Here too, please make sure this is only materialized when it\u0027s needed.",
+      "range": {
+        "startLine": 342,
+        "startChar": 15,
+        "endLine": 342,
+        "endChar": 41
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b88fc9_20b5d87e",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "While it doesn\u0027t make a difference right now, wouldn\u0027t it be clearer (and possibly more robust towards future changes) to use `object_type.type` here? We could be casting between two function types, which aren\u0027t in the `anyref` hierarchy, right?\n(Same in line 319, 362, 380.)",
+      "range": {
+        "startLine": 315,
+        "startChar": 62,
+        "endLine": 315,
+        "endChar": 79
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4cda10_4ce107aa",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "nit: slightly shorter, and commonly used: `isolate-\u003efactory()-\u003enull_value()`",
+      "range": {
+        "startLine": 953,
+        "startChar": 12,
+        "endLine": 953,
+        "endChar": 55
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047f0f16_f8ba3ef8",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "nit: trailing punctuation please.",
+      "range": {
+        "startLine": 991,
+        "startChar": 54,
+        "endLine": 991,
+        "endChar": 58
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb513fa1_e01c5525",
@@ -54,6 +301,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35014783_0a079dc9",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "nit: `constexpr int kOffsetAfterMapWord`",
+      "range": {
+        "startLine": 992,
+        "startChar": 2,
+        "endLine": 992,
+        "endChar": 27
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62535c39_288b903b",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "Please spell out the type.",
+      "range": {
+        "startLine": 997,
+        "startChar": 2,
+        "endLine": 997,
+        "endChar": 6
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cfe6ce3_c56ac2a1",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "nit: Capitalization at the beginning and punctuation at the end, please.",
+      "range": {
+        "startLine": 1000,
+        "startChar": 5,
+        "endLine": 1000,
+        "endChar": 59
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88324aa7_d538ae6d",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 7
@@ -65,6 +381,236 @@
       "writtenOn": "2023-02-01T10:56:51Z",
       "side": 1,
       "message": "probably not needed since even in debug build at this point we won\u0027t have more than one page yet",
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca18f06d_9f99fb0c",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need to be the regular/JS null value?",
+      "range": {
+        "startLine": 1790,
+        "startChar": 8,
+        "endLine": 1790,
+        "endChar": 13
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fdd6823_715371a7",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "While this looks correct, I assume that src/heap/OWNERS would prefer this to be `UNREACHABLE()`, like lines 859-863 above.",
+      "range": {
+        "startLine": 886,
+        "startChar": 65,
+        "endLine": 886,
+        "endChar": 78
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f00590_bd5880f0",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "`LoadNullValueForCompare` will materialize a constant instead of loading indirectly from the instance.",
+      "range": {
+        "startLine": 1887,
+        "startChar": 8,
+        "endLine": 1887,
+        "endChar": 21
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e44f01b_8eefaebe",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "factory()-\u003enull_value()",
+      "range": {
+        "startLine": 1888,
+        "startChar": 42,
+        "endLine": 1889,
+        "endChar": 48
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03062e40_9a1a34f0",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2031,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "factory()-\u003enull_value()",
+      "range": {
+        "startLine": 2031,
+        "startChar": 22,
+        "endLine": 2031,
+        "endChar": 70
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0999fc55_c29e5ce9",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "Now that we have static-roots.h, this accessor could probably be replaced by `StaticReadOnlyRoot::kWasmNull` constants. That\u0027s a separate cleanup though. Maybe add a TODO while you\u0027re here?",
+      "range": {
+        "startLine": 374,
+        "startChar": 11,
+        "endLine": 374,
+        "endChar": 47
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b943677a_158714fe",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2258,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "isolate-\u003efactory()-\u003enull_value()",
+      "range": {
+        "startLine": 2257,
+        "startChar": 21,
+        "endLine": 2258,
+        "endChar": 49
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8301888_f6c68058",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2434,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "factory()-\u003enull_value()",
+      "range": {
+        "startLine": 2434,
+        "startChar": 44,
+        "endLine": 2434,
+        "endChar": 78
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b3a2db_b13b8c48",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2438,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "factory()-\u003enull_value()",
+      "range": {
+        "startLine": 2438,
+        "startChar": 24,
+        "endLine": 2438,
+        "endChar": 58
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027c2220_fb6eb836",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 1,
+      "message": "factory()-\u003enull_value()",
+      "range": {
+        "startLine": 2459,
+        "startChar": 24,
+        "endLine": 2459,
+        "endChar": 58
+      },
       "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

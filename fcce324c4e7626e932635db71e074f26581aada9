@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dabeb7d2_ac2295dc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6621,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-01T14:44:27Z",
+      "side": 0,
+      "message": "Why did this have to die?",
+      "range": {
+        "startLine": 6621,
+        "startChar": 8,
+        "endLine": 6621,
+        "endChar": 24
+      },
+      "revId": "fcce324c4e7626e932635db71e074f26581aada9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
