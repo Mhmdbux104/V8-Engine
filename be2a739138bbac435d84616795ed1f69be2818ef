@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b791c5c_7e357a8a",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T09:55:13Z",
+      "side": 1,
+      "message": "Ack, I added a comment.",
+      "parentUuid": "24fd2ba9_4b6e4837",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dafb829_63ec4fc3",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-01-31T15:17:20Z",
       "side": 1,
       "message": "The intuition/reason for this offset is not quite clear to me. I think one might understand it by reading the caller, but could we rename `offset` to be more descriptive, or describe the problem in a comment, why it is necessary?",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea535531_78453157",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T09:55:13Z",
+      "side": 1,
+      "message": "Ack, I renamed this to `new_stack_offset` and added comments.",
+      "parentUuid": "3dafb829_63ec4fc3",
       "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2389a7_d15002aa",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T09:55:13Z",
+      "side": 1,
+      "message": "I didn\u0027t manage to write this cleanly with a loop, but I introduced a boolean variable now that makes us skip the code. It seems like clang is smart enough to never materialize this variable, but directly jump over the call (via jump threading, I think).\nAlso the repeated `!reg` checks are eliminated via jump threading after assigning to the optional once.",
+      "parentUuid": "ef30f885_e3c61e78",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1df5d330_ad802af9",
@@ -117,6 +171,24 @@
       "writtenOn": "2023-01-31T15:17:20Z",
       "side": 1,
       "message": "This line could be duplicated at the locations of `goto use_reg_with_transfer`. It is not much repetition, so I feel the goto/complex control-flow is not worth it.",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00ededc_6ecf8909",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T09:55:13Z",
+      "side": 1,
+      "message": "Solved, see above.",
+      "parentUuid": "1df5d330_ad802af9",
       "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +227,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8240a16d_47aed190",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T09:55:13Z",
+      "side": 1,
+      "message": "Did that, as discussed offline, but it in fact generates slightly more code for initializing the new stack state (rather than just using the existing initialized `target` CacheState). Seems not to introduce significant overhead though.",
+      "parentUuid": "a6f40e3d_2deb7713",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3015783_35bd0873",
@@ -168,6 +258,24 @@
       "writtenOn": "2023-01-31T15:17:20Z",
       "side": 1,
       "message": "Is this the supposed `target` layout after the merge or the state of `this-\u003ecache_state` before? Or actually both, since they have the same layout after the merge? It is probably clear after reading this function, but it would be helpful to have a bit more context beforehand, maybe just add one line such as `// Layout of the stack after the merge`?",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a6c6e6_7836dceb",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T09:55:13Z",
+      "side": 1,
+      "message": "I extended the comment to clarify this (hopefully).",
+      "parentUuid": "d3015783_35bd0873",
       "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +297,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c328ca_8ea8bf1a",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T09:55:13Z",
+      "side": 1,
+      "message": "As discussed offline, this would violate a DCHECK later. We can only set a valid register, not `no_reg`.",
+      "parentUuid": "1f7d2473_b16934eb",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea16b491_567ea7ed",
@@ -206,6 +332,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eedaac03_658308d3",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T09:55:13Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "ea16b491_567ea7ed",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6f3dd78_bcf28aae",
@@ -219,6 +363,24 @@
       "writtenOn": "2023-01-31T15:17:20Z",
       "side": 1,
       "message": "Do we have a better name for \"section in between\"? That would be the evaluation stack for instructions in the body of the block/function, right?",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27380861_eb6189c8",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T09:55:13Z",
+      "side": 1,
+      "message": "I named this \"stack_prefix\" now, and refactored the whole code to make the computations of the start and size of the three different regions more clear. That hopefully helps.",
+      "parentUuid": "f6f3dd78_bcf28aae",
       "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -257,6 +419,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7377bd44_6cc553cc",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T09:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c21ff76_f1518166",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0869e1_75f65070",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T09:55:13Z",
+      "side": 1,
+      "message": "Ack, I renamed this to `MergeIntoNewState` now.",
+      "parentUuid": "22099e96_19fc85a8",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b2ac5cd_f6d6f365",
@@ -274,6 +472,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "009d5435_605f497d",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T09:55:13Z",
+      "side": 1,
+      "message": "That\u0027s also documented above now.",
+      "parentUuid": "8b2ac5cd_f6d6f365",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c5b7e55_819fbd5a",
@@ -287,6 +503,24 @@
       "writtenOn": "2023-01-31T15:17:20Z",
       "side": 1,
       "message": "(see also above) From what I understand, this changes the meaning of `InitMerge` from \"prepare datastructures to be used by `MergeStackWith`\" to \"directly emit the necessary code\". Also, only either of `InitMerge` and `MergeStackWith` is executed now.\nCould we make this clearer in the name? What would be a good name that also \"explains\" the difference to `MergeStackWith` a bit? Right now, both merge the state and emit code, but when to prefer one over the other?",
+      "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a27fa9b_3f8cdadf",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T09:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c5b7e55_819fbd5a",
       "revId": "be2a739138bbac435d84616795ed1f69be2818ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

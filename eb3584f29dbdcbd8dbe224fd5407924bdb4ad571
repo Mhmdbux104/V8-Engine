@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db9b550f_b72a10e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-01T09:55:13Z",
+      "side": 1,
+      "message": "I addressed all comments and refactored the code a bit more to make it easier to follow (in particular the bounds of each region should be more clear now).\nPTAL.",
+      "revId": "eb3584f29dbdcbd8dbe224fd5407924bdb4ad571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
