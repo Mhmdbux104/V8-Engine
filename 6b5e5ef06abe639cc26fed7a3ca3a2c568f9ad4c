@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "160fa84a_98db36c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-01T16:04:07Z",
+      "side": 1,
+      "message": "PTAL, as discussed offline this cuts all access to the markbits. I also already rebased the markbit removal (https://chromium-review.googlesource.com/c/v8/v8/+/4208933) on top.",
+      "revId": "6b5e5ef06abe639cc26fed7a3ca3a2c568f9ad4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
