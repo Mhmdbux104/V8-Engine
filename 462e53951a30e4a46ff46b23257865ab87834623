@@ -139,6 +139,24 @@
       "parentUuid": "051ccb23_9d937b7f",
       "revId": "462e53951a30e4a46ff46b23257865ab87834623",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c2eff35_f794ed74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-02-01T10:00:20Z",
+      "side": 1,
+      "message": "All tests passing now.",
+      "parentUuid": "c5d9911f_b1c7581e",
+      "revId": "462e53951a30e4a46ff46b23257865ab87834623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
