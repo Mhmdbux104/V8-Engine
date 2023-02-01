@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e28139d_bebd9d20",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-02-01T09:04:49Z",
+      "side": 1,
+      "message": "Good idea, I\u0027ll do it in a follow up.",
+      "parentUuid": "f13fe166_266a1127",
+      "range": {
+        "startLine": 995,
+        "startChar": 14,
+        "endLine": 995,
+        "endChar": 29
+      },
+      "revId": "2356407d4cbe2a6d2df1d89176df0c61d9e0463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "336c14bb_f50b7090",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-31T17:53:13Z",
       "side": 1,
       "message": "`!is_bound`? In fact, shouldn\u0027t you DCHECK that it isn\u0027t bound?",
+      "range": {
+        "startLine": 1008,
+        "startChar": 31,
+        "endLine": 1008,
+        "endChar": 49
+      },
+      "revId": "2356407d4cbe2a6d2df1d89176df0c61d9e0463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f467136b_9729b670",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-02-01T09:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "336c14bb_f50b7090",
       "range": {
         "startLine": 1008,
         "startChar": 31,
@@ -110,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b8c896_f7c79967",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-02-01T09:04:49Z",
+      "side": 1,
+      "message": "I guess you\u0027re right! I don\u0027t know what I was thinking...",
+      "parentUuid": "235d71e9_9d81484a",
+      "range": {
+        "startLine": 1118,
+        "startChar": 12,
+        "endLine": 1118,
+        "endChar": 38
+      },
+      "revId": "2356407d4cbe2a6d2df1d89176df0c61d9e0463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbd07ad8_076f24a5",
@@ -123,6 +195,30 @@
       "writtenOn": "2023-01-31T17:53:13Z",
       "side": 1,
       "message": "DCHECK the kind in these constructors.",
+      "range": {
+        "startLine": 4106,
+        "startChar": 14,
+        "endLine": 4106,
+        "endChar": 18
+      },
+      "revId": "2356407d4cbe2a6d2df1d89176df0c61d9e0463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4793e67a_c892957f",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4106,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-02-01T09:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbd07ad8_076f24a5",
       "range": {
         "startLine": 4106,
         "startChar": 14,
