@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12661f61_800ef4b9",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6831,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-01T08:46:03Z",
+      "side": 1,
+      "message": "nit: this could be a `DCHECK(!has_error_);` since you check it already at the call site",
+      "range": {
+        "startLine": 6831,
+        "startChar": 0,
+        "endLine": 6831,
+        "endChar": 27
+      },
+      "revId": "84389687b7960ea431e7a33a84e3c1f246f46809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67732bc_c2e48ef5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6842,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-01T08:46:03Z",
+      "side": 1,
+      "message": "This should probably go up, only HeapObjects should go into `excluded_or_finished_`.",
+      "range": {
+        "startLine": 6840,
+        "startChar": 3,
+        "endLine": 6842,
+        "endChar": 5
+      },
+      "revId": "84389687b7960ea431e7a33a84e3c1f246f46809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b93c77f0_1787956f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6859,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-01T08:46:03Z",
+      "side": 1,
+      "message": "nit: debug code",
+      "range": {
+        "startLine": 6859,
+        "startChar": 0,
+        "endLine": 6859,
+        "endChar": 68
+      },
+      "revId": "84389687b7960ea431e7a33a84e3c1f246f46809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e37e64_d3621346",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6865,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-01T08:46:03Z",
+      "side": 1,
+      "message": "maybe let\u0027s move this to a separate helper and also use it after calls to `IsObjectSafeToFreeze(...)`",
+      "range": {
+        "startLine": 6862,
+        "startChar": 7,
+        "endLine": 6865,
+        "endChar": 28
+      },
+      "revId": "84389687b7960ea431e7a33a84e3c1f246f46809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d57243e_ac9b77d5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6870,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-01T08:46:03Z",
+      "side": 1,
+      "message": "nit: r \u003d\u003e receiver",
+      "range": {
+        "startLine": 6870,
+        "startChar": 31,
+        "endLine": 6870,
+        "endChar": 32
+      },
+      "revId": "84389687b7960ea431e7a33a84e3c1f246f46809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946ab41e_26fd9c04",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6893,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-01T08:46:03Z",
+      "side": 1,
+      "message": "`DCHECK(!has_error_);`",
+      "revId": "84389687b7960ea431e7a33a84e3c1f246f46809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

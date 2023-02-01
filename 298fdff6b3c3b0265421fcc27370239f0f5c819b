@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a57960b_7d698d51",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6789,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-01T08:46:03Z",
+      "side": 1,
+      "message": "I\u0027d suggest moving the throwing to the caller (IsXXX + throwing internally might be a bit weird)",
+      "parentUuid": "61a3c49c_7ec0b838",
+      "range": {
+        "startLine": 6789,
+        "startChar": 15,
+        "endLine": 6789,
+        "endChar": 28
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fb0b63b_d44fa38b",
         "filename": "src/api/api.cc",
         "patchSetId": 11
