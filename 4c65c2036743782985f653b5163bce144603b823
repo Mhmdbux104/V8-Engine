@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "4c65c2036743782985f653b5163bce144603b823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8094e44_fada03d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-01T13:04:54Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4c65c2036743782985f653b5163bce144603b823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c513208_f5d6a47f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-01T13:04:54Z",
+      "side": 1,
+      "message": "nit: DCHECK inside the if branch that it is the right kind of incremental marking. I.e. incremental_marking()-\u003eIsMajorMarking() and incremental_marking()-\u003eIsMinorMarking() here and below respectively.",
+      "range": {
+        "startLine": 2807,
+        "startChar": 2,
+        "endLine": 2807,
+        "endChar": 4
+      },
+      "revId": "4c65c2036743782985f653b5163bce144603b823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
