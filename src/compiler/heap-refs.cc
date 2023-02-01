@@ -2225,7 +2225,7 @@ base::Optional<MapRef> JSObjectRef::GetObjectCreateMap() const {
 
   Handle<Object> maybe_proto_info = broker()->CanonicalPersistentHandle(
       map_handle->prototype_info(kAcquireLoad));
-  if (!maybe_proto_info->IsPrototypeInfo()) return {};
+  if (*maybe_proto_info == Smi::zero()) return {};
 
   MaybeObject maybe_object_create_map =
       Handle<PrototypeInfo>::cast(maybe_proto_info)
