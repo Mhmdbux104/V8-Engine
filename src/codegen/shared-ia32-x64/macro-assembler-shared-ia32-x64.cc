@@ -27,7 +27,7 @@
 namespace v8 {
 namespace internal {
 
-void SharedTurboAssembler::Move(Register dst, uint32_t src) {
+void SharedMacroAssembler::Move(Register dst, uint32_t src) {
   // Helper to paper over the different assembler function names.
 #if V8_TARGET_ARCH_IA32
   mov(dst, Immediate(src));
@@ -38,7 +38,7 @@ void SharedTurboAssembler::Move(Register dst, uint32_t src) {
 #endif
 }
 
-void SharedTurboAssembler::Move(Register dst, Register src) {
+void SharedMacroAssembler::Move(Register dst, Register src) {
   // Helper to paper over the different assembler function names.
   if (dst != src) {
 #if V8_TARGET_ARCH_IA32
@@ -51,7 +51,7 @@ void SharedTurboAssembler::Move(Register dst, Register src) {
   }
 }
 
-void SharedTurboAssembler::Add(Register dst, Immediate src) {
+void SharedMacroAssembler::Add(Register dst, Immediate src) {
   // Helper to paper over the different assembler function names.
 #if V8_TARGET_ARCH_IA32
   add(dst, src);
@@ -62,7 +62,7 @@ void SharedTurboAssembler::Add(Register dst, Immediate src) {
 #endif
 }
 
-void SharedTurboAssembler::And(Register dst, Immediate src) {
+void SharedMacroAssembler::And(Register dst, Immediate src) {
   // Helper to paper over the different assembler function names.
 #if V8_TARGET_ARCH_IA32
   and_(dst, src);
@@ -77,7 +77,7 @@ void SharedTurboAssembler::And(Register dst, Immediate src) {
 #endif
 }
 
-void SharedTurboAssembler::Movhps(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::Movhps(XMMRegister dst, XMMRegister src1,
                                   Operand src2) {
   if (CpuFeatures::IsSupported(AVX)) {
     CpuFeatureScope scope(this, AVX);
@@ -90,7 +90,7 @@ void SharedTurboAssembler::Movhps(XMMRegister dst, XMMRegister src1,
   }
 }
 
-void SharedTurboAssembler::Movlps(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::Movlps(XMMRegister dst, XMMRegister src1,
                                   Operand src2) {
   if (CpuFeatures::IsSupported(AVX)) {
     CpuFeatureScope scope(this, AVX);
@@ -102,7 +102,7 @@ void SharedTurboAssembler::Movlps(XMMRegister dst, XMMRegister src1,
     movlps(dst, src2);
   }
 }
-void SharedTurboAssembler::Blendvpd(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::Blendvpd(XMMRegister dst, XMMRegister src1,
                                     XMMRegister src2, XMMRegister mask) {
   if (CpuFeatures::IsSupported(AVX)) {
     CpuFeatureScope scope(this, AVX);
@@ -115,7 +115,7 @@ void SharedTurboAssembler::Blendvpd(XMMRegister dst, XMMRegister src1,
   }
 }
 
-void SharedTurboAssembler::Blendvps(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::Blendvps(XMMRegister dst, XMMRegister src1,
                                     XMMRegister src2, XMMRegister mask) {
   if (CpuFeatures::IsSupported(AVX)) {
     CpuFeatureScope scope(this, AVX);
@@ -128,7 +128,7 @@ void SharedTurboAssembler::Blendvps(XMMRegister dst, XMMRegister src1,
   }
 }
 
-void SharedTurboAssembler::Pblendvb(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::Pblendvb(XMMRegister dst, XMMRegister src1,
                                     XMMRegister src2, XMMRegister mask) {
   if (CpuFeatures::IsSupported(AVX)) {
     CpuFeatureScope scope(this, AVX);
@@ -141,7 +141,7 @@ void SharedTurboAssembler::Pblendvb(XMMRegister dst, XMMRegister src1,
   }
 }
 
-void SharedTurboAssembler::Shufps(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::Shufps(XMMRegister dst, XMMRegister src1,
                                   XMMRegister src2, uint8_t imm8) {
   if (CpuFeatures::IsSupported(AVX)) {
     CpuFeatureScope avx_scope(this, AVX);
@@ -154,7 +154,7 @@ void SharedTurboAssembler::Shufps(XMMRegister dst, XMMRegister src1,
   }
 }
 
-void SharedTurboAssembler::F64x2ExtractLane(DoubleRegister dst, XMMRegister src,
+void SharedMacroAssembler::F64x2ExtractLane(DoubleRegister dst, XMMRegister src,
                                             uint8_t lane) {
   ASM_CODE_COMMENT(this);
   if (lane == 0) {
@@ -173,7 +173,7 @@ void SharedTurboAssembler::F64x2ExtractLane(DoubleRegister dst, XMMRegister src,
   }
 }
 
-void SharedTurboAssembler::F64x2ReplaceLane(XMMRegister dst, XMMRegister src,
+void SharedMacroAssembler::F64x2ReplaceLane(XMMRegister dst, XMMRegister src,
                                             DoubleRegister rep, uint8_t lane) {
   ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX)) {
@@ -197,7 +197,7 @@ void SharedTurboAssembler::F64x2ReplaceLane(XMMRegister dst, XMMRegister src,
   }
 }
 
-void SharedTurboAssembler::F32x4Min(XMMRegister dst, XMMRegister lhs,
+void SharedMacroAssembler::F32x4Min(XMMRegister dst, XMMRegister lhs,
                                     XMMRegister rhs, XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
   // The minps instruction doesn't propagate NaNs and +0's in its first
@@ -226,7 +226,7 @@ void SharedTurboAssembler::F32x4Min(XMMRegister dst, XMMRegister lhs,
   Andnps(dst, dst, scratch);
 }
 
-void SharedTurboAssembler::F32x4Max(XMMRegister dst, XMMRegister lhs,
+void SharedMacroAssembler::F32x4Max(XMMRegister dst, XMMRegister lhs,
                                     XMMRegister rhs, XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
   // The maxps instruction doesn't propagate NaNs and +0's in its first
@@ -258,7 +258,7 @@ void SharedTurboAssembler::F32x4Max(XMMRegister dst, XMMRegister lhs,
   Andnps(dst, dst, scratch);
 }
 
-void SharedTurboAssembler::F64x2Min(XMMRegister dst, XMMRegister lhs,
+void SharedMacroAssembler::F64x2Min(XMMRegister dst, XMMRegister lhs,
                                     XMMRegister rhs, XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX)) {
@@ -296,7 +296,7 @@ void SharedTurboAssembler::F64x2Min(XMMRegister dst, XMMRegister lhs,
   }
 }
 
-void SharedTurboAssembler::F64x2Max(XMMRegister dst, XMMRegister lhs,
+void SharedMacroAssembler::F64x2Max(XMMRegister dst, XMMRegister lhs,
                                     XMMRegister rhs, XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX)) {
@@ -336,7 +336,7 @@ void SharedTurboAssembler::F64x2Max(XMMRegister dst, XMMRegister lhs,
   }
 }
 
-void SharedTurboAssembler::F32x4Splat(XMMRegister dst, DoubleRegister src) {
+void SharedMacroAssembler::F32x4Splat(XMMRegister dst, DoubleRegister src) {
   ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX2)) {
     CpuFeatureScope avx2_scope(this, AVX2);
@@ -354,7 +354,7 @@ void SharedTurboAssembler::F32x4Splat(XMMRegister dst, DoubleRegister src) {
   }
 }
 
-void SharedTurboAssembler::F32x4ExtractLane(FloatRegister dst, XMMRegister src,
+void SharedMacroAssembler::F32x4ExtractLane(FloatRegister dst, XMMRegister src,
                                             uint8_t lane) {
   ASM_CODE_COMMENT(this);
   DCHECK_LT(lane, 4);
@@ -376,7 +376,7 @@ void SharedTurboAssembler::F32x4ExtractLane(FloatRegister dst, XMMRegister src,
   }
 }
 
-void SharedTurboAssembler::S128Store32Lane(Operand dst, XMMRegister src,
+void SharedMacroAssembler::S128Store32Lane(Operand dst, XMMRegister src,
                                            uint8_t laneidx) {
   ASM_CODE_COMMENT(this);
   if (laneidx == 0) {
@@ -388,7 +388,7 @@ void SharedTurboAssembler::S128Store32Lane(Operand dst, XMMRegister src,
 }
 
 template <typename Op>
-void SharedTurboAssembler::I8x16SplatPreAvx2(XMMRegister dst, Op src,
+void SharedMacroAssembler::I8x16SplatPreAvx2(XMMRegister dst, Op src,
                                              XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
   DCHECK(!CpuFeatures::IsSupported(AVX2));
@@ -398,7 +398,7 @@ void SharedTurboAssembler::I8x16SplatPreAvx2(XMMRegister dst, Op src,
   Pshufb(dst, scratch);
 }
 
-void SharedTurboAssembler::I8x16Splat(XMMRegister dst, Register src,
+void SharedMacroAssembler::I8x16Splat(XMMRegister dst, Register src,
                                       XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX2)) {
@@ -410,7 +410,7 @@ void SharedTurboAssembler::I8x16Splat(XMMRegister dst, Register src,
   }
 }
 
-void SharedTurboAssembler::I8x16Splat(XMMRegister dst, Operand src,
+void SharedMacroAssembler::I8x16Splat(XMMRegister dst, Operand src,
                                       XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
   DCHECK_OPERAND_IS_NOT_REG(src);
@@ -422,7 +422,7 @@ void SharedTurboAssembler::I8x16Splat(XMMRegister dst, Operand src,
   }
 }
 
-void SharedTurboAssembler::I8x16Shl(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::I8x16Shl(XMMRegister dst, XMMRegister src1,
                                     uint8_t src2, Register tmp1,
                                     XMMRegister tmp2) {
   ASM_CODE_COMMENT(this);
@@ -444,7 +444,7 @@ void SharedTurboAssembler::I8x16Shl(XMMRegister dst, XMMRegister src1,
   Pand(dst, tmp2);
 }
 
-void SharedTurboAssembler::I8x16Shl(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::I8x16Shl(XMMRegister dst, XMMRegister src1,
                                     Register src2, Register tmp1,
                                     XMMRegister tmp2, XMMRegister tmp3) {
   ASM_CODE_COMMENT(this);
@@ -471,7 +471,7 @@ void SharedTurboAssembler::I8x16Shl(XMMRegister dst, XMMRegister src1,
   Psllw(dst, dst, tmp3);
 }
 
-void SharedTurboAssembler::I8x16ShrS(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::I8x16ShrS(XMMRegister dst, XMMRegister src1,
                                      uint8_t src2, XMMRegister tmp) {
   ASM_CODE_COMMENT(this);
   // Unpack bytes into words, do word (16-bit) shifts, and repack.
@@ -485,7 +485,7 @@ void SharedTurboAssembler::I8x16ShrS(XMMRegister dst, XMMRegister src1,
   Packsswb(dst, tmp);
 }
 
-void SharedTurboAssembler::I8x16ShrS(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::I8x16ShrS(XMMRegister dst, XMMRegister src1,
                                      Register src2, Register tmp1,
                                      XMMRegister tmp2, XMMRegister tmp3) {
   ASM_CODE_COMMENT(this);
@@ -506,7 +506,7 @@ void SharedTurboAssembler::I8x16ShrS(XMMRegister dst, XMMRegister src1,
   Packsswb(dst, tmp2);
 }
 
-void SharedTurboAssembler::I8x16ShrU(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::I8x16ShrU(XMMRegister dst, XMMRegister src1,
                                      uint8_t src2, Register tmp1,
                                      XMMRegister tmp2) {
   ASM_CODE_COMMENT(this);
@@ -528,7 +528,7 @@ void SharedTurboAssembler::I8x16ShrU(XMMRegister dst, XMMRegister src1,
   Pand(dst, tmp2);
 }
 
-void SharedTurboAssembler::I8x16ShrU(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::I8x16ShrU(XMMRegister dst, XMMRegister src1,
                                      Register src2, Register tmp1,
                                      XMMRegister tmp2, XMMRegister tmp3) {
   ASM_CODE_COMMENT(this);
@@ -550,14 +550,14 @@ void SharedTurboAssembler::I8x16ShrU(XMMRegister dst, XMMRegister src1,
 }
 
 template <typename Op>
-void SharedTurboAssembler::I16x8SplatPreAvx2(XMMRegister dst, Op src) {
+void SharedMacroAssembler::I16x8SplatPreAvx2(XMMRegister dst, Op src) {
   DCHECK(!CpuFeatures::IsSupported(AVX2));
   Movd(dst, src);
   Pshuflw(dst, dst, uint8_t{0x0});
   Punpcklqdq(dst, dst);
 }
 
-void SharedTurboAssembler::I16x8Splat(XMMRegister dst, Register src) {
+void SharedMacroAssembler::I16x8Splat(XMMRegister dst, Register src) {
   ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX2)) {
     CpuFeatureScope avx2_scope(this, AVX2);
@@ -568,7 +568,7 @@ void SharedTurboAssembler::I16x8Splat(XMMRegister dst, Register src) {
   }
 }
 
-void SharedTurboAssembler::I16x8Splat(XMMRegister dst, Operand src) {
+void SharedMacroAssembler::I16x8Splat(XMMRegister dst, Operand src) {
   ASM_CODE_COMMENT(this);
   DCHECK_OPERAND_IS_NOT_REG(src);
   if (CpuFeatures::IsSupported(AVX2)) {
@@ -579,7 +579,7 @@ void SharedTurboAssembler::I16x8Splat(XMMRegister dst, Operand src) {
   }
 }
 
-void SharedTurboAssembler::I16x8ExtMulLow(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::I16x8ExtMulLow(XMMRegister dst, XMMRegister src1,
                                           XMMRegister src2, XMMRegister scratch,
                                           bool is_signed) {
   ASM_CODE_COMMENT(this);
@@ -588,7 +588,7 @@ void SharedTurboAssembler::I16x8ExtMulLow(XMMRegister dst, XMMRegister src1,
   Pmullw(dst, scratch);
 }
 
-void SharedTurboAssembler::I16x8ExtMulHighS(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::I16x8ExtMulHighS(XMMRegister dst, XMMRegister src1,
                                             XMMRegister src2,
                                             XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
@@ -612,7 +612,7 @@ void SharedTurboAssembler::I16x8ExtMulHighS(XMMRegister dst, XMMRegister src1,
   }
 }
 
-void SharedTurboAssembler::I16x8ExtMulHighU(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::I16x8ExtMulHighU(XMMRegister dst, XMMRegister src1,
                                             XMMRegister src2,
                                             XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
@@ -662,7 +662,7 @@ void SharedTurboAssembler::I16x8ExtMulHighU(XMMRegister dst, XMMRegister src1,
   }
 }
 
-void SharedTurboAssembler::I16x8SConvertI8x16High(XMMRegister dst,
+void SharedMacroAssembler::I16x8SConvertI8x16High(XMMRegister dst,
                                                   XMMRegister src) {
   ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX)) {
@@ -685,7 +685,7 @@ void SharedTurboAssembler::I16x8SConvertI8x16High(XMMRegister dst,
   }
 }
 
-void SharedTurboAssembler::I16x8UConvertI8x16High(XMMRegister dst,
+void SharedMacroAssembler::I16x8UConvertI8x16High(XMMRegister dst,
                                                   XMMRegister src,
                                                   XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
@@ -711,7 +711,7 @@ void SharedTurboAssembler::I16x8UConvertI8x16High(XMMRegister dst,
   }
 }
 
-void SharedTurboAssembler::I16x8Q15MulRSatS(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::I16x8Q15MulRSatS(XMMRegister dst, XMMRegister src1,
                                             XMMRegister src2,
                                             XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
@@ -729,7 +729,7 @@ void SharedTurboAssembler::I16x8Q15MulRSatS(XMMRegister dst, XMMRegister src1,
   Pxor(dst, scratch);
 }
 
-void SharedTurboAssembler::I16x8DotI8x16I7x16S(XMMRegister dst,
+void SharedMacroAssembler::I16x8DotI8x16I7x16S(XMMRegister dst,
                                                XMMRegister src1,
                                                XMMRegister src2) {
   ASM_CODE_COMMENT(this);
@@ -744,7 +744,7 @@ void SharedTurboAssembler::I16x8DotI8x16I7x16S(XMMRegister dst,
   }
 }
 
-void SharedTurboAssembler::I32x4DotI8x16I7x16AddS(
+void SharedMacroAssembler::I32x4DotI8x16I7x16AddS(
     XMMRegister dst, XMMRegister src1, XMMRegister src2, XMMRegister src3,
     XMMRegister scratch, XMMRegister splat_reg) {
   ASM_CODE_COMMENT(this);
@@ -768,7 +768,7 @@ void SharedTurboAssembler::I32x4DotI8x16I7x16AddS(
   }
 }
 
-void SharedTurboAssembler::I32x4ExtAddPairwiseI16x8U(XMMRegister dst,
+void SharedMacroAssembler::I32x4ExtAddPairwiseI16x8U(XMMRegister dst,
                                                      XMMRegister src,
                                                      XMMRegister tmp) {
   ASM_CODE_COMMENT(this);
@@ -812,7 +812,7 @@ void SharedTurboAssembler::I32x4ExtAddPairwiseI16x8U(XMMRegister dst,
 // 1. Multiply low word into scratch.
 // 2. Multiply high word (can be signed or unsigned) into dst.
 // 3. Unpack and interleave scratch and dst into dst.
-void SharedTurboAssembler::I32x4ExtMul(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::I32x4ExtMul(XMMRegister dst, XMMRegister src1,
                                        XMMRegister src2, XMMRegister scratch,
                                        bool low, bool is_signed) {
   ASM_CODE_COMMENT(this);
@@ -830,7 +830,7 @@ void SharedTurboAssembler::I32x4ExtMul(XMMRegister dst, XMMRegister src1,
   }
 }
 
-void SharedTurboAssembler::I32x4SConvertI16x8High(XMMRegister dst,
+void SharedMacroAssembler::I32x4SConvertI16x8High(XMMRegister dst,
                                                   XMMRegister src) {
   ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX)) {
@@ -853,7 +853,7 @@ void SharedTurboAssembler::I32x4SConvertI16x8High(XMMRegister dst,
   }
 }
 
-void SharedTurboAssembler::I32x4UConvertI16x8High(XMMRegister dst,
+void SharedMacroAssembler::I32x4UConvertI16x8High(XMMRegister dst,
                                                   XMMRegister src,
                                                   XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
@@ -879,7 +879,7 @@ void SharedTurboAssembler::I32x4UConvertI16x8High(XMMRegister dst,
   }
 }
 
-void SharedTurboAssembler::I64x2Neg(XMMRegister dst, XMMRegister src,
+void SharedMacroAssembler::I64x2Neg(XMMRegister dst, XMMRegister src,
                                     XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX)) {
@@ -896,7 +896,7 @@ void SharedTurboAssembler::I64x2Neg(XMMRegister dst, XMMRegister src,
   }
 }
 
-void SharedTurboAssembler::I64x2Abs(XMMRegister dst, XMMRegister src,
+void SharedMacroAssembler::I64x2Abs(XMMRegister dst, XMMRegister src,
                                     XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX)) {
@@ -917,7 +917,7 @@ void SharedTurboAssembler::I64x2Abs(XMMRegister dst, XMMRegister src,
   }
 }
 
-void SharedTurboAssembler::I64x2GtS(XMMRegister dst, XMMRegister src0,
+void SharedMacroAssembler::I64x2GtS(XMMRegister dst, XMMRegister src0,
                                     XMMRegister src1, XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX)) {
@@ -951,7 +951,7 @@ void SharedTurboAssembler::I64x2GtS(XMMRegister dst, XMMRegister src0,
   }
 }
 
-void SharedTurboAssembler::I64x2GeS(XMMRegister dst, XMMRegister src0,
+void SharedMacroAssembler::I64x2GeS(XMMRegister dst, XMMRegister src0,
                                     XMMRegister src1, XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX)) {
@@ -986,7 +986,7 @@ void SharedTurboAssembler::I64x2GeS(XMMRegister dst, XMMRegister src0,
   }
 }
 
-void SharedTurboAssembler::I64x2ShrS(XMMRegister dst, XMMRegister src,
+void SharedMacroAssembler::I64x2ShrS(XMMRegister dst, XMMRegister src,
                                      uint8_t shift, XMMRegister xmm_tmp) {
   ASM_CODE_COMMENT(this);
   DCHECK_GT(64, shift);
@@ -1019,7 +1019,7 @@ void SharedTurboAssembler::I64x2ShrS(XMMRegister dst, XMMRegister src,
   Psubq(dst, xmm_tmp);
 }
 
-void SharedTurboAssembler::I64x2ShrS(XMMRegister dst, XMMRegister src,
+void SharedMacroAssembler::I64x2ShrS(XMMRegister dst, XMMRegister src,
                                      Register shift, XMMRegister xmm_tmp,
                                      XMMRegister xmm_shift,
                                      Register tmp_shift) {
@@ -1049,7 +1049,7 @@ void SharedTurboAssembler::I64x2ShrS(XMMRegister dst, XMMRegister src,
   Psubq(dst, xmm_tmp);
 }
 
-void SharedTurboAssembler::I64x2Mul(XMMRegister dst, XMMRegister lhs,
+void SharedMacroAssembler::I64x2Mul(XMMRegister dst, XMMRegister lhs,
                                     XMMRegister rhs, XMMRegister tmp1,
                                     XMMRegister tmp2) {
   ASM_CODE_COMMENT(this);
@@ -1099,7 +1099,7 @@ void SharedTurboAssembler::I64x2Mul(XMMRegister dst, XMMRegister lhs,
 // 2. Unpack src1, src0 into even-number elements of dst.
 // 3. Multiply 1. with 2.
 // For non-AVX, use non-destructive pshufd instead of punpckldq/punpckhdq.
-void SharedTurboAssembler::I64x2ExtMul(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::I64x2ExtMul(XMMRegister dst, XMMRegister src1,
                                        XMMRegister src2, XMMRegister scratch,
                                        bool low, bool is_signed) {
   ASM_CODE_COMMENT(this);
@@ -1130,7 +1130,7 @@ void SharedTurboAssembler::I64x2ExtMul(XMMRegister dst, XMMRegister src1,
   }
 }
 
-void SharedTurboAssembler::I64x2SConvertI32x4High(XMMRegister dst,
+void SharedMacroAssembler::I64x2SConvertI32x4High(XMMRegister dst,
                                                   XMMRegister src) {
   ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX)) {
@@ -1148,7 +1148,7 @@ void SharedTurboAssembler::I64x2SConvertI32x4High(XMMRegister dst,
   }
 }
 
-void SharedTurboAssembler::I64x2UConvertI32x4High(XMMRegister dst,
+void SharedMacroAssembler::I64x2UConvertI32x4High(XMMRegister dst,
                                                   XMMRegister src,
                                                   XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
@@ -1170,7 +1170,7 @@ void SharedTurboAssembler::I64x2UConvertI32x4High(XMMRegister dst,
   }
 }
 
-void SharedTurboAssembler::S128Not(XMMRegister dst, XMMRegister src,
+void SharedMacroAssembler::S128Not(XMMRegister dst, XMMRegister src,
                                    XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
   if (dst == src) {
@@ -1182,7 +1182,7 @@ void SharedTurboAssembler::S128Not(XMMRegister dst, XMMRegister src,
   }
 }
 
-void SharedTurboAssembler::S128Select(XMMRegister dst, XMMRegister mask,
+void SharedMacroAssembler::S128Select(XMMRegister dst, XMMRegister mask,
                                       XMMRegister src1, XMMRegister src2,
                                       XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
@@ -1203,7 +1203,7 @@ void SharedTurboAssembler::S128Select(XMMRegister dst, XMMRegister mask,
   }
 }
 
-void SharedTurboAssembler::S128Load8Splat(XMMRegister dst, Operand src,
+void SharedMacroAssembler::S128Load8Splat(XMMRegister dst, Operand src,
                                           XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
   // The trap handler uses the current pc to creating a landing, so that it can
@@ -1226,7 +1226,7 @@ void SharedTurboAssembler::S128Load8Splat(XMMRegister dst, Operand src,
   }
 }
 
-void SharedTurboAssembler::S128Load16Splat(XMMRegister dst, Operand src,
+void SharedMacroAssembler::S128Load16Splat(XMMRegister dst, Operand src,
                                            XMMRegister scratch) {
   ASM_CODE_COMMENT(this);
   // The trap handler uses the current pc to creating a landing, so that it can
@@ -1248,7 +1248,7 @@ void SharedTurboAssembler::S128Load16Splat(XMMRegister dst, Operand src,
   }
 }
 
-void SharedTurboAssembler::S128Load32Splat(XMMRegister dst, Operand src) {
+void SharedMacroAssembler::S128Load32Splat(XMMRegister dst, Operand src) {
   ASM_CODE_COMMENT(this);
   // The trap handler uses the current pc to creating a landing, so that it can
   // determine if a trap occured in Wasm code due to a OOB load. Make sure the
@@ -1262,7 +1262,7 @@ void SharedTurboAssembler::S128Load32Splat(XMMRegister dst, Operand src) {
   }
 }
 
-void SharedTurboAssembler::S128Store64Lane(Operand dst, XMMRegister src,
+void SharedMacroAssembler::S128Store64Lane(Operand dst, XMMRegister src,
                                            uint8_t laneidx) {
   ASM_CODE_COMMENT(this);
   if (laneidx == 0) {
@@ -1342,25 +1342,25 @@ void SharedTurboAssembler::S128Store64Lane(Operand dst, XMMRegister src,
     sub##ps_or_pd(dst, tmp);                  \
   }
 
-void SharedTurboAssembler::F32x4Qfma(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::F32x4Qfma(XMMRegister dst, XMMRegister src1,
                                      XMMRegister src2, XMMRegister src3,
                                      XMMRegister tmp) {
   QFMA(ps)
 }
 
-void SharedTurboAssembler::F32x4Qfms(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::F32x4Qfms(XMMRegister dst, XMMRegister src1,
                                      XMMRegister src2, XMMRegister src3,
                                      XMMRegister tmp) {
   QFMS(ps)
 }
 
-void SharedTurboAssembler::F64x2Qfma(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::F64x2Qfma(XMMRegister dst, XMMRegister src1,
                                      XMMRegister src2, XMMRegister src3,
                                      XMMRegister tmp) {
   QFMA(pd);
 }
 
-void SharedTurboAssembler::F64x2Qfms(XMMRegister dst, XMMRegister src1,
+void SharedMacroAssembler::F64x2Qfms(XMMRegister dst, XMMRegister src1,
                                      XMMRegister src2, XMMRegister src3,
                                      XMMRegister tmp) {
   QFMS(pd);
