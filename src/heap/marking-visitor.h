@@ -122,7 +122,7 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   }
 
   bool ShouldMarkObject(HeapObject object) const {
-    if (should_mark_shared_heap_) return true;
+    if (should_mark_shared_heap_) return !object.InReadOnlySpace();
     return !object.InSharedHeap();
   }
 
