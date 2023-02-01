@@ -16,6 +16,24 @@
       "message": "This added intentionally, so that an int32 input into a (tagged) Phi can be tagged as a Smi instead of a Number (or figuring out a way to insert a deopting Smi conversion). If we want to do this, maybe we should also add an int31 representation?",
       "revId": "e24365eaf333df8f561556299849f55bda09a5e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c218d482_95037d5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-01T08:40:20Z",
+      "side": 1,
+      "message": "Currently we do tag to Smi in Int32ToNumber as well; we only box on overflow?",
+      "parentUuid": "211a66ce_38d417f7",
+      "revId": "e24365eaf333df8f561556299849f55bda09a5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
