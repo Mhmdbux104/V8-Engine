@@ -194,14 +194,39 @@ class MaglevAssembler : public MacroAssembler {
   inline void DeoptIfBufferDetached(Register array, Register scratch,
                                     NodeT* node);
 
+  inline void CompareObjectType(Register heap_object, InstanceType type);
+  inline void CompareObjectType(Register heap_object, InstanceType type,
+                                Register scratch);
+  inline void CompareObjectTypeRange(Register heap_object,
+                                     InstanceType lower_limit,
+                                     InstanceType higher_limit);
+
+  inline void CompareTagged(Register reg, Handle<HeapObject> obj);
+
   inline void CompareInt32(Register reg, int32_t imm);
   inline void CompareInt32(Register src1, Register src2);
 
   inline void Jump(Label* target, Label::Distance distance = Label::kFar);
   inline void JumpIf(Condition cond, Label* target,
                      Label::Distance distance = Label::kFar);
-  inline void JumpIfTaggedEqual(Register r1, Register r2, Label* target,
-                                Label::Distance distance = Label::kFar);
+
+  inline void JumpIfRoot(Register with, RootIndex index, Label* if_equal,
+                         Label::Distance distance = Label::kFar);
+  inline void JumpIfNotRoot(Register with, RootIndex index, Label* if_not_equal,
+                            Label::Distance distance = Label::kFar);
+  inline void JumpIfSmi(Register src, Label* on_smi,
+                        Label::Distance near_jump = Label::kFar);
+  inline void JumpIfByte(Condition cc, Register value, int32_t byte,
+                         Label* target, Label::Distance distance = Label::kFar);
+
+  inline void CompareInt32AndJumpIf(Register r1, Register r2, Condition cond,
+                                    Label* target,
+                                    Label::Distance distance = Label::kFar);
+
+  inline void Int32ToDouble(DoubleRegister result, Register n);
+  inline void SmiToDouble(DoubleRegister result, Register smi);
+
+  void StringLength(Register result, Register string);
 
   // TODO(victorgomes): Import baseline Pop(T...) methods.
   inline void Pop(Register dst);
@@ -217,6 +242,11 @@ class MaglevAssembler : public MacroAssembler {
   inline void FinishCode();
 
   inline void AssertStackSizeCorrect();
+
+  inline void LoadHeapNumberValue(DoubleRegister result, Register heap_number);
+
+  void LoadDataField(const PolymorphicAccessInfo& access_info, Register result,
+                     Register object, Register scratch);
 
   void MaybeEmitDeoptBuiltinsCall(size_t eager_deopt_count,
                                   Label* eager_deopt_entry,
@@ -410,6 +440,16 @@ struct is_iterator_range<base::iterator_range<T>> : std::true_type {};
 inline bool AnyMapIsHeapNumber(const ZoneHandleSet<Map>& maps) {
   return std::any_of(maps.begin(), maps.end(),
                      [](Handle<Map> map) { return map->IsHeapNumberMap(); });
+}
+
+inline Condition ToCondition(AssertCondition cond) {
+  switch (cond) {
+#define CASE(Name)               \
+  case AssertCondition::k##Name: \
+    return k##Name;
+    ASSERT_CONDITION(CASE)
+#undef CASE
+  }
 }
 
 }  // namespace maglev

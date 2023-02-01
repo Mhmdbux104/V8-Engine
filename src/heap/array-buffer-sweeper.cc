@@ -7,10 +7,12 @@
 #include <atomic>
 #include <memory>
 
+#include "src/base/logging.h"
 #include "src/heap/gc-tracer-inl.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap.h"
+#include "src/heap/remembered-set.h"
 #include "src/objects/js-array-buffer.h"
 #include "src/tasks/cancelable-task.h"
 #include "src/tasks/task-utils.h"
@@ -98,7 +100,8 @@ struct ArrayBufferSweeper::SweepingJob final {
   friend class ArrayBufferSweeper;
 };
 
-ArrayBufferSweeper::ArrayBufferSweeper(Heap* heap) : heap_(heap) {}
+ArrayBufferSweeper::ArrayBufferSweeper(Heap* heap)
+    : heap_(heap), local_sweeper_(heap_->sweeper()) {}
 
 ArrayBufferSweeper::~ArrayBufferSweeper() {
   EnsureFinished();
@@ -115,7 +118,7 @@ void ArrayBufferSweeper::EnsureFinished() {
   switch (abort_result) {
     case TryAbortResult::kTaskAborted:
       // Task has not run, so we need to run it synchronously here.
-      job_->Sweep();
+      DoSweep();
       break;
     case TryAbortResult::kTaskRemoved:
       // Task was removed, but did actually run, just ensure we are in the right
@@ -148,6 +151,7 @@ void ArrayBufferSweeper::FinishIfDone() {
 
 void ArrayBufferSweeper::RequestSweep(SweepingType type) {
   DCHECK(!sweeping_in_progress());
+  DCHECK(local_sweeper_.IsEmpty());
 
   if (young_.IsEmpty() && (old_.IsEmpty() || type == SweepingType::kYoung))
     return;
@@ -161,18 +165,23 @@ void ArrayBufferSweeper::RequestSweep(SweepingType type) {
               ? GCTracer::Scope::BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP
               : GCTracer::Scope::BACKGROUND_FULL_ARRAY_BUFFER_SWEEP;
       TRACE_GC_EPOCH(heap_->tracer(), scope_id, ThreadKind::kBackground);
-      heap_->sweeper()->WaitForPromotedPagesIteration();
       base::MutexGuard guard(&sweeping_mutex_);
-      job_->Sweep();
+      DoSweep();
       job_finished_.NotifyAll();
     });
     job_->id_ = task->id();
     V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
   } else {
-    heap_->sweeper()->WaitForPromotedPagesIteration();
-    job_->Sweep();
+    DoSweep();
     Finalize();
   }
+}
+
+void ArrayBufferSweeper::DoSweep() {
+  DCHECK_NOT_NULL(job_);
+  local_sweeper_.ContributeAndWaitForPromotedPagesIteration();
+  DCHECK(!heap_->sweeper()->IsIteratingPromotedPages());
+  job_->Sweep();
 }
 
 void ArrayBufferSweeper::Prepare(SweepingType type) {
@@ -201,6 +210,9 @@ void ArrayBufferSweeper::Finalize() {
   const size_t freed_bytes =
       job_->freed_bytes_.exchange(0, std::memory_order_relaxed);
   DecrementExternalMemoryCounters(freed_bytes);
+
+  local_sweeper_.Finalize();
+
   job_.reset();
   DCHECK(!sweeping_in_progress());
 }

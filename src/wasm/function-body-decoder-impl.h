@@ -705,12 +705,19 @@ struct MemoryAccessImmediate {
   uint32_t length = 0;
 
   template <typename ValidationTag>
-  MemoryAccessImmediate(Decoder* decoder, const byte* pc,
-                        uint32_t max_alignment, bool is_memory64,
-                        ValidationTag = {}) {
-    uint32_t alignment_length;
-    alignment =
-        decoder->read_u32v<ValidationTag>(pc, &alignment_length, "alignment");
+  V8_INLINE MemoryAccessImmediate(Decoder* decoder, const byte* pc,
+                                  uint32_t max_alignment, bool is_memory64,
+                                  ValidationTag = {}) {
+    // Check for the fast path (two single-byte LEBs).
+    const bool two_bytes = !ValidationTag::validate || decoder->end() - pc >= 2;
+    const bool use_fast_path = two_bytes && !((pc[0] | pc[1]) & 0x80);
+    if (V8_LIKELY(use_fast_path)) {
+      alignment = pc[0];
+      offset = pc[1];
+      length = 2;
+    } else {
+      ConstructSlow<ValidationTag>(decoder, pc, max_alignment, is_memory64);
+    }
     if (!VALIDATE(alignment <= max_alignment)) {
       DecodeError<ValidationTag>(
           decoder, pc,
@@ -718,6 +725,17 @@ struct MemoryAccessImmediate {
           "actual alignment is %u",
           max_alignment, alignment);
     }
+  }
+
+ private:
+  template <typename ValidationTag>
+  V8_NOINLINE V8_PRESERVE_MOST void ConstructSlow(Decoder* decoder,
+                                                  const byte* pc,
+                                                  uint32_t max_alignment,
+                                                  bool is_memory64) {
+    uint32_t alignment_length;
+    alignment =
+        decoder->read_u32v<ValidationTag>(pc, &alignment_length, "alignment");
     uint32_t offset_length;
     offset = is_memory64 ? decoder->read_u64v<ValidationTag>(
                                pc + alignment_length, &offset_length, "offset")
@@ -970,6 +988,7 @@ struct ControlBase : public PcForErrors<ValidationTag::full_validation> {
   F(S128Const, Simd128Immediate& imm, Value* result)                           \
   F(GlobalGet, Value* result, const GlobalIndexImmediate& imm)                 \
   F(DoReturn, uint32_t drop_values)                                            \
+  F(UnOp, WasmOpcode opcode, const Value& value, Value* result)                \
   F(BinOp, WasmOpcode opcode, const Value& lhs, const Value& rhs,              \
     Value* result)                                                             \
   F(RefNull, ValueType type, Value* result)                                    \
@@ -1000,7 +1019,6 @@ struct ControlBase : public PcForErrors<ValidationTag::full_validation> {
   F(FallThruTo, Control* c)                                                    \
   F(PopControl, Control* block)                                                \
   /* Instructions: */                                                          \
-  F(UnOp, WasmOpcode opcode, const Value& value, Value* result)                \
   F(RefAsNonNull, const Value& arg, Value* result)                             \
   F(Drop)                                                                      \
   F(LocalGet, Value* result, const IndexImmediate& imm)                        \
@@ -1174,7 +1192,9 @@ struct ControlBase : public PcForErrors<ValidationTag::full_validation> {
   F(StringViewIterRewind, const Value& view, const Value& codepoints,          \
     Value* result)                                                             \
   F(StringViewIterSlice, const Value& view, const Value& codepoints,           \
-    Value* result)
+    Value* result)                                                             \
+  F(StringCompare, const Value& lhs, const Value& rhs, Value* result)          \
+  F(StringFromCodePoint, const Value& code_point, Value* result)
 
 // This is a global constant invalid instruction trace, to be pointed at by
 // the current instruction trace pointer in the default case
@@ -1475,10 +1495,12 @@ class WasmDecoder : public Decoder {
   }
 
   bool Validate(const byte* pc, TagIndexImmediate& imm) {
-    if (!VALIDATE(imm.index < module_->tags.size())) {
+    size_t num_tags = module_->tags.size();
+    if (!VALIDATE(imm.index < num_tags)) {
       DecodeError(pc, "Invalid tag index: %u", imm.index);
       return false;
     }
+    V8_ASSUME(imm.index < num_tags);
     imm.tag = &module_->tags[imm.index];
     return true;
   }
@@ -1486,10 +1508,12 @@ class WasmDecoder : public Decoder {
   bool Validate(const byte* pc, GlobalIndexImmediate& imm) {
     // We compare with the current size of the globals vector. This is important
     // if we are decoding a constant expression in the global section.
-    if (!VALIDATE(imm.index < module_->globals.size())) {
+    size_t num_globals = module_->globals.size();
+    if (!VALIDATE(imm.index < num_globals)) {
       DecodeError(pc, "Invalid global index: %u", imm.index);
       return false;
     }
+    V8_ASSUME(imm.index < num_globals);
     imm.global = &module_->globals[imm.index];
 
     if constexpr (decoding_mode == kConstantExpression) {
@@ -1557,10 +1581,12 @@ class WasmDecoder : public Decoder {
   }
 
   bool Validate(const byte* pc, CallFunctionImmediate& imm) {
-    if (!VALIDATE(imm.index < module_->functions.size())) {
+    size_t num_functions = module_->functions.size();
+    if (!VALIDATE(imm.index < num_functions)) {
       DecodeError(pc, "function index #%u is out of bounds", imm.index);
       return false;
     }
+    V8_ASSUME(imm.index < num_functions);
     imm.sig = module_->functions[imm.index].sig;
     return true;
   }
@@ -1738,6 +1764,9 @@ class WasmDecoder : public Decoder {
   bool Validate(const byte* pc, TableCopyImmediate& imm) {
     if (!ValidateTable(pc, imm.table_src)) return false;
     if (!ValidateTable(pc + imm.table_src.length, imm.table_dst)) return false;
+    size_t num_tables = module_->tables.size();
+    V8_ASSUME(imm.table_src.index < num_tables);
+    V8_ASSUME(imm.table_dst.index < num_tables);
     ValueType src_type = module_->tables[imm.table_src.index].type;
     if (!VALIDATE(IsSubtypeOf(
             src_type, module_->tables[imm.table_dst.index].type, module_))) {
@@ -1762,18 +1791,22 @@ class WasmDecoder : public Decoder {
     if (imm.index > 0 || imm.length > 1) {
       this->detected_->Add(kFeature_reftypes);
     }
-    if (!VALIDATE(imm.index < module_->tables.size())) {
+    size_t num_tables = module_->tables.size();
+    if (!VALIDATE(imm.index < num_tables)) {
       DecodeError(pc, "invalid table index: %u", imm.index);
       return false;
     }
+    V8_ASSUME(imm.index < num_tables);
     return true;
   }
 
   bool ValidateElementSegment(const byte* pc, IndexImmediate& imm) {
-    if (!VALIDATE(imm.index < module_->elem_segments.size())) {
+    size_t num_elem_segments = module_->elem_segments.size();
+    if (!VALIDATE(imm.index < num_elem_segments)) {
       DecodeError(pc, "invalid element segment index: %u", imm.index);
       return false;
     }
+    V8_ASSUME(imm.index < num_elem_segments);
     return true;
   }
 
@@ -1802,10 +1835,12 @@ class WasmDecoder : public Decoder {
   }
 
   bool ValidateFunction(const byte* pc, IndexImmediate& imm) {
-    if (!VALIDATE(imm.index < module_->functions.size())) {
+    size_t num_functions = module_->functions.size();
+    if (!VALIDATE(imm.index < num_functions)) {
       DecodeError(pc, "function index #%u is out of bounds", imm.index);
       return false;
     }
+    V8_ASSUME(imm.index < num_functions);
     if (decoding_mode == kFunctionBody &&
         !VALIDATE(module_->functions[imm.index].declared)) {
       DecodeError(pc, "undeclared reference to function #%u", imm.index);
@@ -2267,6 +2302,7 @@ class WasmDecoder : public Decoder {
           case kExprStringMeasureUtf8:
           case kExprStringMeasureWtf8:
           case kExprStringNewUtf8Array:
+          case kExprStringNewUtf8ArrayTry:
           case kExprStringNewLossyUtf8Array:
           case kExprStringNewWtf8Array:
           case kExprStringEncodeUtf8Array:
@@ -2290,6 +2326,8 @@ class WasmDecoder : public Decoder {
           case kExprStringViewIterSlice:
           case kExprStringNewWtf16Array:
           case kExprStringEncodeWtf16Array:
+          case kExprStringCompare:
+          case kExprStringFromCodePoint:
             return length;
           default:
             // This is unreachable except for malformed modules.
@@ -2492,6 +2530,7 @@ class WasmDecoder : public Decoder {
           case kExprStringAsIter:
           case kExprStringViewWtf16Length:
           case kExprStringViewIterNext:
+          case kExprStringFromCodePoint:
             return { 1, 1 };
           case kExprStringNewUtf8:
           case kExprStringNewUtf8Try:
@@ -2504,8 +2543,10 @@ class WasmDecoder : public Decoder {
           case kExprStringViewIterAdvance:
           case kExprStringViewIterRewind:
           case kExprStringViewIterSlice:
+          case kExprStringCompare:
             return { 2, 1 };
           case kExprStringNewUtf8Array:
+          case kExprStringNewUtf8ArrayTry:
           case kExprStringNewLossyUtf8Array:
           case kExprStringNewWtf8Array:
           case kExprStringNewWtf16Array:
@@ -2653,6 +2694,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     interface().FinishFunction(this);
     if (this->failed()) return TraceFailed();
 
+    DCHECK(stack_.empty());
     TRACE("wasm-decode ok\n\n");
     return true;
   }
@@ -2909,8 +2951,8 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     return true;
   }
 
-  MemoryAccessImmediate MakeMemoryAccessImmediate(uint32_t pc_offset,
-                                                  uint32_t max_alignment) {
+  V8_INLINE MemoryAccessImmediate
+  MakeMemoryAccessImmediate(uint32_t pc_offset, uint32_t max_alignment) {
     return MemoryAccessImmediate(this, this->pc_ + pc_offset, max_alignment,
                                  this->module_->is_memory64, validate);
   }
@@ -4065,15 +4107,11 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
 
   // Peeks arguments as required by signature.
   V8_INLINE ArgVector PeekArgs(const FunctionSig* sig, int depth = 0) {
-    int count = static_cast<int>(sig->parameter_count());
-    if (count == 0) return {};
-    EnsureStackArguments(depth + count);
-    ArgVector args(stack_value(depth + count), count);
-    for (int i = 0; i < count; i++) {
-      ValidateArgType(args, i, sig->GetParam(i));
-    }
-    return args;
+    return PeekArgs(
+        base::VectorOf(sig->parameters().begin(), sig->parameter_count()),
+        depth);
   }
+
   // Drops a number of stack elements equal to the {sig}'s parameter count (0 if
   // {sig} is null), or all of them if less are present.
   V8_INLINE void DropArgs(const FunctionSig* sig) {
@@ -4097,10 +4135,12 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     Drop(static_cast<int>(type->field_count()));
   }
 
-  V8_INLINE ArgVector PeekArgs(base::Vector<ValueType> arg_types) {
+  V8_INLINE ArgVector PeekArgs(base::Vector<const ValueType> arg_types,
+                               int depth = 0) {
     int size = static_cast<int>(arg_types.size());
-    EnsureStackArguments(size);
-    ArgVector args(stack_value(size), arg_types.size());
+    if (size == 0) return {};
+    EnsureStackArguments(size + depth);
+    ArgVector args(stack_value(size + depth), arg_types.size());
     for (int i = 0; i < size; i++) {
       ValidateArgType(args, i, arg_types[i]);
     }
@@ -4233,7 +4273,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   bool CheckStaticallyOutOfBounds(uintptr_t size, uintptr_t offset) {
     const bool statically_oob = !base::IsInBounds<uintptr_t>(
         offset, size, this->module_->max_memory_size);
-    if (statically_oob) {
+    if (V8_UNLIKELY(statically_oob)) {
       CALL_INTERFACE_IF_OK_AND_REACHABLE(Trap, TrapReason::kTrapMemOutOfBounds);
       SetSucceedingCodeDynamicallyUnreachable();
     }
@@ -5689,7 +5729,6 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         return opcode_length + branch_depth.length;
       }
       case kExprExternInternalize: {
-        NON_CONST_ONLY
         Value extern_val = Peek(0, 0, kWasmExternRef);
         ValueType intern_type = ValueType::RefMaybeNull(
             HeapType::kAny, Nullability(extern_val.type.is_nullable()));
@@ -5701,7 +5740,6 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         return opcode_length;
       }
       case kExprExternExternalize: {
-        NON_CONST_ONLY
         Value val = Peek(0, 0, kWasmAnyRef);
         ValueType extern_type = ValueType::RefMaybeNull(
             HeapType::kExtern, Nullability(val.type.is_nullable()));
@@ -5793,7 +5831,9 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     Value array = PeekPackedArray(2, 0, kWasmI8, WasmArrayAccess::kRead);
     Value start = Peek(1, 1, kWasmI32);
     Value end = Peek(0, 2, kWasmI32);
-    Value result = CreateValue(ValueType::Ref(HeapType::kString));
+    bool null_on_invalid = variant == unibrow::Utf8Variant::kUtf8NoTrap;
+    Value result = CreateValue(ValueType::RefMaybeNull(
+        HeapType::kString, null_on_invalid ? kNullable : kNonNullable));
     CALL_INTERFACE_IF_OK_AND_REACHABLE(StringNewWtf8Array, variant, array,
                                        start, end, &result);
     Drop(3);
@@ -6077,6 +6117,10 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         CHECK_PROTOTYPE_OPCODE(gc);
         return DecodeStringNewWtf8Array(unibrow::Utf8Variant::kUtf8,
                                         opcode_length);
+      case kExprStringNewUtf8ArrayTry:
+        CHECK_PROTOTYPE_OPCODE(gc);
+        return DecodeStringNewWtf8Array(unibrow::Utf8Variant::kUtf8NoTrap,
+                                        opcode_length);
       case kExprStringNewLossyUtf8Array:
         CHECK_PROTOTYPE_OPCODE(gc);
         return DecodeStringNewWtf8Array(unibrow::Utf8Variant::kLossyUtf8,
@@ -6120,6 +6164,26 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         CALL_INTERFACE_IF_OK_AND_REACHABLE(StringEncodeWtf16Array, str, array,
                                            start, &result);
         Drop(3);
+        Push(result);
+        return opcode_length;
+      }
+      case kExprStringCompare: {
+        NON_CONST_ONLY
+        Value lhs = Peek(1, 0, kWasmStringRef);
+        Value rhs = Peek(0, 1, kWasmStringRef);
+        Value result = CreateValue(kWasmI32);
+        CALL_INTERFACE_IF_OK_AND_REACHABLE(StringCompare, lhs, rhs, &result);
+        Drop(2);
+        Push(result);
+        return opcode_length;
+      }
+      case kExprStringFromCodePoint: {
+        NON_CONST_ONLY
+        Value code_point = Peek(0, 0, kWasmI32);
+        Value result = CreateValue(kWasmStringRef);
+        CALL_INTERFACE_IF_OK_AND_REACHABLE(StringFromCodePoint, code_point,
+                                           &result);
+        Drop(1);
         Push(result);
         return opcode_length;
       }
@@ -6176,28 +6240,30 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         opcode_length, ElementSizeLog2Of(memtype.representation()));
     if (!this->Validate(this->pc_ + opcode_length, imm)) return false;
 
-    // TODO(10949): Fix this for memory64 (index type should be kWasmI64
-    // then).
-    CHECK(!this->module_->is_memory64);
-    ArgVector args = PeekArgs(sig);
-    if (sig->return_count() == 0) {
-      if (V8_LIKELY(
-              !CheckStaticallyOutOfBounds(memtype.MemSize(), imm.offset))) {
-        CALL_INTERFACE_IF_OK_AND_REACHABLE(AtomicOp, opcode,
-                                           base::VectorOf(args), imm, nullptr);
-      }
-      DropArgs(sig);
-    } else {
-      DCHECK_EQ(1, sig->return_count());
-      Value result = CreateValue(sig->GetReturn());
-      if (V8_LIKELY(
-              !CheckStaticallyOutOfBounds(memtype.MemSize(), imm.offset))) {
-        CALL_INTERFACE_IF_OK_AND_REACHABLE(AtomicOp, opcode,
-                                           base::VectorOf(args), imm, &result);
-      }
-      DropArgs(sig);
-      Push(result);
+    int parameter_count = static_cast<int>(sig->parameter_count());
+    DCHECK_LE(1, parameter_count);
+    DCHECK_EQ(kWasmI32, sig->GetParam(0));
+    EnsureStackArguments(parameter_count);
+    ArgVector args(stack_value(parameter_count), parameter_count);
+    ValueType mem_type = this->module_->is_memory64 ? kWasmI64 : kWasmI32;
+    ValidateArgType(args, 0, mem_type);
+    for (int i = 1; i < parameter_count; i++) {
+      ValidateArgType(args, i, sig->GetParam(i));
     }
+
+    base::Optional<Value> result;
+    if (sig->return_count()) {
+      DCHECK_EQ(1, sig->return_count());
+      result = CreateValue(sig->GetReturn());
+    }
+
+    if (V8_LIKELY(!CheckStaticallyOutOfBounds(memtype.MemSize(), imm.offset))) {
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(
+          AtomicOp, opcode, base::VectorOf(args), imm,
+          result.has_value() ? &result.value() : nullptr);
+    }
+    DropArgs(sig);
+    if (result.has_value()) Push(result.value());
     return opcode_length + imm.length;
   }
 
@@ -6332,6 +6398,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   V8_INLINE Value CreateValue(ValueType type) { return Value{this->pc_, type}; }
+
   V8_INLINE void Push(Value value) {
     DCHECK_NE(kWasmVoid, value.type);
     // {stack_.EnsureMoreCapacity} should have been called before, either in the
@@ -6374,21 +6441,25 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   // We do not inline these functions because doing so causes a large binary
   // size increase. Not inlining them should not create a performance
   // degradation, because their invocations are guarded by V8_LIKELY.
-  V8_NOINLINE void PopTypeError(int index, Value val, const char* expected) {
+  V8_NOINLINE V8_PRESERVE_MOST void PopTypeError(int index, Value val,
+                                                 const char* expected) {
     this->DecodeError(val.pc(), "%s[%d] expected %s, found %s of type %s",
                       SafeOpcodeNameAt(this->pc_), index, expected,
                       SafeOpcodeNameAt(val.pc()), val.type.name().c_str());
   }
 
-  V8_NOINLINE void PopTypeError(int index, Value val, std::string expected) {
+  V8_NOINLINE V8_PRESERVE_MOST void PopTypeError(int index, Value val,
+                                                 std::string expected) {
     PopTypeError(index, val, expected.c_str());
   }
 
-  V8_NOINLINE void PopTypeError(int index, Value val, ValueType expected) {
+  V8_NOINLINE V8_PRESERVE_MOST void PopTypeError(int index, Value val,
+                                                 ValueType expected) {
     PopTypeError(index, val, ("type " + expected.name()).c_str());
   }
 
-  V8_NOINLINE void NotEnoughArgumentsError(int needed, int actual) {
+  V8_NOINLINE V8_PRESERVE_MOST void NotEnoughArgumentsError(int needed,
+                                                            int actual) {
     DCHECK_LT(0, needed);
     DCHECK_LE(0, actual);
     DCHECK_LT(actual, needed);

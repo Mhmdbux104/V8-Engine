@@ -1794,13 +1794,14 @@ void PropertyCell::PropertyCellPrint(std::ostream& os) {
 
 void InstructionStream::InstructionStreamPrint(std::ostream& os) {
   PrintHeader(os, "InstructionStream");
-  os << "\n - code: " << Brief(code(kAcquireLoad));
+  Code the_code = code(kAcquireLoad);
+  os << "\n - code: " << Brief(the_code);
   if (is_builtin()) {
     os << "\n - builtin_id: " << Builtins::name(builtin_id());
   }
   os << "\n";
 #ifdef ENABLE_DISASSEMBLER
-  Disassemble(nullptr, os, GetIsolate());
+  the_code.Disassemble(nullptr, os, GetIsolate());
 #endif
 }
 
@@ -1810,12 +1811,14 @@ void Code::CodePrint(std::ostream& os) {
   if (is_builtin()) {
     os << "\n - builtin: " << Builtins::name(builtin_id());
   }
-  os << "\n - is_off_heap_trampoline: " << is_off_heap_trampoline();
   os << "\n - instruction_stream: " << Brief(raw_instruction_stream());
   os << "\n - code_entry_point: "
      << reinterpret_cast<void*>(code_entry_point());
   os << "\n - kind_specific_flags: " << kind_specific_flags(kRelaxedLoad);
   os << "\n";
+  if (has_instruction_stream()) {
+    instruction_stream().Print(os);
+  }
 }
 
 void Foreign::ForeignPrint(std::ostream& os) {
@@ -2356,6 +2359,8 @@ void Script::ScriptPrint(std::ostream& os) {
   os << "\n - source_mapping_url: " << Brief(source_mapping_url());
   os << "\n - host_defined_options: " << Brief(host_defined_options());
   os << "\n - compilation type: " << compilation_type();
+  os << "\n - compiled lazy function positions: "
+     << compiled_lazy_function_positions();
   bool is_wasm = false;
 #if V8_ENABLE_WEBASSEMBLY
   if ((is_wasm = (type() == TYPE_WASM))) {
@@ -2369,9 +2374,6 @@ void Script::ScriptPrint(std::ostream& os) {
       os << "\n - eval from shared: " << Brief(eval_from_shared());
     } else if (is_wrapped()) {
       os << "\n - wrapped arguments: " << Brief(wrapped_arguments());
-    } else if (type() == TYPE_WEB_SNAPSHOT) {
-      os << "\n - shared function info table: "
-         << Brief(shared_function_info_table());
     }
     os << "\n - eval from position: " << eval_from_position();
   }
@@ -3034,31 +3036,20 @@ V8_EXPORT_PRIVATE extern void _v8_internal_Print_Code(void* object) {
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
-  i::CodeLookupResult lookup_result =
-      isolate->heap()->GcSafeFindCodeForInnerPointerForPrinting(address);
-  if (!lookup_result.IsFound()) {
+  v8::base::Optional<i::Code> lookup_result =
+      isolate->heap()->TryFindCodeForInnerPointerForPrinting(address);
+  if (!lookup_result.has_value()) {
     i::PrintF(
-        "%p is not within the current isolate's code, read_only or embedded "
-        "spaces\n",
+        "%p is not within the current isolate's code or embedded spaces\n",
         object);
     return;
   }
 
 #ifdef ENABLE_DISASSEMBLER
   i::StdoutStream os;
-  if (lookup_result.IsCode()) {
-    i::Code code = i::Code::cast(lookup_result.code());
-    code.Disassemble(nullptr, os, isolate, address);
-  } else {
-    lookup_result.instruction_stream().Disassemble(nullptr, os, isolate,
-                                                   address);
-  }
+  lookup_result->Disassemble(nullptr, os, isolate, address);
 #else   // ENABLE_DISASSEMBLER
-  if (lookup_result.IsCode()) {
-    lookup_result.code().Print();
-  } else {
-    lookup_result.instruction_stream().Print();
-  }
+  lookup_result->Print();
 #endif  // ENABLE_DISASSEMBLER
 }
 

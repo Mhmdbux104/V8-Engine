@@ -264,15 +264,16 @@ ValueNode* MaglevGraphBuilder::GetTaggedArgument(int i) {
   return GetTaggedValue(reg);
 }
 
-void MaglevGraphBuilder::BuildRegisterFrameInitialization() {
-  // TODO(leszeks): Extract out a separate "incoming context/closure" nodes,
-  // to be able to read in the machine register but also use the frame-spilled
-  // slot.
-  interpreter::Register regs[] = {interpreter::Register::current_context(),
-                                  interpreter::Register::function_closure()};
-  for (interpreter::Register& reg : regs) {
-    current_interpreter_frame_.set(reg, AddNewNode<InitialValue>({}, reg));
-  }
+void MaglevGraphBuilder::InitializeRegister(interpreter::Register reg,
+                                            ValueNode* value) {
+  current_interpreter_frame_.set(
+      reg, value ? value : AddNewNode<InitialValue>({}, reg));
+}
+
+void MaglevGraphBuilder::BuildRegisterFrameInitialization(ValueNode* context,
+                                                          ValueNode* closure) {
+  InitializeRegister(interpreter::Register::current_context(), context);
+  InitializeRegister(interpreter::Register::function_closure(), closure);
 
   interpreter::Register new_target_or_generator_register =
       bytecode().incoming_new_target_or_generator_register();
@@ -493,13 +494,7 @@ void MaglevGraphBuilder::BuildInt32UnaryOperationNode() {
   ValueNode* value = input_is_truncated ? GetAccumulatorTruncatedInt32()
                                         : GetAccumulatorInt32();
   using OpNodeT = Int32NodeFor<kOperation>;
-  OpNodeT* result = AddNewNode<OpNodeT>({value});
-  NodeInfo* node_info = known_node_aspects().GetOrCreateInfoFor(result);
-  node_info->type = NodeType::kSmi;
-  static_assert(OpNodeT::kProperties.value_representation() ==
-                ValueRepresentation::kInt32);
-  node_info->tagged_alternative = AddNewNode<CheckedSmiTagInt32>({result});
-  SetAccumulator(result);
+  SetAccumulator(AddNewNode<OpNodeT>({value}));
 }
 
 void MaglevGraphBuilder::BuildTruncatingInt32BitwiseNotForNumber() {
@@ -566,20 +561,7 @@ void MaglevGraphBuilder::BuildInt32BinaryOperationNode() {
   }
   using OpNodeT = Int32NodeFor<kOperation>;
 
-  OpNodeT* result = AddNewNode<OpNodeT>({left, right});
-  NodeInfo* node_info = known_node_aspects().GetOrCreateInfoFor(result);
-  node_info->type = NodeType::kSmi;
-  if constexpr (OpNodeT::kProperties.value_representation() ==
-                ValueRepresentation::kInt32) {
-    // For Int32, the check is the same as a tag operation, so we may as well
-    // keep the tagged result as the tagged alternative.
-    node_info->tagged_alternative = AddNewNode<CheckedSmiTagInt32>({result});
-  } else {
-    static_assert(OpNodeT::kProperties.value_representation() ==
-                  ValueRepresentation::kUint32);
-    AddNewNode<CheckUint32IsSmi>({result});
-  }
-  SetAccumulator(result);
+  SetAccumulator(AddNewNode<OpNodeT>({left, right}));
 }
 
 template <Operation kOperation>
@@ -1396,6 +1378,18 @@ NodeType StaticTypeForNode(ValueNode* node) {
       }
       return NodeType::kHeapObjectWithKnownMap;
     }
+    case Opcode::kLoadPolymorphicTaggedField: {
+      Representation field_representation =
+          node->Cast<LoadPolymorphicTaggedField>()->field_representation();
+      switch (field_representation.kind()) {
+        case Representation::kSmi:
+          return NodeType::kSmi;
+        case Representation::kHeapObject:
+          return NodeType::kAnyHeapObject;
+        default:
+          return NodeType::kUnknown;
+      }
+    }
     case Opcode::kToNumberOrNumeric:
       if (node->Cast<ToNumberOrNumeric>()->mode() ==
           Object::Conversion::kToNumber) {
@@ -1427,7 +1421,7 @@ bool MaglevGraphBuilder::EnsureType(ValueNode* node, NodeType type,
   NodeInfo* known_info = known_node_aspects().GetOrCreateInfoFor(node);
   if (old_type) *old_type = known_info->type;
   if (NodeTypeIs(known_info->type, type)) return true;
-  known_info->type = CombineType(known_info->type, static_type);
+  known_info->type = CombineType(known_info->type, type);
   return false;
 }
 
@@ -1669,7 +1663,8 @@ bool MaglevGraphBuilder::CanTreatHoleAsUndefined(
   return broker()->dependencies()->DependOnNoElementsProtector();
 }
 
-bool MaglevGraphBuilder::TryFoldLoadDictPrototypeConstant(
+base::Optional<compiler::ObjectRef>
+MaglevGraphBuilder::TryFoldLoadDictPrototypeConstant(
     compiler::PropertyAccessInfo access_info) {
   DCHECK(V8_DICT_PROPERTY_CONST_TRACKING_BOOL);
   DCHECK(access_info.IsDictionaryProtoDataConstant());
@@ -1678,7 +1673,7 @@ bool MaglevGraphBuilder::TryFoldLoadDictPrototypeConstant(
   base::Optional<compiler::ObjectRef> constant =
       access_info.holder()->GetOwnDictionaryProperty(
           access_info.dictionary_index(), broker()->dependencies());
-  if (!constant.has_value()) return false;
+  if (!constant.has_value()) return {};
 
   for (compiler::MapRef map : access_info.lookup_start_object_maps()) {
     Handle<Map> map_handle = map.object();
@@ -1700,28 +1695,25 @@ bool MaglevGraphBuilder::TryFoldLoadDictPrototypeConstant(
         map, access_info.name(), constant.value(), PropertyKind::kData);
   }
 
-  SetAccumulator(GetConstant(constant.value()));
-  return true;
+  return constant;
 }
 
-ValueNode* MaglevGraphBuilder::TryFoldLoadConstantDataField(
+base::Optional<compiler::ObjectRef>
+MaglevGraphBuilder::TryFoldLoadConstantDataField(
     compiler::PropertyAccessInfo access_info, ValueNode* lookup_start_object) {
-  if (!access_info.IsFastDataConstant()) return nullptr;
+  if (!access_info.IsFastDataConstant()) return {};
   base::Optional<compiler::JSObjectRef> source;
   if (access_info.holder().has_value()) {
     source = access_info.holder();
   } else if (Constant* n = lookup_start_object->TryCast<Constant>()) {
-    if (!n->ref().IsJSObject()) return nullptr;
+    if (!n->ref().IsJSObject()) return {};
     source = n->ref().AsJSObject();
   } else {
-    return nullptr;
+    return {};
   }
-  base::Optional<compiler::ObjectRef> constant =
-      source.value().GetOwnFastDataProperty(access_info.field_representation(),
-                                            access_info.field_index(),
-                                            broker()->dependencies());
-  if (!constant.has_value()) return nullptr;
-  return GetConstant(constant.value());
+  return source.value().GetOwnFastDataProperty(
+      access_info.field_representation(), access_info.field_index(),
+      broker()->dependencies());
 }
 
 bool MaglevGraphBuilder::TryBuildPropertyGetterCall(
@@ -1782,9 +1774,10 @@ bool MaglevGraphBuilder::TryBuildPropertySetterCall(
 
 ValueNode* MaglevGraphBuilder::BuildLoadField(
     compiler::PropertyAccessInfo access_info, ValueNode* lookup_start_object) {
-  if (ValueNode* result =
-          TryFoldLoadConstantDataField(access_info, lookup_start_object)) {
-    return result;
+  base::Optional<compiler::ObjectRef> constant =
+      TryFoldLoadConstantDataField(access_info, lookup_start_object);
+  if (constant.has_value()) {
+    return GetConstant(constant.value());
   }
 
   // Resolve property holder.
@@ -1942,8 +1935,13 @@ bool MaglevGraphBuilder::TryBuildPropertyLoad(
                           current_interpreter_frame_.accumulator(),
                           access_info);
       return true;
-    case compiler::PropertyAccessInfo::kDictionaryProtoDataConstant:
-      return TryFoldLoadDictPrototypeConstant(access_info);
+    case compiler::PropertyAccessInfo::kDictionaryProtoDataConstant: {
+      base::Optional<compiler::ObjectRef> constant =
+          TryFoldLoadDictPrototypeConstant(access_info);
+      if (!constant.has_value()) return false;
+      SetAccumulator(GetConstant(constant.value()));
+      return true;
+    }
     case compiler::PropertyAccessInfo::kFastAccessorConstant:
     case compiler::PropertyAccessInfo::kDictionaryProtoAccessorConstant:
       return TryBuildPropertyGetterCall(access_info, receiver,
@@ -2091,8 +2089,103 @@ bool MaglevGraphBuilder::TryBuildNamedAccess(
     return TryBuildPropertyAccess(receiver, lookup_start_object,
                                   feedback.name(), access_info, access_mode);
   } else {
-    // TODO(victorgomes): polymorphic case.
-    return false;
+    // TODO(victorgomes): Support more generic polymorphic case.
+
+    // Only support polymorphic load at the moment.
+    if (access_mode != compiler::AccessMode::kLoad) {
+      return false;
+    }
+
+    // Check if we support the polymorphic load.
+    for (compiler::PropertyAccessInfo access_info : access_infos) {
+      DCHECK(!access_info.IsInvalid());
+      if (access_info.IsDictionaryProtoDataConstant()) {
+        base::Optional<compiler::ObjectRef> constant =
+            access_info.holder()->GetOwnDictionaryProperty(
+                access_info.dictionary_index(), broker()->dependencies());
+        if (!constant.has_value()) {
+          return false;
+        }
+      } else if (access_info.IsDictionaryProtoAccessorConstant() ||
+                 access_info.IsFastAccessorConstant()) {
+        return false;
+      }
+
+      // TODO(victorgomes): Support map migration.
+      for (compiler::MapRef map : access_info.lookup_start_object_maps()) {
+        if (map.is_migration_target()) {
+          return false;
+        }
+      }
+    }
+
+    // Add compilation dependencies if needed, get constants and fill
+    // polymorphic access info.
+    Representation field_repr = Representation::Smi();
+    ZoneVector<PolymorphicAccessInfo> poly_access_infos(zone());
+    poly_access_infos.reserve(access_infos.size());
+
+    for (compiler::PropertyAccessInfo access_info : access_infos) {
+      if (access_info.holder().has_value() &&
+          !access_info.HasDictionaryHolder()) {
+        broker()->dependencies()->DependOnStablePrototypeChains(
+            access_info.lookup_start_object_maps(), kStartAtPrototype,
+            access_info.holder().value());
+      }
+
+      const auto& maps = access_info.lookup_start_object_maps();
+      switch (access_info.kind()) {
+        case compiler::PropertyAccessInfo::kNotFound:
+          field_repr = Representation::Tagged();
+          poly_access_infos.push_back(PolymorphicAccessInfo::NotFound(maps));
+          break;
+        case compiler::PropertyAccessInfo::kDataField:
+        case compiler::PropertyAccessInfo::kFastDataConstant: {
+          field_repr =
+              field_repr.generalize(access_info.field_representation());
+          base::Optional<compiler::ObjectRef> constant =
+              TryFoldLoadConstantDataField(access_info, lookup_start_object);
+          if (constant.has_value()) {
+            poly_access_infos.push_back(
+                PolymorphicAccessInfo::Constant(maps, constant.value()));
+          } else {
+            poly_access_infos.push_back(PolymorphicAccessInfo::DataLoad(
+                maps, access_info.field_representation(), access_info.holder(),
+                access_info.field_index()));
+          }
+          break;
+        }
+        case compiler::PropertyAccessInfo::kDictionaryProtoDataConstant: {
+          field_repr =
+              field_repr.generalize(access_info.field_representation());
+          base::Optional<compiler::ObjectRef> constant =
+              TryFoldLoadDictPrototypeConstant(access_info);
+          DCHECK(constant.has_value());
+          poly_access_infos.push_back(
+              PolymorphicAccessInfo::Constant(maps, constant.value()));
+          break;
+        }
+        case compiler::PropertyAccessInfo::kModuleExport:
+          field_repr = Representation::Tagged();
+          break;
+        case compiler::PropertyAccessInfo::kStringLength:
+          poly_access_infos.push_back(
+              PolymorphicAccessInfo::StringLength(maps));
+          break;
+        default:
+          UNREACHABLE();
+      }
+    }
+
+    if (field_repr.kind() == Representation::kDouble) {
+      SetAccumulator(AddNewNode<LoadPolymorphicDoubleField>(
+          {lookup_start_object}, std::move(poly_access_infos)));
+    } else {
+      SetAccumulator(AddNewNode<LoadPolymorphicTaggedField>(
+          {lookup_start_object}, field_repr, std::move(poly_access_infos)));
+    }
+
+    return true;
   }
 }
 
@@ -2158,7 +2251,8 @@ bool MaglevGraphBuilder::TryBuildElementAccessOnString(
 
   ValueNode* length = AddNewNode<StringLength>({object});
   ValueNode* index = GetInt32ElementIndex(index_object);
-  AddNewNode<CheckInt32Condition>({index, length}, AssertCondition::kBelow,
+  AddNewNode<CheckInt32Condition>({index, length},
+                                  AssertCondition::kUnsignedLessThan,
                                   DeoptimizeReason::kOutOfBounds);
 
   SetAccumulator(AddNewNode<StringAt>({object, index}));
@@ -2924,6 +3018,17 @@ ValueNode* MaglevGraphBuilder::TryBuildInlinedCall(
     return nullptr;
   }
   if (function.code().object()->kind() == CodeKind::TURBOFAN) return nullptr;
+
+  // TODO(victorgomes): Support NewTarget/RegisterInput in inlined functions.
+  compiler::BytecodeArrayRef bytecode = function.shared().GetBytecodeArray();
+  if (bytecode.incoming_new_target_or_generator_register().is_valid()) {
+    return nullptr;
+  }
+  // TODO(victorgomes): Support exception handler inside inlined functions.
+  if (bytecode.handler_table_size() > 0) {
+    return nullptr;
+  }
+
   if (v8_flags.trace_maglev_inlining) {
     std::cout << "  inlining " << function.shared() << std::endl;
   }
@@ -2964,9 +3069,8 @@ ValueNode* MaglevGraphBuilder::TryBuildInlinedCall(
     if (arg_value == nullptr) arg_value = undefined_constant;
     inner_graph_builder.SetArgument(i, arg_value);
   }
-  // TODO(leszeks): Also correctly set up the closure and context slots, instead
-  // of using InitialValue.
-  inner_graph_builder.BuildRegisterFrameInitialization();
+  inner_graph_builder.BuildRegisterFrameInitialization(GetContext(),
+                                                       GetConstant(function));
   inner_graph_builder.BuildMergeStates();
   BasicBlock* inlined_prologue = inner_graph_builder.EndPrologue();
 
@@ -3036,7 +3140,8 @@ ValueNode* MaglevGraphBuilder::TryReduceStringPrototypeCharCodeAt(
   BuildCheckString(receiver);
   // And index is below length.
   ValueNode* length = AddNewNode<StringLength>({receiver});
-  AddNewNode<CheckInt32Condition>({index, length}, AssertCondition::kBelow,
+  AddNewNode<CheckInt32Condition>({index, length},
+                                  AssertCondition::kUnsignedLessThan,
                                   DeoptimizeReason::kOutOfBounds);
   return AddNewNode<BuiltinStringPrototypeCharCodeAt>({receiver, index});
 }
@@ -4935,7 +5040,7 @@ void MaglevGraphBuilder::VisitResumeGenerator() {
     ValueNode* register_size = GetInt32Constant(
         parameter_count_without_receiver() + registers.register_count());
     AddNewNode<AssertInt32>(
-        {register_size, array_length}, AssertCondition::kLessOrEqual,
+        {register_size, array_length}, AssertCondition::kLessThanEqual,
         AbortReason::kInvalidParametersAndRegistersInGenerator);
   }
 

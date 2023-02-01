@@ -3554,12 +3554,14 @@ bool CanInlineJSToWasmCall(const wasm::FunctionSig* wasm_signature) {
     return false;
   }
 
+  wasm::ValueType externRefNonNull = wasm::kWasmExternRef.AsNonNull();
   for (auto type : wasm_signature->all()) {
 #if defined(V8_TARGET_ARCH_32_BIT)
     if (type == wasm::kWasmI64) return false;
 #endif
     if (type != wasm::kWasmI32 && type != wasm::kWasmI64 &&
-        type != wasm::kWasmF32 && type != wasm::kWasmF64) {
+        type != wasm::kWasmF32 && type != wasm::kWasmF64 &&
+        type != wasm::kWasmExternRef && type != externRefNonNull) {
       return false;
     }
   }
@@ -7969,6 +7971,13 @@ Reduction JSCallReducer::ReduceDataViewAccess(Node* node, DataViewAccess access,
     // We only deal with DataViews here whose [[ByteLength]] is at least
     // {element_size}, as for all other DataViews it'll be out-of-bounds.
     JSDataViewRef dataview = m.Ref(broker()).AsJSDataView();
+
+    if (dataview.is_backed_by_rab() || dataview.is_length_tracking()) {
+      // Disable this optimization for RAB/GSAB. TODO(v8:11111): Don't bail out,
+      // instead generate code for reading the current length.
+      return NoChange();
+    }
+
     size_t length = dataview.byte_length();
     if (length < element_size) return NoChange();
 

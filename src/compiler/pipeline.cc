@@ -89,6 +89,7 @@
 #include "src/compiler/turboshaft/graph.h"
 #include "src/compiler/turboshaft/index.h"
 #include "src/compiler/turboshaft/late-escape-analysis-reducer.h"
+#include "src/compiler/turboshaft/machine-lowering-reducer.h"
 #include "src/compiler/turboshaft/machine-optimization-reducer.h"
 #include "src/compiler/turboshaft/memory-optimization.h"
 #include "src/compiler/turboshaft/optimization-phase.h"
@@ -1804,7 +1805,8 @@ struct EarlyOptimizationPhase {
     SimplifiedOperatorReducer simple_reducer(&graph_reducer, data->jsgraph(),
                                              data->broker(),
                                              BranchSemantics::kMachine);
-    RedundancyElimination redundancy_elimination(&graph_reducer, temp_zone);
+    RedundancyElimination redundancy_elimination(&graph_reducer,
+                                                 data->jsgraph(), temp_zone);
     ValueNumberingReducer value_numbering(temp_zone, data->graph()->zone());
     MachineOperatorReducer machine_reducer(
         &graph_reducer, data->jsgraph(),
@@ -1919,7 +1921,8 @@ struct LoadEliminationPhase {
         &graph_reducer, data->jsgraph(), temp_zone, BranchElimination::kEARLY);
     DeadCodeElimination dead_code_elimination(&graph_reducer, data->graph(),
                                               data->common(), temp_zone);
-    RedundancyElimination redundancy_elimination(&graph_reducer, temp_zone);
+    RedundancyElimination redundancy_elimination(&graph_reducer,
+                                                 data->jsgraph(), temp_zone);
     LoadElimination load_elimination(&graph_reducer, data->jsgraph(),
                                      temp_zone);
     CheckpointElimination checkpoint_elimination(&graph_reducer);
@@ -2106,6 +2109,19 @@ struct BuildTurboshaftPhase {
       return bailout;
     }
     return {};
+  }
+};
+
+struct TurboshaftMachineLoweringPhase {
+  DECL_PIPELINE_PHASE_CONSTANTS(TurboshaftMachineLowering)
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    turboshaft::OptimizationPhase<turboshaft::MachineLoweringReducer,
+                                  turboshaft::VariableReducer>::
+        Run(data->isolate(), &data->turboshaft_graph(), temp_zone,
+            data->node_origins(),
+            std::tuple{turboshaft::MachineLoweringReducerArgs{
+                data->isolate()->factory()}});
   }
 };
 
@@ -3146,6 +3162,10 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
     }
 
     Run<PrintTurboshaftGraphPhase>(BuildTurboshaftPhase::phase_name());
+
+    Run<TurboshaftMachineLoweringPhase>();
+    Run<PrintTurboshaftGraphPhase>(
+        TurboshaftMachineLoweringPhase::phase_name());
 
     Run<LateOptimizationPhase>();
     Run<PrintTurboshaftGraphPhase>(LateOptimizationPhase::phase_name());

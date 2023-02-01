@@ -280,14 +280,16 @@ Handle<Script> FactoryBase<Impl>::NewScriptWithId(
     raw.set_context_data(roots.undefined_value(), SKIP_WRITE_BARRIER);
     raw.set_type(Script::TYPE_NORMAL);
     raw.set_line_ends(roots.undefined_value(), SKIP_WRITE_BARRIER);
-    raw.set_eval_from_shared_or_wrapped_arguments_or_sfi_table(
-        roots.undefined_value(), SKIP_WRITE_BARRIER);
+    raw.set_eval_from_shared_or_wrapped_arguments(roots.undefined_value(),
+                                                  SKIP_WRITE_BARRIER);
     raw.set_eval_from_position(0);
     raw.set_shared_function_infos(roots.empty_weak_fixed_array(),
                                   SKIP_WRITE_BARRIER);
     raw.set_flags(0);
     raw.set_host_defined_options(roots.empty_fixed_array(), SKIP_WRITE_BARRIER);
     raw.set_source_hash(roots.undefined_value(), SKIP_WRITE_BARRIER);
+    raw.set_compiled_lazy_function_positions(roots.undefined_value(),
+                                             SKIP_WRITE_BARRIER);
 #ifdef V8_SCRIPTORMODULE_LEGACY_LIFETIME
     raw.set_script_or_modules(roots.empty_array_list());
 #endif

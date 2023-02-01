@@ -1790,6 +1790,18 @@ class WasmGraphBuildingInterface {
                                codepoints.node, decoder->position()));
   }
 
+  void StringCompare(FullDecoder* decoder, const Value& lhs, const Value& rhs,
+                     Value* result) {
+    SetAndTypeNode(result, builder_->StringCompare(
+                               lhs.node, NullCheckFor(lhs.type), rhs.node,
+                               NullCheckFor(rhs.type), decoder->position()));
+  }
+
+  void StringFromCodePoint(FullDecoder* decoder, const Value& code_point,
+                           Value* result) {
+    SetAndTypeNode(result, builder_->StringFromCodePoint(code_point.node));
+  }
+
   void Forward(FullDecoder* decoder, const Value& from, Value* to) {
     if (from.type == to->type) {
       to->node = from.node;

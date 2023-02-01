@@ -117,9 +117,7 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
     code = factory->NewCode(0, AllocationType::kOld);
   }
 
-  static constexpr bool kIsNotOffHeapTrampoline = false;
-  code->initialize_flags(kind_, builtin_, is_turbofanned_,
-                         kIsNotOffHeapTrampoline);
+  code->initialize_flags(kind_, builtin_, is_turbofanned_);
   code->set_kind_specific_flags(kind_specific_flags_, kRelaxedStore);
 
   // Basic block profiling data for builtins is stored in the JS heap rather
@@ -157,11 +155,10 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
     InstructionStream raw_istream = *instruction_stream;
     DisallowGarbageCollection no_gc;
 
-    raw_istream.set_raw_instruction_size(code_desc_.instruction_size());
-    raw_istream.set_raw_metadata_size(code_desc_.metadata_size());
+    raw_istream.set_instruction_size(code_desc_.instruction_size());
+    raw_istream.set_metadata_size(code_desc_.metadata_size());
     raw_istream.set_relocation_info(*reloc_info);
-    raw_istream.initialize_flags(kind_, is_turbofanned_, stack_slots_,
-                                 kIsNotOffHeapTrampoline);
+    raw_istream.initialize_flags(kind_, is_turbofanned_, stack_slots_);
     raw_istream.set_builtin_id(builtin_);
     // This might impact direct concurrent reads from TF if we are resetting
     // this field. We currently assume it's immutable thus a relaxed read (after
@@ -239,7 +236,7 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
   if (V8_UNLIKELY(profiler_data_ && v8_flags.turbo_profiling_verbose)) {
 #ifdef ENABLE_DISASSEMBLER
     std::ostringstream os;
-    instruction_stream->Disassemble(nullptr, os, isolate_);
+    code->Disassemble(nullptr, os, isolate_);
     if (!on_heap_profiler_data.is_null()) {
       Handle<String> disassembly =
           isolate_->factory()->NewStringFromAsciiChecked(os.str().c_str(),
@@ -1512,14 +1509,16 @@ Handle<Script> Factory::CloneScript(Handle<Script> script) {
     new_script.set_context_data(old_script.context_data());
     new_script.set_type(old_script.type());
     new_script.set_line_ends(*undefined_value(), SKIP_WRITE_BARRIER);
-    new_script.set_eval_from_shared_or_wrapped_arguments_or_sfi_table(
-        script->eval_from_shared_or_wrapped_arguments_or_sfi_table());
+    new_script.set_eval_from_shared_or_wrapped_arguments(
+        script->eval_from_shared_or_wrapped_arguments());
     new_script.set_shared_function_infos(*empty_weak_fixed_array(),
                                          SKIP_WRITE_BARRIER);
     new_script.set_eval_from_position(old_script.eval_from_position());
     new_script.set_flags(old_script.flags());
     new_script.set_host_defined_options(old_script.host_defined_options());
     new_script.set_source_hash(*undefined_value(), SKIP_WRITE_BARRIER);
+    new_script.set_compiled_lazy_function_positions(*undefined_value(),
+                                                    SKIP_WRITE_BARRIER);
 #ifdef V8_SCRIPTORMODULE_LEGACY_LIFETIME
     new_script.set_script_or_modules(*list);
 #endif
@@ -2029,6 +2028,7 @@ Handle<Map> Factory::NewMap(InstanceType type, int instance_size,
                             ElementsKind elements_kind, int inobject_properties,
                             AllocationType allocation_type) {
   static_assert(LAST_JS_OBJECT_TYPE == LAST_TYPE);
+  DCHECK(!InstanceTypeChecker::UniqueMapOfInstanceType(type).has_value());
   DCHECK_IMPLIES(InstanceTypeChecker::IsJSObject(type) &&
                      !Map::CanHaveFastTransitionableElementsKind(type),
                  IsDictionaryElementsKind(elements_kind) ||
@@ -2487,10 +2487,8 @@ Handle<Code> Factory::NewOffHeapTrampolineFor(Handle<Code> code,
   const int no_flags = 0;
   Handle<Code> off_heap_trampoline = NewCode(no_flags, AllocationType::kOld);
 
-  const bool set_is_off_heap_trampoline = true;
   off_heap_trampoline->initialize_flags(code->kind(), code->builtin_id(),
-                                        code->is_turbofanned(),
-                                        set_is_off_heap_trampoline);
+                                        code->is_turbofanned());
   off_heap_trampoline->set_kind_specific_flags(
       code->kind_specific_flags(kRelaxedLoad), kRelaxedStore);
   off_heap_trampoline->set_code_entry_point(isolate(),
@@ -2770,7 +2768,8 @@ Handle<JSArray> Factory::NewJSArrayForTemplateLiteralArray(
   Handle<JSArray> raw_object =
       NewJSArrayWithElements(raw_strings, PACKED_ELEMENTS,
                              raw_strings->length(), AllocationType::kOld);
-  JSObject::SetIntegrityLevel(raw_object, FROZEN, kThrowOnError).ToChecked();
+  JSObject::SetIntegrityLevel(isolate(), raw_object, FROZEN, kThrowOnError)
+      .ToChecked();
 
   Handle<NativeContext> native_context = isolate()->native_context();
   Handle<TemplateLiteralObject> template_object =
@@ -3361,12 +3360,6 @@ Handle<SharedFunctionInfo> Factory::NewSharedFunctionInfoForBuiltin(
   Handle<SharedFunctionInfo> shared = NewSharedFunctionInfo(
       maybe_name, MaybeHandle<InstructionStream>(), builtin, kind);
   return shared;
-}
-
-Handle<SharedFunctionInfo> Factory::NewSharedFunctionInfoForWebSnapshot() {
-  return NewSharedFunctionInfo(empty_string(), MaybeHandle<InstructionStream>(),
-                               Builtin::kNoBuiltinId,
-                               FunctionKind::kNormalFunction);
 }
 
 int Factory::NumberToStringCacheHash(Smi number) {

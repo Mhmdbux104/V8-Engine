@@ -256,7 +256,7 @@ Heap::Heap()
 
 Heap::~Heap() = default;
 
-size_t Heap::MaxReserved() {
+size_t Heap::MaxReserved() const {
   const size_t kMaxNewLargeObjectSpaceSize = max_semi_space_size_;
   return static_cast<size_t>(2 * max_semi_space_size_ +
                              kMaxNewLargeObjectSpaceSize +
@@ -368,7 +368,7 @@ size_t Heap::Capacity() {
   return NewSpaceCapacity() + OldGenerationCapacity();
 }
 
-size_t Heap::OldGenerationCapacity() {
+size_t Heap::OldGenerationCapacity() const {
   if (!HasBeenSetUp()) return 0;
   PagedSpaceIterator spaces(this);
   size_t total = 0;
@@ -452,7 +452,7 @@ size_t Heap::Available() {
   return total;
 }
 
-bool Heap::CanExpandOldGeneration(size_t size) {
+bool Heap::CanExpandOldGeneration(size_t size) const {
   if (force_oom_ || force_gc_on_next_allocation_) return false;
   if (OldGenerationCapacity() + size > max_old_generation_size()) return false;
   // The OldGenerationCapacity does not account compaction spaces used
@@ -478,7 +478,7 @@ bool Heap::CanExpandOldGenerationBackground(LocalHeap* local_heap,
          memory_allocator()->Size() + size <= MaxReserved();
 }
 
-bool Heap::CanPromoteYoungAndExpandOldGeneration(size_t size) {
+bool Heap::CanPromoteYoungAndExpandOldGeneration(size_t size) const {
   size_t new_space_capacity = NewSpaceCapacity();
   size_t new_lo_space_capacity = new_lo_space_ ? new_lo_space_->Size() : 0;
 
@@ -494,7 +494,7 @@ bool Heap::HasBeenSetUp() const {
 
 GarbageCollector Heap::SelectGarbageCollector(AllocationSpace space,
                                               GarbageCollectionReason gc_reason,
-                                              const char** reason) {
+                                              const char** reason) const {
   if (gc_reason == GarbageCollectionReason::kFinalizeMinorMC) {
     DCHECK(new_space());
     *reason = "finalize MinorMC";
@@ -1299,7 +1299,6 @@ void Heap::GarbageCollectionEpilogueInSafepoint(GarbageCollector collector) {
 
   if (v8_flags.print_global_handles) isolate_->global_handles()->Print();
   if (v8_flags.print_handles) PrintHandles();
-  if (v8_flags.code_stats) ReportCodeStatistics("After GC");
   if (v8_flags.check_handle_count) CheckHandleCount();
 #endif
 
@@ -1378,6 +1377,7 @@ void Heap::GarbageCollectionEpilogue(GarbageCollector collector) {
 
 #ifdef DEBUG
   ReportStatisticsAfterGC();
+  if (v8_flags.code_stats) ReportCodeStatistics("After GC");
 #endif  // DEBUG
 
   last_gc_time_ = MonotonicallyIncreasingTimeInMs();
@@ -1620,6 +1620,24 @@ Heap::DevToolsTraceEventScope::~DevToolsTraceEventScope() {
                    heap_->SizeOfObjects());
 }
 
+namespace {
+
+template <typename Callback>
+void InvokeExternalCallbacks(Isolate* isolate, Callback callback) {
+  AllowGarbageCollection allow_gc;
+  AllowJavascriptExecution allow_js(isolate);
+  // Temporary override any embedder stack state as callbacks may create
+  // their own state on the stack and recursively trigger GC.
+  EmbedderStackStateScope embedder_scope(
+      isolate->heap(), EmbedderStackStateScope::kExplicitInvocation,
+      StackState::kMayContainHeapPointers);
+  VMState<EXTERNAL> callback_state(isolate);
+
+  callback();
+}
+
+}  // namespace
+
 bool Heap::CollectGarbage(AllocationSpace space,
                           GarbageCollectionReason gc_reason,
                           const v8::GCCallbackFlags gc_callback_flags) {
@@ -1645,11 +1663,9 @@ bool Heap::CollectGarbage(AllocationSpace space,
 
   DCHECK(AllowGarbageCollection::IsAllowed());
 
-  GarbageCollector collector;
   const char* collector_reason = nullptr;
-
-  collector = SelectGarbageCollector(space, gc_reason, &collector_reason);
-
+  const GarbageCollector collector =
+      SelectGarbageCollector(space, gc_reason, &collector_reason);
   current_or_last_garbage_collector_ = collector;
 
   if (collector == GarbageCollector::MARK_COMPACTOR &&
@@ -1657,29 +1673,27 @@ bool Heap::CollectGarbage(AllocationSpace space,
     CollectGarbage(NEW_SPACE, GarbageCollectionReason::kFinalizeMinorMC);
   }
 
-  // Ensure that all pending phantom callbacks are invoked.
-  isolate()->global_handles()->InvokeSecondPassPhantomCallbacks();
+  const GCType gc_type = GetGCTypeFromGarbageCollector(collector);
 
-  GCType gc_type = GetGCTypeFromGarbageCollector(collector);
-  {
-    GCCallbacksScope scope(this);
-    // Temporary override any embedder stack state as callbacks may create
-    // their own state on the stack and recursively trigger GC.
-    EmbedderStackStateScope embedder_scope(
-        this, EmbedderStackStateScope::kExplicitInvocation,
-        StackState::kMayContainHeapPointers);
-    if (scope.CheckReenter()) {
-      AllowGarbageCollection allow_gc;
-      AllowJavascriptExecution allow_js(isolate());
-      TRACE_GC(tracer(), GCTracer::Scope::HEAP_EXTERNAL_PROLOGUE);
-      VMState<EXTERNAL> callback_state(isolate_);
-      HandleScope handle_scope(isolate_);
-      CallGCPrologueCallbacks(gc_type, kNoGCCallbackFlags);
-    }
-  }
+  // Prologue callbacks. These callbacks may trigger GC themselves and thus
+  // cannot be related exactly to garbage collection cycles.
+  //
+  // GCTracer scopes are managed by callees.
+  InvokeExternalCallbacks(isolate(), [this, gc_callback_flags, gc_type]() {
+    // Ensure that all pending phantom callbacks are invoked.
+    isolate()->global_handles()->InvokeSecondPassPhantomCallbacks();
 
-  // Part 2: The main garbage collection phase.
+    // Prologue callbacks registered with Heap.
+    CallGCPrologueCallbacks(gc_type, gc_callback_flags,
+                            GCTracer::Scope::HEAP_EXTERNAL_PROLOGUE);
+  });
+
+  // The main garbage collection phase.
   DisallowGarbageCollection no_gc_during_gc;
+
+  if (force_shared_gc_with_empty_stack_for_testing_) {
+    embedder_stack_state_ = StackState::kNoHeapPointers;
+  }
 
   size_t freed_global_handles = 0;
   size_t committed_memory_before = collector == GarbageCollector::MARK_COMPACTOR
@@ -1692,21 +1706,13 @@ bool Heap::CollectGarbage(AllocationSpace space,
         this, IsYoungGenerationCollector(collector) ? "MinorGC" : "MajorGC",
         GarbageCollectionReasonToString(gc_reason));
 
-    if (cpp_heap()) {
-      if (collector == GarbageCollector::MARK_COMPACTOR ||
-          (collector == GarbageCollector::MINOR_MARK_COMPACTOR &&
-           CppHeap::From(cpp_heap())->generational_gc_supported())) {
-        // CppHeap needs a stack marker at the top of all entry points to allow
-        // deterministic passes over the stack. E.g., a verifier that should
-        // only find a subset of references of the marker.
-        //
-        // TODO(chromium:1056170): Consider adding a component that keeps track
-        // of relevant GC stack regions where interesting pointers can be found.
-        static_cast<v8::internal::CppHeap*>(cpp_heap())
-            ->SetStackEndOfCurrentGC(
-                v8::base::Stack::GetCurrentStackPosition());
-      }
-    }
+    // We need a stack marker at the top of all entry points to allow
+    // deterministic passes over the stack. E.g., a verifier that should only
+    // find a subset of references of the marker.
+    //
+    // TODO(chromium:1056170): Consider adding a component that keeps track
+    // of relevant GC stack regions where interesting pointers can be found.
+    stack().SetMarkerToCurrentStackPosition();
 
     GarbageCollectionPrologue(gc_reason, gc_callback_flags);
     {
@@ -1777,31 +1783,18 @@ bool Heap::CollectGarbage(AllocationSpace space,
     }
   }
 
-  // Part 3: Invoke all callbacks which should happen after the actual garbage
-  // collection is triggered. Note that these callbacks may trigger another
-  // garbage collection since they may allocate.
+  // Epilogue callbacks. These callbacks may trigger GC themselves and thus
+  // cannot be related exactly to garbage collection cycles.
+  //
+  // GCTracer scopes are managed by callees.
+  InvokeExternalCallbacks(isolate(), [this, gc_callback_flags, gc_type]() {
+    // Epilogue callbacks registered with Heap.
+    CallGCEpilogueCallbacks(gc_type, gc_callback_flags,
+                            GCTracer::Scope::HEAP_EXTERNAL_EPILOGUE);
 
-  {
-    TRACE_GC(tracer(), GCTracer::Scope::HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES);
-    {
-      AllowGarbageCollection allow_gc;
-      AllowJavascriptExecution allow_js(isolate());
-      isolate_->global_handles()->PostGarbageCollectionProcessing(
-          collector, gc_callback_flags);
-    }
-  }
-
-  {
-    GCCallbacksScope scope(this);
-    if (scope.CheckReenter()) {
-      AllowGarbageCollection allow_gc;
-      AllowJavascriptExecution allow_js(isolate());
-      TRACE_GC(tracer(), GCTracer::Scope::HEAP_EXTERNAL_EPILOGUE);
-      VMState<EXTERNAL> callback_state(isolate_);
-      HandleScope handle_scope(isolate_);
-      CallGCEpilogueCallbacks(gc_type, gc_callback_flags);
-    }
-  }
+    isolate()->global_handles()->PostGarbageCollectionProcessing(
+        gc_callback_flags);
+  });
 
   if (collector == GarbageCollector::MARK_COMPACTOR &&
       (gc_callback_flags & (kGCCallbackFlagForced |
@@ -1906,13 +1899,14 @@ void Heap::StartIncrementalMarking(int gc_flags,
   }
 }
 
-void Heap::CompleteSweepingFull() {
-  EnsureSweepingCompleted(SweepingForcedFinalizationMode::kUnifiedHeap);
-
-  if (array_buffer_sweeper()->sweeping_in_progress()) {
+namespace {
+void CompleteArrayBufferSweeping(Heap* heap) {
+  auto* array_buffer_sweeper = heap->array_buffer_sweeper();
+  if (array_buffer_sweeper->sweeping_in_progress()) {
+    auto* tracer = heap->tracer();
     GCTracer::Scope::ScopeId scope_id;
 
-    switch (tracer()->GetCurrentCollector()) {
+    switch (tracer->GetCurrentCollector()) {
       case GarbageCollector::MINOR_MARK_COMPACTOR:
         scope_id = GCTracer::Scope::MINOR_MC_COMPLETE_SWEEP_ARRAY_BUFFERS;
         break;
@@ -1923,9 +1917,14 @@ void Heap::CompleteSweepingFull() {
         scope_id = GCTracer::Scope::MC_COMPLETE_SWEEP_ARRAY_BUFFERS;
     }
 
-    TRACE_GC_EPOCH(tracer(), scope_id, ThreadKind::kMain);
-    array_buffer_sweeper()->EnsureFinished();
+    TRACE_GC_EPOCH(tracer, scope_id, ThreadKind::kMain);
+    array_buffer_sweeper->EnsureFinished();
   }
+}
+}  // namespace
+
+void Heap::CompleteSweepingFull() {
+  EnsureSweepingCompleted(SweepingForcedFinalizationMode::kUnifiedHeap);
 
   DCHECK(!sweeping_in_progress());
   DCHECK_IMPLIES(cpp_heap(),
@@ -2238,8 +2237,7 @@ size_t Heap::PerformGarbageCollection(GarbageCollector collector,
 
           if (collector == GarbageCollector::MARK_COMPACTOR) {
             Sweeper* const client_sweeper = client->heap()->sweeper();
-            client_sweeper->ParallelIteratePromotedPagesForRememberedSets();
-            client_sweeper->WaitForPromotedPagesIteration();
+            client_sweeper->ContributeAndWaitForPromotedPagesIteration();
           }
           HeapVerifier::VerifyHeapIfEnabled(client->heap());
         });
@@ -2263,15 +2261,17 @@ size_t Heap::PerformGarbageCollection(GarbageCollector collector,
     Scavenge();
   }
 
-  DCHECK_IMPLIES(collector == GarbageCollector::MINOR_MARK_COMPACTOR,
+  DCHECK_IMPLIES(collector == GarbageCollector::MINOR_MARK_COMPACTOR &&
+                     !ShouldReduceMemory() && v8_flags.concurrent_sweeping,
                  !pretenuring_handler_.HasPretenuringFeedback());
-  if (collector != GarbageCollector::MINOR_MARK_COMPACTOR)
+  if (collector != GarbageCollector::MINOR_MARK_COMPACTOR ||
+      pretenuring_handler_.HasPretenuringFeedback())
     pretenuring_handler_.ProcessPretenuringFeedback();
 
   UpdateSurvivalStatistics(static_cast<int>(start_young_generation_size));
   ConfigureInitialOldGenerationSize();
 
-  if (collector != GarbageCollector::MARK_COMPACTOR) {
+  if (collector == GarbageCollector::SCAVENGER) {
     // Objects that died in the new space might have been accounted
     // as bytes marked ahead of schedule by the incremental marker.
     incremental_marking()->UpdateMarkedBytesAfterScavenge(
@@ -2414,6 +2414,8 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
 }
 
 void Heap::CompleteSweepingYoung() {
+  CompleteArrayBufferSweeping(this);
+
   // If sweeping is in progress and there are no sweeper tasks running, finish
   // the sweeping here, to avoid having to pause and resume during the young
   // generation GC.
@@ -2421,24 +2423,6 @@ void Heap::CompleteSweepingYoung() {
 
   if (v8_flags.minor_mc && sweeping_in_progress()) {
     PauseSweepingAndEnsureYoungSweepingCompleted();
-  }
-
-  if (array_buffer_sweeper()->sweeping_in_progress()) {
-    GCTracer::Scope::ScopeId scope_id;
-
-    switch (tracer()->GetCurrentCollector()) {
-      case GarbageCollector::MINOR_MARK_COMPACTOR:
-        scope_id = GCTracer::Scope::MINOR_MC_COMPLETE_SWEEP_ARRAY_BUFFERS;
-        break;
-      case GarbageCollector::SCAVENGER:
-        scope_id = GCTracer::Scope::SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS;
-        break;
-      case GarbageCollector::MARK_COMPACTOR:
-        scope_id = GCTracer::Scope::MC_COMPLETE_SWEEP_ARRAY_BUFFERS;
-    }
-
-    TRACE_GC_EPOCH(tracer(), scope_id, ThreadKind::kMain);
-    array_buffer_sweeper()->EnsureFinished();
   }
 
 #if defined(CPPGC_YOUNG_GENERATION)
@@ -2534,14 +2518,30 @@ void Heap::RecomputeLimits(GarbageCollector collector) {
   }
 }
 
-void Heap::CallGCPrologueCallbacks(GCType gc_type, GCCallbackFlags flags) {
-  RCS_SCOPE(isolate(), RuntimeCallCounterId::kGCPrologueCallback);
-  gc_prologue_callbacks_.Invoke(gc_type, flags);
+void Heap::CallGCPrologueCallbacks(GCType gc_type, GCCallbackFlags flags,
+                                   GCTracer::Scope::ScopeId scope_id) {
+  if (gc_prologue_callbacks_.IsEmpty()) return;
+
+  GCCallbacksScope scope(this);
+  if (scope.CheckReenter()) {
+    RCS_SCOPE(isolate(), RuntimeCallCounterId::kGCPrologueCallback);
+    TRACE_GC(tracer(), scope_id);
+    HandleScope handle_scope(isolate());
+    gc_prologue_callbacks_.Invoke(gc_type, flags);
+  }
 }
 
-void Heap::CallGCEpilogueCallbacks(GCType gc_type, GCCallbackFlags flags) {
-  RCS_SCOPE(isolate(), RuntimeCallCounterId::kGCEpilogueCallback);
-  gc_epilogue_callbacks_.Invoke(gc_type, flags);
+void Heap::CallGCEpilogueCallbacks(GCType gc_type, GCCallbackFlags flags,
+                                   GCTracer::Scope::ScopeId scope_id) {
+  if (gc_epilogue_callbacks_.IsEmpty()) return;
+
+  GCCallbacksScope scope(this);
+  if (scope.CheckReenter()) {
+    RCS_SCOPE(isolate(), RuntimeCallCounterId::kGCEpilogueCallback);
+    TRACE_GC(tracer(), scope_id);
+    HandleScope handle_scope(isolate());
+    gc_epilogue_callbacks_.Invoke(gc_type, flags);
+  }
 }
 
 void Heap::MarkCompact() {
@@ -3808,7 +3808,7 @@ void Heap::ReduceNewSpaceSize() {
 
 size_t Heap::NewSpaceSize() { return new_space() ? new_space()->Size() : 0; }
 
-size_t Heap::NewSpaceCapacity() {
+size_t Heap::NewSpaceCapacity() const {
   return new_space() ? new_space()->Capacity() : 0;
 }
 
@@ -3826,25 +3826,17 @@ void Heap::FinalizeIncrementalMarkingAtomically(
 }
 
 void Heap::InvokeIncrementalMarkingPrologueCallbacks() {
-  GCCallbacksScope scope(this);
-  if (scope.CheckReenter()) {
-    AllowGarbageCollection allow_allocation;
-    TRACE_GC(tracer(), GCTracer::Scope::MC_INCREMENTAL_EXTERNAL_PROLOGUE);
-    VMState<EXTERNAL> state(isolate_);
-    HandleScope handle_scope(isolate_);
-    CallGCPrologueCallbacks(kGCTypeIncrementalMarking, kNoGCCallbackFlags);
-  }
+  AllowGarbageCollection allow_allocation;
+  VMState<EXTERNAL> state(isolate_);
+  CallGCPrologueCallbacks(kGCTypeIncrementalMarking, kNoGCCallbackFlags,
+                          GCTracer::Scope::MC_INCREMENTAL_EXTERNAL_PROLOGUE);
 }
 
 void Heap::InvokeIncrementalMarkingEpilogueCallbacks() {
-  GCCallbacksScope scope(this);
-  if (scope.CheckReenter()) {
-    AllowGarbageCollection allow_allocation;
-    TRACE_GC(tracer(), GCTracer::Scope::MC_INCREMENTAL_EXTERNAL_EPILOGUE);
-    VMState<EXTERNAL> state(isolate_);
-    HandleScope handle_scope(isolate_);
-    CallGCEpilogueCallbacks(kGCTypeIncrementalMarking, kNoGCCallbackFlags);
-  }
+  AllowGarbageCollection allow_allocation;
+  VMState<EXTERNAL> state(isolate_);
+  CallGCEpilogueCallbacks(kGCTypeIncrementalMarking, kNoGCCallbackFlags,
+                          GCTracer::Scope::MC_INCREMENTAL_EXTERNAL_EPILOGUE);
 }
 
 void Heap::NotifyObjectLayoutChange(
@@ -4138,7 +4130,7 @@ void Heap::MemoryPressureNotification(MemoryPressureLevel level,
 }
 
 void Heap::EagerlyFreeExternalMemory() {
-  array_buffer_sweeper()->EnsureFinished();
+  CompleteArrayBufferSweeping(this);
   memory_allocator()->unmapper()->EnsureUnmappingCompleted();
 }
 
@@ -4689,10 +4681,11 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
     v->Synchronize(VisitorSynchronization::kGlobalHandles);
 
     if (!options.contains(SkipRoot::kStack)) {
-      StackState stack_state = options.contains(SkipRoot::kConservativeStack)
-                                   ? StackState::kNoHeapPointers
-                                   : StackState::kMayContainHeapPointers;
-      IterateStackRoots(v, stack_state);
+      ScanStackMode stack_mode =
+          options.contains(SkipRoot::kConservativeStack) ? ScanStackMode::kNone
+          : options.contains(SkipRoot::kTopOfStack) ? ScanStackMode::kFromMarker
+                                                    : ScanStackMode::kComplete;
+      IterateStackRoots(v, stack_mode);
       v->Synchronize(VisitorSynchronization::kStackRoots);
     }
 
@@ -4824,9 +4817,9 @@ void Heap::IterateRootsIncludingClients(RootVisitor* v,
   }
 }
 
-void Heap::IterateRootsFromStackIncludingClients(RootVisitor* v,
-                                                 StackState stack_state) {
-  IterateStackRoots(v, stack_state);
+void Heap::IterateStackRootsIncludingClients(RootVisitor* v,
+                                             ScanStackMode stack_mode) {
+  IterateStackRoots(v, stack_mode);
 
   if (isolate()->is_shared_heap_isolate()) {
     ClientRootVisitor client_root_visitor(v);
@@ -4834,7 +4827,7 @@ void Heap::IterateRootsFromStackIncludingClients(RootVisitor* v,
         [v = &client_root_visitor](Isolate* client) {
           // TODO(v8:13257): We cannot run CSS on client isolates now, as the
           // stack markers will not be correct.
-          client->heap()->IterateStackRoots(v, StackState::kNoHeapPointers);
+          client->heap()->IterateStackRoots(v, ScanStackMode::kNone);
         });
   }
 }
@@ -4862,14 +4855,18 @@ void Heap::IterateBuiltins(RootVisitor* v) {
   static_assert(Builtins::AllBuiltinsAreIsolateIndependent());
 }
 
-void Heap::IterateStackRoots(RootVisitor* v, StackState stack_state) {
+void Heap::IterateStackRoots(RootVisitor* v, ScanStackMode stack_mode) {
   isolate_->Iterate(v);
 
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
-  if (stack_state == StackState::kNoHeapPointers || !IsGCWithStack()) return;
+  if (stack_mode == ScanStackMode::kNone || !IsGCWithStack()) return;
 
   ConservativeStackVisitor stack_visitor(isolate_, v);
-  stack().IteratePointers(&stack_visitor);
+  if (stack_mode == ScanStackMode::kComplete) {
+    stack().IteratePointers(&stack_visitor);
+  } else {
+    stack().IteratePointersUntilMarker(&stack_visitor);
+  }
 #endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 }
 
@@ -4907,6 +4904,13 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints) {
       }
       max_semi_space_size_ =
           SemiSpaceSizeFromYoungGenerationSize(young_generation_size);
+    }
+    if (v8_flags.minor_mc) {
+      // The conditions above this one assume a new space implementation
+      // consisting of two equally sized semi spaces. If MinorMC is used, new
+      // space contains only a single space. Thus max size can be doubled
+      // without regressing memory.
+      max_semi_space_size_ *= 2;
     }
     if (v8_flags.stress_compaction) {
       // This will cause more frequent GCs when stressing.
@@ -5109,7 +5113,7 @@ void Heap::RecordStats(HeapStats* stats, bool take_snapshot) {
     GetFromRingBuffer(stats->last_few_messages);
 }
 
-size_t Heap::OldGenerationSizeOfObjects() {
+size_t Heap::OldGenerationSizeOfObjects() const {
   PagedSpaceIterator spaces(this);
   size_t total = 0;
   for (PagedSpace* space = spaces.Next(); space != nullptr;
@@ -5126,15 +5130,15 @@ size_t Heap::EmbedderSizeOfObjects() const {
   return cpp_heap_ ? CppHeap::From(cpp_heap_)->used_size() : 0;
 }
 
-size_t Heap::GlobalSizeOfObjects() {
+size_t Heap::GlobalSizeOfObjects() const {
   return OldGenerationSizeOfObjects() + EmbedderSizeOfObjects();
 }
 
-uint64_t Heap::AllocatedExternalMemorySinceMarkCompact() {
+uint64_t Heap::AllocatedExternalMemorySinceMarkCompact() const {
   return external_memory_.AllocatedSinceMarkCompact();
 }
 
-bool Heap::AllocationLimitOvershotByLargeMargin() {
+bool Heap::AllocationLimitOvershotByLargeMargin() const {
   // This guards against too eager finalization in small heaps.
   // The number is chosen based on v8.browsing_mobile on Nexus 7v2.
   constexpr size_t kMarginForSmallHeaps = 32u * MB;
@@ -5841,6 +5845,13 @@ void Heap::StartTearDown() {
   FreeMainThreadSharedLinearAllocationAreas();
 }
 
+void Heap::ForceSharedGCWithEmptyStackForTesting() {
+  // No mutex or atomics as this variable is always set from only a single
+  // thread before invoking a shared GC. The shared GC then resets the flag
+  // while the initiating thread is guaranteed to wait on a condition variable.
+  force_shared_gc_with_empty_stack_for_testing_ = true;
+}
+
 void Heap::TearDownWithSharedHeap() {
   DCHECK_EQ(gc_state(), TEAR_DOWN);
 
@@ -6314,7 +6325,7 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
 
     void VisitCodeTarget(InstructionStream host, RelocInfo* rinfo) final {
       InstructionStream target =
-          InstructionStream::GetCodeFromTargetAddress(rinfo->target_address());
+          InstructionStream::FromTargetAddress(rinfo->target_address());
       MarkHeapObject(target);
     }
     void VisitEmbeddedPointer(InstructionStream host, RelocInfo* rinfo) final {
@@ -6820,7 +6831,7 @@ void Heap::CreateObjectStats() {
   }
 }
 
-Map Heap::GcSafeMapOfCodeSpaceObject(HeapObject object) {
+Map Heap::GcSafeMapOfHeapObject(HeapObject object) {
   PtrComprCageBase cage_base(isolate());
   MapWord map_word = object.map_word(cage_base, kRelaxedLoad);
   if (map_word.IsForwardingAddress()) {
@@ -6829,45 +6840,52 @@ Map Heap::GcSafeMapOfCodeSpaceObject(HeapObject object) {
   return map_word.ToMap();
 }
 
-CodeLookupResult Heap::GcSafeCastToCode(HeapObject object,
-                                        Address inner_pointer) {
-  InstructionStream code = InstructionStream::unchecked_cast(object);
-  DCHECK(!code.is_null());
-  DCHECK(GcSafeCodeContains(code, inner_pointer));
-  return CodeLookupResult{code};
+GcSafeCode Heap::GcSafeGetCodeFromInstructionStream(
+    HeapObject instruction_stream, Address inner_pointer) {
+  InstructionStream istream =
+      InstructionStream::unchecked_cast(instruction_stream);
+  DCHECK(!istream.is_null());
+  DCHECK(GcSafeInstructionStreamContains(istream, inner_pointer));
+  return GcSafeCode::unchecked_cast(istream.raw_code(kAcquireLoad));
 }
 
-bool Heap::GcSafeCodeContains(InstructionStream code, Address addr) {
-  Map map = GcSafeMapOfCodeSpaceObject(code);
-  DCHECK(map == ReadOnlyRoots(this).instruction_stream_map());
-  Builtin maybe_builtin =
+bool Heap::GcSafeInstructionStreamContains(InstructionStream instruction_stream,
+                                           Address addr) {
+  Map map = GcSafeMapOfHeapObject(instruction_stream);
+  DCHECK_EQ(map, ReadOnlyRoots(this).instruction_stream_map());
+
+  Builtin builtin_lookup_result =
       OffHeapInstructionStream::TryLookupCode(isolate(), addr);
-  if (Builtins::IsBuiltinId(maybe_builtin) &&
-      code.builtin_id() == maybe_builtin) {
-    return true;
+  if (Builtins::IsBuiltinId(builtin_lookup_result)) {
+    // Builtins don't have InstructionStream objects.
+    DCHECK(!Builtins::IsBuiltinId(instruction_stream.builtin_id()));
+    return false;
   }
-  Address start = code.address();
-  Address end = code.address() + code.SizeFromMap(map);
+
+  Address start = instruction_stream.address();
+  Address end = start + instruction_stream.SizeFromMap(map);
   return start <= addr && addr < end;
 }
 
-CodeLookupResult Heap::GcSafeFindCodeForInnerPointer(
-    Address inner_pointer, bool die_on_unsuccessful_lookup) {
+base::Optional<GcSafeCode> Heap::GcSafeTryFindCodeForInnerPointer(
+    Address inner_pointer) {
   Builtin maybe_builtin =
       OffHeapInstructionStream::TryLookupCode(isolate(), inner_pointer);
   if (Builtins::IsBuiltinId(maybe_builtin)) {
-    return CodeLookupResult{isolate()->builtins()->code(maybe_builtin)};
+    return GcSafeCode::cast(isolate()->builtins()->code(maybe_builtin));
   }
 
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
     Address start = tp_heap_->GetObjectFromInnerPointer(inner_pointer);
-    return GcSafeCastToCode(HeapObject::FromAddress(start), inner_pointer);
+    return GcSafeGetCodeFromInstructionStream(HeapObject::FromAddress(start),
+                                              inner_pointer);
   }
 
   // Check if the inner pointer points into a large object chunk.
   LargePage* large_page = code_lo_space()->FindPage(inner_pointer);
   if (large_page != nullptr) {
-    return GcSafeCastToCode(large_page->GetObject(), inner_pointer);
+    return GcSafeGetCodeFromInstructionStream(large_page->GetObject(),
+                                              inner_pointer);
   }
 
   if (V8_LIKELY(code_space()->Contains(inner_pointer))) {
@@ -6878,59 +6896,54 @@ CodeLookupResult Heap::GcSafeFindCodeForInnerPointer(
     Address start =
         page->GetCodeObjectRegistry()->GetCodeObjectStartFromInnerAddress(
             inner_pointer);
-    return GcSafeCastToCode(HeapObject::FromAddress(start), inner_pointer);
+    return GcSafeGetCodeFromInstructionStream(HeapObject::FromAddress(start),
+                                              inner_pointer);
   }
 
-  if (!die_on_unsuccessful_lookup) return {};
-
-  // Put useful info on the stack for debugging and crash the process.
-
-  // TODO(1241665): Remove once the issue is solved.
-  CodeRange* code_range = CodeRange::GetProcessWideCodeRange();
-  void* code_range_embedded_blob_code_copy =
-      code_range ? code_range->embedded_blob_code_copy() : nullptr;
-  Address flags = (isolate()->is_short_builtin_calls_enabled() ? 1 : 0) |
-                  (code_range ? 2 : 0) |
-                  static_cast<Address>(max_old_generation_size());
-
-  isolate()->PushParamsAndDie(
-      reinterpret_cast<void*>(inner_pointer),
-      const_cast<uint8_t*>(isolate()->embedded_blob_code()),
-      const_cast<uint8_t*>(Isolate::CurrentEmbeddedBlobCode()),
-      code_range_embedded_blob_code_copy,
-      reinterpret_cast<void*>(Isolate::CurrentEmbeddedBlobCodeSize()),
-      reinterpret_cast<void*>(flags));
-
-  UNREACHABLE();
+  return {};
 }
 
-CodeLookupResult Heap::GcSafeFindCodeForInnerPointerForPrinting(
+Code Heap::FindCodeForInnerPointer(Address inner_pointer) {
+  return GcSafeFindCodeForInnerPointer(inner_pointer).UnsafeCastToCode();
+}
+
+GcSafeCode Heap::GcSafeFindCodeForInnerPointer(Address inner_pointer) {
+  base::Optional<GcSafeCode> maybe_code =
+      GcSafeTryFindCodeForInnerPointer(inner_pointer);
+  if (V8_UNLIKELY(!maybe_code.has_value())) {
+    // Put useful info on the stack for debugging and crash the process.
+
+    // TODO(1241665): Remove once the issue is solved.
+    CodeRange* code_range = CodeRange::GetProcessWideCodeRange();
+    void* code_range_embedded_blob_code_copy =
+        code_range ? code_range->embedded_blob_code_copy() : nullptr;
+    Address flags = (isolate()->is_short_builtin_calls_enabled() ? 1 : 0) |
+                    (code_range ? 2 : 0) |
+                    static_cast<Address>(max_old_generation_size());
+
+    isolate()->PushParamsAndDie(
+        reinterpret_cast<void*>(inner_pointer),
+        const_cast<uint8_t*>(isolate()->embedded_blob_code()),
+        const_cast<uint8_t*>(Isolate::CurrentEmbeddedBlobCode()),
+        code_range_embedded_blob_code_copy,
+        reinterpret_cast<void*>(Isolate::CurrentEmbeddedBlobCodeSize()),
+        reinterpret_cast<void*>(flags));
+
+    UNREACHABLE();
+  }
+
+  return GcSafeCode::unchecked_cast(maybe_code.value());
+}
+
+base::Optional<Code> Heap::TryFindCodeForInnerPointerForPrinting(
     Address inner_pointer) {
   if (InSpaceSlow(inner_pointer, i::CODE_SPACE) ||
       InSpaceSlow(inner_pointer, i::CODE_LO_SPACE) ||
       i::OffHeapInstructionStream::PcIsOffHeap(isolate(), inner_pointer)) {
-    CodeLookupResult result =
-        GcSafeFindCodeForInnerPointer(inner_pointer, false);
-    if (result.IsFound()) return result;
-  }
-
-  // During normal execution builtins from RO_SPACE can't appear on the stack
-  // as instruction address because RO_SPACE is not executable. However during
-  // debugging "jco" macro might be called with an address from a readonly
-  // builtin trampoline.
-
-  if (read_only_space()->ContainsSlow(inner_pointer)) {
-    // TODO(delphick): Possibly optimize this as it iterates over all pages in
-    // RO_SPACE instead of just the one containing the address.
-    ReadOnlyHeapObjectIterator iterator(isolate()->read_only_heap());
-    for (HeapObject object = iterator.Next(); !object.is_null();
-         object = iterator.Next()) {
-      if (!object.IsInstructionStream()) continue;
-      InstructionStream code = InstructionStream::cast(object);
-      if (inner_pointer >= code.address() &&
-          inner_pointer < code.address() + code.Size()) {
-        return CodeLookupResult{code};
-      }
+    base::Optional<GcSafeCode> maybe_code =
+        GcSafeTryFindCodeForInnerPointer(inner_pointer);
+    if (maybe_code.has_value()) {
+      return maybe_code->UnsafeCastToCode();
     }
   }
   return {};
@@ -7248,6 +7261,8 @@ void Heap::FinishSweepingIfOutOfWork() {
 }
 
 void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
+  CompleteArrayBufferSweeping(this);
+
   if (sweeper()->sweeping_in_progress()) {
     GarbageCollector collector = tracer_->GetCurrentCollector();
 
@@ -7289,6 +7304,11 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
                    !pretenuring_handler_.HasPretenuringFeedback());
     if (collector == GarbageCollector::MINOR_MARK_COMPACTOR) {
       DCHECK(v8_flags.minor_mc);
+      // Pretenuring feedback processing for MinorMC requires that sweeping is
+      // not active. Otherwise we may miss some feedback and/or get data races
+      // with concurrent tracing.
+      DCHECK(!sweeper()->AreSweeperTasksRunning());
+      DCHECK(!array_buffer_sweeper()->sweeping_in_progress());
       pretenuring_handler_.ProcessPretenuringFeedback();
     }
   }
@@ -7330,6 +7350,11 @@ void Heap::PauseSweepingAndEnsureYoungSweepingCompleted() {
                    !pretenuring_handler_.HasPretenuringFeedback());
     if (collector == GarbageCollector::MINOR_MARK_COMPACTOR) {
       DCHECK(v8_flags.minor_mc);
+      // Pretenuring feedback processing for MinorMC requires that sweeping is
+      // not active. Otherwise we may miss some feedback and/or get data races
+      // with concurrent tracing.
+      DCHECK(!sweeper()->AreSweeperTasksRunning());
+      DCHECK(!array_buffer_sweeper()->sweeping_in_progress());
       pretenuring_handler_.ProcessPretenuringFeedback();
     }
   }

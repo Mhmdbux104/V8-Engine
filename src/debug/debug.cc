@@ -161,7 +161,7 @@ void BreakLocation::AllAtCurrentStatement(
   int offset = summary.code_offset();
   Handle<AbstractCode> abstract_code = summary.abstract_code();
   PtrComprCageBase cage_base = GetPtrComprCageBase(*debug_info);
-  if (abstract_code->IsInstructionStream(cage_base)) offset = offset - 1;
+  if (abstract_code->IsCode(cage_base)) offset = offset - 1;
   int statement_position;
   {
     BreakIterator it(debug_info);
@@ -2500,13 +2500,7 @@ void Debug::ProcessCompileEvent(bool has_compile_error, Handle<Script> script) {
   // inspector to filter scripts by native context.
   script->set_context_data(isolate_->native_context()->debug_context_id());
   if (ignore_events()) return;
-#if V8_ENABLE_WEBASSEMBLY
-  if (!script->IsUserJavaScript() && script->type() != i::Script::TYPE_WASM) {
-    return;
-  }
-#else
-  if (!script->IsUserJavaScript()) return;
-#endif  // V8_ENABLE_WEBASSEMBLY
+  if (!script->IsSubjectToDebugging()) return;
   if (!debug_delegate_) return;
   SuppressDebug while_processing(this);
   DebugScope debug_scope(this);

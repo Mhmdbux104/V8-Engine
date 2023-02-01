@@ -37,6 +37,32 @@ void MaglevAssembler::LoadSingleCharacterString(Register result,
                   table, FixedArray::kHeaderSize + char_code * kTaggedSize));
 }
 
+void MaglevAssembler::LoadDataField(const PolymorphicAccessInfo& access_info,
+                                    Register result, Register object,
+                                    Register scratch) {
+  Register load_source = object;
+  // Resolve property holder.
+  if (access_info.holder().has_value()) {
+    load_source = scratch;
+    Move(load_source, access_info.holder().value().object());
+  }
+  FieldIndex field_index = access_info.field_index();
+  if (!field_index.is_inobject()) {
+    Register load_source_object = load_source;
+    if (load_source == object) {
+      load_source = scratch;
+    }
+    // The field is in the property array, first load it from there.
+    AssertNotSmi(load_source_object);
+    DecompressAnyTagged(load_source,
+                        FieldMemOperand(load_source_object,
+                                        JSReceiver::kPropertiesOrHashOffset));
+  }
+  AssertNotSmi(load_source);
+  DecompressAnyTagged(result,
+                      FieldMemOperand(load_source, field_index.offset()));
+}
+
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8

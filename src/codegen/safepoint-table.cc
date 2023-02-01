@@ -22,10 +22,14 @@ namespace internal {
 
 SafepointTable::SafepointTable(Isolate* isolate, Address pc,
                                InstructionStream code)
+    : SafepointTable(code.instruction_start(), code.safepoint_table_address()) {
+}
+
+SafepointTable::SafepointTable(Isolate* isolate, Address pc, Code code)
     : SafepointTable(code.InstructionStart(isolate, pc),
                      code.SafepointTableAddress()) {}
 
-SafepointTable::SafepointTable(Isolate* isolate, Address pc, Code code)
+SafepointTable::SafepointTable(Isolate* isolate, Address pc, GcSafeCode code)
     : SafepointTable(code.InstructionStart(isolate, pc),
                      code.SafepointTableAddress()) {}
 
@@ -76,6 +80,13 @@ SafepointEntry SafepointTable::FindEntry(Address pc) const {
     }
   }
   UNREACHABLE();
+}
+
+// static
+SafepointEntry SafepointTable::FindEntry(Isolate* isolate, GcSafeCode code,
+                                         Address pc) {
+  SafepointTable table(isolate, pc, code);
+  return table.FindEntry(pc);
 }
 
 void SafepointTable::Print(std::ostream& os) const {

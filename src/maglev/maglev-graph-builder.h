@@ -88,8 +88,11 @@ class MaglevGraphBuilder {
 
   void StartPrologue();
   void SetArgument(int i, ValueNode* value);
+  void InitializeRegister(interpreter::Register reg,
+                          ValueNode* value = nullptr);
   ValueNode* GetTaggedArgument(int i);
-  void BuildRegisterFrameInitialization();
+  void BuildRegisterFrameInitialization(ValueNode* context = nullptr,
+                                        ValueNode* closure = nullptr);
   void BuildMergeStates();
   BasicBlock* EndPrologue();
 
@@ -1280,10 +1283,9 @@ class MaglevGraphBuilder {
   bool CanTreatHoleAsUndefined(
       ZoneVector<compiler::MapRef> const& receiver_maps);
 
-  bool TryFoldLoadDictPrototypeConstant(
+  base::Optional<compiler::ObjectRef> TryFoldLoadDictPrototypeConstant(
       compiler::PropertyAccessInfo access_info);
-  // Returns a ValueNode if the load could be folded, and nullptr otherwise.
-  ValueNode* TryFoldLoadConstantDataField(
+  base::Optional<compiler::ObjectRef> TryFoldLoadConstantDataField(
       compiler::PropertyAccessInfo access_info, ValueNode* lookup_start_object);
 
   // Returns the loaded value node but doesn't update the accumulator yet.

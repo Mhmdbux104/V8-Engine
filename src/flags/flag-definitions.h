@@ -224,8 +224,8 @@ DEFINE_BOOL(harmony_shipping, true, "enable all shipped harmony features")
   V(harmony_temporal, "Temporal")                                              \
   V(harmony_shadow_realm, "harmony ShadowRealm")                               \
   V(harmony_struct, "harmony structs, shared structs, and shared arrays")      \
-  V(harmony_regexp_unicode_sets, "harmony RegExp Unicode Sets")                \
-  V(harmony_json_parse_with_source, "harmony json parse with source")
+  V(harmony_json_parse_with_source, "harmony json parse with source")          \
+  V(harmony_array_from_async, "harmony Array.fromAsync")
 
 #ifdef V8_INTL_SUPPORT
 #define HARMONY_INPROGRESS(V)                             \
@@ -238,8 +238,7 @@ DEFINE_BOOL(harmony_shipping, true, "enable all shipped harmony features")
 
 // Features that are complete (but still behind the --harmony flag).
 #define HARMONY_STAGED_BASE(V)                                  \
-  V(harmony_rab_gsab,                                           \
-    "harmony ResizableArrayBuffer / GrowableSharedArrayBuffer") \
+  V(harmony_regexp_unicode_sets, "harmony RegExp Unicode Sets") \
   V(harmony_rab_gsab_transfer, "harmony ArrayBuffer.transfer")  \
   V(harmony_array_grouping, "harmony array grouping")
 
@@ -252,13 +251,15 @@ DEFINE_IMPLICATION(harmony_rab_gsab_transfer, harmony_rab_gsab)
 #endif
 
 // Features that are shipping (turned on by default, but internal flag remains).
-#define HARMONY_SHIPPING_BASE(V)                                      \
-  V(harmony_sharedarraybuffer, "harmony sharedarraybuffer")           \
-  V(harmony_atomics, "harmony atomics")                               \
-  V(harmony_import_assertions, "harmony import assertions")           \
-  V(harmony_symbol_as_weakmap_key, "harmony symbols as weakmap keys") \
-  V(harmony_change_array_by_copy, "harmony change-Array-by-copy")     \
-  V(harmony_string_is_well_formed, "harmony String#{is,to}WellFormed")
+#define HARMONY_SHIPPING_BASE(V)                                       \
+  V(harmony_sharedarraybuffer, "harmony sharedarraybuffer")            \
+  V(harmony_atomics, "harmony atomics")                                \
+  V(harmony_import_assertions, "harmony import assertions")            \
+  V(harmony_symbol_as_weakmap_key, "harmony symbols as weakmap keys")  \
+  V(harmony_change_array_by_copy, "harmony change-Array-by-copy")      \
+  V(harmony_string_is_well_formed, "harmony String#{is,to}WellFormed") \
+  V(harmony_rab_gsab,                                                  \
+    "harmony ResizableArrayBuffer / GrowableSharedArrayBuffer")
 
 #ifdef V8_INTL_SUPPORT
 #define HARMONY_SHIPPING(V) \
@@ -490,7 +491,6 @@ DEFINE_BOOL(trace_maglev_inlining, false, "trace maglev inlining")
 // TODO(v8:7700): Remove once stable.
 DEFINE_BOOL(maglev_function_context_specialization, true,
             "enable function context specialization in maglev")
-DEFINE_BOOL(maglev_ool_prologue, false, "use the Maglev out of line prologue")
 
 #if ENABLE_SPARKPLUG
 DEFINE_WEAK_IMPLICATION(future, flush_baseline_code)
@@ -522,9 +522,19 @@ DEFINE_STRING(
     "Select which native code sequence to use for wasm trace instruction: "
     "default or cpuid")
 
+// iOS does not support executable code pages for 3rd party applications so
+// we need to forcibly disable the JIT.
+#if defined(V8_TARGET_OS_IOS)
+#define V8_JITLESS_BOOL true
+#define DEFINE_JITLESS_BOOL DEFINE_BOOL_READONLY
+#else
+#define V8_JITLESS_BOOL V8_LITE_BOOL
+#define DEFINE_JITLESS_BOOL DEFINE_BOOL
+#endif
+
 // Flags for jitless
-DEFINE_BOOL(jitless, V8_LITE_BOOL,
-            "Disable runtime allocation of executable memory.")
+DEFINE_JITLESS_BOOL(jitless, V8_JITLESS_BOOL,
+                    "Disable runtime allocation of executable memory.")
 
 DEFINE_WEAK_IMPLICATION(jitless, lower_tier_as_toptier)
 
@@ -589,7 +599,6 @@ DEFINE_BOOL(trace_block_coverage, false,
             "trace collected block coverage information")
 DEFINE_BOOL(trace_protector_invalidation, false,
             "trace protector cell invalidations")
-DEFINE_BOOL(trace_web_snapshot, false, "trace web snapshot deserialization")
 
 DEFINE_BOOL(feedback_normalization, false,
             "feed back normalization to constructors")
@@ -739,11 +748,6 @@ DEFINE_BOOL(trace_baseline_concurrent_compilation, false,
 
 // Internalize into a shared string table in the shared isolate
 DEFINE_BOOL(shared_string_table, false, "internalize strings into shared table")
-DEFINE_IMPLICATION(harmony_struct, shared_string_table)
-DEFINE_BOOL(shared_string_table_using_shared_space, false,
-            "internalize strings into shared table")
-DEFINE_IMPLICATION(shared_string_table_using_shared_space, shared_string_table)
-DEFINE_IMPLICATION(shared_string_table_using_shared_space, shared_space)
 DEFINE_IMPLICATION(harmony_struct, shared_string_table)
 DEFINE_BOOL(
     always_use_string_forwarding_table, false,
@@ -1001,12 +1005,6 @@ DEFINE_BOOL(turbo_collect_feedback_in_generic_lowering, false,
             "enable experimental feedback collection in generic lowering.")
 DEFINE_BOOL(isolate_script_cache_ageing, true,
             "enable ageing of the isolate script cache.")
-
-DEFINE_FLOAT(script_delay, 0, "busy wait [ms] on every Script::Run")
-DEFINE_FLOAT(script_delay_once, 0, "busy wait [ms] on the first Script::Run")
-DEFINE_FLOAT(script_delay_fraction, 0.0,
-             "busy wait after each Script::Run by the given fraction of the "
-             "run's duration")
 
 DEFINE_BOOL(turboshaft, false, "enable TurboFan's Turboshaft phases for JS")
 DEFINE_BOOL(turboshaft_trace_reduction, false,
@@ -1823,7 +1821,7 @@ DEFINE_BOOL(native_code_counters, DEBUG_BOOL,
 
 DEFINE_BOOL(super_ic, true, "use an IC for super property loads")
 
-DEFINE_BOOL(enable_mega_dom_ic, false, "use MegaDOM IC state for API objects")
+DEFINE_BOOL(mega_dom_ic, false, "use MegaDOM IC state for API objects")
 
 // objects.cc
 DEFINE_BOOL(trace_prototype_users, false,
@@ -2402,12 +2400,6 @@ DEFINE_NEG_IMPLICATION(single_threaded_gc, parallel_scavenge)
 DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_array_buffer_sweeping)
 DEFINE_NEG_IMPLICATION(single_threaded_gc, stress_concurrent_allocation)
 DEFINE_NEG_IMPLICATION(single_threaded_gc, cppheap_concurrent_marking)
-
-// Web snapshots: 1) expose WebSnapshot.* API 2) interpret scripts as web
-// snapshots if they start with a magic number.
-// TODO(v8:11525): Remove this flag once proper embedder integration is done.
-DEFINE_BOOL(experimental_web_snapshots, false, "enable Web Snapshots")
-DEFINE_NEG_IMPLICATION(experimental_web_snapshots, script_streaming)
 
 #if defined(V8_USE_LIBM_TRIG_FUNCTIONS)
 DEFINE_BOOL(use_libm_trig_functions, true, "use libm trig functions")
