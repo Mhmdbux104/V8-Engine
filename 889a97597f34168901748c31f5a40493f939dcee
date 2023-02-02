@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d305a3_f949f9bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-02-02T12:48:27Z",
+      "side": 1,
+      "message": "Just wanted to let you know that I\u0027m aware of the CL, but I wanted to review the design doc first and wait for LGTMs.\n\nOr is this some pre-work thats universally applicable regardless?",
+      "revId": "889a97597f34168901748c31f5a40493f939dcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
