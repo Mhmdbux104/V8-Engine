@@ -758,6 +758,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0954531_7849f1d9",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-02T17:59:02Z",
+      "side": 1,
+      "message": "I am not sure what the actual requirements are here. If you want to compare against nullness at some point you need a canonical null value. \n\nCan this leak to JS, does it matter whether JS/Wasm nulls are the same? I am not sure I can answer that.",
+      "parentUuid": "38f4cafc_d3219672",
+      "range": {
+        "startLine": 1790,
+        "startChar": 8,
+        "endLine": 1790,
+        "endChar": 13
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fdd6823_715371a7",
         "filename": "src/objects/objects-body-descriptors-inl.h",
         "patchSetId": 7
