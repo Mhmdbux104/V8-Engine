@@ -330,6 +330,7 @@ Handle<SharedFunctionInfo> FactoryBase<Impl>::NewSharedFunctionInfoForLiteral(
                                               is_toplevel);
   shared->SetScript(read_only_roots(), *script, literal->function_literal_id(),
                     false);
+  shared->set_to_string(String());
   return shared;
 }
 
@@ -440,6 +441,7 @@ Handle<SharedFunctionInfo> FactoryBase<Impl>::NewSharedFunctionInfo(
 
   raw.CalculateConstructAsBuiltin();
   raw.set_kind(kind);
+  raw.set_to_string(String());
 
 #ifdef VERIFY_HEAP
   if (v8_flags.verify_heap) raw.SharedFunctionInfoVerify(isolate());

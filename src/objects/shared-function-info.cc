@@ -254,6 +254,7 @@ void SharedFunctionInfo::CopyFrom(SharedFunctionInfo other) {
       other.outer_scope_info_or_feedback_metadata(cage_base));
   set_script_or_debug_info(other.script_or_debug_info(cage_base, kAcquireLoad),
                            kReleaseStore);
+  set_to_string(other.to_string());
 
   set_length(other.length());
   set_formal_parameter_count(other.formal_parameter_count());
