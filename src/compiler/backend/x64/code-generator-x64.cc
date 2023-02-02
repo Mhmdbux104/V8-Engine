@@ -5456,11 +5456,24 @@ void CodeGenerator::AssembleSwap(InstructionOperand* source,
   switch (MoveType::InferSwap(source, destination)) {
     case MoveType::kRegisterToRegister: {
       if (source->IsRegister()) {
-        Register src = g.ToRegister(source);
-        Register dst = g.ToRegister(destination);
-        __ movq(kScratchRegister, src);
-        __ movq(src, dst);
-        __ movq(dst, kScratchRegister);
+        MachineRepresentation src_rep =
+            LocationOperand::cast(source)->representation();
+        MachineRepresentation dest_rep =
+            LocationOperand::cast(destination)->representation();
+        if (dest_rep == MachineRepresentation::kWord32 &&
+            src_rep == MachineRepresentation::kWord32) {
+          Register src = g.ToRegister(source);
+          Register dst = g.ToRegister(destination);
+          __ movl(kScratchRegister, src);
+          __ movl(src, dst);
+          __ movl(dst, kScratchRegister);
+        } else {
+          Register src = g.ToRegister(source);
+          Register dst = g.ToRegister(destination);
+          __ movq(kScratchRegister, src);
+          __ movq(src, dst);
+          __ movq(dst, kScratchRegister);
+        }
       } else {
         DCHECK(source->IsFPRegister());
         XMMRegister src = g.ToDoubleRegister(source);
