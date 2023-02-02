@@ -1785,6 +1785,10 @@ std::unique_ptr<ValueMirror> ValueMirror::create(v8::Local<v8::Context> context,
             isolate, memory, memory->Buffer()->ByteLength() / kWasmPageSize));
   }
 #if V8_ENABLE_WEBASSEMBLY
+  if (value->IsWasmNull()) {
+    return std::make_unique<PrimitiveValueMirror>(
+        value, RemoteObject::TypeEnum::Object);
+  }
   if (v8::debug::WasmValueObject::IsWasmValueObject(value)) {
     v8::Local<v8::debug::WasmValueObject> object =
         value.As<v8::debug::WasmValueObject>();

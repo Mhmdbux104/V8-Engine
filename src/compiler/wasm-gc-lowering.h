@@ -46,8 +46,8 @@ class WasmGCLowering final : public AdvancedReducer {
   Reduction ReduceWasmArrayLength(Node* node);
   Reduction ReduceWasmArrayInitializeLength(Node* node);
   Node* RootNode(RootIndex index);
-  Node* Null();
-  Node* IsNull(Node* object);
+  Node* Null(wasm::ValueType type);
+  Node* IsNull(Node* object, wasm::ValueType type);
   WasmGraphAssembler gasm_;
   const wasm::WasmModule* module_;
   Node* dead_;
