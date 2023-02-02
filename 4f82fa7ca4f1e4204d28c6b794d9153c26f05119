@@ -112,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c09b69b_cb7281f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-02T11:18:03Z",
+      "side": 1,
+      "message": "I think I\u0027m fine with keeping it in this project, but separating it clearly from V8 builders. A separate project would require separate service accounts and other configs.\n\nI think it can stay here, but should have own consoles and potentially own abstractions (e.g. it might not need anything from v8\u0027s lib.star). The builders could even be defined to live in their own bucket, but not sure if that\u0027s needed.\n\nIf it requires additional resources then either flex pool or we\u0027d need to raise V8\u0027s quota.",
+      "parentUuid": "645225cd_fa713c0a",
+      "revId": "4f82fa7ca4f1e4204d28c6b794d9153c26f05119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d613fc0_2aa45794",
