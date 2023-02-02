@@ -436,6 +436,7 @@ void CheckJSDataViewBounds::GenerateCode(MaglevAssembler* masm,
   Register object = ToRegister(receiver_input());
   Register index = ToRegister(index_input());
   Register byte_length = kScratchRegister;
+  // FIXME: this should now fail... what happens with rab gsab now??
   if (v8_flags.debug_code) {
     __ AssertNotSmi(object);
     __ CmpObjectType(object, JS_DATA_VIEW_TYPE, kScratchRegister);
@@ -447,6 +448,7 @@ void CheckJSDataViewBounds::GenerateCode(MaglevAssembler* masm,
   __ testb(kScratchRegister, kScratchRegister);
   __ JumpToDeferredIf(
       not_zero,
+      // FIXME: maglevl implementation
       [](MaglevAssembler* masm, CheckJSDataViewBounds* node, ZoneLabelRef done,
          Register object, Register index, Register byte_length) {
         RegisterSnapshot snapshot = node->register_snapshot();
