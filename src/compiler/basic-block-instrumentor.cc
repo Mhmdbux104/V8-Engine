@@ -51,6 +51,34 @@ static const Operator* PointerConstant(CommonOperatorBuilder* common,
   return IntPtrConstant(common, ptr_as_int);
 }
 
+static bool StoreBuiltinCallForNode(Node* n, Builtin builtin, int block_id) {
+  if (n == nullptr) return false;
+  IrOpcode::Value op = n->opcode();
+  BuiltinsCallChainProfiler* bcc_profiler = BuiltinsCallChainProfiler::Get();
+  if (op == IrOpcode::kCall || op == IrOpcode::kTailCall) {
+    const CallDescriptor* des = CallDescriptorOf(n->op());
+    if (des->kind() == CallDescriptor::kCallCodeObject) {
+      Node* callee = n->InputAt(0);
+      Operator* op = const_cast<Operator*>(callee->op());
+      if (op->opcode() == IrOpcode::kHeapConstant) {
+        Handle<HeapObject> para = OpParameter<Handle<HeapObject>>(op);
+        if (para->IsCode()) {
+          Handle<Code> code = Handle<Code>::cast(para);
+#ifdef V8_EXTERNAL_CODE_SPACE
+          if (code->is_builtin()) {
+            if (des->kind() == CallDescriptor::kCallCodeObject) {
+              bcc_profiler->AddCallChain(builtin, code->builtin_id(), block_id);
+              return true;
+            }
+          }
+#endif
+        }
+      }
+    }
+  }
+  return false;
+}
+
 BasicBlockProfilerData* BasicBlockInstrumentor::Instrument(
     OptimizedCompilationInfo* info, Graph* graph, Schedule* schedule,
     Isolate* isolate) {
@@ -106,6 +134,19 @@ BasicBlockProfilerData* BasicBlockInstrumentor::Instrument(
     // It is unnecessary to wire effect and control deps for load and store
     // since this happens after scheduling.
     // Construct increment operation.
+    if (v8_flags.turbo_profiling_builtin_call) {
+      int block_id = block->id().ToInt();
+
+      for (Node* node : *block) {
+        StoreBuiltinCallForNode(node, info->builtin(), block_id);
+      }
+
+      BasicBlock::Control control = block->control();
+      if (control != BasicBlock::kNone) {
+        Node* cnt_node = block->control_input();
+        StoreBuiltinCallForNode(cnt_node, info->builtin(), block_id);
+      }
+    }
     int offset_to_counter_value = static_cast<int>(block_number) * kInt32Size;
     if (on_heap_counters) {
       offset_to_counter_value += ByteArray::kHeaderSize - kHeapObjectTag;

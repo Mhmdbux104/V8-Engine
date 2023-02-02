@@ -28,7 +28,11 @@ Builtin TryLookupCode(const EmbeddedData& d, Address address) {
   int l = 0, r = Builtins::kBuiltinCount;
   while (l < r) {
     const int mid = (l + r) / 2;
+#if BUILTIN_ORDER
+    const Builtin builtin = MapEmbeddedIndexToBuiltinIndex(mid);
+#else
     const Builtin builtin = Builtins::FromInt(mid);
+#endif  // BUILTIN_ORDER
     Address start = d.InstructionStartOfBuiltin(builtin);
     Address end = start + d.PaddedInstructionSizeOfBuiltin(builtin);
 
@@ -288,6 +292,9 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
   static_assert(Builtins::kAllBuiltinsAreIsolateIndependent);
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
        ++builtin) {
+#ifdef BUILTIN_ORDER
+    builtin = MapEmbeddedIndexToBuiltinIndex(static_cast<int>(builtin));
+#endif
     InstructionStream code = FromCode(builtins->code(builtin));
 
     // Sanity-check that the given builtin is isolate-independent and does not
@@ -422,6 +429,22 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
     DCHECK_EQ(data_hash, d.EmbeddedBlobDataHash());
     DCHECK_EQ(code_hash, d.CreateEmbeddedBlobCodeHash());
     DCHECK_EQ(code_hash, d.EmbeddedBlobCodeHash());
+  }
+
+  if (v8_flags.log_builtin_size) {
+    FILE* f = std::fopen(v8_flags.log_builtin_size, "w");
+    if (f == nullptr) {
+      FATAL("Unable to open file \"%s\" for writing.\n",
+            v8_flags.log_builtin_size.value());
+    }
+    OFStream builtin_size_stream(f);
+    for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
+         ++builtin) {
+      builtin_size_stream << Builtins::name(builtin) << " start at: 0x"
+                          << d.InstructionStartOfBuiltin(builtin)
+                          << ", size is: "
+                          << d.InstructionSizeOfBuiltin(builtin) << "\n";
+    }
   }
 
   if (DEBUG_BOOL) {
