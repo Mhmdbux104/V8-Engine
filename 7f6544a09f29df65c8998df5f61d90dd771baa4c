@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82cd85bb_c9616f73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-02T09:33:22Z",
+      "side": 1,
+      "message": "Jakob since you commented on the original CL and the main optimization is wasm-related, ptal.",
+      "revId": "7f6544a09f29df65c8998df5f61d90dd771baa4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
