@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc59600_9f9c55e9",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-02-02T08:36:21Z",
+      "side": 1,
+      "message": "Sure! I don\u0027t see the reason either. Renamed it.",
+      "parentUuid": "e3f144fa_f0bebe20",
+      "revId": "d8c5a4aeaaf8d93f28075a52ce6ee64426c6ed68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ceace942_c3bd2a67",
@@ -82,6 +100,24 @@
       "writtenOn": "2023-02-02T06:01:35Z",
       "side": 1,
       "message": "The indent here and below is wrong.",
+      "revId": "d8c5a4aeaaf8d93f28075a52ce6ee64426c6ed68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6982e249_6d8d1f12",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-02-02T08:36:21Z",
+      "side": 1,
+      "message": "Not sure why this happened. I run clang-format.",
+      "parentUuid": "ceace942_c3bd2a67",
       "revId": "d8c5a4aeaaf8d93f28075a52ce6ee64426c6ed68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
