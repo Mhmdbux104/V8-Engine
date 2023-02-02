@@ -33,6 +33,24 @@
       "message": "Is this mjsunit-testable? Just to get more fuzz coverage?",
       "revId": "3470ca3b961d0dab32fe31a6ca02dbcdfa5fac4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9add18_e54aed4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-02T15:28:50Z",
+      "side": 1,
+      "message": "We don\u0027t know of a good way to test this. The repros CF found all need `v8_enable_pointer_compression \u003d false` and `--assert-types`.\nWe have an idea for additional DCHECKs to put into TF to flush out any variants of this issue in other places.",
+      "parentUuid": "096e0ad0_67d03582",
+      "revId": "3470ca3b961d0dab32fe31a6ca02dbcdfa5fac4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
