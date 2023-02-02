@@ -16,6 +16,23 @@
       "message": "@dmercadier@chromium.org: I\u0027ll need a component approval for `src/compiler`. 😊",
       "revId": "a6b6dac4ba717a07585544a70df20a2e57d2c320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d6d72b_6f1e2b5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-02T16:01:24Z",
+      "side": 1,
+      "message": "Stamp for src/compiler ;)",
+      "revId": "a6b6dac4ba717a07585544a70df20a2e57d2c320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
