@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0087b7fa_ca43afad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524704
+      },
+      "writtenOn": "2023-02-02T08:17:50Z",
+      "side": 1,
+      "message": "It is not clear how to write tests as backendNodeId is implemented in a different repo.",
+      "revId": "b26fc7d599bfedb0d3eb8f53f8b1a4cce7b90c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
