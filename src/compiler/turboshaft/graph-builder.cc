@@ -697,6 +697,10 @@ OpIndex GraphBuilder::Process(
       return assembler.ConvertToObject(
           Map(node->InputAt(0)), ConvertToObjectOp::Kind::kUint64ToBigInt64);
 
+    // TODO(mslekova): turn that into NumberIs(something::kNaN)
+    case IrOpcode::kNumberIsNaN:
+      return assembler.NumberIsNaN(Map(node->InputAt(0)));
+
     case IrOpcode::kSelect: {
       OpIndex cond = Map(node->InputAt(0));
       OpIndex vtrue = Map(node->InputAt(1));

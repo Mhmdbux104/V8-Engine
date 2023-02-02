@@ -647,6 +647,9 @@ class GraphVisitor {
     return assembler().ReduceIsObject(MapToNewGraph(op.input()), op.kind,
                                       op.input_assumptions);
   }
+  OpIndex AssembleOutputGraphNumberIsNaN(const NumberIsNaNOp& op) {
+    return assembler().ReduceNumberIsNaN(MapToNewGraph(op.number()));
+  }
   OpIndex AssembleOutputGraphIsSmiTagged(const IsSmiTaggedOp& op) {
     return assembler().ReduceIsSmiTagged(MapToNewGraph(op.input()));
   }

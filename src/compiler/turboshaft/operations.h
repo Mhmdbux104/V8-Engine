@@ -114,7 +114,8 @@ class Graph;
   V(CheckTurboshaftTypeOf)           \
   V(IsObject)                        \
   V(IsSmiTagged)                     \
-  V(ConvertToObject)
+  V(ConvertToObject)                 \
+  V(NumberIsNaN)
 
 enum class Opcode : uint8_t {
 #define ENUM_CONSTANT(Name) k##Name,
@@ -2178,6 +2179,17 @@ struct ConvertToObjectOp : FixedArityOperationT<1, ConvertToObjectOp> {
   auto options() const { return std::tuple{kind}; }
 };
 std::ostream& operator<<(std::ostream& os, ConvertToObjectOp::Kind kind);
+
+struct NumberIsNaNOp : FixedArityOperationT<1, NumberIsNaNOp> {
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Word32()>();
+  }
+
+  OpIndex number() const { return Base::input(0); }
+  explicit NumberIsNaNOp(OpIndex input) : Base(input) {}
+  auto options() const { return std::tuple{}; }
+};
 
 #define OPERATION_PROPERTIES_CASE(Name) Name##Op::PropertiesIfStatic(),
 static constexpr base::Optional<OpProperties>
