@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "3470ca3b961d0dab32fe31a6ca02dbcdfa5fac4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096e0ad0_67d03582",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-02T15:18:02Z",
+      "side": 1,
+      "message": "Is this mjsunit-testable? Just to get more fuzz coverage?",
+      "revId": "3470ca3b961d0dab32fe31a6ca02dbcdfa5fac4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
