@@ -16,6 +16,213 @@
       "message": "I was still having issues with gcmole, so I moved the GC-causing operations outside of the Visitor pattern. I think this might also be faster since we don\u0027t have to worry about rehashing the IdentityMap.",
       "revId": "fee9499895a05326dcc4cd653d9fb0b176ac7e75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda74332_3b168b1f",
+        "filename": "include/v8-context.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-02T10:26:46Z",
+      "side": 1,
+      "message": "nit: no longer returns anything.",
+      "range": {
+        "startLine": 171,
+        "startChar": 31,
+        "endLine": 171,
+        "endChar": 75
+      },
+      "revId": "fee9499895a05326dcc4cd653d9fb0b176ac7e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c9f9ae7_c7bb9352",
+        "filename": "src/api/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6723,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-02T10:26:46Z",
+      "side": 1,
+      "message": "nit: split up into `if (x) return false; if (y) return false; return true;`",
+      "range": {
+        "startLine": 6723,
+        "startChar": 2,
+        "endLine": 6723,
+        "endChar": 8
+      },
+      "revId": "fee9499895a05326dcc4cd653d9fb0b176ac7e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b38a96_771e6be6",
+        "filename": "src/api/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6804,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-02T10:26:46Z",
+      "side": 1,
+      "message": "delaying the freezing is quite elegant, I like it.",
+      "range": {
+        "startLine": 6804,
+        "startChar": 27,
+        "endLine": 6804,
+        "endChar": 45
+      },
+      "revId": "fee9499895a05326dcc4cd653d9fb0b176ac7e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4c6627_e13887fd",
+        "filename": "src/api/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6807,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-02T10:26:46Z",
+      "side": 1,
+      "message": "you can wrap this check away as\n```\nMAYBE_RETURN_ON_EXCEPTION_VALUE(\n   i::JSReceiver::SetIntegrityLevel(isolate_, obj, i::FROZEN, i::kThrowOnError),\n   false);\n```",
+      "range": {
+        "startLine": 6807,
+        "startChar": 10,
+        "endLine": 6807,
+        "endChar": 23
+      },
+      "revId": "fee9499895a05326dcc4cd653d9fb0b176ac7e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1110173e_ee4285a3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6852,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-02T10:26:46Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 6852,
+        "startChar": 8,
+        "endLine": 6852,
+        "endChar": 15
+      },
+      "revId": "fee9499895a05326dcc4cd653d9fb0b176ac7e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae8438d_9ba7c052",
+        "filename": "src/api/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6867,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-02T10:26:46Z",
+      "side": 1,
+      "message": "`insert` returns a bool for whether the insert succeeded, so you could use this and avoid needing to separately check `count`.",
+      "range": {
+        "startLine": 6867,
+        "startChar": 15,
+        "endLine": 6867,
+        "endChar": 21
+      },
+      "revId": "fee9499895a05326dcc4cd653d9fb0b176ac7e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed86cb12_70863ad2",
+        "filename": "src/api/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6889,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-02T10:26:46Z",
+      "side": 1,
+      "message": "maybe hoist this out of the condition, and check it for all object types.",
+      "range": {
+        "startLine": 6889,
+        "startChar": 11,
+        "endLine": 6889,
+        "endChar": 31
+      },
+      "revId": "fee9499895a05326dcc4cd653d9fb0b176ac7e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdcabd9f_7d7a79d8",
+        "filename": "src/api/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6914,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-02T10:26:46Z",
+      "side": 1,
+      "message": "I\u0027m thinking we might need to walk the map too, to enter e.g. the constructor JSFunction. If we walk into the map, we might be able to skip the prototype iterator.",
+      "range": {
+        "startLine": 6914,
+        "startChar": 10,
+        "endLine": 6914,
+        "endChar": 21
+      },
+      "revId": "fee9499895a05326dcc4cd653d9fb0b176ac7e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2b7b9d_e037ec2f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6931,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-02T10:26:46Z",
+      "side": 1,
+      "message": "nit: \"similar to\", we probably don\u0027t want to copy the NodeJS implementation",
+      "range": {
+        "startLine": 6931,
+        "startChar": 62,
+        "endLine": 6931,
+        "endChar": 66
+      },
+      "revId": "fee9499895a05326dcc4cd653d9fb0b176ac7e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
