@@ -388,7 +388,6 @@ CPU::CPU()
       has_ssse3_(false),
       has_sse41_(false),
       has_sse42_(false),
-      is_atom_(false),
       has_osxsave_(false),
       has_avx_(false),
       has_avx2_(false),
@@ -472,22 +471,6 @@ CPU::CPU()
     // announce themselves. Hypervisors trap CPUID and sometimes return
     // different results to underlying hardware.
     is_running_in_vm_ = (cpu_info[2] & 0x80000000) != 0;
-
-    if (family_ == 0x6) {
-      switch (model_) {
-        case 0x1C:  // SLT
-        case 0x26:
-        case 0x36:
-        case 0x27:
-        case 0x35:
-        case 0x37:  // SLM
-        case 0x4A:
-        case 0x4D:
-        case 0x4C:  // AMT
-        case 0x6E:
-          is_atom_ = true;
-      }
-    }
   }
 
   // There are separate feature flags for VEX-encoded GPR instructions.

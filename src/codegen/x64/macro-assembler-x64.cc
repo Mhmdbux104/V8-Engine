@@ -2179,14 +2179,7 @@ void TurboAssembler::Call(ExternalReference ext) {
   call(kScratchRegister);
 }
 
-void TurboAssembler::Call(Operand op) {
-  if (!CpuFeatures::IsSupported(INTEL_ATOM)) {
-    call(op);
-  } else {
-    movq(kScratchRegister, op);
-    call(kScratchRegister);
-  }
-}
+void TurboAssembler::Call(Operand op) { call(op); }
 
 void TurboAssembler::Call(Address destination, RelocInfo::Mode rmode) {
   Move(kScratchRegister, destination, rmode);

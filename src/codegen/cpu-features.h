@@ -26,7 +26,6 @@ enum CpuFeature {
   BMI2,
   LZCNT,
   POPCNT,
-  INTEL_ATOM,
   CETSS,
 
 #elif V8_TARGET_ARCH_ARM

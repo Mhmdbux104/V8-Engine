@@ -918,33 +918,6 @@ class V8_EXPORT_PRIVATE SharedTurboAssemblerBase : public SharedTurboAssembler {
       vpshufb(dst, tmp1, dst);
       vpshufb(tmp2, tmp1, tmp2);
       vpaddb(dst, dst, tmp2);
-    } else if (CpuFeatures::IsSupported(INTEL_ATOM)) {
-      // Pre-Goldmont low-power Intel microarchitectures have very slow
-      // PSHUFB instruction, thus use PSHUFB-free divide-and-conquer
-      // algorithm on these processors. ATOM CPU feature captures exactly
-      // the right set of processors.
-      movaps(tmp1, src);
-      psrlw(tmp1, 1);
-      if (dst != src) {
-        movaps(dst, src);
-      }
-      andps(tmp1, ExternalReferenceAsOperand(
-                      ExternalReference::address_of_wasm_i8x16_splat_0x55(),
-                      scratch));
-      psubb(dst, tmp1);
-      Operand splat_0x33 = ExternalReferenceAsOperand(
-          ExternalReference::address_of_wasm_i8x16_splat_0x33(), scratch);
-      movaps(tmp1, dst);
-      andps(dst, splat_0x33);
-      psrlw(tmp1, 2);
-      andps(tmp1, splat_0x33);
-      paddb(dst, tmp1);
-      movaps(tmp1, dst);
-      psrlw(dst, 4);
-      paddb(dst, tmp1);
-      andps(dst, ExternalReferenceAsOperand(
-                     ExternalReference::address_of_wasm_i8x16_splat_0x0f(),
-                     scratch));
     } else {
       CpuFeatureScope sse_scope(this, SSSE3);
       movaps(tmp1, ExternalReferenceAsOperand(

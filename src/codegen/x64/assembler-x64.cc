@@ -107,11 +107,6 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
   if (cpu.has_bmi2() && v8_flags.enable_bmi2) SetSupported(BMI2);
   if (cpu.has_lzcnt() && v8_flags.enable_lzcnt) SetSupported(LZCNT);
   if (cpu.has_popcnt() && v8_flags.enable_popcnt) SetSupported(POPCNT);
-  if (strcmp(v8_flags.mcpu, "auto") == 0) {
-    if (cpu.is_atom()) SetSupported(INTEL_ATOM);
-  } else if (strcmp(v8_flags.mcpu, "atom") == 0) {
-    SetSupported(INTEL_ATOM);
-  }
 
   // Ensure that supported cpu features make sense. E.g. it is wrong to support
   // AVX but not SSE4_2, if we have --enable-avx and --no-enable-sse4-2, the
@@ -144,14 +139,13 @@ void CpuFeatures::PrintFeatures() {
       "BMI1=%d "
       "BMI2=%d "
       "LZCNT=%d "
-      "POPCNT=%d ATOM=%d\n",
+      "POPCNT=%d\n",
       CpuFeatures::IsSupported(SSE3), CpuFeatures::IsSupported(SSSE3),
       CpuFeatures::IsSupported(SSE4_1), CpuFeatures::IsSupported(SSE4_2),
       CpuFeatures::IsSupported(SAHF), CpuFeatures::IsSupported(AVX),
       CpuFeatures::IsSupported(AVX2), CpuFeatures::IsSupported(FMA3),
       CpuFeatures::IsSupported(BMI1), CpuFeatures::IsSupported(BMI2),
-      CpuFeatures::IsSupported(LZCNT), CpuFeatures::IsSupported(POPCNT),
-      CpuFeatures::IsSupported(INTEL_ATOM));
+      CpuFeatures::IsSupported(LZCNT), CpuFeatures::IsSupported(POPCNT));
 }
 
 // -----------------------------------------------------------------------------
