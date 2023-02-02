@@ -16,6 +16,24 @@
       "message": "Jakob since you commented on the original CL and the main optimization is wasm-related, ptal.",
       "revId": "7f6544a09f29df65c8998df5f61d90dd771baa4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee566fd_f319788d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-02T09:43:33Z",
+      "side": 1,
+      "message": "Note this is just a suggestion - we only gain a bit of code simplification. If we still think there\u0027s some value in ATOM optimizations, I have no problems with abandoning this CL.",
+      "parentUuid": "82cd85bb_c9616f73",
+      "revId": "7f6544a09f29df65c8998df5f61d90dd771baa4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
