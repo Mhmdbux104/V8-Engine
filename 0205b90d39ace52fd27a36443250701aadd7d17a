@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23e3fb8_be9e62cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-02-02T11:17:33Z",
+      "side": 1,
+      "message": "Hi Shu-yu, a compilation error occurred in CQ and it seems irrelevant to this patch. I have clicked the REBASE button. Please help to re-submit this to CQ.\nThanks~",
+      "revId": "0205b90d39ace52fd27a36443250701aadd7d17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
