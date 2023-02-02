@@ -22,6 +22,30 @@
       },
       "revId": "7104b43be449872510cca5b82d70d8751ad24453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c7361ea_4410aecb",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-02-02T07:13:39Z",
+      "side": 1,
+      "message": "Since the block has been forwarded, which means the \"jump\" instruction is replaced by the \"nop\" instruction, there is no need to keep the \"must_deconstruct_frame\" flag. And the CodeGenerator assumes the block with \"must_deconstruct_frame\" should have a \"jump\" or \"ret\" instruction at the end of block. This is the related check: https://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/compiler/backend/code-generator.cc#733",
+      "parentUuid": "84ad1d82_e89fc5af",
+      "range": {
+        "startLine": 321,
+        "startChar": 10,
+        "endLine": 321,
+        "endChar": 78
+      },
+      "revId": "7104b43be449872510cca5b82d70d8751ad24453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
