@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5bc1e44_1f4f245f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-02T07:21:52Z",
+      "side": 1,
+      "message": "PTAL, sorry for the noise. Added a cast, which I hope is enough to fix the issue. Unfortunately I don\u0027t have a machine to test it. The problem is that torque generates integer literals as instance types, whereas it is actually an enum uint16_t.",
+      "revId": "d9eeaf60d917326f67f57175aebe9d1774fbbd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
