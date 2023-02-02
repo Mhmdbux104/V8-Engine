@@ -280,6 +280,10 @@ class BasicMemoryChunk {
 
   size_t wasted_memory() const { return wasted_memory_; }
   void add_wasted_memory(size_t waste) { wasted_memory_ += waste; }
+  void remove_wasted_memory(size_t waste) {
+    DCHECK_GE(wasted_memory_, waste);
+    wasted_memory_ -= waste;
+  }
   size_t allocated_bytes() const { return allocated_bytes_; }
 
   static const intptr_t kSizeOffset = MemoryChunkLayout::kSizeOffset;
