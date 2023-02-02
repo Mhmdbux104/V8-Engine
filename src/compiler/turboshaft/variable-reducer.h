@@ -136,6 +136,11 @@ class VariableReducer : public Next {
   }
 
   void Set(Variable var, OpIndex new_index) { table_.Set(var, new_index); }
+  template <auto Rep>
+  void Set(Variable var, ROpIndex<Rep> new_index) {
+    DCHECK_IMPLIES(var.data(), *var.data() == Rep);
+    table_.Set(var, new_index);
+  }
 
   Variable NewFreshVariable(base::Optional<RegisterRepresentation> rep) {
     return table_.NewKey(rep, OpIndex::Invalid());

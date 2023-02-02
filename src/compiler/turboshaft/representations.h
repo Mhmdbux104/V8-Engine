@@ -174,7 +174,8 @@ class RegisterRepresentation {
     }
   }
 
- private:
+ public:
+  // private:
   Enum value_;
 
   static constexpr Enum kInvalid = static_cast<Enum>(-1);
