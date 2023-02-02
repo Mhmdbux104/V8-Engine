@@ -185,6 +185,11 @@ class MachineLoweringReducer : public Next {
     UNREACHABLE();
   }
 
+  OpIndex ReduceNumberIsNaN(OpIndex number) {
+    OpIndex diff = Asm().Float64Equal(number, number);
+    return Asm().Word32Equal(diff, Asm().Word32Constant(0));
+  }
+
  private:
   // TODO(nicohartmann@): Might move some of those helpers into the assembler
   // interface.
