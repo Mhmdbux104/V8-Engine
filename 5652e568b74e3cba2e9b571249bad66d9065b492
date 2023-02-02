@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4178800_be87b142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-02-02T11:52:40Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks – please resolve machenbach\u0027s comment before landing the CL",
+      "revId": "5652e568b74e3cba2e9b571249bad66d9065b492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d212a4a0_a996e1cb",
