@@ -61,6 +61,24 @@ inline void MarkAsLazyDeoptResult(ValueNode* value,
   }
 }
 
+#define RETURN_IF_SUCCESS(result)                  \
+  do {                                             \
+    auto res = result;                             \
+    if (res) return res;                           \
+    if (current_block_ == nullptr) return nullptr; \
+  } while (false)
+
+#define RETURN_IF_ABORT(result)                    \
+  do {                                             \
+    result;                                        \
+    if (current_block_ == nullptr) return nullptr; \
+  } while (false)
+
+#define RETURN_IF_UNCONDITIONAL_DEOPT()    \
+  do {                                     \
+    if (current_block_ == nullptr) return; \
+  } while (false)
+
 class MaglevGraphBuilder {
  public:
   explicit MaglevGraphBuilder(LocalIsolate* local_isolate,
@@ -299,7 +317,8 @@ class MaglevGraphBuilder {
         auto detail = merge_state->is_exception_handler() ? "exception handler"
                       : merge_state->is_loop()            ? "loop header"
                                                           : "merge";
-        std::cout << "== New block (" << detail << ") ==" << std::endl;
+        std::cout << "== New block (" << detail << ") at " << function()
+                  << "==" << std::endl;
       }
 
       if (merge_state->is_exception_handler()) {
@@ -1039,8 +1058,10 @@ class MaglevGraphBuilder {
         zone()->New<CompactInterpreterFrameState>(
             *compilation_unit_, GetOutLiveness(), current_interpreter_frame_),
         BytecodeOffset(iterator_.current_offset()), current_source_position_,
-        // TODO(leszeks): Support inlining for lazy deopts.
-        nullptr);
+        // TODO(leszeks): Don't always allocate for the parent state,
+        // maybe cache it on the graph builder?
+        parent_ ? zone()->New<DeoptFrame>(parent_->GetLatestCheckpointedFrame())
+                : nullptr);
   }
 
   void MarkPossibleSideEffect() {
@@ -1146,7 +1167,8 @@ class MaglevGraphBuilder {
 
     if (NumPredecessors(next_block_offset) == 1) {
       if (v8_flags.trace_maglev_graph_building) {
-        std::cout << "== New block (single fallthrough) ==" << std::endl;
+        std::cout << "== New block (single fallthrough) at " << function()
+                  << "==" << std::endl;
       }
       StartNewBlock(next_block_offset);
     } else {
@@ -1266,7 +1288,7 @@ class MaglevGraphBuilder {
                       base::Vector<const compiler::MapRef> maps);
   // Emits an unconditional deopt and returns false if the node is a constant
   // that doesn't match the ref.
-  bool BuildCheckValue(ValueNode* node, const compiler::ObjectRef& ref);
+  void BuildCheckValue(ValueNode* node, const compiler::ObjectRef& ref);
 
   ValueNode* GetInt32ElementIndex(interpreter::Register reg) {
     ValueNode* index_object = current_interpreter_frame_.get(reg);
@@ -1468,6 +1490,9 @@ class MaglevGraphBuilder {
   }
   const compiler::BytecodeArrayRef& bytecode() const {
     return compilation_unit_->bytecode();
+  }
+  const compiler::JSFunctionRef& function() const {
+    return compilation_unit_->function();
   }
   const compiler::BytecodeAnalysis& bytecode_analysis() const {
     return bytecode_analysis_;
