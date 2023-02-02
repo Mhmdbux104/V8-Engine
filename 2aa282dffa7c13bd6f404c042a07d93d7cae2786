@@ -16,6 +16,24 @@
       "message": "We only iterate ro objects here, so AFAIU we can remove that whole method?",
       "revId": "2aa282dffa7c13bd6f404c042a07d93d7cae2786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9bc4d66_4bb70bc1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-02T18:33:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a418f9_59086eb4",
+      "revId": "2aa282dffa7c13bd6f404c042a07d93d7cae2786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

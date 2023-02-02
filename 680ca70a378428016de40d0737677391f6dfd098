@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1abdcc0_bc83dffa",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-02T18:33:29Z",
+      "side": 1,
+      "message": "indeed! thanks",
+      "parentUuid": "c79fe76f_86d5db88",
+      "revId": "680ca70a378428016de40d0737677391f6dfd098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c83e260_eb64a8f7",
@@ -83,6 +101,30 @@
       "writtenOn": "2023-02-02T15:48:44Z",
       "side": 1,
       "message": "This won\u0027t work.\nI see that we don\u0027t want to mark the `forward_string` (and recording the slot in the remembered set), but the early return would also prevent the `MakeThin`.",
+      "range": {
+        "startLine": 3059,
+        "startChar": 8,
+        "endLine": 3059,
+        "endChar": 54
+      },
+      "revId": "680ca70a378428016de40d0737677391f6dfd098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87b6e91_1aaa0589",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3059,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-02T18:33:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "347fea9b_b61b21d0",
       "range": {
         "startLine": 3059,
         "startChar": 8,
