@@ -33,6 +33,62 @@ enum class Builtin : int32_t;
 
 namespace v8::internal::compiler::turboshaft {
 
+template <typename T, auto>
+struct MakeType {
+  using type = T;
+};
+template <typename T, auto X>
+using make_t = typename MakeType<T, X>::type;
+
+template <typename ValueTypes, typename A, typename Vars, typename Vals,
+          size_t... indices>
+void SetVariablesHelper(A& assembler, Vars& vars, const Vals& vals,
+                        std::index_sequence<indices...>) {
+  static_assert(std::tuple_size_v<Vars> == std::tuple_size_v<ValueTypes>);
+  static_assert(std::tuple_size_v<Vals> == std::tuple_size_v<ValueTypes>);
+
+  (void)std::initializer_list<int>{
+      (assembler.Set(std::get<indices>(vars),
+                     std::tuple_element_t<indices, ValueTypes>::FromSloppy(
+                         std::get<indices>(vals))),
+       0)...};
+}
+
+template <auto... Reps>
+class Label {
+  using variables_t = std::tuple<make_t<Variable, Reps>...>;
+  using values_t = std::tuple<make_t<ROpIndex<Reps>, Reps>...>;
+  static constexpr size_t size = sizeof...(Reps);
+
+ public:
+  Label(Block* block, variables_t vars)
+      : block_(block), vars_(std::move(vars)) {}
+
+  Block* block() { return block_; }
+
+  template <typename A, typename... Vals>
+  void Set(A& assembler, const std::tuple<Vals...>& values) {
+    static_assert(sizeof...(Vals) == size);
+    SetVariablesHelper<values_t>(assembler, vars_, values,
+                                 std::make_index_sequence<size>());
+  }
+
+  template <typename A>
+  static Label Create(A& assembler) {
+    return Label{assembler.NewBlock(),
+                 std::make_tuple(assembler.NewFreshVariable(Reps)...)};
+  }
+
+  template <size_t I, typename A>
+  OpIndex Get(A& a) {
+    return a.Get(std::get<I>(vars_));
+  }
+
+ private:
+  Block* block_;
+  variables_t vars_;
+};
+
 Handle<Code> BuiltinCodeHandle(Builtin builtin, Isolate* isolate);
 
 // Forward declarations
@@ -625,9 +681,9 @@ class AssemblerOpInterface {
                          RegisterRepresentation::Tagged());
   }
 
-  OpIndex Check(OpIndex input, OpIndex frame_state, CheckOp::Kind kind,
-                FeedbackSource feedback) {
-    return stack().ReduceCheck(input, frame_state, kind, feedback);
+  OpIndex IsObject(OpIndex input, IsObjectOp::Kind kind,
+                   IsObjectOp::InputAssumptions input_assumptions) {
+    return stack().ReduceIsObject(input, kind, input_assumptions);
   }
 
   OpIndex IsSmiTagged(OpIndex input) {
@@ -1043,8 +1099,68 @@ class AssemblerOpInterface {
     return stack().Call(callee, frame_state, arguments, ts_call_descriptor);
   }
 
+  // These methods are used by the assembler macros (IF, ELSE, ELSE_IF, END_IF).
+  Block* ControlFlowHelper_If(OpIndex condition, BranchHint hint) {
+    Block* then_block = stack().NewBlock();
+    Block* else_block = stack().NewBlock();
+    Block* end_block = stack().NewBlock();
+    this->Branch(condition, then_block, else_block, hint);
+    if_scope_stack_.emplace_back(else_block, end_block);
+    if (!stack().Bind(then_block)) return nullptr;
+    return end_block;
+  }
+
+  Block* ControlFlowHelper_Else() {
+    DCHECK_LT(0, if_scope_stack_.size());
+    auto& info = if_scope_stack_.back();
+    Block* else_block = info.else_block;
+    DCHECK_NOT_NULL(else_block);
+    info.else_block = nullptr;
+    if (!stack().Bind(else_block)) return nullptr;
+    return info.end_block;
+  }
+
+  void ControlFlowHelper_EndIf() {
+    DCHECK_LT(0, if_scope_stack_.size());
+    auto& info = if_scope_stack_.back();
+    // Do we still have to place an else block (aka we had if's without else).
+    if (info.else_block) {
+      if (stack().Bind(info.else_block)) {
+        stack().Goto(info.end_block);
+      }
+    }
+    // Check if we actually need the end block.
+    if (info.jumps_to_end > 0) {
+      stack().BindReachable(info.end_block);
+    }
+    if_scope_stack_.pop_back();
+  }
+
+  void ControlFlowHelper_GotoEnd() {
+    DCHECK_LT(0, if_scope_stack_.size());
+    auto& info = if_scope_stack_.back();
+
+    if (!stack().current_block()) {
+      // We had an unconditional goto inside the block, so we don't need to add
+      // a jump to the end block.
+      return;
+    }
+    // Generate a jump to the end block.
+    stack().Goto(info.end_block);
+    ++info.jumps_to_end;
+  }
+
  private:
   Assembler& stack() { return *static_cast<Assembler*>(this); }
+  struct IfScopeInfo {
+    Block* else_block;
+    Block* end_block;
+    uint32_t jumps_to_end = 0;
+
+    IfScopeInfo(Block* else_block, Block* end_block)
+        : else_block(else_block), end_block(end_block) {}
+  };
+  base::SmallVector<IfScopeInfo, 16> if_scope_stack_;
 };
 
 template <template <class> class... Reducers>
