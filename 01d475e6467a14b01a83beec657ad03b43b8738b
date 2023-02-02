@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd3f2eb_388aac42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-02T08:50:52Z",
+      "side": 1,
+      "message": "(Recording offline discussion:) We decided to not land this for now, because it introduces additional complexity and dependencies between components (validation pre-computes essential data for Liftoff) but gives no improvement in terms of runtime. This might be different on other hardware (e.g., where the value stack check cannot be predicted) or in conjunction with other changes, so we might want to re-evaluate later (6 months? with a different Liftoff design?).",
+      "parentUuid": "045fda14_73b87014",
+      "revId": "01d475e6467a14b01a83beec657ad03b43b8738b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a080447d_d6905ed5",
