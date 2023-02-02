@@ -327,3 +327,29 @@ Running test: testAsyncFunctionWithUnknownReferenceReturnByValue
         }
     }
 }
+
+Running test: testAsyncFunctionWithBackendNodeIdManipulatorReturnByValue
+{
+    id : <messageId>
+    result : {
+        result : {
+            description : 7
+            type : number
+            value : 7
+        }
+    }
+}
+
+Running test: testAsyncFunctionWithNestedBackendNodeIdManipulatorReturnByValue
+{
+    id : <messageId>
+    result : {
+        result : {
+            type : object
+            value : {
+              dos : 2
+              uno : 1
+            }
+        }
+    }
+}

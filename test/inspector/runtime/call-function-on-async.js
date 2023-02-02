@@ -207,7 +207,30 @@ let testSuite = [
       awaitPromise: true
     }));
   },
+
+  async function testAsyncFunctionWithBackendNodeIdManipulatorReturnByValue() {
+    InspectorTest.logMessage(await callFunctionOn({
+      executionContextId,
+      functionDeclaration: '(function() { return {"manipulator-type-1eb2c800-1600-44f7-b18c-9e879059940d": "BackendNodeId", "target": 7}; })',
+      arguments: prepareArguments([]),
+      returnByValue: true,
+      generatePreview: false,
+      awaitPromise: true
+    }));
+  },
+
+  async function testAsyncFunctionWithNestedBackendNodeIdManipulatorReturnByValue() {
+    InspectorTest.logMessage(await callFunctionOn({
+      executionContextId,
+      functionDeclaration: '(function() { return {"uno": 1, "dos": {"manipulator-type-1eb2c800-1600-44f7-b18c-9e879059940d": "BackendNodeId", "target": 2}}; })',
+      arguments: prepareArguments([]),
+      returnByValue: true,
+      generatePreview: false,
+      awaitPromise: true
+    }));
+  },
 ];
+
 
 function prepareArguments(args) {
   return args.map(arg => {

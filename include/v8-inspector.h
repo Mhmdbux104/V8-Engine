@@ -247,6 +247,10 @@ class V8_EXPORT V8InspectorClient {
       v8::Local<v8::Value> v8_value, int max_depth) {
     return nullptr;
   }
+  virtual int backendNodeId(v8::Local<v8::Value> v8_value) {
+    // Return kInvalidDomNodeId by default
+    return 0;
+  }
   virtual std::unique_ptr<StringBuffer> valueSubtype(v8::Local<v8::Value>) {
     return nullptr;
   }

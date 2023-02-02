@@ -560,5 +560,12 @@ int64_t InspectorIsolateData::generateUniqueId() {
   return ++last_unique_id;
 }
 
+int InspectorIsolateData::backendNodeId(v8::Local<v8::Value> v8_value) {
+  if (!v8_value->IsInt32()) {
+    return 0;
+  }
+  return v8_value.As<v8::Int32>()->Value();
+}
+
 }  // namespace internal
 }  // namespace v8

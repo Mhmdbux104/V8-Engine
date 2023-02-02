@@ -147,6 +147,7 @@ class InspectorIsolateData : public v8_inspector::V8InspectorClient {
   std::unique_ptr<v8_inspector::StringBuffer> resourceNameToUrl(
       const v8_inspector::StringView& resourceName) override;
   int64_t generateUniqueId() override;
+  int backendNodeId(v8::Local<v8::Value> v8_value) override;
 
   // The isolate gets deleted by its {Dispose} method, not by the default
   // deleter. Therefore we have to define a custom deleter for the unique_ptr to
