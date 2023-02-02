@@ -33,6 +33,69 @@
       "message": "Camillo ptal at profiler/",
       "revId": "acaed8900662e8e571fb3772b03242ce81380612",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b510b2be_998d8ae7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-02T08:39:50Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "acaed8900662e8e571fb3772b03242ce81380612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaaf8986_b0a280fa",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-02T08:39:50Z",
+      "side": 1,
+      "message": "nit: Maybe also duplicate the comment from old_pc. I was tempted to move this code to after the has_instruction_stream DCHECK",
+      "range": {
+        "startLine": 593,
+        "startChar": 0,
+        "endLine": 596,
+        "endChar": 46
+      },
+      "revId": "acaed8900662e8e571fb3772b03242ce81380612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac58e749_01add241",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-02T08:39:50Z",
+      "side": 1,
+      "message": "nit: Seems like this other RootVisitor helper method in `src/objects` use an `Iterate` prefix\n\nhttps://source.chromium.org/search?q\u003dpath:v8%2Fsrc%2Fobjects%20RootVisitor%20-path:(%5E%7C%2F)gen",
+      "range": {
+        "startLine": 1106,
+        "startChar": 0,
+        "endLine": 1106,
+        "endChar": 69
+      },
+      "revId": "acaed8900662e8e571fb3772b03242ce81380612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
