@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c79fe76f_86d5db88",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-02T13:28:37Z",
+      "side": 1,
+      "message": "IMHO filtering ro objects here is too late. We should probably already prevent all RO objects from being pushed into the worklist. Maybe we miss a ShouldMarkObject invocation somehwere?",
+      "revId": "680ca70a378428016de40d0737677391f6dfd098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c83e260_eb64a8f7",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 9
