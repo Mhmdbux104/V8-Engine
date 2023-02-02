@@ -19,6 +19,7 @@ namespace maglev {
 
 using NodeIterator = Node::List::Iterator;
 using NodeConstIterator = Node::List::Iterator;
+using PhiIterator = Phi::List::Iterator;
 
 class BasicBlock {
  public:
@@ -52,6 +53,8 @@ class BasicBlock {
   bool has_phi() const { return has_state() && state_->has_phi(); }
 
   bool is_edge_split_block() const { return is_edge_split_block_; }
+
+  bool is_loop() const { return has_state() && state()->is_loop(); }
 
   MergePointRegisterState& edge_split_block_register_state() {
     DCHECK(is_edge_split_block());
