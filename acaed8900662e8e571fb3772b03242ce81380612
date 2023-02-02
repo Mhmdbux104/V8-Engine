@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3829c404_1d0875ea",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-02T12:33:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaaf8986_b0a280fa",
+      "range": {
+        "startLine": 593,
+        "startChar": 0,
+        "endLine": 596,
+        "endChar": 46
+      },
+      "revId": "acaed8900662e8e571fb3772b03242ce81380612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac58e749_01add241",
@@ -88,6 +112,30 @@
       "writtenOn": "2023-02-02T08:39:50Z",
       "side": 1,
       "message": "nit: Seems like this other RootVisitor helper method in `src/objects` use an `Iterate` prefix\n\nhttps://source.chromium.org/search?q\u003dpath:v8%2Fsrc%2Fobjects%20RootVisitor%20-path:(%5E%7C%2F)gen",
+      "range": {
+        "startLine": 1106,
+        "startChar": 0,
+        "endLine": 1106,
+        "endChar": 69
+      },
+      "revId": "acaed8900662e8e571fb3772b03242ce81380612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65cbe68_0abf699f",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-02T12:33:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac58e749_01add241",
       "range": {
         "startLine": 1106,
         "startChar": 0,
