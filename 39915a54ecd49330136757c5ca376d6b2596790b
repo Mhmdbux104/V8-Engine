@@ -22,6 +22,30 @@
       },
       "revId": "39915a54ecd49330136757c5ca376d6b2596790b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f5d73b7_9c24788f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6131,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-02-02T16:52:06Z",
+      "side": 1,
+      "message": "gcmole doesn\u0027t work well with lambdas.\n\nIt complained that this code might cause a GC:\n\n```\nvoid Isolate::ReportExternalPointerTableMemoryPressure() {\n  has_reported_external_pointer_table_memory_pressure_ \u003d true;\n  RequestInterrupt(\n      [](v8::Isolate* v8_isolate, void*) {\n        Isolate* isolate \u003d reinterpret_cast\u003cIsolate*\u003e(v8_isolate);\n        isolate-\u003ehas_reported_external_pointer_table_memory_pressure_ \u003d false;\n        isolate-\u003eheap()-\u003eReportExternalMemoryPressure();\n      },\n      nullptr);\n}\n```\n\nBut it\u0027s happy if we move the content of the lambda into a separate function, as above.",
+      "parentUuid": "7fba96af_9063a009",
+      "range": {
+        "startLine": 6131,
+        "startChar": 19,
+        "endLine": 6131,
+        "endChar": 61
+      },
+      "revId": "39915a54ecd49330136757c5ca376d6b2596790b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
