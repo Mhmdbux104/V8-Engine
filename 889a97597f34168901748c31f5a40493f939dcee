@@ -16,6 +16,24 @@
       "message": "Just wanted to let you know that I\u0027m aware of the CL, but I wanted to review the design doc first and wait for LGTMs.\n\nOr is this some pre-work thats universally applicable regardless?",
       "revId": "889a97597f34168901748c31f5a40493f939dcee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d80a25d_2ceb7d09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524704
+      },
+      "writtenOn": "2023-02-02T12:57:05Z",
+      "side": 1,
+      "message": "This code belongs to the part of the design that needs to be thoroughly scrutinized.\nYou are very welcome with your feedback to the design doc and to the implementation.",
+      "parentUuid": "97d305a3_f949f9bb",
+      "revId": "889a97597f34168901748c31f5a40493f939dcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
