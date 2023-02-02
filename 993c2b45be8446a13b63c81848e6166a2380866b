@@ -70,6 +70,30 @@
       },
       "revId": "993c2b45be8446a13b63c81848e6166a2380866b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b2d5b4b_c5839ba8",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-02T17:01:43Z",
+      "side": 0,
+      "message": "Ok, I personally liked the simplification, but if you are worried that this might break things, then let\u0027s bring this back. Done.",
+      "parentUuid": "cc83ead7_06a47759",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "993c2b45be8446a13b63c81848e6166a2380866b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
