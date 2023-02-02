@@ -50,6 +50,47 @@
       "message": "Is it an oversight that the StringTableCleaner does not use `ShouldMarkObject` or are string forwards guaranteed to not be on the shared heap?",
       "revId": "680ca70a378428016de40d0737677391f6dfd098",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99480581_d3ece10d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3000,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-02T15:48:44Z",
+      "side": 1,
+      "message": "The oppsoite. Forwarded strings are *always* in the shared heap.\nBut the `StringTableCleaner` is also only invoked for the shared isolate/shared space isolate, so `ShouldMarkObject(forward)` will always return true.\nDominik will add a `DCHECK` for documentation purposes.",
+      "parentUuid": "3c83e260_eb64a8f7",
+      "revId": "680ca70a378428016de40d0737677391f6dfd098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347fea9b_b61b21d0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3059,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-02T15:48:44Z",
+      "side": 1,
+      "message": "This won\u0027t work.\nI see that we don\u0027t want to mark the `forward_string` (and recording the slot in the remembered set), but the early return would also prevent the `MakeThin`.",
+      "range": {
+        "startLine": 3059,
+        "startChar": 8,
+        "endLine": 3059,
+        "endChar": 54
+      },
+      "revId": "680ca70a378428016de40d0737677391f6dfd098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
