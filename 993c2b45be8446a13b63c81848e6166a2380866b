@@ -46,6 +46,30 @@
       },
       "revId": "993c2b45be8446a13b63c81848e6166a2380866b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc83ead7_06a47759",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2023-02-02T14:24:45Z",
+      "side": 0,
+      "message": "\u003e Yes, that is intentional, and it seems to work OK.  Do you think there would be any hidden problems with having symbols without a `_` prefix on Mac?  We could potentially put the `_` in unconditionally -- it wouldn\u0027t hurt to have it present on Linux and Windows.\n\nIt’s _probably_ fine without the `_`, but it’d be _definitely_ fine with it. I’m thinking of tools external to this code that might have certain expectations about the name mangling scheme, like stackwalkers and debuggers.\n\nApplies to `v8_simulator_probe_memory_continuation` too.",
+      "parentUuid": "d0e07501_9dc505b8",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "993c2b45be8446a13b63c81848e6166a2380866b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

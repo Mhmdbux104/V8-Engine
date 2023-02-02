@@ -87,6 +87,24 @@
       "parentUuid": "6df0ff3e_6a3cc500",
       "revId": "e87e84124ccb7c3f9ce47a691d1b260106548334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f451927_ab8c295c",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2023-02-02T14:24:45Z",
+      "side": 1,
+      "message": "Considering that this is just the simulator and won’t make it to production, OK.",
+      "parentUuid": "bd2e947c_9a32da0b",
+      "revId": "e87e84124ccb7c3f9ce47a691d1b260106548334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
