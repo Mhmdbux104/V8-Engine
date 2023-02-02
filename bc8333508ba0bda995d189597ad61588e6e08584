@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8b500bb_9827a516",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-02T11:02:30Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure how this should work. My thinking here is that, since the difference between the two nulls is an implementation detail, we should probably use JS null for desplaying wasm null in a debugging context.",
+      "parentUuid": "544dd5d0_c12a6ba9",
+      "range": {
+        "startLine": 952,
+        "startChar": 35,
+        "endLine": 952,
+        "endChar": 49
+      },
+      "revId": "bc8333508ba0bda995d189597ad61588e6e08584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3bfee66_35689d29",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 8
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-02T10:08:56Z",
       "side": 1,
       "message": "Why? Convenience?",
+      "range": {
+        "startLine": 991,
+        "startChar": 45,
+        "endLine": 991,
+        "endChar": 59
+      },
+      "revId": "bc8333508ba0bda995d189597ad61588e6e08584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e759ba7c_677ab634",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-02T11:02:30Z",
+      "side": 1,
+      "message": "Maybe we skip this code altogether and count on the\n`CHECK_EQ(read_only_space_-\u003epages().size(), 1);`\nat the end of this function?",
+      "parentUuid": "b3bfee66_35689d29",
       "range": {
         "startLine": 991,
         "startChar": 45,

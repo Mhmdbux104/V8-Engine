@@ -734,6 +734,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38f4cafc_d3219672",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-02T11:02:30Z",
+      "side": 1,
+      "message": "Not quite sure how this is used. Maybe Michael has a better idea?",
+      "parentUuid": "ca18f06d_9f99fb0c",
+      "range": {
+        "startLine": 1790,
+        "startChar": 8,
+        "endLine": 1790,
+        "endChar": 13
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fdd6823_715371a7",
         "filename": "src/objects/objects-body-descriptors-inl.h",
         "patchSetId": 7
