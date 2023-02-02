@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab03a25_b7605f52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-02-02T07:14:13Z",
+      "side": 1,
+      "message": "PTAL, the details in this issue https://bugs.chromium.org/p/v8/issues/detail?id\u003d13710",
+      "revId": "cd0e74eb9061ff63fcd699507b63e55d150577bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
