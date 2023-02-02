@@ -22,6 +22,30 @@
       },
       "revId": "993c2b45be8446a13b63c81848e6166a2380866b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0e07501_9dc505b8",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-02-02T00:23:38Z",
+      "side": 0,
+      "message": "Yes, that is intentional, and it seems to work OK.  Do you think there would be any hidden problems with having symbols without a `_` prefix on Mac?  We could potentially put the `_` in unconditionally -- it wouldn\u0027t hurt to have it present on Linux and Windows.",
+      "parentUuid": "e6d278c5_ab70a3b7",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "993c2b45be8446a13b63c81848e6166a2380866b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
