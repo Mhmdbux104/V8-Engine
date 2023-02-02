@@ -549,7 +549,19 @@ void PrintExceptionHandlerPoint(std::ostream& os,
         } else {
           os << ", ";
         }
-        os << reg.ToString() << ":" << PrintNodeLabel(graph_labeller, node);
+        os << reg.ToString() << ":";
+        if (GenericPhi* phi = node->TryCast<GenericPhi>()) {
+          if (phi->has_int32_alternative() &&
+              phi->int32_alternative()->is_ready()) {
+            os << PrintNodeLabel(graph_labeller, phi->int32_alternative());
+          } else {
+            DCHECK(phi->has_tagged_alternative() &&
+                   phi->tagged_alternative()->is_ready());
+            os << PrintNodeLabel(graph_labeller, phi->tagged_alternative());
+          }
+        } else {
+          os << PrintNodeLabel(graph_labeller, node);
+        }
       });
   os << "}\n";
 }
@@ -582,9 +594,23 @@ void MaglevPrintingVisitor::Process(Phi* phi, const ProcessingState& state) {
   PrintVerticalArrows(os_, targets_);
   PrintPaddedId(os_, graph_labeller_, max_node_id_, phi);
   if (phi->input_count() == 0) {
-    os_ << "φₑ " << phi->owner().ToString();
+    os_ << "φ";
+    if (phi->Is<TaggedPhi>()) {
+      os_ << "ᵀ";
+    } else {
+      DCHECK(phi->Is<Int32Phi>());
+      os_ << "ᵁ";
+    }
+    os_ << "ₑ " << phi->owner().ToString();
   } else {
-    os_ << "φ (";
+    os_ << "φ";
+    if (phi->Is<TaggedPhi>()) {
+      os_ << "ᵀ";
+    } else {
+      DCHECK(phi->Is<Int32Phi>());
+      os_ << "ᵁ";
+    }
+    os_ << " (";
     // Manually walk Phi inputs to print just the node labels, without
     // input locations (which are shown in the predecessor block's gap
     // moves).
@@ -594,7 +620,8 @@ void MaglevPrintingVisitor::Process(Phi* phi, const ProcessingState& state) {
     }
     os_ << ")";
   }
-  os_ << " → " << phi->result().operand() << "\n";
+  os_ << " → " << phi->result().operand();
+  os_ << " [" << phi << "]" << "\n";
 
   MaglevPrintingVisitorOstream::cast(os_for_additional_info_)
       ->set_padding(MaxIdWidth(graph_labeller_, max_node_id_, 2));
