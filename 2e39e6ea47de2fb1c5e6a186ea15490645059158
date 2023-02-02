@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82b49ca_75f9610a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-02T08:22:40Z",
+      "side": 1,
+      "message": "PTAL again (the chromium bot failure seems unrelated)",
+      "revId": "2e39e6ea47de2fb1c5e6a186ea15490645059158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
