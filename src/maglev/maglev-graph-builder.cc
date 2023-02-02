@@ -1736,7 +1736,10 @@ bool MaglevGraphBuilder::TryBuildPropertyGetterCall(
             ? ConvertReceiverMode::kNotNullOrUndefined
             : ConvertReceiverMode::kAny;
     CallArguments args(receiver_mode, {receiver});
-    SetAccumulator(ReduceCall(constant.AsJSFunction(), args));
+    Result<ValueNode> result = ReduceCall(constant.AsJSFunction(), args);
+    // TODO(victorgomes): Propagate the case if we need to soft deopt.
+    DCHECK(!result.ShouldSoftDeopt());
+    SetAccumulator(result.value());
   } else if (receiver != lookup_start_object) {
     return false;
   } else {
@@ -1764,7 +1767,10 @@ bool MaglevGraphBuilder::TryBuildPropertySetterCall(
   if (constant.IsJSFunction()) {
     CallArguments args(ConvertReceiverMode::kNotNullOrUndefined,
                        {receiver, value});
-    SetAccumulator(ReduceCall(constant.AsJSFunction(), args));
+    Result<ValueNode> result = ReduceCall(constant.AsJSFunction(), args);
+    // TODO(victorgomes): Propagate the case if we need to soft deopt.
+    DCHECK(!result.ShouldSoftDeopt());
+    SetAccumulator(result.value());
     return true;
   } else {
     // TODO(victorgomes): API calls.
@@ -3009,7 +3015,7 @@ void MaglevGraphBuilder::VisitFindNonDefaultConstructorOrConstruct() {
   StoreRegisterPair(result, call_builtin);
 }
 
-ValueNode* MaglevGraphBuilder::TryBuildInlinedCall(
+Result<ValueNode> MaglevGraphBuilder::TryBuildInlinedCall(
     compiler::JSFunctionRef function, CallArguments& args) {
   // Don't try to inline if the target function hasn't been compiled yet.
   // TODO(verwaest): Soft deopt instead?
@@ -3069,8 +3075,8 @@ ValueNode* MaglevGraphBuilder::TryBuildInlinedCall(
     if (arg_value == nullptr) arg_value = undefined_constant;
     inner_graph_builder.SetArgument(i, arg_value);
   }
-  inner_graph_builder.BuildRegisterFrameInitialization(GetContext(),
-                                                       GetConstant(function));
+  inner_graph_builder.BuildRegisterFrameInitialization(
+      GetConstant(function.context()), GetConstant(function));
   inner_graph_builder.BuildMergeStates();
   BasicBlock* inlined_prologue = inner_graph_builder.EndPrologue();
 
@@ -3090,6 +3096,16 @@ ValueNode* MaglevGraphBuilder::TryBuildInlinedCall(
   // block that we create which resumes execution of the outer function.
   // TODO(leszeks): Wrap this up in a helper.
   DCHECK_NULL(inner_graph_builder.current_block_);
+
+  // If we don't have a merge state at the inline_exit_offset, then all the
+  // paths in the inlined function emit a "soft" deopt.
+  if (inner_graph_builder
+          .merge_states_[inner_graph_builder.inline_exit_offset()] == nullptr) {
+    // Mark parent branch as dead.
+    MarkBytecodeDead();
+    return Result<ValueNode>::SoftDept();
+  }
+
   inner_graph_builder.ProcessMergePoint(
       inner_graph_builder.inline_exit_offset());
   inner_graph_builder.StartNewBlock(inner_graph_builder.inline_exit_offset());
@@ -3307,7 +3323,7 @@ MAP_MATH_UNARY_TO_IEEE_754(MATH_UNARY_IEEE_BUILTIN_REDUCER)
 #undef MATH_UNARY_IEEE_BUILTIN_REDUCER
 #undef MAP_MATH_UNARY_TO_IEEE_754
 
-ValueNode* MaglevGraphBuilder::TryReduceBuiltin(
+Result<ValueNode> MaglevGraphBuilder::TryReduceBuiltin(
     compiler::JSFunctionRef target, CallArguments& args,
     const compiler::FeedbackSource& feedback_source,
     SpeculationMode speculation_mode) {
@@ -3394,7 +3410,7 @@ ValueNode* MaglevGraphBuilder::BuildGenericCall(
   }
 }
 
-ValueNode* MaglevGraphBuilder::TryBuildCallKnownJSFunction(
+Result<ValueNode> MaglevGraphBuilder::TryBuildCallKnownJSFunction(
     compiler::JSFunctionRef function, CallArguments& args) {
   // Don't inline CallFunction stub across native contexts.
   if (function.native_context() != broker()->target_native_context()) {
@@ -3406,9 +3422,7 @@ ValueNode* MaglevGraphBuilder::TryBuildCallKnownJSFunction(
     return nullptr;
   }
   if (v8_flags.maglev_inlining) {
-    if (ValueNode* inlined_result = TryBuildInlinedCall(function, args)) {
-      return inlined_result;
-    }
+    TRY_RETURN_RESULT(TryBuildInlinedCall(function, args));
   }
   ValueNode* receiver = GetConvertReceiver(function, args);
   size_t input_count = args.count() + CallKnownJSFunction::kFixedInputCount;
@@ -3439,7 +3453,7 @@ bool MaglevGraphBuilder::BuildCheckValue(ValueNode* node,
   return true;
 }
 
-ValueNode* MaglevGraphBuilder::ReduceCall(
+Result<ValueNode> MaglevGraphBuilder::ReduceCall(
     compiler::ObjectRef object, CallArguments& args,
     const compiler::FeedbackSource& feedback_source,
     SpeculationMode speculation_mode) {
@@ -3457,40 +3471,38 @@ ValueNode* MaglevGraphBuilder::ReduceCall(
     }
 
     DCHECK(target.object()->IsCallable());
-    if (ValueNode* result =
-            TryReduceBuiltin(target, args, feedback_source, speculation_mode)) {
-      return result;
-    }
-    if (ValueNode* result = TryBuildCallKnownJSFunction(target, args)) {
-      return result;
-    }
+    TRY_RETURN_RESULT(
+        TryReduceBuiltin(target, args, feedback_source, speculation_mode));
+    TRY_RETURN_RESULT(TryBuildCallKnownJSFunction(target, args));
   }
   return BuildGenericCall(GetConstant(target), GetContext(),
                           Call::TargetType::kJSFunction, args);
 }
 
-ValueNode* MaglevGraphBuilder::ReduceCallForTarget(
+Result<ValueNode> MaglevGraphBuilder::ReduceCallForTarget(
     ValueNode* target_node, compiler::JSFunctionRef target, CallArguments& args,
     const compiler::FeedbackSource& feedback_source,
     SpeculationMode speculation_mode) {
-  if (!BuildCheckValue(target_node, target)) return nullptr;
+  if (!BuildCheckValue(target_node, target))
+    return Result<ValueNode>::SoftDept();
   return ReduceCall(target, args, feedback_source, speculation_mode);
 }
 
-ValueNode* MaglevGraphBuilder::ReduceFunctionPrototypeApplyCallWithReceiver(
+Result<ValueNode>
+MaglevGraphBuilder::ReduceFunctionPrototypeApplyCallWithReceiver(
     ValueNode* target_node, compiler::JSFunctionRef receiver,
     CallArguments& args, const compiler::FeedbackSource& feedback_source,
     SpeculationMode speculation_mode) {
   compiler::NativeContextRef native_context = broker()->target_native_context();
   if (!BuildCheckValue(target_node,
                        native_context.function_prototype_apply())) {
-    return nullptr;
+    return Result<ValueNode>::SoftDept();
   }
   ValueNode* receiver_node = GetTaggedOrUndefined(args.receiver());
   if (!BuildCheckValue(receiver_node, receiver)) {
-    return nullptr;
+    return Result<ValueNode>::SoftDept();
   }
-  ValueNode* call;
+  Result<ValueNode> call;
   if (args.count() == 0) {
     // No need for spread.
     CallArguments empty_args(ConvertReceiverMode::kNullOrUndefined);
@@ -3539,21 +3551,23 @@ void MaglevGraphBuilder::BuildCall(ValueNode* target_node, CallArguments& args,
       call_feedback.target()->IsJSFunction()) {
     CallFeedbackContent content = call_feedback.call_feedback_content();
     compiler::JSFunctionRef function = call_feedback.target()->AsJSFunction();
-    ValueNode* call;
+    Result<ValueNode> result;
     if (content == CallFeedbackContent::kTarget) {
-      call = ReduceCallForTarget(target_node, function, args, feedback_source,
-                                 call_feedback.speculation_mode());
+      result = ReduceCallForTarget(target_node, function, args, feedback_source,
+                                   call_feedback.speculation_mode());
     } else {
       DCHECK_EQ(content, CallFeedbackContent::kReceiver);
       // We only collect receiver feedback for FunctionPrototypeApply.
       // See CollectCallFeedback in ic-callable.tq
-      call = ReduceFunctionPrototypeApplyCallWithReceiver(
+      result = ReduceFunctionPrototypeApplyCallWithReceiver(
           target_node, function, args, feedback_source,
           call_feedback.speculation_mode());
     }
-    // If {call} is null, we hit an unconditional deopt.
-    if (!call) return;
-    SetAccumulator(call);
+    if (result.ShouldSoftDeopt()) {
+      return;
+    }
+    DCHECK(result.has_value());
+    SetAccumulator(result.value());
     return;
   }
 
@@ -4134,7 +4148,10 @@ bool MaglevGraphBuilder::TryBuildFastInstanceOf(
     // Call @@hasInstance
     CallArguments args(ConvertReceiverMode::kNotNullOrUndefined,
                        {callable_node, object});
-    ValueNode* call = ReduceCall(*has_instance_field, args);
+    Result<ValueNode> result = ReduceCall(*has_instance_field, args);
+    // TODO(victorgomes): Propagate the case if we need to soft deopt.
+    DCHECK(!result.ShouldSoftDeopt());
+    ValueNode* call = result.value();
 
     // Make sure that a lazy deopt after the @@hasInstance call also performs
     // ToBoolean before returning to the interpreter.

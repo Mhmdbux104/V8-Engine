@@ -61,6 +61,54 @@ inline void MarkAsLazyDeoptResult(ValueNode* value,
   }
 }
 
+// Results wrapps a pointer to T if the operation succeds.
+template <typename T>
+class Result {
+ public:
+  enum Kind {
+    kSuccess,
+    kFail,
+    kSoftDeopt,
+  };
+  // A pointer value never has its first bit set.
+  static const intptr_t kSoftDeoptMarker = 1;
+
+  Result() : value_(0) {}
+
+  Result(T* value) { value_ = reinterpret_cast<intptr_t>(value); }
+
+  static Result SoftDept() { return Result(kSoftDeoptMarker); }
+
+  Result(const Result&) V8_NOEXCEPT = default;
+  Result& operator=(const Result&) V8_NOEXCEPT = default;
+
+  T* value() { return reinterpret_cast<T*>(value_); }
+
+  bool has_value() { return !ShouldSoftDeopt() && value_ != 0; }
+
+  bool ShouldSoftDeopt() const { return value_ == kSoftDeoptMarker; }
+
+  bool failed() const { return value_ == 0; }
+
+  Kind result() const {
+    if (ShouldSoftDeopt()) return kSoftDeopt;
+    if (value_ == 0) return kFail;
+    return kSuccess;
+  }
+
+ private:
+  explicit Result(intptr_t value) : value_(value) {}
+  intptr_t value_;
+};
+
+#define TRY_RETURN_RESULT(result) \
+  do {                            \
+    auto res = result;            \
+    if (!res.failed()) {          \
+      return res;                 \
+    }                             \
+  } while (false)
+
 class MaglevGraphBuilder {
  public:
   explicit MaglevGraphBuilder(LocalIsolate* local_isolate,
@@ -299,7 +347,8 @@ class MaglevGraphBuilder {
         auto detail = merge_state->is_exception_handler() ? "exception handler"
                       : merge_state->is_loop()            ? "loop header"
                                                           : "merge";
-        std::cout << "== New block (" << detail << ") ==" << std::endl;
+        std::cout << "== New block (" << detail << ") at " << function()
+                  << "==" << std::endl;
       }
 
       if (merge_state->is_exception_handler()) {
@@ -1039,8 +1088,10 @@ class MaglevGraphBuilder {
         zone()->New<CompactInterpreterFrameState>(
             *compilation_unit_, GetOutLiveness(), current_interpreter_frame_),
         BytecodeOffset(iterator_.current_offset()), current_source_position_,
-        // TODO(leszeks): Support inlining for lazy deopts.
-        nullptr);
+        // TODO(leszeks): Don't always allocate for the parent state,
+        // maybe cache it on the graph builder?
+        parent_ ? zone()->New<DeoptFrame>(parent_->GetLatestCheckpointedFrame())
+                : nullptr);
   }
 
   void MarkPossibleSideEffect() {
@@ -1146,7 +1197,8 @@ class MaglevGraphBuilder {
 
     if (NumPredecessors(next_block_offset) == 1) {
       if (v8_flags.trace_maglev_graph_building) {
-        std::cout << "== New block (single fallthrough) ==" << std::endl;
+        std::cout << "== New block (single fallthrough) at " << function()
+                  << "==" << std::endl;
       }
       StartNewBlock(next_block_offset);
     } else {
@@ -1216,29 +1268,29 @@ class MaglevGraphBuilder {
   template <typename CallNode, typename... Args>
   CallNode* AddNewCallNode(const CallArguments& args, Args&&... extra_args);
 
-  ValueNode* TryReduceBuiltin(compiler::JSFunctionRef builtin_target,
-                              CallArguments& args,
-                              const compiler::FeedbackSource& feedback_source,
-                              SpeculationMode speculation_mode);
-  ValueNode* TryBuildCallKnownJSFunction(compiler::JSFunctionRef function,
-                                         CallArguments& args);
-  ValueNode* TryBuildInlinedCall(compiler::JSFunctionRef function,
-                                 CallArguments& args);
+  Result<ValueNode> TryReduceBuiltin(
+      compiler::JSFunctionRef builtin_target, CallArguments& args,
+      const compiler::FeedbackSource& feedback_source,
+      SpeculationMode speculation_mode);
+  Result<ValueNode> TryBuildCallKnownJSFunction(
+      compiler::JSFunctionRef function, CallArguments& args);
+  Result<ValueNode> TryBuildInlinedCall(compiler::JSFunctionRef function,
+                                        CallArguments& args);
   ValueNode* BuildGenericCall(ValueNode* target, ValueNode* context,
                               Call::TargetType target_type,
                               const CallArguments& args,
                               const compiler::FeedbackSource& feedback_source =
                                   compiler::FeedbackSource());
-  ValueNode* ReduceCall(
+  Result<ValueNode> ReduceCall(
       compiler::ObjectRef target, CallArguments& args,
       const compiler::FeedbackSource& feedback_source =
           compiler::FeedbackSource(),
       SpeculationMode speculation_mode = SpeculationMode::kDisallowSpeculation);
-  ValueNode* ReduceCallForTarget(
+  Result<ValueNode> ReduceCallForTarget(
       ValueNode* target_node, compiler::JSFunctionRef target,
       CallArguments& args, const compiler::FeedbackSource& feedback_source,
       SpeculationMode speculation_mode);
-  ValueNode* ReduceFunctionPrototypeApplyCallWithReceiver(
+  Result<ValueNode> ReduceFunctionPrototypeApplyCallWithReceiver(
       ValueNode* target_node, compiler::JSFunctionRef receiver,
       CallArguments& args, const compiler::FeedbackSource& feedback_source,
       SpeculationMode speculation_mode);
@@ -1468,6 +1520,9 @@ class MaglevGraphBuilder {
   }
   const compiler::BytecodeArrayRef& bytecode() const {
     return compilation_unit_->bytecode();
+  }
+  const compiler::JSFunctionRef& function() const {
+    return compilation_unit_->function();
   }
   const compiler::BytecodeAnalysis& bytecode_analysis() const {
     return bytecode_analysis_;
