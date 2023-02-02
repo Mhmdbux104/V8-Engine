@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edceec53_e5c2c77d",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-02T11:01:18Z",
+      "side": 1,
+      "message": "Amazing, there is so much to learn from such a small CL. Thanks for the comment, changed it back to `char[]`.",
+      "parentUuid": "ef97cb76_efb81c34",
+      "revId": "e87e84124ccb7c3f9ce47a691d1b260106548334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6570ae16_17c4a0e2",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "AFAIK we don\u0027t have a need for that here, especially for simulator builds which generally aren\u0027t production builds.  If we do have a need for that, it would belong in a separate CL. :-)",
       "parentUuid": "6570ae16_17c4a0e2",
+      "revId": "e87e84124ccb7c3f9ce47a691d1b260106548334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2e947c_9a32da0b",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-02T11:01:18Z",
+      "side": 1,
+      "message": "Ack, it should not hurt to export this symbol.",
+      "parentUuid": "6df0ff3e_6a3cc500",
       "revId": "e87e84124ccb7c3f9ce47a691d1b260106548334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
