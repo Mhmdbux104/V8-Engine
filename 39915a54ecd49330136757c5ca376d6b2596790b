@@ -70,6 +70,30 @@
       },
       "revId": "39915a54ecd49330136757c5ca376d6b2596790b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e58168_d87c8355",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6131,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-02-02T17:00:35Z",
+      "side": 1,
+      "message": "Can we have GC when we are serving an interrupt?\n\n(If that should not be possible, then gcmole doesn\u0027t handle this case correctly because the last CQ Dry Run completed successfully when I replaced the lambda with a pointer to a static function as argument of `RequestInterrupt`).",
+      "parentUuid": "628408bf_ea93476b",
+      "range": {
+        "startLine": 6131,
+        "startChar": 19,
+        "endLine": 6131,
+        "endChar": 61
+      },
+      "revId": "39915a54ecd49330136757c5ca376d6b2596790b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
