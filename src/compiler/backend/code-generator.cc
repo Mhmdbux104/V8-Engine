@@ -5,6 +5,7 @@
 #include "src/compiler/backend/code-generator.h"
 
 #include "src/base/iterator.h"
+#include "src/base/optional.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler-inl.h"
 #include "src/codegen/optimized-compilation-info.h"
@@ -433,7 +434,14 @@ void CodeGenerator::AssembleCode() {
 void CodeGenerator::AssembleArchBinarySearchSwitchRange(
     Register input, RpoNumber def_block, std::pair<int32_t, Label*>* begin,
     std::pair<int32_t, Label*>* end) {
+  static base::Optional<int32_t> last_cmp_value;
   if (end - begin < kBinarySearchSwitchMinimalCases) {
+    if (last_cmp_value && *last_cmp_value == begin->first) {
+      // No need to do another repeat cmp.
+      tasm()->j(equal, begin->second);
+      ++begin;
+    }
+
     while (begin != end) {
       tasm()->JumpIfEqual(input, begin->first, begin->second);
       ++begin;
@@ -444,6 +452,7 @@ void CodeGenerator::AssembleArchBinarySearchSwitchRange(
   auto middle = begin + (end - begin) / 2;
   Label less_label;
   tasm()->JumpIfLessThan(input, middle->first, &less_label);
+  last_cmp_value = {middle->first};
   AssembleArchBinarySearchSwitchRange(input, def_block, middle, end);
   tasm()->bind(&less_label);
   AssembleArchBinarySearchSwitchRange(input, def_block, begin, middle);
