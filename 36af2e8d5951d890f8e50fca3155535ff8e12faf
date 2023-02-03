@@ -16,6 +16,23 @@
       "message": "Same story, because of https://crbug.com/v8/13713.",
       "revId": "36af2e8d5951d890f8e50fca3155535ff8e12faf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df5ed3c4_078b6d99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-02-03T18:31:21Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "36af2e8d5951d890f8e50fca3155535ff8e12faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
