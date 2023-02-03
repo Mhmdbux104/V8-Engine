@@ -182,6 +182,30 @@
       },
       "revId": "bc8333508ba0bda995d189597ad61588e6e08584",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb7ad3fe_65f633ae",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-03T10:37:03Z",
+      "side": 1,
+      "message": "Sorry, I was confused by the comment on L992 about \"V8 page\" and the uses of \"page\" below.\n\nCan you clarify this a bit:\n- The object is a regular V8 heap object (contained within a V8 page)\n- The object is large enough to allow mprotecting part of its payload on OS page granularities.\n- You adjust layout such that you have a filler in the OS page and the Wasm Null map word at the end of the OS page. The payload then is contained on a separate OS page which can be protected.",
+      "parentUuid": "b0479931_21fcb494",
+      "range": {
+        "startLine": 991,
+        "startChar": 45,
+        "endLine": 991,
+        "endChar": 59
+      },
+      "revId": "bc8333508ba0bda995d189597ad61588e6e08584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
