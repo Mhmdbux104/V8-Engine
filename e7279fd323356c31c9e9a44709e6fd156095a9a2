@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec269fe_b6838414",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-03T08:21:36Z",
+      "side": 1,
+      "message": "Please add the measured numbers to the CL description. This CL complicates allocation for a good reason that needs to be documented.",
+      "revId": "e7279fd323356c31c9e9a44709e6fd156095a9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c606dd50_464cc57a",
@@ -14,6 +31,69 @@
       "writtenOn": "2023-02-02T23:44:53Z",
       "side": 1,
       "message": "ptal.\n\nOn local runs of raytrace, this seems to improve the score by a few percent.",
+      "revId": "e7279fd323356c31c9e9a44709e6fd156095a9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6aba34c_2535338f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-03T08:21:36Z",
+      "side": 1,
+      "message": "Thanks, will have another look a bit later",
+      "revId": "e7279fd323356c31c9e9a44709e6fd156095a9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "786d2567_d7d876c4",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-03T08:21:36Z",
+      "side": 1,
+      "message": "High level: We should have a similar `SetTopAndLimitWithinExistingOriginalRegion()` or something like that.",
+      "range": {
+        "startLine": 1043,
+        "startChar": 28,
+        "endLine": 1043,
+        "endChar": 40
+      },
+      "revId": "e7279fd323356c31c9e9a44709e6fd156095a9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e247905c_22ba1a4d",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-03T08:21:36Z",
+      "side": 1,
+      "message": "Out of curiousity, why all these DCHECKs here? We have DCHECKs in bottlenecks in `allocation_info_` to maintain invariants which we should extend if something is missing. Outer layers shouldn\u0027t necessarily test the same again.",
+      "range": {
+        "startLine": 1048,
+        "startChar": 2,
+        "endLine": 1048,
+        "endChar": 11
+      },
       "revId": "e7279fd323356c31c9e9a44709e6fd156095a9a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
