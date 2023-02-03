@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8930c66e_bf844a66",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-03T15:06:32Z",
+      "side": 1,
+      "message": "sg",
+      "parentUuid": "e8b500bb_9827a516",
+      "range": {
+        "startLine": 952,
+        "startChar": 35,
+        "endLine": 952,
+        "endChar": 49
+      },
+      "revId": "bc8333508ba0bda995d189597ad61588e6e08584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3bfee66_35689d29",
