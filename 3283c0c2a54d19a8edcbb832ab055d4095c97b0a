@@ -782,6 +782,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9ee3605_9d130b60",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-03T10:18:34Z",
+      "side": 1,
+      "message": "I am removing this code for now since it\u0027s not clear to me if it is needed. Wasm null should never leak into JS.",
+      "parentUuid": "b0954531_7849f1d9",
+      "range": {
+        "startLine": 1790,
+        "startChar": 8,
+        "endLine": 1790,
+        "endChar": 13
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fdd6823_715371a7",
         "filename": "src/objects/objects-body-descriptors-inl.h",
         "patchSetId": 7
@@ -793,6 +817,30 @@
       "writtenOn": "2023-02-01T14:44:27Z",
       "side": 1,
       "message": "While this looks correct, I assume that src/heap/OWNERS would prefer this to be `UNREACHABLE()`, like lines 859-863 above.",
+      "range": {
+        "startLine": 886,
+        "startChar": 65,
+        "endLine": 886,
+        "endChar": 78
+      },
+      "revId": "3283c0c2a54d19a8edcbb832ab055d4095c97b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea046f7_4290522f",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-03T10:18:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fdd6823_715371a7",
       "range": {
         "startLine": 886,
         "startChar": 65,

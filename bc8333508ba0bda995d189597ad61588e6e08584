@@ -134,6 +134,30 @@
       },
       "revId": "bc8333508ba0bda995d189597ad61588e6e08584",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6fa3d9_d901692b",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-03T10:18:34Z",
+      "side": 1,
+      "message": "Yes. The point is that wasm null ends up at the end of an OS page, so that we can memory-protect its payload (but not its map word). If it ends up at the start of a new page, this will not be the case.",
+      "parentUuid": "aad3fd4c_63566393",
+      "range": {
+        "startLine": 991,
+        "startChar": 45,
+        "endLine": 991,
+        "endChar": 59
+      },
+      "revId": "bc8333508ba0bda995d189597ad61588e6e08584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
