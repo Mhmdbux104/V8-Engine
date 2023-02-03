@@ -5,6 +5,7 @@
 #include "src/heap/new-spaces.h"
 
 #include "src/common/globals.h"
+#include "src/execution/vm-state-inl.h"
 #include "src/heap/allocation-observer.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/gc-tracer-inl.h"
@@ -19,6 +20,7 @@
 #include "src/heap/safepoint.h"
 #include "src/heap/spaces-inl.h"
 #include "src/heap/spaces.h"
+#include "src/objects/free-space-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -571,7 +573,7 @@ void SemiSpaceNewSpace::UpdateLinearAllocationArea(Address known_top) {
   to_space_.AddRangeToActiveSystemPages(top(), limit());
   DCHECK_SEMISPACE_ALLOCATION_INFO(allocation_info_, to_space_);
 
-  UpdateInlineAllocationLimit(0);
+  UpdateInlineAllocationLimit();
 }
 
 void SemiSpaceNewSpace::ResetLinearAllocationArea() {
@@ -586,9 +588,9 @@ void SemiSpaceNewSpace::ResetLinearAllocationArea() {
   }
 }
 
-void SemiSpaceNewSpace::UpdateInlineAllocationLimit(size_t min_size) {
-  Address new_limit = ComputeLimit(top(), to_space_.page_high(),
-                                   ALIGN_TO_ALLOCATION_ALIGNMENT(min_size));
+void SemiSpaceNewSpace::UpdateInlineAllocationLimitForAllocation(
+    size_t size_in_bytes) {
+  Address new_limit = ComputeLimit(top(), to_space_.page_high(), size_in_bytes);
   DCHECK_LE(top(), new_limit);
   DCHECK_LE(new_limit, to_space_.page_high());
   allocation_info_.SetLimit(new_limit);
@@ -602,6 +604,10 @@ void SemiSpaceNewSpace::UpdateInlineAllocationLimit(size_t min_size) {
 #if DEBUG
   VerifyTop();
 #endif
+}
+
+void SemiSpaceNewSpace::UpdateInlineAllocationLimit() {
+  UpdateInlineAllocationLimitForAllocation(0);
 }
 
 bool SemiSpaceNewSpace::AddFreshPage() {
@@ -662,7 +668,7 @@ void SemiSpaceNewSpace::ResetParkedAllocationBuffers() {
 void SemiSpaceNewSpace::FreeLinearAllocationArea() {
   AdvanceAllocationObservers();
   MakeLinearAllocationAreaIterable();
-  UpdateInlineAllocationLimit(0);
+  UpdateInlineAllocationLimit();
 }
 
 #if DEBUG
@@ -957,8 +963,8 @@ void PagedSpaceForNewSpace::FinishShrinking() {
   }
 }
 
-void PagedSpaceForNewSpace::UpdateInlineAllocationLimit(size_t size_in_bytes) {
-  PagedSpaceBase::UpdateInlineAllocationLimit(size_in_bytes);
+void PagedSpaceForNewSpace::UpdateInlineAllocationLimit() {
+  PagedSpaceBase::UpdateInlineAllocationLimit();
 }
 
 size_t PagedSpaceForNewSpace::AddPage(Page* page) {
@@ -1025,6 +1031,48 @@ void PagedSpaceForNewSpace::RefillFreeList() {
     RefineAllocatedBytesAfterSweeping(p);
     RelinkFreeListCategories(p);
   }
+}
+
+bool PagedSpaceForNewSpace::RefillLabMain(int size_in_bytes,
+                                          AllocationOrigin origin) {
+  VMState<GC> state(heap()->isolate());
+  if (top() && TryExtendLAB(size_in_bytes)) return true;
+  return PagedSpaceBase::RefillLabMain(size_in_bytes, origin);
+}
+
+bool PagedSpaceForNewSpace::TryExtendLAB(int size_in_bytes) {
+  DCHECK(SupportsExtendingLAB());
+  Address top = allocation_info_.top();
+  // This method should only be called when there is an existing LAB.
+  DCHECK_NE(top, kNullAddress);
+  Address current_limit = allocation_info_.limit();
+  Address max_limit = original_limit_relaxed();
+  if (top + size_in_bytes > max_limit) {
+    return false;
+  }
+  AdvanceAllocationObservers();
+  HeapObject free_space = HeapObject::FromAddress(current_limit);
+  DCHECK(free_space.IsFreeSpaceOrFiller());
+  int free_space_size = free_space.Size();
+  DCHECK_EQ(current_limit + free_space_size, max_limit);
+  HeapObject free_space_from_free_list =
+      static_cast<FreeListManyCachedFastPathForNewSpace*>(free_list())
+          ->PickAtAddress(current_limit, free_space_size);
+  // Make sure we get the block we expected to get.
+  DCHECK_EQ(free_space.address(), free_space_from_free_list.address());
+  USE(free_space_from_free_list);
+  Page* page = Page::FromHeapObject(free_space);
+  IncreaseAllocatedBytes(free_space_size, page);
+  Address new_limit = ComputeLimit(top, max_limit, size_in_bytes);
+  DCHECK_LE(new_limit, max_limit);
+  DCHECK_GT(new_limit, current_limit);
+  if (new_limit != max_limit) {
+    Free(new_limit, max_limit - new_limit,
+         SpaceAccountingMode::kSpaceAccounted);
+  }
+  allocation_info_.SetLimit(new_limit);
+  AddRangeToActiveSystemPages(page, current_limit, new_limit);
+  return true;
 }
 
 // -----------------------------------------------------------------------------

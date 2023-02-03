@@ -68,6 +68,8 @@ class FreeListCategory {
   V8_EXPORT_PRIVATE FreeSpace PickNodeFromList(size_t minimum_size,
                                                size_t* node_size);
 
+  V8_EXPORT_PRIVATE FreeSpace PickNodeFromListAtAddress(Address addr);
+
   // Picks a node of at least |minimum_size| from the category. Stores the
   // actual size in |node_size|. Returns nullptr if no node is found.
   FreeSpace SearchForNodeInList(size_t minimum_size, size_t* node_size);
@@ -510,6 +512,8 @@ class FreeListManyCachedFastPathForNewSpace
  public:
   FreeListManyCachedFastPathForNewSpace()
       : FreeListManyCachedFastPathBase(SmallBlocksMode::kProhibit) {}
+
+  HeapObject PickAtAddress(Address lab_end, size_t size_in_bytes);
 };
 
 // Uses FreeListManyCached if in the GC; FreeListManyCachedFastPath otherwise.
