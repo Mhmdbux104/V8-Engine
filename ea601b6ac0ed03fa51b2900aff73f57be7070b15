@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc66e1b6_b758ac6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-02-03T02:53:02Z",
+      "side": 1,
+      "message": "PTAL, thanks!\n\nI know about this issue (Bug: chromium:1336869) that we must be very careful about `CanCover()`, but is it always safe if we only change the position of instruction that does not have effect input? (except for those might be the condition input of Branch)",
+      "revId": "ea601b6ac0ed03fa51b2900aff73f57be7070b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e8b181_2513c538",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-02-03T02:53:02Z",
+      "side": 1,
+      "message": "It seems that Turboshaft can have `Load/LoadImmutable` with only two input, so some checks failed if we try to ChangeOp here. Is this expected?\n\n    //benchmarks/kraken/audio-beat-detection//turboshaft\n    # Fatal error in ../../src/compiler/verifier.cc, line 2237\n    # Debug check failed: OperatorProperties::GetTotalInputCount(node-\u003eop()) \u003d\u003d node-\u003eInputCount() (4 vs. 2).",
+      "revId": "ea601b6ac0ed03fa51b2900aff73f57be7070b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
