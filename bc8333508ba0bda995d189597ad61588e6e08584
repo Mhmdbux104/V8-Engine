@@ -158,6 +158,30 @@
       },
       "revId": "bc8333508ba0bda995d189597ad61588e6e08584",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0479931_21fcb494",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-03T10:25:07Z",
+      "side": 1,
+      "message": "Is there a design doc for this somewhere? Objects cross page boundaries is not something that may just work for the GC.\n\nHow much memory would you need to protect?",
+      "parentUuid": "fd6fa3d9_d901692b",
+      "range": {
+        "startLine": 991,
+        "startChar": 45,
+        "endLine": 991,
+        "endChar": 59
+      },
+      "revId": "bc8333508ba0bda995d189597ad61588e6e08584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
