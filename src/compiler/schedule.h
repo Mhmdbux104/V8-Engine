@@ -158,6 +158,11 @@ class V8_EXPORT_PRIVATE BasicBlock final
 
   NodeVector* nodes() { return &nodes_; }
 
+#ifdef LOG_BUILTIN_BLOCK_HOTNESS
+  uint64_t hotness() { return hotness_; }
+  void set_hotness(uint64_t hotness) { hotness_ = hotness; }
+#endif
+
   // Loop membership helpers.
   inline bool IsLoopHeader() const { return loop_end_ != nullptr; }
   bool LoopContains(BasicBlock* block) const;
@@ -187,6 +192,9 @@ class V8_EXPORT_PRIVATE BasicBlock final
   BasicBlockVector predecessors_;
 #if DEBUG
   AssemblerDebugInfo debug_info_;
+#endif
+#ifdef LOG_BUILTIN_BLOCK_HOTNESS
+  uint64_t hotness_;
 #endif
   Id id_;
 };
