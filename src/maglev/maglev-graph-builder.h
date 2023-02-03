@@ -76,7 +76,10 @@ class ReduceResult {
   // NOLINTNEXTLINE
   ReduceResult(ValueNode* value) : payload_(value) { DCHECK_NOT_NULL(value); }
 
-  ValueNode* value() const { return payload_.GetPointer(); }
+  ValueNode* value() const {
+    DCHECK(HasValue());
+    return payload_.GetPointer();
+  }
   bool HasValue() const { return kind() == kDoneWithValue; }
 
   static ReduceResult Done(ValueNode* value) { return ReduceResult(value); }
@@ -150,6 +153,9 @@ class MaglevGraphBuilder {
     EndPrologue();
     BuildBody();
   }
+
+  ReduceResult BuildInlined(const CallArguments& args, BasicBlockRef* start_ref,
+                            BasicBlockRef* end_ref);
 
   void StartPrologue();
   void SetArgument(int i, ValueNode* value);
