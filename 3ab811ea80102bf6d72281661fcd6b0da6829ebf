@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af112ca_a407f005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-03T10:27:20Z",
+      "side": 1,
+      "message": "Thanks, everyone, let\u0027s push this out the door then!",
+      "revId": "3ab811ea80102bf6d72281661fcd6b0da6829ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
