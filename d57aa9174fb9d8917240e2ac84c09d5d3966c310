@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99590325_a431daec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-03T17:22:32Z",
+      "side": 1,
+      "message": "LGTM, but I\u0027m not an OWNER.\n\nFWIW, as of this CL, I would have found a plain function simpler than (and hence preferable to) a dispatcher class, but the chained follow-up CL provides a reason for this design. We could still debate whether avoiding a repeated check is worth the complexity, especially as the compiler might eliminate the duplication without us doing it manually. I don\u0027t feel strongly about it though.",
+      "revId": "d57aa9174fb9d8917240e2ac84c09d5d3966c310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
