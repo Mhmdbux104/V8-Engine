@@ -75,6 +75,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateStoreInArrayLiteralIC();
   void GenerateStoreInArrayLiteralICBaseline();
 
+ public:  // FIXME
   void TryProbeStubCache(StubCache* stub_cache,
                          TNode<Object> lookup_start_object, TNode<Name> name,
                          Label* if_handler, TVariable<MaybeObject>* var_handler,
