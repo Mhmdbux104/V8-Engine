@@ -16,6 +16,23 @@
       "message": "A little cleanup I saw while doing https://crrev.com/c/4217417; PTAL.",
       "revId": "8d5a98e49a2b2812307820fa816a7c382f7d9dc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be5a446_ea38abf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-02-03T07:21:27Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "8d5a98e49a2b2812307820fa816a7c382f7d9dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
