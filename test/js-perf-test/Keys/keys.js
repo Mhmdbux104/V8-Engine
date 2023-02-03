@@ -65,6 +65,7 @@ var array_int_holey_50 = HoleyIntArray(50);
 
 var empty_proto_5_10 = ObjectWithKeys(5);
 empty_proto_5_10.__proto__ = ObjectWithProtoKeys(10, 0);
+var empty_proto_5_0 = ObjectWithKeys(5);
 
 var empty_proto_5_5_slow = ObjectWithKeys(5);
 empty_proto_5_5_slow.__proto__ = ObjectWithProtoKeys(5, 0, false);
@@ -145,6 +146,18 @@ var TestFunctions = {
     });
     return [result, count];
   }),
+  "for-in-multi-objects": CreateTestFunctionGen(() => {
+    var count = 0;
+    var result;
+    for (var key in object) {
+      count++;
+      result = object[key];
+      if (empty_proto_5_0[key]) {
+        count++;
+      }
+    }
+    return [result, count];
+  }),
 }
 
 var TestFunctionsArrays = {
@@ -180,6 +193,7 @@ function NewBenchmark(
   var name = test_function_name + " " + test_object_name;
   var test_function = test_function_gen(object);
   return new Benchmark(name, false, false, 0, test_function)
+  //return new Benchmark(name, false, true, 100000, test_function)
 }
 
 for (var test_function_name in TestFunctions) {

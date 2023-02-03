@@ -58,6 +58,11 @@ void Builtins::Generate_KeyedLoadIC_Megamorphic(
   AccessorAssembler assembler(state);
   assembler.GenerateKeyedLoadIC_Megamorphic();
 }
+void Builtins::Generate_StrKeyedLoadIC_Megamorphic(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateStrKeyedLoadIC_Megamorphic();
+}
 void Builtins::Generate_KeyedLoadIC_PolymorphicName(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
@@ -77,6 +82,11 @@ void Builtins::Generate_KeyedLoadICTrampoline_Megamorphic(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateKeyedLoadICTrampoline_Megamorphic();
+}
+void Builtins::Generate_StrKeyedLoadICTrampoline_Megamorphic(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateStrKeyedLoadICTrampoline_Megamorphic();
 }
 void Builtins::Generate_LoadGlobalIC_NoFeedback(
     compiler::CodeAssemblerState* state) {
