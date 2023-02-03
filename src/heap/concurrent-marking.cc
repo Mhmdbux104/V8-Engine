@@ -332,6 +332,11 @@ class YoungGenerationConcurrentMarkingVisitor final
                                                                   object);
   }
 
+  int VisitJSRabGsabDataView(Map map, JSRabGsabDataView object) {
+    return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
+                                                                  object);
+  }
+
   int VisitJSFunction(Map map, JSFunction object) {
     return ConcurrentMarkingVisitorUtility::VisitJSObjectSubclass(this, map,
                                                                   object);

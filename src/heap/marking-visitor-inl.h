@@ -341,6 +341,12 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitJSDataView(
 }
 
 template <typename ConcreteVisitor, typename MarkingState>
+int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitJSRabGsabDataView(
+    Map map, JSRabGsabDataView object) {
+  return VisitEmbedderTracingSubclass(map, object);
+}
+
+template <typename ConcreteVisitor, typename MarkingState>
 int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitJSTypedArray(
     Map map, JSTypedArray object) {
   return VisitEmbedderTracingSubclass(map, object);
@@ -613,6 +619,12 @@ template <typename ConcreteVisitor, typename MarkingState>
 int YoungGenerationMarkingVisitorBase<
     ConcreteVisitor, MarkingState>::VisitJSDataView(Map map,
                                                     JSDataView object) {
+  return VisitEmbedderTracingSubClassWithEmbedderTracing(map, object);
+}
+
+template <typename ConcreteVisitor, typename MarkingState>
+int YoungGenerationMarkingVisitorBase<ConcreteVisitor, MarkingState>::
+    VisitJSRabGsabDataView(Map map, JSRabGsabDataView object) {
   return VisitEmbedderTracingSubClassWithEmbedderTracing(map, object);
 }
 

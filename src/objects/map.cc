@@ -213,6 +213,9 @@ VisitorId Map::GetVisitorId(Map map) {
     case JS_DATA_VIEW_TYPE:
       return kVisitJSDataView;
 
+    case JS_RAB_GSAB_DATA_VIEW_TYPE:
+      return kVisitJSRabGsabDataView;
+
     case JS_EXTERNAL_OBJECT_TYPE:
       return kVisitJSExternalObject;
 
