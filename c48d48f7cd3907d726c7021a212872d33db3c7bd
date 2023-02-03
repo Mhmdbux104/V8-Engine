@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "c48d48f7cd3907d726c7021a212872d33db3c7bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6faad544_1b1608d2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-03T08:32:59Z",
+      "side": 1,
+      "message": "Nit: Comment seems to be outdated now.",
+      "revId": "c48d48f7cd3907d726c7021a212872d33db3c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68de3054_841297a3",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-03T08:32:59Z",
+      "side": 1,
+      "message": "We should only reach this method for objects that were already pushed into the worklist. Shouldn\u0027t we be able to `DCHECK(ShouldMarkObject(object))` here?",
+      "revId": "c48d48f7cd3907d726c7021a212872d33db3c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
