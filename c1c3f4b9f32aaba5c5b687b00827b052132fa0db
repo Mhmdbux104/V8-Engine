@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88c5324_37785b49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-02-03T18:24:12Z",
+      "side": 1,
+      "message": "Marja, PTAL. +Jakob for OWNER stamp on `static-roots.h`",
+      "revId": "c1c3f4b9f32aaba5c5b687b00827b052132fa0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
