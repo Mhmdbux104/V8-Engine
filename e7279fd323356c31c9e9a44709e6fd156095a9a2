@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3d53ff44_10d6f744",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-03T13:17:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ec269fe_b6838414",
+      "revId": "e7279fd323356c31c9e9a44709e6fd156095a9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c606dd50_464cc57a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -113,6 +131,30 @@
       "side": 1,
       "message": "I think that\u0027s preferable as that\u0027s (subjectively) easier to discover than TryExtendLAB().",
       "parentUuid": "5096ee32_f744b98d",
+      "range": {
+        "startLine": 1043,
+        "startChar": 28,
+        "endLine": 1043,
+        "endChar": 40
+      },
+      "revId": "e7279fd323356c31c9e9a44709e6fd156095a9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55faf629_ef1b69b1",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-03T13:17:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a0790f4_e14ecf3a",
       "range": {
         "startLine": 1043,
         "startChar": 28,
