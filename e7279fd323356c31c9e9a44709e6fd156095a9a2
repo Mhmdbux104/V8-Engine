@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5096ee32_f744b98d",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-03T10:27:00Z",
+      "side": 1,
+      "message": "I considered adding a SetLimit method to resemble SetTopAndLimit in PagedSpaceBase, but this method would have been the only user of that method so it seemed to me redundant.",
+      "parentUuid": "786d2567_d7d876c4",
+      "range": {
+        "startLine": 1043,
+        "startChar": 28,
+        "endLine": 1043,
+        "endChar": 40
+      },
+      "revId": "e7279fd323356c31c9e9a44709e6fd156095a9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e247905c_22ba1a4d",
         "filename": "src/heap/new-spaces.cc",
         "patchSetId": 3
@@ -88,6 +112,30 @@
       "writtenOn": "2023-02-03T08:21:36Z",
       "side": 1,
       "message": "Out of curiousity, why all these DCHECKs here? We have DCHECKs in bottlenecks in `allocation_info_` to maintain invariants which we should extend if something is missing. Outer layers shouldn\u0027t necessarily test the same again.",
+      "range": {
+        "startLine": 1048,
+        "startChar": 2,
+        "endLine": 1048,
+        "endChar": 11
+      },
+      "revId": "e7279fd323356c31c9e9a44709e6fd156095a9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc9bef4_9d429b1e",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-03T10:27:00Z",
+      "side": 1,
+      "message": "Generally, \u0027allocation_info_\u0027 only maintains the invariant \u0027start_ \u003c\u003d top_ \u003c\u003d limit_\u0027. It is not aware of \u0027original_top_\u0027 and \u0027original_limit_\u0027. I think most of these DCHECKs weren\u0027t for that specific invariant.\nRegardless, I removed a bunch of the DCHECKs.",
+      "parentUuid": "e247905c_22ba1a4d",
       "range": {
         "startLine": 1048,
         "startChar": 2,
