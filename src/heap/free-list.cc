@@ -42,6 +42,16 @@ FreeSpace FreeListCategory::PickNodeFromList(size_t minimum_size,
   return node;
 }
 
+FreeSpace FreeListCategory::PickNodeFromListAtAddress(Address addr) {
+  FreeSpace node = top();
+  DCHECK(!node.is_null());
+  DCHECK(Page::FromHeapObject(node)->CanAllocate());
+  if (node.address() != addr) return FreeSpace();
+  set_top(node.next());
+  UpdateCountersAfterAllocation(node.Size());
+  return node;
+}
+
 FreeSpace FreeListCategory::SearchForNodeInList(size_t minimum_size,
                                                 size_t* node_size) {
   FreeSpace prev_non_evac_node;
@@ -405,6 +415,45 @@ FreeSpace FreeListManyCachedFastPathBase::Allocate(size_t size_in_bytes,
 #endif
 
   DCHECK(IsVeryLong() || Available() == SumFreeLists());
+  return node;
+}
+
+// ------------------------------------------------
+// FreeListManyCachedFastPathForNewSpace implementation
+
+HeapObject FreeListManyCachedFastPathForNewSpace::PickAtAddress(
+    Address addr, size_t size_in_bytes) {
+  DCHECK_GE(kMaxBlockSize, size_in_bytes);
+
+  DCHECK(HeapObject::FromAddress(addr).IsFreeSpaceOrFiller());
+
+  Page* page = Page::FromAddress(addr);
+  page->IncreaseAllocatedBytes(size_in_bytes);
+  // Blocks have to be a minimum size to hold free list items.
+  if (size_in_bytes < min_block_size_) {
+    page->remove_wasted_memory(size_in_bytes);
+    wasted_bytes_ -= size_in_bytes;
+    return HeapObject::FromAddress(addr);
+  }
+
+  FreeListCategoryType type = SelectFreeListCategoryType(size_in_bytes);
+  FreeListCategory* category = page->free_list_category(type);
+  FreeSpace node = category->PickNodeFromListAtAddress(addr);
+  DCHECK(!node.is_null());
+  DCHECK_EQ(size_in_bytes, node.Size());
+  DecreaseAvailableBytes(size_in_bytes);
+  if (category->is_empty()) {
+    RemoveCategory(category);
+  }
+
+#ifdef DEBUG
+  CheckCacheIntegrity();
+#endif
+
+  DCHECK(IsVeryLong() || Available() == SumFreeLists());
+  DCHECK_EQ(page->AvailableInFreeList(),
+            page->AvailableInFreeListFromAllocatedBytes());
+
   return node;
 }
 
