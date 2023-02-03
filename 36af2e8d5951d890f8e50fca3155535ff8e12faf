@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce15862_0c90bc19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-02-03T15:27:09Z",
+      "side": 1,
+      "message": "Same story, because of https://crbug.com/v8/13713.",
+      "revId": "36af2e8d5951d890f8e50fca3155535ff8e12faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
