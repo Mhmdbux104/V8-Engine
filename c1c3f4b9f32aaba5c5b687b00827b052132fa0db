@@ -33,6 +33,24 @@
       "message": "- Jakob, for some reason with the Gerrit UI I thought Marja wasn\u0027t an OWNER.",
       "revId": "c1c3f4b9f32aaba5c5b687b00827b052132fa0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04daa5e5_24d34830",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-02-03T18:25:20Z",
+      "side": 1,
+      "message": "lol I meant `- Jakob` as in \"minus Jakob\", turned into a list.",
+      "parentUuid": "99339f93_bcf2db8b",
+      "revId": "c1c3f4b9f32aaba5c5b687b00827b052132fa0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
