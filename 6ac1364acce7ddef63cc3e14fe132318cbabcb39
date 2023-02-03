@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "029efeb3_f4e75bb0",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-03T15:01:27Z",
+      "side": 1,
+      "message": "How about calling this `Int8AsInt64`? Also for the others.",
+      "range": {
+        "startLine": 170,
+        "startChar": 31,
+        "endLine": 170,
+        "endChar": 45
+      },
+      "revId": "6ac1364acce7ddef63cc3e14fe132318cbabcb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
