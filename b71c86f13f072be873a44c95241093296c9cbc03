@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf51a69_c69dd97b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-02-04T00:19:13Z",
+      "side": 1,
+      "message": "I left the error message as it is, and did the \"special\" treatment for \"Object.prototype\".",
+      "revId": "b71c86f13f072be873a44c95241093296c9cbc03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
