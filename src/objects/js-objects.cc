@@ -5137,9 +5137,19 @@ Maybe<bool> JSObject::SetPrototype(Isolate* isolate, Handle<JSObject> object,
 
   bool immutable_proto = map->is_immutable_proto();
   if (immutable_proto) {
-    RETURN_FAILURE(
-        isolate, should_throw,
-        NewTypeError(MessageTemplate::kImmutablePrototypeSet, object));
+    // is [[Object.prototype]]
+    bool object_proto = map->prototype().IsNull(isolate);
+    if (object_proto) {
+      Handle<String> msg(isolate->factory()->InternalizeString(
+          v8::base::StaticCharVector("Object.prototype")));
+      RETURN_FAILURE(
+          isolate, should_throw,
+          NewTypeError(MessageTemplate::kImmutablePrototypeSet, msg));
+    } else {
+      RETURN_FAILURE(
+          isolate, should_throw,
+          NewTypeError(MessageTemplate::kImmutablePrototypeSet, object));
+    }
   }
 
   // From 6.1.7.3 Invariants of the Essential Internal Methods
