@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38217d3_ad95f6e7",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-04T20:58:57Z",
+      "side": 1,
+      "message": "Pretty sure we should `transfers-\u003eTransferStackSlot(*target, *source)` before leaving this block. See issue 13715 for what happens otherwise.",
+      "range": {
+        "startLine": 430,
+        "startChar": 6,
+        "endLine": 430,
+        "endChar": 7
+      },
+      "revId": "656c74218f5c09b6a68f15864b4b6fcd5551c871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61513eb9_af793b03",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-04T20:58:57Z",
+      "side": 1,
+      "message": "This is not the same as `source_begin[stack_base - 1]` in the old code: we shouldn\u0027t take the offset from the last value in the \"(discarded)\" range (in the pictogram in line 479); it should be the offset of the last value in the \"(stack prefix)\" range.\n\nSee issue 13715 for the difference it makes in practice.",
+      "range": {
+        "startLine": 550,
+        "startChar": 42,
+        "endLine": 550,
+        "endChar": 58
+      },
+      "revId": "656c74218f5c09b6a68f15864b4b6fcd5551c871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
