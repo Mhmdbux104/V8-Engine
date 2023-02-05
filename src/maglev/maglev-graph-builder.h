@@ -27,10 +27,12 @@
 #include "src/interpreter/bytecode-register.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/interpreter/interpreter-intrinsics.h"
+#include "src/maglev/maglev-basic-block.h"
 #include "src/maglev/maglev-graph-labeller.h"
 #include "src/maglev/maglev-graph-printer.h"
 #include "src/maglev/maglev-graph.h"
 #include "src/maglev/maglev-interpreter-frame-state.h"
+#include "src/maglev/maglev-ir-inl.h"
 #include "src/maglev/maglev-ir.h"
 #include "src/utils/memcopy.h"
 
@@ -39,27 +41,6 @@ namespace internal {
 namespace maglev {
 
 class CallArguments;
-
-template <typename NodeT>
-inline void MarkAsLazyDeoptResult(NodeT* value,
-                                  interpreter::Register result_location,
-                                  int result_size) {
-  DCHECK_EQ(NodeT::kProperties.can_lazy_deopt(),
-            value->properties().can_lazy_deopt());
-  if constexpr (NodeT::kProperties.can_lazy_deopt()) {
-    value->lazy_deopt_info()->SetResultLocation(result_location, result_size);
-  }
-}
-
-template <>
-inline void MarkAsLazyDeoptResult(ValueNode* value,
-                                  interpreter::Register result_location,
-                                  int result_size) {
-  if (value->properties().can_lazy_deopt() &&
-      !value->lazy_deopt_info()->result_location().is_valid()) {
-    value->lazy_deopt_info()->SetResultLocation(result_location, result_size);
-  }
-}
 
 class MaglevGraphBuilder {
  public:
@@ -101,6 +82,24 @@ class MaglevGraphBuilder {
   }
 
   Graph* graph() const { return graph_; }
+  BasicBlock* current_block() const { return current_block_; }
+
+  ValueNode* NonTaggedToTagged(NodeType node_type, ValueNode* value,
+                               BasicBlock* predecessor);
+  ValueNode* FromTaggedToInt32(ValueNode* value, BasicBlock* predecessor);
+
+  Int32Constant* GetInt32Constant(int constant) {
+    // The constant must fit in a Smi, since it could be later tagged in a Phi.
+    DCHECK(Smi::IsValid(constant));
+    auto it = graph_->int32().find(constant);
+    if (it == graph_->int32().end()) {
+      Int32Constant* node = CreateNewNode<Int32Constant>(0, constant);
+      if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
+      graph_->int32().emplace(constant, node);
+      return node;
+    }
+    return it->second;
+  }
 
  private:
   class CallSpeculationScope;
@@ -157,6 +156,8 @@ class MaglevGraphBuilder {
   }
 
   void ProcessMergePoint(int offset) {
+    if (v8_flags.trace_maglev_graph_building)
+      std::cout << "ProcessMergePoint at offset " << offset << "\n";
     // First copy the merge state to be the current state.
     MergePointInterpreterFrameState& merge_state = *merge_states_[offset];
     current_interpreter_frame_.CopyFrom(*compilation_unit_, merge_state);
@@ -171,7 +172,7 @@ class MaglevGraphBuilder {
     int predecessor_index = merge_state.predecessor_count() - 1;
     if (merge_state.is_loop()) {
       // For loops, the JumpLoop block hasn't been generated yet, and so isn't
-      // in the list of jump targets. IT's the last predecessor, so drop the
+      // in the list of jump targets. It's the last predecessor, so drop the
       // index by one.
       DCHECK(merge_state.is_unmerged_loop());
       predecessor_index--;
@@ -195,6 +196,7 @@ class MaglevGraphBuilder {
       }
       predecessor->set_predecessor_id(predecessor_index--);
     }
+
     DCHECK_EQ(predecessor_index, -1);
     if (has_graph_labeller()) {
       for (Phi* phi : *merge_states_[offset]->phis()) {
@@ -290,7 +292,8 @@ class MaglevGraphBuilder {
         // DCHECK(!current_block_->nodes().is_empty());
         BasicBlock* predecessor = FinishBlock<Jump>({}, &jump_targets_[offset]);
         merge_state->Merge(*compilation_unit_, graph_->smi(),
-                           current_interpreter_frame_, predecessor, offset);
+                           current_interpreter_frame_, predecessor, offset,
+                           this);
       }
       if (v8_flags.trace_maglev_graph_building) {
         auto detail = merge_state->is_exception_handler() ? "exception handler"
@@ -389,10 +392,15 @@ class MaglevGraphBuilder {
 
   template <typename NodeT>
   NodeT* AddNode(NodeT* node) {
+    return AddNode(node, current_block_);
+  }
+
+  template <typename NodeT>
+  NodeT* AddNode(NodeT* node, BasicBlock* block) {
     if (node->properties().is_required_when_unused()) {
       MarkPossibleSideEffect();
     }
-    current_block_->nodes().Add(node);
+    block->nodes().Add(node);
     if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
     if (v8_flags.trace_maglev_graph_building) {
       std::cout << "  " << node << "  "
@@ -417,15 +425,28 @@ class MaglevGraphBuilder {
   }
 
   template <typename NodeT, typename... Args>
+  NodeT* AddNewNodeInBlock(BasicBlock* block, size_t input_count, Args&&... args) {
+    return AddNode(
+        CreateNewNode<NodeT>(input_count, std::forward<Args>(args)...), block);
+  }
+
+  template <typename NodeT, typename... Args>
+  NodeT* AddNewNodeInBlock(BasicBlock* block, std::initializer_list<ValueNode*> inputs,
+                    Args&&... args) {
+    return AddNode(CreateNewNode<NodeT>(inputs, std::forward<Args>(args)...), block);
+  }
+
+  template <typename NodeT, typename... Args>
   NodeT* CreateNewNodeHelper(Args&&... args) {
+    // TODO: when creating deopt states, use correct Phi alternative.
     if constexpr (NodeT::kProperties.can_eager_deopt()) {
       return NodeBase::New<NodeT>(zone(), GetLatestCheckpointedFrame(),
-                                  current_speculation_feedback_,
-                                  std::forward<Args>(args)...);
+                                         current_speculation_feedback_,
+                                         std::forward<Args>(args)...);
     } else if constexpr (NodeT::kProperties.can_lazy_deopt()) {
       return NodeBase::New<NodeT>(zone(), GetDeoptFrameForLazyDeopt(),
-                                  current_speculation_feedback_,
-                                  std::forward<Args>(args)...);
+                                         current_speculation_feedback_,
+                                         std::forward<Args>(args)...);
     } else {
       return NodeBase::New<NodeT>(zone(), std::forward<Args>(args)...);
     }
@@ -542,9 +563,18 @@ class MaglevGraphBuilder {
         interpreter::Register::function_closure());
   }
 
-  ValueNode* GetContext() const {
-    return current_interpreter_frame_.get(
+  ValueNode* GetContext() {
+    ValueNode* context = current_interpreter_frame_.get(
         interpreter::Register::current_context());
+    if (v8_flags.trace_maglev_graph_building) std::cout << "GetContext: " << context << "\n";
+    if (GenericPhi* generic_phi = context->TryCast<GenericPhi>()) {
+      if (v8_flags.trace_maglev_graph_building) std::cout << "GetContext From GenericPhi.\n";
+      DCHECK(generic_phi->has_tagged_alternative());
+      DCHECK(generic_phi->tagged_alternative()->is_ready());
+      return generic_phi->tagged_alternative();
+    } else {
+      return context;
+    }
   }
 
   void SetContext(ValueNode* context) {
@@ -587,6 +617,21 @@ class MaglevGraphBuilder {
     return it->second;
   }
 
+  ValueNode* FromInt32ToTagged(NodeType node_type, ValueNode* value,
+                               BasicBlock* predecessor);
+  ValueNode* FromUint32ToTagged(NodeType node_type, ValueNode* value,
+                                BasicBlock* predecessor);
+  ValueNode* FromFloat64ToTagged(NodeType node_type, ValueNode* value,
+                                 BasicBlock* predecessor);
+
+  // TODO: use those later when dealing with Uint32 and Float64.
+  // ValueNode* FromTaggedToUint32(NodeType node_type, ValueNode* value,
+  //                               BasicBlock* predecessor);
+  // ValueNode* FromTaggedToFloat64(NodeType node_type, ValueNode* value,
+  //                                BasicBlock* predecessor);
+  // ValueNode* TaggedToNonTagged(NodeType node_type, ValueNode* value,
+  //                              BasicBlock* predecessor);
+
   ExternalConstant* GetExternalConstant(ExternalReference reference) {
     auto it = graph_->external_references().find(reference.address());
     if (it == graph_->external_references().end()) {
@@ -612,19 +657,6 @@ class MaglevGraphBuilder {
   RootConstant* GetBooleanConstant(bool value) {
     return GetRootConstant(value ? RootIndex::kTrueValue
                                  : RootIndex::kFalseValue);
-  }
-
-  Int32Constant* GetInt32Constant(int constant) {
-    // The constant must fit in a Smi, since it could be later tagged in a Phi.
-    DCHECK(Smi::IsValid(constant));
-    auto it = graph_->int32().find(constant);
-    if (it == graph_->int32().end()) {
-      Int32Constant* node = CreateNewNode<Int32Constant>(0, constant);
-      if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
-      graph_->int32().emplace(constant, node);
-      return node;
-    }
-    return it->second;
   }
 
   Float64Constant* GetFloat64Constant(double constant) {
@@ -691,6 +723,22 @@ class MaglevGraphBuilder {
   }
 
   ValueNode* GetTaggedValue(ValueNode* value) {
+    if (v8_flags.trace_maglev_graph_building) std::cout << "GetTaggedValue: " << value << "\n";
+    if (GenericPhi* phi = value->TryCast<GenericPhi>()) {
+      if (v8_flags.trace_maglev_graph_building) std::cout << "It's a phi!\n";
+      if (phi->tagged_alternative()) {
+        if (v8_flags.trace_maglev_graph_building)
+          std::cout << "It has a tagged alternative: "
+                    << phi->tagged_alternative() << "\n";
+        DCHECK(phi->tagged_alternative()->is_ready());
+        return phi->tagged_alternative();
+      }
+      // If this Phi has no tagged alternative, we'll insert a tagging operation
+      // for its int32 alternative (using the regular path of this function).
+      DCHECK(phi->int32_alternative()->is_ready());
+      value = phi->int32_alternative();
+    }
+
     switch (value->properties().value_representation()) {
       case ValueRepresentation::kWord64:
         UNREACHABLE();
@@ -699,6 +747,8 @@ class MaglevGraphBuilder {
       case ValueRepresentation::kInt32: {
         NodeInfo* node_info = known_node_aspects().GetOrCreateInfoFor(value);
         if (node_info->tagged_alternative == nullptr) {
+          // TODO: for Phis, could we make it so that NodeTypeIsSmi returns true
+          // for Int32Phis? They would have to be Int31Phis for that though.
           if (NodeTypeIsSmi(node_info->type)) {
             node_info->tagged_alternative = AddNewNode<UnsafeSmiTag>({value});
           } else {
@@ -740,6 +790,7 @@ class MaglevGraphBuilder {
   }
 
   ValueNode* GetInternalizedString(interpreter::Register reg) {
+    // TODO: probably handle Phis
     ValueNode* node = GetTaggedValue(reg);
     if (known_node_aspects()
             .GetOrCreateInfoFor(node)
@@ -759,6 +810,7 @@ class MaglevGraphBuilder {
   }
 
   ValueNode* GetTruncatedInt32FromNumber(ValueNode* value) {
+    // TODO: probably handle Phis
     switch (value->properties().value_representation()) {
       case ValueRepresentation::kWord64:
         UNREACHABLE();
@@ -794,6 +846,7 @@ class MaglevGraphBuilder {
   }
 
   ValueNode* GetTruncatedInt32(ValueNode* value) {
+    // TODO: probably handle Phis
     switch (value->properties().value_representation()) {
       case ValueRepresentation::kWord64:
         UNREACHABLE();
@@ -814,6 +867,29 @@ class MaglevGraphBuilder {
   }
 
   ValueNode* GetInt32(ValueNode* value) {
+    if (v8_flags.trace_maglev_graph_building) std::cout << "GetInt32 " << value << "\n";
+    if (v8_flags.trace_maglev_graph_building)
+      std::cout << " value = " << PrintNode(graph_labeller(), value) << "\n";
+
+    if (GenericPhi* phi = value->TryCast<GenericPhi>()) {
+      if (v8_flags.trace_maglev_graph_building) std::cout << "It's a generic Phi\n";
+      if (phi->int32_alternative()) {
+        if (v8_flags.trace_maglev_graph_building)
+          std::cout << "It has a int32 alternative: "
+                    << phi->int32_alternative() << "\n";
+        // The int32 alternative, if it's not null, has to be ready, because
+        // when starting a new frame state, we mark the int32 alternative as
+        // ready if it exists.
+        DCHECK(phi->int32_alternative()->is_ready());
+        return phi->int32_alternative();
+      }
+      // If this Phi has no int32 alternative, we'll insert an untagging
+      // operation for its tagged alternative (using the regular path of this
+      // function).
+      value = phi->tagged_alternative();
+      DCHECK(phi->tagged_alternative()->is_ready());
+    }
+
     switch (value->properties().value_representation()) {
       case ValueRepresentation::kWord64:
         UNREACHABLE();
@@ -1002,6 +1078,27 @@ class MaglevGraphBuilder {
     current_interpreter_frame_.set(target1, second_value);
   }
 
+  template <typename NodeT>
+  inline void MarkAsLazyDeoptResult(NodeT* value,
+                                    interpreter::Register result_location,
+                                    int result_size) {
+    DCHECK_EQ(NodeT::kProperties.can_lazy_deopt(),
+              value->properties().can_lazy_deopt());
+    if constexpr (NodeT::kProperties.can_lazy_deopt()) {
+      value->lazy_deopt_info()->SetResultLocation(result_location, result_size);
+    }
+  }
+
+  template <>
+  inline void MarkAsLazyDeoptResult(ValueNode* value,
+                                    interpreter::Register result_location,
+                                    int result_size) {
+    if (value->properties().can_lazy_deopt() &&
+        !value->lazy_deopt_info()->result_location().is_valid()) {
+      value->lazy_deopt_info()->SetResultLocation(result_location, result_size);
+    }
+  }
+
   InterpretedDeoptFrame GetLatestCheckpointedFrame() {
     if (!latest_checkpointed_frame_) {
       latest_checkpointed_frame_.emplace(
@@ -1075,7 +1172,10 @@ class MaglevGraphBuilder {
     DCHECK_NULL(current_block_);
     current_block_ = zone()->New<BasicBlock>(merge_states_[offset]);
     ResolveJumpsToBlockAtOffset(current_block_, offset);
+    SelectPhiRepresentations();
   }
+
+  void SelectPhiRepresentations();
 
   template <typename ControlNodeT, typename... Args>
   BasicBlock* FinishBlock(std::initializer_list<ValueNode*> control_inputs,
@@ -1512,6 +1612,8 @@ class MaglevGraphBuilder {
 #ifdef DEBUG
   std::unordered_set<Node*> new_nodes_;
 #endif
+
+  friend class MergePointInterpreterFrameState;
 };
 
 }  // namespace maglev

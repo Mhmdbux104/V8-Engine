@@ -328,6 +328,44 @@ void MaglevGraphBuilder::BuildMergeStates() {
   }
 }
 
+void MaglevGraphBuilder::SelectPhiRepresentations() {
+  if (v8_flags.trace_maglev_graph_building) {
+    std::cout << "SelectPhiRepresentations for " << current_block_ << "\n";
+  }
+  if (!current_block_->has_state() || !current_block_->state()->has_generic_phis()) {
+    // If {current_block_} doesn't have a FrameState (because for instance it's
+    // after a fallthrough), then it has no Phis either.
+    // And, if it has a FrameState, but no Phis, similarly, there is nothing to
+    // do.
+    if (v8_flags.trace_maglev_graph_building) std::cout << "Nothing to select\n";
+    return;
+  }
+  MergePointInterpreterFrameState* state = current_block_->state();
+  for (GenericPhi* phi : state->generic_phis()) {
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "Selecting repr for " << phi << "\n";
+    }
+    if (Int32Phi* int32_phi = phi->int32_alternative()) {
+      // Marking the int32 alternative as ready.
+      int32_phi->set_ready();
+      current_block_->state()->AddToPhis(int32_phi);
+      if (has_graph_labeller()) graph_labeller()->RegisterNode(int32_phi);
+      // Removing the tagged alternative, since Phis have a single
+      // representation.
+      phi->set_tagged_alternative(nullptr);
+      if (v8_flags.trace_maglev_graph_building) std::cout << "Gonna be Untagged\n";
+    } else {
+      // Marking the tagged alternative as ready.
+      TaggedPhi* tagged_phi = phi->tagged_alternative();
+      DCHECK_NOT_NULL(tagged_phi);
+      tagged_phi->set_ready();
+      current_block_->state()->AddToPhis(tagged_phi);
+      if (has_graph_labeller()) graph_labeller()->RegisterNode(tagged_phi);
+      if (v8_flags.trace_maglev_graph_building) std::cout << "Gonna be Tagged\n";
+    }
+  }
+}
+
 namespace {
 template <Operation kOperation>
 struct NodeForOperationHelper;
@@ -498,6 +536,10 @@ void MaglevGraphBuilder::BuildInt32UnaryOperationNode() {
   node_info->type = NodeType::kSmi;
   static_assert(OpNodeT::kProperties.value_representation() ==
                 ValueRepresentation::kInt32);
+  // TODO(v8:7700): Consider inserting instead a CheckInt32IsSmi node instead of
+  // this CheckedSmiTagInt32, and lazily insert an UnsafeSmiTag if needed. Or,
+  // insert a CheckInt32IsSmi and somehow lazily "transform" it into a
+  // CheckedSmiTagInt32 if needed.
   node_info->tagged_alternative = AddNewNode<CheckedSmiTagInt32>({result});
   SetAccumulator(result);
 }
@@ -2096,6 +2138,18 @@ bool MaglevGraphBuilder::TryBuildNamedAccess(
 }
 
 ValueNode* MaglevGraphBuilder::GetInt32ElementIndex(ValueNode* object) {
+  if (GenericPhi* phi = object->TryCast<GenericPhi>()) {
+    if (phi->has_int32_alternative()) {
+      DCHECK(phi->int32_alternative()->is_ready());
+      return phi->int32_alternative();
+    } else {
+      // The normal path of this function will insert a CheckedObjectToIndex for
+      // the tagged alternative of this Phi.
+      DCHECK(phi->tagged_alternative()->is_ready());
+      object = phi->tagged_alternative();
+    }
+  }
+
   switch (object->properties().value_representation()) {
     case ValueRepresentation::kWord64:
       UNREACHABLE();
@@ -2125,6 +2179,18 @@ ValueNode* MaglevGraphBuilder::GetInt32ElementIndex(ValueNode* object) {
 // TODO(victorgomes): Consider caching the values and adding an
 // uint32_alternative in node_info.
 ValueNode* MaglevGraphBuilder::GetUint32ElementIndex(ValueNode* object) {
+  if (GenericPhi* phi = object->TryCast<GenericPhi>()) {
+    if (phi->has_int32_alternative()) {
+      DCHECK(phi->int32_alternative()->is_ready());
+      object = phi->int32_alternative();
+    } else {
+      // The normal path of this function will insert a CheckedObjectToIndex for
+      // the tagged alternative of this Phi.
+      DCHECK(phi->tagged_alternative()->is_ready());
+      object = phi->tagged_alternative();
+    }
+  }
+
   switch (object->properties().value_representation()) {
     case ValueRepresentation::kWord64:
       UNREACHABLE();
@@ -4383,7 +4449,8 @@ void MaglevGraphBuilder::VisitJumpLoop() {
       FinishBlock<JumpLoop>({}, jump_targets_[target].block_ptr());
 
   merge_states_[target]->MergeLoop(*compilation_unit_, graph_->smi(),
-                                   current_interpreter_frame_, block, target);
+                                   current_interpreter_frame_, block, target,
+                                   this);
   block->set_predecessor_id(merge_states_[target]->predecessor_count() - 1);
 }
 void MaglevGraphBuilder::VisitJump() {
@@ -4423,6 +4490,10 @@ void MaglevGraphBuilder::VisitJumpIfToBooleanFalseConstant() {
 
 void MaglevGraphBuilder::MergeIntoFrameState(BasicBlock* predecessor,
                                              int target) {
+  if (v8_flags.trace_maglev_graph_building)
+    std::cout << "MergeIntoFrameState: "
+              << graph_labeller()->BlockId(predecessor) << " into " << target
+              << "\n";
   if (merge_states_[target] == nullptr) {
     DCHECK(!bytecode_analysis().IsLoopHeader(target));
     const compiler::BytecodeLivenessState* liveness = GetInLivenessFor(target);
@@ -4434,7 +4505,7 @@ void MaglevGraphBuilder::MergeIntoFrameState(BasicBlock* predecessor,
     // If there already is a frame state, merge.
     merge_states_[target]->Merge(*compilation_unit_, graph_->smi(),
                                  current_interpreter_frame_, predecessor,
-                                 target);
+                                 target, this);
   }
 }
 
@@ -4486,7 +4557,7 @@ void MaglevGraphBuilder::MergeIntoInlinedReturnFrameState(
         *merge_states_[target]->frame_state().liveness()));
     merge_states_[target]->Merge(*compilation_unit_, graph_->smi(),
                                  current_interpreter_frame_, predecessor,
-                                 target);
+                                 target, this);
   }
 }
 
@@ -4935,5 +5006,107 @@ void MaglevGraphBuilder::VisitExtraWide() { UNREACHABLE(); }
 DEBUG_BREAK_BYTECODE_LIST(DEBUG_BREAK)
 #undef DEBUG_BREAK
 void MaglevGraphBuilder::VisitIllegal() { UNREACHABLE(); }
+
+ValueNode* MaglevGraphBuilder::FromTaggedToInt32(ValueNode* value,
+                                                 BasicBlock* predecessor) {
+  // The caller should make sure that {value} isn't a GenericPhi.
+  DCHECK(!value->Is<GenericPhi>());
+  std::cout << "FromTaggedToInt32 " << value << "\n";
+
+  ValueNode* int32_node;
+  if (SmiConstant* constant = value->TryCast<SmiConstant>()) {
+    return GetInt32Constant(constant->value().value());
+  } else {
+    // TODO: find a way to make this work.
+    // if (EnsureType(node, NodeType::kSmi)) {
+    //   return AddNewNode<UnsafeSmiUntag>({node});
+    // } else {
+    //   return AddNewNode<CheckedSmiUntag>({node});
+    // }
+    int32_node = AddNewNodeInBlock<CheckedSmiUntag>(predecessor, {value});
+  }
+
+  // predecessor->nodes().Add(int32_node);
+  // compilation_unit_->RegisterNodeInGraphLabeller(int32_node);
+  return int32_node;
+}
+
+ValueNode* MaglevGraphBuilder::FromInt32ToTagged(NodeType node_type,
+                                                 ValueNode* value,
+                                                 BasicBlock* predecessor) {
+  DCHECK_EQ(value->properties().value_representation(),
+            ValueRepresentation::kInt32);
+  DCHECK(!value->properties().is_conversion());
+
+  ValueNode* tagged;
+  if (value->Is<Int32Constant>()) {
+    int32_t constant = value->Cast<Int32Constant>()->value();
+    return GetSmiConstant(constant);
+  } else if (value->Is<StringLength>() ||
+             value->Is<BuiltinStringPrototypeCharCodeAt>()) {
+    static_assert(String::kMaxLength <= kSmiMaxValue,
+                  "String length must fit into a Smi");
+    tagged = Node::New<UnsafeSmiTag>(compilation_unit_->zone(), {value});
+  } else if (NodeTypeIsSmi(node_type)) {
+    // For known Smis, we can tag without a check.
+    tagged = Node::New<UnsafeSmiTag>(compilation_unit_->zone(), {value});
+  } else {
+    tagged = Node::New<Int32ToNumber>(compilation_unit_->zone(), {value});
+  }
+
+  predecessor->nodes().Add(tagged);
+  compilation_unit_->RegisterNodeInGraphLabeller(tagged);
+  return tagged;
+}
+
+ValueNode* MaglevGraphBuilder::FromUint32ToTagged(NodeType node_type,
+                                                  ValueNode* value,
+                                                  BasicBlock* predecessor) {
+  DCHECK_EQ(value->properties().value_representation(),
+            ValueRepresentation::kUint32);
+  DCHECK(!value->properties().is_conversion());
+
+  ValueNode* tagged;
+  if (NodeTypeIsSmi(node_type)) {
+    tagged = Node::New<UnsafeSmiTag>(compilation_unit_->zone(), {value});
+  } else {
+    tagged = Node::New<Uint32ToNumber>(compilation_unit_->zone(), {value});
+  }
+
+  predecessor->nodes().Add(tagged);
+  compilation_unit_->RegisterNodeInGraphLabeller(tagged);
+  return tagged;
+}
+
+ValueNode* MaglevGraphBuilder::FromFloat64ToTagged(NodeType node_type,
+                                                   ValueNode* value,
+                                                   BasicBlock* predecessor) {
+  DCHECK_EQ(value->properties().value_representation(),
+            ValueRepresentation::kFloat64);
+  DCHECK(!value->properties().is_conversion());
+
+  // Create a tagged version, and insert it at the end of the predecessor.
+  ValueNode* tagged = Node::New<Float64Box>(compilation_unit_->zone(), {value});
+
+  predecessor->nodes().Add(tagged);
+  compilation_unit_->RegisterNodeInGraphLabeller(tagged);
+  return tagged;
+}
+
+ValueNode* MaglevGraphBuilder::NonTaggedToTagged(NodeType node_type,
+                                                 ValueNode* value,
+                                                 BasicBlock* predecessor) {
+  switch (value->properties().value_representation()) {
+    case ValueRepresentation::kWord64:
+    case ValueRepresentation::kTagged:
+      UNREACHABLE();
+    case ValueRepresentation::kInt32:
+      return FromInt32ToTagged(node_type, value, predecessor);
+    case ValueRepresentation::kUint32:
+      return FromUint32ToTagged(node_type, value, predecessor);
+    case ValueRepresentation::kFloat64:
+      return FromFloat64ToTagged(node_type, value, predecessor);
+  }
+}
 
 }  // namespace v8::internal::maglev
