@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d538b2cf_b74462af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228384
+      },
+      "writtenOn": "2023-02-06T16:41:36Z",
+      "side": 1,
+      "message": "Adding mlippautz@. PTAL.\n\nThis is the DCHECK being hit: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/api/api-inl.h;drc\u003d32e6b48fca669a4a5dce7844396dbc9040649bc6;l\u003d181\n\nI have a CL in the chromium repo that depends on this: https://chromium-review.googlesource.com/c/chromium/src/+/4222065\n\nHello. This is the first time I\u0027ve poked around in v8 proper, so I have some naive questions:\n1) I\u0027m not confident in the choice of scope type here. kDoNotRunMicrotasks seems to be commonly used before resolving promises in blink code, but perhaps this running from a posted task affects the choice? Either one appears to work for my use case.\n2) I looked into writing a test and I found that there are mjsunit tests which cover this, but don\u0027t hit the DCHECK. Is there a testing environment within the v8 repo that could be used to test this, or should we just have the test I\u0027m adding downstream?\n\nThanks.",
+      "revId": "dd8510d163d2076c278b9034774b8e0abace4951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
