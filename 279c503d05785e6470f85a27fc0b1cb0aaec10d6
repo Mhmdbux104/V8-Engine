@@ -56,6 +56,30 @@
       },
       "revId": "279c503d05785e6470f85a27fc0b1cb0aaec10d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3fb1320_5a438cb9",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-06T10:31:52Z",
+      "side": 1,
+      "message": "Only for computing shortcut_strings_. It may be useful in the future. I could avoid this field and invoke the method directly when setting shortcut_strings_ and introduce that field later if needed. Wdyt?",
+      "parentUuid": "b75a46e5_370cd450",
+      "range": {
+        "startLine": 645,
+        "startChar": 6,
+        "endLine": 645,
+        "endChar": 36
+      },
+      "revId": "279c503d05785e6470f85a27fc0b1cb0aaec10d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
