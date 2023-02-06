@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09f38f8_57063843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-06T12:22:34Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "5747aa137ddc88aa301fa99e8970332587499558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "914fbb57_c6107644",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-06T12:22:34Z",
+      "side": 1,
+      "message": "Nice optimization 😊",
+      "revId": "5747aa137ddc88aa301fa99e8970332587499558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b47426_6450a336",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-06T12:22:34Z",
+      "side": 1,
+      "message": "Very optional nit: For me `!(src.is_stack() \u0026\u0026 src.offset() \u003d\u003d dst.offset())` is slightly easier for understanding that the transfer can be elided if both already are in the same stack slot.",
+      "revId": "5747aa137ddc88aa301fa99e8970332587499558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79bf013e_884ffbec",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-06T12:22:34Z",
+      "side": 1,
+      "message": "I somehow cannot find this function in the current main branch, this CL chain, or your recent CLs. Did you add that locally? Where can I see where it was introduced (source.chromium.org doesn\u0027t have it yet)?",
+      "revId": "5747aa137ddc88aa301fa99e8970332587499558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe64bc5_9499a2b3",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-06T12:22:34Z",
+      "side": 1,
+      "message": "Nit: The names `TransferStackSlot` and `TransferToStackSlot` are very similar, but don\u0027t really help understanding the difference between the two functions. How about naming this `TransferStackSlotSlowpath`, which makes it clearer that this is explicitly outlined from the former for performance?",
+      "revId": "5747aa137ddc88aa301fa99e8970332587499558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aec9533_e9b223c8",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-06T12:22:34Z",
+      "side": 1,
+      "message": "Out of curiosity: Why change it from `switch` to `if`/`else if`/`else`?\nIf this was only about the order, could one keep the switch and just reorder the cases? To me, the switch makes it clearer at first glance that this is a three-way case distinction.\nOne potential benefit of switch is also that the compiler can statically warn if not all enum variants are covered (with `-Wswitch-enum`, not sure if we use that though).",
+      "revId": "5747aa137ddc88aa301fa99e8970332587499558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
