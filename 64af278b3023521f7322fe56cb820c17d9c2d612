@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c35a158_0feb0991",
+        "filename": "src/compiler/turboshaft/type-inference-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-06T13:06:19Z",
+      "side": 0,
+      "message": "You can keep this bit, i.e.:\n```\n  if (r.is_only_nan()) return type_t::NaN();\n```",
+      "range": {
+        "startLine": 682,
+        "startChar": 27,
+        "endLine": 682,
+        "endChar": 65
+      },
+      "revId": "64af278b3023521f7322fe56cb820c17d9c2d612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
