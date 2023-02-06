@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "099c2b3b_1024fafa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-06T15:39:57Z",
+      "side": 1,
+      "message": "I think this looks good, thanks for your patience! Just a few more tests and this lgtm, but I\u0027d appreciate one more look from Camillo too, so please wait for his lgtm too.",
+      "revId": "e3f9277e1b39bd512068e7c0f6382e5a37f9d2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f99a748_4c5aaee1",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 29717,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-06T15:39:57Z",
+      "side": 1,
+      "message": "please add a testcase for:\n\n  * Prototype (would have caught the missing map iteration)\n  * Values on a constructor function (e.g. `function A(){}; A.o \u003d {}; let a \u003d new A(); DeepFreeze(a)` should also freeze `A` and `A.o` because they are reachable through `a.constructor \u003d\u003d\u003d A`).",
+      "range": {
+        "startLine": 29717,
+        "startChar": 75,
+        "endLine": 29717,
+        "endChar": 76
+      },
+      "revId": "e3f9277e1b39bd512068e7c0f6382e5a37f9d2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
