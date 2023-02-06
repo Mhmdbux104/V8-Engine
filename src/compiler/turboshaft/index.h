@@ -10,6 +10,7 @@
 
 #include "src/base/logging.h"
 #include "src/compiler/turboshaft/fast-hash.h"
+#include "src/compiler/turboshaft/representations.h"
 
 namespace v8::internal::compiler::turboshaft {
 // Operations are stored in possibly muliple sequential storage slots.
@@ -67,13 +68,34 @@ class OpIndex {
   bool operator<=(OpIndex other) const { return offset_ <= other.offset_; }
   bool operator>=(OpIndex other) const { return offset_ >= other.offset_; }
 
- private:
   uint32_t offset_;
 
   static constexpr uint32_t kTurbofanNodeIdFlag = 1;
 };
 
 std::ostream& operator<<(std::ostream& os, OpIndex idx);
+
+template <auto Rep>
+class ROpIndex : public OpIndex {
+ public:
+  static constexpr RegisterRepresentation rep = RegisterRepresentation{Rep};
+  constexpr ROpIndex() : OpIndex() {}
+  explicit constexpr ROpIndex(uint32_t offset) : OpIndex(offset) {}
+
+  template <typename T>
+  static ROpIndex FromSloppy(T index) {
+    // We allow assignment only from untyped (sloppy) indices or indices of the
+    // same matching RegisterRepresentation.
+    static_assert(std::is_same_v<T, OpIndex> ||
+                  std::is_same_v<T, ROpIndex<Rep>>);
+    return ROpIndex{index.offset()};
+  }
+};
+
+template <auto Rep>
+inline std::ostream& operator<<(std::ostream& os, ROpIndex<Rep> idx) {
+  os << *static_cast<OpIndex*>(&idx) << ":" << Rep;
+}
 
 template <>
 struct fast_hash<OpIndex> {
