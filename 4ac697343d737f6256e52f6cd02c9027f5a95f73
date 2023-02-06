@@ -63,6 +63,30 @@
       },
       "revId": "4ac697343d737f6256e52f6cd02c9027f5a95f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "568e445d_147909ea",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2023-02-06T14:47:27Z",
+      "side": 1,
+      "message": "What does the error message look like for `Reflect.apply(new (class A {}))`?",
+      "parentUuid": "a654ccbe_16539c0a",
+      "range": {
+        "startLine": 328,
+        "startChar": 17,
+        "endLine": 328,
+        "endChar": 29
+      },
+      "revId": "4ac697343d737f6256e52f6cd02c9027f5a95f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
