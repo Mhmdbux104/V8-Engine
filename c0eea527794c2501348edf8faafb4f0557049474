@@ -16,6 +16,24 @@
       "message": "Tracking all tests is a lot, fyi, around 5CLs every day:\nhttps://chromium.googlesource.com/v8/v8/+log/1cf95e3e49e98663d6120beb5baa7e9b254bf6df/test\n\nMaybe you can start by watching only mjsunit?\nhttps://chromium.googlesource.com/v8/v8/+log/1cf95e3e49e98663d6120beb5baa7e9b254bf6df/test/mjsunit",
       "revId": "c0eea527794c2501348edf8faafb4f0557049474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c3c58ca_c155b5b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-02-06T13:39:20Z",
+      "side": 1,
+      "message": "I am interested in watching all the tests for now, if it becomes too much to handle I will reduce it to only mjsunit.",
+      "parentUuid": "445b12ff_a14b4c65",
+      "revId": "c0eea527794c2501348edf8faafb4f0557049474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
