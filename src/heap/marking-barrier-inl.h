@@ -79,6 +79,7 @@ void MarkingBarrier::MarkValueLocal(HeapObject value) {
       WhiteToGreyAndPush(value);  // NEW->NEW
     }
   } else {
+    if (value.InReadOnlySpace()) return;
     if (WhiteToGreyAndPush(value)) {
       if (V8_UNLIKELY(v8_flags.track_retaining_path)) {
         heap_->AddRetainingRoot(Root::kWriteBarrier, value);
