@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d1325948_1cd19b74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-06T10:34:48Z",
+      "side": 1,
+      "message": "Note that Clemens is already taking care of this in https://chromium-review.googlesource.com/c/v8/v8/+/4208748 and https://chromium-review.googlesource.com/c/v8/v8/+/4208749. We want to land them one at a time to make it easier to investigate any regressions.",
+      "revId": "cd3cf03fb622d3f1562e716b7ae7196409722dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "63dad3dc_87d96ea6",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 4
