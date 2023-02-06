@@ -135,7 +135,16 @@ class VariableReducer : public Next {
     return table_.GetPredecessorValue(var, predecessor_index);
   }
 
-  void Set(Variable var, OpIndex new_index) { table_.Set(var, new_index); }
+  void Set(Variable var, OpIndex new_index) {
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) return;
+    table_.Set(var, new_index);
+  }
+  template <auto Rep>
+  void Set(Variable var, ROpIndex<Rep> new_index) {
+    DCHECK_IMPLIES(var.data(), *var.data() == Rep);
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) return;
+    table_.Set(var, new_index);
+  }
 
   Variable NewFreshVariable(base::Optional<RegisterRepresentation> rep) {
     return table_.NewKey(rep, OpIndex::Invalid());
