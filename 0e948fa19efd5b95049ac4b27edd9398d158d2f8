@@ -50,6 +50,24 @@
       "message": "There may be a subtle problem if slot_set_[OLD_TO_NEW] is nullptr but invalidated objects exist. Right now we clear invalidated objects but we wouldn\u0027t anymore with this change AFAIU. I would simply invoke `chunk_-\u003eReleaseInvalidatedSlots\u003cOLD_TO_NEW\u003e()` in the else branch here to avoid this. Maybe we can DCHECK this as well in the heap verifier.",
       "revId": "0e948fa19efd5b95049ac4b27edd9398d158d2f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96cb6db2_28fed30d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6300,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-06T14:56:07Z",
+      "side": 1,
+      "message": "Done. `VerifyRememberedSetsAfterEvacuation()` checks that the invalidation set is indeed empty and is called for full and minor MC.",
+      "parentUuid": "02775670_5873e376",
+      "revId": "0e948fa19efd5b95049ac4b27edd9398d158d2f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
