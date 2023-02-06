@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "113102d9_533a3c4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-02-06T06:16:29Z",
+      "side": 1,
+      "message": "Hi @Nico, this is an extended optimization related to this CL: https://chromium-review.googlesource.com/c/v8/v8/+/3875397, also related to this issue: https://bugs.chromium.org/p/v8/issues/detail?id\u003d13581. Please take a look, thanks!",
+      "revId": "cd3cf03fb622d3f1562e716b7ae7196409722dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63dad3dc_87d96ea6",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5322,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-02-06T06:16:29Z",
+      "side": 1,
+      "message": "Use the \"Is32BitOperand\" instead of the compare with kWord32 operation, this can make the movl optimization cover more patterns.\nRelate to this CL: https://chromium-review.googlesource.com/c/v8/v8/+/3875397",
+      "revId": "cd3cf03fb622d3f1562e716b7ae7196409722dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
