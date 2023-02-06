@@ -66,7 +66,7 @@ void MaglevAssembler::Allocate(RegisterSnapshot& register_snapshot,
           save_register_state.DefineSafepoint();
           __ Move(object, kReturnRegister0);
         }
-        __ jmp(*done);
+        __ B(*done);
       },
       register_snapshot, object,
       in_new_space ? Builtin::kAllocateRegularInYoungGeneration
@@ -423,7 +423,7 @@ void MaglevAssembler::Prologue(Graph* graph) {
         Push(xzr, xzr);
       }
       Subs(count, count, Immediate(1));
-      b(&loop, gt);
+      B(&loop, gt);
     }
   }
   if (remaining_stack_slots > 0) {
