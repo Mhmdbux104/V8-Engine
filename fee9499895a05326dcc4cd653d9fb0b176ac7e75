@@ -442,6 +442,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dcfc264_35e01e5d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6914,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-06T15:28:16Z",
+      "side": 1,
+      "message": "Good catch! Done.",
+      "parentUuid": "bf9045d4_bff37d7d",
+      "range": {
+        "startLine": 6914,
+        "startChar": 10,
+        "endLine": 6914,
+        "endChar": 21
+      },
+      "revId": "fee9499895a05326dcc4cd653d9fb0b176ac7e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f2b7b9d_e037ec2f",
