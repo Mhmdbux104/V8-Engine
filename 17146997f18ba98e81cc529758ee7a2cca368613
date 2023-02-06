@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f41504_55ec61d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-06T17:25:40Z",
+      "side": 1,
+      "message": "Cool! LGTM",
+      "revId": "17146997f18ba98e81cc529758ee7a2cca368613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91587828_7896374d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-06T17:25:40Z",
+      "side": 1,
+      "message": "I guess this could have in theory slightly different behavior when epilogues cause additional GCs. I suppose we can ignore that though.",
+      "revId": "17146997f18ba98e81cc529758ee7a2cca368613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
