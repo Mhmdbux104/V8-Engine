@@ -69,6 +69,7 @@ class V8_EXPORT_PRIVATE TracedHandles final {
 
   void ProcessYoungObjects(RootVisitor* v,
                            WeakSlotCallbackWithHeap should_reset_handle);
+  void ResetYoungObjects(WeakSlotCallbackWithHeap should_reset_handle);
 
   void Iterate(RootVisitor*);
   void IterateYoung(RootVisitor*);

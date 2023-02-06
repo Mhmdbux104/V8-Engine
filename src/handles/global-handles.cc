@@ -737,6 +737,17 @@ void GlobalHandles::ProcessWeakYoungObjects(
   }
 }
 
+void GlobalHandles::ResetWeakYoungObjects(
+    WeakSlotCallbackWithHeap should_reset_handle) {
+  for (Node* node : young_nodes_) {
+    DCHECK(node->is_in_young_list());
+
+    if (!node->IsWeakRetainer()) continue;
+
+    ResetWeakNodeIfDead(node, should_reset_handle);
+  }
+}
+
 void GlobalHandles::InvokeSecondPassPhantomCallbacks() {
   DCHECK(AllowJavascriptExecution::IsAllowed(isolate()));
   DCHECK(AllowGarbageCollection::IsAllowed());
