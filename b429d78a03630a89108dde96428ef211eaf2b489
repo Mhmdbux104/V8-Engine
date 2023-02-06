@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f02c4d_bf8bcdbc",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-06T14:45:58Z",
+      "side": 1,
+      "message": "no longer needed after https://chromium-review.googlesource.com/c/v8/v8/+/4224454",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 11
+      },
+      "revId": "b429d78a03630a89108dde96428ef211eaf2b489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
