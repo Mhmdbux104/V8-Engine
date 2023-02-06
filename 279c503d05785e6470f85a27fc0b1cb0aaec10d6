@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "279c503d05785e6470f85a27fc0b1cb0aaec10d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9907665_287e2575",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-06T10:26:43Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "279c503d05785e6470f85a27fc0b1cb0aaec10d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75a46e5_370cd450",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-06T10:26:43Z",
+      "side": 1,
+      "message": "You don\u0027t need this state?",
+      "range": {
+        "startLine": 645,
+        "startChar": 6,
+        "endLine": 645,
+        "endChar": 36
+      },
+      "revId": "279c503d05785e6470f85a27fc0b1cb0aaec10d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
