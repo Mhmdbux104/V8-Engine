@@ -108,6 +108,8 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   // visitor `v`.
   void ProcessWeakYoungObjects(RootVisitor* v,
                                WeakSlotCallbackWithHeap should_reset_handle);
+  // Resets weak young objects for which `should_reset_handle()` returns true.
+  void ResetWeakYoungObjects(WeakSlotCallbackWithHeap should_reset_handle);
 
   // Updates the list of young nodes that is maintained separately.
   void UpdateListOfYoungNodes();

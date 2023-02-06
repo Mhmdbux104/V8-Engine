@@ -528,6 +528,7 @@ class TracedHandlesImpl final {
   void ComputeWeaknessForYoungObjects(WeakSlotCallback is_unmodified);
   void ProcessYoungObjects(RootVisitor* visitor,
                            WeakSlotCallbackWithHeap should_reset_handle);
+  void ResetYoungObjects(WeakSlotCallbackWithHeap should_reset_handle);
 
   void Iterate(RootVisitor* visitor);
   void IterateYoung(RootVisitor* visitor);
@@ -933,6 +934,34 @@ void TracedHandlesImpl::ProcessYoungObjects(
   }
 }
 
+void TracedHandlesImpl::ResetYoungObjects(
+    WeakSlotCallbackWithHeap should_reset_handle) {
+  if (!v8_flags.reclaim_unmodified_wrappers) return;
+
+  auto* const handler = isolate_->heap()->GetEmbedderRootsHandler();
+  if (!handler) return;
+
+  for (TracedNode* node : young_nodes_) {
+    if (!node->is_in_use()) continue;
+
+    CHECK_IMPLIES(node->is_root(),
+                  !should_reset_handle(isolate_->heap(), node->location()));
+    if (should_reset_handle(isolate_->heap(), node->location())) {
+      CHECK(!is_marking_);
+      v8::Value* value = ToApi<v8::Value>(node->handle());
+      handler->ResetRoot(
+          *reinterpret_cast<v8::TracedReference<v8::Value>*>(&value));
+      // We cannot check whether a node is in use here as the reset behavior
+      // depends on whether incremental marking is running when reclaiming
+      // young objects.
+    } else {
+      if (!node->is_root()) {
+        node->set_root(true);
+      }
+    }
+  }
+}
+
 void TracedHandlesImpl::Iterate(RootVisitor* visitor) {
   for (auto* block : blocks_) {
     for (auto* node : *block) {
@@ -1040,6 +1069,11 @@ void TracedHandles::ComputeWeaknessForYoungObjects(
 void TracedHandles::ProcessYoungObjects(
     RootVisitor* visitor, WeakSlotCallbackWithHeap should_reset_handle) {
   impl_->ProcessYoungObjects(visitor, should_reset_handle);
+}
+
+void TracedHandles::ResetYoungObjects(
+    WeakSlotCallbackWithHeap should_reset_handle) {
+  impl_->ResetYoungObjects(should_reset_handle);
 }
 
 void TracedHandles::Iterate(RootVisitor* visitor) { impl_->Iterate(visitor); }
