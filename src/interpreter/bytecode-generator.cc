@@ -3982,6 +3982,11 @@ BytecodeGenerator::AssignmentLhsData BytecodeGenerator::PrepareAssignmentLhs(
   // Evaluate LHS expression.
   switch (assign_type) {
     case NON_PROPERTY:
+      if (is_strict(language_mode()) && lhs->IsVariableProxy()) {
+        // If 'lhs' is an unresolvable reference, a ReferenceError
+        // should be thrown in strict mode.
+        VisitForEffect(lhs);
+      }
       return AssignmentLhsData::NonProperty(lhs);
     case NAMED_PROPERTY: {
       AccumulatorPreservingScope scope(this, accumulator_preserving_mode);
