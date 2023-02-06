@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec2da5f_e4064564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-06T15:15:28Z",
+      "side": 1,
+      "message": "PTAL. Let me know if you don\u0027t like the drive-by, I can drop it.",
+      "revId": "4f04dcb448048b080aa48955e8dce23d8c238f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
