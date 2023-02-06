@@ -16,6 +16,29 @@
       "message": "This won\u0027t break https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/messages.js :)",
       "revId": "4ac697343d737f6256e52f6cd02c9027f5a95f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d681b41c_2fc17ccb",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2023-02-06T08:11:38Z",
+      "side": 1,
+      "message": "Nitpicking, but we might as well try to get this right: should this be \"an object of type `type`\"? That way, we don\u0027t run into \"a Object\".\n\nAlso, typo. It should be \"is\", not \"if\" in the comment.",
+      "range": {
+        "startLine": 328,
+        "startChar": 17,
+        "endLine": 328,
+        "endChar": 29
+      },
+      "revId": "4ac697343d737f6256e52f6cd02c9027f5a95f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
