@@ -347,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90051c98_6341426c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6889,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-06T11:00:51Z",
+      "side": 1,
+      "message": "My mistake, I misread what this does.",
+      "parentUuid": "4db84460_fd8652ac",
+      "range": {
+        "startLine": 6889,
+        "startChar": 11,
+        "endLine": 6889,
+        "endChar": 31
+      },
+      "revId": "fee9499895a05326dcc4cd653d9fb0b176ac7e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdcabd9f_7d7a79d8",
@@ -384,6 +408,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "cdcabd9f_7d7a79d8",
+      "range": {
+        "startLine": 6914,
+        "startChar": 10,
+        "endLine": 6914,
+        "endChar": 21
+      },
+      "revId": "fee9499895a05326dcc4cd653d9fb0b176ac7e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf9045d4_bff37d7d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6914,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-06T11:00:51Z",
+      "side": 1,
+      "message": "You marked this as done, but I think the map iterations is still missing.",
+      "parentUuid": "bea60ced_349cdad0",
       "range": {
         "startLine": 6914,
         "startChar": 10,

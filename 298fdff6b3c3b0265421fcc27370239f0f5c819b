@@ -302,6 +302,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "906cb184_70f9decc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6866,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-06T11:00:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "58f85c8b_76110922",
+      "range": {
+        "startLine": 6866,
+        "startChar": 35,
+        "endLine": 6866,
+        "endChar": 48
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ded9e7b_8968cf72",
@@ -576,6 +600,30 @@
       "side": 1,
       "message": "Yes, I was using it to track which types don\u0027t contain objects that can be frozen. I removed it now.",
       "parentUuid": "cf915644_29d1fecb",
+      "range": {
+        "startLine": 6933,
+        "startChar": 7,
+        "endLine": 6933,
+        "endChar": 29
+      },
+      "revId": "298fdff6b3c3b0265421fcc27370239f0f5c819b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a08da3d_3a5a2854",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6933,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-06T11:00:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "97967521_4e1fd264",
       "range": {
         "startLine": 6933,
         "startChar": 7,

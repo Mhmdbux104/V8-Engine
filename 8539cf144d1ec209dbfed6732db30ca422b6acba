@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0646ac_74564516",
+        "filename": "src/api/api.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6728,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-06T11:00:51Z",
+      "side": 1,
+      "message": "nit: Is JSReceiverSafeToFreeze, and DCHECK that this is a JS receiver type",
+      "range": {
+        "startLine": 6728,
+        "startChar": 5,
+        "endLine": 6728,
+        "endChar": 25
+      },
+      "revId": "8539cf144d1ec209dbfed6732db30ca422b6acba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
