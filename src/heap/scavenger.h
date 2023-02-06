@@ -213,6 +213,7 @@ class Scavenger {
   EphemeronRememberedSet ephemeron_remembered_set_;
   const bool is_logging_;
   const bool is_incremental_marking_;
+  const bool is_shared_incremental_marking_;
   const bool is_compacting_;
   const bool shared_string_table_;
   const bool mark_shared_heap_;
