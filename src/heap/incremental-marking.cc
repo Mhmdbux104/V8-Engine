@@ -276,7 +276,12 @@ void IncrementalMarking::MarkRoots() {
     std::vector<PageMarkingItem> marking_items;
     RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
         heap_, [&marking_items](MemoryChunk* chunk) {
-          marking_items.emplace_back(chunk);
+          if (chunk->slot_set<OLD_TO_NEW>())
+            marking_items.emplace_back(
+                chunk, PageMarkingItem::SlotsType::kRegularSlots);
+          if (chunk->typed_slot_set<OLD_TO_NEW>())
+            marking_items.emplace_back(chunk,
+                                       PageMarkingItem::SlotsType::kTypedSlots);
         });
 
     V8::GetCurrentPlatform()
