@@ -2870,6 +2870,7 @@ TNode<IntPtrT> AccessorAssembler::StubCachePrimaryOffset(TNode<Name> name,
                                                          TNode<Map> map) {
   // Compute the hash of the name (use entire hash field).
   TNode<Uint32T> raw_hash_field = LoadNameRawHash(name);
+  // Print(ChangeUintPtrToTagged(raw_hash_field));
   CSA_DCHECK(this,
              Word32Equal(Word32And(raw_hash_field,
                                    Int32Constant(Name::kHashNotComputedMask)),
@@ -2913,12 +2914,17 @@ void AccessorAssembler::TryProbeStubCacheTable(
     StubCache* stub_cache, StubCacheTable table_id, TNode<IntPtrT> entry_offset,
     TNode<Object> name, TNode<Map> map, Label* if_handler,
     TVariable<MaybeObject>* var_handler, Label* if_miss) {
+  Print("TryProbeStubCacheTable");
+  Print(name);
+  Print(map);
   StubCache::Table table = static_cast<StubCache::Table>(table_id);
   // The {table_offset} holds the entry offset times four (due to masking
   // and shifting optimizations).
   const int kMultiplier =
       sizeof(StubCache::Entry) >> StubCache::kCacheIndexShift;
   entry_offset = IntPtrMul(entry_offset, IntPtrConstant(kMultiplier));
+  Print("entry offset");
+  Print(ChangeUintPtrToTagged(Unsigned(entry_offset)));
 
   TNode<ExternalReference> key_base = ExternalConstant(
       ExternalReference::Create(stub_cache->key_reference(table)));
@@ -2945,15 +2951,92 @@ void AccessorAssembler::TryProbeStubCacheTable(
   Goto(if_handler);
 }
 
+void AccessorAssembler::StoreToStubCache(StubCache* stub_cache,
+                                         TNode<Name> name, TNode<Map> map,
+                                         TNode<Object> value) {
+  const int kMultiplier =
+      sizeof(StubCache::Entry) >> StubCache::kCacheIndexShift;
+
+  Label store_to_primary(this);
+  // FIXME: primary, secondary, blah,
+  TNode<IntPtrT> primary_offset = StubCachePrimaryOffset(name, map);
+
+  // The {primary_offset} holds the entry offset times four (due to masking
+  // and shifting optimizations).
+  primary_offset = IntPtrMul(primary_offset, IntPtrConstant(kMultiplier));
+  Print("storing to table");
+  Print(name);
+  Print(map);
+  Print("entry offset");
+  Print(ChangeUintPtrToTagged(Unsigned(primary_offset)));
+
+  TNode<ExternalReference> primary_key_base =
+      ExternalConstant(ExternalReference::Create(
+          stub_cache->key_reference(StubCache::Table::kPrimary)));
+
+  TNode<Object> cached_key = CAST(
+      Load(MachineType::TaggedPointer(), primary_key_base, primary_offset));
+  TNode<Object> cached_map =
+      CAST(Load(MachineType::TaggedPointer(), primary_key_base,
+                IntPtrAdd(primary_offset,
+                          IntPtrConstant(offsetof(StubCache::Entry, map)))));
+  TNode<Object> cached_value =
+      CAST(Load(MachineType::TaggedPointer(), primary_key_base,
+                IntPtrAdd(primary_offset,
+                          IntPtrConstant(offsetof(StubCache::Entry, value)))));
+
+  GotoIf(TaggedIsSmi(cached_map), &store_to_primary);
+
+  // Move data to the secondary table.
+  TNode<ExternalReference> secondary_key_base =
+      ExternalConstant(ExternalReference::Create(
+          stub_cache->key_reference(StubCache::Table::kSecondary)));
+
+  TNode<IntPtrT> secondary_offset =
+      StubCacheSecondaryOffset(CAST(cached_key), CAST(cached_map));
+
+  // The {secondary_offset} holds the entry offset times four (due to masking
+  // and shifting optimizations).
+  secondary_offset = IntPtrMul(secondary_offset, IntPtrConstant(kMultiplier));
+
+  StoreStubCacheEntry(secondary_key_base, secondary_offset, cached_key,
+                      cached_map, cached_value);
+
+  Goto(&store_to_primary);
+
+  BIND(&store_to_primary);
+  StoreStubCacheEntry(primary_key_base, primary_offset, name, map, value);
+}
+
+void AccessorAssembler::StoreStubCacheEntry(TNode<ExternalReference> key_base,
+                                            TNode<IntPtrT> entry_offset,
+                                            TNode<Object> key,
+                                            TNode<Object> map,
+                                            TNode<Object> value) {
+  DCHECK_EQ(0, offsetof(StubCache::Entry, key));
+  Store(key_base, entry_offset, key);
+
+  Store(
+      key_base,
+      IntPtrAdd(entry_offset, IntPtrConstant(offsetof(StubCache::Entry, map))),
+      map);
+
+  Store(key_base,
+        IntPtrAdd(entry_offset,
+                  IntPtrConstant(offsetof(StubCache::Entry, value))),
+        value);
+}
+
 void AccessorAssembler::TryProbeStubCache(StubCache* stub_cache,
                                           TNode<Object> lookup_start_object,
                                           TNode<Name> name, Label* if_handler,
                                           TVariable<MaybeObject>* var_handler,
                                           Label* if_miss) {
+  Print("TryProbeStubCache");
   Label try_secondary(this), miss(this);
 
   Counters* counters = isolate()->counters();
-  IncrementCounter(counters->megamorphic_stub_cache_probes(), 1);
+  IncrementCounter(counters->megamorphic_stub_cache_probes(), 1);  // FIXME
 
   Label smi(this), non_smi(this), do_lookup(this);
   TVARIABLE(Map, map_var);
