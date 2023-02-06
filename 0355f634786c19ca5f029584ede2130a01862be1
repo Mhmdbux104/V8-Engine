@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57229530_966d290b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-02-06T07:30:43Z",
+      "side": 1,
+      "message": "Code lgtm but I\u0027m not up to date with the latest spec choices, see comments below.",
+      "revId": "0355f634786c19ca5f029584ede2130a01862be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f9e865_34f5b624",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-02-06T07:30:43Z",
+      "side": 1,
+      "message": "I\u0027m confused by this behavior... so you can pass a new byte length which is bigger than the current byte length, and the transfer will work, just zero-fill the rest?\n\nWhy is this logic not extended to the resizable case, so that if you pass a new_byte_length \u003e new_max_byte_length, then new_max_byte_length is increased to match it?\n\nLater we already fail if the ArrayBuffer allocation, for any reason, fails.",
+      "range": {
+        "startLine": 607,
+        "startChar": 2,
+        "endLine": 611,
+        "endChar": 0
+      },
+      "revId": "0355f634786c19ca5f029584ede2130a01862be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d0c4e4_b494d81d",
+        "filename": "test/mjsunit/harmony/arraybuffer-transfer.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-02-06T07:30:43Z",
+      "side": 1,
+      "message": "... and the test part of what I\u0027m confused about.",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 62
+      },
+      "revId": "0355f634786c19ca5f029584ede2130a01862be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
