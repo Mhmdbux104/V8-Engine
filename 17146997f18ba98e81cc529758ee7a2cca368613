@@ -33,6 +33,24 @@
       "message": "I guess this could have in theory slightly different behavior when epilogues cause additional GCs. I suppose we can ignore that though.",
       "revId": "17146997f18ba98e81cc529758ee7a2cca368613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bdd36ff_63653c2c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-06T18:11:15Z",
+      "side": 1,
+      "message": "I would indeed ignore that.",
+      "parentUuid": "91587828_7896374d",
+      "revId": "17146997f18ba98e81cc529758ee7a2cca368613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
