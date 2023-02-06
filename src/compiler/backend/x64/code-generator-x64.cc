@@ -5319,12 +5319,7 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
   switch (MoveType::InferMove(source, destination)) {
     case MoveType::kRegisterToRegister:
       if (source->IsRegister()) {
-        MachineRepresentation src_rep =
-            LocationOperand::cast(source)->representation();
-        MachineRepresentation dest_rep =
-            LocationOperand::cast(destination)->representation();
-        if (dest_rep == MachineRepresentation::kWord32 &&
-            src_rep == MachineRepresentation::kWord32) {
+        if (Is32BitOperand(destination) && Is32BitOperand(source)) {
           DCHECK(destination->IsRegister());
           __ movl(g.ToRegister(destination), g.ToRegister(source));
         } else {
@@ -5458,9 +5453,15 @@ void CodeGenerator::AssembleSwap(InstructionOperand* source,
       if (source->IsRegister()) {
         Register src = g.ToRegister(source);
         Register dst = g.ToRegister(destination);
-        __ movq(kScratchRegister, src);
-        __ movq(src, dst);
-        __ movq(dst, kScratchRegister);
+        if (Is32BitOperand(destination) && Is32BitOperand(source)) {
+          __ movl(kScratchRegister, src);
+          __ movl(src, dst);
+          __ movl(dst, kScratchRegister);
+        } else {
+          __ movq(kScratchRegister, src);
+          __ movq(src, dst);
+          __ movq(dst, kScratchRegister);
+        }
       } else {
         DCHECK(source->IsFPRegister());
         XMMRegister src = g.ToDoubleRegister(source);
