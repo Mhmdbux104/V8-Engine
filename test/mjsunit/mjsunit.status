@@ -1167,6 +1167,7 @@
 
   # Skipped because it has contradictory flags.
   'compiler/regress-crbug-1399490': [SKIP],
+  'maglev/simple-inlining': [SKIP],
 }], # gc_fuzzer or deopt_fuzzer or interrupt_fuzzer
 
 ##############################################################################
