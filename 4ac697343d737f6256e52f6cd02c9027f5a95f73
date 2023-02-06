@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac569989_a49f1f21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-02-06T15:26:45Z",
+      "side": 1,
+      "message": "Nitpicking is ok, thanks for reviewing this! I\u0027ll fix the typo now",
+      "revId": "4ac697343d737f6256e52f6cd02c9027f5a95f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d681b41c_2fc17ccb",
@@ -79,6 +96,30 @@
       "side": 1,
       "message": "What does the error message look like for `Reflect.apply(new (class A {}))`?",
       "parentUuid": "a654ccbe_16539c0a",
+      "range": {
+        "startLine": 328,
+        "startChar": 17,
+        "endLine": 328,
+        "endChar": 29
+      },
+      "revId": "4ac697343d737f6256e52f6cd02c9027f5a95f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f80c02_46cce362",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-02-06T15:26:45Z",
+      "side": 1,
+      "message": "I\u0027ve recompiled my branch (just to make sure); this is the output:\n\n```\n./out/x64.release/d8\nV8 version 11.1.0 (candidate)\nd8\u003e Reflect.apply(new (class A {}))\n(d8):1: TypeError: Function.prototype.apply was called on #\u003cA\u003e, which is an object and not a function\nReflect.apply(new (class A {}))\n        ^\nTypeError: Function.prototype.apply was called on #\u003cA\u003e, which is an object and not a function    at (d8):1:9\n```\nIt looks like it works.",
+      "parentUuid": "568e445d_147909ea",
       "range": {
         "startLine": 328,
         "startChar": 17,
