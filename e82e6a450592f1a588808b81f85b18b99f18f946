@@ -33,6 +33,24 @@
       "message": "Super nit: remove empty line",
       "revId": "e82e6a450592f1a588808b81f85b18b99f18f946",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544ab12e_a7c79971",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-06T16:52:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "231e90ef_205f160a",
+      "revId": "e82e6a450592f1a588808b81f85b18b99f18f946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
