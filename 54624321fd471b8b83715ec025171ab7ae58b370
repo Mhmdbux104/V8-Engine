@@ -22,6 +22,30 @@
       },
       "revId": "54624321fd471b8b83715ec025171ab7ae58b370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "343eecfd_195cf70e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 6929,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-07T15:20:28Z",
+      "side": 1,
+      "message": "We don\u0027t want to return `Nothing` here -- it used to return `Just(true)` but I didn\u0027t want to recommend that weird tri-state when the `Just(false)` state is never returned.",
+      "parentUuid": "76707ef7_125d86d1",
+      "range": {
+        "startLine": 6929,
+        "startChar": 0,
+        "endLine": 6929,
+        "endChar": 20
+      },
+      "revId": "54624321fd471b8b83715ec025171ab7ae58b370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
