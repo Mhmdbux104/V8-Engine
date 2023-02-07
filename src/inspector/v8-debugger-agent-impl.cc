@@ -475,7 +475,8 @@ Response V8DebuggerAgentImpl::enable(Maybe<double> maxScriptsCacheSize,
 
 Response V8DebuggerAgentImpl::disable() {
   if (!enabled()) return Response::Success();
-
+  // Fast exit without cleanups if we're terminating V8.
+  if (m_isolate->IsExecutionTerminating()) return Response::Success();
   m_state->remove(DebuggerAgentState::breakpointsByRegex);
   m_state->remove(DebuggerAgentState::breakpointsByUrl);
   m_state->remove(DebuggerAgentState::breakpointsByScriptHash);
