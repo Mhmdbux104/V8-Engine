@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840dd5f1_41f3e3b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-07T17:34:52Z",
+      "side": 1,
+      "message": "PTAL.\n\nThis was the easy way out... not sure we want to do a finer-grained tear down in case of termination.",
+      "revId": "645db97368da4d7f2198a7dd82ce8f9698235009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
