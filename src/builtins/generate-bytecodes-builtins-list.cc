@@ -44,7 +44,12 @@ void WriteHeader(const char* header_filename) {
   out << "// Automatically generated from interpreter/bytecodes.h\n"
       << "// The following list macro is used to populate the builtins list\n"
       << "// with the bytecode handlers\n\n"
-      << "#include <stdint.h>\n\n"
+      << "#include <stdint.h>\n"
+#ifdef BUILTIN_ORDER
+      << "#include <stdlib.h>\n\n"
+#else
+      << "\n"
+#endif
       << "#ifndef V8_BUILTINS_GENERATED_BYTECODES_BUILTINS_LIST\n"
       << "#define V8_BUILTINS_GENERATED_BYTECODES_BUILTINS_LIST\n\n"
       << "namespace v8 {\n"
@@ -96,8 +101,56 @@ void WriteHeader(const char* header_filename) {
     out << offset << ", ";
   }
 
-  out << "};\n\n"
-      << "}  // namespace internal\n"
+  out << "};\n\n";
+
+#ifdef BUILTIN_ORDER
+  const char* file_path = BUILTIN_ORDER;
+  if (file_path) {
+    out << "constexpr int32_t kIndexMap[] = {\n";
+    std::ifstream order_input(file_path);
+    std::string line;
+    while (getline(order_input, line)) {
+      size_t spilt_pos = line.find(' ');
+      std::string name = line.substr(0, spilt_pos);
+      std::string id =
+          line.substr(spilt_pos + 1, line.length() - spilt_pos - 1);
+      out << "    " << id << ", // " << name << "\n";
+    }
+    out << "};\n\n";
+
+    out << "constexpr int32_t MapEmbeddedIndexToBuiltinIndex(int32_t "
+           "embedded_index) {\n"
+        << "  // STATIC_ASSERT(arraysize(kIndexMap) == "
+           "EmbeddedData::kBuiltinCount);\n"
+        << "  return kIndexMap[embedded_index];\n"
+        << "}\n\n";
+
+    out << "constexpr int MapBuiltinIndexToEmbeddedIndex(int32_t "
+           "builtin_index) {\n"
+        << "  switch (builtin_index) {\n";
+
+    order_input.clear();
+    order_input.seekg(0, std::ios::beg);
+
+    int index = 0;
+    while (getline(order_input, line)) {
+      size_t spilt_pos = line.find(' ');
+      std::string name = line.substr(0, spilt_pos);
+      std::string id =
+          line.substr(spilt_pos + 1, line.length() - spilt_pos - 1);
+      out << "    case " << id << ": // " << name << "\n"
+          << "      return " << index << ";\n";
+      index++;
+    }
+    out << "    case -1:\n"
+        << "      return -1;\n"
+        << "  }\n"
+        << "  abort();\n"
+        << "}\n\n";
+  }
+
+#endif  // BUILTIN_ORDER
+  out << "}  // namespace internal\n"
       << "}  // namespace v8\n"
       << "#endif  // V8_BUILTINS_GENERATED_BYTECODES_BUILTINS_LIST\n";
 }

@@ -943,6 +943,12 @@ DEFINE_STRING(
     turbo_profiling_output, nullptr,
     "emit data about basic block usage in builtins to this file "
     "(requires that V8 was built with v8_enable_builtins_profiling=true)")
+DEFINE_STRING(
+    turbo_profiling_builtin_call, nullptr,
+    "profile builtin call chain for sorting builtins"
+    "(requires that V8 was built with v8_enable_builtins_profiling=true)")
+DEFINE_STRING(log_builtin_size, nullptr,
+              "log the size of builtins into a file for sorting builtins")
 
 DEFINE_BOOL(abort_on_bad_builtin_profile_data, false,
             "flag for mksnapshot, abort if builtins profile can't be applied")
@@ -2046,7 +2052,7 @@ DEFINE_BOOL(target_is_simulator, false,
             "simulator and it can generate simulator-specific instructions. "
             "(mksnapshot only)")
 DEFINE_STRING(turbo_profiling_input, nullptr,
-              "Path of the input file containing basic block counters for "
+              "Path of the input file containing basic block hot hint for "
               "builtins. (mksnapshot only)")
 
 // On some platforms, the .text section only has execute permissions.
