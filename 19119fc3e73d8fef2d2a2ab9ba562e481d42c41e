@@ -70,6 +70,30 @@
       },
       "revId": "19119fc3e73d8fef2d2a2ab9ba562e481d42c41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b96ae58f_259c025e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5692,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-02-07T10:25:10Z",
+      "side": 0,
+      "message": "Hmm I see. So in that case, a ton of tests would suddenly start failing because the output is different, correct?\nSo then even if we printed to stderr and only checked the stderr output (is that even possible?), I think we\u0027d still have to SKIP these tests for all configurations that are experimental, and un-SKIP them once they no longer are. That doesn\u0027t seem great... Do you see any alternative ways of doing this?",
+      "parentUuid": "81d05fb0_cbd0bf75",
+      "range": {
+        "startLine": 5692,
+        "startChar": 12,
+        "endLine": 5692,
+        "endChar": 18
+      },
+      "revId": "19119fc3e73d8fef2d2a2ab9ba562e481d42c41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
