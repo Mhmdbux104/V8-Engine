@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "0be5284c12a258f4a3c7296a43134a24601638b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30311e5b_aeb7b5c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-07T14:06:22Z",
+      "side": 1,
+      "message": "Might need to update the legacy test suite...",
+      "revId": "0be5284c12a258f4a3c7296a43134a24601638b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
