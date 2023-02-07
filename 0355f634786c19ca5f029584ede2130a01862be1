@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4657bf59_87153669",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-02-07T00:15:37Z",
+      "side": 1,
+      "message": "\u003e Why is this logic not extended to the resizable case, so that if you pass a new_byte_length \u003e new_max_byte_length, then new_max_byte_length is increased to match it?\n\nSince `transfer()` is split into two with `transfer()`, which preserves resizability, and `transferToFixedLength()`, which doesn\u0027t, this comes down to developer expectations and what the least surprising behavior is for \"preserve resizability\". When creating a new resizable buffer, it is an error to pass an initial byte length that is \u003e the max byte length, instead of implicitly increasing max byte length to match it. It seems strange to implicitly increase max byte length when `transfer()`ing. More generally, I have a hard imagining a user intentionally calling `transfer()` to a larger length with the intention to preserve resizability.\n\nThus the current semantics: if the user is calling `transfer()`, we assume they intend to preserve resizability, and the sensible behavior for preserving resizability is by preserving the max byte length.\n\nOTOH I think it\u0027s reasonable behavior to `transfer()` to a larger length and *not* preserve resizability. For those use cases the user should prefer `transferToFixedLength()` instead.\n\nDoes that make sense?",
+      "parentUuid": "67f9e865_34f5b624",
+      "range": {
+        "startLine": 607,
+        "startChar": 2,
+        "endLine": 611,
+        "endChar": 0
+      },
+      "revId": "0355f634786c19ca5f029584ede2130a01862be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60d0c4e4_b494d81d",
         "filename": "test/mjsunit/harmony/arraybuffer-transfer.js",
         "patchSetId": 4
