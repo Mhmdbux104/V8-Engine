@@ -22,6 +22,30 @@
       },
       "revId": "19119fc3e73d8fef2d2a2ab9ba562e481d42c41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52db924a_306fc9d3",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5692,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-02-07T10:13:50Z",
+      "side": 0,
+      "message": "Right, I initially thought Clusterfuzz would only show stderr in its output field (which is important so security sheriffs can immediately tell if an experimental feature is involved), but it does seem to also show stdout (I\u0027ll double check once this CL lands). In that case, I think we can just print to stdout, since that also makes these tests easier.",
+      "parentUuid": "b1728aca_ac0c405d",
+      "range": {
+        "startLine": 5692,
+        "startChar": 12,
+        "endLine": 5692,
+        "endChar": 18
+      },
+      "revId": "19119fc3e73d8fef2d2a2ab9ba562e481d42c41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
