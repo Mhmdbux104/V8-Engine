@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5421caf4_5a271c44",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5149,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-07T15:16:15Z",
+      "side": 1,
+      "message": "nit: maybe reduce code duplication a bit by moving the `RETURN_FAILURE` out and only assign a `msg` variable in both branches.",
+      "range": {
+        "startLine": 5147,
+        "startChar": 6,
+        "endLine": 5149,
+        "endChar": 73
+      },
+      "revId": "921b81449a7b7926666bf741d2802049eac8cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
