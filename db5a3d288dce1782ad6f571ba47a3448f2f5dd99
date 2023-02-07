@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a54655_ec86fb79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-07T08:51:25Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "db5a3d288dce1782ad6f571ba47a3448f2f5dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ed5b3a_a4e45685",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5863,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-07T08:51:25Z",
+      "side": 1,
+      "message": "Moving this here should also stealth fix MinorMC + Oilpan young generation as that was not being set up properly in the bottleneck.",
+      "range": {
+        "startLine": 5863,
+        "startChar": 32,
+        "endLine": 5863,
+        "endChar": 44
+      },
+      "revId": "db5a3d288dce1782ad6f571ba47a3448f2f5dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
