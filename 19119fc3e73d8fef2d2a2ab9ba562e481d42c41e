@@ -46,6 +46,30 @@
       },
       "revId": "19119fc3e73d8fef2d2a2ab9ba562e481d42c41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d05fb0_cbd0bf75",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5692,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-07T10:13:53Z",
+      "side": 0,
+      "message": "If we print this to stdout, we might have issues with output expectation tests on variants that enable experimental features (e.g. if we enabled maglev-inlining on FYI bots)",
+      "parentUuid": "b1728aca_ac0c405d",
+      "range": {
+        "startLine": 5692,
+        "startChar": 12,
+        "endLine": 5692,
+        "endChar": 18
+      },
+      "revId": "19119fc3e73d8fef2d2a2ab9ba562e481d42c41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
