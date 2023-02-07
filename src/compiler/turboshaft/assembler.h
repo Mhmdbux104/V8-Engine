@@ -19,6 +19,7 @@
 #include "src/codegen/reloc-info.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/turboshaft/graph.h"
+#include "src/compiler/turboshaft/index.h"
 #include "src/compiler/turboshaft/operation-matching.h"
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/optimization-phase.h"
@@ -780,6 +781,10 @@ class AssemblerOpInterface {
       return OpIndex::Invalid();
     }
     return stack().ReduceConvertToObject(input, kind);
+  }
+
+  OpIndex NumberIsNaN(OpIndex input) {
+    return stack().ReduceNumberIsNaN(input);
   }
 
   OpIndex Word32Constant(uint32_t value) {
