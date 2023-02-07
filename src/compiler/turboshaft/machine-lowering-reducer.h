@@ -112,6 +112,9 @@ class MachineLoweringReducer : public Next {
         BIND(done, result);
         return result;
       }
+      case IsObjectOp::Kind::kNaN: {
+        return NumberIsNaN(input);
+      }
     }
 
     UNREACHABLE();
@@ -172,6 +175,11 @@ class MachineLoweringReducer : public Next {
     }
 
     UNREACHABLE();
+  }
+
+  OpIndex ReduceNumberIsNaN(OpIndex number) {
+    OpIndex diff = Asm().Float64Equal(number, number);
+    return Asm().Word32Equal(diff, Asm().Word32Constant(0));
   }
 
  private:
@@ -267,6 +275,12 @@ class MachineLoweringReducer : public Next {
     }
     return bigint;
   }
+
+  OpIndex NumberIsNaN(OpIndex number) {
+    OpIndex diff = __ Float64Equal(number, number);
+    return __ Word32Equal(diff, __ Word32Constant(0));
+  }
+  // TODO(mslekova): add NumberIsMinusZero
 
   Factory* factory_;
 };
