@@ -851,6 +851,10 @@ Node* ScheduleBuilder::ProcessOperation(const ConvertToObjectOp& op) {
   // This should have been lowered before already.
   UNREACHABLE();
 }
+Node* ScheduleBuilder::ProcessOperation(const NumberIsNaNOp& op) {
+  // This should have been lowered before already.
+  UNREACHABLE();
+}
 Node* ScheduleBuilder::ProcessOperation(const IsSmiTaggedOp& op) {
   return AddNode(machine.Word32Equal(),
                  {AddNode(machine.Word32And(),
