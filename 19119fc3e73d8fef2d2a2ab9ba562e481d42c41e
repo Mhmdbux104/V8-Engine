@@ -94,6 +94,30 @@
       },
       "revId": "19119fc3e73d8fef2d2a2ab9ba562e481d42c41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee956ae2_77a40fa8",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5692,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-07T10:29:37Z",
+      "side": 0,
+      "message": "Not sure whether or not we can check stderr output, but assuming that we can, we could probably force a flag conflict by explicitly adding `--no-experimental` to the `--future` test.",
+      "parentUuid": "b96ae58f_259c025e",
+      "range": {
+        "startLine": 5692,
+        "startChar": 12,
+        "endLine": 5692,
+        "endChar": 18
+      },
+      "revId": "19119fc3e73d8fef2d2a2ab9ba562e481d42c41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
