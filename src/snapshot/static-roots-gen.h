@@ -12,7 +12,7 @@ class Isolate;
 
 class StaticRootsTableGen {
  public:
-  static void write(Isolate* isolate, const char* file);
+  static void write(Isolate* isolate, const char* file, const char* api_file);
   static void VerifyRanges(Isolate* isolate);
 };
 

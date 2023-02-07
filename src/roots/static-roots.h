@@ -8,7 +8,7 @@
 #ifndef V8_ROOTS_STATIC_ROOTS_H_
 #define V8_ROOTS_STATIC_ROOTS_H_
 
-#include "src/common/globals.h"
+#include "v8-static-roots.h"
 
 #if V8_STATIC_ROOTS_BOOL
 

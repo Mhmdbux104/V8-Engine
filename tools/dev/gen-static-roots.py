@@ -52,6 +52,8 @@ STATIC_ROOT_CONFIGURATIONS = {
     "ptr-cmpr-wasm-intl": {
         "target":
             "src/roots/static-roots.h",
+        "api_target":
+            "include/v8-static-roots.h",
         "gn_args":
             f"""\
 is_debug = false
@@ -116,10 +118,18 @@ for target in [args.configuration]:
   gn_args = config["gn_args"]
   build_path = build(build_dir, gn_args)
   out_file = Path(tempfile.gettempdir()) / f"static-roots-{target}.h"
-  run([build_path / "mksnapshot", "--static-roots-src", out_file])
+  api_out_file = Path(tempfile.gettempdir()) / f"api-static-roots-{target}.h"
+  run([
+      build_path / "mksnapshot", "--static-roots-src", out_file,
+      '--api-static-roots-src', api_out_file
+  ])
   target_file = v8_path / config["target"]
   if not filecmp.cmp(out_file, target_file):
     shutil.move(out_file, target_file)
+    changed = True
+  api_target_file = v8_path / config["api_target"]
+  if not filecmp.cmp(api_out_file, api_target_file):
+    shutil.move(api_out_file, api_target_file)
     changed = True
 
 if changed:

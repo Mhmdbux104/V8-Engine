@@ -2051,6 +2051,9 @@ DEFINE_STRING(
 DEFINE_STRING(static_roots_src, nullptr,
               "Path for writing a fresh static-roots.h. (mksnapshot only, "
               "build without static roots only)")
+DEFINE_STRING(api_static_roots_src, nullptr,
+              "Path for writing a fresh api static-roots.h. (mksnapshot only, "
+              "build without static roots only)")
 DEFINE_STRING(startup_src, nullptr,
               "Write V8 startup as C++ src. (mksnapshot only)")
 DEFINE_STRING(startup_blob, nullptr,

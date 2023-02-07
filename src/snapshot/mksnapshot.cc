@@ -17,6 +17,7 @@
 #include "src/codegen/cpu-features.h"
 #include "src/common/globals.h"
 #include "src/flags/flags.h"
+#include "src/roots/static-roots.h"
 #include "src/snapshot/embedded/embedded-file-writer.h"
 #include "src/snapshot/snapshot.h"
 #include "src/snapshot/static-roots-gen.h"
@@ -293,7 +294,8 @@ int main(int argc, char** argv) {
       WriteEmbeddedFile(&embedded_writer);
 
       if (i::v8_flags.static_roots_src) {
-        i::StaticRootsTableGen::write(i_isolate, i::v8_flags.static_roots_src);
+        i::StaticRootsTableGen::write(i_isolate, i::v8_flags.static_roots_src,
+                                      i::v8_flags.api_static_roots_src);
       } else if (V8_STATIC_ROOTS_BOOL) {
         i::StaticRootsTableGen::VerifyRanges(i_isolate);
       }
