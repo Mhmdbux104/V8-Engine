@@ -2319,8 +2319,10 @@ void MacroAssembler::Trunc_uw_d(Register rd, FPURegister fs,
   }
   // Test if scratch > fd.
   // If fd < 2^31 we can convert it normally.
+  // Trunc_w_d converts NaN to 0, so we can also convert it normally when
+  // input is Nan.
   Label simple_convert;
-  CompareF64(OLT, fs, scratch);
+  CompareF64(ULT, fs, scratch);
   BranchTrueShortF(&simple_convert);
 
   // First we subtract 2^31 from fd, then trunc it to rs
@@ -2354,8 +2356,10 @@ void MacroAssembler::Trunc_uw_s(Register rd, FPURegister fs,
   }
   // Test if scratch > fs.
   // If fs < 2^31 we can convert it normally.
+  // Trunc_w_s converts NaN to 0, so we can also convert it normally when
+  // input is Nan.
   Label simple_convert;
-  CompareF32(OLT, fs, scratch);
+  CompareF32(ULT, fs, scratch);
   BranchTrueShortF(&simple_convert);
 
   // First we subtract 2^31 from fs, then trunc it to rd
@@ -2385,9 +2389,7 @@ void MacroAssembler::Trunc_ul_d(Register rd, FPURegister fs,
     mov(result, zero_reg);
     Move(scratch, -1.0);
     // If fd =< -1 or unordered, then the conversion fails.
-    CompareF64(OLE, fs, scratch);
-    BranchTrueShortF(&fail);
-    CompareIsNanF64(fs, scratch);
+    CompareF64(ULE, fs, scratch);
     BranchTrueShortF(&fail);
   }
 
@@ -2397,7 +2399,9 @@ void MacroAssembler::Trunc_ul_d(Register rd, FPURegister fs,
 
   // Test if scratch > fs.
   // If fs < 2^63 we can convert it normally.
-  CompareF64(OLT, fs, scratch);
+  // Trunc_l_d converts NaN to 0, so we can also convert it normally when
+  // input is Nan.
+  CompareF64(ULT, fs, scratch);
   BranchTrueShortF(&simple_convert);
 
   // First we subtract 2^63 from fs, then trunc it to rd
@@ -2440,9 +2444,7 @@ void MacroAssembler::Trunc_ul_s(Register rd, FPURegister fs,
     mov(result, zero_reg);
     Move(scratch, -1.0f);
     // If fd =< -1 or unordered, then the conversion fails.
-    CompareF32(OLE, fs, scratch);
-    BranchTrueShortF(&fail);
-    CompareIsNanF32(fs, scratch);
+    CompareF32(ULE, fs, scratch);
     BranchTrueShortF(&fail);
   }
 
@@ -2456,7 +2458,9 @@ void MacroAssembler::Trunc_ul_s(Register rd, FPURegister fs,
 
   // Test if scratch > fs.
   // If fs < 2^63 we can convert it normally.
-  CompareF32(OLT, fs, scratch);
+  // Trunc_l_s converts NaN to 0, so we can also convert it normally when
+  // input is Nan.
+  CompareF32(ULT, fs, scratch);
   BranchTrueShortF(&simple_convert);
 
   // First we subtract 2^63 from fs, then trunc it to rd
