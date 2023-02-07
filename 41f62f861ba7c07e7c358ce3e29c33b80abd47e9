@@ -16,6 +16,23 @@
       "message": "Hi Tobias, there seem to be some transient infra failures on the CQ, but other than that the --fuzzing --turboshaft combination should be fine after Samuel\u0027s CL. So ptal, thanks!",
       "revId": "41f62f861ba7c07e7c358ce3e29c33b80abd47e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b0cd4c_8720d083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-07T09:39:09Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "41f62f861ba7c07e7c358ce3e29c33b80abd47e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
