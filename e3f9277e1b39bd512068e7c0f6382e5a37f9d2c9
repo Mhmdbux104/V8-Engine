@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d31d45f8_aa031600",
+        "filename": "src/api/api.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 6871,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-07T14:49:37Z",
+      "side": 1,
+      "message": "nit: this is no longer needed since the error allocation happens now outside",
+      "range": {
+        "startLine": 6871,
+        "startChar": 0,
+        "endLine": 6871,
+        "endChar": 61
+      },
+      "revId": "e3f9277e1b39bd512068e7c0f6382e5a37f9d2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "552fb413_35653459",
+        "filename": "src/api/api.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 6876,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-07T14:49:37Z",
+      "side": 1,
+      "message": "nit: You can use `Context::case(obj).scope_info()` directly here now (see for instance [1])\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/profiler/heap-snapshot-generator.cc;l\u003d1392?q\u003dScopeInfo::IterateLocalNames",
+      "range": {
+        "startLine": 6876,
+        "startChar": 0,
+        "endLine": 6876,
+        "endChar": 72
+      },
+      "revId": "e3f9277e1b39bd512068e7c0f6382e5a37f9d2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f99a748_4c5aaee1",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 18
