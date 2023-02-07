@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3f942fe_2f5d8032",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-02-07T08:55:44Z",
+      "side": 1,
+      "message": "I think I don\u0027t understand the use case for increasing the length while transfering, to begin with. I thought maybe the rationale is something like \"and I know I need a bigger buffer after transfer, for adding more data to it later\" - why wouldn\u0027t that apply to resizable buffers too?\n\nAh, is the point that if you know exactly how much extra space you need, you\u0027ll use transferToFixed, and it\u0027s not useful to create a resizable buffer which is already at max capacity and cannot be further resized up? Ok I can believe that.\n\nAnyhow, no need to block based on my non-understanding, feel free to land this as is :)",
+      "parentUuid": "4657bf59_87153669",
+      "range": {
+        "startLine": 607,
+        "startChar": 2,
+        "endLine": 611,
+        "endChar": 0
+      },
+      "revId": "0355f634786c19ca5f029584ede2130a01862be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60d0c4e4_b494d81d",
         "filename": "test/mjsunit/harmony/arraybuffer-transfer.js",
         "patchSetId": 4
