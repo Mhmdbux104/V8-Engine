@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10140bc_5f0e6f94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-02-07T06:35:45Z",
+      "side": 1,
+      "message": "Hi @Jakob, thanks for your reminder! I noticed these patches just used the \"MoveDispatcher\" for the \"AssembleMove\" function. Do you plan to apply this optimization for the \"AssembleSwap\" function?",
+      "parentUuid": "d1325948_1cd19b74",
+      "revId": "cd3cf03fb622d3f1562e716b7ae7196409722dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "63dad3dc_87d96ea6",
