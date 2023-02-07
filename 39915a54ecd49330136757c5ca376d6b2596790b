@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53fee7a0_80b0cfe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-07T16:40:22Z",
+      "side": 1,
+      "message": "I am not convinced about the general use case yet. Why are the GCs for the regular memory not enough to clean up the table? If we are close to running OOM for the regular heap, are we merely switching the OOM error here?",
+      "parentUuid": "9cad10da_bec90a76",
+      "revId": "39915a54ecd49330136757c5ca376d6b2596790b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fba96af_9063a009",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 9
