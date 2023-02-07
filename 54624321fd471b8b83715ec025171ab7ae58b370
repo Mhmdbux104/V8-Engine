@@ -46,6 +46,30 @@
       },
       "revId": "54624321fd471b8b83715ec025171ab7ae58b370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cdebae6_979136a3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 6929,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-07T15:26:06Z",
+      "side": 1,
+      "message": "Ah right, nevermind 😊 I think we\u0027re good 👍",
+      "parentUuid": "343eecfd_195cf70e",
+      "range": {
+        "startLine": 6929,
+        "startChar": 0,
+        "endLine": 6929,
+        "endChar": 20
+      },
+      "revId": "54624321fd471b8b83715ec025171ab7ae58b370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
