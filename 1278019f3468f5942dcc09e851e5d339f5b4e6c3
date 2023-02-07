@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd0bf90_49b48135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-02-07T10:44:04Z",
+      "side": 1,
+      "message": "It looks like that this CL has passed the dry-run, but still not merged. Maybe this needs you as a project member to operate it. Thanks~",
+      "revId": "1278019f3468f5942dcc09e851e5d339f5b4e6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
