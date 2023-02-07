@@ -157,8 +157,9 @@ bool TiersUpToMaglev(base::Optional<CodeKind> code_kind) {
 }
 
 int InterruptBudgetFor(base::Optional<CodeKind> code_kind,
-                       TieringState tiering_state) {
-  return TiersUpToMaglev(code_kind) && tiering_state == TieringState::kNone
+                       bool maybe_has_osr_code, TieringState tiering_state) {
+  return TiersUpToMaglev(code_kind) && !maybe_has_osr_code &&
+                 tiering_state == TieringState::kNone
              ? v8_flags.interrupt_budget_for_maglev
              : v8_flags.interrupt_budget;
 }
@@ -175,8 +176,10 @@ int TieringManager::InterruptBudgetFor(Isolate* isolate, JSFunction function) {
       // operation for forward jump.
       return INT_MAX / 2;
     }
-    return ::i::InterruptBudgetFor(function.GetActiveTier(),
-                                   function.tiering_state());
+    return ::i::InterruptBudgetFor(
+        function.GetActiveTier(),
+        function.feedback_vector().maybe_has_optimized_osr_code(),
+        function.tiering_state());
   }
 
   DCHECK(!function.has_feedback_vector());
@@ -214,7 +217,7 @@ bool SmallEnoughForOSR(Isolate* isolate, JSFunction function,
   static const int kOSRBytecodeSizeAllowanceBase = 119;
   static const int kOSRBytecodeSizeAllowancePerTick = 44;
   const double scale_factor_for_active_tier =
-      InterruptBudgetFor(code_kind, TieringState::kNone) /
+      InterruptBudgetFor(code_kind, false, TieringState::kNone) /
       static_cast<double>(v8_flags.interrupt_budget);
 
   const double raw_limit = kOSRBytecodeSizeAllowanceBase +
@@ -394,8 +397,9 @@ void TieringManager::NotifyICChanged(FeedbackVector vector) {
                          : vector.shared_function_info().HasBaselineCode()
                              ? CodeKind::BASELINE
                              : CodeKind::INTERPRETED_FUNCTION;
-    int interrupt_budget =
-        ::i::InterruptBudgetFor(code_kind, vector.tiering_state());
+    int interrupt_budget = ::i::InterruptBudgetFor(
+        code_kind, vector.maybe_has_optimized_osr_code(),
+        vector.tiering_state());
     vector.parent_feedback_cell().set_interrupt_budget(interrupt_budget);
   }
 }
