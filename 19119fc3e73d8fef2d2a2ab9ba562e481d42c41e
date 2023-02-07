@@ -118,6 +118,30 @@
       },
       "revId": "19119fc3e73d8fef2d2a2ab9ba562e481d42c41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8480fbd4_03636d03",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5692,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-07T10:42:13Z",
+      "side": 0,
+      "message": "stdout is often also used for Blink to match test expectations. There\u0027s arguably only few tests that should run there with experimental but I can see this somewhat being useful when developing a tricky feature that requires Blink interaction.",
+      "parentUuid": "ee956ae2_77a40fa8",
+      "range": {
+        "startLine": 5692,
+        "startChar": 12,
+        "endLine": 5692,
+        "endChar": 18
+      },
+      "revId": "19119fc3e73d8fef2d2a2ab9ba562e481d42c41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
