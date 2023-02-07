@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d6463e_de3d8db5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-07T09:43:24Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "db5a3d288dce1782ad6f571ba47a3448f2f5dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3ed5b3a_a4e45685",
@@ -37,6 +54,23 @@
         "endLine": 5863,
         "endChar": 44
       },
+      "revId": "db5a3d288dce1782ad6f571ba47a3448f2f5dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f41fe778_f948b4ae",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5887,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-07T09:43:24Z",
+      "side": 1,
+      "message": "Nit: MINOR_ missing? Is this the right scope? That one seems to be used by MC as well.",
       "revId": "db5a3d288dce1782ad6f571ba47a3448f2f5dd99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
