@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffdc7de5_7af83802",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-02-07T19:04:58Z",
+      "side": 1,
+      "message": "We discussed this offline, so resolving here. Quick recap is thinking of the move case without a newByteLength argument as a special case of the realloc case, where newByteLength \u003d current byte length is sufficiently clear.",
+      "parentUuid": "a3f942fe_2f5d8032",
+      "range": {
+        "startLine": 607,
+        "startChar": 2,
+        "endLine": 611,
+        "endChar": 0
+      },
+      "revId": "0355f634786c19ca5f029584ede2130a01862be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60d0c4e4_b494d81d",
@@ -102,6 +126,30 @@
       "writtenOn": "2023-02-06T07:30:43Z",
       "side": 1,
       "message": "... and the test part of what I\u0027m confused about.",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 62
+      },
+      "revId": "0355f634786c19ca5f029584ede2130a01862be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f84b1c5_e0676e29",
+        "filename": "test/mjsunit/harmony/arraybuffer-transfer.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-02-07T19:04:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60d0c4e4_b494d81d",
       "range": {
         "startLine": 74,
         "startChar": 4,
