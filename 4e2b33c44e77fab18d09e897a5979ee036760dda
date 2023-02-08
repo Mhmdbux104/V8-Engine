@@ -34,6 +34,24 @@
       "parentUuid": "4b6df7af_bc309c00",
       "revId": "4e2b33c44e77fab18d09e897a5979ee036760dda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf7059a_fdce1892",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-08T07:36:46Z",
+      "side": 1,
+      "message": "I am not sure how this could have affected test performance. After all, this only affects async GC which have only minimal usage.\n\nMichael, any chance we were already close to running timeouts for the tests in \n  https://chromium-review.googlesource.com/c/v8/v8/+/4224395 ?",
+      "parentUuid": "471f202c_1e4075e4",
+      "revId": "4e2b33c44e77fab18d09e897a5979ee036760dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
