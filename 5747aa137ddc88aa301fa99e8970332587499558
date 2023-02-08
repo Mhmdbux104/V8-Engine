@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f47742_213b996e",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-08T11:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6b47426_6450a336",
+      "revId": "5747aa137ddc88aa301fa99e8970332587499558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79bf013e_884ffbec",
@@ -86,6 +104,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4bc1bca_aa969a8f",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-08T11:58:41Z",
+      "side": 1,
+      "message": "This was introduced with https://crrev.com/c/4203380, which is currently reverted. I rebased this CL on the reland.",
+      "parentUuid": "79bf013e_884ffbec",
+      "revId": "5747aa137ddc88aa301fa99e8970332587499558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad46fc03_f7a3ee6e",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-08T11:58:41Z",
+      "side": 1,
+      "message": "Ack, I renamed this to just \"Transfer\" and \"TransferToStack\". Does that look reasonable?\nNote that `TransferToStack` is not just a slow path, but also called directly now if we already know that the destination is a spilled slot.",
+      "parentUuid": "bbe64bc5_9499a2b3",
+      "revId": "5747aa137ddc88aa301fa99e8970332587499558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5aec9533_e9b223c8",
@@ -99,6 +153,24 @@
       "writtenOn": "2023-02-06T12:22:34Z",
       "side": 1,
       "message": "Out of curiosity: Why change it from `switch` to `if`/`else if`/`else`?\nIf this was only about the order, could one keep the switch and just reorder the cases? To me, the switch makes it clearer at first glance that this is a three-way case distinction.\nOne potential benefit of switch is also that the compiler can statically warn if not all enum variants are covered (with `-Wswitch-enum`, not sure if we use that though).",
+      "revId": "5747aa137ddc88aa301fa99e8970332587499558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56942245_f38a295a",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-08T11:58:41Z",
+      "side": 1,
+      "message": "The explicit `if / else if / else` looks like a simpler construct to me, and is what the compiler produces anyway. This also allows us to influence the order of the branches, and add likely/unlikely annotations. So no really strong reasons, it just felt a bit nicer to me. We are currently inconsistent anyway in the surrounding methods, so it does not really matter what we use :)",
+      "parentUuid": "5aec9533_e9b223c8",
       "revId": "5747aa137ddc88aa301fa99e8970332587499558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
