@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1318e3fa_b9d53c0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-08T17:31:40Z",
+      "side": 1,
+      "message": "LGTM, one comment.",
+      "revId": "88e30354d3714b15962c6e44ae8975daf92d970d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73d3a35_d2880d77",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-08T17:31:40Z",
+      "side": 1,
+      "message": "All three call sites have a `DCHECK` with the same condition as your `V8_ASSUME` just before the call. Remove those since you have it here?",
+      "revId": "88e30354d3714b15962c6e44ae8975daf92d970d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
