@@ -52,6 +52,24 @@
       "parentUuid": "471f202c_1e4075e4",
       "revId": "4e2b33c44e77fab18d09e897a5979ee036760dda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c98ed6_67fa59b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-08T08:22:36Z",
+      "side": 1,
+      "message": "Yes, the test already run close to the timeout and are not yet marked as SLOW (which would give them more time). E.g.:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8789873911685099521/+/u/Check/durations\n\nAnother problem is that the mac pool has two mac models 7.1 and 8.1. I think 8.1 is significantly stronger, but the failing test shard from the link above hit a 7.1:\nhttps://chromium-swarm.appspot.com/task?id\u003d604198ceb1785810\n(I\u0027ll add a CL to limit this)",
+      "parentUuid": "fcf7059a_fdce1892",
+      "revId": "4e2b33c44e77fab18d09e897a5979ee036760dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
