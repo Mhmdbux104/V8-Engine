@@ -16,6 +16,46 @@
       "message": "Next one (one at a time...). PTAL.",
       "revId": "ac77d0370ee2f7799a9a8da74e5c0b3661e72d0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "706bbfe3_9f1a559b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-08T14:10:42Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "ac77d0370ee2f7799a9a8da74e5c0b3661e72d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd69e9f_0103ff4e",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5413,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-08T14:10:42Z",
+      "side": 1,
+      "message": "Don\u0027t we always want to write the full stack slot?\n\nFor a minute, I thought it was fine in this case, because we only enter this block if `dst` is a 32-bit slot. However, I think it can happen that after the live range of a 64-bit value ends, the physical stack slot is re-used for a new live range of a 32-bit value, and in that case we could still have stale bits in the upper half of the slot. So I think we probably must continue to use `movq` here.",
+      "range": {
+        "startLine": 5413,
+        "startChar": 13,
+        "endLine": 5413,
+        "endChar": 17
+      },
+      "revId": "ac77d0370ee2f7799a9a8da74e5c0b3661e72d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
