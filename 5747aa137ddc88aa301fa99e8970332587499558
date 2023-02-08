@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ef6831_2000ec58",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-08T13:47:20Z",
+      "side": 1,
+      "message": "Yes, that makes sense. Thanks!",
+      "parentUuid": "ad46fc03_f7a3ee6e",
+      "revId": "5747aa137ddc88aa301fa99e8970332587499558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5aec9533_e9b223c8",
@@ -171,6 +189,24 @@
       "side": 1,
       "message": "The explicit `if / else if / else` looks like a simpler construct to me, and is what the compiler produces anyway. This also allows us to influence the order of the branches, and add likely/unlikely annotations. So no really strong reasons, it just felt a bit nicer to me. We are currently inconsistent anyway in the surrounding methods, so it does not really matter what we use :)",
       "parentUuid": "5aec9533_e9b223c8",
+      "revId": "5747aa137ddc88aa301fa99e8970332587499558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "142de430_1e84a4d9",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-08T13:47:20Z",
+      "side": 1,
+      "message": "Thanks for the explanation. Interesting how tastes differ, I felt the switch was more natural. In any case not important, so looks good.",
+      "parentUuid": "56942245_f38a295a",
       "revId": "5747aa137ddc88aa301fa99e8970332587499558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
