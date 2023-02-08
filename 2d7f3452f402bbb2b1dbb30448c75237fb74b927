@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3faad90_1d43a0cc",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-08T16:18:41Z",
+      "side": 1,
+      "message": "How about calling it `kLoadTrapOnNull`? Not much longer, but easier to understand IMO.",
+      "range": {
+        "startLine": 19,
+        "startChar": 29,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "2d7f3452f402bbb2b1dbb30448c75237fb74b927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
