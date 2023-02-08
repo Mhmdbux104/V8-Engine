@@ -5408,8 +5408,13 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
       if (source->IsStackSlot()) {
         // Spill on demand to use a temporary register for memory-to-memory
         // moves.
-        __ movq(kScratchRegister, src);
-        __ movq(dst, kScratchRegister);
+        if (Use32BitMove(source, destination)) {
+          movl(kScratchRegister, src);
+          movl(dst, kScratchRegister);
+        } else {
+          movq(kScratchRegister, src);
+          movq(dst, kScratchRegister);
+        }
       } else {
         MachineRepresentation rep =
             LocationOperand::cast(source)->representation();
