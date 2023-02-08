@@ -16,6 +16,24 @@
       "message": "Looks like test/mjsunit/regress/regress-633998.js needs rebaselining.",
       "revId": "24908a9de1b1b2c66b73012fd24be62a9da82137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5318185_189c3fb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-02-08T21:59:59Z",
+      "side": 1,
+      "message": "I faced another rebaselining requirement in https://chromium-review.googlesource.com/c/v8/v8/+/4189350; honesty, after reading and reading the docs, I don\u0027t get it, and I don\u0027t understand how to do that.",
+      "parentUuid": "57af3a24_46125748",
+      "revId": "24908a9de1b1b2c66b73012fd24be62a9da82137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
