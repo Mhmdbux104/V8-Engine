@@ -33,6 +33,40 @@
       "message": "src/heap LGTM",
       "revId": "d905ad405276c7e4c3dde2a0f5158f3b0c08a511",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7896b4_6f2ecd0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-08T12:06:56Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "d905ad405276c7e4c3dde2a0f5158f3b0c08a511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c430054a_bd34bf0d",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 5072,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-08T12:06:56Z",
+      "side": 1,
+      "message": "Here and below, nit: it might be nicer to have `bool Map::TryGetPrototypeInfo(PrototypeInfo* prototype_info)`.\n```\n  PrototypeInfo proto_info;\n  if (!map.TryGetPrototypeInfo(\u0026proto_info)) return;\n```\nWDYT?",
+      "revId": "d905ad405276c7e4c3dde2a0f5158f3b0c08a511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
