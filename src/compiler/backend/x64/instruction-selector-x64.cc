@@ -17,6 +17,7 @@
 #include "src/compiler/node-properties.h"
 #include "src/compiler/opcodes.h"
 #include "src/roots/roots-inl.h"
+#include "src/roots/static-roots.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/simd-shuffle.h"
@@ -54,6 +55,19 @@ class X64OperandGenerator final : public OperandGenerator {
 
   bool CanBeImmediate(Node* node) {
     switch (node->opcode()) {
+      case IrOpcode::kCompressedHeapConstant: {
+        bool in_builtin = selector()->isolate()->bootstrapper();
+        const RootsTable& roots_table = selector()->isolate()->roots_table();
+        RootIndex root_index;
+        CompressedHeapObjectMatcher m(node);
+        if (m.HasResolvedValue() &&
+            roots_table.IsRootHandle(m.ResolvedValue(), &root_index)) {
+          return (V8_STATIC_ROOTS_BOOL && RootsTable::IsReadOnly(root_index)) ||
+                 (COMPRESS_POINTERS_BOOL && !in_builtin &&
+                  RootsTable::IsImmortalImmovable(root_index));
+        }
+        return false;
+      }
       case IrOpcode::kInt32Constant:
       case IrOpcode::kRelocatableInt32Constant: {
         const int32_t value = OpParameter<int32_t>(node->op());
@@ -2569,6 +2583,12 @@ void VisitWord32EqualImpl(InstructionSelector* selector, Node* node,
     }
     if (!right.is_null() && roots_table.IsRootHandle(right, &root_index)) {
       DCHECK_NE(left, nullptr);
+      if (MacroAssemblerBase::CanBeImmediate(root_index, selector->isolate())) {
+        return VisitCompare(selector, kX64Cmp32, g.UseRegister(left),
+                            g.TempImmediate(MacroAssemblerBase::ReadOnlyRootPtr(
+                                root_index, selector->isolate())),
+                            cont);
+      }
       InstructionCode opcode =
           kX64Cmp32 | AddressingModeField::encode(kMode_Root);
       return VisitCompare(
