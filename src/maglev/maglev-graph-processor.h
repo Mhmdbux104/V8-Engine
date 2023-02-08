@@ -11,6 +11,7 @@
 #include "src/maglev/maglev-graph.h"
 #include "src/maglev/maglev-interpreter-frame-state.h"
 #include "src/maglev/maglev-ir.h"
+#include "src/zone/zone-containers.h"
 
 namespace v8 {
 namespace internal {
@@ -105,7 +106,17 @@ class GraphProcessor {
 
       if (block->has_phi()) {
         for (Phi* phi : *block->phis()) {
-          node_processor_.Process(phi, GetCurrentState());
+          if (phi->Is<TaggedPhi>()) {
+            node_processor_.Process(phi->Cast<TaggedPhi>(), GetCurrentState());
+          } else if (phi->Is<Int32Phi>()) {
+            node_processor_.Process(phi->Cast<Int32Phi>(), GetCurrentState());
+          } else if (phi->Is<Uint32Phi>()) {
+            node_processor_.Process(phi->Cast<Uint32Phi>(), GetCurrentState());
+          } else if (phi->Is<Float64Phi>()) {
+            node_processor_.Process(phi->Cast<Float64Phi>(), GetCurrentState());
+          } else {
+            UNREACHABLE();
+          }
         }
       }
 
@@ -175,6 +186,11 @@ class NodeMultiProcessor<Processor, Processors...>
   explicit NodeMultiProcessor(Args&&... processors)
       : Base(std::forward<Args>(processors)...) {}
 
+  void Process(Phi* node, const ProcessingState& state) {
+    // We should dispatch to Process(TaggedPhi) and Process(Int32Phi) in
+    // ProcessGraph.
+    UNREACHABLE();
+  }
   template <typename Node>
   void Process(Node* node, const ProcessingState& state) {
     processor_.Process(node, state);

@@ -48,6 +48,7 @@ class MaglevCompilationUnit;
 class MaglevGraphLabeller;
 class MaglevVregAllocationState;
 class CompactInterpreterFrameState;
+class MergePointInterpreterFrameState;
 
 // Nodes are either
 // 1. side-effecting or value-holding SSA nodes in the body of basic blocks, or
@@ -182,7 +183,11 @@ class CompactInterpreterFrameState;
   V(GetKeyedGeneric)                         \
   V(SetKeyedGeneric)                         \
   V(DefineKeyedOwnGeneric)                   \
-  V(Phi)                                     \
+  V(GenericPhi)                              \
+  V(TaggedPhi)                               \
+  V(Int32Phi)                                \
+  V(Uint32Phi)                               \
+  V(Float64Phi)                              \
   V(RegisterInput)                           \
   V(CheckedSmiTagInt32)                      \
   V(CheckedSmiTagUint32)                     \
@@ -231,6 +236,7 @@ class CompactInterpreterFrameState;
   V(GapMove)
 
 #define NODE_LIST(V)                  \
+  V(Dead)                             \
   V(AssertInt32)                      \
   V(CheckDynamicValue)                \
   V(CheckInt32IsSmi)                  \
@@ -1010,6 +1016,9 @@ constexpr const T* ObjectPtrBeforeAddress(const void* address) {
 
 }  // namespace detail
 
+// Forward declaration
+class Phi;
+
 class NodeBase : public ZoneObject {
  private:
   // Bitfield specification.
@@ -1099,8 +1108,14 @@ class NodeBase : public ZoneObject {
   }
   template <class T>
   constexpr T* TryCast() {
-    return Is<T>() ? static_cast<T*>(this) : nullptr;
+    if constexpr (std::is_same_v<T, Phi>) {
+      return TryCastPhi();
+    } else {
+      return Is<T>() ? static_cast<T*>(this) : nullptr;
+    }
   }
+
+  constexpr Phi* TryCastPhi();
 
   constexpr bool has_inputs() const { return input_count() > 0; }
   constexpr int input_count() const {
@@ -1200,6 +1215,21 @@ class NodeBase : public ZoneObject {
         snapshot;
   }
 
+  void set_input(int index, ValueNode* node) {
+    new (&input(index)) Input(node);
+  }
+
+  void kill(ValueNode* forwarding_value) {
+    // We nuke all of the existing properties (can_deopt, is_call, etc)
+    bitfield_ = 0;
+    // And create fresh properties.
+    bitfield_ = InputCountField::update(bitfield_, 1);
+    set_input(0, forwarding_value);
+    if (v8_flags.trace_maglev_graph_building) std::cout << "Before changing the opcode: " << opcode() << "\n";
+    bitfield_ = OpcodeField::update(bitfield_, Opcode::kDead);
+    if (v8_flags.trace_maglev_graph_building) std::cout << "After changing the opcode: " << opcode() << "\n";
+  }
+
  protected:
   explicit NodeBase(uint64_t bitfield) : bitfield_(bitfield) {}
 
@@ -1216,15 +1246,12 @@ class NodeBase : public ZoneObject {
     return reinterpret_cast<Address>(last_input());
   }
 
-  void set_input(int index, ValueNode* node) {
-    new (&input(index)) Input(node);
-  }
-
   // For nodes that don't have data past the input, allow trimming the input
   // count. This is used by Phis to reduce inputs when merging in dead control
   // flow.
   void reduce_input_count() {
-    DCHECK_EQ(opcode(), Opcode::kPhi);
+    DCHECK(opcode() == Opcode::kTaggedPhi || opcode() == Opcode::kInt32Phi ||
+           opcode() == Opcode::kUint32Phi || opcode() == Opcode::kFloat64Phi);
     DCHECK(!properties().can_lazy_deopt());
     DCHECK(!properties().can_eager_deopt());
     bitfield_ = InputCountField::update(bitfield_, input_count() - 1);
@@ -1399,6 +1426,11 @@ class ValueNode : public Node {
 
   bool is_spilled() const { return spill_or_hint_.IsAnyStackSlot(); }
 
+  bool IsPhi() const {
+    return Is<TaggedPhi>() || Is<Int32Phi>() || Is<Uint32Phi>() ||
+           Is<Float64Phi>();
+  }
+
   void SetNoSpillOrHint();
   void SetConstantLocation();
 
@@ -1453,6 +1485,7 @@ class ValueNode : public Node {
   bool has_valid_live_range() const { return end_id_ != 0; }
   LiveRange live_range() const { return {start_id(), end_id_}; }
   NodeIdT next_use() const { return next_use_; }
+  NodeIdT end_id() const { return end_id_; }
 
   // The following metods should only be used during register allocation, to
   // mark the _current_ state of this Node according to the register allocator.
@@ -4831,18 +4864,38 @@ class ConstantGapMove : public FixedInputNodeT<0, ConstantGapMove> {
   compiler::AllocatedOperand target_;
 };
 
+class Dead : public NodeT<Dead> {
+  using Base = NodeT<Dead>;
+
+ public:
+  Dead(uint64_t bitfield, ValueNode* forwarding_value)
+      : Base(bitfield), forwarding_value_(forwarding_value) {}
+
+  ValueNode* forwarding_value() const { return forwarding_value_; }
+
+  void VerifyInputs(MaglevGraphLabeller* graph_labeller) const {}
+  void SetValueLocationConstraints() {}
+  void GenerateCode(MaglevAssembler*, const ProcessingState&) {}
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  ValueNode* forwarding_value_;
+};
+
 // TODO(verwaest): It may make more sense to buffer phis in merged_states until
 // we set up the interpreter frame state for code generation. At that point we
 // can generate correctly-sized phis.
-class Phi : public ValueNodeT<Phi> {
-  using Base = ValueNodeT<Phi>;
+class Phi : public ValueNode {
+  using Base = ValueNode;
 
  public:
   using List = base::ThreadedList<Phi>;
 
   // TODO(jgruber): More intuitive constructors, if possible.
   Phi(uint64_t bitfield, interpreter::Register owner, int merge_offset)
-      : Base(bitfield), owner_(owner), merge_offset_(merge_offset) {}
+      : Base(bitfield), owner_(owner), merge_offset_(merge_offset) {
+    if (v8_flags.trace_maglev_graph_building) std::cout << "Creating a Base Phi\n";
+  }
 
   interpreter::Register owner() const { return owner_; }
   int merge_offset() const { return merge_offset_; }
@@ -4852,7 +4905,10 @@ class Phi : public ValueNodeT<Phi> {
 
   bool is_exception_phi() const { return input_count() == 0; }
 
-  void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
+  bool is_ready() const { return ready_; }
+  void set_ready() { ready_ = true; }
+
+  // TODO: implement VerifyInputs & PrinParams for specialized Phis?
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
@@ -4863,7 +4919,80 @@ class Phi : public ValueNodeT<Phi> {
   const interpreter::Register owner_;
   Phi* next_ = nullptr;
   const int merge_offset_;
+  bool ready_ = false;
   friend base::ThreadedListTraits<Phi>;
+};
+
+#define DEF_TYPED_PHI(Name, repr)                                              \
+  class Name : public Phi {                                                \
+   public:                                                                 \
+    Name(uint64_t bitfield, interpreter::Register owner, int merge_offset, \
+         GenericPhi* generic_phi)                                          \
+        : Phi(bitfield, owner, merge_offset), generic_phi_(generic_phi) {  \
+      if (v8_flags.trace_maglev_graph_building)                            \
+        std::cout << "Creating a " #Name "\n";                             \
+    }                                                                      \
+                                                                           \
+    static constexpr OpProperties kProperties = repr;                      \
+                                                                           \
+    void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;          \
+    void SetValueLocationConstraints();                                    \
+    void GenerateCode(MaglevAssembler*, const ProcessingState&);           \
+                                                                           \
+    GenericPhi* generic_phi() { return generic_phi_; }                     \
+                                                                           \
+   private:                                                                \
+    GenericPhi* generic_phi_;                                              \
+  };
+
+DEF_TYPED_PHI(TaggedPhi, OpProperties::TaggedValue())
+DEF_TYPED_PHI(Int32Phi, OpProperties::Int32())
+DEF_TYPED_PHI(Uint32Phi, OpProperties::Uint32())
+DEF_TYPED_PHI(Float64Phi, OpProperties::Float64())
+#undef DEF_TYPED_PHI
+
+// TODO(dmercadier): document GenericPhi/TaggedPhi/Int32Phi.
+
+// TODO(dm): record whether Int32Phi nodes are SafeSmi or not.
+
+
+class GenericPhi : public Phi {
+ public:
+  GenericPhi(uint64_t bitfield, interpreter::Register owner, int merge_offset,
+             MergePointInterpreterFrameState* state)
+      : Phi(bitfield, owner, merge_offset), state_(state) {
+    if (v8_flags.trace_maglev_graph_building) std::cout << "Creating a GenericPhi\n";
+  }
+  MergePointInterpreterFrameState* state() { return state_; }
+
+  void VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+    UNREACHABLE();
+  }
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+
+ private:
+  MergePointInterpreterFrameState* state_ = nullptr;
+
+#define DEF_TYPED_ALTERNATIVE(Type, type)                                      \
+ public:                                                                       \
+  Type##Phi* type##_alternative() { return type##_alternative_; }              \
+  void set_##type##_alternative(Type##Phi* phi) { type##_alternative_ = phi; } \
+  bool has_##type##_alternative() { return type##_alternative_ != nullptr; }   \
+                                                                               \
+ private:                                                                      \
+  Type##Phi* type##_alternative_;
+
+  DEF_TYPED_ALTERNATIVE(Tagged, tagged)
+  DEF_TYPED_ALTERNATIVE(Int32, int32)
+  DEF_TYPED_ALTERNATIVE(Uint32, uint32)
+  DEF_TYPED_ALTERNATIVE(Float64, float64)
+#undef DEF_TYPED_ALTERNATIVE
+
+  // TODO: it could be better to have a single alternative per Phi. But, if the
+  // 1st input is a literal constant, then it could be either of the 4
+  // alternatives, and storing only one or 2 would mean having to recreate the
+  // corresponding node if needed... Need to think a bit about that.
 };
 
 class Call : public ValueNodeT<Call> {
@@ -5936,6 +6065,13 @@ class BranchIfReferenceCompare
  private:
   Operation operation_;
 };
+
+inline constexpr Phi* NodeBase::TryCastPhi() {
+  return Is<TaggedPhi>() || Is<Int32Phi>() || Is<Uint32Phi>() ||
+                 Is<Float64Phi>()
+             ? static_cast<Phi*>(this)
+             : nullptr;
+}
 
 }  // namespace maglev
 }  // namespace internal

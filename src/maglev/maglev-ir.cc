@@ -119,6 +119,7 @@ void PrintImpl(std::ostream& os, MaglevGraphLabeller* graph_labeller,
   if (!skip_targets) {
     PrintTargets(os, graph_labeller, node);
   }
+  os << " [" << node << "]";
 }
 
 size_t GetInputLocationsArraySize(const DeoptFrame& top_frame) {
@@ -325,9 +326,27 @@ void UnsafeSmiTag::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
   CheckValueInputIsWord32(this, 0, graph_labeller);
 }
 
-void Phi::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+void TaggedPhi::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
   for (int i = 0; i < input_count(); i++) {
     CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
+  }
+}
+
+void Int32Phi::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  for (int i = 0; i < input_count(); i++) {
+    CheckValueInputIs(this, i, ValueRepresentation::kInt32, graph_labeller);
+  }
+}
+
+void Uint32Phi::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  for (int i = 0; i < input_count(); i++) {
+    CheckValueInputIs(this, i, ValueRepresentation::kUint32, graph_labeller);
+  }
+}
+
+void Float64Phi::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
+  for (int i = 0; i < input_count(); i++) {
+    CheckValueInputIs(this, i, ValueRepresentation::kFloat64, graph_labeller);
   }
 }
 
@@ -610,20 +629,49 @@ void Deopt::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   __ EmitEagerDeopt(this, reason());
 }
 
-void Phi::SetValueLocationConstraints() {
+void TaggedPhi::SetValueLocationConstraints() {
   for (Input& input : *this) {
     UseAny(input);
   }
 
-  // We have to pass a policy for the result, but it is ignored during register
-  // allocation. See StraightForwardRegisterAllocator::AllocateRegisters which
-  // has special handling for Phis.
+  // We have to pass a policy for the result, but it is ignored during
+  // register allocation. See
+  // StraightForwardRegisterAllocator::AllocateRegisters which has special
+  // handling for Phis.
   static const compiler::UnallocatedOperand::ExtendedPolicy kIgnoredPolicy =
       compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT;
 
   result().SetUnallocated(kIgnoredPolicy, kNoVreg);
 }
-void Phi::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {}
+void TaggedPhi::GenerateCode(MaglevAssembler*, const ProcessingState&) {}
+
+void Int32Phi::SetValueLocationConstraints() {
+  for (Input& input : *this) {
+    UseAny(input);
+  }
+  DefineAsRegister(this);
+}
+void Int32Phi::GenerateCode(MaglevAssembler*, const ProcessingState&) {}
+
+void GenericPhi::SetValueLocationConstraints() { UNREACHABLE(); }
+void GenericPhi::GenerateCode(MaglevAssembler*, const ProcessingState&) {
+  UNREACHABLE();
+}
+
+void Phi::SetValueLocationConstraints() {
+  if (Is<TaggedPhi>()) {
+    Cast<TaggedPhi>()->SetValueLocationConstraints();
+  } else if (Is<Int32Phi>()) {
+    Cast<Int32Phi>()->SetValueLocationConstraints();
+  } else if (Is<Uint32Phi>()) {
+    Cast<Uint32Phi>()->SetValueLocationConstraints();
+  } else if (Is<Float64Phi>()) {
+    Cast<Float64Phi>()->SetValueLocationConstraints();
+  } else {
+    UNREACHABLE();
+  }
+}
+void Phi::GenerateCode(MaglevAssembler*, const ProcessingState&) {}
 
 namespace {
 
