@@ -34,6 +34,24 @@
       "parentUuid": "e53acde0_eb14ecea",
       "revId": "a84ba53bb89595c904e7694c902006770a910fc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129ecc50_2388f418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-08T15:15:12Z",
+      "side": 1,
+      "message": "Sorry, I misremembered the API, I thought the embedded could pass in a list of objects to exclude from the vreeze.\n\nI\u0027m not a fan of just allowing all JSAPIObjects, since that opens up the path to accidental mutability. Maybe we could instead require that freezable JSAPIObjects have a customisation point for freezing, e.g. a method with a particular symbol key?",
+      "parentUuid": "73eb0c2f_bf9cb2d9",
+      "revId": "a84ba53bb89595c904e7694c902006770a910fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
