@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d47fc55_8e6a9dfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-02-08T10:34:47Z",
+      "side": 1,
+      "message": "PTAL. The tail-call and exception handling specs don\u0027t say anything about these cases yet, I\u0027ll open an issue to get clarity on that. But I am adding these tests to make sure that we are at least internally consistent, since we are about to launch tail calls.",
+      "revId": "c9f46b8c536056f0ae34aebc596050a20a031374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
