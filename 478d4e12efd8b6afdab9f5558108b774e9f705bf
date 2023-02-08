@@ -39,6 +39,30 @@
       },
       "revId": "478d4e12efd8b6afdab9f5558108b774e9f705bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "501c9c14_495154eb",
+        "filename": "generated/realms.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-02-08T13:04:44Z",
+      "side": 1,
+      "message": "Indeed this needs a better abstraction. Or none at all maybe. Adding this branch console was a bit of a shotgun change and I am looking to restructure everything a bit.",
+      "parentUuid": "a08716ed_f07e4024",
+      "range": {
+        "startLine": 281,
+        "startChar": 4,
+        "endLine": 281,
+        "endChar": 83
+      },
+      "revId": "478d4e12efd8b6afdab9f5558108b774e9f705bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
