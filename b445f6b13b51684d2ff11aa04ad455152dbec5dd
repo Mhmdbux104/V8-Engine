@@ -16,6 +16,24 @@
       "message": "Note, this breaks our iOS build:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20iOS%20-%20sim%20-%20builder/6643/overview",
       "revId": "b445f6b13b51684d2ff11aa04ad455152dbec5dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2caaf3c_f6a2b4a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520127
+      },
+      "writtenOn": "2023-02-08T13:45:45Z",
+      "side": 1,
+      "message": "sorry about that. I thought that the V8_OS_DARWIN macro would includes iOS (Simulator?). \n\nAnyhow, I\u0027ll provide a fix for that. Thank you for checking.",
+      "parentUuid": "389195bd_70cfc423",
+      "revId": "b445f6b13b51684d2ff11aa04ad455152dbec5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
