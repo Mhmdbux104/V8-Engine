@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f96d9173_25244b04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-08T08:46:47Z",
+      "side": 1,
+      "message": "PTAL. Slow tests based on release and debug durations from:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8789832704324618145/+/u/Check/durations\nand\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8789873911685099521/+/u/Check/durations\n\nPreventing the closure for\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Mac64/49979/overview\n\nSee also https://crbug.com/v8/13533#c7",
+      "revId": "42b32e6b636323536815e5de6554b53ab2e0114b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
