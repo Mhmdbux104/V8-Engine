@@ -128,6 +128,7 @@ class GraphProcessor {
   ProcessingState GetCurrentState() { return ProcessingState(block_it_); }
 
   void ProcessNodeBase(NodeBase* node, const ProcessingState& state) {
+    if (node->is_dead()) return;
     switch (node->opcode()) {
 #define CASE(OPCODE)                                      \
   case Opcode::k##OPCODE:                                 \
