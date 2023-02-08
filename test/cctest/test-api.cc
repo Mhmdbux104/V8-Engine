@@ -17175,6 +17175,10 @@ TEST(Regress528) {
   v8::Local<Context> other_context;
   int gc_count;
 
+  // Conservative stack scanning might break results.
+  i::DisableConservativeStackScanningScopeForTesting no_stack_scanning(
+      CcTest::heap());
+
   // Create a context used to keep the code from aging in the compilation
   // cache.
   other_context = Context::New(isolate);
