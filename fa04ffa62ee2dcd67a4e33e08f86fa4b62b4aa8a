@@ -33,6 +33,24 @@
       "message": "(Optional:) Would a better name now be `GetUnusedRegisterSlowpath`, to make clearer that it now does more than just spilling and that `GetUnusedRegister` is its only caller?",
       "revId": "fa04ffa62ee2dcd67a4e33e08f86fa4b62b4aa8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad90010_e71c5ce8",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-08T12:05:20Z",
+      "side": 1,
+      "message": "I would prefer to keep a name that document the semantics instead of the intended use case. We could maybe rename to \"FreeOneRegister\" or similar, but I am not sure if that\u0027s significantly better. Conceptually it makes sense to check for a free register in the fast path, and call out to a method to spill otherwise. That spilling can sometimes be avoided is more an implementation detail.",
+      "parentUuid": "e828c137_77bb5686",
+      "revId": "fa04ffa62ee2dcd67a4e33e08f86fa4b62b4aa8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
