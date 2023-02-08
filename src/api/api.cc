@@ -6724,6 +6724,11 @@ namespace {
 bool MayContainObjectsToFreeze(i::InstanceType obj_type) {
   if (i::InstanceTypeChecker::IsString(obj_type)) return false;
   if (i::InstanceTypeChecker::IsSharedFunctionInfo(obj_type)) return false;
+
+  // While JS API objects could hide mutable state, the embedder is the only one
+  // inserting them into the context, so they should be marked safe to freeze.
+  if (i::InstanceTypeChecker::IsJSApiObject(obj_type)) return false;
+
   return true;
 }
 
