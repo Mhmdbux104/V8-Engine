@@ -612,8 +612,9 @@ void MacroAssembler::MultiPopF64AndV128(DoubleRegList dregs,
 
 void MacroAssembler::LoadTaggedRoot(Register destination, RootIndex index) {
   ASM_CODE_COMMENT(this);
-  if (V8_STATIC_ROOTS_BOOL && RootsTable::IsReadOnly(index)) {
-    mov(destination, Operand(ReadOnlyRootPtr(index), RelocInfo::Mode::NO_INFO));
+  if (CanBeImmediate(index, isolate_)) {
+    mov(destination,
+        Operand(ReadOnlyRootPtr(index, isolate_), RelocInfo::Mode::NO_INFO));
     return;
   }
   LoadRoot(destination, index);
@@ -622,8 +623,8 @@ void MacroAssembler::LoadTaggedRoot(Register destination, RootIndex index) {
 void MacroAssembler::LoadRoot(Register destination, RootIndex index,
                               Condition cond) {
   DCHECK(cond == al);
-  if (V8_STATIC_ROOTS_BOOL && RootsTable::IsReadOnly(index)) {
-    DecompressTagged(destination, ReadOnlyRootPtr(index));
+  if (CanBeImmediate(index, isolate_)) {
+    DecompressTagged(destination, ReadOnlyRootPtr(index, isolate_));
     return;
   }
   LoadU64(destination,

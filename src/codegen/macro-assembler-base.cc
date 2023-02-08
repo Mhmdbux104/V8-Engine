@@ -126,11 +126,19 @@ bool MacroAssemblerBase::IsAddressableThroughRootRegister(
   return isolate->root_register_addressable_region().contains(address);
 }
 
-Tagged_t MacroAssemblerBase::ReadOnlyRootPtr(RootIndex index) {
-  DCHECK(RootsTable::IsReadOnly(index));
-  CHECK(V8_STATIC_ROOTS_BOOL);
-  CHECK(isolate_->root(index).IsHeapObject());
-  return V8HeapCompressionScheme::CompressTagged(isolate_->root(index).ptr());
+Tagged_t MacroAssemblerBase::ReadOnlyRootPtr(RootIndex index,
+                                             Isolate* isolate) {
+  DCHECK(CanBeImmediate(index, isolate));
+  return V8HeapCompressionScheme::CompressTagged(isolate->root(index).ptr());
+}
+
+bool MacroAssemblerBase::CanBeImmediate(RootIndex index, Isolate* isolate) {
+  if (!COMPRESS_POINTERS_BOOL || !isolate->root(index).IsHeapObject()) {
+    return false;
+  }
+  if (V8_STATIC_ROOTS_BOOL && RootsTable::IsReadOnly(index)) return true;
+  if (isolate->bootstrapper()) return false;
+  return RootsTable::IsImmortalImmovable(index);
 }
 
 }  // namespace internal
