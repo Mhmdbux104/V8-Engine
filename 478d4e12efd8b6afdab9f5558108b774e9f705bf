@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0979f8f9_38cd1185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-08T13:01:36Z",
+      "side": 1,
+      "message": "+1 to see if it works, but a comment for a follow up...",
+      "revId": "478d4e12efd8b6afdab9f5558108b774e9f705bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a08716ed_f07e4024",
+        "filename": "generated/realms.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-08T13:01:36Z",
+      "side": 1,
+      "message": "I find the abstraction led_users a bit misleading. On the one hand it gives access to group:project-v8-led-users - but then there are these service accounts added, which is a production need.\n\nAlso: I think for these branches only v8-ci-builder is required. The other two are not. Maybe this can get overhauled?",
+      "range": {
+        "startLine": 281,
+        "startChar": 4,
+        "endLine": 281,
+        "endChar": 83
+      },
+      "revId": "478d4e12efd8b6afdab9f5558108b774e9f705bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
