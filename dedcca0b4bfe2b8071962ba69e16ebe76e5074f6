@@ -34,6 +34,24 @@
       "parentUuid": "2bb84892_53a006fb",
       "revId": "dedcca0b4bfe2b8071962ba69e16ebe76e5074f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2699e8f6_ca263640",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-08T12:00:50Z",
+      "side": 1,
+      "message": "Ack, done. Does not seem to make a significant difference in this case, but documents the intend better.",
+      "parentUuid": "5cca899d_ea6aabd7",
+      "revId": "dedcca0b4bfe2b8071962ba69e16ebe76e5074f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
