@@ -16,6 +16,24 @@
       "message": "could you instead add them to the exclude list when freezing?",
       "revId": "a84ba53bb89595c904e7694c902006770a910fc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73eb0c2f_bf9cb2d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-08T15:08:34Z",
+      "side": 1,
+      "message": "Like this?",
+      "parentUuid": "e53acde0_eb14ecea",
+      "revId": "a84ba53bb89595c904e7694c902006770a910fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
