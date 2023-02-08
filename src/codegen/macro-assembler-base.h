@@ -70,7 +70,14 @@ class V8_EXPORT_PRIVATE MacroAssemblerBase : public Assembler {
   // Corresponds to: destination = [kRootRegister + offset].
   virtual void LoadRootRelative(Register destination, int32_t offset) = 0;
 
-  Tagged_t ReadOnlyRootPtr(RootIndex index);
+  static bool CanBeImmediate(RootIndex index, Isolate* isolate);
+  bool CanBeImmediate(RootIndex index) {
+    return CanBeImmediate(index, isolate_);
+  }
+  static Tagged_t ReadOnlyRootPtr(RootIndex index, Isolate* isolate);
+  Tagged_t ReadOnlyRootPtr(RootIndex index) {
+    return ReadOnlyRootPtr(index, isolate_);
+  }
   virtual void LoadRoot(Register destination, RootIndex index) = 0;
 
   static int32_t RootRegisterOffsetForRootIndex(RootIndex root_index);
