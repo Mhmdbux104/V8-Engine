@@ -104,6 +104,30 @@
       },
       "revId": "ac77d0370ee2f7799a9a8da74e5c0b3661e72d0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7910245d_6c5d0a79",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5413,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-08T15:53:42Z",
+      "side": 1,
+      "message": "Uh, right, there is some detection whether a slot contains a full pointer or a compressed pointer: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/frames.cc;l\u003d1108;drc\u003d0c4306fc554c80506eb0f9b833a5d2a5fdd452d5\n\nThere is a TODO to get rid of this, but I guess we cannot land this CL as-is then :/",
+      "parentUuid": "9e14ac04_a6d4205c",
+      "range": {
+        "startLine": 5413,
+        "startChar": 13,
+        "endLine": 5413,
+        "endChar": 17
+      },
+      "revId": "ac77d0370ee2f7799a9a8da74e5c0b3661e72d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
