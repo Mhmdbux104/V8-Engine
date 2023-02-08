@@ -8,6 +8,7 @@
 #include <unordered_map>
 
 #include "include/v8config.h"
+#include "src/base/logging.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/heap/gc-tracer-inl.h"
@@ -23,12 +24,14 @@
 #include "src/heap/memory-chunk.h"
 #include "src/heap/memory-measurement-inl.h"
 #include "src/heap/memory-measurement.h"
+#include "src/heap/object-lock.h"
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/objects-visiting.h"
 #include "src/heap/weak-object-worklists.h"
 #include "src/init/v8.h"
 #include "src/objects/data-handler-inl.h"
 #include "src/objects/embedder-data-array-inl.h"
+#include "src/objects/fixed-array.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/slots-inl.h"
@@ -176,6 +179,86 @@ class ConcurrentMarkingVisitorUtility {
                                                              snapshot);
     ConcurrentMarkingVisitorUtility::VisitExternalPointersInSnapshot(
         visitor, object, snapshot);
+    return size;
+  }
+
+  template <typename Visitor, typename T>
+  static int VisitStringLocked(Visitor* visitor, Map map, T object) {
+    ObjectLockGuard lock_scope(object);
+    CHECK(visitor->ShouldVisit(object));
+    if (visitor->ShouldVisitMapPointer()) {
+      visitor->VisitMapPointer(object);
+    }
+    int size = T::BodyDescriptor::SizeOf(map, object);
+    T::BodyDescriptor::IterateBody(map, object, size, visitor);
+    return size;
+  }
+
+  template <typename T, typename Visitor>
+  static int VisitLeftTrimmableArrayWithSnapshot(
+      Visitor* visitor, ConcurrentMarkingState& marking_state, Map map,
+      T object) {
+    // The length() function checks that the length is a Smi.
+    // This is not necessarily the case if the array is being left-trimmed.
+    Object length = object.unchecked_length(kAcquireLoad);
+    // No accounting here to avoid re-reading the length which could already
+    // contain a non-SMI value when left-trimming happens concurrently.
+    if (!ShouldVisitUnaccounted(object)) return 0;
+    // The cached length must be the actual length as the array is not black.
+    // Left trimming marks the array black before over-writing the length.
+    DCHECK(length.IsSmi());
+    int size = T::SizeFor(Smi::ToInt(length));
+    marking_state.IncrementLiveBytes(MemoryChunk::FromHeapObject(object),
+                                     ALIGN_TO_ALLOCATION_ALIGNMENT(size));
+    VisitMapPointer(object);
+    T::BodyDescriptor::IterateBody(map, object, size, visitor);
+    return size;
+  }
+
+  template <typename Visitor>
+  static int VisitLeftTrimmableArrayLocked(Visitor* visitor,
+                                           HeapObject current) {
+    while (true) {
+      ObjectLockGuard lock_scope(current);
+      Map map = current.map();
+      if (current.IsFiller()) {
+        Heap* heap = Page::FromAddress(current.address())->heap();
+        CHECK(visitor->ShouldVisit(current));  // Grey -> Black
+        Address next = reinterpret_cast<Address>(current.address());
+        if (map == ReadOnlyRoots(heap).one_pointer_filler_map()) {
+          next += kTaggedSize;
+        } else if (map == ReadOnlyRoots(heap).two_pointer_filler_map()) {
+          next += 2 * kTaggedSize;
+        } else {
+          next += FreeSpace::BodyDescriptor::SizeOf(map, current);
+        }
+        current = HeapObject::FromAddress(next);
+      } else {
+        DCHECK(current.IsFixedArray() || current.IsFixedDoubleArray());
+        const int size =
+            (current.IsFixedDoubleArray())
+                ? VisitFixedArrayTypeNonLocked(visitor, map,
+                                               FixedDoubleArray::cast(current))
+                : VisitFixedArrayTypeNonLocked(visitor, map,
+                                               FixedArray::cast(current));
+        return size;
+      }
+    }
+    UNREACHABLE();
+  }
+
+  template <typename Visitor, typename ArrayType>
+  static int VisitFixedArrayTypeNonLocked(Visitor* visitor, Map map,
+                                          ArrayType object) {
+    DCHECK(object.IsFixedArray() || object.IsFixedDoubleArray());
+    CHECK(visitor->ShouldVisit(object));  // Grey -> Black
+    Object length = object.unchecked_length(kAcquireLoad);
+    DCHECK(length.IsSmi());
+    int size = FixedArray::SizeFor(Smi::ToInt(length));
+    if (visitor->ShouldVisitMapPointer()) {
+      visitor->VisitMapPointer(object);
+    }
+    FixedArray::BodyDescriptor::IterateBody(map, object, size, visitor);
     return size;
   }
 
@@ -343,13 +426,23 @@ class YoungGenerationConcurrentMarkingVisitor final
   }
 
   int VisitConsString(Map map, ConsString object) {
+#ifdef V8_LOCKED_UNSAFE_SHAPE_CHANGES
+    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
+                                                              object);
+#else   // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
     return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
                                                                    object);
+#endif  // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
   }
 
   int VisitSlicedString(Map map, SlicedString object) {
+#ifdef V8_LOCKED_UNSAFE_SHAPE_CHANGES
+    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
+                                                              object);
+#else   // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
     return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
                                                                    object);
+#endif  // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
   }
 
   int VisitSeqOneByteString(Map map, SeqOneByteString object) {
@@ -384,20 +477,13 @@ class YoungGenerationConcurrentMarkingVisitor final
  private:
   template <typename T>
   int VisitLeftTrimmableArray(Map map, T object) {
-    // The length() function checks that the length is a Smi.
-    // This is not necessarily the case if the array is being left-trimmed.
-    Object length = object.unchecked_length(kAcquireLoad);
-    // No accounting here to avoid re-reading the length which could already
-    // contain a non-SMI value when left-trimming happens concurrently.
-    if (!ShouldVisitUnaccounted(object)) return 0;
-    // The cached length must be the actual length as the array is not black.
-    // Left trimming marks the array black before over-writing the length.
-    DCHECK(length.IsSmi());
-    int size = T::SizeFor(Smi::ToInt(length));
-    marking_state_.IncrementLiveBytes(MemoryChunk::FromHeapObject(object),
-                                      size);
-    T::BodyDescriptor::IterateBody(map, object, size, this);
-    return size;
+#ifdef V8_LOCKED_UNSAFE_SHAPE_CHANGES
+    return ConcurrentMarkingVisitorUtility::VisitLeftTrimmableArrayLocked(
+        this, object);
+#else   // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
+    return ConcurrentMarkingVisitorUtility::VisitLeftTrimmableArrayWithSnapshot(
+        this, marking_state_, map, object);
+#endif  // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
   }
 
   ConcurrentMarkingState marking_state_;
@@ -475,13 +561,23 @@ class ConcurrentMarkingVisitor final
   }
 
   int VisitConsString(Map map, ConsString object) {
+#ifdef V8_LOCKED_UNSAFE_SHAPE_CHANGES
+    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
+                                                              object);
+#else   // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
     return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
                                                                    object);
+#endif  // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
   }
 
   int VisitSlicedString(Map map, SlicedString object) {
+#ifdef V8_LOCKED_UNSAFE_SHAPE_CHANGES
+    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
+                                                              object);
+#else   // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
     return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
                                                                    object);
+#endif  // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
   }
 
   int VisitSeqOneByteString(Map map, SeqOneByteString object) {
@@ -497,13 +593,23 @@ class ConcurrentMarkingVisitor final
   }
 
   int VisitExternalOneByteString(Map map, ExternalOneByteString object) {
+#ifdef V8_LOCKED_UNSAFE_SHAPE_CHANGES
+    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
+                                                              object);
+#else   // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
     return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
                                                                    object);
+#endif  // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
   }
 
   int VisitExternalTwoByteString(Map map, ExternalTwoByteString object) {
+#ifdef V8_LOCKED_UNSAFE_SHAPE_CHANGES
+    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
+                                                              object);
+#else   // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
     return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
                                                                    object);
+#endif  // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
   }
 
   // Implements ephemeron semantics: Marks value if key is already reachable.
@@ -546,21 +652,13 @@ class ConcurrentMarkingVisitor final
 
   template <typename T>
   int VisitLeftTrimmableArray(Map map, T object) {
-    // The length() function checks that the length is a Smi.
-    // This is not necessarily the case if the array is being left-trimmed.
-    Object length = object.unchecked_length(kAcquireLoad);
-    // No accounting here to avoid re-reading the length which could already
-    // contain a non-SMI value when left-trimming happens concurrently.
-    if (!ShouldVisitUnaccounted(object)) return 0;
-    // The cached length must be the actual length as the array is not black.
-    // Left trimming marks the array black before over-writing the length.
-    DCHECK(length.IsSmi());
-    int size = T::SizeFor(Smi::ToInt(length));
-    marking_state_.IncrementLiveBytes(MemoryChunk::FromHeapObject(object),
-                                      ALIGN_TO_ALLOCATION_ALIGNMENT(size));
-    VisitMapPointer(object);
-    T::BodyDescriptor::IterateBody(map, object, size, this);
-    return size;
+#ifdef V8_LOCKED_UNSAFE_SHAPE_CHANGES
+    return ConcurrentMarkingVisitorUtility::VisitLeftTrimmableArrayLocked(
+        this, object);
+#else   // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
+    return ConcurrentMarkingVisitorUtility::VisitLeftTrimmableArrayWithSnapshot(
+        this, marking_state_, map, object);
+#endif  // !V8_LOCKED_UNSAFE_SHAPE_CHANGES
   }
 
   void RecordRelocSlot(InstructionStream host, RelocInfo* rinfo,
@@ -592,8 +690,8 @@ class ConcurrentMarkingVisitor final
                                   ConcurrentMarkingState>;
 };
 
-// Strings can change maps due to conversion to thin string or external strings.
-// Use unchecked cast to avoid data race in slow dchecks.
+// Strings can change maps due to conversion to thin string or external
+// strings. Use unchecked cast to avoid data race in slow dchecks.
 template <>
 ConsString ConcurrentMarkingVisitor::Cast(HeapObject object) {
   return ConsString::unchecked_cast(object);

@@ -42,6 +42,7 @@ load(":bazel/v8-non-pointer-compression.bzl", "v8_binary_non_pointer_compression
 # v8_enable_atomic_object_field_writes
 # v8_enable_conservative_stack_scanning
 # v8_enable_concurrent_marking
+# v8_enable_locked_unsafe_object_changes
 # v8_enable_ignition_dispatch_counting
 # v8_enable_builtins_profiling
 # v8_enable_builtins_profiling_verbose
@@ -1541,6 +1542,7 @@ filegroup(
         "src/heap/new-spaces-inl.h",
         "src/heap/new-spaces.cc",
         "src/heap/new-spaces.h",
+        "src/heap/object-lock.h",
         "src/heap/object-stats.cc",
         "src/heap/object-stats.h",
         "src/heap/objects-visiting-inl.h",

@@ -500,6 +500,9 @@ bool String::MakeExternal(v8::String::ExternalStringResource* resource) {
   // the NotifyObjectSizeChange call for the left-over space to avoid races with
   // the sweeper thread.
   this->set_map(new_map, kReleaseStore);
+  if (has_pointers) {
+    isolate->heap()->NotifyObjectLayoutChangeDone(*this, no_gc);
+  }
 
   ExternalTwoByteString self = ExternalTwoByteString::cast(*this);
   self.SetResource(isolate, resource);
@@ -590,6 +593,9 @@ bool String::MakeExternal(v8::String::ExternalOneByteStringResource* resource) {
   // the NotifyObjectSizeChange call for the left-over space to avoid races with
   // the sweeper thread.
   this->set_map(new_map, kReleaseStore);
+  if (has_pointers) {
+    isolate->heap()->NotifyObjectLayoutChangeDone(*this, no_gc);
+  }
 
   ExternalOneByteString self = ExternalOneByteString::cast(*this);
   self.SetResource(isolate, resource);

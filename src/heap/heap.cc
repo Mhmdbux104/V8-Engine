@@ -73,6 +73,7 @@
 #include "src/heap/memory-measurement.h"
 #include "src/heap/memory-reducer.h"
 #include "src/heap/new-spaces.h"
+#include "src/heap/object-lock.h"
 #include "src/heap/object-stats.h"
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/objects-visiting.h"
@@ -3353,6 +3354,8 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
   const int bytes_to_trim = elements_to_trim * element_size;
   Map map = object.map();
 
+  ObjectLockGuard lock_scope(object);
+
   // For now this trick is only applied to fixed arrays which may be in new
   // space or old space. In a large object space the object's start must
   // coincide with chunk and thus the trick is just not applicable.
@@ -3370,8 +3373,8 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
   Address old_start = object.address();
   Address new_start = old_start + bytes_to_trim;
 
-  incremental_marking()->NotifyLeftTrimming(object,
-                                            HeapObject::FromAddress(new_start));
+  // incremental_marking()->NotifyLeftTrimming(object,
+  //                                           HeapObject::FromAddress(new_start));
 
 #ifdef DEBUG
   if (MayContainRecordedSlots(object)) {
@@ -3834,11 +3837,16 @@ void Heap::NotifyObjectLayoutChange(
     const bool may_contain_recorded_slots = MayContainRecordedSlots(object);
 
     if (incremental_marking()->IsMarking()) {
-      incremental_marking()->MarkBlackAndVisitObjectDueToLayoutChange(object);
-      if (may_contain_recorded_slots && incremental_marking()->IsCompacting()) {
-        MemoryChunk::FromHeapObject(object)
-            ->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(object, new_size);
-      }
+      CHECK(pending_locked_object_for_unsafe_layout_change_.IsNull());
+      pending_locked_object_for_unsafe_layout_change_ = object;
+      ObjectLock::Lock(object);
+      // incremental_marking()->MarkBlackAndVisitObjectDueToLayoutChange(object);
+      // if (may_contain_recorded_slots &&
+      // incremental_marking()->IsCompacting()) {
+      //   MemoryChunk::FromHeapObject(object)
+      //       ->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(object,
+      //       new_size);
+      // }
     }
 
     if (may_contain_recorded_slots) {
@@ -3853,6 +3861,13 @@ void Heap::NotifyObjectLayoutChange(
     HeapVerifier::SetPendingLayoutChangeObject(this, object);
   }
 #endif
+}
+
+void Heap::NotifyObjectLayoutChangeDone(HeapObject object,
+                                        const DisallowGarbageCollection&) {
+  DCHECK_EQ(object, pending_locked_object_for_unsafe_layout_change_);
+  pending_locked_object_for_unsafe_layout_change_ = HeapObject();
+  ObjectLock::Unlock(pending_locked_object_for_unsafe_layout_change_);
 }
 
 void Heap::NotifyObjectSizeChange(

@@ -148,9 +148,13 @@ declare_args() {
   # into relaxed atomic operations.
   v8_enable_atomic_object_field_writes = ""
 
-  # Controls the default value of v8_enable_concurrent_marking_state. See the
-  # default setting code below.
+  # Controls whether V8 supports concurrent marking and sets
+  # v8_enable_atomic_object_field_writes accordingly, see below.
   v8_enable_concurrent_marking = true
+
+  # Enables using locks for unsafe shape changes instead of relying on a marking
+  # color transition from grey to black. Sets dV8_LOCKED_UNSAFE_SHAPE_CHANGES.
+  v8_enable_locked_unsafe_object_changes = true
 
   # Sets -dV8_IGNITION_DISPATCH_COUNTING.
   # Enables counting frequencies of bytecode dispatches. After building in this
@@ -1007,6 +1011,9 @@ config("features") {
   }
   if (v8_enable_atomic_object_field_writes) {
     defines += [ "V8_ATOMIC_OBJECT_FIELD_WRITES" ]
+  }
+  if (v8_enable_locked_unsafe_object_changes) {
+    defines += [ "V8_LOCKED_UNSAFE_SHAPE_CHANGES" ]
   }
   if (v8_enable_ignition_dispatch_counting) {
     defines += [ "V8_IGNITION_DISPATCH_COUNTING" ]
@@ -3195,6 +3202,7 @@ v8_header_set("v8_internal_headers") {
     "src/heap/memory-reducer.h",
     "src/heap/new-spaces-inl.h",
     "src/heap/new-spaces.h",
+    "src/heap/object-lock.h",
     "src/heap/object-stats.h",
     "src/heap/objects-visiting-inl.h",
     "src/heap/objects-visiting.h",
