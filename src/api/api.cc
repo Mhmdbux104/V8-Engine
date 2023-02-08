@@ -6729,6 +6729,11 @@ bool MayContainObjectsToFreeze(i::InstanceType obj_type) {
 
 bool IsJSReceiverSafeToFreeze(i::InstanceType obj_type) {
   DCHECK(i::InstanceTypeChecker::IsJSReceiver(obj_type));
+
+  // While JS API objects could hide mutable state, the embedder is the only one
+  // inserting them into the context, so they should be marked safe to freeze.
+  if (i::InstanceTypeChecker::IsJSApiObject(obj_type)) return true;
+
   switch (obj_type) {
     case i::JS_OBJECT_TYPE:
     case i::JS_GLOBAL_OBJECT_TYPE:
@@ -6781,10 +6786,12 @@ bool IsJSReceiverSafeToFreeze(i::InstanceType obj_type) {
     case i::JS_ASYNC_FUNCTION_OBJECT_TYPE:
     case i::JS_ASYNC_GENERATOR_OBJECT_TYPE:
     case i::JS_ARRAY_ITERATOR_TYPE: {
+      std::cerr << "Got bad type " << obj_type << std::endl;
       return false;
     }
     default:
       // TODO(behamilton): Handle any types that fall through here.
+      std::cerr << "Got type " << obj_type << std::endl;
       return false;
   }
 }
