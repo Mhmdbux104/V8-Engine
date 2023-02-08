@@ -1453,7 +1453,1029 @@ const Operator* MachineOperatorBuilder::UnalignedStore(
 #define PURE(Name, properties, value_input_count, control_input_count, \
              output_count)                                             \
   const Operator* MachineOperatorBuilder::Name() { return &cache_.k##Name; }
-MACHINE_PURE_OP_LIST(PURE)
+const Operator* MachineOperatorBuilder ::Word32And() {
+  return &cache_.kWord32And;
+}
+const Operator* MachineOperatorBuilder ::Word32Or() {
+  return &cache_.kWord32Or;
+}
+const Operator* MachineOperatorBuilder ::Word32Xor() {
+  return &cache_.kWord32Xor;
+}
+const Operator* MachineOperatorBuilder ::Word32Shl() {
+  return &cache_.kWord32Shl;
+}
+const Operator* MachineOperatorBuilder ::Word32Shr() {
+  return &cache_.kWord32Shr;
+}
+const Operator* MachineOperatorBuilder ::Word32Ror() {
+  return &cache_.kWord32Ror;
+}
+const Operator* MachineOperatorBuilder ::Word32Equal() {
+  return &cache_.kWord32Equal;
+}
+const Operator* MachineOperatorBuilder ::Int32Add() {
+  return &cache_.kInt32Add;
+}
+const Operator* MachineOperatorBuilder ::Int32Sub() {
+  return &cache_.kInt32Sub;
+}
+const Operator* MachineOperatorBuilder ::Int32Mul() {
+  return &cache_.kInt32Mul;
+}
+const Operator* MachineOperatorBuilder ::Int32MulHigh() {
+  return &cache_.kInt32MulHigh;
+}
+const Operator* MachineOperatorBuilder ::Int32Div() {
+  return &cache_.kInt32Div;
+}
+const Operator* MachineOperatorBuilder ::Int32Mod() {
+  return &cache_.kInt32Mod;
+}
+const Operator* MachineOperatorBuilder ::Int32LessThan() {
+  return &cache_.kInt32LessThan;
+}
+const Operator* MachineOperatorBuilder ::Int32LessThanOrEqual() {
+  return &cache_.kInt32LessThanOrEqual;
+}
+const Operator* MachineOperatorBuilder ::Uint32Div() {
+  return &cache_.kUint32Div;
+}
+const Operator* MachineOperatorBuilder ::Uint32LessThan() {
+  return &cache_.kUint32LessThan;
+}
+const Operator* MachineOperatorBuilder ::Uint32LessThanOrEqual() {
+  return &cache_.kUint32LessThanOrEqual;
+}
+const Operator* MachineOperatorBuilder ::Uint32Mod() {
+  return &cache_.kUint32Mod;
+}
+const Operator* MachineOperatorBuilder ::Uint32MulHigh() {
+  return &cache_.kUint32MulHigh;
+}
+const Operator* MachineOperatorBuilder ::Word64And() {
+  return &cache_.kWord64And;
+}
+const Operator* MachineOperatorBuilder ::Word64Or() {
+  return &cache_.kWord64Or;
+}
+const Operator* MachineOperatorBuilder ::Word64Xor() {
+  return &cache_.kWord64Xor;
+}
+const Operator* MachineOperatorBuilder ::Word64Shl() {
+  return &cache_.kWord64Shl;
+}
+const Operator* MachineOperatorBuilder ::Word64Shr() {
+  return &cache_.kWord64Shr;
+}
+const Operator* MachineOperatorBuilder ::Word64Ror() {
+  return &cache_.kWord64Ror;
+}
+const Operator* MachineOperatorBuilder ::Word64RorLowerable() {
+  return &cache_.kWord64RorLowerable;
+}
+const Operator* MachineOperatorBuilder ::Word64Equal() {
+  return &cache_.kWord64Equal;
+}
+const Operator* MachineOperatorBuilder ::Int64Add() {
+  return &cache_.kInt64Add;
+}
+const Operator* MachineOperatorBuilder ::Int64Sub() {
+  return &cache_.kInt64Sub;
+}
+const Operator* MachineOperatorBuilder ::Int64Mul() {
+  return &cache_.kInt64Mul;
+}
+const Operator* MachineOperatorBuilder ::Int64MulHigh() {
+  return &cache_.kInt64MulHigh;
+}
+const Operator* MachineOperatorBuilder ::Int64Div() {
+  return &cache_.kInt64Div;
+}
+const Operator* MachineOperatorBuilder ::Int64Mod() {
+  return &cache_.kInt64Mod;
+}
+const Operator* MachineOperatorBuilder ::Int64LessThan() {
+  return &cache_.kInt64LessThan;
+}
+const Operator* MachineOperatorBuilder ::Int64LessThanOrEqual() {
+  return &cache_.kInt64LessThanOrEqual;
+}
+const Operator* MachineOperatorBuilder ::Uint64MulHigh() {
+  return &cache_.kUint64MulHigh;
+}
+const Operator* MachineOperatorBuilder ::Uint64Div() {
+  return &cache_.kUint64Div;
+}
+const Operator* MachineOperatorBuilder ::Uint64Mod() {
+  return &cache_.kUint64Mod;
+}
+const Operator* MachineOperatorBuilder ::Uint64LessThan() {
+  return &cache_.kUint64LessThan;
+}
+const Operator* MachineOperatorBuilder ::Uint64LessThanOrEqual() {
+  return &cache_.kUint64LessThanOrEqual;
+}
+const Operator* MachineOperatorBuilder ::Word32Clz() {
+  return &cache_.kWord32Clz;
+}
+const Operator* MachineOperatorBuilder ::Word64Clz() {
+  return &cache_.kWord64Clz;
+}
+const Operator* MachineOperatorBuilder ::Word64ClzLowerable() {
+  return &cache_.kWord64ClzLowerable;
+}
+const Operator* MachineOperatorBuilder ::Word32ReverseBytes() {
+  return &cache_.kWord32ReverseBytes;
+}
+const Operator* MachineOperatorBuilder ::Word64ReverseBytes() {
+  return &cache_.kWord64ReverseBytes;
+}
+const Operator* MachineOperatorBuilder ::Simd128ReverseBytes() {
+  return &cache_.kSimd128ReverseBytes;
+}
+const Operator* MachineOperatorBuilder ::BitcastTaggedToWordForTagAndSmiBits() {
+  return &cache_.kBitcastTaggedToWordForTagAndSmiBits;
+}
+const Operator* MachineOperatorBuilder ::BitcastWordToTaggedSigned() {
+  return &cache_.kBitcastWordToTaggedSigned;
+}
+const Operator* MachineOperatorBuilder ::TruncateFloat64ToWord32() {
+  return &cache_.kTruncateFloat64ToWord32;
+}
+const Operator* MachineOperatorBuilder ::ChangeFloat32ToFloat64() {
+  return &cache_.kChangeFloat32ToFloat64;
+}
+const Operator* MachineOperatorBuilder ::ChangeFloat64ToInt32() {
+  return &cache_.kChangeFloat64ToInt32;
+}
+const Operator* MachineOperatorBuilder ::ChangeFloat64ToInt64() {
+  return &cache_.kChangeFloat64ToInt64;
+}
+const Operator* MachineOperatorBuilder ::ChangeFloat64ToUint32() {
+  return &cache_.kChangeFloat64ToUint32;
+}
+const Operator* MachineOperatorBuilder ::ChangeFloat64ToUint64() {
+  return &cache_.kChangeFloat64ToUint64;
+}
+const Operator* MachineOperatorBuilder ::TruncateFloat64ToUint32() {
+  return &cache_.kTruncateFloat64ToUint32;
+}
+const Operator* MachineOperatorBuilder ::TryTruncateFloat32ToInt64() {
+  return &cache_.kTryTruncateFloat32ToInt64;
+}
+const Operator* MachineOperatorBuilder ::TryTruncateFloat64ToInt64() {
+  return &cache_.kTryTruncateFloat64ToInt64;
+}
+const Operator* MachineOperatorBuilder ::TryTruncateFloat32ToUint64() {
+  return &cache_.kTryTruncateFloat32ToUint64;
+}
+const Operator* MachineOperatorBuilder ::TryTruncateFloat64ToUint64() {
+  return &cache_.kTryTruncateFloat64ToUint64;
+}
+const Operator* MachineOperatorBuilder ::TryTruncateFloat64ToInt32() {
+  return &cache_.kTryTruncateFloat64ToInt32;
+}
+const Operator* MachineOperatorBuilder ::TryTruncateFloat64ToUint32() {
+  return &cache_.kTryTruncateFloat64ToUint32;
+}
+const Operator* MachineOperatorBuilder ::ChangeInt32ToFloat64() {
+  return &cache_.kChangeInt32ToFloat64;
+}
+const Operator* MachineOperatorBuilder ::ChangeInt64ToFloat64() {
+  return &cache_.kChangeInt64ToFloat64;
+}
+const Operator* MachineOperatorBuilder ::Float64SilenceNaN() {
+  return &cache_.kFloat64SilenceNaN;
+}
+const Operator* MachineOperatorBuilder ::RoundFloat64ToInt32() {
+  return &cache_.kRoundFloat64ToInt32;
+}
+const Operator* MachineOperatorBuilder ::RoundInt32ToFloat32() {
+  return &cache_.kRoundInt32ToFloat32;
+}
+const Operator* MachineOperatorBuilder ::RoundInt64ToFloat32() {
+  return &cache_.kRoundInt64ToFloat32;
+}
+const Operator* MachineOperatorBuilder ::RoundInt64ToFloat64() {
+  return &cache_.kRoundInt64ToFloat64;
+}
+const Operator* MachineOperatorBuilder ::RoundUint32ToFloat32() {
+  return &cache_.kRoundUint32ToFloat32;
+}
+const Operator* MachineOperatorBuilder ::RoundUint64ToFloat32() {
+  return &cache_.kRoundUint64ToFloat32;
+}
+const Operator* MachineOperatorBuilder ::RoundUint64ToFloat64() {
+  return &cache_.kRoundUint64ToFloat64;
+}
+const Operator* MachineOperatorBuilder ::BitcastWord32ToWord64() {
+  return &cache_.kBitcastWord32ToWord64;
+}
+const Operator* MachineOperatorBuilder ::ChangeInt32ToInt64() {
+  return &cache_.kChangeInt32ToInt64;
+}
+const Operator* MachineOperatorBuilder ::ChangeUint32ToFloat64() {
+  return &cache_.kChangeUint32ToFloat64;
+}
+const Operator* MachineOperatorBuilder ::ChangeUint32ToUint64() {
+  return &cache_.kChangeUint32ToUint64;
+}
+const Operator* MachineOperatorBuilder ::TruncateFloat64ToFloat32() {
+  return &cache_.kTruncateFloat64ToFloat32;
+}
+const Operator* MachineOperatorBuilder ::TruncateInt64ToInt32() {
+  return &cache_.kTruncateInt64ToInt32;
+}
+const Operator* MachineOperatorBuilder ::BitcastFloat32ToInt32() {
+  return &cache_.kBitcastFloat32ToInt32;
+}
+const Operator* MachineOperatorBuilder ::BitcastFloat64ToInt64() {
+  return &cache_.kBitcastFloat64ToInt64;
+}
+const Operator* MachineOperatorBuilder ::BitcastInt32ToFloat32() {
+  return &cache_.kBitcastInt32ToFloat32;
+}
+const Operator* MachineOperatorBuilder ::BitcastInt64ToFloat64() {
+  return &cache_.kBitcastInt64ToFloat64;
+}
+const Operator* MachineOperatorBuilder ::SignExtendWord8ToInt32() {
+  return &cache_.kSignExtendWord8ToInt32;
+}
+const Operator* MachineOperatorBuilder ::SignExtendWord16ToInt32() {
+  return &cache_.kSignExtendWord16ToInt32;
+}
+const Operator* MachineOperatorBuilder ::SignExtendWord8ToInt64() {
+  return &cache_.kSignExtendWord8ToInt64;
+}
+const Operator* MachineOperatorBuilder ::SignExtendWord16ToInt64() {
+  return &cache_.kSignExtendWord16ToInt64;
+}
+const Operator* MachineOperatorBuilder ::SignExtendWord32ToInt64() {
+  return &cache_.kSignExtendWord32ToInt64;
+}
+const Operator* MachineOperatorBuilder ::Float32Abs() {
+  return &cache_.kFloat32Abs;
+}
+const Operator* MachineOperatorBuilder ::Float32Add() {
+  return &cache_.kFloat32Add;
+}
+const Operator* MachineOperatorBuilder ::Float32Sub() {
+  return &cache_.kFloat32Sub;
+}
+const Operator* MachineOperatorBuilder ::Float32Mul() {
+  return &cache_.kFloat32Mul;
+}
+const Operator* MachineOperatorBuilder ::Float32Div() {
+  return &cache_.kFloat32Div;
+}
+const Operator* MachineOperatorBuilder ::Float32Neg() {
+  return &cache_.kFloat32Neg;
+}
+const Operator* MachineOperatorBuilder ::Float32Sqrt() {
+  return &cache_.kFloat32Sqrt;
+}
+const Operator* MachineOperatorBuilder ::Float32Max() {
+  return &cache_.kFloat32Max;
+}
+const Operator* MachineOperatorBuilder ::Float32Min() {
+  return &cache_.kFloat32Min;
+}
+const Operator* MachineOperatorBuilder ::Float64Abs() {
+  return &cache_.kFloat64Abs;
+}
+const Operator* MachineOperatorBuilder ::Float64Acos() {
+  return &cache_.kFloat64Acos;
+}
+const Operator* MachineOperatorBuilder ::Float64Acosh() {
+  return &cache_.kFloat64Acosh;
+}
+const Operator* MachineOperatorBuilder ::Float64Asin() {
+  return &cache_.kFloat64Asin;
+}
+const Operator* MachineOperatorBuilder ::Float64Asinh() {
+  return &cache_.kFloat64Asinh;
+}
+const Operator* MachineOperatorBuilder ::Float64Atan() {
+  return &cache_.kFloat64Atan;
+}
+const Operator* MachineOperatorBuilder ::Float64Atan2() {
+  return &cache_.kFloat64Atan2;
+}
+const Operator* MachineOperatorBuilder ::Float64Atanh() {
+  return &cache_.kFloat64Atanh;
+}
+const Operator* MachineOperatorBuilder ::Float64Cbrt() {
+  return &cache_.kFloat64Cbrt;
+}
+const Operator* MachineOperatorBuilder ::Float64Cos() {
+  return &cache_.kFloat64Cos;
+}
+const Operator* MachineOperatorBuilder ::Float64Cosh() {
+  return &cache_.kFloat64Cosh;
+}
+const Operator* MachineOperatorBuilder ::Float64Exp() {
+  return &cache_.kFloat64Exp;
+}
+const Operator* MachineOperatorBuilder ::Float64Expm1() {
+  return &cache_.kFloat64Expm1;
+}
+const Operator* MachineOperatorBuilder ::Float64Log() {
+  return &cache_.kFloat64Log;
+}
+const Operator* MachineOperatorBuilder ::Float64Log1p() {
+  return &cache_.kFloat64Log1p;
+}
+const Operator* MachineOperatorBuilder ::Float64Log2() {
+  return &cache_.kFloat64Log2;
+}
+const Operator* MachineOperatorBuilder ::Float64Log10() {
+  return &cache_.kFloat64Log10;
+}
+const Operator* MachineOperatorBuilder ::Float64Max() {
+  return &cache_.kFloat64Max;
+}
+const Operator* MachineOperatorBuilder ::Float64Min() {
+  return &cache_.kFloat64Min;
+}
+const Operator* MachineOperatorBuilder ::Float64Neg() {
+  return &cache_.kFloat64Neg;
+}
+const Operator* MachineOperatorBuilder ::Float64Add() {
+  return &cache_.kFloat64Add;
+}
+const Operator* MachineOperatorBuilder ::Float64Sub() {
+  return &cache_.kFloat64Sub;
+}
+const Operator* MachineOperatorBuilder ::Float64Mul() {
+  return &cache_.kFloat64Mul;
+}
+const Operator* MachineOperatorBuilder ::Float64Div() {
+  return &cache_.kFloat64Div;
+}
+const Operator* MachineOperatorBuilder ::Float64Mod() {
+  return &cache_.kFloat64Mod;
+}
+const Operator* MachineOperatorBuilder ::Float64Pow() {
+  return &cache_.kFloat64Pow;
+}
+const Operator* MachineOperatorBuilder ::Float64Sin() {
+  return &cache_.kFloat64Sin;
+}
+const Operator* MachineOperatorBuilder ::Float64Sinh() {
+  return &cache_.kFloat64Sinh;
+}
+const Operator* MachineOperatorBuilder ::Float64Sqrt() {
+  return &cache_.kFloat64Sqrt;
+}
+const Operator* MachineOperatorBuilder ::Float64Tan() {
+  return &cache_.kFloat64Tan;
+}
+const Operator* MachineOperatorBuilder ::Float64Tanh() {
+  return &cache_.kFloat64Tanh;
+}
+const Operator* MachineOperatorBuilder ::Float32Equal() {
+  return &cache_.kFloat32Equal;
+}
+const Operator* MachineOperatorBuilder ::Float32LessThan() {
+  return &cache_.kFloat32LessThan;
+}
+const Operator* MachineOperatorBuilder ::Float32LessThanOrEqual() {
+  return &cache_.kFloat32LessThanOrEqual;
+}
+const Operator* MachineOperatorBuilder ::Float64Equal() {
+  return &cache_.kFloat64Equal;
+}
+const Operator* MachineOperatorBuilder ::Float64LessThan() {
+  return &cache_.kFloat64LessThan;
+}
+const Operator* MachineOperatorBuilder ::Float64LessThanOrEqual() {
+  return &cache_.kFloat64LessThanOrEqual;
+}
+const Operator* MachineOperatorBuilder ::Float64ExtractLowWord32() {
+  return &cache_.kFloat64ExtractLowWord32;
+}
+const Operator* MachineOperatorBuilder ::Float64ExtractHighWord32() {
+  return &cache_.kFloat64ExtractHighWord32;
+}
+const Operator* MachineOperatorBuilder ::Float64InsertLowWord32() {
+  return &cache_.kFloat64InsertLowWord32;
+}
+const Operator* MachineOperatorBuilder ::Float64InsertHighWord32() {
+  return &cache_.kFloat64InsertHighWord32;
+}
+const Operator* MachineOperatorBuilder ::LoadStackCheckOffset() {
+  return &cache_.kLoadStackCheckOffset;
+}
+const Operator* MachineOperatorBuilder ::LoadFramePointer() {
+  return &cache_.kLoadFramePointer;
+}
+const Operator* MachineOperatorBuilder ::LoadParentFramePointer() {
+  return &cache_.kLoadParentFramePointer;
+}
+const Operator* MachineOperatorBuilder ::Int32PairAdd() {
+  return &cache_.kInt32PairAdd;
+}
+const Operator* MachineOperatorBuilder ::Int32PairSub() {
+  return &cache_.kInt32PairSub;
+}
+const Operator* MachineOperatorBuilder ::Int32PairMul() {
+  return &cache_.kInt32PairMul;
+}
+const Operator* MachineOperatorBuilder ::Word32PairShl() {
+  return &cache_.kWord32PairShl;
+}
+const Operator* MachineOperatorBuilder ::Word32PairShr() {
+  return &cache_.kWord32PairShr;
+}
+const Operator* MachineOperatorBuilder ::Word32PairSar() {
+  return &cache_.kWord32PairSar;
+}
+const Operator* MachineOperatorBuilder ::F64x2Splat() {
+  return &cache_.kF64x2Splat;
+}
+const Operator* MachineOperatorBuilder ::F64x2Abs() {
+  return &cache_.kF64x2Abs;
+}
+const Operator* MachineOperatorBuilder ::F64x2Neg() {
+  return &cache_.kF64x2Neg;
+}
+const Operator* MachineOperatorBuilder ::F64x2Sqrt() {
+  return &cache_.kF64x2Sqrt;
+}
+const Operator* MachineOperatorBuilder ::F64x2Add() {
+  return &cache_.kF64x2Add;
+}
+const Operator* MachineOperatorBuilder ::F64x2Sub() {
+  return &cache_.kF64x2Sub;
+}
+const Operator* MachineOperatorBuilder ::F64x2Mul() {
+  return &cache_.kF64x2Mul;
+}
+const Operator* MachineOperatorBuilder ::F64x2Div() {
+  return &cache_.kF64x2Div;
+}
+const Operator* MachineOperatorBuilder ::F64x2Min() {
+  return &cache_.kF64x2Min;
+}
+const Operator* MachineOperatorBuilder ::F64x2Max() {
+  return &cache_.kF64x2Max;
+}
+const Operator* MachineOperatorBuilder ::F64x2Eq() { return &cache_.kF64x2Eq; }
+const Operator* MachineOperatorBuilder ::F64x2Ne() { return &cache_.kF64x2Ne; }
+const Operator* MachineOperatorBuilder ::F64x2Lt() { return &cache_.kF64x2Lt; }
+const Operator* MachineOperatorBuilder ::F64x2Le() { return &cache_.kF64x2Le; }
+const Operator* MachineOperatorBuilder ::F64x2Qfma() {
+  return &cache_.kF64x2Qfma;
+}
+const Operator* MachineOperatorBuilder ::F64x2Qfms() {
+  return &cache_.kF64x2Qfms;
+}
+const Operator* MachineOperatorBuilder ::F64x2Pmin() {
+  return &cache_.kF64x2Pmin;
+}
+const Operator* MachineOperatorBuilder ::F64x2Pmax() {
+  return &cache_.kF64x2Pmax;
+}
+const Operator* MachineOperatorBuilder ::F64x2Ceil() {
+  return &cache_.kF64x2Ceil;
+}
+const Operator* MachineOperatorBuilder ::F64x2Floor() {
+  return &cache_.kF64x2Floor;
+}
+const Operator* MachineOperatorBuilder ::F64x2Trunc() {
+  return &cache_.kF64x2Trunc;
+}
+const Operator* MachineOperatorBuilder ::F64x2NearestInt() {
+  return &cache_.kF64x2NearestInt;
+}
+const Operator* MachineOperatorBuilder ::F64x2ConvertLowI32x4S() {
+  return &cache_.kF64x2ConvertLowI32x4S;
+}
+const Operator* MachineOperatorBuilder ::F64x2ConvertLowI32x4U() {
+  return &cache_.kF64x2ConvertLowI32x4U;
+}
+const Operator* MachineOperatorBuilder ::F64x2PromoteLowF32x4() {
+  return &cache_.kF64x2PromoteLowF32x4;
+}
+const Operator* MachineOperatorBuilder ::F32x4Splat() {
+  return &cache_.kF32x4Splat;
+}
+const Operator* MachineOperatorBuilder ::F32x4SConvertI32x4() {
+  return &cache_.kF32x4SConvertI32x4;
+}
+const Operator* MachineOperatorBuilder ::F32x4UConvertI32x4() {
+  return &cache_.kF32x4UConvertI32x4;
+}
+const Operator* MachineOperatorBuilder ::F32x4Abs() {
+  return &cache_.kF32x4Abs;
+}
+const Operator* MachineOperatorBuilder ::F32x4Neg() {
+  return &cache_.kF32x4Neg;
+}
+const Operator* MachineOperatorBuilder ::F32x4Sqrt() {
+  return &cache_.kF32x4Sqrt;
+}
+const Operator* MachineOperatorBuilder ::F32x4Add() {
+  return &cache_.kF32x4Add;
+}
+const Operator* MachineOperatorBuilder ::F32x4Sub() {
+  return &cache_.kF32x4Sub;
+}
+const Operator* MachineOperatorBuilder ::F32x4Mul() {
+  return &cache_.kF32x4Mul;
+}
+const Operator* MachineOperatorBuilder ::F32x4Div() {
+  return &cache_.kF32x4Div;
+}
+const Operator* MachineOperatorBuilder ::F32x4Min() {
+  return &cache_.kF32x4Min;
+}
+const Operator* MachineOperatorBuilder ::F32x4Max() {
+  return &cache_.kF32x4Max;
+}
+const Operator* MachineOperatorBuilder ::F32x4Eq() { return &cache_.kF32x4Eq; }
+const Operator* MachineOperatorBuilder ::F32x4Ne() { return &cache_.kF32x4Ne; }
+const Operator* MachineOperatorBuilder ::F32x4Lt() { return &cache_.kF32x4Lt; }
+const Operator* MachineOperatorBuilder ::F32x4Le() { return &cache_.kF32x4Le; }
+const Operator* MachineOperatorBuilder ::F32x4Qfma() {
+  return &cache_.kF32x4Qfma;
+}
+const Operator* MachineOperatorBuilder ::F32x4Qfms() {
+  return &cache_.kF32x4Qfms;
+}
+const Operator* MachineOperatorBuilder ::F32x4Pmin() {
+  return &cache_.kF32x4Pmin;
+}
+const Operator* MachineOperatorBuilder ::F32x4Pmax() {
+  return &cache_.kF32x4Pmax;
+}
+const Operator* MachineOperatorBuilder ::F32x4Ceil() {
+  return &cache_.kF32x4Ceil;
+}
+const Operator* MachineOperatorBuilder ::F32x4Floor() {
+  return &cache_.kF32x4Floor;
+}
+const Operator* MachineOperatorBuilder ::F32x4Trunc() {
+  return &cache_.kF32x4Trunc;
+}
+const Operator* MachineOperatorBuilder ::F32x4NearestInt() {
+  return &cache_.kF32x4NearestInt;
+}
+const Operator* MachineOperatorBuilder ::F32x4DemoteF64x2Zero() {
+  return &cache_.kF32x4DemoteF64x2Zero;
+}
+const Operator* MachineOperatorBuilder ::I64x2Splat() {
+  return &cache_.kI64x2Splat;
+}
+const Operator* MachineOperatorBuilder ::I64x2SplatI32Pair() {
+  return &cache_.kI64x2SplatI32Pair;
+}
+const Operator* MachineOperatorBuilder ::I64x2Abs() {
+  return &cache_.kI64x2Abs;
+}
+const Operator* MachineOperatorBuilder ::I64x2Neg() {
+  return &cache_.kI64x2Neg;
+}
+const Operator* MachineOperatorBuilder ::I64x2SConvertI32x4Low() {
+  return &cache_.kI64x2SConvertI32x4Low;
+}
+const Operator* MachineOperatorBuilder ::I64x2SConvertI32x4High() {
+  return &cache_.kI64x2SConvertI32x4High;
+}
+const Operator* MachineOperatorBuilder ::I64x2UConvertI32x4Low() {
+  return &cache_.kI64x2UConvertI32x4Low;
+}
+const Operator* MachineOperatorBuilder ::I64x2UConvertI32x4High() {
+  return &cache_.kI64x2UConvertI32x4High;
+}
+const Operator* MachineOperatorBuilder ::I64x2BitMask() {
+  return &cache_.kI64x2BitMask;
+}
+const Operator* MachineOperatorBuilder ::I64x2Shl() {
+  return &cache_.kI64x2Shl;
+}
+const Operator* MachineOperatorBuilder ::I64x2ShrS() {
+  return &cache_.kI64x2ShrS;
+}
+const Operator* MachineOperatorBuilder ::I64x2Add() {
+  return &cache_.kI64x2Add;
+}
+const Operator* MachineOperatorBuilder ::I64x2Sub() {
+  return &cache_.kI64x2Sub;
+}
+const Operator* MachineOperatorBuilder ::I64x2Mul() {
+  return &cache_.kI64x2Mul;
+}
+const Operator* MachineOperatorBuilder ::I64x2Eq() { return &cache_.kI64x2Eq; }
+const Operator* MachineOperatorBuilder ::I64x2Ne() { return &cache_.kI64x2Ne; }
+const Operator* MachineOperatorBuilder ::I64x2GtS() {
+  return &cache_.kI64x2GtS;
+}
+const Operator* MachineOperatorBuilder ::I64x2GeS() {
+  return &cache_.kI64x2GeS;
+}
+const Operator* MachineOperatorBuilder ::I64x2ShrU() {
+  return &cache_.kI64x2ShrU;
+}
+const Operator* MachineOperatorBuilder ::I64x2ExtMulLowI32x4S() {
+  return &cache_.kI64x2ExtMulLowI32x4S;
+}
+const Operator* MachineOperatorBuilder ::I64x2ExtMulHighI32x4S() {
+  return &cache_.kI64x2ExtMulHighI32x4S;
+}
+const Operator* MachineOperatorBuilder ::I64x2ExtMulLowI32x4U() {
+  return &cache_.kI64x2ExtMulLowI32x4U;
+}
+const Operator* MachineOperatorBuilder ::I64x2ExtMulHighI32x4U() {
+  return &cache_.kI64x2ExtMulHighI32x4U;
+}
+const Operator* MachineOperatorBuilder ::I32x4Splat() {
+  return &cache_.kI32x4Splat;
+}
+const Operator* MachineOperatorBuilder ::I32x4SConvertF32x4() {
+  return &cache_.kI32x4SConvertF32x4;
+}
+const Operator* MachineOperatorBuilder ::I32x4SConvertI16x8Low() {
+  return &cache_.kI32x4SConvertI16x8Low;
+}
+const Operator* MachineOperatorBuilder ::I32x4SConvertI16x8High() {
+  return &cache_.kI32x4SConvertI16x8High;
+}
+const Operator* MachineOperatorBuilder ::I32x4Neg() {
+  return &cache_.kI32x4Neg;
+}
+const Operator* MachineOperatorBuilder ::I32x4Shl() {
+  return &cache_.kI32x4Shl;
+}
+const Operator* MachineOperatorBuilder ::I32x4ShrS() {
+  return &cache_.kI32x4ShrS;
+}
+const Operator* MachineOperatorBuilder ::I32x4Add() {
+  return &cache_.kI32x4Add;
+}
+const Operator* MachineOperatorBuilder ::I32x4Sub() {
+  return &cache_.kI32x4Sub;
+}
+const Operator* MachineOperatorBuilder ::I32x4Mul() {
+  return &cache_.kI32x4Mul;
+}
+const Operator* MachineOperatorBuilder ::I32x4MinS() {
+  return &cache_.kI32x4MinS;
+}
+const Operator* MachineOperatorBuilder ::I32x4MaxS() {
+  return &cache_.kI32x4MaxS;
+}
+const Operator* MachineOperatorBuilder ::I32x4Eq() { return &cache_.kI32x4Eq; }
+const Operator* MachineOperatorBuilder ::I32x4Ne() { return &cache_.kI32x4Ne; }
+const Operator* MachineOperatorBuilder ::I32x4GtS() {
+  return &cache_.kI32x4GtS;
+}
+const Operator* MachineOperatorBuilder ::I32x4GeS() {
+  return &cache_.kI32x4GeS;
+}
+const Operator* MachineOperatorBuilder ::I32x4UConvertF32x4() {
+  return &cache_.kI32x4UConvertF32x4;
+}
+const Operator* MachineOperatorBuilder ::I32x4UConvertI16x8Low() {
+  return &cache_.kI32x4UConvertI16x8Low;
+}
+const Operator* MachineOperatorBuilder ::I32x4UConvertI16x8High() {
+  return &cache_.kI32x4UConvertI16x8High;
+}
+const Operator* MachineOperatorBuilder ::I32x4ShrU() {
+  return &cache_.kI32x4ShrU;
+}
+const Operator* MachineOperatorBuilder ::I32x4MinU() {
+  return &cache_.kI32x4MinU;
+}
+const Operator* MachineOperatorBuilder ::I32x4MaxU() {
+  return &cache_.kI32x4MaxU;
+}
+const Operator* MachineOperatorBuilder ::I32x4GtU() {
+  return &cache_.kI32x4GtU;
+}
+const Operator* MachineOperatorBuilder ::I32x4GeU() {
+  return &cache_.kI32x4GeU;
+}
+const Operator* MachineOperatorBuilder ::I32x4Abs() {
+  return &cache_.kI32x4Abs;
+}
+const Operator* MachineOperatorBuilder ::I32x4BitMask() {
+  return &cache_.kI32x4BitMask;
+}
+const Operator* MachineOperatorBuilder ::I32x4DotI16x8S() {
+  return &cache_.kI32x4DotI16x8S;
+}
+const Operator* MachineOperatorBuilder ::I32x4ExtMulLowI16x8S() {
+  return &cache_.kI32x4ExtMulLowI16x8S;
+}
+const Operator* MachineOperatorBuilder ::I32x4ExtMulHighI16x8S() {
+  return &cache_.kI32x4ExtMulHighI16x8S;
+}
+const Operator* MachineOperatorBuilder ::I32x4ExtMulLowI16x8U() {
+  return &cache_.kI32x4ExtMulLowI16x8U;
+}
+const Operator* MachineOperatorBuilder ::I32x4ExtMulHighI16x8U() {
+  return &cache_.kI32x4ExtMulHighI16x8U;
+}
+const Operator* MachineOperatorBuilder ::I32x4ExtAddPairwiseI16x8S() {
+  return &cache_.kI32x4ExtAddPairwiseI16x8S;
+}
+const Operator* MachineOperatorBuilder ::I32x4ExtAddPairwiseI16x8U() {
+  return &cache_.kI32x4ExtAddPairwiseI16x8U;
+}
+const Operator* MachineOperatorBuilder ::I32x4TruncSatF64x2SZero() {
+  return &cache_.kI32x4TruncSatF64x2SZero;
+}
+const Operator* MachineOperatorBuilder ::I32x4TruncSatF64x2UZero() {
+  return &cache_.kI32x4TruncSatF64x2UZero;
+}
+const Operator* MachineOperatorBuilder ::I16x8Splat() {
+  return &cache_.kI16x8Splat;
+}
+const Operator* MachineOperatorBuilder ::I16x8SConvertI8x16Low() {
+  return &cache_.kI16x8SConvertI8x16Low;
+}
+const Operator* MachineOperatorBuilder ::I16x8SConvertI8x16High() {
+  return &cache_.kI16x8SConvertI8x16High;
+}
+const Operator* MachineOperatorBuilder ::I16x8Neg() {
+  return &cache_.kI16x8Neg;
+}
+const Operator* MachineOperatorBuilder ::I16x8Shl() {
+  return &cache_.kI16x8Shl;
+}
+const Operator* MachineOperatorBuilder ::I16x8ShrS() {
+  return &cache_.kI16x8ShrS;
+}
+const Operator* MachineOperatorBuilder ::I16x8SConvertI32x4() {
+  return &cache_.kI16x8SConvertI32x4;
+}
+const Operator* MachineOperatorBuilder ::I16x8Add() {
+  return &cache_.kI16x8Add;
+}
+const Operator* MachineOperatorBuilder ::I16x8AddSatS() {
+  return &cache_.kI16x8AddSatS;
+}
+const Operator* MachineOperatorBuilder ::I16x8Sub() {
+  return &cache_.kI16x8Sub;
+}
+const Operator* MachineOperatorBuilder ::I16x8SubSatS() {
+  return &cache_.kI16x8SubSatS;
+}
+const Operator* MachineOperatorBuilder ::I16x8Mul() {
+  return &cache_.kI16x8Mul;
+}
+const Operator* MachineOperatorBuilder ::I16x8MinS() {
+  return &cache_.kI16x8MinS;
+}
+const Operator* MachineOperatorBuilder ::I16x8MaxS() {
+  return &cache_.kI16x8MaxS;
+}
+const Operator* MachineOperatorBuilder ::I16x8Eq() { return &cache_.kI16x8Eq; }
+const Operator* MachineOperatorBuilder ::I16x8Ne() { return &cache_.kI16x8Ne; }
+const Operator* MachineOperatorBuilder ::I16x8GtS() {
+  return &cache_.kI16x8GtS;
+}
+const Operator* MachineOperatorBuilder ::I16x8GeS() {
+  return &cache_.kI16x8GeS;
+}
+const Operator* MachineOperatorBuilder ::I16x8UConvertI8x16Low() {
+  return &cache_.kI16x8UConvertI8x16Low;
+}
+const Operator* MachineOperatorBuilder ::I16x8UConvertI8x16High() {
+  return &cache_.kI16x8UConvertI8x16High;
+}
+const Operator* MachineOperatorBuilder ::I16x8ShrU() {
+  return &cache_.kI16x8ShrU;
+}
+const Operator* MachineOperatorBuilder ::I16x8UConvertI32x4() {
+  return &cache_.kI16x8UConvertI32x4;
+}
+const Operator* MachineOperatorBuilder ::I16x8AddSatU() {
+  return &cache_.kI16x8AddSatU;
+}
+const Operator* MachineOperatorBuilder ::I16x8SubSatU() {
+  return &cache_.kI16x8SubSatU;
+}
+const Operator* MachineOperatorBuilder ::I16x8MinU() {
+  return &cache_.kI16x8MinU;
+}
+const Operator* MachineOperatorBuilder ::I16x8MaxU() {
+  return &cache_.kI16x8MaxU;
+}
+const Operator* MachineOperatorBuilder ::I16x8GtU() {
+  return &cache_.kI16x8GtU;
+}
+const Operator* MachineOperatorBuilder ::I16x8GeU() {
+  return &cache_.kI16x8GeU;
+}
+const Operator* MachineOperatorBuilder ::I16x8RoundingAverageU() {
+  return &cache_.kI16x8RoundingAverageU;
+}
+const Operator* MachineOperatorBuilder ::I16x8Q15MulRSatS() {
+  return &cache_.kI16x8Q15MulRSatS;
+}
+const Operator* MachineOperatorBuilder ::I16x8Abs() {
+  return &cache_.kI16x8Abs;
+}
+const Operator* MachineOperatorBuilder ::I16x8BitMask() {
+  return &cache_.kI16x8BitMask;
+}
+const Operator* MachineOperatorBuilder ::I16x8ExtMulLowI8x16S() {
+  return &cache_.kI16x8ExtMulLowI8x16S;
+}
+const Operator* MachineOperatorBuilder ::I16x8ExtMulHighI8x16S() {
+  return &cache_.kI16x8ExtMulHighI8x16S;
+}
+const Operator* MachineOperatorBuilder ::I16x8ExtMulLowI8x16U() {
+  return &cache_.kI16x8ExtMulLowI8x16U;
+}
+const Operator* MachineOperatorBuilder ::I16x8ExtMulHighI8x16U() {
+  return &cache_.kI16x8ExtMulHighI8x16U;
+}
+const Operator* MachineOperatorBuilder ::I16x8ExtAddPairwiseI8x16S() {
+  return &cache_.kI16x8ExtAddPairwiseI8x16S;
+}
+const Operator* MachineOperatorBuilder ::I16x8ExtAddPairwiseI8x16U() {
+  return &cache_.kI16x8ExtAddPairwiseI8x16U;
+}
+const Operator* MachineOperatorBuilder ::I8x16Splat() {
+  return &cache_.kI8x16Splat;
+}
+const Operator* MachineOperatorBuilder ::I8x16Neg() {
+  return &cache_.kI8x16Neg;
+}
+const Operator* MachineOperatorBuilder ::I8x16Shl() {
+  return &cache_.kI8x16Shl;
+}
+const Operator* MachineOperatorBuilder ::I8x16ShrS() {
+  return &cache_.kI8x16ShrS;
+}
+const Operator* MachineOperatorBuilder ::I8x16SConvertI16x8() {
+  return &cache_.kI8x16SConvertI16x8;
+}
+const Operator* MachineOperatorBuilder ::I8x16Add() {
+  return &cache_.kI8x16Add;
+}
+const Operator* MachineOperatorBuilder ::I8x16AddSatS() {
+  return &cache_.kI8x16AddSatS;
+}
+const Operator* MachineOperatorBuilder ::I8x16Sub() {
+  return &cache_.kI8x16Sub;
+}
+const Operator* MachineOperatorBuilder ::I8x16SubSatS() {
+  return &cache_.kI8x16SubSatS;
+}
+const Operator* MachineOperatorBuilder ::I8x16MinS() {
+  return &cache_.kI8x16MinS;
+}
+const Operator* MachineOperatorBuilder ::I8x16MaxS() {
+  return &cache_.kI8x16MaxS;
+}
+const Operator* MachineOperatorBuilder ::I8x16Eq() { return &cache_.kI8x16Eq; }
+const Operator* MachineOperatorBuilder ::I8x16Ne() { return &cache_.kI8x16Ne; }
+const Operator* MachineOperatorBuilder ::I8x16GtS() {
+  return &cache_.kI8x16GtS;
+}
+const Operator* MachineOperatorBuilder ::I8x16GeS() {
+  return &cache_.kI8x16GeS;
+}
+const Operator* MachineOperatorBuilder ::I8x16ShrU() {
+  return &cache_.kI8x16ShrU;
+}
+const Operator* MachineOperatorBuilder ::I8x16UConvertI16x8() {
+  return &cache_.kI8x16UConvertI16x8;
+}
+const Operator* MachineOperatorBuilder ::I8x16AddSatU() {
+  return &cache_.kI8x16AddSatU;
+}
+const Operator* MachineOperatorBuilder ::I8x16SubSatU() {
+  return &cache_.kI8x16SubSatU;
+}
+const Operator* MachineOperatorBuilder ::I8x16MinU() {
+  return &cache_.kI8x16MinU;
+}
+const Operator* MachineOperatorBuilder ::I8x16MaxU() {
+  return &cache_.kI8x16MaxU;
+}
+const Operator* MachineOperatorBuilder ::I8x16GtU() {
+  return &cache_.kI8x16GtU;
+}
+const Operator* MachineOperatorBuilder ::I8x16GeU() {
+  return &cache_.kI8x16GeU;
+}
+const Operator* MachineOperatorBuilder ::I8x16RoundingAverageU() {
+  return &cache_.kI8x16RoundingAverageU;
+}
+const Operator* MachineOperatorBuilder ::I8x16Popcnt() {
+  return &cache_.kI8x16Popcnt;
+}
+const Operator* MachineOperatorBuilder ::I8x16Abs() {
+  return &cache_.kI8x16Abs;
+}
+const Operator* MachineOperatorBuilder ::I8x16BitMask() {
+  return &cache_.kI8x16BitMask;
+}
+const Operator* MachineOperatorBuilder ::S128Zero() {
+  return &cache_.kS128Zero;
+}
+const Operator* MachineOperatorBuilder ::S128And() { return &cache_.kS128And; }
+const Operator* MachineOperatorBuilder ::S128Or() { return &cache_.kS128Or; }
+const Operator* MachineOperatorBuilder ::S128Xor() { return &cache_.kS128Xor; }
+const Operator* MachineOperatorBuilder ::S128Not() { return &cache_.kS128Not; }
+const Operator* MachineOperatorBuilder ::S128Select() {
+  return &cache_.kS128Select;
+}
+const Operator* MachineOperatorBuilder ::S128AndNot() {
+  return &cache_.kS128AndNot;
+}
+const Operator* MachineOperatorBuilder ::V128AnyTrue() {
+  return &cache_.kV128AnyTrue;
+}
+const Operator* MachineOperatorBuilder ::I64x2AllTrue() {
+  return &cache_.kI64x2AllTrue;
+}
+const Operator* MachineOperatorBuilder ::I32x4AllTrue() {
+  return &cache_.kI32x4AllTrue;
+}
+const Operator* MachineOperatorBuilder ::I16x8AllTrue() {
+  return &cache_.kI16x8AllTrue;
+}
+const Operator* MachineOperatorBuilder ::I8x16AllTrue() {
+  return &cache_.kI8x16AllTrue;
+}
+const Operator* MachineOperatorBuilder ::I8x16RelaxedLaneSelect() {
+  return &cache_.kI8x16RelaxedLaneSelect;
+}
+const Operator* MachineOperatorBuilder ::I16x8RelaxedLaneSelect() {
+  return &cache_.kI16x8RelaxedLaneSelect;
+}
+const Operator* MachineOperatorBuilder ::I32x4RelaxedLaneSelect() {
+  return &cache_.kI32x4RelaxedLaneSelect;
+}
+const Operator* MachineOperatorBuilder ::I64x2RelaxedLaneSelect() {
+  return &cache_.kI64x2RelaxedLaneSelect;
+}
+const Operator* MachineOperatorBuilder ::F32x4RelaxedMin() {
+  return &cache_.kF32x4RelaxedMin;
+}
+const Operator* MachineOperatorBuilder ::F32x4RelaxedMax() {
+  return &cache_.kF32x4RelaxedMax;
+}
+const Operator* MachineOperatorBuilder ::F64x2RelaxedMin() {
+  return &cache_.kF64x2RelaxedMin;
+}
+const Operator* MachineOperatorBuilder ::F64x2RelaxedMax() {
+  return &cache_.kF64x2RelaxedMax;
+}
+const Operator* MachineOperatorBuilder ::I32x4RelaxedTruncF32x4S() {
+  return &cache_.kI32x4RelaxedTruncF32x4S;
+}
+const Operator* MachineOperatorBuilder ::I32x4RelaxedTruncF32x4U() {
+  return &cache_.kI32x4RelaxedTruncF32x4U;
+}
+const Operator* MachineOperatorBuilder ::I32x4RelaxedTruncF64x2SZero() {
+  return &cache_.kI32x4RelaxedTruncF64x2SZero;
+}
+const Operator* MachineOperatorBuilder ::I32x4RelaxedTruncF64x2UZero() {
+  return &cache_.kI32x4RelaxedTruncF64x2UZero;
+}
+const Operator* MachineOperatorBuilder ::I16x8RelaxedQ15MulRS() {
+  return &cache_.kI16x8RelaxedQ15MulRS;
+}
+const Operator* MachineOperatorBuilder ::I16x8DotI8x16I7x16S() {
+  return &cache_.kI16x8DotI8x16I7x16S;
+}
+const Operator* MachineOperatorBuilder ::I32x4DotI8x16I7x16AddS() {
+  return &cache_.kI32x4DotI8x16I7x16AddS;
+}
+const Operator* MachineOperatorBuilder ::F32x8Add() {
+  return &cache_.kF32x8Add;
+}
+const Operator* MachineOperatorBuilder ::F32x8Sub() {
+  return &cache_.kF32x8Sub;
+}
+const Operator* MachineOperatorBuilder ::F32x8Mul() {
+  return &cache_.kF32x8Mul;
+}
+const Operator* MachineOperatorBuilder ::F32x8Div() {
+  return &cache_.kF32x8Div;
+}
+const Operator* MachineOperatorBuilder ::F32x8Pmin() {
+  return &cache_.kF32x8Pmin;
+}
+const Operator* MachineOperatorBuilder ::F32x8Pmax() {
+  return &cache_.kF32x8Pmax;
+}
+const Operator* MachineOperatorBuilder ::F32x8Eq() { return &cache_.kF32x8Eq; }
+const Operator* MachineOperatorBuilder ::F32x8Ne() { return &cache_.kF32x8Ne; }
+const Operator* MachineOperatorBuilder ::F32x8Lt() { return &cache_.kF32x8Lt; }
+const Operator* MachineOperatorBuilder ::F32x8Le() { return &cache_.kF32x8Le; }
+const Operator* MachineOperatorBuilder ::S256Select() {
+  return &cache_.kS256Select;
+}
 #undef PURE
 
 const Operator* MachineOperatorBuilder::Word32Sar(ShiftKind kind) {
