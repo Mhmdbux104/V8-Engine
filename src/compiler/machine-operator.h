@@ -455,6 +455,9 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const OptionalOperator Word32Rol();
   const Operator* Word32Ror();
   const Operator* Word32Equal();
+  const Operator* TaggedEqual() {
+    return COMPRESS_POINTERS_BOOL ? Word32Equal() : WordEqual();
+  }
   const Operator* Word32Clz();
   const OptionalOperator Word32Ctz();
   const OptionalOperator Word32Popcnt();

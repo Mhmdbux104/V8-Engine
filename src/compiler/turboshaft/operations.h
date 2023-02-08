@@ -287,6 +287,7 @@ inline std::ostream& operator<<(std::ostream& os, const Operation& op) {
 inline void Print(const Operation& op) { std::cout << op << "\n"; }
 
 OperationStorageSlot* AllocateOpStorage(Graph* graph, size_t slot_count);
+const Operation& Get(const Graph& graph, OpIndex index);
 
 // Determine if an operation declares `properties`, which means that its
 // properties are static and don't depend on inputs or options.
@@ -356,7 +357,7 @@ struct OperationT : Operation {
   static Derived& New(Graph* graph, size_t input_count, Args... args) {
     OperationStorageSlot* ptr =
         AllocateOpStorage(graph, StorageSlotCount(input_count));
-    Derived* result = new (ptr) Derived(std::move(args)...);
+    Derived* result = new (ptr) Derived(*graph, std::move(args)...);
     // If this DCHECK fails, then the number of inputs specified in the
     // operation constructor and in the static New function disagree.
     DCHECK_EQ(input_count, result->Operation::input_count);
@@ -525,6 +526,14 @@ base::Vector<const RegisterRepresentation> RepVector() {
   return base::VectorOf(rep_array);
 }
 
+bool ValidOpInputRep(RegisterRepresentation actual_rep,
+                     RegisterRepresentation expected_rep);
+bool ValidOpInputRep(const Graph& graph, OpIndex input,
+                     RegisterRepresentation expected_rep);
+bool ValidOpInputRep(
+    const Graph& graph, OpIndex input,
+    std::initializer_list<RegisterRepresentation> expected_reps);
+
 struct WordBinopOp : FixedArityOperationT<2, WordBinopOp> {
   enum class Kind : uint8_t {
     kAdd,
@@ -609,8 +618,12 @@ struct WordBinopOp : FixedArityOperationT<2, WordBinopOp> {
     }
   }
 
-  WordBinopOp(OpIndex left, OpIndex right, Kind kind, WordRepresentation rep)
-      : Base(left, right), kind(kind), rep(rep) {}
+  WordBinopOp(const Graph& graph, OpIndex left, OpIndex right, Kind kind,
+              WordRepresentation rep)
+      : Base(left, right), kind(kind), rep(rep) {
+    DCHECK(ValidOpInputRep(graph, left, rep));
+    DCHECK(ValidOpInputRep(graph, right, rep));
+  }
   auto options() const { return std::tuple{kind, rep}; }
   void PrintOptions(std::ostream& os) const;
 };
@@ -654,10 +667,13 @@ struct FloatBinopOp : FixedArityOperationT<2, FloatBinopOp> {
     }
   }
 
-  FloatBinopOp(OpIndex left, OpIndex right, Kind kind, FloatRepresentation rep)
+  FloatBinopOp(const Graph& graph, OpIndex left, OpIndex right, Kind kind,
+               FloatRepresentation rep)
       : Base(left, right), kind(kind), rep(rep) {
     DCHECK_IMPLIES(kind == any_of(Kind::kPower, Kind::kAtan2, Kind::kMod),
                    rep == FloatRepresentation::Float64());
+    DCHECK(ValidOpInputRep(graph, left, rep));
+    DCHECK(ValidOpInputRep(graph, right, rep));
   }
   auto options() const { return std::tuple{kind, rep}; }
   void PrintOptions(std::ostream& os) const;
@@ -698,9 +714,12 @@ struct OverflowCheckedBinopOp
     }
   }
 
-  OverflowCheckedBinopOp(OpIndex left, OpIndex right, Kind kind,
-                         WordRepresentation rep)
-      : Base(left, right), kind(kind), rep(rep) {}
+  OverflowCheckedBinopOp(const Graph& graph, OpIndex left, OpIndex right,
+                         Kind kind, WordRepresentation rep)
+      : Base(left, right), kind(kind), rep(rep) {
+    DCHECK(ValidOpInputRep(graph, left, rep));
+    DCHECK(ValidOpInputRep(graph, right, rep));
+  }
   auto options() const { return std::tuple{kind, rep}; }
   void PrintOptions(std::ostream& os) const;
 };
@@ -725,9 +744,11 @@ struct WordUnaryOp : FixedArityOperationT<1, WordUnaryOp> {
 
   static bool IsSupported(Kind kind, WordRepresentation rep);
 
-  explicit WordUnaryOp(OpIndex input, Kind kind, WordRepresentation rep)
+  explicit WordUnaryOp(const Graph& graph, OpIndex input, Kind kind,
+                       WordRepresentation rep)
       : Base(input), kind(kind), rep(rep) {
     DCHECK(IsSupported(kind, rep));
+    DCHECK(ValidOpInputRep(graph, input, rep));
   }
   auto options() const { return std::tuple{kind, rep}; }
 };
@@ -774,9 +795,11 @@ struct FloatUnaryOp : FixedArityOperationT<1, FloatUnaryOp> {
 
   static bool IsSupported(Kind kind, FloatRepresentation rep);
 
-  explicit FloatUnaryOp(OpIndex input, Kind kind, FloatRepresentation rep)
+  explicit FloatUnaryOp(const Graph& graph, OpIndex input, Kind kind,
+                        FloatRepresentation rep)
       : Base(input), kind(kind), rep(rep) {
     DCHECK(IsSupported(kind, rep));
+    DCHECK(ValidOpInputRep(graph, input, rep));
   }
   auto options() const { return std::tuple{kind, rep}; }
 };
@@ -829,8 +852,12 @@ struct ShiftOp : FixedArityOperationT<2, ShiftOp> {
     }
   }
 
-  ShiftOp(OpIndex left, OpIndex right, Kind kind, WordRepresentation rep)
-      : Base(left, right), kind(kind), rep(rep) {}
+  ShiftOp(const Graph& graph, OpIndex left, OpIndex right, Kind kind,
+          WordRepresentation rep)
+      : Base(left, right), kind(kind), rep(rep) {
+    DCHECK(ValidOpInputRep(graph, left, rep));
+    DCHECK(ValidOpInputRep(graph, right, WordRepresentation::Word32()));
+  }
   auto options() const { return std::tuple{kind, rep}; }
 };
 std::ostream& operator<<(std::ostream& os, ShiftOp::Kind kind);
@@ -846,13 +873,25 @@ struct EqualOp : FixedArityOperationT<2, EqualOp> {
   OpIndex left() const { return input(0); }
   OpIndex right() const { return input(1); }
 
-  EqualOp(OpIndex left, OpIndex right, RegisterRepresentation rep)
+  bool ValidInputRep(
+      base::Vector<const RegisterRepresentation> input_reps) const;
+
+  EqualOp(const Graph& graph, OpIndex left, OpIndex right,
+          RegisterRepresentation rep)
       : Base(left, right), rep(rep) {
     DCHECK(rep == any_of(RegisterRepresentation::Word32(),
                          RegisterRepresentation::Word64(),
                          RegisterRepresentation::Float32(),
                          RegisterRepresentation::Float64(),
                          RegisterRepresentation::Tagged()));
+    DCHECK(ValidOpInputRep(graph, left,
+                           rep == RegisterRepresentation::Tagged()
+                               ? RegisterRepresentation::Compressed()
+                               : rep));
+    DCHECK(ValidOpInputRep(graph, right,
+                           rep == RegisterRepresentation::Tagged()
+                               ? RegisterRepresentation::Compressed()
+                               : rep));
   }
   auto options() const { return std::tuple{rep}; }
 };
@@ -875,7 +914,7 @@ struct ComparisonOp : FixedArityOperationT<2, ComparisonOp> {
   OpIndex left() const { return input(0); }
   OpIndex right() const { return input(1); }
 
-  ComparisonOp(OpIndex left, OpIndex right, Kind kind,
+  ComparisonOp(const Graph& graph, OpIndex left, OpIndex right, Kind kind,
                RegisterRepresentation rep)
       : Base(left, right), kind(kind), rep(rep) {
     DCHECK_EQ(rep, any_of(RegisterRepresentation::Word32(),
@@ -886,6 +925,8 @@ struct ComparisonOp : FixedArityOperationT<2, ComparisonOp> {
         rep == any_of(RegisterRepresentation::Float32(),
                       RegisterRepresentation::Float64()),
         kind == any_of(Kind::kSignedLessThan, Kind::kSignedLessThanOrEqual));
+    DCHECK(ValidOpInputRep(graph, left, rep));
+    DCHECK(ValidOpInputRep(graph, right, rep));
   }
   auto options() const { return std::tuple{kind, rep}; }
 
@@ -1023,9 +1064,11 @@ struct ChangeOp : FixedArityOperationT<1, ChangeOp> {
 
   OpIndex input() const { return Base::input(0); }
 
-  ChangeOp(OpIndex input, Kind kind, Assumption assumption,
+  ChangeOp(const Graph& graph, OpIndex input, Kind kind, Assumption assumption,
            RegisterRepresentation from, RegisterRepresentation to)
-      : Base(input), kind(kind), assumption(assumption), from(from), to(to) {}
+      : Base(input), kind(kind), assumption(assumption), from(from), to(to) {
+    DCHECK(ValidOpInputRep(graph, input, from));
+  }
   auto options() const { return std::tuple{kind, assumption, from, to}; }
 };
 std::ostream& operator<<(std::ostream& os, ChangeOp::Kind kind);
@@ -1057,9 +1100,11 @@ struct TryChangeOp : FixedArityOperationT<1, TryChangeOp> {
 
   OpIndex input() const { return Base::input(0); }
 
-  TryChangeOp(OpIndex input, Kind kind, FloatRepresentation from,
-              WordRepresentation to)
-      : Base(input), kind(kind), from(from), to(to) {}
+  TryChangeOp(const Graph& graph, OpIndex input, Kind kind,
+              FloatRepresentation from, WordRepresentation to)
+      : Base(input), kind(kind), from(from), to(to) {
+    DCHECK(ValidOpInputRep(graph, input, from));
+  }
   auto options() const { return std::tuple{kind, from, to}; }
 };
 std::ostream& operator<<(std::ostream& os, TryChangeOp::Kind kind);
@@ -1077,8 +1122,12 @@ struct Float64InsertWord32Op : FixedArityOperationT<2, Float64InsertWord32Op> {
   OpIndex float64() const { return input(0); }
   OpIndex word32() const { return input(1); }
 
-  Float64InsertWord32Op(OpIndex float64, OpIndex word32, Kind kind)
-      : Base(float64, word32), kind(kind) {}
+  Float64InsertWord32Op(const Graph& graph, OpIndex float64, OpIndex word32,
+                        Kind kind)
+      : Base(float64, word32), kind(kind) {
+    DCHECK(ValidOpInputRep(graph, float64, RegisterRepresentation::Float64()));
+    DCHECK(ValidOpInputRep(graph, word32, RegisterRepresentation::Word32()));
+  }
   auto options() const { return std::tuple{kind}; }
 };
 std::ostream& operator<<(std::ostream& os, Float64InsertWord32Op::Kind kind);
@@ -1095,13 +1144,14 @@ struct TaggedBitcastOp : FixedArityOperationT<1, TaggedBitcastOp> {
 
   OpIndex input() const { return Base::input(0); }
 
-  TaggedBitcastOp(OpIndex input, RegisterRepresentation from,
-                  RegisterRepresentation to)
+  TaggedBitcastOp(const Graph& graph, OpIndex input,
+                  RegisterRepresentation from, RegisterRepresentation to)
       : Base(input), from(from), to(to) {
     DCHECK((from == RegisterRepresentation::PointerSized() &&
             to == RegisterRepresentation::Tagged()) ||
            (from == RegisterRepresentation::Tagged() &&
             to == RegisterRepresentation::PointerSized()));
+    DCHECK(ValidOpInputRep(graph, input, from));
   }
   auto options() const { return std::tuple{from, to}; }
 };
@@ -1118,17 +1168,17 @@ struct SelectOp : FixedArityOperationT<3, SelectOp> {
     return base::VectorOf(&rep, 1);
   }
 
-  SelectOp(OpIndex cond, OpIndex vtrue, OpIndex vfalse,
+  SelectOp(const Graph& graph, OpIndex cond, OpIndex vtrue, OpIndex vfalse,
            RegisterRepresentation rep, BranchHint hint, Implementation implem)
       : Base(cond, vtrue, vfalse), rep(rep), hint(hint), implem(implem) {
-#ifdef DEBUG
-    if (implem == Implementation::kCMove) {
-      DCHECK((rep == RegisterRepresentation::Word32() &&
-              SupportedOperations::word32_select()) ||
-             (rep == RegisterRepresentation::Word64() &&
-              SupportedOperations::word64_select()));
-    }
-#endif
+    DCHECK_IMPLIES(implem == Implementation::kCMove,
+                   (rep == RegisterRepresentation::Word32() &&
+                    SupportedOperations::word32_select()) ||
+                       (rep == RegisterRepresentation::Word64() &&
+                        SupportedOperations::word64_select()));
+    DCHECK(ValidOpInputRep(graph, cond, RegisterRepresentation::Word32()));
+    DCHECK(ValidOpInputRep(graph, vtrue, rep));
+    DCHECK(ValidOpInputRep(graph, vfalse, rep));
   }
 
   OpIndex cond() const { return input(0); }
@@ -1149,8 +1199,15 @@ struct PhiOp : OperationT<PhiOp> {
 
   static constexpr size_t kLoopPhiBackEdgeIndex = 1;
 
-  explicit PhiOp(base::Vector<const OpIndex> inputs, RegisterRepresentation rep)
-      : Base(inputs), rep(rep) {}
+  explicit PhiOp(const Graph& graph, base::Vector<const OpIndex> inputs,
+                 RegisterRepresentation rep)
+      : Base(inputs), rep(rep) {
+#ifdef DEBUG
+    for (OpIndex input : inputs) {
+      DCHECK(ValidOpInputRep(graph, input, rep));
+    }
+#endif
+  }
   auto options() const { return std::tuple{rep}; }
 };
 
@@ -1173,14 +1230,17 @@ struct PendingLoopPhiOp : FixedArityOperationT<1, PendingLoopPhiOp> {
 
   OpIndex first() const { return input(0); }
 
-  PendingLoopPhiOp(OpIndex first, RegisterRepresentation rep,
-                   OpIndex old_backedge_index)
+  PendingLoopPhiOp(const Graph& graph, OpIndex first,
+                   RegisterRepresentation rep, OpIndex old_backedge_index)
       : Base(first), rep(rep), old_backedge_index(old_backedge_index) {
     DCHECK(old_backedge_index.valid());
+    DCHECK(ValidOpInputRep(graph, first, rep));
   }
-  PendingLoopPhiOp(OpIndex first, RegisterRepresentation rep,
-                   Node* old_backedge_node)
-      : Base(first), rep(rep), old_backedge_node(old_backedge_node) {}
+  PendingLoopPhiOp(const Graph& graph, OpIndex first,
+                   RegisterRepresentation rep, Node* old_backedge_node)
+      : Base(first), rep(rep), old_backedge_node(old_backedge_node) {
+    DCHECK(ValidOpInputRep(graph, first, rep));
+  }
   std::tuple<> options() const { UNREACHABLE(); }
   void PrintOptions(std::ostream& os) const;
 };
@@ -1244,7 +1304,7 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
     }
   }
 
-  ConstantOp(Kind kind, Storage storage)
+  ConstantOp(const Graph& graph, Kind kind, Storage storage)
       : Base(), kind(kind), storage(storage) {
     DCHECK_IMPLIES(
         kind == Kind::kWord32,
@@ -1469,7 +1529,7 @@ struct LoadOp : OperationT<LoadOp> {
     return input_count == 2 ? input(1) : OpIndex::Invalid();
   }
 
-  LoadOp(OpIndex base, OpIndex index, Kind kind,
+  LoadOp(const Graph& graph, OpIndex base, OpIndex index, Kind kind,
          MemoryRepresentation loaded_rep, RegisterRepresentation result_rep,
          int32_t offset, uint8_t element_size_log2)
       : Base(1 + index.valid()),
@@ -1482,8 +1542,17 @@ struct LoadOp : OperationT<LoadOp> {
            (loaded_rep.IsTagged() &&
             result_rep == RegisterRepresentation::Compressed()));
     DCHECK_IMPLIES(element_size_log2 > 0, index.valid());
+    DCHECK(kind.tagged_base
+               ? ValidOpInputRep(graph, base, RegisterRepresentation::Tagged())
+               : ValidOpInputRep(graph, base,
+                                 {RegisterRepresentation::PointerSized(),
+                                  RegisterRepresentation::Tagged()}));
     input(0) = base;
-    if (index.valid()) input(1) = index;
+    if (index.valid()) {
+      DCHECK(ValidOpInputRep(graph, index,
+                             RegisterRepresentation::PointerSized()));
+      input(1) = index;
+    }
   }
   static LoadOp& New(Graph* graph, OpIndex base, OpIndex index, Kind kind,
                      MemoryRepresentation loaded_rep,
@@ -1528,9 +1597,10 @@ struct StoreOp : OperationT<StoreOp> {
     return input_count == 3 ? input(2) : OpIndex::Invalid();
   }
 
-  StoreOp(OpIndex base, OpIndex index, OpIndex value, Kind kind,
-          MemoryRepresentation stored_rep, WriteBarrierKind write_barrier,
-          int32_t offset, uint8_t element_size_log2)
+  StoreOp(const Graph& graph, OpIndex base, OpIndex index, OpIndex value,
+          Kind kind, MemoryRepresentation stored_rep,
+          WriteBarrierKind write_barrier, int32_t offset,
+          uint8_t element_size_log2)
       : Base(2 + index.valid()),
         kind(kind),
         stored_rep(stored_rep),
@@ -1538,9 +1608,20 @@ struct StoreOp : OperationT<StoreOp> {
         element_size_log2(element_size_log2),
         offset(offset) {
     DCHECK_IMPLIES(element_size_log2 > 0, index.valid());
+    DCHECK(kind.tagged_base
+               ? ValidOpInputRep(graph, base, RegisterRepresentation::Tagged())
+               : ValidOpInputRep(graph, base,
+                                 {RegisterRepresentation::PointerSized(),
+                                  RegisterRepresentation::Tagged()}));
+    DCHECK(ValidOpInputRep(graph, value,
+                           stored_rep.ToRegisterRepresentationForStore()));
     input(0) = base;
     input(1) = value;
-    if (index.valid()) input(2) = index;
+    if (index.valid()) {
+      DCHECK(ValidOpInputRep(graph, index,
+                             RegisterRepresentation::PointerSized()));
+      input(2) = index;
+    }
   }
   static StoreOp& New(Graph* graph, OpIndex base, OpIndex index, OpIndex value,
                       Kind kind, MemoryRepresentation stored_rep,
@@ -1569,9 +1650,12 @@ struct AllocateOp : FixedArityOperationT<1, AllocateOp> {
 
   OpIndex size() const { return input(0); }
 
-  AllocateOp(OpIndex size, AllocationType type,
+  AllocateOp(const Graph& graph, OpIndex size, AllocationType type,
              AllowLargeObjects allow_large_objects)
-      : Base(size), type(type), allow_large_objects(allow_large_objects) {}
+      : Base(size), type(type), allow_large_objects(allow_large_objects) {
+    DCHECK(
+        ValidOpInputRep(graph, size, RegisterRepresentation::PointerSized()));
+  }
   void PrintOptions(std::ostream& os) const;
   auto options() const { return std::tuple{type, allow_large_objects}; }
 };
@@ -1587,9 +1671,11 @@ struct DecodeExternalPointerOp
 
   OpIndex handle() const { return input(0); }
 
-  DecodeExternalPointerOp(OpIndex handle, ExternalPointerTag tag)
+  DecodeExternalPointerOp(const Graph& graph, OpIndex handle,
+                          ExternalPointerTag tag)
       : Base(handle), tag(tag) {
     DCHECK_NE(tag, kExternalPointerNullTag);
+    DCHECK(ValidOpInputRep(graph, handle, RegisterRepresentation::Word32()));
   }
   void PrintOptions(std::ostream& os) const;
   auto options() const { return std::tuple{tag}; }
@@ -1605,7 +1691,9 @@ struct RetainOp : FixedArityOperationT<1, RetainOp> {
   static constexpr OpProperties properties = OpProperties::Writing();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
-  explicit RetainOp(OpIndex retained) : Base(retained) {}
+  explicit RetainOp(const Graph& graph, OpIndex retained) : Base(retained) {
+    DCHECK(ValidOpInputRep(graph, retained, RegisterRepresentation::Tagged()));
+  }
   auto options() const { return std::tuple{}; }
 };
 
@@ -1620,8 +1708,12 @@ struct StackPointerGreaterThanOp
 
   OpIndex stack_limit() const { return input(0); }
 
-  StackPointerGreaterThanOp(OpIndex stack_limit, StackCheckKind kind)
-      : Base(stack_limit), kind(kind) {}
+  StackPointerGreaterThanOp(const Graph& graph, OpIndex stack_limit,
+                            StackCheckKind kind)
+      : Base(stack_limit), kind(kind) {
+    DCHECK(ValidOpInputRep(graph, stack_limit,
+                           RegisterRepresentation::PointerSized()));
+  }
   auto options() const { return std::tuple{kind}; }
 };
 
@@ -1637,7 +1729,8 @@ struct StackSlotOp : FixedArityOperationT<0, StackSlotOp> {
     return RepVector<RegisterRepresentation::PointerSized()>();
   }
 
-  StackSlotOp(int size, int alignment) : size(size), alignment(alignment) {}
+  StackSlotOp(const Graph& graph, int size, int alignment)
+      : size(size), alignment(alignment) {}
   auto options() const { return std::tuple{size, alignment}; }
 };
 
@@ -1650,10 +1743,17 @@ struct FrameConstantOp : FixedArityOperationT<0, FrameConstantOp> {
 
   static constexpr OpProperties properties = OpProperties::PureNoAllocation();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
-    return RepVector<RegisterRepresentation::Tagged()>();
+    switch (kind) {
+      case Kind::kStackCheckOffset:
+        return RepVector<RegisterRepresentation::Tagged()>();
+      case Kind::kFramePointer:
+      case Kind::kParentFramePointer:
+        return RepVector<RegisterRepresentation::PointerSized()>();
+    }
   }
 
-  explicit FrameConstantOp(Kind kind) : Base(), kind(kind) {}
+  explicit FrameConstantOp(const Graph& graph, Kind kind)
+      : Base(), kind(kind) {}
   auto options() const { return std::tuple{kind}; }
 };
 std::ostream& operator<<(std::ostream& os, FrameConstantOp::Kind kind);
@@ -1685,8 +1785,8 @@ struct FrameStateOp : OperationT<FrameStateOp> {
         data->machine_types[idx].representation());
   }
 
-  FrameStateOp(base::Vector<const OpIndex> inputs, bool inlined,
-               const FrameStateData* data)
+  FrameStateOp(const Graph& graph, base::Vector<const OpIndex> inputs,
+               bool inlined, const FrameStateData* data)
       : Base(inputs), inlined(inlined), data(data) {}
   void PrintOptions(std::ostream& os) const;
   auto options() const { return std::tuple{inlined, data}; }
@@ -1700,7 +1800,8 @@ struct DeoptimizeOp : FixedArityOperationT<1, DeoptimizeOp> {
 
   OpIndex frame_state() const { return input(0); }
 
-  DeoptimizeOp(OpIndex frame_state, const DeoptimizeParameters* parameters)
+  DeoptimizeOp(const Graph& graph, OpIndex frame_state,
+               const DeoptimizeParameters* parameters)
       : Base(frame_state), parameters(parameters) {}
   auto options() const { return std::tuple{parameters}; }
 };
@@ -1715,11 +1816,11 @@ struct DeoptimizeIfOp : FixedArityOperationT<2, DeoptimizeIfOp> {
   OpIndex condition() const { return input(0); }
   OpIndex frame_state() const { return input(1); }
 
-  DeoptimizeIfOp(OpIndex condition, OpIndex frame_state, bool negated,
-                 const DeoptimizeParameters* parameters)
-      : Base(condition, frame_state),
-        negated(negated),
-        parameters(parameters) {}
+  DeoptimizeIfOp(const Graph& graph, OpIndex condition, OpIndex frame_state,
+                 bool negated, const DeoptimizeParameters* parameters)
+      : Base(condition, frame_state), negated(negated), parameters(parameters) {
+    DCHECK(ValidOpInputRep(graph, condition, RegisterRepresentation::Word32()));
+  }
   auto options() const { return std::tuple{negated, parameters}; }
 };
 
@@ -1732,8 +1833,11 @@ struct TrapIfOp : FixedArityOperationT<1, TrapIfOp> {
 
   OpIndex condition() const { return input(0); }
 
-  TrapIfOp(OpIndex condition, bool negated, const TrapId trap_id)
-      : Base(condition), negated(negated), trap_id(trap_id) {}
+  TrapIfOp(const Graph& graph, OpIndex condition, bool negated,
+           const TrapId trap_id)
+      : Base(condition), negated(negated), trap_id(trap_id) {
+    DCHECK(ValidOpInputRep(graph, condition, RegisterRepresentation::Word32()));
+  }
   auto options() const { return std::tuple{negated, trap_id}; }
 };
 
@@ -1744,8 +1848,10 @@ struct StaticAssertOp : FixedArityOperationT<1, StaticAssertOp> {
 
   OpIndex condition() const { return Base::input(0); }
 
-  StaticAssertOp(OpIndex condition, const char* source)
-      : Base(condition), source(source) {}
+  StaticAssertOp(const Graph& graph, OpIndex condition, const char* source)
+      : Base(condition), source(source) {
+    DCHECK(ValidOpInputRep(graph, condition, RegisterRepresentation::Word32()));
+  }
   auto options() const { return std::tuple{source}; }
 };
 
@@ -1759,8 +1865,8 @@ struct ParameterOp : FixedArityOperationT<0, ParameterOp> {
     return {&rep, 1};
   }
 
-  explicit ParameterOp(int32_t parameter_index, RegisterRepresentation rep,
-                       const char* debug_name = "")
+  explicit ParameterOp(const Graph& graph, int32_t parameter_index,
+                       RegisterRepresentation rep, const char* debug_name = "")
       : Base(),
         parameter_index(parameter_index),
         rep(rep),
@@ -1777,7 +1883,8 @@ struct OsrValueOp : FixedArityOperationT<0, OsrValueOp> {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
 
-  explicit OsrValueOp(int32_t index) : Base(), index(index) {}
+  explicit OsrValueOp(const Graph& graph, int32_t index)
+      : Base(), index(index) {}
   auto options() const { return std::tuple{index}; }
 };
 
@@ -1822,7 +1929,7 @@ struct CallOp : OperationT<CallOp> {
     return inputs().SubVector(1 + HasFrameState(), input_count);
   }
 
-  CallOp(OpIndex callee, OpIndex frame_state,
+  CallOp(const Graph& graph, OpIndex callee, OpIndex frame_state,
          base::Vector<const OpIndex> arguments,
          const TSCallDescriptor* descriptor)
       : Base(1 + frame_state.valid() + arguments.size()),
@@ -1867,7 +1974,8 @@ struct CallAndCatchExceptionOp : OperationT<CallAndCatchExceptionOp> {
     return inputs().SubVector(1 + HasFrameState(), input_count);
   }
 
-  CallAndCatchExceptionOp(OpIndex callee, OpIndex frame_state,
+  CallAndCatchExceptionOp(const Graph& graph, OpIndex callee,
+                          OpIndex frame_state,
                           base::Vector<const OpIndex> arguments,
                           Block* if_success, Block* if_exception,
                           const TSCallDescriptor* descriptor)
@@ -1905,7 +2013,7 @@ struct LoadExceptionOp : FixedArityOperationT<0, LoadExceptionOp> {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
 
-  explicit LoadExceptionOp() : Base() {}
+  explicit LoadExceptionOp(const Graph& graph) : Base() {}
 
   auto options() const { return std::tuple{}; }
 };
@@ -1924,7 +2032,8 @@ struct TailCallOp : OperationT<TailCallOp> {
     return inputs().SubVector(1, input_count);
   }
 
-  TailCallOp(OpIndex callee, base::Vector<const OpIndex> arguments,
+  TailCallOp(const Graph& graph, OpIndex callee,
+             base::Vector<const OpIndex> arguments,
              const TSCallDescriptor* descriptor)
       : Base(1 + arguments.size()), descriptor(descriptor) {
     base::Vector<OpIndex> inputs = this->inputs();
@@ -1945,7 +2054,7 @@ struct UnreachableOp : FixedArityOperationT<0, UnreachableOp> {
   static constexpr OpProperties properties = OpProperties::BlockTerminator();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
-  UnreachableOp() : Base() {}
+  UnreachableOp(const Graph& graph) : Base() {}
   auto options() const { return std::tuple{}; }
 };
 
@@ -1960,11 +2069,13 @@ struct ReturnOp : OperationT<ReturnOp> {
     return inputs().SubVector(1, input_count);
   }
 
-  ReturnOp(OpIndex pop_count, base::Vector<const OpIndex> return_values)
+  ReturnOp(const Graph& graph, OpIndex pop_count,
+           base::Vector<const OpIndex> return_values)
       : Base(1 + return_values.size()) {
     base::Vector<OpIndex> inputs = this->inputs();
     inputs[0] = pop_count;
     inputs.SubVector(1, inputs.size()).OverwriteWith(return_values);
+    DCHECK(ValidOpInputRep(graph, pop_count, RegisterRepresentation::Word32()));
   }
   static ReturnOp& New(Graph* graph, OpIndex pop_count,
                        base::Vector<const OpIndex> return_values) {
@@ -1979,7 +2090,8 @@ struct GotoOp : FixedArityOperationT<0, GotoOp> {
   static constexpr OpProperties properties = OpProperties::BlockTerminator();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
-  explicit GotoOp(Block* destination) : Base(), destination(destination) {}
+  explicit GotoOp(const Graph& graph, Block* destination)
+      : Base(), destination(destination) {}
   auto options() const { return std::tuple{destination}; }
 };
 
@@ -1993,8 +2105,11 @@ struct BranchOp : FixedArityOperationT<1, BranchOp> {
 
   OpIndex condition() const { return input(0); }
 
-  BranchOp(OpIndex condition, Block* if_true, Block* if_false, BranchHint hint)
-      : Base(condition), if_true(if_true), if_false(if_false), hint(hint) {}
+  BranchOp(const Graph& graph, OpIndex condition, Block* if_true,
+           Block* if_false, BranchHint hint)
+      : Base(condition), if_true(if_true), if_false(if_false), hint(hint) {
+    DCHECK(ValidOpInputRep(graph, condition, RegisterRepresentation::Word32()));
+  }
   auto options() const { return std::tuple{if_true, if_false, hint}; }
 };
 
@@ -2021,12 +2136,14 @@ struct SwitchOp : FixedArityOperationT<1, SwitchOp> {
 
   OpIndex input() const { return Base::input(0); }
 
-  SwitchOp(OpIndex input, base::Vector<const Case> cases, Block* default_case,
-           BranchHint default_hint)
+  SwitchOp(const Graph& graph, OpIndex input, base::Vector<const Case> cases,
+           Block* default_case, BranchHint default_hint)
       : Base(input),
         cases(cases),
         default_case(default_case),
-        default_hint(default_hint) {}
+        default_hint(default_hint) {
+    DCHECK(ValidOpInputRep(graph, input, RegisterRepresentation::Word32()));
+  }
   void PrintOptions(std::ostream& os) const;
   auto options() const { return std::tuple{cases, default_case, default_hint}; }
 };
@@ -2077,7 +2194,8 @@ struct TupleOp : OperationT<TupleOp> {
   static constexpr OpProperties properties = OpProperties::PureNoAllocation();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
-  explicit TupleOp(base::Vector<const OpIndex> inputs) : Base(inputs) {}
+  explicit TupleOp(const Graph& graph, base::Vector<const OpIndex> inputs)
+      : Base(inputs) {}
   auto options() const { return std::tuple{}; }
 };
 
@@ -2094,8 +2212,11 @@ struct ProjectionOp : FixedArityOperationT<1, ProjectionOp> {
 
   OpIndex input() const { return Base::input(0); }
 
-  ProjectionOp(OpIndex input, uint16_t index, RegisterRepresentation rep)
-      : Base(input), index(index), rep(rep) {}
+  ProjectionOp(const Graph& graph, OpIndex input, uint16_t index,
+               RegisterRepresentation rep)
+      : Base(input), index(index), rep(rep) {
+    DCHECK(ValidOpInputRep(Get(graph, input).outputs_rep()[index], rep));
+  }
   auto options() const { return std::tuple{index}; }
 };
 
@@ -2112,9 +2233,12 @@ struct CheckTurboshaftTypeOfOp
 
   OpIndex input() const { return Base::input(0); }
 
-  CheckTurboshaftTypeOfOp(OpIndex input, RegisterRepresentation rep, Type type,
+  CheckTurboshaftTypeOfOp(const Graph& graph, OpIndex input,
+                          RegisterRepresentation rep, Type type,
                           bool successful)
-      : Base(input), rep(rep), type(std::move(type)), successful(successful) {}
+      : Base(input), rep(rep), type(std::move(type)), successful(successful) {
+    DCHECK(ValidOpInputRep(graph, input, rep));
+  }
   auto options() const { return std::tuple{rep, type, successful}; }
 };
 
@@ -2134,9 +2258,11 @@ struct CheckOp : FixedArityOperationT<2, CheckOp> {
   OpIndex input() const { return Base::input(0); }
   OpIndex frame_state() const { return Base::input(1); }
 
-  CheckOp(OpIndex input, OpIndex frame_state, Kind kind,
+  CheckOp(const Graph& graph, OpIndex input, OpIndex frame_state, Kind kind,
           FeedbackSource feedback)
-      : Base(input, frame_state), kind(kind), feedback(feedback) {}
+      : Base(input, frame_state), kind(kind), feedback(feedback) {
+    DCHECK(ValidOpInputRep(graph, input, RegisterRepresentation::Tagged()));
+  }
   auto options() const { return std::tuple{kind, feedback}; }
 };
 std::ostream& operator<<(std::ostream& os, CheckOp::Kind kind);
@@ -2149,7 +2275,9 @@ struct IsSmiTaggedOp : FixedArityOperationT<1, IsSmiTaggedOp> {
 
   OpIndex input() const { return Base::input(0); }
 
-  explicit IsSmiTaggedOp(OpIndex input) : Base(input) {}
+  explicit IsSmiTaggedOp(const Graph& graph, OpIndex input) : Base(input) {
+    DCHECK(ValidOpInputRep(graph, input, RegisterRepresentation::Tagged()));
+  }
   auto options() const { return std::tuple{}; }
 };
 
@@ -2167,8 +2295,17 @@ struct ConvertToObjectOp : FixedArityOperationT<1, ConvertToObjectOp> {
 
   OpIndex input() const { return Base::input(0); }
 
-  explicit ConvertToObjectOp(OpIndex input, Kind kind)
-      : Base(input), kind(kind) {}
+  explicit ConvertToObjectOp(const Graph& graph, OpIndex input, Kind kind)
+      : Base(input), kind(kind) {
+#ifdef DEBUG
+    switch (kind) {
+      case Kind::kInt64ToBigInt64:
+      case Kind::kUint64ToBigInt64:
+        DCHECK(ValidOpInputRep(graph, input, RegisterRepresentation::Word64()));
+        break;
+    }
+#endif
+  }
   auto options() const { return std::tuple{kind}; }
 };
 std::ostream& operator<<(std::ostream& os, ConvertToObjectOp::Kind kind);

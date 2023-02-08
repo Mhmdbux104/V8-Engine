@@ -21,6 +21,85 @@
 
 namespace v8::internal::compiler::turboshaft {
 
+bool ValidOpInputRep(RegisterRepresentation actual_rep,
+                     RegisterRepresentation expected_rep) {
+  if (actual_rep == expected_rep) {
+    return true;
+  }
+  switch (expected_rep.value()) {
+    case RegisterRepresentation::Word32():
+      // We allow implicit 64- to 32-bit truncation.
+      if (actual_rep == RegisterRepresentation::Word64()) {
+        return true;
+      }
+      // We allow implicit tagged -> untagged conversions.
+      // Even without pointer compression, we use `Word32And` for Smi-checks on
+      // tagged values.
+      if (actual_rep == any_of(RegisterRepresentation::Tagged(),
+                               RegisterRepresentation::Compressed())) {
+        return true;
+      }
+      break;
+    case RegisterRepresentation::Word64():
+      // We allow implicit tagged -> untagged conversions.
+      if (kTaggedSize == kInt64Size &&
+          actual_rep == RegisterRepresentation::Tagged()) {
+        return true;
+      }
+      break;
+    case RegisterRepresentation::Tagged():
+      // We allow implicit untagged -> tagged conversions. This is only safe for
+      // Smi values.
+      if (actual_rep == RegisterRepresentation::PointerSized()) {
+        return true;
+      }
+      break;
+    case RegisterRepresentation::Compressed():
+      // Compression is a no-op.
+      if (actual_rep == any_of(RegisterRepresentation::Tagged(),
+                               RegisterRepresentation::PointerSized(),
+                               RegisterRepresentation::Word32())) {
+        return true;
+      }
+      break;
+    default:
+      break;
+  }
+  std::cerr << "Turboshaft operation has input with wrong representation.\n";
+  std::cerr << "Expected " << expected_rep << " but found " << actual_rep
+            << ".\n";
+  return false;
+}
+
+bool ValidOpInputRep(const Graph& graph, OpIndex input,
+                     RegisterRepresentation expected_rep) {
+  base::Vector<const RegisterRepresentation> input_reps =
+      graph.Get(input).outputs_rep();
+  if (input_reps.size() != 1) {
+    std::cerr << "Turboshaft operation has input with wrong arity.\n";
+    std::cerr << "Expected a single output but found " << input_reps.size()
+              << ".\n";
+    std::cerr << "Input: " << input.id() << ": " << graph.Get(input) << "\n";
+    return false;
+  }
+  if (!ValidOpInputRep(input_reps[0], expected_rep)) {
+    std::cerr << "Input: " << input.id() << ": " << graph.Get(input) << "\n";
+    return false;
+  }
+  return true;
+}
+
+bool ValidOpInputRep(
+    const Graph& graph, OpIndex input,
+    std::initializer_list<RegisterRepresentation> expected_reps) {
+  for (RegisterRepresentation expected_rep : expected_reps) {
+    if (ValidOpInputRep(graph, input, expected_rep)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 const char* OpcodeName(Opcode opcode) {
 #define OPCODE_NAME(Name) #Name,
   const char* table[kNumberOfOpcodes] = {
