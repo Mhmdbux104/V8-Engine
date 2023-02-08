@@ -3212,7 +3212,7 @@ namespace {
 // version that was profiled. Hash collisions are not catastrophic; in the worst
 // case, we just defer some blocks that ideally shouldn't be deferred. The
 // result value is in the valid Smi range.
-int HashGraphForPGO(Graph* graph) {
+int HashGraphForPGO(Graph* graph, bool trace_turbo_graph) {
   AccountingAllocator allocator;
   Zone local_zone(&allocator, ZONE_NAME);
 
@@ -3240,6 +3240,10 @@ int HashGraphForPGO(Graph* graph) {
   NodeId visited_count = 0;
   size_t hash = 0;
 
+  StdoutStream os;
+  if (trace_turbo_graph) {
+    os << "----- Graph for HashGraphForPGO ----- " << std::endl;
+  }
   stack.push(graph->end());
   state[graph->end()->id()] = kOnStack;
   traversal_numbers[graph->end()->id()] = visited_count++;
@@ -3260,9 +3264,20 @@ int HashGraphForPGO(Graph* graph) {
       stack.pop();
       hash = base::hash_combine(hash, traversal_numbers[n->id()], n->opcode(),
                                 n->InputCount());
+      if (trace_turbo_graph) {
+        os << "@" << traversal_numbers[n->id()] << ":" << *n->op() << "(";
+      }
+      int j = 0;
       for (Node* const i : n->inputs()) {
         DCHECK(traversal_numbers[i->id()] != kUnassigned);
         hash = base::hash_combine(hash, traversal_numbers[i->id()]);
+        if (trace_turbo_graph && i != nullptr) {
+          if (j++ > 0) os << ", ";
+          os << "@" << traversal_numbers[i->id()] << ":" << *i->op();
+        }
+      }
+      if (trace_turbo_graph) {
+        os << ")" << std::endl;
       }
     }
   }
@@ -3321,7 +3336,8 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
 
   int initial_graph_hash = 0;
   if (v8_flags.turbo_profiling || profile_data != nullptr) {
-    initial_graph_hash = HashGraphForPGO(data.graph());
+    initial_graph_hash =
+        HashGraphForPGO(data.graph(), info.trace_turbo_graph());
   }
 
   if (profile_data != nullptr && profile_data->hash() != initial_graph_hash) {

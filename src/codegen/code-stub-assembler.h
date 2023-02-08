@@ -608,18 +608,20 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Int32T> SmiToInt32(TNode<Smi> value);
 
   // Smi operations.
-#define SMI_ARITHMETIC_BINOP(SmiOpName, IntPtrOpName, Int32OpName)          \
-  TNode<Smi> SmiOpName(TNode<Smi> a, TNode<Smi> b) {                        \
-    if (SmiValuesAre32Bits()) {                                             \
-      return BitcastWordToTaggedSigned(                                     \
-          IntPtrOpName(BitcastTaggedToWordForTagAndSmiBits(a),              \
-                       BitcastTaggedToWordForTagAndSmiBits(b)));            \
-    } else {                                                                \
-      DCHECK(SmiValuesAre31Bits());                                         \
-      return BitcastWordToTaggedSigned(ChangeInt32ToIntPtr(Int32OpName(     \
-          TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(a)),    \
-          TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(b))))); \
-    }                                                                       \
+#define SMI_ARITHMETIC_BINOP(SmiOpName, IntPtrOpName, Int32OpName)            \
+  TNode<Smi> SmiOpName(TNode<Smi> a, TNode<Smi> b) {                          \
+    if (SmiValuesAre32Bits()) {                                               \
+      return BitcastWordToTaggedSigned(                                       \
+          IntPtrOpName(BitcastTaggedToWordForTagAndSmiBits(a),                \
+                       BitcastTaggedToWordForTagAndSmiBits(b)));              \
+    } else {                                                                  \
+      DCHECK(SmiValuesAre31Bits());                                           \
+      return BitcastWordToTaggedSigned(ChangeInt32ToIntPtr(Int32OpName(       \
+          TruncateIntPtrToInt32((PrintF(#SmiOpName ", a\n"),                  \
+                                 BitcastTaggedToWordForTagAndSmiBits(a))),    \
+          TruncateIntPtrToInt32((PrintF(#SmiOpName ", b\n"),                  \
+                                 BitcastTaggedToWordForTagAndSmiBits(b)))))); \
+    }                                                                         \
   }
   SMI_ARITHMETIC_BINOP(SmiAdd, IntPtrAdd, Int32Add)
   SMI_ARITHMETIC_BINOP(SmiSub, IntPtrSub, Int32Sub)
