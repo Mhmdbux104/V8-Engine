@@ -161,10 +161,25 @@ void EmbeddedFileWriter::WriteCodeSection(PlatformEmbeddedFileWriterBase* w,
   w->DeclareLabel(EmbeddedBlobCodeSymbol().c_str());
 
   static_assert(Builtins::kAllBuiltinsAreIsolateIndependent);
+#ifdef BUILTIN_ORDER
+  Builtin last_order =
+      static_cast<Builtin>(sizeof(kIndexMap) / sizeof(int32_t) - 1);
+  if (last_order == Builtins::kLast) {
+    for (uint32_t i = 0; i <= static_cast<uint32_t>(last_order); i++) {
+      WriteBuiltin(w, blob, static_cast<Builtin>(kIndexMap[i]));
+    }
+  } else {
+    for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
+         ++builtin) {
+      WriteBuiltin(w, blob, builtin);
+    }
+  }
+#else
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
        ++builtin) {
     WriteBuiltin(w, blob, builtin);
   }
+#endif  // BUILTIN_ORDER
   w->AlignToPageSizeIfNeeded();
   w->Newline();
 }
