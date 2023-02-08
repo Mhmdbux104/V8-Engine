@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "4f5c8c9091bb8241812d3b801578f3b4dd3e0560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb7dc44_d50e57a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-08T18:21:57Z",
+      "side": 1,
+      "message": "LGTM with nit.\n\nQuestion: I am starting to get worried about all the out-parameters that we need just for `PRESERVE_MOST`, as those force the caller to allocate stack space which it otherwise might have not. Do you have an intuition or measurement whether `PRESERVE_MOST` + out parameter is still better than returning a value and not using `PRESERVE_MOST`?",
+      "revId": "4f5c8c9091bb8241812d3b801578f3b4dd3e0560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89582c2a_96f4976f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3180,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-08T18:21:57Z",
+      "side": 1,
+      "message": "For all of those `TODO`s due to `preserve_most`: Open a bug and link to it instead? In the bug one could also link the upstream LLVM bug for additional context.",
+      "revId": "4f5c8c9091bb8241812d3b801578f3b4dd3e0560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091cfc01_b14524f1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8008,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-08T18:21:57Z",
+      "side": 1,
+      "message": "see above",
+      "revId": "4f5c8c9091bb8241812d3b801578f3b4dd3e0560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
