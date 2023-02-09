@@ -34,6 +34,24 @@
       "parentUuid": "57af3a24_46125748",
       "revId": "24908a9de1b1b2c66b73012fd24be62a9da82137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "086d1503_a49d9327",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2023-02-09T11:39:19Z",
+      "side": 1,
+      "message": "All you need to do is to change the expectations in the test itself: v8/test/mjsunit/regress/regress-633998.js",
+      "parentUuid": "c5318185_189c3fb2",
+      "revId": "24908a9de1b1b2c66b73012fd24be62a9da82137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
