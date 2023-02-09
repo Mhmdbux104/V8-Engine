@@ -128,6 +128,30 @@
       },
       "revId": "ac77d0370ee2f7799a9a8da74e5c0b3661e72d0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a23a07_3e923744",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5413,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-09T08:45:24Z",
+      "side": 1,
+      "message": "Zeroing out the upper half is certainly the more predictable behavior. Potentially leaking stale bits seems like a recipe for a hard to detect security issue.",
+      "parentUuid": "7910245d_6c5d0a79",
+      "range": {
+        "startLine": 5413,
+        "startChar": 13,
+        "endLine": 5413,
+        "endChar": 17
+      },
+      "revId": "ac77d0370ee2f7799a9a8da74e5c0b3661e72d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
