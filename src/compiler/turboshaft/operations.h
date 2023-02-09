@@ -1905,7 +1905,7 @@ struct LoadExceptionOp : FixedArityOperationT<0, LoadExceptionOp> {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
 
-  explicit LoadExceptionOp() : Base() {}
+  LoadExceptionOp() : Base() {}
 
   auto options() const { return std::tuple{}; }
 };
@@ -2122,11 +2122,13 @@ struct IsObjectOp : FixedArityOperationT<1, IsObjectOp> {
   enum class Kind {
     kBigInt,
     kBigInt64,
+    kNaN,
   };
   enum class InputAssumptions {
     kNone,
     kHeapObject,
     kBigInt,
+    kNumber,
   };
   Kind kind;
   InputAssumptions input_assumptions;
