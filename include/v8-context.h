@@ -165,11 +165,20 @@ class V8_EXPORT Context : public Data {
   void Exit();
 
   /**
+   * Delegate to help with Deep freezing objects (such as JSApiObjects) that
+   * can not be frozen natively. Returns true if freezing was successful.
+   */
+  class DeepFreezeDelegate {
+   public:
+    virtual bool DeepFreezeJSApiObject(Local<Object> obj) const = 0;
+  };
+
+  /**
    * Attempts to recursively freeze all objects reachable from this context.
    * Some objects (generators, iterators, non-const closures) can not be frozen
    * and will cause this method to throw an error.
    */
-  Maybe<void> DeepFreeze();
+  Maybe<void> DeepFreeze(const DeepFreezeDelegate* delegate);
 
   /** Returns the isolate associated with a current context. */
   Isolate* GetIsolate();
