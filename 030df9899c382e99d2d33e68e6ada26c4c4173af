@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c1465b_b0d10993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-09T14:21:48Z",
+      "side": 1,
+      "message": "Cool! LGTM",
+      "revId": "030df9899c382e99d2d33e68e6ada26c4c4173af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fb3314_a68fb31d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4777,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-09T14:21:48Z",
+      "side": 1,
+      "message": "Nit: Does it make sense to assert that `static_assert(kApiStackSpace \u003d\u003d sizeof(FunctionCallbackInfo)/kSystemPointerSize + 1)` here? Ignore this is to comment if this doesn\u0027t make sense or would be too tricky.",
+      "revId": "030df9899c382e99d2d33e68e6ada26c4c4173af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
