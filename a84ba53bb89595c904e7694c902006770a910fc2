@@ -52,6 +52,24 @@
       "parentUuid": "73eb0c2f_bf9cb2d9",
       "revId": "a84ba53bb89595c904e7694c902006770a910fc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d361f287_74b199b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-09T20:02:30Z",
+      "side": 1,
+      "message": "I made the changes we discussed. One issue is that I can\u0027t find a test case to exercise the delayed instantiation path for AccessorPairs. None of the test cases I tried actually result in `getter()`/`setter()` being type `FUNCTION_TEMPLATE_INFO` instead of a real object.",
+      "parentUuid": "129ecc50_2388f418",
+      "revId": "a84ba53bb89595c904e7694c902006770a910fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
