@@ -106,7 +106,6 @@ Object ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
   }
 
   array_buffer->Attach(std::move(backing_store));
-  array_buffer->set_max_byte_length(max_byte_length);
   return *array_buffer;
 }
 
@@ -470,9 +469,6 @@ BUILTIN(SharedArrayBufferPrototypeGetByteLength) {
   CHECK_RECEIVER(JSArrayBuffer, array_buffer, kMethodName);
   // 3. If IsSharedArrayBuffer(O) is false, throw a TypeError exception.
   CHECK_SHARED(true, array_buffer, kMethodName);
-
-  DCHECK_EQ(array_buffer->max_byte_length(),
-            array_buffer->GetBackingStore()->max_byte_length());
 
   // 4. Let length be ArrayBufferByteLength(O, SeqCst).
   size_t byte_length = array_buffer->GetByteLength();
