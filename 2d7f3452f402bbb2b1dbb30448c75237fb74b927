@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80fa6d36_1ebc9493",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-09T15:23:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2d7f3452f402bbb2b1dbb30448c75237fb74b927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3faad90_1d43a0cc",
@@ -19,6 +36,75 @@
         "startChar": 29,
         "endLine": 19,
         "endChar": 42
+      },
+      "revId": "2d7f3452f402bbb2b1dbb30448c75237fb74b927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2ab68f_52e85c76",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4590,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-09T15:23:33Z",
+      "side": 1,
+      "message": "Here and below: We used to have `T::kHeaderSize` for this at some point. We can at least use `HeapObject::kHeaderSize` I think.",
+      "range": {
+        "startLine": 4588,
+        "startChar": 31,
+        "endLine": 4590,
+        "endChar": 0
+      },
+      "revId": "2d7f3452f402bbb2b1dbb30448c75237fb74b927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e662594f_8e81208a",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-09T15:23:33Z",
+      "side": 1,
+      "message": "Size here as well.",
+      "range": {
+        "startLine": 1038,
+        "startChar": 20,
+        "endLine": 1038,
+        "endChar": 21
+      },
+      "revId": "2d7f3452f402bbb2b1dbb30448c75237fb74b927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e96d5321_be83aa7d",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-09T15:23:33Z",
+      "side": 1,
+      "message": "Since I am reading it the 3rd time now: How about a Wasm helper somehwere? :)",
+      "range": {
+        "startLine": 108,
+        "startChar": 34,
+        "endLine": 110,
+        "endChar": 49
       },
       "revId": "2d7f3452f402bbb2b1dbb30448c75237fb74b927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
