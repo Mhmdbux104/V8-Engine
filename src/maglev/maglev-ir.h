@@ -703,6 +703,10 @@ class OpProperties {
   constexpr explicit OpProperties(uint32_t bitfield) : bitfield_(bitfield) {}
   operator uint32_t() const { return bitfield_; }
 
+  OpProperties WithNewValueRepresentation(ValueRepresentation new_repr) const {
+    return OpProperties(kValueRepresentationBits::update(bitfield_, new_repr));
+  }
+
  private:
   using kIsCallBit = base::BitField<bool, 0, 1>;
   using kCanEagerDeoptBit = kIsCallBit::Next<bool, 1>;
@@ -1043,9 +1047,8 @@ class NodeBase : public ZoneObject {
   using NumTemporariesNeededField = OpPropertiesField::Next<uint8_t, 2>;
   using NumDoubleTemporariesNeededField =
       NumTemporariesNeededField::Next<uint8_t, 1>;
-  // Align input count to 32-bit.
-  using UnusedField = NumDoubleTemporariesNeededField::Next<uint8_t, 1>;
-  using InputCountField = UnusedField::Next<size_t, 17>;
+  using IsDeadField = NumDoubleTemporariesNeededField::Next<uint8_t, 1>;
+  using InputCountField = IsDeadField::Next<size_t, 17>;
   static_assert(InputCountField::kShift == 32);
 
  protected:
@@ -1222,6 +1225,18 @@ class NodeBase : public ZoneObject {
     *reinterpret_cast<RegisterSnapshot*>(register_snapshot_address()) =
         snapshot;
   }
+
+  void change_input(int index, ValueNode* node) { set_input(index, node); }
+
+  void change_representation(ValueRepresentation new_repr) {
+    DCHECK_EQ(opcode(), Opcode::kPhi);
+    OpProperties new_properties =
+        properties().WithNewValueRepresentation(new_repr);
+    bitfield_ = OpPropertiesField::update(bitfield_, new_properties);
+  }
+
+  bool is_dead() const { return IsDeadField::decode(bitfield_); }
+  void kill() { bitfield_ = IsDeadField::update(bitfield_, 1); }
 
  protected:
   explicit NodeBase(uint64_t bitfield) : bitfield_(bitfield) {}
@@ -5114,6 +5129,10 @@ class ConstantGapMove : public FixedInputNodeT<0, ConstantGapMove> {
   compiler::AllocatedOperand target_;
 };
 
+class MergePointInterpreterFrameState;
+
+enum class PhiRepresentation : uint8_t { kTagged, kInt32, kUint32, kFloat64 };
+
 // TODO(verwaest): It may make more sense to buffer phis in merged_states until
 // we set up the interpreter frame state for code generation. At that point we
 // can generate correctly-sized phis.
@@ -5124,8 +5143,12 @@ class Phi : public ValueNodeT<Phi> {
   using List = base::ThreadedList<Phi>;
 
   // TODO(jgruber): More intuitive constructors, if possible.
-  Phi(uint64_t bitfield, interpreter::Register owner, int merge_offset)
-      : Base(bitfield), owner_(owner), merge_offset_(merge_offset) {}
+  Phi(uint64_t bitfield, interpreter::Register owner, int merge_offset,
+      const MergePointInterpreterFrameState* state)
+      : Base(bitfield),
+        owner_(owner),
+        merge_offset_(merge_offset),
+        state_(state) {}
 
   interpreter::Register owner() const { return owner_; }
   int merge_offset() const { return merge_offset_; }
@@ -5140,12 +5163,19 @@ class Phi : public ValueNodeT<Phi> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
+  PhiRepresentation repr() { return repr_; }
+  void set_repr(PhiRepresentation repr) { repr_ = repr; }
+
+  BasicBlock* predecessor_at(int i);
+
  private:
   Phi** next() { return &next_; }
 
   const interpreter::Register owner_;
   Phi* next_ = nullptr;
   const int merge_offset_;
+  const MergePointInterpreterFrameState* state_;
+  PhiRepresentation repr_ = PhiRepresentation::kTagged;
   friend base::ThreadedListTraits<Phi>;
 };
 

@@ -96,7 +96,7 @@ class ParallelMoveResolver {
 
   void RecordMove(ValueNode* source_node, compiler::InstructionOperand source,
                   compiler::AllocatedOperand target) {
-    if (target.IsRegister()) {
+    if (target.IsAnyRegister()) {
       RecordMoveToRegister(source_node, source, ToRegisterT<RegisterT>(target));
     } else {
       RecordMoveToStackSlot(source_node, source,
@@ -177,7 +177,7 @@ class ParallelMoveResolver {
   }
 
   void CheckNoExistingMoveToStackSlot(int32_t target_slot) {
-    for (Register reg : kAllocatableRegistersT) {
+    for (RegisterT reg : kAllocatableRegistersT) {
       auto& stack_slots = moves_from_register_[reg.code()].stack_slots;
       if (std::any_of(stack_slots.begin(), stack_slots.end(),
                       [&](int32_t slot) { return slot == target_slot; })) {
@@ -643,16 +643,32 @@ class MaglevCodeGeneratingNodeProcessor {
 
     if (v8_flags.debug_code) {
       // Check that all int32/uint32 inputs are zero extended
+      bool is_loop = state.has_block() && state.block()->is_loop();
+      int input_num_base_1 = 0;
       for (Input& input : *node) {
+        ++input_num_base_1;
         ValueRepresentation rep =
             input.node()->properties().value_representation();
         if (rep == ValueRepresentation::kInt32 ||
             rep == ValueRepresentation::kUint32) {
+          if (is_loop && std::is_same_v<NodeT, Phi> &&
+              input_num_base_1 == node->input_count()) {
+            // Skip the loop backedge
+            continue;
+          }
           // TODO(leszeks): Ideally we'd check non-register inputs too, but
           // AssertZeroExtended needs the scratch register, so we'd have to do
           // some manual push/pop here to free up another register.
           if (input.IsGeneralRegister()) {
-            __ AssertZeroExtended(ToRegister(input));
+            __ movl(kScratchRegister, Immediate(kMaxUInt32));  // zero-extended
+            __ cmpq(ToRegister(input), kScratchRegister);
+            Label L;
+            __ j(below_equal, &L, Label::kNear);
+            __ int3();
+            // Control will not return here.
+            __ bind(&L);
+
+            //__ AssertZeroExtended(ToRegister(input));
           }
         }
       }
@@ -750,8 +766,14 @@ class MaglevCodeGeneratingNodeProcessor {
              << graph_labeller()->NodeId(phi) << ")";
           __ RecordComment(ss.str());
         }
-        register_moves.RecordMove(node, source, target);
-        if (target.IsAnyRegister()) {
+        if (phi->repr() == PhiRepresentation::kFloat64) {
+          double_register_moves.RecordMove(node, source, target);
+        } else {
+          register_moves.RecordMove(node, source, target);
+        }
+        if (target.IsAnyRegister() &&
+            phi->repr() != PhiRepresentation::kFloat64) {
+          // TODO: record double regs set by phis?
           registers_set_by_phis.set(target.GetRegister());
         }
       }
