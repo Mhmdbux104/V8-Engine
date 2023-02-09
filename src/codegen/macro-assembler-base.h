@@ -70,6 +70,7 @@ class V8_EXPORT_PRIVATE MacroAssemblerBase : public Assembler {
   // Corresponds to: destination = [kRootRegister + offset].
   virtual void LoadRootRelative(Register destination, int32_t offset) = 0;
 
+  // Returns true if the compressed ptr of a root can be embedded as a constant
   static bool CanBeImmediate(RootIndex index, Isolate* isolate);
   bool CanBeImmediate(RootIndex index) {
     return CanBeImmediate(index, isolate_);
