@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e007b1_0eabb4c9",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-09T15:28:58Z",
+      "side": 1,
+      "message": "There is some similarity, but also differences:\n- I don\u0027t think we can `memcpy` from an initializer list?\n- We certainly can\u0027t std::move from another vector when we\u0027re copying.\n\nSo I don\u0027t see how these can be unified.",
+      "parentUuid": "ac03b699_bbd16688",
+      "revId": "7a7f6bfee95a11bf234c2015c496fb310f491534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa867d31_c17f9d28",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-10-28T13:40:26Z",
       "side": 1,
       "message": "I think we should have a method that copies elements, using either `memcpy` or copy assignment or destruction plus copy construction. There seem to be multiple places where we could call this.",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 7
+      },
+      "revId": "7a7f6bfee95a11bf234c2015c496fb310f491534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda1d7f9_02838e2a",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-09T15:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa867d31_c17f9d28",
       "range": {
         "startLine": 301,
         "startChar": 0,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e35d363_5d1144b2",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-09T15:28:58Z",
+      "side": 1,
+      "message": "The full logic is difficult to share, because this is the one place where we need to iterate backwards. I\u0027ve found a way to share the code for the per-element operations though.",
+      "parentUuid": "ca57c98a_565a3fb6",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 7
+      },
+      "revId": "7a7f6bfee95a11bf234c2015c496fb310f491534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "428bf8c9_bdb6ae6f",
@@ -111,6 +177,24 @@
       "writtenOn": "2022-10-28T13:40:26Z",
       "side": 1,
       "message": "nit: make this a reference and save the last line (653).",
+      "revId": "7a7f6bfee95a11bf234c2015c496fb310f491534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1267964_c4e46b47",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-09T15:28:58Z",
+      "side": 1,
+      "message": "Obsolete.",
+      "parentUuid": "428bf8c9_bdb6ae6f",
       "revId": "7a7f6bfee95a11bf234c2015c496fb310f491534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

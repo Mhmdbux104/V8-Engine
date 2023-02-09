@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a268fc0_f70d5caf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-09T15:28:58Z",
+      "side": 1,
+      "message": "This is ready for another look.\n\nI\u0027ve introduced shared helpers for the low-level operations, which didn\u0027t really reduce the overall line count, but does avoid some duplication, and makes the code more readable IMO.\nI\u0027ve also added tests for the non-trivial operations, which was both annoying and useful because it flushed out several places where not all kinds of `T` were supported properly. Thankfully, the aforementioned shared helpers made it reasonably easy to fix that.",
+      "revId": "3ce433506a2c988dc3e22fad98928ef836652442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26322510_17a14c0b",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-09T15:28:58Z",
+      "side": 1,
+      "message": "If you can think of another way to accomplish this, let me know. I\u0027ve tried templatizing this whole set of helpers, but couldn\u0027t find a good way to switch between `T* src` (for moving) and `const T* src` (for copying) then.",
+      "range": {
+        "startLine": 390,
+        "startChar": 8,
+        "endLine": 390,
+        "endChar": 25
+      },
+      "revId": "3ce433506a2c988dc3e22fad98928ef836652442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a5e3f6_81869b30",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-09T15:28:58Z",
+      "side": 1,
+      "message": "self-review: `#undef EMIT_TRIVIAL_CASE` here.\n\n(Will batch that up with addressing any other review comments.)",
+      "range": {
+        "startLine": 425,
+        "startChar": 2,
+        "endLine": 425,
+        "endChar": 3
+      },
+      "revId": "3ce433506a2c988dc3e22fad98928ef836652442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
