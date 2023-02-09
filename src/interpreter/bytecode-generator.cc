@@ -4606,6 +4606,14 @@ void BytecodeGenerator::BuildAssignment(
 void BytecodeGenerator::VisitAssignment(Assignment* expr) {
   AssignmentLhsData lhs_data = PrepareAssignmentLhs(expr->target());
 
+  if (expr->need_early_checking() && is_strict(language_mode())) {
+    // This operation checks illegal assignments to the unresolvables.
+    // E.g. x = this.x = 10;
+    // The value loaded to the accumulator will be overwritten
+    // by the next operation.
+    VariableProxy* proxy = expr->target()->AsVariableProxy();
+    BuildVariableLoad(proxy->var(), proxy->hole_check_mode());
+  }
   VisitForAccumulatorValue(expr->value());
 
   builder()->SetExpressionPosition(expr);
