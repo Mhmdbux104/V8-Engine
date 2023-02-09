@@ -2056,6 +2056,17 @@ class Assignment : public Expression {
         LookupHoistingModeField::update(bit_field_, static_cast<bool>(mode));
   }
 
+  // The assignment has a variable proxy on the left of '=' and
+  // another assignment on the right, thus the variable proxy
+  // may need to be checked in advance.
+  // E.g. x = this.x = 0.
+  bool need_early_checking() const {
+    return NeedEarlyCheckingField::decode(bit_field_);
+  }
+  void set_need_early_checking(bool mode) {
+    bit_field_ = NeedEarlyCheckingField::update(bit_field_, mode);
+  }
+
  protected:
   Assignment(NodeType type, Token::Value op, Expression* target,
              Expression* value, int pos);
@@ -2066,6 +2077,7 @@ class Assignment : public Expression {
 
   using TokenField = Expression::NextBitField<Token::Value, 7>;
   using LookupHoistingModeField = TokenField::Next<bool, 1>;
+  using NeedEarlyCheckingField = LookupHoistingModeField::Next<bool, 1>;
 
   Expression* target_;
   Expression* value_;
@@ -3198,13 +3210,19 @@ class AstNodeFactory final {
     DCHECK_NOT_NULL(target);
     DCHECK_NOT_NULL(value);
 
+    bool needs_early_checking = false;
     if (op != Token::INIT && target->IsVariableProxy()) {
       target->AsVariableProxy()->set_is_assigned();
+      needs_early_checking = true;
     }
 
+    needs_early_checking &= value->IsAssignment();
+
     if (op == Token::ASSIGN || op == Token::INIT) {
-      return zone_->New<Assignment>(AstNode::kAssignment, op, target, value,
-                                    pos);
+      Assignment* res =
+          zone_->New<Assignment>(AstNode::kAssignment, op, target, value, pos);
+      res->set_need_early_checking(needs_early_checking);
+      return res;
     } else {
       return zone_->New<CompoundAssignment>(
           op, target, value, pos,
