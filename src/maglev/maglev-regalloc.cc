@@ -471,16 +471,29 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
         // a DCHECK.
         if (!phi->has_valid_live_range()) continue;
         if (phi->result().operand().IsAllocated()) continue;
-        // We assume that Phis are always tagged, and so are always allocated
-        // in a general register.
-        if (!general_registers_.UnblockedFreeIsEmpty()) {
-          compiler::AllocatedOperand allocation =
-              general_registers_.AllocateRegister(phi);
-          phi->result().SetAllocated(allocation);
-          if (v8_flags.trace_maglev_regalloc) {
-            printing_visitor_->Process(phi, ProcessingState(block_it_));
-            printing_visitor_->os()
-                << "phi (new reg) " << phi->result().operand() << std::endl;
+        if (phi->repr() == PhiRepresentation::kFloat64) {
+          // We'll use a double register.
+          if (!double_registers_.UnblockedFreeIsEmpty()) {
+            compiler::AllocatedOperand allocation =
+                double_registers_.AllocateRegister(phi);
+            phi->result().SetAllocated(allocation);
+            if (v8_flags.trace_maglev_regalloc) {
+              printing_visitor_->Process(phi, ProcessingState(block_it_));
+              printing_visitor_->os()
+                  << "phi (new reg) " << phi->result().operand() << std::endl;
+            }
+          }
+        } else {
+          // We'll use a general purpose register for this Phi.
+          if (!general_registers_.UnblockedFreeIsEmpty()) {
+            compiler::AllocatedOperand allocation =
+                general_registers_.AllocateRegister(phi);
+            phi->result().SetAllocated(allocation);
+            if (v8_flags.trace_maglev_regalloc) {
+              printing_visitor_->Process(phi, ProcessingState(block_it_));
+              printing_visitor_->os()
+                  << "phi (new reg) " << phi->result().operand() << std::endl;
+            }
           }
         }
       }
@@ -513,6 +526,8 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
 
     node_it_ = block->nodes().begin();
     for (; node_it_ != block->nodes().end(); ++node_it_) {
+      if ((*node_it_)->is_dead()) continue;
+      // TODO: skip conversion nodes with no uses.
       AllocateNode(*node_it_);
     }
     AllocateControlNode(block->control_node(), block);
