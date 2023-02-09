@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e3adad_59d9f934",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-09T10:46:26Z",
+      "side": 1,
+      "message": "Awesome! I think this makes it a lot better to understand. LGTM",
+      "revId": "fb873df50aecb0558e2fb6047c932ac76cd54856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
