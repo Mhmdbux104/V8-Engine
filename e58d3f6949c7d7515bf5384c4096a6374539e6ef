@@ -16,6 +16,29 @@
       "message": "These should complete the list of all the tests that have occasionally failed on the CSS bot, since it turned green on 7/12/22 until today (with the exception of a few that failed when we were scanning stacks of client isolates during a shared GC). I checked that they are indeed expected to fail with CSS; the reasons for each are in the commit message.",
       "revId": "e58d3f6949c7d7515bf5384c4096a6374539e6ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "445ed787_038bd6fa",
+        "filename": "test/cctest/heap/test-concurrent-allocation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-09T15:30:56Z",
+      "side": 1,
+      "message": "For this file: Shouldn\u0027t we merely increase the limit here? The test does not check whether some concrete object X was reclaimed but merely whether GC works, no?",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 51
+      },
+      "revId": "e58d3f6949c7d7515bf5384c4096a6374539e6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
