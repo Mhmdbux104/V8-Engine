@@ -22,6 +22,10 @@
 #include "src/heap/cppgc/stats-collector.h"
 #include "src/heap/cppgc/sweeper.h"
 
+#if defined(V8_OS_MACOS) || defined(V8_OS_LINUX)
+#include "sys/mman.h"
+#endif  // defined(V8_OS_MACOS) || defined(V8_OS_LINUX)
+
 namespace cppgc {
 namespace internal {
 
@@ -198,6 +202,9 @@ bool ObjectAllocator::TryExpandAndRefillLinearAllocationBuffer(
   ReplaceLinearAllocationBuffer(space, stats_collector_,
                                 new_page->PayloadStart(),
                                 new_page->PayloadSize());
+#if defined(V8_OS_MACOS) || defined(V8_OS_LINUX)
+  ::madvise(new_page->PayloadStart(), new_page->PayloadSize(), MADV_WILLNEED);
+#endif  // defined(V8_OS_MACOS) || defined(V8_OS_LINUX)
   return true;
 }
 
