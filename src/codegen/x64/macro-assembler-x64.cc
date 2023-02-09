@@ -164,7 +164,7 @@ Operand MacroAssembler::RootAsOperand(RootIndex index) {
 }
 
 void MacroAssembler::LoadTaggedRoot(Register destination, RootIndex index) {
-  if (V8_STATIC_ROOTS_BOOL && RootsTable::IsReadOnly(index)) {
+  if (CanBeImmediate(index)) {
     movq(destination, Immediate(ReadOnlyRootPtr(index)));
     return;
   }
@@ -173,7 +173,7 @@ void MacroAssembler::LoadTaggedRoot(Register destination, RootIndex index) {
 }
 
 void MacroAssembler::LoadRoot(Register destination, RootIndex index) {
-  if (V8_STATIC_ROOTS_BOOL && RootsTable::IsReadOnly(index)) {
+  if (CanBeImmediate(index)) {
     DecompressTagged(destination, ReadOnlyRootPtr(index));
     return;
   }
@@ -187,7 +187,7 @@ void MacroAssembler::PushRoot(RootIndex index) {
 }
 
 void MacroAssembler::CompareRoot(Register with, RootIndex index) {
-  if (V8_STATIC_ROOTS_BOOL && RootsTable::IsReadOnly(index)) {
+  if (CanBeImmediate(index)) {
     cmp_tagged(with, Immediate(ReadOnlyRootPtr(index)));
     return;
   }
@@ -202,7 +202,7 @@ void MacroAssembler::CompareRoot(Register with, RootIndex index) {
 }
 
 void MacroAssembler::CompareRoot(Operand with, RootIndex index) {
-  if (V8_STATIC_ROOTS_BOOL && RootsTable::IsReadOnly(index)) {
+  if (CanBeImmediate(index)) {
     cmp_tagged(with, Immediate(ReadOnlyRootPtr(index)));
     return;
   }
