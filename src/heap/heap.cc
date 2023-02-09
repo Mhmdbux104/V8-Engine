@@ -3245,8 +3245,18 @@ bool Heap::CanMoveObjectStart(HeapObject object) {
     return false;
   }
 
-  // We can move the object start if the page was already swept.
-  return Page::FromHeapObject(object)->SweepingDone();
+  // Concurrent marking does not support moving object starts without snapshot
+  // protocol.
+  //
+  // TODO(v8:13726): This can be improved via racefully reading the contents in
+  // the marker at the cost of some complexity.
+  if (incremental_marking()->IsMarking()) return false;
+
+  // Concurrent sweeper does not support moving object starts. It assumes that
+  // markbits (black regions) and object starts are matching up.
+  if (!Page::FromHeapObject(object)->SweepingDone()) return false;
+
+  return true;
 }
 
 bool Heap::IsImmovable(HeapObject object) {
