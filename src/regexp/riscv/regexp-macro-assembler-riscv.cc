@@ -36,10 +36,11 @@ namespace internal {
  *
  *                                                                              kStackFrameHeader
  *  --- sp when called ---
- *  - fp[72]  ra                 Return from RegExp code (ra).                  kReturnAddress
- *  - fp[64]  s9, old-fp         Old fp, callee saved(s9).
- *  - fp[0..63]  fp..s7          Callee-saved registers fp..s7.
+ *  - fp[16..63]  s1..s7            Callee-saved registers s1..s7.
+ *  - fp[8]      ra                 Return from the RegExp code.................kReturnAddress
+ *  - fp[0]      fp                 Old frame pointer.
  *  --- frame pointer ----
+ *  - fp[-8]  frame marker
  *  - fp[-8]  Isolate* isolate   (address of the current isolate)               kIsolate
  *  - fp[-16] direct_call        (1 = direct call from JS, 0 = from runtime)    kDirectCall
  *  - fp[-24] output_size (may fit multiple sets of matches)                    kNumOutputRegisters
@@ -83,15 +84,13 @@ namespace internal {
 
 #define __ ACCESS_MASM(masm_)
 
-const int RegExpMacroAssemblerRISCV::kRegExpCodeSize;
-
 RegExpMacroAssemblerRISCV::RegExpMacroAssemblerRISCV(Isolate* isolate,
                                                      Zone* zone, Mode mode,
                                                      int registers_to_save)
     : NativeRegExpMacroAssembler(isolate, zone),
       masm_(std::make_unique<MacroAssembler>(
           isolate, CodeObjectRequired::kYes,
-          NewAssemblerBuffer(kRegExpCodeSize))),
+          NewAssemblerBuffer(kInitialBufferSize))),
       no_root_array_scope_(masm_.get()),
       mode_(mode),
       num_registers_(registers_to_save),
@@ -672,7 +671,7 @@ Handle<HeapObject> RegExpMacroAssemblerRISCV::GetCode(Handle<String> source) {
     // Order here should correspond to order of offset constants in header file.
     // TODO(plind): we save fp..s11, but ONLY use s3 here - use the regs
     // or dont save.
-    RegList registers_to_retain = {fp, s1, s2, s3, s4,
+    RegList registers_to_retain = {s1, s2, s3, s4,
                                    s5, s6, s7, s8 /*, s9, s10, s11*/};
     DCHECK(registers_to_retain.Count() == kNumCalleeRegsToRetain);
 
@@ -689,15 +688,14 @@ Handle<HeapObject> RegExpMacroAssemblerRISCV::GetCode(Handle<String> source) {
     //             Isolate* isolate,          // a7
     //             Address regexp);           // on the stack
     RegList argument_registers = {a0, a1, a2, a3, a4, a5, a6, a7};
-
+    // __ Debug(TRACE_ENABLE | LOG_TRACE);
     // According to MultiPush implementation, registers will be pushed in the
     // order of ra, fp, then s8, ..., s1, and finally a7,...a0
-    __ MultiPush(RegList{ra} | registers_to_retain | argument_registers);
+    __ MultiPush(registers_to_retain);
 
-    // Set frame pointer in space for it if this is not a direct call
-    // from generated code.
-    __ AddWord(frame_pointer(), sp,
-               Operand(argument_registers.Count() * kSystemPointerSize));
+    static_assert(kFrameTypeOffset == kFramePointer - kSystemPointerSize);
+    __ EnterFrame(StackFrame::IRREGEXP);
+    __ MultiPush(argument_registers);
 
     static_assert(kSuccessfulCaptures == kInputString - kSystemPointerSize);
     __ mv(a0, zero_reg);
@@ -908,11 +906,10 @@ Handle<HeapObject> RegExpMacroAssemblerRISCV::GetCode(Handle<String> source) {
     // Restore the original regexp stack pointer value (effectively, pop the
     // stored base pointer).
     PopRegExpBasePointer(backtrack_stackpointer(), a1);
-    // Skip sp past regexp registers and local variables..
-    __ mv(sp, frame_pointer());
+    __ LeaveFrame(StackFrame::IRREGEXP);
 
     // Restore registers fp..s11 and return (restoring ra to pc).
-    __ MultiPop(registers_to_retain | ra);
+    __ MultiPop(registers_to_retain);
 
     __ Ret();
 

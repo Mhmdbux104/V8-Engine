@@ -97,47 +97,56 @@ class V8_EXPORT_PRIVATE RegExpMacroAssemblerRISCV
 
  private:
   // Offsets from frame_pointer() of function parameters and stored registers.
-  static const int kFramePointer = 0;
+  static constexpr int kFramePointer = 0;
 
   // Above the frame pointer - Stored registers and stack passed parameters.
   // Registers s1 to s8, fp, and ra.
-  static const int kStoredRegisters = kFramePointer;
+  static constexpr int kStoredRegisters = kFramePointer;
   // Return address (stored from link register, read into pc on return).
 
-  // This 9 is 8 s-regs (s1..s8) plus fp.
-  static const int kNumCalleeRegsToRetain = 9;
-  static const int kReturnAddress =
-      kStoredRegisters + kNumCalleeRegsToRetain * kSystemPointerSize;
+  // This 8 is 8 s-regs (s1..s8).
+  static constexpr int kNumCalleeRegsToRetain = 8;
+  static constexpr int kReturnAddress = kFramePointer + kSystemPointerSize;
 
   // Stack frame header.
-  static const int kStackFrameHeader = kReturnAddress;
+  static constexpr int kStackFrameHeader =
+      kReturnAddress + kNumCalleeRegsToRetain * kSystemPointerSize;
+  // Below the frame pointer - the stack frame type marker and locals.
+  static constexpr int kFrameTypeOffset = kFramePointer - kSystemPointerSize;
+  static_assert(kFrameTypeOffset ==
+                CommonFrameConstants::kContextOrFrameTypeOffset);
+  static constexpr int kPaddingAfterFrameType = kSystemPointerSize;
   // Below the frame pointer.
   // Register parameters stored by setup code.
-  static const int kIsolate = kFramePointer - kSystemPointerSize;
-  static const int kDirectCall = kIsolate - kSystemPointerSize;
-  static const int kNumOutputRegisters = kDirectCall - kSystemPointerSize;
-  static const int kRegisterOutput = kNumOutputRegisters - kSystemPointerSize;
-  static const int kInputEnd = kRegisterOutput - kSystemPointerSize;
-  static const int kInputStart = kInputEnd - kSystemPointerSize;
-  static const int kStartIndex = kInputStart - kSystemPointerSize;
-  static const int kInputString = kStartIndex - kSystemPointerSize;
+  static constexpr int kIsolate = kFrameTypeOffset - kSystemPointerSize;
+  static constexpr int kDirectCall = kIsolate - kSystemPointerSize;
+  static constexpr int kNumOutputRegisters = kDirectCall - kSystemPointerSize;
+  static constexpr int kRegisterOutput =
+      kNumOutputRegisters - kSystemPointerSize;
+  static constexpr int kInputEnd = kRegisterOutput - kSystemPointerSize;
+  static constexpr int kInputStart = kInputEnd - kSystemPointerSize;
+  static constexpr int kStartIndex = kInputStart - kSystemPointerSize;
+  static constexpr int kInputString = kStartIndex - kSystemPointerSize;
   // When adding local variables remember to push space for them in
   // the frame in GetCode.
-  static const int kSuccessfulCaptures = kInputString - kSystemPointerSize;
-  static const int kStringStartMinusOne =
+
+  static constexpr int kSuccessfulCaptures = kInputString - kSystemPointerSize;
+  static constexpr int kStringStartMinusOne =
       kSuccessfulCaptures - kSystemPointerSize;
-  static const int kBacktrackCount = kStringStartMinusOne - kSystemPointerSize;
+  static constexpr int kBacktrackCount =
+      kStringStartMinusOne - kSystemPointerSize;
   // Stores the initial value of the regexp stack pointer in a
   // position-independent representation (in case the regexp stack grows and
   // thus moves).
-  static const int kRegExpStackBasePointer =
+  static constexpr int kRegExpStackBasePointer =
       kBacktrackCount - kSystemPointerSize;
   static constexpr int kNumberOfStackLocals = 4;
   // First register address. Following registers are below it on the stack.
-  static const int kRegisterZero = kRegExpStackBasePointer - kSystemPointerSize;
+  static constexpr int kRegisterZero =
+      kRegExpStackBasePointer - kSystemPointerSize;
 
   // Initial size of code buffer.
-  static const int kRegExpCodeSize = 1024;
+  static constexpr int kInitialBufferSize = 1024;
 
   void PushCallerSavedRegisters();
   void PopCallerSavedRegisters();
