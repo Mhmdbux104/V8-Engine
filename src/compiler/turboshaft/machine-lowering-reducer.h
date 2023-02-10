@@ -44,6 +44,7 @@ class MachineLoweringReducer : public Next {
     // TODO(nicohartmann@): Consider type information once we have that.
     switch (input_assumptions) {
       case IsObjectOp::InputAssumptions::kNone:
+      case IsObjectOp::InputAssumptions::kUnboxedNumber:
         return true;
       case IsObjectOp::InputAssumptions::kHeapObject:
       case IsObjectOp::InputAssumptions::kBigInt:
@@ -112,6 +113,33 @@ class MachineLoweringReducer : public Next {
           GOTO_IF(min_check, done, __ Word32Constant(1));
 
           GOTO(done, __ Word32Constant(0));
+        }
+
+        BIND(done, result);
+        return result;
+      }
+      case IsObjectOp::Kind::kNaN: {
+        Label<Word32> done(this);
+
+        if (input_assumptions == IsObjectOp::InputAssumptions::kUnboxedNumber) {
+          GOTO(done, NumberIsNaN(input));
+        } else {
+          if (NeedsHeapObjectCheck(input_assumptions)) {
+            // Check for Smi, Smis are never NaN.
+            OpIndex is_smi = __ IsSmiTagged(input);
+            GOTO_IF(is_smi, done, __ Word32Constant(0));
+          }
+
+          // Check for HeapNumber.
+          OpIndex map = LoadField(input, AccessBuilder::ForMap());
+          OpIndex is_heap_number_map =
+              __ TaggedEqual(map, __ HeapConstant(factory_->heap_number_map()));
+          GOTO_IF_NOT(is_heap_number_map, done, __ Word32Constant(0));
+
+          // Load HeapNumber value.
+          OpIndex number_value =
+              LoadField(input, AccessBuilder::ForHeapNumberValue());
+          GOTO(done, NumberIsNaN(number_value));
         }
 
         BIND(done, result);
@@ -270,6 +298,12 @@ class MachineLoweringReducer : public Next {
     }
     return bigint;
   }
+
+  OpIndex NumberIsNaN(OpIndex number) {
+    OpIndex diff = __ Float64Equal(number, number);
+    return __ Word32Equal(diff, __ Word32Constant(0));
+  }
+  // TODO(mslekova): add NumberIsMinusZero
 
   Factory* factory_;
 };
