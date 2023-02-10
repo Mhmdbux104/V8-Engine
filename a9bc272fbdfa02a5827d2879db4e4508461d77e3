@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de8c81d_5cb734ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-02-10T14:59:22Z",
+      "side": 1,
+      "message": "Hi Nico \u0026 Tobias, this CL is porting the IsNaN operations on top of the new infrastructure. Ptal, thanks!",
+      "revId": "a9bc272fbdfa02a5827d2879db4e4508461d77e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
