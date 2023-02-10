@@ -601,6 +601,8 @@ std::ostream& operator<<(std::ostream& os, IsObjectOp::Kind kind) {
       return os << "BigInt";
     case IsObjectOp::Kind::kBigInt64:
       return os << "BigInt64";
+    case IsObjectOp::Kind::kNaN:
+      return os << "NaN";
   }
 }
 
@@ -613,6 +615,8 @@ std::ostream& operator<<(std::ostream& os,
       return os << "HeapObject";
     case IsObjectOp::InputAssumptions::kBigInt:
       return os << "BigInt";
+    case IsObjectOp::InputAssumptions::kUnboxedNumber:
+      return os << "Number";
   }
 }
 
