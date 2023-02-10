@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49dc1789_4173c51b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-10T13:32:19Z",
+      "side": 1,
+      "message": "PTAL, sorry for the micro refactor, but this was part of another CL, that I decided to split off and I think it still makes sense to change it...",
+      "revId": "13204a56d01aa4c8eb2729da9d76f2041f4daacc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
