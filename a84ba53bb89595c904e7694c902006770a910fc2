@@ -88,6 +88,24 @@
       "parentUuid": "d361f287_74b199b4",
       "revId": "a84ba53bb89595c904e7694c902006770a910fc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec7f40a_18ec3c81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-10T15:42:29Z",
+      "side": 1,
+      "message": "I guess I could check IsFrozen directly. Right now I just have tests that check that the objects *act* like they are frozen (not extensible and properties are read-only).\n\nThe problem I\u0027m having is that they seem to be materialized *before* the deep freeze. I haven\u0027t found a way to create them that doesn\u0027t also materialize them...",
+      "parentUuid": "5534e8eb_6b0f2b5a",
+      "revId": "a84ba53bb89595c904e7694c902006770a910fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
