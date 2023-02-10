@@ -5124,10 +5124,15 @@ class Phi : public ValueNodeT<Phi> {
   using List = base::ThreadedList<Phi>;
 
   // TODO(jgruber): More intuitive constructors, if possible.
-  Phi(uint64_t bitfield, interpreter::Register owner, int merge_offset)
-      : Base(bitfield), owner_(owner), merge_offset_(merge_offset) {}
+  Phi(uint64_t bitfield, const MaglevCompilationUnit& unit,
+      interpreter::Register owner, int merge_offset)
+      : Base(bitfield),
+        unit_(unit),
+        owner_(owner),
+        merge_offset_(merge_offset) {}
 
   interpreter::Register owner() const { return owner_; }
+  const MaglevCompilationUnit& unit() const { return unit_; }
   int merge_offset() const { return merge_offset_; }
 
   using Node::reduce_input_count;
@@ -5143,6 +5148,7 @@ class Phi : public ValueNodeT<Phi> {
  private:
   Phi** next() { return &next_; }
 
+  const MaglevCompilationUnit& unit_;
   const interpreter::Register owner_;
   Phi* next_ = nullptr;
   const int merge_offset_;

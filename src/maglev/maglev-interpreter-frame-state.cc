@@ -96,7 +96,7 @@ MergePointInterpreterFrameState* MergePointInterpreterFrameState::NewForLoop(
       info, [&](ValueNode*& entry, interpreter::Register reg) {
         entry = nullptr;
         if (assignments.ContainsParameter(reg.ToParameterIndex())) {
-          entry = state->NewLoopPhi(info.zone(), reg, merge_offset);
+          entry = state->NewLoopPhi(info, reg, merge_offset);
         } else if (state->is_resumable_loop()) {
           // Copy initial values out of the start state.
           entry = start_state.get(reg);
@@ -112,13 +112,13 @@ MergePointInterpreterFrameState* MergePointInterpreterFrameState::NewForLoop(
     // do have different nodes to set the context across resume points. Create a
     // phi for them.
     frame_state.context(info) = state->NewLoopPhi(
-        info.zone(), interpreter::Register::current_context(), merge_offset);
+        info, interpreter::Register::current_context(), merge_offset);
   }
   frame_state.ForEachLocal(
       info, [&](ValueNode*& entry, interpreter::Register reg) {
         entry = nullptr;
         if (assignments.ContainsLocal(reg.index())) {
-          entry = state->NewLoopPhi(info.zone(), reg, merge_offset);
+          entry = state->NewLoopPhi(info, reg, merge_offset);
         }
       });
   DCHECK(!frame_state.liveness()->AccumulatorIsLive());
@@ -143,17 +143,17 @@ MergePointInterpreterFrameState::NewForCatchBlock(
   // StraightForwardRegisterAllocator::AllocateRegisters.
   if (frame_state.liveness()->AccumulatorIsLive()) {
     frame_state.accumulator(unit) = state->NewExceptionPhi(
-        zone, interpreter::Register::virtual_accumulator(), handler_offset);
+        unit, interpreter::Register::virtual_accumulator(), handler_offset);
   }
   frame_state.ForEachParameter(
       unit, [&](ValueNode*& entry, interpreter::Register reg) {
-        entry = state->NewExceptionPhi(zone, reg, handler_offset);
+        entry = state->NewExceptionPhi(unit, reg, handler_offset);
       });
   frame_state.context(unit) =
-      state->NewExceptionPhi(zone, context_register, handler_offset);
+      state->NewExceptionPhi(unit, context_register, handler_offset);
   frame_state.ForEachLocal(
       unit, [&](ValueNode*& entry, interpreter::Register reg) {
-        entry = state->NewExceptionPhi(zone, reg, handler_offset);
+        entry = state->NewExceptionPhi(unit, reg, handler_offset);
       });
   state->known_node_aspects_ = zone->New<KnownNodeAspects>(zone);
   return state;
@@ -398,7 +398,8 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
   }
 
   Phi* result = merged->TryCast<Phi>();
-  if (result != nullptr && result->merge_offset() == merge_offset) {
+  if (result != nullptr && result->unit() == compilation_unit &&
+      result->merge_offset() == merge_offset) {
     // It's possible that merged == unmerged at this point since loop-phis are
     // not dropped if they are only assigned to themselves in the loop.
     DCHECK_EQ(result->owner(), owner);
@@ -425,8 +426,8 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
   // the frame slot. In that case we only need the inputs for representation
   // selection, and hence could remove duplicate inputs. We'd likely need to
   // attach the interpreter register to the phi in that case?
-  result = Node::New<Phi>(compilation_unit.zone(), predecessor_count_, owner,
-                          merge_offset);
+  result = Node::New<Phi>(compilation_unit.zone(), predecessor_count_,
+                          compilation_unit, owner, merge_offset);
   if (v8_flags.trace_maglev_graph_building) {
     for (int i = 0; i < predecessor_count_; i++) {
       result->set_input(i, nullptr);
@@ -469,7 +470,8 @@ void MergePointInterpreterFrameState::MergeLoopValue(
     KnownNodeAspects& unmerged_aspects, ValueNode* merged, ValueNode* unmerged,
     int merge_offset) {
   Phi* result = merged->TryCast<Phi>();
-  if (result == nullptr || result->merge_offset() != merge_offset) {
+  if (result == nullptr || result->unit() != compilation_unit ||
+      result->merge_offset() != merge_offset) {
     // Not a loop phi, we don't have to do anything.
     return;
   }
@@ -480,10 +482,12 @@ void MergePointInterpreterFrameState::MergeLoopValue(
 }
 
 ValueNode* MergePointInterpreterFrameState::NewLoopPhi(
-    Zone* zone, interpreter::Register reg, int merge_offset) {
+    const MaglevCompilationUnit& unit, interpreter::Register reg,
+    int merge_offset) {
   DCHECK_EQ(predecessors_so_far_, 0);
   // Create a new loop phi, which for now is empty.
-  Phi* result = Node::New<Phi>(zone, predecessor_count_, reg, merge_offset);
+  Phi* result =
+      Node::New<Phi>(unit.zone(), predecessor_count_, unit, reg, merge_offset);
   if (v8_flags.trace_maglev_graph_building) {
     for (int i = 0; i < predecessor_count_; i++) {
       result->set_input(i, nullptr);
@@ -494,7 +498,8 @@ ValueNode* MergePointInterpreterFrameState::NewLoopPhi(
 }
 
 void MergePointInterpreterFrameState::ReducePhiPredecessorCount(
-    interpreter::Register owner, ValueNode* merged, int merge_offset) {
+    const MaglevCompilationUnit& unit, interpreter::Register owner,
+    ValueNode* merged, int merge_offset) {
   // If the merged node is null, this is a pre-created loop header merge
   // frame with null values for anything that isn't a loop Phi.
   if (merged == nullptr) {
@@ -504,7 +509,8 @@ void MergePointInterpreterFrameState::ReducePhiPredecessorCount(
   }
 
   Phi* result = merged->TryCast<Phi>();
-  if (result != nullptr && result->merge_offset() == merge_offset) {
+  if (result != nullptr && result->unit() == unit &&
+      result->merge_offset() == merge_offset) {
     // It's possible that merged == unmerged at this point since loop-phis are
     // not dropped if they are only assigned to themselves in the loop.
     DCHECK_EQ(result->owner(), owner);
