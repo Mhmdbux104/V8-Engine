@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "850dd147_13ba73e5",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-10T06:09:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3faad90_1d43a0cc",
+      "range": {
+        "startLine": 19,
+        "startChar": 29,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "2d7f3452f402bbb2b1dbb30448c75237fb74b927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2ab68f_52e85c76",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-09T15:23:33Z",
       "side": 1,
       "message": "Here and below: We used to have `T::kHeaderSize` for this at some point. We can at least use `HeapObject::kHeaderSize` I think.",
+      "range": {
+        "startLine": 4588,
+        "startChar": 31,
+        "endLine": 4590,
+        "endChar": 0
+      },
+      "revId": "2d7f3452f402bbb2b1dbb30448c75237fb74b927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4044c687_d2db223b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4590,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-10T06:09:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df2ab68f_52e85c76",
       "range": {
         "startLine": 4588,
         "startChar": 31,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ddf559b_ea2440d8",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-10T06:09:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e662594f_8e81208a",
+      "range": {
+        "startLine": 1038,
+        "startChar": 20,
+        "endLine": 1038,
+        "endChar": 21
+      },
+      "revId": "2d7f3452f402bbb2b1dbb30448c75237fb74b927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e96d5321_be83aa7d",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-02-09T15:23:33Z",
       "side": 1,
       "message": "Since I am reading it the 3rd time now: How about a Wasm helper somehwere? :)",
+      "range": {
+        "startLine": 108,
+        "startChar": 34,
+        "endLine": 110,
+        "endChar": 49
+      },
+      "revId": "2d7f3452f402bbb2b1dbb30448c75237fb74b927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0223bb50_a3f90910",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-10T06:09:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e96d5321_be83aa7d",
       "range": {
         "startLine": 108,
         "startChar": 34,
