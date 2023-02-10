@@ -70,6 +70,24 @@
       "parentUuid": "129ecc50_2388f418",
       "revId": "a84ba53bb89595c904e7694c902006770a910fc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5534e8eb_6b0f2b5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-10T08:40:23Z",
+      "side": 1,
+      "message": "you can try exercising them by materializing them after the deep freeze (with `GetOwnPropertyDescriptor` and accessing `get`) and checking if it\u0027s frozen (I think you\u0027ll need to use the internal API for this `JSReceiver::TestIntegrityLevel(isolate, Handle\u003cJSReceiver\u003e::cast(object), FROZEN)`).\n\nIn fact, it would be good to have the various tests include some sort of IsFrozen check on the cases we want to test.",
+      "parentUuid": "d361f287_74b199b4",
+      "revId": "a84ba53bb89595c904e7694c902006770a910fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
