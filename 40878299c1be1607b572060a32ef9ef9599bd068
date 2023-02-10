@@ -34,6 +34,24 @@
       "parentUuid": "99ecee98_45bae1c5",
       "revId": "40878299c1be1607b572060a32ef9ef9599bd068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51bc6bb2_384ebc50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-02-10T16:08:28Z",
+      "side": 1,
+      "message": "It seems we have quite a few of those `NumberIs...` operations (`NumberIsMinusZero`, `NumberIsInteger`, `NumberIsFinite`, ...). I thought about using `FloatUnaryOp` but this one is a `FloatRep -\u003e FloatRep` unary operation it feels again slightly off to misuse that for a `FloatRep -\u003e bool (aka Word32)` operation.\n\nMy proposal: Introduce a `FloatIsOp` that we can use for all those checks on unboxed numbers.",
+      "parentUuid": "c34e5f31_e91e2152",
+      "revId": "40878299c1be1607b572060a32ef9ef9599bd068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
