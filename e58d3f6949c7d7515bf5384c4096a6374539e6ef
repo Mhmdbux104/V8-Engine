@@ -111,6 +111,30 @@
       },
       "revId": "e58d3f6949c7d7515bf5384c4096a6374539e6ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "313933d8_40f630bb",
+        "filename": "test/cctest/heap/test-concurrent-allocation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-10T13:58:34Z",
+      "side": 1,
+      "message": "I agree. It should work regardless of whether CSS is enabled or disabled. CSS should not matter in this case.\nThat\u0027s why I think the benefit of running it with CSS is not necessarily worth fragile tests.\nRegardless, I\u0027m happy to go with either solution.",
+      "parentUuid": "b77dd76a_de54ea72",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 51
+      },
+      "revId": "e58d3f6949c7d7515bf5384c4096a6374539e6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
