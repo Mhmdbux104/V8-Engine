@@ -534,6 +534,11 @@ GarbageCollector Heap::SelectGarbageCollector(AllocationSpace space,
     return GarbageCollector::MARK_COMPACTOR;
   }
 
+  if (ShouldReduceMemory()) {
+    *reason = "Memory reducing GC requested";
+    return GarbageCollector::MARK_COMPACTOR;
+  }
+
   DCHECK(!v8_flags.single_generation);
   DCHECK(!v8_flags.gc_global);
   // Default
