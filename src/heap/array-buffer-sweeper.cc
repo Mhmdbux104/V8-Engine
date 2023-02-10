@@ -156,6 +156,8 @@ void ArrayBufferSweeper::RequestSweep(SweepingType type) {
   if (young_.IsEmpty() && (old_.IsEmpty() || type == SweepingType::kYoung))
     return;
 
+  DCHECK_IMPLIES(type == SweepingType::kYoung, !heap_->ShouldReduceMemory());
+
   Prepare(type);
   if (!heap_->IsTearingDown() && !heap_->ShouldReduceMemory() &&
       v8_flags.concurrent_array_buffer_sweeping) {
