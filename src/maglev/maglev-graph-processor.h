@@ -45,7 +45,9 @@ class GraphProcessor;
 
 class ProcessingState {
  public:
-  explicit ProcessingState(BlockConstIterator block_it) : block_it_(block_it) {}
+  explicit ProcessingState(BlockConstIterator block_it,
+                           bool block_it_is_valid = true)
+      : block_it_(block_it), block_it_is_valid_(block_it_is_valid) {}
 
   // Disallow copies, since the underlying frame states stay mutable.
   ProcessingState(const ProcessingState&) = delete;
@@ -54,8 +56,11 @@ class ProcessingState {
   BasicBlock* block() const { return *block_it_; }
   BasicBlock* next_block() const { return *(block_it_ + 1); }
 
+  bool has_block() const { return block_it_is_valid_; }
+
  private:
   BlockConstIterator block_it_;
+  bool block_it_is_valid_;
 };
 
 template <typename NodeProcessor>
@@ -67,6 +72,7 @@ class GraphProcessor {
 
   void ProcessGraph(Graph* graph) {
     graph_ = graph;
+    block_it_is_valid_ = false;
 
     node_processor_.PreProcessGraph(graph);
 
@@ -98,6 +104,8 @@ class GraphProcessor {
       USE(address);
     }
 
+    block_it_is_valid_ = true;
+
     for (block_it_ = graph->begin(); block_it_ != graph->end(); ++block_it_) {
       BasicBlock* block = *block_it_;
 
@@ -124,10 +132,15 @@ class GraphProcessor {
   NodeProcessor& node_processor() { return node_processor_; }
   const NodeProcessor& node_processor() const { return node_processor_; }
 
+  void set_visit_dead_nodes(bool val) { visit_dead_nodes_ = val; }
+
  private:
-  ProcessingState GetCurrentState() { return ProcessingState(block_it_); }
+  ProcessingState GetCurrentState() {
+    return ProcessingState(block_it_, block_it_is_valid_);
+  }
 
   void ProcessNodeBase(NodeBase* node, const ProcessingState& state) {
+    if (!visit_dead_nodes_ && node->is_dead()) return;
     switch (node->opcode()) {
 #define CASE(OPCODE)                                      \
   case Opcode::k##OPCODE:                                 \
@@ -144,7 +157,9 @@ class GraphProcessor {
   NodeProcessor node_processor_;
   Graph* graph_;
   BlockConstIterator block_it_;
+  bool block_it_is_valid_;
   NodeConstIterator node_it_;
+  bool visit_dead_nodes_ = false;
 };
 
 // A NodeProcessor that wraps multiple NodeProcessors, and forwards to each of
