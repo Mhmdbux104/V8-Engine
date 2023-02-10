@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d31b57_9c6cade7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-10T13:26:55Z",
+      "side": 1,
+      "message": "PTAL,\n\nindeed the experiment showed that this is responsible for the observed regressions. But I don\u0027t think it makes sense to keep it.",
+      "revId": "7aebf97caab3569812c040e9678cdb2a2d3e7faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
