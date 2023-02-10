@@ -40,6 +40,7 @@ namespace internal {
  *  - fp[64]  s9, old-fp         Old fp, callee saved(s9).
  *  - fp[0..63]  fp..s7          Callee-saved registers fp..s7.
  *  --- frame pointer ----
+ *  - fp[-8]  frmae marker
  *  - fp[-8]  Isolate* isolate   (address of the current isolate)               kIsolate
  *  - fp[-16] direct_call        (1 = direct call from JS, 0 = from runtime)    kDirectCall
  *  - fp[-24] output_size (may fit multiple sets of matches)                    kNumOutputRegisters
@@ -692,13 +693,15 @@ Handle<HeapObject> RegExpMacroAssemblerRISCV::GetCode(Handle<String> source) {
 
     // According to MultiPush implementation, registers will be pushed in the
     // order of ra, fp, then s8, ..., s1, and finally a7,...a0
-    __ MultiPush(RegList{ra} | registers_to_retain | argument_registers);
+    __ MultiPush(RegList{ra} | registers_to_retain);
 
     // Set frame pointer in space for it if this is not a direct call
     // from generated code.
-    __ AddWord(frame_pointer(), sp,
-               Operand(argument_registers.Count() * kSystemPointerSize));
-
+    __ AddWord(frame_pointer(), sp, Operand(0));
+    static_assert(kFrameTypeOffset == -kSystemPointerSize);
+    __ li(kScratchReg, Operand(StackFrame::TypeToMarker(StackFrame::IRREGEXP)));
+    __ push(kScratchReg);
+    __ MultiPush(argument_registers);
     static_assert(kSuccessfulCaptures == kInputString - kSystemPointerSize);
     __ mv(a0, zero_reg);
     __ push(a0);  // Make room for success counter and initialize it to 0.
