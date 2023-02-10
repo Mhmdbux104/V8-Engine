@@ -2149,6 +2149,7 @@ GCTracer::Scope::ScopeId CollectorScopeId(GarbageCollector collector) {
 void ClearStubCaches(Isolate* isolate) {
   isolate->load_stub_cache()->Clear();
   isolate->store_stub_cache()->Clear();
+  isolate->has_own_property_cache()->Clear();
 
   if (isolate->is_shared_heap_isolate()) {
     isolate->global_safepoint()->IterateClientIsolates([](Isolate* client) {

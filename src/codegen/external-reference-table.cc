@@ -290,6 +290,22 @@ void ExternalReferenceTable::AddStubCache(Isolate* isolate, int* index) {
       index);
   Add(store_stub_cache->map_reference(StubCache::kSecondary).address(), index);
 
+  StubCache* has_own_property_cache = isolate->has_own_property_cache();
+
+  // Stub cache tables
+  Add(has_own_property_cache->key_reference(StubCache::kPrimary).address(),
+      index);
+  Add(has_own_property_cache->value_reference(StubCache::kPrimary).address(),
+      index);
+  Add(has_own_property_cache->map_reference(StubCache::kPrimary).address(),
+      index);
+  Add(has_own_property_cache->key_reference(StubCache::kSecondary).address(),
+      index);
+  Add(has_own_property_cache->value_reference(StubCache::kSecondary).address(),
+      index);
+  Add(has_own_property_cache->map_reference(StubCache::kSecondary).address(),
+      index);
+
   CHECK_EQ(kSizeIsolateIndependent + kExternalReferenceCountIsolateDependent +
                kIsolateAddressReferenceCount + kStubCacheReferenceCount,
            *index);
