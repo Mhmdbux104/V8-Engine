@@ -39,6 +39,30 @@
       },
       "revId": "e58d3f6949c7d7515bf5384c4096a6374539e6ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e90800_b7bd305a",
+        "filename": "test/cctest/heap/test-concurrent-allocation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-02-10T10:22:48Z",
+      "side": 1,
+      "message": "In the theoretically worst case, with CSS there is no guarantee that GC works.\nPractically, increasing the limit to 10MB seems to be sufficient for these tests.\nI\u0027m increasing the limit and re-enabling CSS here.",
+      "parentUuid": "445ed787_038bd6fa",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 51
+      },
+      "revId": "e58d3f6949c7d7515bf5384c4096a6374539e6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
