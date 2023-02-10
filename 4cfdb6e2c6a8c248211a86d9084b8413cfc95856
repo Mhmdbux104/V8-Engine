@@ -16,6 +16,23 @@
       "message": "ping",
       "revId": "4cfdb6e2c6a8c248211a86d9084b8413cfc95856",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05e269c_266f950c",
+        "filename": "src/heap/free-list.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-10T10:04:31Z",
+      "side": 1,
+      "message": "Our allocation path is already quite complex and I am a bit worried about complexity.\n\nWdyt about not touching the free list implementation and just always get the largest free list entry possible from the free list in new space? When limiting the LAB to whatever the allocation observer wants we could choose to not give the remaining memory back to the free list and keep it in a second hidden \"backup\" LAB. The next allocation slow path would first try to use the memory from the backup buffer and would only use the free list if that was used up as well.\n\nIIUC this should get us the same benefits as this CL. This could also work with concurrent allocations.",
+      "revId": "4cfdb6e2c6a8c248211a86d9084b8413cfc95856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
