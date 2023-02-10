@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "61b870499f0c30853dc608872994fffe7afe91a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ecbf72_e1a2c7f4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-10T14:42:37Z",
+      "side": 1,
+      "message": "This is not what I meant: You can still request a ShouldReduceMemory() GC with minor MC. I don\u0027t think we should add the parallel processing complexity though.",
+      "range": {
+        "startLine": 539,
+        "startChar": 11,
+        "endLine": 539,
+        "endChar": 27
+      },
+      "revId": "61b870499f0c30853dc608872994fffe7afe91a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
