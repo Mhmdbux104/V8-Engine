@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ecee98_45bae1c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-02-10T15:13:11Z",
+      "side": 1,
+      "message": "Two comments:\n1.) You could replace the `OpIndex` in the `machine-lowering-reducer.h` with the new `V\u003c\u003e` values.\n2.) My intuition is that we should keep the `IsObjectOp` for objects (tagged inputs) and use a different way for the unboxed double. I don\u0027t have a strong opinion here, but I want to raise this for discussion. Do we even need to generate a specific TS operation for `NumberIsNaN`? We could also just lower it to the corresponding equality operation way earlier? Wdyt?",
+      "revId": "40878299c1be1607b572060a32ef9ef9599bd068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
