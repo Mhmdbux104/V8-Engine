@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8258cedc_5aa77d72",
+        "filename": "src/objects/dictionary.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-10T11:42:41Z",
+      "side": 1,
+      "message": "\"MayHave\" because the flag is currently not changed when properties are deleted (and I am not sure if it is worth it...; I can\u0027t imagine deleting Symbol.toStringTag is common)",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 15
+      },
+      "revId": "19cba2308be3b40d15768a242a10777fce170c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
