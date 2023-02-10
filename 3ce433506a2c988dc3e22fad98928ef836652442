@@ -18,6 +18,121 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cacafb25_35587579",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-10T10:45:25Z",
+      "side": 1,
+      "message": "The `std::move` has no effect because `*it++` has type `const T\u0026`. In general, it is impossible to combine `std::initializer_list` with move semantics, that\u0027s a deficiency of the C++ standard.",
+      "range": {
+        "startLine": 67,
+        "startChar": 49,
+        "endLine": 67,
+        "endChar": 65
+      },
+      "revId": "3ce433506a2c988dc3e22fad98928ef836652442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "998b0253_9a80d5dd",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-10T10:45:25Z",
+      "side": 1,
+      "message": "Self-assignment (`v \u003d v`) can trigger undefined behavior if `!std::is_copy_assignable_v\u003cT\u003e`. The standard library checks for self-assignment, although probably not for this case, as it doesn\u0027t even support assigning with a non-assignable element type.",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 62
+      },
+      "revId": "3ce433506a2c988dc3e22fad98928ef836652442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6cb1c8_383b8f8c",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-10T10:45:25Z",
+      "side": 1,
+      "message": "I wonder if we should allow assignment between vectors of different zones. I would suspect this is rare, and it might make things more confusing, as suddenly the assignment changes the lifetime of the vector content.",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "3ce433506a2c988dc3e22fad98928ef836652442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b93e09_e54e9f73",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-10T10:45:25Z",
+      "side": 1,
+      "message": "How about using `std::fill` / `std::uninitialized_fill` instead?",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 76
+      },
+      "revId": "3ce433506a2c988dc3e22fad98928ef836652442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca08288_c1045fbd",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-10T10:45:25Z",
+      "side": 1,
+      "message": "So we allow 1 past-end access in `at` and `operator[]`? That\u0027s different from `std::vector`, and I don\u0027t think it\u0027s a good idea. We can always use `end()` for this purpose.",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 27
+      },
+      "revId": "3ce433506a2c988dc3e22fad98928ef836652442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "26322510_17a14c0b",
