@@ -521,7 +521,7 @@ class MergePointInterpreterFrameState {
 
     frame_state_.ForEachValue(
         compilation_unit, [&](ValueNode* value, interpreter::Register reg) {
-          ReducePhiPredecessorCount(reg, value, merge_offset);
+          ReducePhiPredecessorCount(compilation_unit, reg, value, merge_offset);
         });
   }
 
@@ -628,7 +628,8 @@ class MergePointInterpreterFrameState {
                         Alternatives::List& per_predecessor_alternatives,
                         int merge_offset);
 
-  void ReducePhiPredecessorCount(interpreter::Register owner, ValueNode* merged,
+  void ReducePhiPredecessorCount(const MaglevCompilationUnit& unit,
+                                 interpreter::Register owner, ValueNode* merged,
                                  int merge_offset);
 
   void MergeLoopValue(MaglevCompilationUnit& compilation_unit,
@@ -637,15 +638,15 @@ class MergePointInterpreterFrameState {
                       KnownNodeAspects& unmerged_aspects, ValueNode* merged,
                       ValueNode* unmerged, int merge_offset);
 
-  ValueNode* NewLoopPhi(Zone* zone, interpreter::Register reg,
-                        int merge_offset);
+  ValueNode* NewLoopPhi(const MaglevCompilationUnit& unit,
+                        interpreter::Register reg, int merge_offset);
 
-  ValueNode* NewExceptionPhi(Zone* zone, interpreter::Register reg,
-                             int handler_offset) {
+  ValueNode* NewExceptionPhi(const MaglevCompilationUnit& unit,
+                             interpreter::Register reg, int handler_offset) {
     DCHECK_EQ(predecessors_so_far_, 0);
     DCHECK_EQ(predecessor_count_, 0);
     DCHECK_NULL(predecessors_);
-    Phi* result = Node::New<Phi>(zone, 0, reg, handler_offset);
+    Phi* result = Node::New<Phi>(unit.zone(), 0, unit, reg, handler_offset);
     phis_.Add(result);
     return result;
   }

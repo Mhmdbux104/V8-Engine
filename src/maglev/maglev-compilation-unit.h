@@ -39,6 +39,10 @@ class MaglevCompilationUnit : public ZoneObject {
                         const MaglevCompilationUnit* caller,
                         compiler::JSFunctionRef function);
 
+  inline bool operator==(const MaglevCompilationUnit& other) const {
+    return this == &other;
+  }
+
   MaglevCompilationInfo* info() const { return info_; }
   const MaglevCompilationUnit* caller() const { return caller_; }
   compiler::JSHeapBroker* broker() const;
