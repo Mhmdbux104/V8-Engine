@@ -502,6 +502,8 @@ bool StackFrameIteratorForProfiler::IsValidCaller(StackFrame* frame) {
     // sure that caller FP address is valid.
     Address next_exit_frame_fp = Memory<Address>(
         frame->fp() + EntryFrameConstants::kNextExitFrameFPOffset);
+    std::cout << frame->fp() + EntryFrameConstants::kNextExitFrameFPOffset
+              << std::endl;
     if (!IsValidExitFrame(next_exit_frame_fp)) return false;
   }
   frame->ComputeCallerState(&state);

@@ -111,9 +111,15 @@ class V8_EXPORT_PRIVATE RegExpMacroAssemblerRISCV
 
   // Stack frame header.
   static const int kStackFrameHeader = kReturnAddress;
-  // Below the frame pointer.
+  // Below the frame pointer - the stack frame type marker and locals.
+  static constexpr int kFrameTypeOffset = kFramePointer - kSystemPointerSize;
+  static_assert(kFrameTypeOffset ==
+                (V8_EMBEDDED_CONSTANT_POOL_BOOL
+                     ? kSystemPointerSize +
+                           CommonFrameConstants::kContextOrFrameTypeOffset
+                     : CommonFrameConstants::kContextOrFrameTypeOffset));
   // Register parameters stored by setup code.
-  static const int kIsolate = kFramePointer - kSystemPointerSize;
+  static const int kIsolate = kFrameTypeOffset - kSystemPointerSize;
   static const int kDirectCall = kIsolate - kSystemPointerSize;
   static const int kNumOutputRegisters = kDirectCall - kSystemPointerSize;
   static const int kRegisterOutput = kNumOutputRegisters - kSystemPointerSize;
@@ -139,6 +145,8 @@ class V8_EXPORT_PRIVATE RegExpMacroAssemblerRISCV
   // Initial size of code buffer.
   static const int kRegExpCodeSize = 1024;
 
+  void CallCFunctionFromIrregexpCode(ExternalReference function,
+                                     int num_arguments);
   void PushCallerSavedRegisters();
   void PopCallerSavedRegisters();
 
