@@ -426,7 +426,7 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
   // selection, and hence could remove duplicate inputs. We'd likely need to
   // attach the interpreter register to the phi in that case?
   result = Node::New<Phi>(compilation_unit.zone(), predecessor_count_, owner,
-                          merge_offset);
+                          merge_offset, this);
   if (v8_flags.trace_maglev_graph_building) {
     for (int i = 0; i < predecessor_count_; i++) {
       result->set_input(i, nullptr);
@@ -483,7 +483,8 @@ ValueNode* MergePointInterpreterFrameState::NewLoopPhi(
     Zone* zone, interpreter::Register reg, int merge_offset) {
   DCHECK_EQ(predecessors_so_far_, 0);
   // Create a new loop phi, which for now is empty.
-  Phi* result = Node::New<Phi>(zone, predecessor_count_, reg, merge_offset);
+  Phi* result =
+      Node::New<Phi>(zone, predecessor_count_, reg, merge_offset, this);
   if (v8_flags.trace_maglev_graph_building) {
     for (int i = 0; i < predecessor_count_; i++) {
       result->set_input(i, nullptr);
