@@ -52,6 +52,29 @@
       "parentUuid": "c34e5f31_e91e2152",
       "revId": "40878299c1be1607b572060a32ef9ef9599bd068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36525474_162266e7",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-10T16:10:37Z",
+      "side": 1,
+      "message": "`IsObjectOp` sounds like it checks for tagged values. As such, I think we shouldn\u0027t mix it with untagged value checks. Maybe we could lower this immediately in the graph building? Seems to be not quite worth it to introduce an operation for ((x \u003d\u003d x) \u003d\u003d 0).",
+      "range": {
+        "startLine": 2121,
+        "startChar": 7,
+        "endLine": 2121,
+        "endChar": 17
+      },
+      "revId": "40878299c1be1607b572060a32ef9ef9599bd068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
