@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cded15f_41e2a93c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1570979
+      },
+      "writtenOn": "2023-02-12T04:23:25Z",
+      "side": 1,
+      "message": "I have not rebaseline the chromium tests, can I know why CI passes this time?",
+      "revId": "77f809cb1f45d844c537971ee565b3c765ab3a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
