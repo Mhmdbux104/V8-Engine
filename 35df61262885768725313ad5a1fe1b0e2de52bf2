@@ -16,6 +16,92 @@
       "message": "PTAL, thanks",
       "revId": "35df61262885768725313ad5a1fe1b0e2de52bf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ed255c_e406a210",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-13T16:37:35Z",
+      "side": 1,
+      "message": "Cool fix, mostly LGTM, with 2 nitty comments, and one less-nitty comment :)",
+      "revId": "35df61262885768725313ad5a1fe1b0e2de52bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2e1ad9_99721acc",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-13T16:37:35Z",
+      "side": 1,
+      "message": "Maybe use `PhiOp::kLoopPhiBackEdgeIndex` instead of `1`?",
+      "range": {
+        "startLine": 223,
+        "startChar": 23,
+        "endLine": 223,
+        "endChar": 24
+      },
+      "revId": "35df61262885768725313ad5a1fe1b0e2de52bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d90130_db4fca5b",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-13T16:37:35Z",
+      "side": 1,
+      "message": "What about writing `DCHECK_EQ(i, predecessors.size()-1); break;` instead of this `continue`?",
+      "range": {
+        "startLine": 229,
+        "startChar": 10,
+        "endLine": 229,
+        "endChar": 18
+      },
+      "revId": "35df61262885768725313ad5a1fe1b0e2de52bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf5a39d_498ce3aa",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-13T16:37:35Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you also do something like\n```\nif (dominating_frame_state !\u003d mapping.loop_dominating_frame_state) { \n  // Delete the exit frame state of the loop header, and somehow (hmm) \n  // make sure that it wasn\u0027t used after the loop.\n}\n```\n?\nIt\u0027s probably not technically wrong to not do this, since it won\u0027t make a difference on valid graph, but it could be helpful to find bugs...",
+      "range": {
+        "startLine": 280,
+        "startChar": 9,
+        "endLine": 280,
+        "endChar": 10
+      },
+      "revId": "35df61262885768725313ad5a1fe1b0e2de52bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
