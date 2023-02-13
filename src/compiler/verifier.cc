@@ -550,6 +550,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CHECK_EQ(IrOpcode::kLoopExit, loop_exit->opcode());
       break;
     }
+    case IrOpcode::kFrameStateHook:
     case IrOpcode::kCheckpoint:
       CheckNotTyped(node);
       break;

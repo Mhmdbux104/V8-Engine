@@ -1050,6 +1050,7 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
                                TNode<Object> arg0, TNode<Object> arg1,
                                TNode<Context> context, FrameState frame_state);
   Node* Chained(const Operator* op, Node* input);
+  Node* FrameStateHook(Node* frame_state);
 
   JSGraph* jsgraph() const { return jsgraph_; }
   Isolate* isolate() const { return jsgraph()->isolate(); }

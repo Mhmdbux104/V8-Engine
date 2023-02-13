@@ -82,7 +82,8 @@
   V(FoldConstant)           \
   V(TypeGuard)              \
   V(EnterMachineGraph)      \
-  V(ExitMachineGraph)
+  V(ExitMachineGraph)       \
+  V(FrameStateHook)
 
 #define COMMON_OP_LIST(V) \
   CONSTANT_OP_LIST(V)     \

@@ -1128,6 +1128,8 @@ Type Typer::Visitor::TypeTransitionElementsKind(Node* node) { UNREACHABLE(); }
 
 Type Typer::Visitor::TypeCheckpoint(Node* node) { UNREACHABLE(); }
 
+Type Typer::Visitor::TypeFrameStateHook(Node* node) { UNREACHABLE(); }
+
 Type Typer::Visitor::TypeBeginRegion(Node* node) { UNREACHABLE(); }
 
 Type Typer::Visitor::TypeFinishRegion(Node* node) { return Operand(node, 0); }

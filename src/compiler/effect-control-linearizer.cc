@@ -1129,7 +1129,14 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       result = LowerCheckedTaggedToTaggedPointer(node, frame_state);
       break;
     case IrOpcode::kCheckBigInt:
-      if (v8_flags.turboshaft) return false;
+      if (v8_flags.turboshaft) {
+        DCHECK(frame_state);
+        std::cout << "FrameState of " << node->id() << ": ";
+        frame_state->Print(std::cout);
+        Node* fsh = gasm()->FrameStateHook(frame_state);
+        NodeProperties::ReplaceEffectInput(node, fsh);
+        return false;
+      }
       result = LowerCheckBigInt(node, frame_state);
       break;
     case IrOpcode::kChangeInt64ToBigInt:

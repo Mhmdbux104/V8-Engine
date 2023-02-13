@@ -152,6 +152,7 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
     case IrOpcode::kCheckpoint:
     case IrOpcode::kFrameState:
     case IrOpcode::kJSStackCheck:
+    case IrOpcode::kFrameStateHook:
       break;
     case IrOpcode::kInt32Constant: {
       // NOTE: Constants require special handling as they are shared between
