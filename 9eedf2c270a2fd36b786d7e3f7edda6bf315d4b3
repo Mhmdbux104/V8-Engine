@@ -16,6 +16,23 @@
       "message": "PTAL, as promised, the same thing now also for maglev",
       "revId": "9eedf2c270a2fd36b786d7e3f7edda6bf315d4b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df2403e_f2ce73b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-02-13T16:29:40Z",
+      "side": 1,
+      "message": "Nice! Thanks, LGTM!",
+      "revId": "9eedf2c270a2fd36b786d7e3f7edda6bf315d4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
