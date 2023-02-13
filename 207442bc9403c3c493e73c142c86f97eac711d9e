@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50fca3f2_b7ed8b75",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-13T14:40:17Z",
+      "side": 0,
+      "message": "For the compiler to elide the stack canary, one must keep the `buf` and `len` together, hence the `MemoryOperand` struct.",
+      "revId": "207442bc9403c3c493e73c142c86f97eac711d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95bc38d_b0fbd815",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-13T14:40:17Z",
+      "side": 0,
+      "message": "Even though the comment claims `rex` is only used by memory operands, this is actually false.\n\nI originally had this as a field of `MemoryOperand` only, but then my `DCHECK` in the `memory()` accessor failed. E.g. inside `emit_rex_64(Register, Operand)` we don\u0027t assume a memory operand only.",
+      "revId": "207442bc9403c3c493e73c142c86f97eac711d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

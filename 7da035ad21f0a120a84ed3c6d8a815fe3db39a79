@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "149c9085_376a697a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-13T14:40:17Z",
+      "side": 1,
+      "message": "Clemens, PTAL",
+      "revId": "7da035ad21f0a120a84ed3c6d8a815fe3db39a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6502e135_782a3f0f",
+        "filename": "src/codegen/x64/assembler-x64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-13T14:40:17Z",
+      "side": 1,
+      "message": "All of the following uses of `op.rex` didn\u0027t actually assume/check that op is a memory operand before.",
+      "revId": "7da035ad21f0a120a84ed3c6d8a815fe3db39a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9abe7ffa_7e2384ef",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-13T14:40:17Z",
+      "side": 1,
+      "message": "Makes the former comment two lines below explicit.",
+      "revId": "7da035ad21f0a120a84ed3c6d8a815fe3db39a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
