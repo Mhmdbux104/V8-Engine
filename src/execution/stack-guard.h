@@ -6,6 +6,7 @@
 #define V8_EXECUTION_STACK_GUARD_H_
 
 #include "include/v8-internal.h"
+#include "regeximp.h"
 #include "src/base/atomicops.h"
 #include "src/common/globals.h"
 
@@ -66,7 +67,7 @@ class V8_EXPORT_PRIVATE V8_NODISCARD StackGuard final {
 #undef V
 
   // Flag used to set the interrupt causes.
-  enum InterruptFlag {
+  enum InterruptFlag : uint32_t {
 #define V(NAME, Name, id) NAME = (1 << id),
     INTERRUPT_LIST(V)
 #undef V
@@ -74,6 +75,8 @@ class V8_EXPORT_PRIVATE V8_NODISCARD StackGuard final {
         ALL_INTERRUPTS = INTERRUPT_LIST(V) 0
 #undef V
   };
+  static_assert(InterruptFlag::ALL_INTERRUPTS <
+                std::numeric_limits<uint32_t>::max());
 
   uintptr_t climit() { return thread_local_.climit(); }
   uintptr_t jslimit() { return thread_local_.jslimit(); }
