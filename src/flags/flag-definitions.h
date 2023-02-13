@@ -1940,13 +1940,15 @@ DEFINE_BOOL(short_builtin_calls, V8_SHORT_BUILTIN_CALLS_BOOL,
             "builtin calls/jumps if system has >=4GB memory")
 DEFINE_BOOL(trace_code_range_allocation, false,
             "Trace code range allocation process.")
-DEFINE_BOOL(better_code_range_allocation, false,
+DEFINE_BOOL(better_code_range_allocation,
+            COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL&& V8_EXTERNAL_CODE_SPACE_BOOL,
             "This mode tries harder to allocate code range near .text section. "
             "Works only for configurations with external code space and "
             "shared pointer compression cage.")
 DEFINE_BOOL(abort_on_far_code_range, false,
             "Abort if code range is allocated further away than 4GB from the"
             ".text section")
+DEFINE_IMPLICATION(better_code_range_allocation, abort_on_far_code_range)
 
 // runtime.cc
 DEFINE_BOOL(runtime_call_stats, false, "report runtime call counts and times")
