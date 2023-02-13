@@ -156,6 +156,11 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     if (node->opcode() == IrOpcode::kJSWasmCall) {
       return inliner_.ReduceJSWasmCall(node);
     }
+    if (node->opcode() == IrOpcode::kCall &&
+        CallDescriptorOf(node->op())->IsWasmFunctionCall()) {
+      return NoChange();  // FIXME(mliedtke): This is where the inlining could
+                          // happen...
+    }
     return NoChange();
   }
 #endif  // V8_ENABLE_WEBASSEMBLY

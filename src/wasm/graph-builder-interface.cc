@@ -2379,7 +2379,6 @@ DecodeResult BuildTFGraph(AccountingAllocator* allocator,
   if (dangling_exceptions != nullptr) {
     *dangling_exceptions = std::move(decoder.interface().dangling_exceptions());
   }
-
   return decoder.toResult(nullptr);
 }
 

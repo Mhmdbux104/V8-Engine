@@ -2,7 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --experimental-wasm-gc --allow-natives-syntax
+// Flags: --experimental-wasm-gc --allow-natives-syntax --turbofan
+// Flags: --no-always-turbofan
 
 d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
 
@@ -14,6 +15,7 @@ function testOptimized(run, fctToOptimize) {
   %OptimizeFunctionOnNextCall(fctToOptimize);
   for (let i = 0; i < 10; ++i) {
     run();
+    assertOptimized(fctToOptimize);
   }
 }
 
