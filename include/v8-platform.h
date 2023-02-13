@@ -1082,10 +1082,19 @@ class Platform {
   virtual double MonotonicallyIncreasingTime() = 0;
 
   /**
-   * Current wall-clock time in milliseconds since epoch.
-   * This function is expected to return at least millisecond-precision values.
+   * Current wall-clock time in milliseconds since epoch. The implementation of
+   * this function is expected to return only millisecond-precision values.
+   * Use CurrentClockTimeMillisHighResolution() when higher precision is
+   * required.
    */
   virtual double CurrentClockTimeMillis() = 0;
+
+  /**
+   * Same as CurrentClockTimeMillis(), but with more precision.
+   */
+  virtual double CurrentClockTimeMillisHighResolution() {
+    return CurrentClockTimeMillis();
+  }
 
   typedef void (*StackTracePrinter)();
 
