@@ -29763,7 +29763,23 @@ TEST(DeepFreezeInstantiatesAccessors) {
 
   v8::Local<v8::Context> context = env.local();
   v8::Maybe<void> maybe_success = context->DeepFreeze(nullptr);
-  CHECK(maybe_success.IsNothing());
+  CHECK(!maybe_success.IsNothing());
+
+  // ExpectBoolean(R"(
+  //     const x = Object.getOwnPropertyDescriptor(Fun,"bar");
+  //     Object.isFrozen(x.get);
+  //   )",
+  //               true);  // TODO(behamilton): Fix this!
+  ExpectBoolean(R"(
+      const y = Object.getOwnPropertyDescriptor(Fun,"instance_foo");
+      Object.isFrozen(y.get);
+    )",
+                true);
+  ExpectBoolean(R"(
+      const z = Object.getOwnPropertyDescriptor(Fun,"object_foo");
+      Object.isFrozen(z.get);
+    )",
+                true);
 }
 
 namespace {
@@ -29791,5 +29807,21 @@ TEST(DeepFreezeInstantiatesAccessors2) {
 
   v8::Local<v8::Context> context = env.local();
   v8::Maybe<void> maybe_success = context->DeepFreeze(nullptr);
-  CHECK(maybe_success.IsNothing());
+  CHECK(!maybe_success.IsNothing());
+
+  // ExpectBoolean(R"(
+  //     const x = Object.getOwnPropertyDescriptor(Fun,"bar");
+  //     Object.isFrozen(x.get);
+  //   )",
+  //               true);  // TODO(behamilton): Fix this!
+  ExpectBoolean(R"(
+      const y = Object.getOwnPropertyDescriptor(Fun,"instance_foo");
+      Object.isFrozen(y.get);
+    )",
+                true);
+  ExpectBoolean(R"(
+      const z = Object.getOwnPropertyDescriptor(Fun,"object_foo");
+      Object.isFrozen(z.get);
+    )",
+                true);
 }
