@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c56aa4c_22b6bbc5",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-13T08:19:02Z",
+      "side": 1,
+      "message": "I would expect the compiler to do the right job here.\nAs the function has internal linkage, I also don\u0027t see any point in explicitly adding `inline`.",
+      "parentUuid": "8577efe9_2fec0fec",
+      "revId": "8ce501c25eaf956da0d1e9af4a589be15b3a5e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a3e24df_dce2a6fe",
         "filename": "src/objects/lookup.cc",
         "patchSetId": 10
@@ -65,6 +83,30 @@
       "writtenOn": "2023-02-10T16:48:45Z",
       "side": 1,
       "message": "na",
+      "range": {
+        "startLine": 701,
+        "startChar": 48,
+        "endLine": 701,
+        "endChar": 50
+      },
+      "revId": "8ce501c25eaf956da0d1e9af4a589be15b3a5e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0273e6e_6f7f9000",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-13T08:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a3e24df_dce2a6fe",
       "range": {
         "startLine": 701,
         "startChar": 48,

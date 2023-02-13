@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce12c951_a8c599a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-13T08:19:02Z",
+      "side": 1,
+      "message": "Thanks Igor! May I have your +1? (Gerrit thinks it\u0027s stronger than words) ;)\n\n+Jakob PTAL at src/compiler",
+      "revId": "9e1347afe0906bb9bed117f7495f7ad99b073d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
