@@ -12262,11 +12262,10 @@ TNode<TIndex> CodeStubAssembler::BuildFastLoop(
     BIND(&loop);
     {
       loop_body();
-      CSA_DCHECK(
-          this, increment > 0
-                    ? IntPtrOrSmiLessThanOrEqual(var_index.value(), end_index)
-                    : IntPtrOrSmiLessThanOrEqual(end_index, var_index.value()));
-      Branch(IntPtrOrSmiNotEqual(var_index.value(), end_index), &loop, &done);
+      TNode<BoolT> loop_check =
+          increment > 0 ? IntPtrOrSmiLessThan(var_index.value(), end_index)
+                        : IntPtrOrSmiLessThan(end_index, var_index.value());
+      Branch(loop_check, &loop, &done);
     }
     BIND(&done);
   } else {
