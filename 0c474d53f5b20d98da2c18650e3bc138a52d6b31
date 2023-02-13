@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282cf6ca_fbbbd709",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-13T16:13:24Z",
+      "side": 1,
+      "message": "What about \n\n```\n // Phis are virtual operations whose inputs aren\u0027t actual inputs but are injected\n // on incoming branches. There\u0027s nothing to verify the inputs we see the phi.\n if (v8_flags.debug_code \u0026\u0026 !std::is_same_v\u003cNodeT, Phi\u003e) {...\n```",
+      "revId": "0c474d53f5b20d98da2c18650e3bc138a52d6b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4aebd11_60973d30",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-13T16:13:24Z",
+      "side": 1,
+      "message": "Perhaps we should use a default nan value instead of the first incoming one? (I know this code was moved :))",
+      "revId": "0c474d53f5b20d98da2c18650e3bc138a52d6b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4456cba6_312feedf",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-13T16:13:24Z",
+      "side": 1,
+      "message": "Spurious changes?",
+      "revId": "0c474d53f5b20d98da2c18650e3bc138a52d6b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4262b7_7546c68c",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-13T16:13:24Z",
+      "side": 1,
+      "message": "This could be a template parameter; even a static const bool on the NodeProcessor class?",
+      "revId": "0c474d53f5b20d98da2c18650e3bc138a52d6b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "913df055_0109a13f",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 5158,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-13T16:13:24Z",
+      "side": 1,
+      "message": "What about using `ValueRepresentation that\u0027s already on the node`? I know we don\u0027t support Word64 here, but we could check for it directly (we should anyway?)",
+      "revId": "0c474d53f5b20d98da2c18650e3bc138a52d6b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5f3624_23b7a181",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-13T16:13:24Z",
+      "side": 1,
+      "message": "If `input-\u003eproperties().is_conversion()` you can look at the `value_representation()` of the input into the conversion instead of switching over all possible conversion nodes.\n\nPerhaps this is superseded by avoiding to insert those conversions in the first place?",
+      "revId": "0c474d53f5b20d98da2c18650e3bc138a52d6b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb75e75_a3392216",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-13T16:13:24Z",
+      "side": 1,
+      "message": "What about\n```\n int representation_mask(ValueRepresentation r) {\n   if (r \u003d\u003d kTagged) return 0;\n   return 1 \u003c\u003c r;\n }\n```\nAnd\n```\n int mask \u003d 0xff;\n // can also add phi here if you switch to value_representation.\n if (input-\u003eproperties().is_conversion()) { \n   mask \u0026\u003d representation_mask(input-\u003eproperties().value_representation())\n }\n```",
+      "revId": "0c474d53f5b20d98da2c18650e3bc138a52d6b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca55c93_1c00ccb6",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-13T16:13:24Z",
+      "side": 1,
+      "message": "If the underlying value is a constant (`Tag(Int32Constant(3))`) we could still convert the underlying value as well, similar to `SmiConstant` above.",
+      "revId": "0c474d53f5b20d98da2c18650e3bc138a52d6b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11bcacf4_251c7f2a",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-13T16:13:24Z",
+      "side": 1,
+      "message": "old_input -\u003e old_conversion?",
+      "revId": "0c474d53f5b20d98da2c18650e3bc138a52d6b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066076ad_af97b44f",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-13T16:13:24Z",
+      "side": 1,
+      "message": "What about updating the opcode in place instead? Tagged-\u003eInt32/Float64-\u003eInt32 and Tagged-\u003eFloat64/Int32-\u003eFloat64 are equivalently sized operations; with the exception that the latter will drop the need for deopt info. Presumably the nodes still have the same memory layout and we can update the opcode directly?",
+      "revId": "0c474d53f5b20d98da2c18650e3bc138a52d6b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
