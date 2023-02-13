@@ -1765,7 +1765,8 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
     return value;
   }
 
-  bool use_ic = (state() != NO_FEEDBACK) && v8_flags.use_ic;
+  bool use_ic = (state() != NO_FEEDBACK) && v8_flags.use_ic &&
+                !object->IsAccessCheckNeeded();
   // If the object is undefined or null it's illegal to try to set any
   // properties on it; throw a TypeError in that case.
   if (object->IsNullOrUndefined(isolate())) {
