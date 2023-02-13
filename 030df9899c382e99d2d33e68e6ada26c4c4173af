@@ -33,6 +33,24 @@
       "message": "Nit: Does it make sense to assert that `static_assert(kApiStackSpace \u003d\u003d sizeof(FunctionCallbackInfo)/kSystemPointerSize + 1)` here? Ignore this is to comment if this doesn\u0027t make sense or would be too tricky.",
       "revId": "030df9899c382e99d2d33e68e6ada26c4c4173af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6a54b3_e6d15f4a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4777,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-13T06:19:11Z",
+      "side": 1,
+      "message": "Yes good idea, done, also below.",
+      "parentUuid": "d6fb3314_a68fb31d",
+      "revId": "030df9899c382e99d2d33e68e6ada26c4c4173af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
