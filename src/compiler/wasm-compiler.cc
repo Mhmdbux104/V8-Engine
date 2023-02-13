@@ -34,6 +34,7 @@
 #include "src/compiler/wasm-call-descriptors.h"
 #include "src/compiler/wasm-compiler-definitions.h"
 #include "src/compiler/wasm-graph-assembler.h"
+#include "src/compiler/wasm-inlining-into-js.h"
 #include "src/execution/simulator-base.h"
 #include "src/heap/factory.h"
 #include "src/logging/counters.h"
@@ -6459,12 +6460,16 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
                           const wasm::WasmModule* module,
                           Parameter0Mode parameter_mode, Isolate* isolate,
                           compiler::SourcePositionTable* spt,
-                          StubCallMode stub_mode, wasm::WasmFeatures features)
+                          StubCallMode stub_mode, wasm::WasmFeatures features,
+                          base::Optional<int> function_index = {},
+                          wasm::NativeModule* native_module = nullptr)
       : WasmGraphBuilder(nullptr, zone, mcgraph, sig, spt, parameter_mode,
                          isolate),
         module_(module),
         stub_mode_(stub_mode),
-        enabled_features_(features) {}
+        enabled_features_(features),
+        function_index_(function_index),
+        native_module_(native_module) {}
 
   CallDescriptor* GetBigIntToI64CallDescriptor(bool needs_frame_state) {
     return wasm::GetWasmEngine()->call_descriptors()->GetBigIntToI64Descriptor(
@@ -6971,7 +6976,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   Node* BuildCallAndReturn(bool is_import, Node* js_context,
                            Node* function_data,
                            base::SmallVector<Node*, 16> args,
-                           bool do_conversion, Node* frame_state) {
+                           bool do_conversion, Node* frame_state,
+                           bool try_inlining = false) {
     const int rets_count = static_cast<int>(sig_->return_count());
     base::SmallVector<Node*, 1> rets(rets_count);
 
@@ -6999,8 +7005,28 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         Node* instance_node = gasm_->LoadFromObject(
             MachineType::TaggedPointer(), internal,
             wasm::ObjectAccess::ToTagged(WasmInternalFunction::kRefOffset));
-        BuildWasmCall(sig_, base::VectorOf(args), base::VectorOf(rets),
-                      wasm::kNoCodePosition, instance_node, frame_state);
+        Node* call =
+            BuildWasmCall(sig_, base::VectorOf(args), base::VectorOf(rets),
+                          wasm::kNoCodePosition, instance_node, frame_state);
+
+        // Try inlining of very simple wasm functions.
+        // FIXME(mliedtke): Add very strict limitation on wire bytes size of
+        // inlinee!
+        bool can_inline = false;
+        Node* inlinee_start = nullptr;
+        Node* inlinee_end = nullptr;
+        if (try_inlining && function_index_ && native_module_) {
+          Graph::SubgraphScope graph_scope(graph());
+          can_inline = TryWasmInlining();
+          inlinee_start = graph()->start();
+          inlinee_end = graph()->end();
+        }
+        if (can_inline) {
+          (void)call, (void)inlinee_start, (void)inlinee_end;
+          // FIXME(mliedtke): Move to proper function...
+          // FIXME(mliedtke): Here we'd need to do the things that are done in
+          // WasmInliner::InlineCall()...
+        }
       }
     }
 
@@ -7173,8 +7199,9 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         args[i + 1] = wasm_param;
       }
     }
+
     Node* jsval = BuildCallAndReturn(is_import, js_context, function_data, args,
-                                     do_conversion, frame_state);
+                                     do_conversion, frame_state, true);
     // If both the default and a fast transformation paths are present,
     // get the return value based on the path used.
     if (include_fast_path) {
@@ -7185,6 +7212,38 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       Return(jsval);
     }
     if (ContainsInt64(sig_)) LowerInt64(kCalledFromJS);
+  }
+
+  // FIXME(mliedtke): We should only do this if wasm-gc is enabled.
+  // For non-gc use-cases this inlining doesn't add any value.
+  bool TryWasmInlining() {
+    DCHECK(native_module_->HasWireBytes());
+    const wasm::WasmFunction& inlinee = module_->functions[*function_index_];
+    base::Vector<const byte> bytes(native_module_->wire_bytes().SubVector(
+        inlinee.code.offset(), inlinee.code.end_offset()));
+    if (inlinee.imported) {
+      // Inlining of imported functions is not supported.
+      return false;
+    }
+    const wasm::WasmModule* module = native_module_->module();
+    const wasm::FunctionBody inlinee_body(inlinee.sig, inlinee.code.offset(),
+                                          bytes.begin(), bytes.end());
+    // If the inlinee was not validated before, do that now.
+    if (V8_UNLIKELY(!module->function_was_validated(*function_index_))) {
+      wasm::WasmFeatures unused_detected_features;
+      if (ValidateFunctionBody(env_->enabled_features, module,
+                               &unused_detected_features, inlinee_body)
+              .failed()) {
+        // At this point we cannot easily raise a compilation error any more.
+        // Since this situation is highly unlikely though, we just ignore this
+        // inlinee and move on. The same validation error will be triggered
+        // again when actually compiling the invalid function.
+        return false;
+      }
+      module->set_function_validated(*function_index_);
+    }
+    return WasmIntoJSInliner::TryInlining(graph()->zone(), module, mcgraph_,
+                                          inlinee_body, bytes);
   }
 
   Node* BuildReceiverNode(Node* callable_node, Node* native_context,
@@ -7876,6 +7935,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   SetOncePointer<const Operator> float64_to_number_operator_;
   SetOncePointer<const Operator> tagged_to_float64_operator_;
   wasm::WasmFeatures enabled_features_;
+  base::Optional<int> function_index_;
+  wasm::NativeModule* native_module_;
 };
 
 }  // namespace
@@ -7885,12 +7946,15 @@ void BuildInlinedJSToWasmWrapper(Zone* zone, MachineGraph* mcgraph,
                                  const wasm::WasmModule* module,
                                  Isolate* isolate,
                                  compiler::SourcePositionTable* spt,
-                                 wasm::WasmFeatures features,
-                                 Node* frame_state) {
+                                 wasm::WasmFeatures features, Node* frame_state,
+                                 base::Optional<int> function_index,
+                                 wasm::NativeModule* native_module) {
   WasmWrapperGraphBuilder builder(zone, mcgraph, signature, module,
                                   WasmGraphBuilder::kNoSpecialParameterMode,
                                   isolate, spt,
-                                  StubCallMode::kCallBuiltinPointer, features);
+                                  StubCallMode::kCallBuiltinPointer, features,
+                                  function_index, native_module);
+  // FIXME(mliedtke): We need conversions for externref!
   builder.BuildJSToWasmWrapper(false, false, frame_state);
 }
 

@@ -412,10 +412,15 @@ Reduction JSInliner::ReduceJSWasmCall(Node* node) {
     // surrounding exception handler, if present.
     subgraph_min_node_id = graph()->NodeCount();
 
+    // FIXME(mliedtke): Actually optional?
+    base::Optional<int> fct_index = wasm_call_params.function_index();
+    wasm::NativeModule* native_module = wasm_call_params.native_module();
+
     BuildInlinedJSToWasmWrapper(
         graph()->zone(), jsgraph(), wasm_call_params.signature(),
         wasm_call_params.module(), isolate(), source_positions_,
-        wasm::WasmFeatures::FromFlags(), continuation_frame_state);
+        wasm::WasmFeatures::FromFlags(), continuation_frame_state, fct_index,
+        native_module);
 
     // Extract the inlinee start/end nodes.
     start_node = graph()->start();
