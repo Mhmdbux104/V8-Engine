@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3dd5909_c14bb357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-02-13T14:05:07Z",
+      "side": 1,
+      "message": "Hi there, this CL add an instruction to load a variable in advance for statements like `x \u003d this.x \u003d 0` to avoid illegal assignments in strict mode, so that unresolvable variable can be discovered by throwing exceptions.\nPTAL~ thanks.",
+      "revId": "d169e4f0133bc4d022da259da7bcf4d490ded5fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
