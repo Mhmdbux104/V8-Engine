@@ -818,6 +818,7 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
               local_marking_worklists.SwitchToContext(context);
             }
           }
+          if (!visitor.ShouldMarkObject(object)) continue;
           size_t visited_size = visitor.Visit(map, object);
           if (is_per_context_mode) {
             native_context_stats.IncrementSize(
