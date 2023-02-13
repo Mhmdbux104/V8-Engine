@@ -6793,7 +6793,7 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
  public:
   explicit ObjectVisitorDeepFreezer(i::Isolate* isolate,
                                     const Context::DeepFreezeDelegate* delegate)
-      : isolate_(isolate), delegate_(delegate) {}
+      : isolate_(isolate), delegate_(delegate), context_stack_({{}}) {}
 
   bool DeepFreeze(i::Handle<i::Context> context) {
     bool success = VisitObject(i::HeapObject::cast(*context));
@@ -6802,6 +6802,54 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate_, NewTypeError(error_->msg_id, error_->name), false);
     }
+
+    // After we instantiate accessor pairs, there's a chance that may create
+    // links to more objects that we need to freeze.
+    while (accessor_pairs_to_instantiate_.size() > 0) {
+      // Instantiating accessor pairs may cause garbage collection, which
+      // invalidates our `done_list`. In the most common case the accessor will
+      // not point to any more v8 objects (or will point to unlinked v8
+      // objects). The only exception is the native context which is now held by
+      // the created function object. To improve performance of the most common
+      // case we drop the old `done_list` and just add the native context to the
+      // `done_list` after we are done performing gc-causing operations.
+      done_list_.clear();
+      std::vector<
+          std::pair<i::Handle<i::AccessorPair>, i::Handle<i::NativeContext>>>
+          accessor_pairs_to_check;
+      std::swap(accessor_pairs_to_check, accessor_pairs_to_instantiate_);
+
+      // Instantiate AccessorPairs. This may cause garbage collection.
+      for (const auto& [ap, native_context] : accessor_pairs_to_check) {
+        for (i::AccessorComponent component :
+             {i::ACCESSOR_GETTER, i::ACCESSOR_SETTER}) {
+          i::AccessorPair::GetComponent(isolate_, native_context, ap,
+                                        component);
+        }
+      }
+      {
+        i::DisallowGarbageCollection no_gc;
+        // Populate the done_list with the native_contexts.
+        for (const auto& [ignored, native_context] : accessor_pairs_to_check) {
+          if (!native_context.is_null()) done_list_.insert(*native_context);
+        }
+
+        // Visit instantiated pairs
+        for (const auto& [ap, native_context] : accessor_pairs_to_check) {
+          context_stack_.push_back(native_context);
+          success = VisitObject(i::HeapObject::cast(*context));
+          if (!success) {
+            break;
+          }
+          context_stack_.pop_back();
+        }
+      }
+      if (!success) {
+        THROW_NEW_ERROR_RETURN_VALUE(
+            isolate_, NewTypeError(error_->msg_id, error_->name), false);
+      }
+    }
+
     for (const auto& obj : objects_to_freeze_) {
       if (delegate_ && obj->IsJSApiObject()) {
         bool success = delegate_->DeepFreezeJSApiObject(Utils::ToLocal(obj));
@@ -6885,11 +6933,8 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
       i::AccessorPair ap = i::AccessorPair::cast(obj);
       if (ap.getter().IsFunctionTemplateInfo() ||
           ap.setter().IsFunctionTemplateInfo()) {
-        // TODO(behamilton): Handle this more gracefully.
-        error_ = ErrorInfo{
-            i::MessageTemplate::kCannotDeepFreezeObject,
-            i::handle(i::ReadOnlyRoots(isolate_).empty_string(), isolate_)};
-        return false;
+        accessor_pairs_to_instantiate_.emplace_back(i::handle(ap, isolate_),
+                                                    context_stack_.back());
       }
     } else if (i::InstanceTypeChecker::IsContext(obj_type)) {
       // For contexts we need to ensure that all accessible locals are const.
@@ -6924,12 +6969,23 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
       objects_to_freeze_.push_back(receiver);
 
     } else {
-      DCHECK(!i::InstanceTypeChecker::IsContext(obj_type) &&
+      DCHECK(!i::InstanceTypeChecker::IsAccessorPair(obj_type) &&
+             !i::InstanceTypeChecker::IsContext(obj_type) &&
              !i::InstanceTypeChecker::IsJSReceiver(obj_type));
     }
 
+    if (i::InstanceTypeChecker::IsJSReceiver(obj_type)) {
+      i::MaybeHandle<i::NativeContext> maybe_context =
+          i::JSReceiver::cast(obj).GetCreationContext();
+      context_stack_.push_back(maybe_context.is_null()
+                                   ? context_stack_.back()
+                                   : maybe_context.ToHandleChecked());
+    }
     DCHECK(!error_.has_value());
     obj.Iterate(isolate_, this);
+    if (i::InstanceTypeChecker::IsJSReceiver(obj_type)) {
+      context_stack_.pop_back();
+    }
     // Iterate sets error_ on failure. We should propagate errors.
     return !error_.has_value();
   }
@@ -6937,6 +6993,10 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
   i::Isolate* isolate_;
   const Context::DeepFreezeDelegate* delegate_;
   std::unordered_set<i::Object, i::Object::Hasher> done_list_;
+  std::vector<i::Handle<i::NativeContext>> context_stack_;
+  std::vector<
+      std::pair<i::Handle<i::AccessorPair>, i::Handle<i::NativeContext>>>
+      accessor_pairs_to_instantiate_;
   std::vector<i::Handle<i::JSReceiver>> objects_to_freeze_;
   base::Optional<ErrorInfo> error_;
 };
