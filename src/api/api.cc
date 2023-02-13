@@ -6791,22 +6791,31 @@ bool IsJSReceiverSafeToFreeze(i::InstanceType obj_type) {
 
 class ObjectVisitorDeepFreezer : i::ObjectVisitor {
  public:
-  explicit ObjectVisitorDeepFreezer(i::Isolate* isolate) : isolate_(isolate) {}
+  explicit ObjectVisitorDeepFreezer(i::Isolate* isolate,
+                                    const Context::DeepFreezeDelegate* delegate)
+      : isolate_(isolate), delegate_(delegate) {}
 
   bool DeepFreeze(i::Handle<i::Context> context) {
-    bool success = VisitObject(*i::Handle<i::HeapObject>::cast(context));
+    bool success = VisitObject(i::HeapObject::cast(*context));
     DCHECK_EQ(success, !error_.has_value());
     if (!success) {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate_, NewTypeError(error_->msg_id, error_->name), false);
     }
-
     for (const auto& obj : objects_to_freeze_) {
-      MAYBE_RETURN_ON_EXCEPTION_VALUE(
-          isolate_,
-          i::JSReceiver::SetIntegrityLevel(isolate_, obj, i::FROZEN,
-                                           i::kThrowOnError),
-          false);
+      if (delegate_ && obj->IsJSApiObject()) {
+        bool success = delegate_->DeepFreezeJSApiObject(Utils::ToLocal(obj));
+        if (!success) {
+          THROW_NEW_ERROR_RETURN_VALUE(
+              isolate_, NewError(i::MessageTemplate::kUnsupported), false);
+        }
+      } else {
+        MAYBE_RETURN_ON_EXCEPTION_VALUE(
+            isolate_,
+            i::JSReceiver::SetIntegrityLevel(isolate_, obj, i::FROZEN,
+                                             i::kThrowOnError),
+            false);
+      }
     }
     return true;
   }
@@ -6849,8 +6858,10 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
   }
 
   bool VisitObject(i::HeapObject obj) {
-    DCHECK(!error_.has_value());
     DCHECK(!obj.is_null());
+    if (error_.has_value()) {
+      return false;
+    }
 
     i::DisallowGarbageCollection no_gc;
     i::InstanceType obj_type = obj.map().instance_type();
@@ -6866,9 +6877,23 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
       return true;
     }
 
-    // For contexts we need to ensure that all accessible locals are const.
-    // If not they could be replaced to bypass freezing.
-    if (i::InstanceTypeChecker::IsContext(obj_type)) {
+    if (i::InstanceTypeChecker::IsAccessorPair(obj_type)) {
+      // For AccessorPairs we need to ensure that the functions they point to
+      // have been instantiated into actual JavaScript objects that can be
+      // frozen. If they haven't then we need to save them to instantiate
+      // (and recurse) before freezing.
+      i::AccessorPair ap = i::AccessorPair::cast(obj);
+      if (ap.getter().IsFunctionTemplateInfo() ||
+          ap.setter().IsFunctionTemplateInfo()) {
+        // TODO(behamilton): Handle this more gracefully.
+        error_ = ErrorInfo{
+            i::MessageTemplate::kCannotDeepFreezeObject,
+            i::handle(i::ReadOnlyRoots(isolate_).empty_string(), isolate_)};
+        return false;
+      }
+    } else if (i::InstanceTypeChecker::IsContext(obj_type)) {
+      // For contexts we need to ensure that all accessible locals are const.
+      // If not they could be replaced to bypass freezing.
       i::ScopeInfo scope_info = i::Context::cast(obj).scope_info();
       for (auto it : i::ScopeInfo::IterateLocalNames(&scope_info, no_gc)) {
         if (scope_info.ContextLocalMode(it->index()) !=
@@ -6882,7 +6907,11 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
     } else if (i::InstanceTypeChecker::IsJSReceiver(obj_type)) {
       i::Handle<i::JSReceiver> receiver =
           i::handle(i::JSReceiver::cast(obj), isolate_);
-      if (!IsJSReceiverSafeToFreeze(obj_type)) {
+      bool is_js_api_obj = i::InstanceTypeChecker::IsJSApiObject(obj_type);
+      // We need a delegate to safely freeze a JSApiObject. Otherwise use the
+      // standard list.
+      if ((!is_js_api_obj && !IsJSReceiverSafeToFreeze(obj_type)) ||
+          (is_js_api_obj && !delegate_)) {
         DCHECK(!error_.has_value());
         error_ = ErrorInfo{i::MessageTemplate::kCannotDeepFreezeObject,
                            i::handle(receiver->class_name(), isolate_)};
@@ -6906,6 +6935,7 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
   }
 
   i::Isolate* isolate_;
+  const Context::DeepFreezeDelegate* delegate_;
   std::unordered_set<i::Object, i::Object::Hasher> done_list_;
   std::vector<i::Handle<i::JSReceiver>> objects_to_freeze_;
   base::Optional<ErrorInfo> error_;
@@ -6913,7 +6943,7 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
 
 }  // namespace
 
-Maybe<void> Context::DeepFreeze() {
+Maybe<void> Context::DeepFreeze(const DeepFreezeDelegate* delegate) {
   i::Handle<i::Context> env = Utils::OpenHandle(this);
   i::Isolate* i_isolate = env->GetIsolate();
 
@@ -6924,7 +6954,7 @@ Maybe<void> Context::DeepFreeze() {
   Local<Context> context = Utils::ToLocal(env);
   ENTER_V8_NO_SCRIPT(i_isolate, context, Context, DeepFreeze, Nothing<void>(),
                      i::HandleScope);
-  ObjectVisitorDeepFreezer vfreezer(i_isolate);
+  ObjectVisitorDeepFreezer vfreezer(i_isolate, delegate);
   has_pending_exception = !vfreezer.DeepFreeze(env);
 
   RETURN_ON_FAILED_EXECUTION_PRIMITIVE(void);
