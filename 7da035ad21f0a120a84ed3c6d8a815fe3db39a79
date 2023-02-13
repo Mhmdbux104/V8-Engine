@@ -50,6 +50,40 @@
       "message": "Makes the former comment two lines below explicit.",
       "revId": "7da035ad21f0a120a84ed3c6d8a815fe3db39a79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619d164c_3096907e",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-13T14:56:35Z",
+      "side": 1,
+      "message": "I believe this access is valid, even if the active member of the union is currently a `label_`. The precise wording in the C++ standard is:\n\"In a standard-layout union with an active member of non-union class type T1, it is permitted to read a non-static data member m of another union member of non-union class type T2 provided m is part of the common initial sequence of T1 and T2\"\nSee https://en.cppreference.com/w/cpp/language/data_members",
+      "revId": "7da035ad21f0a120a84ed3c6d8a815fe3db39a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f137c5_bb032ddb",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-13T14:56:35Z",
+      "side": 1,
+      "message": "The same argument applies here.",
+      "revId": "7da035ad21f0a120a84ed3c6d8a815fe3db39a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
