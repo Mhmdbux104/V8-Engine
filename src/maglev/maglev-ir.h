@@ -989,7 +989,11 @@ class ExceptionHandlerInfo {
       : catch_block(), pc_offset(kNoExceptionHandlerPCOffsetMarker) {}
 
   explicit ExceptionHandlerInfo(BasicBlockRef* catch_block_ref)
-      : catch_block(catch_block_ref), pc_offset(-1) {}
+      : catch_block(catch_block_ref), pc_offset(-1) {
+    if (catch_block_ref == nullptr) {
+      pc_offset = kNoExceptionHandlerPCOffsetMarker;
+    }
+  }
 
   bool HasExceptionHandler() {
     return pc_offset != kNoExceptionHandlerPCOffsetMarker;
