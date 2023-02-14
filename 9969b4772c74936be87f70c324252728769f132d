@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "298e5965_7c1ebc29",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-14T11:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01cbf8bd_d8df6fc4",
+      "revId": "9969b4772c74936be87f70c324252728769f132d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4931aa9d_fec4b3d0",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-02-14T09:51:44Z",
       "side": 1,
       "message": "If this is indeed always `0` for label operands, we could add a DCHECK or assumption here.",
+      "revId": "9969b4772c74936be87f70c324252728769f132d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17163fda_9b5ce149",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-14T11:44:40Z",
+      "side": 1,
+      "message": "Added a `V8_ASSUME`, locally passes the (debug) test suite.",
+      "parentUuid": "4931aa9d_fec4b3d0",
       "revId": "9969b4772c74936be87f70c324252728769f132d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c4ffe6_7d90edba",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-14T11:44:40Z",
+      "side": 1,
+      "message": "I would prefer to keep it as-is, because I like that it\u0027s explicit in the types which fields belong to which variant (encoding this into names feels more brittle, since they are easily changed). We would also require an accessor for `addend`, I am not sure that\u0027s cleaner. Performance-wise it shouldn\u0027t make a difference.",
+      "parentUuid": "51660e3a_0dbd1d16",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 3
+      },
+      "revId": "9969b4772c74936be87f70c324252728769f132d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38b295c5_03da703d",
@@ -88,6 +148,30 @@
       "writtenOn": "2023-02-14T09:51:44Z",
       "side": 1,
       "message": "Can we put this initialization in the `MemoryOperand` class instead, and just use `MemoryOperand memory_ \u003d {}` here?",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 21
+      },
+      "revId": "9969b4772c74936be87f70c324252728769f132d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf8a084_7f1b6c98",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-14T11:44:40Z",
+      "side": 1,
+      "message": "Good idea, that\u0027s cleaner. I added a default initialization for `is_label_operand` and `rex` of `label_` above as well.",
+      "parentUuid": "38b295c5_03da703d",
       "range": {
         "startLine": 337,
         "startChar": 0,
