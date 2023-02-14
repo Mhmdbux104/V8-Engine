@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "027c8dce_f722af93",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T17:52:29Z",
+      "side": 1,
+      "message": "Ah, yes, that makes sense. Done.",
+      "parentUuid": "7330f1f6_d37a04d2",
+      "revId": "850dfbc2118d0b84923c717770dd6a97134e00ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42ecd462_553e2940",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73277659_be7faf60",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2835,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T17:52:29Z",
+      "side": 1,
+      "message": "The old code did not compile any more, because there is no default construtor. That\u0027s how I found this code :) \n\nBut I think the new code is nicer anyway (because it does not rely on the implicit creation of non-existing entries).\n\nI somehow thought that you need to pass a pair to `emplace`, but that\u0027s not the case. Thanks for the hint, fixed.",
+      "parentUuid": "42ecd462_553e2940",
+      "revId": "850dfbc2118d0b84923c717770dd6a97134e00ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76a6ad59_215e8811",
@@ -82,6 +118,24 @@
       "writtenOn": "2023-02-14T17:35:55Z",
       "side": 1,
       "message": "Just to confirm: Adding a `zone_` field only to `Liftoff::Control` and not this base class wouldn\u0027t work, because of the generic `Control()` constructor calls in the decoder below. They wouldn\u0027t know where to get the zone from for Liftoff, right?",
+      "revId": "850dfbc2118d0b84923c717770dd6a97134e00ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b1f4bb_01a64289",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T17:52:29Z",
+      "side": 1,
+      "message": "Right. Alternative, we could pass a pointer to the \"interface\", or the interface could provide a method to construct the control. None of that seems nicer than just passing the zone unconditionally.",
+      "parentUuid": "76a6ad59_215e8811",
       "revId": "850dfbc2118d0b84923c717770dd6a97134e00ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
