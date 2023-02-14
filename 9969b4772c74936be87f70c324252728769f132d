@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "948ea024_225bcdb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T09:51:44Z",
+      "side": 1,
+      "message": "Nice optimization! LGTM with some comments.",
+      "revId": "9969b4772c74936be87f70c324252728769f132d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01cbf8bd_d8df6fc4",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T09:51:44Z",
+      "side": 1,
+      "message": "Is this always zero? If so, we should document this here (e.g. just `// Rex prefix, always zero.`).",
+      "revId": "9969b4772c74936be87f70c324252728769f132d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4931aa9d_fec4b3d0",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T09:51:44Z",
+      "side": 1,
+      "message": "If this is indeed always `0` for label operands, we could add a DCHECK or assumption here.",
+      "revId": "9969b4772c74936be87f70c324252728769f132d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51660e3a_0dbd1d16",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T09:51:44Z",
+      "side": 1,
+      "message": "I wonder if we should have these public accessors, or if we could encapsulate the internal representation better by having accessors for the individual fields (`Label* label()`, `size_t memory_len()`, `byte* memory_buf()`). If you agree, you could check if this would work, or you do that as a follow-up.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 3
+      },
+      "revId": "9969b4772c74936be87f70c324252728769f132d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b295c5_03da703d",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T09:51:44Z",
+      "side": 1,
+      "message": "Can we put this initialization in the `MemoryOperand` class instead, and just use `MemoryOperand memory_ \u003d {}` here?",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 21
+      },
+      "revId": "9969b4772c74936be87f70c324252728769f132d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

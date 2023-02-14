@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce9c5b5_f0338481",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T09:51:44Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "50fca3f2_b7ed8b75",
+      "revId": "207442bc9403c3c493e73c142c86f97eac711d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b95bc38d_b0fbd815",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-13T14:40:17Z",
       "side": 0,
       "message": "Even though the comment claims `rex` is only used by memory operands, this is actually false.\n\nI originally had this as a field of `MemoryOperand` only, but then my `DCHECK` in the `memory()` accessor failed. E.g. inside `emit_rex_64(Register, Operand)` we don\u0027t assume a memory operand only.",
+      "revId": "207442bc9403c3c493e73c142c86f97eac711d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da516e1_87b5d653",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T09:51:44Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "b95bc38d_b0fbd815",
       "revId": "207442bc9403c3c493e73c142c86f97eac711d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25da12eb_abfe57d6",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T09:51:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9abe7ffa_7e2384ef",
+      "revId": "7da035ad21f0a120a84ed3c6d8a815fe3db39a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "619d164c_3096907e",
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f992f52_72ad40d6",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T09:51:44Z",
+      "side": 1,
+      "message": "Yes, that matches my understanding as well. Can you add a sentence here to document why this is valid? I think we don\u0027t have to recite the whole paragraph from the spec, but maybe something like \"Reading a field in the common initial sequence of any union member is permitted by the spec.\".\n\nMaybe also add the UBSan bot to be sure. To ensure that it also runs on future patchset, add this to the footer of the commit message:\n`Cq-Include-Trybots: luci.v8.try:v8_linux64_ubsan_rel`",
+      "parentUuid": "619d164c_3096907e",
+      "revId": "7da035ad21f0a120a84ed3c6d8a815fe3db39a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36f137c5_bb032ddb",
         "filename": "src/codegen/x64/assembler-x64.h",
         "patchSetId": 2
@@ -82,6 +118,24 @@
       "writtenOn": "2023-02-13T14:56:35Z",
       "side": 1,
       "message": "The same argument applies here.",
+      "revId": "7da035ad21f0a120a84ed3c6d8a815fe3db39a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d5f0ed5_ca858066",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T09:51:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "36f137c5_bb032ddb",
       "revId": "7da035ad21f0a120a84ed3c6d8a815fe3db39a79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
