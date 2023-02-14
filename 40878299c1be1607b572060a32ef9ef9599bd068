@@ -189,6 +189,30 @@
       },
       "revId": "40878299c1be1607b572060a32ef9ef9599bd068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1274cec2_7c62f3bb",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-02-14T17:18:36Z",
+      "side": 1,
+      "message": "Renaming to `ObjectIs` / `FloatIs` sounds good. I am against the restriction to 64 bit floating points here. Imho the `FloatIsOp` should have a `rep` field for the representation (similar to the other operations). I don\u0027t see a disadvantage in restricting this to `float64`. Even if we don\u0027t use `float32` representation right now (although TF at least has this representation and uses it), we will need it for sure once we integrate the Wasm pipeline. As far as I know, Wasm has a `f32` type.",
+      "parentUuid": "8a995f97_fde184ed",
+      "range": {
+        "startLine": 2121,
+        "startChar": 7,
+        "endLine": 2121,
+        "endChar": 17
+      },
+      "revId": "40878299c1be1607b572060a32ef9ef9599bd068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
