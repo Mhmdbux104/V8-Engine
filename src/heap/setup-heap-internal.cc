@@ -301,6 +301,8 @@ bool Heap::CreateInitialReadOnlyMaps() {
 
     ALLOCATE_PARTIAL_MAP(DESCRIPTOR_ARRAY_TYPE, kVariableSizeSentinel,
                          descriptor_array)
+    ALLOCATE_PARTIAL_MAP(STRONG_DESCRIPTOR_ARRAY_TYPE, kVariableSizeSentinel,
+                         strong_descriptor_array)
 
     ALLOCATE_PARTIAL_MAP(ODDBALL_TYPE, Oddball::kSize, undefined);
     ALLOCATE_PARTIAL_MAP(ODDBALL_TYPE, Oddball::kSize, null);
@@ -402,6 +404,7 @@ bool Heap::CreateInitialReadOnlyMaps() {
   FinalizePartialMap(roots.weak_array_list_map());
   FinalizePartialMap(roots.fixed_cow_array_map());
   FinalizePartialMap(roots.descriptor_array_map());
+  FinalizePartialMap(roots.strong_descriptor_array_map());
   FinalizePartialMap(roots.undefined_map());
   roots.undefined_map().set_is_undetectable(true);
   FinalizePartialMap(roots.null_map());
@@ -490,10 +493,10 @@ bool Heap::CreateInitialReadOnlyMaps() {
     TORQUE_DEFINED_FIXED_INSTANCE_TYPE_LIST(TORQUE_ALLOCATE_MAP);
 #undef TORQUE_ALLOCATE_MAP
 
-#define TORQUE_ALLOCATE_VARSIZE_MAP(NAME, Name, name)                   \
-  /* The DescriptorArray map is pre-allocated and initialized above. */ \
-  if (NAME != DESCRIPTOR_ARRAY_TYPE) {                                  \
-    ALLOCATE_VARSIZE_MAP(NAME, name)                                    \
+#define TORQUE_ALLOCATE_VARSIZE_MAP(NAME, Name, name)                          \
+  /* The DescriptorArray map is pre-allocated and initialized above. */        \
+  if (NAME != DESCRIPTOR_ARRAY_TYPE && NAME != STRONG_DESCRIPTOR_ARRAY_TYPE) { \
+    ALLOCATE_VARSIZE_MAP(NAME, name)                                           \
   }
     TORQUE_DEFINED_VARSIZE_INSTANCE_TYPE_LIST(TORQUE_ALLOCATE_VARSIZE_MAP);
 #undef TORQUE_ALLOCATE_VARSIZE_MAP

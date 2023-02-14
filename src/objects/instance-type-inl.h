@@ -36,6 +36,8 @@ HEAP_OBJECT_TYPE_LIST(DECL_TYPE)
 
 }  // namespace InstanceTypeTraits
 
+// Instance types which are associated with one unique map.
+
 template <class type>
 inline constexpr base::Optional<RootIndex> UniqueMapOfInstanceType() {
   return {};
@@ -63,6 +65,25 @@ inline constexpr base::Optional<RootIndex> UniqueMapOfInstanceType(
 }
 
 #if V8_STATIC_ROOTS_BOOL
+
+// Manually curated list of instance type ranges which are associated with a
+// unique range of map addresses on the read only heap.
+
+inline constexpr base::Optional<std::pair<RootIndex, RootIndex>>
+UniqueMapRangeOfInstanceTypeRange(InstanceType first, InstanceType last) {
+  if (first == FIRST_STRING_TYPE && last == LAST_STRING_TYPE) {
+    return {{RootIndex::kStringMap, RootIndex::kSharedThinOneByteStringMap}};
+  }
+  if (first == FIRST_NAME_TYPE && last == LAST_NAME_TYPE) {
+    return {{RootIndex::kSymbolMap, RootIndex::kSharedThinOneByteStringMap}};
+  }
+  if (first == FIRST_DESCRIPTOR_ARRAY_TYPE &&
+      last == LAST_DESCRIPTOR_ARRAY_TYPE) {
+    return {
+        {RootIndex::kDescriptorArrayMap, RootIndex::kStrongDescriptorArrayMap}};
+  }
+  return {};
+}
 
 inline bool CheckInstanceMap(RootIndex expected, Map map) {
   return V8HeapCompressionScheme::CompressTagged(map.ptr()) ==
@@ -94,19 +115,11 @@ inline bool CheckInstanceMapRange(std::pair<RootIndex, RootIndex> expected,
 
 #if V8_STATIC_ROOTS_BOOL
 
-#define INSTANCE_TYPE_CHECKER2(type, forinstancetype_)             \
+#define INSTANCE_TYPE_CHECKER2(type, _)                            \
   V8_INLINE bool Is##type(Map map_object) {                        \
-    InstanceType forinstancetype =                                 \
-        static_cast<InstanceType>(forinstancetype_);               \
     if (base::Optional<RootIndex> expected =                       \
             UniqueMapOfInstanceType<InstanceTypeTraits::type>()) { \
       bool res = CheckInstanceMap(*expected, map_object);          \
-      SLOW_DCHECK(Is##type(map_object.instance_type()) == res);    \
-      return res;                                                  \
-    }                                                              \
-    if (base::Optional<std::pair<RootIndex, RootIndex>> range =    \
-            StaticReadOnlyRootMapRange(forinstancetype)) {         \
-      bool res = CheckInstanceMapRange(*range, map_object);        \
       SLOW_DCHECK(Is##type(map_object.instance_type()) == res);    \
       return res;                                                  \
     }                                                              \
@@ -165,15 +178,15 @@ struct InstanceRangeChecker<lower_limit, LAST_TYPE> {
 
 #if V8_STATIC_ROOTS_BOOL
 
-#define INSTANCE_TYPE_CHECKER_RANGE2(type, first_instance_type, \
-                                     last_instance_type)        \
-  V8_INLINE bool Is##type(Map map_object) {                     \
-    if (base::Optional<std::pair<RootIndex, RootIndex>> range = \
-            StaticReadOnlyRootMapRange(first_instance_type,     \
-                                       last_instance_type)) {   \
-      return CheckInstanceMapRange(*range, map_object);         \
-    }                                                           \
-    return Is##type(map_object.instance_type());                \
+#define INSTANCE_TYPE_CHECKER_RANGE2(type, first_instance_type,      \
+                                     last_instance_type)             \
+  V8_INLINE bool Is##type(Map map_object) {                          \
+    if (base::Optional<std::pair<RootIndex, RootIndex>> range =      \
+            UniqueMapRangeOfInstanceTypeRange(first_instance_type,   \
+                                              last_instance_type)) { \
+      return CheckInstanceMapRange(*range, map_object);              \
+    }                                                                \
+    return Is##type(map_object.instance_type());                     \
   }
 
 #else
@@ -204,7 +217,9 @@ V8_INLINE constexpr bool IsInternalizedString(InstanceType instance_type) {
 V8_INLINE bool IsInternalizedString(Map map_object) {
 #if V8_STATIC_ROOTS_BOOL
   return CheckInstanceMapRange(
-      *StaticReadOnlyRootMapRange(INTERNALIZED_STRING_TYPE), map_object);
+      {RootIndex::kInternalizedStringMap,
+       RootIndex::kUncachedExternalOneByteInternalizedStringMap},
+      map_object);
 #else
   return IsInternalizedString(map_object.instance_type());
 #endif

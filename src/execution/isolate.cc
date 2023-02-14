@@ -40,6 +40,7 @@
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/date/date.h"
 #include "src/debug/debug-frames.h"
+#include "src/objects/instance-type.h"
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects.h"
 #include "src/wasm/stacks.h"
@@ -4151,8 +4152,28 @@ void Isolate::VerifyStaticRoots() {
   ++idx;
   STRONG_READ_ONLY_ROOT_LIST(CHECK_NAME)
 #undef CHECK_NAME
-
 #undef STATIC_ROOTS_FAILED_MSG
+
+  // Check if instance types to map ranges are still valid, ie. all their
+  // members lie between known boundaries. In case this check fails, re-arrange
+  // the read/only heap such that these maps are again in consecutive locations,
+  // or if not possible, remove the offending instance type from
+  // InstanceTypeChecker::UniqueMapRangeOfInstanceTypeRange.
+  for (auto idx = RootIndex::kFirstRoot; idx <= RootIndex::kLastRoot; ++idx) {
+    Object obj = roots.slot(idx).load(this);
+    if (!obj.IsMap()) continue;
+    Map map = Map::cast(obj);
+
+#define INSTANCE_TYPE_CHECKER_RANGE(type, _1, _2) \
+  CHECK_EQ(InstanceTypeChecker::Is##type(map),    \
+           InstanceTypeChecker::Is##type(map.instance_type()));
+    INSTANCE_TYPE_CHECKERS_RANGE(INSTANCE_TYPE_CHECKER_RANGE)
+#undef INSTANCE_TYPE_CHECKER_RANGE
+
+    CHECK_EQ(InstanceTypeChecker::IsInternalizedString(map),
+             InstanceTypeChecker::IsInternalizedString(map.instance_type()));
+  }
+
 #endif  // V8_STATIC_ROOTS_BOOL
 }
 
