@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1a5546_42c37277",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-14T18:02:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dcfda12_0dc3a78f",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37bbcc8e_1f4b1c37",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-02-14T10:41:19Z",
       "side": 1,
       "message": "I guess you could simply\n\n```\nswitch (representation_mask) {\n  case 1 \u003c\u003c representation_mask_for(ValueRepresentation::kInt32):\n    ...\n  default:\n    // This handles CountPopulation \u003e 1\n    EnsurePhiInputsTagged(...)\n}\n```\n\nor maybe even simpler: Share the implementation between ConvertTaggedPhiTo* and unwrap conversion inputs (`if (input(0).is_conversion()) { set_input(0, input(0).input(0)) }` + replace SmiConstant with either Int32Constant or Float64Constant.",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c4ebc02_f7579b4d",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-14T18:02:05Z",
+      "side": 1,
+      "message": "Good ideas. Done.",
+      "parentUuid": "37bbcc8e_1f4b1c37",
       "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e25da10_4c84542d",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-14T18:02:05Z",
+      "side": 1,
+      "message": "I could indeed use `GetOpcodeForCheckedConversion`, but it returns an opcode, and the current way to build new nodes is to use `NodeBase::New\u003cclass\u003e`, which doesn\u0027t use the opcode directly. I would thus have to either write a function that switches on all opcodes to create the corresponding node (which would be annoying because some nodes are created with deopt infos and some aren\u0027t), or manually create the node as NodeBase::New does (which would basically duplicate the content of NodeBase::New), or create a node with a dummy opcode and then replace the opcode by the desired one (which doesn\u0027t sound so clean). \nThus, I would be tempted to leave this function as is. Any thoughts?",
+      "parentUuid": "0505ce5c_d0b4f7b3",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7c15389_a2b55500",
         "filename": "src/maglev/maglev-phi-representation-selector.cc",
         "patchSetId": 18
@@ -99,6 +153,24 @@
       "writtenOn": "2023-02-14T10:41:19Z",
       "side": 1,
       "message": "I guess you can just look at the value_representation of the input. If it\u0027s not tagged that must mean it was a phi that\u0027s now untagged.",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6081cf_6c55bc96",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-14T18:02:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7c15389_a2b55500",
       "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "447d3e49_52f8021d",
+        "filename": "src/maglev/maglev-phi-representation-selector.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-14T18:02:05Z",
+      "side": 1,
+      "message": "I\u0027ve mostly taken your comment into account, see the implementation in the .cc file.\n\nStill, I\u0027ve had to keep the IsUntagging check; I\u0027ve added a comment explaining why, PTAL.",
+      "parentUuid": "ac07d578_09293e74",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bae1679_309777b7",
         "filename": "src/maglev/maglev-phi-representation-selector.h",
         "patchSetId": 18
@@ -133,6 +223,24 @@
       "writtenOn": "2023-02-14T10:41:19Z",
       "side": 1,
       "message": "You don\u0027t need to cast to Phi anymore",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd36822e_8e687ede",
+        "filename": "src/maglev/maglev-phi-representation-selector.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-14T18:02:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bae1679_309777b7",
       "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
