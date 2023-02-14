@@ -149,6 +149,11 @@ class MaglevGraphBuilder {
       SetArgument(i, v);
     }
     BuildRegisterFrameInitialization();
+    graph()->set_function_entry_stack_check(
+        NodeBase::New<FunctionEntryStackCheck>(
+            zone(), GetDeoptFrameForEntryStackCheck(),
+            compiler::FeedbackSource(), std::initializer_list<ValueNode*>{}));
+    AddNode(graph()->function_entry_stack_check());
     BuildMergeStates();
     EndPrologue();
     BuildBody();
@@ -1124,6 +1129,20 @@ class MaglevGraphBuilder {
     return *latest_checkpointed_frame_;
   }
 
+  InterpretedDeoptFrame GetDeoptFrameForEntryStackCheck() {
+    DCHECK_EQ(iterator_.current_offset(), 0);
+    DCHECK_NULL(parent_);
+    return InterpretedDeoptFrame(
+        *compilation_unit_,
+        zone()->New<CompactInterpreterFrameState>(*compilation_unit_,
+                                                  GetInLivenessFor(0),
+                                                  current_interpreter_frame_),
+        BytecodeOffset(kFunctionEntryBytecodeOffset), current_source_position_,
+        // TODO(leszeks): Don't always allocate for the parent state,
+        // maybe cache it on the graph builder?
+        nullptr);
+  }
+
   InterpretedDeoptFrame GetDeoptFrameForLazyDeopt() {
     return InterpretedDeoptFrame(
         *compilation_unit_,
@@ -1367,6 +1386,8 @@ class MaglevGraphBuilder {
   // Emits an unconditional deopt and returns false if the node is a constant
   // that doesn't match the ref.
   ReduceResult BuildCheckValue(ValueNode* node, const compiler::ObjectRef& ref);
+
+  Node* BuildStoreTaggedField(ValueNode* object, ValueNode* value, int offset);
 
   ValueNode* GetInt32ElementIndex(interpreter::Register reg) {
     ValueNode* index_object = current_interpreter_frame_.get(reg);
