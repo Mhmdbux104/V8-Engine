@@ -16,6 +16,125 @@
       "message": "Thanks for the comments :)",
       "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a28a65_5d08c215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-14T10:41:19Z",
+      "side": 1,
+      "message": "Looking a lot nicer already. A second round of comments.",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dcfda12_0dc3a78f",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-14T10:41:19Z",
+      "side": 1,
+      "message": "I guess you could initialize the representation mask to `~representation_mask_for(ValueRepresentation::kUint32)` in that case?",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37bbcc8e_1f4b1c37",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-14T10:41:19Z",
+      "side": 1,
+      "message": "I guess you could simply\n\n```\nswitch (representation_mask) {\n  case 1 \u003c\u003c representation_mask_for(ValueRepresentation::kInt32):\n    ...\n  default:\n    // This handles CountPopulation \u003e 1\n    EnsurePhiInputsTagged(...)\n}\n```\n\nor maybe even simpler: Share the implementation between ConvertTaggedPhiTo* and unwrap conversion inputs (`if (input(0).is_conversion()) { set_input(0, input(0).input(0)) }` + replace SmiConstant with either Int32Constant or Float64Constant.",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0505ce5c_d0b4f7b3",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-14T10:41:19Z",
+      "side": 1,
+      "message": "If you add a mechanism to compute the conversion op above, you could also use it here if we have a `NewConversion(opcode)` allocator.",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c15389_a2b55500",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-14T10:41:19Z",
+      "side": 1,
+      "message": "I guess you can just look at the value_representation of the input. If it\u0027s not tagged that must mean it was a phi that\u0027s now untagged.",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac07d578_09293e74",
+        "filename": "src/maglev/maglev-phi-representation-selector.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-14T10:41:19Z",
+      "side": 1,
+      "message": "As discussed offline, if we order the change ops you could compute the needed conversion by looking at the output value_representation() of the conversion and the value_representation() of the input into the conversion.\n\nIf they are the same representation: we can kill the node.\nIf the op isn\u0027t different, we can keep it.\nIf the op is different, it means that we had an input whose representation changed.\n\nIt\u0027s safe to change the op or kill the node since we\u0027re only make a change based on the input into the conversion. The output of the conversion will still get what the conversion node promised. Any subsequent use would do the same (update op or kill).",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bae1679_309777b7",
+        "filename": "src/maglev/maglev-phi-representation-selector.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-14T10:41:19Z",
+      "side": 1,
+      "message": "You don\u0027t need to cast to Phi anymore",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
