@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e38623b_6b001167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-02-14T05:30:46Z",
+      "side": 1,
+      "message": "Is there other comment?\n\nIf this CL makes sense, we can try this optimization in other `CanCover()`, that is, emitting the instruction at the position of nodes with effect edge to skip checking whether two nodes have same effect level.",
+      "revId": "0f35e7e6ad8c26f5de44c738e5a636af66017de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
