@@ -2953,8 +2953,10 @@ InnerPointerToCodeCache::GetCacheEntry(Address inner_pointer) {
     // - .. because GcSafeFindCodeForInnerPointer does not follow forwarding
     //   pointers and always returns the old object (which is still valid,
     //   *except* for the map_word).
-    DCHECK_EQ(entry->code,
-              isolate_->heap()->GcSafeFindCodeForInnerPointer(inner_pointer));
+    // TODO: this doesn't hold anymore if we update the IStream::code field
+    // during GC right away. Just remove?
+    // DCHECK_EQ(entry->code,
+    //           isolate_->heap()->GcSafeFindCodeForInnerPointer(inner_pointer));
   } else {
     // Because this code may be interrupted by a profiling signal that
     // also queries the cache, we cannot update inner_pointer before the code

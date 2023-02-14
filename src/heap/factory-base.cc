@@ -78,15 +78,22 @@ Handle<Code> FactoryBase<Impl>::NewCode(int flags, AllocationType allocation) {
   Map map = read_only_roots().code_map();
   int size = map.instance_size();
   DCHECK_NE(allocation, AllocationType::kYoung);
-  Code data_container =
-      Code::cast(AllocateRawWithImmortalMap(size, allocation, map));
+  Code code = Code::cast(AllocateRawWithImmortalMap(size, allocation, map));
   DisallowGarbageCollection no_gc;
-  data_container.set_kind_specific_flags(flags, kRelaxedStore);
+  code.set_kind_specific_flags(flags);
   Isolate* isolate_for_sandbox = impl()->isolate_for_sandbox();
-  data_container.set_raw_instruction_stream(Smi::zero(), SKIP_WRITE_BARRIER);
-  data_container.init_code_entry_point(isolate_for_sandbox, kNullAddress);
-  data_container.clear_padding();
-  return handle(data_container, isolate());
+  code.set_raw_instruction_stream(Smi::zero(), SKIP_WRITE_BARRIER);
+  code.init_code_entry_point(isolate_for_sandbox, kNullAddress);
+
+  code.set_relocation_info(read_only_roots().empty_byte_array(),
+                           SKIP_WRITE_BARRIER);
+  code.set_deoptimization_data(read_only_roots().empty_fixed_array(),
+                               SKIP_WRITE_BARRIER);
+  code.set_source_position_table(read_only_roots().empty_byte_array(),
+                                 SKIP_WRITE_BARRIER);
+
+  code.clear_padding();
+  return handle(code, isolate());
 }
 
 template <typename Impl>
