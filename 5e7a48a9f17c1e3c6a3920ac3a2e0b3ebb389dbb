@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66760ef6_c6c46f68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-14T10:20:30Z",
+      "side": 1,
+      "message": "Did you see https://chromium-review.googlesource.com/c/v8/v8/+/2676633? From the description and static asserts, Micheal at least thought about this case back then.",
+      "revId": "5e7a48a9f17c1e3c6a3920ac3a2e0b3ebb389dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02879ada_951a682d",
