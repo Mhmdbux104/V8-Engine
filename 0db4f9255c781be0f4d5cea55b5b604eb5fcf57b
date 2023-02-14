@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041f5ae3_347dba1e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-14T12:51:08Z",
+      "side": 1,
+      "message": "Just wanted to point out that this parameter is not used, in case you want to remove it. But if you prefer to keep it so that future improvements of this function can look at `object` to decide if the write barrier is needed or not, that sounds reasonable :)",
+      "range": {
+        "startLine": 1639,
+        "startChar": 46,
+        "endLine": 1639,
+        "endChar": 63
+      },
+      "revId": "0db4f9255c781be0f4d5cea55b5b604eb5fcf57b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
