@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6021402a_8dfc649d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T15:47:44Z",
+      "side": 1,
+      "message": "This turned out to be super easy after the previous CL. PTAL.",
+      "revId": "bfcc922c7dca98c1bfea65e8cfb1ee52a851b480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
