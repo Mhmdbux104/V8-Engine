@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d82c8ea6_04965935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-14T11:30:57Z",
+      "side": 1,
+      "message": "I\u0027m not convinced of the argument around kFeedbackVectorMaybeOptimizedCodeIsStoreRelease either. The reordering guarantees it assumes probably don\u0027t exist for the thread calling into JSFunctionRef::code.\n\nOne alternative to consider: we could dump the MakeRefAssumeMemoryFence call in JSFunctionRef::code and use TryMakeRef instead (which returns an Optional, caller updated would have to be updated).\nAlternative 2 (probably not what we want): cache\u0026verify the `code` field along others in JSFunctionData.",
+      "parentUuid": "ffad4c28_e333290b",
+      "revId": "5e7a48a9f17c1e3c6a3920ac3a2e0b3ebb389dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02879ada_951a682d",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 2
