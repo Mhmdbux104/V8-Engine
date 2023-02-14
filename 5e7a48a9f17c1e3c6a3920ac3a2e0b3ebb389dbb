@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffad4c28_e333290b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-14T10:48:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand the invariant kFeedbackVectorMaybeOptimizedCodeIsStoreRelease is claiming to preserve -- what I\u0027m seeing is that the store to FeedbackVector::optimized_code is a release store, which is now expected to somehow synchronise with multiple (distinct!) acquire loads of JSFunction::code?",
+      "parentUuid": "d67ca29a_5fd57d1e",
+      "revId": "5e7a48a9f17c1e3c6a3920ac3a2e0b3ebb389dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02879ada_951a682d",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 2
