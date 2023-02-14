@@ -152,6 +152,30 @@
       },
       "revId": "ac77d0370ee2f7799a9a8da74e5c0b3661e72d0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2abe990_d985b05a",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5413,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T17:54:07Z",
+      "side": 1,
+      "message": "Ah, but what we can do is loading via `movl`, and then storing via `movq`. Who knows what CPUs make out of that, but it seems like a step in the right direction.\n\nI modified the CL accordingly. WDYT?",
+      "parentUuid": "74a23a07_3e923744",
+      "range": {
+        "startLine": 5413,
+        "startChar": 13,
+        "endLine": 5413,
+        "endChar": 17
+      },
+      "revId": "ac77d0370ee2f7799a9a8da74e5c0b3661e72d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
