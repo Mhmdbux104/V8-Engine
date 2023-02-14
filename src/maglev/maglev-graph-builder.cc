@@ -4,7 +4,6 @@
 
 #include "src/maglev/maglev-graph-builder.h"
 
-#include "src/base/logging.h"
 #include "src/base/optional.h"
 #include "src/base/v8-fallthrough.h"
 #include "src/base/vector.h"
@@ -1636,32 +1635,21 @@ void MaglevGraphBuilder::BuildCheckMaps(
   known_info->type = merger.node_type();
 }
 
-bool MaglevGraphBuilder::CanElideWriteBarrier(ValueNode* object,
-                                              ValueNode* value) {
-  if (value->Is<RootConstant>()) return true;
-  if (value->Is<SmiConstant>()) return true;
-
-  const NodeInfo* known_info = known_node_aspects().TryGetInfoFor(value);
-  auto type = known_info ? known_info->type : StaticTypeForNode(value);
-  if (NodeTypeIsSmi(type)) return true;
-
-  return false;
-}
-
-void MaglevGraphBuilder::BuildStoreTaggedField(ValueNode* object,
-                                               ValueNode* value, int offset) {
-  if (CanElideWriteBarrier(object, value)) {
-    AddNewNode<StoreTaggedFieldNoWriteBarrier>({object, value}, offset);
-  } else {
-    AddNewNode<StoreTaggedFieldWithWriteBarrier>({object, value}, offset);
+Node* MaglevGraphBuilder::BuildStoreTaggedField(ValueNode* object,
+                                                ValueNode* value, int offset) {
+  if (object->Is<RootConstant>()) {
+    return AddNewNode<StoreTaggedFieldNoWriteBarrier>({object, value}, offset);
   }
-}
+  if (object->Is<SmiConstant>()) {
+    return AddNewNode<StoreTaggedFieldNoWriteBarrier>({object, value}, offset);
+  }
+  const NodeInfo* known_info = known_node_aspects().TryGetInfoFor(object);
+  auto type = known_info ? known_info->type : StaticTypeForNode(object);
+  if (NodeTypeIsSmi(type)) {
+    return AddNewNode<StoreTaggedFieldNoWriteBarrier>({object, value}, offset);
+  }
 
-void MaglevGraphBuilder::BuildStoreTaggedFieldNoWriteBarrier(ValueNode* object,
-                                                             ValueNode* value,
-                                                             int offset) {
-  DCHECK(CanElideWriteBarrier(object, value));
-  AddNewNode<StoreTaggedFieldNoWriteBarrier>({object, value}, offset);
+  return AddNewNode<StoreTaggedFieldWithWriteBarrier>({object, value}, offset);
 }
 
 bool MaglevGraphBuilder::CanTreatHoleAsUndefined(
@@ -1900,8 +1888,8 @@ bool MaglevGraphBuilder::TryBuildStoreField(
   }
 
   if (field_representation.IsSmi()) {
-    BuildStoreTaggedFieldNoWriteBarrier(store_target, value,
-                                        field_index.offset());
+    AddNewNode<StoreTaggedFieldNoWriteBarrier>({store_target, value},
+                                               field_index.offset());
   } else if (value->use_double_register()) {
     DCHECK(field_representation.IsDouble());
     DCHECK(!access_info.HasTransitionMap());
@@ -3862,8 +3850,8 @@ void MaglevGraphBuilder::VisitIntrinsicGeneratorClose(
   DCHECK_EQ(args.register_count(), 1);
   ValueNode* generator = GetTaggedValue(args[0]);
   ValueNode* value = GetSmiConstant(JSGeneratorObject::kGeneratorClosed);
-  BuildStoreTaggedFieldNoWriteBarrier(generator, value,
-                                      JSGeneratorObject::kContinuationOffset);
+  AddNewNode<StoreTaggedFieldNoWriteBarrier>(
+      {generator, value}, JSGeneratorObject::kContinuationOffset);
   SetAccumulator(GetRootConstant(RootIndex::kUndefinedValue));
 }
 
@@ -5111,8 +5099,8 @@ void MaglevGraphBuilder::VisitSwitchOnGeneratorState() {
   ValueNode* state = AddNewNode<LoadTaggedField>(
       {generator}, JSGeneratorObject::kContinuationOffset);
   ValueNode* new_state = GetSmiConstant(JSGeneratorObject::kGeneratorExecuting);
-  BuildStoreTaggedFieldNoWriteBarrier(generator, new_state,
-                                      JSGeneratorObject::kContinuationOffset);
+  AddNewNode<StoreTaggedFieldNoWriteBarrier>(
+      {generator, new_state}, JSGeneratorObject::kContinuationOffset);
   ValueNode* context = AddNewNode<LoadTaggedField>(
       {generator}, JSGeneratorObject::kContextOffset);
   SetContext(context);
