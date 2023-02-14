@@ -33,6 +33,24 @@
       "message": "Argh, this means that me not reviewing the other CL is now blocking 2 CLs :\u0027(",
       "revId": "05e05dc5c53207498089fbf5a1256e6962b6529b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ecf300c_26c47315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-14T14:23:58Z",
+      "side": 1,
+      "message": "all good, I have no problem with maintaining a stack of CLs locally.",
+      "parentUuid": "2652a6ee_d1fd6c76",
+      "revId": "05e05dc5c53207498089fbf5a1256e6962b6529b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
