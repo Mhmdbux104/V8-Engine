@@ -847,6 +847,10 @@ Node* ScheduleBuilder::ProcessOperation(const IsObjectOp& op) {
   // This should have been lowered before already.
   UNREACHABLE();
 }
+Node* ScheduleBuilder::ProcessOperation(const IsFloatOp& op) {
+  // This should have been lowered before already.
+  UNREACHABLE();
+}
 Node* ScheduleBuilder::ProcessOperation(const ConvertToObjectOp& op) {
   // This should have been lowered before already.
   UNREACHABLE();

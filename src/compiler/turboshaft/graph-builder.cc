@@ -697,6 +697,12 @@ OpIndex GraphBuilder::Process(
       return assembler.ConvertToObject(
           Map(node->InputAt(0)), ConvertToObjectOp::Kind::kUint64ToBigInt64);
 
+    case IrOpcode::kObjectIsNaN:
+      return assembler.IsObject(Map(node->InputAt(0)), IsObjectOp::Kind::kNaN,
+                                IsObjectOp::InputAssumptions::kNone);
+    case IrOpcode::kNumberIsNaN:
+      return assembler.IsFloat(Map(node->InputAt(0)), IsFloatOp::Kind::kNaN);
+
     case IrOpcode::kSelect: {
       OpIndex cond = Map(node->InputAt(0));
       OpIndex vtrue = Map(node->InputAt(1));

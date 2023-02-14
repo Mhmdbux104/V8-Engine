@@ -647,6 +647,9 @@ class GraphVisitor {
     return assembler().ReduceIsObject(MapToNewGraph(op.input()), op.kind,
                                       op.input_assumptions);
   }
+  OpIndex AssembleOutputGraphIsFloat(const IsFloatOp& op) {
+    return assembler().ReduceIsFloat(MapToNewGraph(op.number()), op.kind);
+  }
   OpIndex AssembleOutputGraphIsSmiTagged(const IsSmiTaggedOp& op) {
     return assembler().ReduceIsSmiTagged(MapToNewGraph(op.input()));
   }

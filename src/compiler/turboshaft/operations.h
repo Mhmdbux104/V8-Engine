@@ -113,6 +113,7 @@ class Graph;
   V(StaticAssert)                    \
   V(CheckTurboshaftTypeOf)           \
   V(IsObject)                        \
+  V(IsFloat)                         \
   V(IsSmiTagged)                     \
   V(ConvertToObject)
 
@@ -1905,7 +1906,7 @@ struct LoadExceptionOp : FixedArityOperationT<0, LoadExceptionOp> {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
 
-  explicit LoadExceptionOp() : Base() {}
+  LoadExceptionOp() : Base() {}
 
   auto options() const { return std::tuple{}; }
 };
@@ -2122,6 +2123,7 @@ struct IsObjectOp : FixedArityOperationT<1, IsObjectOp> {
   enum class Kind : uint8_t {
     kBigInt,
     kBigInt64,
+    kNaN,
   };
   enum class InputAssumptions : uint8_t {
     kNone,
@@ -2145,6 +2147,23 @@ struct IsObjectOp : FixedArityOperationT<1, IsObjectOp> {
 std::ostream& operator<<(std::ostream& os, IsObjectOp::Kind kind);
 std::ostream& operator<<(std::ostream& os,
                          IsObjectOp::InputAssumptions input_assumptions);
+
+struct IsFloatOp : FixedArityOperationT<1, IsFloatOp> {
+  enum class Kind : uint8_t {
+    kNaN,
+  };
+  Kind kind;
+
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Word32()>();
+  }
+
+  OpIndex number() const { return Base::input(0); }
+  explicit IsFloatOp(OpIndex input, Kind kind) : Base(input), kind(kind) {}
+  auto options() const { return std::tuple{kind}; }
+};
+std::ostream& operator<<(std::ostream& os, IsFloatOp::Kind kind);
 
 struct IsSmiTaggedOp : FixedArityOperationT<1, IsSmiTaggedOp> {
   static constexpr OpProperties properties = OpProperties::PureNoAllocation();
