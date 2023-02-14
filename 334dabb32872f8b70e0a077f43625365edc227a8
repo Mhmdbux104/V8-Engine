@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ff88ba_bd487606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T12:39:22Z",
+      "side": 1,
+      "message": "Huh, thought I gave LGTM, but looks like I forgot that.\nPS6 LGTM, thanks.",
+      "revId": "334dabb32872f8b70e0a077f43625365edc227a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
