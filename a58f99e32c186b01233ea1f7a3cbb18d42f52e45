@@ -16,6 +16,29 @@
       "message": "Thanks, ptal again.",
       "revId": "a58f99e32c186b01233ea1f7a3cbb18d42f52e45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea65bff_4a1adb43",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-14T13:21:56Z",
+      "side": 1,
+      "message": "This should be called `Float64IsNaN` in my opinion.",
+      "range": {
+        "startLine": 301,
+        "startChar": 10,
+        "endLine": 301,
+        "endChar": 21
+      },
+      "revId": "a58f99e32c186b01233ea1f7a3cbb18d42f52e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
