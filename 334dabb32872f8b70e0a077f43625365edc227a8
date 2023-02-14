@@ -16,6 +16,24 @@
       "message": "Huh, thought I gave LGTM, but looks like I forgot that.\nPS6 LGTM, thanks.",
       "revId": "334dabb32872f8b70e0a077f43625365edc227a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25ca52d_c17c751a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-14T12:40:31Z",
+      "side": 1,
+      "message": "Maybe the same Gerrit issue I hit in the past, where it didn\u0027t automatically +1\u0027d.\nThanks!",
+      "parentUuid": "10ff88ba_bd487606",
+      "revId": "334dabb32872f8b70e0a077f43625365edc227a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
