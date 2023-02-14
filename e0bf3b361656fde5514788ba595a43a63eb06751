@@ -33,6 +33,24 @@
       "message": "Could this remain const? Same below.",
       "revId": "e0bf3b361656fde5514788ba595a43a63eb06751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "812d3072_1dd4e3dd",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-14T12:31:31Z",
+      "side": 1,
+      "message": "making this const disables copy/move assignment, which was a problem in the use-case I had",
+      "parentUuid": "a786c373_f7a71875",
+      "revId": "e0bf3b361656fde5514788ba595a43a63eb06751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
