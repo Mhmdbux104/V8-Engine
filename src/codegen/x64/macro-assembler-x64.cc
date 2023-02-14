@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <atomic>
 #include <cstdint>
 
 #if V8_TARGET_ARCH_X64
@@ -871,6 +872,19 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
   Register value = scratch1;
   movq(value, optimized_code);
 
+  // A new code object is release-stored after compilation finishes and
+  // acquire-loaded by concurrent compilation. Here, we write this new code
+  // object to a new location, so we break the acquire-release guarantee since
+  // we have different memory adresses for the two. On ia32/x64, this doesn't
+  // cause problems as we have TSO. It does cause a TSAN failure though, which
+  // we fix with the following call. On weaker memory models, however, we do
+  // need additional barriers though.
+#ifdef V8_IS_TSAN
+  leaq(slot_address, FieldOperand(closure, JSFunction::kCodeOffset));
+  CallTSANStoreStub(slot_address, optimized_code, SaveFPRegsMode::kIgnore,
+                    kTaggedSize, StubCallMode::kCallBuiltinPointer,
+                    std::memory_order_seq_cst);
+#endif
   RecordWriteField(closure, JSFunction::kCodeOffset, value, slot_address,
                    SaveFPRegsMode::kIgnore, SmiCheck::kOmit);
 }
