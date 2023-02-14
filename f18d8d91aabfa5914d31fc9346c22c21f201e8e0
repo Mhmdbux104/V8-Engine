@@ -67,6 +67,23 @@
       "message": "Hi Jakob\nDo you have time to review cctest.h?",
       "revId": "f18d8d91aabfa5914d31fc9346c22c21f201e8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c660bc_97c30861",
+        "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2023-02-14T08:34:53Z",
+      "side": 1,
+      "message": "Typo \"frmae\" should be fixed.",
+      "revId": "f18d8d91aabfa5914d31fc9346c22c21f201e8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
