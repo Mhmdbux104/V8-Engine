@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "3038af1da8caac5f2428d63a11a5c2b4a902cc59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e9cc1e_27d36744",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-14T12:34:15Z",
+      "side": 1,
+      "message": "Mostly LGTM except for the comment ;)",
+      "revId": "3038af1da8caac5f2428d63a11a5c2b4a902cc59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "190993d6_645d2d73",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-14T12:34:15Z",
+      "side": 1,
+      "message": "Here and 2 lines later in `-\u003eIs\u003cSmiConstant\u003e()`: shouldn\u0027t you be checking `value` rather than `object`?",
+      "range": {
+        "startLine": 1640,
+        "startChar": 6,
+        "endLine": 1640,
+        "endChar": 12
+      },
+      "revId": "3038af1da8caac5f2428d63a11a5c2b4a902cc59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
