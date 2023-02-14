@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1960b2b5_c7bebebb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2023-02-14T02:00:44Z",
+      "side": 1,
+      "message": "The \"InterruptAndIterateStack\" cases would fail until the https://chromium-review.googlesource.com/c/v8/v8/+/4237943 was merged.",
+      "revId": "532fe3e24d6c74c9d1ab942fe7c57ae630a88244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
