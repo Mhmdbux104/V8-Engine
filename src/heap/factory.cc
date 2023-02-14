@@ -3373,7 +3373,7 @@ Handle<SharedFunctionInfo> Factory::NewSharedFunctionInfoForApiFunction(
 Handle<SharedFunctionInfo> Factory::NewSharedFunctionInfoForBuiltin(
     MaybeHandle<String> maybe_name, Builtin builtin, FunctionKind kind) {
   Handle<SharedFunctionInfo> shared = NewSharedFunctionInfo(
-      maybe_name, MaybeHandle<InstructionStream>(), builtin, kind);
+      maybe_name, MaybeHandle<HeapObject>(), builtin, kind);
   return shared;
 }
 

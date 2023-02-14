@@ -1015,8 +1015,6 @@ class InstructionStreamRef : public HeapObjectRef {
   DEFINE_REF_CONSTRUCTOR(InstructionStream, HeapObjectRef)
 
   Handle<InstructionStream> object() const;
-
-  unsigned GetInlinedBytecodeSize() const;
 };
 
 class CodeRef : public HeapObjectRef {

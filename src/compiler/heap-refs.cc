@@ -2275,7 +2275,7 @@ std::ostream& operator<<(std::ostream& os, const ObjectRef& ref) {
 
 namespace {
 
-unsigned GetInlinedBytecodeSizeImpl(InstructionStream code) {
+unsigned GetInlinedBytecodeSizeImpl(Code code) {
   unsigned value = code.inlined_bytecode_size();
   if (value > 0) {
     // Don't report inlined bytecode size if the code object was already
@@ -2287,10 +2287,6 @@ unsigned GetInlinedBytecodeSizeImpl(InstructionStream code) {
 
 }  // namespace
 
-unsigned InstructionStreamRef::GetInlinedBytecodeSize() const {
-  return GetInlinedBytecodeSizeImpl(*object());
-}
-
 unsigned CodeRef::GetInlinedBytecodeSize() const {
   Code code = *object();
   if (!code.has_instruction_stream()) {
@@ -2300,7 +2296,7 @@ unsigned CodeRef::GetInlinedBytecodeSize() const {
   // Safe to do a relaxed conversion to InstructionStream here since
   // Code::instruction_stream field is modified only by GC and the
   // Code was acquire-loaded.
-  return GetInlinedBytecodeSizeImpl(code.instruction_stream(kRelaxedLoad));
+  return GetInlinedBytecodeSizeImpl(code);
 }
 
 #undef BIMODAL_ACCESSOR

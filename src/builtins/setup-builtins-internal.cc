@@ -253,9 +253,11 @@ void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
         InstructionStream target =
             InstructionStream::FromTargetAddress(rinfo->target_address());
         DCHECK_IMPLIES(RelocInfo::IsRelativeCodeTarget(rinfo->rmode()),
-                       Builtins::IsIsolateIndependent(target.builtin_id()));
-        if (!target.is_builtin()) continue;
-        Code new_target = builtins->code(target.builtin_id());
+                       Builtins::IsIsolateIndependent(
+                           target.code(kAcquireLoad).builtin_id()));
+        if (!target.code(kAcquireLoad).is_builtin()) continue;
+        Code new_target =
+            builtins->code(target.code(kAcquireLoad).builtin_id());
         rinfo->set_target_address(new_target.raw_instruction_start(),
                                   UPDATE_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
       } else {

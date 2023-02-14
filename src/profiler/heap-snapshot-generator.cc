@@ -2076,10 +2076,10 @@ class RootsReferencesExtractor : public RootVisitor {
       // doesn't require additional processing.
       DCHECK(!Code::cast(value).has_instruction_stream());
     } else {
-      InstructionStream istream = InstructionStream::cast(value);
-      if (istream.kind() != CodeKind::BASELINE) {
-        DeoptimizationData deopt_data = DeoptimizationData::cast(
-            istream.code(kAcquireLoad).deoptimization_data());
+      Code code = InstructionStream::cast(value).code(kAcquireLoad);
+      if (code.kind() != CodeKind::BASELINE) {
+        DeoptimizationData deopt_data =
+            DeoptimizationData::cast(code.deoptimization_data());
         if (deopt_data.length() > 0) {
           DeoptimizationLiteralArray literals = deopt_data.LiteralArray();
           int literals_length = literals.length();

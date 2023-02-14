@@ -175,8 +175,9 @@ bool WriteBarrier::IsImmortalImmovableHeapObject(HeapObject object) {
   if (!chunk->IsFlagSet(MemoryChunk::NEVER_EVACUATE)) return false;
   // Builtins don't have InstructionStream objects (instead, they point
   // directly into off-heap code streams).
-  DCHECK_IMPLIES(object.IsInstructionStream(),
-                 !InstructionStream::cast(object).is_builtin());
+  DCHECK_IMPLIES(
+      object.IsInstructionStream(),
+      !InstructionStream::cast(object).code(kAcquireLoad).is_builtin());
   return false;
 }
 #endif

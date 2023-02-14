@@ -772,8 +772,8 @@ void DeserializerRelocInfoVisitor::VisitExternalReference(Code host,
 
   if (rinfo->IsCodedSpecially()) {
     Address location_of_branch_data = rinfo->pc();
-    Assembler::deserialization_set_special_target_at(
-        location_of_branch_data, host.instruction_stream(), address);
+    Assembler::deserialization_set_special_target_at(location_of_branch_data,
+                                                     host, address);
   } else {
     WriteUnalignedValue(rinfo->target_address_address(), address);
   }
@@ -812,8 +812,8 @@ void DeserializerRelocInfoVisitor::VisitOffHeapTarget(Code host,
   // TODO(ishell): implement RelocInfo::set_target_off_heap_target()
   if (RelocInfo::OffHeapTargetIsCodedSpecially()) {
     Address location_of_branch_data = rinfo->pc();
-    Assembler::deserialization_set_special_target_at(
-        location_of_branch_data, host.instruction_stream(), address);
+    Assembler::deserialization_set_special_target_at(location_of_branch_data,
+                                                     host, address);
   } else {
     WriteUnalignedValue(rinfo->target_address_address(), address);
   }

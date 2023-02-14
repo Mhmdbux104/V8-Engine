@@ -338,9 +338,8 @@ void Deoptimizer::DeoptimizeAll(Isolate* isolate) {
 
   // Mark all code, then deoptimize.
   {
-    InstructionStream::OptimizedCodeIterator it(isolate);
-    for (InstructionStream code = it.Next(); !code.is_null();
-         code = it.Next()) {
+    Code::OptimizedCodeIterator it(isolate);
+    for (Code code = it.Next(); !code.is_null(); code = it.Next()) {
       code.set_marked_for_deoptimization(true);
     }
   }
@@ -383,9 +382,8 @@ void Deoptimizer::DeoptimizeAllOptimizedCodeWithFunction(
   // Mark all code that inlines this function, then deoptimize.
   bool any_marked = false;
   {
-    InstructionStream::OptimizedCodeIterator it(isolate);
-    for (InstructionStream code = it.Next(); !code.is_null();
-         code = it.Next()) {
+    Code::OptimizedCodeIterator it(isolate);
+    for (Code code = it.Next(); !code.is_null(); code = it.Next()) {
       if (code.Inlines(*function)) {
         code.set_marked_for_deoptimization(true);
         any_marked = true;
@@ -448,10 +446,9 @@ Deoptimizer::Deoptimizer(Isolate* isolate, JSFunction function,
   }
 
   DCHECK_NE(from, kNullAddress);
-  compiled_code_ =
-      isolate_->heap()->FindCodeForInnerPointer(from).instruction_stream();
+  compiled_code_ = isolate_->heap()->FindCodeForInnerPointer(from);
   DCHECK(!compiled_code_.is_null());
-  DCHECK(compiled_code_.IsInstructionStream());
+  DCHECK(compiled_code_.IsCode());
 
   DCHECK(function.IsJSFunction());
 #ifdef DEBUG
@@ -473,8 +470,8 @@ Deoptimizer::Deoptimizer(Isolate* isolate, JSFunction function,
   // Calculate the deopt exit index from return address.
   DCHECK_GT(kEagerDeoptExitSize, 0);
   DCHECK_GT(kLazyDeoptExitSize, 0);
-  DeoptimizationData deopt_data = DeoptimizationData::cast(
-      compiled_code_.code(kAcquireLoad).deoptimization_data());
+  DeoptimizationData deopt_data =
+      DeoptimizationData::cast(compiled_code_.deoptimization_data());
   Address deopt_start =
       compiled_code_.instruction_start() + deopt_data.DeoptExitStart().value();
   int eager_deopt_count = deopt_data.EagerDeoptCount().value();
@@ -505,8 +502,8 @@ Handle<JSFunction> Deoptimizer::function() const {
   return Handle<JSFunction>(function_, isolate());
 }
 
-Handle<InstructionStream> Deoptimizer::compiled_code() const {
-  return Handle<InstructionStream>(compiled_code_, isolate());
+Handle<Code> Deoptimizer::compiled_code() const {
+  return Handle<Code>(compiled_code_, isolate());
 }
 
 Deoptimizer::~Deoptimizer() {
@@ -610,7 +607,7 @@ void Deoptimizer::TraceDeoptBegin(int optimization_id,
   if (verbose_tracing_enabled() && deopt_kind_ != DeoptimizeKind::kLazy) {
     PrintF(file, "            ;;; deoptimize at ");
     OFStream outstr(file);
-    info.position.Print(outstr, compiled_code_.code(kAcquireLoad));
+    info.position.Print(outstr, compiled_code_);
     PrintF(file, "\n");
   }
 }
@@ -622,20 +619,19 @@ void Deoptimizer::TraceDeoptEnd(double deopt_duration) {
 }
 
 // static
-void Deoptimizer::TraceMarkForDeoptimization(InstructionStream istream,
-                                             const char* reason) {
+void Deoptimizer::TraceMarkForDeoptimization(Code code, const char* reason) {
   if (!v8_flags.trace_deopt && !v8_flags.log_deopt) return;
 
   DisallowGarbageCollection no_gc;
-  Isolate* isolate = istream.GetIsolate();
-  Object maybe_data = istream.code(kAcquireLoad).deoptimization_data();
+  Isolate* isolate = code.GetIsolate();
+  Object maybe_data = code.deoptimization_data();
   if (maybe_data == ReadOnlyRoots(isolate).empty_fixed_array()) return;
 
   DeoptimizationData deopt_data = DeoptimizationData::cast(maybe_data);
   CodeTracer::Scope scope(isolate->GetCodeTracer());
   if (v8_flags.trace_deopt) {
     PrintF(scope.file(), "[marking dependent code ");
-    istream.ShortPrint(scope.file());
+    code.ShortPrint(scope.file());
     PrintF(scope.file(), " (");
     deopt_data.SharedFunctionInfo().ShortPrint(scope.file());
     PrintF(") (opt id %d) for deoptimization, reason: %s]\n",
@@ -648,7 +644,7 @@ void Deoptimizer::TraceMarkForDeoptimization(InstructionStream istream,
     PROFILE(
         isolate,
         CodeDependencyChangeEvent(
-            handle(istream, isolate),
+            handle(code, isolate),
             handle(SharedFunctionInfo::cast(deopt_data.SharedFunctionInfo()),
                    isolate),
             reason));
@@ -707,8 +703,8 @@ void Deoptimizer::DoComputeOutputFrames() {
 
   // Determine basic deoptimization information.  The optimized frame is
   // described by the input data.
-  DeoptimizationData input_data = DeoptimizationData::cast(
-      compiled_code_.code(kAcquireLoad).deoptimization_data());
+  DeoptimizationData input_data =
+      DeoptimizationData::cast(compiled_code_.deoptimization_data());
 
   {
     // Read caller's PC, caller's FP and caller's constant pool values
@@ -1887,7 +1883,7 @@ void Deoptimizer::MaterializeHeapObjects() {
     Deoptimizer::DeoptInfo info = Deoptimizer::GetDeoptInfo();
     PrintF(file, "Feedback updated from deoptimization at ");
     OFStream outstr(file);
-    info.position.Print(outstr, compiled_code_.code(kAcquireLoad));
+    info.position.Print(outstr, compiled_code_);
     PrintF(file, ", %s\n", DeoptimizeReasonToString(info.deopt_reason));
   }
 
@@ -1919,7 +1915,7 @@ unsigned Deoptimizer::ComputeInputFrameSize() const {
   unsigned fixed_size_above_fp = ComputeInputFrameAboveFpFixedSize();
   unsigned result = fixed_size_above_fp + fp_to_sp_delta_;
   DCHECK(CodeKindCanDeoptimize(compiled_code_.kind()));
-  unsigned stack_slots = compiled_code_.code(kAcquireLoad).stack_slots();
+  unsigned stack_slots = compiled_code_.stack_slots();
   unsigned outgoing_size = 0;
   CHECK_EQ(fixed_size_above_fp + (stack_slots * kSystemPointerSize) -
                CommonFrameConstants::kFixedFrameSizeAboveFp + outgoing_size,
@@ -1965,7 +1961,7 @@ Deoptimizer::DeoptInfo Deoptimizer::GetDeoptInfo(Code code, Address pc) {
 }
 
 Deoptimizer::DeoptInfo Deoptimizer::GetDeoptInfo() const {
-  return Deoptimizer::GetDeoptInfo(compiled_code_.code(kAcquireLoad), from_);
+  return Deoptimizer::GetDeoptInfo(compiled_code_, from_);
 }
 
 // static

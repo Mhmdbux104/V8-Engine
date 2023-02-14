@@ -5159,7 +5159,6 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
   if (v8_flags.debug_code) {
     AssertCodeIsBaseline(masm, code_obj, r11);
   }
-  __ LoadCodeInstructionStreamNonBuiltin(code_obj, code_obj);
 
   // Load the feedback vector.
   Register feedback_vector = r11;
@@ -5226,6 +5225,7 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
     __ movq(arg_reg_3, kInterpreterBytecodeArrayRegister);
     __ CallCFunction(get_baseline_pc, 3);
   }
+  __ LoadCodeInstructionStreamNonBuiltin(code_obj, code_obj);
   __ leaq(code_obj, FieldOperand(code_obj, kReturnRegister0, times_1,
                                  InstructionStream::kHeaderSize));
   __ popq(kInterpreterAccumulatorRegister);

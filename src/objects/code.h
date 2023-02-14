@@ -272,6 +272,13 @@ class Code : public HeapObject {
   inline Address instruction_start() const;
   inline Address instruction_end() const;
 
+  inline Address metadata_start() const;
+  inline Address metadata_end() const;
+
+  inline Address handler_table_address() const;
+
+  inline Address safepoint_table_address() const;
+
   inline int CodeSize() const;
   inline int SizeIncludingMetadata() const;
 
@@ -338,6 +345,26 @@ class Code : public HeapObject {
                                               const CodeDesc& desc);
 
   bool IsIsolateIndependent(Isolate* isolate);
+
+  inline uintptr_t GetBaselineStartPCForBytecodeOffset(int bytecode_offset,
+                                                       BytecodeArray bytecodes);
+
+  inline uintptr_t GetBaselineEndPCForBytecodeOffset(int bytecode_offset,
+                                                     BytecodeArray bytecodes);
+
+  // Returns true if the function is inlined in the code.
+  bool Inlines(SharedFunctionInfo sfi);
+
+  // Returns the PC of the next bytecode in execution order.
+  // If the bytecode at the given offset is JumpLoop, the PC of the jump target
+  // is returned. Other jumps are not allowed.
+  // For other bytecodes this is equivalent to
+  // GetBaselineEndPCForBytecodeOffset.
+  inline uintptr_t GetBaselinePCForNextExecutedBytecode(
+      int bytecode_offset, BytecodeArray bytecodes);
+
+  inline int GetBytecodeOffsetForBaselinePC(Address baseline_pc,
+                                            BytecodeArray bytecodes);
 
 #ifdef ENABLE_DISASSEMBLER
   V8_EXPORT_PRIVATE void Disassemble(const char* name, std::ostream& os,
@@ -426,6 +453,8 @@ class Code : public HeapObject {
   static const int kMarkedForDeoptimizationBit =
       MarkedForDeoptimizationField::kShift;
 
+  class OptimizedCodeIterator;
+
  private:
   inline void init_code_entry_point(Isolate* isolate, Address initial_value);
   inline void set_code_entry_point(Isolate* isolate, Address value);
@@ -450,6 +479,17 @@ class Code : public HeapObject {
   V8_EXPORT_PRIVATE Address OffHeapUnwindingInfoAddress() const;
   V8_EXPORT_PRIVATE int OffHeapUnwindingInfoSize() const;
   V8_EXPORT_PRIVATE int OffHeapStackSlots() const;
+
+  enum BytecodeToPCPosition {
+    kPcAtStartOfBytecode,
+    // End of bytecode equals the start of the next bytecode.
+    // We need it when we deoptimize to the next bytecode (lazy deopt or deopt
+    // of non-topmost frame).
+    kPcAtEndOfBytecode
+  };
+  inline uintptr_t GetBaselinePCForBytecodeOffset(int bytecode_offset,
+                                                  BytecodeToPCPosition position,
+                                                  BytecodeArray bytecodes);
 
   template <typename IsolateT>
   friend class Deserializer;
@@ -524,10 +564,6 @@ class InstructionStream : public HeapObject {
  public:
   NEVER_READ_ONLY_SPACE
 
-  // Opaque data type for encapsulating code flags like kind, inline cache
-  // state, and arguments count.
-  using Flags = uint32_t;
-
   // All InstructionStream objects have the following layout:
   //
   //  +--------------------------+
@@ -559,111 +595,16 @@ class InstructionStream : public HeapObject {
   static constexpr bool kBodyIsContiguous =
       kOnHeapBodyIsContiguous && kOffHeapBodyIsContiguous;
 
-  inline Address body_start() const;
-  inline Address body_end() const;
-  inline int body_size() const;
-
   inline Address instruction_start() const;
-  inline Address instruction_end() const;
-
-  inline int instruction_size() const;
-
-  inline Address metadata_start() const;
-  inline Address metadata_end() const;
 
   // The metadata section is aligned to this value.
   static constexpr int kMetadataAlignment = kIntSize;
-
-  // [safepoint_table_offset]: The offset where the safepoint table starts.
-  inline int safepoint_table_offset() const { return 0; }
-  inline Address safepoint_table_address() const;
-  inline int safepoint_table_size() const;
-  inline bool has_safepoint_table() const;
-
-  inline Address handler_table_address() const;
-  inline int handler_table_size() const;
-  inline bool has_handler_table() const;
-
-  inline int constant_pool_offset() const;
-  inline void set_constant_pool_offset(int offset);
-  inline Address constant_pool() const;
-  inline int constant_pool_size() const;
-  inline bool has_constant_pool() const;
-
-  inline int code_comments_offset() const;
-  inline Address code_comments() const;
-  inline int code_comments_size() const;
-  inline bool has_code_comments() const;
-
-  inline Address unwinding_info_start() const;
-  inline Address unwinding_info_end() const;
-  inline int unwinding_info_size() const;
-  inline bool has_unwinding_info() const;
-
-  DECL_GETTER(relocation_info, ByteArray)
-
-  DECL_GETTER(bytecode_or_interpreter_data, HeapObject)
-
-  DECL_GETTER(bytecode_offset_table, ByteArray)
 
   // [code]: The associated Code object.
   DECL_RELEASE_ACQUIRE_ACCESSORS(code, Code)
   DECL_RELEASE_ACQUIRE_ACCESSORS(raw_code, HeapObject)
 
   inline Code unchecked_code() const;
-
-  inline int relocation_size() const;
-
-  // [kind]: Access to specific code kind.
-  inline CodeKind kind() const;
-
-  inline bool is_optimized_code() const;
-  inline bool is_wasm_code() const;
-
-  inline bool is_interpreter_trampoline_builtin() const;
-  inline bool is_baseline_trampoline_builtin() const;
-  inline bool is_baseline_leave_frame_builtin() const;
-
-  // Tells whether the outgoing parameters of this code are tagged pointers.
-  inline bool has_tagged_outgoing_params() const;
-
-  // [is_turbofanned]: Tells whether the code object was generated by the
-  // TurboFan optimizing compiler.
-  inline bool is_turbofanned() const;
-
-  // TODO(jgruber): Reconsider these predicates; we should probably merge them
-  // and rename to something appropriate.
-  inline bool is_maglevved() const;
-
-  // [can_have_weak_objects]: If CodeKindIsOptimizedJSFunction(kind), tells
-  // whether the embedded objects in code should be treated weakly.
-  inline bool can_have_weak_objects() const;
-  inline void set_can_have_weak_objects(bool value);
-
-  // [builtin]: For builtins, tells which builtin index the code object
-  // has. The builtin index is a non-negative integer for builtins, and
-  // Builtin::kNoBuiltinId (-1) otherwise.
-  inline Builtin builtin_id() const;
-  // inline void set_builtin_id(Builtin builtin);
-  inline bool is_builtin() const;
-
-  inline unsigned inlined_bytecode_size() const;
-
-  inline BytecodeOffset osr_offset() const;
-
-  // [uses_safepoint_table]: Whether this InstructionStream object uses
-  // safepoint tables (note the table may still be empty, see
-  // has_safepoint_table).
-  inline bool uses_safepoint_table() const;
-
-  // [stack_slots]: If {uses_safepoint_table()}, the number of stack slots
-  // reserved in the code prologue; otherwise 0.
-  // inline int stack_slots() const;
-
-  // [marked_for_deoptimization]: If CodeKindCanDeoptimize(kind), tells whether
-  // the code is going to be deoptimized.
-  inline bool marked_for_deoptimization() const;
-  inline void set_marked_for_deoptimization(bool flag);
 
   // The entire code object including its header is copied verbatim to the
   // snapshot so that it can be written in one, fast, memcpy during
@@ -690,12 +631,6 @@ class InstructionStream : public HeapObject {
   static inline InstructionStream FromTargetAddress(Address address);
   static inline InstructionStream FromEntryAddress(Address location_of_address);
 
-  // Returns the address of the first relocation info (read backwards!).
-  inline byte* relocation_start() const;
-
-  // Returns the address right after the relocation info (read backwards!).
-  inline byte* relocation_end() const;
-
   // InstructionStream entry point.
   inline Address entry() const;
 
@@ -705,23 +640,6 @@ class InstructionStream : public HeapObject {
   // Relocate the code by delta bytes. Called to signal that this code
   // object has been moved by delta bytes.
   void Relocate(intptr_t delta);
-
-  inline uintptr_t GetBaselineStartPCForBytecodeOffset(int bytecode_offset,
-                                                       BytecodeArray bytecodes);
-
-  inline uintptr_t GetBaselineEndPCForBytecodeOffset(int bytecode_offset,
-                                                     BytecodeArray bytecodes);
-
-  // Returns the PC of the next bytecode in execution order.
-  // If the bytecode at the given offset is JumpLoop, the PC of the jump target
-  // is returned. Other jumps are not allowed.
-  // For other bytecodes this is equivalent to
-  // GetBaselineEndPCForBytecodeOffset.
-  inline uintptr_t GetBaselinePCForNextExecutedBytecode(
-      int bytecode_offset, BytecodeArray bytecodes);
-
-  inline int GetBytecodeOffsetForBaselinePC(Address baseline_pc,
-                                            BytecodeArray bytecodes);
 
   // Flushes the instruction cache for the executable instructions of this code
   // object. Make sure to call this while the code is still writable.
@@ -748,16 +666,6 @@ class InstructionStream : public HeapObject {
   void SetMarkedForDeoptimization(const char* reason);
 
   inline HandlerTable::CatchPrediction GetBuiltinCatchPrediction() const;
-
-  // Returns true if the function is inlined in the code.
-  bool Inlines(SharedFunctionInfo sfi);
-
-  class OptimizedCodeIterator;
-
-  // Accessors forwarding to code
-  inline int metadata_size() const;
-  inline int handler_table_offset() const;
-  inline int32_t unwinding_info_offset() const;
 
   DECL_PRIMITIVE_ACCESSORS(allocated_size, uint32_t)
 
@@ -791,32 +699,20 @@ class InstructionStream : public HeapObject {
 
   bool is_promise_rejection() const;
 
-  enum BytecodeToPCPosition {
-    kPcAtStartOfBytecode,
-    // End of bytecode equals the start of the next bytecode.
-    // We need it when we deoptimize to the next bytecode (lazy deopt or deopt
-    // of non-topmost frame).
-    kPcAtEndOfBytecode
-  };
-  inline uintptr_t GetBaselinePCForBytecodeOffset(int bytecode_offset,
-                                                  BytecodeToPCPosition position,
-                                                  BytecodeArray bytecodes);
-
   OBJECT_CONSTRUCTORS(InstructionStream, HeapObject);
 };
 
-class InstructionStream::OptimizedCodeIterator {
+class Code::OptimizedCodeIterator {
  public:
   explicit OptimizedCodeIterator(Isolate* isolate);
   OptimizedCodeIterator(const OptimizedCodeIterator&) = delete;
   OptimizedCodeIterator& operator=(const OptimizedCodeIterator&) = delete;
-  InstructionStream Next();
+  Code Next();
 
  private:
-  Isolate* isolate_;
   std::unique_ptr<SafepointScope> safepoint_scope_;
   std::unique_ptr<ObjectIterator> object_iterator_;
-  enum { kIteratingCodeSpace, kIteratingCodeLOSpace, kDone } state_;
+  enum { kIteratingOldSpace, kDone } state_;
 
   DISALLOW_GARBAGE_COLLECTION(no_gc)
 };
@@ -824,7 +720,6 @@ class InstructionStream::OptimizedCodeIterator {
 // Helper functions for converting InstructionStream objects to
 // Code and back.
 inline Code ToCode(InstructionStream code);
-inline Handle<Code> ToCode(Handle<InstructionStream> code, Isolate* isolate);
 inline InstructionStream FromCode(Code code);
 inline InstructionStream FromCode(Code code, Isolate* isolate, RelaxedLoadTag);
 inline InstructionStream FromCode(Code code, PtrComprCageBase, RelaxedLoadTag);

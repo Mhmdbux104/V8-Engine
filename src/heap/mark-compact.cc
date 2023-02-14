@@ -1106,10 +1106,10 @@ class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
       // embedded builtin, which doesn't require additional processing.
       DCHECK(!Code::cast(value).has_instruction_stream());
     } else {
-      InstructionStream istream = InstructionStream::cast(value);
-      if (istream.kind() != CodeKind::BASELINE) {
-        DeoptimizationData deopt_data = DeoptimizationData::cast(
-            istream.code(kAcquireLoad).deoptimization_data());
+      Code code = InstructionStream::cast(value).code(kAcquireLoad);
+      if (code.kind() != CodeKind::BASELINE) {
+        DeoptimizationData deopt_data =
+            DeoptimizationData::cast(code.deoptimization_data());
         if (deopt_data.length() > 0) {
           DeoptimizationLiteralArray literals = deopt_data.LiteralArray();
           int literals_length = literals.length();
@@ -3379,7 +3379,7 @@ void MarkCompactCollector::ProcessOldCodeCandidates() {
       // acquire-loaded.
       baseline_istream = FromCode(baseline_code, isolate(), kRelaxedLoad);
       baseline_bytecode_or_interpreter_data =
-          baseline_istream.bytecode_or_interpreter_data(isolate());
+          baseline_code.bytecode_or_interpreter_data();
     }
     // During flushing a BytecodeArray is transformed into an UncompiledData in
     // place. Seeing an UncompiledData here implies that another

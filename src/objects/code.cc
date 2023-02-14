@@ -189,7 +189,8 @@ void InstructionStream::Relocate(intptr_t delta) {
 }
 
 void InstructionStream::FlushICache() const {
-  FlushInstructionCache(instruction_start(), instruction_size());
+  FlushInstructionCache(instruction_start(),
+                        code(kAcquireLoad).instruction_size());
 }
 
 void Code::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
@@ -365,12 +366,12 @@ bool Code::IsIsolateIndependent(Isolate* isolate) {
 #endif
 }
 
-bool InstructionStream::Inlines(SharedFunctionInfo sfi) {
+bool Code::Inlines(SharedFunctionInfo sfi) {
   // We can only check for inlining for optimized code.
   DCHECK(is_optimized_code());
   DisallowGarbageCollection no_gc;
   DeoptimizationData const data =
-      DeoptimizationData::cast(code(kAcquireLoad).deoptimization_data());
+      DeoptimizationData::cast(deoptimization_data());
   if (data.length() == 0) return false;
   if (data.SharedFunctionInfo() == sfi) return true;
   DeoptimizationLiteralArray const literals = data.LiteralArray();
@@ -381,32 +382,23 @@ bool InstructionStream::Inlines(SharedFunctionInfo sfi) {
   return false;
 }
 
-InstructionStream::OptimizedCodeIterator::OptimizedCodeIterator(
-    Isolate* isolate)
-    : isolate_(isolate),
-      safepoint_scope_(std::make_unique<SafepointScope>(
+Code::OptimizedCodeIterator::OptimizedCodeIterator(Isolate* isolate)
+    : safepoint_scope_(std::make_unique<SafepointScope>(
           isolate, isolate->is_shared_heap_isolate()
                        ? SafepointKind::kGlobal
                        : SafepointKind::kIsolate)),
       object_iterator_(
-          isolate->heap()->code_space()->GetObjectIterator(isolate->heap())),
-      state_(kIteratingCodeSpace) {}
+          isolate->heap()->old_space()->GetObjectIterator(isolate->heap())),
+      state_(kIteratingOldSpace) {}
 
-InstructionStream InstructionStream::OptimizedCodeIterator::Next() {
+Code Code::OptimizedCodeIterator::Next() {
   while (true) {
     HeapObject object = object_iterator_->Next();
     if (object.is_null()) {
       // No objects left in the current iterator, try to move to the next space
       // based on the state.
       switch (state_) {
-        case kIteratingCodeSpace: {
-          object_iterator_ =
-              isolate_->heap()->code_lo_space()->GetObjectIterator(
-                  isolate_->heap());
-          state_ = kIteratingCodeLOSpace;
-          continue;
-        }
-        case kIteratingCodeLOSpace:
+        case kIteratingOldSpace:
           // No other spaces to iterate, so clean up and we're done. Keep the
           // object iterator so that it keeps returning null on Next(), to avoid
           // needing to branch on state_ before the while loop, but drop the
@@ -416,10 +408,11 @@ InstructionStream InstructionStream::OptimizedCodeIterator::Next() {
           state_ = kDone;
           V8_FALLTHROUGH;
         case kDone:
-          return InstructionStream();
+          return Code();
       }
     }
-    InstructionStream code = InstructionStream::cast(object);
+    if (!object.IsCode()) continue;
+    Code code = Code::cast(object);
     if (!CodeKindCanDeoptimize(code.kind())) continue;
     return code;
   }
@@ -969,14 +962,14 @@ DependentCode DependentCode::empty_dependent_code(const ReadOnlyRoots& roots) {
   return DependentCode::cast(roots.empty_weak_array_list());
 }
 
-void InstructionStream::SetMarkedForDeoptimization(const char* reason) {
-  set_marked_for_deoptimization(true);
-  Deoptimizer::TraceMarkForDeoptimization(*this, reason);
-}
+// void InstructionStream::SetMarkedForDeoptimization(const char* reason) {
+//   set_marked_for_deoptimization(true);
+//   Deoptimizer::TraceMarkForDeoptimization(*this, reason);
+// }
 
 void Code::SetMarkedForDeoptimization(const char* reason) {
   set_marked_for_deoptimization(true);
-  Deoptimizer::TraceMarkForDeoptimization(FromCode(*this), reason);
+  Deoptimizer::TraceMarkForDeoptimization(*this, reason);
 }
 
 const char* DependentCode::DependencyGroupName(DependencyGroup group) {

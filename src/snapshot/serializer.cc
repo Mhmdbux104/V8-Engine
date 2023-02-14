@@ -237,7 +237,8 @@ bool Serializer::SerializePendingObject(HeapObject obj) {
 
 bool Serializer::ObjectIsBytecodeHandler(HeapObject obj) const {
   if (!obj.IsInstructionStream()) return false;
-  return (InstructionStream::cast(obj).kind() == CodeKind::BYTECODE_HANDLER);
+  return (InstructionStream::cast(obj).code(kAcquireLoad).kind() ==
+          CodeKind::BYTECODE_HANDLER);
 }
 
 void Serializer::PutRoot(RootIndex root) {
@@ -1077,12 +1078,11 @@ void Serializer::ObjectSerializer::VisitExternalReference(Code host,
 
 void Serializer::ObjectSerializer::VisitInternalReference(Code host,
                                                           RelocInfo* rinfo) {
-  Handle<InstructionStream> istream = Handle<InstructionStream>::cast(object_);
-  Address entry = istream->entry();
+  Address entry = host.entry();
   DCHECK_GE(rinfo->target_internal_reference(), entry);
   uintptr_t target_offset = rinfo->target_internal_reference() - entry;
   static_assert(InstructionStream::kOnHeapBodyIsContiguous);
-  DCHECK_LT(target_offset, istream->instruction_size());
+  DCHECK_LT(target_offset, host.instruction_size());
   sink_->Put(kInternalReference, "InternalRef");
   sink_->PutInt(target_offset, "internal ref value");
 }

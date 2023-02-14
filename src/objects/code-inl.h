@@ -231,21 +231,6 @@ BytecodeArray AbstractCode::GetBytecodeArray() {
 OBJECT_CONSTRUCTORS_IMPL(InstructionStream, HeapObject)
 NEVER_READ_ONLY_SPACE_IMPL(InstructionStream)
 
-#define CODE_FWD_ACCESSOR(ReturnType, Name)                              \
-  ReturnType InstructionStream::Name() const {                           \
-    return code(kAcquireLoad).Name();                                    \
-  }                                                                      \
-  ReturnType InstructionStream::Name(PtrComprCageBase cage_base) const { \
-    return Name();                                                       \
-  }
-
-#define CODE_FWD_PRIMITIVE_ACCESSOR(ReturnType, Name) \
-  ReturnType InstructionStream::Name() const {        \
-    return code(kAcquireLoad).Name();                 \
-  }
-
-// Same as ACCESSORS_CHECKED2 macro but with InstructionStream as a host and
-// using main_cage_base() for computing the base.
 #define INSTRUCTION_STREAM_ACCESSORS_CHECKED2(name, type, offset,           \
                                               get_condition, set_condition) \
   type InstructionStream::name() const {                                    \
@@ -268,24 +253,6 @@ INT_ACCESSORS(Code, metadata_size, kMetadataSizeOffset)
 INT_ACCESSORS(Code, handler_table_offset, kHandlerTableOffsetOffset)
 INT_ACCESSORS(Code, code_comments_offset, kCodeCommentsOffsetOffset)
 INT32_ACCESSORS(Code, unwinding_info_offset, kUnwindingInfoOffsetOffset)
-
-CODE_FWD_PRIMITIVE_ACCESSOR(int, instruction_size)
-CODE_FWD_PRIMITIVE_ACCESSOR(int, metadata_size)
-CODE_FWD_PRIMITIVE_ACCESSOR(int, code_comments_offset)
-CODE_FWD_PRIMITIVE_ACCESSOR(int, constant_pool_offset)
-CODE_FWD_PRIMITIVE_ACCESSOR(int, constant_pool_size)
-CODE_FWD_PRIMITIVE_ACCESSOR(int, handler_table_offset)
-CODE_FWD_PRIMITIVE_ACCESSOR(int32_t, unwinding_info_offset)
-CODE_FWD_PRIMITIVE_ACCESSOR(Builtin, builtin_id)
-CODE_FWD_PRIMITIVE_ACCESSOR(unsigned, inlined_bytecode_size)
-CODE_FWD_PRIMITIVE_ACCESSOR(BytecodeOffset, osr_offset)
-CODE_FWD_PRIMITIVE_ACCESSOR(CodeKind, kind)
-CODE_FWD_PRIMITIVE_ACCESSOR(bool, is_turbofanned)
-CODE_FWD_ACCESSOR(ByteArray, relocation_info)
-CODE_FWD_ACCESSOR(ByteArray, bytecode_offset_table)
-CODE_FWD_ACCESSOR(HeapObject, bytecode_or_interpreter_data)
-#undef CODE_FWD_ACCESSOR
-#undef CODE_FWD_PRIMITIVE_ACCESSOR
 
 // Same as RELEASE_ACQUIRE_ACCESSORS_CHECKED2 macro but with InstructionStream
 // as a host and using main_cage_base(kRelaxedLoad) for computing the base.
@@ -344,7 +311,6 @@ ACCESSORS_CHECKED2(Code, bytecode_offset_table, ByteArray, kPositionTableOffset,
 // Concurrent marker needs to access kind specific flags in code.
 RELEASE_ACQUIRE_INSTRUCTION_STREAM_ACCESSORS(code, Code, kCodeOffset)
 RELEASE_ACQUIRE_INSTRUCTION_STREAM_ACCESSORS(raw_code, HeapObject, kCodeOffset)
-#undef RELEASE_ACQUIRE_INSTRUCTION_STREAM_ACCESSORS_CHECKED2
 #undef CODE_ACCESSORS
 #undef RELEASE_ACQUIRE_INSTRUCTION_STREAM_ACCESSORS
 #undef RELEASE_ACQUIRE_INSTRUCTION_STREAM_ACCESSORS_CHECKED2
@@ -390,17 +356,6 @@ Code InstructionStream::GCSafeCode(AcquireLoadTag) const {
 // Code and back.
 inline Code ToCode(InstructionStream code) { return code.code(kAcquireLoad); }
 
-inline Handle<Code> ToCode(Handle<InstructionStream> code, Isolate* isolate) {
-  return handle(ToCode(*code), isolate);
-}
-
-inline MaybeHandle<Code> ToCode(MaybeHandle<InstructionStream> maybe_code,
-                                Isolate* isolate) {
-  Handle<InstructionStream> code;
-  if (maybe_code.ToHandle(&code)) return ToCode(code, isolate);
-  return {};
-}
-
 inline InstructionStream FromCode(Code code) {
   DCHECK(code.has_instruction_stream());
   // Compute the InstructionStream object pointer from the code entry point.
@@ -428,10 +383,6 @@ inline InstructionStream FromCode(Code code, Isolate* isolate,
 }
 
 void InstructionStream::WipeOutHeader() {
-  // WRITE_FIELD(*this, kRelocationInfoOffset, Smi::FromInt(0));
-  // WRITE_FIELD(*this, kDeoptimizationDataOrInterpreterDataOffset,
-  //             Smi::FromInt(0));
-  // WRITE_FIELD(*this, kPositionTableOffset, Smi::FromInt(0));
   WRITE_FIELD(*this, kCodeOffset, Smi::FromInt(0));
   if (V8_EXTERNAL_CODE_SPACE_BOOL) {
     set_main_cage_base(kNullAddress, kRelaxedStore);
@@ -446,9 +397,10 @@ void InstructionStream::clear_padding() {
   }
 
   // Clear the padding after `body_end`.
-  size_t trailing_padding_size =
-      CodeSize() - InstructionStream::kHeaderSize - body_size();
-  memset(reinterpret_cast<void*>(body_end()), 0, trailing_padding_size);
+  size_t trailing_padding_size = CodeSize() - InstructionStream::kHeaderSize -
+                                 code(kAcquireLoad).body_size();
+  memset(reinterpret_cast<void*>(code(kAcquireLoad).body_end()), 0,
+         trailing_padding_size);
 }
 
 ByteArray Code::SourcePositionTable(PtrComprCageBase cage_base,
@@ -465,23 +417,12 @@ ByteArray Code::SourcePositionTable(PtrComprCageBase cage_base,
 }
 
 Address Code::body_start() const { return instruction_start(); }
-Address InstructionStream::body_start() const { return instruction_start(); }
 
-Address InstructionStream::body_end() const {
-  return body_start() + body_size();
-}
+Address Code::body_end() const { return body_start() + body_size(); }
 
 int Code::body_size() const { return instruction_size() + metadata_size(); }
 
-int InstructionStream::body_size() const {
-  return instruction_size() + metadata_size();
-}
-
-int Code::InstructionSize() const {
-  return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().instruction_size()
-             : OffHeapInstructionSize();
-}
+int Code::InstructionSize() const { return instruction_size(); }
 
 Address Code::instruction_start() const { return code_entry_point(); }
 
@@ -489,21 +430,13 @@ Address InstructionStream::instruction_start() const {
   return field_address(kHeaderSize);
 }
 
-Address InstructionStream::instruction_end() const {
-  return instruction_start() + instruction_size();
-}
-
 Address Code::instruction_end() const {
   return instruction_start() + instruction_size();
 }
 
-Address Code::InstructionEnd() const {
-  return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().instruction_end()
-             : OffHeapInstructionEnd();
-}
+Address Code::InstructionEnd() const { return instruction_end(); }
 
-Address InstructionStream::metadata_start() const {
+Address Code::metadata_start() const {
   return instruction_start() + instruction_size();
 }
 
@@ -526,7 +459,7 @@ int Code::GetOffsetFromInstructionStart(Isolate* isolate, Address pc) const {
   return static_cast<int>(offset);
 }
 
-Address InstructionStream::metadata_end() const {
+Address Code::metadata_end() const {
   return metadata_start() + metadata_size();
 }
 
@@ -542,65 +475,37 @@ int Code::SizeIncludingMetadata() const {
   return size;
 }
 
-Address InstructionStream::safepoint_table_address() const {
+Address Code::safepoint_table_address() const {
   return metadata_start() + safepoint_table_offset();
 }
 
-int InstructionStream::safepoint_table_size() const {
-  DCHECK_GE(handler_table_offset() - safepoint_table_offset(), 0);
-  return handler_table_offset() - safepoint_table_offset();
-}
-
-bool InstructionStream::has_safepoint_table() const {
-  return safepoint_table_size() > 0;
-}
-
 Address Code::SafepointTableAddress() const {
-  return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().safepoint_table_address()
-             : OffHeapSafepointTableAddress();
+  return V8_LIKELY(has_instruction_stream()) ? safepoint_table_address()
+                                             : OffHeapSafepointTableAddress();
 }
 
 Address GcSafeCode::SafepointTableAddress() const {
   Code unsafe_this = UnsafeCastToCode();
-  return V8_LIKELY(has_instruction_stream())
-             ? InstructionStream::unchecked_cast(
-                   unsafe_this.raw_instruction_stream(kRelaxedLoad))
-                   .safepoint_table_address()
-             : unsafe_this.OffHeapSafepointTableAddress();
+  return unsafe_this.SafepointTableAddress();
 }
 
 int Code::safepoint_table_size() const {
-  return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().safepoint_table_size()
-             : OffHeapSafepointTableSize();
+  return handler_table_offset() - safepoint_table_offset();
 }
 
 bool Code::has_safepoint_table() const { return safepoint_table_size() > 0; }
 
-Address InstructionStream::handler_table_address() const {
+Address Code::handler_table_address() const {
   return metadata_start() + handler_table_offset();
 }
 
-int InstructionStream::handler_table_size() const {
-  DCHECK_GE(constant_pool_offset() - handler_table_offset(), 0);
-  return constant_pool_offset() - handler_table_offset();
-}
-
-bool InstructionStream::has_handler_table() const {
-  return handler_table_size() > 0;
-}
-
 Address Code::HandlerTableAddress() const {
-  return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().handler_table_address()
-             : OffHeapHandlerTableAddress();
+  return V8_LIKELY(has_instruction_stream()) ? handler_table_address()
+                                             : OffHeapHandlerTableAddress();
 }
 
 int Code::handler_table_size() const {
-  return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().handler_table_size()
-             : OffHeapHandlerTableSize();
+  return constant_pool_offset() - handler_table_offset();
 }
 
 bool Code::has_handler_table() const { return handler_table_size() > 0; }
@@ -615,10 +520,6 @@ int Code::constant_pool_size() const {
   }
   DCHECK_GE(size, 0);
   return size;
-}
-
-bool InstructionStream::has_constant_pool() const {
-  return constant_pool_size() > 0;
 }
 
 bool Code::has_constant_pool() const { return constant_pool_size() > 0; }
@@ -640,34 +541,20 @@ Code InstructionStream::unchecked_code() const {
       TaggedField<HeapObject, kCodeOffset>::Acquire_Load(cage_base, *this));
 }
 
-byte* InstructionStream::relocation_start() const {
-  return relocation_info().GetDataStartAddress();
-}
-
-byte* InstructionStream::relocation_end() const {
-  return relocation_info().GetDataEndAddress();
-}
-
-int InstructionStream::relocation_size() const {
-  return relocation_info().length();
-}
-
 byte* Code::relocation_start() const {
   return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().relocation_start()
+             ? relocation_info().GetDataStartAddress()
              : nullptr;
 }
 
 byte* Code::relocation_end() const {
   return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().relocation_end()
+             ? relocation_info().GetDataEndAddress()
              : nullptr;
 }
 
 int Code::relocation_size() const {
-  return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().relocation_size()
-             : 0;
+  return V8_LIKELY(has_instruction_stream()) ? relocation_info().length() : 0;
 }
 
 InstructionStream Code::instruction_stream_for_reloc() const {
@@ -701,7 +588,9 @@ void Code::CopyRelocInfoToByteArray(ByteArray dest, const CodeDesc& desc) {
             static_cast<size_t>(desc.reloc_size));
 }
 
-int InstructionStream::CodeSize() const { return SizeFor(body_size()); }
+int InstructionStream::CodeSize() const {
+  return SizeFor(code(kAcquireLoad).body_size());
+}
 int Code::CodeSize() const { return InstructionStream::SizeFor(body_size()); }
 
 DEF_GETTER(InstructionStream, Size, int) { return CodeSize(); }
@@ -712,8 +601,8 @@ CodeKind Code::kind() const {
   return KindField::decode(flags);
 }
 
-int InstructionStream::GetBytecodeOffsetForBaselinePC(Address baseline_pc,
-                                                      BytecodeArray bytecodes) {
+int Code::GetBytecodeOffsetForBaselinePC(Address baseline_pc,
+                                         BytecodeArray bytecodes) {
   DisallowGarbageCollection no_gc;
   CHECK(!is_baseline_trampoline_builtin());
   if (is_baseline_leave_frame_builtin()) return kFunctionExitBytecodeOffset;
@@ -725,9 +614,9 @@ int InstructionStream::GetBytecodeOffsetForBaselinePC(Address baseline_pc,
   return offset_iterator.current_bytecode_offset();
 }
 
-uintptr_t InstructionStream::GetBaselinePCForBytecodeOffset(
-    int bytecode_offset, BytecodeToPCPosition position,
-    BytecodeArray bytecodes) {
+uintptr_t Code::GetBaselinePCForBytecodeOffset(int bytecode_offset,
+                                               BytecodeToPCPosition position,
+                                               BytecodeArray bytecodes) {
   DisallowGarbageCollection no_gc;
   CHECK_EQ(kind(), CodeKind::BASELINE);
   baseline::BytecodeOffsetIterator offset_iterator(
@@ -743,20 +632,20 @@ uintptr_t InstructionStream::GetBaselinePCForBytecodeOffset(
   return pc;
 }
 
-uintptr_t InstructionStream::GetBaselineStartPCForBytecodeOffset(
-    int bytecode_offset, BytecodeArray bytecodes) {
+uintptr_t Code::GetBaselineStartPCForBytecodeOffset(int bytecode_offset,
+                                                    BytecodeArray bytecodes) {
   return GetBaselinePCForBytecodeOffset(bytecode_offset, kPcAtStartOfBytecode,
                                         bytecodes);
 }
 
-uintptr_t InstructionStream::GetBaselineEndPCForBytecodeOffset(
-    int bytecode_offset, BytecodeArray bytecodes) {
+uintptr_t Code::GetBaselineEndPCForBytecodeOffset(int bytecode_offset,
+                                                  BytecodeArray bytecodes) {
   return GetBaselinePCForBytecodeOffset(bytecode_offset, kPcAtEndOfBytecode,
                                         bytecodes);
 }
 
-uintptr_t InstructionStream::GetBaselinePCForNextExecutedBytecode(
-    int bytecode_offset, BytecodeArray bytecodes) {
+uintptr_t Code::GetBaselinePCForNextExecutedBytecode(int bytecode_offset,
+                                                     BytecodeArray bytecodes) {
   DisallowGarbageCollection no_gc;
   CHECK_EQ(kind(), CodeKind::BASELINE);
   baseline::BytecodeOffsetIterator offset_iterator(
@@ -775,18 +664,6 @@ uintptr_t InstructionStream::GetBaselinePCForNextExecutedBytecode(
   }
 }
 
-inline bool InstructionStream::is_interpreter_trampoline_builtin() const {
-  return IsInterpreterTrampolineBuiltin(builtin_id());
-}
-
-inline bool InstructionStream::is_baseline_trampoline_builtin() const {
-  return IsBaselineTrampolineBuiltin(builtin_id());
-}
-
-inline bool InstructionStream::is_baseline_leave_frame_builtin() const {
-  return builtin_id() == Builtin::kBaselineLeaveFrame;
-}
-
 inline bool Code::checks_tiering_state() const {
   bool checks_state = (builtin_id() == Builtin::kCompileLazy ||
                        builtin_id() == Builtin::kInterpreterEntryTrampoline ||
@@ -798,15 +675,6 @@ inline bool Code::checks_tiering_state() const {
 inline constexpr bool CodeKindHasTaggedOutgoingParams(CodeKind kind) {
   return kind != CodeKind::JS_TO_WASM_FUNCTION &&
          kind != CodeKind::C_WASM_ENTRY && kind != CodeKind::WASM_FUNCTION;
-}
-
-inline bool InstructionStream::has_tagged_outgoing_params() const {
-#if V8_ENABLE_WEBASSEMBLY
-  return CodeKindHasTaggedOutgoingParams(kind()) &&
-         builtin_id() != Builtin::kWasmCompileLazy;
-#else
-  return CodeKindHasTaggedOutgoingParams(kind());
-#endif
 }
 
 inline bool Code::has_tagged_outgoing_params() const {
@@ -821,10 +689,6 @@ inline bool Code::has_tagged_outgoing_params() const {
 inline bool Code::is_turbofanned() const {
   const uint32_t flags = RELAXED_READ_UINT32_FIELD(*this, kFlagsOffset);
   return IsTurbofannedField::decode(flags);
-}
-
-bool InstructionStream::is_maglevved() const {
-  return kind() == CodeKind::MAGLEV;
 }
 
 inline bool Code::is_maglevved() const { return kind() == CodeKind::MAGLEV; }
@@ -842,18 +706,6 @@ inline void Code::set_can_have_weak_objects(bool value) {
   set_kind_specific_flags(updated);
 }
 
-inline bool InstructionStream::can_have_weak_objects() const {
-  DCHECK(CodeKindIsOptimizedJSFunction(kind()));
-  Code container = code(kAcquireLoad);
-  return container.can_have_weak_objects();
-}
-
-inline void InstructionStream::set_can_have_weak_objects(bool value) {
-  DCHECK(CodeKindIsOptimizedJSFunction(kind()));
-  Code container = code(kAcquireLoad);
-  container.set_can_have_weak_objects(value);
-}
-
 inline bool Code::is_promise_rejection() const {
   DCHECK_EQ(kind(), CodeKind::BUILTIN);
   int16_t flags = kind_specific_flags();
@@ -867,12 +719,6 @@ inline void Code::set_is_promise_rejection(bool value) {
   set_kind_specific_flags(updated);
 }
 
-inline bool InstructionStream::is_promise_rejection() const {
-  DCHECK_EQ(kind(), CodeKind::BUILTIN);
-  Code container = code(kAcquireLoad);
-  return container.is_promise_rejection();
-}
-
 inline HandlerTable::CatchPrediction
 InstructionStream::GetBuiltinCatchPrediction() const {
   if (is_promise_rejection()) return HandlerTable::PROMISE;
@@ -882,10 +728,6 @@ InstructionStream::GetBuiltinCatchPrediction() const {
 inline HandlerTable::CatchPrediction Code::GetBuiltinCatchPrediction() const {
   if (is_promise_rejection()) return HandlerTable::PROMISE;
   return HandlerTable::UNCAUGHT;
-}
-
-bool InstructionStream::is_builtin() const {
-  return builtin_id() != Builtin::kNoBuiltinId;
 }
 
 unsigned Code::inlined_bytecode_size() const {
@@ -905,10 +747,6 @@ BytecodeOffset Code::osr_offset() const {
 
 void Code::set_osr_offset(BytecodeOffset offset) {
   RELAXED_WRITE_INT32_FIELD(*this, kOsrOffsetOffset, offset.ToInt());
-}
-
-bool InstructionStream::uses_safepoint_table() const {
-  return is_turbofanned() || is_maglevved() || is_wasm_code();
 }
 
 bool Code::uses_safepoint_table() const {
@@ -934,21 +772,12 @@ bool Code::marked_for_deoptimization() const {
   return MarkedForDeoptimizationField::decode(flags);
 }
 
-bool InstructionStream::marked_for_deoptimization() const {
-  DCHECK(CodeKindCanDeoptimize(kind()));
-  return code(kAcquireLoad).marked_for_deoptimization();
-}
-
 void Code::set_marked_for_deoptimization(bool flag) {
   DCHECK(CodeKindCanDeoptimize(kind()));
   DCHECK_IMPLIES(flag, AllowDeoptimization::IsAllowed(GetIsolate()));
   int16_t previous = kind_specific_flags();
   int16_t updated = MarkedForDeoptimizationField::update(previous, flag);
   set_kind_specific_flags(updated);
-}
-
-void InstructionStream::set_marked_for_deoptimization(bool flag) {
-  code(kAcquireLoad).set_marked_for_deoptimization(flag);
 }
 
 bool Code::embedded_objects_cleared() const {
@@ -963,14 +792,6 @@ void Code::set_embedded_objects_cleared(bool flag) {
   int16_t previous = kind_specific_flags();
   int16_t updated = Code::EmbeddedObjectsClearedField::update(previous, flag);
   set_kind_specific_flags(updated);
-}
-
-bool InstructionStream::is_optimized_code() const {
-  return CodeKindIsOptimizedJSFunction(kind());
-}
-
-bool InstructionStream::is_wasm_code() const {
-  return kind() == CodeKind::WASM_FUNCTION;
 }
 
 bool Code::is_wasm_code() const { return kind() == CodeKind::WASM_FUNCTION; }
@@ -992,78 +813,36 @@ void Code::set_constant_pool_offset(int value) {
   WriteField<int>(kConstantPoolOffsetOffset, value);
 }
 
-Address InstructionStream::constant_pool() const {
-  if (!has_constant_pool()) return kNullAddress;
-  return metadata_start() + constant_pool_offset();
-}
-
 Address Code::constant_pool() const {
   if (!has_constant_pool()) return kNullAddress;
-  return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().constant_pool()
-             : OffHeapConstantPoolAddress();
-}
-
-Address InstructionStream::code_comments() const {
-  return metadata_start() + code_comments_offset();
-}
-
-int InstructionStream::code_comments_size() const {
-  DCHECK_GE(unwinding_info_offset() - code_comments_offset(), 0);
-  return unwinding_info_offset() - code_comments_offset();
-}
-
-bool InstructionStream::has_code_comments() const {
-  return code_comments_size() > 0;
+  //   if (!V8_LIKELY(has_instruction_stream()))
+  // CHECK_EQ(constant_pool(), OffHeapConstantPoolAddress());
+  return V8_LIKELY(has_instruction_stream()) ? constant_pool()
+                                             : OffHeapConstantPoolAddress();
 }
 
 Address Code::code_comments() const {
   return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().code_comments()
+             ? metadata_start() + code_comments_offset()
              : OffHeapCodeCommentsAddress();
 }
 
 int Code::code_comments_size() const {
-  return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().code_comments_size()
-             : OffHeapCodeCommentsSize();
+  return unwinding_info_offset() - code_comments_offset();
 }
 
 bool Code::has_code_comments() const { return code_comments_size() > 0; }
 
-Address InstructionStream::unwinding_info_start() const {
+Address Code::unwinding_info_start() const {
   return metadata_start() + unwinding_info_offset();
 }
 
-Address InstructionStream::unwinding_info_end() const { return metadata_end(); }
-
-int InstructionStream::unwinding_info_size() const {
-  DCHECK_GE(unwinding_info_end(), unwinding_info_start());
-  return static_cast<int>(unwinding_info_end() - unwinding_info_start());
-}
-
-bool InstructionStream::has_unwinding_info() const {
-  return unwinding_info_size() > 0;
-}
-
-Address Code::unwinding_info_start() const {
-  return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().unwinding_info_start()
-             : OffHeapUnwindingInfoAddress();
-}
-
 Address Code::unwinding_info_end() const {
-  return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().metadata_end()
-             : OffHeapMetadataEnd();
+  return V8_LIKELY(has_instruction_stream()) ? metadata_end()
+                                             : OffHeapMetadataEnd();
 }
 
 int Code::unwinding_info_size() const {
-  return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().unwinding_info_size()
-             : OffHeapUnwindingInfoSize();
-
-  DCHECK_GE(unwinding_info_end(), unwinding_info_start());
   return static_cast<int>(unwinding_info_end() - unwinding_info_start());
 }
 
@@ -1227,14 +1006,11 @@ Address Code::InstructionStart() const { return code_entry_point(); }
 
 Address Code::raw_instruction_start() const { return code_entry_point(); }
 Address Code::raw_instruction_end() const {
-  DCHECK(has_instruction_stream());
-  return InstructionStream::unchecked_cast(raw_instruction_stream())
-      .instruction_end();
+  // DCHECK(has_instruction_stream());
+  return instruction_end();
 }
-int Code::raw_instruction_size() const {
-  return instruction_stream().instruction_size();
-}
-Address Code::raw_body_size() const { return instruction_stream().body_size(); }
+int Code::raw_instruction_size() const { return instruction_size(); }
+Address Code::raw_body_size() const { return body_size(); }
 
 Address Code::entry() const { return code_entry_point(); }
 
@@ -1266,9 +1042,6 @@ void Code::initialize_flags(CodeKind kind, Builtin builtin_id,
 
   WriteField<int16_t>(kBuiltinIdOffset, static_cast<int16_t>(builtin_id));
 }
-
-// CodeKind Code::kind() const { return KindField::decode(flags(kRelaxedLoad));
-// }
 
 Builtin Code::builtin_id() const {
   // Rely on sign-extension when converting int16_t to int to preserve
