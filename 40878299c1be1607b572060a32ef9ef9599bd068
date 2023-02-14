@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f5bf19_6f577bd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-02-14T10:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51bc6bb2_384ebc50",
+      "revId": "40878299c1be1607b572060a32ef9ef9599bd068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36525474_162266e7",
@@ -115,6 +133,30 @@
       "side": 1,
       "message": "Indeed because of the other similar checks I was also thinking of how to compose the notions of \"I know this is an ...(object or unboxed number)\" and \"is it a numerical value of ...\". I think Nico\u0027s suggestion about the `IsFloatOp` combined with helpers in machine-lowering-reducer.h that do the actual lower level check (IsMinusZero, IsNaN, IsFinite, IsInteger, IsSafeInteger) might be enough. Wdyt?",
       "parentUuid": "7460fe3f_0e7a999a",
+      "range": {
+        "startLine": 2121,
+        "startChar": 7,
+        "endLine": 2121,
+        "endChar": 17
+      },
+      "revId": "40878299c1be1607b572060a32ef9ef9599bd068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38e939b_2ff3bd09",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-02-14T10:35:54Z",
+      "side": 1,
+      "message": "Added the IsFloatOp and its initial IsNumberNaN counterpart.\nA short bikeshed on the name - should it be named IsFloat64Op instead or IsUnboxedDoubleOp for instance?",
+      "parentUuid": "6a4a94ce_ebd68820",
       "range": {
         "startLine": 2121,
         "startChar": 7,
