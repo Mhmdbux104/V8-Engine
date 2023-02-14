@@ -102,6 +102,30 @@
       },
       "revId": "35df61262885768725313ad5a1fe1b0e2de52bf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e88ddf_eb522400",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-02-14T16:51:47Z",
+      "side": 1,
+      "message": "Yeah such checks are not trivial to perform afterwards without significant bookkeeping. We should visit the loop body before the code after the loop (almost always), I think? So if we just delete it here if that condition holds, we should be okay. Wdyt?\n\nEdit: Is this actually true. We could end up here with a different `dominating_frame_state` (e.g. when a `Checkpoint` is inside the loop), but the `FrameState` found at the loop header could still be dominating. This is hard to verify precisely.\n\nImho we should not go too far here on verifying things. The graph should be correct and eventually we will replace all of this graph building here anyway.",
+      "parentUuid": "caf5a39d_498ce3aa",
+      "range": {
+        "startLine": 280,
+        "startChar": 9,
+        "endLine": 280,
+        "endChar": 10
+      },
+      "revId": "35df61262885768725313ad5a1fe1b0e2de52bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
