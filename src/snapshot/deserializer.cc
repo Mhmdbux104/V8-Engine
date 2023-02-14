@@ -734,11 +734,11 @@ class DeserializerRelocInfoVisitor {
     DCHECK_EQ(current_object_, objects_->size());
   }
 
-  void VisitCodeTarget(InstructionStream host, RelocInfo* rinfo);
-  void VisitEmbeddedPointer(InstructionStream host, RelocInfo* rinfo);
-  void VisitExternalReference(InstructionStream host, RelocInfo* rinfo);
-  void VisitInternalReference(InstructionStream host, RelocInfo* rinfo);
-  void VisitOffHeapTarget(InstructionStream host, RelocInfo* rinfo);
+  void VisitCodeTarget(Code host, RelocInfo* rinfo);
+  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo);
+  void VisitExternalReference(Code host, RelocInfo* rinfo);
+  void VisitInternalReference(Code host, RelocInfo* rinfo);
+  void VisitOffHeapTarget(Code host, RelocInfo* rinfo);
 
  private:
   Isolate* isolate() { return deserializer_->isolate(); }
@@ -749,22 +749,22 @@ class DeserializerRelocInfoVisitor {
   int current_object_;
 };
 
-void DeserializerRelocInfoVisitor::VisitCodeTarget(InstructionStream host,
+void DeserializerRelocInfoVisitor::VisitCodeTarget(Code host,
                                                    RelocInfo* rinfo) {
   HeapObject object = *objects_->at(current_object_++);
   rinfo->set_target_address(
       InstructionStream::cast(object).instruction_start());
 }
 
-void DeserializerRelocInfoVisitor::VisitEmbeddedPointer(InstructionStream host,
+void DeserializerRelocInfoVisitor::VisitEmbeddedPointer(Code host,
                                                         RelocInfo* rinfo) {
   HeapObject object = *objects_->at(current_object_++);
   // Embedded object reference must be a strong one.
   rinfo->set_target_object(isolate()->heap(), object);
 }
 
-void DeserializerRelocInfoVisitor::VisitExternalReference(
-    InstructionStream host, RelocInfo* rinfo) {
+void DeserializerRelocInfoVisitor::VisitExternalReference(Code host,
+                                                          RelocInfo* rinfo) {
   byte data = source().Get();
   CHECK_EQ(data, Deserializer<Isolate>::kExternalReference);
 
@@ -772,15 +772,15 @@ void DeserializerRelocInfoVisitor::VisitExternalReference(
 
   if (rinfo->IsCodedSpecially()) {
     Address location_of_branch_data = rinfo->pc();
-    Assembler::deserialization_set_special_target_at(location_of_branch_data,
-                                                     host, address);
+    Assembler::deserialization_set_special_target_at(
+        location_of_branch_data, host.instruction_stream(), address);
   } else {
     WriteUnalignedValue(rinfo->target_address_address(), address);
   }
 }
 
-void DeserializerRelocInfoVisitor::VisitInternalReference(
-    InstructionStream host, RelocInfo* rinfo) {
+void DeserializerRelocInfoVisitor::VisitInternalReference(Code host,
+                                                          RelocInfo* rinfo) {
   byte data = source().Get();
   CHECK_EQ(data, Deserializer<Isolate>::kInternalReference);
 
@@ -794,7 +794,7 @@ void DeserializerRelocInfoVisitor::VisitInternalReference(
       rinfo->pc(), target, rinfo->rmode());
 }
 
-void DeserializerRelocInfoVisitor::VisitOffHeapTarget(InstructionStream host,
+void DeserializerRelocInfoVisitor::VisitOffHeapTarget(Code host,
                                                       RelocInfo* rinfo) {
   // Currently we don't serialize code that contains near builtin entries.
   DCHECK_NE(rinfo->rmode(), RelocInfo::NEAR_BUILTIN_ENTRY);
@@ -812,8 +812,8 @@ void DeserializerRelocInfoVisitor::VisitOffHeapTarget(InstructionStream host,
   // TODO(ishell): implement RelocInfo::set_target_off_heap_target()
   if (RelocInfo::OffHeapTargetIsCodedSpecially()) {
     Address location_of_branch_data = rinfo->pc();
-    Assembler::deserialization_set_special_target_at(location_of_branch_data,
-                                                     host, address);
+    Assembler::deserialization_set_special_target_at(
+        location_of_branch_data, host.instruction_stream(), address);
   } else {
     WriteUnalignedValue(rinfo->target_address_address(), address);
   }
@@ -1179,7 +1179,8 @@ int Deserializer<IsolateT>::ReadVariableRawData(byte data,
   return size_in_tagged;
 }
 
-// Deserialize raw code directly into the body of the code object.
+// Special deserialization for Code, we need to perform relocations after
+// everything else has been deserialized.
 template <typename IsolateT>
 template <typename SlotAccessor>
 int Deserializer<IsolateT>::ReadCodeBody(byte data,
@@ -1187,25 +1188,14 @@ int Deserializer<IsolateT>::ReadCodeBody(byte data,
   // This operation is only supported for tagged-size slots, else we might
   // become misaligned.
   DCHECK_EQ(decltype(slot_accessor.slot())::kSlotDataSize, kTaggedSize);
-  // CodeBody can only occur right after the heap object header.
   DCHECK_EQ(slot_accessor.offset(), HeapObject::kHeaderSize);
 
-  int size_in_tagged = source_.GetInt();
-  int size_in_bytes = size_in_tagged * kTaggedSize;
-
-  {
-    DisallowGarbageCollection no_gc;
-    InstructionStream code = InstructionStream::cast(*slot_accessor.object());
-
-    // First deserialize the code itself.
-    source_.CopyRaw(
-        reinterpret_cast<void*>(code.address() + InstructionStream::kDataStart),
-        size_in_bytes);
-  }
-
-  // Then deserialize the code header
+  // Deserialize the code header first
   ReadData(slot_accessor.object(), HeapObject::kHeaderSize / kTaggedSize,
-           InstructionStream::kDataStart / kTaggedSize);
+           Code::kSize / kTaggedSize);
+  if (!Code::cast(*slot_accessor.object()).has_instruction_stream()) {
+    return (int{Code::kSize} - HeapObject::kHeaderSize) / kTaggedSize;
+  }
 
   // Then deserialize the pre-serialized RelocInfo objects.
   std::vector<Handle<HeapObject>> preserialized_objects;
@@ -1224,22 +1214,20 @@ int Deserializer<IsolateT>::ReadCodeBody(byte data,
   {
     DisallowGarbageCollection no_gc;
 
-    InstructionStream code = InstructionStream::cast(*slot_accessor.object());
+    Code code = Code::cast(*slot_accessor.object());
     if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-      code.set_main_cage_base(isolate()->cage_base(), kRelaxedStore);
+      code.instruction_stream().set_main_cage_base(isolate()->cage_base(),
+                                                   kRelaxedStore);
     }
     DeserializerRelocInfoVisitor visitor(this, &preserialized_objects);
-    for (RelocIterator it(code,
-                          InstructionStream::BodyDescriptor::kRelocModeMask);
+    for (RelocIterator it(code, Code::BodyDescriptor::kRelocModeMask);
          !it.done(); it.next()) {
       it.rinfo()->Visit(&visitor);
     }
   }
 
   // Advance to the end of the code object.
-  return (int{InstructionStream::kDataStart} - HeapObject::kHeaderSize) /
-             kTaggedSize +
-         size_in_tagged;
+  return (int{Code::kSize} - HeapObject::kHeaderSize) / kTaggedSize;
 }
 
 template <typename IsolateT>

@@ -168,7 +168,7 @@ int Code::OffHeapStackSlots() const {
   return d.StackSlotsOf(builtin);
 }
 
-void InstructionStream::ClearEmbeddedObjects(Heap* heap) {
+void Code::ClearEmbeddedObjects(Heap* heap) {
   HeapObject undefined = ReadOnlyRoots(heap).undefined_value();
   int mode_mask = RelocInfo::EmbeddedObjectModeMask();
   for (RelocIterator it(*this, mode_mask); !it.done(); it.next()) {
@@ -179,7 +179,10 @@ void InstructionStream::ClearEmbeddedObjects(Heap* heap) {
 }
 
 void InstructionStream::Relocate(intptr_t delta) {
-  for (RelocIterator it(*this, RelocInfo::kApplyMask); !it.done(); it.next()) {
+  Code code = Code::unchecked_cast(raw_code(kAcquireLoad));
+  for (RelocIterator it(*this, code.unchecked_relocation_info(),
+                        code.constant_pool(), RelocInfo::kApplyMask);
+       !it.done(); it.next()) {
     it.rinfo()->apply(delta);
   }
   FlushICache();
@@ -189,10 +192,10 @@ void InstructionStream::FlushICache() const {
   FlushInstructionCache(instruction_start(), instruction_size());
 }
 
-void InstructionStream::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
-                                        const CodeDesc& desc) {
+void Code::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
+                           const CodeDesc& desc) {
   // Copy code.
-  static_assert(kOnHeapBodyIsContiguous);
+  static_assert(InstructionStream::kOnHeapBodyIsContiguous);
   CopyBytes(reinterpret_cast<byte*>(instruction_start()), desc.buffer,
             static_cast<size_t>(desc.instr_size));
   // TODO(jgruber,v8:11036): Merge with the above.
@@ -206,8 +209,8 @@ void InstructionStream::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
   RelocateFromDesc(reloc_info, heap, desc);
 }
 
-void InstructionStream::RelocateFromDesc(ByteArray reloc_info, Heap* heap,
-                                         const CodeDesc& desc) {
+void Code::RelocateFromDesc(ByteArray reloc_info, Heap* heap,
+                            const CodeDesc& desc) {
   // Unbox handles and relocate.
   Assembler* origin = desc.origin;
   const int mode_mask = RelocInfo::PostCodegenRelocationMask();
@@ -312,7 +315,7 @@ int AbstractCode::SourceStatementPosition(PtrComprCageBase cage_base,
   return statement_position;
 }
 
-bool InstructionStream::IsIsolateIndependent(Isolate* isolate) {
+bool Code::IsIsolateIndependent(Isolate* isolate) {
   static constexpr int kModeMask =
       RelocInfo::AllRealModesMask() &
       ~RelocInfo::ModeMask(RelocInfo::CONST_POOL) &
@@ -614,14 +617,15 @@ void Disassemble(const char* name, std::ostream& os, Isolate* isolate,
     os << "\n";
   }
 
-  os << "RelocInfo (size = " << code.relocation_size() << ")\n";
-  if (code.IsInstructionStream()) {
-    for (RelocIterator it(InstructionStream::cast(code)); !it.done();
-         it.next()) {
+  if (code.has_instruction_stream()) {
+    os << "RelocInfo (size = " << code.relocation_size() << ")\n";
+
+    for (RelocIterator it(code); !it.done(); it.next()) {
       it.rinfo()->Print(isolate, os);
     }
+
+    os << "\n";
   }
-  os << "\n";
 
   if (code.has_unwinding_info()) {
     os << "UnwindingInfo (size = " << code.unwinding_info_size() << ")\n";

@@ -69,12 +69,12 @@ TEST(TypedSlotSet, Iterate) {
   for (uint32_t i = 0; i < TypedSlotSet::kMaxOffset; i += kDelta) {
     SlotType type =
         static_cast<SlotType>(i % static_cast<uint8_t>(SlotType::kCleared));
-    set.Insert(type, i);
+    set.Insert(type, i, i);
     ++added;
   }
   int iterated = 0;
   set.Iterate(
-      [&iterated](SlotType type, Address addr) {
+      [&iterated](SlotType type, Address code_addr, Address addr) {
         uint32_t i = static_cast<uint32_t>(addr);
         EXPECT_EQ(i % static_cast<uint8_t>(SlotType::kCleared),
                   static_cast<uint32_t>(type));
@@ -86,7 +86,7 @@ TEST(TypedSlotSet, Iterate) {
   EXPECT_EQ(added, iterated);
   iterated = 0;
   set.Iterate(
-      [&iterated](SlotType type, Address addr) {
+      [&iterated](SlotType type, Address code_addr, Address addr) {
         uint32_t i = static_cast<uint32_t>(addr);
         EXPECT_EQ(0u, i % 2);
         ++iterated;
@@ -103,7 +103,7 @@ TEST(TypedSlotSet, ClearInvalidSlots) {
   for (uint32_t i = 0; i < entries; i++) {
     SlotType type =
         static_cast<SlotType>(i % static_cast<uint8_t>(SlotType::kCleared));
-    set.Insert(type, i * kHostDelta);
+    set.Insert(type, i * kHostDelta, i * kHostDelta);
   }
 
   TypedSlotSet::FreeRangesMap invalid_ranges;
@@ -118,7 +118,7 @@ TEST(TypedSlotSet, ClearInvalidSlots) {
     uint32_t start = it->first;
     uint32_t end = it->second;
     set.Iterate(
-        [=](SlotType slot_type, Address slot_addr) {
+        [=](SlotType slot_type, Address code_addr, Address slot_addr) {
           CHECK(slot_addr < start || slot_addr >= end);
           return KEEP_SLOT;
         },
@@ -130,13 +130,13 @@ TEST(TypedSlotSet, Merge) {
   TypedSlotSet set0(0), set1(0);
   static const uint32_t kEntries = 10000;
   for (uint32_t i = 0; i < kEntries; i++) {
-    set0.Insert(SlotType::kEmbeddedObjectFull, 2 * i);
-    set1.Insert(SlotType::kEmbeddedObjectFull, 2 * i + 1);
+    set0.Insert(SlotType::kEmbeddedObjectFull, 2 * i, 2 * i);
+    set1.Insert(SlotType::kEmbeddedObjectFull, 2 * i + 1, 2 * i + 1);
   }
   uint32_t count = 0;
   set0.Merge(&set1);
   set0.Iterate(
-      [&count](SlotType slot_type, Address slot_addr) {
+      [&count](SlotType slot_type, Address code_addr, Address slot_addr) {
         if (count < kEntries) {
           CHECK_EQ(slot_addr % 2, 0);
         } else {
@@ -148,7 +148,7 @@ TEST(TypedSlotSet, Merge) {
       TypedSlotSet::KEEP_EMPTY_CHUNKS);
   CHECK_EQ(2 * kEntries, count);
   set1.Iterate(
-      [](SlotType slot_type, Address slot_addr) {
+      [](SlotType slot_type, Address code_addr, Address slot_addr) {
         CHECK(false);  // Unreachable.
         return KEEP_SLOT;
       },

@@ -845,9 +845,11 @@ void Serializer::ObjectSerializer::SerializeDeferred() {
 void Serializer::ObjectSerializer::SerializeContent(Map map, int size) {
   HeapObject raw = *object_;
   UnlinkWeakNextScope unlink_weak_next(isolate()->heap(), raw);
-  if (raw.IsInstructionStream()) {
-    // For code objects, perform a custom serialization.
+  if (raw.IsCode()) {
+    // Perform a custom serialization for code and InstructionStream objects.
     SerializeCode(map, size);
+  } else if (raw.IsInstructionStream()) {
+    SerializeInstructionStream(map, size);
   } else {
     // For other objects, iterate references first.
     raw.IterateBody(map, size, this);
@@ -935,6 +937,7 @@ void Serializer::ObjectSerializer::VisitCodePointer(HeapObject host,
   // A version of VisitPointers() customized for CodeObjectSlot.
   HandleScope scope(isolate());
   DisallowGarbageCollection no_gc;
+  CHECK(host.IsCode());
 
 #ifdef V8_EXTERNAL_CODE_SPACE
   PtrComprCageBase code_cage_base(isolate()->code_cage_base());
@@ -1022,12 +1025,12 @@ class Serializer::ObjectSerializer::RelocInfoObjectPreSerializer {
   explicit RelocInfoObjectPreSerializer(Serializer* serializer)
       : serializer_(serializer) {}
 
-  void VisitEmbeddedPointer(InstructionStream host, RelocInfo* target) {
+  void VisitEmbeddedPointer(Code host, RelocInfo* target) {
     HeapObject object = target->target_object(isolate());
     serializer_->SerializeObject(handle(object, isolate()));
     num_serialized_objects_++;
   }
-  void VisitCodeTarget(InstructionStream host, RelocInfo* target) {
+  void VisitCodeTarget(Code host, RelocInfo* target) {
 #ifdef V8_TARGET_ARCH_ARM
     DCHECK(!RelocInfo::IsRelativeCodeTarget(target->rmode()));
 #endif
@@ -1037,9 +1040,9 @@ class Serializer::ObjectSerializer::RelocInfoObjectPreSerializer {
     num_serialized_objects_++;
   }
 
-  void VisitExternalReference(InstructionStream host, RelocInfo* rinfo) {}
-  void VisitInternalReference(InstructionStream host, RelocInfo* rinfo) {}
-  void VisitOffHeapTarget(InstructionStream host, RelocInfo* target) {}
+  void VisitExternalReference(Code host, RelocInfo* rinfo) {}
+  void VisitInternalReference(Code host, RelocInfo* rinfo) {}
+  void VisitOffHeapTarget(Code host, RelocInfo* target) {}
 
   int num_serialized_objects() const { return num_serialized_objects_; }
 
@@ -1050,7 +1053,7 @@ class Serializer::ObjectSerializer::RelocInfoObjectPreSerializer {
   int num_serialized_objects_ = 0;
 };
 
-void Serializer::ObjectSerializer::VisitEmbeddedPointer(InstructionStream host,
+void Serializer::ObjectSerializer::VisitEmbeddedPointer(Code host,
                                                         RelocInfo* rinfo) {
   // Target object should be pre-serialized by RelocInfoObjectPreSerializer, so
   // just track the pointer's existence as kTaggedSize in
@@ -1060,8 +1063,8 @@ void Serializer::ObjectSerializer::VisitEmbeddedPointer(InstructionStream host,
   bytes_processed_so_far_ += kTaggedSize;
 }
 
-void Serializer::ObjectSerializer::VisitExternalReference(
-    InstructionStream host, RelocInfo* rinfo) {
+void Serializer::ObjectSerializer::VisitExternalReference(Code host,
+                                                          RelocInfo* rinfo) {
   Address target = rinfo->target_external_reference();
   DCHECK_NE(target,
             kNullAddress);  // InstructionStream does not reference null.
@@ -1072,8 +1075,8 @@ void Serializer::ObjectSerializer::VisitExternalReference(
                           kExternalPointerNullTag);
 }
 
-void Serializer::ObjectSerializer::VisitInternalReference(
-    InstructionStream host, RelocInfo* rinfo) {
+void Serializer::ObjectSerializer::VisitInternalReference(Code host,
+                                                          RelocInfo* rinfo) {
   Handle<InstructionStream> istream = Handle<InstructionStream>::cast(object_);
   Address entry = istream->entry();
   DCHECK_GE(rinfo->target_internal_reference(), entry);
@@ -1123,7 +1126,7 @@ void Serializer::ObjectSerializer::VisitExternalPointer(
   }
 }
 
-void Serializer::ObjectSerializer::VisitOffHeapTarget(InstructionStream host,
+void Serializer::ObjectSerializer::VisitOffHeapTarget(Code host,
                                                       RelocInfo* rinfo) {
   static_assert(EmbeddedData::kTableSize == Builtins::kBuiltinCount);
 
@@ -1141,7 +1144,7 @@ void Serializer::ObjectSerializer::VisitOffHeapTarget(InstructionStream host,
   sink_->PutInt(static_cast<int>(builtin), "builtin index");
 }
 
-void Serializer::ObjectSerializer::VisitCodeTarget(InstructionStream host,
+void Serializer::ObjectSerializer::VisitCodeTarget(Code host,
                                                    RelocInfo* rinfo) {
   // Target object should be pre-serialized by RelocInfoObjectPreSerializer, so
   // just track the pointer's existence as kTaggedSize in
@@ -1243,6 +1246,63 @@ void Serializer::ObjectSerializer::OutputRawData(Address up_to) {
 }
 
 void Serializer::ObjectSerializer::SerializeCode(Map map, int size) {
+  // Special serialization for the Code object:
+  // 1) Serialize the code header, but don't process the relocation info yet.
+  // 2) Pre-serialize objects that need allocations in the relocation info
+  // 3) Finally, fully serialize the relocation info.
+  sink_->Put(kCodeBody, "kCodeBody");
+
+  // Manually serialize the code header. We don't use Code::BodyDescriptor here
+  // as we don't yet want to walk the RelocInfos.
+  DCHECK_EQ(HeapObject::kHeaderSize, bytes_processed_so_far_);
+  VisitPointers(*object_, object_->RawField(Code::kHeaderSize),
+                object_->RawField(Code::kPointerFieldsStrongEndOffset));
+  DCHECK_EQ(bytes_processed_so_far_, Code::kPointerFieldsStrongEndOffset);
+  VisitCodePointer(*object_,
+                   object_->RawCodeField(Code::kInstructionStreamOffset));
+  OutputRawData(object_->address() + size);
+
+  Code code = Code::cast(*object_);
+  if (!code.has_instruction_stream()) return;
+
+  // Now serialize RelocInfos. We can't allocate during a RelocInfo walk during
+  // deserualization, so we have two passes for RelocInfo serialization:
+  //   1. A pre-serializer which serializes all allocatable objects in the
+  //      RelocInfo, followed by a kSynchronize bytecode, and
+  //   2. A walk the RelocInfo with this serializer, serializing any objects
+  //      implicitly as offsets into the pre-serializer's object array.
+  // This way, the deserializer can deserialize the allocatable objects first,
+  // without walking RelocInfo, re-build the pre-serializer's object array, and
+  // only then walk the RelocInfo itself.
+  // TODO(leszeks): We only really need to pre-serialize objects which need
+  // serialization, i.e. no backrefs or roots.
+  RelocInfoObjectPreSerializer pre_serializer(serializer_);
+  for (RelocIterator it(code, Code::BodyDescriptor::kRelocModeMask); !it.done();
+       it.next()) {
+    it.rinfo()->Visit(&pre_serializer);
+  }
+  // Mark that the pre-serialization finished with a kSynchronize bytecode.
+  sink_->Put(kSynchronize, "PreSerializationFinished");
+
+  // Finally serialize all RelocInfo objects knowing that we will not do a
+  // recursive serialization.
+  // TODO(leszeks): Add a scope that DCHECKs this.
+  for (RelocIterator it(code, Code::BodyDescriptor::kRelocModeMask); !it.done();
+       it.next()) {
+    it.rinfo()->Visit(this);
+  }
+
+  // We record a kTaggedSize for every object encountered during the
+  // serialization, so DCHECK that bytes_processed_so_far_ matches the expected
+  // number of bytes (i.e. the code header + a tagged size per pre-serialized
+  // object).
+  DCHECK_EQ(
+      bytes_processed_so_far_,
+      Code::kSize + kTaggedSize * pre_serializer.num_serialized_objects());
+}
+
+void Serializer::ObjectSerializer::SerializeInstructionStream(Map map,
+                                                              int size) {
   static const int kWipeOutModeMask =
       RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
       RelocInfo::ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
@@ -1265,28 +1325,23 @@ void Serializer::ObjectSerializer::SerializeCode(Map map, int size) {
   // To make snapshots reproducible, we make a copy of the code object
   // and wipe all pointers in the copy, which we then serialize.
   InstructionStream off_heap_code = serializer_->CopyCode(*on_heap_code);
-  for (RelocIterator it(off_heap_code, relocation_info, kWipeOutModeMask);
+  for (RelocIterator it(off_heap_code, relocation_info,
+                        on_heap_code->code(kAcquireLoad).constant_pool(),
+                        kWipeOutModeMask);
        !it.done(); it.next()) {
     RelocInfo* rinfo = it.rinfo();
     rinfo->WipeOut();
   }
-  // We need to wipe out the header fields *after* wiping out the
-  // relocations, because some of these fields are needed for the latter.
-  off_heap_code.WipeOutHeader();
 
-  // Initially skip serializing the code header. We'll serialize it after the
-  // InstructionStream body, so that the various fields the InstructionStream
-  // needs for iteration are already valid.
-  sink_->Put(kCodeBody, "kCodeBody");
-
-  // Now serialize the wiped off-heap InstructionStream, as length + data.
+  // Now serialize the wiped off-heap InstructionStream.
   Address start = off_heap_code.address() + InstructionStream::kDataStart;
+
   int bytes_to_output = size - InstructionStream::kDataStart;
   DCHECK(IsAligned(bytes_to_output, kTaggedSize));
   int tagged_to_output = bytes_to_output / kTaggedSize;
-
+  on_heap_code->IterateBody(map, size, this);
+  sink_->Put(kVariableRawData, "VariableRawData");
   sink_->PutInt(tagged_to_output, "length");
-
 #ifdef MEMORY_SANITIZER
   // Check that we do not serialize uninitialized memory.
   __msan_check_mem_is_initialized(reinterpret_cast<void*>(start),
@@ -1294,51 +1349,6 @@ void Serializer::ObjectSerializer::SerializeCode(Map map, int size) {
 #endif  // MEMORY_SANITIZER
   sink_->PutRaw(reinterpret_cast<byte*>(start), bytes_to_output,
                 "InstructionStream");
-
-  // Manually serialize the code header. We don't use
-  // InstructionStream::BodyDescriptor here as we don't yet want to walk the
-  // RelocInfos.
-  DCHECK_EQ(HeapObject::kHeaderSize, bytes_processed_so_far_);
-  VisitPointers(*on_heap_code, on_heap_code->RawField(HeapObject::kHeaderSize),
-                on_heap_code->RawField(InstructionStream::kDataStart));
-  DCHECK_EQ(bytes_processed_so_far_, InstructionStream::kDataStart);
-
-  // Now serialize RelocInfos. We can't allocate during a RelocInfo walk during
-  // deserualization, so we have two passes for RelocInfo serialization:
-  //   1. A pre-serializer which serializes all allocatable objects in the
-  //      RelocInfo, followed by a kSynchronize bytecode, and
-  //   2. A walk the RelocInfo with this serializer, serializing any objects
-  //      implicitly as offsets into the pre-serializer's object array.
-  // This way, the deserializer can deserialize the allocatable objects first,
-  // without walking RelocInfo, re-build the pre-serializer's object array, and
-  // only then walk the RelocInfo itself.
-  // TODO(leszeks): We only really need to pre-serialize objects which need
-  // serialization, i.e. no backrefs or roots.
-  RelocInfoObjectPreSerializer pre_serializer(serializer_);
-  for (RelocIterator it(*on_heap_code, relocation_info,
-                        InstructionStream::BodyDescriptor::kRelocModeMask);
-       !it.done(); it.next()) {
-    it.rinfo()->Visit(&pre_serializer);
-  }
-  // Mark that the pre-serialization finished with a kSynchronize bytecode.
-  sink_->Put(kSynchronize, "PreSerializationFinished");
-
-  // Finally serialize all RelocInfo objects in the on-heap InstructionStream,
-  // knowing that we will not do a recursive serialization.
-  // TODO(leszeks): Add a scope that DCHECKs this.
-  for (RelocIterator it(*on_heap_code, relocation_info,
-                        InstructionStream::BodyDescriptor::kRelocModeMask);
-       !it.done(); it.next()) {
-    it.rinfo()->Visit(this);
-  }
-
-  // We record a kTaggedSize for every object encountered during the
-  // serialization, so DCHECK that bytes_processed_so_far_ matches the expected
-  // number of bytes (i.e. the code header + a tagged size per pre-serialized
-  // object).
-  DCHECK_EQ(bytes_processed_so_far_,
-            InstructionStream::kDataStart +
-                kTaggedSize * pre_serializer.num_serialized_objects());
 }
 
 Serializer::HotObjectsList::HotObjectsList(Heap* heap) : heap_(heap) {

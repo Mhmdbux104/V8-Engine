@@ -1631,12 +1631,13 @@ void V8FileLogger::ProcessDeoptEvent(Handle<InstructionStream> code,
   msg.WriteToLogFile();
 }
 
-void V8FileLogger::CodeDeoptEvent(Handle<InstructionStream> code,
+void V8FileLogger::CodeDeoptEvent(Handle<InstructionStream> istream,
                                   DeoptimizeKind kind, Address pc,
                                   int fp_to_sp_delta) {
   if (!is_logging() || !v8_flags.log_deopt) return;
-  Deoptimizer::DeoptInfo info = Deoptimizer::GetDeoptInfo(*code, pc);
-  ProcessDeoptEvent(code, info.position, Deoptimizer::MessageFor(kind),
+  Deoptimizer::DeoptInfo info =
+      Deoptimizer::GetDeoptInfo(istream->code(kAcquireLoad), pc);
+  ProcessDeoptEvent(istream, info.position, Deoptimizer::MessageFor(kind),
                     DeoptimizeReasonToString(info.deopt_reason));
 }
 

@@ -62,20 +62,20 @@ void WriteBarrier::MarkingSlowFromInternalFields(Heap* heap, JSObject host) {
   }
 }
 
-void WriteBarrier::MarkingSlow(InstructionStream host, RelocInfo* reloc_info,
+void WriteBarrier::MarkingSlow(Code host, RelocInfo* reloc_info,
                                HeapObject value) {
   MarkingBarrier* marking_barrier = CurrentMarkingBarrier(host);
   marking_barrier->Write(host, reloc_info, value);
 }
 
-void WriteBarrier::SharedSlow(InstructionStream host, RelocInfo* reloc_info,
+void WriteBarrier::SharedSlow(Code host, RelocInfo* reloc_info,
                               HeapObject value) {
   MarkCompactCollector::RecordRelocSlotInfo info =
       MarkCompactCollector::ProcessRelocInfo(host, reloc_info, value);
 
   base::MutexGuard write_scope(info.memory_chunk->mutex());
   RememberedSet<OLD_TO_SHARED>::InsertTyped(info.memory_chunk, info.slot_type,
-                                            info.offset);
+                                            info.offset, info.address);
 }
 
 void WriteBarrier::MarkingSlow(JSArrayBuffer host,
