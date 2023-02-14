@@ -16,6 +16,74 @@
       "message": "Thanks for the review, Tobias! I\u0027ve addressed your comments.",
       "revId": "25af57b2f5a19362c2f059a61c0781aeb58d27a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a5d13a_9be4b15e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T17:43:56Z",
+      "side": 1,
+      "message": "Thanks for the tests, this makes it a lot easier to trust the implementation :) \nAnd thanks for the whole implementation. This should bring us back a few percent of performance in some benchmarks!\n\nLGTM with some final nits.",
+      "revId": "25af57b2f5a19362c2f059a61c0781aeb58d27a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6fe964b_cd053647",
+        "filename": "test/unittests/zone/zone-vector-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T17:43:56Z",
+      "side": 1,
+      "message": "nit: You could have a single global function:\n\n    template\u003ctypename T\u003e\n    std::set\u003cconst T*\u003e\u0026 live_set() {\n      static std::set\u003cconst T*\u003e static_live_set;\n      return static_live_set;\n    }\n\nand then use `live_set\u003cT\u003e()` instead of `T::live_set()`.",
+      "revId": "25af57b2f5a19362c2f059a61c0781aeb58d27a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11381b2_345f7a6c",
+        "filename": "test/unittests/zone/zone-vector-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T17:43:56Z",
+      "side": 1,
+      "message": "nit: Why not `TestWithZone`?",
+      "revId": "25af57b2f5a19362c2f059a61c0781aeb58d27a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a3251b_aac50c17",
+        "filename": "test/unittests/zone/zone-vector-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T17:43:56Z",
+      "side": 1,
+      "message": "Also: `CheckConsistency(v3, {});` (to check that the move constructor leaves an empty source vector, just like `std::vector`).",
+      "revId": "25af57b2f5a19362c2f059a61c0781aeb58d27a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

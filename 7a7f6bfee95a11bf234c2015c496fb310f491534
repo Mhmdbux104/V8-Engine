@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f452580b_c1a35f48",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T17:43:56Z",
+      "side": 1,
+      "message": "The iterator of an initializer list is just a `T*`, so you can indeed memcpy (or use `CopyToNewStorage`), which is potentially faster.",
+      "parentUuid": "94e007b1_0eabb4c9",
+      "revId": "7a7f6bfee95a11bf234c2015c496fb310f491534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa867d31_c17f9d28",
