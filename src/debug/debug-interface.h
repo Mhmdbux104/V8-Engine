@@ -311,6 +311,10 @@ class DebugDelegate {
                                int column) {
     return false;
   }
+
+  virtual void BreakpointConditionEvaluated(debug::BreakpointId breakpoint_id,
+                                            bool success,
+                                            v8::Local<v8::Value> exception) {}
 };
 
 V8_EXPORT_PRIVATE void SetDebugDelegate(Isolate* isolate,

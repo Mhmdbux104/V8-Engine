@@ -759,13 +759,26 @@ bool Debug::CheckBreakPoint(Handle<BreakPoint> break_point,
                              condition, throw_on_side_effect);
   }
 
-  if (!maybe_result.ToHandle(&result)) {
-    if (isolate_->has_pending_exception()) {
-      isolate_->clear_pending_exception();
-    }
-    return false;
+  Handle<Object> maybe_exception;
+  bool success = false;
+  if (maybe_result.ToHandle(&result)) {
+    success = result->BooleanValue(isolate_);
+  } else if (isolate_->has_pending_exception()) {
+    maybe_exception = handle(isolate_->pending_exception(), isolate_);
+    isolate_->clear_pending_exception();
   }
-  return result->BooleanValue(isolate_);
+
+  CHECK(in_debug_scope());
+  DisableBreak no_recursive_break(this);
+
+  {
+    RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebuggerCallback);
+    v8::Local<v8::Value> exception;
+    debug_delegate_->BreakpointConditionEvaluated(
+        break_point->id(), success, v8::Utils::ToLocal(maybe_exception));
+  }
+
+  return success;
 }
 
 bool Debug::SetBreakpoint(Handle<SharedFunctionInfo> shared,
