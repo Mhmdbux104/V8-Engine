@@ -1059,17 +1059,15 @@ void MaglevGraphBuilder::VisitStaContextSlot() {
         kImmutable);
   }
 
-  AddNewNode<StoreTaggedFieldWithWriteBarrier>(
-      {context, GetAccumulatorTagged()},
-      Context::OffsetOfElementAt(slot_index));
+  BuildStoreTaggedField(context, GetAccumulatorTagged(),
+                        Context::OffsetOfElementAt(slot_index));
 }
 void MaglevGraphBuilder::VisitStaCurrentContextSlot() {
   ValueNode* context = GetContext();
   int slot_index = iterator_.GetIndexOperand(0);
 
-  AddNewNode<StoreTaggedFieldWithWriteBarrier>(
-      {context, GetAccumulatorTagged()},
-      Context::OffsetOfElementAt(slot_index));
+  BuildStoreTaggedField(context, GetAccumulatorTagged(),
+                        Context::OffsetOfElementAt(slot_index));
 }
 
 void MaglevGraphBuilder::VisitStar() {
@@ -1637,6 +1635,23 @@ void MaglevGraphBuilder::BuildCheckMaps(
   known_info->type = merger.node_type();
 }
 
+Node* MaglevGraphBuilder::BuildStoreTaggedField(ValueNode* object,
+                                                ValueNode* value, int offset) {
+  if (object->Is<RootConstant>()) {
+    return AddNewNode<StoreTaggedFieldNoWriteBarrier>({object, value}, offset);
+  }
+  if (object->Is<SmiConstant>()) {
+    return AddNewNode<StoreTaggedFieldNoWriteBarrier>({object, value}, offset);
+  }
+  const NodeInfo* known_info = known_node_aspects().TryGetInfoFor(object);
+  auto type = known_info ? known_info->type : StaticTypeForNode(object);
+  if (NodeTypeIsSmi(type)) {
+    return AddNewNode<StoreTaggedFieldNoWriteBarrier>({object, value}, offset);
+  }
+
+  return AddNewNode<StoreTaggedFieldWithWriteBarrier>({object, value}, offset);
+}
+
 bool MaglevGraphBuilder::CanTreatHoleAsUndefined(
     ZoneVector<compiler::MapRef> const& receiver_maps) {
   // Check if all {receiver_maps} have one of the initial Array.prototype
@@ -1883,8 +1898,7 @@ bool MaglevGraphBuilder::TryBuildStoreField(
     DCHECK(field_representation.IsHeapObject() ||
            field_representation.IsTagged() ||
            (field_representation.IsDouble() && access_info.HasTransitionMap()));
-    AddNewNode<StoreTaggedFieldWithWriteBarrier>({store_target, value},
-                                                 field_index.offset());
+    BuildStoreTaggedField(store_target, value, field_index.offset());
   }
 
   if (access_info.HasTransitionMap()) {
@@ -2678,8 +2692,7 @@ void MaglevGraphBuilder::VisitStaModuleVariable() {
   // The actual array index is (cell_index - 1).
   cell_index -= 1;
   ValueNode* cell = BuildLoadFixedArrayElement(exports, cell_index);
-  AddNewNode<StoreTaggedFieldWithWriteBarrier>({cell, GetAccumulatorTagged()},
-                                               Cell::kValueOffset);
+  BuildStoreTaggedField(cell, GetAccumulatorTagged(), Cell::kValueOffset);
 }
 
 void MaglevGraphBuilder::BuildLoadGlobal(
