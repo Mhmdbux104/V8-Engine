@@ -16,6 +16,23 @@
       "message": "Hi Jakob and Igor,\nAs we disscussed in this doc: https://docs.google.com/document/d/1D28v5iXS6sIhT2rtQOIy8VC-koVJUJ7QHsxilPqD4vQ/edit#, we verified there is 0.4% overall performance benefits from sorting builtins for spd2 with JetStrem2 profiling files, hence I propose this CL to intergate sorting buitlin into current builtin PGO frameworks, PTAL, thanks!",
       "revId": "790084ba6c91a806d11ff6fb6c7b3441a98e7636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6c685a_114ce424",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-14T12:14:30Z",
+      "side": 1,
+      "message": "How is this intended to work? Is the pgo-generated builtin order written into external files in gen/, or into src/builtins/builtins-definitions.h? (I ask, because some of your other CLs edit builtins-definitions.h directly.)\n\nIgor, how do you feel about integrating this into our PGO process?",
+      "revId": "790084ba6c91a806d11ff6fb6c7b3441a98e7636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
