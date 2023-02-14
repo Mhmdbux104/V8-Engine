@@ -1958,6 +1958,13 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
     Register optimized_code, Register closure) {
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(optimized_code, closure));
+  // A new code object is release-stored after compilation finishes and
+  // acquire-loaded by concurrent compilation. Here, we write this new code
+  // object to a new location, so we break the acquire-release guarantee since
+  // we have different memory adresses for the two. On ia32/x64, this doesn't
+  // cause problems as we have TSO. On weaker memory models like Arm, however,
+  // we do need additional barriers though.
+  dmb(ST);
   // Store code entry in the closure.
   str(optimized_code, FieldMemOperand(closure, JSFunction::kCodeOffset));
   RecordWriteField(closure, JSFunction::kCodeOffset, optimized_code,
