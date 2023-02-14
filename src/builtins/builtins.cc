@@ -396,7 +396,7 @@ Handle<Code> Builtins::CreateInterpreterEntryTrampolineForProfiling(
   CodeDesc::Verify(&desc);
 
   const int kind_specific_flags =
-      isolate->builtins()->code(builtin).kind_specific_flags(kRelaxedLoad);
+      isolate->builtins()->code(builtin).kind_specific_flags();
 
   return Factory::CodeBuilder(isolate, desc, CodeKind::BUILTIN)
       .set_kind_specific_flags(kind_specific_flags)

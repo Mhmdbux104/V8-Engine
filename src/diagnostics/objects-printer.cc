@@ -1814,7 +1814,7 @@ void Code::CodePrint(std::ostream& os) {
   os << "\n - instruction_stream: " << Brief(raw_instruction_stream());
   os << "\n - code_entry_point: "
      << reinterpret_cast<void*>(code_entry_point());
-  os << "\n - kind_specific_flags: " << kind_specific_flags(kRelaxedLoad);
+  os << "\n - kind_specific_flags: " << kind_specific_flags();
   os << "\n";
   if (has_instruction_stream()) {
     instruction_stream().Print(os);
