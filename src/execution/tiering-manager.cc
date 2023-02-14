@@ -211,8 +211,8 @@ bool SmallEnoughForOSR(Isolate* isolate, JSFunction function,
   // TODO(all): Since the origins of this constant are so arbitrary, this is
   // worth another re-evaluation. For now, we stick with 44 to preserve
   // behavior for comparability, but feel free to change this in the future.
-  static const int kOSRBytecodeSizeAllowanceBase = 119;
-  static const int kOSRBytecodeSizeAllowancePerTick = 44;
+  static const int kOSRBytecodeSizeAllowanceBase = 3 * 119;
+  static const int kOSRBytecodeSizeAllowancePerTick = 3 * 44;
   const double scale_factor_for_active_tier =
       InterruptBudgetFor(code_kind, TieringState::kNone) /
       static_cast<double>(v8_flags.interrupt_budget);
@@ -358,6 +358,9 @@ OptimizationDecision TieringManager::ShouldOptimize(
   if (bytecode.length() > v8_flags.max_optimized_bytecode_size) {
     return OptimizationDecision::DoNotOptimize();
   }
+
+  // Note that profiler_ticks are incremented before this function is called,
+  // thus they are guaranteed to be >= 1.
   const int ticks = function.feedback_vector().profiler_ticks();
   const int ticks_for_optimization =
       v8_flags.ticks_before_optimization +

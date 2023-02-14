@@ -652,14 +652,19 @@ DEFINE_INT(interrupt_budget_for_maglev, 30 * KB,
            "interrupt budget which should be used for the profiler counter")
 
 // Tiering: Turbofan.
-DEFINE_INT(interrupt_budget, 66 * KB,
+DEFINE_INT(interrupt_budget, 3 * 66 * KB,
            "interrupt budget which should be used for the profiler counter")
-DEFINE_INT(ticks_before_optimization, 3,
+DEFINE_INT(ticks_before_optimization, 1,
            "the number of times we have to go through the interrupt budget "
            "before considering this function for optimization")
-DEFINE_INT(bytecode_size_allowance_per_tick, 150,
+DEFINE_INT(bytecode_size_allowance_per_tick, 3 * 150,
            "increases the number of ticks required for optimization by "
            "bytecode.length/X")
+// TODO(jgruber): This is meaningless with ticks_before_optimization = 1 and
+// bytecode_size_allowance_per_tick >= max_bytecode_size_for_early_opt since
+// functions will always be considered HotAndStable (and thus marked for
+// optimization) before reaching the SmallFunction case. If we keep these
+// values, remove max_bytecode_size_for_early_opt.
 DEFINE_INT(
     max_bytecode_size_for_early_opt, 81,
     "Maximum bytecode length for a function to be optimized on the first tick")
