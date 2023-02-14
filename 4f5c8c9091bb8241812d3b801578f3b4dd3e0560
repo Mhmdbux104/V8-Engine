@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea1bcb8_094f0daa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T16:50:27Z",
+      "side": 1,
+      "message": "My intuition is that the stack space in the caller does not produce significant cost. Most frames have a non-empty size already, so adding 4 or 8 bytes there does not make a difference in the prologue, and the code for passing the address of the stack slot and then reloading from there is only in the slow path. So I think we can continue using this style until the LLVM fix is available (which should be in O(days) now).",
+      "parentUuid": "84400f85_1271db30",
+      "revId": "4f5c8c9091bb8241812d3b801578f3b4dd3e0560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89582c2a_96f4976f",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb17caee_906d6e37",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3180,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T16:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89582c2a_96f4976f",
+      "revId": "4f5c8c9091bb8241812d3b801578f3b4dd3e0560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "091cfc01_b14524f1",
@@ -83,6 +119,24 @@
       "writtenOn": "2023-02-08T18:21:57Z",
       "side": 1,
       "message": "see above",
+      "revId": "4f5c8c9091bb8241812d3b801578f3b4dd3e0560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf06dd1_777f47ce",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8008,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-14T16:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "091cfc01_b14524f1",
       "revId": "4f5c8c9091bb8241812d3b801578f3b4dd3e0560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
