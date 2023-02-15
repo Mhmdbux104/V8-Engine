@@ -16,6 +16,24 @@
       "message": "Maybe we need a fourth state before doing this. I wouldn\u0027t want to downgrade WasmGC\u0027s eligibility for fuzzing at this point, but I\u0027m not sure it\u0027s appropriate to move it to \"staged\" already.",
       "revId": "bac1ed2194052a7477885e21278cbee3cb4e70ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08613fc7_b53c5833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-02-15T16:23:18Z",
+      "side": 1,
+      "message": "It is still possible to fuzz these features internally and Clusterfuzz should continue to do so if you mark them as experimental (but if you want Fuzzilli to fuzz them, let us know, that doesn\u0027t happen automatically). We removed the explicit conflict with --fuzzing since that meant that such issues could not be reproduced on Clusterfuzz at all. The \"not ready for fuzzing\" should probably be read as \"we expect fuzzing to still find many crashes in this feature\".",
+      "parentUuid": "f13e4ea6_f4e00d79",
+      "revId": "bac1ed2194052a7477885e21278cbee3cb4e70ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
