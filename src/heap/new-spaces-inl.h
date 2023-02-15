@@ -67,6 +67,10 @@ V8_INLINE bool SemiSpaceNewSpace::EnsureAllocation(
   VerifyTop();
 #endif  // DEBUG
 
+  heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
+      heap()->GCFlagsForIncrementalMarking(),
+      kGCCallbackScheduleIdleGarbageCollection);
+
   AdvanceAllocationObservers();
 
   Address old_top = allocation_info_.top();
