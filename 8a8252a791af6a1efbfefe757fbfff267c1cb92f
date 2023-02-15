@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eced97c2_7334d13a",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1578,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-15T20:28:47Z",
+      "side": 1,
+      "message": "I\u0027m adding a TODO and postponing this to a future CL to land this.",
+      "parentUuid": "fd1bb0da_469f60c3",
+      "range": {
+        "startLine": 1578,
+        "startChar": 51,
+        "endLine": 1578,
+        "endChar": 55
+      },
+      "revId": "8a8252a791af6a1efbfefe757fbfff267c1cb92f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9aca7d1a_da74fc37",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-15T15:49:13Z",
       "side": 1,
       "message": "Why not add a static assert for this?",
+      "range": {
+        "startLine": 310,
+        "startChar": 8,
+        "endLine": 310,
+        "endChar": 80
+      },
+      "revId": "8a8252a791af6a1efbfefe757fbfff267c1cb92f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3e8a4b_107c27b8",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-15T20:28:47Z",
+      "side": 1,
+      "message": "Apparently, there is no such thing as a (public) `JsFunction::kHeaderSize`.",
+      "parentUuid": "9aca7d1a_da74fc37",
       "range": {
         "startLine": 310,
         "startChar": 8,
