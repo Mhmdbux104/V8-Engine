@@ -142,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b90b33f_f068cbd0",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-15T09:54:42Z",
+      "side": 1,
+      "message": "Sounds ok",
+      "parentUuid": "4e25da10_4c84542d",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7c15389_a2b55500",
         "filename": "src/maglev/maglev-phi-representation-selector.cc",
         "patchSetId": 18
@@ -206,6 +224,24 @@
       "side": 1,
       "message": "I\u0027ve mostly taken your comment into account, see the implementation in the .cc file.\n\nStill, I\u0027ve had to keep the IsUntagging check; I\u0027ve added a comment explaining why, PTAL.",
       "parentUuid": "ac07d578_09293e74",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9840ab7_8006ed87",
+        "filename": "src/maglev/maglev-phi-representation-selector.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-15T09:54:42Z",
+      "side": 1,
+      "message": "Mmh, I think in the double conversion case, the former would be handled (it\u0027s untagging) and the latter wouldn\u0027t cause the node to change (the input repr and output repr won\u0027t change, so it\u0027ll be a no-op change to the same conversion).\n\nI\u0027m ok with keeping the code as is for now, but I still think it can be simplified.",
+      "parentUuid": "447d3e49_52f8021d",
       "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

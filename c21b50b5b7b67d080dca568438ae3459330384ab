@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a1c521_5087eb13",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-15T09:54:42Z",
+      "side": 1,
+      "message": "I think you can make this\n```\nif (base::bits::CountPopulation(representation_mask) \u003d\u003d 1) {\n  ConvertTaggedPhiTo(node, static_cast\u003cValueRepresentation\u003e(base::bits::CountTrailingZeros(representation_mask)));\n} else {\n  EnsurePhiInputsTagged(node);\n}\n````",
+      "revId": "c21b50b5b7b67d080dca568438ae3459330384ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e709c92_04e99f32",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-15T09:54:42Z",
+      "side": 1,
+      "message": "No need to handle that in this CL, but since we can\u0027t share these nodes anyway, and they just sit in between phis going into phis, we could probably fix this up in codegen directly without adding nodes to the graph...",
+      "revId": "c21b50b5b7b67d080dca568438ae3459330384ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
