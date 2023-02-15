@@ -535,9 +535,9 @@ void LinuxPerfJitLogger::LogWriteHeader() {
   header.elf_mach_target_ = GetElfMach();
   header.reserved_ = 0xDEADBEEF;
   header.process_id_ = process_id_;
-  header.time_stamp_ =
-      static_cast<uint64_t>(V8::GetCurrentPlatform()->CurrentClockTimeMillis() *
-                            base::Time::kMicrosecondsPerMillisecond);
+  header.time_stamp_ = static_cast<uint64_t>(
+      V8::GetCurrentPlatform()->CurrentClockTimeMillisecondsHighResolution() *
+      base::Time::kMicrosecondsPerMillisecond);
   header.flags_ = 0;
 
   LogWriteBytes(reinterpret_cast<const char*>(&header), sizeof(header));
