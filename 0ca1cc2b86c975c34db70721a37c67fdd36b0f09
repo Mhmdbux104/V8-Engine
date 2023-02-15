@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "459bdc4e_19409c0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-15T14:15:16Z",
+      "side": 1,
+      "message": "Thanks, LGTM!\n\nI am not an owner of codegen/ though, so Igor needs to approve it.",
+      "revId": "0ca1cc2b86c975c34db70721a37c67fdd36b0f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
