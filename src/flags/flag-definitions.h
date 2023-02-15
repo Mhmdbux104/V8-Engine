@@ -1947,6 +1947,7 @@ DEFINE_BOOL(better_code_range_allocation, false,
 DEFINE_BOOL(abort_on_far_code_range, false,
             "Abort if code range is allocated further away than 4GB from the"
             ".text section")
+DEFINE_IMPLICATION(better_code_range_allocation, abort_on_far_code_range)
 
 // runtime.cc
 DEFINE_BOOL(runtime_call_stats, false, "report runtime call counts and times")
