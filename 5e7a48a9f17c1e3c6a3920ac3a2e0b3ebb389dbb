@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9105fb89_61ecc3bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-15T09:49:18Z",
+      "side": 1,
+      "message": "I personally prefer the TryMakeRef approach instead of soundness through careful fence application. Why? TryMakeRef is simple and safe, an established mechanism, and unlikely to return empty Optional (we\u0027re unlikely to often see fresh Code objects during TF compilation); and JSFunctionRef::code is pretty unimportant, only used for inlining heuristics at [1].\n\nWe moved away from the \u0027custom thread-safety solutions for each Object field\u0027 approach because it doesn\u0027t scale.\n\nPS: You set AutoSubmit but this CL doesn\u0027t update the old logic that we\u0027ve established is incorrect.. Is that planned in a followup?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-inlining-heuristic.cc;l\u003d230;drc\u003d19f3c214cd4f78e0fe47b2ccafaca406aaacd42f",
+      "parentUuid": "d61d1364_ac22e0c1",
+      "revId": "5e7a48a9f17c1e3c6a3920ac3a2e0b3ebb389dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02879ada_951a682d",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 2
