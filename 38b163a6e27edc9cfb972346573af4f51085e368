@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4fb9e2_ac6e944e",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1846,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-15T08:43:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c05e914_0bafbddd",
+      "revId": "38b163a6e27edc9cfb972346573af4f51085e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20ebebee_97c8db01",
@@ -82,6 +100,24 @@
       "writtenOn": "2023-02-01T13:04:28Z",
       "side": 1,
       "message": "Nit: Maybe DCHECK is good enough",
+      "revId": "38b163a6e27edc9cfb972346573af4f51085e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723c1562_3ae483f4",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-15T08:43:26Z",
+      "side": 1,
+      "message": "Yes, will revert it in a separate CL.",
+      "parentUuid": "20ebebee_97c8db01",
       "revId": "38b163a6e27edc9cfb972346573af4f51085e368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac1816ea_07444d15",
+        "filename": "src/heap/marking-state-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-15T08:43:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ebc3499_bd40d390",
+      "revId": "38b163a6e27edc9cfb972346573af4f51085e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b52c3fa_4ed1d1d3",
@@ -116,6 +170,24 @@
       "writtenOn": "2023-02-01T13:04:28Z",
       "side": 1,
       "message": "I think we can move that check from above into this branch here. It is a bit uninituitive but object.InSharedHeap() checks for both IN_SHARED_HEAP | READ_ONLY_SPACE. (InSharedWritableHeap only checks for IN_SHARED_HEAP). For production should_mark_shared_heap_ should be false, so we would check page flags twice. It might get folded by the compiler into one load hopefully but it seems it makes sense here to make this optimization explicit.",
+      "revId": "38b163a6e27edc9cfb972346573af4f51085e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e85de3fe_5ff4e631",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-15T08:43:26Z",
+      "side": 1,
+      "message": "There were some build configurations where this is not true. So I decided to keep it simple for now.",
+      "parentUuid": "7b52c3fa_4ed1d1d3",
       "revId": "38b163a6e27edc9cfb972346573af4f51085e368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
