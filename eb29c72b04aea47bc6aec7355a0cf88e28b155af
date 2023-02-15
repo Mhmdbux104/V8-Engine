@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42290e4_bac5bed5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2023-02-15T15:30:21Z",
+      "side": 1,
+      "message": "I did end up measuring this locally first instead, and found no change in speedometer2. Going to abandon for now and re-visit (and re-test) after testing out context snapshots (which are currently broken for is_android).",
+      "revId": "eb29c72b04aea47bc6aec7355a0cf88e28b155af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04c5e622_b36e4d62",
