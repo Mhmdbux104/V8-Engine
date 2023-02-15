@@ -12,8 +12,8 @@
 
 namespace v8_inspector {
 namespace {
-using UChar = uint16_t;
-using UChar32 = uint32_t;
+using UChar = char16_t;
+using UChar32 = char32_t;
 
 bool isASCII(UChar c) { return !(c & ~0x7F); }
 
