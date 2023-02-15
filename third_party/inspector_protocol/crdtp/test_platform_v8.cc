@@ -15,7 +15,7 @@ std::string UTF16ToUTF8(span<uint16_t> in) {
 }
 
 std::vector<uint16_t> UTF8ToUTF16(span<uint8_t> in) {
-  std::basic_string<uint16_t> utf16 = v8_inspector::UTF8ToUTF16(
+  std::basic_string<char16_t> utf16 = v8_inspector::UTF8ToUTF16(
       reinterpret_cast<const char*>(in.data()), in.size());
   return std::vector<uint16_t>(utf16.begin(), utf16.end());
 }
