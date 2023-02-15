@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "3701594a78f051cfd139e036a0437b8d8f9ff131",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19756b03_8e8ee106",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5312,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-02-15T10:03:20Z",
+      "side": 1,
+      "message": "This will use the same random stress marking limit for all calls to `Heap::IncrementalMarkingLimitReached` within the same cycle, instead of setting a new one every time. I suppose it does not hurt.",
+      "revId": "3701594a78f051cfd139e036a0437b8d8f9ff131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
