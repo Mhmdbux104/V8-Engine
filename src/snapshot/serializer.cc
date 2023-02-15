@@ -1259,7 +1259,8 @@ void Serializer::ObjectSerializer::SerializeCode(Map map, int size) {
   // With enabled pointer compression normal accessors no longer work for
   // off-heap objects, so we have to get the relocation info data via the
   // on-heap code object.
-  ByteArray relocation_info = on_heap_code->unchecked_relocation_info();
+  ByteArray relocation_info =
+      on_heap_code->code(kAcquireLoad).unchecked_relocation_info();
 
   // To make snapshots reproducible, we make a copy of the code object
   // and wipe all pointers in the copy, which we then serialize.

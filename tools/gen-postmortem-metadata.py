@@ -164,11 +164,11 @@ consts_misc = [
     },
     {
         'name': 'CodeKindFieldMask',
-        'value': 'InstructionStream::KindField::kMask'
+        'value': 'Code::KindField::kMask'
     },
     {
         'name': 'CodeKindFieldShift',
-        'value': 'InstructionStream::KindField::kShift'
+        'value': 'Code::KindField::kShift'
     },
     {
         'name': 'DeoptimizationDataInlinedFunctionCountIndex',

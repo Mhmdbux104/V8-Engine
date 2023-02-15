@@ -1628,7 +1628,7 @@ void V8FileLogger::ProcessDeoptEvent(Handle<InstructionStream> code,
   int inlining_id = -1;
   int script_offset = -1;
   if (position.IsKnown()) {
-    position.Print(deopt_location, *code);
+    position.Print(deopt_location, code->code(kAcquireLoad));
     inlining_id = position.InliningId();
     script_offset = position.ScriptOffset();
   } else {
