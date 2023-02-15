@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d7dc51_355cca7b",
+        "filename": "test/unittests/zone/zone-vector-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-15T13:40:43Z",
+      "side": 1,
+      "message": "Done. Went a step further and introduced a `class LiveSet`, eliminating even more boilerplate.",
+      "parentUuid": "c6fe964b_cd053647",
+      "revId": "25af57b2f5a19362c2f059a61c0781aeb58d27a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a11381b2_345f7a6c",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "334fe2cc_97889d21",
+        "filename": "test/unittests/zone/zone-vector-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-15T13:40:43Z",
+      "side": 1,
+      "message": "Done. (Because copy-paste.)",
+      "parentUuid": "a11381b2_345f7a6c",
+      "revId": "25af57b2f5a19362c2f059a61c0781aeb58d27a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1a3251b_aac50c17",
@@ -82,6 +118,24 @@
       "writtenOn": "2023-02-14T17:43:56Z",
       "side": 1,
       "message": "Also: `CheckConsistency(v3, {});` (to check that the move constructor leaves an empty source vector, just like `std::vector`).",
+      "revId": "25af57b2f5a19362c2f059a61c0781aeb58d27a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72517821_b0a890f2",
+        "filename": "test/unittests/zone/zone-vector-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-15T13:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1a3251b_aac50c17",
       "revId": "25af57b2f5a19362c2f059a61c0781aeb58d27a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd29586b_c3d17da9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-15T13:40:43Z",
+      "side": 1,
+      "message": "Thanks for the review, Clemens! I\u0027ve addressed your comments.\n\nLeszek, can you please approve src/maglev/?",
+      "revId": "952127d0dc7e4b56fd6d1377e9fff36cfe05fb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
