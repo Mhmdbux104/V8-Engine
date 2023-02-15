@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f7071f1_afed3201",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-15T10:59:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7b90b33f_f068cbd0",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7c15389_a2b55500",
@@ -242,6 +260,24 @@
       "side": 1,
       "message": "Mmh, I think in the double conversion case, the former would be handled (it\u0027s untagging) and the latter wouldn\u0027t cause the node to change (the input repr and output repr won\u0027t change, so it\u0027ll be a no-op change to the same conversion).\n\nI\u0027m ok with keeping the code as is for now, but I still think it can be simplified.",
       "parentUuid": "447d3e49_52f8021d",
+      "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81130c3a_eb8e72d4",
+        "filename": "src/maglev/maglev-phi-representation-selector.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-15T10:59:44Z",
+      "side": 1,
+      "message": "As mentioned offline, the double conversion part of the comment is indeed somewhat wrong, so I\u0027ve removed it.\nStill, we have to keep the IsUntagging because of the 2nd part of the comment.",
+      "parentUuid": "f9840ab7_8006ed87",
       "revId": "74f84d6ea5ce97a86e012c21686f68692205d27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
