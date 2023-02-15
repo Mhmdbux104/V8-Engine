@@ -138,6 +138,29 @@
       "parentUuid": "b1a3251b_aac50c17",
       "revId": "25af57b2f5a19362c2f059a61c0781aeb58d27a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84bc1e25_8536341b",
+        "filename": "test/unittests/zone/zone-vector-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-15T14:47:34Z",
+      "side": 1,
+      "message": "The point with `TestWithZone` was that these fields are provided by the test class then ;)",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 13
+      },
+      "revId": "25af57b2f5a19362c2f059a61c0781aeb58d27a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
