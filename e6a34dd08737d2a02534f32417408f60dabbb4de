@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850c9214_a9b3a6e9",
+        "filename": "include/v8-context.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-15T09:45:08Z",
+      "side": 1,
+      "message": "why is it undefined, if other operations are allowed? Maybe we should disallow allocation here entirely, with a scope, for consistency?",
+      "range": {
+        "startLine": 179,
+        "startChar": 14,
+        "endLine": 179,
+        "endChar": 73
+      },
+      "revId": "e6a34dd08737d2a02534f32417408f60dabbb4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd25f028_0fcbcb98",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6731,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-15T09:45:08Z",
+      "side": 1,
+      "message": "use `i::InstanceTypeChecker::IsJSApiObject(obj_type)`, API object instance types are a range.\n\nAlso, include JS_SPECIAL_API_OBJECT_TYPE.",
+      "range": {
+        "startLine": 6731,
+        "startChar": 12,
+        "endLine": 6731,
+        "endChar": 30
+      },
+      "revId": "e6a34dd08737d2a02534f32417408f60dabbb4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d96233d4_f853a802",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6742,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-15T09:45:08Z",
+      "side": 1,
+      "message": "I this this can return false if `JSObject::GetEmbedderFieldCount(obj-\u003emap()) \u003d\u003d 0` -- at least, in the ValueSerializer, we don\u0027t call the delegate when this predicate holds.",
+      "range": {
+        "startLine": 6742,
+        "startChar": 6,
+        "endLine": 6742,
+        "endChar": 37
+      },
+      "revId": "e6a34dd08737d2a02534f32417408f60dabbb4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
