@@ -986,7 +986,7 @@ void V8RuntimeAgentImpl::reportExecutionContextCreated(
   if (!aux.isEmpty()) {
     std::vector<uint8_t> cbor;
     v8_crdtp::json::ConvertJSONToCBOR(
-        v8_crdtp::span<uint16_t>(aux.characters16(), aux.length()), &cbor);
+        v8_crdtp::span<uint16_t>(aux.characters16toU16(), aux.length()), &cbor);
     description->setAuxData(protocol::DictionaryValue::cast(
         protocol::Value::parseBinary(cbor.data(), cbor.size())));
   }
