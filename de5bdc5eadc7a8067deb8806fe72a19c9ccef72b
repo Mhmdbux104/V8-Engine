@@ -39,6 +39,30 @@
       },
       "revId": "de5bdc5eadc7a8067deb8806fe72a19c9ccef72b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf85ee7f_6b5ef6fe",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4257,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-15T15:47:38Z",
+      "side": 1,
+      "message": "This does include compressed objects I think. At least the code strongly suggests so :)",
+      "parentUuid": "8b002c7a_455812fa",
+      "range": {
+        "startLine": 4257,
+        "startChar": 29,
+        "endLine": 4257,
+        "endChar": 51
+      },
+      "revId": "de5bdc5eadc7a8067deb8806fe72a19c9ccef72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
