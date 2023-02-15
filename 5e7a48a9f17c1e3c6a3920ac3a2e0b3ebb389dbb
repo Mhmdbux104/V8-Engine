@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d61d1364_ac22e0c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-15T09:38:51Z",
+      "side": 1,
+      "message": "I don\u0027t understand how Michael\u0027s CL is supposed to fix the problem either.\nAnother alternative that\u0027s sufficient for soundness on Arm (but doesn\u0027t necessarily fix the TSAN issues): Use a `dmb st` before the first store to `JSFunction::code`. This will prevent all subsequent stores from commiting before the initializing stores of the code object have propagated to the main memory, thereby ensuring acquire-release semantics independent of pointer location.\nIn the C++ memory model, this is also possible with a `std::atomic_thread_fence(std::memory_order_release)` before the first store to `JSFunction::code`. Then, it is enough to make the second MacroAssembler store to `JSFunction::code` a relaxed atomic store visible to TSAN to fix the false positive, while being automatically sound on (all?) architectures without changes to MacroAssembler.",
+      "parentUuid": "d82c8ea6_04965935",
+      "revId": "5e7a48a9f17c1e3c6a3920ac3a2e0b3ebb389dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02879ada_951a682d",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 2
@@ -97,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28a2d82a_b0675465",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-15T09:38:51Z",
+      "side": 1,
+      "message": "No reason, I wasn\u0027t aware of the alternative.",
+      "parentUuid": "02879ada_951a682d",
+      "range": {
+        "startLine": 1457,
+        "startChar": 2,
+        "endLine": 1457,
+        "endChar": 5
+      },
+      "revId": "5e7a48a9f17c1e3c6a3920ac3a2e0b3ebb389dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "024c63f2_92c06545",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 2
@@ -108,6 +150,30 @@
       "writtenOn": "2023-02-13T09:49:41Z",
       "side": 1,
       "message": "do we not need this for the other architectures too?",
+      "range": {
+        "startLine": 882,
+        "startChar": 7,
+        "endLine": 882,
+        "endChar": 17
+      },
+      "revId": "5e7a48a9f17c1e3c6a3920ac3a2e0b3ebb389dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14731c45_793bf810",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-15T09:38:51Z",
+      "side": 1,
+      "message": "So far, we didn\u0027t add any TSAN support for ia32, so I don\u0027t think it makes sense too add it there. This only leaves the non-official architectures, no?",
+      "parentUuid": "024c63f2_92c06545",
       "range": {
         "startLine": 882,
         "startChar": 7,
