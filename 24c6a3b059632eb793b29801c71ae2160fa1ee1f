@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78500417_fd37d1e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-15T08:42:00Z",
+      "side": 1,
+      "message": "PTAL. By now I have landed the CL that removes all access to the r/o markbits. The CHECK which ensures the mark bits are unused has canary coverage. So I think we should be ready to actually remove it now.",
+      "revId": "24c6a3b059632eb793b29801c71ae2160fa1ee1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
