@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89bcb107_2f9305dd",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15746,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-15T13:59:08Z",
+      "side": 1,
+      "message": "I would prefer to just change `if constexpr` back to `if` (leaving the comments and TODO), as this is not very readable.",
+      "range": {
+        "startLine": 15746,
+        "startChar": 0,
+        "endLine": 15746,
+        "endChar": 3
+      },
+      "revId": "ea62c1286874b56402c625285f43f5ded1528fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
