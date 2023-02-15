@@ -67,6 +67,24 @@
       "message": "typo: TestImmutable",
       "revId": "77f809cb1f45d844c537971ee565b3c765ab3a96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b5cbca_147798bc",
+        "filename": "test/mjsunit/harmony/set-prototype-of.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-02-15T05:53:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c06b3e_6409d3e5",
+      "revId": "77f809cb1f45d844c537971ee565b3c765ab3a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
