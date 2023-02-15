@@ -11,6 +11,7 @@
 #include "src/base/logging.h"
 #include "src/base/optional.h"
 #include "src/base/platform/platform.h"
+#include "src/base/sanitizer/tsan.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/base/v8-fallthrough.h"
 #include "src/codegen/compilation-cache.h"
@@ -1628,6 +1629,55 @@ class MigrationObserver {
   Heap* heap_;
 };
 
+// This Observer keeps the InstructionStream::code field up-to-date if the Code
+// object moves. Since InstructionStream and Code can get migrated in parallel,
+// we synchronize on the IStream's map word.
+// TODO(sroettger): this class is a temporary solution while we migrate IStream
+// fields to the Code object where we use the back pointer a lot during GC.
+// Remove it once we switched to a CFI-compatible code allocator..
+class CodeMigrationObserver final : public MigrationObserver {
+ public:
+  explicit CodeMigrationObserver(Heap* heap) : MigrationObserver(heap) {}
+
+  DISABLE_TSAN
+  inline void Move(AllocationSpace dest, HeapObject src, HeapObject dst,
+                   int size) final {
+    // Note this method is called in a concurrent setting. The current object
+    // (src and dst) is somewhat safe to access without precautions, but other
+    // objects may be subject to concurrent modification.
+    if (dest == CODE_SPACE) {
+      DCHECK(dst.IsInstructionStream());
+      InstructionStream istream_src = InstructionStream::cast(src);
+      InstructionStream istream_dst = InstructionStream::cast(dst);
+
+      // Set the map word to forwarded already to ensure synchronization
+      src.set_map_word_forwarded(dst, kReleaseStore);
+
+      istream_dst.set_raw_code(istream_src.unchecked_code(), kReleaseStore);
+    } else if (dest == OLD_SPACE && dst.IsCode()) {
+      Code code = Code::cast(dst);
+      if (!code.has_instruction_stream()) return;
+
+      HeapObject raw_istream = HeapObject::cast(code.raw_instruction_stream());
+
+      InstructionStream istream =
+          InstructionStream::unchecked_cast(raw_istream);
+
+      istream.set_raw_code(code, kReleaseStore);
+
+      MapWord istream_map_word =
+          raw_istream.map_word(code.code_cage_base(), kAcquireLoad);
+      // If the map is a forwarding address, we also need to update the new
+      // object.
+      if (istream_map_word.IsForwardingAddress()) {
+        InstructionStream dst_istream = InstructionStream::cast(
+            istream_map_word.ToForwardingAddress(istream));
+        dst_istream.set_raw_code(code, kReleaseStore);
+      }
+    }
+  }
+};
+
 class ProfilingMigrationObserver final : public MigrationObserver {
  public:
   explicit ProfilingMigrationObserver(Heap* heap) : MigrationObserver(heap) {}
@@ -2671,12 +2721,12 @@ void MarkCompactCollector::ProcessTopOptimizedFrame(ObjectVisitor* visitor,
        it.Advance()) {
     if (it.frame()->is_unoptimized()) return;
     if (it.frame()->is_optimized()) {
-      GcSafeCode lookup_result = it.frame()->GcSafeLookupCode();
-      if (!lookup_result.has_instruction_stream()) return;
-      InstructionStream istream = InstructionStream::unchecked_cast(
-          lookup_result.raw_instruction_stream());
+      GcSafeCode code = it.frame()->GcSafeLookupCode();
+      if (!code.has_instruction_stream()) return;
+      InstructionStream istream =
+          InstructionStream::unchecked_cast(code.raw_instruction_stream());
       DCHECK_NE(istream, Smi::zero());
-      if (!istream.CanDeoptAt(isolate, it.frame()->pc())) {
+      if (!code.CanDeoptAt(isolate, it.frame()->pc())) {
         PtrComprCageBase cage_base(isolate);
         InstructionStream::BodyDescriptor::IterateBody(istream.map(cage_base),
                                                        istream, visitor);
@@ -4535,7 +4585,8 @@ namespace {
 template <class Evacuator>
 size_t CreateAndExecuteEvacuationTasks(
     Heap* heap,
-    std::vector<std::pair<ParallelWorkItem, MemoryChunk*>> evacuation_items) {
+    std::vector<std::pair<ParallelWorkItem, MemoryChunk*>> evacuation_items,
+    base::Optional<CodeMigrationObserver> code_migration_observer) {
   base::Optional<ProfilingMigrationObserver> profiling_observer;
   if (heap->isolate()->log_object_relocation()) {
     profiling_observer.emplace(heap);
@@ -4546,6 +4597,9 @@ size_t CreateAndExecuteEvacuationTasks(
     auto evacuator = std::make_unique<Evacuator>(heap);
     if (profiling_observer) {
       evacuator->AddObserver(&profiling_observer.value());
+    }
+    if (code_migration_observer) {
+      evacuator->AddObserver(&code_migration_observer.value());
     }
     evacuators.push_back(std::move(evacuator));
   }
@@ -4683,7 +4737,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
                  evacuation_items.size());
 
     wanted_num_tasks = CreateAndExecuteEvacuationTasks<FullEvacuator>(
-        heap(), std::move(evacuation_items));
+        heap(), std::move(evacuation_items), CodeMigrationObserver(heap()));
   }
 
   const size_t aborted_pages = PostProcessAbortedEvacuationCandidates();
@@ -6599,7 +6653,8 @@ void MinorMarkCompactCollector::EvacuatePagesInParallel() {
   if (!evacuation_items.empty()) {
     wanted_num_tasks =
         CreateAndExecuteEvacuationTasks<YoungGenerationEvacuator>(
-            heap(), std::move(evacuation_items));
+            heap(), std::move(evacuation_items),
+            base::Optional<CodeMigrationObserver>());
   } else {
     heap()->IncrementPromotedObjectsSize(moved_bytes);
     heap()->IncrementYoungSurvivorsCounter(moved_bytes);

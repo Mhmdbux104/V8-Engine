@@ -114,13 +114,13 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
 
   Handle<Code> code;
   if (CompiledWithConcurrentBaseline()) {
-    code = local_isolate_->factory()->NewCode(0, AllocationType::kOld);
+    code = local_isolate_->factory()->NewCode(
+        kind_, builtin_, is_turbofanned_, stack_slots_, kind_specific_flags_,
+        AllocationType::kOld);
   } else {
-    code = factory->NewCode(0, AllocationType::kOld);
+    code = factory->NewCode(kind_, builtin_, is_turbofanned_, stack_slots_,
+                            kind_specific_flags_, AllocationType::kOld);
   }
-
-  code->initialize_flags(kind_, builtin_, is_turbofanned_);
-  code->set_kind_specific_flags(kind_specific_flags_, kRelaxedStore);
 
   // Basic block profiling data for builtins is stored in the JS heap rather
   // than in separately-allocated C++ objects. Allocate that data now if
@@ -157,31 +157,27 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
     InstructionStream raw_istream = *instruction_stream;
     DisallowGarbageCollection no_gc;
 
-    raw_istream.set_instruction_size(code_desc_.instruction_size());
-    raw_istream.set_metadata_size(code_desc_.metadata_size());
-    raw_istream.set_relocation_info(*reloc_info);
-    raw_istream.initialize_flags(kind_, is_turbofanned_, stack_slots_);
-    raw_istream.set_builtin_id(builtin_);
+    code->set_instruction_size(code_desc_.instruction_size());
+    code->set_metadata_size(code_desc_.metadata_size());
+    code->set_relocation_info(*reloc_info);
+    // code->set_builtin_id(builtin_);
     // This might impact direct concurrent reads from TF if we are resetting
     // this field. We currently assume it's immutable thus a relaxed read (after
     // passing IsPendingAllocation).
-    raw_istream.set_inlined_bytecode_size(inlined_bytecode_size_);
-    raw_istream.set_osr_offset(osr_offset_);
+    code->set_inlined_bytecode_size(inlined_bytecode_size_);
+    code->set_osr_offset(osr_offset_);
     raw_istream.set_code(*code, kReleaseStore);
     if (kind_ == CodeKind::BASELINE) {
-      raw_istream.set_bytecode_or_interpreter_data(*interpreter_data_);
-      raw_istream.set_bytecode_offset_table(*position_table_);
+      code->set_bytecode_or_interpreter_data(*interpreter_data_);
+      code->set_bytecode_offset_table(*position_table_);
     } else {
-      raw_istream.set_deoptimization_data(*deoptimization_data_);
-      raw_istream.set_source_position_table(*position_table_);
+      code->set_deoptimization_data(*deoptimization_data_);
+      code->set_source_position_table(*position_table_);
     }
-    raw_istream.set_handler_table_offset(
-        code_desc_.handler_table_offset_relative());
-    raw_istream.set_constant_pool_offset(
-        code_desc_.constant_pool_offset_relative());
-    raw_istream.set_code_comments_offset(
-        code_desc_.code_comments_offset_relative());
-    raw_istream.set_unwinding_info_offset(
+    code->set_handler_table_offset(code_desc_.handler_table_offset_relative());
+    code->set_constant_pool_offset(code_desc_.constant_pool_offset_relative());
+    code->set_code_comments_offset(code_desc_.code_comments_offset_relative());
+    code->set_unwinding_info_offset(
         code_desc_.unwinding_info_offset_relative());
 
     // Allow self references to created code object by patching the handle to
@@ -276,13 +272,14 @@ MaybeHandle<InstructionStream> Factory::CodeBuilder::AllocateInstructionStream(
   DisallowGarbageCollection no_gc;
   result.set_map_after_allocation(
       *isolate_->factory()->instruction_stream_map(), SKIP_WRITE_BARRIER);
-  Handle<InstructionStream> code =
+  Handle<InstructionStream> istream =
       handle(InstructionStream::cast(result), isolate_);
-  DCHECK(IsAligned(code->address(), kCodeAlignment));
+  istream->set_allocated_size(object_size);
+  DCHECK(IsAligned(istream->address(), kCodeAlignment));
   DCHECK_IMPLIES(
       !V8_ENABLE_THIRD_PARTY_HEAP_BOOL && !heap->code_region().is_empty(),
-      heap->code_region().contains(code->address()));
-  return code;
+      heap->code_region().contains(istream->address()));
+  return istream;
 }
 
 MaybeHandle<InstructionStream>
@@ -301,10 +298,11 @@ Factory::CodeBuilder::AllocateConcurrentSparkplugInstructionStream(
   DisallowGarbageCollection no_gc;
   result.set_map_after_allocation(
       *local_isolate_->factory()->instruction_stream_map(), SKIP_WRITE_BARRIER);
-  Handle<InstructionStream> code =
+  Handle<InstructionStream> istream =
       handle(InstructionStream::cast(result), local_isolate_);
-  DCHECK(IsAligned(code->address(), kCodeAlignment));
-  return code;
+  istream->set_allocated_size(object_size);
+  DCHECK(IsAligned(istream->address(), kCodeAlignment));
+  return istream;
 }
 
 MaybeHandle<Code> Factory::CodeBuilder::TryBuild() {
@@ -2495,15 +2493,29 @@ Handle<Code> Factory::NewOffHeapTrampolineFor(Handle<Code> code,
   CHECK_NE(0, isolate()->embedded_blob_code_size());
   CHECK(Builtins::IsIsolateIndependentBuiltin(*code));
 
-  const int no_flags = 0;
-  Handle<Code> off_heap_trampoline = NewCode(no_flags, AllocationType::kOld);
-
-  off_heap_trampoline->initialize_flags(code->kind(), code->builtin_id(),
-                                        code->is_turbofanned());
-  off_heap_trampoline->set_kind_specific_flags(
-      code->kind_specific_flags(kRelaxedLoad), kRelaxedStore);
+  Handle<Code> off_heap_trampoline =
+      NewCode(code->kind(), code->builtin_id(), code->is_turbofanned(),
+              code->stack_slots(), code->kind_specific_flags(kRelaxedLoad),
+              AllocationType::kOld);
   off_heap_trampoline->set_code_entry_point(isolate(),
                                             code->code_entry_point());
+
+  off_heap_trampoline->set_instruction_size(code->OffHeapInstructionSize());
+  DCHECK_EQ(code->instruction_size(), code->OffHeapInstructionSize());
+
+  off_heap_trampoline->set_metadata_size(code->OffHeapMetadataSize());
+  DCHECK_EQ(code->metadata_size(), code->OffHeapMetadataSize());
+
+  off_heap_trampoline->set_inlined_bytecode_size(code->inlined_bytecode_size());
+  DCHECK_EQ(code->inlined_bytecode_size(), 0);
+  off_heap_trampoline->set_osr_offset(code->osr_offset());
+  DCHECK_EQ(code->osr_offset(), BytecodeOffset::None());
+
+  off_heap_trampoline->set_handler_table_offset(code->handler_table_offset());
+  off_heap_trampoline->set_constant_pool_offset(code->constant_pool_offset());
+  off_heap_trampoline->set_code_comments_offset(code->code_comments_offset());
+  off_heap_trampoline->set_unwinding_info_offset(code->unwinding_info_offset());
+
   return Handle<Code>::cast(off_heap_trampoline);
 }
 
