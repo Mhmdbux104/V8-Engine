@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42093972_d0c7f92a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-15T09:21:31Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL, see also https://github.com/WebAssembly/stringref/issues/59#issuecomment-1430926571.",
+      "revId": "5403a05fe1beef31b318baa380df55c60a12e8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
