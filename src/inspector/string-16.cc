@@ -51,6 +51,10 @@ int64_t charactersToInteger(const UChar* characters, size_t length,
 String16::String16(const UChar* characters, size_t size)
     : m_impl(characters, size) {}
 
+String16::String16(const uint16_t* characters, size_t size) {
+  String16(reinterpret_cast<const UChar*>(characters), size);
+}
+
 String16::String16(const UChar* characters) : m_impl(characters) {}
 
 String16::String16(const char* characters)
@@ -242,7 +246,7 @@ String16 String16::fromUTF16LE(const UChar* stringStart, size_t length) {
 }
 
 std::string String16::utf8() const {
-  return UTF16ToUTF8(m_impl.data(), m_impl.size());
+  return UTF16ToUTF8(characters16toU16(), m_impl.size());
 }
 
 }  // namespace v8_inspector

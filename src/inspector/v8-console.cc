@@ -511,7 +511,7 @@ void V8Console::createTask(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
   String16 nameArgument = toProtocolString(isolate, info[0].As<v8::String>());
   StringView taskName =
-      StringView(nameArgument.characters16(), nameArgument.length());
+      StringView(nameArgument.characters16toU16(), nameArgument.length());
   m_inspector->asyncTaskScheduled(taskName, taskId, /* recurring */ true);
 
   info.GetReturnValue().Set(task);

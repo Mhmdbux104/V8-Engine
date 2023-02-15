@@ -1855,7 +1855,7 @@ void V8DebuggerAgentImpl::didParseSource(
     const String16& aux = inspected->auxData();
     std::vector<uint8_t> cbor;
     v8_crdtp::json::ConvertJSONToCBOR(
-        v8_crdtp::span<uint16_t>(aux.characters16(), aux.length()), &cbor);
+        v8_crdtp::span<uint16_t>(aux.characters16toU16(), aux.length()), &cbor);
     executionContextAuxData = protocol::DictionaryValue::cast(
         protocol::Value::parseBinary(cbor.data(), cbor.size()));
   }

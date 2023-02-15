@@ -12,8 +12,8 @@
 
 namespace v8_inspector {
 namespace {
-using UChar = uint16_t;
-using UChar32 = uint32_t;
+using UChar = char16_t;
+using UChar32 = char32_t;
 
 bool isASCII(UChar c) { return !(c & ~0x7F); }
 
@@ -341,7 +341,7 @@ static inline void putUTF8Triple(char*& buffer, UChar ch) {
 }
 }  // namespace
 
-std::string UTF16ToUTF8(const UChar* stringStart, size_t length) {
+std::string UTF16ToUTF8(const uint16_t* stringStart, size_t length) {
   if (!stringStart || !length) return std::string();
 
   // Allocate a buffer big enough to hold all the characters
@@ -357,7 +357,7 @@ std::string UTF16ToUTF8(const UChar* stringStart, size_t length) {
   if (length > std::numeric_limits<unsigned>::max() / 3) return std::string();
 
   std::string output(length * 3, '\0');
-  const UChar* characters = stringStart;
+  const UChar* characters = reinterpret_cast<const UChar*>(stringStart);
   const UChar* characters_end = characters + length;
   char* buffer = &*output.begin();
   char* buffer_end = &*output.end();
@@ -384,9 +384,10 @@ std::string UTF16ToUTF8(const UChar* stringStart, size_t length) {
   return output;
 }
 
-std::basic_string<UChar> UTF8ToUTF16(const char* stringStart, size_t length) {
-  if (!stringStart || !length) return std::basic_string<UChar>();
-  std::vector<uint16_t> buffer(length);
+std::basic_string<char16_t> UTF8ToUTF16(const char* stringStart,
+                                        size_t length) {
+  if (!stringStart || !length) return std::basic_string<char16_t>();
+  std::vector<char16_t> buffer(length);
   UChar* bufferStart = buffer.data();
 
   UChar* bufferCurrent = bufferStart;
@@ -395,7 +396,7 @@ std::basic_string<UChar> UTF8ToUTF16(const char* stringStart, size_t length) {
                          reinterpret_cast<const char*>(stringStart + length),
                          &bufferCurrent, bufferCurrent + buffer.size(), nullptr,
                          true) != conversionOK)
-    return std::basic_string<uint16_t>();
+    return std::basic_string<UChar>();
   size_t utf16Length = bufferCurrent - bufferStart;
   return std::basic_string<UChar>(bufferStart, bufferStart + utf16Length);
 }

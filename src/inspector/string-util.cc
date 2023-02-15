@@ -164,7 +164,7 @@ String16 toString16(const StringView& string) {
 
 StringView toStringView(const String16& string) {
   if (string.isEmpty()) return StringView();
-  return StringView(string.characters16(), string.length());
+  return StringView(string.characters16toU16(), string.length());
 }
 
 bool stringViewStartsWith(const StringView& string, const char* prefix) {
@@ -208,7 +208,7 @@ class StringBuffer16 : public StringBuffer {
   explicit StringBuffer16(String16 data) : data_(std::move(data)) {}
 
   StringView string() const override {
-    return StringView(data_.characters16(), data_.length());
+    return StringView(data_.characters16toU16(), data_.length());
   }
 
  private:
