@@ -16,6 +16,23 @@
       "message": "PTAL, the v8 inspector would use the signals to keep track for which breakpoint an error was already sent.",
       "revId": "0ee0bb0516f505a1a4867c9e7335c2e4e3d2702b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbffeea4_a49e1885",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2023-02-15T06:44:27Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "0ee0bb0516f505a1a4867c9e7335c2e4e3d2702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
