@@ -15740,7 +15740,15 @@ TNode<Map> CodeStubAssembler::CheckEnumCache(TNode<JSReceiver> receiver,
     TNode<Smi> length;
     TNode<HeapObject> properties = LoadSlowProperties(receiver);
 
-    if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+    // g++ version 8 has a bug when using `if constexpr` with a lambda:
+    // https://gcc.gnu.org/bugzilla/show_bug.cgi?id=85149
+    // TODO(miladfarca): Remove once all compilers handle this properly.
+#if defined(__GNUC__) && !defined(__clang__) && (__GNUC__ == 8)
+    if
+#else
+    if constexpr
+#endif
+        (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
       CSA_DCHECK(this, Word32Or(IsSwissNameDictionary(properties),
                                 IsGlobalDictionary(properties)));
 
@@ -15754,7 +15762,6 @@ TNode<Map> CodeStubAssembler::CheckEnumCache(TNode<JSReceiver> receiver,
             return GetNumberOfElements(
                 UncheckedCast<GlobalDictionary>(properties));
           });
-
     } else {
       CSA_DCHECK(this, Word32Or(IsNameDictionary(properties),
                                 IsGlobalDictionary(properties)));
