@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba0affdb_1f991a09",
+        "filename": "test/cctest/test-strings.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1938,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-15T16:48:52Z",
+      "side": 0,
+      "message": "Why was this check removed?\nIIUC `grandparent` is an internalized string and checking that it becomes one-byte after `MakeExternal` with a one-byte resource seems valid?",
+      "range": {
+        "startLine": 1938,
+        "startChar": 0,
+        "endLine": 1938,
+        "endChar": 48
+      },
+      "revId": "18723cd9934f6b59d8be1003225257a394c18f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
