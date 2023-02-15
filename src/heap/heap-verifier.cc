@@ -63,8 +63,8 @@ class VerifyPointersVisitor : public ObjectVisitorWithCageBases,
   void VisitPointers(HeapObject host, MaybeObjectSlot start,
                      MaybeObjectSlot end) override;
   void VisitCodePointer(HeapObject host, CodeObjectSlot slot) override;
-  void VisitCodeTarget(InstructionStream host, RelocInfo* rinfo) override;
-  void VisitEmbeddedPointer(InstructionStream host, RelocInfo* rinfo) override;
+  void VisitCodeTarget(Code host, RelocInfo* rinfo) override;
+  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override;
 
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override;
@@ -164,15 +164,13 @@ void VerifyPointersVisitor::VerifyPointers(HeapObject host,
   VerifyPointersImpl(start, end);
 }
 
-void VerifyPointersVisitor::VisitCodeTarget(InstructionStream host,
-                                            RelocInfo* rinfo) {
+void VerifyPointersVisitor::VisitCodeTarget(Code host, RelocInfo* rinfo) {
   InstructionStream target =
       InstructionStream::FromTargetAddress(rinfo->target_address());
   VerifyHeapObjectImpl(target);
 }
 
-void VerifyPointersVisitor::VisitEmbeddedPointer(InstructionStream host,
-                                                 RelocInfo* rinfo) {
+void VerifyPointersVisitor::VisitEmbeddedPointer(Code host, RelocInfo* rinfo) {
   VerifyHeapObjectImpl(rinfo->target_object(cage_base()));
 }
 
@@ -490,7 +488,7 @@ class SlotVerifyingVisitor : public ObjectVisitorWithCageBases {
     }
   }
 
-  void VisitCodeTarget(InstructionStream host, RelocInfo* rinfo) override {
+  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
     Object target =
         InstructionStream::FromTargetAddress(rinfo->target_address());
     if (ShouldHaveBeenRecorded(host, MaybeObject::FromObject(target))) {
@@ -501,7 +499,7 @@ class SlotVerifyingVisitor : public ObjectVisitorWithCageBases {
     }
   }
 
-  void VisitEmbeddedPointer(InstructionStream host, RelocInfo* rinfo) override {
+  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
     Object target = rinfo->target_object(cage_base());
     if (ShouldHaveBeenRecorded(host, MaybeObject::FromObject(target))) {
       CHECK(InTypedSet(SlotType::kEmbeddedObjectFull, rinfo->pc()) ||
@@ -578,9 +576,12 @@ class OldToSharedSlotVerifyingVisitor : public SlotVerifyingVisitor {
 };
 
 template <RememberedSetType direction>
-void CollectSlots(MemoryChunk* chunk, Address start, Address end,
-                  std::set<Address>* untyped,
+void CollectSlots(MemoryChunk* chunk, HeapObject object,
+                  PtrComprCageBase cage_base, std::set<Address>* untyped,
                   std::set<std::pair<SlotType, Address>>* typed) {
+  Address start = object.address();
+  Address end = start + object.Size(cage_base);
+
   RememberedSet<direction>::Iterate(
       chunk,
       [start, end, untyped](MaybeObjectSlot slot) {
@@ -590,9 +591,15 @@ void CollectSlots(MemoryChunk* chunk, Address start, Address end,
         return KEEP_SLOT;
       },
       SlotSet::FREE_EMPTY_BUCKETS);
+
+  if (!object.IsCode()) return;
+
+  Code code = Code::cast(object);
+  Address insn_start = code.instruction_start();
+  Address insn_end = insn_start + code.instruction_end();
   RememberedSet<direction>::IterateTyped(
-      chunk, [=](SlotType type, Address slot) {
-        if (start <= slot && slot < end) {
+      chunk, [=](SlotType type, Address code_addr, Address slot) {
+        if (insn_start <= slot && slot < insn_end) {
           typed->insert(std::make_pair(type, slot));
         }
         return KEEP_SLOT;
@@ -620,11 +627,9 @@ class SlotCollectingVisitor final : public ObjectVisitor {
 #endif
   }
 
-  void VisitCodeTarget(InstructionStream host, RelocInfo* rinfo) final {
-    UNREACHABLE();
-  }
+  void VisitCodeTarget(Code host, RelocInfo* rinfo) final { UNREACHABLE(); }
 
-  void VisitEmbeddedPointer(InstructionStream host, RelocInfo* rinfo) override {
+  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
     UNREACHABLE();
   }
 
@@ -652,13 +657,10 @@ void HeapVerification::VerifyRememberedSetFor(HeapObject object) {
   }
 
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-
-  Address start = object.address();
-  Address end = start + object.Size(cage_base_);
-
   std::set<Address> old_to_new;
   std::set<std::pair<SlotType, Address>> typed_old_to_new;
-  CollectSlots<OLD_TO_NEW>(chunk, start, end, &old_to_new, &typed_old_to_new);
+  CollectSlots<OLD_TO_NEW>(chunk, object, cage_base_, &old_to_new,
+                           &typed_old_to_new);
   OldToNewSlotVerifyingVisitor old_to_new_visitor(
       isolate(), &old_to_new, &typed_old_to_new,
       &heap()->ephemeron_remembered_set_);
@@ -666,7 +668,7 @@ void HeapVerification::VerifyRememberedSetFor(HeapObject object) {
 
   std::set<Address> old_to_shared;
   std::set<std::pair<SlotType, Address>> typed_old_to_shared;
-  CollectSlots<OLD_TO_SHARED>(chunk, start, end, &old_to_shared,
+  CollectSlots<OLD_TO_SHARED>(chunk, object, cage_base_, &old_to_shared,
                               &typed_old_to_shared);
   OldToSharedSlotVerifyingVisitor old_to_shared_visitor(
       isolate(), &old_to_shared, &typed_old_to_shared);

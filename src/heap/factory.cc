@@ -203,20 +203,21 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
               handle(on_heap_profiler_data->counts(), isolate_));
     }
 
+    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+      raw_istream.set_main_cage_base(isolate_->cage_base(), kRelaxedStore);
+    }
+    code->SetInstructionStreamAndEntryPoint(isolate_, raw_istream);
+
     // Migrate generated code.
     // The generated code can contain embedded objects (typically from
     // handles) in a pointer-to-tagged-value format (i.e. with indirection
     // like a handle) that are dereferenced during the copy to point directly
     // to the actual heap objects. These pointers can include references to
     // the code object itself, through the self_reference parameter.
-    raw_istream.CopyFromNoFlush(*reloc_info, heap, code_desc_);
+    code->CopyFromNoFlush(*reloc_info, heap, code_desc_);
 
     raw_istream.clear_padding();
 
-    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-      raw_istream.set_main_cage_base(isolate_->cage_base(), kRelaxedStore);
-    }
-    code->SetInstructionStreamAndEntryPoint(isolate_, raw_istream);
 #ifdef VERIFY_HEAP
     if (v8_flags.verify_heap) {
       HeapObject::VerifyCodePointer(isolate_, raw_istream);

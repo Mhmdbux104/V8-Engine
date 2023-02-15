@@ -90,6 +90,7 @@ class Code : public HeapObject {
   DECL_RELAXED_GETTER(instruction_stream, InstructionStream)
   DECL_ACCESSORS(raw_instruction_stream, Object)
   DECL_RELAXED_GETTER(raw_instruction_stream, Object)
+  inline InstructionStream instruction_stream_for_reloc() const;
 
   // Whether this Code object has an associated InstructionStream (embedded
   // builtins don't).
@@ -286,6 +287,35 @@ class Code : public HeapObject {
   inline int GetOffsetFromInstructionStart(Isolate* isolate, Address pc) const;
 
   void SetMarkedForDeoptimization(const char* reason);
+
+  inline bool CanContainWeakObjects();
+
+  inline bool IsWeakObject(HeapObject object);
+
+  static inline bool IsWeakObjectInOptimizedCode(HeapObject object);
+
+  static inline bool IsWeakObjectInDeoptimizationLiteralArray(Object object);
+
+  // This function should be called only from GC.
+  void ClearEmbeddedObjects(Heap* heap);
+
+  // [embedded_objects_cleared]: If CodeKindIsOptimizedJSFunction(kind), tells
+  // whether the embedded objects in the code marked for deoptimization were
+  // cleared. Note that embedded_objects_cleared() implies
+  // marked_for_deoptimization().
+  inline bool embedded_objects_cleared() const;
+  inline void set_embedded_objects_cleared(bool flag);
+
+  // Migrate code from desc without flushing the instruction cache.
+  void CopyFromNoFlush(ByteArray reloc_info, Heap* heap, const CodeDesc& desc);
+  void RelocateFromDesc(ByteArray reloc_info, Heap* heap, const CodeDesc& desc);
+
+  // Copy the RelocInfo portion of |desc| to |dest|. The ByteArray must be
+  // exactly the same size as the RelocInfo in |desc|.
+  static inline void CopyRelocInfoToByteArray(ByteArray dest,
+                                              const CodeDesc& desc);
+
+  bool IsIsolateIndependent(Isolate* isolate);
 
 #ifdef ENABLE_DISASSEMBLER
   V8_EXPORT_PRIVATE void Disassemble(const char* name, std::ostream& os,
@@ -549,9 +579,6 @@ class InstructionStream : public HeapObject {
 
   DECL_GETTER(relocation_info, ByteArray)
 
-  // This function should be called only from GC.
-  void ClearEmbeddedObjects(Heap* heap);
-
   DECL_GETTER(bytecode_or_interpreter_data, HeapObject)
 
   DECL_GETTER(bytecode_offset_table, ByteArray)
@@ -615,13 +642,6 @@ class InstructionStream : public HeapObject {
   inline bool marked_for_deoptimization() const;
   inline void set_marked_for_deoptimization(bool flag);
 
-  // [embedded_objects_cleared]: If CodeKindIsOptimizedJSFunction(kind), tells
-  // whether the embedded objects in the code marked for deoptimization were
-  // cleared. Note that embedded_objects_cleared() implies
-  // marked_for_deoptimization().
-  inline bool embedded_objects_cleared() const;
-  inline void set_embedded_objects_cleared(bool flag);
-
   // The entire code object including its header is copied verbatim to the
   // snapshot so that it can be written in one, fast, memcpy during
   // deserialization. The deserializer will overwrite some pointers, rather
@@ -662,15 +682,6 @@ class InstructionStream : public HeapObject {
   // Relocate the code by delta bytes. Called to signal that this code
   // object has been moved by delta bytes.
   void Relocate(intptr_t delta);
-
-  // Migrate code from desc without flushing the instruction cache.
-  void CopyFromNoFlush(ByteArray reloc_info, Heap* heap, const CodeDesc& desc);
-  void RelocateFromDesc(ByteArray reloc_info, Heap* heap, const CodeDesc& desc);
-
-  // Copy the RelocInfo portion of |desc| to |dest|. The ByteArray must be
-  // exactly the same size as the RelocInfo in |desc|.
-  static inline void CopyRelocInfoToByteArray(ByteArray dest,
-                                              const CodeDesc& desc);
 
   inline uintptr_t GetBaselineStartPCForBytecodeOffset(int bytecode_offset,
                                                        BytecodeArray bytecodes);
@@ -714,16 +725,6 @@ class InstructionStream : public HeapObject {
   void SetMarkedForDeoptimization(const char* reason);
 
   inline HandlerTable::CatchPrediction GetBuiltinCatchPrediction() const;
-
-  bool IsIsolateIndependent(Isolate* isolate);
-
-  inline bool CanContainWeakObjects();
-
-  inline bool IsWeakObject(HeapObject object);
-
-  static inline bool IsWeakObjectInOptimizedCode(HeapObject object);
-
-  static inline bool IsWeakObjectInDeoptimizationLiteralArray(Object object);
 
   inline void IterateDeoptimizationLiterals(RootVisitor* v);
 

@@ -962,23 +962,10 @@ class InstructionStream::BodyDescriptor final : public BodyDescriptorBase {
     return true;
   }
 
-  static constexpr int kRelocModeMask =
-      RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
-      RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET) |
-      RelocInfo::ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
-      RelocInfo::ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
-      RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
-      RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
-      RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED) |
-      RelocInfo::ModeMask(RelocInfo::OFF_HEAP_TARGET);
-
   template <typename ObjectVisitor>
   static inline void IterateBody(Map map, HeapObject obj, ObjectVisitor* v) {
     // GC does not visit data/code in the header and in the body directly.
     IteratePointers(obj, kCodeOffset, kDataStart, v);
-
-    RelocIterator it(InstructionStream::cast(obj), kRelocModeMask);
-    v->VisitRelocInfo(&it);
   }
 
   template <typename ObjectVisitor>
@@ -1066,6 +1053,16 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
            offset <= Code::kPointerFieldsStrongEndOffset;
   }
 
+  static constexpr int kRelocModeMask =
+      RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
+      RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET) |
+      RelocInfo::ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
+      RelocInfo::ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
+      RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
+      RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
+      RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED) |
+      RelocInfo::ModeMask(RelocInfo::OFF_HEAP_TARGET);
+
   template <typename ObjectVisitor>
   static inline void IterateBody(Map map, HeapObject obj, int object_size,
                                  ObjectVisitor* v) {
@@ -1077,6 +1074,12 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
     //               static_cast<int>(Code::kPointerFieldsStrongEndOffset));
 
     v->VisitCodePointer(obj, obj.RawCodeField(kInstructionStreamOffset));
+
+    Code code = Code::cast(obj);
+    if (code.has_instruction_stream()) {
+      RelocIterator it(code, kRelocModeMask);
+      v->VisitRelocInfo(&it);
+    }
   }
 
   static inline int SizeOf(Map map, HeapObject object) { return Code::kSize; }

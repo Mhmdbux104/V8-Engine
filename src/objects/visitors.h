@@ -156,30 +156,27 @@ class ObjectVisitor {
   }
 
   // To allow lazy clearing of inline caches the visitor has
-  // a rich interface for iterating over InstructionStream objects ...
+  // a rich interface for iterating over Code objects ...
 
   // Visits a code target in the instruction stream.
-  virtual void VisitCodeTarget(InstructionStream host, RelocInfo* rinfo) = 0;
+  virtual void VisitCodeTarget(Code host, RelocInfo* rinfo) = 0;
 
   // Visit pointer embedded into a code object.
-  virtual void VisitEmbeddedPointer(InstructionStream host,
-                                    RelocInfo* rinfo) = 0;
+  virtual void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) = 0;
 
   // Visits an external reference embedded into a code object.
-  virtual void VisitExternalReference(InstructionStream host,
-                                      RelocInfo* rinfo) {}
+  virtual void VisitExternalReference(Code host, RelocInfo* rinfo) {}
 
   // Visits an external pointer.
   virtual void VisitExternalPointer(HeapObject host, ExternalPointerSlot slot,
                                     ExternalPointerTag tag) {}
 
   // Visits an (encoded) internal reference.
-  virtual void VisitInternalReference(InstructionStream host,
-                                      RelocInfo* rinfo) {}
+  virtual void VisitInternalReference(Code host, RelocInfo* rinfo) {}
 
   // Visits an off-heap target or near builtin entry in the instruction stream.
   // TODO(ishell): rename to VisitBuiltinEntry.
-  virtual void VisitOffHeapTarget(InstructionStream host, RelocInfo* rinfo) {}
+  virtual void VisitOffHeapTarget(Code host, RelocInfo* rinfo) {}
 
   // Visits the relocation info using the given iterator.
   void VisitRelocInfo(RelocIterator* it);

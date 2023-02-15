@@ -43,10 +43,8 @@ class Deoptimizer : public Malloced {
     const int deopt_id;
   };
 
-  static DeoptInfo GetDeoptInfo(InstructionStream code, Address from);
-  DeoptInfo GetDeoptInfo() const {
-    return Deoptimizer::GetDeoptInfo(compiled_code_, from_);
-  }
+  static DeoptInfo GetDeoptInfo(Code code, Address from);
+  DeoptInfo GetDeoptInfo() const;
 
   static int ComputeSourcePositionFromBytecodeArray(
       Isolate* isolate, SharedFunctionInfo shared,

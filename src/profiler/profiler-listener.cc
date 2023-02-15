@@ -334,13 +334,14 @@ void ProfilerListener::CodeDisableOptEvent(Handle<AbstractCode> code,
   DispatchCodeEvent(evt_rec);
 }
 
-void ProfilerListener::CodeDeoptEvent(Handle<InstructionStream> code,
+void ProfilerListener::CodeDeoptEvent(Handle<InstructionStream> istream,
                                       DeoptimizeKind kind, Address pc,
                                       int fp_to_sp_delta) {
   CodeEventsContainer evt_rec(CodeEventRecord::Type::kCodeDeopt);
   CodeDeoptEventRecord* rec = &evt_rec.CodeDeoptEventRecord_;
-  Deoptimizer::DeoptInfo info = Deoptimizer::GetDeoptInfo(*code, pc);
-  rec->instruction_start = code->instruction_start();
+  Deoptimizer::DeoptInfo info =
+      Deoptimizer::GetDeoptInfo(istream->code(kAcquireLoad), pc);
+  rec->instruction_start = istream->instruction_start();
   rec->deopt_reason = DeoptimizeReasonToString(info.deopt_reason);
   rec->deopt_id = info.deopt_id;
   rec->pc = pc;
@@ -348,7 +349,7 @@ void ProfilerListener::CodeDeoptEvent(Handle<InstructionStream> code,
 
   // When a function is deoptimized, we store the deoptimized frame information
   // for the use of GetDeoptInfos().
-  AttachDeoptInlinedFrames(code, rec);
+  AttachDeoptInlinedFrames(istream, rec);
   DispatchCodeEvent(evt_rec);
 }
 
@@ -389,8 +390,8 @@ const char* ProfilerListener::GetFunctionName(SharedFunctionInfo shared) {
   }
 }
 
-void ProfilerListener::AttachDeoptInlinedFrames(Handle<InstructionStream> code,
-                                                CodeDeoptEventRecord* rec) {
+void ProfilerListener::AttachDeoptInlinedFrames(
+    Handle<InstructionStream> istream, CodeDeoptEventRecord* rec) {
   int deopt_id = rec->deopt_id;
   SourcePosition last_position = SourcePosition::Unknown();
   int mask = RelocInfo::ModeMask(RelocInfo::DEOPT_ID) |
@@ -400,7 +401,8 @@ void ProfilerListener::AttachDeoptInlinedFrames(Handle<InstructionStream> code,
   rec->deopt_frames = nullptr;
   rec->deopt_frame_count = 0;
 
-  for (RelocIterator it(*code, mask); !it.done(); it.next()) {
+  for (RelocIterator it(istream->code(kAcquireLoad), mask); !it.done();
+       it.next()) {
     RelocInfo* info = it.rinfo();
     if (info->rmode() == RelocInfo::DEOPT_SCRIPT_OFFSET) {
       int script_offset = static_cast<int>(info->data());
@@ -419,7 +421,7 @@ void ProfilerListener::AttachDeoptInlinedFrames(Handle<InstructionStream> code,
       // scope limits their lifetime.
       HandleScope scope(isolate_);
       std::vector<SourcePositionInfo> stack =
-          last_position.InliningStack(isolate_, code->code(kAcquireLoad));
+          last_position.InliningStack(isolate_, istream->code(kAcquireLoad));
       CpuProfileDeoptFrame* deopt_frames =
           new CpuProfileDeoptFrame[stack.size()];
 

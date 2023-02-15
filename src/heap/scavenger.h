@@ -134,6 +134,7 @@ class Scavenger {
   inline void CheckOldToNewSlotForSharedUntyped(MemoryChunk* chunk, TSlot slot);
   inline void CheckOldToNewSlotForSharedTyped(MemoryChunk* chunk,
                                               SlotType slot_type,
+                                              Address code_address,
                                               Address slot_address,
                                               MaybeObject new_target);
 

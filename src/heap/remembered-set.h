@@ -231,12 +231,12 @@ class RememberedSet : public AllStatic {
   // Given a page and a typed slot in that page, this function adds the slot
   // to the remembered set.
   static void InsertTyped(MemoryChunk* memory_chunk, SlotType slot_type,
-                          uint32_t offset) {
+                          uint32_t offset, Address addr) {
     TypedSlotSet* slot_set = memory_chunk->typed_slot_set<type>();
     if (slot_set == nullptr) {
       slot_set = memory_chunk->AllocateTypedSlotSet<type>();
     }
-    slot_set->Insert(slot_type, offset);
+    slot_set->Insert(slot_type, offset, addr);
   }
 
   static void MergeTyped(MemoryChunk* page, std::unique_ptr<TypedSlots> other) {
@@ -253,8 +253,8 @@ class RememberedSet : public AllStatic {
     TypedSlotSet* slot_set = page->typed_slot_set<type>();
     if (slot_set != nullptr) {
       slot_set->Iterate(
-          [=](SlotType slot_type, Address slot_addr) {
-            return start <= slot_addr && slot_addr < end ? REMOVE_SLOT
+          [=](SlotType slot_type, Address code_addr, Address istream_addr) {
+            return start <= code_addr && code_addr < end ? REMOVE_SLOT
                                                          : KEEP_SLOT;
           },
           TypedSlotSet::FREE_EMPTY_CHUNKS);
