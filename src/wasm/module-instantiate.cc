@@ -793,6 +793,24 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   if (thrower_->error()) return {};
 
   //--------------------------------------------------------------------------
+  // Set up unititialized element segments.
+  //--------------------------------------------------------------------------
+  if (!module_->elem_segments.empty()) {
+    Handle<FixedArray> elements = isolate_->factory()->NewFixedArray(
+        static_cast<int>(module_->elem_segments.size()));
+    for (int i = 0; i < static_cast<int>(module_->elem_segments.size()); i++) {
+      // Initialize declarative segments as empty. The rest remain
+      // uninitialized.
+      elements->set(
+          i, (module_->elem_segments[i].status ==
+              WasmElemSegment::kStatusDeclarative)
+                 ? Object::cast(*isolate_->factory()->empty_fixed_array())
+                 : *isolate_->factory()->undefined_value());
+    }
+    instance->set_element_segments(*elements);
+  }
+
+  //--------------------------------------------------------------------------
   // Load element segments into tables.
   //--------------------------------------------------------------------------
   if (table_count > 0) {
@@ -2014,33 +2032,13 @@ void InstanceBuilder::SetTableInitialValues(
   }
 }
 
-namespace {
-// If the operation succeeds, returns an empty {Optional}. Otherwise, returns an
-// {Optional} containing the {MessageTemplate} code of the error.
-base::Optional<MessageTemplate> LoadElemSegmentImpl(
+base::Optional<MessageTemplate> InitializeElementSegment(
     Zone* zone, Isolate* isolate, Handle<WasmInstanceObject> instance,
-    Handle<WasmTableObject> table_object, uint32_t table_index,
-    uint32_t segment_index, uint32_t dst, uint32_t src, size_t count) {
-  DCHECK_LT(segment_index, instance->module()->elem_segments.size());
-  auto& elem_segment = instance->module()->elem_segments[segment_index];
-  // TODO(wasm): Move this functionality into wasm-objects, since it is used
-  // for both instantiation and in the implementation of the table.init
-  // instruction.
-  if (!base::IsInBounds<uint64_t>(dst, count, table_object->current_length())) {
-    return {MessageTemplate::kWasmTrapTableOutOfBounds};
-  }
-  if (!base::IsInBounds<uint64_t>(
-          src, count,
-          instance->dropped_elem_segments().get(segment_index) == 0
-              ? elem_segment.element_count
-              : 0)) {
-    return {MessageTemplate::kWasmTrapElementSegmentOutOfBounds};
-  }
-
-  bool is_function_table =
-      IsSubtypeOf(table_object->type(), kWasmFuncRef, instance->module());
-
-  ErrorThrower thrower(isolate, "LoadElemSegment");
+    uint32_t segment_index) {
+  // If the segment is already initialized, succeed and exit early.
+  if (!instance->element_segments().get(segment_index).IsUndefined()) return {};
+  const WasmElemSegment& elem_segment =
+      instance->module()->elem_segments[segment_index];
 
   base::Vector<const byte> module_bytes =
       instance->module_object().native_module()->wire_bytes();
@@ -2049,35 +2047,62 @@ base::Optional<MessageTemplate> LoadElemSegmentImpl(
                             ModuleOrigin::kWasmOrigin);
   decoder.consume_bytes(elem_segment.elements_wire_bytes_offset);
 
-  // Skip elements up to {src}.
-  for (size_t i = 0; i < src; ++i) {
-    DCHECK(decoder
-               .consume_element_segment_entry(
-                   const_cast<WasmModule*>(instance->module()), elem_segment)
-               .is_set());
-  }
-  for (size_t i = 0; i < count; ++i) {
+  Handle<FixedArray> result =
+      isolate->factory()->NewFixedArray(elem_segment.element_count);
+
+  for (size_t i = 0; i < elem_segment.element_count; ++i) {
     // TODO(manoskouk): Refactor so that we do not decode the constant
     // expression twice in the general case: once here, and once in
     // EvaluateConstantExpression below.
     ConstantExpression entry = decoder.consume_element_segment_entry(
         const_cast<WasmModule*>(instance->module()), elem_segment);
     DCHECK(entry.is_set());
-    int entry_index = static_cast<int>(dst + i);
-    if (is_function_table && entry.kind() == ConstantExpression::kRefFunc) {
-      SetFunctionTablePlaceholder(isolate, instance, table_object, entry_index,
-                                  entry.index());
-    } else if (is_function_table &&
-               entry.kind() == ConstantExpression::kRefNull) {
-      SetFunctionTableNullEntry(isolate, table_object, entry_index);
-    } else {
-      ValueOrError result = EvaluateConstantExpression(
-          zone, entry, elem_segment.type, isolate, instance);
-      if (is_error(result)) return to_error(result);
-      WasmTableObject::Set(isolate, table_object, entry_index,
-                           to_value(result).to_ref());
-    }
+
+    ValueOrError value = EvaluateConstantExpression(
+        zone, entry, elem_segment.type, isolate, instance);
+    if (is_error(value)) return to_error(value);
+
+    result->set(static_cast<int>(i), *to_value(value).to_ref());
   }
+
+  instance->element_segments().set(segment_index, *result);
+
+  return {};
+}
+
+namespace {
+// If the operation succeeds, returns an empty {Optional}. Otherwise, returns an
+// {Optional} containing the {MessageTemplate} code of the error.
+base::Optional<MessageTemplate> LoadElemSegmentImpl(
+    Zone* zone, Isolate* isolate, Handle<WasmInstanceObject> instance,
+    Handle<WasmTableObject> table_object, uint32_t table_index,
+    uint32_t segment_index, uint32_t dst, uint32_t src, size_t count) {
+  DCHECK_LT(segment_index, instance->module()->elem_segments.size());
+
+  // If needed, try to lazily initialize the element segment.
+  auto initialization_result =
+      InitializeElementSegment(zone, isolate, instance, segment_index);
+  if (initialization_result.has_value()) return initialization_result;
+
+  Handle<FixedArray> elem_segment =
+      handle(FixedArray::cast(instance->element_segments().get(segment_index)),
+             isolate);
+  // TODO(wasm): Move this functionality into wasm-objects, since it is used
+  // for both instantiation and in the implementation of the table.init
+  // instruction.
+  if (!base::IsInBounds<uint64_t>(dst, count, table_object->current_length())) {
+    return {MessageTemplate::kWasmTrapTableOutOfBounds};
+  }
+  if (!base::IsInBounds<uint64_t>(src, count, elem_segment->length())) {
+    return {MessageTemplate::kWasmTrapElementSegmentOutOfBounds};
+  }
+
+  for (size_t i = 0; i < count; i++) {
+    WasmTableObject::Set(
+        isolate, table_object, static_cast<int>(dst + i),
+        handle(elem_segment->get(static_cast<int>(src + i)), isolate));
+  }
+
   return {};
 }
 }  // namespace
@@ -2104,9 +2129,10 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
                    instance->tables().get(elem_segment.table_index)),
                isolate_),
         table_index, segment_index, dst, src, count);
-    // Set the active segments to being already dropped, since table.init on
-    // a dropped passive segment and an active segment have the same behavior.
-    instance->dropped_elem_segments().set(segment_index, 1);
+    // Active segment have to be set to empty after instance initialization
+    // (much like passive segments after dropping).
+    instance->element_segments().set(segment_index,
+                                     *isolate_->factory()->empty_fixed_array());
     if (opt_error.has_value()) {
       thrower_->RuntimeError(
           "%s", MessageFormatter::TemplateString(opt_error.value()));

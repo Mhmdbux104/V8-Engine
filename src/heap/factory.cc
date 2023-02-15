@@ -1832,7 +1832,7 @@ Handle<WasmArray> Factory::NewWasmArrayFromMemory(uint32_t length,
 }
 
 Handle<Object> Factory::NewWasmArrayFromElementSegment(
-    Handle<WasmInstanceObject> instance, const wasm::WasmElemSegment* segment,
+    Handle<WasmInstanceObject> instance, uint32_t segment_index,
     uint32_t start_offset, uint32_t length, Handle<Map> map) {
   wasm::ValueType element_type = WasmArray::type(*map)->element_type();
   DCHECK(element_type.is_reference());
@@ -1853,29 +1853,24 @@ Handle<Object> Factory::NewWasmArrayFromElementSegment(
 
   Handle<WasmArray> result = handle(WasmArray::cast(raw), isolate());
 
+  // Lazily initialize the element segment if needed.
   AccountingAllocator allocator;
   Zone zone(&allocator, ZONE_NAME);
+  base::Optional<MessageTemplate> initialization_result =
+      wasm::InitializeElementSegment(&zone, isolate(), instance, segment_index);
+  if (initialization_result.has_value()) {
+    return handle(Smi::FromEnum(initialization_result.value()), isolate());
+  }
 
-  wasm::ModuleDecoderImpl decoder(
-      wasm::WasmFeatures::All(),
-      instance->module_object().native_module()->wire_bytes(),
-      wasm::ModuleOrigin::kWasmOrigin);
-  decoder.consume_bytes(segment->elements_wire_bytes_offset);
-  // Skip entries until {start_offset}.
-  for (uint32_t i = 0; i < start_offset; i++) {
-    decoder.consume_element_segment_entry(
-        const_cast<wasm::WasmModule*>(instance->module()), *segment);
-  }
+  Handle<FixedArray> elements =
+      handle(FixedArray::cast(instance->element_segments().get(segment_index)),
+             isolate());
+
   for (uint32_t i = 0; i < length; i++) {
-    wasm::ConstantExpression expr = decoder.consume_element_segment_entry(
-        const_cast<wasm::WasmModule*>(instance->module()), *segment);
-    wasm::ValueOrError maybe_element = wasm::EvaluateConstantExpression(
-        &zone, expr, element_type, isolate(), instance);
-    if (wasm::is_error(maybe_element)) {
-      return handle(Smi::FromEnum(wasm::to_error(maybe_element)), isolate());
-    }
-    result->SetTaggedElement(i, wasm::to_value(maybe_element).to_ref());
+    result->SetTaggedElement(
+        i, handle(elements->get(start_offset + i), isolate()));
   }
+
   return result;
 }
 
