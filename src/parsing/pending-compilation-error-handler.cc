@@ -111,6 +111,16 @@ void PendingCompilationErrorHandler::ReportMessageAt(int start_position,
       MessageDetails(start_position, end_position, message, arg0, arg1);
 }
 
+void PendingCompilationErrorHandler::ReportMessageAt(
+    int start_position, int end_position, MessageTemplate message,
+    const AstRawString* arg0, const char* arg1, const char* arg2) {
+  if (has_pending_error_ && end_position >= error_details_.start_pos()) return;
+
+  has_pending_error_ = true;
+  error_details_ =
+      MessageDetails(start_position, end_position, message, arg0, arg1, arg2);
+}
+
 void PendingCompilationErrorHandler::ReportWarningAt(int start_position,
                                                      int end_position,
                                                      MessageTemplate message,
@@ -181,11 +191,12 @@ void PendingCompilationErrorHandler::ThrowPendingError(
   MessageLocation location = error_details_.GetLocation(script);
   Handle<String> arg0 = error_details_.ArgString(isolate, 0);
   Handle<String> arg1 = error_details_.ArgString(isolate, 1);
+  Handle<String> arg2 = error_details_.ArgString(isolate, 2);
   isolate->debug()->OnCompileError(script);
 
   Factory* factory = isolate->factory();
   Handle<JSObject> error =
-      factory->NewSyntaxError(error_details_.message(), arg0, arg1);
+      factory->NewSyntaxError(error_details_.message(), arg0, arg1, arg2);
   isolate->ThrowAt(error, &location);
 }
 

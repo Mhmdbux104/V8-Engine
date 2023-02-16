@@ -1879,7 +1879,10 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseRegExpLiteral() {
   RegExpError regexp_error;
   if (!ValidateRegExpLiteral(js_pattern, flags.value(), &regexp_error)) {
     if (RegExpErrorIsStackOverflow(regexp_error)) set_stack_overflow();
+    JSRegExp::FlagsBuffer flag_buffer;
     ReportMessage(MessageTemplate::kMalformedRegExp, js_pattern,
+                  JSRegExp::FlagsToString(
+                      JSRegExp::AsJSRegExpFlags(flags.value()), &flag_buffer),
                   RegExpErrorString(regexp_error));
     return impl()->FailureExpression();
   }

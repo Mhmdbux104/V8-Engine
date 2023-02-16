@@ -141,6 +141,18 @@ Handle<String> JSRegExp::StringFromFlags(Isolate* isolate,
 }
 
 // static
+const char* JSRegExp::FlagsToString(Flags flags, FlagsBuffer* out_buffer) {
+  int cursor = 0;
+  FlagsBuffer& buffer = *out_buffer;
+#define V(Lower, Camel, LowerCamel, Char, Bit) \
+  if (flags & JSRegExp::k##Camel) buffer[cursor++] = Char;
+  REGEXP_FLAG_LIST(V)
+#undef V
+  buffer[cursor++] = '\0';
+  return buffer.begin();
+}
+
+// static
 MaybeHandle<JSRegExp> JSRegExp::New(Isolate* isolate, Handle<String> pattern,
                                     Flags flags, uint32_t backtrack_limit) {
   Handle<JSFunction> constructor = isolate->regexp_function();

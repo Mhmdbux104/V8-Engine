@@ -45,6 +45,8 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   };
   DEFINE_TORQUE_GENERATED_JS_REG_EXP_FLAGS()
 
+  using FlagsBuffer = base::EmbeddedVector<char, kFlagCount + 1>;
+
   V8_EXPORT_PRIVATE static MaybeHandle<JSRegExp> New(
       Isolate* isolate, Handle<String> source, Flags flags,
       uint32_t backtrack_limit = kNoBacktrackLimit);
@@ -122,6 +124,8 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
 
   V8_EXPORT_PRIVATE static Handle<String> StringFromFlags(Isolate* isolate,
                                                           Flags flags);
+
+  static const char* FlagsToString(Flags flags, FlagsBuffer* out_buffer);
 
   inline String EscapedPattern();
 
@@ -250,9 +254,6 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   static constexpr int kMaxCaptures = 1 << 16;
 
  private:
-  using FlagsBuffer = base::EmbeddedVector<char, kFlagCount + 1>;
-  inline static const char* FlagsToString(Flags flags, FlagsBuffer* out_buffer);
-
   inline Object DataAt(int index) const;
   inline void SetDataAt(int index, Object value);
 
