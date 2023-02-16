@@ -1313,6 +1313,7 @@ class MaglevGraphBuilder {
   V(FunctionPrototypeCall)         \
   V(ObjectPrototypeHasOwnProperty) \
   V(MathPow)                       \
+  V(MathRound)                     \
   V(StringFromCharCode)            \
   V(StringPrototypeCharCodeAt)     \
   MATH_UNARY_IEEE_BUILTIN(V)
