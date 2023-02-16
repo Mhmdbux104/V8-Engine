@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39fec988_2a2a4501",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-16T14:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "716a1fbe_d2e03e1d",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 29
+      },
+      "revId": "e5d970dd86c86e0b99e2294fdbfc09e4b26299a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d21301a_01bf0f21",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20395f8f_2527103f",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-16T14:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d21301a_01bf0f21",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 61
+      },
+      "revId": "e5d970dd86c86e0b99e2294fdbfc09e4b26299a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bad0ac50_b77ca251",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-11-23T17:20:12Z",
       "side": 1,
       "message": "This call should be moved out of the if-clause. If the call is in the if-clause, only dynamic imports with import assertions are recorded, and those scripts with no import assertion dynamic imports may not be invoked with a script context created with the context extension of host-defined options.",
+      "range": {
+        "startLine": 3739,
+        "startChar": 0,
+        "endLine": 3739,
+        "endChar": 58
+      },
+      "revId": "e5d970dd86c86e0b99e2294fdbfc09e4b26299a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "927e6aff_33497b67",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 3739,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-16T14:23:58Z",
+      "side": 1,
+      "message": "Ah thanks for spotting this!\nDONE",
+      "parentUuid": "bad0ac50_b77ca251",
       "range": {
         "startLine": 3739,
         "startChar": 0,
