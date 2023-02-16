@@ -185,6 +185,23 @@ ValueNode* MaglevPhiRepresentationSelector::GetInputReplacement(
     return old_conversion->input(0).node();
   }
 
+  if (old_conversion->Is<UnsafeSmiUntag>()) {
+    // UnsafeSmiTag are only inserted when there is a preceeding check that
+    // something is a Smi (a CheckSmi for instance). If the current phi has a
+    // Float64 representation, then we can safely truncate it to Int32, because
+    // the preceeding CheckSmi will deopt if this truncation is wrong.
+    if (from_repr == ValueRepresentation::kFloat64) {
+      old_conversion->set_opcode(Opcode::kTruncateFloat64ToInt32);
+      old_conversion->set_properties(TruncateFloat64ToInt32::kProperties);
+      return old_conversion;
+    } else {
+      DCHECK_NE(from_repr, ValueRepresentation::kTagged);
+      // Int32 and Uint32 are already Int32.
+      old_conversion->kill();
+      return old_conversion->input(0).node();
+    }
+  }
+
   base::Optional<Opcode> needed_conversion =
       GetOpcodeForCheckedConversion(from_repr, to_repr);
 
