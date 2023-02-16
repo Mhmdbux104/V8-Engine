@@ -1654,10 +1654,6 @@ void InstructionSelector::VisitBitcastWord32ToWord64(Node* node) {
 
 void InstructionSelector::VisitChangeInt32ToInt64(Node* node) {
   DCHECK_EQ(node->InputCount(), 1);
-  Node* input = node->InputAt(0);
-  if (input->opcode() == IrOpcode::kTruncateInt64ToInt32) {
-    node->ReplaceInput(0, input->InputAt(0));
-  }
 
   X64OperandGenerator g(this);
   Node* const value = node->InputAt(0);
@@ -1682,19 +1678,27 @@ void InstructionSelector::VisitChangeInt32ToInt64(Node* node) {
         // integer, so here we must sign-extend the loaded value in any case.
         opcode = kX64Movsxlq;
         break;
+      case MachineRepresentation::kWord64:
+        // While BitcastElider may remove nodes of
+        // IrOpcode::kTruncateInt64ToInt32 and directly use the inputs, values
+        // with kWord64 can also reach this line.
+        opcode = kArchNop;
+        break;
       default:
         UNREACHABLE();
     }
-    InstructionOperand outputs[] = {g.DefineAsRegister(node)};
-    size_t input_count = 0;
-    InstructionOperand inputs[3];
-    AddressingMode mode = g.GetEffectiveAddressMemoryOperand(
-        node->InputAt(0), inputs, &input_count);
-    opcode |= AddressingModeField::encode(mode);
-    Emit(opcode, 1, outputs, input_count, inputs);
-  } else {
-    Emit(kX64Movsxlq, g.DefineAsRegister(node), g.Use(node->InputAt(0)));
+    if (opcode != kArchNop) {
+      InstructionOperand outputs[] = {g.DefineAsRegister(node)};
+      size_t input_count = 0;
+      InstructionOperand inputs[3];
+      AddressingMode mode = g.GetEffectiveAddressMemoryOperand(
+          node->InputAt(0), inputs, &input_count);
+      opcode |= AddressingModeField::encode(mode);
+      Emit(opcode, 1, outputs, input_count, inputs);
+      return;
+    }
   }
+  Emit(kX64Movsxlq, g.DefineAsRegister(node), g.Use(node->InputAt(0)));
 }
 
 bool InstructionSelector::ZeroExtendsWord32ToWord64NoPhis(Node* node) {
