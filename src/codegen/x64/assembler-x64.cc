@@ -424,7 +424,7 @@ void Assembler::FinalizeJumpOptimizationInfo() {
       for (int i = 0; i < num; i++) {
         int disp_pos = farjmp_positions_[i];
         int disp = long_at(disp_pos);
-        if (is_int8(disp)) {
+        if (is_int8(disp + 16)) {
           bitmap[i / 32] |= 1 << (i & 31);
           can_opt = true;
         }
@@ -455,7 +455,7 @@ void Assembler::CodeTargetAlign() {
 }
 
 void Assembler::LoopHeaderAlign() {
-  Align(64);  // Preferred alignment of loop header on x64.
+  CodeTargetAlign();  // Preferred alignment of loop header on x64.
 }
 
 bool Assembler::IsNop(Address addr) {
