@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7466200_8d82983b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-02-16T18:30:12Z",
+      "side": 1,
+      "message": "PTAL.\n(Snarky comment: Yet another case where C++ requires us to manually optimize struct layout 😄)",
+      "revId": "33bc0d7abf1222fea709bb20d624131f1de525ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
