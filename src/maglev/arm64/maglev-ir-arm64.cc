@@ -1080,6 +1080,25 @@ void Float64Negate::GenerateCode(MaglevAssembler* masm,
   __ Fneg(out, value);
 }
 
+void Float64Round::GenerateCode(MaglevAssembler* masm,
+                                const ProcessingState& state) {
+  DoubleRegister in = ToDoubleRegister(input());
+  DoubleRegister out = ToDoubleRegister(result());
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  DoubleRegister temp = temps.AcquireDouble();
+  DoubleRegister temp2 = temps.AcquireDouble();
+  __ Move(temp, in);
+  __ Frinta(out, in);
+  __ Fsub(temp, temp, out);
+  __ Move(temp2, 0.5);
+  __ Fcmp(temp, temp2);
+  Label done;
+  __ JumpIf(ne, &done);
+  __ Fadd(out, out, temp2);
+  __ Frintp(out, out);
+  __ bind(&done);
+}
+
 int Float64Exponentiate::MaxCallStackArgs() const { return 0; }
 void Float64Exponentiate::SetValueLocationConstraints() {
   UseFixed(left_input(), v0);
