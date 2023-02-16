@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac673dbd_3408d573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-16T16:39:02Z",
+      "side": 1,
+      "message": "PTAL. Sending you this one since you reviewed the previous related one. I don\u0027t expect you to look at it before Monday...",
+      "revId": "9caebd5f60346e0b62875994b97dcc64df1b80cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
