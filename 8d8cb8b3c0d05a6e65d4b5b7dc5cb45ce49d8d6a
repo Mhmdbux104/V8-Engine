@@ -16,6 +16,23 @@
       "message": "@Leszek/@Jakob: PTAL again",
       "revId": "8d8cb8b3c0d05a6e65d4b5b7dc5cb45ce49d8d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c84a1b2_0e3b16a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-16T10:00:43Z",
+      "side": 1,
+      "message": "I\u0027ll let Jakob review",
+      "revId": "8d8cb8b3c0d05a6e65d4b5b7dc5cb45ce49d8d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
