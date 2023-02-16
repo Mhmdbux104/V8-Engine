@@ -16,6 +16,92 @@
       "message": "Whoops",
       "revId": "7a6fbac77f9d0c06aa9f07947813f3d8590e179e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c246f83_f5dfe44a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-16T09:36:08Z",
+      "side": 1,
+      "message": "Sorry some more updates",
+      "revId": "7a6fbac77f9d0c06aa9f07947813f3d8590e179e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "355f4bb5_53316448",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5141,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-16T09:36:08Z",
+      "side": 1,
+      "message": "sorry for the review delay here.\n\nNothing prevents us in the API to create another object with `__proto__ \u003d\u003d null` and the immutability bit set.\n\nWe should be able to use `object-\u003eIsJSObjectPrototype()` here instead.",
+      "range": {
+        "startLine": 5141,
+        "startChar": 8,
+        "endLine": 5141,
+        "endChar": 40
+      },
+      "revId": "7a6fbac77f9d0c06aa9f07947813f3d8590e179e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae90587_a86184e8",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5142,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-16T09:36:08Z",
+      "side": 1,
+      "message": "nit: please add the string to heap-symbols.h and then do `isolate-\u003efactory()-\u003eObject_prototype_string();`",
+      "range": {
+        "startLine": 5142,
+        "startChar": 32,
+        "endLine": 5142,
+        "endChar": 73
+      },
+      "revId": "7a6fbac77f9d0c06aa9f07947813f3d8590e179e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b725029_bb3f2d70",
+        "filename": "test/mjsunit/harmony/set-prototype-of.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-16T09:36:08Z",
+      "side": 1,
+      "message": "Can you add move this to separate set-prototype-of-Object_prototpye.js test where we can modify Object.prototype destructively ?\n\n```\nfunction TestImmutableProtoype() {\n  assertThrows(function() {\n    Object.setPrototypeOf(Object.prototype, {});\n  },\n  TypeError,\n  \u0027Immutable prototype object \\\u0027Object.prototype\\\u0027 cannot have their prototype set\u0027);\n}\n\nTestImmutableProtoype();\n\nObject.prototype.foo \u003d {};\n\nTestImmutableProtoype();\n\n```",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 23
+      },
+      "revId": "7a6fbac77f9d0c06aa9f07947813f3d8590e179e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
