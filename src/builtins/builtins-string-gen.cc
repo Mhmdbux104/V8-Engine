@@ -992,19 +992,50 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
   RequireObjectCoercible(context, receiver, "String.prototype.replace");
 
   // Redirect to replacer method if {search[@@replace]} is not undefined.
+  {
+    Label next(this), symbol(this);
 
-  MaybeCallFunctionAtSymbol(
-      context, search, receiver, isolate()->factory()->replace_symbol(),
-      DescriptorIndexNameValue{JSRegExp::kSymbolReplaceFunctionDescriptorIndex,
-                               RootIndex::kreplace_symbol,
-                               Context::REGEXP_REPLACE_FUNCTION_INDEX},
-      [=]() {
-        Return(CallBuiltin(Builtin::kRegExpReplace, context, search, receiver,
-                           replace));
-      },
-      [=](TNode<Object> fn) {
-        Return(Call(context, fn, search, receiver, replace));
-      });
+    GotoIf(TaggedIsSmi(search), &symbol);
+    GotoIfNot(IsString(CAST(search)), &symbol);
+
+    const TNode<NativeContext> native_context = LoadNativeContext(context);
+    const TNode<JSObject> initial_string_prototype = CAST(LoadContextElement(
+        native_context, Context::INITIAL_STRING_PROTOTYPE_INDEX));
+    const TNode<Map> map_of_initial_string_prototype =
+        LoadMap(initial_string_prototype);
+    const TNode<Map> string_function_prototype_map = CAST(LoadContextElement(
+        native_context, Context::STRING_FUNCTION_PROTOTYPE_MAP_INDEX));
+    GotoIfNot(TaggedEqual(map_of_initial_string_prototype,
+                          string_function_prototype_map),
+              &symbol);
+    const TNode<JSObject> object_function_prototype = CAST(LoadContextElement(
+        native_context, Context::OBJECT_FUNCTION_PROTOTYPE_INDEX));
+    const TNode<Map> map_of_object_function_prototype =
+        LoadMap(object_function_prototype);
+    const TNode<Map> object_function_prototype_map = CAST(LoadContextElement(
+        native_context, Context::OBJECT_FUNCTION_PROTOTYPE_MAP_INDEX));
+    GotoIfNot(TaggedEqual(map_of_object_function_prototype,
+                          object_function_prototype_map),
+              &symbol);
+    Goto(&next);
+
+    BIND(&symbol);
+    MaybeCallFunctionAtSymbol(
+        context, search, receiver, isolate()->factory()->replace_symbol(),
+        DescriptorIndexNameValue{
+            JSRegExp::kSymbolReplaceFunctionDescriptorIndex,
+            RootIndex::kreplace_symbol, Context::REGEXP_REPLACE_FUNCTION_INDEX},
+        [=]() {
+          Return(CallBuiltin(Builtin::kRegExpReplace, context, search, receiver,
+                             replace));
+        },
+        [=](TNode<Object> fn) {
+          Return(Call(context, fn, search, receiver, replace));
+        });
+    Goto(&next);
+
+    BIND(&next);
+  }
 
   // Convert {receiver} and {search} to strings.
 
