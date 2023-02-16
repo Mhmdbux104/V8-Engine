@@ -409,9 +409,13 @@ class MergeDeserializedCodeTest : public DeserializeTest {
     std::unique_ptr<v8::ScriptCompiler::CachedData> cached_data;
     IsolateAndContextScope scope(this);
     i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate());
+<<<<<<< HEAD
+    ScriptOrigin default_origin(NewString(""));
+=======
     i::DisableConservativeStackScanningScopeForTesting no_stack_scanning(
         i_isolate->heap());
     ScriptOrigin default_origin(isolate(), NewString(""));
+>>>>>>> main
 
     i::Handle<i::WeakFixedArray> original_objects =
         i_isolate->factory()->NewWeakFixedArray(kScriptObjectsCount);
@@ -643,10 +647,14 @@ TEST_F(MergeDeserializedCodeTest, MergeWithNoFollowUpWork) {
   std::unique_ptr<v8::ScriptCompiler::CachedData> cached_data;
   IsolateAndContextScope scope(this);
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate());
+<<<<<<< HEAD
+  ScriptOrigin default_origin(NewString(""));
+=======
   i::DisableConservativeStackScanningScopeForTesting no_stack_scanning(
       i_isolate->heap());
 
   ScriptOrigin default_origin(isolate(), NewString(""));
+>>>>>>> main
 
   constexpr char kSourceCode[] = "function f() {}";
   Local<Script> original_script;
