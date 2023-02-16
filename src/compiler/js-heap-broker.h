@@ -143,6 +143,9 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   void Retire();
   bool SerializingAllowed() const;
 
+  // Get the current heap broker for this thread.
+  static JSHeapBroker* Current();
+
   // Remember the local isolate and initialize its local heap with the
   // persistent and canonical handles provided by {info}.
   void AttachLocalIsolate(OptimizedCompilationInfo* info,
@@ -227,9 +230,8 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
 
   base::Optional<NameRef> GetNameFeedback(FeedbackNexus const& nexus);
 
-  PropertyAccessInfo GetPropertyAccessInfo(
-      MapRef map, NameRef name, AccessMode access_mode,
-      CompilationDependencies* dependencies);
+  PropertyAccessInfo GetPropertyAccessInfo(MapRef map, NameRef name,
+                                           AccessMode access_mode);
 
   StringRef GetTypedArrayStringTag(ElementsKind kind);
 
@@ -396,7 +398,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   ProcessedFeedback const& ReadFeedbackForForIn(
       FeedbackSource const& source) const;
   ProcessedFeedback const& ReadFeedbackForGlobalAccess(
-      FeedbackSource const& source);
+      JSHeapBroker* broker, FeedbackSource const& source);
   ProcessedFeedback const& ReadFeedbackForInstanceOf(
       FeedbackSource const& source);
   ProcessedFeedback const& ReadFeedbackForPropertyAccess(
@@ -479,6 +481,15 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   static_assert(base::bits::IsPowerOfTwo(kInitialRefsBucketCount));
 };
 
+class CurrentHeapBrokerScope {
+ public:
+  explicit CurrentHeapBrokerScope(JSHeapBroker* broker);
+  ~CurrentHeapBrokerScope();
+
+ private:
+  JSHeapBroker* const prev_broker_;
+};
+
 class V8_NODISCARD TraceScope {
  public:
   TraceScope(JSHeapBroker* broker, const char* label)
@@ -527,7 +538,7 @@ template <class T,
 base::Optional<typename ref_traits<T>::ref_type> TryMakeRef(
     JSHeapBroker* broker, ObjectData* data) {
   if (data == nullptr) return {};
-  return {typename ref_traits<T>::ref_type(broker, data)};
+  return {typename ref_traits<T>::ref_type(data)};
 }
 
 // Usage:
