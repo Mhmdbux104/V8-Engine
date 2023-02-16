@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d31c5653_71b13f04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-02-16T13:24:48Z",
+      "side": 1,
+      "message": "I think it\u0027d be helpful for us to have some more context around why this issue happens. I think we can currently run into a table OOM even without consuming significant amounts of heap memory iff the page creates a ton of short-lived objects that own EPT entries and which are cleaned up by minor-GCs but never trigger major-GCs. In that case, we\u0027ll never clean up the EPT since that only happens during major GCs. Could this be what is happening here?\nIf not, then we should also have created a huge number of V8 heap objects which keep the EPT entries alive, and then the question is why the regular GCs aren\u0027t enough to clean up the EPT, as Michael said above.",
+      "parentUuid": "53fee7a0_80b0cfe1",
+      "revId": "39915a54ecd49330136757c5ca376d6b2596790b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fba96af_9063a009",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 9
