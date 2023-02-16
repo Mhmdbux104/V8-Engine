@@ -1513,34 +1513,6 @@ static constexpr std::array<Tagged_t, 740> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kStoreHandler3Map,
 };
 
-inline constexpr base::Optional<std::pair<RootIndex, RootIndex>>
-StaticReadOnlyRootMapRange(InstanceType type) {
-  switch (type) {
-    case INTERNALIZED_STRING_TYPE:
-      return {{RootIndex::kInternalizedStringMap,
-               RootIndex::kUncachedExternalOneByteInternalizedStringMap}};
-    case ALLOCATION_SITE_TYPE:
-      return {{RootIndex::kAllocationSiteWithWeakNextMap,
-               RootIndex::kAllocationSiteWithoutWeakNextMap}};
-    default: {
-    }
-  }
-  return {};
-}
-
-inline constexpr base::Optional<std::pair<RootIndex, RootIndex>>
-StaticReadOnlyRootMapRange(InstanceType first, InstanceType last) {
-  if (first == FIRST_STRING_TYPE && last == LAST_STRING_TYPE) {
-    return {{RootIndex::kStringMap, RootIndex::kSharedThinOneByteStringMap}};
-  }
-  if (first == FIRST_NAME_TYPE && last == LAST_NAME_TYPE) {
-    return {{RootIndex::kSymbolMap, RootIndex::kSharedThinOneByteStringMap}};
-  }
-  return {};
-}
-
-static constexpr size_t kStaticReadOnlyRootRangesHash = 8873691453263767914UL;
-
 }  // namespace internal
 }  // namespace v8
 #endif  // V8_STATIC_ROOTS_BOOL
