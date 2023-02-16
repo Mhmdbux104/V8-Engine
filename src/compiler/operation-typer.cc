@@ -9,7 +9,6 @@
 #include "src/compiler/type-cache.h"
 #include "src/compiler/types.h"
 #include "src/execution/isolate.h"
-#include "src/heap/factory-inl.h"
 #include "src/objects/oddball.h"
 
 namespace v8 {
@@ -25,11 +24,11 @@ OperationTyper::OperationTyper(JSHeapBroker* broker, Zone* zone)
   DCHECK(!truncating_to_zero.Maybe(Type::Integral32()));
 
   singleton_empty_string_ =
-      Type::Constant(broker, factory->empty_string(), zone);
-  singleton_NaN_string_ = Type::Constant(broker, factory->NaN_string(), zone);
-  singleton_zero_string_ = Type::Constant(broker, factory->zero_string(), zone);
-  singleton_false_ = Type::Constant(broker, factory->false_value(), zone);
-  singleton_true_ = Type::Constant(broker, factory->true_value(), zone);
+      Type::Constant(broker, broker->empty_string(), zone);
+  singleton_NaN_string_ = Type::Constant(broker, broker->NaN_string(), zone);
+  singleton_zero_string_ = Type::Constant(broker, broker->zero_string(), zone);
+  singleton_false_ = Type::Constant(broker, broker->false_value(), zone);
+  singleton_true_ = Type::Constant(broker, broker->true_value(), zone);
   singleton_the_hole_ = Type::Hole();
   signed32ish_ = Type::Union(Type::Signed32(), truncating_to_zero, zone);
   unsigned32ish_ = Type::Union(Type::Unsigned32(), truncating_to_zero, zone);
