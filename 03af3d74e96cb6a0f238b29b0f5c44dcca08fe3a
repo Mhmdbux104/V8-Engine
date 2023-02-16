@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9505aadc_96d93a6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-16T11:11:13Z",
+      "side": 1,
+      "message": "Jakob, PTAL, as discussed offline. I haven\u0027t checked for performance impact, but the reduced binary size suggests that there are fewer broker reloads.",
+      "revId": "03af3d74e96cb6a0f238b29b0f5c44dcca08fe3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
