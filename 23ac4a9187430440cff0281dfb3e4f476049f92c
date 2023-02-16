@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "957e2a8a_61eaee7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-16T14:41:27Z",
+      "side": 1,
+      "message": "PTAL. I\u0027m not 100% sure this is actually worth it but it also seems too easy to not do.",
+      "revId": "23ac4a9187430440cff0281dfb3e4f476049f92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
