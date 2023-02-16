@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "444e0a00_aeabac6f",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-16T11:35:27Z",
+      "side": 1,
+      "message": "I was going to do it in a followup, but might as well remove it here to make reverts easier.",
+      "parentUuid": "eaa6acd9_56e40b41",
+      "revId": "03af3d74e96cb6a0f238b29b0f5c44dcca08fe3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a98bb5ac_7adef220",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-02-16T11:25:22Z",
       "side": 1,
       "message": "Suggestion: static_assert the ObjectRef size since it\u0027s intentional and important.",
+      "revId": "03af3d74e96cb6a0f238b29b0f5c44dcca08fe3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d053cf_d599ac9a",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-16T11:35:27Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "a98bb5ac_7adef220",
       "revId": "03af3d74e96cb6a0f238b29b0f5c44dcca08fe3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +136,24 @@
       "side": 1,
       "message": "(and perhaps the CHBScope should only set the thread_local variable if DEBUG is defined? ..to guard against non-DCHECK uses)",
       "parentUuid": "17df4f56_60ba6a6e",
+      "revId": "03af3d74e96cb6a0f238b29b0f5c44dcca08fe3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3721a4_1f488376",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-16T11:35:27Z",
+      "side": 1,
+      "message": "guarded it by ifdef DEBUG and added a comment.",
+      "parentUuid": "29663c13_a4ca57b7",
       "revId": "03af3d74e96cb6a0f238b29b0f5c44dcca08fe3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
