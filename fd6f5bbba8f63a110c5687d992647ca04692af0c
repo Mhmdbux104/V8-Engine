@@ -16,6 +16,23 @@
       "message": "I guess it\u0027s better to let Camillo review this CL as he has reviewed other CLs in that area as well.\n\n@Camillo: PTAL",
       "revId": "fd6f5bbba8f63a110c5687d992647ca04692af0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e5513f7_9e91bddf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-16T12:23:48Z",
+      "side": 1,
+      "message": "LGTM Given that enable_etw_stack_walking \u003d\u003d false, we\u0027re good here in terms of runtime overhead.",
+      "revId": "fd6f5bbba8f63a110c5687d992647ca04692af0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
