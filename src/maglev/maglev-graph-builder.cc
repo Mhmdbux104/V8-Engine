@@ -3349,6 +3349,35 @@ ReduceResult MaglevGraphBuilder::TryReduceObjectPrototypeHasOwnProperty(
   return GetRootConstant(RootIndex::kTrueValue);
 }
 
+ReduceResult MaglevGraphBuilder::TryReduceMathRound(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  if (args.count() == 0) {
+    return GetFloat64Constant(std::numeric_limits<double>::quiet_NaN());
+  }
+  ValueNode* arg = args[0];
+  while (true) {
+    switch (arg->value_representation()) {
+      case ValueRepresentation::kInt32:
+      case ValueRepresentation::kUint32:
+        return args[0];
+      case ValueRepresentation::kTagged:
+        if (arg->properties().is_conversion()) {
+          arg = arg->input(0).node();
+          continue;
+        }
+        arg = AddNewNode<ToNumberOrNumeric>({GetContext(), arg},
+                                            Object::Conversion::kToNumber);
+        break;
+      case ValueRepresentation::kWord64:
+        UNREACHABLE();
+      case ValueRepresentation::kFloat64:
+        break;
+    }
+    break;
+  }
+  return AddNewNode<Float64Round>({args[0]});
+}
+
 ReduceResult MaglevGraphBuilder::TryReduceMathPow(
     compiler::JSFunctionRef target, CallArguments& args) {
   if (args.count() < 2) {
