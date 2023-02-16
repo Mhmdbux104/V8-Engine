@@ -33,6 +33,24 @@
       "message": "LGTM Given that enable_etw_stack_walking \u003d\u003d false, we\u0027re good here in terms of runtime overhead.",
       "revId": "fd6f5bbba8f63a110c5687d992647ca04692af0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1860c83b_32ec42ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2023-02-16T15:15:53Z",
+      "side": 1,
+      "message": "Yup, Even with enable_etw_stack_walking \u003d\u003d true, and with --enable-etw-stack-walking passed, it will still have no impact if ETW tracing is not ongoing. So it is pretty safe.",
+      "parentUuid": "5e5513f7_9e91bddf",
+      "revId": "fd6f5bbba8f63a110c5687d992647ca04692af0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
