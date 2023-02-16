@@ -1441,20 +1441,48 @@ class ValueNode : public Node {
   ValueLocation& result() { return result_; }
   const ValueLocation& result() const { return result_; }
 
+  void SetHint(compiler::InstructionOperand hint) {
+    if (spill_or_hint_.IsInvalid()) {
+      spill_or_hint_ = hint;
+      if (result_.operand().IsUnallocated()) {
+        auto operand = compiler::UnallocatedOperand::cast(result_.operand());
+        if (operand.HasSameAsInputPolicy()) {
+          input(operand.input_index()).node()->SetHint(hint);
+        }
+      }
+    }
+  }
+
+  bool has_hint() {
+    DCHECK_EQ(state_, kHint);
+    return !spill_or_hint_.IsInvalid();
+  }
+
+  template <typename RegisterT>
+  RegisterT GetRegisterHint() {
+    DCHECK_EQ(state_, kHint);
+    DCHECK(spill_or_hint_.IsUnallocated());
+    return RegisterT::from_code(
+        compiler::UnallocatedOperand::cast(spill_or_hint_)
+            .fixed_register_index());
+  }
+
   const compiler::InstructionOperand& hint() const {
-    DCHECK_EQ(state_, kSpillOrHint);
     DCHECK(spill_or_hint_.IsInvalid() || spill_or_hint_.IsUnallocated());
     return spill_or_hint_;
   }
 
   bool is_loadable() const {
-    DCHECK_EQ(state_, kSpillOrHint);
+    DCHECK_EQ(state_, kSpill);
     return spill_or_hint_.IsConstant() || spill_or_hint_.IsAnyStackSlot();
   }
 
-  bool is_spilled() const { return spill_or_hint_.IsAnyStackSlot(); }
+  bool is_spilled() const {
+    DCHECK_EQ(state_, kSpill);
+    return spill_or_hint_.IsAnyStackSlot();
+  }
 
-  void SetNoSpillOrHint();
+  void SetNoSpill();
   void SetConstantLocation();
 
   /* For constants only. */
@@ -1466,8 +1494,8 @@ class ValueNode : public Node {
 
   void Spill(compiler::AllocatedOperand operand) {
 #ifdef DEBUG
-    if (state_ == kLastUse) {
-      state_ = kSpillOrHint;
+    if (state_ == kHint) {
+      state_ = kSpill;
     } else {
       DCHECK(!is_loadable());
     }
@@ -1484,13 +1512,12 @@ class ValueNode : public Node {
   }
 
   compiler::InstructionOperand loadable_slot() const {
-    DCHECK_EQ(state_, kSpillOrHint);
+    DCHECK_EQ(state_, kSpill);
     DCHECK(is_loadable());
     return spill_or_hint_;
   }
 
   void mark_use(NodeIdT id, InputLocation* input_location) {
-    DCHECK_EQ(state_, kLastUse);
     DCHECK_NE(id, kInvalidNodeId);
     DCHECK_LT(start_id(), id);
     DCHECK_IMPLIES(has_valid_live_range(), id >= end_id_);
@@ -1610,10 +1637,11 @@ class ValueNode : public Node {
  protected:
   explicit ValueNode(uint64_t bitfield)
       : Node(bitfield),
-        last_uses_next_use_id_(&next_use_)
+        last_uses_next_use_id_(&next_use_),
+        spill_or_hint_(compiler::InstructionOperand())
 #ifdef DEBUG
         ,
-        state_(kLastUse)
+        state_(kHint)
 #endif  // DEBUG
   {
     if (use_double_register()) {
@@ -1640,16 +1668,13 @@ class ValueNode : public Node {
     RegList registers_with_result_;
     DoubleRegList double_registers_with_result_;
   };
-  union {
-    // Pointer to the current last use's next_use_id field. Most of the time
-    // this will be a pointer to an Input's next_use_id_ field, but it's
-    // initialized to this node's next_use_ to track the first use.
-    NodeIdT* last_uses_next_use_id_;
-    compiler::InstructionOperand spill_or_hint_;
-  };
+  // Pointer to the current last use's next_use_id field. Most of the time
+  // this will be a pointer to an Input's next_use_id_ field, but it's
+  // initialized to this node's next_use_ to track the first use.
+  NodeIdT* last_uses_next_use_id_ = nullptr;
+  compiler::InstructionOperand spill_or_hint_;
 #ifdef DEBUG
-  // TODO(leszeks): Consider spilling into kSpill and kHint.
-  enum { kLastUse, kSpillOrHint } state_;
+  enum {kSpill, kHint} state_;
 #endif  // DEBUG
 };
 
