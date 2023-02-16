@@ -16,6 +16,23 @@
       "message": "PTAL, after two days of the check not showing up on canary I think this work is now concluded.",
       "revId": "e46396718c4c202167000a96378b3e50c6e92f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff557ec_df311ab7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-16T08:53:48Z",
+      "side": 1,
+      "message": "Cool! LGTM",
+      "revId": "e46396718c4c202167000a96378b3e50c6e92f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
