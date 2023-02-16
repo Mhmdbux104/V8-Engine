@@ -35,6 +35,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02de16f3_b01d3b8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-16T11:02:42Z",
+      "side": 1,
+      "message": "I\u0027ll unwrap thin strings in those functions instead.",
+      "parentUuid": "4c776b1d_a942cf8b",
+      "revId": "76b9d1a04d197a6d85517a4b6cdc03b068f45652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "142dc881_0003defc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-16T11:02:42Z",
+      "side": 1,
+      "message": "Addressed comments, thanks!",
+      "revId": "76b9d1a04d197a6d85517a4b6cdc03b068f45652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "448917d8_bb4be699",
@@ -58,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e0dede_203e6888",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-16T11:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "448917d8_bb4be699",
+      "range": {
+        "startLine": 514,
+        "startChar": 11,
+        "endLine": 514,
+        "endChar": 15
+      },
+      "revId": "76b9d1a04d197a6d85517a4b6cdc03b068f45652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b253c340_37ac4304",
@@ -71,6 +130,30 @@
       "writtenOn": "2023-02-15T16:48:52Z",
       "side": 1,
       "message": "nit: `kThinStringTagBit` is unused now so this assert doesn\u0027t make a lot of sense here.",
+      "range": {
+        "startLine": 515,
+        "startChar": 8,
+        "endLine": 515,
+        "endChar": 45
+      },
+      "revId": "76b9d1a04d197a6d85517a4b6cdc03b068f45652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eebeb59e_070cf83f",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-16T11:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b253c340_37ac4304",
       "range": {
         "startLine": 515,
         "startChar": 8,
