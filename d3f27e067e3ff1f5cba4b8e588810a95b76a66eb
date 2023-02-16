@@ -34,6 +34,24 @@
       "parentUuid": "7743a9cb_7abdcbad",
       "revId": "d3f27e067e3ff1f5cba4b8e588810a95b76a66eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0755671_3fe4bca8",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-16T07:44:39Z",
+      "side": 1,
+      "message": "My point was that changing --jitless behavior for the iOS case here is unexpected. It\u0027s okay for a limited-time experiment, but for a longer-term solution we should go with BUILD.gn modifications instead. I\u0027d be happy to help with any build failures that pop up. \n\nFWIW, I\u0027m not aware of any reason that setting `v8_enable_turbofan\u003dfalse` shouldn\u0027t \u0027just work\u0027.",
+      "parentUuid": "ae24270c_d038bc53",
+      "revId": "d3f27e067e3ff1f5cba4b8e588810a95b76a66eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
