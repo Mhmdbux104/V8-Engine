@@ -798,6 +798,13 @@ void Map::SetBackPointer(HeapObject value, WriteBarrierMode mode) {
 }
 
 // static
+Map Map::GetInstanceTypeMap(ReadOnlyRoots roots, InstanceType type) {
+  base::Optional<RootIndex> map = MaybeGetInstanceTypeMap(type);
+  CHECK(map);
+  return Map::unchecked_cast(Object(roots.at(*map)));
+}
+
+// static
 Map Map::ElementsTransitionMap(Isolate* isolate, ConcurrencyMode cmode) {
   return TransitionsAccessor(isolate, *this, IsConcurrent(cmode))
       .SearchSpecial(ReadOnlyRoots(isolate).elements_transition_symbol());
