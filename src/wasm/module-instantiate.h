@@ -39,6 +39,14 @@ MaybeHandle<WasmInstanceObject> InstantiateToInstanceObject(
     Handle<WasmModuleObject> module_object, MaybeHandle<JSReceiver> imports,
     MaybeHandle<JSArrayBuffer> memory);
 
+// Initializes a segment at index {segment_index} of the segment array of
+// {instance}. If successful, returns the empty {Optional}, otherwise an
+// {Optional} that contains the error message. Exits early if the segment is
+// already initialized.
+base::Optional<MessageTemplate> InitializeElementSegment(
+    Zone* zone, Isolate* isolate, Handle<WasmInstanceObject> instance,
+    uint32_t segment_index);
+
 // Loads a range of elements from element segment into a table.
 // Returns the empty {Optional} if the operation succeeds, or an {Optional} with
 // the error {MessageTemplate} if it fails.
