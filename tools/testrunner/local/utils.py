@@ -85,9 +85,10 @@ def GuessOS():
     return 'solaris'
   elif system == 'NetBSD':
     return 'netbsd'
-  elif system in ['AIX', 'OS400']:
-    # OS400 runs an AIX emulator called PASE
+  elif system == 'AIX':
     return 'aix'
+  elif system == 'OS400':
+    return 'os400'
   else:
     return None
 
@@ -128,7 +129,7 @@ def GuessPowerProcessorVersion():
       return 10
     else:
       raise Exception('Unable to guess power processor version')
-  elif os == 'aix':
+  elif os == 'aix' or os == 'os400':
     # covers aix and os400
     RTLD_MEMBER = 0x00040000
     _LIBC = ctypes.CDLL(ctypes.util.find_library('c'),

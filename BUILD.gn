@@ -1226,7 +1226,7 @@ config("toolchain") {
       defines += [ "V8_TARGET_ARCH_PPC_LE" ]
     } else if (host_byteorder == "big") {
       defines += [ "V8_TARGET_ARCH_PPC_BE" ]
-      if (current_os == "aix") {
+      if (current_os == "aix" || current_os == "os400") {
         cflags += [
           # Work around AIX ceil, trunc and round oddities.
           "-mcpu=power5+",
@@ -5698,7 +5698,7 @@ v8_component("v8_libbase") {
       "src/base/platform/platform-posix.cc",
       "src/base/platform/platform-posix.h",
     ]
-    if (current_os != "aix") {
+    if (current_os != "aix" && current_os != "os400") {
       sources += [
         "src/base/platform/platform-posix-time.cc",
         "src/base/platform/platform-posix-time.h",
@@ -5717,7 +5717,7 @@ v8_component("v8_libbase") {
       "dl",
       "rt",
     ]
-  } else if (current_os == "aix") {
+  } else if (current_os == "aix" || current_os == "os400") {
     sources += [
       "src/base/debug/stack_trace_posix.cc",
       "src/base/platform/platform-aix.cc",
