@@ -71,6 +71,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87dc55c4_40162cc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-16T17:46:20Z",
+      "side": 1,
+      "message": "Thank you for your work.\nThis project definitely requires a design doc.\n\nFirst round of comments/wishes which we should discuss in the doc before we move forward:\n\n1) the PGO workflow supports combining results from multiple runs into one profile which is later used as a source of truth. I think we should use that data as the input for builtins reordering decisions.\n2) the call graph file is architecture-dependent (at least x64+arm64 vs x86+arm32) and at the same time it\u0027s not going to change between runs, so there\u0027s no need to output it with other runtime artifacts on every run.\n3) cross-builtins [tail-]calls use PC-relative jump/call instructions, so builtins reordering during EmbeddedFileWriter::WriteCodeSection is already too late and will break the code. the new order should have been taken into account already in SetupIsolateDelegate::SetupBuiltinsInternal().\n4) builtins sizes are very architecture-dependent and it\u0027s not convenient to keep the files in the repository.",
+      "revId": "790084ba6c91a806d11ff6fb6c7b3441a98e7636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e580e050_13b1b00c",
@@ -84,6 +101,29 @@
       "writtenOn": "2023-02-15T05:41:49Z",
       "side": 1,
       "message": "Please fix this typo, here and elsewhere..",
+      "revId": "790084ba6c91a806d11ff6fb6c7b3441a98e7636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2fcff7_d4cc203c",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-16T17:46:20Z",
+      "side": 1,
+      "message": "builtins",
+      "range": {
+        "startLine": 164,
+        "startChar": 26,
+        "endLine": 164,
+        "endChar": 34
+      },
       "revId": "790084ba6c91a806d11ff6fb6c7b3441a98e7636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
