@@ -39,6 +39,30 @@
       },
       "revId": "61b870499f0c30853dc608872994fffe7afe91a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "344f2c22_c8cffd4e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-16T19:31:25Z",
+      "side": 1,
+      "message": "Done.\n\nIn practice, I believe we don\u0027t get memory reducing minor GCs unless v8_flags.optimize_for_size is enabled.\nGenerally, I think it would make sense that if we want to reduce memory we would do a full GC to get rid of all garbage and free as much memory as possible. So, I still think this makes sense but I leave it out for now.",
+      "parentUuid": "d9ecbf72_e1a2c7f4",
+      "range": {
+        "startLine": 539,
+        "startChar": 11,
+        "endLine": 539,
+        "endChar": 27
+      },
+      "revId": "61b870499f0c30853dc608872994fffe7afe91a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
