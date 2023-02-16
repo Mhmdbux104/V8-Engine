@@ -16,6 +16,74 @@
       "message": "Jakob, PTAL, as discussed offline. I haven\u0027t checked for performance impact, but the reduced binary size suggests that there are fewer broker reloads.",
       "revId": "03af3d74e96cb6a0f238b29b0f5c44dcca08fe3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad91e20_602afdd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-16T11:25:22Z",
+      "side": 1,
+      "message": "Thanks! lgtm",
+      "revId": "03af3d74e96cb6a0f238b29b0f5c44dcca08fe3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa6acd9_56e40b41",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-16T11:25:22Z",
+      "side": 1,
+      "message": "You\u0027ll remove this in a followup?",
+      "revId": "03af3d74e96cb6a0f238b29b0f5c44dcca08fe3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98bb5ac_7adef220",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-16T11:25:22Z",
+      "side": 1,
+      "message": "Suggestion: static_assert the ObjectRef size since it\u0027s intentional and important.",
+      "revId": "03af3d74e96cb6a0f238b29b0f5c44dcca08fe3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17df4f56_60ba6a6e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-16T11:25:22Z",
+      "side": 1,
+      "message": "Please add a comment on how this (and CurrentHeapBrokerScope) should be used - especially that it\u0027s only intended for DCHECKs.",
+      "revId": "03af3d74e96cb6a0f238b29b0f5c44dcca08fe3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
