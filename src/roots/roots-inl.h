@@ -127,6 +127,10 @@ void ReadOnlyRoots::VerifyNameForProtectorsPages() const {
            Page::FromAddress(last_name_for_protector()));
 }
 
+Handle<Object> ReadOnlyRoots::handle_at(RootIndex root_index) const {
+  return Handle<Object>(GetLocation(root_index));
+}
+
 Address ReadOnlyRoots::at(RootIndex root_index) const {
 #if V8_STATIC_ROOTS_BOOL
   return V8HeapCompressionScheme::DecompressTagged(

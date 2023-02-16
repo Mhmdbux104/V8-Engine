@@ -118,20 +118,20 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kExternalOneByteStringMap = 0xe95;
   static constexpr Tagged_t kUncachedExternalStringMap = 0xebd;
   static constexpr Tagged_t kUncachedExternalOneByteStringMap = 0xee5;
-  static constexpr Tagged_t kInternalizedStringMap = 0xf0d;
-  static constexpr Tagged_t kOneByteInternalizedStringMap = 0xf35;
-  static constexpr Tagged_t kExternalInternalizedStringMap = 0xf5d;
-  static constexpr Tagged_t kExternalOneByteInternalizedStringMap = 0xf85;
-  static constexpr Tagged_t kUncachedExternalInternalizedStringMap = 0xfad;
+  static constexpr Tagged_t kSharedExternalStringMap = 0xf0d;
+  static constexpr Tagged_t kSharedExternalOneByteStringMap = 0xf35;
+  static constexpr Tagged_t kSharedUncachedExternalStringMap = 0xf5d;
+  static constexpr Tagged_t kSharedUncachedExternalOneByteStringMap = 0xf85;
+  static constexpr Tagged_t kExternalInternalizedStringMap = 0xfad;
+  static constexpr Tagged_t kExternalOneByteInternalizedStringMap = 0xfd5;
+  static constexpr Tagged_t kUncachedExternalInternalizedStringMap = 0xffd;
   static constexpr Tagged_t kUncachedExternalOneByteInternalizedStringMap =
-      0xfd5;
-  static constexpr Tagged_t kThinStringMap = 0xffd;
-  static constexpr Tagged_t kSharedStringMap = 0x1025;
-  static constexpr Tagged_t kSharedOneByteStringMap = 0x104d;
-  static constexpr Tagged_t kSharedExternalStringMap = 0x1075;
-  static constexpr Tagged_t kSharedExternalOneByteStringMap = 0x109d;
-  static constexpr Tagged_t kSharedUncachedExternalStringMap = 0x10c5;
-  static constexpr Tagged_t kSharedUncachedExternalOneByteStringMap = 0x10ed;
+      0x1025;
+  static constexpr Tagged_t kInternalizedStringMap = 0x104d;
+  static constexpr Tagged_t kOneByteInternalizedStringMap = 0x1075;
+  static constexpr Tagged_t kThinStringMap = 0x109d;
+  static constexpr Tagged_t kSharedStringMap = 0x10c5;
+  static constexpr Tagged_t kSharedOneByteStringMap = 0x10ed;
   static constexpr Tagged_t kFixedDoubleArrayMap = 0x1115;
   static constexpr Tagged_t kFeedbackMetadataArrayMap = 0x113d;
   static constexpr Tagged_t kByteArrayMap = 0x1165;
@@ -1506,36 +1506,6 @@ static constexpr std::array<Tagged_t, 737> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kStoreHandler2Map,
     StaticReadOnlyRoot::kStoreHandler3Map,
 };
-
-inline constexpr base::Optional<std::pair<RootIndex, RootIndex>>
-StaticReadOnlyRootMapRange(InstanceType type) {
-  switch (type) {
-    case INTERNALIZED_STRING_TYPE:
-      return {{RootIndex::kInternalizedStringMap,
-               RootIndex::kUncachedExternalOneByteInternalizedStringMap}};
-    case ALLOCATION_SITE_TYPE:
-      return {{RootIndex::kAllocationSiteWithWeakNextMap,
-               RootIndex::kAllocationSiteWithoutWeakNextMap}};
-    default: {
-    }
-  }
-  return {};
-}
-
-inline constexpr base::Optional<std::pair<RootIndex, RootIndex>>
-StaticReadOnlyRootMapRange(InstanceType first, InstanceType last) {
-  if (first == FIRST_STRING_TYPE && last == LAST_STRING_TYPE) {
-    return {{RootIndex::kStringMap,
-             RootIndex::kSharedUncachedExternalOneByteStringMap}};
-  }
-  if (first == FIRST_NAME_TYPE && last == LAST_NAME_TYPE) {
-    return {{RootIndex::kSymbolMap,
-             RootIndex::kSharedUncachedExternalOneByteStringMap}};
-  }
-  return {};
-}
-
-static constexpr size_t kStaticReadOnlyRootRangesHash = 8801697340173357852UL;
 
 }  // namespace internal
 }  // namespace v8
