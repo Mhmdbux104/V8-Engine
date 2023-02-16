@@ -16,6 +16,23 @@
       "message": "Please add commit id to message\n```\nPort commit 11c4c8e3d258d63991a43871e9fa727c405412ac\n\nBug: v8:13654\n```",
       "revId": "6330516fc4346109f676349e7a23111702203cfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f44e8510_33ecde61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2023-02-16T08:47:52Z",
+      "side": 1,
+      "message": "It\u0027s a minor typo of https://chromium-review.googlesource.com/c/v8/v8/+/4178897.\nThanks for your fix.",
+      "revId": "6330516fc4346109f676349e7a23111702203cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
