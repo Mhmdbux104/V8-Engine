@@ -115,6 +115,13 @@ class RegListBase {
     return RegisterT::from_code(first_code);
   }
 
+  constexpr RegisterT any(RegisterT hint) const {
+    DCHECK(!is_empty());
+    if (has(hint)) return hint;
+    int first_code = base::bits::CountTrailingZerosNonZero(regs_);
+    return RegisterT::from_code(first_code);
+  }
+
   constexpr RegisterT last() const {
     DCHECK(!is_empty());
     int last_code =
