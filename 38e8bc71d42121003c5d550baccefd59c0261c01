@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e59d25_911006ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-02-17T08:37:51Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "38e8bc71d42121003c5d550baccefd59c0261c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b64b4c8_6519c1d5",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-02-17T08:37:51Z",
+      "side": 1,
+      "message": "I was wondering if `DCHECK(object-\u003eIsGlobalProxy())` would hold in all instances or if the `JSGlobalObject` could show up as the immediate prototype of arbitrary JSObjects.",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 52
+      },
+      "revId": "38e8bc71d42121003c5d550baccefd59c0261c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
