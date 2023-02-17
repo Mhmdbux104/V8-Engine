@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b67fa62_826d16f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-02-17T08:35:00Z",
+      "side": 1,
+      "message": "Thank you for your reply! I will prepare a design doc for this topic.",
+      "parentUuid": "87dc55c4_40162cc0",
+      "revId": "790084ba6c91a806d11ff6fb6c7b3441a98e7636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e580e050_13b1b00c",
