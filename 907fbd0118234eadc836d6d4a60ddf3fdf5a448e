@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "907fbd0118234eadc836d6d4a60ddf3fdf5a448e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0bb2f5a_c1cd1092",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-17T16:33:34Z",
+      "side": 1,
+      "message": "LGTM with an optional nit. (The testcase generally doesn\u0027t quite have handwritten quality, but I guess spending the time to fix that isn\u0027t worth it, so feel free to land as-is.)",
+      "revId": "907fbd0118234eadc836d6d4a60ddf3fdf5a448e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60171648_f4f589e5",
+        "filename": "test/mjsunit/regress/wasm/regress-1416758.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-17T16:33:34Z",
+      "side": 1,
+      "message": "nit: could use `kSig_v_v` here (and `kSig_i_v` below).",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "907fbd0118234eadc836d6d4a60ddf3fdf5a448e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
