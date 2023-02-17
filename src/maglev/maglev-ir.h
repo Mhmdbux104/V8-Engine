@@ -738,6 +738,8 @@ class OpProperties {
   static const size_t kSize = kNeedsRegisterSnapshotBit::kLastUsedBit + 1;
 };
 
+constexpr inline OpProperties StaticPropertiesForOpcode(Opcode opcode);
+
 class ValueLocation {
  public:
   ValueLocation() = default;
@@ -1247,9 +1249,17 @@ class NodeBase : public ZoneObject {
     bitfield_ = OpcodeField::update(bitfield_, new_opcode);
   }
 
-  void set_cannot_deopt() {
-    bitfield_ =
-        OpPropertiesField::update(bitfield_, properties().WithoutDeopt());
+  void OverwriteWith(
+      Opcode new_opcode,
+      base::Optional<OpProperties> maybe_new_properties = base::nullopt) {
+    OpProperties new_properties = maybe_new_properties.has_value()
+                                      ? maybe_new_properties.value()
+                                      : StaticPropertiesForOpcode(new_opcode);
+#ifdef DEBUG
+    CheckCanOverwriteWith(new_opcode, new_properties);
+#endif
+    set_opcode(new_opcode);
+    set_properties(new_properties);
   }
 
   bool is_dead() const { return IsDeadField::decode(bitfield_); }
@@ -1367,6 +1377,8 @@ class NodeBase : public ZoneObject {
         (properties().can_throw() ? sizeof(ExceptionHandlerInfo) : 0));
     return register_snapshot_address() - extra;
   }
+
+  void CheckCanOverwriteWith(Opcode new_opcode, OpProperties new_properties);
 
   uint64_t bitfield_;
   NodeIdT id_ = kInvalidNodeId;
@@ -2534,6 +2546,10 @@ class TruncateUint32ToInt32
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+#ifdef DEBUG
+  bool insert_debug_check = false;
+#endif
 };
 
 class TruncateFloat64ToInt32
@@ -2552,6 +2568,10 @@ class TruncateFloat64ToInt32
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+#ifdef DEBUG
+  bool insert_debug_check = false;
+#endif
 };
 
 class CheckedFloat64Unbox

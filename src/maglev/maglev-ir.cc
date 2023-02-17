@@ -33,6 +33,50 @@ BasicBlock* Phi::predecessor_at(int i) {
   return merge_state_->predecessor_at(i);
 }
 
+#ifdef DEBUG
+namespace {
+
+template <size_t InputCount, typename Base, typename Derived>
+int static_input_count(FixedInputNodeTMixin<InputCount, Base, Derived>*) {
+  return InputCount;
+}
+
+int static_input_count(NodeBase*) { UNREACHABLE(); }
+
+}  // namespace
+
+void NodeBase::CheckCanOverwriteWith(Opcode new_opcode,
+                                     OpProperties new_properties) {
+  DCHECK_IMPLIES(new_properties.can_eager_deopt(),
+                 properties().can_eager_deopt());
+  DCHECK_IMPLIES(new_properties.can_lazy_deopt(),
+                 properties().can_lazy_deopt());
+
+  int old_input_count = input_count();
+  size_t old_sizeof = -1;
+  switch (opcode()) {
+#define CASE(op)             \
+  case Opcode::k##op:        \
+    old_sizeof = sizeof(op); \
+    break;
+    NODE_BASE_LIST(CASE);
+#undef CASE
+  }
+
+  switch (new_opcode) {
+#define CASE(op)                                                            \
+  case Opcode::k##op: {                                                     \
+    DCHECK_EQ(old_input_count, static_input_count(static_cast<op*>(this))); \
+    DCHECK_EQ(sizeof(op), old_sizeof);                                      \
+    break;                                                                  \
+  }
+    NODE_BASE_LIST(CASE)
+#undef CASE
+  }
+}
+
+#endif  // DEBUG
+
 namespace {
 
 // ---
@@ -2488,25 +2532,6 @@ void ThrowSuperAlreadyCalledIfNotHole::GenerateCode(
         __ Abort(AbortReason::kUnexpectedReturnFromThrow);
       },
       this);
-}
-
-void TruncateUint32ToInt32::SetValueLocationConstraints() {
-  UseRegister(input());
-  DefineSameAsFirst(this);
-}
-void TruncateUint32ToInt32::GenerateCode(MaglevAssembler* masm,
-                                         const ProcessingState& state) {
-  // No code emitted -- as far as the machine is concerned, int32 is uint32.
-  DCHECK_EQ(ToRegister(input()), ToRegister(result()));
-}
-
-void TruncateFloat64ToInt32::SetValueLocationConstraints() {
-  UseRegister(input());
-  DefineAsRegister(this);
-}
-void TruncateFloat64ToInt32::GenerateCode(MaglevAssembler* masm,
-                                          const ProcessingState& state) {
-  __ TruncateDoubleToInt32(ToRegister(result()), ToDoubleRegister(input()));
 }
 
 // ---
