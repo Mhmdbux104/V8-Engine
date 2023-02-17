@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b293fa_d04f5671",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-17T12:37:51Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "5d3627eb_6043f1ca",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "79055c8a996601f18b9c35900a60fd6d971a9c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a406e5b_3ebca323",
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "There is a `static_assert(sizeof(TruncateUint32ToInt32) \u003d\u003d sizeof(UnsafeSmiUntag))` which should ensure that this is safe.\n(and I\u0027ve added the DCHECK(sizeof) to the overwrite checks :) )",
       "parentUuid": "aaa0a316_ea6d3fbb",
+      "range": {
+        "startLine": 206,
+        "startChar": 53,
+        "endLine": 206,
+        "endChar": 71
+      },
+      "revId": "79055c8a996601f18b9c35900a60fd6d971a9c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69fde1fd_d09852be",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-17T12:37:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "68894a62_82010151",
       "range": {
         "startLine": 206,
         "startChar": 53,

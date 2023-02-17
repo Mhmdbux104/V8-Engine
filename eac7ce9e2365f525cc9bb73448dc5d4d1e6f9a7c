@@ -16,6 +16,121 @@
       "message": "Thanks for the new comments, please take another look :)",
       "revId": "eac7ce9e2365f525cc9bb73448dc5d4d1e6f9a7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24333595_dbcba673",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-17T12:37:51Z",
+      "side": 1,
+      "message": "if you make `UnsafeTruncateFloat64ToInt32` a separate node (see comment below), then consider also making `UnsafeTruncateUint32ToInt32` a separate node, instead of having a behaviour changing debug-only flag.",
+      "range": {
+        "startLine": 213,
+        "startChar": 5,
+        "endLine": 213,
+        "endChar": 26
+      },
+      "revId": "eac7ce9e2365f525cc9bb73448dc5d4d1e6f9a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cffdde0_1867b100",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-17T12:37:51Z",
+      "side": 1,
+      "message": "this does something entirely different to the normal TruncateFloat64ToInt32, and even then, does so only in debug mode. I think it deserves to be a separate node.",
+      "range": {
+        "startLine": 354,
+        "startChar": 6,
+        "endLine": 354,
+        "endChar": 24
+      },
+      "revId": "eac7ce9e2365f525cc9bb73448dc5d4d1e6f9a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de8703cd_9e3956eb",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-17T12:37:51Z",
+      "side": 1,
+      "message": "deduplicate with `CheckedTruncateFloat64ToInt32` by adding a helper (maybe even adding the helper to MaglevAssembler so that GenerateCode can be arch independent).",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 11
+      },
+      "revId": "eac7ce9e2365f525cc9bb73448dc5d4d1e6f9a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee1377a_af2a21bf",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-17T12:37:51Z",
+      "side": 1,
+      "message": "nit: also pascal case here (basically, any function that\u0027s not a trivial accessor)",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "eac7ce9e2365f525cc9bb73448dc5d4d1e6f9a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a266cd36_cfb9aa33",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-17T12:37:51Z",
+      "side": 1,
+      "message": "maybe wrap this whole thing (or the body) in `#ifdef DEBUG` just in case release mode has trouble DCEing away the switches.",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "eac7ce9e2365f525cc9bb73448dc5d4d1e6f9a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
