@@ -175,6 +175,19 @@ class Vector {
   size_t length_;
 };
 
+// This template is not instantiable for non-printable types.
+template <class T>
+auto operator<<(std::ostream& os, Vector<const T> vector)
+    -> decltype(os << vector[0]) {
+  if (!vector.empty()) {
+    os << vector[0];
+    for (const T* ptr = vector.begin() + 1; ptr != vector.end(); ++ptr) {
+      os << ", " << *ptr;
+    }
+  }
+  return os;
+}
+
 template <typename T>
 V8_INLINE size_t hash_value(base::Vector<T> v) {
   return hash_range(v.begin(), v.end());
