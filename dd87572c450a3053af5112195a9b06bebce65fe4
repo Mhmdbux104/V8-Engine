@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11566056_1197608a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-17T15:27:34Z",
+      "side": 1,
+      "message": "PTAL.\n(Selected you as reviewer because you were the last to touch the surrounding code in that function, as recently as 9 years ago 😊)",
+      "revId": "dd87572c450a3053af5112195a9b06bebce65fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
