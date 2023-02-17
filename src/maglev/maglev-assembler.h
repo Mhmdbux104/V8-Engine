@@ -151,6 +151,9 @@ class MaglevAssembler : public MacroAssembler {
 
   inline void DoubleToInt64Repr(Register dst, DoubleRegister src);
   void TruncateDoubleToInt32(Register dst, DoubleRegister src);
+  template <bool deopt, class NodeT>
+  void CheckedTruncateDoubleToInt32(Register dst, DoubleRegister src,
+                                    NodeT* node);
 
   inline void DefineLazyDeoptPoint(LazyDeoptInfo* info);
   inline void DefineExceptionHandlerPoint(NodeBase* node);

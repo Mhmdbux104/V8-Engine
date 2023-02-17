@@ -207,6 +207,8 @@ class MergePointInterpreterFrameState;
   V(TruncateNumberToInt32)                   \
   V(TruncateUint32ToInt32)                   \
   V(TruncateFloat64ToInt32)                  \
+  V(UnsafeTruncateUint32ToInt32)             \
+  V(UnsafeTruncateFloat64ToInt32)            \
   V(Int32ToNumber)                           \
   V(Uint32ToNumber)                          \
   V(Float64Box)                              \
@@ -738,6 +740,8 @@ class OpProperties {
   static const size_t kSize = kNeedsRegisterSnapshotBit::kLastUsedBit + 1;
 };
 
+constexpr inline OpProperties StaticPropertiesForOpcode(Opcode opcode);
+
 class ValueLocation {
  public:
   ValueLocation() = default;
@@ -1247,9 +1251,17 @@ class NodeBase : public ZoneObject {
     bitfield_ = OpcodeField::update(bitfield_, new_opcode);
   }
 
-  void set_cannot_deopt() {
-    bitfield_ =
-        OpPropertiesField::update(bitfield_, properties().WithoutDeopt());
+  void OverwriteWith(
+      Opcode new_opcode,
+      base::Optional<OpProperties> maybe_new_properties = base::nullopt) {
+    OpProperties new_properties = maybe_new_properties.has_value()
+                                      ? maybe_new_properties.value()
+                                      : StaticPropertiesForOpcode(new_opcode);
+#ifdef DEBUG
+    CheckCanOverwriteWith(new_opcode, new_properties);
+#endif
+    set_opcode(new_opcode);
+    set_properties(new_properties);
   }
 
   bool is_dead() const { return IsDeadField::decode(bitfield_); }
@@ -1367,6 +1379,8 @@ class NodeBase : public ZoneObject {
         (properties().can_throw() ? sizeof(ExceptionHandlerInfo) : 0));
     return register_snapshot_address() - extra;
   }
+
+  void CheckCanOverwriteWith(Opcode new_opcode, OpProperties new_properties);
 
   uint64_t bitfield_;
   NodeIdT id_ = kInvalidNodeId;
@@ -2542,6 +2556,42 @@ class TruncateFloat64ToInt32
 
  public:
   explicit TruncateFloat64ToInt32(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::Int32();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kFloat64};
+
+  Input& input() { return Node::input(0); }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class UnsafeTruncateUint32ToInt32
+    : public FixedInputValueNodeT<1, UnsafeTruncateUint32ToInt32> {
+  using Base = FixedInputValueNodeT<1, UnsafeTruncateUint32ToInt32>;
+
+ public:
+  explicit UnsafeTruncateUint32ToInt32(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::Int32();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
+
+  Input& input() { return Node::input(0); }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class UnsafeTruncateFloat64ToInt32
+    : public FixedInputValueNodeT<1, UnsafeTruncateFloat64ToInt32> {
+  using Base = FixedInputValueNodeT<1, UnsafeTruncateFloat64ToInt32>;
+
+ public:
+  explicit UnsafeTruncateFloat64ToInt32(uint64_t bitfield) : Base(bitfield) {}
 
   static constexpr OpProperties kProperties = OpProperties::Int32();
   static constexpr

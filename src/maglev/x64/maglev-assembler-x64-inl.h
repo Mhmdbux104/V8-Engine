@@ -532,6 +532,45 @@ inline void MaglevAssembler::EmitEagerDeoptIfNotEqual(DeoptimizeReason reason,
   EmitEagerDeoptIf(not_equal, reason, node);
 }
 
+template <bool deopt, class NodeT>
+inline void MaglevAssembler::CheckedTruncateDoubleToInt32(Register dst,
+                                                          DoubleRegister src,
+                                                          NodeT* node) {
+  DoubleRegister converted_back = kScratchDoubleReg;
+
+  // Convert the input float64 value to int32.
+  Cvttsd2si(dst, src);
+  // Convert that int32 value back to float64.
+  Cvtlsi2sd(converted_back, dst);
+  // Check that the result of the float64->int32->float64 is equal to the input
+  // (i.e. that the conversion didn't truncate.
+  Ucomisd(src, converted_back);
+  if constexpr (deopt) {
+    EmitEagerDeoptIf(parity_even, DeoptimizeReason::kNotInt32, node);
+    EmitEagerDeoptIf(not_equal, DeoptimizeReason::kNotInt32, node);
+  } else {
+    Assert(parity_odd, AbortReason::kFloat64IsNotAInt32);
+    Assert(equal, AbortReason::kFloat64IsNotAInt32);
+  }
+
+  // Check if {input} is -0.
+  Label check_done;
+  cmpl(dst, Immediate(0));
+  j(not_equal, &check_done);
+
+  // In case of 0, we need to check the high bits for the IEEE -0 pattern.
+  Register high_word32_of_input = kScratchRegister;
+  Pextrd(high_word32_of_input, src, 1);
+  cmpl(high_word32_of_input, Immediate(0));
+  if constexpr (deopt) {
+    EmitEagerDeoptIf(less, DeoptimizeReason::kNotInt32, node);
+  } else {
+    Assert(greater_equal, AbortReason::kFloat64IsNotAInt32);
+  }
+
+  bind(&check_done);
+}
+
 inline void MaglevAssembler::MaterialiseValueNode(Register dst,
                                                   ValueNode* value) {
   switch (value->opcode()) {
