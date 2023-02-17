@@ -62,6 +62,54 @@
       },
       "revId": "f389cd01a0352de81d47790c426b8d3d0cddcfdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac3b4699_19ae7f80",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-17T13:35:45Z",
+      "side": 1,
+      "message": "The reason why I did it this way is that it changes the branch from a ~50/50 branch to a 99.999/0.0000.. branch.",
+      "parentUuid": "05110d07_70c3b270",
+      "range": {
+        "startLine": 1671,
+        "startChar": 22,
+        "endLine": 1671,
+        "endChar": 37
+      },
+      "revId": "f389cd01a0352de81d47790c426b8d3d0cddcfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd2000a_aac8457d",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-17T13:35:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec2280aa_82a73cf9",
+      "range": {
+        "startLine": 1671,
+        "startChar": 5,
+        "endLine": 1671,
+        "endChar": 12
+      },
+      "revId": "f389cd01a0352de81d47790c426b8d3d0cddcfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
