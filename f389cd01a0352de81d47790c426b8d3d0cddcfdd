@@ -16,6 +16,52 @@
       "message": "fixed lazy deopt",
       "revId": "f389cd01a0352de81d47790c426b8d3d0cddcfdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05110d07_70c3b270",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-17T13:14:57Z",
+      "side": 1,
+      "message": "TF\u0027s `SimplifiedLowering::Float64Round` does:\n```\nres \u003d roundup(in);\nif (res - 0.5 \u003c\u003d in) {\n  return res;\n} else {\n  return res - 1;\n}\n```\nwhile this does (if I\u0027m reading it correctly -- also, would be helpful to document the algorithm being executed here):\n```\nout \u003d roundnearest(in);\nif (in - out !\u003d 0.5) {\n  return out;\n} else {\n  return roundup(v + 0.5);\n}\n```\nAny reason to do it differently?",
+      "range": {
+        "startLine": 1671,
+        "startChar": 22,
+        "endLine": 1671,
+        "endChar": 37
+      },
+      "revId": "f389cd01a0352de81d47790c426b8d3d0cddcfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2280aa_82a73cf9",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-17T13:14:57Z",
+      "side": 1,
+      "message": "use capitalised `Roundsd` so that we can generate the AVX equivalents.",
+      "range": {
+        "startLine": 1671,
+        "startChar": 5,
+        "endLine": 1671,
+        "endChar": 12
+      },
+      "revId": "f389cd01a0352de81d47790c426b8d3d0cddcfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
