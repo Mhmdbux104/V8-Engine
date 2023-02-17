@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1fee9e_271a863a",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2040,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T14:33:42Z",
+      "side": 1,
+      "message": "This is basically the same thing as CHeckedUint32ToInt32 in the debug case, except with an Assert instead of a EmitEagerDeoptIf. I think that for just 2 lines of code, it\u0027s not too bad to have duplication, and de-duplicating wouldn\u0027t bring all that much. Sounds reasonable? (same thing for the arm64 version)",
+      "range": {
+        "startLine": 2024,
+        "startChar": 0,
+        "endLine": 2040,
+        "endChar": 1
+      },
+      "revId": "f29bd1c1bb4f40e25ff0653d2574848f535f1e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e65e9f7_ffca6eaf",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T14:33:42Z",
+      "side": 1,
+      "message": "Done. It\u0027s indeed better without the additional `insert_debug_check` field in only some objects, protected just by a static_assert(sizeof) :)",
+      "parentUuid": "24333595_dbcba673",
+      "range": {
+        "startLine": 213,
+        "startChar": 5,
+        "endLine": 213,
+        "endChar": 26
+      },
+      "revId": "eac7ce9e2365f525cc9bb73448dc5d4d1e6f9a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cffdde0_1867b100",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-17T12:37:51Z",
       "side": 1,
       "message": "this does something entirely different to the normal TruncateFloat64ToInt32, and even then, does so only in debug mode. I think it deserves to be a separate node.",
+      "range": {
+        "startLine": 354,
+        "startChar": 6,
+        "endLine": 354,
+        "endChar": 24
+      },
+      "revId": "eac7ce9e2365f525cc9bb73448dc5d4d1e6f9a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d66df57_255ca563",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T14:33:42Z",
+      "side": 1,
+      "message": "Makes sense, done :)",
+      "parentUuid": "7cffdde0_1867b100",
       "range": {
         "startLine": 354,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "838b12a4_b56ef883",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T14:33:42Z",
+      "side": 1,
+      "message": "Yeah good point, let\u0027s not be lazy :)",
+      "parentUuid": "de8703cd_9e3956eb",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 11
+      },
+      "revId": "eac7ce9e2365f525cc9bb73448dc5d4d1e6f9a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ee1377a_af2a21bf",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ae8201_4a7003de",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T14:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ee1377a_af2a21bf",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "eac7ce9e2365f525cc9bb73448dc5d4d1e6f9a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a266cd36_cfb9aa33",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-02-17T12:37:51Z",
       "side": 1,
       "message": "maybe wrap this whole thing (or the body) in `#ifdef DEBUG` just in case release mode has trouble DCEing away the switches.",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "eac7ce9e2365f525cc9bb73448dc5d4d1e6f9a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa167d94_f2b856dc",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T14:33:42Z",
+      "side": 1,
+      "message": "It\u0027s already done; the `#ifdef DEBUG` starts above the anonymous namespace above this function ;)",
+      "parentUuid": "a266cd36_cfb9aa33",
       "range": {
         "startLine": 48,
         "startChar": 15,
