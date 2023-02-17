@@ -50,6 +50,24 @@
       "message": "Thanks, LGTM.",
       "revId": "47df100a33dbc2f6105ac1e9cc7d93925e314c08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c2f899_5ac9c083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-17T14:28:45Z",
+      "side": 1,
+      "message": "(Gerrit\u0027s auto-submit logic does not understand ownership...)",
+      "parentUuid": "e49b4f74_1a098a5d",
+      "revId": "47df100a33dbc2f6105ac1e9cc7d93925e314c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
