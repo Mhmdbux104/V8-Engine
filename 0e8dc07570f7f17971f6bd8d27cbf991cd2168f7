@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "536db49f_13bc5e2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-17T09:04:58Z",
+      "side": 1,
+      "message": "Sorry for the annoyance, but rebasing the CL removed the +1s.\nCould you please +1 again ...",
+      "revId": "0e8dc07570f7f17971f6bd8d27cbf991cd2168f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
