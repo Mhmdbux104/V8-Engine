@@ -67,6 +67,75 @@
       "message": "Hi Pan\nCan you give me a right to see v8:12716?",
       "revId": "eee815cd7ee0a440971eb3e294cea71f3679049c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cba2f08_caf02ff3",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5562,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-17T12:43:11Z",
+      "side": 1,
+      "message": "Could we avoid this if we know that we have AVX?",
+      "range": {
+        "startLine": 5562,
+        "startChar": 11,
+        "endLine": 5562,
+        "endChar": 61
+      },
+      "revId": "eee815cd7ee0a440971eb3e294cea71f3679049c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f9bec10_93298510",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5579,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-17T12:43:11Z",
+      "side": 1,
+      "message": "I\u0027m confused, I thought simd256 was only available with AVX?",
+      "range": {
+        "startLine": 5579,
+        "startChar": 11,
+        "endLine": 5579,
+        "endChar": 61
+      },
+      "revId": "eee815cd7ee0a440971eb3e294cea71f3679049c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab7d65e_359a0b7e",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5580,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-17T12:43:11Z",
+      "side": 1,
+      "message": "four?",
+      "range": {
+        "startLine": 5580,
+        "startChar": 21,
+        "endLine": 5580,
+        "endChar": 24
+      },
+      "revId": "eee815cd7ee0a440971eb3e294cea71f3679049c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
