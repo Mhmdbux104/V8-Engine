@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7327be94_c2557639",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T10:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98ebdae6_0fb5e077",
+      "range": {
+        "startLine": 189,
+        "startChar": 43,
+        "endLine": 192,
+        "endChar": 52
+      },
+      "revId": "a965edc127f6d0503fe454f76cc38e365ac402a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62b3b80e_9729ad15",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-17T08:54:56Z",
       "side": 1,
       "message": "\"because we know the Float64 value fits in a Smi, and therefore in an int32\"",
+      "range": {
+        "startLine": 194,
+        "startChar": 7,
+        "endLine": 194,
+        "endChar": 69
+      },
+      "revId": "a965edc127f6d0503fe454f76cc38e365ac402a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "100d616e_3fb24edd",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T10:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b3b80e_9729ad15",
       "range": {
         "startLine": 194,
         "startChar": 7,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86eaf410_75c7cccb",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T10:32:46Z",
+      "side": 1,
+      "message": "Done in `TruncateFloat64ToInt32::GenerateCode`, could you have a look please?",
+      "parentUuid": "3922a78b_060909ac",
+      "range": {
+        "startLine": 196,
+        "startChar": 22,
+        "endLine": 196,
+        "endChar": 32
+      },
+      "revId": "a965edc127f6d0503fe454f76cc38e365ac402a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a19ec0c4_7672b7b0",
         "filename": "src/maglev/maglev-phi-representation-selector.cc",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-17T08:54:56Z",
       "side": 1,
       "message": "Uint32 is not Int32, it can include values out of Int32 range -- and the graph verifier will barf if the signedness of an input doesn\u0027t match.",
+      "range": {
+        "startLine": 201,
+        "startChar": 19,
+        "endLine": 201,
+        "endChar": 25
+      },
+      "revId": "a965edc127f6d0503fe454f76cc38e365ac402a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7afe7a_3223afdc",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T10:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a19ec0c4_7672b7b0",
       "range": {
         "startLine": 201,
         "startChar": 19,
@@ -106,6 +202,30 @@
       "writtenOn": "2023-02-17T08:54:56Z",
       "side": 1,
       "message": "since you\u0027re also editing opcode above, add a helper for rewriting the opcode, which also sets properties, and does all these DCHECKs (incl. other things that need to stay constant, like input count)",
+      "range": {
+        "startLine": 213,
+        "startChar": 20,
+        "endLine": 213,
+        "endChar": 30
+      },
+      "revId": "a965edc127f6d0503fe454f76cc38e365ac402a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b29ffa20_1bdde9a8",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T10:32:46Z",
+      "side": 1,
+      "message": "Done, but could you please have a look at my `check_overwrite_with` function please? In particular, I didn\u0027t find an easy way to check the input counts, so I used a not-so-easy way instead... :/",
+      "parentUuid": "13b6a25e_0e1e63a1",
       "range": {
         "startLine": 213,
         "startChar": 20,

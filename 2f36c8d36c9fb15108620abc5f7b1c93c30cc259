@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7ee94c_40d387c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T10:32:46Z",
+      "side": 1,
+      "message": "_And that, kids, is how my 40 lines fix became a 260 lines fix_\n\nJust kidding, thanks for the comments Leszek! Could you please have another look? :)",
+      "revId": "2f36c8d36c9fb15108620abc5f7b1c93c30cc259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
