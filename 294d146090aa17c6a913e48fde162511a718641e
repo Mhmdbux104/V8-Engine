@@ -33,6 +33,23 @@
       "message": "Hi Daniel and Adam,\nWould you pls review this CL for me? If I misunderstand anything about the committer account rules pls let me know. Thanks very much!",
       "revId": "294d146090aa17c6a913e48fde162511a718641e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4086c8c7_d01d0330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-02-17T18:32:00Z",
+      "side": 1,
+      "message": "Can you provide a bit more background on why this other account is needed?\n\nNote that this OWNERS change won\u0027t be sufficient, the other account would also need to be added as a committer. And by the letter of the rules we wouldn\u0027t normally add that address as a committer since there haven\u0027t been any commits under that account.",
+      "revId": "294d146090aa17c6a913e48fde162511a718641e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
