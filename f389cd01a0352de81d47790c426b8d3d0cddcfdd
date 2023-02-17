@@ -134,6 +134,30 @@
       },
       "revId": "f389cd01a0352de81d47790c426b8d3d0cddcfdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29804da6_7dd943fa",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-02-17T15:04:51Z",
+      "side": 1,
+      "message": "I agree about simplified lowering.\nLet\u0027s keep it as is in maglev, the code is pretty small...",
+      "parentUuid": "56d63b4a_0a850494",
+      "range": {
+        "startLine": 1671,
+        "startChar": 22,
+        "endLine": 1671,
+        "endChar": 37
+      },
+      "revId": "f389cd01a0352de81d47790c426b8d3d0cddcfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
