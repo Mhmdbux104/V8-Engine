@@ -116,6 +116,73 @@ class ReduceResult {
   base::PointerWithPayload<ValueNode, Kind, 3> payload_;
 };
 
+struct FastLiteral;
+
+// Encoding of a fast allocation site object's element fixed array.
+struct FastLiteralFixedArray {
+  FastLiteralFixedArray() : type(kUninitialized) {}
+  explicit FastLiteralFixedArray(compiler::ObjectRef cow_value)
+      : type(kCoW), cow_value(cow_value) {}
+  explicit FastLiteralFixedArray(int length, Zone* zone)
+      : type(kTagged),
+        length(length),
+        values(zone->NewArray<FastLiteral>(length)) {}
+  explicit FastLiteralFixedArray(int length, Zone* zone, double)
+      : type(kDouble),
+        length(length),
+        double_values(zone->NewArray<Float64>(length)) {}
+
+  enum { kUninitialized, kCoW, kTagged, kDouble } type;
+
+  union {
+    char uninitialized_marker;
+
+    compiler::ObjectRef cow_value;
+
+    struct {
+      int length;
+      union {
+        FastLiteral* values;
+        Float64* double_values;
+      };
+    };
+  };
+};
+
+// Encoding of a fast allocation site boilerplate object.
+struct FastLiteralObject {
+  FastLiteralObject(compiler::MapRef map, Zone* zone,
+                    FastLiteralFixedArray elements)
+      : map(map),
+        fields(zone->NewArray<FastLiteral>(map.GetInObjectProperties())),
+        elements(elements) {}
+
+  compiler::MapRef map;
+  FastLiteral* fields;
+  FastLiteralFixedArray elements;
+  compiler::OptionalObjectRef js_array_length;
+};
+
+// Encoding of a fast allocation site literal value.
+struct FastLiteral {
+  explicit FastLiteral() : type(kUninitialized) {}
+  explicit FastLiteral(FastLiteralObject object)
+      : type(kObject), object(object) {}
+  explicit FastLiteral(Float64 mutable_double_value)
+      : type(kDouble), mutable_double_value(mutable_double_value) {}
+  explicit FastLiteral(compiler::ObjectRef constant_value)
+      : type(kConstant), constant_value(constant_value) {}
+
+  enum { kUninitialized, kObject, kDouble, kConstant } type;
+
+  union {
+    char uninitialized_marker;
+    FastLiteralObject object;
+    Float64 mutable_double_value;
+    compiler::ObjectRef constant_value;
+  };
+};
+
 #define RETURN_IF_DONE(result) \
   do {                         \
     auto res = result;         \
@@ -1490,6 +1557,21 @@ class MaglevGraphBuilder {
   bool TryBuildFastInstanceOfWithFeedback(
       ValueNode* object, ValueNode* callable,
       compiler::FeedbackSource feedback_source);
+
+  ValueNode* ExtendOrReallocateRawAllocation(AllocateRaw*& raw_allocation,
+                                             int size);
+
+  ReduceResult TryBuildFastCreateObjectOrArrayLiteral(
+      const compiler::LiteralFeedback& feedback);
+  base::Optional<FastLiteralObject> TryReadBoilerplanForFastLiteral(
+      compiler::JSObjectRef boilerplate, AllocationType allocation,
+      int max_depth, int* max_properties);
+  ValueNode* BuildAllocateFastLiteral(AllocateRaw*& raw_allocation,
+                                      FastLiteralObject object);
+  ValueNode* BuildAllocateFastLiteral(AllocateRaw*& raw_allocation,
+                                      FastLiteral value);
+  ValueNode* BuildAllocateFastLiteral(AllocateRaw*& raw_allocation,
+                                      FastLiteralFixedArray array);
 
   template <Operation kOperation>
   void BuildGenericUnaryOperationNode();
