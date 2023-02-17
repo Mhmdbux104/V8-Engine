@@ -16,6 +16,74 @@
       "message": "+cbruni in case he can get to this before I do",
       "revId": "bf90360e4bceb47a2ac38a921209eb4dc2520b84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1bb665_b7e55ce8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-02-17T22:24:00Z",
+      "side": 1,
+      "message": "When we discussed this offline, you mentioned the way you\u0027re planning on mapping the spec text to the code. Do you think it might be worth a quick doc explaining that mapping? Or maybe this could be a file-level comment in js-iterator-helpers.h?",
+      "revId": "bf90360e4bceb47a2ac38a921209eb4dc2520b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99899c9d_0f3cb880",
+        "filename": "src/objects/js-iterator-helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-02-17T22:24:00Z",
+      "side": 1,
+      "message": "Class comment?",
+      "revId": "bf90360e4bceb47a2ac38a921209eb4dc2520b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1412614d_706cc0ae",
+        "filename": "src/objects/js-iterator-helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-02-17T22:24:00Z",
+      "side": 1,
+      "message": "Same",
+      "revId": "bf90360e4bceb47a2ac38a921209eb4dc2520b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a176dd_bbea7357",
+        "filename": "src/objects/js-iterator-helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-02-17T22:24:00Z",
+      "side": 1,
+      "message": "Same?",
+      "revId": "bf90360e4bceb47a2ac38a921209eb4dc2520b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
