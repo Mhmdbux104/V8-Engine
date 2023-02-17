@@ -67,6 +67,14 @@ inline constexpr base::Optional<RootIndex> UniqueMapOfInstanceType(
 
 #if V8_STATIC_ROOTS_BOOL
 
+// Maps for non js receiver types are allocated in r/o space. Other Maps come
+// later in the heap. The actual limit is somewhat arbitrary.
+
+constexpr Tagged_t kNonJsReceiverMapLimit = 0x10000;
+static_assert(kNonJsReceiverMapLimit >
+              StaticReadOnlyRootsPointerTable[static_cast<size_t>(
+                  RootIndex::kLastReadOnlyRoot)]);
+
 // Manually curated list of instance type ranges which are associated with a
 // unique range of map addresses on the read only heap.
 
@@ -218,16 +226,21 @@ struct InstanceRangeChecker<lower_limit, LAST_TYPE> {
 
 #if V8_STATIC_ROOTS_BOOL
 
-#define INSTANCE_TYPE_CHECKER_RANGE2(type, first_instance_type,      \
-                                     last_instance_type)             \
-  V8_INLINE bool Is##type(Map map_object) {                          \
-    if (base::Optional<std::pair<RootIndex, RootIndex>> range =      \
-            UniqueMapRangeOfInstanceTypeRange(first_instance_type,   \
-                                              last_instance_type)) { \
-      DCHECK(MayHaveMapCheckFastCase(last_instance_type));           \
-      return CheckInstanceMapRange(*range, map_object);              \
-    }                                                                \
-    return Is##type(map_object.instance_type());                     \
+#define INSTANCE_TYPE_CHECKER_RANGE2(type, first_instance_type,          \
+                                     last_instance_type)                 \
+  V8_INLINE bool Is##type(Map map_object) {                              \
+    if (base::Optional<std::pair<RootIndex, RootIndex>> range =          \
+            UniqueMapRangeOfInstanceTypeRange(first_instance_type,       \
+                                              last_instance_type)) {     \
+      DCHECK(MayHaveMapCheckFastCase(last_instance_type));               \
+      return CheckInstanceMapRange(*range, map_object);                  \
+    }                                                                    \
+    if (first_instance_type == FIRST_JS_RECEIVER_TYPE &&                 \
+        last_instance_type == LAST_JS_RECEIVER_TYPE) {                   \
+      return V8HeapCompressionScheme::CompressTagged(map_object.ptr()) > \
+             kNonJsReceiverMapLimit;                                     \
+    }                                                                    \
+    return Is##type(map_object.instance_type());                         \
   }
 
 #else

@@ -6337,12 +6337,7 @@ void CodeStubAssembler::ThrowIfNotJSReceiver(TNode<Context> context,
 
   GotoIf(TaggedIsSmi(value), &throw_exception);
 
-  // Load the instance type of the {value}.
-  TNode<Map> value_map = LoadMap(CAST(value));
-  const TNode<Uint16T> value_instance_type = LoadMapInstanceType(value_map);
-
-  Branch(IsJSReceiverInstanceType(value_instance_type), &done,
-         &throw_exception);
+  Branch(IsJSReceiver(CAST(value)), &done, &throw_exception);
 
   // The {value} is not a compatible receiver for this method.
   BIND(&throw_exception);
@@ -6722,7 +6717,14 @@ TNode<BoolT> CodeStubAssembler::IsJSReceiverMap(TNode<Map> map) {
 }
 
 TNode<BoolT> CodeStubAssembler::IsJSReceiver(TNode<HeapObject> object) {
+#if V8_STATIC_ROOTS_BOOL
+  return Int32GreaterThanOrEqual(
+      TruncateIntPtrToInt32(TNode<IntPtrT>::UncheckedCast(LoadMap(object))),
+      Int32Constant(InstanceTypeChecker::kNonJsReceiverMapLimit));
+
+#else
   return IsJSReceiverMap(LoadMap(object));
+#endif
 }
 
 TNode<BoolT> CodeStubAssembler::IsNullOrJSReceiver(TNode<HeapObject> object) {
