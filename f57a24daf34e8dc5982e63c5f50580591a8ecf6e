@@ -33,6 +33,24 @@
       "message": "Can this be kX64Movsxlq so we can leave the code below unchanged?",
       "revId": "f57a24daf34e8dc5982e63c5f50580591a8ecf6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7efd5fc3_ecbe5778",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-02-17T05:04:31Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. I just wanted to keep the original path of `Emit(kX64Movsxlq, g.DefineAsRegister(node), g.Use(node-\u003eInputAt(0)))` at first. But it will also emit correct code to directly set opcode `kX64Movsxlq` as you said. Thanks for your suggestion.",
+      "parentUuid": "cc1f3ef0_795a62b7",
+      "revId": "f57a24daf34e8dc5982e63c5f50580591a8ecf6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
