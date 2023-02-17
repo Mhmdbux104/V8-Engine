@@ -16,6 +16,75 @@
       "message": "Thanks again again! :)",
       "revId": "68895c6d98f4b9c69b910f6a10a949e163aa81d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112a0c66_3e59a484",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-17T15:28:43Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 718,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 6
+      },
+      "revId": "68895c6d98f4b9c69b910f6a10a949e163aa81d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39abc2cd_1c1ee4fe",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-17T15:28:43Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 734,
+        "startChar": 0,
+        "endLine": 738,
+        "endChar": 6
+      },
+      "revId": "68895c6d98f4b9c69b910f6a10a949e163aa81d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26fd7de5_fe7c0ce6",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2583,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-17T15:28:43Z",
+      "side": 1,
+      "message": "I\u0027m ok with this being a followup, but TruncateDoubleToInt32 actually does a bunch of unnecessary work for the cases where the double didn\u0027t fit into the int32, but still needs to be truncated. This could be removed when we know that the truncation can\u0027t overflow, we can just call `Cvttsd2si` on x64/`Fcvtzs` on arm64.",
+      "range": {
+        "startLine": 2583,
+        "startChar": 5,
+        "endLine": 2583,
+        "endChar": 26
+      },
+      "revId": "68895c6d98f4b9c69b910f6a10a949e163aa81d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
