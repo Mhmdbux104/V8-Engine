@@ -35,6 +35,43 @@ BasicBlock* Phi::predecessor_at(int i) {
 
 namespace {
 
+template <size_t InputCount, typename Base, typename Derived>
+int static_input_count(FixedInputNodeTMixin<InputCount, Base, Derived>*) {
+  return InputCount;
+}
+
+int static_input_count(NodeBase*) { return -1; }
+
+}  // namespace
+
+void NodeBase::check_overwrite_with(Opcode new_opcode,
+                                    OpProperties new_properties) {
+  DCHECK_IMPLIES(new_properties.can_eager_deopt(),
+                 properties().can_eager_deopt());
+  DCHECK_IMPLIES(new_properties.can_lazy_deopt(),
+                 properties().can_lazy_deopt());
+
+  int new_input_count = -1, old_input_count = -1;
+#define CASE(op, var)                                 \
+  case Opcode::k##op: {                               \
+    var = static_input_count(static_cast<op*>(this)); \
+    break;                                            \
+  }
+#define CASE_OLD(op) CASE(op, old_input_count)
+#define CASE_NEW(op) CASE(op, new_input_count)
+
+  switch (new_opcode) { NODE_BASE_LIST(CASE_NEW) }
+  switch (opcode()) { NODE_BASE_LIST(CASE_OLD) }
+#undef CASE
+#undef CASE_OLD
+#undef CASE_NEW
+  DCHECK_NE(old_input_count, -1);
+  DCHECK_NE(new_input_count, -1);
+  DCHECK_EQ(old_input_count, new_input_count);
+}
+
+namespace {
+
 // ---
 // Print
 // ---
@@ -2488,25 +2525,6 @@ void ThrowSuperAlreadyCalledIfNotHole::GenerateCode(
         __ Abort(AbortReason::kUnexpectedReturnFromThrow);
       },
       this);
-}
-
-void TruncateUint32ToInt32::SetValueLocationConstraints() {
-  UseRegister(input());
-  DefineSameAsFirst(this);
-}
-void TruncateUint32ToInt32::GenerateCode(MaglevAssembler* masm,
-                                         const ProcessingState& state) {
-  // No code emitted -- as far as the machine is concerned, int32 is uint32.
-  DCHECK_EQ(ToRegister(input()), ToRegister(result()));
-}
-
-void TruncateFloat64ToInt32::SetValueLocationConstraints() {
-  UseRegister(input());
-  DefineAsRegister(this);
-}
-void TruncateFloat64ToInt32::GenerateCode(MaglevAssembler* masm,
-                                          const ProcessingState& state) {
-  __ TruncateDoubleToInt32(ToRegister(result()), ToDoubleRegister(input()));
 }
 
 // ---

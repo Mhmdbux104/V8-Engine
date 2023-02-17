@@ -2021,6 +2021,25 @@ void CheckedUint32ToInt32::GenerateCode(MaglevAssembler* masm,
   __ EmitEagerDeoptIf(not_zero, DeoptimizeReason::kNotInt32, this);
 }
 
+void TruncateUint32ToInt32::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineSameAsFirst(this);
+}
+void TruncateUint32ToInt32::GenerateCode(MaglevAssembler* masm,
+                                         const ProcessingState& state) {
+#ifdef DEBUG
+  if (insert_debug_check) {
+    Register input_reg = ToRegister(input());
+    // Check if the top bit is set -- if it is, then this is not a valid int32,
+    // otherwise it is.
+    __ testl(input_reg, Immediate(1 << 31));
+    __ Assert(zero, AbortReason::kUint32IsNotAInt32);
+  }
+#endif
+  // No code emitted -- as far as the machine is concerned, int32 is uint32.
+  DCHECK_EQ(ToRegister(input()), ToRegister(result()));
+}
+
 void ChangeInt32ToFloat64::SetValueLocationConstraints() {
   UseRegister(input());
   DefineAsRegister(this);
@@ -2109,6 +2128,46 @@ void CheckedTruncateFloat64ToUint32::GenerateCode(
   __ EmitEagerDeoptIf(less, DeoptimizeReason::kNotUint32, this);
 
   __ bind(&check_done);
+}
+
+void TruncateFloat64ToInt32::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineAsRegister(this);
+}
+void TruncateFloat64ToInt32::GenerateCode(MaglevAssembler* masm,
+                                          const ProcessingState& state) {
+#ifdef DEBUG
+  if (insert_debug_check) {
+    DoubleRegister input_reg = ToDoubleRegister(input());
+    Register result_reg = ToRegister(result());
+    DoubleRegister converted_back = kScratchDoubleReg;
+
+    // Convert the input float64 value to int32.
+    __ Cvttsd2si(result_reg, input_reg);
+    // Convert that int32 value back to float64.
+    __ Cvtlsi2sd(converted_back, result_reg);
+    // Check that the result of the float64->int32->float64 is equal to the
+    // input (i.e. that the conversion didn't truncate.
+    __ Ucomisd(input_reg, converted_back);
+    __ Assert(parity_odd, AbortReason::kFloat64IsNotAInt32);
+    __ Assert(equal, AbortReason::kFloat64IsNotAInt32);
+
+    // Check if {input} is -0.
+    Label check_done;
+    __ cmpl(result_reg, Immediate(0));
+    __ j(not_equal, &check_done);
+
+    // In case of 0, we need to check the high bits for the IEEE -0 pattern.
+    Register high_word32_of_input = kScratchRegister;
+    __ Pextrd(high_word32_of_input, input_reg, 1);
+    __ cmpl(high_word32_of_input, Immediate(0));
+    __ Assert(greater_equal, AbortReason::kFloat64IsNotAInt32);
+
+    __ bind(&check_done);
+    return;
+  }
+#endif
+  __ TruncateDoubleToInt32(ToRegister(result()), ToDoubleRegister(input()));
 }
 
 void IncreaseInterruptBudget::SetValueLocationConstraints() {
