@@ -16,6 +16,46 @@
       "message": "Added comments.",
       "revId": "53a531a5b57f42968286eae5b599ce720dced545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6307e95f_d094592a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-17T13:46:44Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "53a531a5b57f42968286eae5b599ce720dced545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3ac9f23_00528d9b",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-17T13:46:44Z",
+      "side": 1,
+      "message": "kNear",
+      "range": {
+        "startLine": 1679,
+        "startChar": 23,
+        "endLine": 1679,
+        "endChar": 28
+      },
+      "revId": "53a531a5b57f42968286eae5b599ce720dced545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
