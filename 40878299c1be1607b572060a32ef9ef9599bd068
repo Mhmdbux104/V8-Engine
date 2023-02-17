@@ -213,6 +213,30 @@
       },
       "revId": "40878299c1be1607b572060a32ef9ef9599bd068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa04530e_b920e007",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-17T12:50:06Z",
+      "side": 1,
+      "message": "Sounds good, we can add a `DCHECK_EQ(rep, Float64())` if we don\u0027t want to add lowerings/codegen support for now.",
+      "parentUuid": "1274cec2_7c62f3bb",
+      "range": {
+        "startLine": 2121,
+        "startChar": 7,
+        "endLine": 2121,
+        "endChar": 17
+      },
+      "revId": "40878299c1be1607b572060a32ef9ef9599bd068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
