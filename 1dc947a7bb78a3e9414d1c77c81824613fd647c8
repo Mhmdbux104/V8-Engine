@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41702eb4_2a67a139",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001168
+      },
+      "writtenOn": "2023-02-17T20:03:40Z",
+      "side": 1,
+      "message": "Note: the bots for this will be red until https://chromium-review.googlesource.com/c/chromium/src/+/4036347 lands and rolls into v8.",
+      "revId": "1dc947a7bb78a3e9414d1c77c81824613fd647c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
