@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f18a8b8_572e0dd5",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T15:22:41Z",
+      "side": 1,
+      "message": "Ah right, good idea, thanks! :)",
+      "parentUuid": "7d8f274f_a9dc8948",
+      "range": {
+        "startLine": 688,
+        "startChar": 2,
+        "endLine": 688,
+        "endChar": 24
+      },
+      "revId": "aeee1b5736e49e16fa3a0017bf056d07772f6195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d1fe016_988f26cf",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-02-17T14:53:30Z",
       "side": 1,
       "message": "could we make this arch independent by doing a signed comparison against zero?\n```\n__ CompareInt32AndJumpIf(input_reg, 0, kGreaterThanEqual, \u0026success);\n__ Abort(AbortReason::kUint32IsNotAInt32);\n__ Bind(\u0026success);\n```\n\nSame for `CheckedUint32ToInt32` I guess, it could be\n```\nLabel* fail \u003d __ GetDeoptLabel(this, DeoptimizeReason::kNotInt32);\n__ CompareInt32AndJumpIf(input_reg, 0, kLessThan, \u0026fail);\n```",
+      "range": {
+        "startLine": 224,
+        "startChar": 5,
+        "endLine": 224,
+        "endChar": 9
+      },
+      "revId": "aeee1b5736e49e16fa3a0017bf056d07772f6195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc3ea6f_9064cafe",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T15:22:41Z",
+      "side": 1,
+      "message": "Yes, definitely, nice :)",
+      "parentUuid": "7d1fe016_988f26cf",
       "range": {
         "startLine": 224,
         "startChar": 5,
