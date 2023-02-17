@@ -1661,6 +1661,30 @@ void Float64Negate::GenerateCode(MaglevAssembler* masm,
   __ Negpd(value, value, kScratchRegister);
 }
 
+void Float64Round::GenerateCode(MaglevAssembler* masm,
+                                const ProcessingState& state) {
+  DoubleRegister in = ToDoubleRegister(input());
+  DoubleRegister out = ToDoubleRegister(result());
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  DoubleRegister temp = temps.AcquireDouble();
+  __ Move(temp, in);
+  __ Roundsd(out, in, kRoundToNearest);
+  // RoundToNearest arounds away from 0 on tie, while JS expects it to round
+  // towards +Infinity. Fix the difference by checking if we rounded down by
+  // exactly 0.5, and if so, round to the other side.
+  __ Subsd(temp, out);
+  __ Move(kScratchDoubleReg, 0.5);
+  Label done;
+  __ Ucomisd(temp, kScratchDoubleReg);
+  __ JumpIf(not_equal, &done);
+  // Fix wrong tie-away-from-0 by adding 0.5 and rounding up. This makes sure
+  // that -0.5 rounded down to -1.0 is correctly rounded up to -0 instead of
+  // 0.0.
+  __ Addsd(out, kScratchDoubleReg);
+  __ Roundsd(out, out, kRoundUp);
+  __ bind(&done);
+}
+
 int Float64Exponentiate::MaxCallStackArgs() const {
   return MaglevAssembler::ArgumentStackSlotsForCFunctionCall(2);
 }
