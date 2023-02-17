@@ -4,6 +4,8 @@
 
 #include <cstdint>
 
+#include "src/objects/instance-type-inl.h"
+
 #if V8_TARGET_ARCH_X64
 
 #include "src/base/bits.h"
@@ -2549,6 +2551,16 @@ void MacroAssembler::IsObjectType(Register heap_object, InstanceType type,
     }
   }
   CmpObjectType(heap_object, type, map);
+}
+
+void MacroAssembler::IsJsReceiver(Register heap_object, Register scratch) {
+  if (V8_STATIC_ROOTS_BOOL) {
+    LoadCompressedMap(scratch, heap_object);
+    cmp_tagged(scratch, Immediate(InstanceTypeChecker::kNonJsReceiverMapLimit));
+    return;
+  }
+  static_assert(LAST_JS_RECEIVER_TYPE == LAST_TYPE);
+  CmpObjectType(heap_object, FIRST_JS_RECEIVER_TYPE, scratch);
 }
 
 void MacroAssembler::CmpObjectType(Register heap_object, InstanceType type,

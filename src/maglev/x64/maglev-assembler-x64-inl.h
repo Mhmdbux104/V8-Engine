@@ -418,6 +418,10 @@ inline void MaglevAssembler::CompareObjectType(Register heap_object,
   CmpInstanceType(kScratchRegister, type);
 }
 
+inline void MaglevAssembler::IsJsReceiver(Register heap_object) {
+  MacroAssembler::IsJsReceiver(heap_object, kScratchRegister);
+}
+
 inline void MaglevAssembler::CompareObjectType(Register heap_object,
                                                InstanceType type,
                                                Register scratch) {
