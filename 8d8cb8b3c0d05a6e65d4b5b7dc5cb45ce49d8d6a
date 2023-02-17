@@ -67,6 +67,24 @@
       "message": "I suspect we can remove the acq-rel accessors now.. Please leave a TODO so we don\u0027t wonder in the future why it exists.",
       "revId": "8d8cb8b3c0d05a6e65d4b5b7dc5cb45ce49d8d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3617ec2_73e5af10",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-17T08:58:12Z",
+      "side": 1,
+      "message": "Good point, I just removed them right away.",
+      "parentUuid": "1ef289d0_40f2177b",
+      "revId": "8d8cb8b3c0d05a6e65d4b5b7dc5cb45ce49d8d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
