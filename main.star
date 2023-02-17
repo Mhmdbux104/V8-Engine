@@ -9,16 +9,20 @@ load(
     "//lib/lib.star",
     "tryserver_acls",
     "waterfall_acls",
+    "waterfall_hp_acls",
+)
+
+load(
+    "//lib/service-accounts.star",
+    "V8_TRY_ACCOUNT",
+    "V8_CI_ACCOUNT",
+    "V8_PGO_ACCOUNT",
+    "V8_HP_SERVICE_ACCOUNTS",
+    "V8_SERVICE_ACCOUNTS",
 )
 
 # Use LUCI Scheduler BBv2 names and add Scheduler realms configs.
 lucicfg.enable_experiment("crbug.com/1182002")
-
-V8_TRY_ACCOUNT = "v8-try-builder@chops-service-accounts.iam.gserviceaccount.com"
-V8_CI_ACCOUNT = "v8-ci-builder@chops-service-accounts.iam.gserviceaccount.com"
-V8_PGO_ACCOUNT = "v8-ci-pgo-builder@chops-service-accounts.iam.gserviceaccount.com"
-
-V8_SERVICE_ACCOUNTS = [V8_TRY_ACCOUNT, V8_CI_ACCOUNT, V8_PGO_ACCOUNT]
 
 luci.builder.defaults.experiments.set(
     {
@@ -112,21 +116,8 @@ luci.project(
 
 ## Swarming permissions
 
-# Allow admins to use LED and "Debug" button on every V8 builder and bot.
-# TODO(alexschulze): Exempt highly-privileged pool from LED and "Debug"
-luci.binding(
-    realm = "@root",
-    roles = "role/swarming.poolUser",
-    groups = "mdb/v8-infra",
-)
-luci.binding(
-    realm = "@root",
-    roles = "role/swarming.taskTriggerer",
-    groups = "mdb/v8-infra",
-)
-
-# Allow cria/project-v8-led-users to use LED and "Debug" button on
-# try and ci builders
+# Allow cria/project-v8-led-users and mdb/v8-infra to use LED and "Debug" button
+# on try and ci builders
 def led_users(*, pool_realm, builder_realms, groups):
     luci.realm(
         name = pool_realm,
@@ -153,13 +144,19 @@ led_users(
         "ci.br.extended",
         "ci.br.extwin",
     ],
-    groups = "project-v8-led-users",
+    groups = ["mdb/v8-infra", "project-v8-led-users"],
 )
 
 led_users(
     pool_realm = "pools/try",
     builder_realms = ["try", "try.triggered"],
-    groups = "project-v8-led-users",
+    groups = ["mdb/v8-infra", "project-v8-led-users"],
+)
+
+led_users(
+    pool_realm = "@root",
+    builder_realms = ["@root"],
+    groups = "google/v8-infra-users-highly-privileged@twosync.google.com",
 )
 
 luci.realm(
@@ -168,6 +165,7 @@ luci.realm(
         luci.binding(
             roles = "role/swarming.poolUser",
             projects = "devtools-frontend",
+            users = V8_HP_SERVICE_ACCOUNTS,
         ),
     ],
 )
@@ -183,11 +181,12 @@ def grantInvocationCreator(realms, users):
         ])
 
 grantInvocationCreator(["try", "try.triggered"], [V8_TRY_ACCOUNT])
-grantInvocationCreator(["ci"], [V8_CI_ACCOUNT, V8_PGO_ACCOUNT])
+grantInvocationCreator(["ci", "ci-hp"], [V8_CI_ACCOUNT, V8_PGO_ACCOUNT])
 
 luci.logdog(gs_bucket = "chromium-luci-logdog")
 
 luci.bucket(name = "ci", acls = waterfall_acls)
+luci.bucket(name = "ci-hp", acls = waterfall_hp_acls)
 luci.bucket(name = "try", acls = tryserver_acls)
 luci.bucket(name = "try.triggered", acls = tryserver_acls)
 luci.bucket(name = "ci.br.beta", acls = waterfall_acls)

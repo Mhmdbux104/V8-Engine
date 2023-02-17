@@ -4,6 +4,12 @@
 
 load("//definitions.star", "versions")
 load("//lib/description.star", "to_html")
+load(
+    "//lib/service-accounts.star",
+    "V8_CI_ACCOUNT",
+    "V8_TRY_ACCOUNT",
+    "V8_HP_SERVICE_ACCOUNTS",
+)
 
 V8_ICON = "https://storage.googleapis.com/chrome-infra-public/logo/v8.ico"
 
@@ -134,9 +140,20 @@ waterfall_acls = [
     acl.entry(
         roles = acl.BUILDBUCKET_TRIGGERER,
         users = [
-            "v8-ci-builder@chops-service-accounts.iam.gserviceaccount.com",
+            V8_CI_ACCOUNT,
         ],
         groups = ["service-account-v8-bot"],
+    ),
+]
+
+waterfall_hp_acls = [
+    acl.entry(
+        roles = acl.BUILDBUCKET_READER,
+        groups = "all",
+    ),
+    acl.entry(
+        roles = acl.BUILDBUCKET_TRIGGERER,
+        users = V8_HP_SERVICE_ACCOUNTS,
     ),
 ]
 
@@ -155,10 +172,15 @@ defaults_ci = {
     "executable": "recipe:v8",
     "swarming_tags": ["vpython:native-python-wrapper"],
     "dimensions": {"host_class": "default"},
-    "service_account": "v8-ci-builder@chops-service-accounts.iam.gserviceaccount.com",
+    "service_account": V8_CI_ACCOUNT,
     "execution_timeout": 7200,
     "build_numbers": True,
     "resultdb_bq_table_prefix": "ci",
+}
+
+defaults_ci_hp = {
+    "dimensions": {"os": "Linux", "pool": "luci.v8-internal.highly-privileged"},
+    "resultdb_bq_table_prefix": "ci_hp",
 }
 
 defaults_ci_br = dict(defaults_ci)
@@ -168,7 +190,7 @@ defaults_try = {
     "executable": "recipe:v8",
     "swarming_tags": ["vpython:native-python-wrapper"],
     "dimensions": {"host_class": "default", "pool": "luci.v8.try"},
-    "service_account": "v8-try-builder@chops-service-accounts.iam.gserviceaccount.com",
+    "service_account": V8_TRY_ACCOUNT,
     "execution_timeout": 1800,
     "properties": {"builder_group": "tryserver.v8"},
     "resultdb_bq_table_prefix": "try",
@@ -178,7 +200,7 @@ defaults_triggered = {
     "executable": "recipe:v8",
     "swarming_tags": ["vpython:native-python-wrapper"],
     "dimensions": {"host_class": "multibot", "pool": "luci.v8.try"},
-    "service_account": "v8-try-builder@chops-service-accounts.iam.gserviceaccount.com",
+    "service_account": V8_TRY_ACCOUNT,
     "execution_timeout": 4500,
     "properties": {"builder_group": "tryserver.v8"},
     "resultdb_bq_table_prefix": "try",
@@ -192,6 +214,7 @@ defaults_triggered = {
 
 defaults_dict = {
     "ci": defaults_ci,
+    "ci-hp": defaults_ci_hp,
     "try": defaults_try,
     "try.triggered": defaults_triggered,
     "ci.br.beta": defaults_ci_br,
